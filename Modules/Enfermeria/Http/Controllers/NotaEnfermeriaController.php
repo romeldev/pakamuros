@@ -60,36 +60,26 @@ class NotaEnfermeriaController extends Controller
     {
         return new NotaEnfermeriaResource($notaEnefermeria);
     }
- 
-    // public function obtenerultimafecha_apertura($idAtencion)
-    // {
-    //     // Verifica si se pasó el IdAtencion
-    //     // if (is_null($idAtencion)) {
-    //     //     return response()->json(['error' => 'IdAtencion no está definido.'], 400);
-    //     // }
-    //     $notaDiag = NotaEnfermeria::where('IdAtencion',$idAtencion)->orderBy('FechaCierre', 'desc')
-    //         ->first();
-    //     if (!$notaDiag) {
-    //         return response()->json(['message' => 'No hay notas de enfermería previas. Puede crear una nueva nota.'], 200);
-    //     }
-    //     return response()->json($notaDiag);
-    // }
-     public function obtenerultimafecha_apertura($idAtencion)
+
+    public function obtenerultimafecha_apertura($idAtencion)
     {
         // Verifica si se pasó el IdAtencion
         // if (is_null($idAtencion)) {
         //     return response()->json(['error' => 'IdAtencion no está definido.'], 400);
         // }
-        $notaDiag = NotaEnfermeria::where('IdAtencion',$idAtencion)->orderBy('FechaCierre', 'desc')
+
+        $IdcuentaatencionE = DB::connection('sigh')->table('AtencionesEmerHosp')
+        ->where('IdcuentaatencionH', $idAtencion)
+            ->value('IdcuentaatencionE');
+        $valor = $IdcuentaatencionE !== null ? $IdcuentaatencionE : $idAtencion;
+        $notaDiag = NotaEnfermeria::where('idAtencion', $valor)
+            ->orderBy('FechaCierre', 'desc')
             ->first();
         if (!$notaDiag) {
             return response()->json(['message' => 'No hay notas de enfermería previas. Puede crear una nueva nota.'], 200);
         }
         return response()->json($notaDiag);
     }
-     
-
-
 
     public function update(NotaEnfermeriaRequest $request, NotaEnfermeria $notaEnfermeria)
     {
@@ -139,7 +129,6 @@ class NotaEnfermeriaController extends Controller
         }
     }
 
-
     public function obtenerNotaEnfermeria($idAtencion)
     {
         if (is_null($idAtencion)) {
@@ -154,74 +143,54 @@ class NotaEnfermeriaController extends Controller
         }
         return response()->json($nota);
     }
+
     public function obtenerfechainter($idAtencion)
     {
-        
         if (is_null($idAtencion)) {
             return response()->json(['error' => 'El idNota no está definido.'], 400);
         }
-    
-        // Obtener el IdAtencion desde la tabla EnfNotas
         $notaEnfermeria = NotaEnfermeria::where('IdNota', $idAtencion)->first();
-    
         if (!$notaEnfermeria) {
             return response()->json(['message' => 'No se encontró la atención en la tabla EnfNotas.'], 404);
         }
-    
         $idNota = $notaEnfermeria->IdNota;
-    
-        // Obtener la última FechaRegistro desde la tabla EnfNotaIntervencion usando el IdAtencion
         $ultimaIntervencion = NotaIntervencion::where('IdNota', $idNota)
             ->orderBy('FechaRegistro', 'desc')
             ->first();
-    
-        if (!$ultimaIntervencion) {
-            return response()->json([
-                'message' => 'No se encontró ninguna intervención asociada a esta atención.',
-            ], 404);
-        }
-    
-        // Construir la respuesta con la fecha de registro
+        // if (!$ultimaIntervencion) {
+        //     return response()->json([
+        //         'message' => 'No se encontró ninguna intervención asociada a esta atención.',
+        //     ], 404);
+        // }
         return response()->json([
             'IdNota' => $idAtencion,
-            'FechaRegistro' => $ultimaIntervencion->FechaRegistro,
+            'FechaRegistro' => $ultimaIntervencion !== null ? $ultimaIntervencion->FechaRegistro : '',
         ]);
     }
+
     public function obtenerfechaEvol($idAtencion)
     {
-        
         if (is_null($idAtencion)) {
             return response()->json(['error' => 'El idNota no está definido.'], 400);
         }
-    
-        // Obtener el IdAtencion desde la tabla EnfNotas
         $notaEnfermeria = NotaEnfermeria::where('IdNota', $idAtencion)->first();
-    
         if (!$notaEnfermeria) {
             return response()->json(['message' => 'No se encontró la atención en la tabla EnfNotas.'], 404);
         }
-    
         $idNota = $notaEnfermeria->IdNota;
-    
-        // Obtener la última FechaRegistro desde la tabla EnfNotaIntervencion usando el IdAtencion
         $ultimaIntervencion = NotaEvaluacion::where('IdNota', $idNota)
             ->orderBy('FechaRegistro', 'desc')
             ->first();
-    
-        if (!$ultimaIntervencion) {
-            return response()->json([
-                'message' => 'No se encontró ninguna intervención asociada a esta atención.',
-            ], 404);
-        }
-    
-        // Construir la respuesta con la fecha de registro
+        // if (!$ultimaIntervencion) {
+        //     return response()->json([
+        //         'message' => 'No se encontró ninguna evaluacion asociada a esta atención.',
+        //     ], 404);
+        // }
         return response()->json([
             'IdNota' => $idAtencion,
-            'FechaRegistro' => $ultimaIntervencion->FechaRegistro,
+            'FechaRegistro' => $ultimaIntervencion  !== null ? $ultimaIntervencion->FechaRegistro : '',
         ]);
     }
-
-
 
     public function cerrarestadonota(Request $request)
     {
@@ -255,7 +224,7 @@ class NotaEnfermeriaController extends Controller
     public function updatenotasnull($id, Request $request)
     {
         $campo = $request->input('campo');
-        $detalle = $request->input('DatosSubjetivos'); 
+        $detalle = $request->input('DatosSubjetivos');
         // $detalle = $request->input('DatosObjetivos'); // o cualquier otro campo que necesites actualizar
         try {
             $affectedRows = NotaEnfermeria::where('IdNota', $id)->update([$campo => $detalle]);
@@ -268,7 +237,7 @@ class NotaEnfermeriaController extends Controller
                         $msm = 'Registro Exitoso';
                         break;
                     default:
-                        $msm = 'Registro Exitoso'; 
+                        $msm = 'Registro Exitoso';
                         break;
                 }
                 return response()->json(['success' => true, 'message' => $msm]);
@@ -285,7 +254,7 @@ class NotaEnfermeriaController extends Controller
         $detalle = $request->input('DatosObjetivos'); // o cualquier otro campo que necesites actualizar
         // $detalle = $request->input('DatosObjetivos'); // o cualquier otro campo que necesites actualizar
         try {
-            $affectedRows = NotaEnfermeria::where('IdNota', $id)->update([$campo => $detalle,'FechaCierre' => null ]);
+            $affectedRows = NotaEnfermeria::where('IdNota', $id)->update([$campo => $detalle, 'FechaCierre' => null]);
             if ($affectedRows > 0) {
                 $msm = '';
                 switch ($campo) {
@@ -294,7 +263,7 @@ class NotaEnfermeriaController extends Controller
                         $msm = 'Registro Exitoso';
                         break;
                     default:
-                        $msm = 'Registro Exitoso'; 
+                        $msm = 'Registro Exitoso';
                         break;
                 }
                 return response()->json(['success' => true, 'message' => $msm]);
@@ -312,16 +281,16 @@ class NotaEnfermeriaController extends Controller
         $detalle = $request->input('detalle');
         $idnotadiagnostico = $request->input('ididnotadiagnostico');
         try {
-            if (empty($idnotadiagnostico)) { 
+            if (empty($idnotadiagnostico)) {
                 date_default_timezone_set('America/Lima');
                 $notaDiagnostico = NotaDiagnostico::create([
                     'IdNota' => $idnota,
-                    'FechaRegistro' => Carbon::now()->format('d/m/Y'), 
+                    'FechaRegistro' => Carbon::now()->format('d/m/Y'),
                     'Descripcion' => $detalle,
                 ]);
 
                 return response()->json(['msms' => 'success', 'message' => 'registrado', 'id' => $notaDiagnostico->getKey()]);
-            } else { 
+            } else {
                 $notaDiagnostico = NotaDiagnostico::find($idnotadiagnostico);
 
                 if ($notaDiagnostico) {
@@ -346,7 +315,7 @@ class NotaEnfermeriaController extends Controller
         $idnotaplan = $request->input('idnotaplann');
 
         try {
-            if (empty($idnotaplan)) { 
+            if (empty($idnotaplan)) {
                 date_default_timezone_set('America/Lima');
                 $notaPlan = NotaPlan::create([
                     'IdNota' => $idnota,
@@ -354,7 +323,7 @@ class NotaEnfermeriaController extends Controller
                     'Descripcion' => $detalle,
                 ]);
                 return response()->json(['msms' => 'success', 'message' => 'registrado', 'id' => $notaPlan->getKey()]);
-            } else { 
+            } else {
                 $notaPlan = NotaPlan::find($idnotaplan);
                 if ($notaPlan) {
                     $notaPlan->update([
@@ -380,7 +349,7 @@ class NotaEnfermeriaController extends Controller
         $idnotaintervencion = $request->input('idnotaintervencion');
         try {
             $fechahoraregistro = Carbon::createFromFormat('Y-m-d H:i', $fecha . ' ' . $hora);
-            if (empty($idnotaintervencion)) { 
+            if (empty($idnotaintervencion)) {
                 $notaIntervencion = NotaIntervencion::create([
                     'IdNota' => $idnota,
                     'FechaRegistro' => $fechahoraregistro->format('d/m/Y H:i:s'),
@@ -388,7 +357,7 @@ class NotaEnfermeriaController extends Controller
                 ]);
 
                 return response()->json(['msms' => 'success', 'message' => 'registrado', 'id' => $notaIntervencion->IdNotaIntervencion]);
-            } else { 
+            } else {
                 $notaIntervencion = NotaIntervencion::find($idnotaintervencion);
 
                 if ($notaIntervencion) {
@@ -416,7 +385,7 @@ class NotaEnfermeriaController extends Controller
         $idnotaevaluacion = $request->input('idnotaevaluacion');
         try {
             $fechahoraregistro = Carbon::createFromFormat('Y-m-d H:i', $fecha . ' ' . $hora);
-            if (empty($idnotaevaluacion)) { 
+            if (empty($idnotaevaluacion)) {
                 $notaEvaluacion =  NotaEvaluacion::create([
                     'IdNota' => $idnota,
                     'Descripcion' => $detalle,
@@ -424,7 +393,7 @@ class NotaEnfermeriaController extends Controller
                 ]);
 
                 return response()->json(['msms' => 'success', 'message' => 'registrado', 'id' => $notaEvaluacion->IdNotaEvalucion]);
-            } else { 
+            } else {
                 $notaEvaluacion = NotaEvaluacion::find($idnotaevaluacion);
 
                 if ($notaEvaluacion) {
@@ -466,7 +435,7 @@ class NotaEnfermeriaController extends Controller
     public function saveupdateEnfNotasIntervenciones(NotaEnfermeriaRequest $request)
     {
         try {
-           // dd($request->all());
+            // dd($request->all());
             $fechahoraapertura =  $request->fecha . ' ' . $request->hora;
             $notaIntervencion = NotaIntervencion::where('idnotaintervencion', $request->idnotaintervencion)->first();
             if (!$notaIntervencion) {
@@ -618,5 +587,4 @@ class NotaEnfermeriaController extends Controller
         $data['ApellidoPaetrno'] = Empleado::displaySelect();
         return response()->json($data);
     }
-        
 }

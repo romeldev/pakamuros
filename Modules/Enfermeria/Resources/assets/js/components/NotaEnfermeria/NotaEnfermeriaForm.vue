@@ -11,79 +11,67 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row dense>
-                    <v-col cols="6" >
+                    <v-col cols="6">
                         <v-text-field label="Fecha" type="date" v-model="form.FechaApertura"
                             style="background-color: white; margin-right: 20px;">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="6" >
+                    <v-col cols="6">
                         <v-text-field label="Hora" type="time" v-model="form.HoraApertura"
                             style="background-color: white;">
                         </v-text-field>
                     </v-col>
                 </v-row>
 
-                    <v-row dense v-if="action == 'create'">
-                        <v-col cols="12">
-                            <strong>Servicio:</strong>
-                            <span class="patient-text">
-                                {{ servicio }}
-                            </span>
-                        </v-col>
-                        <v-col cols="12">
-                            <strong>Enfermero(a) de turno:</strong>
-                            <span class="patient-text">
-                                {{ empleado }}
-                               
-                            </span>
-                        </v-col>
-                     </v-row>
-              
-                  <v-card outlined class="my-custom-card"  v-if="action == 'cerrarnota'"> 
+                <v-row dense v-if="action == 'create'">
+                    <v-col cols="12">
+                        <strong>Servicio:</strong>
+                        <span class="patient-text">
+                            {{ servicio }}
+                        </span>
+                    </v-col>
+                    <v-col cols="12">
+                        <strong>Enfermero(a) de turno:</strong>
+                        <span class="patient-text">
+                            {{ empleado }}
+
+                        </span>
+                    </v-col>
+                </v-row>
+
+                <v-card outlined class="my-custom-card" v-if="action == 'cerrarnota'">
                     <v-card-title class="text-h6" style="background-color: #19c3d5; color: #ffffff; padding: 10px;">
                         ¿Confirma el cierre de esta nota de enfermería?
                     </v-card-title>
                     <v-divider></v-divider>
                     <v-card-text>
-                      <v-container>
-                        <v-row dense>
-                          <v-col cols="12" class="d-flex align-center">
-                            <strong class="mr-2">Paciente:</strong>
-                            <span class="patient-text">{{ paciente }}</span>
-                          </v-col>
-                          <v-col cols="12" class="d-flex align-center">
-                            <strong class="mr-2">Enfermero(a) de turno:</strong>
-                            <span class="patient-text">{{ this.form.IdResponsablee }}</span>
-                          </v-col>
-                          <v-col cols="12">
-                            <v-checkbox
-                              v-model="form.CierreFinal"
-                              label="Es nota de enfermería final"
-                              :true-value="true"
-                              :false-value="false"
-                              @change="onCierreFinalChange"
-                            />
-                          </v-col>
-                          <v-col cols="12">
-                            <v-autocomplete
-                              dense
-                              outlined
-                              clearable
-                              label="Licenciado(a) que releva"
-                              hide-details="auto"
-                              :items="meta.enfermeros"
-                              v-model="form.IdMedico"
-                              :error="form.errors.has('IdMedico')"
-                              :error-messages="form.errors.get('IdMedico')"
-                              :disabled="form.CierreFinal"
-                            ></v-autocomplete>
-                          </v-col>
-                        </v-row>
-                      </v-container>
+                        <v-container>
+                            <v-row dense>
+                                <v-col cols="12" class="d-flex align-center">
+                                    <strong class="mr-2">Paciente:</strong>
+                                    <span class="patient-text">{{ paciente }}</span>
+                                </v-col>
+                                <v-col cols="12" class="d-flex align-center">
+                                    <strong class="mr-2">Enfermero(a) de turno:</strong>
+                                    <span class="patient-text">{{ this.form.IdResponsablee }}</span>
+                                </v-col>
+                                <v-col cols="12">
+                                    <v-checkbox v-model="form.CierreFinal" label="Es nota de enfermería final"
+                                        :true-value="true" :false-value="false" @change="onCierreFinalChange" />
+                                </v-col>
+                                <v-col cols="12">
+                                    <v-autocomplete dense outlined clearable label="Licenciado(a) que releva"
+                                        hide-details="auto" :items="meta.enfermeros" v-model="form.IdMedico"
+                                        :error="form.errors.has('IdMedico')"
+                                        :error-messages="form.errors.get('IdMedico')"
+                                        :disabled="form.CierreFinal"></v-autocomplete>
+                                </v-col>
+                            </v-row>
+                        </v-container>
                     </v-card-text>
-                  </v-card>
-                  
-              
+                </v-card>
+
+
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
@@ -117,19 +105,19 @@ export default {
         readMode: { type: Boolean, default: false },
     },
 
-  
+
     data() {
         return {
             icon: 'notranslate mdi mdi-clipboard-edit-outline theme--lighte',
             // idnota: '',
             paciente: '',
-            servicio: '', 
-            empleado: '', 
+            servicio: '',
+            empleado: '',
             title: '',
             dialog: false,
             saving: false,
             loading: false,
-            loadingMeta:false,
+            loadingMeta: false,
             apiResource: '/enfermeria/notas-enfermeria',
             contenido: '',
             today: this.getTodayDate(),
@@ -150,7 +138,7 @@ export default {
             }),
             meta: {
                 enfermeros: [],
-                
+
             },
             index: null,
             action: null,
@@ -193,18 +181,23 @@ export default {
         this.obtengonombrepaciente(id);
         this.obtengoNombreServicio(id);
         this.obtenerNombreUsuario();
- 
+
     },
     methods: {
         onCierreFinalChange() {
             if (this.form.CierreFinal) {
-                this.form.IdMedico = null; 
+                this.form.IdMedico = null;
             }
         },
         clickCrud(action = 'create', item = null, index = null) {
             if (action == 'create') {
-                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort((a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion }
+                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort((a, b) => b.IdNota - a.IdNota)[0] || {
+                    IdAtencion: this.IdAtencion,
+                    //se agrego
+                    IdServicio: this.ServicioIngreso
+                }
             }
+
             const ingreso = {
                 IdTipoEdad: this.Atencion.IdTipoEdad,
                 Edad: this.Atencion.Edad,
@@ -221,27 +214,56 @@ export default {
             return `${year}-${month}-${day}`;
         },
 
+        // async getData() {
+        //     try {
+        //         this.loading = true
+        //         const params = {
+        //             IdAtencion: this.IdAtencion,
+        //             IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
+        //         }
+        //         console.log('IdAtencionn:', this.IdAtencion);
+        //         console.log('IdEmerHosppp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
+
+        //         const { data } = await this.form.get(this.apiResource, { params })
+        //         this.items = data.data
+        //         this.itemsLoaded = true
+        //         // let countAbierto = 0;
+        //         // let countCerrado = 0;
+        //         // this.items.forEach(item => {
+        //         //     if (item.Estado.toLowerCase() === "abierto") {
+        //         //         countAbierto++;
+        //         //     } else if (item.Estado.toLowerCase() === "cerrado") {
+        //         //         countCerrado++;
+        //         //     }
+        //         // });
+        //         // this.controlestadoabierto = countAbierto
+        //         // this.controlestadocerrado = countCerrado
+        //     } catch (error) {
+        //         console.error(error.message)
+        //         this.$toast('error', error.message)
+        //     } finally {
+        //         this.loading = false
+        //     }
+        // },
         async getData() {
             try {
                 this.loading = true
                 const params = {
                     IdAtencion: this.IdAtencion,
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
+
                 }
+                // Agregar el console.log aquí para ver los valores de IdAtencion
+                console.log('IdAtencionnn:', this.IdAtencion);
+                console.log('IdEmerHospnn:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
                 this.itemsLoaded = true
-                // let countAbierto = 0;
-                // let countCerrado = 0;
-                // this.items.forEach(item => {
-                //     if (item.Estado.toLowerCase() === "abierto") {
-                //         countAbierto++;
-                //     } else if (item.Estado.toLowerCase() === "cerrado") {
-                //         countCerrado++;
-                //     }
-                // });
-                // this.controlestadoabierto = countAbierto
-                // this.controlestadocerrado = countCerrado
+                let countAbierto = 0;
+                let countCerrado = 0;
+
+                this.controlestadoabierto = countAbierto
+                this.controlestadocerrado = countCerrado
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -283,20 +305,20 @@ export default {
             this.dialog = true
             this.action = action
             this.contenido = mensaje
-            let horaActual = this.obtenghoraactual();  
+            let horaActual = this.obtenghoraactual();
 
             if (action === 'create') {
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
                 this.form.IdServicio = item.IdServicio;
                 this.form.IdResponsablee = item.IdResponsablee;
-                console.log('item',item)
+                console.log('item', item)
             }
-            else if (action === 'cerrarnota') {     
+            else if (action === 'cerrarnota') {
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
                 this.form.IdResponsablee = item.IdResponsablee;
-        
+
             }
             await this.getMeta()
             if (action === 'create') {
@@ -307,15 +329,15 @@ export default {
                 this.form.IdServicio = item.IdServicio
                 this.form.IdResponsablee = item.IdResponsablee;
                 this.title = 'NOTA DE ENFERMERIA - ' + this.paciente
-                console.log('item',item)
+                console.log('item', item)
             }
 
             else if (action === 'cerrarnota') {
-                this.title = 'NOTA DE ENFERMERIA - '+ this.paciente
+                this.title = 'NOTA DE ENFERMERIA - ' + this.paciente
                 this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
                 this.IdResponsablee = item.IdResponsablee
-                console.log('item---->',item)
+                console.log('item---->', item)
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
             }
@@ -350,11 +372,11 @@ export default {
         async obtengonombrepaciente(id) {
             axios.get(`/enfermeria/get_nombre_paciente/${id}`).then(response => {
                 let rpta = response.data[0].paciente;
-                let primerNombre = rpta.PrimerNombre || ''; 
-                let apellidoMaterno = rpta.ApellidoMaterno || ''; 
+                let primerNombre = rpta.PrimerNombre || '';
+                let apellidoMaterno = rpta.ApellidoMaterno || '';
 
                 let nombrepaciente = primerNombre + ' ' + apellidoMaterno;
-                console.log('nombrepaciente===>', nombrepaciente); 
+                console.log('nombrepaciente===>', nombrepaciente);
                 this.paciente = nombrepaciente;
             })
                 .catch(error => {
@@ -380,7 +402,7 @@ export default {
                 this.servicio = 'Error al cargar el servicio';
             }
         },
-    
+
         async obtenerNombreUsuario() {
             try {
                 const response = await axios.get('/enfermeria/get_nombre_usuario');
@@ -412,7 +434,10 @@ export default {
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
                 const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdNota}`
                 if (this.action == 'create') {
+
                     const idAtencion = this.form.IdAtencion;
+                    console.log('idAtencion', idAtencion)
+                    //return
                     const response = await axios.get(`/enfermeria/obtenerultimafecha_apertura/${idAtencion}`);
                     const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
                     const fechaUltima = response.data.FechaCierre ? moment(response.data.FechaCierre) : null;
@@ -430,9 +455,7 @@ export default {
                         this.$toast('error', 'La fecha y hora apertura debe ser mayor o posterior a la última fecha de cierre registrada y no mayor a la fecha actual.');
                         return;
                     }
-        
-
-               
+                    // Acciones para el caso 'create' 
 
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
@@ -465,26 +488,32 @@ export default {
                         }
                         // Obtener la fecha de intervención
                         const fechaIntervencionResponse = await axios.get(`/enfermeria/obtenerfechaintervencion/${this.idnota}`);
-                        console.log("fehca inter", fechaIntervencionResponse)
-                        const fechaIntervencion = fechaIntervencionResponse.data.FechaRegistro
-                            ? moment(fechaIntervencionResponse.data.FechaRegistro)
-                            : null;
-                        console.log("Fecha de intervencion obtenida:", fechaIntervencion ? fechaIntervencion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-                        if (!fechaCierre.isSameOrAfter(fechaIntervencion)) {
-                            this.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
-                            return;
+                        if (fechaIntervencionResponse.data.FechaRegistro !== "") {
+                            console.log("fehca inter", fechaIntervencionResponse)
+                            const fechaIntervencion = fechaIntervencionResponse.data.FechaRegistro
+                                ? moment(fechaIntervencionResponse.data.FechaRegistro)
+                                : null;
+                            console.log("Fecha de intervencion obtenida:", fechaIntervencion ? fechaIntervencion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                            if (!fechaCierre.isSameOrAfter(fechaIntervencion)) {
+                                this.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
+                                return;
+                            }
                         }
+
                         // Obtener la fecha de evaluacion
                         const fechaEvaluacionResponse = await axios.get(`/enfermeria/obtenerfechaevaluacion/${this.idnota}`);
-                        console.log("fehca inter", fechaEvaluacionResponse)
-                        const fechaEvaluacion = fechaEvaluacionResponse.data.FechaRegistro
-                            ? moment(fechaEvaluacionResponse.data.FechaRegistro)
-                            : null;
-                        console.log("Fecha de intervencion obtenida:", fechaEvaluacion ? fechaEvaluacion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-                        if (!fechaCierre.isSameOrAfter(fechaEvaluacion)) {
-                            this.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
-                            return;
+                        if (fechaEvaluacionResponse.data.FechaRegistro !== "") {
+                            console.log("fehca inter", fechaEvaluacionResponse)
+                            const fechaEvaluacion = fechaEvaluacionResponse.data.FechaRegistro
+                                ? moment(fechaEvaluacionResponse.data.FechaRegistro)
+                                : null;
+                            console.log("Fecha de intervencion obtenida:", fechaEvaluacion ? fechaEvaluacion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                            if (!fechaCierre.isSameOrAfter(fechaEvaluacion)) {
+                                this.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
+                                return;
+                            }
                         }
+
                         const response = await axios.post('/enfermeria/notas-enfermeria/cerrar-nota', {
                             idnota: this.idnota,
                             FechaApertura: this.form.FechaApertura,
@@ -561,7 +590,7 @@ export default {
             let horaActual = horas + ':' + minutos;
             return horaActual;
         },
- 
+
         validohora() {
             let horaval = this.form.HoraApertura;
             if (horaval != this.obtenghoraactual()) {
@@ -589,7 +618,7 @@ export default {
                     this.$toast('error', 'Error al obtener los meta datos');
                 }
                 // this.loadedMeta = true;
- 
+
             } catch (error) {
                 console.error(error.message);
                 this.$toast('error', 'Error al obtener los meta datos');
@@ -658,16 +687,20 @@ export default {
     margin-right: 10px;
     /* Adjust spacing as needed */
 }
+
 .message-content {
-    color: #4B4B4B; /* Gris plomo */
+    color: #4B4B4B;
+    /* Gris plomo */
 }
 
 .message-content .content-text {
-    color: #4B4B4B; /* Gris plomo */
+    color: #4B4B4B;
+    /* Gris plomo */
 }
 
 .message-content .patient-text {
-    color: #4B4B4B; /* Gris plomo */
+    color: #4B4B4B;
+    /* Gris plomo */
     font-weight: bold;
 }
 </style>

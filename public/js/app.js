@@ -136937,7 +136937,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }).sort(function (a, b) {
           return b.IdNota - a.IdNota;
         })[0] || {
-          IdAtencion: this.IdAtencion
+          IdAtencion: this.IdAtencion,
+          //se agrego
+          IdServicio: this.ServicioIngreso
         };
       }
       var ingreso = {
@@ -136959,10 +136961,40 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var year = today.getFullYear();
       return "".concat(year, "-").concat(month, "-").concat(day);
     },
+    // async getData() {
+    //     try {
+    //         this.loading = true
+    //         const params = {
+    //             IdAtencion: this.IdAtencion,
+    //             IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
+    //         }
+    //         console.log('IdAtencionn:', this.IdAtencion);
+    //         console.log('IdEmerHosppp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
+    //         const { data } = await this.form.get(this.apiResource, { params })
+    //         this.items = data.data
+    //         this.itemsLoaded = true
+    //         // let countAbierto = 0;
+    //         // let countCerrado = 0;
+    //         // this.items.forEach(item => {
+    //         //     if (item.Estado.toLowerCase() === "abierto") {
+    //         //         countAbierto++;
+    //         //     } else if (item.Estado.toLowerCase() === "cerrado") {
+    //         //         countCerrado++;
+    //         //     }
+    //         // });
+    //         // this.controlestadoabierto = countAbierto
+    //         // this.controlestadocerrado = countCerrado
+    //     } catch (error) {
+    //         console.error(error.message)
+    //         this.$toast('error', error.message)
+    //     } finally {
+    //         this.loading = false
+    //     }
+    // },
     getData: function getData() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _this2$Atencion$EmerH, params, _yield$_this2$form$ge, data;
+        var _this2$Atencion$EmerH, _this2$Atencion$EmerH2, params, _yield$_this2$form$ge, data, countAbierto, countCerrado;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -136971,43 +137003,38 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               params = {
                 IdAtencion: _this2.IdAtencion,
                 IdEmerHosp: (_this2$Atencion$EmerH = _this2.Atencion.EmerHosp) === null || _this2$Atencion$EmerH === void 0 ? void 0 : _this2$Atencion$EmerH.Atencion.IdAtencion
-              };
-              _context.next = 5;
+              }; // Agregar el console.log aquí para ver los valores de IdAtencion
+              console.log('IdAtencionnn:', _this2.IdAtencion);
+              console.log('IdEmerHospnn:', (_this2$Atencion$EmerH2 = _this2.Atencion.EmerHosp) === null || _this2$Atencion$EmerH2 === void 0 ? void 0 : _this2$Atencion$EmerH2.Atencion.IdAtencion);
+              _context.next = 7;
               return _this2.form.get(_this2.apiResource, {
                 params: params
               });
-            case 5:
+            case 7:
               _yield$_this2$form$ge = _context.sent;
               data = _yield$_this2$form$ge.data;
               _this2.items = data.data;
               _this2.itemsLoaded = true;
-              // let countAbierto = 0;
-              // let countCerrado = 0;
-              // this.items.forEach(item => {
-              //     if (item.Estado.toLowerCase() === "abierto") {
-              //         countAbierto++;
-              //     } else if (item.Estado.toLowerCase() === "cerrado") {
-              //         countCerrado++;
-              //     }
-              // });
-              // this.controlestadoabierto = countAbierto
-              // this.controlestadocerrado = countCerrado
-              _context.next = 15;
+              countAbierto = 0;
+              countCerrado = 0;
+              _this2.controlestadoabierto = countAbierto;
+              _this2.controlestadocerrado = countCerrado;
+              _context.next = 21;
               break;
-            case 11:
-              _context.prev = 11;
+            case 17:
+              _context.prev = 17;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
               _this2.$toast('error', _context.t0.message);
-            case 15:
-              _context.prev = 15;
+            case 21:
+              _context.prev = 21;
               _this2.loading = false;
-              return _context.finish(15);
-            case 18:
+              return _context.finish(21);
+            case 24:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 11, 15, 18]]);
+        }, _callee, null, [[0, 17, 21, 24]]);
       }))();
     },
     rangeStr: function rangeStr(vn) {
@@ -137221,13 +137248,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               method = _this7.action == 'edit' ? 'PUT' : _this7.action == 'delete' ? 'DELETE' : 'POST';
               url = method == 'POST' ? "".concat(_this7.apiResource) : "".concat(_this7.apiResource, "/").concat(_this7.form.IdNota);
               if (!(_this7.action == 'create')) {
-                _context6.next = 31;
+                _context6.next = 32;
                 break;
               }
               idAtencion = _this7.form.IdAtencion;
-              _context6.next = 9;
+              console.log('idAtencion', idAtencion);
+              //return
+              _context6.next = 10;
               return axios.get("/enfermeria/obtenerultimafecha_apertura/".concat(idAtencion));
-            case 9:
+            case 10:
               response = _context6.sent;
               fechaFormulario = moment__WEBPACK_IMPORTED_MODULE_1___default()(_this7.form.FechaApertura + ' ' + _this7.form.HoraApertura);
               fechaUltima = response.data.FechaCierre ? moment__WEBPACK_IMPORTED_MODULE_1___default()(response.data.FechaCierre) : null;
@@ -137237,12 +137266,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               console.log("Fecha actual:", fechaActual ? fechaActual.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
               console.log("Fecha formulario:", fechaFormulario ? fechaFormulario.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
               if (!((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual))) {
-                _context6.next = 27;
+                _context6.next = 28;
                 break;
               }
-              _context6.next = 20;
+              _context6.next = 21;
               return _this7.form.submit(method, url);
-            case 20:
+            case 21:
               _yield$_this7$form$su = _context6.sent;
               data = _yield$_this7$form$su.data;
               _this7.$toast('success', 'Nota del paciente registrada!');
@@ -137252,95 +137281,103 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 index: _this7.index
               });
               _this7.close();
-              _context6.next = 29;
+              _context6.next = 30;
               break;
-            case 27:
+            case 28:
               _this7.$toast('error', 'La fecha y hora apertura debe ser mayor o posterior a la última fecha de cierre registrada y no mayor a la fecha actual.');
               return _context6.abrupt("return");
-            case 29:
-              _context6.next = 102;
+            case 30:
+              _context6.next = 105;
               break;
-            case 31:
+            case 32:
               if (!(_this7.action == 'cerrarnota')) {
-                _context6.next = 89;
+                _context6.next = 92;
                 break;
               }
               console.log('-===->', _this7.form);
               if (!(!_this7.form.CierreFinal && !_this7.form.IdMedico)) {
-                _context6.next = 36;
+                _context6.next = 37;
                 break;
               }
               _this7.$toast('error', 'Seleccione el enfermero(a) que continuará la atención');
               return _context6.abrupt("return");
-            case 36:
+            case 37:
               _this7.saving = true;
-              _context6.prev = 37;
+              _context6.prev = 38;
               _idAtencion = _this7.form.IdNota; // Obtener la fecha de apertura
-              _context6.next = 41;
+              _context6.next = 42;
               return axios.get("/enfermeria/fechaapertura/".concat(_this7.idnota));
-            case 41:
+            case 42:
               fechaAperturaResponse = _context6.sent;
               fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment__WEBPACK_IMPORTED_MODULE_1___default()(fechaAperturaResponse.data.FechaApertura) : null;
               console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
               if (fechaApertura) {
-                _context6.next = 47;
+                _context6.next = 48;
                 break;
               }
               _this7.$toast('error', 'No se pudo obtener la fecha de apertura.');
               return _context6.abrupt("return");
-            case 47:
+            case 48:
               fechaCierre = moment__WEBPACK_IMPORTED_MODULE_1___default()("".concat(_this7.form.FechaApertura, " ").concat(_this7.form.HoraApertura), "YYYY-MM-DD HH:mm");
               _fechaActual = moment__WEBPACK_IMPORTED_MODULE_1___default()();
               if (fechaCierre.isAfter(fechaApertura)) {
-                _context6.next = 52;
+                _context6.next = 53;
                 break;
               }
               _this7.$toast('error', 'La fecha de cierre debe ser posterior a la fecha de apertura.');
               return _context6.abrupt("return");
-            case 52:
+            case 53:
               if (!fechaCierre.isAfter(_fechaActual)) {
-                _context6.next = 55;
+                _context6.next = 56;
                 break;
               }
               _this7.$toast('error', 'La fecha de cierre no puede ser posterior a la fecha y hora actuales.');
               return _context6.abrupt("return");
-            case 55:
-              _context6.next = 57;
+            case 56:
+              _context6.next = 58;
               return axios.get("/enfermeria/obtenerfechaintervencion/".concat(_this7.idnota));
-            case 57:
+            case 58:
               fechaIntervencionResponse = _context6.sent;
+              if (!(fechaIntervencionResponse.data.FechaRegistro !== "")) {
+                _context6.next = 66;
+                break;
+              }
               console.log("fehca inter", fechaIntervencionResponse);
               fechaIntervencion = fechaIntervencionResponse.data.FechaRegistro ? moment__WEBPACK_IMPORTED_MODULE_1___default()(fechaIntervencionResponse.data.FechaRegistro) : null;
               console.log("Fecha de intervencion obtenida:", fechaIntervencion ? fechaIntervencion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
               if (fechaCierre.isSameOrAfter(fechaIntervencion)) {
-                _context6.next = 64;
+                _context6.next = 66;
                 break;
               }
               _this7.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
               return _context6.abrupt("return");
-            case 64:
-              _context6.next = 66;
-              return axios.get("/enfermeria/obtenerfechaevaluacion/".concat(_this7.idnota));
             case 66:
+              _context6.next = 68;
+              return axios.get("/enfermeria/obtenerfechaevaluacion/".concat(_this7.idnota));
+            case 68:
               fechaEvaluacionResponse = _context6.sent;
+              if (!(fechaEvaluacionResponse.data.FechaRegistro !== "")) {
+                _context6.next = 76;
+                break;
+              }
               console.log("fehca inter", fechaEvaluacionResponse);
               fechaEvaluacion = fechaEvaluacionResponse.data.FechaRegistro ? moment__WEBPACK_IMPORTED_MODULE_1___default()(fechaEvaluacionResponse.data.FechaRegistro) : null;
               console.log("Fecha de intervencion obtenida:", fechaEvaluacion ? fechaEvaluacion.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
               if (fechaCierre.isSameOrAfter(fechaEvaluacion)) {
-                _context6.next = 73;
+                _context6.next = 76;
                 break;
               }
               _this7.$toast('error', 'La fecha de cierre debe ser posterior a la última fecha de intervención/evaluación.');
               return _context6.abrupt("return");
-            case 73:
-              _context6.next = 75;
+            case 76:
+              _context6.next = 78;
               return axios.post('/enfermeria/notas-enfermeria/cerrar-nota', {
                 idnota: _this7.idnota,
                 FechaApertura: _this7.form.FechaApertura,
                 HoraApertura: _this7.form.HoraApertura,
                 IdMedico: _this7.form.IdMedico
               });
-            case 75:
+            case 78:
               _response = _context6.sent;
               _this7.$toast('success', _response.data.message);
               _this7.$emit('submited', {
@@ -137349,26 +137386,26 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 index: _this7.index
               });
               _this7.close();
-              _context6.next = 84;
+              _context6.next = 87;
               break;
-            case 81:
-              _context6.prev = 81;
-              _context6.t0 = _context6["catch"](37);
-              _this7.$toast('error', _context6.t0.message);
             case 84:
               _context6.prev = 84;
-              _this7.saving = false;
-              return _context6.finish(84);
+              _context6.t0 = _context6["catch"](38);
+              _this7.$toast('error', _context6.t0.message);
             case 87:
-              _context6.next = 102;
+              _context6.prev = 87;
+              _this7.saving = false;
+              return _context6.finish(87);
+            case 90:
+              _context6.next = 105;
               break;
-            case 89:
+            case 92:
               if (!(_this7.action == 'delete')) {
-                _context6.next = 102;
+                _context6.next = 105;
                 break;
               }
-              _context6.prev = 90;
-              _context6.next = 93;
+              _context6.prev = 93;
+              _context6.next = 96;
               return axios.get("/enfermeria/notas-enfermeria/eliminar-nota/".concat(_this7.idnota)).then(function (response) {
                 _this7.$toast('success', response.data.message);
                 _this7.$emit('submited', {
@@ -137377,34 +137414,34 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   index: _this7.index
                 });
               });
-            case 93:
-              _this7.close();
-              _context6.next = 99;
-              break;
             case 96:
-              _context6.prev = 96;
-              _context6.t1 = _context6["catch"](90);
-              _this7.$toast('error', _context6.t1.message);
+              _this7.close();
+              _context6.next = 102;
+              break;
             case 99:
               _context6.prev = 99;
-              _this7.saving = false;
-              return _context6.finish(99);
+              _context6.t1 = _context6["catch"](93);
+              _this7.$toast('error', _context6.t1.message);
             case 102:
-              _context6.next = 107;
+              _context6.prev = 102;
+              _this7.saving = false;
+              return _context6.finish(102);
+            case 105:
+              _context6.next = 110;
               break;
-            case 104:
-              _context6.prev = 104;
-              _context6.t2 = _context6["catch"](0);
-              _this7.$toast('error', _context6.t2.message);
             case 107:
               _context6.prev = 107;
-              _this7.saving = false;
-              return _context6.finish(107);
+              _context6.t2 = _context6["catch"](0);
+              _this7.$toast('error', _context6.t2.message);
             case 110:
+              _context6.prev = 110;
+              _this7.saving = false;
+              return _context6.finish(110);
+            case 113:
             case "end":
               return _context6.stop();
           }
-        }, _callee6, null, [[0, 104, 107, 110], [37, 81, 84, 87], [90, 96, 99, 102]]);
+        }, _callee6, null, [[0, 107, 110, 113], [38, 84, 87, 90], [93, 99, 102, 105]]);
       }))();
     },
     validofechaApertura: function validofechaApertura() {
@@ -137667,20 +137704,15 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
             case 2:
               response = _context.sent;
               console.log('Respuesta del servidor:', response);
-
-              // Llamar a this.getData() después de recibir una respuesta exitosa
               _context.next = 6;
               return _this2.getData();
             case 6:
               // Actualizar el contador de estados
               _this2.controlestadoabierto++;
               _this2.controlestadocerrado--;
-
-              // Si no hay items en estado "Cerrado", ocultar el botón "Crear"
               if (_this2.controlestadocerrado === 0) {
                 _this2.mostrarBotonCrear = false;
               }
-              // Emitir un evento con el item actualizado
               _this2.$emit('itemReabierto', item);
               console.log('Evento recibido:', item);
             case 11:
@@ -137692,16 +137724,15 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     },
     formatFecha: function formatFecha(fecha) {
       if (!fecha) {
-        return ''; // Retorna una cadena vacía si la fecha es null o undefined
+        return '';
       }
-
       console.log("hola fecha");
       return moment__WEBPACK_IMPORTED_MODULE_0___default()(fecha).format('DD/MM/YYYY HH:mm');
     },
     getData: function getData() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var _this3$Atencion$EmerH, params, _yield$_this3$form$ge, data, countAbierto, countCerrado;
+        var _this3$Atencion$EmerH, _this3$Atencion$EmerH2, params, _yield$_this3$form$ge, data, countAbierto, countCerrado;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
@@ -137711,11 +137742,13 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
                 IdAtencion: _this3.IdAtencion,
                 IdEmerHosp: (_this3$Atencion$EmerH = _this3.Atencion.EmerHosp) === null || _this3$Atencion$EmerH === void 0 ? void 0 : _this3$Atencion$EmerH.Atencion.IdAtencion
               };
-              _context2.next = 5;
+              console.log('IdAtencion:', _this3.IdAtencion);
+              console.log('IdEmerHosp:', (_this3$Atencion$EmerH2 = _this3.Atencion.EmerHosp) === null || _this3$Atencion$EmerH2 === void 0 ? void 0 : _this3$Atencion$EmerH2.Atencion.IdAtencion);
+              _context2.next = 7;
               return _this3.form.get(_this3.apiResource, {
                 params: params
               });
-            case 5:
+            case 7:
               _yield$_this3$form$ge = _context2.sent;
               data = _yield$_this3$form$ge.data;
               _this3.items = data.data;
@@ -137731,22 +137764,22 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
               });
               _this3.controlestadoabierto = countAbierto;
               _this3.controlestadocerrado = countCerrado;
-              _context2.next = 20;
+              _context2.next = 22;
               break;
-            case 16:
-              _context2.prev = 16;
+            case 18:
+              _context2.prev = 18;
               _context2.t0 = _context2["catch"](0);
               console.error(_context2.t0.message);
               _this3.$toast('error', _context2.t0.message);
-            case 20:
-              _context2.prev = 20;
+            case 22:
+              _context2.prev = 22;
               _this3.loading = false;
-              return _context2.finish(20);
-            case 23:
+              return _context2.finish(22);
+            case 25:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 16, 20, 23]]);
+        }, _callee2, null, [[0, 18, 22, 25]]);
       }))();
     },
     openForm: function openForm() {
@@ -294403,13 +294436,13 @@ var render = function render() {
     }
   }, [_c("strong", [_vm._v("Servicio:")]), _vm._v(" "), _c("span", {
     staticClass: "patient-text"
-  }, [_vm._v("\n                            " + _vm._s(_vm.servicio) + "\n                        ")])]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                        " + _vm._s(_vm.servicio) + "\n                    ")])]), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
   }, [_c("strong", [_vm._v("Enfermero(a) de turno:")]), _vm._v(" "), _c("span", {
     staticClass: "patient-text"
-  }, [_vm._v("\n                            " + _vm._s(_vm.empleado) + "\n                           \n                        ")])])], 1) : _vm._e(), _vm._v(" "), _vm.action == "cerrarnota" ? _c("v-card", {
+  }, [_vm._v("\n                        " + _vm._s(_vm.empleado) + "\n\n                    ")])])], 1) : _vm._e(), _vm._v(" "), _vm.action == "cerrarnota" ? _c("v-card", {
     staticClass: "my-custom-card",
     attrs: {
       outlined: ""
@@ -414745,7 +414778,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.message-box[data-v-2eb2fe02] {\r\n    background-color: #f0f0f0;\r\n    /* Example background color */\r\n    border-radius: 10px;\r\n    /* Rounded corners */\r\n    padding: 20px;\r\n    display: flex;\r\n    /* Enable flexbox for positioning */\r\n    flex-direction: column;\r\n    /* Arrange content vertically */\r\n    align-items: center;\r\n    /* Center content horizontally */\r\n    position: relative;\r\n    /* For positioning the tip */\n}\n.message-content[data-v-2eb2fe02] {\r\n    font-size: 16px;\r\n    line-height: 1.5;\r\n    background-color: white;\r\n    /* Set background color for contrast */\r\n    padding: 15px;\r\n    /* Add padding around the text */\r\n    border-radius: 8px;\r\n    /* Rounded corners for the content area */\r\n    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);\r\n    /* Subtle shadow */\n}\n.message-box[data-v-2eb2fe02]::after {\r\n    content: '';\r\n    position: absolute;\r\n    /* Adjust position based on desired corner */\r\n    bottom: -20px;\r\n    /* Bottom-right corner */\r\n    right: -20px;\r\n    /* Right-bottom corner */\r\n    width: 30px;\r\n    /* Width of the tip */\r\n    height: 30px;\r\n    /* Height of the tip */\r\n    background-color: #f0f0f0;\r\n    /* Match the message box color */\r\n    transform: rotate(45deg);\r\n    /* Angle of the tip */\n}\n.v-btn .v-icon[data-v-2eb2fe02] {\r\n    margin-right: 10px;\r\n    /* Adjust spacing as needed */\n}\n.message-content[data-v-2eb2fe02] {\r\n    color: #4B4B4B; /* Gris plomo */\n}\n.message-content .content-text[data-v-2eb2fe02] {\r\n    color: #4B4B4B; /* Gris plomo */\n}\n.message-content .patient-text[data-v-2eb2fe02] {\r\n    color: #4B4B4B; /* Gris plomo */\r\n    font-weight: bold;\n}\r\n", ""]);
+exports.push([module.i, "\n.message-box[data-v-2eb2fe02] {\r\n    background-color: #f0f0f0;\r\n    /* Example background color */\r\n    border-radius: 10px;\r\n    /* Rounded corners */\r\n    padding: 20px;\r\n    display: flex;\r\n    /* Enable flexbox for positioning */\r\n    flex-direction: column;\r\n    /* Arrange content vertically */\r\n    align-items: center;\r\n    /* Center content horizontally */\r\n    position: relative;\r\n    /* For positioning the tip */\n}\n.message-content[data-v-2eb2fe02] {\r\n    font-size: 16px;\r\n    line-height: 1.5;\r\n    background-color: white;\r\n    /* Set background color for contrast */\r\n    padding: 15px;\r\n    /* Add padding around the text */\r\n    border-radius: 8px;\r\n    /* Rounded corners for the content area */\r\n    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);\r\n    /* Subtle shadow */\n}\n.message-box[data-v-2eb2fe02]::after {\r\n    content: '';\r\n    position: absolute;\r\n    /* Adjust position based on desired corner */\r\n    bottom: -20px;\r\n    /* Bottom-right corner */\r\n    right: -20px;\r\n    /* Right-bottom corner */\r\n    width: 30px;\r\n    /* Width of the tip */\r\n    height: 30px;\r\n    /* Height of the tip */\r\n    background-color: #f0f0f0;\r\n    /* Match the message box color */\r\n    transform: rotate(45deg);\r\n    /* Angle of the tip */\n}\n.v-btn .v-icon[data-v-2eb2fe02] {\r\n    margin-right: 10px;\r\n    /* Adjust spacing as needed */\n}\n.message-content[data-v-2eb2fe02] {\r\n    color: #4B4B4B;\r\n    /* Gris plomo */\n}\n.message-content .content-text[data-v-2eb2fe02] {\r\n    color: #4B4B4B;\r\n    /* Gris plomo */\n}\n.message-content .patient-text[data-v-2eb2fe02] {\r\n    color: #4B4B4B;\r\n    /* Gris plomo */\r\n    font-weight: bold;\n}\r\n", ""]);
 
 // exports
 
