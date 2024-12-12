@@ -171,6 +171,12 @@ export default {
             to: { name: "common.condiciontrabajo" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
+        {
+            icon: "mdi-account-switch",
+            title: "Tipo de Cargo",
+            to: { name: "common.tipocargo" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
 
         // 6 nuevoss modulos
         {

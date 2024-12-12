@@ -15,7 +15,7 @@
                     <v-text-field dense outlined
                         label="Descripción"
                         v-model="form.Descripcion"
-                        hide-details
+                        hide-details clearable
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>

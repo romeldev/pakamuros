@@ -95,6 +95,11 @@ export default [
         component: require('./views/condicion.vue').default,
 
     },
+    {
+        path: "/spa/common/tipocargo",
+        name: "common.tipocargo",
+        component: require('./views/tipocargo.vue').default,
+    },
     // props: 6 modulos adicionales
     {
         path: "/spa/common/estadocomprobante",

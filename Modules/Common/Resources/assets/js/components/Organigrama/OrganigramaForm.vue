@@ -21,7 +21,7 @@
                     <v-col cols="12">
                         <v-text-field
                             dense outlined
-                            type="text"
+                            type="text" clearable
                             label="Nombre"
                             v-model="form.Nombre"
                             hide-details="auto"

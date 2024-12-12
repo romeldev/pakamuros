@@ -13,7 +13,7 @@
             <v-row dense>
                 <v-col cols="10" sm="6" md="5">
                     <v-text-field dense outlined
-                        label="Nombre"
+                        label="Nombre" clearable
                         v-model="form.Nombre"
                         hide-details
                         @keyup.enter="getData()"

@@ -21,7 +21,7 @@
                     <v-col cols="12" sm="12" md="12">
                         <v-text-field
                             dense outlined
-                            type="text"
+                            type="text" clearable
                             label="Descripción"
                             v-model="form.Descripcion"
                             hide-details="auto"
@@ -34,7 +34,7 @@
                     <v-col cols="6" sm="8" md="8">
                         <v-select
                         dense outlined
-                        :items="niveles"
+                        :items="niveles" clearable
                         label="Nivel Jerárquico"
                         v-model="form.Nivel"
                         hide-details="auto"
@@ -45,7 +45,7 @@
                     <v-col cols="6" sm="4" md="4">
                         <v-switch class="mt-0"
                             v-model="form.Estado"
-                            label="Estado"
+                            label="Estado" clearable
                             :false-value="false"
                             :true-value="true"
                             dense inset hide-details="auto"
