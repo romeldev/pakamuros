@@ -97,7 +97,7 @@
                     <td>{{ $atencion->paciente->PrimerNombre }}</td>
                     <td>{{ $atencion->paciente->sexo->Descripcion }}</td>
                     <td>{{ $atencion->Edad }}</td>
-                    <td>{{ $atencion->TipoEdad->Codigo }}</td>
+                    <td>{{ $atencion->tipoEdad->Codigo }}</td>
                     <td>{{ $atencion->paciente->distritoDomicilio->provincia->departamento->Nombre }}</td>
                     <td>{{ $atencion->paciente->distritoDomicilio->provincia->Nombre }}</td>
                     <td>{{ $atencion->paciente->distritoDomicilio->Nombre }}</td>
@@ -107,7 +107,7 @@
                     <td>{{ Carbon::parse($atencion->HoraIngreso)->format('H:i:s') }}</td>
                     <td>{{ $atencion->FechaEgreso ? Carbon::parse($atencion->FechaEgreso)->format('d-m-Y') : '' }}</td>
                     <td>{{ $atencion->FechaEgreso ? Carbon::parse($atencion->HoraEgreso)->format('H:i:s') : '' }}</td>
-                    <td>{{ $atencion->CondicionAlta->Descripcion }}</td>
+                    <td>{{ $atencion->condicionAlta->Descripcion }}</td>
                     <td>{{ $atencion->servicioIngreso->Nombre }}</td>
                     <td>{{ $atencion->FechaEgreso ? $atencion->servicioEgreso->Nombre : '' }}</td>
                     <td>{{ $atencion->tipoAlta->Descripcion }}</td>
@@ -140,48 +140,48 @@
                     <!-- DX INGRESO -->
                     @foreach (range(0,7) as $index)
                         <td>    
-                            @if ( isset($atencion->AtencionDiagnosticosIngreso[$index]))
-                                {{$atencion->DiagnosticosIngreso[$index]->diagnostico->CodigoCIE10}}
+                            @if ( isset($atencion->atencionDiagnosticosIngreso[$index]))
+                                {{$atencion->atencionDiagnosticosIngreso[$index]->diagnostico->CodigoCIE10}}
                             @endif 
                         </td>
                     @endforeach
                     <!-- DX EGRESO -->
                     @foreach (range(0,7) as $index)
                         <td>    
-                            @if ( isset($atencion->AtencionDiagnosticosEgreso[$index]))
-                                {{$atencion->DiagnosticosEgreso[$index]->diagnostico->CodigoCIE10}}
+                            @if ( isset($atencion->atencionDiagnosticosEgreso[$index]))
+                                {{$atencion->atencionDiagnosticosEgreso[$index]->diagnostico->CodigoCIE10}}
                             @endif 
                         </td>
                     @endforeach
                     <!-- TRANSFERENCIA -->
                     @foreach (range(0,7) as $index)
                         <td>    
-                            @if ( isset($atencion->Estancias[$index]))
-                                {{$atencion->Estancias[$index]->servicio->Nombre}}
+                            @if ( isset($atencion->estancias[$index]))
+                                {{$atencion->estancias[$index]->servicio->Nombre}}
                             @endif 
                         </td>
                         <td>
-                            @if ( isset($atencion->Estancias[$index]))
-                                {{ $atencion->Estancias[$index]->FechaHoraOcupacion ? Carbon::parse($atencion->Estancias[$index]->FechaHoraOcupacion)->format('d-m-Y H:i:s') : '' }}
+                            @if ( isset($atencion->estancias[$index]))
+                                {{ $atencion->estancias[$index]->FechaHoraOcupacion ? Carbon::parse($atencion->estancias[$index]->FechaHoraOcupacion)->format('d-m-Y H:i:s') : '' }}
                             @endif 
                         </td>
                         <td>
-                            @if ( isset($atencion->Estancias[$index]))
-                                {{ $atencion->Estancias[$index]->FechaHoraDesocupacion ? Carbon::parse($atencion->Estancias[$index]->FechaHoraDesocupacion)->format('d-m-Y H:i:s') : '' }}
+                            @if ( isset($atencion->estancias[$index]))
+                                {{ $atencion->estancias[$index]->FechaHoraDesocupacion ? Carbon::parse($atencion->estancias[$index]->FechaHoraDesocupacion)->format('d-m-Y H:i:s') : '' }}
                             @endif 
                         </td>
                         <td>
-                            @if ( isset($atencion->Estancias[$index]))
+                            @if ( isset($atencion->estancias[$index]))
                                 @php
-                                    $medicoDeriva = $atencion->Estancias[$index]->medicoEnvia->empleado
+                                    $medicoDeriva = $atencion->estancias[$index]->medicoEnvia->empleado
                                 @endphp
                                 {{$medicoDeriva->ApellidoPaterno. ' '.$medicoDeriva->ApellidoMaterno.' '.$medicoDeriva->Nombres}}
                             @endif 
                         </td>
                         <td>
-                            @if ( isset($atencion->Estancias[$index]))
+                            @if ( isset($atencion->estancias[$index]))
                                 @php
-                                    $medicoRecibe = $atencion->Estancias[$index]->medicoRecibe->empleado
+                                    $medicoRecibe = $atencion->estancias[$index]->medicoRecibe->empleado
                                 @endphp
                                 {{$medicoRecibe->ApellidoPaterno. ' '.$medicoRecibe->ApellidoMaterno.' '.$medicoRecibe->Nombres}}
                             @endif 
@@ -190,8 +190,8 @@
                     <!-- DX TRANSFERENCIA -->
                     @foreach (range(0,7) as $index)
                         <td>    
-                            @if (isset($atencion->Estancias[$index]))
-                                {{$atencion->Estancias[$index]->diagnostico->CodigoCIE10}}
+                            @if (isset($atencion->estancias[$index]))
+                                {{$atencion->estancias[$index]->diagnostico->CodigoCIE10}}
                             @endif  
                         </td>
                     @endforeach
