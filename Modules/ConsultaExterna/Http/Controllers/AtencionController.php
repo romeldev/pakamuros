@@ -95,6 +95,15 @@ class AtencionController extends Controller
         $sort = $request->Orden ? strtolower($request->Orden) : 'desc';
 
         $data = $query
+            // ->orderByRaw("
+            //         CASE
+            //             WHEN idEstadoAtencion = 1 THEN 1
+            //             WHEN idEstadoAtencion = 2 THEN 2
+            //             WHEN idEstadoAtencion = 0 THEN 3
+            //             WHEN idEstadoAtencion = 3 THEN 4
+            //             ELSE 5
+            //         END
+            //     ")
             ->orderBy('FechaIngreso', $sort)
             ->orderBy('HoraIngreso', $sort)
             ->paginate($request->itemsPerPage ?? 10);

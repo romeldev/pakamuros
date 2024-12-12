@@ -21,7 +21,8 @@ class OrganigramaResource extends JsonResource
             'IdPadre' => $this->IdPadre,
 
             //relaciones
-            'TipoArea' => $this->tipoArea->Descripcion,
+            'TipoArea' => $this->tipoArea->Nivel,
+            'NombreTipoArea' => $this->tipoArea->Descripcion,
             'AreaPadre' => $this->padre->Nombre ?? 'Área Raíz',
 
         ];

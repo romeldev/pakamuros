@@ -13,11 +13,14 @@ class OrganigramaController extends Controller
 {
     public function index(Request $request)
     {
-        $data = Organigrama::query()
+        $data = Organigrama::with('tipoArea')
             ->when($request->Nombre, function ($query, $value) {
                 return $query->where('Nombre', 'like', "%$value%");
             })
-            ->orderBy('IdNodo')
+            ->select('Organigrama.*')
+            ->join('TipoArea', 'Organigrama.IdTipoArea', '=', 'TipoArea.IdTipoArea') // Relación explícita para ordenar
+            ->orderBy('TipoArea.Nivel')
+            ->orderBy('Nombre')
             ->paginate($request->itemsPerPage?? 10);
 
         return OrganigramaResource::collection($data);
