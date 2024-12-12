@@ -141,11 +141,10 @@ class NotaEnfermeria extends ModelBase
         $signoVital = SignoVital::where('IdAtencion', $request->IdAtencion)
             ->orderBy('IdSignoVital', 'desc')
             ->first();
-
-        // if (!$signoVital) {
+         // if (!$signoVital) {
         //     throw new \Exception("No se encontró el registro de signos vitales para la atención proporcionada", 1);
         // }
-        $idSignoVital = $signoVital->IdSignoVital;
+        $idSignoVital = isset($signoVital) ? $signoVital->IdSignoVital : null;
 
         date_default_timezone_set('America/Lima');
         $fechahoraapertura =  $request->FechaApertura . ' ' . $request->HoraApertura;
@@ -156,7 +155,7 @@ class NotaEnfermeria extends ModelBase
         $nota->IdServicio = $idServicio;
         // $nota->IdServicio = $request->IdServicio;
         $nota->SecEstancia = $secuencia;
-        $nota->IdSignoVital = $idSignoVital;
+         $nota->IdSignoVital = $idSignoVital;
         $nota->IdResponsable = auth()->id();
         // $nota->FechaApertura = $fechahoraapertura;
         // $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;

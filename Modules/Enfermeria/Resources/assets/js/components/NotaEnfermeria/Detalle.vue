@@ -521,51 +521,20 @@ export default {
             console.log('Fecha y hora válidas');
             // Aquí puedes agregar el resto de tu lógica si las fechas y horas son válidas
         },
-        // validofechaInter() {
-        //     // Usar Moment.js para manejar fechas
-        //     if (this.form.horaintervencion !== "") {
-        //         this.form.horaintervencion = '';
-        //     }
-        //     let fechaIngreso = moment(this.form.FechaRegistroInter, "YYYY-MM-DD");
-        //     let fechaApertura = moment(this.form.FechaApertura, "YYYY-MM-DD");
-        //     let fechaSistema = moment();
 
-        //     console.log("Fecha de ingreso:", fechaIngreso.format("YYYY-MM-DD"));
-        //     console.log("Fecha de apertura:", fechaApertura.format("YYYY-MM-DD"));
-        //     console.log("Fecha del sistema:", fechaSistema.format("YYYY-MM-DD"));
-        //     // Comparar fechas sin preocuparse por la hora o la zona horaria
-        //     if (!fechaIngreso.isSameOrAfter(fechaApertura, 'day')) {
-        //         this.form.FechaRegistroInter = '';
-        //         console.log("La fecha de ingreso no es igual a la fecha de apertura.");
-        //         this.$toast('error', 'La fecha de ingreso debe ser igual o mayor a la fecha de apertura.');
-        //     } else if (fechaIngreso.isAfter(fechaSistema, 'day')) {
-        //         this.form.FechaRegistroInter = '';
-        //         console.log("La fecha de ingreso no debe ser mayor a la fecha del sistema.");
-        //         this.$toast('error', 'La fecha de ingreso no debe ser mayor a la fecha del sistema.');
-        //     } else {
-        //         console.log("Las fechas son válidas.");
-        //         // return true; // Retornar true si la validación pasa
-        //     }
-        // },
         async validofechaInter() {
             try {
-                // Asegurar que el campo horaintervencion esté vacío si existe
-                
                 const idNota = this.form.IdNota; // ID necesario para la solicitud
                 const fechaAperturaResponse = await axios.get(`/enfermeria/fechaapertura/${idNota}`);
                 const fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment(fechaAperturaResponse.data.FechaApertura): null;
                 console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-
-
                 console.log("Fecha de ingreso:", fechaIngreso.format("YYYY-MM-DD"));
                 console.log("Fecha de apertura:", fechaApertura.format("YYYY-MM-DD"));
                 console.log("Fecha del sistema:", fechaSistema.format("YYYY-MM-DD"));
 
                 const fechaIngreso = moment(this.form.FechaRegistroInter, "YYYY-MM-DD");
                 console.log("Fecha de intervencion:", fechaIngreso ? fechaIngreso.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-
                 const fechaSistema = moment();
-
                 if (!fechaIngreso.isSameOrAfter(fechaApertura)) {
                     this.form.FechaRegistroInter = '';
                     this.$toast('error', 'La fecha de ingreso debe ser igual o mayor a la fecha de apertura.');
@@ -577,28 +546,20 @@ export default {
                
             } catch (error) {
                 console.error("Error al obtener la fecha de apertura:", error);
-                //this.$toast('error', 'Ocurrió un error al validar las fechas. Inténtelo nuevamente.');
             }
         },
-        async validofechaInter() {
+        async validofechaEvolu() {
             try {
-                // Asegurar que el campo horaintervencion esté vacío si existe
-                
                 const idNota = this.form.IdNota; // ID necesario para la solicitud
                 const fechaAperturaResponse = await axios.get(`/enfermeria/fechaapertura/${idNota}`);
                 const fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment(fechaAperturaResponse.data.FechaApertura): null;
                 console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-
-
                 console.log("Fecha de ingreso:", fechaIngreso.format("YYYY-MM-DD"));
                 console.log("Fecha de apertura:", fechaApertura.format("YYYY-MM-DD"));
                 console.log("Fecha del sistema:", fechaSistema.format("YYYY-MM-DD"));
-
                 const fechaIngreso = moment(this.form.FechaRegistroEvol, "YYYY-MM-DD");
                 console.log("Fecha de intervencion:", fechaIngreso ? fechaIngreso.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
-
                 const fechaSistema = moment();
-
                 if (!fechaIngreso.isSameOrAfter(fechaApertura)) {
                     this.form.FechaRegistroEvol = '';
                     this.$toast('error', 'La fecha de ingreso debe ser igual o mayor a la fecha de apertura.');
@@ -614,70 +575,6 @@ export default {
             }
         },
 
-        // validofechaEvolu() {
-        //     // Usar Moment.js para manejar fechas
-        //     if (this.form.horaevaluacion !== "") {
-        //         this.form.horaevaluacion = '';
-        //     }
-
-        //     let fechaIngreso = moment(this.form.FechaRegistroEvol, "YYYY-MM-DD");
-        //     let fechaApertura = moment(this.form.FechaApertura, "YYYY-MM-DD");
-        //     let fechaSistema = moment();
-
-        //     console.log("Fecha de ingreso:", fechaIngreso.format("YYYY-MM-DD"));
-        //     console.log("Fecha de apertura:", fechaApertura.format("YYYY-MM-DD"));
-        //     console.log("Fecha del sistema:", fechaSistema.format("YYYY-MM-DD"));
-
-        //     // Comparar fechas sin preocuparse por la hora o la zona horaria
-        //     if (!fechaIngreso.isSameOrAfter(fechaApertura, 'day')) {
-        //         this.form.FechaRegistroEvol = '';
-        //         console.log("La fecha de ingreso no es igual a la fecha de apertura.");
-        //         this.$toast('error', 'La fecha de ingreso debe ser igual o mayor a la fecha de apertura.');
-        //     } else if (fechaIngreso.isAfter(fechaSistema, 'day')) {
-        //         this.form.FechaRegistroEvol = '';
-        //         console.log("La fecha de ingreso no debe ser mayor a la fecha del sistema.");
-        //         this.$toast('error', 'La fecha de ingreso no debe ser mayor a la fecha del sistema.');
-        //     } else {
-        //         console.log("Las fechas son válidas.");
-        //     }
-        // },
-        //validofechaEvolu() {
-            // Vaciar horaevaluacion si tiene un valor
-            //if (this.form.horaevaluacion !== "") {
-              //  this.form.horaevaluacion = '';
-            //}
-
-            // Convertir las fechas a objetos Moment
-            //let fechaIngreso = moment.utc(this.form.FechaRegistroEvol, "YYYY-MM-DD");
-            //let fechaApertura = moment.utc(this.form.FechaApertura, "YYYY-MM-DD");
-            //let fechaSistema = moment().startOf('day'); // Fecha del sistema sin horas
-            
-
-            // Validar si las fechas son válidas
-            //if (!fechaIngreso.isValid() || !fechaApertura.isValid()) {
-                //this.$toast('error', 'Una de las fechas ingresadas no es válida.');
-              //  return;
-            //}
-
-            // Validar que FechaRegistroEvol sea igual o mayor a FechaApertura
-            //if (!fechaIngreso.isSameOrAfter(fechaApertura, 'day')) {
-                //this.form.FechaRegistroEvol = '';
-                //console.log("La fecha de ingreso no es igual o mayor a la fecha de apertura.");
-              //  this.$toast('error', 'La fecha de ingreso debe ser igual o mayor a la fecha de apertura.');
-            //}
-            // Validar que FechaRegistroEvol no sea mayor a la fecha del sistema
-            //else if (fechaIngreso.isAfter(fechaSistema, 'day')) {
-                //this.form.FechaRegistroEvol = '';
-                
-                //console.log("La fecha de ingreso no debe ser mayor a la fecha del sistema.");
-              //  this.$toast('error', 'La fecha de ingreso no debe ser mayor a la fecha del sistema.');
-            //}
-           
-           // else {
-         //       console.log("Las fechas son válidas.");
-                // Aquí puedes añadir lógica adicional si se necesitan más pasos al validar
-       //     }
-      //  },
         async validarhora() {
             try {
                 const idAtencion = this.form.IdNota;
@@ -690,13 +587,11 @@ export default {
                     this.form.horaintervencion = '';
                     return false;
                 }
-
                 if (!fechaIngreso.isSameOrAfter(fechaApertura)) {
                     this.$toast('error', 'La fecha y hora de ingreso debe ser posterior o igual a la fecha y hora de apertura.');
                     this.form.horaintervencion = '';
                     return false;
                 }
-
                 if (fechaIngreso.isAfter(fechaActual)) {
                     this.$toast('error', 'La fecha y hora de intervención no deben ser mayores a la fecha y hora actual.');
                     this.form.horaintervencion = '';
@@ -704,7 +599,6 @@ export default {
                 }
                 console.log('Fecha y hora válidas');
                 return true;
-
             } catch (error) {
                 console.error("Error al obtener la fecha de apertura desde el backend:", error);
                 this.$toast('error', 'Hubo un problema al obtener la fecha de apertura.');
@@ -1522,7 +1416,7 @@ export default {
 
 /* Estilo base para todas las pestañas */
 .nav-tabs .nav-item .nav-link {
-    background-color: #f8b4c3;
+    background-color: #19c3d5;
     /* Color rosa bebé */
     color: #ffffff;
     /* Color blanco para el texto */
@@ -1542,7 +1436,7 @@ export default {
 .nav-tabs .nav-item .nav-link.active {
     background-color: #ffffff;
     /* Color de fondo blanco */
-    color: #f8b4c3;
+    color: #6E7B8B;
     /* Color rosa bebé para el texto */
     border: 1px solid #ffffff;
     /* Borde blanco */
