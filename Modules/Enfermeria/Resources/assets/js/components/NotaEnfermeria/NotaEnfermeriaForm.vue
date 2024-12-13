@@ -460,7 +460,7 @@ export default {
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
                     if (!this.form.CierreFinal && !this.form.IdMedico) {
-                        this.$toast('error', 'Seleccione el enfermero(a) que continuará la atención');
+                        this.$toast('error', 'Seleccione al enfermero(a) que continuará la atención');
                         return;
                     }
                     this.saving = true;

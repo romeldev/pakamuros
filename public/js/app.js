@@ -131329,6 +131329,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return this.items.filter(function (item) {
         return item.IdAtencion = _this.IdAtencion;
       }).at(0) || {};
+    },
+    tieneAlta: function tieneAlta() {
+      return this.Atencion.TieneAlta;
     }
   },
   methods: {
@@ -137299,7 +137302,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _context6.next = 37;
                 break;
               }
-              _this7.$toast('error', 'Seleccione el enfermero(a) que continuará la atención');
+              _this7.$toast('error', 'Seleccione al enfermero(a) que continuará la atención');
               return _context6.abrupt("return");
             case 37:
               _this7.saving = true;
@@ -137649,6 +137652,11 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   mounted: function mounted() {
     this.getData();
     console.log('66666--->');
+  },
+  computed: {
+    tieneAlta: function tieneAlta() {
+      return this.Atencion.TieneAlta;
+    }
   },
   methods: {
     // formatFecha(fecha) {
@@ -287408,7 +287416,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n        "), _c("v-spacer"), _vm._v(" "), !_vm.readMode ? _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n        "), _c("v-spacer"), _vm._v(" "), !_vm.readMode && !_vm.tieneAlta ? _c("v-btn", {
     staticClass: "ml-3",
     attrs: {
       rounded: "",
@@ -294596,7 +294604,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n        "), _c("v-spacer"), _vm._v(" "), _vm.controlestadoabierto === 0 ? [!_vm.readMode ? _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n        "), _c("v-spacer"), _vm._v(" "), _vm.controlestadoabierto === 0 ? [!_vm.readMode && !_vm.tieneAlta ? _c("v-btn", {
     staticClass: "ml-3",
     attrs: {
       rounded: "",
