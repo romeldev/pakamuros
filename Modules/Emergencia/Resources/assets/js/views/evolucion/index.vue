@@ -48,7 +48,7 @@
                                             <v-list-item-title class="d-flex">
                                                 {{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm') }}
                                                 <v-spacer></v-spacer>
-                                                <v-chip x-small class="emergencia" dark v-if="evolucion.IdEvolucion==evolucionCero.IdEvolucion && !esHospi">Historia</v-chip>
+                                                <v-chip x-small class="emergencia" dark v-if="evolucion.IdEvolucion==$store.getters['emergencia/atencion/GET_EVOLUCION_CERO_ATENCION'](evolucion.IdAtencion).IdEvolucion && evolucion.IdTipoServicio != IdServicioHospi">Historia</v-chip>
                                             </v-list-item-title>
                                             <v-list-item-subtitle class="text--primary">
                                                 ID: {{ evolucion.IdEvolucion }}
@@ -133,13 +133,14 @@ export default {
                 { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
             ],
+            IdServicioHospi: 3,
         }
     },
 
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `emer.atencion.evolucion.${menu.name}` === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
-        this.addEmerHosp()
+        //this.addEmerHosp()
     },
 
     computed: {
@@ -187,7 +188,7 @@ export default {
         },
 
         esHospi(){
-            return this.estanciaActual.IdTipoServicio === 3
+            return this.estanciaActual.IdTipoServicio === this.IdServicioHospi
         }
     },
 
@@ -234,7 +235,7 @@ export default {
             }
             this.$router.replace(config)
         },
-
+        /*
         addEmerHosp(){
             if(this.estanciasEmerH){
                 this.estancias.push(...this.estanciasEmerH.filter(
@@ -248,7 +249,7 @@ export default {
                 ))
                 this.evoluciones.sort((a, b) => b.IdAtencion - a.IdAtencion || b.IdEvolucion - a.IdEvolucion);
             }
-        }
+        }*/
     }
 }
 </script>
