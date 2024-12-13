@@ -25,6 +25,7 @@ class StockPuedeDispensarRule implements Rule
         $this->IdProducto = $IdProducto;
         $this->IdAlmacen = $IdAlmacen;
         $this->Saldos = $Saldos;
+        $this->Param220 = $Param220;
     }
 
     /**
