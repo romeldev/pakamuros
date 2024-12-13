@@ -66,6 +66,21 @@ class BalanceHidricoController extends Controller
         }
     }
 
+    public function abrirBalance(BalanceHidrico $bHidrico){
+
+        DB::beginTransaction();
+        try {
+            $bHidrico->FechaCierre = null;
+            $bHidrico->IdUsuarioCierre = null;
+            $bHidrico->save();
+            DB::commit();
+            return BalanceHidricoResource::make($bHidrico);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
     public function hojaBalance(BalanceHidrico $bHidrico){
 
         $turnos = Turno::data();
