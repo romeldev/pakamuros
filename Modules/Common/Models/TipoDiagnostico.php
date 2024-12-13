@@ -2,22 +2,22 @@
 
 namespace Modules\Common\Models;
 
-use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Diagnostico;
+use Illuminate\Database\Eloquent\Model;
 
-class TipoDiagnostico extends ModelSIGH
+class TipoDiagnostico extends Model
 {
-    protected $table = 'SIGH.dbo.TipoDiagnostico'; // Asegúrate de que el nombre de la tabla sea correcto
-    protected $connection = 'sigh';
-    protected $primaryKey = 'IdTipoDiagnostico';
+    protected $table = 'HisTiposActividad'; // Asegúrate de que el nombre de la tabla sea correcto
 
+    protected $primaryKey = 'Id';
+    public $timestamps = false;
     protected $fillable = [
-        'Codigo',
+        'Tipo',
         'Descripcion',
     ];
 
     protected $casts = [
-        'IdTipoDiagnostico' => 'integer',
+        'Id' => 'integer',
         // 'Descripcion'  => 'integer',
     ];
 
@@ -25,7 +25,7 @@ class TipoDiagnostico extends ModelSIGH
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdTipoDiagnostico,
+                'value' => $item->Id,
                 'text'  => $item->Descripcion,
             ];
         });
@@ -33,7 +33,7 @@ class TipoDiagnostico extends ModelSIGH
     public function saveData($request)
     {
         // Asigna la descripción al modelo
-        $this->Codigo = $request->Codigo;
+        $this->Tipo = $request->Tipo;
         $this->Descripcion = $request->Descripcion;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
@@ -49,6 +49,6 @@ class TipoDiagnostico extends ModelSIGH
     // Relación inversa con Diagnosticos
     public function diag()
     {
-        return $this->hasMany(Diagnostico::class, 'TipoDx', 'IdTipoDiagnostico');
+        return $this->hasMany(Diagnostico::class, 'TipoDx', 'Id');
     }
 }

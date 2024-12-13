@@ -99,16 +99,17 @@
     data() {
     return {
         icon: 'mdi-medication-outline',
-        title: 'TIPO DE DIAGNÓTICO',
+        title: 'TIPO DE DIAGNÓSTICO',
         apiResource: '/common/tipodiagnostico', //referencia a mi Routes/web.php
         loading: false,
         headers: [
-            { text: 'ID', value: 'IdTipoDiagnostico', width: 100, align: 'center' },
+            { text: 'ID', value: 'Id', width: 100, align: 'center' },
+            { text: 'Tipo', value: 'Tipo', align: 'center'  },
             { text: 'Descripción', value: 'Descripcion', align: 'center'  },
             { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
         ],
         form: new Form({
-            IdTipoDiagnostico: null,
+            Id: null,
             Descripcion: null,
         }),
         items: [],
@@ -153,12 +154,12 @@
             if (action === 'create') {
                 this.items.unshift(item)
             } else if (action === 'delete') {
-                const foundIndex = this.items.findIndex(x => x.IdTipoDiagnostico === item.IdTipoDiagnostico)
+                const foundIndex = this.items.findIndex(x => x.Id === item.Id)
                 // if (foundIndex !== -1) {
                 this.items.splice(foundIndex, 1)
                 // }
             } else if (action === 'edit') {
-                const foundIndex = this.items.findIndex(x => x.IdTipoDiagnostico === item.IdTipoDiagnostico);
+                const foundIndex = this.items.findIndex(x => x.Id === item.Id);
                 // if (foundIndex !== -1) {
                 this.items.splice(foundIndex, 1, item);
             }

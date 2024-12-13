@@ -17,10 +17,7 @@ class TipoDiagnosticoController extends Controller
             ->when($request->Descripcion, function ($query, $value) {
                 return $query->where('Descripcion', 'like', "%$value%");
             })
-            ->when($request->Codigo, function ($query, $value) {
-                return $query->where('Codigo', 'like', "%$value%");
-            })
-            ->orderBy('IdTipoDiagnostico') //kldfjkldfkldf
+            ->orderBy('Id') //kldfjkldfkldf
             ->paginate($request->itemsPerPage?? 10);
 
         return TipoDiagnosticoResource::collection($data);
@@ -28,27 +25,27 @@ class TipoDiagnosticoController extends Controller
 
     public function store(TipoDiagnosticoRequest $request)
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::beginTransaction();
         try {
             $tipodiagnostico = (new TipoDiagnostico())->saveData($request);
             // return new TipoDiagnosticoResource($tipodiagnostico);
-            DB::connection('sigh')->commit();
+            DB::commit();
             return new TipoDiagnosticoResource($tipodiagnostico);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
     public function update(TipoDiagnosticoRequest $request, TipoDiagnostico $tipodiagnostico)
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::beginTransaction();
         try{
             $tipodiagnostico->saveData($request);
-            DB::connection('sigh')->commit();
+            DB::commit();
             return new TipoDiagnosticoResource($tipodiagnostico);
         }catch(\Exception $e){
-            DB::connection('sigh')->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(),500);
         }
     }
@@ -62,7 +59,7 @@ class TipoDiagnosticoController extends Controller
     {
         try {
             // Buscar el registro por ID
-            $deleted = TipoDiagnostico::where('IdTipoDiagnostico', $id)->delete();
+            $deleted = TipoDiagnostico::where('Id', $id)->delete();
 
             if ($deleted) {
                 return response()->json(['message' => 'Registro eliminado con éxito.'], 200);

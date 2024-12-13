@@ -39,7 +39,6 @@ class Diagnostico extends ModelSIGH {
         'Validado',
         'ValidadoEdad',
         'CodigoSinPto',
-        'TipoDx',
     ];
 
     protected $casts = [
@@ -55,13 +54,7 @@ class Diagnostico extends ModelSIGH {
         'Morbilidad' => 'boolean',
         'Intrahospitalario' => 'boolean',
         'Restriccion' => 'boolean',
-        'TipoDx' => 'integer',
     ];
-
-    public function tipoDX()
-    {
-        return $this->belongsTo(TipoDiagnostico::class, 'TipoDx', 'IdTipoDiagnostico');
-    }
 
     public function scopeDisplaySelect($builder)
     {
@@ -162,7 +155,6 @@ class Diagnostico extends ModelSIGH {
         $this->EsActivo = $request->EsActivo;
         $this->CodigoSis = $request->CodigoSis;
         $this->Validado = $request->Validado;
-        $this->TipoDx = $request->TipoDx;
         $this->save();
         // dd('dx', $this->toArray());
         return $this;

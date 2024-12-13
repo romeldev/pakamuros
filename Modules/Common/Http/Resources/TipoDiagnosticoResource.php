@@ -15,9 +15,9 @@ class TipoDiagnosticoResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdTipoDiagnostico' => $this->IdTipoDiagnostico,
+            'Id' => $this->Id,
             'Descripcion' => $this->Descripcion,
-            'Codigo' => $this->Codigo,
+            'Tipo' => $this->Tipo,
 
         ];
     }

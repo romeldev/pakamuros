@@ -34,7 +34,7 @@ class CommonController extends Controller
         $data['capitulos'] = DiagnosticoCapitulo::displaySelect();
         $data['grupos'] = DiagnosticoGrupo::displaySelect();
         $data['categorias'] = DiagnosticoCategoria::displaySelect();
-        $data['TipoDiag'] = TipoDiagnostico::displaySelect();
+        // $data['TipoDiag'] = TipoDiagnostico::displaySelect();
         return response()->json($data);
     }
 

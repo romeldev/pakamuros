@@ -21,12 +21,12 @@ class TipoDiagnosticoRequest extends FormRequest
      */
     public function rules()
     {
-        $id = ($model = $this->route('tipodiagnostico'))? $model->IdTipoDiagnostico: 'NULL';
+        $id = ($model = $this->route('tipodiagnostico'))? $model->Id: 'NULL';
 
         $rules = [
 
-            'Descripcion' => 'required|string|max:100|unique:sigh.TipoDiagnostico,Descripcion,' . $id.',IdTipoDiagnostico',
-            'Codigo' => 'nullable|string|max:10|unique:sigh.TipoDiagnostico,Codigo,' . $id.',IdTipoDiagnostico',
+            'Descripcion' => 'required|string|max:100|unique:HisTiposActividad,Descripcion,' . $id.',Id',
+            'Tipo' => 'required|string|min:2|max:4|unique:HisTiposActividad,Tipo,' . $id.',Id',
 
         ];
 

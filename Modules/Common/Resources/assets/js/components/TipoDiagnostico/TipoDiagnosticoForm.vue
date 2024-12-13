@@ -14,7 +14,20 @@
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-2">
                 <v-row>
-                    <v-col cols="12" sm="12" md="12">
+                    <v-col cols="12" sm="4" md="4">
+                        <v-text-field
+                            dense outlined
+                            type="text" clearable
+                            label="Tipo"
+                            v-model="form.Tipo"
+                            hide-details="auto"
+                            :error="form.errors.has('Tipo')"
+                            :error-messages="form.errors.get('Tipo')"
+                            :loading="loadingMeta"
+                            :readonly="readonly"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="8" md="8">
                         <v-text-field
                             dense outlined
                             type="text" clearable
@@ -52,14 +65,15 @@ export default {
     data() {
         return {
             icon: 'mdi-medication-outline',
-            title: 'TIPO DE DIAGNÓTICO',
+            title: 'TIPO DE DIAGNÓSTICO',
             apiResource: '/common/tipodiagnostico',
             dialog: false,
             saving: false,
             loading: false,
 
             form: new Form({
-                IdTipoDiagnostico: null,
+                Id: null,
+                Tipo: null,
                 Descripcion: null,
             }),
             action: null,
@@ -104,7 +118,7 @@ export default {
                     this.form.clear()
 
                     const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
-                    const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdTipoDiagnostico}`
+                    const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.Id}`
 
                     const { data } = await this.form.submit(method, url)
 
