@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined>
+    <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             <b>{{ title }}</b>
