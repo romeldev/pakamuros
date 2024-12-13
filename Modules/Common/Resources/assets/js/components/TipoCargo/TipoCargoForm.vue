@@ -69,25 +69,25 @@
 <script>
 
 export default {
-  data() {
-    return {
-        icon: 'mdi-account-switch',
-      title: 'Tipo de Cargo',
-      apiResource: '/common/tipocargo',
-      dialog: false,
-      saving: false,
-      loading: false,
+    data() {
+        return {
+            icon: 'mdi-account-switch',
+            title: 'TIPO DE CARGO',
+            apiResource: '/common/tipocargo',
+            dialog: false,
+            saving: false,
+            loading: false,
 
-      form: new Form({
-        idTipoCargo: null,
-        Cargo: null,
-      }),
-      action: null,
-      loadingMeta: false,
-      loadedMeta: false,
+            form: new Form({
+                idTipoCargo: null,
+                Cargo: null,
+            }),
+            action: null,
+            loadingMeta: false,
+            loadedMeta: false,
 
-    };
-  },
+        };
+    },
 
 
   computed: {

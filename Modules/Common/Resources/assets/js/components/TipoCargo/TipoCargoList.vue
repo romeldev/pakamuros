@@ -95,7 +95,7 @@ export default {
     data() {
         return {
             icon: 'mdi-account-switch',
-            title: 'Gestión - Tipo de Cargo',
+            title: 'GESTIÓN - TIPO DE CARGO',
             apiResource: '/common/tipocargo', //referencia a mi Routes/web.php
             loading: false,
             headers: [

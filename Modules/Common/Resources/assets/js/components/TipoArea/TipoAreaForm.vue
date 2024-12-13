@@ -94,7 +94,7 @@ export default {
   data() {
     return {
         icon: 'mdi-home-group',
-      title: 'Nivel de Área',
+      title: 'NIVEL DE ÁREA',
       apiResource: '/common/seguridad/tipoarea',
       dialog: false,
       saving: false,

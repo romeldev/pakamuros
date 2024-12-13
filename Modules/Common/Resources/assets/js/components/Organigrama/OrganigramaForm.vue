@@ -100,7 +100,7 @@ export default {
     data() {
         return {
             icon: 'mdi-family-tree',
-            title: 'Organigrama',
+            title: 'ORGANIGRAMA',
             apiResource: '/common/seguridad/organigrama',
             dialog: false,
             saving: false,

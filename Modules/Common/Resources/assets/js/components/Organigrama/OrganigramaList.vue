@@ -95,7 +95,7 @@ export default {
     data() {
         return {
             icon: 'mdi-family-tree',
-            title: 'Gestión - Organigrama',
+            title: 'GESTIÓN - ORGANIGRAMA',
             apiResource: '/common/seguridad/organigrama', //referencia a mi Routes/web.php
             loading: false,
             headers: [
