@@ -4,7 +4,6 @@
         :IdEvolucion="evolucion.IdEvolucion"
         :evoluciones="evoluciones"
         :evolucion="evolucion"
-        :esEvolucionCero="esEvolucionCero"
         :esEvolucionActual="esEvolucionActual"
         :readMode="!esEvolucionActual"
         :evolucionCero="evolucionCero"
@@ -41,10 +40,6 @@ export default {
             evolucionCero: 'emergencia/atencion/GET_EVOLUCION_CERO',
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
         }),
-
-        esEvolucionCero(){
-            return this.evolucion.IdEvolucion == this.evolucionCero.IdEvolucion
-        },
 
         esEvolucionActual(){
             const esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico

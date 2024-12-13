@@ -229,7 +229,7 @@
     $horaApertura = substr($horaApertura, 0, 5);
     // $horaCierre = substr($horaCierre, 0, 5);
 @endphp
-<body>
+{{-- <body>
     <div class="datos-generales">
         <strong> DATOS GENERALES</strong>
         <br><br>
@@ -241,7 +241,7 @@
             <div><strong>N° ARCHIVO:</strong> {{ strtoupper($atencion->paciente->NroHistoriaClinica) }}</div>
         </div>
     </div>
-</body>
+</body> --}}
 
 <br>
 <table>
