@@ -34,7 +34,7 @@ class TipoDocumentoRequest extends FormRequest
                 'CodigoSIS' => 'nullable|integer|min:0|max:20',
                 'CodigoRefCon' => 'nullable|integer|min:0|max:20',
                 'CodigoDiabetes' => 'required|integer|min:0|max:20',
-                'CodigoPKC' => 'required|integer|min:0|unique:sigh.TiposDocIdentidad,CodigoPKC',
+                'CodigoPKC' => 'nullable|integer|min:2|max:6|unique:sigh.TiposDocIdentidad,CodigoPKC',
 
             ];
         }
