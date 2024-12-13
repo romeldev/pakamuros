@@ -6,6 +6,7 @@
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
+            Editable {{  !readonly  }}
             <v-row>
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined type="datetime-local" label="Fecha" v-model="form.FechaHoraEgreso"
@@ -172,7 +173,6 @@ export default {
             deleting: false,
 
             form: new Form({
-                // AltaDefinitiva: '',
                 TieneEgreso: false,
                 FechaHoraEgreso: null,
                 IdDestinoAtencion: null,
@@ -181,7 +181,6 @@ export default {
                 NroReferencia: null,
                 Observaciones: null,
                 ProximaCita: null,
-
                 IdReferencia: null,
             }),
 
@@ -192,6 +191,10 @@ export default {
 
             autoloadEstabOnlyOnce: true,
         }
+    },
+
+    mounted() {
+        console.log('form')
     },
 
     watch: {
@@ -329,9 +332,9 @@ export default {
             try {
                 this.deleting = true
                 const { data } = await this.form.delete(`/externa/atenciones/${this.Atencion.IdAtencion}/egreso`)
+                // JSON.parse(JSON.stringify(this.form.originalData))
                 this.$store.commit('externa/atencion/SET_EGRESO', data.data)
                 this.$toast('info', 'Egreso Revertido!')
-
 
                 // quitar el Id de reporte de consulta Externa
                 this.$store.commit('externa/atencion/SET_ATENCION_PROP', {

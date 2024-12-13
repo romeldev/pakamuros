@@ -112344,6 +112344,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 
 
+// import FuncionesFisiologicas from './FuncionesFisiologicas.vue'
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     readonly: {
@@ -112361,6 +112363,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     Anamnesis: _Anamnesis_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     ExamenFisico: _ExamenFisico_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     ExamenGestante: _ExamenGestante_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+    // FuncionesFisiologicas,
   },
   data: function data() {
     return {
@@ -112398,7 +112401,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           EdadGestacionalSemanas: null,
           EdadGestacionalDias: null
         }
+        // FuncionesFisiologicas: {
+        //     Suenio: null,
+        //     Diuresis: null,
+        //     Hidratacion: null,
+        //     Deposiciones: null,
+        //     Alimentacion: null,
+        //     Catarsis: null,
+        // }
       }),
+
       formData: null
     };
   },
@@ -112916,7 +112928,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       saving: false,
       deleting: false,
       form: new Form({
-        // AltaDefinitiva: '',
         TieneEgreso: false,
         FechaHoraEgreso: null,
         IdDestinoAtencion: null,
@@ -112936,6 +112947,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }],
       autoloadEstabOnlyOnce: true
     };
+  },
+  mounted: function mounted() {
+    console.log('form');
   },
   watch: {
     Egreso: {
@@ -113117,6 +113131,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 4:
               _yield$_this5$form$de = _context2.sent;
               data = _yield$_this5$form$de.data;
+              // JSON.parse(JSON.stringify(this.form.originalData))
               _this5.$store.commit('externa/atencion/SET_EGRESO', data.data);
               _this5.$toast('info', 'Egreso Revertido!');
 
@@ -267003,7 +267018,7 @@ var render = function render() {
     staticClass: "mt-1"
   }, [_vm._v(_vm._s(_vm.title))])], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
-  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+  }), _vm._v(" "), _c("v-card-text", [_vm._v("\n        Editable " + _vm._s(!_vm.readonly) + "\n        "), _c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
       sm: "6"
@@ -643893,6 +643908,12 @@ var mixin = {
     }
   })), {}, {
     ateCeEditable: function ateCeEditable() {
+      var _atencion$Egreso;
+      // console.warn('ateCeEditable', {
+      //     'FechaEgreso': this.atencionCe.FechaHoraEgreso,
+      //     'Egreso.FechaEgreso': this.atencionCe.Egreso?.FechaHoraEgreso,
+      // });
+
       var atencion = this.atencionCe;
 
       // Validar si la fecha de atencion es la fecha actual
@@ -643905,7 +643926,7 @@ var mixin = {
       var fuaEditable = atencion.IdFua ? [1, 5].includes(atencion.IdEstadoFua) : true;
 
       // Validar que la atencion no tenga egreso
-      var atencionSinEgreso = !atencion.FechaHoraEgreso;
+      var atencionSinEgreso = !((_atencion$Egreso = atencion.Egreso) !== null && _atencion$Egreso !== void 0 && _atencion$Egreso.FechaHoraEgreso);
       return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso;
     },
     pacienteEsGestante: function pacienteEsGestante() {

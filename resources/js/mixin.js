@@ -19,6 +19,13 @@ const mixin = {
         }),
 
         ateCeEditable() {
+
+
+            // console.warn('ateCeEditable', {
+            //     'FechaEgreso': this.atencionCe.FechaHoraEgreso,
+            //     'Egreso.FechaEgreso': this.atencionCe.Egreso?.FechaHoraEgreso,
+            // });
+
             const atencion = this.atencionCe
 
             // Validar si la fecha de atencion es la fecha actual
@@ -31,7 +38,7 @@ const mixin = {
             const fuaEditable = atencion.IdFua ? [1, 5].includes(atencion.IdEstadoFua) : true
 
             // Validar que la atencion no tenga egreso
-            const atencionSinEgreso = !atencion.FechaHoraEgreso
+            const atencionSinEgreso = !atencion.Egreso?.FechaHoraEgreso
 
             return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso
         },
