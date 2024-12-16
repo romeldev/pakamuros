@@ -226,9 +226,10 @@ class NotaIngreso extends ModelSIGH
         $request['IdEstadoMovimiento'] = 0;
         $request['FechaAnulacion'] = Carbon::now()->format('Y-m-d H:i:s');
         $request['IdUsuarioAnulacion'] = auth()->id();
+        $DesdeNotaSalida = $request['DesdeNotaSalida'] ?? false;
         $movIngreso = $this->movimiento;
         if ($movIngreso->idEstadoMovimiento == 0) throw new \Exception("El movimiento ingreso ya se encuentra anulado");
-        if (!empty($this->MovOrigenNumero)) throw new \Exception("Los ingresos generados automaticamente se anulan desde su salida");
+        if (!empty($this->MovOrigenNumero) && !$DesdeNotaSalida) throw new \Exception("Los ingresos generados automaticamente se anulan desde su salida");
         $movIngreso->saveData($request);
         $detalles = collect($request['Detalles']);
         $params = $request['Parametros'];

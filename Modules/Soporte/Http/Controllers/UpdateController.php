@@ -15,8 +15,8 @@ class UpdateController extends Controller
         $id->run();
         $res_id = $id->getOutput();
         return json_encode($res_id);
-    }
-
+    }     
+    
     public function branch()
     {
         $process = new Process(['git', 'rev-parse', '--abbrev-ref', 'HEAD']);

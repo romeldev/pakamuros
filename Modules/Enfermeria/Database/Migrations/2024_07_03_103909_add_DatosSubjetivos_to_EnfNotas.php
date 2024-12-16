@@ -14,7 +14,9 @@ class AddDatosSubjetivosToEnfNotas extends Migration
     public function up()
     {
         Schema::table('EnfNotas', function (Blueprint $table) {
+            if (!Schema::hasColumn('EnfNotas', 'DatosSubjetivos')) {
               $table->text('DatosSubjetivos')->nullable();
+            }
 
         });
     }
@@ -26,8 +28,8 @@ class AddDatosSubjetivosToEnfNotas extends Migration
      */
     public function down()
     {
-        Schema::table('', function (Blueprint $table) {
-
+        Schema::table('EnfNotas', function (Blueprint $table) {
+            $table->dropColumn('DatosSubjetivos');
         });
     }
 }

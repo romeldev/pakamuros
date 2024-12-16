@@ -149,7 +149,7 @@ class AtencionInfoResource extends JsonResource
             'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
             
             'EmerHosp' => $emerHosp ? [
-                'Atencion' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']),
+                'Atencion' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso','IdTipoServicio']),
                 'Estancias' => EstanciaResource::collection($emerHosp->Estancias->sortByDesc('Secuencia')),
                 'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
             ] : null
