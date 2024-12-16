@@ -37,6 +37,9 @@ export default {
         alergias: [],
         alergiasLoaded: false,
 
+        emerHospi: {},
+        emerHospiLoaded: false,
+
         alta: null,
 
         estanciaActual: null,
@@ -63,7 +66,12 @@ export default {
         GET_ESTANCIA_INGRESO: (state) => {
             const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion);
             return estancias.at(-1) ||{}
-        }
+        },
+
+        GET_EVOLUCION_CERO_ATENCION: (state) => (IdAtencion) => {
+            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === IdAtencion);
+            return evoluciones.at(-1) || {};
+        },
     },
 
     mutations: {
@@ -138,8 +146,20 @@ export default {
         },
 
         SET_ESTANCIA_ACTUAL: (state, value) => {
-            console.log('setear estancia actual', value)
             state.estanciaActual = value
+        },
+
+        SET_EMER_HOSP: (state, value) => {
+            state.emerHospi = value
+            if(state.emerHospi?.Estancias){
+                state.estancias.push(...state.emerHospi.Estancias)
+                state.estancias.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
+            }
+            if(state.emerHospi?.Evoluciones){
+                state.evoluciones.push(...state.emerHospi.Evoluciones)
+                state.evoluciones.sort((a, b) => b.IdAtencion - a.IdAtencion || b.IdEvolucion - a.IdEvolucion)
+            } 
+            
         },
 
         RESET_STATE: (state) => {
@@ -252,6 +272,9 @@ export default {
 
                 commit('SET_ESTANCIAS', data.Estancias)
                 delete data.Estancias
+
+                commit('SET_EMER_HOSP', data.EmerHosp);
+                delete data.EmerHosp
 
                 commit('SET_ESTANCIA_ACTUAL', data.EstanciaActual)
                 delete data.EstanciaActual
