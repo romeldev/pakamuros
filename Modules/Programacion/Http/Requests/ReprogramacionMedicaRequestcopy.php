@@ -13,7 +13,7 @@ use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Programacion\Models\Consultorio;
 use Modules\Programacion\Models\Medico;
 
-class ReprogramacionMedicaRequest extends FormRequest
+class ReprogramacionMedicaRequestcopy extends FormRequest
 {
     public $programacionMedica;
     /**

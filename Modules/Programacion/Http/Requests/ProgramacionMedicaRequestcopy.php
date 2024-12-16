@@ -8,7 +8,7 @@ use Carbon\Carbon;
 use Modules\Programacion\Models\Consultorio;
 use Modules\Programacion\Models\Medico;
 
-class ProgramacionMedicaRequest extends FormRequest
+class ProgramacionMedicaRequestcopy extends FormRequest
 {
 
     public $programacionMedica;
