@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
+            <c-basic-filters  iconTag="gif-cita" textTag="ADMISIÓN" :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
                 :excel="false" @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
                 @crudClicked="$refs.seleccionformref.openForm($event)">
                 <template v-slot:title> ADMISION </template>

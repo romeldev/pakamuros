@@ -29,6 +29,8 @@ class SignoVital extends ModelBase {
         'Fecha',
         'IdUsuario',
         'FechaCreacion',
+        'IdEstanciaHospitalaria',
+        'Pab'
     ];
 
     protected $casts = [
@@ -36,6 +38,7 @@ class SignoVital extends ModelBase {
         'IdUsuario' => 'integer',
         'Fecha' => 'datetime',
         'FechaCreacion' => 'datetime',
+        'IdEstanciaHospitalaria' => 'integer',
     ];
 
     public function atencion()
@@ -57,10 +60,19 @@ class SignoVital extends ModelBase {
     {
         return $this->hasOne(Evolucion::class, 'IdSignoVital', 'IdSignoVital');
     }
-    public function estancia()
+    public function estancias()
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
    
+    }
+    public function estancia()
+    {
+        return $this->belongsTo(Estancia::class, 'IdEstanciaHospitalaria');
+    }
+
+    public function ultimaEstancia()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
     }
 
     public function getPresionSistolicaAttribute()
@@ -81,6 +93,7 @@ class SignoVital extends ModelBase {
             $this->IdAtencion = $request->IdAtencion;
             $this->IdUsuario = auth()->id();
             $this->FechaCreacion = now();
+            $this->IdEstanciaHospitalaria = $this->UltimaEstancia->IdEstanciaHospitalaria;
         }
         $this->Fecha = $request->Fecha;
         $this->Presion = $request->PresionSistolica.'/'.$request->PresionDiastolica;
@@ -91,6 +104,7 @@ class SignoVital extends ModelBase {
         $this->Sato2 = $request->Sato2;
         $this->Fc = $request->Fc;
         $this->Fr = $request->Fr;
+        $this->Pab = $request->Pab;
 
         $this->save();
         return $this;

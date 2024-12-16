@@ -16,9 +16,11 @@ use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoReferencia;
+use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\SIGHSis\ReglasFacturacion;
 use Modules\Common\Models\Consultorio;
 use Modules\Common\Models\Parametro;
+use Modules\Emergencia\Models\EmerHosp;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\SignoVital;
 use Modules\Facturacion\Models\EstadoFacturacion;
@@ -56,6 +58,11 @@ class AtencionAdmin extends Atencion {
 
         // 2.  guardar atencion
         $this->saveAtencion($request);
+
+        // 2.1. enlazar cuenta de emergencia a hospitalizacion (new)
+        $this->linkEmerHosp();
+
+        $this->saveDiagnosticos($request->DiagnosticosIngreso);
 
         // 3.  guardar datos adicionales (FALTA REVISAR)
         $this->saveDatosAdicionales($request);
@@ -130,37 +137,60 @@ class AtencionAdmin extends Atencion {
         return $this;
     }
 
+
+    public function linkEmerHosp()
+    {
+        if($this->IdTipoServicio === TipoServicio::HOSPITALIZACION) {
+            $IdCuentaHosp = $this->IdCuentaAtencion;
+            $IdCuentaEmer = $this->AtencionOrigen->IdCuentaAtencion;
+
+            $delete = EmerHosp::where([
+                'IdcuentaatencionE' => $IdCuentaEmer,
+            ])->delete();
+
+            $create = EmerHosp::create([
+                'IdcuentaatencionE' => $IdCuentaEmer,
+                'IdcuentaatencionH' => $IdCuentaHosp,
+            ]);
+        }
+    }
+
+    public function saveDiagnosticos($data)
+    {
+        $detalles = collect($data)->map(function($row){
+            $model = new AtencionDiagnostico();
+            $model->IdDiagnostico = $row['IdDiagnostico'];
+            $model->IdOrden = $row['IdOrden'];
+            $model->IdTipo = $row['IdTipo'];
+            $model->IdClasificacionDx = ClasificacionDx::INGRESO_EMER_HOSP;
+            return $model;
+        });
+        // eliminar los dx de ingreso
+        $this->diagnosticos()->where('IdClasificacionDx', ClasificacionDx::INGRESO_EMER_HOSP)->delete();
+        // agregamos los dx de ingreso
+        $this->diagnosticos()->saveMany($detalles);
+    }
+
     // OK
     public function saveTriaje($request)
     {
-        if(!$request->IdTriaje) return;
+        // if(!$request->IdTriaje) return;
 
-        $triaje = Triaje::with([
-            'TriajeDiagnosticos.Diagnostico',
-            'TriajeDiagnosticos.SubclasificacionDx',
-            'Ingreso.SignosVitales'
-        ])->find($request->IdTriaje);
+        // $triaje = Triaje::find($request->IdTriaje);
 
-        // 1. Copiamos los diagnosticos de triaje a la atencion
-        $subClasificacionesDx = SubClasificacionDx::where('IdClasificacionDx', ClasificacionDx::INGRESO_EMER_HOSP)->get();
-        $atencionDiagnosticos = $triaje->triajeDiagnosticos->map(function($dx) use($subClasificacionesDx) {
-            $subClasificacionDx = $subClasificacionesDx->firstWhere('IdSubclasificacionDx', $dx->IdSubclasificacionDx);
-            return new AtencionDiagnostico([
-                'IdDiagnostico' => $dx->IdDiagnostico,
-                'IdSubclasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
-                'IdClasificacionDx' => $subClasificacionDx->IdClasificacionDx,
-                'idordenDx' => $dx->IdOrdenDx,
-                'GrupoHIS' => 0,
-                'SubGrupoHIS' => 0,
-            ]);
-        });
+        // if(!$triaje) return;
+
+        // TODO: deprecated, ya no se usa porque se guarda en la tabla Atenciones.IdTriajeIngreso
+        // $triaje->IdAtencion = $this->IdAtencion;
+        // $triaje->save();
+
+        
+        $triaje = $this->TriajeIngreso;
 
 
-        $this->atencionDiagnosticos()->where('IdClasificacionDx', ClasificacionDx::INGRESO_EMER_HOSP)->delete();
-        $this->atencionDiagnosticos()->saveMany($atencionDiagnosticos);
-
-        $triaje->IdAtencion = $this->IdAtencion;
-        $triaje->save();
+        if(!$triaje->IdTriaje){
+            return;
+        }
 
         // 1. Copiar los signos vitales a los de enfermeria
         $this->copySvToEnfermeria($triaje->Ingreso->SignosVitales);
@@ -341,9 +371,9 @@ class AtencionAdmin extends Atencion {
     public function saveAtencion($request)
     {
         $fechaHoraIngreso = Carbon::parse($request->FechaHoraIngreso);
-
+        $this->IdTipoServicio = $request->IdTipoServicio;
         $this->IdCuenta = $this->Cuenta->IdCuenta;
-        $this->IdPaciente = $this->Cuenta->IdPaciente;
+        $this->IdPaciente = $request->IdPaciente;
         $this->Edad = $request->Edad;
         $this->FechaIngreso = $fechaHoraIngreso->format('Y-m-d');
         $this->HoraIngreso = $fechaHoraIngreso->format('H:i');
@@ -351,11 +381,11 @@ class AtencionAdmin extends Atencion {
         $this->IdTipoCondicionAlServicio = null;
         $this->IdServicioIngreso = $request->IdServicioIngreso;
         $this->IdMedicoIngreso = $request->IdMedicoIngreso;
-        $this->IdEspecialidadMedico = $request->IdEspecialidad;
+        $this->IdEspecialidadMedico = $this->ServicioIngreso->IdEspecialidad;
         $this->IdOrigenAtencion = $request->IdOrigenAtencion;
         $this->IdTipoEdad = $request->IdTipoEdad;
-        $this->IdTipoServicio = $request->IdTipoServicio;
-        $this->IdFormaPago = $request->IdTipoFinanciamiento;
+        // $this->IdFormaPago = $request->IdTipoFinanciamiento;
+        $this->IdTipoFinanciamiento = $request->IdTipoFinanciamiento;
         $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
         $this->idEstadoAtencion = $request->IdEstadoAtencion;
         $this->IdTipoGravedad = $request->IdTipoGravedad;
@@ -364,6 +394,9 @@ class AtencionAdmin extends Atencion {
         if($this->EstanciaFinal->IdEstancia) {
             $this->IdServicioEgreso = $this->EstanciaFinal->IdServicio;
         }
+
+        $this->IdCuentaOrigen = $request->IdCuentaOrigen;
+        $this->IdTriajeIngreso = $request->IdTriajeIngreso;
 
         $this->save();
     }
@@ -382,7 +415,11 @@ class AtencionAdmin extends Atencion {
         $this->SolicitudHistoria->IdServicio = $this->IdServicioIngreso;
         $this->SolicitudHistoria->IdEmpleadoSolicita = auth()->id();
         $this->SolicitudHistoria->IdMotivo = 3;    // Atencion emergencia
-        $this->SolicitudHistoria->Observacion = "ADMISION EMERGENCIA: Fecha Ingreso: ".$this->FechaIngreso->format('d/m/Y');
+        if($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
+            $this->SolicitudHistoria->Observacion = "ADMISION EMERGENCIA: Fecha Ingreso: ".$this->FechaIngreso->format('d/m/Y');
+        }else if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION) {
+            $this->SolicitudHistoria->Observacion = "ADMISION HOSPITALIZACION: Fecha Ingreso: ".$this->FechaIngreso->format('d/m/Y');
+        }
         $this->SolicitudHistoria->save();
         // dd('saveSolicitudHistoria', $this->SolicitudHistoria->toArray());
     }
@@ -390,18 +427,37 @@ class AtencionAdmin extends Atencion {
     // OK
     public function saveAtencionEmergencia($request)
     {
-        $this->AtencionEmergencia->IdCausaExternaMorbilidad = $request->IdCausaExternaMorbilidad;
-        $this->AtencionEmergencia->IdClaseAccidente = $request->IdClaseAccidente;
-        $this->AtencionEmergencia->IdGrupoOcupacionalALAB = $request->IdGrupoOcupacionalALAB;
-        $this->AtencionEmergencia->IdLugarEvento = $request->IdLugarEvento;
-        $this->AtencionEmergencia->IdPosicionLesionadoALAB = $request->IdPosicionLesionadoALAB;
-        $this->AtencionEmergencia->IdRelacionAgresorVictima = $request->IdRelacionAgresorVictima;
-        $this->AtencionEmergencia->IdSeguridad = $request->IdSeguridad;
-        $this->AtencionEmergencia->IdTipoAgenteAGAN = $request->IdTipoAgenteAGAN;
-        $this->AtencionEmergencia->IdTipoEvento = $request->IdTipoEvento;
-        $this->AtencionEmergencia->IdTipoTransporte = $request->IdTipoTransporte;
-        $this->AtencionEmergencia->IdTipoVehiculo = $request->IdTipoVehiculo;
-        $this->AtencionEmergencia->IdUbicacionLesionado = $request->IdUbicacionLesionado;
+
+        if($request->IdTipoServicio == TipoServicio::EMERGENCIA) {
+            //$causas = (Object) $this->Causas;
+            //dd($causas->IdCausaExternaMorbilidad);
+            $this->AtencionEmergencia->IdCausaExternaMorbilidad = $request->Causas['IdCausaExternaMorbilidad'];
+            $this->AtencionEmergencia->IdClaseAccidente = $request->Causas['IdClaseAccidente'];
+            $this->AtencionEmergencia->IdGrupoOcupacionalALAB = $request->Causas['IdGrupoOcupacionalALAB'];
+            $this->AtencionEmergencia->IdLugarEvento = $request->Causas['IdLugarEvento'];
+            $this->AtencionEmergencia->IdPosicionLesionadoALAB = $request->Causas['IdPosicionLesionadoALAB'];
+            $this->AtencionEmergencia->IdRelacionAgresorVictima = $request->Causas['IdRelacionAgresorVictima'];
+            $this->AtencionEmergencia->IdSeguridad = $request->Causas['IdSeguridad'];
+            $this->AtencionEmergencia->IdTipoAgenteAGAN = $request->Causas['IdTipoAgenteAGAN'];
+            $this->AtencionEmergencia->IdTipoEvento = $request->Causas['IdTipoEvento'];
+            $this->AtencionEmergencia->IdTipoTransporte = $request->Causas['IdTipoTransporte'];
+            $this->AtencionEmergencia->IdTipoVehiculo = $request->Causas['IdTipoVehiculo'];
+            $this->AtencionEmergencia->IdUbicacionLesionado = $request->Causas['IdUbicacionLesionado'];
+        }else {
+            $this->AtencionEmergencia->IdCausaExternaMorbilidad = null;
+            $this->AtencionEmergencia->IdClaseAccidente = null;
+            $this->AtencionEmergencia->IdGrupoOcupacionalALAB = null;
+            $this->AtencionEmergencia->IdLugarEvento = null;
+            $this->AtencionEmergencia->IdPosicionLesionadoALAB = null;
+            $this->AtencionEmergencia->IdRelacionAgresorVictima = null;
+            $this->AtencionEmergencia->IdSeguridad = null;
+            $this->AtencionEmergencia->IdTipoAgenteAGAN = null;
+            $this->AtencionEmergencia->IdTipoEvento = null;
+            $this->AtencionEmergencia->IdTipoTransporte = null;
+            $this->AtencionEmergencia->IdTipoVehiculo = null;
+            $this->AtencionEmergencia->IdUbicacionLesionado = null;
+        }
+
         $this->AtencionEmergencia->save();
         // dd('saveAtencionEmergencia', $this->AtencionEmergencia->toArray());
     }
@@ -494,8 +550,10 @@ class AtencionAdmin extends Atencion {
 
     // OK
     public function copySvToEnfermeria($sv)
-    {
-        $signoVital = new SignoVital();
+    {   
+        if($this->PrimerSignosVitalesEnf) $signoVital = $this->PrimerSignosVitalesEnf;
+        else $signoVital = new SignoVital();
+
         $signoVital->IdAtencion = $this->IdAtencion;
         $signoVital->FechaCreacion = $sv->FechaCreacion;
         $signoVital->Fecha = $sv->FechaCreacion;
@@ -508,6 +566,8 @@ class AtencionAdmin extends Atencion {
         $signoVital->Sato2 = $sv->Sato2;
         $signoVital->Fc = $sv->Fc;
         $signoVital->Fr = $sv->Fr;
+        $signoVital->Pab = $sv->Pab; //add
+        $signoVital->IdEstanciaHospitalaria = $this->EstanciaInicial->IdEstanciaHospitalaria; //add
         $signoVital->save();
     }
 

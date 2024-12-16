@@ -15,16 +15,16 @@
         </v-card-subtitle>
 
         <v-card-text class="pa-0">
-            <v-data-table :headers="headers" :items="items" :items-per-page="5" density="compact" item-key="name"
+            <v-data-table :headers="headers" dense :items="items" :items-per-page="5" density="compact" item-key="name"
                 class="elevation-1">
                 <template v-slot:[`item.FechaApertura`]="{ item }">
-               
-                     {{ formatFecha(item.FechaApertura)  }}
+
+                    {{ formatFecha(item.FechaApertura) }}
                 </template>
                 <template v-slot:[`item.FechaCierre`]="{ item }">
-               
-                    {{ formatFecha(item.FechaCierre)  }}
-               </template>
+
+                    {{ formatFecha(item.FechaCierre) }}
+                </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }">
                     <v-menu offset-y>
@@ -35,12 +35,6 @@
                         </template>
                         <v-list dense>
                             <template v-if="item.Estado === 'Abierto'">
-                                <!-- <v-list-item @click="clickCrud('show', item, index)">
-                                    <v-list-item-icon>
-                                        <v-icon>mdi-eye</v-icon>
-                                    </v-list-item-icon>
-                                    <v-list-item-title>Ver</v-list-item-title>
-                                </v-list-item> -->
                                 <v-list-item @click="generaVistaPrevia(item)">
                                     <v-list-item-title>
                                         <v-icon left color="success">mdi-eye theme--light</v-icon>
@@ -48,14 +42,17 @@
                                     </v-list-item-title>
                                 </v-list-item>
 
-                                <v-list-item @click="clickCrud('edit', item, index)">
+                                <v-list-item @click="clickCrud('edit', item, index)" v-if="!readMode"
+                                    :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
                                     <v-list-item-icon>
                                         <v-icon>mdi-pencil</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-title>Editar</v-list-item-title>
                                 </v-list-item>
 
-                                <v-list-item @click="clickCrud('delete', item, index)">
+
+                                <v-list-item @click="clickCrud('delete', item, index)" v-if="!readMode"
+                                    :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
                                     <v-list-item-icon>
                                         <v-icon color="error">mdi-delete</v-icon>
                                     </v-list-item-icon>
@@ -72,9 +69,17 @@
                                 </v-list-item>
                                 <v-list-item @click="generaReporte(item)">
                                     <v-list-item-title>
-                                        <v-icon left>mdi mdi-printer theme--light</v-icon>
+                                        <v-icon left color="blue">mdi mdi-printer theme--light</v-icon>
                                         Imprimir
                                     </v-list-item-title>
+                                </v-list-item>
+
+                                <v-list-item v-if="controlestadoabierto === 0 && !readMode" @click="reabrirItem(item)"
+                                    :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
+                                    <v-list-item-icon>
+                                        <v-icon color="primary">mdi-reload</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Reabrir</v-list-item-title>
                                 </v-list-item>
                             </template>
                         </v-list>
@@ -106,11 +111,14 @@ export default {
             controlestadoabierto: null,
             controlestadocerrado: null,
             headers: [
+                { text: 'ID', value: 'IdNota' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
-                { text: 'Responsable', value: 'IdResponsable' },
+                { text: 'Responsable', value: 'IdResponsablee' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Fecha Cierre', value: 'FechaCierre' },
-                { text: '', value: 'actions' },
+                { text: 'Servicio', value: 'NombreServicio' },
+                { text: 'Acciones', value: 'actions' },
+                
             ],
             items: [],
             itemsLoaded: false,
@@ -128,37 +136,63 @@ export default {
         //     console.log("hola fecha");
         //     return moment(fecha).format('DD/MM/YYYY HH:mm');
         // },
+        clickCrud(action='create', item=null, index=null){
+            if(action=='create') {
+                console.log('aaa',item)
+                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion , 
+                    IdServicio: this.ServicioIngreso
+                }
+                // item = {
+                //     IdAtencion: this.IdAtencion,
+                //     Sato2: this.IdAtencion,
+                //     Talla: this.IdAtencion,
+                // }
+            }
+
+            const ingreso = {
+                IdTipoEdad: this.Atencion.IdTipoEdad,
+                Edad: this.Atencion.Edad,
+                IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
+            }
+
+            this.$emit('click:crud', {action, item, index, ingreso})
+        },
+        async reabrirItem(item) {
+            const response = await axios.post('/enfermeria/actualizar_notasdatossubjetivos_null/' + item.IdNota, {
+                campo: 'Estado',
+                DatosObjetivos: '0',
+            });
+
+            console.log('Respuesta del servidor:', response);
+            await this.getData();
+            // Actualizar el contador de estados
+            this.controlestadoabierto++;
+            this.controlestadocerrado--;
+            if (this.controlestadocerrado === 0) {
+                this.mostrarBotonCrear = false;
+            }
+            this.$emit('itemReabierto', item);
+            console.log('Evento recibido:', item);
+        },
+     
         formatFecha(fecha) {
             if (!fecha) {
-                return ''; // Retorna una cadena vacía si la fecha es null o undefined
+                return '';
             }
-
             console.log("hola fecha");
             return moment(fecha).format('DD/MM/YYYY HH:mm');
-        },
-        clickCrud(action = 'create', item = null, index = null) {
-            // console.log('action==>',action)
-            // console.log('item==>',item)
-            // console.log('index==>',index)
-            let mensaje = ''
-            if (action == 'create') {
-                item = [...this.items].sort((a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
-                mensaje = 'Desea abrir una nueva nota de enfermería para el paciente'
-            }
-            else if (action === 'delete') {
-
-                mensaje = 'Desea eliminar esta nota de enfermería del paciente'
-            }
-
-            this.$emit('click:crud', { action, item, index, mensaje })
         },
 
         async getData() {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion
+                    IdAtencion: this.IdAtencion,
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
+
                 }
+                console.log('IdAtencion:', this.IdAtencion);
+                console.log('IdEmerHosp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
                 this.itemsLoaded = true
@@ -201,19 +235,16 @@ export default {
             if (action == 'create') {
                 //this.items.unshift(item)
                 this.getData()
-              
             } else if (action == 'delete') {
                 // const foundIndex = this.items.findIndex(x => x.IdNota == item.IdNota)
                 // this.items.splice(foundIndex, 1)
                 this.getData()
-
-            }else if (action == 'cerrarnota'){
+            } else if (action == 'cerrarnota') {
                 this.getData()
             } else if (action == 'edit') {
                 // const foundIndex = this.items.findIndex(x => x.IdNota == item.IdNota)
                 // this.items.splice(foundIndex, 1, item)
                 this.getData()
-
             }
         },
 

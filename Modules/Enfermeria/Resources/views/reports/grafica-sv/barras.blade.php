@@ -12,7 +12,10 @@
         $y = $parts[0];
         $y1 = $parts[1];
 
-        $data[] = [$x, $y];
+        $ps = is_numeric($parts[0]) ? $parts[0] :  0;
+        $pd = is_numeric($parts[1]) ? $parts[1] : 0;
+        $height = ($ps - $pd)/10 * $hc; // 10=> intervalo eje y [alto de la barra]
+        $data[] = [$x, $y, $height];
         $data1[] = [$x, $y1];
     }
 
@@ -31,8 +34,7 @@
         $c = interpolar($minValue, $minCell, $maxValue, $maxCell, $currentValue);
         $posX = $x0 + ($x * $wc);
         $posY = $y0 - ($c * $hc);
-        // dd($posX, $posY);
-        $points[] = [$posX, $posY];
+        $points[] = [$posX, $posY, $row[2]];
     }
 
     $pointsText = array_map(function($point) {
@@ -46,8 +48,7 @@
 {{-- <polyline points="{{$pointsText}}" stroke="{{$color}}" stroke-width="1.5" fill="none"  /> --}}
 
 
-
-@foreach ($points as $point)
+@foreach ($points as $index => $point)
     
     @php
 
@@ -55,9 +56,10 @@
         $y = $point[1];
 
         $w = 29;
+        $h = $point[2];
     @endphp
 
-    <rect x="{{$x}}" y="{{$y}}" width="{{$w}}" height="100" style="fill:rgb(135, 135, 135);stroke:rgb(70, 70, 70);stroke-width:1.5;opacity:0.8" />
+    <rect x="{{$x}}" y="{{$y}}" width="{{$w}}" height="{{$h}}" style="fill:rgb(135, 135, 135);stroke:rgb(70, 70, 70);stroke-width:1.5;opacity:0.8" />
 @endforeach
 
 

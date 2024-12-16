@@ -194,6 +194,9 @@ class Admision extends Atencion
         $this->IdFormaPago = $request->IdTipoFinanciamiento;
         $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
         $this->idEstadoAtencion = $request->IdEstadoAtencion;
+
+        $this->IntraExtraMural = $request->IntraExtraMural;
+        $this->Interconsulta = $request->Interconsulta ? ($request->IntraExtraMural == 'E' ? 0 : $request->Interconsulta ) : 0;
         $this->save();
         // dd('atencion', $this->toArray());
     }
@@ -242,6 +245,8 @@ class Admision extends Atencion
         $this->Cita->EsCitaAdicional = $request->EsCitaAdicional?? false;
         $this->Cita->FechaReferencia = $request->FechaReferencia? Carbon::create($request->FechaReferencia)->format('d/m/Y'): null;
         $this->Cita->EsCitaAdicional = $request->EsCitaAdicional?? false;
+        $this->Cita->NombreSolicitante = $request->NombreSolicitante;
+        $this->Cita->Telefono = $request->Telefono;
         $this->Cita->save();
         // dd('cita', $this->Cita->toArray());
     }

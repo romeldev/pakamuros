@@ -15,6 +15,7 @@ class TipoAlta extends ModelSIGH {
     ];
 
     const TRASLADO_OBS_EMERGENCIA = 5;
+    const TRASLADO_HOPITALIZACION = 6;
 
     public function scopeDisplaySelect($builder)
     {

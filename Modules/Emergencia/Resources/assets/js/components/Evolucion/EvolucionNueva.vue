@@ -36,12 +36,12 @@
                             :error-messages="form.errors.get('IdMedico')"
                             readonly
                         >
-                            <template slot="append">
+                            <!--template slot="append">
                                 <BuscadorMedico btnText=""
                                     btnIcon @click:row="handleBuscadorMedico"
                                     :IdServicio="form.IdServicio"
                                 />
-                            </template>
+                            </template-->
                         </v-text-field>
                     </v-col>
                 </v-row>
@@ -62,7 +62,7 @@ export default {
     data() {
         return {
             icon: 'mdi-chart-line-variant',
-            title: 'NUEVA EVOLUCION',
+            title: 'NUEVA EVOLUCIÓN',
             dialog: false,
             saving: false,
             form: new Form({

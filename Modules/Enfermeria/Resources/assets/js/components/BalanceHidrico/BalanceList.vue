@@ -15,7 +15,7 @@
         <v-card-text class="pa-0">
             <v-data-table dense
                 :headers="headers"
-                :items="items"
+                :items="_sortedItems"
                 disable-filtering
                 disable-pagination
                 disable-sort
@@ -69,6 +69,12 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="confirmar(item)" v-if="!readMode && item.FechaCierre && item.IdBalanceHidrico== ultimoBalance.IdBalanceHidrico">
+                                <v-list-item-icon>
+                                    <v-icon>fa fa-folder-open</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Abrir Balance</v-list-item-title>
+                            </v-list-item>
                         </v-list>
                     </v-menu>
                 </template>
@@ -95,16 +101,15 @@ export default {
             icon: 'mdi-scale-balance',
             title: 'Balance Hídrico',
             loading: false,
-            apiResource: `/enfermeria/balance-hidrico`,
+            apiResource: `/enfermeria/bHidrico`,
 
             headers: [
                 { text: 'ID', value: 'IdBalanceHidrico' },
-                //{ text: 'Upss', value: '' },
-                { text: 'Estancia', value: 'Estancia' },
                 { text: 'Usuario Apertura', value: 'UsuarioApertura' },
                 { text: 'Usuario Cierre', value: 'UsuarioCierre' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
-                { text: 'Fecha Cierre', value: 'FechaCierre' },,
+                { text: 'Fecha Cierre', value: 'FechaCierre' },
+                { text: 'Estancia', value: 'Estancia' },
                 { text: '', value: 'actions' },
             ],
 
@@ -121,6 +126,16 @@ export default {
         this.getData()
     },
 
+    computed:{
+        _sortedItems() {
+            return this.items.slice().sort((a, b) => new Date(b.FechaApertura) - new Date(a.FechaApertura))
+        },
+
+        ultimoBalance(){
+            return this.items.filter(item => item.IdAtencion = this.IdAtencion).at(0) || {};
+        }
+    },
+
     methods: {
         clickCrud(action='create', item=null){
             this.$emit('click:crud', {action, item})
@@ -130,11 +145,13 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion
+                    IdAtencion: this.IdAtencion,
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
                 this.itemsLoaded = true
+                
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -151,13 +168,42 @@ export default {
                 const index = this.items.findIndex(x => x.IdBalanceHidrico==item)
                 this.items.splice(index, 1)
             }else{
-                this.items.push(item)
+                this.items.unshift(item)
+                //this.items.push(item)
                 //this.getData()
             }
         },
 
+        confirmar(item){
+            const message = `Está seguro de abrir balance ¿Desea continuar?`
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: "",
+                    message: message,
+                    callback: () => {
+                        this.abrirBalance(item);
+                    },
+                });
+        },
+
+        async abrirBalance(item){
+            try {
+                this.saving = true
+                const { data } = await axios.post(`/enfermeria/bHidrico/${item.IdBalanceHidrico}/abrir`,)
+                this.updateItem({
+                    action: 'edit',
+                    item: data.data,
+                });
+                this.$toast('success','Balance aperturado')
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally{
+                this.dialog = false
+                this.saving = false
+            }
+        },
+
         generaHoja(item){
-            const url = `/enfermeria/balance-hidrico/${item.IdBalanceHidrico}/hoja-balance`
+            const url = `${this.apiResource}/${item.IdBalanceHidrico}/hoja-balance`
             window.open(url, '_blank');
         }
     }

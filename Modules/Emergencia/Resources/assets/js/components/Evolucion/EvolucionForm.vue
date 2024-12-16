@@ -38,7 +38,7 @@
         </v-row>
 
         <!-- Subjetivo -->
-        <v-row class="m-2" v-if="esEvolucionCero==false">
+        <v-row class="m-2" v-if="esEvolucionCero==false || evolucion.IdTipoServicio == IdServicioHospi">
             <v-col cols="12">
                 <v-textarea dense rows="2" outlined
                     v-model="form.Subjetivo"
@@ -50,7 +50,7 @@
         </v-row>
 
         <!-- ANAMNESIS -->
-        <div v-if="esEvolucionCero">
+        <div v-if="esEvolucionCero && evolucion.IdTipoServicio != IdServicioHospi">
             <v-divider class="my-0"></v-divider>
             <v-card-subtitle>
                 <v-icon left>mdi-clipboard-edit-outline</v-icon>
@@ -139,7 +139,7 @@
         </v-row>
 
 
-        <div v-if="esEvolucionCero==false">
+        <div v-if="esEvolucionCero==false || evolucion.IdTipoServicio == IdServicioHospi">
             <v-divider class="mb-0"></v-divider>
             <v-row class="mx-2 mt-3">
                 <!-- Apreciacion -->
@@ -158,9 +158,47 @@
             </v-row>
         </div>
 
+        <v-row class="mx-2 pb-5">
+                <!-- pregunta -->
+            <v-col cols="12" sm="12">
+                <span><strong> ¿En esta evolución se está indicando transferencia de UPSS o alta? </strong></span>
+                <v-radio-group
+                    :disabled="readMode"
+                    class="mt-2 custom-label"
+                    outlined
+                    hide-details="auto"
+                    v-model="form.SeHospitaliza"
+                    row
+                    :error="form.errors.has('SeHospitaliza')"
+                    :error-messages="form.errors.get('SeHospitaliza')"
+                    >
+                    <v-radio
+                        label="SI"
+                        value="SI"
+                    ></v-radio>
+                    <v-radio
+                        label="NO"
+                        value="NO"
+                    ></v-radio>
+                </v-radio-group>
+            </v-col>
+            <v-col cols="12" v-if="(evolucion.SeHospitaliza == 'SI'  && evolucion.IdAtencion == this.estanciaActual.IdAtencion)" class="pt-0">
+                <v-alert dense
+                    outlined
+                    type="info"
+                    border="left"
+                    class="mb-0"
+                >
+                    <div class="text-caption">
+                        <h6>{{ message }}</h6>
+                    </div>
+                </v-alert>
+            </v-col>
+        </v-row>
+
         <v-card-actions class="mx-3" v-if="form.IdEvolucion">
             <v-btn
-                v-if="form.IdEvolucion != evolucionCero.IdEvolucion"
+                v-if="(form.IdEvolucion != evolucionCeroAtencion.IdEvolucion || evolucion.IdTipoServicio == IdServicioHospi) && (evolucion.SeHospitaliza=='NO' || evolucion.IdAtencion != estanciaActual.IdAtencion)"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
                 class="info"
@@ -190,7 +228,7 @@
             </v-btn>
 
             <v-btn
-                v-if="form.IdEvolucion == evolucionCero.IdEvolucion"
+                v-if="form.IdEvolucion == evolucionCeroAtencion.IdEvolucion && evolucion.IdTipoServicio != IdServicioHospi && evolucionCeroAtencion.SeHospitaliza=='NO'"
                 @click="printHistoria()"
                 title="Historia de emergencia"
                 class="emergencia"
@@ -225,15 +263,16 @@
 <script>
 import ExamenFisico from './ExamenFisico.vue'
 import EvolucionSV from './EvolucionSV.vue'
-import { mapState } from 'vuex'
+import { mapState, mapGetters } from 'vuex'
 // import HistoriaEmergencia from './../Atencion/HistoriaEmergencia.vue'
 export default {
     props: {
         evolucionCero: { type: Object, default: () => {} },
-        esEvolucionCero: { type: Boolean, default: false },
+        //esEvolucionCero: { type: Boolean, default: false },
         esEvolucionActual: { type: Boolean, default: false },
         readMode: { type: Boolean, default: false },
         evoluciones: { type: Array, default: () => [] },
+        evolucion: { type: Object, default: () => {} }, //add
     },
 
     components: {
@@ -283,15 +322,36 @@ export default {
                 Transfusiones: {},
                 GeneraNuevoIngreso: false,
                 GeneraEnfermedadActual: false,
+                SeHospitaliza: 'NO', // add  
             }),
+            IdServicioHospi: 3,
         }
     },
 
     computed: {
         ...mapState({
             medicos: state => state.repo.maestras.medicos,
-            evolucion: state => state.emergencia.evolucion.form,
+            //evolucion: state => state.emergencia.evolucion.form,
+            estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
+            //alta: state => state.emergencia.atencion.alta,
         }),
+
+        esHospi(){
+            return this.estanciaActual.IdTipoServicio === IdServicioHospi
+        },
+
+        message(){ //add
+            return `La Hoja de ${this.esEvolucionCero ? (this.esHospi ? 'Evolución' :'Historia Clínica ') : 'Evolución '} se imprimirá en la opción Egreso`
+        },
+
+        evolucionCeroAtencion() {
+            return this.$store.getters['emergencia/atencion/GET_EVOLUCION_CERO_ATENCION'](this.form.IdAtencion);
+        },
+
+        esEvolucionCero(){
+            return this.evolucion.IdEvolucion == this.evolucionCeroAtencion.IdEvolucion
+        }
+
     },
 
     methods: {
@@ -426,6 +486,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+    .custom-label >>> .v-label {
+        margin-bottom: 0 !important;
+    }
 </style>

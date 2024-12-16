@@ -89,6 +89,7 @@ use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\FinanciamientoCatalogoServicio;
 use App\SIGH\Models\Common\Servicio as CommonServicio;
+use App\SIGH\Models\Farmacia\Almacen;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Facturacion\Models\CatalogoServicioSeccion;
@@ -199,6 +200,7 @@ class CommonController extends Controller
                 'Descripcion' => $item->Descripcion,
             ];
         });
+        $data['farmacias'] = Almacen::where('esFarmacia','1')->displaySelect();
 
         return response()->json(['data' => $data]);
     }
@@ -389,7 +391,7 @@ class CommonController extends Controller
         $meta['tiposSexo'] = TipoSexoMaestro::displaySelect();
 
         $meta['areas'] = EmpleadoLugarTrabajo::areas();
-        $meta['roles'] = Rol::orderBy('Nombre')->displaySelect();
+        $meta['roles'] = Rol::where('Estado',true)->orderBy('Nombre')->displaySelect();
         $meta['cargos'] = TipoCargo::orderBy('Cargo')->displaySelect();
         $meta['departamentos'] = DepartamentoHospital::query()
             ->with(['Especialidades' => function ($query) {
@@ -961,6 +963,7 @@ class CommonController extends Controller
         $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
+    
     public function getMetaSelectFormDepartamentos($request)
     {
         // $data['tipoSubsectorOptions'] = Subsector::displaySelect();

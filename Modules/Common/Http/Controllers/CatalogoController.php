@@ -6,12 +6,15 @@ use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Common\Http\Requests\CatalagoPaquetesRequest;
 use Modules\Common\Http\Resources\CatalogoPaqueteBuscarResource;
+use Modules\Common\Models\Consultorio;
 
 class CatalogoController extends Controller
 {
-    public function catalogoPaquetes(Request $request)
+    public function catalogoPaquetes(CatalagoPaquetesRequest $request)
     {
+        
         if($request->IdPuntoCarga==PuntoCarga::FARMACIA) {
             $data = CatalogoPaquete::where('IdPuntoCarga', $request->IdPuntoCarga)
             ->when($request->search, function($query) use($request) {

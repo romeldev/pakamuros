@@ -33,11 +33,9 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
             });
         });
         //Atenciones de laboratorio
-        Route::group(['prefix' => 'atenciones'], function () {
-            Route::get('filter', 'AtencionDiariaController@filter');
-            Route::get('records', 'AtencionDiariaController@records');
-            Route::get('excel', 'AtencionDiariaController@excel');
-        });
+        Route::get('atenciones', 'AtencionDiariaController@index');
+        Route::get('atenciones/export', 'AtencionDiariaController@export');
+
         Route::get('consolidado-mensual-by-paciente', 'ConsolidadoMensualController@ConsolidadoExamenesPaciente');
         Route::get('consumo_cuenta', 'ConsumoCuenta@ConsumoCuenta');
     });
@@ -70,5 +68,6 @@ Route::group(['prefix' => 'lab', 'middleware' => 'auth'], function () {
     //REPORTS
     Route::group(['prefix' => 'reporte', 'namespace' => 'Reports'], function () {
         Route::get('resultados', 'ResultadosController@export');
+        Route::get('produccion_area', 'ProduccionPorAreaController@produccionPorAreaExcel');
     });
 });

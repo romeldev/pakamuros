@@ -10,7 +10,7 @@
             </v-card-title>
             <v-card-text>
                 <v-row dense>
-                    <v-col cols="9">
+                    <v-col cols="12">
                         <v-file-input v-model="form.File" label="ARCHIVO" outlined dense show-size
                             accept="application/pdf" @change="handleFileUpload($event)" hide-details="auto"
                             :error-messages="form.errors.get('File')">
@@ -21,6 +21,11 @@
                             label="NOMBRE DE ARCHIVO QUE SE MOSTRARA" outlined
                             :error-messages="form.errors.get('FileName')" @change="changeFileName($event)">
                         </v-text-field>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-textarea v-model="form.Descripcion" dense hide-details="auto" :readonly="!form.File" rows="2"
+                            label="DESCRIPCIÓN" outlined :error-messages="form.errors.get('Descripcion')" max="255">
+                        </v-textarea>
                     </v-col>
                     <v-col cols="12">
                         <v-autocomplete v-model="form.EtiquetasId" :items="meta.etiquetas" dense hide-details="auto"
@@ -38,9 +43,11 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn v-if="action === 'create'" color="primary" @click="save()" :disabled="!form.File" :loading="this.form.busy">GUARDAR</v-btn>
+                <v-btn v-if="action === 'create'" color="primary" @click="save()" :disabled="!form.File"
+                    :loading="this.form.busy">GUARDAR</v-btn>
                 <v-btn v-if="action === 'edit'" color="warning" @click="edit()" :loading="this.form.busy">EDITAR</v-btn>
-                <v-btn v-if="action === 'delete'" color="error" @click="destroy()" :loading="this.form.busy">ELIMINAR</v-btn>
+                <v-btn v-if="action === 'delete'" color="error" @click="destroy()"
+                    :loading="this.form.busy">ELIMINAR</v-btn>
             </v-card-actions>
 
         </v-card>
@@ -60,6 +67,7 @@ export default {
             Uuid: null,
             File: null,
             FileName: null,
+            Descripcion: null,
             EtiquetasId: [],
         }),
     }),

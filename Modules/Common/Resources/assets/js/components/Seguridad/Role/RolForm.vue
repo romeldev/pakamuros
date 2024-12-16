@@ -12,7 +12,7 @@
             <v-card-text>
                 <v-row class="mt-1">
                     <!-- Nombre -->
-                    <v-col cols="12">
+                    <v-col cols="12" md="10">
                         <v-text-field dense outlined
                             label="Nombre"
                             v-model="form.Nombre"
@@ -21,6 +21,16 @@
                             :error-messages="form.errors.get('Nombre')"
                             :readonly="readonly"
                         ></v-text-field>
+                    </v-col>
+
+                    <v-col cols="12" md="2">
+                        <v-switch
+                            class="mt-0 custom-checkbox"
+                            label="Activo"
+                            v-model="form.Estado"
+                            hide-details="auto"
+                            color="indigo"
+                        ></v-switch>
                     </v-col>
 
                     <!-- Cantidad -->
@@ -120,6 +130,7 @@ export default {
                 Modulos: [],
                 Permisos: [],
                 Reportes: [],
+                Estado: true,
             }),
 
             action: null,
@@ -228,6 +239,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
 </style>

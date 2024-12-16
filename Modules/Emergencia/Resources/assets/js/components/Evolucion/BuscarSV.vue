@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="900"
+        scrollable width="980"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -74,7 +74,7 @@ export default {
 
             headers: [
                 { text: '', value: 'actions', align: 'center' },
-                { text: 'ID', value: 'IdSignoVital' },
+                //{ text: 'ID', value: 'IdSignoVital' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Temp', value: 'Temp' },
                 { text: 'Presion', value: 'Presion' },
@@ -84,6 +84,8 @@ export default {
                 { text: 'Sato2', value: 'Sato2' },
                 { text: 'Peso', value: 'Peso' },
                 { text: 'Talla', value: 'Talla' },
+                { text: 'Pab', value: 'Pab' },
+                { text: 'Servicio', value: 'Servicio' },
                 { text: 'Usuario', value: 'Usuario' },
             ],
 

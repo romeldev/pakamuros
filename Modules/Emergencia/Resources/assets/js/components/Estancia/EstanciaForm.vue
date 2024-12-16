@@ -133,10 +133,12 @@ export default {
         ...mapState({
             medicos: (state) => state.repo.maestras.medicos,
             servicios: (state) => state.repo.maestras.servicios,
+            estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
         }),
 
         serviciosEmergencia() {
-            return this.servicios.filter(servicio => servicio.IdTipoServicio==2)
+            //return this.servicios.filter(servicio => servicio.IdTipoServicio==2)
+            return this.servicios.filter(servicio => servicio.IdTipoServicio==this.estanciaActual.IdTipoServicio)
         },
 
         ...mapGetters({

@@ -31,6 +31,8 @@ class CitaResource extends JsonResource
             'HoraSolicitud' => $this->HoraSolicitud,
             'EsCitaAdicional' => $this->EsCitaAdicional,
             'FechaReferencia' => $this->FechaReferencia,
+            'NombreSolicitante' => $this->NombreSolicitante,
+            'Telefono' => $this->Telefono,
 
 
             'IdCuenta' => $this->Atencion->IdCuenta,

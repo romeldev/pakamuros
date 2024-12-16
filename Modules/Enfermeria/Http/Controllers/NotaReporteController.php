@@ -56,7 +56,7 @@ class NotaReporteController extends Controller
             ->where('AtencionesEstanciaHospitalaria.IdAtencion', $atencion->IdAtencion)
             ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
             ->first();
-        $tiposeguro = Estancia::select('ff.descripcion')
+        $tiposeguro = Estancia::select('ff.descripcion','AtencionesEstanciaHospitalaria.IdCama')
             ->join('Atenciones as ate', 'AtencionesEstanciaHospitalaria.IdAtencion', '=', 'ate.IdAtencion')
             ->join('FuentesFinanciamiento as ff', 'ate.IdFuenteFinanciamiento', '=', 'ff.IdFuenteFinanciamiento')
             // ->join('UPServicios as us', 'us.IdUPS', '=', 'e.IdUps')
@@ -140,11 +140,11 @@ class NotaReporteController extends Controller
         $view = view('enfermeria::reports.solicitudInsumo.vistaPrevia', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'));
 
         $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-bottom', '50mm');
-        $pdf->setOption('footer-html', view('enfermeria::reports.solicitudInsumo.notaVistaPrevia', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'))->render());
+        $pdf->setOption('margin-top', '10mm');
+        $pdf->setOption('margin-bottom', '20mm');
+        // $pdf->setOption('footer-html', view('enfermeria::reports.solicitudInsumo.notaVistaPrevia', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'))->render());
         // $pdf->setOption('header-html', view('reports.common.header')->render());
-        $pdf->setOption('header-html', view('enfermeria::reports.solicitudInsumo.headerViP')->render());
+        // $pdf->setOption('header-html', view('enfermeria::reports.solicitudInsumo.headerViP')->render());
 
 
 

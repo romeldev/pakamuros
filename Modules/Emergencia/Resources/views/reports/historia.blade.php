@@ -6,8 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Historia de Emergencia</title>
 
-    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
-    {!! cssInline('css/oficio.css') !!}
+    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
+    {{-- {!! cssInLine('css/oficio.css') !!} --}}
 </head>
 <body>
     @php
@@ -114,12 +114,12 @@
                         <td class="text-bold">F.Nacimiento</td>
                         <td>{{ $paciente->FechaNacimiento? $paciente->FechaNacimiento->format('d/m/Y'): null }}</td>
                     </tr>
-        
+
                     <tr>
                         <td class="text-bold">Telefono</td>
                         <td>{{ $paciente->Telefono }}</td>
                     </tr>
-        
+
                     <tr>
                         <td class="text-bold">Ubigeo</td>
                         <td>{{ $paciente->UbigeoDomicilio }}</td>
@@ -132,7 +132,7 @@
                         <td class="text-bold">Direccion</td>
                         <td>{{ $paciente->DireccionDomicilio }}</td>
                     </tr>
-        
+
                 </table>
             </td>
         </tr>
@@ -263,7 +263,7 @@
             </ul>
         </div>
         {{-- Medicamentos --}}
-        <div style="margin-left: 10px;">
+        {{-- <div style="margin-left: 10px;">
             <div class="text-bold">Medicamentos:</div>
             <ul class="list">
                 @foreach ($medicamentos as $item)
@@ -272,7 +272,7 @@
                     @endif
                 @endforeach
             </ul>
-        </div>
+        </div>--}}
     </div>
 
     <br>
@@ -310,11 +310,14 @@
 
     <br>
     <!-- DESTINO -->
+    @if ($countEvoluciones == 0)
     <div>
         <span class="text-bold">DESTINO DE EGRESADO: </span> {{ $atencion->DestinoAtencion->Descripcion }}
         <br>
         <span class="text-bold">FECHA ALTA: </span> {{ $atencion->FechaEgreso? $atencion->FechaHoraEgreso->format('d/m/Y H:i') : '' }}
     </div>
+    @endif
+    
     <br>
 
     <!-- RESPONSABLE -->

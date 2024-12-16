@@ -64,11 +64,11 @@
                         </td>
                     </tr>
 
-                    <tr>
+                    <!--tr>
                         <th>Estancia Hospitalaria</th>
-                        <!-- <td>{{ $moment( atencion.FechaHoraIngreso ).countdown().toString() }}</td> -->
+                        <td>{{ $moment( atencion.FechaHoraIngreso ).countdown().toString() }}</td>
                         <td>{{ countdown }}</td>
-                    </tr>
+                    </tr-->
                 </tbody>
             </template>
         </v-simple-table>
@@ -93,8 +93,8 @@ export default {
     },
 
     mounted() {
-        this.updateCountdown();
-        this.timer = setInterval(this.updateCountdown, 1000);
+        //this.updateCountdown();
+        //this.timer = setInterval(this.updateCountdown, 1000);
     },
 
     beforeDestroy() {

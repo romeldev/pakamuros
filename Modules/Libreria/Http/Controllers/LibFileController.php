@@ -7,6 +7,7 @@ use Illuminate\Routing\Controller;
 use Modules\Libreria\Http\Resources\LibFileResource;
 use Modules\Libreria\Models\LibFile;
 use Illuminate\Http\Response;
+use Modules\Libreria\Http\Requests\LibFileRequest;
 
 class LibFileController extends Controller
 {
@@ -17,7 +18,7 @@ class LibFileController extends Controller
         return LibFileResource::collection($records);
     }
 
-    public function store(Request $request)
+    public function store(LibFileRequest $request)
     {
         $record = (new LibFile())->saveData($request->all());
         auditSIGH($record, 'A');
@@ -25,7 +26,7 @@ class LibFileController extends Controller
         return response()->json(new LibFileResource($record));
     }
 
-    public function update(Request $request, LibFile $libFile)
+    public function update(LibFileRequest $request, LibFile $libFile)
     {
         $libFile->saveData($request->all());
         auditSIGH($libFile, 'M');

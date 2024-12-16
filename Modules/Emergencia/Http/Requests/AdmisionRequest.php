@@ -4,26 +4,20 @@ namespace Modules\Emergencia\Http\Requests;
 
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AdmisionRequest extends FormRequest
 {
-    /**
-     * Determina si el usuario tiene autorización
-     * @return bool
-     */
+
     public function authorize()
     {
         return true;
     }
 
-    /**
-     *  Reglas de validación que se aplicaran al request
-     * @return array
-     */
     public function rules()
     {
-        $refOrigenes = [21, 22, 35, 55];
+        $refOrigenes = [21/*, 22, 35, 55*/];
 
         $rules = [
             'IdPaciente' => 'required',
@@ -31,13 +25,16 @@ class AdmisionRequest extends FormRequest
             'IdOrigenAtencion' => 'required',
             'IdServicioIngreso' => 'required',
             'IdMedicoIngreso' => 'required',
-            'IdTipoGravedad' => 'required',
             'IdFuenteFinanciamiento' => 'required',
             'IdTipoFinanciamiento' => 'required',
-            'IdCausaExternaMorbilidad' => 'required',
             'IdTipoEdad' => 'required',
             'Edad' => 'required|integer|gte:0',
         ];
+
+        if($this->IdTipoServicio === TipoServicio::EMERGENCIA) {
+            $rules['IdTipoGravedad'] = 'required';
+            $rules['Causas.IdCausaExternaMorbilidad'] = 'required';
+        }
 
         if( in_array($this->IdOrigenAtencion, $refOrigenes) ){
             $rules['IdTipoReferenciaOrigen'] = 'required';
@@ -49,6 +46,11 @@ class AdmisionRequest extends FormRequest
             $rules['FechaHoraIngreso'] = ['date_format:Y-m-d\TH:i', 'before_or_equal:now'];
         }
 
+
+        if($this->IdTipoServicio === TipoServicio::HOSPITALIZACION) {
+            $rules['DiagnosticosIngreso'] = 'required|array|min:1';
+        }
+
         return $rules;
     }
 
@@ -56,13 +58,29 @@ class AdmisionRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                $servicioIngreso = Servicio::find($this->IdServicioIngreso);
+                /*$servicioIngreso = Servicio::find($this->IdServicioIngreso);
                 $paciente = Paciente::find($this->IdPaciente);
 
                 if( $errors = $servicioIngreso->validarSexoYEdad($paciente->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
                     foreach($errors as $key => $message) $validator->errors()->add('IdServicioIngreso', $message);
-                }
+                }*/
+
+                if(!$this->validarSexoEdadEnServicio($validator)) return;
             });
         }
+    }
+
+    public function validarSexoEdadEnServicio($validator){
+
+        $servicioIngreso = Servicio::find($this->IdServicioIngreso);
+        $paciente = Paciente::find($this->IdPaciente);
+
+        if( $errors = $servicioIngreso->validarSexoYEdad($paciente->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
+            foreach($errors as $key => $message){
+                $validator->errors()->add('IdServicioIngreso', $message);
+            }
+            return false; 
+        }
+        return true;
     }
 }

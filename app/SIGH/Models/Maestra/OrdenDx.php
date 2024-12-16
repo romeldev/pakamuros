@@ -22,7 +22,6 @@ class OrdenDx extends ModelSIGH {
             return [
                 'value' => $item->IdOrdenDx,
                 'text'  => $item->Descripcion,
-                'text2'  => $item->Codigo.' = '.$item->Descripcion,
             ];
         });
     }

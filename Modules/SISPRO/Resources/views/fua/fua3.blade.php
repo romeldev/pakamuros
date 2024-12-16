@@ -4,20 +4,28 @@
     $FAteAnio = $fua->FechaAtencion->format('Y');
     $FAteHora = $fua->FechaAtencion->format('H:i');
 
-
-    if($esManual){
-        $FAteDia = null;
-        $FAteMes = null;
-        $FAteAnio = null;
-        $FAteHora = null;
-    }
-
     $AteUps = $fua->CodigoUps;
     $CodPres = $fua->CodigoPrestacion;
 
     $CodPresServicio = $fua->Servicio->Descripcion;
 
     $EsAtencionDirecta = $fua->IdModalidadAtencion==1? 'X': null;
+
+    if($esManual){
+        $FAteDia = null;
+        $FAteMes = null;
+        $FAteAnio = null;
+        $FAteHora = null;
+        // add
+        if(in_array($fua->Atencion->IdTipoServicio,[2,3])){ // emergencia y hospi
+            $AteUps = null;
+            $EsAtencionDirecta = null;
+            $CodPres = null;
+            $CodPresServicio = null;
+        }
+        // fin add
+    }
+
 @endphp
 <table>
     <tr>

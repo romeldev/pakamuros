@@ -21,6 +21,7 @@
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
             :atencion="atencion"
+            :IdServicio="IdServicio"
             :diagnosticos="diagnosticos"
         />
     </div>

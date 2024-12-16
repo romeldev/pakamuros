@@ -35,18 +35,36 @@ class AtencionDiagnostico extends ModelSIGH {
         'IdClasificacionDx' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdSubclasificacionDx' => 'integer',
-        
         'idordenDx' => 'integer',
         'IdHisLab' => 'integer',
         'IdHisLab2' => 'integer',
         'IdHisLab3' => 'integer',
-
     ];
 
     protected $attributes = [
         'GrupoHIS' => 0,
         'SubGrupoHIS' => 0,
     ];
+
+    public function getIdOrdenAttribute()
+    {
+        return $this->idordenDx;
+    }
+
+    public function setIdOrdenAttribute($value)
+    {
+        $this->attributes['idordenDx'] = $value;
+    }
+
+    public function getIdTipoAttribute()
+    {
+        return $this->IdSubclasificacionDx;
+    }
+
+    public function setIdTipoAttribute($value)
+    {
+        $this->attributes['IdSubclasificacionDx'] = $value;
+    }
 
     public function atencion()
     {
@@ -63,6 +81,11 @@ class AtencionDiagnostico extends ModelSIGH {
         return $this->belongsTo(SubClasificacionDx::class, 'IdSubclasificacionDx', 'IdSubclasificacionDx')->withDefault();
     }
 
+    public function tipo()
+    {
+        return $this->belongsTo(SubClasificacionDx::class, 'IdSubclasificacionDx', 'IdSubclasificacionDx')->withDefault();
+    }
+
     public function clasificacionDx()
     {
         return $this->belongsTo(ClasificacionDx::class, 'IdClasificacionDx', 'IdClasificacionDx')->withDefault();
@@ -73,6 +96,11 @@ class AtencionDiagnostico extends ModelSIGH {
         return $this->belongsTo(OrdenDx::class, 'idordenDx', 'IdOrdenDx')->withDefault();
     }
 
+    public function orden()
+    {
+        return $this->belongsTo(OrdenDx::class, 'idordenDx', 'IdOrdenDx')->withDefault();
+    }
+    
     public function hisLab()
     {
         return $this->belongsTo(HisLab::class, 'IdHisLab', 'Id')->withDefault();
@@ -116,6 +144,26 @@ class AtencionDiagnostico extends ModelSIGH {
     public function setIdOrdenDxAttribute($value)
     {
         $this->attributes['idordenDx'] = $value;
+    }
+
+    public function getIdClasificacionAttribute()
+    {
+        return $this->attributes['IdClasificacionDx'];
+    }
+
+    public function setIdClasificacionAttribute($value)
+    {
+        $this->attributes['IdClasificacionDx'] = $value;
+    }
+
+    public function getIdSubClasificacionAttribute()
+    {
+        return $this->attributes['IdSubclasificacionDx'];
+    }
+
+    public function setIdSubClasificacionAttribute($value)
+    {
+        $this->attributes['IdSubclasificacionDx'] = $value;
     }
 
     public function getGrupoHisAttribute()
