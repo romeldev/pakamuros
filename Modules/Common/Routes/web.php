@@ -203,4 +203,9 @@ Route::prefix('common')->group(function() {
     Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 
 
+
+    Route::post('fingerprint/view-wsq', 'FingerprintController@viewWsq');
+
+
+
 });

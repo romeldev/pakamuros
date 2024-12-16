@@ -1,17 +1,19 @@
 <template>
 
     <div class="ma-3">
-        <ChatExample />
+        <Huella />
     </div>
 </template>
 
 <script>
 
 import ChatExample from '../components/ChatExample.vue';
+import Huella from '../components/example/huella.vue';
 
 export default {
     components: {
-        ChatExample
+        ChatExample,
+        Huella,
     }
 }
 </script>
