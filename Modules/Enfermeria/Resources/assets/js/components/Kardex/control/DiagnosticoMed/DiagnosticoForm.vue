@@ -32,12 +32,12 @@
                                 <tr v-for="(diagnostico, d) in evolucion.Diagnosticos" :key="`${e}${ev}${d}`">
                                     <!-- Muestra Secuencia, Servicio y MedicoRecibe solo una vez por estancia -->
                                     <template v-if="ev === 0 && d === 0">
-                                        <td :rowspan="estancia.Evoluciones.length * evolucion.Diagnosticos.length">
+                                        <th :rowspan="evoRows(estancia.Evoluciones)">
                                             N°{{ estancia.Secuencia }}<br>
                                             {{ estancia.FechaRegistro | moment('DD/MM/YYYY H:mm')}}<br>
                                             {{ estancia.Servicio }}<br>
                                             {{ estancia.MedicoRecibe }}
-                                        </td>
+                                        </th>
                                     </template>
 
                                     <!-- Muestra Fecha y Médico solo una vez por evolución -->
@@ -121,6 +121,10 @@ export default {
 
         clickItem(item) {
             this.$emit('click:item', item)
+        },
+
+        evoRows(evoluciones) {
+            return evoluciones.reduce((acc, evolucion) => acc + evolucion.Diagnosticos.length, 0)
         },
     }
 }

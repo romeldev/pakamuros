@@ -56,6 +56,7 @@
 </template>
 
 <script>
+import { mapActions } from "vuex";
 export default {
     props: {
         readMode: { type: Boolean, default: false },
@@ -97,6 +98,9 @@ export default {
     },
 
     methods: {
+        ...mapActions({
+            resetState: "enfermeria/kardex/resetState",
+        }),
         clickCrud(action = 'create', item = null, index = null) {
             if (action == 'create') {
                 item = {
@@ -148,6 +152,7 @@ export default {
         },
 
         openRegistro(item) {
+            this.resetState();
             this.loading = true;
             this.$router.push({ name: 'enfermeria.kardex.resumen', params: { id: item.IdKardex } })
         },

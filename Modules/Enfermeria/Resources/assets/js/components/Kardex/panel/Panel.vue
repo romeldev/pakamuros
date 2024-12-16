@@ -122,19 +122,19 @@ export default {
         });
     },
     mounted() {
-        // this.getMaestras()
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
     },
     methods: {
         ...mapActions({
-            // getMaestras: "epidemio/diabetes/FETCH_MAESTRAS",
+            resetState: "enfermeria/kardex/resetState",
         }),
         back() {
             this.navLoading = true;
             this.isNull(this.prevRoute?.name)
-                ? this.$router.push({ name: "enfermeria.atencion.kardex", params: { id: this.registro.IdAtencion } })
-                : this.$router.back();
+            ? this.$router.push({ name: "enfermeria.atencion.kardex", params: { id: this.registro.IdAtencion } })
+            : this.$router.back();
+            this.resetState();
         },
         navigateTo(path) {
             const currentRoute = this.$router.currentRoute

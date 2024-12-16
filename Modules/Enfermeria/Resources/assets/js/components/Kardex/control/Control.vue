@@ -67,7 +67,7 @@ export default {
             try {
                 this.data.errors.clear();
                 this.busy = true
-                let params = this.data;
+                let params = this.data.data();
                 const { data } = await axios.put(`/enfermeria/kardex/${this.data.IdKardex}`, params)
                 this.data.fill(data.data);
                 this.$toast('success', 'Datos de consulta guardados!')

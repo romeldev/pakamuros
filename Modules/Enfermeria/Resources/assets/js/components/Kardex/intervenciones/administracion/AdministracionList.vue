@@ -70,7 +70,7 @@ export default {
         ...mapState({
             data: state => state.enfermeria.kardex.form,
             seguimientos: state => state.enfermeria.kardex.form.Seguimientos || [],
-            medicamentos: state => state.enfermeria.kardex.form.Medicamentos || [],
+            intervenciones: state => state.enfermeria.kardex.form.Intervenciones || [],
         }),
         titleCmp() {
             if (this.isNull(this.IdIntervencion)) return 'EJECUCIONES DE INTERVENCIONES';
@@ -80,7 +80,7 @@ export default {
             return this.seguimientos.find(x => x.IdSeguimiento == this.IdSeguimiento) || {};
         },
         medicamento() {
-            return this.medicamentos.find(x => x.IdIntervencion == this.IdIntervencion) || {};
+            return this.intervenciones.find(x => x.IdIntervencion == this.IdIntervencion) || {};
         },
         administraciones() {
             let filters = this.seguimiento.MedicamentoAdministraciones;

@@ -52,13 +52,13 @@ class KardexController extends Controller
 
     public function update(KardexRequest $request, Kardex $kardex)
     {
-        DB::connection()->beginTransaction();
+        // DB::connection()->beginTransaction();
         try {
             $kardex->saveData($request);
-            DB::connection()->commit();
+            // DB::connection()->commit();
             return new KardexShowResource($kardex);
         } catch (\Exception $e) {
-            DB::connection()->rollBack();
+            // DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }

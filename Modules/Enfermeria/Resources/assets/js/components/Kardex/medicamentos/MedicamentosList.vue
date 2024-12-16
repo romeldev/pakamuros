@@ -36,7 +36,8 @@
                         class="rm-inputline" :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top
                         :readonly="busy || !isNull(items[index].IdMedicamento)"
                         @click:item="handleInsumo($event, index)" @click:clear="clearInsumo(index)"
-                        :search="isNull(items[index].IdInsumo)" :errors="`Medicamentos.${index}.IdInsumo`" />
+                        :search="isNull(items[index].IdInsumo)"
+                        :errors="errors.get(`Medicamentos.${index}.IdInsumo`)" />
                     <span v-else>{{ items[index].Insumo }}</span>
                 </template>
                 <template v-slot:[`item.Via`]="{ index }">
