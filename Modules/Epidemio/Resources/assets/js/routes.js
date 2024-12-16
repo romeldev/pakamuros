@@ -5,6 +5,18 @@ export default [
         component: require('@moduleEpi/views/diabetes/DiabetesView.vue').default,
     },
     {
+        path: "/spa/epi/diabates/reporteFS",
+        name: "epi.diabetes.reporte",
+         component: require('@moduleEpi/views/reporte/SeguimientoView.vue').default,
+
+    },
+    {
+        path: "/spa/epi/diabates/reporteFE",
+        name: "epi.diabetes.reporteFE",
+         component: require('@moduleEpi/views/reporte/SeguimientoView.vue').default,
+
+    },
+    {
         path: "/spa/epi/diabetes/registro/:id",
         component: require('@moduleEpi/views/diabetes/DiabetesPanelView.vue').default,
         children: [
@@ -48,6 +60,9 @@ export default [
                 name: "epi.diabetes.aprobacion",
                 component: require('@moduleEpi/views/diabetes/AprobacionView.vue').default,
             },
+
+         
         ],
+
     },
 ];

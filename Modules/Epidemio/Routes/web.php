@@ -25,4 +25,11 @@ Route::prefix('epidemio')->group(function() {
     Route::put('/diabetes/{cuenta}/adicionales', 'DiabetesController@datosAdicionales');
     Route::put('/diabetes/{cuenta}/send', 'DiabetesController@send');
     Route::apiResource('diabetes', 'DiabetesController')->only(['index', 'show', 'store', 'destroy'])->parameters(['diabetes' => 'diabetes']);
+
+    Route::group(['prefix' => 'reportes'], function () {
+        Route::get('records', 'ReporteDiabetes@records');
+        Route::get('filter', 'ReporteDiabetes@filters');
+      
+    });
+
 });
