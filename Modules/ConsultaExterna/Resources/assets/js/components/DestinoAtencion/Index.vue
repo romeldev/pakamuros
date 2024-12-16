@@ -6,7 +6,7 @@
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
-            Editable {{  !readonly  }}
+            <!-- Editable {{  !readonly  }} -->
             <v-row>
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined type="datetime-local" label="Fecha" v-model="form.FechaHoraEgreso"
@@ -98,18 +98,18 @@
             </div> -->
 
             <v-spacer></v-spacer>
-            <v-btn small
+            <v-btn
                 @click="onDelete()"
                 :loading="deleting"
-                v-if="form.TieneEgreso"
+                v-if="form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
                 color="error">
                 Anular
             </v-btn>
 
-            <v-btn small
+            <v-btn
                 @click="onSave()" 
                 :loading="saving"
-                v-if="!form.TieneEgreso"
+                v-if="!form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
                 color="primary">
                 Guardar
             </v-btn>

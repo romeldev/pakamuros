@@ -11,10 +11,15 @@
             </v-col>
 
             <v-col cols="12">
-                <v-btn color="externa" @click="generateHojaAtencion()">
+
+                <BtnFormatoCe />
+
+
+                <!-- <v-btn color="externa" @click="generateHojaAtencion()">
                     <v-icon left>mdi-printer</v-icon>
                     ATENCION
-                </v-btn>
+                </v-btn> -->
+
                 <v-btn color="info" @click="openFua()" v-if="atencion.IdFua">
                     <v-icon left>mdi-format-line-style</v-icon>
                     FUA
@@ -28,11 +33,13 @@ import { mapState } from 'vuex'
 
 import FiliacionIngreso from './../../components/Filiacion/FiliacionIngreso.vue'
 import FiliacionPaciente from './../../components/Filiacion/FiliacionPaciente.vue'
+import BtnFormatoCe from './../../components/DestinoAtencion/BtnFormatoCe.vue'
 
 export default {
     components: {
         FiliacionIngreso,
         FiliacionPaciente,
+        BtnFormatoCe,
     },
 
     computed: {

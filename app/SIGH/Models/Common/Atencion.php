@@ -1134,7 +1134,7 @@ class Atencion extends ModelSIGH
         $this->saveCondicionPaciente();
 
         // Generar reporte de historia clinica de consulta externa
-        // $this->saveReporteHistoriaCe();
+        $this->saveReporteHistoriaCe();
     }
 
     public function saveCondicionPaciente()
@@ -1163,18 +1163,18 @@ class Atencion extends ModelSIGH
     {
         $this->FechaEgreso = null;
         $this->HoraEgreso = null;
-        $this->IdMedicoEgreso = null;
-        $this->IdServicioEgreso = null;
-        $this->IdDestinoAtencion = null;
+        // $this->IdMedicoEgreso = null;
+        // $this->IdServicioEgreso = null;
+        // $this->IdDestinoAtencion = null;
         $this->save();
 
-        $this->DatosAdicionales->IdTipoReferenciaDestino = null;
-        $this->DatosAdicionales->IdEstablecimientoDestino = null;
-        $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
-        $this->DatosAdicionales->NroReferenciaDestino = null;
+        // $this->DatosAdicionales->IdTipoReferenciaDestino = null;
+        // $this->DatosAdicionales->IdEstablecimientoDestino = null;
+        // $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
+        // $this->DatosAdicionales->NroReferenciaDestino = null;
         $this->DatosAdicionales->save();
 
-        $this->AtencionCe->CitaObservaciones = null;
+        // $this->AtencionCe->CitaObservaciones = null;
         $this->AtencionCe->save();
 
 
@@ -1209,13 +1209,19 @@ class Atencion extends ModelSIGH
         $this->Paciente->DatosAdicionales->save();
         // dd('antecedentes', $this->Paciente->DatosAdicionales->toArray());
 
+
+        // GUARDAR ATENCION CE
+        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+
         // GUARDAR ANAMNESIS
         $data = null;
         if (trim($request['Anamnesis.MotivoConsulta']) != '') $data['MotivoConsulta'] = $request['Anamnesis.MotivoConsulta'];
         if (trim($request['Anamnesis.TiempoEnfermedad']) != '') $data['TiempoEnfermedad'] = $request['Anamnesis.TiempoEnfermedad'];
         if (trim($request['Anamnesis.Relato']) != '') $data['Relato'] = $request['Anamnesis.Relato'];
-        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
-        $this->AtencionCe->CitaMotivo = json_encode($data);
+        if (trim($request['Anamnesis.FuncionesBiologicas']) != '') $data['FuncionesBiologicas'] = $request['Anamnesis.FuncionesBiologicas'];
+
+
+        $this->AtencionCe->CitaMotivo = $data!==null? json_encode($data): null;
         $this->AtencionCe->save();
         // dd('anamnesis', $this->AtencionCe->CitaMotivo);
 
@@ -1231,7 +1237,7 @@ class Atencion extends ModelSIGH
         if (trim($request['EF.Otros']) != '') $data['Otros'] = $request['EF.Otros'];
 
         $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
-        $this->AtencionCe->CitaExamenClinico = json_encode($data);
+        $this->AtencionCe->CitaExamenClinico = $data!==null? json_encode($data): null;
         $this->AtencionCe->save();
         // dd('examen fisico', $this->AtencionCe->CitaExamenClinico);
     }

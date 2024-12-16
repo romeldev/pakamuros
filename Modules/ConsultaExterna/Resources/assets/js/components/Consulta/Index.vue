@@ -74,6 +74,7 @@ export default {
                     MotivoConsulta: null,
                     TiempoEnfermedad: null,
                     Relato: null,
+                    FuncionesBiologicas: null,
                 },
                 EF: {
                     General: null,
@@ -141,6 +142,7 @@ export default {
                             MotivoConsulta: value.Anamnesis?.MotivoConsulta || '',
                             TiempoEnfermedad: value.Anamnesis?.TiempoEnfermedad || '',
                             Relato: value.Anamnesis?.Relato || '',
+                            FuncionesBiologicas: value.Anamnesis?.FuncionesBiologicas || '',
                         },
                         EF: {
                             General: value.EF?.General || '',
@@ -162,6 +164,9 @@ export default {
                             EdadGestacionalDias: value.Gestante?.EdadGestacionalDias || null,
                         }
                     }
+
+                    console.warn(this.formData)
+
                     this.form.fill(JSON.parse(JSON.stringify(this.formData)))
                 }
             }

@@ -15,7 +15,7 @@ trait ReporteHistoriaCe
     public function saveReporteHistoriaCe()
     {
         $this->deleteReporteHistoriaCe();
-        $this->reporteHistoriaCe->Original = base64_encode($this->reporteHistoriaCePdf());
+        $this->reporteHistoriaCe->Original = base64_encode($this->reporteHistoriaCePdf(true));
         $this->reporteHistoriaCe->save();
     }
 
@@ -27,7 +27,7 @@ trait ReporteHistoriaCe
         }
     }
 
-    public function reporteHistoriaCePdf()
+    public function reporteHistoriaCePdf($output = false)
     {
         if($this->reporteHistoriaCe->IdDoc) {
             return $this->reporteHistoriaCe->inline();
@@ -69,6 +69,11 @@ trait ReporteHistoriaCe
         $pdf->setOption('margin-bottom', '20mm');
         $pdf->setOption('footer-left', '');
         $pdf->loadHTML($html);
-        return $pdf->inline("HISTORIA - CE.pdf");
+
+        if(!$output) {
+            return $pdf->inline("HISTORIA - CE.pdf");
+        }else {
+            return $pdf->output();
+        }
     }
 }

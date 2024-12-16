@@ -8,7 +8,7 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12">
-                    <v-textarea dense outlined rows="2"
+                    <v-textarea dense outlined rows="1"
                         label="Motivo de consulta"
                         v-model="form.Anamnesis.MotivoConsulta"
                         hide-details="auto"
@@ -29,12 +29,23 @@
                 </v-col>
                 <v-col cols="12">
                     <v-textarea dense outlined rows="3"
-                        label="Relato"
+                        label="Síntomas y signos"
                         v-model="form.Anamnesis.Relato"
                         hide-details="auto"
                         :error="form.errors.has('Anamnesis.Relato')"
                         :error-messages="form.errors.get('Anamnesis.Relato')"
                         :readonly="readonly"
+                    ></v-textarea>
+                </v-col>
+                <v-col cols="12">
+                    <v-textarea dense outlined rows="1"
+                        label="Funciones biológicas"
+                        v-model="form.Anamnesis.FuncionesBiologicas"
+                        hide-details="auto"
+                        :error="form.errors.has('Anamnesis.FuncionesBiologicas')"
+                        :error-messages="form.errors.get('Anamnesis.FuncionesBiologicas')"
+                        :readonly="readonly"
+                        placeholder="Sueño, diuresis, deyecciones..."
                     ></v-textarea>
                 </v-col>
             </v-row>
@@ -52,7 +63,8 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-edit-outline',
-            title: 'ANAMNESIS',
+            // title: 'ANAMNESIS',
+            title: 'ENFERMEDAD ACTUAL',
         }
     },
 }

@@ -80,6 +80,20 @@ class FirmaController extends Controller
             $fileName = $doc->IdDoc.'.pdf';
             $content = base64_decode($doc->Firmado?? $doc->Original);
 
+            // devolver pdf de la url
+            // $url = "https://pdfobject.com/pdf/sample.pdf";
+            // $content = file_get_contents($url);
+
+
+            header("Content-Type: application/pdf");
+            header("Content-Disposition: inline; filename=\"sample.pdf\"");
+            header("Content-Length: " . strlen($content));
+
+            // Imprimir el contenido del PDF
+            echo $content;
+            exit;
+
+
             return response($content)
                 ->header('Content-Type', 'application/pdf')
                 ->header('Content-Disposition', 'inline; filename="'.$fileName.'"');
@@ -133,12 +147,12 @@ class FirmaController extends Controller
 
         $fileExt = pathinfo($filename, PATHINFO_EXTENSION);
 
-        // \Log::info('Save pdf', [
-        //     'ext' => $ext,
-        //     'filename' => $filename,
-        //     'metaDocs' => $metaDocs->first()->IdDoc,
-        //     'fileExt' => $fileExt,
-        // ]);
+        \Log::info('Save pdf', [
+            'ext' => $ext,
+            'filename' => $filename,
+            'metaDocs' => $metaDocs->first()->IdDoc,
+            'fileExt' => $fileExt,
+        ]);
 
         if( strtoupper($fileExt) === 'PDF') {
 

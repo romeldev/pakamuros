@@ -29,7 +29,7 @@
 
     {{-- TITULO --}}
     <div class="text-center">
-        <div style="font-size: 22px;" class="text-bold">HISTORIA DE CONSULTA EXTERNA</div>
+        <div style="font-size: 22px;" class="text-bold">HISTORIA CLÍNICA DE CONSULTA EXTERNA</div>
     </div>
 
     <ol class="list list-bold-marker">
@@ -112,16 +112,19 @@
         </li>
         {{-- ANAMNESIS --}}
         <li style="margin-top: 12px;">
-            <div class="text-bold">ANAMNESIS</div>
+            <div class="text-bold">ENFERMEDAD ACTUAL</div>
             <div>
                 <div>
-                    <b>Motivo de consulta:</b> {{ $consulta->CitaMotivoJson->MotivoConsulta }}
+                    <b>Motivo de consulta:</b> {{ $consulta->CitaMotivoJson->MotivoConsulta?? '' }}
                 </div>
                 <div>
-                    <b>Tiempo de efermedad:</b> {{ $consulta->CitaMotivoJson->TiempoEnfermedad }}
+                    <b>Tiempo de efermedad:</b> {{ $consulta->CitaMotivoJson->TiempoEnfermedad?? '' }}
                 </div>
                 <div>
-                    <b>Enfermedad actual:</b> {{ $consulta->CitaMotivoJson->Relato }}
+                    <b>Síntomas y signos:</b> {{ $consulta->CitaMotivoJson->Relato?? '' }}
+                </div>
+                <div>
+                    <b>Funciones biológicas:</b> {{ $consulta->CitaMotivoJson->FuncionesBiologicas?? '' }}
                 </div>
 
                 @if ($atencion->paciente->IdTipoSexo == 2)
