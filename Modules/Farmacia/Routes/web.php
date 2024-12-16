@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'farmacia'], function () {
     Route::get('common', 'CommonController@index');
+    Route::get('buscar-catalago', 'CommonController@insumos_filtro');
+
 
     Route::group(['prefix' => 'reporte'], function () {
         Route::get('ici_diario', 'FarmaciaReporteController@reporte_ici_diario');
@@ -64,15 +66,25 @@ Route::group(['prefix' => 'farmacia'], function () {
         //Saldos Calc
         Route::get('saldos', 'SaldoLoteCalcController@index');
         Route::get('saldos/export/{format}', 'SaldoLoteCalcController@export');
+        //conceptos
+        Route::get('conceptos', 'ConceptoController@index');
+        //informe de consumo integrado
+        Route::get('informe-consumo-integrado', 'InformeConsumoIntegradoController@index');
+        Route::get('informe-consumo-integrado/export/{format}', 'InformeConsumoIntegradoController@export');
+        //ici pecoseo
+        Route::get('ici-pecoseo', 'ICIPecoseoController@index');
+        Route::get('ici-pecoseo/export/{format}', 'ICIPecoseoController@export');
     });
 
     //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA
-    Route::group(['prefix' => 'movimientos', 'namespace' => 'Reportes'], function () {
-        Route::get('records', 'MovimientoController@records');
-        Route::get('filter', 'MovimientoController@filters');
-        Route::get('{type}', 'MovimientoController@donwload');
-        Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
-    });
+    Route::apiResource('movimientos', 'Reportes\MovimientoController')->only(['index'])->parameters(['movimientos' => 'movimientos']);
+    Route::get('movimientos/export/{format}', 'Reportes\MovimientoController@export');
+    Route::post('movimientos/notificacionVencidos', 'Reportes\MovimientoController@movimientosVencidos');
+    // Route::group(['prefix' => 'movimientos', 'namespace' => 'Reportes'], function () {
+    //     Route::get('records', 'MovimientoController@records');
+    //     Route::get('filter', 'MovimientoController@filters');
+    //     Route::get('{type}', 'MovimientoController@donwload');
+    // });
 
     Route::apiResource('venta', 'VentaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['venta' => 'venta']);
     Route::get('venta/{venta}/ticket', 'VentaController@ticket');
@@ -110,6 +122,10 @@ Route::group(['prefix' => 'farmacia'], function () {
     Route::get('intervencion-sanitaria/{salida}/{formato}', 'IntervencionSanitariaController@export');
     Route::apiResource('dependencia', 'DependenciaController')->only(['index', 'update', 'store', 'destroy'])->parameters(['dependencia' => 'dependencia']);
     Route::apiResource('almacen', 'FarmaciaController')->only(['index', 'update', 'store', 'destroy'])->parameters(['almacens' => 'almacens']);
+
+    Route::apiResource('precio', 'PrecioController')->only(['index', 'update', 'store', 'destroy'])->parameters(['precios' => 'precios']);
+
+
     //donacion
     Route::apiResource('donacion', 'DonacionController')->only(['index', 'store', 'show', 'destroy'])->parameters(['donacion' => 'donacion']);
     Route::get('donacion/{salida}/{formato}', 'DonacionController@export');
@@ -118,5 +134,6 @@ Route::group(['prefix' => 'farmacia'], function () {
     Route::group(['prefix' => 'tools'], function () {
         Route::apiResource('regenerar', 'RegenerarController')->only(['index', 'store', 'show', 'update'])->parameters(['regenerar' => 'regenerar']);
         Route::get('fix-negativos', 'RegenerarController@fixNegativos');
+        Route::get('fix-devoluciones', 'TestController@fix');
     });
 });

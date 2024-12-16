@@ -10,6 +10,8 @@ class OrigenAtencion extends ModelSIGH {
 
     protected $primaryKey = 'IdOrigenAtencion';
 
+    const CONSULTA_EXTERNA = 30;
+
     protected $fillable = [
         'Codigo',
         'Descripcion',

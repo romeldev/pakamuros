@@ -46,6 +46,11 @@ class RecetaDetalleFarm extends RecetaDetalle {
         return $this->belongsTo(RecetaFrecuencia::class, 'IdFrecuencia', 'IdFrecuencia')->withDefault();
     }
 
+    public function frecuenciaModel()
+    {
+        return $this->belongsTo(RecetaFrecuencia::class, 'IdFrecuencia', 'IdFrecuencia')->withDefault();
+    }
+
     public function kardexRegistros()
     {
         return $this->hasMany(KardexRegistro::class,
@@ -94,6 +99,33 @@ class RecetaDetalleFarm extends RecetaDetalle {
 
             if($this->DuracionTratamiento){
                 $indicacion .= " por {$this->DuracionTratamiento}";
+            }
+        }
+
+        return $indicacion;
+    }
+
+    public function getIndicacionEvoAttribute()
+    {
+        $indicacion = null;
+        $receta = $this->Receta;
+        if($receta->TipoProducto == 0){
+            $item = $this->Item;
+            if (!$receta->RecetaInterna) {
+                $frecuencia = $this->observaciones;
+                $indicacion = $item->Nombre;
+                $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}";
+                $indicacion .= " {$frecuencia}";
+
+                if($this->IdViaAdministracion){
+                    $indicacion .= ", vía {$this->Via->Descripcion}";
+                }
+
+                if($this->DuracionTratamiento){
+                    $indicacion .= " por {$this->DuracionTratamiento}";
+                }
+            }else {
+                $indicacion = $item->Nombre.': ';
             }
         }
 

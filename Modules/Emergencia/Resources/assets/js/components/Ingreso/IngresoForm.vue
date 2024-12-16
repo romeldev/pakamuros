@@ -436,7 +436,24 @@ export default {
             this.paciente = {}
         },
 
-        async onSubmit() {
+        async onSubmit(){
+
+            this.saving = true
+            this.action == 'create' ? await this.validarUnicoIngresoEnElDiaAlServicio() : ''
+            if(this.action == 'create' && this.validarUnicoIngreso.exist){
+                const message = `El Paciente ya tiene ingreso durante el día, N° Cuenta: ${this.validarUnicoIngreso.data.cuenta.IdCuentaAtencion}`
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: "",
+                    message: message,
+                    callback: () => {
+                        this.submit()
+                    },
+                });
+            }else  await this.submit()
+            this.saving = false
+        },
+
+        async submit() {
             try {
                 this.saving = true
                 this.form.clear()
@@ -517,13 +534,13 @@ export default {
 
                 if(persona) {
                     this.form.Edad = persona.Edad
-                    this.form.IdTipoEdad = persona.IdTipoEdad
+                    this.form.IdTipoEdad = persona.IdTipoEdad ?? 1
                     this.form.IdTipoSexo = persona.IdTipoSexo
                     this.form.ApellidoPaterno = persona.ApellidoPaterno
                     this.form.ApellidoMaterno = persona.ApellidoMaterno
                     this.form.Nombres = [persona.PrimerNombre, persona.SegundoNombre, persona.TercerNombre].join(' ')
 
-                    this.form.FechaNacimiento = this.$moment(persona.FechaNacimiento).format('YYYY-MM-DD')
+                    this.form.FechaNacimiento = persona.FechaNacimiento? this.$moment(persona.FechaNacimiento).format('YYYY-MM-DD'): null
                     this.consultaFiliacionSis()
                 }else {
                     this.$toast('warning', 'No se encontraron resultados');
@@ -555,7 +572,7 @@ export default {
                 this.form.Filiacion = {}
                 this.loadingFiliacion = true
                 this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorDocumento'
-                this.$refs.ConsultaFiliacion.form.TipoDocumento = this.form.IdDocIdentidad
+                this.$refs.ConsultaFiliacion.form.TipoDocumento = this.getCodigoSIS(this.form.IdDocIdentidad) ?? this.form.IdDocIdentidad 
                 this.$refs.ConsultaFiliacion.form.NroDocumento = this.form.NroDocumento
                 await this.$refs.ConsultaFiliacion.getData();
                 this.$refs.ConsultaFiliacion.clickAccept();
@@ -564,6 +581,28 @@ export default {
             } finally {
                 this.loadingFiliacion = false
             }
+        },
+
+        getCodigoSIS($value){
+            const doc = this.meta.documentosIdentidad.find(doc => doc.value == $value)
+            return doc.codigoSis
+        },
+
+        async validarUnicoIngresoEnElDiaAlServicio(){
+            try {
+                const params = {
+                NroDocumento: this.form.NroDocumento,
+                IdDocIdentidad: this.form.IdDocIdentidad,   
+            }
+            const { data } = await axios.get(`/emergencia/admisiones/buscar/unico-ingreso`,{params})
+            this.validarUnicoIngreso = data
+                
+            } catch (error) {
+                this.$toast('error', error.message)
+                this.saving = false
+            } finally{
+            }
+            
         },
     }
 }

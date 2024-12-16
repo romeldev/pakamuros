@@ -12,6 +12,8 @@ class DocIdentidad extends ModelSIGH {
     protected $primaryKey = 'IdDocIdentidad';
 
     const DNI = 1;
+    const CARNET_EXT = 2;
+    const SIN_DOCUMENTO = 0;
 
     protected $fillable = [
         'Descripcion',
@@ -19,6 +21,7 @@ class DocIdentidad extends ModelSIGH {
         'CodigoHIS',
         'CodigoSIS',
         'CodigoRefcon',
+        'CodigoDiabetes',
     ];
 
     protected $casts = [
@@ -32,7 +35,8 @@ class DocIdentidad extends ModelSIGH {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdDocIdentidad,
-                'text'  => $item->Descripcion
+                'text'  => $item->Descripcion,
+                'codigoSis' => $item->CodigoSIS
             ];
         });
     }

@@ -87,7 +87,9 @@ use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\FinanciamientoCatalogoServicio;
 use App\SIGH\Models\Common\Servicio as CommonServicio;
+use App\SIGH\Models\Farmacia\Almacen;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Facturacion\Models\CatalogoServicioSeccion;
@@ -107,8 +109,13 @@ use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
+use Modules\Almacen\Models\Producto;
+use Modules\Common\Models\CajaCaja;
+use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
+
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RptIndicador;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
@@ -140,6 +147,47 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    private function getMetaCajaCajaForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['TipoComprobante'] = ModelsTipoComprobante::displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaNroDocumentoForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['CajaCaja'] = CajaCaja::displaySelect();
+        $data['TipoComprobante'] = ModelsTipoComprobante::displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
+
+    // Para factura catalogo paquete -----------------------------------------------------------------
+
+    public function getPuntoCargaForm(Request $request)
+    {
+        $data['PuntoCarga'] = PuntoCarga::whereIn('IdPuntoCarga', [2, 3, 5, 11, 20, 21, 22, 23, 2040])->displaySelect();
+
+        return response()->json(['data' => $data]);
+    }
+    //-------------------------------------------------------------------------------------------------
+
+    private function getMetaFactServiciosHospitalForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['FinanciamientoCatalogo'] = CajaCaja::displaySelect();
+        $data['Producto'] = TipoComprobante::displaySelect();
+        $data['TipoFinanciamiento'] = Servicio::displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
     private function getMetaConsultorioForm(Request $request)
     {
 
@@ -152,6 +200,7 @@ class CommonController extends Controller
                 'Descripcion' => $item->Descripcion,
             ];
         });
+        $data['farmacias'] = Almacen::where('esFarmacia','1')->displaySelect();
 
         return response()->json(['data' => $data]);
     }
@@ -222,6 +271,21 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
+
+    public function getMedicamentosPorPuntoCarga(Request $request)
+    {
+        $idPuntoCarga = $request->input('idPuntoCarga');
+
+        $servicios = DB::table('FactCatalogoServiciosPtos AS f')
+            ->join('FactCatalogoServicios AS s', 'f.IdProducto', '=', 's.IdProducto')
+            ->select('f.*', 's.Nombre')
+            ->where('f.IdPuntoCarga', $idPuntoCarga)
+            ->orderBy('f.IdPuntoCarga', 'asc')
+            ->get();
+
+        return response()->json(['servicios' => $servicios]);
+    }
+
     private function getMetaUpsForm($request)
     {
         $meta['departamentosHospitalOptions'] = ModelsDepartamentoHospital::displaySelect();
@@ -286,7 +350,7 @@ class CommonController extends Controller
     {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento',1)->displaySelect();
 
         return response()->json($meta);
     }
@@ -327,7 +391,7 @@ class CommonController extends Controller
         $meta['tiposSexo'] = TipoSexoMaestro::displaySelect();
 
         $meta['areas'] = EmpleadoLugarTrabajo::areas();
-        $meta['roles'] = Rol::orderBy('Nombre')->displaySelect();
+        $meta['roles'] = Rol::where('Estado',true)->orderBy('Nombre')->displaySelect();
         $meta['cargos'] = TipoCargo::orderBy('Cargo')->displaySelect();
         $meta['departamentos'] = DepartamentoHospital::query()
             ->with(['Especialidades' => function ($query) {
@@ -733,6 +797,18 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    public function getMetaDocIdentidad(Request $request)
+    {
+        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get()->map(function ($item) {
+            return [
+                'value' => $item->IdDocIdentidad,
+                'text' => $item->Descripcion
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+    }
+
     public function getMetaSignosVitalesForm($request)
     {
         $data['valoresNormales'] = TriajeValorNormal::all();
@@ -887,6 +963,7 @@ class CommonController extends Controller
         $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
+    
     public function getMetaSelectFormDepartamentos($request)
     {
         // $data['tipoSubsectorOptions'] = Subsector::displaySelect();
@@ -1050,4 +1127,11 @@ class CommonController extends Controller
 
         return response()->json($data);
     }
+
+    public function getPublicIp()
+    {
+        $data['ip'] = file_get_contents('https://api64.ipify.org');
+        return response()->json(['data' => $data]);
+    }
+
 }

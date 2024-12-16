@@ -2,10 +2,16 @@ version: '3.8'
 services:
 
     web:
-        container_name: pakamuros.web
+        container_name: pk.web
         restart: on-failure
         working_dir: /var/www/html/pakamuros
+        environment:
+            - COMPOSER_HOME=/var/www/html/pakamuros/.composer
         volumes:
+            # - /root/.ssh:/root/.ssh
+            - ./ssh:/root/.ssh
+            - ./ssh:/var/www/.ssh
+            - ./ssh:/var/www/pakamuros/html/.ssh
             - ./:/var/www/html/pakamuros
             - ./docker/apache-conf/pakamuros.conf:/etc/apache2/sites-available/000-default.conf
             - ./docker/apache-conf/openssl.cnf:/etc/ssl/openssl.cnf
@@ -20,7 +26,7 @@ services:
             - dockernet
 
     scheduling:
-        container_name: pakamuros.scheduling
+        container_name: pk.scheduling
         build: ./docker/scheduling
         working_dir: /var/www/html/pakamuros
         volumes:
@@ -31,7 +37,7 @@ services:
         restart: always
 
     supervisor:
-        container_name: pakamuros.supervisor
+        container_name: pk.supervisor
         build: ./docker/supervisor
         working_dir: /var/www/html/pakamuros
         volumes:

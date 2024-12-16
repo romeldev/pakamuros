@@ -4,6 +4,8 @@
 /public/storage
 /storage/*.key
 /storage/fonts
+/bootstrap/cache/*
+!bootstrap/cache/.gitignore
 /vendor
 .env
 .env.backup
@@ -17,3 +19,8 @@ yarn-error.log
 /docker/supervisor/logs/*.log.*
 /docker/scheduling/logs/*.log
 /docker/scheduling/logs/*.log.*
+docker-compose.yml
+
+
+/certs/*
+!/certs/.gitkeep

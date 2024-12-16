@@ -4,6 +4,8 @@ namespace Modules\Common\Models;
 
 use App\Models\Servicio;
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\ServicioCodPrestacional;
+use App\SIGH\Models\Farmacia\Almacen;
 use Modules\Common\Models\ServicioV;
 use Modules\Facturacion\Models\PuntoCarga;
 use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
@@ -48,6 +50,8 @@ class Consultorio  extends ModelSIGH
         'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
         'GeneraFuaEnBuzon',
+        'HisProgramas',
+        'IdsFarmacia',
     ];
 
     protected $casts = [
@@ -79,6 +83,7 @@ class Consultorio  extends ModelSIGH
         'TiempoPromedioAtencion' => 'integer',
         'SincronizaLab'=>'boolean',
         'GeneraFuaEnBuzon'=>'boolean',
+        'HisProgramas' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -110,6 +115,11 @@ class Consultorio  extends ModelSIGH
     {
         return $this->belongsToMany(ServicioSis::class, 'SIGH.dbo.ServiciosCodPrestacional', 'idservicio', 'FuaCodigoPrestacion', 'IdConsultorio', 'IdServicio');
         // return $this->belongsToMany(CatalogoBien::class, 'RecetaDetalle',                    'idReceta',    'idItem',        'idReceta',            'IdProducto')
+    }
+
+    public function getFarmaciasAttribute(){
+        $ids =  explode(";", $this->IdsFarmacia);
+        return !empty($this->IdsFarmacia) ? Almacen::whereIn('idAlmacen',$ids)->get() : collect([]);
     }
 
     public function saveData($request)
@@ -145,7 +155,8 @@ class Consultorio  extends ModelSIGH
         $this->GeneraFuaEnBuzon = $request->GeneraFuaEnBuzon;
         $this->SincronizaLab=$request->SincronizaLab;
         $this->GeneraOrden = $request->GeneraOrden;
-
+        $this->HisProgramas = $request->HisProgramas;
+        $this->IdsFarmacia = $this->getFarmacias($request->Farmacias);
         $this->save();
 
         $this->saveServicios($request);
@@ -158,6 +169,20 @@ class Consultorio  extends ModelSIGH
     public function saveServiciosSis($data)
     {
         $data = collect($data);
+
+        $codigos = $data->map(function($row){
+            return [
+                'idServicio' => $this->IdConsultorio,
+                'nombre' => $this->Nombre,
+                'FuaCodigoPrestacion' => $row['Codigo'],
+
+            ];
+        });
+
+        ServicioCodPrestacional::where('idservicio', $this->IdConsultorio)->delete();
+        ServicioCodPrestacional::insert($codigos->toArray());
+        return;
+
 
         $data = $data->mapWithKeys(function($row){
             return [
@@ -193,6 +218,12 @@ class Consultorio  extends ModelSIGH
         }else {
             $this->PuntoCarga()->delete();
         }
+    }
+
+    public function getFarmacias($data){
+
+        $ids = collect($data)->pluck('IdFarmacia')->implode(';');
+        return $ids == '' ? null : $ids;
     }
 
     public function deleteData()

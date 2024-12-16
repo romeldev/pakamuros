@@ -36,6 +36,7 @@ use Modules\Emergencia\Models\AtencionAlta;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeDiagnostico;
+use App\SIGH\Models\Maestra\TipoServicio;
 
 class AtencionController extends Controller
 {
@@ -51,7 +52,11 @@ class AtencionController extends Controller
             'EstanciaActual.Servicio',
             'EstanciaActual.MedicoRecibe.Empleado',
         ])
-        ->where('IdTipoServicio', [2, 4]) //emergencia
+        ->when($request->IdTipoServicio, function($query) use($request) {
+            $query->where('IdTipoServicio', $request->IdTipoServicio);
+        }, function($query){
+            $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]);
+        })
         ->where('EsPacienteExterno', '<>', 1);
 
         $query->when($request->Fecha, function($query) use($request){
@@ -184,6 +189,7 @@ class AtencionController extends Controller
 
                     'Procedimientos.Producto',
                     'Procedimientos.Diagnostico',
+                    'EvolucionIndicaciones',
                 ]);
             },
         ]);
@@ -372,6 +378,7 @@ class AtencionController extends Controller
         ]);
 
         $evolucion = $atencion->EvolucionCero;
+        $countEvoluciones = count($atencion->Evoluciones);
 
         $evolucion->load([
             'EvolucionDiagnosticos.Diagnostico',
@@ -388,7 +395,7 @@ class AtencionController extends Controller
 
         ]);
 
-        $view = view('emergencia::reports.historia', compact('atencion', 'evolucion'))->render();
+        $view = view('emergencia::reports.historia', compact('atencion', 'evolucion','countEvoluciones'))->render();
         if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
@@ -575,6 +582,9 @@ class AtencionController extends Controller
 
     public function recibirPaciente(Request $request, Atencion $atencion)
     {
+        $request->validate([
+            'IdMedico' => 'required'
+        ]);
         DB::connection('sigh')->beginTransaction();
         try {
             $estancia = Estancia::find($request->IdEstancia);
@@ -586,5 +596,65 @@ class AtencionController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function informeMedico(Request $request, Atencion $atencion)
+    {   
+        $title = 'INFORME MÉDICO';
+        $view = view('emergencia::reports.informe-medico', compact('atencion','title'))->render();
+        //if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function historiaAll(Request $request, Atencion $atencion)
+    {
+        $atencion->load([
+            'AtencionDiagnosticosEgreso.Diagnostico',
+            'AtencionDiagnosticosEgreso.SubClasificacionDx',
+        ]);
+
+        //$evolucion = $atencion->EvolucionCero;
+        $evoluciones = $atencion->Evoluciones;
+
+        //$evolucion->load([
+        $evoluciones->load([
+            'EvolucionDiagnosticos.Diagnostico',
+            'EvolucionDiagnosticos.SubClasificacionDx',
+            'RecetasDetallesServ.Item',
+            'RecetasDetallesServ.Diagnostico',
+            'RecetasDetallesServ.RecetaServ.PuntoCarga',
+            'Interconsultas.EspecialidadSolicitada',
+            'Interconsultas.MotivoInterconsulta',
+
+            'RecetasDetallesFarm.Item',
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+
+        ]);
+
+        $evoluciones->sortBy('IdEvolucion');
+
+        $view = view('emergencia::reports.historiaAll', compact('atencion', 'evoluciones'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', ''/*$evolucion->Medico->Empleado->ApellidosNombres*/);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        // $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
     }
 }

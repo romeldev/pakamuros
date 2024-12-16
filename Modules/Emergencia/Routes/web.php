@@ -1,6 +1,11 @@
 <?php
 
-Route::prefix('emergencia')->group(function() {
+Route::prefix('emergencia')->middleware('multi_auth:web,sanctum,api')->group(function() {
+    Route::get('/triajes/{triaje}/test', 'TriajeController@test');
+    Route::get('/triajes/{triaje}/ficha', 'TriajeController@ficha');
+});
+
+Route::prefix('emergencia')->middleware('auth')->group(function() {
 
     Route::get('/common', 'CommonController@index');
 
@@ -14,7 +19,6 @@ Route::prefix('emergencia')->group(function() {
     // TRIAJES
     Route::apiResource('/triajes', 'TriajeController');
     Route::get('/triajes/{triaje}/admision', 'TriajeController@admision');
-    Route::get('/triajes/{triaje}/ficha', 'TriajeController@ficha');
     Route::get('/triajes/valores/normales', 'TriajeController@valoresNormales');
     Route::get('/triajes/reporte/general', 'TriajeController@reporteGeneral');
 
@@ -40,6 +44,12 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/admisiones/{atencion}/historia', 'AdmisionController@historia');
     Route::post('/admisiones/{atencion}/cerrar-cuenta', 'AdmisionController@cerrarCuenta');
     Route::get('/admisiones/verificar/hospitalizado', 'AdmisionController@verificarHospitalizado');
+    Route::get('/admisiones/buscar/triaje-ingreso', 'AdmisionController@buscarTriajeIngreso');
+    Route::get('/admisiones/buscar/cuenta-origen', 'AdmisionController@buscarCuentaOrigen');
+    Route::get('/admisiones/buscar/unico-ingreso', 'AdmisionController@validarUnicoIngreso');
+
+
+    Route::get('/admisiones/buscar/unico-ingreso', 'AdmisionController@validarUnicoIngreso');
 
     Route::get('/atenciones', 'AtencionController@index');
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
@@ -59,6 +69,7 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{atencion}/epicrisis', 'AtencionController@epicrisis');
     Route::get('/atenciones/{atencion}/historia', 'AtencionController@historia');
     Route::get('/atenciones/{atencion}/informe-alta', 'AtencionController@informeAlta');
+    Route::get('/atenciones/{atencion}/informe-medico', 'AtencionController@informeMedico');
 
     Route::get('/atenciones/{atencion}/historia-emergencia', 'AtencionController@getHistoriaEmergencia');
     Route::delete('/atenciones/{atencion}/historia-emergencia', 'AtencionController@deleteHistoriaEmergencia');
@@ -122,6 +133,10 @@ Route::prefix('emergencia')->group(function() {
 
     Route::put('/evoluciones/{evolucion}/prescripcion', 'EvolucionController@savePrescripcion');
 
+    Route::get('/evoluciones/{evolucion}/reporteEnfermedad', 'EvolucionController@reporteEnfermedad');
+
+    Route::get('/evoluciones/{evolucion}/reporte-prescripcion', 'EvolucionController@reportePrescripcion');
+
     // Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
 
     Route::apiResource('/evolucion-dietas', 'EvolucionDietaController')->parameters([
@@ -151,4 +166,15 @@ Route::prefix('emergencia')->group(function() {
 
     // ALERGIAS
     Route::put('/pacientes/{paciente}/alergias', 'PacienteController@saveAlergias');
+
+    // historia y evoluciones
+    Route::get('/atenciones/{atencion}/historiaAll', 'AtencionController@historiaAll');
+
+    Route::apiResource('/egresos', 'EgresoController')
+        ->parameters(['egresos' => 'egreso'])
+        ->only(['store', 'show', 'destroy']);
+
+    Route::apiResource('/evolucion-indicaciones', 'EvolucionIndicacionController')
+        ->parameters(['evolucion-indicaciones' => 'evolucionIndicacion'])
+        ->only(['store', 'update', 'destroy']);
 });

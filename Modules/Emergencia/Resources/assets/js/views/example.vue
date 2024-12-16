@@ -1,6 +1,6 @@
 <template>
     <div>
-        
+        asdfsd
 
         <FuaForm ref="FuaForm" />
     </div>

@@ -19,7 +19,7 @@ class Egreso24Controller extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $data = Egreso24::where('IdAtencion', $request->IdAtencion)
+        $data = Egreso24::whereIn('IdAtencion', [$request->IdAtencion,$request->IdEmerHosp])
             ->with(['Responsable', 'Detalles.Parametro'])
             ->orderBy('FechaRegistro', 'desc')
             ->get();

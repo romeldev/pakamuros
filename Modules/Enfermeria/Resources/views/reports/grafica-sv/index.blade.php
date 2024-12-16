@@ -7,8 +7,8 @@
     <title>Grafica SV</title>
 
     {{-- importar grafica-sv.css --}}
-    <link rel="stylesheet" href="{{ asset('build/css/grafica-sv.css') }}">
-
+    {{-- <link rel="stylesheet" href="{{ asset('build/css/grafica-sv.css') }}"> --}}
+    {!! cssInline('build/css/grafica-sv.css') !!}
 </head>
 <body>
 
@@ -29,6 +29,23 @@
 
         $pesosTallas = array_values($datos['PesosTallas']);
         $egresos24 = array_values($datos['Egresos24']);
+
+        $data = collect($datos['SignosVitales']);
+        $fechaInicio = $datos['FechaInicio'];
+        foreach (range(0,6) as $value) { // para los 7 dias por hoja
+            $fechaActual = $fechaInicio->copy()->addDays($value)->format('Y-m-d');
+            $dataByFecha = $data[$fechaActual] ?? [];
+            foreach (range(0,2) as $turno) {
+                $registro = collect($dataByFecha)->filter(function ($item) use ( $turno) { // mostrar la primera toma por turno
+                            return  $item["NumeroTurno"] == $turno;
+                        })->sortBy("NumeroTurno")->first();
+                if($registro)
+                    $sato[]= ['Sato2' => $registro['Sato2']];
+                else $sato[] = ['Sato2' => ''];
+            }
+        }
+
+        //dd($datasets);
     @endphp
 
 
@@ -91,6 +108,11 @@
                 @if (count($dataset['data']))
                     @if($dataset['type']=='lineas')
                         @include('enfermeria::reports.grafica-sv.polyline', [
+                            'dataset' => $dataset,
+                        ])
+                    @endif
+                    @if($dataset['type']=='lineas-temp')
+                        @include('enfermeria::reports.grafica-sv.polyline-temp', [
                             'dataset' => $dataset,
                         ])
                     @endif
@@ -210,10 +232,10 @@
                 <td class="cell" colspan="6">N° DE SEGURO</td>
             </tr>
             <tr>
-                <td class="cell" colspan="6">{{ $ups }}</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="6"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="6">{{ $estancia->Servicio->Especialidad->Ups->Denominacion ?? '' }}</td>
+                <td class="cell" colspan="3">{{ $estancia->Servicio->Especialidad->Piso ?? ''}}</td>
+                <td class="cell" colspan="6">{{ $estancia->Servicio->Nombre ?? ''}}</td>
+                <td class="cell" colspan="3">{{ $estancia->Cama->Codigo ?? ''}}</td>
                 <td class="cell" colspan="6">{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
                 <td class="cell" colspan="6">{{ $filiacion->CodigoAsegurado }}</td>
             </tr>
@@ -2514,13 +2536,18 @@
             <!-- SATURACION -->
             <tr>
                 <td class="cell" colspan="9">Sat O2 (%)</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[0]['Sato2']?? null }}</td>
+                {{--<td class="cell" colspan="3">{{ $pesosTallas[0]['Sato2']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[1]['Sato2']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[2]['Sato2']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[3]['Sato2']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[4]['Sato2']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[5]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[6]['Sato2']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[6]['Sato2']?? null }}</td>--}}
+                @foreach(range(0, 20) as $index)
+                    <td class="cell">{{ $sato[$index]['Sato2']}}</td>
+                @endforeach
+
+                
             </tr>
             <!-- break -->
             <tr><td colspan="30" class="cell-break bg-grey"></td></tr>
@@ -2542,7 +2569,8 @@
             <!-- Diuresis -->
             <tr>
                 <td class="cell" colspan="3" rowspan="7">
-                    <img src="{{ asset('build/img/egresos_24h.png')}}" alt="" width="28px">
+                    {{-- <img src="{{ asset('build/img/egresos_24h.png')}}" alt="" width="28px"> --}}
+                    <img src="{{ imgInline('build/img/egresos_24h.png') }}" alt="" width="28px">
                 </td>
                 <td class="cell" colspan="6">Diuresis</td>
                 <td class="cell" colspan="3">{{ $egresos24[0]['DIUR']?? null }}</td>

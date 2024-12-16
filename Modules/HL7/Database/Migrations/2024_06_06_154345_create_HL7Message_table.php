@@ -21,6 +21,7 @@ class CreateHL7MessageTable extends Migration
             $table->longText('MessageResponse')->nullable();
             $table->string('OriAddress')->nullable();
             $table->string('DestAddress')->nullable();
+            $table->unsignedBigInteger('IdPaciente')->nullable();
             $table->unsignedBigInteger('IdCuenta')->nullable();
             $table->unsignedBigInteger('IdReceta')->nullable();
             $table->unsignedBigInteger('IdItem')->nullable();

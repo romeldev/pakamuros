@@ -1,4 +1,5 @@
 <template>
+    
     <v-card outlined :loading="loading">
         <v-card-subtitle class="d-flex py-2">
             <b>HISTORIAL</b>
@@ -7,6 +8,7 @@
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
+
             <!-- <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -19,14 +21,14 @@
                 height="120px"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm')  height="123"}}
                 </template>
             </v-data-table> -->
 
             <v-virtual-scroll
                 :items="items"
                 :item-height="40"
-                height="123"
+                height="139"
             >
                     <template v-slot:default="{ item }">
                         <v-list-item link :class="mayorAHoy(item.Fecha)? 'red lighten-4': 'grey lighten-3'" dense>
@@ -43,7 +45,9 @@
                     </template>
             </v-virtual-scroll>
         </v-card-text>
+
     </v-card>
+
 </template>
 
 <script>

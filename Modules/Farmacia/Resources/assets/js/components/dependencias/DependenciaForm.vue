@@ -21,7 +21,7 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="6">
-                    <v-autocomplete label="Tipo suministro" hide-details="auto" dense outlined disabled
+                    <v-autocomplete label="Tipo suministro" hide-details="auto" dense outlined
                         v-model="form.IdTipoSuministro" :items="meta['tiposSuministros']" :loading="form.busy"
                         :error-messages="form.errors.get('IdTipoSuministro')">
                     </v-autocomplete>

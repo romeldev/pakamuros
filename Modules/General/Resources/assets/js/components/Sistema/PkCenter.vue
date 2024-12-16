@@ -29,6 +29,28 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
+                <!-- OAuthClientServer -->
+                <v-col cols="12">
+                    <v-textarea dense outlined
+                        label="OAuth Client Server"
+                        v-model="form.OAuthClientServer"
+                        hide-details="auto"
+                        :error="form.errors.has('OAuthClientServer')"
+                        :error-messages="form.errors.get('OAuthClientServer')"
+                        :readonly="readonly"
+                    ></v-textarea>
+                </v-col>
+                <!-- OAuthClientServerToken -->
+                <v-col cols="12">
+                    <v-textarea dense outlined
+                        label="OAuth Client Server Token"
+                        v-model="form.OAuthClientServerToken"
+                        hide-details="auto"
+                        :error="form.errors.has('OAuthClientServerToken')"
+                        :error-messages="form.errors.get('OAuthClientServerToken')"
+                        :readonly="readonly"
+                    ></v-textarea>
+                </v-col>
             </v-row>
         </v-card-text>
         <v-card-actions>
@@ -58,6 +80,8 @@ export default {
             form: new Form({
                 Url: null,
                 Token: null,
+                OAuthClientServer: null,
+                OAuthClientServerToken: null,
             })
         }
     },

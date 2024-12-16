@@ -3,6 +3,8 @@
 
     $data = $dataset['data'];
 
+    dd($data);
+
     $minValue = $dataset['minValue'];
     $maxValue = $dataset['maxValue'];
 

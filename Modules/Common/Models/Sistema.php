@@ -131,6 +131,15 @@ class Sistema extends ModelSIGH {
     {
         $this->updateValue('PKCENTER.URL', $request->Url);
         $this->updateValue('PKCENTER.TOKEN', $request->Token);
+
+        $oldClient = (array) $this->getValue('PKCENTER.OAUTH_CLIENT_SERVER');
+        $newClient = json_decode($request->OAuthClientServer, true);
+        $change = $oldClient!==$newClient;
+
+        $this->updateValue('PKCENTER.OAUTH_CLIENT_SERVER', json_encode($newClient));
+        if($change) {
+            $this->updateValue('PKCENTER.OAUTH_CLIENT_SERVER_TOKEN', null);
+        }
     }
 
     public function saveArfsis($request)
@@ -141,6 +150,24 @@ class Sistema extends ModelSIGH {
         $this->updateValue('ARFSIS.ACTIVO', $request->Activo);
         $this->updateValue('ARFSIS.PKOC_ACTIVO', $request->PkocActivo);
         $this->updateValue('ARFSIS.PKOC_URL', $request->PkocUrl);
+    }
+
+    public function saveDiabetes($request)
+    {
+        $this->updateValue('CDC_DIABETES.ClientId', $request->ClientId);
+        $this->updateValue('CDC_DIABETES.ClientSecret', $request->ClientSecret);
+        $this->updateValue('CDC_DIABETES.GrantType', $request->GrantType);
+        $this->updateValue('CDC_DIABETES.UrlAuth', $request->UrlAuth);
+        $this->updateValue('CDC_DIABETES.UrlService', $request->UrlService);
+    }
+
+    public function saveMigraciones($request)
+    {
+        $this->updateValue('MIGRACIONES.URL', $request->Url);
+        $this->updateValue('MIGRACIONES.USERNAME', $request->Username);
+        $this->updateValue('MIGRACIONES.PASSWORD', $request->Password);
+        $this->updateValue('MIGRACIONES.IP', $request->Ip);
+        $this->updateValue('MIGRACIONES.NIVELACCESO', $request->NivelAcceso);
     }
 
     public function getLogosAttribute()
@@ -182,7 +209,7 @@ class Sistema extends ModelSIGH {
             'Clave' => $this->getValue('CONSULTA_SIS.CLAVE'),
         ];
     }
-    
+
     public function getFacturacionAttribute()
     {
         return (object)[
@@ -214,9 +241,16 @@ class Sistema extends ModelSIGH {
 
     public function getPkCenterAttribute()
     {
+        $client = $this->getValue('PKCENTER.OAUTH_CLIENT_SERVER');
+        $token = $this->getValue('PKCENTER.OAUTH_CLIENT_SERVER_TOKEN');
+
         return (object)[
             'Url' => $this->getValue('PKCENTER.URL'),
             'Token' => $this->getValue('PKCENTER.TOKEN'),
+            'OAuthClientServer' => $client,
+            'OAuthClientServerToken' => $token,
+            // 'OAuthClientServer' => json_decode($client, true),
+            // 'OAuthClientServerToken' => json_decode($token, true),
         ];
     }
 
@@ -229,6 +263,28 @@ class Sistema extends ModelSIGH {
             'Activo' => $this->getValue('ARFSIS.ACTIVO'),
             'PkocActivo' => $this->getValue('ARFSIS.PKOC_ACTIVO'),
             'PkocUrl' => $this->getValue('ARFSIS.PKOC_URL'),
+        ];
+    }
+
+    public function getDiabetesAttribute()
+    {
+        return (object)[
+            'ClientId' => $this->getValue('CDC_DIABETES.ClientId'),
+            'ClientSecret' => $this->getValue('CDC_DIABETES.ClientSecret'),
+            'GrantType' => $this->getValue('CDC_DIABETES.GrantType'),
+            'UrlAuth' => $this->getValue('CDC_DIABETES.UrlAuth'),
+            'UrlService' => $this->getValue('CDC_DIABETES.UrlService'),
+        ];
+    }
+
+    public function getMigracionesAttribute()
+    {
+        return (object)[
+            'Url' => $this->getValue('MIGRACIONES.URL'),
+            'Username' => $this->getValue('MIGRACIONES.USERNAME'),
+            'Password' => $this->getValue('MIGRACIONES.PASSWORD'),
+            'Ip' => $this->getValue('MIGRACIONES.IP'),
+            'NivelAcceso' => $this->getValue('MIGRACIONES.NIVELACCESO'),
         ];
     }
 

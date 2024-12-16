@@ -8,6 +8,12 @@
                 <span class="ml-3">
                     CUENTA: {{ form.IdCuentas }}
                 </span>
+
+                <span class="ml-3 orange--text" v-if="form.Manual">
+                    <v-icon color="orange">mdi-file-document-outline</v-icon>
+                    Formato manual
+                </span>
+
                 <span class="error--text text-caption ml-3 font-weight-bold"
                     v-if="form.errors.has('IdAtencion')"
                 >
@@ -37,6 +43,7 @@
                             <v-col cols="12" sm="6" md="7">
                                 <v-select dense outlined
                                     :items="_codigosPrestacionales"
+                                    :item-text="item => `${item.value} - ${item.text}`"
                                     label="Cod. Prestacion"
                                     v-model="form.CodigoPrestacion"
                                     hide-details="auto"
@@ -181,11 +188,6 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-chip class="mr-3" color="warning" v-if="form.Manual">
-                    <v-icon left>mdi-file-document-edit-outline</v-icon>
-                    Formato Manual
-                </v-chip>
-
                 <v-btn color="grey" dark
                     @click="onPrint()"
                     v-if="form.IdFua"
@@ -438,7 +440,12 @@ export default {
 
         _codigosPrestacionales() {
             if (this.form.IdAtenciones.length) {
-                return this.codigosPrestacionales
+                return this.codigosPrestacionales.map(x => {
+                    return {
+                        value: x.value,
+                        text: `${x.value} - ${x.text}`
+                    }
+                })
             }else {
                 return this.meta.mServicios
             }
@@ -473,7 +480,9 @@ export default {
         },
 
         goHistoria(){
-            window.open(`/externa/reportes/${this.form.IdCuentas[0]}/formato`, '_blank')
+            // const IdAtencion = this.form.IdCuentas[0]; no es el id de la cuenta
+            const IdAtencion = this.form.IdAtencion
+            window.open(`/externa/reportes/${IdAtencion}/formato`, '_blank')
         },
 
         openFuaObservaciones() {

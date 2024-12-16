@@ -30,7 +30,9 @@ class FuaController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        
+
+        $manual = $request->FormatoManual==1;
+
         $data = Fua::query()
         ->with([
             'Digitador',
@@ -44,9 +46,10 @@ class FuaController extends Controller
         })
         ->whereIn('IdTipoAtencion', [TipoAtencion::AMBULATORIA, TipoAtencion::REFERENCIA]) // TODO: solo consulta externa de momento
 
-        ->when($request->FormatoManual=='1', function($query, $value){
-            $query->where('Manual', $value);
-        })
+        ->where('Manual', $manual)
+        // ->when($request->FormatoManual=='1', function($query, $value){
+        //     $query->where('Manual', $value);
+        // })
         ->when($request->FechaInicio, function($query){
             $query->whereDate('FechaAtencion', '>=', request()->FechaInicio);
         })
@@ -75,6 +78,16 @@ class FuaController extends Controller
             $query->whereHas('Atenciones.Paciente', function($query){
                 $query->where('NroHistoriaClinica', request()->BuscarTexto);
             });
+        })
+        ->when($request->IdServicio, function($query){
+            $query->whereHas('Servicio', function($query){
+                $query->where('IdServicio', request()->IdServicio);
+            });
+
+        })
+        ->when($request->IdDigitador, function($query){
+                $query->where('IdDigitador', request()->IdDigitador);
+
         })
         ->orderBy('FechaAtencion', 'desc')
         ->paginate($request->itemsPerPage?? 10)
@@ -222,7 +235,7 @@ class FuaController extends Controller
 
     public function buildData(Request $request)
     {
-
+        //dd($request->IdAtenciones[0]);
         $fua = new Fua([
             'IdAtencion' => $request->IdAtenciones[0],
             'IdResponsableFinal' => $request->IdResponsableFinal,

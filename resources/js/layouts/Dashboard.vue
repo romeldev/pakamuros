@@ -2,7 +2,7 @@
     <v-app dark>
 
         <navegation-drawer-left :drawer.sync="drawer" :clipped.sync="clipped" :miniVariant.sync="miniVariant"
-            :noAction.sync="noAction"></navegation-drawer-left>
+            :noAction.sync="noAction" ></navegation-drawer-left>
 
         <v-app-bar :clipped-left="clipped" fixed app>
             <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
@@ -79,6 +79,16 @@
                 </v-menu>
             </v-toolbar-title>
             <v-spacer />
+
+
+            <!-- <div class="align-center justify-center"> pt-2
+                <v-icon size="40" color="primary">mdi-av-timer</v-icon>
+                <i class="fas fa-clock text-primary fa-2x"></i>
+            </div>
+            <div class="mr-2">
+                <Clock />
+            </div> -->
+
             <v-chip class="ma-2" color="#3FB27F" outlined v-if="VueEnv === 'development' ? true : false">
                 <v-icon> mdi-vuejs</v-icon>
                 <!-- Dev -->
@@ -117,10 +127,14 @@
                 </v-avatar>
             </v-btn>
 
-            <!-- <notifications></notifications> -->
-            <v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
-                <v-icon>mdi-refresh</v-icon>
+            <v-btn @click="onClear" fab dark title="Limpiar cache" small color="primary">
+                <v-icon>mdi-broom</v-icon>
             </v-btn>
+
+            <!-- <notifications></notifications> -->
+            <!--v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
+                <v-icon>mdi-refresh</v-icon>
+            </v-btn-->
 
             <v-btn icon @click.stop="rightDrawer = !rightDrawer">
                 <v-icon>mdi-cog</v-icon>
@@ -139,17 +153,39 @@
             :rightDrawer.sync="rightDrawer"></navegation-drawer-right>
 
         <password-form :showDialog.sync="showPassForm" :return.sync="returnPassForm"></password-form>
-        <v-footer fixed app inset id="footer-wrapper">
+        <!-- <v-footer fixed app inset id="footer-wrapper">
             <strong>{{ new Date().getFullYear() }} - Pakamuros Soft</strong>
             <v-spacer></v-spacer>
             <v-img src="/img/BuenasPracticasServir.png" max-width="11rem" max-height="2rem"></v-img>
             <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img>
-            <!-- {{ new Date().getFullYear() }} — <strong>Pakamuros Soft</strong>
+        </v-footer> -->
+        <!-- {{ new Date().getFullYear() }} — <strong>Pakamuros Soft</strong>
             <v-spacer></v-spacer>
             <v-img src="/img/BuenasPracticasServir.png" max-width="11rem" max-height="2rem"></v-img>
             <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img> -->
-        </v-footer>
 
+            <!-- <v-footer fixed app class="footer"> -->
+
+                <!-- <v-container> -->
+                  <!-- <v-row align="center" justify="space-between"> -->
+                    <!-- <v-row align="center" justify="center">
+                        <v-col class="d-flex justify-center" cols="auto"> -->
+                    <!-- <v-col class="d-flex align-center" cols="auto"> -->
+                      <!-- <strong>{{ new Date().getFullYear() }} - Pakamuros Soft</strong>
+                    </v-col> -->
+                    <!-- <v-col class="d-flex justify-end" cols="auto">
+                      <v-img class="footer-image" src="/img/BuenasPracticasServir.png" max-width="9rem" max-height="2em"></v-img>
+                      <v-img class="footer-image" src="/img/PcmLogo.png" max-width="9rem" max-height="2rem"></v-img>
+                    </v-col> -->
+                    <!-- <v-col class="d-flex justify-end" cols="auto"> -->
+                        <!-- <v-img class="footer-image" src="/img/BuenasPracticasServir.png"
+                               style="width: 9rem; height: auto; object-fit: contain;"></v-img>
+                        <v-img class="footer-image" src="/img/PcmLogo.png"
+                               style="width: 9rem; height: auto; object-fit: contain;"></v-img> -->
+                      <!-- </v-col> -->
+                  <!-- </v-row> -->
+                <!-- </v-container> -->
+              <!-- </v-footer> -->
 
 
     </v-app>
@@ -164,8 +200,10 @@ import { reportOptions } from '../config/reports';
 
 import { mapState } from 'vuex';
 
-import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue'
+import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue';
 
+
+import Clock from "./Clock.vue";
 
 export default {
     components: {
@@ -174,6 +212,7 @@ export default {
         notifications,
         NavegationDrawerRight,
         GestionCama,
+        Clock,
     },
     props: ["user"],
     data() {
@@ -289,6 +328,21 @@ export default {
                     console.log(error.config);
                 });
         },
+
+        async onClear() {
+            try {
+                this.saving = true
+                const data = await axios.get("/cache/clear")
+                this.$toast('info', 'Cache limpiado!')
+            } catch (error) {
+                console.error(error.message);
+                this.$toast('error', 'Error al limpiar cache')
+            } finally {
+                this.saving = false
+                this.$router.replace({ query: null });
+                window.location.href = window.location.href;
+            }
+        },
     },
 };
 </script>
@@ -313,4 +367,27 @@ export default {
 #footer-wrapper:hover * {
     display: block;
 }
+.footer {
+    position: fixed; /* Mantiene el footer fijo en la parte inferior */
+    bottom: 0; /* Ancla el footer al fondo */
+    left: 0; /* Alinea el footer con el borde izquierdo */
+    width: 100%; /* Asegura que el footer ocupe todo el ancho */
+    background-color: #f9f9f9; /* Color de fondo del footer */
+    border-top: 1px solid #ddd; /* Borde superior opcional */
+    z-index: 10; /* Asegura que el footer esté detrás del contenido principal y el menú */
+    padding: 1rem; /* Opcional: Añade relleno para una mejor apariencia */
+    padding: 0.2rem; /* Reduce el relleno para hacer el footer más delgado */
+    height: 35px; /* Ajusta la altura para hacerlo más delgado */
+    line-height: 4px; /* Ajusta el alineamiento del texto dentro del footer */
+  }
+  .footer-image {
+    margin-top: -1rem; /* Ajusta este valor para mover las imágenes más arriba */
+
+  }
+
+ /*  .v-navigation-drawer {
+    z-index: 20;
+    position: absolute;
+
+}*/
 </style>

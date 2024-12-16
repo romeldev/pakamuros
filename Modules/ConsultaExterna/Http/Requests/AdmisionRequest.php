@@ -65,8 +65,42 @@ class AdmisionRequest extends FormRequest
             'IdEstadoCita' => 'required',
             'IdProductoCita' => 'required',
 
+            
             'EsCitaAdicional' => 'nullable|boolean',
+            'IntraExtraMural' => 'required',
+            
+            'Telefono' => [
+                'required',
+                // 'regex:/^\d{7,9}$/',  // Permitir solo números de 7 a 9 dígitos
+                'regex:/^\d{7}$|^\d{9}$/',  // Aceptar exactamente 7 o 9 dígitos
+                'min:7', // Longitud mínima de 7
+                'max:9', // Longitud máxima de 9
+            ],
+            
+
+            'NombreSolicitante' => [
+                'required',
+                'string',
+                'min:2',
+                'max:50',
+                function ($attribute, $value, $fail) {
+                    $blockedNames = ['AAA', 'NNN', 'DESCONOCIDO', 'XXXX', 'ZZZZ'];
+                    if (in_array(strtoupper($value), $blockedNames)) {
+                        $fail('Este nombre es incorrecto.');
+                    }
+                    if (preg_match('/^([a-zA-Z])\1+$/', $value)) {
+                        $fail('Este nombre no puede contener caracteres repetidos.');
+                    }
+                    // Validación que permite solo letras (tildadas, ñ, ü) y espacios
+                    if (preg_match('/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]/', $value)) {
+                        $fail('El nombre solo puede contener letras, espacios y caracteres especiales válidos como ñ, ü.');
+                    }
+                },
+                'regex:/^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/',
+            ],
+
         ];
+        
 
         if($this->IdTipoFinanciamiento== TipoFinanciamiento::SIS) {
             $rules['Filiacion.IdSiaSis'] = 'required';
@@ -75,7 +109,7 @@ class AdmisionRequest extends FormRequest
 
         if($this->IdTipoReferenciaOrigen) {
             $rules['IdEstablecimientoOrigen'] = 'required';
-            $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{4,5}-\d{5}$/';
+            $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{3,5}-\d{5}$/';
             $rules['FechaReferencia'] = 'nullable|date';
 
             if(param('ADMISION.VALIDA_REFERENCIA') && $this->IdTipoReferenciaOrigen==TipoReferencia::MINSA) {
@@ -88,7 +122,7 @@ class AdmisionRequest extends FormRequest
             if($this->Filiacion['CodigoEstab']!=$codigoEstab){
                 $rules['IdTipoReferenciaOrigen'] = 'required';
                 $rules['IdEstablecimientoOrigen'] = 'required';
-                $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{4,5}-\d{5}$/';
+                $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{3,5}-\d{5}$/';
                 $rules['FechaReferencia'] = 'nullable|date';
             }
         }
@@ -130,9 +164,24 @@ class AdmisionRequest extends FormRequest
         return [
             'Filiacion.FechaCaducidad.after_or_equal' => 'La fecha de caducidad debe ser mayor o igual a la fecha de ingreso',
             'IdReferenciaOrigen.required' => 'El ID de referencia REFCON es requerido',
+
+            'NombreSolicitante.required' => 'El nombre es obligatorio.',
+            'NombreSolicitante.min' => 'El nombre debe tener al menos 2 caracteres.',
+            'NombreSolicitante.max' => 'El nombre no puede tener más de 50 caracteres.',
+            'NombreSolicitante.regex' => 'El nombre solo puede contener letras y espacios.',
+            'Telefono.regex' => 'El número de teléfono debe tener exactamente 7 (fijo) o 9 (celular) dígitos.',
+            
         ];
     }
-
+    public function prepareForValidation()
+    {
+        $this->merge([
+            'Telefono' => preg_replace('/\D/', '', $this->Telefono), // Elimina todos los caracteres no numéricos
+            'NombreSolicitante' => preg_replace('/\s+/', ' ', trim($this->NombreSolicitante)),
+            'NombreSolicitante' => trim($this->input('NombreSolicitante'))
+        ]);
+    }
+    
     public function withValidator($validator)
     {
         if( !$validator->fails() ) {

@@ -40,7 +40,7 @@ class FuaRequest extends FormRequest
 
             // Datos del asegurado/Usuario
             'IdTipoDocumento' => 'required',
-            'NumeroDocumento' => 'required|string|max:10',
+            // 'NumeroDocumento' => 'required|string|max:10',
             'NumeroHistoria' => 'required',
             'ApellidoPaterno' => 'required',
             'ApellidoMaterno' => 'required',
@@ -67,7 +67,7 @@ class FuaRequest extends FormRequest
 
             // Concepto Prestacional
             'IdModalidadAtencion' => 'required',
-            // 'CodigoPrestacion' => 'required',
+            'CodigoPrestacion' => 'required',
 
             // Hospitalizacion
             'FechaIngresoHos' => 'nullable|date',
@@ -88,10 +88,7 @@ class FuaRequest extends FormRequest
             // 'Responsable.IdTipoDocumento' => 'required',
             // 'Responsable.NumeroDocumento' => 'required',
             // 'Responsable.IdTipoPersonal' => 'required',
-            'Responsable.Colegiatura' => 'required|digits_between:4,8',
-            'Responsable.IdEspecialidad' => 'nullable|digits_between:1,2',
-            'Responsable.EsEgresado' => 'nullable|in:0,1',
-            'Responsable.Rne' => 'nullable|digits_between:4,8',
+            
 
             // 'Smis' => 'nullable|array|min:0',
             // 'Smis.*.Codigo' => 'required',
@@ -103,6 +100,10 @@ class FuaRequest extends FormRequest
             'FuaVinculado' => 'nullable|regex:/^\d+-\d+-\d+$/',
         ];
 
+        if($this->IdTipoDocumento!=2) {
+            $rules['NumeroDocumento'] = 'required|string|max:10';
+        }
+
         if(isset($this->Smis[0])){
             $rules['Smis'] = 'required|array|min:1';
             $rules['Smis.*.Codigo'] = 'required';
@@ -113,7 +114,7 @@ class FuaRequest extends FormRequest
         if($this->IdTipoAtencion==TipoAtencion::AMBULATORIA){
             $rules['CodigoUps'] = 'required';
 
-            $rules['CodigoPrestacion'] = 'required';
+            //$rules['CodigoPrestacion'] = 'required';
 
             if(!$this->Manual){
                 $rules['IdDestinoAsegurado'] = 'required';
@@ -130,6 +131,12 @@ class FuaRequest extends FormRequest
                 $rules['Diagnosticos.*.CodigoDx'] = 'required|exists:sispro.m_diagnosticos,Codigo';
                 $rules['Diagnosticos.*.TipoDPR'] = 'required';
                 $rules['Diagnosticos.*.TipoIE'] = 'required';
+
+
+                $rules['Responsable.Colegiatura'] = 'required|digits_between:4,8';
+                $rules['Responsable.IdEspecialidad'] = 'nullable|digits_between:1,2';
+                $rules['Responsable.EsEgresado'] = 'nullable|in:0,1';
+                $rules['Responsable.Rne'] = 'nullable|digits_between:4,8';
             }
         }
 

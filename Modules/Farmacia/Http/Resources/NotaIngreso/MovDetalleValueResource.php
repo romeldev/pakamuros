@@ -15,11 +15,15 @@ class MovDetalleValueResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'IdProducto'        => $this->idProducto,
+            'MovNumero'         => $this->MovNumero,
+            'MovNumeroE'        => $this->MovNumeroE,
             'Lote'              => $this->Lote,
+            'IdComprobante'     => $this->IdComprobante,
+            'IdEstadoDevolucion'=> $this->IdEstadoDevolucion,
             'FechaVencimiento'  => $this->FechaVencimiento->format('Y-m-d'),
-            'Cantidad'          => $this->Cantidad,
-            'Precio'            => $this->Precio,
-            'Total'             => $this->Total,
+            'Cantidad'          => $this->CantidadAdevolver,
+            'CantidadAdevolver' => $this->CantidadAdevolver,
             'RegistroSanitario' => $this->RegistroSanitario,
             'DocumentoNumero'   => $this->DocumentoNumero
         ];

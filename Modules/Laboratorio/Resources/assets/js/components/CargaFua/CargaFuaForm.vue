@@ -14,9 +14,9 @@
                     <v-col class="flex" md="6">
                         <v-text-field dense outlined
                             type="search"
-                            label="Codigo" 
-                            v-model="form.IdExamenPlantilla" 
-                            hide-details 
+                            label="Codigo"
+                            v-model="form.IdExamenPlantilla"
+                            hide-details
                             readonly
                            >
                         </v-text-field>
@@ -24,9 +24,9 @@
                     <v-col class="flex" md="6">
                         <v-text-field dense outlined
                             type="search"
-                            label="Codigo" 
-                            v-model="form.codigo" 
-                            hide-details 
+                            label="Codigo"
+                            v-model="form.codigo"
+                            hide-details
                             readonly
                            >
                         </v-text-field>
@@ -34,24 +34,24 @@
                     <v-col class="flex" md="12">
                         <v-text-field  dense outlined
                             type="search"
-                            label="Examen" 
-                            v-model="form.Descripcion" 
-                            hide-details 
+                            label="Examen"
+                            v-model="form.Descripcion"
+                            hide-details
                             readonly
                            >
                         </v-text-field>
                     </v-col>
                 </v-row>
-                <v-divider></v-divider> 
+                <v-divider></v-divider>
                 <v-row>
                     <v-col class="d-flex" cols="6" md="6">
                         <v-autocomplete :loading="loading" :items="meta.pruebaOptions" label="Selecciona Prueba" hide-details="auto"
-                        v-model="form.IdPrueba" dense outlined clearable :error="form.errors.has('IdPrueba')"
-                        :error-messages="form.errors.get('IdPrueba')" >
+                        v-model="form.IdPruebaPlantilla" dense outlined clearable :error="form.errors.has('IdPruebaPlantilla')"
+                        :error-messages="form.errors.get('IdPruebaPlantilla')" >
                         </v-autocomplete>
                     </v-col>
                     <v-col class="d-flex" cols="6" md="6">
-                        <v-text-field 
+                        <v-text-field
                             dense outlined clearable
                             :loading="loading"
                             type="number"
@@ -69,9 +69,9 @@
                             :loading="loading"
                             v-model="form.MuestraResultado"
                             hide-details="auto"
-                            label="Muestra Resultado" 
+                            label="Muestra Resultado"
                             :error="form.errors.has('MuestraResultado')"
-                            :error-messages="form.errors.get('MuestraResultado')" >                            
+                            :error-messages="form.errors.get('MuestraResultado')" >
                         </v-checkbox>
                     </v-col>
                     <v-col class="d-flex" cols="6" md="3">
@@ -79,15 +79,15 @@
                             :loading="loading"
                             v-model="form.Estado"
                             hide-details="auto"
-                            label="Estado" 
+                            label="Estado"
                             :error="form.errors.has('Estado')"
-                            :error-messages="form.errors.get('Estado')" >                            
+                            :error-messages="form.errors.get('Estado')" >
                         </v-checkbox>
                     </v-col>
                     <v-col class="d-flex" cols="6" md="3">
-                        <v-btn dense outlined 
-                            rounded                            
-                            :loading="saving"                            
+                        <v-btn dense outlined
+                            rounded
+                            :loading="saving"
                             :disabled="loadingForm"
                             hide-details="auto"
                             color="primary"
@@ -96,7 +96,7 @@
                         </v-btn>
                     </v-col>
                 </v-row>
-                <v-divider></v-divider>  
+                <v-divider></v-divider>
                 <v-data-table
                     :headers="headers"
                     :items="_items"
@@ -107,15 +107,15 @@
                     :items-per-page="itemsPerPage"
                     mobile-breakpoint="0"
                 >
-                    
+
                     <template v-slot:[`item.MuestraResultado`]="{item}" >
                         <template >
                             <v-icon :color="item.MuestraResultado ? 'success' : 'red'">
                                 {{ item.MuestraResultado ? 'mdi-check' : 'mdi-cancel' }}
-                            </v-icon>                        
+                            </v-icon>
                         </template>
                     </template>
-                    
+
                     <template v-slot:[`item.Estado`]="{item}" >
                         <template v-if="item.Estado">
                             <v-icon :color="item.Estado ? 'success' : 'danger'">mdi-check</v-icon>
@@ -125,7 +125,7 @@
                         <v-btn small icon>
                             <v-icon @click="onSubmit('delete',item)" small>mdi-delete-outline</v-icon>
                         </v-btn>
-                    </template>                    
+                    </template>
                 </v-data-table>
             </v-card-text>
             <v-card-actions>
@@ -149,7 +149,7 @@
             ></v-pagination>
         </v-card-actions>
         </v-card>
-    </v-dialog> 
+    </v-dialog>
 
 </template>
 
@@ -166,8 +166,9 @@ export default {
             action:null,
             form: new Form({
                 IdCargaFua:null,
-                IdExamenPlantilla:null,                
+                IdExamenPlantilla:null,
                 IdPrueba:null,
+                IdPruebaPlantilla:null,
                 OrdenFua:null,
                 MuestraResultado:null,
                 Estado:null,
@@ -177,21 +178,21 @@ export default {
             }),
             meta:{
                 pruebaOptions:[],
-            },    
+            },
             headers:[
-                { text: "ID", value: "IdCargaFua" }, 
-                { text: "Examen", value: "ExamenPlantilla.Descripcion" }, 
-                { text: "Prueba", value: "VPruebas.Descripcion" }, 
-                { text: "Orden", value: "OrdenFua" }, 
-                { text: "Muestra Resultado", value: "MuestraResultado" }, 
-                { text: "Estado", value: "Estado" }, 
+                { text: "ID", value: "IdCargaFua" },
+                { text: "Examen", value: "ExamenPlantilla.Descripcion" },
+                { text: "Prueba", value: "PruebaPlantilla.Descripcion" },
+                { text: "Orden", value: "OrdenFua" },
+                { text: "Muestra Resultado", value: "MuestraResultado" },
+                { text: "Estado", value: "Estado" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
-            ],  
-            items: [],  
+            ],
+            items: [],
             page: 1,
             pageCount: 0,
             itemsPerPage: 10,
-            pageOptions: [10, 25, 50, 100],             
+            pageOptions: [10, 25, 50, 100],
             apiCommon: "/laboratorio/common",
         };
     },
@@ -246,9 +247,9 @@ export default {
                     page: this.page,
                     itemsPerPage: this.itemsPerPage,
                 };
-                const { data } = await this.form.get("/laboratorio/carga-fuas", {params,});       
+                const { data } = await this.form.get("/laboratorio/carga-fuas", {params,});
                 this.items = data.data;
-                this.totalItems = data.meta.total; 
+                this.totalItems = data.meta.total;
                 this.pageCount = data.meta.last_page;
             } catch (error) {
                 this.$toast("error", error.message);
@@ -260,21 +261,21 @@ export default {
         async onSubmit(action, item) {
             try{
                 if(item!=null){
-                    this.form.IdCargaFua=item.IdCargaFua;    
+                    this.form.IdCargaFua=item.IdCargaFua;
                 }  else{
                     this.form.IdCargaFua=null;
-                } 
-                
+                }
+
                 if(!this.form.MuestraResultado){
                     this.form.MuestraResultado=null;
-                }                
-                
+                }
+
                 this.saving = true;
                 this.form.clear();
-                const method =  action=="delete" ? "DELETE" : "POST" ;                  
-                const url = method=="POST" ?`/laboratorio/cargafuas`: `/laboratorio/cargafuas/${this.form.IdCargaFua}`;                              
+                const method =  action=="delete" ? "DELETE" : "POST" ;
+                const url = method=="POST" ?`/laboratorio/cargafuas`: `/laboratorio/cargafuas/${this.form.IdCargaFua}`;
                 const { data } = await this.form.submit(method, url);
-                
+
                 if(action=="create"){
                     this.$toast("info", "Registro agregado correctamente...!");
                     this.getData();
@@ -287,11 +288,11 @@ export default {
                 //this.closeForm();
 
             }catch(error){
-                this.$toast("error", error.message); 
+                this.$toast("error", error.message);
             }finally{
                 this.saving = false;
             }
-            
+
         },
 
         removeItem(item) {

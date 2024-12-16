@@ -2,12 +2,18 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
+use Log;
 use App\User;
+use App\Models\Servicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Models\Venta;
+use Modules\Farmacia\Models\Precio;
 use Modules\Farmacia\Models\RelMod;
+use App\Models\Farmacia\FarmAlmacen;
 use App\SIGH\Models\Common\Atencion;
+use Modules\Caja\Models\FactIdenDoc;
 use Modules\Common\Models\Parametro;
 use Modules\Farmacia\Models\Almacen;
 use Modules\Farmacia\Models\TipoVenta;
@@ -20,25 +26,28 @@ use App\SIGH\Models\Maestra\RecetaEstado;
 use Illuminate\Support\Facades\Validator;
 use Modules\Farmacia\Models\SubComponente;
 use Modules\Farmacia\Models\TipoDocumento;
+use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmTipoCompra;
 use Modules\Farmacia\Models\TipoInventario;
 use Modules\Farmacia\Models\MotivoAnulacion;
 use Modules\Farmacia\Models\EstadoInventario;
+use Modules\Farmacia\Models\VentaDetalleView;
+use App\SIGH\Models\Common\TipoFinanciamiento;
 use Modules\Farmacia\Models\InventarioCabecera;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
+use App\Models\Mantenimiento\FactCatalogoServiciosPtos;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
-use Modules\Farmacia\Http\Resources\MedicamentosResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
-use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
-use Modules\Farmacia\Models\VentaDetalleView;
-use App\Models\Farmacia\FarmAlmacen;
-use App\Models\Servicio;
-use App\SIGH\Models\Common\TipoFinanciamiento;
-use Modules\Caja\Models\FactIdenDoc;
+use Modules\Farmacia\Http\Resources\CatBienesInsumosResource;
 use Modules\Farmacia\Http\Resources\MedicamentoStockResource;
+use Modules\Common\Http\Resources\FactCatalogoProductoResource;
+use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
+use Modules\Common\Http\Resources\FactCatalogoBienInsumoResource;
+use Modules\Farmacia\Http\Resources\CatalogoMedicamentoResource;
+use Modules\Farmacia\Http\Resources\CatalogoPaqueteMedicamentoResource;
 
 class CommonController extends Controller
 {
@@ -60,7 +69,6 @@ class CommonController extends Controller
         $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
         $meta['tipoInventario'] = TipoInventario::DisplaySelect();
         $meta['estadoInventario'] = EstadoInventario::DisplaySelect();
-        // $meta['tipoInventario'] = Inventario::DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
         $meta['prescriptores'] = User::whereHas('Cargos', function ($q) {
             $q->where('idTipoCargo', 2);
@@ -70,6 +78,7 @@ class CommonController extends Controller
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
         $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
         $meta['factDocsIdent'] = FactIdenDoc::DisplaySelect();
+        $meta['vendedores'] = User::whereHas('FarmMovimientos')->DisplaySelect();
         $meta['config'] = [
             '302' => Parametro::findKey('SIS.SIS_CONSULTA'),
         ];
@@ -192,6 +201,8 @@ class CommonController extends Controller
             'Saldos',
             'Origen',
             'TipoSalida',
+            'FuenteFinanciamiento',
+            'TipoFinanciamiento',
         ])->where('idEstadoMovimiento', 1)
             ->where('idCuentaAtencion', $request->IdCuenta)
             ->orderBy('MovNumero', 'asc')
@@ -280,6 +291,147 @@ class CommonController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
         return InventarioCabeceraResource::collection($data);
     }
+    public function insumos(Request $request)
+    {
+        // Obtener los datos desde la tabla FactCatalogoBienesInsumos usando la clase CatalogoBienInsumo
+        $data = Precio::query()
+            ->select('Codigo', 'Nombre') // Seleccionar las columnas necesarias
+            ->paginate($request->itemsPerPage ?? 10); // Paginar con el parámetro proporcionado o valor por defecto (10)
+        return CatBienesInsumosResource::collection($data);
+    }
+
+
+    // public function insumos_filtro(Request $request)
+    // {
+    //     // Obtener los datos desde la tabla FactCatalogoBienesInsumos usando la clase CatalogoBienInsumo
+    //     $search = $request->input('query');
+    //     $results = Precio::where('Codigo', 'LIKE', "%$search%")->get();
+    //     return response()->json($results);
+
+
+
+    // }
+    public function insumos_filtro(Request $request)
+    {
+        $search = $request->input('query');
+        $idsalidainsumo = $request->input('idsalidainsumo');
+
+        if (empty($search)) {
+            return response()->json([]); // Devuelve un array vacío si no hay búsqueda
+        }
+
+        // $results = Precio::where('Codigo', 'LIKE', "%$search%")
+        // ->where('idTipoSalidaBienInsumo',$idsalidainsumo)
+        // ->get();
+        $results = Precio::from('FactCatalogoBienesInsumos as p')
+            ->select(DB::raw("CONCAT(p.Codigo, ' - ',p.Nombre) as NombreCodigo,p.*"))
+            ->where(function ($query) use ($search) {
+                $query->where('p.Codigo', 'LIKE', "%$search%")
+                    ->orWhere('p.Nombre', 'LIKE', "%$search%");
+            })
+            ->where('idTipoSalidaBienInsumo', $idsalidainsumo)
+            ->get();
+        return response()->json($results);
+    }
+
+    public function getMetaSelectFormInsumos($request)
+    {
+        $data['tipos'] = TipoSalidaBienInsumo::displaySelect();
+
+        return response()->json($data);
+    }
+
+    // ESTE ES EL ORIGINAL
+    // public function serviciospuntocarga(Request $request)
+    // {
+    //     $idPuntoCargas = [2, 3, 11, 20, 21, 22, 23, 2040]; // Valores específicos de IdPuntoCarga
+
+    //     $query = FactCatalogoServiciosPtos::query()
+
+    //         ->with(['productoServicios', 'serviciosHosp'])
+    //         ->whereIn('idPuntoCarga', $idPuntoCargas)
+    //     // Filtrar por nombre si se proporciona
+    //     ->when($request->idProducto, function($q, $value){
+    //         $q->where('idProducto', 'like', "%{$value}%");
+    //     })
+    //         // Filtrar por Nombre dentro de la relación productoServicios si se proporciona
+    //     ->when($request->nombreProducto, function ($q, $value) {
+    //         $q->whereHas('productoServicios', function ($q) use ($value) {
+    //             $q->where('Nombre', 'like', "%{$value}%");
+    //         });
+    //     });
+
+    //     $servicios = $query->paginate($request->itemsPerPage ?? 10);
+
+    //     return FactCatalogoProductoResource::collection($servicios);
+    // }
+
+    //OFICIAL------------------------------------------------------------------------
+    public function serviciospuntocarga(Request $request)
+    {
+        // Asegurarnos de que IdPuntoCarga esté presente en la solicitud y que sea uno de los valores permitidos.
+        $idPuntoCargas = [2, 3, 11, 20, 21, 22, 23, 2040]; // Valores específicos permitidos de IdPuntoCarga
+        $idPuntoCarga = $request->input('IdPuntoCarga');
+
+        $query = FactCatalogoServiciosPtos::query()
+            ->with(['productoServicios', 'serviciosHosp', 'puntoCarga'])
+            ->whereHas('serviciosHosp', function ($query) {
+                $query->whereNotNull('PrecioUnitario');
+            })
+            // Filtrar por el IdPuntoCarga específico proporcionado en la solicitud
+            ->when($idPuntoCarga && in_array($idPuntoCarga, $idPuntoCargas), function ($q) use ($idPuntoCarga) {
+                $q->where('idPuntoCarga', $idPuntoCarga);
+            })
+            // Filtrar por idProducto si se proporciona
+            ->when($request->idProducto, function ($q, $value) {
+                $q->where('idProducto', 'like', "%{$value}%");
+            })
+
+            // Filtrar por Codigo dentro de la relación productoServicios si se proporciona
+            ->when($request->CodigoDet, function ($q, $value) {
+                $q->whereHas('productoServicios', function ($q) use ($value) {
+                    $q->where('Codigo', 'like', "%{$value}%");
+                });
+            })
+
+
+            // Filtrar por Nombre dentro de la relación productoServicios si se proporciona
+            ->when($request->nombreProducto, function ($q, $value) {
+                $q->whereHas('productoServicios', function ($q) use ($value) {
+                    $q->where('Nombre', 'like', "%{$value}%");
+                });
+            });
+
+        $servicios = $query->paginate($request->itemsPerPage ?? 10);
+
+        return FactCatalogoProductoResource::collection($servicios);
+    }
+
+    public function insumospuntocarga(Request $request)
+    {
+
+        $query = CatalogoBienInsumo::query()
+            ->when($request->nombreProducto, function ($query, $value) {
+                return $query->where('Nombre', 'like', "%$value%");
+            })
+            ->when($request->idProducto, function ($query, $value) {
+                return $query->where('IdProducto', $value);
+            })
+            ->when($request->CodigoDet, function ($query, $value) {
+                return $query->where('Codigo', 'like', "%$value%");
+            })
+            ->whereHas('preciosU', function ($query) {
+                $query->where('PrecioUnitario', '<', 100000);
+            })
+            ->with(['preciosU'])
+            ->orderBy('idProducto');
+
+        $medicamentos = $query->paginate($request->itemsPerPage ?? 10);
+
+        return FactCatalogoBienInsumoResource::collection($medicamentos);
+    }
+    //------------------------------------------------------------------------
+
 
     public function medicamentosNsFarm(Request $request)
     {
@@ -379,7 +531,7 @@ class CommonController extends Controller
 
     public function CRUDAlmacenNotaSalida($request)
     {
-        $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
+        $conceptos = RelMod::where('TipoMov', 'S')->with(['concepto', 'Documento', 'DocumentoOrigen'])->get();
         $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
@@ -477,7 +629,7 @@ class CommonController extends Controller
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 
-        return \App\Http\Resources\Buscar\CatalogoMedicamentoResource::collection($data);
+        return CatalogoMedicamentoResource::collection($data);
     }
 
     public function catalogoPaquetesMedicamentos(Request $request)
@@ -515,7 +667,7 @@ class CommonController extends Controller
             ->orderBy('Descripcion')
             ->paginate($request->itemsPerPage ?? 10);
 
-        return \App\Http\Resources\Buscar\CatalogoPaqueteMedicamentoResource::collection($data);
+        return CatalogoPaqueteMedicamentoResource::collection($data);
     }
 
     public function searchDiagnosticos(Request $request)
@@ -630,7 +782,7 @@ class CommonController extends Controller
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 
-        return \App\Http\Resources\Buscar\CatalogoMedicamentoResource::collection($data);
+        return CatalogoMedicamentoResource::collection($data);
     }
 
     public function getRInventario($request)
@@ -758,5 +910,157 @@ class CommonController extends Controller
         // dd($items->toArray());
 
         return response()->json(\Modules\Farmacia\Http\Resources\OrdenCompraItemResource::collection($items));
+    }
+
+    private function regenerarNumeracionDoc()
+    {
+        $conceptos = RelMod::with(['concepto', 'Documento', 'DocumentoOrigen'])->get();
+        $relMods = collect(RelModConceptoResource::collection($conceptos)->resolve())
+            ->where('DocumentoEsAutomatico', 'S')
+            // ->where('TipoMov', 'E')
+            ->sortBy('text')->values()->all();
+        $news = [];
+        foreach ($relMods as $relMod) {
+            $almCond = function ($q) use ($relMod) {
+                $q->where('idTipoLocales', $relMod['TipoAlmacen'])  //pk of RelMod
+                    ->where('idTipoSuministro', $relMod['TipoSuministro']);  //pk of RelMod
+            };
+            $query =  FarmMovimiento::query()
+                ->selectRaw('max(TRY_CAST(DocumentoNumero as numeric)) as DocumentoNumero')
+                ->where('MovTipo', $relMod['TipoMov'])  //pk of RelMod
+                ->where('idTipoConcepto', $relMod['IdTipoConcepto']) //pk of RelMod
+                ->where('DocumentoIdtipo', $relMod['DocumentoId']) //pk aditional of RelMod
+                ->whereEsActivo()
+                ->when($relMod['DocumentoUniqueInYear'], function ($q) {
+                    $q->whereYear('fechaCreacion', date('Y'));
+                })
+                ->when($relMod['TipoMov'] == 'E', function ($q) use ($almCond) {
+                    $q->whereHas('destino', $almCond);
+                })
+                ->when($relMod['TipoMov'] == 'S', function ($q) use ($almCond) {
+                    $q->whereHas('origen', $almCond);
+                })
+                ->whereRaw("TRY_CAST(DocumentoNumero as numeric) IS NOT NULL");
+            $lastMov = $query->first();
+            if (!$lastMov || !$lastMov->DocumentoNumero) continue;
+            $docUltimoNumero = $relMod['DocumentoUltimoNumero'] ?? 0;
+            $maxDocNumMov = $lastMov->DocumentoNumero ?? 0;
+            if ($maxDocNumMov == $docUltimoNumero) continue;
+            $news[] = [
+                'TipoAlmacen' => $relMod['TipoAlmacen'],
+                'TipoMov' => $relMod['TipoMov'],
+                'TipoSuministro' => $relMod['TipoSuministro'],
+                'DocumentoId' => $relMod['DocumentoId'],
+                'IdTipoConcepto' => $relMod['IdTipoConcepto'],
+                'DocumentoUltimoNumero' => $docUltimoNumero,
+                'DocumentoUltimoNumeroNew' => $maxDocNumMov,
+                'mod'                      => $relMod,
+            ];
+            // $relMod = RelMod::where('TipoAlmacen', $relMod['TipoAlmacen'])
+            //     ->where('TipoMov', $relMod['TipoMov'])
+            //     ->where('TipoSuministro', $relMod['TipoSuministro'])
+            //     ->where('DocumentoId', $relMod['DocumentoId'])
+            //     ->whereIdTipoConcepto($relMod['IdTipoConcepto'])
+            //     ->lockForUpdate()
+            //     ->first();
+            // $relMod->DocumentoUltimoNumero = $maxDocNumMov;
+            // $relMod->save();
+        }
+        dd($news);
+    }
+
+    public function catalogoMedicamentos(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdPuntoCarga' => 'required|integer',
+            'IdFarmacia' => 'required|integer',
+            'IdTipoFinanciamiento' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $SaldoComparador = $request->hideStockZero === 'true' ? '>' : '>=';
+
+        $IdFarmacias = Almacen::where('idTipoLocales', 'F')->get()->pluck('idAlmacen')->toArray();
+
+        $buscarSinStock = param('RECETA.SIN_STOCK') === '1';
+
+        $data = CatalogoBienInsumo::query()
+            ->when($request->search, function ($query, $search) {
+                if (is_numeric($search)) {
+                    return $query->where('Codigo', $search);
+                } else {
+                    return $query->where('Nombre', 'like', "{$search}%");
+                }
+            })
+            ->when($buscarSinStock === false, function ($q) use ($IdFarmacias, $SaldoComparador) {
+                return $q->whereHas('Saldos', function ($query) use ($IdFarmacias, $SaldoComparador) {
+                    return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function ($query) use ($IdFarmacias) {
+                        return $query->where([
+                            'idTipoLocales' => 'F',
+                        ])
+                            ->whereIn('idAlmacen', $IdFarmacias);
+                    });
+                });
+            })
+            ->with(['Saldos' => function ($query) use ($IdFarmacias, $SaldoComparador) {
+                return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function ($query) use ($IdFarmacias) {
+                    return $query->where([
+                        'idTipoLocales' => 'F',
+                    ])
+                        ->whereIn('idAlmacen', $IdFarmacias);
+                });
+            }])
+            ->whereHas('Precios', function ($query) use ($request) {
+                return $query->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            })
+            ->with(['Precios' => function ($query) use ($request) {
+                return $query->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            }])
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+
+        return CatalogoMedicamentoResource::collection($data);
+    }
+
+
+    public function catalogoPaquetesMedicamentosV2(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdPuntoCarga' => 'required|integer',
+            'IdFarmacia' => 'required|integer',
+            'IdTipoFinanciamiento' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = CatalogoPaqueteFarm::query()
+            ->when($request->search, function ($query, $search) {
+                return $query->where('Descripcion', 'like', "%{$search}%");
+            })
+            ->with([
+                'Detalles' => function ($query) use ($request) {
+                    return $query->whereHas('Producto.Precios', function ($query) use ($request) {
+                        return $query->where('Activo', true)
+                            ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+                    })
+                        ->with(['Producto.Precios' => function ($query) use ($request) {
+                            return $query->where('Activo', true)
+                                ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+                        }])
+                        ->with(['Producto.Saldos' => function ($query) {
+                            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function ($query) {
+                                return $query->where([
+                                    'idTipoLocales' => 'F',
+                                ]);
+                            });
+                        }]);
+                },
+            ])
+            ->orderBy('Descripcion')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return CatalogoPaqueteMedicamentoResource::collection($data);
     }
 }

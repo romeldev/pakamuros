@@ -18,7 +18,7 @@ class NotaIngresoAlmController extends Controller
     public function __construct()
     {
         //lock saldos on store and destroy
-        $this->middleware('farm.input.request:notaIngreso,api', ['only' => ['store', 'destroy']]);
+        $this->middleware('farm.input.request:notaIngresoAlm,api', ['only' => ['store', 'destroy']]);
     }
 
     public function index(Request $request)
@@ -55,7 +55,7 @@ class NotaIngresoAlmController extends Controller
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }
@@ -69,7 +69,7 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['message' => $th->getMessage()], 500);
+            return handleThrowable($th);
         }
         return response()->json('Ok', 200);
     }

@@ -13,7 +13,7 @@
             <v-row dense>
                 <v-col v-for="(exam, e) in exams" :key="e"
                     :cols="(!exam.Child || exam.Pruebas.divide().length > 1) ? '12' : '6'">
-                    <ExamenForm v-model="exams[e]" :parent="!exam.Child" :busy="busy" />
+                    <ExamenForm v-model="exams[e]" :parent="!exam.Child" :busy="busy" :paciente="Paciente"/>
                 </v-col>
             </v-row>
         </v-card-text>
@@ -28,6 +28,7 @@ export default {
     props: {
         IdOrden: { type: String / Number, require: true },
         Area: { type: Object, require: true },
+        Paciente: { type: Object, default: () => ({}) },
     },
     data: () => ({
         busy: false,

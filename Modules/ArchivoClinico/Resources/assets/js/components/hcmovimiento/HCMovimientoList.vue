@@ -11,7 +11,7 @@
                             mdi-magnify
                         </v-icon>
                     </v-btn>
-                    <v-btn color="primary" small rounded @click="clickCrud()">
+                    <v-btn v-if="$canItem('MovimientoHistoria', 'Agregar')" color="primary" small rounded @click="clickCrud()">
                         <v-icon left>mdi-plus</v-icon>
                         Nuevo
                     </v-btn>
@@ -22,40 +22,27 @@
             <v-row class="pa-3">
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined clearable
+                        label="Nro Historia"
+                        placeholder="Nro Historia"
+                        v-model="form.nroHistoria"
+                        hide-details="auto"
+                        class="input-prepend"
+                        @keyup.enter="getData()"
+                    >
+                    </v-text-field>
+                </v-col>
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined clearable
                         type="number"
                         label="N° Archivo"
                         placeholder="N° Archivo"
-                        v-model="form.nroHistoria"
+                        v-model="form.nroArchivo"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="2">
-                    <v-text-field dense outlined clearable
-                        type="search"
-                        label="Apellido Paterno"
-                        placeholder="Apellido Paterno"
-                        v-model="form.apellidoPaterno"
-                        hide-details
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="2">
-                    <v-text-field dense outlined clearable
-                        type="search"
-                        label="Apellido Materno"
-                        placeholder="Apellido Materno"
-                        v-model="form.apellidoMaterno"
-                        hide-details
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="2">
-                    <v-text-field dense outlined clearable
-                        type="search"
-                        label="Primer Nombre"
-                        placeholder="Primer Nombre"
-                        v-model="form.primerNombre"
-                        hide-details
-                    ></v-text-field>
+                <v-col class="col-md-4 col-lg-4">
+                    <CBuscadorPaciente @selected="selected" />
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined clearable v-model="form.desde" label="Fecha Inicio" type="date"></v-text-field>
@@ -69,20 +56,27 @@
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
 
-                <template v-slot:[`item.pacienteNombre`]="{ item }">
-                    {{ item.pacienteNombre | capitalize }}
+                <template v-slot:[`item.PacienteNombre`]="{ item }">
+                    {{ item.PacienteNombre | capitalize }}
                 </template>
 
                 <template v-slot:[`item.FechaMovimiento`]="{ item }">
                     {{ $moment(item.FechaMovimiento).format('DD/MM/YYYY HH:mm') }}
                 </template>
 
-                <template v-slot:[`item.origen.Nombre`]="{ item }">
-                    {{ item.origen.Nombre | capitalize }}
+                <template v-slot:[`item.Origen.Nombre`]="{ item }">
+                    {{ item.Origen.Nombre | capitalize }}
                 </template>
 
-                <template v-slot:[`item.destino.Nombre`]="{ item }">
-                    {{ item.destino.Nombre | capitalize }}
+                <template v-slot:[`item.Destino.Nombre`]="{ item }">
+                    <td style="background-color: #dfe0e3">
+                        {{ item.Destino.Nombre | capitalize }}
+                    </td>
+                        
+                </template>
+
+                <template v-slot:[`item.Atencion`]="{ item }">
+                    {{ item.Atencion?.IdCuentaAtencion}}
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item }">
@@ -96,10 +90,10 @@
                             <v-list-item @click="clickCrud('show', item)">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item)">
+                            <v-list-item v-if="$canItem('MovimientoHistoria', 'Modificar')" @click="clickCrud('edit', item)">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)">
+                            <v-list-item v-if="$canItem('MovimientoHistoria', 'Eliminar')" @click="clickCrud('delete', item)">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -128,9 +122,8 @@ export default {
             loading: false,
             form: new Form({
                 nroHistoria: null,
-                apellidoPaterno: null,
-                apellidoMaterno: null,
-                primerNombre: null,
+                nroArchivo: null,
+                pacienteId: null,
                 desde:  null, //Moment().format("YYYY-MM-DD"),
                 hasta: null, //Moment().format("YYYY-MM-DD"),
                 Descripcion: null,      
@@ -139,15 +132,15 @@ export default {
             },
 
             headers: [
-                { text: "ID", value: "IdMovimiento" },
-                { text: "Paciente", value: "pacienteNombre" },
-                { text: "Nro Archivo", value: "paciente.NroHistoriaClinica" },
+                { text: "Nro Archivo", value: "Paciente.NroHistoriaClinica" },
+                { text: "Nro Historia", value: "Paciente.NroDocumento" },
+                { text: "Paciente", value: "PacienteNombre" },
                 { text: "Fecha Movimiento", value: "FechaMovimiento" },
-                { text: "Origen", value: "origen.Nombre" },
-                { text: "Destino", value: "destino.Nombre" },
-                { text: "Motivo", value: "motivo.Descripcion" },
+                { text: "Origen", value: "Origen.Nombre" },
+                { text: "Destino", value: "Destino.Nombre" },
+                { text: "Motivo", value: "Motivo.Descripcion" },
                 { text: "Observación", value: "Observacion" },
-                { text: "Archivador", value: "empleadoArchivoNombres" },
+                { text: "Archivador", value: "EmpleadoArchivoNombres" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
 
@@ -190,16 +183,21 @@ export default {
 
         updateItem({action, item}){
             
-        if(action=='edit'){
-            const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
-            this.items.splice(index, 1, item)                             
-        } else if(action=='delete'){
-            const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
-            this.items.splice(index, 1)
-        }else{
-            this.getData()
-        }
-    },
+            if(action=='edit'){
+                const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
+                this.items.splice(index, 1, item)                             
+            } else if(action=='delete'){
+                const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
+                this.items.splice(index, 1)
+            }else{
+                this.getData()
+            }
+        },
+
+        selected(pacienteId){
+            this.form.pacienteId = pacienteId
+            this.getData();
+        },
     },
     
 }

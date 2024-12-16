@@ -174,8 +174,8 @@ export default {
                 IdMedico: null,
                 BuscarPor: 'NroHistoria',
                 BuscarTexto: null,
-                DesdeFecha: this.$moment().startOf("month").format("YYYY-MM-DD"),
-                HastaFecha: this.$moment().format("YYYY-MM-DD"),
+                DesdeFecha: null,//this.$moment().startOf("month").format("YYYY-MM-DD"),
+                HastaFecha: null, //this.$moment().format("YYYY-MM-DD"),
                 SoloConOrdenes: '1',
                 OrdenarPor: 'IdCuentaAtencion',
             }),
@@ -214,7 +214,8 @@ export default {
     },
 
     mounted() {
-        this.getData()
+        this.loadFiltro()
+        //this.getData()
     },
 
     computed: {
@@ -226,6 +227,7 @@ export default {
     methods: {
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
+            this.saveFiltro()
             try {
                 this.loading = true
                 const params = {
@@ -237,7 +239,7 @@ export default {
                 this.items = data.data
                 this.pageCount = data.data.length==0? 0: data.meta.last_page
 
-                console.log(this.items)
+                //console.log(this.items)
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al cargar los datos')
@@ -248,7 +250,53 @@ export default {
 
         openCuenta(cuenta){
             this.$router.push({ name: "archivo.informatizado.registro", params: { id: cuenta.IdCuentaAtencion } });
-        }
+        },
+
+        loadFiltro(){
+            this.itemsPerPage = this.$route.query.ItemsPerPage? parseInt(this.$route.query.ItemsPerPage): 25
+            this.page = this.$route.query.Page? parseInt(this.$route.query.Page): 1
+            this.form.BuscarPor = this.$route.query.BuscarPor || 'NroHistoria'
+            this.form.BuscarTexto = this.$route.query.BuscarTexto || null
+
+            this.form.OrdenarPor = this.$route.query.OrdenarPor?? 'IdCuentaAtencion'
+            this.form.SoloConOrdenes = this.$route.query.SoloConOrdenes?? '1'
+
+            if(this.$route.query.DesdeFecha===undefined){
+                this.form.DesdeFecha = null
+            }else{
+                this.form.DesdeFecha = this.$route.query.DesdeFecha || null
+            }
+
+            if(this.$route.query.HastaFecha===undefined){
+                this.form.HastaFecha = this.$moment().format('YYYY-MM-DD')
+            }else{
+                this.form.HastaFecha = this.$route.query.HastaFecha || null
+            }
+
+            this.getData(false)
+        },
+
+        saveFiltro(){
+            const beforeQuery = {...this.$route.query}
+            const newQuery = {}
+
+            newQuery.DesdeFecha = this.form.DesdeFecha
+            newQuery.HastaFecha = this.form.HastaFecha
+
+            if(this.form.OrdenarPor) newQuery.OrdenarPor = this.form.OrdenarPor
+            if(this.form.SoloConOrdenes) newQuery.SoloConOrdenes = this.form.SoloConOrdenes+''
+            if(this.form.BuscarPor) newQuery.BuscarPor = this.form.BuscarPor
+            if(this.form.BuscarTexto) newQuery.BuscarTexto = this.form.BuscarTexto
+            if(this.page) newQuery.Page = this.page+''
+            if(this.itemsPerPage) newQuery.ItemsPerPage = this.itemsPerPage+''
+
+            if( JSON.stringify(beforeQuery) !== JSON.stringify(newQuery) ){
+                this.$router.replace({
+                    name: this.$route.name,
+                    query: newQuery
+                })
+            }
+        },
     },
 };
 </script>

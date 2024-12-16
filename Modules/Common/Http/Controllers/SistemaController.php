@@ -125,6 +125,20 @@ class SistemaController extends Controller
         }
     }
 
+    public function updateDiabetes(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveDiabetes($request);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Diabetes]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
     public function parametros()
     {
         $data = Parametro::where('Manual', true)
@@ -189,6 +203,21 @@ class SistemaController extends Controller
             // return response()->json(['data' => $sistema->Arfsis]);
             DB::connection('sigh')->commit();
             return response()->json(['data' => $sistema->Arfsis]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateMigraciones(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveMigraciones($request);
+            // return response()->json(['data' => $sistema->Arfsis]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Migraciones]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

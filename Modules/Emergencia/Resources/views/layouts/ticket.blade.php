@@ -8,7 +8,8 @@
         <title>Module Emergencia</title>
 
        {{-- Laravel Mix - CSS File --}}
-       <link rel="stylesheet" href="{{ asset('/bootstrap336/css/bootstrap.min.css') }}">
+       {{-- <link rel="stylesheet" href="{{ asset('/bootstrap336/css/bootstrap.min.css') }}"> --}}
+       {!! cssInline('bootstrap336/css/bootstrap.min.css') !!}
 
        <style>
             @page { margin: 10px; }

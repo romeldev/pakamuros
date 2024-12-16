@@ -90,30 +90,23 @@ class Admision extends Atencion
         // 8.0. reducir horario de programacion si es adicional
         if($this->Cita->EsCitaAdicional){
             $programacion = $this->Cita->Programacion;
-            $programacion->HoraFin = $programacion->FechaFin
-                ->addMinutes(-$programacion->TiempoPromedioAtencion)
-                ->format('H:i');
-            $programacion->save();
+            if ($this->Cita->HoraFin == $programacion->HoraFin) {// si es la ultima cita adicional
+                $programacion->HoraFin = $programacion->FechaFin
+                                        ->addMinutes(-$programacion->TiempoPromedioAtencion)
+                                        ->format('H:i');
+                $programacion->save();
+            }
+            
         }
 
         // 8. eliminar citas
         $this->cita()->delete();
 
         // elimina procedimientos y diagnosticos si tiene receta vinculada
-        if($this->IdRecetaV){
-            $this->procedimientos()->delete();
-            $this->admisionProcedimientos()->delete();
-            $this->atencionDiagnosticos()->delete();
-            $this->admisionDiagnosticos()->delete();
-            Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
-        }
+        $this->deleteRecetaVinculada();
 
-        if($this->OrdenExterna){ // si tiene orden externa
-            $this->procedimientos()->delete();
-            $this->admisionProcedimientos()->delete();
-            $this->atencionDiagnosticos()->delete();
-            $this->admisionDiagnosticos()->delete();
-        }
+        // elimina si tiene orden externa
+        $this->deleteOrdenExterna();
 
         // 9. eliminar atencion
         $this->delete();
@@ -201,6 +194,9 @@ class Admision extends Atencion
         $this->IdFormaPago = $request->IdTipoFinanciamiento;
         $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
         $this->idEstadoAtencion = $request->IdEstadoAtencion;
+
+        $this->IntraExtraMural = $request->IntraExtraMural;
+        $this->Interconsulta = $request->Interconsulta ? ($request->IntraExtraMural == 'E' ? 0 : $request->Interconsulta ) : 0;
         $this->save();
         // dd('atencion', $this->toArray());
     }
@@ -249,6 +245,8 @@ class Admision extends Atencion
         $this->Cita->EsCitaAdicional = $request->EsCitaAdicional?? false;
         $this->Cita->FechaReferencia = $request->FechaReferencia? Carbon::create($request->FechaReferencia)->format('d/m/Y'): null;
         $this->Cita->EsCitaAdicional = $request->EsCitaAdicional?? false;
+        $this->Cita->NombreSolicitante = $request->NombreSolicitante;
+        $this->Cita->Telefono = $request->Telefono;
         $this->Cita->save();
         // dd('cita', $this->Cita->toArray());
     }
@@ -481,7 +479,7 @@ class Admision extends Atencion
 
                 $this->saveDiagnosticos($diagnosticos, $receta);
 
-                $this->saveProcedimientos($detalle->get(), $medico);
+                $this->saveProcedimientos($detalle->get(), $diagnosticos, $medico);
 
                 $this->IdAtencionV  = $atencion->IdAtencion;
                 $this->IdRecetaV    = $request->IdRecetaV;
@@ -492,7 +490,7 @@ class Admision extends Atencion
                 $this->Cita->save();
 
                 // receta a estado despachado
-                $receta->idEstado = 2;
+                $receta->idEstado = Receta::ESTADO_DESPACHO;
                 $receta->save();
 
             }
@@ -515,7 +513,7 @@ class Admision extends Atencion
             AdmisionDiagnostico::create([
                 'IdAtencion'        =>$this->IdAtencion,
                 'IdClasificacionDx' => 1,
-                'IdDiagnostico'     => 15906, //DX Z01.7
+                'IdDiagnostico'     => 15906,
                 'IdSubclasificacionDx'=> 102,
                 'Tipo'              => 'D',
             ]);
@@ -523,7 +521,6 @@ class Admision extends Atencion
 
         foreach ($diagnosticos as $diagnostico) {
 
-            //$IdSubclasificacionDx = $diagnostico->IdSubclasificacionDx;
             $subClasificacionDx   = $diagnostico->subClasificacionDx;
 
             // si DX es Definitivo pasa a Repetitivo
@@ -551,15 +548,18 @@ class Admision extends Atencion
         }
     }
 
-    public function saveProcedimientos($detalle, $medico){
+    public function saveProcedimientos($detalle, $diagnosticos, $medico){
 
         foreach ($detalle as $item) {
+
+            $diagnostico = $diagnosticos->where('IdDiagnostico',$item->idDiagnostico)->first();
 
             AtencionProcedimiento::create([
                 'IdAtencion'    => $this->IdAtencion,
                 'IdProducto'    => $item->idItem,
                 'IdDiagnostico' => $item->idDiagnostico,
                 'CantidadSolicitada'=> $item->CantidadPedida,
+                'IdSubclasificacionDx' => $diagnostico->IdSubclasificacionDx,
                 'CantidadEjecutada' => 0,
                 'Observacion'   => $item->observaciones,
                 'IdResponsable' => $medico->IdEmpleado,
@@ -577,8 +577,11 @@ class Admision extends Atencion
 
     public function saveProcedimientosAdmision($request){
 
+        $medico = Medico::find($request->IdMedicoIngreso);
+
         if(empty($request->IdRecetaV) && $request->OrdenExterna){
 
+            // Diagnosticos que solo estan en los procedimientos
             $idDiagnosticos = array_column($request->Procedimientos, 'IdDiagnostico');
             $idDiagnosticos = array_unique($idDiagnosticos);
 
@@ -605,14 +608,23 @@ class Admision extends Atencion
                 ]);
             }
 
+            // Registro procedimientos
+            $diagnosticos = collect($diagnosticosFiltrados);
             foreach ($request->Procedimientos as $procedimiento) {
+                
+                $idDiagnostico =  $procedimiento['IdDiagnostico'];
+                $diagnostico = $diagnosticos->first(function($diagnostico) use ($idDiagnostico) {
+                    return $diagnostico['IdDiagnostico'] == $idDiagnostico;
+                });
 
                 AtencionProcedimiento::create([
                     'IdAtencion'    => $this->IdAtencion,
                     'IdProducto'    => $procedimiento['IdProducto'],
-                    'IdDiagnostico' => $procedimiento['IdDiagnostico'],
+                    'IdDiagnostico' => $idDiagnostico, //$procedimiento['IdDiagnostico'],
                     'CantidadSolicitada'=> $procedimiento['Cantidad'],
                     'CantidadEjecutada' => 0,
+                    'IdSubclasificacionDx' => $diagnostico['IdSubClasificacionDx'],
+                    'IdResponsable' => $medico->IdEmpleado,
                     'FechaRegistro' => now(),
                 ]);
 
@@ -631,6 +643,34 @@ class Admision extends Atencion
             $this->OrdenExterna = true;
             $this->save();
 
+        }
+    }
+
+
+
+
+
+
+
+
+
+    public function deleteRecetaVinculada(){
+        if($this->IdRecetaV){
+            $this->procedimientos()->delete();
+            $this->admisionProcedimientos()->delete();
+            $this->atencionDiagnosticos()->delete();
+            $this->admisionDiagnosticos()->delete();
+            Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
+        }
+       
+    }
+
+    public function deleteOrdenExterna(){
+        if($this->OrdenExterna){ // si tiene orden externa
+            $this->procedimientos()->delete();
+            $this->admisionProcedimientos()->delete();
+            $this->atencionDiagnosticos()->delete();
+            $this->admisionDiagnosticos()->delete();
         }
     }
 }

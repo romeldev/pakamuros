@@ -50,6 +50,9 @@ export default {
 
 
         canNavCe: true,
+
+        otrasActividades: [],
+        otrasActividadesLoaded: false,
     },
 
     getters: {
@@ -105,7 +108,7 @@ export default {
 
         SET_PROCEDIMIENTOS: (state, value) => {
             state.procedimientos = value
-            state.procedimientosLoaded = true          
+            state.procedimientosLoaded = true
         },
 
         SET_CONSULTA: (state, value) => {
@@ -148,6 +151,11 @@ export default {
             state.odontoEvaluacionLoaded = true
         },
 
+        SET_ACTIVIDADES: (state, value) => {
+            state.otrasActividades = value
+            state.otrasActividadesLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -187,6 +195,9 @@ export default {
             state.odontoEvaluacionLoaded = false
 
             state.canNavCe = true
+
+            state.otrasActividades = [], //His
+            state.otrasActividadesLoaded = false //His
         },
     },
 
@@ -221,14 +232,17 @@ export default {
 
                 commit('SET_RECETAS_FARM', data.RecetasFarm)
                 commit('SET_RECETAS_SERV', data.RecetasServ)
+
                 commit('SET_INTERCONSULTAS', data.Interconsultas)
                 commit('SET_SOLICITUDES_PROCEDIMIENTOS', data.SolicitudesProcedimientos)
                 commit('SET_ORDENES_TERAPIAS', data.OrdenesTerapias)
                 commit('SET_PROCEDIMIENTOS', data.Procedimientos)
                 commit('SET_ODONTO_EVALUACION', data.OdontoEvaluacion)
+
+                commit('SET_ACTIVIDADES', data.OtrasActividades) //His
             })
         },
-
+        //Para Farmacia e Insumos
         fetchRecetasFarm({ dispatch, commit, state }) {
             return dispatch('fetch', {
                 url: `/common/receta-farms?IdAtencion=${state.IdAtencion}`,
@@ -301,7 +315,7 @@ export default {
                 return dispatch('fetchAtencion', IdAtencion)
             }
         },
-
+        //Para Farmacia y Servicios
         getRecetasFarm({dispatch, state}) {
             if(state.recetasFarmLoaded) {
                 return state.recetasFarm
@@ -317,6 +331,7 @@ export default {
                 return dispatch('fetchRecetasServ')
             }
         },
+
 
         getInterconsultas({dispatch, state}) {
             if(state.interconsultasLoaded) {
@@ -350,5 +365,6 @@ export default {
                 return dispatch('fetchHistorial')
             }
         },
+
     },
 }

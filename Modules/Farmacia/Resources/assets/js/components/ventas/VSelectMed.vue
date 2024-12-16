@@ -3,7 +3,7 @@
         <v-menu v-model="menu" offset-y top :close-on-content-click="false" :close-on-press-espace="true" ref="menu">
             <template v-slot:activator="{ on, attrs }">
                 <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
-                    :background-color="true ? 'blue lighten-5' : 'error lighten-4'" :readonly="readonly" v-bind="attrs">
+                    :background-color="true ? '' : 'error lighten-4'" :readonly="readonly" v-bind="attrs">
                     <template #append>
                         <v-btn icon dark color="error" @click="clickClear()" :disabled="readonly">
                             <v-icon>mdi-close</v-icon>
@@ -186,6 +186,7 @@ export default {
         getParameters() {
             return {
                 ...this.form.data(),
+                service: "catalogoMedicamentos",
                 IdPuntoCarga: this.IdPuntoCarga,
                 IdTipoFinanciamiento: this.IdTipoFinanciamiento,
                 hideStockZero: this.hideStockZero,
@@ -202,7 +203,7 @@ export default {
                 this.form.page++;
             }
             let params = this.getParameters();
-            this.form.get('/buscarV2/catalogo/medicamentos', { params }).then(({ data }) => {
+            this.form.get('/farmacia/common', { params }).then(({ data }) => {
                 this.form.last_page = data.meta.last_page;
                 if (data.data.length) {
                     this.items.push(...data.data);

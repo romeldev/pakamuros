@@ -14,14 +14,11 @@
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
-            <v-btn v-if="existeHistorial"
+            <v-btn rounded class="ml-3 info" x-small
                 @click="$refs.recetaHistory.open()"
-                color="warning"
-                fab
-                x-small
-                dark
+                v-if="existeHistorial"
             >
-              <v-icon>mdi-timeline</v-icon>
+                <v-icon small left>mdi-timeline</v-icon> Historial
             </v-btn>
         </v-card-subtitle>
 
@@ -34,7 +31,19 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
-            >
+            >   
+                <template v-slot:[`item.IdReceta`]="{ item}">
+                    {{ item.IdReceta }}
+                    <v-chip
+                        v-if="item.RecetaInterna"
+                        x-small
+                        class="m-0 ml-3"
+                        color="orange"
+                        outlined
+                        >
+                        Rápida
+                    </v-chip>
+                </template>
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
@@ -146,6 +155,7 @@ export default {
     },
 
     mounted() {
+     
     },
 
     computed:{

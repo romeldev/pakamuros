@@ -74,6 +74,11 @@ class FarmMovimientoDetalle extends ModelSIGH
         return $this->belongsTo(TipoSalidaBienInsumo::class, 'IdTipoSalidaBienInsumo', 'idTipoSalidaBienInsumo');
     }
 
+    public function devolucionesLote()
+    {
+        return $this->hasMany(FacturacionBienesDevoluciones::class, ['MovNumero', 'MovTipo', 'idProducto', 'IdTipoSalidaBienInsumo', 'Lote', 'FechaVencimiento', 'RegistroSanitario'], ['MovNumero', 'MovTipo', 'idProducto', 'IdTipoSalidaBienInsumo', 'Lote', 'FechaVencimiento', 'RegistroSanitario']);
+    }
+
     public function devoluciones()
     {
         return $this->hasMany(FacturacionBienesDevoluciones::class, ['MovNumero', 'MovTipo', 'idProducto'], ['MovNumero', 'MovTipo', 'idProducto']);
@@ -89,7 +94,8 @@ class FarmMovimientoDetalle extends ModelSIGH
         return $this->hasMany(SaldoDetalladoView::class, ['idProducto',  'IdTipoSalidaBienInsumo', 'LoteTrim'], ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote']);
     }
 
-    public function venta(){
+    public function venta()
+    {
         return $this->belongsTo(Venta::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo'])->withDefault();
     }
 

@@ -68,6 +68,8 @@ class Servicio extends ModelSIGH {
         'UsaModuloOdontologico',
         'GeneraFuaEnBuzon',
         'EsTopico',
+        'GeneraOrden',
+        'HisProgramas',
     ];
 
     protected $casts = [
@@ -88,6 +90,7 @@ class Servicio extends ModelSIGH {
         'GeneraFuaEnBuzon' => 'boolean',
         'GeneraOrden' => 'boolean',
         'EsTopico' => 'boolean',
+        'HisProgramas' => 'boolean'
     ];
 
     public static function serviciosQueSonPuntosCarga($IdTipoServicio)
@@ -220,5 +223,13 @@ class Servicio extends ModelSIGH {
         }
 
         return $errors;
+    }
+
+    public function getCodigoPrestacionalFuaAttribute(){
+
+        $codigos = $this->codigosPrestacionales->toArray();
+        if(count($codigos) == 1) return $codigos[0]['FuaCodigoPrestacion'];
+        else return null;
+
     }
 }

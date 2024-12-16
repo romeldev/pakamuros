@@ -5,14 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Balance</title>
-    <link rel="stylesheet" href="{{ asset('balanceH/style.css') }}">
+
+    {{-- @php cssInline('balanceH/style.css'); @endphp --}}
+    {!! cssInline('balanceH/style.css') !!}
+    {{-- <link rel="stylesheet" href="{{ asset('balanceH/style.css') }}"> --}}
 </head>
 <body>
     
     <table style="font-size: .9rem">
         <thead>
             <tr>
-                <td style="height: 10px; font-size: 1.6rem; padding-bottom: 10px;" class="bn" colspan="11">
+                <td style="height: 10px; font-size: 1.6rem; padding-bottom: 10px;" class="bn" colspan="12">
                     <strong> HOJA DE BALANCE HÍDRICO DE ENFERMERÍA</strong>
                 </td>
             </tr>
@@ -41,7 +44,7 @@
         @include('enfermeria::reports.balanceHidrico.ingresosEgresos')
         
         <tr>
-            <td style="height: 50px" colspan="5">{{ $balanceHidrico->UsuarioCierre->ApellidosNombres ?? ''}}</td>
+            <td style="height: 50px" colspan="5">{{ $bHidrico->UsuarioCierre->ApellidosNombres ?? ''}}</td>
             <td colspan="8"></td>
         </tr>
     </table>

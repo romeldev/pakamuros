@@ -6,7 +6,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Routing\Controller;
-use Modules\CentroQuirurgico\Http\Resources\AtencionShowResource;
+use Modules\CentroQuirurgico\Http\Resources\AtencionPCQXResource;
 
 class AtencionController extends Controller
 {
@@ -23,11 +23,11 @@ class AtencionController extends Controller
             'ProgramacionCqx.ProgramacionProcedimientos.Procedimiento',
             'ProgramacionCqx.ProgramacionProfesionales.Profesional',
 
-            'ProgramacionCqx.ReporteCirujano.ReporteCirujanoDiagnosticos.Diagnostico',
-            'ProgramacionCqx.ReporteCirujano.ReporteCirujanoProcedimientos.Procedimiento',
-            'ProgramacionCqx.ReporteCirujano.ReporteCirujanoDrenajes.Drenaje',
+            // 'ProgramacionCqx.ReporteCirujano.ReporteCirujanoDiagnosticos.Diagnostico',
+            // 'ProgramacionCqx.ReporteCirujano.ReporteCirujanoProcedimientos.Procedimiento',
+            // 'ProgramacionCqx.ReporteCirujano.ReporteCirujanoDrenajes.Drenaje',
         ]);
 
-        return new AtencionShowResource($atencion);
+        return new AtencionPCQXResource($atencion);
     }
 }

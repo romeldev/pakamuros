@@ -7,6 +7,8 @@ use App\Services\TicketGenerator;
 use App\SIGH\Models\Maestra\Impresora;
 use App\User;
 use Illuminate\Http\Request;
+use Modules\Soporte\Http\Requests\PrinterReconnectRequest;
+use Modules\Soporte\Http\Requests\PrinterRequest;
 use Modules\Soporte\Http\Requests\SendPrintRequest;
 
 class PrinterController extends Controller
@@ -135,16 +137,16 @@ class PrinterController extends Controller
         return response()->json($paginated);
     }
 
-    public function store(Request $request)
+    public function store(PrinterRequest $request)
     {
         $data = $request->all();
         $record = Impresora::create($data);
         return response()->json($record);
     }
 
-    public function update(Impresora $printer)
+    public function update(PrinterRequest $request, Impresora $printer)
     {
-        $data = request()->all();
+        $data = $request->all();
         $printer->update($data);
         return response()->json($printer);
     }
@@ -185,5 +187,12 @@ class PrinterController extends Controller
             return $view;
         }
         return TicketGenerator::make($view, 80, 90);
+    }
+
+    public function reconnect(PrinterReconnectRequest $request)
+    {
+        auditStore('Impresoras', 'Reconectar',0, $request->conexion);
+        $resp = Impresora::reconnect($request->all());
+        return response()->json($resp);
     }
 }

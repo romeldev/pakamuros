@@ -107,7 +107,8 @@
 
 <body>
     <div class="container">
-        <img class="bk_img" src="{{ asset('img/background.jpg') }}" alt="background">
+        {{-- <img class="bk_img" src="{{ asset('img/background.jpg') }}" alt="background"> --}}
+        <img class="bk_img" src="{{imgInLine('img/background.jpg')}}" alt="background">
         <div class="flex-center position-ref full-height center">
             @if (Route::has('login'))
                 <div class="top-right links">

@@ -52,11 +52,19 @@ class ConsultorioResource extends JsonResource
             'SincronizaLab'=>$this->SincronizaLab,
             'GeneraFuaEnBuzon'=>$this->GeneraFuaEnBuzon,
             'GeneraOrden' => $this->GeneraOrden,
+            'HisProgramas' => $this->HisProgramas,
          
             'ServiciosSis' => $this->ServiciosSis->map(function($row){
                 return [
                     'Codigo' => $row->IdServicio,
                     'Descripcion' => $row->Descripcion,
+                ];
+            }),
+
+            'Farmacias' => $this->Farmacias->map(function($farm){
+                return [
+                    'IdFarmacia' => $farm->idAlmacen,
+                    'Descripcion' => $farm->descripcion,
                 ];
             }),
         ];

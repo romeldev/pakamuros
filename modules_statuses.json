@@ -28,7 +28,11 @@
     "Programacion": true,
     "Odonto": true,
     "OpenClinic": true,
+    "Epidemio": true,
     "HL7": true,
     "Reporte": true,
-    "SIGA": true
+    "SIGA": true,
+    "His": true,
+    "Pkcenter": true,
+    "Libreria": true
 }

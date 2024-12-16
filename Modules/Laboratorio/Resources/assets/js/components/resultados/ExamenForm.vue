@@ -57,7 +57,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="(input, p) in col" :key="p">
+                                <tr v-for="(input, p) in col" :key="p" :class="checkInput(input)">
                                     <td>
                                         <div class="text-wrap" style="font-size: 0.7rem">
                                             {{ input.Descripcion }}
@@ -68,14 +68,15 @@
                                             v-model="col[p]" />
                                     </td>
                                     <td v-if="examenCmp.ClaveE == 10124">
-                                        <input v-model="input.adicional" :disabled="deshabilitarInput(input.Resultado, examenCmp)
-            " type="text" class="form-control" />
+                                        <input v-model="input.Adicional" :disabled="deshabilitarInput(input.Resultado, examenCmp)
+                                            " type="text" class="form-control" />
                                     </td>
-                                    <td v-if="input.in_sync">
-                                        {{ input.previos_res }}
+                                    <td v-if="input.InSync">
+                                        {{ input.PreviosRes }}
                                     </td>
                                     <td v-else>
-                                        <v-btn tabindex="-100" icon @click="searchPreviousResul(input)">
+                                        <v-btn tabindex="-100" icon @click="searchPreviousResul(input)"
+                                            :loading="input.Loading">
                                             <v-icon>mdi-eye-off</v-icon>
                                         </v-btn>
                                     </td>
@@ -86,7 +87,7 @@
                                             </div>
                                             <ul type="”A”" v-if="checkParentRef(input)">
                                                 <li v-for="(vrd, i) in input
-            .parentvalrefdet.val_ref_det" :key="i" v-text="formatRefDet(vrd)" />
+                                                    .ParentValRefDet.ValRefDet" :key="i" v-text="formatRefDet(vrd)" />
                                             </ul>
                                         </div>
                                     </td>
@@ -107,22 +108,22 @@
         </v-card-text>
         <v-card-actions>
             <textarea class="form-control" rows="4" :disabled="deshabilitarInput(examenCmp.Comentarios, examenCmp)
-            " v-model="examenCmp.Comentarios" placeholder="Comentario">
+                " v-model="examenCmp.Comentarios" placeholder="Comentario">
             </textarea>
         </v-card-actions>
         <v-card-actions>
             <v-chip class="ma-2" :color="examenCmp.Valido.IdEmpleado ? 'green darken-3' : 'error'" outlined label>
                 <v-icon left>
                     {{
-            examenCmp.Valido.IdEmpleado ?
-                "mdi-book-check-outline" :
-                "mdi-close-octagon-outline"
-        }}
+                        examenCmp.Valido.IdEmpleado ?
+                            "mdi-book-check-outline" :
+                            "mdi-close-octagon-outline"
+                    }}
                 </v-icon>
                 {{
-                !examenCmp.Valido.IdEmpleado ? "Validación pendiente" : `Validado por:
+                    !examenCmp.Valido.IdEmpleado ? "Validación pendiente" : `Validado por:
                 ${examenCmp.Valido.ApellidosNombres}`
-            }}
+                }}
                 <v-btn v-if="cargos('Respons.Laboratorio') && examenCmp.Valido.IdEmpleado" right color="error"
                     @click="rmValidation(examenCmp)" title="ELIMINAR VALIDACIÓN" icon>
                     <v-icon>
@@ -146,21 +147,21 @@
         <v-card-actions v-if="examenCmp.FechaValidacion" class="my-0 py-0">
             <v-chip color="green darken-3" outlined label class="ma-2">
                 {{
-            `Fecha y hora de validación: ${formatearFechaHora(examenCmp)}`
-        }}
+                    `Fecha y hora de validación: ${formatearFechaHora(examenCmp)}`
+                }}
             </v-chip>
         </v-card-actions>
         <v-card-actions v-if="examenCmp.FechaVerificacion" class="my-0 py-0">
             <v-chip class="ma-2" :color="!examenCmp.Verifico.IdEmpleado ? 'error' : 'indigo darken-3'" outlined label>
                 <v-icon left>
                     {{
-            !examenCmp.Verifico.IdEmpleado ? "mdi-close-octagon-outline" : "mdi-book-check-outline"
-        }}
+                        !examenCmp.Verifico.IdEmpleado ? "mdi-close-octagon-outline" : "mdi-book-check-outline"
+                    }}
                 </v-icon>
                 {{
-                !examenCmp.Verifico.IdEmpleado ? "Verificación pendiente" : `Verificado por:
+                    !examenCmp.Verifico.IdEmpleado ? "Verificación pendiente" : `Verificado por:
                 ${examenCmp.Verifico.ApellidosNombres}`
-            }}
+                }}
                 <v-btn v-if="cargos('Respons.Laboratorio') && examenCmp.Verifico.IdEmpleado" right color="error"
                     @click="rmVerificacion(examenCmp)" title="ELIMINAR VERIFICACIÓN" icon>
                     <v-icon>
@@ -172,7 +173,7 @@
         <v-card-actions v-if="examenCmp.FechaVerificacion" class="my-0 py-0">
             <v-chip color="indigo darken-3" outlined label class="ma-2" v-if="examenCmp.FechaVerificacion">
                 {{
-                `Fecha y hora de verificación: ${examenCmp.FechaVerificacion}`
+                    `Fecha y hora de verificación: ${examenCmp.FechaVerificacion}`
                 }}
             </v-chip>
         </v-card-actions>
@@ -189,6 +190,7 @@ export default {
         value: { type: Object, require: true },
         parent: { type: Boolean, default: false },
         busy: { type: Boolean, default: false },
+        paciente: { type: Object, default: () => ({}) },
     },
     components: {
         PruebaValue,
@@ -268,20 +270,21 @@ export default {
         },
         async searchPreviousResul(input) {
             let idPrueba = input.IdPrueba;
-            if (input.clave_p == null) return true;
-            if (input.previos_res != null) return true;
-            if (input.in_sync) return true;
+            if (this.isNull(input.IdPlantilla)) return;
+            if (input.PreviosRes != null) return;
+            if (input.InSync) return;
             this.streamVal.total += 1;
-            axios
-                .get(
-                    `/laboratorio/pruebas/resultados-previos?IdPrueba=${idPrueba}&clave_p=${input.clave_p}`,
-                    { cancelToken: this.streamVal.cancelToken.token }
-                )
-                .then(({ data }) => {
-                    input.in_sync = true;
-                    input.previos_res = data.respuesta;
-                    this.streamVal.loaded += 1;
-                });
+            input.Loading = true;
+            try {
+                let { data } = await axios.get(`/laboratorio/pruebas/resultados-previos?IdPrueba=${idPrueba}&clave_p=${input.ClaveP}`, { cancelToken: this.streamVal.cancelToken.token });
+                input.InSync = true;
+                input.PreviosRes = data.respuesta;
+                this.streamVal.loaded += 1;
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
+                input.Loading = false;
+            }
         },
         getValorReferencial(item) {
             let tipoValorReferencial = item.TipoValorReferencial;
@@ -307,13 +310,8 @@ export default {
             }
         },
         checkParentRef(item) {
-            let _state = false;
-            if (item.parentvalrefdet) {
-                if (item.parentvalrefdet.val_ref_det) {
-                    _state = true;
-                }
-            }
-            return _state;
+            if (item.ParentValRefDet && item.ParentValRefDet.ValRefDet?.length > 0) return true;
+            return false;
         },
 
         formatearFechaHora({ FechaValidacion, HoraValidacion }) {
@@ -392,7 +390,7 @@ export default {
                 var { data } = await this.form.delete(`/lab/orden/examen/validar/${exam.IdExamen}`)
                 this.examenCmp = data.data;
                 this.original = JSON.stringify(data.data);
-                Toast.fire({ icon: "success", title: 'Validación eliminada'});
+                Toast.fire({ icon: "success", title: 'Validación eliminada' });
             } catch (error) {
                 this.$toast2('error', error)
             }
@@ -414,11 +412,62 @@ export default {
                 var { data } = await this.form.delete(`/lab/orden/examen/verificar/${exam.IdExamen}`)
                 this.examenCmp = data.data;
                 this.original = JSON.stringify(data.data);
-                Toast.fire({ icon: "success", title: 'verificación eliminada'});
+                Toast.fire({ icon: "success", title: 'verificación eliminada' });
             } catch (error) {
                 this.$toast2('error', error)
             }
         },
+        checkInput(input) {
+            let result = input.Resultado;
+            if (!this.isNull(input.ParentValRefDet)) {
+                input = input.ParentValRefDet;
+            }
+            let tieneValRef = input.TieneValorReferencial;
+            let tieneValRefDet = input.TieneValRefDet;
+            let tipoCampo = input.TipoCampo;
+            if (!(tieneValRef || tieneValRefDet) || tipoCampo !== 'number') return;
+
+            if (this.isNull(result, true)) return;
+            result = parseFloat(result);
+            if (isNaN(result)) return;
+
+            let min = input.MinimoValorReferencial;
+            let max = input.MaximoValorReferencial;
+            let ValRefDet = input.ValRefDet;
+
+            if (tieneValRefDet && this.paciente.EtapaVidaValDet != 'indefinido') {
+                let cls = null;
+                ValRefDet.every((vrd) => {
+                    if (vrd.id === this.paciente.EtapaVidaValDet || vrd.id === this.paciente.SexoValDet) {
+                        cls = this.getClassInput(vrd.tipo, result, vrd.min, vrd.max);
+                        if (cls) return false;
+                    }
+                    return true;
+                });
+                return cls;
+            }
+            return this.getClassInput(input.TipoValorReferencial, result, min, max);
+        },
+        getClassInput(type, value, min, max) {
+            let cls = null;
+            min = parseFloat(min);
+            max = parseFloat(max);
+            switch (type) {
+                case 'rango':
+                    if (value < min) cls = 'text-primary';
+                    if (value > max) cls = 'red--text';
+                    break;
+                case 'menorQue':
+                    if (value >= max) cls = 'red--text';
+                    break;
+                case 'mayorQue':
+                    if (value <= min) cls = 'text-primary';
+                    break;
+                default:
+                    break;
+            }
+            return cls;
+        }
     }
 }
 </script>

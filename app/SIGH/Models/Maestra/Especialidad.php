@@ -7,21 +7,31 @@ use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\MedicoEspecialidad;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use Modules\Common\Models\ServicioCatalogo;
+use Modules\Common\Models\Ups;
 
 class Especialidad extends ModelSIGH {
 
     protected $table = 'Especialidades';
     protected $primaryKey = 'IdEspecialidad';
 
+    const ESTADO_HABILITADO = 1;
+    const ESTADO_DESACTIVADO = 0;
+
     protected $fillable = [
         'Nombre',
         'IdDepartamento',
         'TiempoPromedioAtencion',
+        'IdServicioCatalogo',
+        'Piso',
+        'IdUps'
     ];
 
     protected $casts = [
         'IdEspecialidad' => 'integer',
         'IdDepartamento' => 'integer',
+        'IdServicioCatalogo' => 'integer',
+        'IdUps' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -62,5 +72,13 @@ class Especialidad extends ModelSIGH {
     public function departamento()
     {
         return $this->belongsTo(DepartamentoHospital::class, 'IdDepartamento', 'IdDepartamento');
+    }
+
+    public function servicioCatalogo(){
+        return $this->belongsTo(ServicioCatalogo::class,'IdServicioCatalogo')->withDefault();
+    }
+
+    public function ups(){
+        return $this->belongsTo(Ups::class, 'IdUps');
     }
 }

@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
 use Modules\ArchivoClinico\Http\Resources\MovimientoHCResource;
 use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use App\Models\Paciente;
-use App\Models\Parametros;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\HistoriaSolicitada;
 use Modules\ArchivoClinico\Http\Resources\DevolucionHCResource;
@@ -23,18 +22,15 @@ use Modules\Common\Models\Parametro;
 class MovimientoHCController extends Controller
 {
     use ValidatesRequests;
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
+
     public function index(Request $request)
     {       
-        $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica', 
+        $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica,NroDocumento', 
                                             'origen:IdServicio,Nombre', 
                                             'destino:IdServicio,Nombre', 
                                             'motivo',
                                             'cita:IdAtencion,IdCita,Fecha,HoraInicio,HoraSolicitud,FechaSolicitud',
-                                            'atencion:IdAtencion,IdFormaPago',
+                                            'atencion:IdAtencion,IdCuentaAtencion,IdFormaPago',
                                             'atencion.formaPago:IdTipoFinanciamiento,Descripcion,GeneraPago',
                                             'empleadoArchivo:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
                                             'empleadoTransporte:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
@@ -42,23 +38,16 @@ class MovimientoHCController extends Controller
                                             ])
                                     ->when($request->nroHistoria, function($q, $value){
                                         $q->whereHas('paciente', function ($q) use ($value) {
+                                            $q->where('NroDocumento','=', $value);
+                                        });
+                                    })
+                                    ->when($request->nroArchivo, function($q, $value){
+                                        $q->whereHas('paciente', function ($q) use ($value) {
                                             $q->where('NroHistoriaClinica','=', $value);
                                         });
                                     })
-                                    ->when($request->apellidoPaterno, function($q, $value){
-                                        $q->whereHas('paciente', function ($q) use ($value) {
-                                            $q->where('ApellidoPaterno','like', "$value%");
-                                        });
-                                    })
-                                    ->when($request->apellidoMaterno, function($q, $value){
-                                        $q->whereHas('paciente', function ($q) use ($value) {
-                                            $q->where('ApellidoMaterno','like', "$value%");
-                                        });
-                                    })
-                                    ->when($request->primerNombre, function($q, $value){
-                                        $q->whereHas('paciente', function ($q) use ($value) {
-                                            $q->where('PrimerNombre','like', "%$value%");
-                                        });
+                                    ->when($request->pacienteId, function($q, $value){
+                                        $q->where('IdPaciente','=', $value);
                                     })
                                     ->when(($request->desde || $request->hasta), function($q) use ($request) {
                                         if ($request->desde && $request->hasta) {
@@ -75,13 +64,12 @@ class MovimientoHCController extends Controller
     }
 
     public function listCitasAsignadasFilter(Request $request){
+
         $this->validate($request, [
             'IdMotivo' => 'required',
             'fecha' => 'required',
             'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
         ]);
-
-        //$data2 = HistoriaSolicitada::
 
         $tipoMotivoServicio = [
             1 =>  1, //CE
@@ -144,7 +132,7 @@ class MovimientoHCController extends Controller
 
     public function hcLast(Request $request){
 
-        $data = Paciente::selectRaw('IdPaciente,NroHistoriaClinica hc, CONCAT(ApellidoPaterno, \' \', ApellidoMaterno, \' \', PrimerNombre) as pacienteNombre')
+        $data = Paciente::selectRaw('IdPaciente,NroHistoriaClinica NroArchivo, CONCAT(ApellidoPaterno, \' \', ApellidoMaterno, \' \', PrimerNombre) as PacienteNombre')
                                 ->with(['ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino',
                                 'ultimoMovimiento.destino:IdServicio,Nombre'])
                                 ->where('NroHistoriaClinica', '=', $request->hc)
@@ -163,7 +151,7 @@ class MovimientoHCController extends Controller
 
         $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica', 
                                             'origen:IdServicio,Nombre',
-                                            //'ultimoMovimiento', 
+                                            'ultimoMovimiento', 
                                             'destino:IdServicio,Nombre',
                                             'empleadoArchivo:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
                                             'empleadoTransporte:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
@@ -231,24 +219,24 @@ class MovimientoHCController extends Controller
             $cant = 0;
             $historiaSolicitada = null;
             $parametro = Parametro::find(9);
-            foreach ($request->input('elementos') as $data) {
+            foreach ($request->input('historias') as $data) {
                 $datos = (Object)[
-                    'IdPaciente' => $data['paciente_id'],
+                    'IdPaciente' => $data['IdPaciente'],
                     'IdMotivo' =>   $formData['IdMotivo'],
-                    'Observacion'=> isset($data['observacionItem']) ? $data['observacionItem'] :  $formData['Observacion'],
-                    'IdServicioOrigen' => isset($data['ultimoMovimiento']) ? $data['ultimoMovimiento']['IdServicioDestino'] : $parametro->ValorInt, //48 si no tiene ultimo movimiento se asigna archivo  
-                    'IdServicioDestino' => $data['servicio_id'],
+                    'Observacion'=> isset($data['ObservacionItem']) ? $data['ObservacionItem'] :  $formData['Observacion'],
+                    'IdServicioOrigen' => isset($data['UltimoMovimiento']) ? $data['UltimoMovimiento']['IdServicioDestino'] : $parametro->ValorInt, //48 si no tiene ultimo movimiento se asigna archivo  
+                    'IdServicioDestino' => $data['IdServicio'],
                     'IdEmpleadoTransporte' => $formData['IdEmpleadoTransporte'],
                     'IdEmpleadoRecepcion' => $formData['IdEmpleadoRecepcion'],
-                    'IdAtencion' => isset($data['atencion_id']) ? $data['atencion_id'] : null,
+                    'IdAtencion' => isset($data['IdAtencion']) ? $data['IdAtencion'] : null,
                 ];
                 if(in_array($idMotivo, $generaHistoriaSolicitada)) $historiaSolicitada = $this->historiaSolicitadaAgregar($datos);
 
                 $movimiento = (new MovimientoHistoria)->saveData($datos);
 
                 if($idMotivo != 7 && $idMotivo != 9){ // transferencia entre servicios y devolucion de archivo no registra historia solicitada
-                    //$idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada->IdHistoriaSolicitada : $data['idHistoriaSolicitada'];
-                    HistoriaSolicitada::find($historiaSolicitada->IdHistoriaSolicitada)->update([
+                    $idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada['IdHistoriaSolicitada'] : $data['IdHistoriaSolicitada'];;
+                    HistoriaSolicitada::find($idHistoriaSolicitud)->update([
                         'IdMovimiento' => $movimiento->IdMovimiento,
                     ]);
                 }

@@ -5,3 +5,6 @@ docker build -t romeldiaz/ubuntu:20.04-pkm .
 docker login
 
 docker push romeldiaz/ubuntu:20.04-pkm
+
+# descargar imagen
+docker pull romeldiaz/ubuntu:20.04-pkm

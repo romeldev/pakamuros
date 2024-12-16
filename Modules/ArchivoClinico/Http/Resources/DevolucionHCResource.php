@@ -19,18 +19,20 @@ class DevolucionHCResource extends JsonResource
             'IdServicio' => 48,
             'Nombre' => 'ARCHIVO CLINICO'
         ];
+
         $ultimoMovimiento = [ // origen de hc
-            "IdMovimiento"=> $this->IdMovimiento,
-            "IdPaciente" => $this->IdPaciente,
-            "IdServicioDestino" => $this->destino->IdServicio,
+            "IdMovimiento"=> $this->ultimoMovimiento->IdMovimiento,
+            "IdPaciente" => $this->ultimoMovimiento->IdPaciente,
+            "IdServicioDestino" => $this->ultimoMovimiento->destino->IdServicio,
             "destino" => $this->destino
         ];
             
         return [
             'IdMovimiento' => $this->IdMovimiento,
-            'paciente_id' => $this->IdPaciente,
+            'IdPaciente' => $this->IdPaciente,
+            "IdAtencion" => $this->IdAtencion,
             'FechaMovimiento'=>Carbon::parse($this->FechaMovimiento)->format('Y-m-d H:i:s'),
-            'fecha_cita'    => Carbon::parse($this->FechaMovimiento)->format('Y-m-d H:i:s'),
+            'FechaCita'    => Carbon::parse($this->FechaMovimiento)->format('Y-m-d H:i:s'),
             'IdMotivo' => $this->IdMotivo,
             'Observacion' => $this->Observacion,
             'IdServicioOrigen'=> $this->IdServicioOrigen,
@@ -41,17 +43,17 @@ class DevolucionHCResource extends JsonResource
             'IdEmpleadoRecepcion'=> $this->IdEmpleadoRecepcion,
             'IdGrupoMovimiento'=> $this->IdGrupoMovimiento,
             'IdAtencion'=> $this->IdAtencion,
-            'paciente'  => $this->paciente,
-            'hc'        => $this->paciente->NroHistoriaClinica,
-            'pacienteNombre' => $this->paciente->ApellidoPaterno.' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
-            'ultimoMovimiento' => $ultimoMovimiento,
-            'servicio_id'       => $destino['IdServicio'],
-            'servicio'   => $destino,
-            'motivo'    => $this->motivo,
-            'empleadoTransporte' => $this->empleadoTransporte,
-            'empleadoRecepcion' => $this->empleadoRecepcion,
-            'empleadoArchivo' =>$this->empleadoArchivo,
-            'empleadoArchivoNombres' =>$this->empleadoArchivo->ApellidoPaterno.' '.$this->empleadoArchivo->ApellidoMaterno.' '.$this->empleadoArchivo->Nombres,
+            'Paciente'  => $this->paciente,
+            'NroArchivo'  => $this->paciente->NroHistoriaClinica,
+            'PacienteNombre' => $this->paciente->FullName,
+            'UltimoMovimiento' => $ultimoMovimiento, //$this->ultimoMovimiento,//$ultimoMovimiento,
+            'IdServicio'       => $destino['IdServicio'],
+            'Servicio'   => $destino,
+            'Motivo'    => $this->motivo,
+            'EmpleadoTransporte' => $this->empleadoTransporte,
+            'EmpleadoRecepcion' => $this->empleadoRecepcion,
+            'EmpleadoArchivo' =>$this->empleadoArchivo,
+            'EmpleadoArchivoNombres' =>$this->empleadoArchivo->ApellidosNombres,
 
         ];
     }

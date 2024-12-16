@@ -37,27 +37,39 @@
                             v-if="esAtencionSis"
                             :loading="loadingFiliacion"   
                         />
-
+                        <span class="text-caption red--text pl-3"
+                            v-if="form.errors.has('Filiacion.IdSiaSis')"
+                            v-html="form.errors.get('Filiacion.IdSiaSis')"
+                        ></span><br>
                         <span class="text-caption red--text pl-3"
                             v-if="form.errors.has('Filiacion.FechaCaducidad')"
                             v-html="form.errors.get('Filiacion.FechaCaducidad')"
                         ></span>
                   
                         <br>
-                                <label class="grey--text">¿Es gestante? </label>
-                                <div class="form-check">
+                    <div v-if="paciente.Sexo !== 'Masculino' ">
+
+                        <div v-if="paciente.IdCondicionMaterna !== 2">
+                            <label class="grey--text">¿Es gestante? </label>
+                                <div class="form-check" >
                                     <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
                                     <label class="form-check-label" for="flexRadioDefault1">
-                                      Si
+                                    Si
                                     </label>
-                                  </div>
-                                  <div class="form-check">
-                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault2" value="0" checked>
-                                    <label class="form-check-label" for="flexRadioDefault2">
-                                      No
-                                    </label>
-                                  </div>
-                                  
+                                </div>
+                              <div class="form-check">
+                                <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault2" value="0" checked>
+                                <label class="form-check-label" for="flexRadioDefault2">
+                                  No
+                                </label>
+                              </div>
+
+                        </div>
+                               
+                    </div>
+                               
+                                
+                            
 
                     </v-col>
 
@@ -250,8 +262,12 @@ export default {
                 Peso: null,
                 Talla: null,
                 SatO2: null,
-                CondicionMaterna: null,
+                CondicionMaterna:  null,
+                IdCondicionMaterna: null,
+                EsGestante: null,
                 Pab: null,
+             
+                
 
                 Fecha: '01/05/2024',
             }),
@@ -288,6 +304,25 @@ export default {
 
     computed: {
 
+    // esmasculino() {
+    //   return this.paciente.Sexo === 'Masculino';
+    // },
+    condicionMaternaModel() {
+        if (this.action === 'create') {
+            return this.paciente.IdCondicionMaterna;
+        } else {
+            return this.form.CondicionMaterna;
+        }
+    },
+    setCondicionMaterna(value) {
+        if (this.action === 'create') {
+            this.paciente.IdCondicionMaterna = value;
+        } else {
+            this.form.CondicionMaterna = value;
+        }
+    },
+    
+  
         ...mapState({
             valoresNormales: state => state.repo.maestras.triajeValoresNormales,
         }),
@@ -358,6 +393,7 @@ export default {
   },
 
     methods: {
+        
         clearForm() {
             this.form.clear()
             this.form.reset()
@@ -365,7 +401,7 @@ export default {
             this.atencion = {}
         },
         handleChange(value) {
-      console.log("Nuevo valor:", value);
+      //console.log("Nuevo valor:", value);
     },
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
@@ -379,11 +415,6 @@ export default {
             }
             return ''
         },
-        // checkGender() {
-        //     if (this.paciente.sexo === 'Masculino') {
-        //         this.form.CondicionMaterna = 0; // Marca "No" por defecto
-        //     }
-        // },
 
         rangeArr(vn) {
             let range = []
@@ -411,39 +442,12 @@ export default {
             this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD')
 
             console.log('busco paciente--->',paciente)
-            
-            let esgestante = paciente.EsGestante; //0 , 1 , null
-            let esmasculino = paciente.Sexo;
-            if (esmasculino === 'Masculino') {
-                this.isdisabled = true; // deshabilita
-                this.form.CondicionMaterna = 0; // Marca "No" por defecto
-            } else {
-                if (esgestante == 1) {
-                    this.isdisabled = true; // deshabilita
-                    this.form.CondicionMaterna = 1;
-                } else if (esgestante == 0) {
-                    this.isdisabled = false; // habilita
-                    this.form.CondicionMaterna = 0;
-                } else {
-                    this.isdisabled = false; // habilita
-                    this.form.CondicionMaterna = null;
-                }
-            }
 
-            // if(esgestante == 1){
-            //     this.isdisabled = true; //deshabilita
-            //     this.form.CondicionMaterna = 1;
-            // }else if(esgestante == 0){
-            //     this.isdisabled = false; //true
-            //     this.form.CondicionMaterna = 0;
-            // }else{
-            //     this.isdisabled = false; //true
-            //     this.form.CondicionMaterna = null;
-            // }
-
-
+            let esmasculino = paciente.Sexo === 'Masculino';
+            this.filtrar_elementos_sexo(esmasculino)
+           
             if(this.esAtencionSis){
-                this.buscarFiliacion(paciente.NroDocumento)
+                this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
             }
         },
 
@@ -461,7 +465,7 @@ export default {
 
             // if(!this.loadedMeta) this.getMeta()
             if(action!='create'){
-                try {
+                 try {
                     this.loading = true
                     const {data} = await this.form.get(`/ce/triajes/${item.IdAtencion}`)
                     item = data.data
@@ -481,43 +485,28 @@ export default {
                     this.form.Talla = item.TriajeTalla
                     this.form.SatO2 = item.TriajeSaturacion
                     this.form.Presion = item.TriajePresion
-                    //this.form.CondicionMaterna = item.CondicionMaterna
+                    this.form.CondicionMaterna = item.CondicionMaterna
                     this.form.Pab = item.TriajePab
 
-                    console.log('obtengodatosform------>',this.form);
-                    console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
+                    //console.log('obtengodatosform------>',this.form);
+                    //console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
  
                  
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
                     this.atencion = item.Atencion
-
-                    let esgestante = item.Paciente.EsGestante; //0 , 1 , null
-
-                    if(esgestante == 1){
-                        this.isdisabled = true; //deshabilita
-                        this.form.CondicionMaterna = item.CondicionMaterna;
-                        // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
-                    }else if(esgestante == 0){
-                        this.isdisabled = false; //true
-                        this.form.CondicionMaterna = item.CondicionMaterna;
-                        
-                    }else{
-                        this.isdisabled = false; //true
-                        this.form.CondicionMaterna = item.CondicionMaterna;
-                        // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
-                    }
-
-                    console.log('paciente--->',item.Paciente.EsGestante)
-                  
                     this.paciente = item.Paciente
+
+                    let esmasculino = this.paciente.Sexo === 'Masculino';
+               
+
+                    this.filtrar_elementos_sexo(esmasculino)
 
                     if(this.esAtencionSis){
                         this.$nextTick(() => {
                             this.$refs.InfoFiliacion.fillData(this.atencion.Filiacion)
                         })
                     }
-        
-                    console.log('this.form--->',this.form)
+                    //console.log('this.form--->',this.form)
                 } catch (error) {
                     console.error(error.message)
                     this.toast('error', 'No se pudo recuperar la informacion del triaje CE.')
@@ -532,7 +521,30 @@ export default {
       }
     },
 
-  
+    filtrar_elementos_sexo(esmasculino) {
+        
+        if (esmasculino) {
+                        this.isdisabled = true; // deshabilita
+                        this.form.CondicionMaterna = null; // No es gestante por defecto para masculinos
+                    } else {
+                        let IdCondicionMaterna = this.paciente.IdCondicionMaterna;
+
+                        if (IdCondicionMaterna === 1) {
+                            this.isdisabled = true; // deshabilita
+                            this.form.CondicionMaterna  = 1; // Es gestante
+                        } else if (IdCondicionMaterna === 0) {
+                            this.isdisabled = false; // habilita
+                            this.form.CondicionMaterna = 0; // No es gestante
+                        } else if (IdCondicionMaterna === 2) {
+                            this.isdisabled = true; // deshabilita
+                            this.form.CondicionMaterna  = 0; // Condición "Puérpera", no es gestante
+                        } else {
+                            this.isdisabled = false; // habilita6
+                            this.form.CondicionMaterna  = null; // Condición materna no definida
+                        }
+                 
+                    }   
+    },
 
         closeForm(){
             if(this.esAtencionSis){
@@ -553,11 +565,9 @@ export default {
             this.form.Filiacion = this.esAtencionSis? this.atencion.Filiacion: null
             // this.form.Filiacion.FechaCaducidad = '2024-01-14'
             try {
-                // Validar CondicionMaterna
-                if (this.form.CondicionMaterna === null || this.form.CondicionMaterna === undefined) {
-                    this.$toast('warning', 'Debe seleccionar una opción para la condición materna');
-                    return; // Detener la ejecución si no se selecciona CondicionMaterna
-                }
+
+                // this.form.IdCondicionMaterna = this.paciente.IdCondicionMaterna;
+                
                 this.saving = true
                 this.form.clear()
 
@@ -604,12 +614,12 @@ export default {
         },
 
 
-        async buscarFiliacion(numero) {
+        async buscarFiliacion(numero, tipoDocumento) {
             try {
                 this.loadingFiliacion = true
                 const params = {
                     TipoBusqueda: 'PorDocumento', // PorFiliacion
-                    TipoDocumento: 1, //DNI
+                    TipoDocumento: tipoDocumento,//1, //DNI
                     NroDocumento: numero,
                 }
 
