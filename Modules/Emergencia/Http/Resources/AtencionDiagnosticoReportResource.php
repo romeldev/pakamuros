@@ -4,22 +4,48 @@ namespace Modules\Emergencia\Http\Resources;
 
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
-use phpDocumentor\Reflection\Types\This;
 
 class AtencionDiagnosticoReportResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return array
-     */
+
     public function toArray($request = null)
     {   
         $FechaIngreso          = Carbon::parse($this->FechaIngreso)->format('d-m-Y');
         $HoraIngreso           = Carbon::parse($this->HoraIngreso)->format('H:i:s');
         $FechaEgreso           = $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('d-m-Y') : null;
         $HoraEgreso            = $this->FechaEgreso ? Carbon::parse($this->HoraEgreso)->format('H:i:s'): null;
+/*
+        return [
+            'IdAtencion'            => $this->IdAtencion,
+            'IdCuentaAtencion'      => $this->IdCuentaAtencion,
+            'NroHistoriaClinica'    => $this->NroHistoriaClinica,
+            'NroDocumento'          => $this->NroDocumento,
+            //'paciente'              => $this->paciente,
+            'ApellidosNombre'       => $this->ApellidoPaterno .' '.$this->ApellidoMaterno.' '.$this->PrimerNombre,
+            'Sexo'                  => $this->Sexo,
+            'TipoEdad'              => $this->EdadCodigo,
+            'Edad'                  => $this->Edad,
+            'DistritoDomicilio'     => $this->Distrito,
+            'centroPobladoProcedencia' => $this->CentroPoblado,
+            'FuenteFinanciamiento'  => $this->FuenteFinanciamiento,
+            'FechaIngreso'          => $FechaIngreso.' '.$HoraIngreso,
+            'HoraIngreso'           => $HoraIngreso,
+            'FechaEgreso'           => $FechaEgreso.' '.$HoraEgreso,
+            'HoraEgreso'            => $HoraEgreso,
+            'CondicionAlta'         => $this->CondicionAlta,
+            'ServicioIngreso'       => $this->ServicioIngreso,
+            'ServicioEgreso'        => $FechaEgreso ? $this->ServicioEgreso : null,
+            'TipoAlta'              => $this->TipoAlta, /////
+            'CuentaDescripcion'     => $this->Estado,
+            'CuentaColor'           => $this->EstadoColor,
+            'Gravedad'              => $this->Gavedad,
+            //'DiagnosticosIngreso'   => $this->atencionDiagnosticosIngreso,
+            'DXIngreso'             => $this->DX_INGRESO_1,
+            'DXEgreso'              => $this->DX_EGRESO_1,
+            //'DiagnosticosEgreso'    => $this->atencionDiagnosticosEgreso,
+            //'Estancias'             => $this->estancias
+
+        ];*/
         return [
             'IdAtencion'            => $this->IdAtencion,
             'IdCuentaAtencion'      => $this->IdCuentaAtencion,
