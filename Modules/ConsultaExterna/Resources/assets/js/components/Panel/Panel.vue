@@ -1,5 +1,5 @@
 <template>
-    <v-card flat>
+    <v-card tile>
         <!-- Atencion: {{ atencion.IdAtencion }} <br>
         IdFua: {{ atencion.IdFua }} <br>
         IdEstadoFua: {{ atencion.IdEstadoFua }} <br>
@@ -15,7 +15,7 @@
                      <v-chip class="mr-3" small
                         color="white"
                         label
-                        title="cuenta"
+                        title="Cuenta"
                     >
                         <v-icon left>
                             mdi-cash
@@ -23,9 +23,20 @@
                         <b>{{atencion.IdCuenta}}</b>
                     </v-chip>
 
-                    <v-icon dark>{{ paciente.IdTipoSexo==1? 'mdi-face-man': 'mdi-face-woman' }}</v-icon>
-
-                    <span class="mr-3">{{ `${apellidosNombres} - ${atencion.EdadText}` }}</span>
+                    <!-- <v-icon dark color="white">{{ paciente.IdTipoSexo==1? 'mdi-face-man': 'mdi-face-woman' }}</v-icon> -->
+                    <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
+                        <v-icon dark color="blue">
+                            <!-- mdi-gender-male -->
+                            mdi-face-man
+                        </v-icon>
+                    </v-avatar>
+                    <v-avatar color="white" size="28" title="Femenino" v-else>
+                        <v-icon dark color="pink">
+                            <!-- mdi-gender-female -->
+                            mdi-face-woman
+                        </v-icon>
+                    </v-avatar>
+                    <span class="ml-1 mr-3">{{ `${apellidosNombres} - ${atencion.EdadText}` }}</span>
 
                     <span class="mr-3">({{atencion.TipoFinanciamiento }})</span>
 
@@ -72,7 +83,7 @@
 
         </v-bottom-navigation>
 
-        <v-card-text class="pt-3 px-3">
+        <v-card-text>
             <v-alert dense border="left" type="error" v-if="atencionFechaExacta && !fechaActualIgualFechaIngreso &&!tieneAlta">
                 El sistema esta configurado para atender solo en la fecha citada  <b>({{ $moment(atencion.FechaHoraIngreso).format('DD/MM/YYYY') }})</b>
             </v-alert>

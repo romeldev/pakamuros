@@ -2,7 +2,7 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
+                @click:clean="clearForm()"  :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="2">
@@ -15,7 +15,38 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <v-col cols="12" md="3">
+                        <v-text-field dense outlined
+                            v-model="form.Paciente"
+                            label="Paciente" clearable
+                            hide-details="auto"
+                            :error="form.errors.has('Paciente')"
+                            :error-messages="form.errors.get('Paciente')"
+                            @search="getData()"
+                            @keydown.enter="getData()"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-autocomplete dense outlined
+                            v-model="form.Medico"
+                            :items="meta.medicoregistra"
+                            label="Médico" clearable
+                            hide-details="auto"
+                            @change="getData()"
+                        ></v-autocomplete>
+                    </v-col>
+
+                    <v-col cols="10" md="2">
+                        <v-select dense outlined
+                            label="Tipo"
+                            :items="['CAPTACIÓN', 'CONTROL']"
+                            v-model="form.EsControl"
+                            hide-details="auto" clearable
+                            :error="form.errors.has('EsControl')"
+                            :error-messages="form.errors.get('EsControl')"
+                            @change="getData()"
+                        ></v-select>
+                    </v-col>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -93,21 +124,31 @@ export default {
             comprobante: null,
             movNumero: null,
             documentoNumero: null,
-            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
+            fechaInicio: null,
+            // moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
+            Medico: null,
+            Paciente: null,
+            EsControl: null,
         }),
-        meta: [],
+        meta: {
+            medicoregistra: [],
+        },
         headers: [
-            { text: 'N°Cuenta', value: 'IdCuentaAtencion' },
+            { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
             { text: 'Tipo', value: 'EsControl' },
-            { text: 'EESS', value: 'EESS' },
-            { text: 'N°HC', value: 'NroDocumento' },
-            { text: 'N°Archivo', value: 'NroHistoriaClinica' },
+            { text: 'Fecha Creación', value: 'FechaCreacion' },
             { text: 'Paciente', value: 'Paciente' },
+            { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+            { text: 'N° Historia Clínica', value: 'NroDocumento' },
+            // { text: 'EESS', value: 'EESS' }, MedicoRegistra
+
+
             { text: 'Edad', value: 'Edad' },
+            { text: 'Medico Registra', value: 'MedicoRegistra' },
             { text: 'Progreso', value: 'Progreso' },
             { text: 'Envio', value: 'Envio' },
-            { text: 'Fecha Creación', value: 'FechaCreacion' },
+
             { text: 'Ultima actualización', value: 'UltimaActualizacion' },
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
@@ -119,6 +160,10 @@ export default {
     },
     beforeDestroy() {
         Echo.leave("epidemio");
+    },
+    mounted() {
+        if (!this.loadedMeta) this.getMeta();
+            this.getData();
     },
     methods: {
         ...mapActions({
@@ -199,6 +244,24 @@ export default {
         },
         openRegistro(item) {
             this.$router.push({ name: 'epi.diabetes.resumen', params: { id: item.IdSeguimiento } })
+        },
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMedicoRegistraForm',
+                }
+                const {data} = await this.form.get('/epidemio/common', {params})
+                this.meta = data.data
+                this.loadedMeta = true
+
+                console.log(this.meta)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los meta datos')
+            } finally {
+                this.loadingMeta = false
+            }
         },
     },
 };

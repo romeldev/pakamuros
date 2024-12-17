@@ -1,16 +1,16 @@
 <template>
-        <v-row>
-            <v-col cols="12" sm="6">
+        <v-row class="d-flex justify-center">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionIngreso
                     :atencion="atencion"
                     :diagnosticos="diagnosticos"
                 />
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionPaciente :paciente="paciente || {}" />
             </v-col>
 
-            <v-col cols="12">
+            <v-col cols="12" sm="12" md="10">
 
                 <BtnFormatoCe />
 
