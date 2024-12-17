@@ -15,7 +15,7 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="3">
+                    <!-- <v-col cols="12" md="3">
                         <v-text-field dense outlined
                             v-model="form.Paciente"
                             label="Paciente" clearable
@@ -25,8 +25,33 @@
                             @search="getData()"
                             @keydown.enter="getData()"
                         ></v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
+                    </v-col> -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense outlined
+                                type="search" clearable
+                                label="Buscar filtro"
+                                v-model="form.BuscarTexto"
+                                hide-details="auto"
+                                :error="form.errors.has('BuscarTexto')"
+                                :error-messages="form.errors.get('BuscarTexto')"
+                                @search="getData()"
+                                class="input-prepend"
+                            >
+                                <template #prepend>
+                                    <div style="width: 170px;">
+                                        <v-select dense outlined
+                                            :items="filtros"
+                                            label="Filtro"
+                                            v-model="form.BuscarPor"
+                                            hide-details="auto"
+                                            :error="form.errors.has('BuscarPor')"
+                                            :error-messages="form.errors.get('BuscarPor')"
+                                        ></v-select>
+                                    </div>
+                                </template>
+                            </v-text-field>
+                        </v-col>
+                    <v-col cols="12" md="4">
                         <v-autocomplete dense outlined
                             v-model="form.Medico"
                             :items="meta.medicoregistra"
@@ -36,7 +61,7 @@
                         ></v-autocomplete>
                     </v-col>
 
-                    <v-col cols="10" md="2">
+                    <v-col cols="10" md="3">
                         <v-select dense outlined
                             label="Tipo"
                             :items="['CAPTACIÓN', 'CONTROL']"
@@ -128,7 +153,9 @@ export default {
             // moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
             Medico: null,
-            Paciente: null,
+            // Paciente: null,
+            BuscarPor: 'NroCuenta',
+            BuscarTexto: null,
             EsControl: null,
         }),
         meta: {
@@ -152,6 +179,12 @@ export default {
             { text: 'Ultima actualización', value: 'UltimaActualizacion' },
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
+        filtros: [
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
+                { text: 'Apellidos y Nombres', value: 'Paciente' },
+            ],
     }),
     created() {
         this.getMaestras();
@@ -270,4 +303,7 @@ export default {
 .fix-check-lbl>>>label {
     margin-bottom: 0px !important;
 }
+.input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 </style>
