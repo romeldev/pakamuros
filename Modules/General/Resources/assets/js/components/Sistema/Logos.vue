@@ -15,7 +15,7 @@
                     />
                 </v-col> -->
                 <!-- LogoHos -->
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="4">
                     <InputImage
                         label="Hospital"
                         v-model="form.Hospital"
@@ -23,10 +23,17 @@
                     />
                 </v-col>
                 <!-- LogoReg -->
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="4">
                     <InputImage
                         label="Region"
                         v-model="form.Region"
+                        class="mx-auto"
+                    />
+                </v-col>
+                <v-col cols="12" sm="4">
+                    <InputImageCab
+                        label="Cabecera"
+                        v-model="form.Cabecera"
                         class="mx-auto"
                     />
                 </v-col>
@@ -41,9 +48,11 @@
 
 <script>
 import InputImage from './InputImage.vue'
+import InputImageCab from './InputImageCab.vue'
 export default {
     components: {
         InputImage,
+        InputImageCab,
     },
 
     props: {
@@ -65,6 +74,7 @@ export default {
                 App: null,
                 Hospital: null,
                 Region: null,
+                Cabecera: null,
             })
         }
     },
