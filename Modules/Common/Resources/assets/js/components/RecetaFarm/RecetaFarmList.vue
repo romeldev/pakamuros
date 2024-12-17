@@ -84,7 +84,7 @@
                                     Ticket
                                 </v-list-item-title>
                             </v-list-item> -->
-                            <v-list-item @click="generaPrescripcion(item)">
+                            <!-- <v-list-item @click="generaPrescripcion(item)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-book-open-outline</v-icon>
                                     Prescripción
@@ -95,7 +95,7 @@
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
                                 </v-list-item-title>
-                            </v-list-item>
+                            </v-list-item> -->
                         </v-list>
                     </v-menu>
 
