@@ -135,8 +135,8 @@ export default {
             medicoregistra: [],
         },
         headers: [
-            { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
-            { text: 'Tipo', value: 'EsControl' },
+            { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
+            { text: 'Tipo', value: 'EsControl', align: 'center' },
             { text: 'Fecha Creación', value: 'FechaCreacion' },
             { text: 'Paciente', value: 'Paciente' },
             { text: 'N° Archivo', value: 'NroHistoriaClinica' },
