@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Exports\IngresosDiagnosticosNoTrasmisiblesExport;
 use App\Exports\TriajeExport;
 use App\Exports\ViewExport;
 use App\SIGH\Models\Common\Atencion;
@@ -18,8 +19,10 @@ use Illuminate\Support\Facades\Validator;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoReportResource;
 use Modules\Emergencia\Http\Resources\AtencionesExcelExport;
+use Modules\Emergencia\Http\Resources\IngresoDiagnosticoNoTrasmisibleResource;
 use Modules\Emergencia\Http\Resources\ReporteServicioCamaResource;
 use Modules\Emergencia\Http\Resources\ReporteTriajeResource;
+use Modules\Emergencia\Models\Ingreso;
 use Modules\Emergencia\Models\Triaje;
 
 class ReporteController extends Controller
@@ -275,5 +278,52 @@ class ReporteController extends Controller
         }
         return $data;
   
+    }
+
+    public function getIngresosDiagnosticoNoTrasmisible($request){
+        
+        $data = Ingreso::with(['signosVitales','triaje','triaje.triajeDiagnosticos','triaje.triajeDiagnosticos.diagnostico'])
+                            /*->whereHas('signosVitales', function($q){
+                                $q->whereRaw('CAST(SUBSTRING(Presion, 1, CHARINDEX("/", Presion) - 1) AS INT) IS NOT NULL');
+                                $q->whereRaw('CAST(SUBSTRING(Presion, CHARINDEX("/", Presion) + 1, LEN(Presion)) AS INT) IS NOT NULL');
+                            })
+                            ->when($request->Sistolica, function($q, $value){
+                                $q->whereHas('signosVitales', function($q) use($value){
+                                    $q->whereRaw('CAST(SUBSTRING(Presion, 1, CHARINDEX("/", Presion) - 1) AS INT) >= ?', [intval($value)]);
+                                });
+                                
+                            })
+                            ->when($request->Diasistolica, function($q, $value){
+                                $q->whereHas('signosVitales', function($q) use($value){
+                                    $q->whereRaw('CAST(SUBSTRING(Presion, CHARINDEX("/", Presion) + 1, LEN(Presion)) AS INT) >= ?', [intval($value)]);
+                                });
+                                
+                            })*/
+                            ->when(($request->FechaDesde || $request->FechaHasta), function($q) use ($request) {
+                                if ($request->FechaDesde && $request->FechaHasta) {
+                                    $q->whereDate('FechaCreacion', '>=', $request->FechaDesde)
+                                    ->whereDate('FechaCreacion', '<=', $request->FechaHasta);
+                                }else if($request->desde){
+                                    $q->whereDate('FechaCreacion', '>=', $request->FechaDesde);
+                                }else $q->whereDate('FechaCreacion', '<=', $request->FechaHasta);
+                            });
+                                
+                    
+        return  $data;           
+    }
+
+    public function ingresosDiagnosticoNoTrasmisible(Request $request){
+        $data = $this->getIngresosDiagnosticoNoTrasmisible($request)->paginate($request->itemsPerPage);
+        return IngresoDiagnosticoNoTrasmisibleResource::collection($data);
+    }
+
+    public function diagnosticoNoTrasmisibleExcel(Request $request){
+
+        $data = $this->getIngresosDiagnosticoNoTrasmisible($request)->get();
+        dd($data);
+        $view =  view('emergencia::reports.diagnostico.reportNoTrasmisibleExcel', ['Ingresos' => $data, 
+                                                                        'FechaInicio'=> $request->fecha_desde, 
+                                                                        'FechaFin'=> $request->fecha_hasta]);
+        return Excel::download(new IngresosDiagnosticosNoTrasmisiblesExport ($view), 'NoTrasmisible.xlsx');
     }
 }
