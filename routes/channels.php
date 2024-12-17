@@ -79,3 +79,8 @@ Broadcast::channel('epidemio', function ($user) {
         return $user->datos();
     }
 });
+
+
+Broadcast::channel('signature.{id}', function ($user, $id) {
+    return (int) $user->id === (int) $id;
+});
