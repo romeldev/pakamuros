@@ -52,8 +52,7 @@ class Seguimiento extends ModelBase
 
     public function getPuedeEnviarAttribute()
     {
-        return $this->Enviado == false
-            && $this->datosAdicionales->PuedeEnviar;
+        return $this->datosAdicionales->PuedeEnviar;
     }
 
     public function captacion()
