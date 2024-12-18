@@ -8,7 +8,14 @@
             <v-app-bar-nav-icon @click.stop="drawer = !drawer" :style="logos.Cabecera ?
                 'color: white; height: 35px; width: 35px; border-radius: 4px; margin-right: 2px' : ''"/>
             <!-- :style="logos.Cabecera ? 'color: white; height: 35px; width: 35px; border-radius: 4px; margin-right: 2px' : ''" -->
-            <Tema :snowflakeSpeed="0.2" :snowflakeCount= "40" />
+            <div v-if="!isDateExceeded">
+                <Tema :snowflakeSpeed="0.2" :snowflakeCount="40" />
+            </div>
+                <!-- En caso de que la fecha haya pasado, no se renderiza nada o se muestra algo alternativo -->
+            <div v-else>
+                <!-- Podrías dejarlo vacío o mostrar un mensaje -->
+                <!-- <Tema :snowflakeSpeed="0.2" :snowflakeCount="40" :disabled="true" /> -->
+            </div>
             <v-btn icon @click="$router.push({ name: 'home.logs' })" fab :style="logos.Cabecera ? 'background-color: white; height: 35px; width: 35px;' : ''">
                 <v-icon>mdi-home</v-icon>
             </v-btn>
@@ -224,6 +231,7 @@ export default {
             logos: {
                 Cabecera: '' // Aquí se cargará la imagen de fondo
             },
+            targetDate: new Date('2025-01-00T00:00:00'),
             darkTheme: false,
             clipped: false,
             returnPassForm: false,
@@ -275,6 +283,10 @@ export default {
         ...mapState({
             zoom: state => state.config.zoom,
         }),
+        isDateExceeded() {
+            const currentDate = new Date();
+            return currentDate >= this.targetDate; // Verifica si la fecha y hora actuales son mayores o iguales a la fecha objetivo
+        }
     },
 
     created() {
