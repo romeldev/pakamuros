@@ -32,7 +32,7 @@
                     </tr>
 
                     <tr>
-                        <th>Servicio</th>
+                        <th>Consultorio</th>
                         <td>{{ atencion.ServicioIngreso }}</td>
                     </tr>
 
@@ -58,11 +58,11 @@
                     </tr>
 
                     <tr>
-                        <th>Cond.Estab</th>
+                        <th>Cond. Estab</th>
                         <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlEstab)?.text }}</td>
                     </tr>
                     <tr>
-                        <th>Cond.Servicio</th>
+                        <th>Cond. Servicio</th>
                         <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlServicio)?.text }}</td>
                     </tr>
 
@@ -85,7 +85,7 @@ export default {
 
     data() {
         return {
-            title: 'I.- INFORMACION - INGRESO',
+            title: 'I.- INFORMACIÓN - INGRESO',
 
             countdown: '',
 

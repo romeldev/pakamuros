@@ -93,10 +93,61 @@ class DiabetesController extends Controller
             'Comorbilidad',
             'Complicacion',
             'Tratamiento',
+            'Paciente',
+            'DatosAdicionales.medicoCompleto' // Cargar la relación con el empleado
         ]);
 
         isset($request->fechaInicio) && $query->whereDate('created_at', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('created_at', '<=', $request->fechaFin);
+            // Filtro dinámico basado en el campo 'BuscarPor' y el texto 'BuscarTexto'
+    if ($request->filled('BuscarPor') && $request->filled('BuscarTexto')) {
+        $buscarPor = $request->BuscarPor;
+        $buscarTexto = $request->BuscarTexto;
+
+        switch ($buscarPor) {
+            case 'NroCuenta':
+                $query->where('IdCuentaAtencion', 'like', "%$buscarTexto%");
+                break;
+
+            case 'NumeroHistoria':
+                $query->whereHas('Paciente', function ($q) use ($buscarTexto) {
+                    $q->where('NroHistoriaClinica', 'like', "%$buscarTexto%");
+                });
+                break;
+
+            case 'NumeroArchivo':
+                $query->whereHas('Paciente', function ($q) use ($buscarTexto) {
+                    $q->where('NroDocumento', 'like', "%$buscarTexto%");
+                });
+                break;
+
+            case 'Paciente':
+                $buscarTexto = str_replace(' ', '', $buscarTexto);
+                $query->whereHas('Paciente', function ($q) use ($buscarTexto) {
+                    $q->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre) LIKE ?", ["%$buscarTexto%"]);
+                });
+                break;
+
+            default:
+                // Si no coincide con ninguna opción, no se aplica filtro
+                break;
+        }
+    }
+        // Filtro por Paciente (buscar en los apellidos y nombres)
+        if ($request->filled('Medico')) {
+            $medicoId = $request->Medico;  // Aquí 'Medico' es solo el ID del empleado
+
+            // Hacemos la comparación directamente en la tabla 'Medicos' (no pasando por la relación empleado)
+            $query->whereHas('DatosAdicionales.medicoCompleto', function ($q) use ($medicoId) {
+                $q->where('IdEmpleado', $medicoId);  // Aquí comparamos directamente el campo 'IdEmpleado' de la tabla 'Medicos'
+            });
+        }
+
+
+        if ($request->filled('EsControl')) {
+            $esControl = $request->EsControl === 'CONTROL' ? 1 : 0;
+            $query->where('EsControl', $esControl);
+        }
         $query->orderBy('created_at', 'desc');
 
         return $query;

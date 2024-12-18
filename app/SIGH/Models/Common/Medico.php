@@ -11,7 +11,7 @@ use Modules\Common\Models\HisColegio;
 
 class Medico extends ModelSIGH {
 
-    protected $table = 'Medicos';
+    protected $table = 'sigh.dbo.Medicos';
     protected $primaryKey = 'IdMedico';
 
     protected $fillable = [

@@ -29,7 +29,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <th>Servicio</th>
+                        <th>Consultorio</th>
                         <td>
                             {{ registro.Atencion.ServicioIngreso }}
                         </td>
@@ -43,11 +43,11 @@
                         <td>{{ registro.Atencion.MedicoIngreso }}</td>
                     </tr>
                     <tr>
-                        <th>Cond.Estab</th>
+                        <th>Cond. Estab</th>
                         <td>{{ condiciones.find(x => x.value == registro.Atencion.IdTipoCondicionAlEstab)?.text }}</td>
                     </tr>
                     <tr>
-                        <th>Cond.Servicio</th>
+                        <th>Cond. Servicio</th>
                         <td>{{ condiciones.find(x => x.value == registro.Atencion.IdTipoCondicionAlServicio)?.text }}
                         </td>
                     </tr>
@@ -62,7 +62,7 @@
 import { mapState } from "vuex";
 export default {
     data: () => ({
-        title: 'INFORMACIÓN - INGRESO',
+        title: 'I.- INFORMACIÓN - INGRESO',
     }),
     computed: {
         ...mapState({
@@ -77,4 +77,24 @@ export default {
 }
 </script>
 
-<style></style>
+<style scoped>
+.theme--light.v-data-table .v-data-table__wrapper th {
+    background: #fff; /* Color de  124A71 fondo oscuro */
+    color: rgb(15, 14, 14) !important;
+}
+
+/* Estilo para el cuerpo de la tabla (por defecto) */
+.custom-table tbody td {
+    background: #ffffff; /* Fondo de las celdas del cuerpo */
+    color: #333333; /* Color del texto de las celdas */
+}
+
+/* Opcional: fondo alternativo para filas pares e impares */
+.custom-table tbody tr:nth-child(even) {
+    background: #f9f9f9; /* Fondo alternativo para las filas pares */
+}
+
+.custom-table tbody tr:nth-child(odd) {
+    background: #ffffff; /* Fondo alternativo para las filas impares */
+}
+</style>
