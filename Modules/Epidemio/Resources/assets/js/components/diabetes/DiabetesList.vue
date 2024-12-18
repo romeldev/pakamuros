@@ -26,7 +26,7 @@
                             @keydown.enter="getData()"
                         ></v-text-field>
                     </v-col> -->
-                        <v-col cols="12" sm="6" md="4">
+                        <v-col cols="12" sm="12" md="4">
                             <v-text-field dense outlined
                                 type="search" clearable
                                 label="Buscar filtro"
@@ -181,8 +181,8 @@ export default {
         ],
         filtros: [
                 { text: 'N° Cuenta', value: 'NroCuenta' },
-                { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
-                { text: 'N° Archivo', value: 'NumeroArchivo' },
+                { text: 'N° Archivo', value: 'NumeroHistoria' },
+                { text: 'N° Historia Clínica', value: 'NumeroArchivo' },
                 { text: 'Apellidos y Nombres', value: 'Paciente' },
             ],
     }),

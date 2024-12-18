@@ -134,15 +134,15 @@ class DiabetesController extends Controller
         }
     }
         // Filtro por Paciente (buscar en los apellidos y nombres)
-        $query->when($request->filled('Paciente'), function ($query) use ($request) {
-            // Eliminar espacios en blanco
-            $Paciente = str_replace(' ', '', $request->Paciente);
+        if ($request->filled('Medico')) {
+            $medicoId = $request->Medico;  // Aquí 'Medico' es solo el ID del empleado
 
-            // Filtrar los pacientes por apellidos y nombres concatenados
-            return $query->whereHas('Paciente', function ($q) use ($Paciente) {
-                $q->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre) LIKE ?", ["%$Paciente%"]);
+            // Hacemos la comparación directamente en la tabla 'Medicos' (no pasando por la relación empleado)
+            $query->whereHas('DatosAdicionales.medicoCompleto', function ($q) use ($medicoId) {
+                $q->where('IdEmpleado', $medicoId);  // Aquí comparamos directamente el campo 'IdEmpleado' de la tabla 'Medicos'
             });
-        });
+        }
+
 
         if ($request->filled('EsControl')) {
             $esControl = $request->EsControl === 'CONTROL' ? 1 : 0;
