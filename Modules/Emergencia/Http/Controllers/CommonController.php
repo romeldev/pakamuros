@@ -587,4 +587,11 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+    public function getMetaDxNoTrasmisibles(){
+        $data['serviciosTriaje'] = Servicio::where('EsTriaje', true)->displaySelect();
+        $data['tiposAtencion'] = Triaje::tiposAtencion();
+        return response()->json($data);
+
+    }
+
 }

@@ -2,12 +2,11 @@
 
 namespace Modules\ConsultaExterna\Http\Requests;
 
-use App\SIGH\Models\Common\TipoFinanciamiento;
-use App\SIGH\Models\Maestra\OrigenAtencion;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ConsultaSaveRequest extends FormRequest
 {
+    public $atencion;
     /**
      *  Reglas de validación que se aplicaran al request
      * @return array
@@ -15,20 +14,43 @@ class ConsultaSaveRequest extends FormRequest
     public function rules()
     {
         //get params FROM URL
-        $atencion = $this->route('atencion');
-        $RegistraCondMat = $atencion->ServicioIngreso->RegistraCondicionMaterna;
-        $EsGestante = $this->input('Gestante.IdCondicionMaterna') == 1;
-        $rule = $EsGestante ? 'required' : 'nullable';
-        $rule_altura = $EsGestante && $RegistraCondMat ? 'required' : 'nullable';
-        return [
-            'Gestante.AlturaUterina' => $rule_altura . '|regex:/^\d+(\.\d{1,2})?$/',
-            'Gestante.IdCondicionMaterna' => $rule . '|integer',
-            'Gestante.FechaUltimaMenstruacion' => $rule . '|date:Y-m-d',
-            'Gestante.FechaProbableParto' => $rule . '|date:Y-m-d',
-            'Gestante.FechaParto' => 'nullable|date:Y-m-d',
-            'Gestante.EdadGestacionalSemanas' => $rule . '|integer|gte:0',
-            'Gestante.EdadGestacionalDias' => $rule . '|integer|gte:0',
+        $this->atencion = $this->route('atencion');
+
+        $rules = [
+            'Anamnesis.MotivoConsulta' => 'required',
+            'Anamnesis.TiempoEnfermedad' => 'required',
+            'Anamnesis.Relato' => 'required',
+            'Anamnesis.FuncionesBiologicas' => 'required',
+            'EF.General' => 'required',
         ];
+
+        $rulesGestantes = $this->rulesGestante();
+
+        $rules = array_merge($rules, $rulesGestantes);
+
+        return $rules;
+    }
+
+    public function rulesGestante()
+    {
+        $rules = [];
+        $RegistraCondMat = $this->atencion->ServicioIngreso->RegistraCondicionMaterna;
+        $EsGestante = $this->input('Gestante.IdCondicionMaterna') == 1;
+        if($EsGestante) {
+            $rule = $EsGestante ? 'required' : 'nullable';
+            $rule_altura = $EsGestante && $RegistraCondMat ? 'required' : 'nullable';
+            $rules = [
+                'Gestante.AlturaUterina' => $rule_altura . '|regex:/^\d+(\.\d{1,2})?$/',
+                'Gestante.IdCondicionMaterna' => $rule . '|integer',
+                'Gestante.FechaUltimaMenstruacion' => $rule . '|date:Y-m-d',
+                'Gestante.FechaProbableParto' => $rule . '|date:Y-m-d',
+                'Gestante.FechaParto' => 'nullable|date:Y-m-d',
+                'Gestante.EdadGestacionalSemanas' => $rule . '|integer|gte:0',
+                'Gestante.EdadGestacionalDias' => $rule . '|integer|gte:0',
+            ];
+        }
+
+        return $rules;
     }
 
     public function withValidator($validator)

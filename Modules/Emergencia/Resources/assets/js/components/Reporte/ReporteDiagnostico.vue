@@ -18,6 +18,31 @@
         </v-card-title>
         <v-card-text class="py-1 px-0">
         <v-row class="m-1">
+
+            <v-col cols="12" md="4">
+                <v-text-field dense outlined clearable 
+                    type="search" placeholder="Buscar filtro"
+                    v-model="form.BuscarTexto" 
+                    hide-details="auto" 
+                    :error="form.errors.has('BuscarTexto')"
+                    :error-messages="form.errors.get('BuscarTexto')" 
+                    @keyup.enter="getData()">
+
+                    <template #prepend>
+                        <v-select dense outlined
+                            style="min-width: 200px; transform: translateY(-6px);"
+                            :items="filtros" 
+                            placeholder="Filtro" 
+                            v-model="form.BuscarPor" 
+                            hide-details="auto"
+                            :error="form.errors.has('BuscarPor')" 
+                            :error-messages="form.errors.get('BuscarPor')"
+                            @search="getData()">
+                        </v-select>
+
+                    </template>
+                </v-text-field>
+            </v-col>
             
             <v-col class="col-md-3 col-lg-3">
                 <v-autocomplete dense outlined clearable
@@ -44,7 +69,7 @@
                 >
                 </v-autocomplete>
             </v-col>
-            <v-col class="col-md-2 col-lg-2">
+            <v-col class="col-md-3 col-lg-3">
                 <v-autocomplete dense outlined clearable
                     :items="servicios"
                     label="Servicio Ingreso"
@@ -55,42 +80,6 @@
                     @change="getData()"
                     >
                 </v-autocomplete>
-            </v-col>
-            <v-col class="col-md-3 col-lg-3">
-                <CBuscadorPaciente @selected="selected" />
-            </v-col>
-            <v-col class="col-md-2 col-lg-2">
-                <v-text-field dense outlined clearable
-                    label="Nro Cuenta"
-                    placeholder="Nro Cuenta"
-                    v-model="form.cuentaAtencion"
-                    hide-details="auto"
-                    class="input-prepend"
-                    @keyup.enter="getData()"
-                >
-                </v-text-field>
-            </v-col>
-            <v-col class="col-md-2 col-lg-2">
-                <v-text-field dense outlined clearable
-                    label="Nro Archivo"
-                    placeholder="Nro Archivo"
-                    v-model="form.archivo"
-                    hide-details="auto"
-                    class="input-prepend"
-                    @keyup.enter="getData()"
-                >
-                </v-text-field>
-            </v-col>
-            <v-col class="col-md-2 col-lg-2">
-                <v-text-field dense outlined clearable
-                    label="Nro Historia"
-                    placeholder="Nro Historia"
-                    v-model="form.historia"
-                    hide-details="auto"
-                    class="input-prepend"
-                    @keyup.enter="getData()"
-                >
-                </v-text-field>
             </v-col>
             <v-col class="col-md-2 col-lg-2">
                 <v-select hide-details dense
@@ -158,8 +147,6 @@
   </template>
   
   <script>
-import CBuscadorPaciente from '../../../../../../../resources/js/components/common/CBuscadorPaciente.vue';
-
 
 export default {
     props: {
@@ -173,6 +160,8 @@ export default {
         headers: [],
         pacientes: [],
         form : new Form({
+            BuscarPor: 'NroCuenta',
+            BuscarTexto: null,
             filtroFecha: 'I',
             archivo: null,
             departamentoId: null,
@@ -184,7 +173,6 @@ export default {
             fecha_hasta: Moment().format("YYYY-MM-DD"),
         }),
         meta: {
-
             departamentos : [],
             especialidades: [],
             servicios: [],
@@ -221,6 +209,14 @@ export default {
             { text: "DX Egreso", value: "DXEgreso" },
             { text: "Tipo Alta", value: "TipoAlta.Descripcion" },
             { text: "Condición Alta", value: "CondicionAlta.Descripcion" },
+        ],
+
+        filtros: [
+            { text: 'N° Cuenta', value: 'NroCuenta' },
+            { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
+            { text: 'N° Archivo', value: 'NumeroArchivo' },
+            { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+
         ],
     }),
     mounted() {

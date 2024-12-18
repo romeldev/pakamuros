@@ -16,7 +16,7 @@
             </v-card-title>
             <v-divider class="ma-0"></v-divider>
             <v-card-text class="pa-0">
-                <v-data-table dense
+                <v-data-table class="data-table" dense
                     :headers="headers"
                     :items="items"
                     disable-sort
@@ -30,7 +30,10 @@
                         {{ item.FechaHoraIngreso | moment("DD/MM/YYYY HH:mm") }}
                     </template>
                     <template v-slot:[`item.actions`]="{ item }" >
-                        <v-btn icon small @click="printHistoria(item.IdAtencion)" color="red lighten-1">
+                        <v-btn icon v-if="item.IdTipoServicio == ce" small @click=" printHistoria(item.IdAtencion)" color="red lighten-1">
+                            <v-icon>mdi-file-pdf-box</v-icon>
+                        </v-btn>
+                        <v-btn icon v-if="emerHospi.includes(item.IdTipoServicio)" small @click="printEpicrisis(item.IdAtencion) " color="red lighten-1">
                             <v-icon>mdi-file-pdf-box</v-icon>
                         </v-btn>
                     </template>
@@ -58,7 +61,7 @@ export default {
                 { text: 'FECHA', value: 'FechaHoraIngreso' },
                 { text: 'MÉDICO', value: 'MedicoIngreso' },
                 { text: 'SERVICIO', value: 'ServicioIngreso' },
-                { text: 'EDAD', value: 'Edad' },
+                /*{ text: 'EDAD', value: 'Edad' },
                 { text: 'PRESION', value: 'Triaje.Presion' },
                 { text: 'TALLA', value: 'Triaje.Talla' },
                 { text: 'TEMP', value: 'Triaje.Temp' },
@@ -66,8 +69,13 @@ export default {
                 { text: 'PULSO', value: 'Triaje.Pulso' },
                 { text: 'FR', value: 'Triaje.Fr' },
                 { text: 'FC', value: 'Triaje.Fc' },
-                { text: 'OBS', value: 'Observacion' },
+                { text: 'OBS', value: 'Observacion' },*/
             ],
+
+            emerHospi: [2,3],
+            ce: 1,
+
+
         }
     },
 
@@ -104,10 +112,17 @@ export default {
             // window.open(`/externa/atenciones/${IdAtencion}/hoja-atencion`, '_blank')
             window.open(`/externa/reportes/${IdAtencion}/formato`, '_blank')
         },
+
+        printEpicrisis(IdAtencion) {
+            const url = `/emergencia/atenciones/${IdAtencion}/epicrisis`
+            window.open(url,'_blank');
+        },
     }
 }
 </script>
 
-<style>
-
+<style scoped>
+.data-table >>> thead th {
+    background: #124A71 !important;
+}
 </style>

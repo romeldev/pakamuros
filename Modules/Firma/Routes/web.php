@@ -13,6 +13,14 @@
 
 Route::prefix('firma')->group(function() {
 
-    Route::get('/docs/{id}', 'DocController@report');
-    
+
+    Route::get('docs/{doc}', 'DocController@show');
+    Route::delete('docs/{doc}', 'DocController@destroy');
+
+
+    Route::get('workspace/{token}', 'FirmaController@workspace');
+    Route::get('atenciones-historias', 'FirmaController@atenciones');
+
+    // Genera un token para el proceso de firmado
+    Route::post('process/token', 'FirmaController@processToken');
 });
