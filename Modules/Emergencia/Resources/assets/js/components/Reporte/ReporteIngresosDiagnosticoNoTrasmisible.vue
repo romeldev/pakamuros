@@ -46,7 +46,7 @@
 
             <v-col class="col-md-4 col-lg-3">
                 <v-autocomplete dense outlined clearable
-                    :items="servicios"
+                    :items="meta.serviciosTriaje"
                     label="Servicio Ingreso"
                     placeholder="Servicio Ingreso"
                     v-model="form.IdServicio"
@@ -64,7 +64,8 @@
                     placeholder="Sistólica"
                     outlined
                     dense
-                        >
+                    @keyup.enter="getData()"
+                    >
                 </v-text-field>
             </v-col>
             <v-col cols="1" class="d-flex align-center justify-center p-0" style="max-width: 30px;">
@@ -78,8 +79,22 @@
                     placeholder="Diastólica"
                     outlined
                     dense
+                    @keyup.enter="getData()"
                 >
                 </v-text-field>
+            </v-col>
+            <v-col md="2">
+                <v-select
+                    v-model="form.IdTipoAtencion"
+                    :items="meta.tiposAtencion"
+                    hide-details="auto"
+                    label="Tipo Atención"
+                    outlined
+                    dense
+                    clearable
+                    @change="getData()"
+                >
+                </v-select>
             </v-col>
 
             <v-col class="col-md-6 col-lg-2">
@@ -133,18 +148,16 @@
   </template>
   
   <script>
-
+import { mapState } from 'vuex'
 export default {
     props: {
         tipo: String,
     },
     data: () => ({
         icon: "mdi-clipboard-account",
-        title: "Ingresos Diagnósticos no trasmisibles",
+        title: "Ingresos Diagnósticos no Trasmisibles",
         loading: false,
         apiReport: "/emergencia/reporte/ingreso-diagnostico-no-trasmisible",
-        headers: [],
-        pacientes: [],
         form : new Form({
             BuscarPor: 'NroCuenta',
             BuscarTexto: null,
@@ -154,16 +167,6 @@ export default {
             FechaDesde : Moment().format("YYYY-MM-DD"),
             FechaHasta: Moment().format("YYYY-MM-DD"),
         }),
-        meta: {
-
-            departamentos : [],
-            especialidades: [],
-            servicios: [],
-        },
-        loadingMeta: false,
-        especialidades: [],
-        servicios: [],
-
 
         items: [],
         page: 1,
@@ -171,38 +174,45 @@ export default {
         itemsPerPage: 10,
         pageOptions: [10, 25, 50, 100],
 
-        tipoFiltro : [
-            { text: "Ingreso", value: "I" },
-            { text: "Egreso", value: "E" },
-        ],
-
         headers: [
-            { text: "IdIngreso", value: "IdIngreso" },
-            { text: "IdTriaje", value: "IdTriaje" },
+            { text: "N° Cuenta", value: "Cuenta" },
             { text: "Fecha", value: "Fecha" },
-            { text: "Cuenta", value: "IdAtencion" },
-            { text: "Nro Documento", value: "NroDocumento" },
             { text: "Paciente", value: "Paciente" },
-            { text: "Presion Arterial", value: "Presion" },
+            { text: "N° Historia Clínica", value: "NroDocumento" },
+            { text: "Tipo Atención", value: "TipoAtencionTriaje" },
+            { text: "Servicio", value: "ServicioIngreso" },
+            { text: "Servicio Atención", value: "ServicioTriaje" },
+            { text: "Presión Arterial", value: "Presion" },
             { text: "Motivo Coonsulta", value: "MotivoConsulta" },
-            { text: "Diagnosticos", value: "Diagnosticos" },
+            { text: "Diagnósticos", value: "Diagnosticos" },
 
         ],
 
         filtros: [
             { text: 'N° Cuenta', value: 'NroCuenta' },
             { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
-            { text: 'N° Archivo', value: 'NumeroArchivo' },
+            //{ text: 'N° Archivo', value: 'NumeroArchivo' },
             { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
 
         ],
+
+        meta: {
+            serviciosTriaje: [],
+            tiposAtencion: []
+        }
+            
     }),
     mounted() {
-        this.form.tipoServicio = this.tipo ? this.tipo : 'E'
         this.getMeta()
         this.getData()
-       
     },
+
+    computed:{
+        ...mapState({
+            servicios: state => state.repo.maestras.servicios,
+        }),
+    },
+
     methods: {
         selected(pacienteId){
             this.form.pacienteId = pacienteId
@@ -232,6 +242,7 @@ export default {
             });
             window.open(`/emergencia/reporte/excel/diagnostico-no-trasmisible?${query}`, '_blank')
         },
+
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
             try {
@@ -255,7 +266,7 @@ export default {
         async getMeta(){
             try {
                 this.loadingMeta = true;
-                const params = {service:"getMetaDx"}
+                const params = {service:"getMetaDxNoTrasmisibles"}
                 const {data} = await this.form.get('/emergencia/common',{params})
                 this.meta = data;
                 

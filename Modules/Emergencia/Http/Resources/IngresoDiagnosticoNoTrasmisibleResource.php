@@ -26,8 +26,11 @@ class IngresoDiagnosticoNoTrasmisibleResource extends JsonResource
             'Pulso' => $this->signosVitales->Pulso,
             'FrecuenciaCardiaca' => $this->signosVitales->FC,
             'FrecuenciaRespirtatoria' => $this->signosVitales->Fr,
-            'IdAtencion' => $this->triaje->IdAtencion,
+            'Cuenta' => $this->triaje->atencion->IdCuentaAtencion,
             'Fecha' => optional($this->signosVitales->FechaCreacion)->format('d/m/Y H:m'),
+            'ServicioIngreso' => $this->servicioTriaje->Nombre,
+            'ServicioTriaje' => $this->triaje->servicio->Nombre,
+            'TipoAtencionTriaje' => $this->triaje->TipoAtencionText,
             'Diagnosticos' => $this->triaje->triajeDiagnosticos->map(function($dx){
                 return $dx->diagnostico->CodigoCIE10.': '.$dx->diagnostico->Descripcion;
             })->implode('; '),
