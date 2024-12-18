@@ -7,7 +7,8 @@
             {{ title }}
             <v-spacer></v-spacer>
             <template v-if="controlestadoabierto === 0">
-                <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')" v-if="!readMode"
+                <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')" 
+                v-if="!readMode && !tieneAlta"
                     :disabled="!itemsLoaded">
                     <v-icon small left>mdi-plus</v-icon> Nuevo
                 </v-btn>
@@ -130,6 +131,13 @@ export default {
     mounted() {
         this.getData()
         console.log('66666--->')
+    },
+    computed:{
+      
+
+        tieneAlta(){
+            return this.Atencion.TieneAlta
+        }
     },
     methods: {
         // formatFecha(fecha) {

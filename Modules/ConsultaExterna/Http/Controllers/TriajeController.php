@@ -11,6 +11,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Modules\ConsultaExterna\Http\Requests\TriajeBuscarCuentaRequest;
+use Modules\ConsultaExterna\Http\Requests\TriajeDestroyRequest;
 use Modules\ConsultaExterna\Http\Requests\TriajeRequest;
 use Modules\ConsultaExterna\Http\Resources\TriajeAtencionResource;
 use Modules\ConsultaExterna\Http\Resources\TriajePacienteResource;
@@ -97,7 +98,7 @@ class TriajeController extends Controller
         return new TriajeShowResource($triaje);
     }
 
-    public function destroy(Triaje $triaje)
+    public function destroy(TriajeDestroyRequest $request, Triaje $triaje)
     {
         DB::connection('sigh_ext')->beginTransaction();
         try {
