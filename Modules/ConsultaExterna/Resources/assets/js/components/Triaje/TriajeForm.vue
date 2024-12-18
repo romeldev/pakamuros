@@ -199,6 +199,9 @@
                 <v-alert dense outlined type="error" v-if="_faltaPagarConsulta" icon="mdi-cash-clock">
                     El paciente es particular, no pagó consulta médica
                 </v-alert>
+                <v-alert dense outlined type="error" v-if="this.form.errors.has('message')" icon="mdi-alert">
+                    {{ this.form.errors.get('message') }}
+                </v-alert>
 
                 <v-spacer></v-spacer>
                 <v-btn color="primary"

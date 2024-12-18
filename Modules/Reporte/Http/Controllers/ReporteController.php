@@ -2,7 +2,8 @@
 
 namespace Modules\Reporte\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\RecetaFarm;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Reporte\Models\CatpreGenerator;
@@ -14,5 +15,20 @@ class ReporteController extends Controller
         $path = CatpreGenerator::generate($request->PeriodoCalculo, $request->FechaReporte);
 
         return response()->download($path)->deleteFileAfterSend(false);
+    }
+
+    public function recetaMedicamentos(RecetaFarm $receta)
+    {
+        return $receta->reporteRecetaMedicamentosPdf();
+    }
+
+    public function recetaIndicaciones(RecetaFarm $receta)
+    {
+        return $receta->reporteRecetaIndicacionesPdf();
+    }
+
+    public function formatoCe(Atencion $atencion)
+    {
+        return $atencion->reporteHistoriaCePdf();
     }
 }

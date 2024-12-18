@@ -1,5 +1,5 @@
 <template>
-    <Panel class="mt-2" />
+    <Panel flat class="elevation-0"/>
 </template>
 
 <script>

@@ -174,6 +174,8 @@ class AtencionAlta extends ModelSIGH
         // 5. Revertir alta medica a la cuenta
         $this->Atencion->Cuenta->IdEstado = EstadoCuenta::ABIERTO;
         $this->Atencion->Cuenta->save();
+        $this->Atencion->ultimaEvolucion->SeHospitaliza = false;
+        $this->Atencion->ultimaEvolucion->save();
 
         return true;
     }

@@ -14,7 +14,18 @@
                         <b>{{ registro.Atencion.IdCuenta }}</b>
                     </v-chip>
 
-                    <v-icon dark>{{ registro.Seguimiento.IdSexo == 1 ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
+                    <v-avatar color="white" size="28" title="Masculino" v-if="registro.Seguimiento.IdSexo == 1">
+                        <v-icon dark color="blue">
+                            <!-- mdi-gender-male -->
+                            mdi-face-man
+                        </v-icon>
+                    </v-avatar>
+                    <v-avatar color="white" size="28" title="Femenino" v-else>
+                        <v-icon dark color="pink">
+                            <!-- mdi-gender-female -->
+                            mdi-face-woman
+                        </v-icon>
+                    </v-avatar>
 
                     <span class="mr-3">{{ `${registro.Seguimiento.ApellidosNombres} - ${registro.Atencion.EdadText}`
                         }}</span>
@@ -51,7 +62,7 @@
                 </v-tooltip>
             </template>
         </v-bottom-navigation>
-        <v-card-text class="pt-3 px-3">
+        <v-card-text class="pt-3">
             <router-view />
         </v-card-text>
     </v-card>

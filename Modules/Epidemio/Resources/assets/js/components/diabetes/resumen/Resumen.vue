@@ -12,11 +12,11 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="150">Establecimiento</th>
-                        <td>{{ seguimiento.EESS }}</td>
+                        <th width="150">Nombres</th>
+                        <td>{{ seguimiento.ApellidosNombres }}</td>
                     </tr>
                     <tr>
-                        <th>Historia Clinica</th>
+                        <th>N° Historia</th>
                         <td>{{ seguimiento.NroDocumento }}</td>
                     </tr>
                     <tr>
@@ -24,21 +24,28 @@
                         <td>{{ seguimiento.NroHistoriaClinica }}</td>
                     </tr>
                     <tr>
-                        <th>Sexo</th>
-                        <td>{{ seguimiento.Sexo }}</td>
-                    </tr>
-                    <tr>
                         <th>Fecha Nacimiento</th>
                         <td>
                             {{ seguimiento.FechaNacimiento | moment('DD/MM/YYYY') }}
-                            (<span v-html="atencion.EdadText"></span>)
+                            <!-- (<span v-html="atencion.EdadText"></span>) -->
                         </td>
                     </tr>
                     <tr>
-                        <th>Telefono</th>
-                        <td>{{ seguimiento.Telefono }}</td>
+                        <th>Edad</th>
+                        <td>
+                            {{ atencion.EdadText }}
+                        </td>
                     </tr>
                     <tr>
+                        <th>Sexo</th>
+                        <td>{{ seguimiento.Sexo }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Teléfono</th>
+                        <td>{{ seguimiento.Telefono }}</td>
+                    </tr>
+                    <!-- <tr>
                         <th>Telefono Acompañante</th>
                         <td>{{ seguimiento.TelefonoAcompanante }}</td>
                     </tr>
@@ -63,7 +70,7 @@
                     <tr>
                         <th>Seguro</th>
                         <td><span v-if="seguimiento.Asegurado == 1" v-html="seguimiento.TipoSeguro"></span></td>
-                    </tr>
+                    </tr> -->
 
                 </tbody>
             </template>
@@ -75,7 +82,7 @@
 import { mapActions, mapState } from "vuex";
 export default {
     data: () => ({
-        title: 'RESUMEN',
+        title: 'II.- INFORMACIÓN - PACIENTE',
     }),
     computed: {
         ...mapState({
@@ -95,4 +102,24 @@ export default {
 }
 </script>
 
-<style></style>
+<style scoped>
+.theme--light.v-data-table .v-data-table__wrapper th {
+    background: #fff; /* Color de  124A71 fondo oscuro */
+    color: rgb(15, 14, 14) !important;
+}
+
+/* Estilo para el cuerpo de la tabla (por defecto) */
+.custom-table tbody td {
+    background: #ffffff; /* Fondo de las celdas del cuerpo */
+    color: #333333; /* Color del texto de las celdas */
+}
+
+/* Opcional: fondo alternativo para filas pares e impares */
+.custom-table tbody tr:nth-child(even) {
+    background: #f9f9f9; /* Fondo alternativo para las filas pares */
+}
+
+.custom-table tbody tr:nth-child(odd) {
+    background: #ffffff; /* Fondo alternativo para las filas impares */
+}
+</style>

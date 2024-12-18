@@ -15,7 +15,7 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         '/demo',
-        '/firma/archivos/*',
+        // '/api/firma/process/*',
     ];
 
     /**
