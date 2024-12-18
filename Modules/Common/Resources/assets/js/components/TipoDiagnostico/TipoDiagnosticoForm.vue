@@ -1,6 +1,6 @@
 <template>
     <v-dialog
-        v-model="dialog" width="500" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown"
+        v-model="dialog" width="550" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card outlined>
             <v-card-title>
