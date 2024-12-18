@@ -48,11 +48,11 @@ class ReporteDiabetesController extends Controller
             case 'pdf':
                 $records = $query->get();
                 $pdf = new MPDFClass(['margin_top' => 25, 'margin_bottom' => 20, 'margin_header' => 5, 'margin_footer' => 5, "orientation" => "landscape"]);
-                $pdf->loadHeaderView('pdf.hc.header');
-                $records = (collect($records))->groupBy(['Fecha', 'Servicio', 'Doctor']);
-                $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+              //  $pdf->loadHeaderView('pdf.hc.header');
+                $records = (collect($records));
+             //   $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
                 $pdf->loadView('pdf.epidemio.seguimiento', compact('records'));
-                return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
+              //  return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
                 break;
             case 'pdf-admision':
                 $records = $query->get();
@@ -79,91 +79,41 @@ class ReporteDiabetesController extends Controller
     private function getRecords(array $request)
     {
 
-        $serviciosId = json_decode($request['serviciosId']);
-
-        $medicoId = $request['medicoId'];
         $date_start = $request['date_start'];
         $date_end = $request['date_end'];
         $date_btw = isset($date_start) && isset($date_end);
         $time_start = $request['time_start'];
         $time_end = $request['time_end'];
-        $especialidadId = $request['especialidadId'];
         $columns = [
             // DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
-            DB::raw("CONVERT(varchar, c.Fecha, 105) AS Fecha"),
-            "c.HoraInicio",
-            "c.IdAtencion",
+            DB::raw("CONVERT(varchar, d.created_at, 105) AS Fecha"),
+         
             "at.IdCuentaAtencion",
-            "s.IdServicio",
             "p.NroHistoriaClinica",
             "p.ApellidoPaterno",
             "p.ApellidoMaterno",
             "p.PrimerNombre",
             "p.SegundoNombre",
             "p.NroDocumento",
-            DB::raw("CAST(at.Edad as varchar(3)) +' '+te.Descripcion  AS Edad"),
+         
             "p.Telefono",
-            "ff.Descripcion AS FuenteFinanciamiento",
-            "s.Nombre as Servicio",
-            "at_da.NroReferenciaOrigen as NroReferencia",
-            "estb.Nombre as Referencia",
-            DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres  AS Doctor")
         ];
-
-        if (needle($request)->type == 'excel-tec-enfermeria') {
-            array_push($columns, DB::raw("STUFF((SELECT ' - (' + RTRIM([CodigoCIE10])+') '+[Descripcion]
-            FROM AtencionesDiagnosticos AS ATE_DIAG
-            INNER JOIN Diagnosticos DIAG ON ATE_DIAG.IdDiagnostico = DIAG.IdDiagnostico
-            WHERE ATE_DIAG.IdAtencion = c.IdAtencion
-            GROUP BY [CodigoCIE10],[Descripcion]
-              ORDER BY  [Descripcion]
-              FOR XML PATH(''),TYPE).value('(./text())[1]','VARCHAR(MAX)')
-            ,1,2,'') AS Diagnosticos"));
-        }
-
-        if (needle($request)->type == 'pdf-admision') {
-            $newCols = ['at_previa.FechaIngresoFmt', 'at_previa.ServicioIngreso','at_previa.IdAtencion as IdAtencionPrevia',
-            DB::raw("CASE WHEN mov_hc.IdAtencion IS NOT NULL THEN 'SI' ELSE 'NO' END AS Devuelto")];
-            $columns = array_merge($columns, $newCols);
-        }
-
-        $query = DB::connection('sqlsrv_sigh')->table("Citas as c")
+       
+        $query = DB::connection('sqlsrv_sisjaen')->table("DiabetesSeguimientos as d")
             ->select($columns)
-            ->join("Pacientes as p", "p.IdPaciente", "=", "c.IdPaciente")
-            ->join("Atenciones as at", "at.IdAtencion", "=", "c.IdAtencion")
-            ->join("FuentesFinanciamiento as ff", "ff.IdFuenteFinanciamiento", "=", "at.idFuenteFinanciamiento")
-            ->join("Servicios as s", "s.IdServicio", "=", "c.IdServicio")
-            ->leftJoin("Medicos as m", "m.IdMedico", "=", "c.IdMedico")
-            ->leftJoin("Empleados as e", "e.IdEmpleado", "=", "m.IdEmpleado")
-            ->leftJoin("TiposEdad as te", "at.IdTipoEdad", "=", "te.IdTipoEdad")
-            ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion", "=", "at_da.idAtencion")
-            ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen", "=", "estb.IdEstablecimiento")
-            // ->whereRaw("(CAST(c.Fecha as date) BETWEEN '$date_start' AND '$date_end')")
-            ->orderByRaw("c.Fecha,s.Nombre,c.HoraInicio");
+            ->join("DiabetesCaptacion as dc", "dc.IdSeguimiento", "=", "d.IdSeguimiento")
+            ->join("Atenciones as at", "at.IdCuentaAtencion", "=", "d.IdCuentaAtencion")
+            ->join("DiabetesLab as dl", "dl.IdSeguimiento", "=", "d.IdSeguimiento")
+            ->join("DiabetesComorbilidades as dc", "dc.IdSeguimiento", "=", "d.IdSeguimiento")
+            ->join("DiabetesComplicaciones as dcomp", "dcomp.IdSeguimiento", "=", "d.IdSeguimiento")
+            ->join("DiabetesTratamientos as dt", "dt.IdSeguimiento", "=", "d.IdSeguimiento")
+            ->join("Pacientes as p", "p.IdPaciente", "=", "d.IdPaciente")
+            ->orderByRaw("d.created_at,d.updated_at");
 
             // dd($date_btw, $date_start, $date_end);
-        isset($date_start) && !$date_btw && $query->whereRaw("(CAST(c.Fecha as date) >= '$date_end')");
-        isset($date_end) && !$date_btw && $query->whereRaw("(CAST(c.Fecha as date) <= '$date_end')");
-        $date_btw && $query->whereRaw("(CAST(c.Fecha as date) BETWEEN '$date_start' AND '$date_end')");
-
-
-        if (needle($request)->type == 'pdf-admision') {
-            $query->leftJoin("SISJAEN.dbo.HGJ_ULTIMA_ATENCION_COMPLETADA_VIEW as at_previa", "at.IdPaciente", "=", "at_previa.IdPaciente");
-            $query->leftJoin('MovimientosHistoriaClinica AS mov_hc', function($join){
-                $join->on('mov_hc.IdAtencion', '=', 'at_previa.IdAtencion');
-                $join->where('mov_hc.IdMotivo', '=', 9);
-            });
-        }
-
-        // isset($serviciosId) && $query->whereIn("c.IdServicio", $serviciosId);
-        isset($serviciosId) && $query->where("c.IdServicio", $serviciosId);
-        isset($medicoId) && $query->where("c.IdMedico",  $medicoId);
-        isset($especialidadId) && $query->where("c.IdEspecialidad",  $especialidadId);
-        isset($time_start) && isset($time_end) && $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");
-        // isset($request['hc']) && $query->where("p.NroHistoriaClinica",  $request['hc']);
-        // isset($request['idCuenta']) && $query->where("at.IdCuentaAtencion",  $request['idCuenta']);
-
-
+        isset($date_start) && !$date_btw && $query->whereRaw("(CAST(d.created_at as date) >= '$date_end')");
+        isset($date_end) && !$date_btw && $query->whereRaw("(CAST(d.updated_at as date) <= '$date_end')");
+        $date_btw && $query->whereRaw("(CAST(d.created_at as date) BETWEEN '$date_start' AND '$date_end')");
 
         $query->when($request['BuscarPor'] == 'NroCuenta' && !empty($request['BuscarTexto']), function($query) use ($request) {
                 $query->where('at.IdCuentaAtencion', $request['BuscarTexto']);
@@ -181,12 +131,9 @@ class ReporteDiabetesController extends Controller
                 $query->whereRaw("RTRIM(CONCAT(p.ApellidoPaterno, p.ApellidoMaterno, p.PrimerNombre, p.SegundoNombre)) like '%$name%'");
          
         });
-        
-        // isset($request['nro_documento']) && $query->where("p.NroDocumento",  $request['nro_documento']);
-        // dd($query->toSql());
-
         return $query;
     }
+
     public function searchReport(Request $request)
     {
         $fechaMenor = $request->fechaMenor;

@@ -1,78 +1,130 @@
-<!DOCTYPE html>
-<html lang="en">
+
 
 <head>
     <meta charset="UTF-8">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <!-- Styles -->
-    <title></title>
-</head>
-
-<body>
-    @php
-         $logoHospital = logoHospital('base64');
-    @endphp
-    @if ($logoHospital)
-        <watermarkimage src="{{ $logoHospital }}" alt="Marca de Agua" alpha="0.1" size="140,80">
-    @endif
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <div class="container">
-        @foreach ($records as $date => $services)
-            <div class="title-general">{{ $date }}</div>
-            @foreach ($services as $service => $doctors)
-                @foreach ($doctors as $doctor => $citations)
-                 <table class="full-width mt-10 mb-10">
-                     <tr>
-                         <td width="60%" class="border-bottom">
-                             <strong>CONSULTORIO: </strong>{{ $service }}
-                         </td>
-                         <td width="40%" class="border-bottom">
-                             <strong>PROFESIONAL DE LA SALUD: </strong>{{ $doctor }}
-                         </td>
-                     </tr>
-                 </table>
-                    <table class="full-width examen pb-2 border-box table-breaker">
-                        <thead class="border-box">
-                            <tr class="border-box">
-                                <th class="border-box" width="7%">H.Inicio</th>
-                                <th class="border-box" width="7%">N° H.C.</th>
-                                <th class="border-box" width="25%">Apell. y Nomb.</th>
-                                <th style="font-weight: bold;" width="7%">DNI/CE.</th>
-                                <th style="font-weight: bold;" width="5%">EDAD</th>
-                                <th class="border-box" width="8%">Teléfono</th>
-                                <th class="border-box" width="8%">F.Finan.</th>
-                                <th class="border-box" width="8%">N° Cuenta</th>
-                                <th class="border-box" width="5%">N°Referen.</th>
-                                <th class="border-box" width="20%">Referencia</th>
-                            </tr>
-                        </thead>
-                        <tbody class="border-box">
-                            @foreach ($citations as $hc)
-                                <tr class="border-box">
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->HoraInicio }}</td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->NroHistoriaClinica }}</td>
-                                    <td class="border-box" style="font-size: 10px;">
-                                        {{ $hc->ApellidoPaterno . ' ' . $hc->ApellidoMaterno . ' ' . $hc->PrimerNombre . ' ' . $hc->SegundoNombre }}
-                                    </td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->NroDocumento }}</td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->Edad }}</td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->Telefono }}</td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->FuenteFinanciamiento }}
-                                    </td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->IdCuentaAtencion }}
-                                    </td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->NroReferencia }}</td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->Referencia }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                @endforeach
-            @endforeach
-        @endforeach
-    </div>
+</head>
+<table border="1" style="border-collapse: collapse; width: 100%; font-size: 10pt;">
+    
 
-</body>
+    <tr style="height: 10px;">
+        <td colspan="5" style="border: 1px solid black; padding: 1px; text-align: left;">
+            <img src="{{ imgInline('fua/logo.png') }}" alt="" width="300px">
+        </td>
+        <td colspan="1" style="border: 1px solid black; font-size: 10pt;">DIABETES FICHA DE SEGUIMIENTO </td>
+    </tr>
+    <tr>
+        <td colspan="4" style="border: 1px solid black; font-weight: bold; background-color: #f0f0f0; text-align: center;">Establecimiento</td>
+        <td colspan="1" style="border: 1px solid black; font-weight: bold; background-color: #f0f0f0; text-align: center;"> N° H.C</td>
+        <td colspan="1" style="border: 1px solid black; font-weight: bold; background-color: #f0f0f0; text-align: center;"> N° de Ficha</td>
+    </tr>
+    @foreach($records as $record)
+    <tr>
+        <td colspan="4" class="bbrl" style='font-size: 11pt; padding: 1px;'>{{ $record->EESS }}</td>
+        <td colspan="1" class="bbr" style='font-size: 11pt; padding: 1px;'>{{ $record->NroDocumento }}</td>
+        <td colspan="1" class="bbr" style='font-size: 11pt; padding: 1px;'></td>
+    </tr>
+    @endforeach
+    <tr>
+        <td colspan="4" style="border: 1px solid black; font-weight: bold; background-color: #f0f0f0; text-align: center;">Ap. Paterno</td>
+        <td colspan="1" style="border: 1px solid black; font-weight: bold; background-color: #f0f0f0; text-align: center;">Ap. Materno</td>
+        <td colspan="1" style="border: 1px solid black; font-weight: bold; background-color: #f0f0f0; text-align: center;"> Nombres</td>
+    </tr>
+    @foreach($records as $record)
+    <tr>
+        <td colspan="4" class="bbrl" style='font-size: 11pt; padding: 1px;'>{{ $record->ApellidoPaterno }}</td>
+        <td colspan="1" class="bbr" style='font-size: 11pt; padding: 1px;'>{{ $record->ApellidoMaterno }}</td>
+        <td colspan="1" class="bbr" style="font-size: 11pt; padding: 1px;">{{ $record->PrimerNombre }} @if($record->SegundoNombre) {{ $record->SegundoNombre }}@endif 
+        </td>
+    </tr>
+    @endforeach
+    <tr>
+        <td colspan="3" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>SEXO</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>FECHA</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>DIA</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>MES</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>AÑO</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>Edad</td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>MASCULINO</td>
+    <td colspan="1" class="bbr" style="font-size: 9pt; padding: 1px; text-align: center;">
+        @if ($record->Descripcion == 'Masculino')
+            X
+        @else
+            &nbsp; 
+        @endif
+    </td>
+        <td colspan="2" class="bbr bold dark" rowspan="2" style='font-weight: bold !important; padding: 1px;'>FECHA NACIMIENTO</td>
+        <td colspan="2" class="bbr" rowspan="2" style='font-size: 9pt; padding: 1px;'>{{ $record->DiaNacimiento }}</td>
+        <td colspan="2" class="bbr" rowspan="2" style='font-size: 9pt; padding: 1px;'>{{ $record->MesNacimiento }}</td>
+        <td colspan="2" class="bbr" rowspan="2" style='font-size: 9pt; padding: 1px;'>{{ $record->AnoNacimiento }}</td>
+        <td colspan="2" class="bbr" rowspan="2" style='font-size: 9pt; padding: 1px;'>{{ $record->Edad }}</td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>FEMENINO</td>
+        <td colspan="1" class="bbr" style="font-size: 9pt; padding: 1px; text-align: center;">
+            @if ($record->Descripcion == 'Femenino')
+                X
+            @else
+                &nbsp;
+            @endif
+        </td>    
+    </tr>
+    <tr>
+        <td colspan="3" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>TDI</td>
+        <td colspan="3" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>N° DOCUMENTO DE IDENTIDAD</td>
+    </tr> 
+    <tr>
+        <td colspan="3" class="bbrl" style='font-size: 9pt; padding: 1px;'>{{ $record->NombreDoc }}</td>
+        <td colspan="3" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $record->NroDocumento }}</td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>GRADO DE INSTRUCCIÓN</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>ETNIA</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>IDIOMA</td>
+    </tr> 
+    <tr>
+        <td colspan="2" class="bbrl" style='font-size: 9pt; padding: 1px;'>{{ $record->GradoI }}</td>
+        <td colspan="2" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $record->desetni }}</td>
+        <td colspan="2" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $record->Lengua }}</td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>PAIS</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>DEPARTAMENTO</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>PROVINCIA</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>DISTRITO</td>
+    </tr> 
+    <tr>
+        <td colspan="2" class="bbrl" style='font-size: 9pt; padding: 1px;'>{{ $record->NombrePais }}</td>
+        <td colspan="2" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $record->NombreDep }}</td>
+        <td colspan="2" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $record->NombreProv }}</td>
+        <td colspan="2" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $record->NombreDis }}</td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>PAIS</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>DEPARTAMENTO</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>PROVINCIA</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>DISTRITO</td>
+    </tr> 
+    <tr>
+        <td colspan="2" class="bbrl" style='font-size: 9pt; padding: 1px;'>{{ $record->PaisDom }}</td>
+        <td colspan="2" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $record->DepartamentoDom }}</td>
+        <td colspan="2" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $record->ProvinciaDom }}</td>
+        <td colspan="2" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $record->DistritoDom }}</td>
+    </tr>
+    <tr>
+        <td colspan="2" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>DIRECCIÓN</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>TELEFONO FIJO</td>
+        <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>CELULAR</td>
+    </tr> 
+    <tr>
+        <td colspan="2" class="bbrl" style='font-size: 9pt; padding: 1px;'>{{ $record->DireccionDomicilio }}</td>
+        <td colspan="2" class="bbr" style='font-size: 9pt; padding: 1px;'></td>
+        <td colspan="2" class="bbr" style='font-size: 9pt; padding: 1px;'>{{ $record->Telefono }}</td>
+    </tr>
 
-</html>
+
+ 
+</table>

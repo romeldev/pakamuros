@@ -25,6 +25,17 @@ use Modules\Epidemio\Http\Resources\Diabetes\SeguimientoShowResource;
 use Modules\Epidemio\Http\Resources\Diabetes\TratamientoShowResource;
 use Modules\Epidemio\Models\Diabetes\Seguimiento;
 use Modules\Epidemio\Models\EpiCuentaAtencion;
+use App\Classes\MPDFClass;
+use App\Exports\CitasSolicitadasExport;
+use App\Models\Servicio;
+use App\User;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use App\Exports\CitasSolicitadasCallCenterExport;
+
+
 
 class DiabetesController extends Controller
 {
@@ -159,4 +170,168 @@ class DiabetesController extends Controller
         event(new SaveDiabetesEvent($cuenta->seguimientoDiabetes, 'U'));
         return response(DiabetesListResource::make($record));
     }
+
+
+
+
+
+
+    //se agrego
+    public function records(Request $request)
+    {
+        $records = $this->getRecords($request->all());
+
+        return $records->paginate($request->per_page);
+    }
+
+    public function filters(Request $request)
+    {
+        $meta = [];
+        $meta['servicios'] = Servicio::OrderBy('Nombre')->DisplaySelect();
+        $meta['medicos'] = User::whereHas('medico')->DisplaySelect();
+        return response()->json($meta);
+    }
+
+
+    public function donwload(Request $request, $type)
+    {
+        ini_set('pcre.backtrack_limit', "100000000");
+        set_time_limit(0);
+        $filters = $request->all();
+        $filters['type'] = $type;
+        $query =  $this->getRecords($filters);
+        // dd($query->toSql());
+        $fechaMenor = $request->fechaMenor;
+        $fechaMayor = $request->fechaMayor;
+        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+
+        switch ($type) {
+            case 'pdf':
+                $records = $query->get();
+                $pdf = new MPDFClass([
+                    'margin_top' => 10,
+                    'margin_bottom' => 10,
+                    // 'margin_left' => 0,
+                    // 'margin_right' => 0,
+                ]);
+                
+                // Configura el pie de página
+                $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+                
+                $records = collect($records);
+                $pdf->loadView('pdf.epidemio.seguimiento', compact('records'));
+                return $pdf->stream(date('Y-m-d', strtotime($fechaMenor)) . " - " . date('Y-m-d', strtotime($fechaMayor)) . '.pdf');
+                break;
+    
+            default:
+                $records = $query->get();
+                return Excel::download(new CitasSolicitadasExport(collect($records), $type), "CITAS-SOLICITADAS.xlsx");
+                break;
+        }
+    }
+
+    private function getRecords(array $request)
+    {
+        $date_start = $request['date_start'];
+        $date_end = $request['date_end'];
+        $date_btw = isset($date_start) && isset($date_end);
+        $time_start = $request['time_start'];
+        $time_end = $request['time_end'];
+        $columns = [
+            // DB::raw("CONVERT(DATE,c.Fecha,105) AS Fecha"),
+            DB::raw("CONVERT(varchar, d.created_at, 105) AS Fecha"),
+            DB::raw("CONVERT(varchar, d.updated_at, 105) AS FechaActualizacion"),
+            DB::raw("DAY(p.FechaNacimiento) AS DiaNacimiento"),
+            DB::raw("MONTH(p.FechaNacimiento) AS MesNacimiento"),
+            DB::raw("YEAR(p.FechaNacimiento) AS AnoNacimiento"),
+            DB::raw("DATEDIFF(year, p.FechaNacimiento, GETDATE()) - 
+            CASE 
+                WHEN MONTH(p.FechaNacimiento) > MONTH(GETDATE()) OR 
+                     (MONTH(p.FechaNacimiento) = MONTH(GETDATE()) AND DAY(p.FechaNacimiento) > DAY(GETDATE())) 
+                THEN 1 
+                ELSE 0 
+            END AS Edad"),
+         
+            "at.IdCuentaAtencion",
+            "p.NroHistoriaClinica",
+            "p.ApellidoPaterno",
+            "p.ApellidoMaterno",
+            "p.PrimerNombre",
+            "p.SegundoNombre",
+            "p.NroDocumento",
+            "p.Telefono",
+            "d.IdCuentaAtencion",
+            "d.EsControl",
+            "d.EESS",
+            "p.FechaNacimiento",
+            "ts.Descripcion",
+            "p.NroDocumento",
+            "td.Descripcion AS NombreDoc",
+            "tg.Descripcion AS GradoI",
+            "et.desetni",
+            "ti.Lengua",
+            "pa.Nombre AS NombrePais",
+            "di.nombre AS NombreDis",
+            "pr.Nombre AS NombreProv",
+            "dep.Nombre AS NombreDep",
+            "pais.Nombre AS PaisDom",
+            "distr.Nombre AS DistritoDom",
+            "provD.Nombre AS ProvinciaDom",
+            "depD.Nombre AS DepartamentoDom",
+            "p.DireccionDomicilio",
+            "p.Telefono"
+
+        ];
+       
+        $query = DB::table("DiabetesSeguimientos as d")
+            ->select($columns)
+            ->join("DiabetesCaptacion as dc", "dc.IdSeguimiento", "=", "d.IdSeguimiento")
+            ->join("SIGH.dbo.Atenciones as at", "at.IdCuentaAtencion", "=", "d.IdCuentaAtencion")
+            ->join("DiabetesLab as dl", "dl.IdSeguimiento", "=", "d.IdSeguimiento")
+            ->join("DiabetesComorbilidades as dcom", "dcom.IdSeguimiento", "=", "d.IdSeguimiento")
+            ->join("DiabetesComplicaciones as dcomp", "dcomp.IdSeguimiento", "=", "d.IdSeguimiento")
+            ->join("DiabetesTratamientos as dt", "dt.IdSeguimiento", "=", "d.IdSeguimiento")
+            ->join("SIGH.dbo.Pacientes as p", "p.IdPaciente", "=", "d.IdPaciente")
+            ->join("SIGH.dbo.TiposSexo as ts", "ts.IdTipoSexo", "=", "p.IdTipoSexo")
+            ->join("SIGH.dbo.TiposDocIdentidad as td", "td.IdDocIdentidad", "=", "p.IdDocIdentidad")
+            ->join("SIGH.dbo.TiposGradoInstruccion as tg", "tg.IdGradoInstruccion", "=", "p.IdGradoInstruccion")
+            ->join("SIGH.dbo.HIS_tabetnia as et", "et.codetni", "=", "p.IdEtnia")
+            ->join("SIGH.dbo.TiposIdiomas as ti", "ti.IdIdioma", "=", "p.IdIdioma")
+            ->join("SIGH.dbo.Paises as pa", "pa.IdPais", "=", "p.IdPaisNacimiento")
+            ->join("SIGH.dbo.Distritos as di", "di.IdDistrito", "=", "p.IdDistritoNacimiento")
+            ->join("SIGH.dbo.Provincias as pr", "pr.IdProvincia", "=", "di.IdProvincia")
+            ->join("SIGH.dbo.Departamentos as dep", "dep.IdDepartamento", "=", "pr.IdDepartamento")
+            ->join("SIGH.dbo.Paises as pais", "pais.IdPais", "=", "p.IdPaisDomicilio")
+            ->join("SIGH.dbo.Distritos as distr", "distr.IdDistrito", "=", "p.IdDistritoDomicilio")
+            ->join("SIGH.dbo.Provincias as provD", "provD.IdProvincia", "=", "distr.IdProvincia")
+            ->join("SIGH.dbo.Departamentos as depD", "depD.IdDepartamento", "=", "provD.IdDepartamento")
+
+
+            ->orderByRaw("d.created_at,d.updated_at");
+            
+
+            // dd($date_btw, $date_start, $date_end);
+        isset($date_start) && !$date_btw && $query->whereRaw("(CAST(d.created_at as date) >= '$date_end')");
+        isset($date_end) && !$date_btw && $query->whereRaw("(CAST(d.updated_at as date) <= '$date_end')");
+        $date_btw && $query->whereRaw("(CAST(d.created_at as date) BETWEEN '$date_start' AND '$date_end')");
+
+        $query->when($request['BuscarPor'] == 'NroCuenta' && !empty($request['BuscarTexto']), function($query) use ($request) {
+                $query->where('at.IdCuentaAtencion', $request['BuscarTexto']);
+        });
+        $query->when($request['BuscarPor'] == 'NumeroHistoria' && !empty($request['BuscarTexto']), function($query) use ($request) {
+            $query->where('p.NroDocumento', $request['BuscarTexto']);
+        });
+    
+        $query->when($request['BuscarPor'] == 'NumeroArchivo' && !empty($request['BuscarTexto']), function($query) use ($request) {
+                $query->where('p.NroHistoriaClinica', $request['BuscarTexto']);
+        
+        });
+        $query->when($request['BuscarPor'] == 'ApellidosNombres' && !empty($request['BuscarTexto']), function($query) use ($request) {
+            $name = str_replace(' ', '', trim($request['BuscarTexto']));
+                $query->whereRaw("RTRIM(CONCAT(p.ApellidoPaterno, p.ApellidoMaterno, p.PrimerNombre, p.SegundoNombre)) like '%$name%'");
+         
+        });
+        return $query;
+    }
+    
 }

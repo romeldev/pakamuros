@@ -20,19 +20,19 @@
                         </v-text-field>
                     </v-col>
                     <!-- </div> -->
-                    <v-col cols="12" md="4" >
+                    <!-- <v-col cols="12" md="4" >
                         <v-autocomplete outlined dense :items="especialidades" label="Servicios"
                             v-model="form.especialidadId" hide-details="auto" clearable
                             :error="form.errors.has('IdEspecialidad')" @change="changeEspecialidad()"   @keydown.enter="getData()"
                             :error-message="form.errors.get('IdEspecialidad')"  @keypress="onlyLetters"></v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" md="4">
+                    </v-col> -->
+                    <!-- <v-col cols="12" md="4">
                         <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico"
                             item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.medicoId"
                             hide-details="auto" clearable :error="form.errors.has('IdMedico')" @keydown.enter="getData()"
                             :error-message="form.errors.get('IdMedico')" @change="changeMedico()" @keypress="onlyLetters">
                         </v-autocomplete>
-                    </v-col>
+                    </v-col> -->
                     <!-- <v-col cols="12" md="4">
                         <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio"
                             item-text="Nombre" label="Consultorios" v-model="form.serviciosId" hide-details="auto"
@@ -87,6 +87,10 @@
                 <template v-slot:[`item.ApellidoPaterno`]="{ item }">
                     {{ item.ApellidoPaterno + ' ' + item.ApellidoMaterno + ' ' + item.PrimerNombre }}
                 </template>
+                <template #EsControl="{ item }">
+                    <v-chip color="primary" v-if="item.EsControl" small label>CONTROL</v-chip>
+                    <v-chip color="success" v-else small label>CAPTACIÓN</v-chip>
+                </template>
             
             </v-data-table>
         </v-card-text>
@@ -133,7 +137,8 @@ export default {
         informationCallCenterData: [],
         donwload: false,
         loading_submit: false,
-        apiResource: "/epidemio/reportes",
+        apiResource: "epidemio/reportes",
+
         headers: [],
 
         filtros: [
@@ -208,41 +213,24 @@ export default {
     mounted() {
         this.getMetaCita()
         this.headers = [
+
             {
-                text: "Fecha",
+                text: "N° Cuenta",
                 // align: "center",
                 sortable: false,
-                value: "Fecha",
+                value: "IdCuentaAtencion",
             },
             {
-                text: "Hora Inicio",
+                text: "Tipo",
                 // align: "center",
                 sortable: false,
-                value: "HoraInicio",
+                value: "EsControl",
             },
             {
-                text: "Fuente Financiamiento",
-                align: "center",
-                sortable: false,
-                value: "FuenteFinanciamiento",
-            },
-            {
-                text: "Profesional de la Salud",
+                text: "Tipo",
                 // align: "center",
                 sortable: false,
-                value: "Doctor",
-            },
-            {
-                text: "Consultorio",
-                // align: "center",
-                sortable: false,
-                value: "Servicio",
-            },
-            {
-                text: "Paciente",
-                // align: "center",
-                sortable: false,
-                value: "ApellidoPaterno",
+                value: "EESS",
             },
             {
                 text: "N° Historia Clínica",
@@ -251,85 +239,35 @@ export default {
                 value: "NroDocumento",
             },
             {
-                text: "N° Cuenta",
-                // align: "center",
-                sortable: false,
-                value: "IdCuentaAtencion",
-            },
-            {
                 text: "N° Archivo",
                 // align: "center",
                 sortable: false,
                 value: "NroHistoriaClinica",
             },
             {
-                text: "Teléfono",
+                text: "Paciente",
                 // align: "center",
                 sortable: false,
-                value: "Telefono",
+                value: "ApellidoPaterno",
             },
             {
-                text: "N° Referencia",
+                text: "Fecha Creación",
                 // align: "center",
                 sortable: false,
-                value: "NroReferencia",
+                value: "Fecha",
             },
             {
-                text: "Referencia",
+                text: "Fecha Actualización",
                 // align: "center",
                 sortable: false,
-                value: "Referencia",
+                value: "Fecha",
             },
+           
+           
         ];
-        this.informationCallCenterHeaders = [
-            { text: "ID#", value: "IdServicio" },
-            { text: "DESCRIPCIÓN", value: "Nombre" },
-        ];
+     
 
-        this.informationCallCenterData = [
-            // {"IdServicio": 25,   "Nombre":	"ECOGRAFÍA GINECO OBSTÉTRICA"},
-            // {"IdServicio": 41,   "Nombre":	"ALTO RIESGO OBSTÉTRICO"},
-            { IdServicio: 60, Nombre: "CRECIMIENTO Y DESARROLLO - CRED" },
-            { IdServicio: 78, Nombre: "INMUNIZACIONES" },
-            // {"IdServicio": 95,   "Nombre":	"ECOGRAFÍA OBSTÉTRICA"},
-            { IdServicio: 123, Nombre: "CRED2" },
-            { IdServicio: 132, Nombre: "MEDICINA GRAL I (PROGRAMAS)" },
-            { IdServicio: 168, Nombre: "OBSTETRICIA PROCED" },
-            { IdServicio: 178, Nombre: "SOP CX MAYOR GINECO OBSTETRICIA" },
-            { IdServicio: 187, Nombre: "SOP CX MENOR GINECO OBSTETRICIA" },
-            { IdServicio: 194, Nombre: "CRED" },
-            { IdServicio: 195, Nombre: "INMUNIZACIONES" },
-            { IdServicio: 196, Nombre: "TBC" },
-            // {"IdServicio": 197,  "Nombre":	"VIH TARGA"},
-            { IdServicio: 199, Nombre: "ZOONOSIS METAXENICA" },
-            { IdServicio: 240, Nombre: "ADULTO MAYOR 1" },
-            { IdServicio: 248, Nombre: "TOPICO DE GINECO-OBSTETRICO" },
-            { IdServicio: 257, Nombre: "CRED2" },
-            { IdServicio: 264, Nombre: "OBSTETRICIA II" },
-            { IdServicio: 265, Nombre: "CONTROL CRED" },
-            { IdServicio: 274, Nombre: "CONTROL CRED 1" },
-            { IdServicio: 1291, Nombre: "NEUMOLOGÍA - TBC" },
-            { IdServicio: 1293, Nombre: "MEDICINAL GENERAL 3 - CRED" },
-            { IdServicio: 1294, Nombre: "PSICOLOGIA (CRED) VIRT" },
-            { IdServicio: 1295, Nombre: "PSICOLOGIA (ADULTO MAYOR)" },
-            { IdServicio: 1296, Nombre: "ODONTOLOGIA 4 (CRED)" },
-            { IdServicio: 1297, Nombre: "ODONTOLOGIA 5 (CRED)" },
-            { IdServicio: 1298, Nombre: "ODONTOLOGIA 6 (CRED)" },
-            { IdServicio: 1299, Nombre: "ODONTOLOGIA 7 (ADULTO MAYOR)" },
-            { IdServicio: 1300, Nombre: "ODONTOLOGIA 8 (ADULTO MAYOR)" },
-            { IdServicio: 1301, Nombre: "ODONTOLOGIA 9 (ADULTO MAYOR)" },
-            { IdServicio: 1311, Nombre: "TAMIZAJE SALUD MENTAL 1" },
-            { IdServicio: 1312, Nombre: "TAMIZAJE SRQ Y VIOLENCIA (CRED) 1" },
-            { IdServicio: 1313, Nombre: "TAMIZAJE SRQ Y VIOLENCIA (ADULTO MAYOR) 1" },
-            { IdServicio: 1316, Nombre: "TAMIZAJE SALUD MENTAL 2" },
-            { IdServicio: 1317, Nombre: "TAMIZAJE SALUD MENTAL 3" },
-            // {"IdServicio": 1326, "Nombre":	"VIH TARGA 2"},
-            { IdServicio: 1328, Nombre: "SALUD OCUPACIONAL 1 VIRT" },
-            { IdServicio: 1354, Nombre: "CRED 3 (VIRTUAL)" },
-            { IdServicio: 1355, Nombre: "CRED 4 (VIRTUAL)" },
-            { IdServicio: 1356, Nombre: "INMUNIZACIONES 2 VIRTUAL" },
-            // {"IdServicio": 1361, "Nombre":	"INFECTOLOGIA - VIH"},
-        ];
+     
     },
     // mounted() {
     //     this.getMetaCita()
@@ -367,11 +305,7 @@ export default {
                     const idMedicos = [...new Set(programaciones.map(item => item.IdMedico))];
                     medicos = medicos.filter(medico => idMedicos.includes(medico.IdMedico))
                 }
-                // if(this.form.Fecha) {
-                //     let idsFecha = this.programacionesByServicio.filter(x => x.Fecha == this.form.Fecha).map(x => x.IdMedico)
-                //     idsFecha = [...new Set(idsFecha)];
-                //     medicos =  medicos.filter(medico => idsFecha.includes(medico.IdMedico));
-                // }
+            
 
             }
 
@@ -457,18 +391,7 @@ export default {
             await this.getProgramaciones()
             this.programacionesByServicio = this.programaciones
         },
-        // async changeEspecialidad() {
-        //     this.form.IdMedico = null; // Reiniciar el médico seleccionado
-
-        //     // Llamar a changeMedico para manejar la lógica de selección de médico
-        //     await this.changeMedico();
-
-        //     // Verificar si hay una especialidad seleccionada
-        //     if (!this.form.IdEspecialidad) return;
-
-        //     // Aquí puedes incluir cualquier lógica adicional que necesites
-        //     // relacionada con la especialidad seleccionada
-        // },
+   
         async changeMedico() {
             //this.form.IdServicio = null
             if (!this.form.IdMedico) {
@@ -513,21 +436,7 @@ export default {
             this.form.nro_documento = null;
             this.form.hc = null;
         },
-        // async getMetaCita() {
-        //     try {
-        //         const params = {
-        //             service: 'getMetaCita',
-        //             periodo: this.form.Periodo,
-        //         }
-        //         const { data } = await this.form.get('/externa/common', { params })
-        //         this.medicos = data.data.medicos.sort((a, b) => a.ApellidosNombres.localeCompare(b.ApellidosNombres))
-        //         this.servicios = data.data.servicios
-        //         this.especialidades = data.data.especialidades
-        //     } catch (error) {
-        //         console.error(error.message)
-        //         this.$toast('error', 'No se pudo cargar meta de citas')
-        //     }
-        // },
+  
         async getMetaCita() {
             try {
                 const params = {
@@ -545,58 +454,59 @@ export default {
         },
         //getMetaCitaReporte
 
-        // getData(resetPage=true) {
-        //     if(resetPage) this.page = 1
-        //     this.loading = true;
-        //     let url = `/${this.apiResource}/records?`;
-        //     return new Form()
-        //         .get(`${url}${this.getQueryParameters()}`)
-        //         .then(({ data }) => {
-        //             this.records = data.data;
-        //             this.totalItems = data.total;
-        //             this.pageCount = data.last_page;
-        //         }).catch((error) => {
-        //             this.$store.dispatch('SHOW_ERROR', error)
-        //         }).finally(() => {
-        //             this.loading_submit = false;
-        //             this.loading = false;
-        //         });
-
-        // },
-        getData(resetPage = true) {
-            // Reinicia la página a 1 si es necesario
-            if (resetPage) this.page = 1;
-
-            // Indica que se está cargando la información
+        getData(resetPage=true) {
+            if(resetPage) this.page = 1
             this.loading = true;
-
-            // Construir la URL base con los parámetros
-            let url = `/${this.apiResource}/records?${this.getQueryParameters()}`;
-
-            // Agregar los parámetros de búsqueda
-            if (this.form.BuscarPor && this.form.BuscarTexto) {
-                url += `&BuscarPor=${this.form.BuscarPor}&BuscarTexto=${this.form.BuscarTexto}`;
-            }
-
-            // Hacer la solicitud al servidor
+            let url = `/${this.apiResource}/records?`;
             return new Form()
-                .get(url)
+                .get(`${url}${this.getQueryParameters()}`)
                 .then(({ data }) => {
-                    // Actualizar los registros y la paginación
                     this.records = data.data;
                     this.totalItems = data.total;
                     this.pageCount = data.last_page;
-                })
-                .catch((error) => {
-                    // Mostrar errores usando Vuex
-                    this.$store.dispatch('SHOW_ERROR', error);
-                })
-                .finally(() => {
-                    // Finaliza la carga
+                }).catch((error) => {
+                    this.$store.dispatch('SHOW_ERROR', error)
+                }).finally(() => {
                     this.loading_submit = false;
                     this.loading = false;
                 });
+
         },
+        // getData(resetPage = true) {
+        //     // Reinicia la página a 1 si es necesario
+        //     if (resetPage) this.page = 1;
+
+        //     // Indica que se está cargando la información
+        //     this.loading = true;
+
+        //     // Construir la URL base con los parámetros
+        //     let url = `/${this.apiResource}/records?${this.getQueryParameters()}`;
+
+        //     // Agregar los parámetros de búsqueda
+        //     if (this.form.BuscarPor && this.form.BuscarTexto) {
+        //         url += `&BuscarPor=${this.form.BuscarPor}&BuscarTexto=${this.form.BuscarTexto}`;
+        //     }
+        //     console.log("URL solicitada:", url);
+
+        //     // Hacer la solicitud al servidor
+        //     return new Form()
+        //         .get(url)
+        //         .then(({ data }) => {
+        //             // Actualizar los registros y la paginación
+        //             this.records = data.data;
+        //             this.totalItems = data.total;
+        //             this.pageCount = data.last_page;
+        //         })
+        //         .catch((error) => {
+        //             // Mostrar errores usando Vuex
+        //             this.$store.dispatch('SHOW_ERROR', error);
+        //         })
+        //         .finally(() => {
+        //             // Finaliza la carga
+        //             this.loading_submit = false;
+        //             this.loading = false;
+        //         });
+        // },
 
 
         getQueryParameters() {

@@ -143045,7 +143045,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       informationCallCenterData: [],
       donwload: false,
       loading_submit: false,
-      apiResource: "/epidemio/reportes",
+      apiResource: "epidemio/reportes",
       headers: [],
       filtros: [{
         text: 'N° Cuenta',
@@ -143121,193 +143121,46 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   mounted: function mounted() {
     this.getMetaCita();
     this.headers = [{
-      text: "Fecha",
+      text: "N° Cuenta",
       // align: "center",
       sortable: false,
-      value: "Fecha"
+      value: "IdCuentaAtencion"
     }, {
-      text: "Hora Inicio",
+      text: "Tipo",
       // align: "center",
       sortable: false,
-      value: "HoraInicio"
+      value: "EsControl"
     }, {
-      text: "Fuente Financiamiento",
-      align: "center",
-      sortable: false,
-      value: "FuenteFinanciamiento"
-    }, {
-      text: "Profesional de la Salud",
+      text: "Tipo",
       // align: "center",
       sortable: false,
-      value: "Doctor"
-    }, {
-      text: "Consultorio",
-      // align: "center",
-      sortable: false,
-      value: "Servicio"
-    }, {
-      text: "Paciente",
-      // align: "center",
-      sortable: false,
-      value: "ApellidoPaterno"
+      value: "EESS"
     }, {
       text: "N° Historia Clínica",
       // align: "center",
       sortable: false,
       value: "NroDocumento"
     }, {
-      text: "N° Cuenta",
-      // align: "center",
-      sortable: false,
-      value: "IdCuentaAtencion"
-    }, {
       text: "N° Archivo",
       // align: "center",
       sortable: false,
       value: "NroHistoriaClinica"
     }, {
-      text: "Teléfono",
+      text: "Paciente",
       // align: "center",
       sortable: false,
-      value: "Telefono"
+      value: "ApellidoPaterno"
     }, {
-      text: "N° Referencia",
+      text: "Fecha Creación",
       // align: "center",
       sortable: false,
-      value: "NroReferencia"
+      value: "Fecha"
     }, {
-      text: "Referencia",
+      text: "Fecha Actualización",
       // align: "center",
       sortable: false,
-      value: "Referencia"
+      value: "Fecha"
     }];
-    this.informationCallCenterHeaders = [{
-      text: "ID#",
-      value: "IdServicio"
-    }, {
-      text: "DESCRIPCIÓN",
-      value: "Nombre"
-    }];
-    this.informationCallCenterData = [
-    // {"IdServicio": 25,   "Nombre":	"ECOGRAFÍA GINECO OBSTÉTRICA"},
-    // {"IdServicio": 41,   "Nombre":	"ALTO RIESGO OBSTÉTRICO"},
-    {
-      IdServicio: 60,
-      Nombre: "CRECIMIENTO Y DESARROLLO - CRED"
-    }, {
-      IdServicio: 78,
-      Nombre: "INMUNIZACIONES"
-    },
-    // {"IdServicio": 95,   "Nombre":	"ECOGRAFÍA OBSTÉTRICA"},
-    {
-      IdServicio: 123,
-      Nombre: "CRED2"
-    }, {
-      IdServicio: 132,
-      Nombre: "MEDICINA GRAL I (PROGRAMAS)"
-    }, {
-      IdServicio: 168,
-      Nombre: "OBSTETRICIA PROCED"
-    }, {
-      IdServicio: 178,
-      Nombre: "SOP CX MAYOR GINECO OBSTETRICIA"
-    }, {
-      IdServicio: 187,
-      Nombre: "SOP CX MENOR GINECO OBSTETRICIA"
-    }, {
-      IdServicio: 194,
-      Nombre: "CRED"
-    }, {
-      IdServicio: 195,
-      Nombre: "INMUNIZACIONES"
-    }, {
-      IdServicio: 196,
-      Nombre: "TBC"
-    },
-    // {"IdServicio": 197,  "Nombre":	"VIH TARGA"},
-    {
-      IdServicio: 199,
-      Nombre: "ZOONOSIS METAXENICA"
-    }, {
-      IdServicio: 240,
-      Nombre: "ADULTO MAYOR 1"
-    }, {
-      IdServicio: 248,
-      Nombre: "TOPICO DE GINECO-OBSTETRICO"
-    }, {
-      IdServicio: 257,
-      Nombre: "CRED2"
-    }, {
-      IdServicio: 264,
-      Nombre: "OBSTETRICIA II"
-    }, {
-      IdServicio: 265,
-      Nombre: "CONTROL CRED"
-    }, {
-      IdServicio: 274,
-      Nombre: "CONTROL CRED 1"
-    }, {
-      IdServicio: 1291,
-      Nombre: "NEUMOLOGÍA - TBC"
-    }, {
-      IdServicio: 1293,
-      Nombre: "MEDICINAL GENERAL 3 - CRED"
-    }, {
-      IdServicio: 1294,
-      Nombre: "PSICOLOGIA (CRED) VIRT"
-    }, {
-      IdServicio: 1295,
-      Nombre: "PSICOLOGIA (ADULTO MAYOR)"
-    }, {
-      IdServicio: 1296,
-      Nombre: "ODONTOLOGIA 4 (CRED)"
-    }, {
-      IdServicio: 1297,
-      Nombre: "ODONTOLOGIA 5 (CRED)"
-    }, {
-      IdServicio: 1298,
-      Nombre: "ODONTOLOGIA 6 (CRED)"
-    }, {
-      IdServicio: 1299,
-      Nombre: "ODONTOLOGIA 7 (ADULTO MAYOR)"
-    }, {
-      IdServicio: 1300,
-      Nombre: "ODONTOLOGIA 8 (ADULTO MAYOR)"
-    }, {
-      IdServicio: 1301,
-      Nombre: "ODONTOLOGIA 9 (ADULTO MAYOR)"
-    }, {
-      IdServicio: 1311,
-      Nombre: "TAMIZAJE SALUD MENTAL 1"
-    }, {
-      IdServicio: 1312,
-      Nombre: "TAMIZAJE SRQ Y VIOLENCIA (CRED) 1"
-    }, {
-      IdServicio: 1313,
-      Nombre: "TAMIZAJE SRQ Y VIOLENCIA (ADULTO MAYOR) 1"
-    }, {
-      IdServicio: 1316,
-      Nombre: "TAMIZAJE SALUD MENTAL 2"
-    }, {
-      IdServicio: 1317,
-      Nombre: "TAMIZAJE SALUD MENTAL 3"
-    },
-    // {"IdServicio": 1326, "Nombre":	"VIH TARGA 2"},
-    {
-      IdServicio: 1328,
-      Nombre: "SALUD OCUPACIONAL 1 VIRT"
-    }, {
-      IdServicio: 1354,
-      Nombre: "CRED 3 (VIRTUAL)"
-    }, {
-      IdServicio: 1355,
-      Nombre: "CRED 4 (VIRTUAL)"
-    }, {
-      IdServicio: 1356,
-      Nombre: "INMUNIZACIONES 2 VIRTUAL"
-    }
-    // {"IdServicio": 1361, "Nombre":	"INFECTOLOGIA - VIH"},
-    ];
   }
 }, _defineProperty(_name$data$created$co, "computed", {
   programacionesComp: function programacionesComp() {
@@ -143367,13 +143220,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           return idMedicos.includes(medico.IdMedico);
         });
       }
-      // if(this.form.Fecha) {
-      //     let idsFecha = this.programacionesByServicio.filter(x => x.Fecha == this.form.Fecha).map(x => x.IdMedico)
-      //     idsFecha = [...new Set(idsFecha)];
-      //     medicos =  medicos.filter(medico => idsFecha.includes(medico.IdMedico));
-      // }
     }
-
     return medicos;
   },
   programacionesFiltradas: function programacionesFiltradas() {
@@ -143482,15 +143329,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, _callee);
     }))();
   },
-  // async changeEspecialidad() {
-  //     this.form.IdMedico = null; // Reiniciar el médico seleccionado
-  //     // Llamar a changeMedico para manejar la lógica de selección de médico
-  //     await this.changeMedico();
-  //     // Verificar si hay una especialidad seleccionada
-  //     if (!this.form.IdEspecialidad) return;
-  //     // Aquí puedes incluir cualquier lógica adicional que necesites
-  //     // relacionada con la especialidad seleccionada
-  // },
   changeMedico: function changeMedico() {
     var _this10 = this;
     return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
@@ -143590,21 +143428,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     this.form.nro_documento = null;
     this.form.hc = null;
   },
-  // async getMetaCita() {
-  //     try {
-  //         const params = {
-  //             service: 'getMetaCita',
-  //             periodo: this.form.Periodo,
-  //         }
-  //         const { data } = await this.form.get('/externa/common', { params })
-  //         this.medicos = data.data.medicos.sort((a, b) => a.ApellidosNombres.localeCompare(b.ApellidosNombres))
-  //         this.servicios = data.data.servicios
-  //         this.especialidades = data.data.especialidades
-  //     } catch (error) {
-  //         console.error(error.message)
-  //         this.$toast('error', 'No se pudo cargar meta de citas')
-  //     }
-  // },
   getMetaCita: function getMetaCita() {
     var _this13 = this;
     return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
@@ -143644,56 +143467,55 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }))();
   },
   //getMetaCitaReporte
-  // getData(resetPage=true) {
-  //     if(resetPage) this.page = 1
-  //     this.loading = true;
-  //     let url = `/${this.apiResource}/records?`;
-  //     return new Form()
-  //         .get(`${url}${this.getQueryParameters()}`)
-  //         .then(({ data }) => {
-  //             this.records = data.data;
-  //             this.totalItems = data.total;
-  //             this.pageCount = data.last_page;
-  //         }).catch((error) => {
-  //             this.$store.dispatch('SHOW_ERROR', error)
-  //         }).finally(() => {
-  //             this.loading_submit = false;
-  //             this.loading = false;
-  //         });
-  // },
   getData: function getData() {
     var _this14 = this;
     var resetPage = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
-    // Reinicia la página a 1 si es necesario
     if (resetPage) this.page = 1;
-
-    // Indica que se está cargando la información
     this.loading = true;
-
-    // Construir la URL base con los parámetros
-    var url = "/".concat(this.apiResource, "/records?").concat(this.getQueryParameters());
-
-    // Agregar los parámetros de búsqueda
-    if (this.form.BuscarPor && this.form.BuscarTexto) {
-      url += "&BuscarPor=".concat(this.form.BuscarPor, "&BuscarTexto=").concat(this.form.BuscarTexto);
-    }
-
-    // Hacer la solicitud al servidor
-    return new Form().get(url).then(function (_ref) {
+    var url = "/".concat(this.apiResource, "/records?");
+    return new Form().get("".concat(url).concat(this.getQueryParameters())).then(function (_ref) {
       var data = _ref.data;
-      // Actualizar los registros y la paginación
       _this14.records = data.data;
       _this14.totalItems = data.total;
       _this14.pageCount = data.last_page;
     })["catch"](function (error) {
-      // Mostrar errores usando Vuex
       _this14.$store.dispatch('SHOW_ERROR', error);
     })["finally"](function () {
-      // Finaliza la carga
       _this14.loading_submit = false;
       _this14.loading = false;
     });
   },
+  // getData(resetPage = true) {
+  //     // Reinicia la página a 1 si es necesario
+  //     if (resetPage) this.page = 1;
+  //     // Indica que se está cargando la información
+  //     this.loading = true;
+  //     // Construir la URL base con los parámetros
+  //     let url = `/${this.apiResource}/records?${this.getQueryParameters()}`;
+  //     // Agregar los parámetros de búsqueda
+  //     if (this.form.BuscarPor && this.form.BuscarTexto) {
+  //         url += `&BuscarPor=${this.form.BuscarPor}&BuscarTexto=${this.form.BuscarTexto}`;
+  //     }
+  //     console.log("URL solicitada:", url);
+  //     // Hacer la solicitud al servidor
+  //     return new Form()
+  //         .get(url)
+  //         .then(({ data }) => {
+  //             // Actualizar los registros y la paginación
+  //             this.records = data.data;
+  //             this.totalItems = data.total;
+  //             this.pageCount = data.last_page;
+  //         })
+  //         .catch((error) => {
+  //             // Mostrar errores usando Vuex
+  //             this.$store.dispatch('SHOW_ERROR', error);
+  //         })
+  //         .finally(() => {
+  //             // Finaliza la carga
+  //             this.loading_submit = false;
+  //             this.loading = false;
+  //         });
+  // },
   getQueryParameters: function getQueryParameters() {
     return QueryString.stringify(_objectSpread({
       page: this.page,
@@ -303148,74 +302970,6 @@ var render = function render() {
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
             cols: "12",
-            md: "4"
-          }
-        }, [_c("v-autocomplete", {
-          attrs: {
-            outlined: "",
-            dense: "",
-            items: _vm.especialidades,
-            label: "Servicios",
-            "hide-details": "auto",
-            clearable: "",
-            error: _vm.form.errors.has("IdEspecialidad"),
-            "error-message": _vm.form.errors.get("IdEspecialidad")
-          },
-          on: {
-            change: function change($event) {
-              return _vm.changeEspecialidad();
-            },
-            keydown: function keydown($event) {
-              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-              return _vm.getData();
-            },
-            keypress: _vm.onlyLetters
-          },
-          model: {
-            value: _vm.form.especialidadId,
-            callback: function callback($$v) {
-              _vm.$set(_vm.form, "especialidadId", $$v);
-            },
-            expression: "form.especialidadId"
-          }
-        })], 1), _vm._v(" "), _c("v-col", {
-          attrs: {
-            cols: "12",
-            md: "4"
-          }
-        }, [_c("v-autocomplete", {
-          attrs: {
-            outlined: "",
-            dense: "",
-            items: _vm.medicosComp,
-            "item-value": "IdMedico",
-            "item-text": "ApellidosNombres",
-            label: "Profesional de la salud",
-            "hide-details": "auto",
-            clearable: "",
-            error: _vm.form.errors.has("IdMedico"),
-            "error-message": _vm.form.errors.get("IdMedico")
-          },
-          on: {
-            keydown: function keydown($event) {
-              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-              return _vm.getData();
-            },
-            change: function change($event) {
-              return _vm.changeMedico();
-            },
-            keypress: _vm.onlyLetters
-          },
-          model: {
-            value: _vm.form.medicoId,
-            callback: function callback($$v) {
-              _vm.$set(_vm.form, "medicoId", $$v);
-            },
-            expression: "form.medicoId"
-          }
-        })], 1), _vm._v(" "), _c("v-col", {
-          attrs: {
-            cols: "12",
             md: "2"
           }
         }, [_c("v-text-field", {
@@ -303322,6 +303076,24 @@ var render = function render() {
       fn: function fn(_ref) {
         var item = _ref.item;
         return [_vm._v("\n                " + _vm._s(item.ApellidoPaterno + " " + item.ApellidoMaterno + " " + item.PrimerNombre) + "\n            ")];
+      }
+    }, {
+      key: "EsControl",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [item.EsControl ? _c("v-chip", {
+          attrs: {
+            color: "primary",
+            small: "",
+            label: ""
+          }
+        }, [_vm._v("CONTROL")]) : _c("v-chip", {
+          attrs: {
+            color: "success",
+            small: "",
+            label: ""
+          }
+        }, [_vm._v("CAPTACIÓN")])];
       }
     }], null, true)
   })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {

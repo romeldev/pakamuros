@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('epidemio')->group(function() {
     Route::get('/common', 'CommonController@index');
+
     Route::get('/diabetes/{cuenta}/atencion', 'DiabetesController@atencion');
     Route::put('/diabetes/{cuenta}/seguimiento', 'DiabetesController@seguimiento');
     Route::put('/diabetes/{cuenta}/captacion', 'DiabetesController@captacion');
@@ -24,12 +25,14 @@ Route::prefix('epidemio')->group(function() {
     Route::put('/diabetes/{cuenta}/tratamiento', 'DiabetesController@tratamiento');
     Route::put('/diabetes/{cuenta}/adicionales', 'DiabetesController@datosAdicionales');
     Route::put('/diabetes/{cuenta}/send', 'DiabetesController@send');
-    Route::apiResource('diabetes', 'DiabetesController')->only(['index', 'show', 'store', 'destroy'])->parameters(['diabetes' => 'diabetes']);
+    Route::apiResource('diabetes', 'DiabetesController')->only(['index', 'show', 'store', 'destroy' ])->parameters(['diabetes' => 'diabetes']);
 
-    Route::group(['prefix' => 'reportes'], function () {
-        Route::get('records', 'ReporteDiabetes@records');
-        Route::get('filter', 'ReporteDiabetes@filters');
-      
-    });
+        Route::group(['prefix' => 'reportes'], function () {
+            Route::get('records', 'DiabetesController@records');
+            Route::get('filter', 'DiabetesController@filters');
+            Route::get('{type}', 'DiabetesController@donwload');
+           
+        });
 
+  
 });
