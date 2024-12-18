@@ -4,6 +4,13 @@
             {{ label }}
             <v-spacer></v-spacer>
             <v-icon small @click="openImageSelect">mdi-camera</v-icon>
+            <v-icon
+                v-if="value"
+                small fab dark
+                class="ml-2" title="Eliminar Cabecera"
+                @click="clearImage"
+                style="cursor: pointer; color: red;"
+            >mdi-delete</v-icon>
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
 
@@ -61,7 +68,11 @@ export default {
                 };
                 reader.readAsDataURL(file);
             }
-        }
+        },
+        clearImage() {
+            // Eliminar la imagen actual
+            this.$emit("input", null);
+        },
     }
 }
 </script>

@@ -5,14 +5,17 @@
             :noAction.sync="noAction" ></navegation-drawer-left>
 
         <v-app-bar :clipped-left="clipped" fixed app :style="{ backgroundImage: 'url(' + logos.Cabecera + ')' }" class="custom-app-bar">
-            <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
-            <v-btn icon @click="$router.push({ name: 'home.logs' })" x-small fab :style="logos.Cabecera ? 'background-color: white;' : ''">
+            <v-app-bar-nav-icon @click.stop="drawer = !drawer" :style="logos.Cabecera ?
+                'color: white; height: 35px; width: 35px; border-radius: 4px; margin-right: 2px' : ''"/>
+            <!-- :style="logos.Cabecera ? 'color: white; height: 35px; width: 35px; border-radius: 4px; margin-right: 2px' : ''" -->
+            <Tema :snowflakeSpeed="0.2" :snowflakeCount= "40" />
+            <v-btn icon @click="$router.push({ name: 'home.logs' })" fab :style="logos.Cabecera ? 'background-color: white; height: 35px; width: 35px;' : ''">
                 <v-icon>mdi-home</v-icon>
             </v-btn>
             <v-toolbar-title>
                 <v-menu bottom offset-y>
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn class="ma-2" v-bind="attrs" v-on="on" text :style="logos.Cabecera ? 'background-color: white;' : ''">
+                        <v-btn class="ma-2" v-bind="attrs" v-on="on" text :style="logos.Cabecera ? 'background-color: white; height: 28px;' : ''">
                             <v-icon left dark>mdi-account-circle-outline
                             </v-icon>
                             {{ title }}
@@ -42,7 +45,7 @@
                 </v-menu>
                 <v-menu bottom offset-y :value="showReports">
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn class="ma-2" v-bind="attrs" v-on="on" @click="showReports = true" text :style="logos.Cabecera ? 'background-color: white;' : ''">
+                        <v-btn class="ma-2" v-bind="attrs" v-on="on" @click="showReports = true" text :style="logos.Cabecera ? 'background-color: white; height: 28px;' : ''">
                             <v-icon left dark>mdi-file-document</v-icon>
                             REPORTES
                             <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
@@ -136,7 +139,7 @@
                 <v-icon>mdi-refresh</v-icon>
             </v-btn-->
 
-            <v-btn icon @click.stop="rightDrawer = !rightDrawer">
+            <v-btn icon @click.stop="rightDrawer = !rightDrawer" :style="logos.Cabecera ? 'background-color: white; width: 35px; height: 35px; margin-left: 4px; ' : ''">
                 <v-icon>mdi-cog</v-icon>
             </v-btn>
         </v-app-bar>
@@ -202,7 +205,7 @@ import { mapState } from 'vuex';
 
 import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue';
 
-
+import Tema from "./Tema.vue";
 import Clock from "./Clock.vue";
 
 export default {
@@ -213,6 +216,7 @@ export default {
         NavegationDrawerRight,
         GestionCama,
         Clock,
+        Tema,
     },
     props: ["user"],
     data() {

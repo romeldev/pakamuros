@@ -98,6 +98,9 @@ export default {
                 const {data} = await this.form.put('/common/sistema/logos')
                 this.$emit('update', data.data)
                 this.$toast('success', 'Imagenes guardadas!')
+                setTimeout(() => {
+                    window.location.reload();
+                }, 500); // Dar un breve retraso para que el usuario vea el mensaje
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al guardar los datos')

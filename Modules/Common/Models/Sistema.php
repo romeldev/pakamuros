@@ -100,6 +100,8 @@ class Sistema extends ModelSIGH {
 
             // $path = $this->saveImageLogo($request->Cabecera, 'region');
             // $this->updateValue('IMAGEN.LOGO_CABECERA', $path);
+        } elseif ($request->Cabecera === null) {
+            $this->updateValue('IMAGEN.CABECERA', null);
         }
     }
 
