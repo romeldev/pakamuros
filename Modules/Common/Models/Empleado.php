@@ -14,7 +14,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 
 class Empleado extends ModelSIGH implements JWTSubject
 {
-    protected $table = 'Empleados';
+    protected $table = 'sigh.dbo.Empleados';
 
     protected $primaryKey = 'IdEmpleado';
 
