@@ -23,7 +23,6 @@
     "Facturacion": true,
     "General": true,
     "SISPRO": true,
-    "Firma": true,
     "Refcon": true,
     "Programacion": true,
     "Odonto": true,
@@ -34,5 +33,6 @@
     "SIGA": true,
     "His": true,
     "Pkcenter": true,
-    "Libreria": true
+    "Libreria": true,
+    "Firma": true
 }

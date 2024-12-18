@@ -157,6 +157,9 @@ class AtencionCe extends ModelEXT {
         if(trim($motivo['Relato']?? null)!==""){
             $value .= "RELATO: ".trim($motivo['Relato']).'.';
         }
+        if(trim($motivo['FuncionesBiologicas']?? null)!==""){
+            $value .= "FUNCIONES BIOLOGICAS: ".trim($motivo['FuncionesBiologicas']).'.';
+        }
         return trim($value);
     }
 

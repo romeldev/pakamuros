@@ -156,6 +156,11 @@ export default {
             state.otrasActividadesLoaded = true
         },
 
+        SET_ATENCION_PROP: (state, {prop, value}) => {
+            // console.log('SET_ATENCION_PROP', prop, value)
+            state.atencion[prop] = value
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }

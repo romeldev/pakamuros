@@ -3,9 +3,13 @@
 namespace App\SIGH\Models\Common;
 
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Modules\Reporte\Traits\ReporteRecetaIndicaciones;
+use Modules\Reporte\Traits\ReporteRecetaMedicamentos;
 
 class RecetaFarm extends Receta
 {
+    use ReporteRecetaMedicamentos, ReporteRecetaIndicaciones;
+
     public function getTituloAttribute()
     {
         return "RECETA N° {$this->idReceta}";
@@ -142,6 +146,9 @@ class RecetaFarm extends Receta
         $x = $this->items()->sync($data);
         // dd($x, $this->items->toArray());
         // dd('RecetaFarm', $this->toArray());
+
+        $this->saveReporteRecetaMedicamentos($request);
+
         return $this;
     }
 
@@ -173,6 +180,7 @@ class RecetaFarm extends Receta
 
     public function removeData()
     {
+        $this->deleteReporteRecetaMedicamentos();
         $this->detalles()->delete();
         return $this->delete();
     }

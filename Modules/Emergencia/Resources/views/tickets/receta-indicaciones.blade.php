@@ -89,7 +89,7 @@
         <div><b>PACIENTE:</b> {{ $atencion->Paciente->ApellidosNombres }}</div>
 
 
-        <ol style="padding-left: 14px;">
+        <ol>
             @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
                 <li>{{ $detalle->Indicacion }}</li>
             @endforeach
