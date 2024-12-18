@@ -27,7 +27,7 @@ class IngresoDiagnosticoNoTrasmisibleResource extends JsonResource
             'FrecuenciaCardiaca' => $this->signosVitales->FC,
             'FrecuenciaRespirtatoria' => $this->signosVitales->Fr,
             'Cuenta' => $this->triaje->atencion->IdCuentaAtencion,
-            'Fecha' => optional($this->signosVitales->FechaCreacion)->format('d/m/Y H:m'),
+            'Fecha' => optional($this->FechaRegistro)->format('d/m/Y H:m'),
             'ServicioIngreso' => $this->servicioTriaje->Nombre,
             'ServicioTriaje' => $this->triaje->servicio->Nombre,
             'TipoAtencionTriaje' => $this->triaje->TipoAtencionText,
