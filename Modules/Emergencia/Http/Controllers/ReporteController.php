@@ -323,12 +323,12 @@ class ReporteController extends Controller
                             })
                             ->when(($request->FechaDesde || $request->FechaHasta), function ($q) use ($request) {
                                 if ($request->FechaDesde && $request->FechaHasta) {
-                                    $q->whereDate('FechaCreacion', '>=', $request->FechaDesde)
-                                        ->whereDate('FechaCreacion', '<=', $request->FechaHasta);
+                                    $q->whereDate('FechaRegistro', '>=', $request->FechaDesde)
+                                        ->whereDate('FechaRegistro', '<=', $request->FechaHasta);
                                 } elseif ($request->FechaDesde) {
-                                    $q->whereDate('FechaCreacion', '>=', $request->FechaDesde);
+                                    $q->whereDate('FechaRegistro', '>=', $request->FechaDesde);
                                 } else {
-                                    $q->whereDate('FechaCreacion', '<=', $request->FechaHasta);
+                                    $q->whereDate('FechaRegistro', '<=', $request->FechaHasta);
                                 }
                             });
                                 
