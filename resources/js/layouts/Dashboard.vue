@@ -4,7 +4,7 @@
         <navegation-drawer-left :drawer.sync="drawer" :clipped.sync="clipped" :miniVariant.sync="miniVariant"
             :noAction.sync="noAction" ></navegation-drawer-left>
 
-        <v-app-bar :clipped-left="clipped" fixed app :style="{ backgroundImage: 'url(' + logos.Cabecera + ')' }" class="custom-app-bar">
+        <v-app-bar :clipped-left="clipped" fixed app :style="{ backgroundImage: 'url(' + logos.Cabecera + ')' }" class="custom-app-bar" >
             <v-app-bar-nav-icon @click.stop="drawer = !drawer" :style="logos.Cabecera ?
                 'color: white; height: 35px;' : ''"/>
             <!-- :style="logos.Cabecera ? 'color: white; height: 35px;' : ''" -->
