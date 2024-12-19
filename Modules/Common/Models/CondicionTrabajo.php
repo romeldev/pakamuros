@@ -24,8 +24,6 @@ class CondicionTrabajo extends ModelSIGH
             return [
                 'value' => $item->IdCondicionTrabajo,
                 'text'  => $item->Descripcion
-
-
             ];
         });
     }
