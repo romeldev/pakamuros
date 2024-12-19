@@ -6,8 +6,8 @@
 
         <v-app-bar :clipped-left="clipped" fixed app :style="{ backgroundImage: 'url(' + logos.Cabecera + ')' }" class="custom-app-bar">
             <v-app-bar-nav-icon @click.stop="drawer = !drawer" :style="logos.Cabecera ?
-                'color: white; height: 35px; width: 35px; border-radius: 4px; margin-right: 2px' : ''"/>
-            <!-- :style="logos.Cabecera ? 'color: white; height: 35px; width: 35px; border-radius: 4px; margin-right: 2px' : ''" -->
+                'color: white; height: 35px;' : ''"/>
+            <!-- :style="logos.Cabecera ? 'color: white; height: 35px;' : ''" -->
             <div v-if="!isDateExceeded">
                 <Tema :snowflakeSpeed="0.2" :snowflakeCount="40" />
             </div>
