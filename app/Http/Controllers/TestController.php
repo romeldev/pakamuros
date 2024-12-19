@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Core\DBase;
 use App\Core\JPKTool;
+use App\Core\PakamurosJar;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
@@ -35,11 +36,30 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        
-        $this->devAtencionCeFull();
 
-        dd('test');
-        // $this->recetaUnicaMedicamentos();
+        $input = realpath(base_path("bin/pk/example/demo.bin"));
+        $output = tempnam(sys_get_temp_dir(), 'wsq');
+
+        $res = PakamurosJar::exec([
+            'wsqToImage', 
+            '-i='.$input, 
+            '-o='.$output
+        ]);
+
+        $outputB64 = base64_encode(file_get_contents($output));
+
+        // eliminar $output
+        if(file_exists($output)) {
+            unlink($output);
+        }
+
+        dd($outputB64);
+
+    }
+
+    public function wsqToImage()
+    {
+        dd('test image');
     }
 
     public function devAtencionCeFull()

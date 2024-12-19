@@ -204,7 +204,7 @@ Route::prefix('common')->group(function() {
 
 
 
-    Route::post('fingerprint/view-wsq', 'FingerprintController@viewWsq');
+    Route::post('fingerprint/wsq-to-image', 'FingerprintController@wsqToImage');
 
 
 
