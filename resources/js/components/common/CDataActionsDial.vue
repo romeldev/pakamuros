@@ -13,20 +13,32 @@
         <slot name="body">
             <slot name="body.append"></slot>
             <slot name="opt.watch">
-                <v-btn @click="$emit('click', 'read')" v-if="!(hiddeWatch || !can('C'))" fab x-small color="primary"
-                    title="VISUALIZAR">
-                    <v-icon>mdi-eye</v-icon>
-                </v-btn>
+                <v-tooltip bottom v-if="!(hiddeWatch || !can('C'))">
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn @click="$emit('click', 'read')" v-bind="attrs" v-on="on" fab x-small color="primary">
+                            <v-icon>mdi-eye</v-icon>
+                        </v-btn>
+                    </template>
+                    <span>VISUALIZAR</span>
+                </v-tooltip>
             </slot>
-            <v-btn @click="$emit('click', 'edit')" v-if="!(hiddeEdit || !can('M'))" fab x-small color="warning"
-                title="EDITAR">
-                <v-icon>mdi-pencil</v-icon>
-            </v-btn>
+            <v-tooltip bottom v-if="!(hiddeEdit || !can('M'))">
+                <template v-slot:activator="{ on, attrs }">
+                    <v-btn @click="$emit('click', 'edit')" v-bind="attrs" v-on="on" fab x-small color="warning">
+                        <v-icon>mdi-pencil</v-icon>
+                    </v-btn>
+                </template>
+                <span>EDITAR</span>
+            </v-tooltip>
             <slot name="opt.delete">
-                <v-btn @click="$emit('click', 'delete')" v-if="!(hiddeDelete || !can('E'))" fab x-small color="error"
-                    title="ELIMINAR">
-                    <v-icon>mdi-delete</v-icon>
-                </v-btn>
+                <v-tooltip bottom v-if="!(hiddeDelete || !can('E'))">
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn @click="$emit('click', 'delete')" v-bind="attrs" v-on="on" fab x-small color="error">
+                            <v-icon>mdi-delete</v-icon>
+                        </v-btn>
+                    </template>
+                    <span>ELIMINAR</span>
+                </v-tooltip>
             </slot>
             <slot name="body.prepend"></slot>
         </slot>
