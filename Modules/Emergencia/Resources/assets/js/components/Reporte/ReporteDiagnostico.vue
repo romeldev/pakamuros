@@ -26,8 +26,32 @@
                         </v-col>
                 </v-row>
             </legend>
+        <v-row dense v-if="isVisible">
 
-            <v-row dense v-if="isVisible">
+            <v-col cols="12" sm="6" md="6" class="mb-n2">
+                <v-text-field dense outlined clearable
+                    type="search" label="Buscar filtro"
+                    v-model="form.BuscarTexto"
+                    hide-details="auto"
+                    :error="form.errors.has('BuscarTexto')"
+                    :error-messages="form.errors.get('BuscarTexto')"
+                    @keyup.enter="getData()">
+
+                    <template #prepend >
+                        <v-select dense outlined
+                            style="min-width: 170px; transform: translateY(-8px);"
+                            :items="filtros"
+                            label="Filtro"
+                            v-model="form.BuscarPor"
+                            hide-details="auto"
+                            :error="form.errors.has('BuscarPor')"
+                            :error-messages="form.errors.get('BuscarPor')"
+                            @search="getData()">
+                        </v-select>
+
+                    </template>
+                </v-text-field>
+            </v-col>
 
                 <v-col cols="12" sm="6" md="3">
                     <v-autocomplete dense outlined clearable
@@ -42,7 +66,7 @@
                     >
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="6" md="3">
+                <v-col cols="12" sm="4" md="3">
                     <v-autocomplete dense outlined clearable
                         :items="especialidades"
                         label="Servicio Ingreso"
@@ -54,7 +78,7 @@
                     >
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="6" md="3">
+                <v-col cols="12" sm="4" md="4">
                     <v-autocomplete dense outlined clearable
                         :items="servicios"
                         label="Consultorio Ingreso"
@@ -65,40 +89,7 @@
                         >
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="6" md="3">
-                    <CBuscadorPaciente @selected="selected" />
-                </v-col>
-                <v-col cols="6" sm="6" md="3">
-                    <v-text-field dense outlined clearable
-                        label="N° Cuenta"
-                    v-model="form.cuentaAtencion"
-                        hide-details="auto"
-                        class="input-prepend"
-                        @keyup.enter="getData()"
-                    >
-                    </v-text-field>
-                </v-col>
-                <v-col cols="6" sm="6" md="3">
-                    <v-text-field dense outlined clearable
-                        label="N° Archivo"
-                        v-model="form.archivo"
-                        hide-details="auto"
-                        class="input-prepend"
-                        @keyup.enter="getData()"
-                    >
-                    </v-text-field>
-                </v-col>
-                <v-col cols="6" sm="6" md="3">
-                    <v-text-field dense outlined clearable
-                        label="N° Historia"
-                        v-model="form.historia"
-                        hide-details="auto"
-                        class="input-prepend"
-                        @keyup.enter="getData()"
-                    >
-                    </v-text-field>
-                </v-col>
-                <v-col cols="6" sm="6" md="3">
+                <v-col cols="6" sm="4" md="4">
                     <v-select hide-details dense
                         :items="tipoFiltro"
                         v-model="form.filtroFecha"
@@ -107,7 +98,7 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="12" sm="4" md="3">
+                <v-col cols="6" sm="4" md="4">
                     <v-text-field v-model="form.fecha_desde" type="date" clearable
                         value-format="yyyy-MM-dd"
                         format="dd/MM/yyyy"
@@ -117,7 +108,7 @@
                         @keyup.enter="getData()"
                         ></v-text-field>
                 </v-col>
-                <v-col cols="10" sm="4" md="3">
+                <v-col cols="10" sm="4" md="4">
                     <v-text-field v-model="form.fecha_hasta" type="date" clearable
                         value-format="yyyy-MM-dd"
                         format="dd/MM/yyyy"
@@ -174,11 +165,9 @@
             </v-row>
         </v-card-text>
     </v-card>
-</template>
+  </template>
 
-<script>
-import CBuscadorPaciente from '../../../../../../../resources/js/components/common/CBuscadorPaciente.vue';
-
+  <script>
 
 export default {
     props: {
@@ -193,6 +182,8 @@ export default {
         pacientes: [],
         isVisible: true,  //Controla la visibilidad
         form : new Form({
+            BuscarPor: 'NroCuenta',
+            BuscarTexto: null,
             filtroFecha: 'I',
             archivo: null,
             departamentoId: null,
@@ -204,7 +195,6 @@ export default {
             fecha_hasta: Moment().format("YYYY-MM-DD"),
         }),
         meta: {
-
             departamentos : [],
             especialidades: [],
             servicios: [],
@@ -241,6 +231,14 @@ export default {
             { text: "DX Egreso", value: "DXEgreso", align: 'center' },
             { text: "Tipo Alta", value: "TipoAlta.Descripcion", align: 'center' },
             { text: "Condición Alta", value: "CondicionAlta.Descripcion", align: 'center' },
+        ],
+
+        filtros: [
+            { text: 'N° Cuenta', value: 'NroCuenta' },
+            { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
+            { text: 'N° Archivo', value: 'NumeroArchivo' },
+            { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+
         ],
     }),
     mounted() {

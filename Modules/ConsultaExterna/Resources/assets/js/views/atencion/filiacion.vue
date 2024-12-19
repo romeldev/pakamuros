@@ -1,20 +1,25 @@
 <template>
-        <v-row>
-            <v-col cols="12" sm="6">
+        <v-row class="d-flex justify-center">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionIngreso
                     :atencion="atencion"
                     :diagnosticos="diagnosticos"
                 />
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionPaciente :paciente="paciente || {}" />
             </v-col>
 
-            <v-col cols="12">
-                <v-btn color="externa" @click="generateHojaAtencion()">
+            <v-col cols="12" sm="12" md="10">
+
+                <BtnFormatoCe />
+
+
+                <!-- <v-btn color="externa" @click="generateHojaAtencion()">
                     <v-icon left>mdi-printer</v-icon>
                     ATENCION
-                </v-btn>
+                </v-btn> -->
+
                 <v-btn color="info" @click="openFua()" v-if="atencion.IdFua">
                     <v-icon left>mdi-format-line-style</v-icon>
                     FUA
@@ -24,16 +29,17 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
+import { mapState } from 'vuex'
 
 import FiliacionIngreso from './../../components/Filiacion/FiliacionIngreso.vue'
 import FiliacionPaciente from './../../components/Filiacion/FiliacionPaciente.vue'
-
+import BtnFormatoCe from './../../components/DestinoAtencion/BtnFormatoCe.vue'
 
 export default {
     components: {
         FiliacionIngreso,
         FiliacionPaciente,
+        BtnFormatoCe,
     },
 
     computed: {

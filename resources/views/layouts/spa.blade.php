@@ -20,8 +20,6 @@
 
     <link href="{{ mix('css/app.css')  }}" rel="stylesheet">
 
-
-
     <script>
         window.dd = (...args) => console.log(...args);
     </script>

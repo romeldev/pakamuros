@@ -14,10 +14,10 @@
                         <th width="110">Nombres</th>
                         <td>{{ paciente.ApellidosNombres }}</td>
                     </tr>
-                    <!-- <tr>
-                        <th>{{ paciente.DocIdentidad }}</th>
+                    <tr>
+                        <th>N° Historia</th>
                         <td>{{ paciente.NroDocumento }}</td>
-                    </tr> -->
+                    </tr>
                     <tr>
                         <th>N° Historia</th>
                         <td>{{ paciente.NumeroHistoria }}</td>
@@ -27,7 +27,7 @@
                         <td>{{ paciente.NumeroArchivo }}</td>
                     </tr>
                     <tr>
-                        <th>F. Nacimiento</th>
+                        <th>Fecha Nacimiento</th>
                         <td>{{ paciente.FechaNacimiento |moment('DD/MM/YYYY') }}</td>
                     </tr>
                     <tr>

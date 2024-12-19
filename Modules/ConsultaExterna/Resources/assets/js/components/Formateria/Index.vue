@@ -179,7 +179,8 @@ export default {
                 reports.push({
                     id: index,
                     name: `Hoja de atención`,
-                    url: `/externa/reportes/${this.atencion.IdAtencion}/formato`,
+                    // url: `/externa/reportes/${this.atencion.IdAtencion}/formato`,
+                    url: `/reporte/formato-ce/${this.atencion.IdAtencion}`,
                     format: 'OFICIO',
                     copies: 1,
                 })

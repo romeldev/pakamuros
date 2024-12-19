@@ -1,19 +1,19 @@
 <template>
     <v-card flat>
-        <v-row>
-            <v-col cols="12" sm="6">
+        <v-row class="d-flex justify-center">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionIngreso :atencion="atencion"
                     :estanciaIngreso="estanciaIngreso"
                     :diagnosticos="diagnosticosIngreso"
                 />
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionPaciente :paciente="paciente || {}" />
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionCama :atencion="atencion" :estanciaActual="estanciaActual" />
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionEgreso :alta="alta" />
             </v-col>
         </v-row>
