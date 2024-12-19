@@ -11,6 +11,7 @@ class Captacion extends ModelBase
     public $timestamps      = false;
 
     protected $fillable     = [
+        'IdSeguimiento',
         'FechaCaptacion',
         'IdTipoCaso',
         'TiempoEnfAnios',
@@ -27,6 +28,7 @@ class Captacion extends ModelBase
     ];
 
     protected $casts = [
+        'IdSeguimiento' => 'integer',
         'FechaCaptacion' => 'date',
         'IdTipoCaso' => 'integer',
         'TiempoEnfAnios' => 'integer',
@@ -41,6 +43,11 @@ class Captacion extends ModelBase
         'NroConsultas' => 'integer',
         'NroHospi' => 'integer',
     ];
+
+    public function seguimiento()
+    {
+        return $this->belongsTo(Seguimiento::class, 'IdSeguimiento', 'IdSeguimiento');
+    }
 
     public function getPresionSistolicaAttribute()
     {
@@ -73,6 +80,7 @@ class Captacion extends ModelBase
         $this->NroConsultas     = $request->NroConsultas;
         $this->NroHospi         = $request->NroHospi;
         $this->save();
+        $this->seguimiento->alterado();
         return $this;
     }
 }
