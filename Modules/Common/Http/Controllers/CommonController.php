@@ -153,7 +153,8 @@ class CommonController extends Controller
     private function getMetaOrganigramaForm(Request $request)
     {
         // Obtener
-        $data['TiposArea'] = TipoArea::displaySelect();
+        $data['TiposArea'] = TipoArea::where('Estado', true)->orderBy('Nivel')
+                                     ->orderBy('Descripcion')->displaySelect();
         $data['TipoPadre'] = Organigrama::displaySelect();
 
         // Devolver los datos en formato JSON

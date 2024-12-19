@@ -29,7 +29,8 @@ class TipoArea extends ModelSIGH
         return $builder->get()->transform(function ($item) {
             return [
                 'IdTipoArea' => $item->IdTipoArea,
-                'Descripcion'  => $item->Descripcion,
+                'Descripcion' => $item->Nivel . ' - ' . $item->Descripcion,
+
             ];
         });
     }
