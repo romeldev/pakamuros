@@ -95,7 +95,8 @@
                                     <v-icon>mdi-check-decagram-outline </v-icon>
                                 </v-btn>
                             </template>
-                            <span>{{ item.Alterado ? 'SE ALTERO DESPUES DE HABER SIDO ENVIADO' : 'ENVIADO EXITOSAMENTE' }}</span>
+                            <span>{{ item.Alterado ? 'SE ALTERO DESPUES DE HABER SIDO ENVIADO' : 'ENVIADO EXITOSAMENTE'
+                                }}</span>
                         </v-tooltip>
                     </v-btn-toggle>
                 </template>
@@ -109,7 +110,7 @@
                             </v-btn>
                         </template>
                     </CDataActionsDial>
-                    <v-btn fab x-small icon color="purple" @click="openRegistro(item)"
+                    <v-btn fab x-small icon color="purple" @click="openRegistro(item)" :loading="form.busy"
                         :disabled="!($can(permissions, 'C') || $can(permissions, 'M'))">
                         <v-icon>mdi-play </v-icon>
                     </v-btn>
@@ -187,7 +188,6 @@ export default {
     },
     mounted() {
         if (!this.loadedMeta) this.getMeta();
-        this.getData();
     },
     methods: {
         ...mapActions({
@@ -267,6 +267,7 @@ export default {
             }
         },
         openRegistro(item) {
+            this.form.busy = true
             this.$router.push({ name: 'epi.diabetes.resumen', params: { id: item.IdSeguimiento } })
         },
         async getMeta() {

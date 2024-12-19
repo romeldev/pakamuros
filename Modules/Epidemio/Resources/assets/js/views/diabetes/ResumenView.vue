@@ -12,10 +12,19 @@
 <script>
 import Ingreso from '@moduleEpi/components/diabetes/resumen/Ingreso.vue';
 import Resumen from '@moduleEpi/components/diabetes/resumen/Resumen.vue';
+import { mapMutations } from "vuex";
 export default {
     components: {
         Resumen,
         Ingreso,
+    },
+    beforeRouteEnter(to, from, next) {
+        next((vm) => { vm.setPrevRoute(from) });
+    },
+    methods: {
+        ...mapMutations({
+            setPrevRoute: "epidemio/diabetes/SET_PREV_ROUTE",
+        }),
     },
 }
 </script>
