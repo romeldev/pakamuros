@@ -6,6 +6,7 @@ use App\Models\Servicio;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\ServicioCodPrestacional;
 use App\SIGH\Models\Farmacia\Almacen;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Common\Models\ServicioV;
 use Modules\Facturacion\Models\PuntoCarga;
 use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
@@ -110,6 +111,10 @@ class Consultorio  extends ModelSIGH
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
     }
+    public function TipoServicios()
+    {
+        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio')->withDefault();
+    }
 
     public function serviciosSis()
     {
@@ -162,7 +167,7 @@ class Consultorio  extends ModelSIGH
         $this->saveServicios($request);
         $this->savePuntoCarga($request);
         $this->saveServiciosSis($request->ServiciosSis);
-      
+
         return $this;
     }
 

@@ -228,6 +228,7 @@ class CommonController extends Controller
     private function getMetaCatalogoBienList(Request $request)
     {
         $data['tiposFinanciamiento'] = TipoFinanciamiento::orderBy('Descripcion')->displaySelect();
+        $data['servicioList'] = Servicio::orderBy('Nombre')->displaySelect();
         return response()->json(['data' => $data]);
     }
 
