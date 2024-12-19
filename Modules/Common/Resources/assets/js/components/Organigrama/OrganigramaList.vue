@@ -33,10 +33,10 @@
                         hide-default-footer
                         :loading="loading">
 
-                        <!-- <template v-slot:[`item.Estado`]="{ item }" >
+                        <!--<template v-slot:[`item.Estado`]="{ item }" >
                             <v-icon small v-if="item.Estado" color="success">mdi-check</v-icon>
                             <v-icon small v-else color="error">mdi-cancel</v-icon>
-                        </template> -->
+                        </template>-->
                         <template v-slot:[`item.actions`]="{ item, index }" >
                                 <v-menu offset-y>
                                     <template v-slot:activator="{ on, attrs }">
