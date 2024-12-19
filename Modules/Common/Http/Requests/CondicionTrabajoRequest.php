@@ -26,6 +26,7 @@ class CondicionTrabajoRequest extends FormRequest
         $rules = [
 
             'Descripcion' => 'required|string|max:100|unique:sigh.TiposCondicionTrabajo,Descripcion,' . $id.',IdCondicionTrabajo',
+            'Estado' => 'required|boolean',
             'IdCondicionHis' => 'nullable|integer',
 
         ];

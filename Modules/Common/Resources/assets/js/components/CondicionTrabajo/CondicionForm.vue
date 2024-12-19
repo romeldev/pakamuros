@@ -1,7 +1,7 @@
 <template>
     <v-dialog
       v-model="dialog"
-      width="700"
+      width="600"
       scrollable
       persistent
       :fullscreen="$vuetify.breakpoint.smAndDown"
@@ -16,34 +16,45 @@
           </v-btn>
         </v-card-title>
         <v-card-text class="pt-3">
-          <v-col cols="12" md="8">
-            <v-text-field
-              dense
-              outlined
-              type="text"
-              label="Descripcion"
-              v-model="form.Descripcion"
-              hide-details="auto"
-              :error="form.errors.has('Descripcion')"
-              :error-messages="form.errors.get('Descripcion')"
-              :loading="loadingMeta"
-              :readonly="readonly"
-            ></v-text-field>
-          </v-col>
-          <v-col cols="12" md="4">
-            <v-text-field
-              dense
-              outlined
-              type="text"
-              label="Condición HIS"
-              v-model="form.IdCondicionHis"
-              hide-details="auto" clearable
-              :error="form.errors.has('IdCondicionHis')"
-              :error-messages="form.errors.get('IdCondicionHis')"
-              :loading="loadingMeta"
-              :readonly="readonly"
-            ></v-text-field>
-          </v-col>
+            <v-row>
+                <v-col cols="8" md="9">
+                    <v-text-field
+                    dense
+                    outlined
+                    type="text"
+                    label="Descripcion"
+                    v-model="form.Descripcion"
+                    hide-details="auto"
+                    :error="form.errors.has('Descripcion')"
+                    :error-messages="form.errors.get('Descripcion')"
+                    :loading="loadingMeta"
+                    :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+                <!-- <v-col cols="8" md="6">
+                    <v-text-field
+                    dense
+                    outlined
+                    type="text"
+                    label="Condición HIS"
+                    v-model="form.IdCondicionHis"
+                    hide-details="auto" clearable
+                    :error="form.errors.has('IdCondicionHis')"
+                    :error-messages="form.errors.get('IdCondicionHis')"
+                    :loading="loadingMeta"
+                    :readonly="readonly"
+                    ></v-text-field>
+                </v-col> -->
+                <v-col cols="4" md="3">
+                    <v-switch
+                        class="mt-1 custom-checkbox"
+                        label="Estado" dense inset
+                        v-model="form.Estado"
+                        hide-details="auto"
+                        color="indigo"
+                    ></v-switch>
+                </v-col>
+            </v-row>
         </v-card-text>
 
 
@@ -94,6 +105,7 @@ export default {
         IdCondicionTrabajo: null,
         Descripcion: null,
         IdCondicionHis: null,
+        Estado: true,
       }),
       action: null,
       loadingMeta: false,
@@ -186,5 +198,8 @@ export default {
 }
 </script>
 
-  <style scoped>
-  </style>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
+</style>

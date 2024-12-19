@@ -19,7 +19,10 @@ class CondicionTrabajoController extends Controller
             ->when($request->Descripcion, function ($query, $value) {
                 return $query->where('Descripcion', 'like', "%$value%");
             })
-            ->orderBy('IdCondicionTrabajo') //kldfjkldfkldf
+            ->when($request->Estado == true, function ($query) {
+                return $query->where('Estado', true); // Filtra solo activos
+            })
+            ->orderBy('Descripcion') //kldfjkldfkldf
             ->paginate($request->itemsPerPage?? 10);
 
         return CondicionTrabajoResource::collection($data);

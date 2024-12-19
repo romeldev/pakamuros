@@ -65,7 +65,7 @@ use Modules\BancoSangre\Models\TiposDonante;
 use Modules\Programacion\Models\Consultorio;
 use App\Http\Resources\CFullAtencionResource;
 use App\Http\Resources\CFullPacienteResource;
-use App\SIGH\Models\Maestra\CondicionTrabajo;
+use Modules\Common\Models\CondicionTrabajo;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\AreaTramitaSeguro;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
@@ -404,7 +404,7 @@ class CommonController extends Controller
     private function getMetaEmpleadoForm(Request $request)
     {
         $meta['tiposDocumentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->displaySelect();
-        $meta['condicionesTrabajo'] = CondicionTrabajo::displaySelect();
+        $meta['condicionesTrabajo'] = CondicionTrabajo::orderBy('Descripcion')->displaySelect();
         $meta['tiposEmpleados'] = TipoEmpleado::displaySelect();
         $meta['hisColegios'] = HisColegio::displaySelect();
         $meta['tiposDestacados'] = TipoDestacado::displaySelect();

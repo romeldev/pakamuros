@@ -10,15 +10,17 @@ class CondicionTrabajo extends ModelSIGH
 
     protected $primaryKey = 'IdCondicionTrabajo';
 
-    protected $fillable = ['Descripcion', 'IdCondicionHis'];
+    protected $fillable = ['Descripcion', 'IdCondicionHis', 'Estado'];
 
-
+    protected $casts = [
+        'Estado' => 'boolean',
+    ];
 
     public $timestamps = false; // Si no estás usando timestamps
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->where('Estado', true)->get()->transform(function ($item) {
             return [
                 'value' => $item->IdCondicionTrabajo,
                 'text'  => $item->Descripcion
@@ -32,6 +34,7 @@ class CondicionTrabajo extends ModelSIGH
         // Asigna la descripción al modelo
         $this->Descripcion = $request->Descripcion;
         $this->IdCondicionHis = $request->IdCondicionHis;
+        $this->Estado = $request->Estado;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();

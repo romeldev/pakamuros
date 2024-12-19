@@ -17,6 +17,7 @@ class CondicionTrabajoResource extends JsonResource
         return [
             'IdCondicionTrabajo' => $this->IdCondicionTrabajo,
             'Descripcion' => $this->Descripcion,
+            'Estado' => $this->Estado,
             'IdCondicionHis' => $this->IdCondicionHis,
 
         ];
