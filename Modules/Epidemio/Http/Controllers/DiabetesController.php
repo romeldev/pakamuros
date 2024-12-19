@@ -279,7 +279,8 @@ class DiabetesController extends Controller
             "provD.Nombre AS ProvinciaDom",
             "depD.Nombre AS DepartamentoDom",
             "p.DireccionDomicilio",
-            "p.Telefono"
+            "p.Telefono",
+            "dts.Descripcion AS TipoSeguro"
 
         ];
        
@@ -305,6 +306,7 @@ class DiabetesController extends Controller
             ->join("SIGH.dbo.Distritos as distr", "distr.IdDistrito", "=", "p.IdDistritoDomicilio")
             ->join("SIGH.dbo.Provincias as provD", "provD.IdProvincia", "=", "distr.IdProvincia")
             ->join("SIGH.dbo.Departamentos as depD", "depD.IdDepartamento", "=", "provD.IdDepartamento")
+            ->join("DiabetesTiposSeguros as dts", "dts.IdTipoSeguro", "=", "d.IdTipoSeguro")
 
 
             ->orderByRaw("d.created_at,d.updated_at");
