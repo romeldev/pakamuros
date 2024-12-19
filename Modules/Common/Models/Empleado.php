@@ -11,10 +11,11 @@ use App\SIGH\Models\Maestra\TipoEmpleado;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Modules\Maestro\Models\TipoSexo;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class Empleado extends ModelSIGH
+class Empleado extends ModelSIGH implements JWTSubject
 {
-    protected $table = 'Empleados';
+    protected $table = 'sigh.dbo.Empleados';
 
     protected $primaryKey = 'IdEmpleado';
 
@@ -93,6 +94,21 @@ class Empleado extends ModelSIGH
 
         'IdAreaTrabajo' => 'integer', // nuevo campo para Organigrama
     ];
+
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims()
+    {
+        return [];
+    }
+
+    public function getIdAttribute()
+    {
+        return $this->IdEmpleado;
+    }
 
     public function scopeDisplaySelect($builder)
     {

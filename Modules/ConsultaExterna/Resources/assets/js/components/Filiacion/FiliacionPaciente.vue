@@ -23,7 +23,7 @@
                         <td>{{ paciente.NumeroArchivo }}</td>
                     </tr>
                     <tr>
-                        <th>FechaNacimiento</th>
+                        <th>Fecha Nacimiento</th>
                         <td>{{ paciente.FechaNacimiento |moment('DD/MM/YYYY') }}</td>
                     </tr>
                     <tr>
@@ -35,7 +35,7 @@
                         <td>{{ paciente.Sexo }}</td>
                     </tr>
                     <tr>
-                        <th>Telefono</th>
+                        <th>Teléfono</th>
                         <td>{{ paciente.Telefono }}</td>
                     </tr>
                 </tbody>
@@ -54,7 +54,7 @@ export default {
 
     data() {
         return {
-            title: 'II.- INFORMACION - PACIENTE',
+            title: 'II.- INFORMACIÓN - PACIENTE',
         }
     },
 }

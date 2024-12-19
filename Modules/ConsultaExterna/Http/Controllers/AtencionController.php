@@ -236,8 +236,9 @@ class AtencionController extends Controller
     public function historial(Atencion $atencion)
     {
         $atenciones = Atencion::where('IdPaciente', $atencion->IdPaciente)
-            ->where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+            ->whereIn('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA, TipoServicio::EMERGENCIA, TipoServicio::HOSPITALIZACION])
             ->where('IdCuentaAtencion', '<>', $atencion->IdCuentaAtencion)
+            ->where('idEstadoAtencion','<>', EstadoAtencion::ANULADO)
             ->whereDate('FechaIngreso', '<', $atencion->FechaIngreso->format('Y-m-d'))
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc')
