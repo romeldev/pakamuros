@@ -25,12 +25,13 @@ use Modules\Epidemio\Http\Resources\Diabetes\SeguimientoShowResource;
 use Modules\Epidemio\Http\Resources\Diabetes\TratamientoShowResource;
 use Modules\Epidemio\Models\Diabetes\Seguimiento;
 use Modules\Epidemio\Models\EpiCuentaAtencion;
+use Illuminate\Http\Request;
 
 class DiabetesController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $records = $this->getData(request())->paginate();
+        $records = $this->getData($request)->paginate($request->per_page ?? 10);
         return DiabetesListResource::collection($records);
     }
 

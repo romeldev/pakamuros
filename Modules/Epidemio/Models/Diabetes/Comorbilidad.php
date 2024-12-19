@@ -59,6 +59,7 @@ class Comorbilidad extends ModelBase
         $this->Otros = trim($request->OtraComorbilidad) > 0 ? 1 : 0;
         $this->OtraComorbilidad = $request->OtraComorbilidad;
         $this->save();
+        $this->seguimiento->alterado();
         return $this;
     }
 }

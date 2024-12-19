@@ -110,7 +110,6 @@ export default {
         }
     },
     async created() {
-
         this.addPerPageOption(this.perPage);
         await this.$nextTick();
         await this.processQueryOpt();
