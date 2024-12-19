@@ -2,7 +2,7 @@
     <v-card flat tile>
         <v-card-subtitle class="emergencia white--text" dark>
             <v-row no-gutters>
-                <v-col cols="12" class="d-flex">
+                <v-col cols="12" class="d-flex justify-center align-center">
                     <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/emergencia/atenciones')">
                         <v-icon>mdi-arrow-left-bold</v-icon>
                     </v-btn>
@@ -28,6 +28,7 @@
                     </span> -->
 
                     <v-spacer/>
+                    <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
 
                     <v-btn
                         icon
@@ -80,11 +81,13 @@
 import { mapState, mapGetters } from 'vuex'
 import InfoLine from './InfoLine.vue'
 import PanelEvolucion from './PanelEvolucion.vue'
+import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue'
 
 export default {
     components: {
         InfoLine,
         PanelEvolucion,
+        Historial,
     },
     data() {
         return {
