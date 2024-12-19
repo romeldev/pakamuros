@@ -40,7 +40,7 @@
                 <tr>
                     <td>{{ $key+1 }}</td>
                     <td>{{ $Ingreso->triaje->atencion->IdCuentaAtencion }}</td>
-                    <td>{{ optional($Ingreso->signosVitales->FechaCreacion)->format('d/m/Y H:m') }}</td>
+                    <td>{{ optional($Ingreso->FechaRegistro)->format('d/m/Y H:m') }}</td>
                     <td>{{ $Ingreso->ApellidoPaterno }} {{ $Ingreso->ApellidoMaterno }} {{ $Ingreso->Nombres }}</td>
                     <td>{{ $Ingreso->NroDocumento }}</td>
                     <td>{{ $Ingreso->triaje->TipoAtencionText }}</td>
