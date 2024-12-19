@@ -55,6 +55,7 @@ class Laboratorio extends ModelBase
         $this->CreatininaSerica     = $request->CreatininaSerica;
         $this->IdEstadoCaso         = $request->IdEstadoCaso;
         $this->save();
+        $this->seguimiento->alterado();
         return $this;
     }
 }

@@ -52,6 +52,7 @@ class DatoAdicional extends ModelBase
         $this->PuedeEnviar          = $request->PuedeEnviar;
         $this->Observaciones        = $request->Observaciones;
         $this->save();
+        $this->seguimiento->alterado();
         return $this;
     }
 }

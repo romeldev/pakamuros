@@ -32,6 +32,7 @@ class Seguimiento extends ModelBase
         'FechaEnvio',
         'HashResponse',
         'ApiResponse',
+        'Alterado',
     ];
 
     protected $casts = [
@@ -48,11 +49,12 @@ class Seguimiento extends ModelBase
         'OtroSeguro' => 'string',
         'Enviado' => 'boolean',
         'FechaEnvio' => 'datetime',
+        'Alterado' => 'boolean',
     ];
 
     public function getPuedeEnviarAttribute()
     {
-        return $this->datosAdicionales->PuedeEnviar;
+        return $this->datosAdicionales->PuedeEnviar && $this->Alterado;
     }
 
     public function captacion()
@@ -128,10 +130,17 @@ class Seguimiento extends ModelBase
         $this->IdTipoSeguro = $request->IdTipoSeguro;
         $this->OtroSeguro = $request->OtroSeguro;
         $this->EsControl = $request->EsControl;
+        $this->Alterado = true;
         $this->save();
         $this->Paciente->Telefono = $request->Telefono;
         $this->Paciente->IdGradoInstruccion = $request->IdGradoInstruccion;
         $this->Paciente->save();
+        return $this;
+    }
+
+    public function alterado(){
+        $this->Alterado = true;
+        $this->save();
         return $this;
     }
 
@@ -143,6 +152,7 @@ class Seguimiento extends ModelBase
             $this->sendCaptacionEvent();
         }
         $this->Enviado = true;
+        $this->Alterado = false;
         $this->FechaEnvio = now();
         $this->save();
         return $this;
