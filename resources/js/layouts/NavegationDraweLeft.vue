@@ -1,7 +1,7 @@
 <template>
   <v-navigation-drawer style="height: calc(100%) !important; background-color: #124A71; " v-model="drawerLeft"
     :mini-variant="miniVariant" :clipped="clipped" fixed app class="drawer">
-    <div v-if="!isDateExceeded">
+    <div v-if="isDateExceeded">
         <Tema :snowflakeCount= "30" />
     </div>
     <!-- En caso de que la fecha haya pasado, no se renderiza nada o se muestra algo alternativo -->
@@ -82,7 +82,8 @@ export default {
     },
   data() {
     return {
-        targetDate: new Date('2025-01-00T00:00:00'),
+        targetStartDate: new Date(new Date().getFullYear(), 11, 1, 0, 0), // 1 de diciembre a las 00:00 (mes = 11 porque enero es 0)
+        targetEndDate: new Date(new Date().getFullYear() + 1, 0, 1, 0, 0), // 1 de enero a las 00:00
         selectedItem: null, // Para controlar el ítem activo
         activeGroup: null, // Para controlar el grupo activo
         item: {} // O el valor que sea necesario
@@ -105,7 +106,13 @@ export default {
     },
     isDateExceeded() {
             const currentDate = new Date();
-            return currentDate >= this.targetDate; // Verifica si la fecha y hora actuales son mayores o iguales a la fecha objetivo
+
+            // Establece las fechas sin el año, solo mes y día, por lo que se compara siempre para todos los años.
+            const startDate = new Date(currentDate.getFullYear(), 11, 1, 0, 0); // 1 de diciembre a las 00:00
+            const endDate = new Date(currentDate.getFullYear() + 1, 0, 1, 0, 0); // 1 de enero a las 00:00
+
+            // Compara si la fecha actual está dentro del rango de 1 diciembre a 1 enero
+            return currentDate >= startDate && currentDate <= endDate;
         }
   },
   methods: {
