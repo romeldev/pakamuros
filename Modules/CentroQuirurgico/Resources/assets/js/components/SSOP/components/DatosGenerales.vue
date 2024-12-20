@@ -21,7 +21,7 @@
                         :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')" />
                 </v-col>
                 <v-col sm="3">
-                    <v-text-field dense outlined readonly hide-details="auto" label="ARCHIVO CLINICO"
+                    <v-text-field dense outlined readonly hide-details="auto" label="N°ARCHIVO"
                         v-model="paciente.NroHistoriaClinica" />
                 </v-col>
                 <v-col sm="3">

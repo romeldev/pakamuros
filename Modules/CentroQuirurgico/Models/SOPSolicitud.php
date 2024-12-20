@@ -59,6 +59,7 @@ class SOPSolicitud extends Model
         'atencion_id'     => 'integer',
         'tipo_edad_id'    => 'integer',
         'orden_hosp_id'   => 'integer',
+        'fecha_estimada_qx' => 'datetime',
     ];
 
     // public function setTiempoOperatorioAttribute($value)
