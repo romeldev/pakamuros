@@ -6,7 +6,7 @@
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickCrud('create')"
-                v-if="!readMode"
+                v-if="!readMode && !tieneAlta"
                 :disabled="!itemsLoaded"
             >
                 <v-icon small left>mdi-plus</v-icon> Nuevo
@@ -133,6 +133,10 @@ export default {
 
         ultimoBalance(){
             return this.items.filter(item => item.IdAtencion = this.IdAtencion).at(0) || {};
+        },
+
+        tieneAlta(){
+            return this.Atencion.TieneAlta
         }
     },
 

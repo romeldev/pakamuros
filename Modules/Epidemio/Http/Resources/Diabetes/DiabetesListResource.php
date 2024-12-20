@@ -30,6 +30,12 @@ class DiabetesListResource extends JsonResource
             'HashResponse' => $this->HashResponse,
             'ApiResponse' => $this->ApiResponse,
             'Progreso' => $this->progreso(),
+            'Alterado' => $this->Alterado,
+            // datosAdicionales
+            'MedicoRegistra' => $this->datosAdicionales->medicoCompleto->empleado->ApellidoPaterno
+                . ' ' . $this->datosAdicionales->medicoCompleto->empleado->ApellidoMaterno
+                . ' ' . $this->datosAdicionales->medicoCompleto->empleado->Nombres,
+
         ];
     }
 

@@ -3,14 +3,16 @@
         <v-card-subtitle class="emergencia white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12" class="d-flex">
-
-                     <v-chip class="mr-3"
+                    <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/emergencia/atenciones')">
+                        <v-icon>mdi-arrow-left-bold</v-icon>
+                    </v-btn>
+                    <v-chip class="mr-3"
                         color="white"
-                        label
-                        title="cuenta"
+                        label small
+                        title="Cuenta"
                     >
                         <v-icon left>mdi-cash</v-icon>
-                        {{atencion.IdCuenta}}
+                        <b>{{atencion.IdCuenta}}</b>
                     </v-chip>
 
                     <span class="pt-1">
@@ -30,7 +32,7 @@
                     <v-btn
                         icon
                         class="mr-2"
-                        title="Ir a la atención de enfermería" 
+                        title="Ir a la atención de enfermería"
                         @click="goAtencionEnf()"
                     >
                         <v-avatar size="32">
@@ -68,7 +70,7 @@
                 </v-col>
             </v-row>
         </v-card-subtitle>
-        <v-card-text class="pt-3 px-0">
+        <v-card-text class="pt-3">
             <router-view />
         </v-card-text>
     </v-card>

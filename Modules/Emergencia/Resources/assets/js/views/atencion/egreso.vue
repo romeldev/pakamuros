@@ -386,7 +386,7 @@ export default {
                 const {data} = await this.form.put(`/emergencia/atenciones/${this.atencion.IdAtencion}/alta`)
                 this.$toast('success', 'Alta registrada correctamente!')
                 this.$store.commit('emergencia/atencion/SET_ALTA', data.data)
-                this.$store.commit('emergencia/atencion/UPDATE_EVOLUCION_SE_HOSPITALIZA', this.evolucionActual.IdEvolucion)
+                this.$store.commit('emergencia/atencion/UPDATE_EVOLUCION_SE_HOSPITALIZA',  { Id: this.evolucionActual.IdEvolucion, Valor: 'SI'})
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocrrió un error al registrar el alta')
@@ -414,6 +414,7 @@ export default {
                 const {data} = await axios.delete(`/emergencia/atenciones/${this.atencion.IdAtencion}/alta`, { data: { Motivo: comentario } })
                 this.$toast('success', 'Se ha revertido el alta correctamente')
                 this.$store.commit('emergencia/atencion/SET_ALTA', null)
+                this.$store.commit('emergencia/atencion/UPDATE_EVOLUCION_SE_HOSPITALIZA',  { Id: this.evolucionActual.IdEvolucion, Valor: 'NO'})
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al revertir el alta')

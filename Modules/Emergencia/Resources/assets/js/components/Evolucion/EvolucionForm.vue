@@ -337,7 +337,7 @@ export default {
         }),
 
         esHospi(){
-            return this.estanciaActual.IdTipoServicio === IdServicioHospi
+            return this.estanciaActual.IdTipoServicio === this.IdServicioHospi
         },
 
         message(){ //add

@@ -4,6 +4,7 @@ namespace Modules\Epidemio\Http\Controllers;
 
 use App\Models\Admision\TipoDocIdentidad;
 use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\GradoInstruccion;
@@ -15,6 +16,7 @@ use Modules\Epidemio\Models\Diabetes\TipoCaso;
 use Modules\Epidemio\Models\Diabetes\TipoDiabetes;
 use Modules\Epidemio\Models\Diabetes\TipoSeguro;
 use App\SIGH\Models\Maestra\Pais;
+use Modules\Common\Models\Empleado;
 use Modules\Common\Models\HisColegio;
 use Modules\Common\Models\Parametro;
 use Modules\Epidemio\Models\Diabetes\ConfigComorbilidad;
@@ -64,7 +66,19 @@ class CommonController extends Controller
         $departamentos = Pais::find($pais)->departamentos()->get();
         return response()->json($departamentos);
     }
+    private function getMedicoRegistraForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['medicoregistra'] = Empleado::whereHas('medico', function ($query) {
+            // Aquí definimos el filtro para asegurarnos de que solo los empleados con médicos asociados sean seleccionados
+            $query->whereNotNull('IdMedico');
+        })->orderBy('ApellidoPaterno', 'asc')
+        ->displaySelect();
+        // $data['pacienteDiabetes'] = Paciente::orderBy('ApellidoPaterno', 'asc')->displaySelect();
 
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
     public function diabetesCaptacionByCuenta(Request $request)
     {
         $cuenta = EpiCuentaAtencion::find($request->IdCuenta);

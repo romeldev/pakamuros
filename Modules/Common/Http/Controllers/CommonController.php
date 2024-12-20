@@ -88,6 +88,7 @@ use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\FinanciamientoCatalogoServicio;
+use App\SIGH\Models\Common\Paciente as CommonPaciente;
 use App\SIGH\Models\Common\Servicio as CommonServicio;
 use App\SIGH\Models\Farmacia\Almacen;
 use Modules\Common\Http\Resources\AtencionShowResource;

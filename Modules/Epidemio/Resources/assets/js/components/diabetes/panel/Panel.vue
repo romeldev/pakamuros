@@ -14,7 +14,18 @@
                         <b>{{ registro.Atencion.IdCuenta }}</b>
                     </v-chip>
 
-                    <v-icon dark>{{ registro.Seguimiento.IdSexo == 1 ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
+                    <v-avatar color="white" size="28" title="Masculino" v-if="registro.Seguimiento.IdSexo == 1">
+                        <v-icon dark color="blue">
+                            <!-- mdi-gender-male -->
+                            mdi-face-man
+                        </v-icon>
+                    </v-avatar>
+                    <v-avatar color="white" size="28" title="Femenino" v-else>
+                        <v-icon dark color="pink">
+                            <!-- mdi-gender-female -->
+                            mdi-face-woman
+                        </v-icon>
+                    </v-avatar>
 
                     <span class="mr-3">{{ `${registro.Seguimiento.ApellidosNombres} - ${registro.Atencion.EdadText}`
                         }}</span>
@@ -51,7 +62,7 @@
                 </v-tooltip>
             </template>
         </v-bottom-navigation>
-        <v-card-text class="pt-3 px-3">
+        <v-card-text class="pt-3">
             <router-view />
         </v-card-text>
     </v-card>
@@ -63,7 +74,6 @@ export default {
     data: () => ({
         btnNav: null,
         canNavEpidemio: true,
-        prevRoute: null,
         menusRaw: [
             { text: 'Resumen', path: 'epi.diabetes.resumen', icon: 'mdi-card-account-details-outline' },
             { text: 'Control', path: 'epi.diabetes.captacion', icon: 'mdi-clipboard-text-outline' },
@@ -77,6 +87,7 @@ export default {
     computed: {
         ...mapState({
             registro: state => state.epidemio.diabetes.form || [],
+            prevRoute: state => state.epidemio.diabetes.prevRoute,
         }),
         ...mapGetters({
             altered: 'epidemio/diabetes/altered',
@@ -92,11 +103,6 @@ export default {
             });
         }
     },
-    beforeRouteEnter(to, from, next) {
-        next((vm) => {
-            vm.prevRoute = from;
-        });
-    },
     mounted() {
         this.getMaestras()
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
@@ -109,7 +115,8 @@ export default {
         back() {
             this.isNull(this.prevRoute?.name)
                 ? this.$router.push({ name: "epi.diabetes" })
-                : this.$router.back();
+                : this.$router.push(this.prevRoute);
+                // : this.$router.push({ name: "epi.diabetes", query: this.prevRoute.query});
         },
         navigateTo(path) {
             const currentRoute = this.$router.currentRoute

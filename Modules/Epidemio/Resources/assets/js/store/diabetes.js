@@ -5,6 +5,7 @@ export default {
         meta: new Object(),
         diabetesLoaded: false,
         dataOriginal: null,
+        prevRoute: null,
         form: new Form({
             IdCuentaAtencion: null,
             Atencion: new Object(),
@@ -166,6 +167,9 @@ export default {
         SET_DATOS_ADICIONALES(state, value) {
             state.form.DatosAdicionales = value;
         },
+        SET_PREV_ROUTE(state, value) {
+            state.prevRoute = value.name == 'epi.diabetes' ? value : state.prevRoute;
+        }
     },
     actions: {
         FETCH_TO_COMMON: async ({ dispatch }, values) => {

@@ -7,7 +7,7 @@
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickCrud('create')"
-                v-if="!readMode"
+                v-if="!readMode && !tieneAlta"
                 :disabled="!itemsLoaded"
             >
                 <v-icon small left>mdi-plus</v-icon> Nuevo
@@ -126,6 +126,10 @@ export default {
     computed: {
         _sortedItems() {
             return this.items.slice().sort((a, b) => new Date(b.FechaRegistro) - new Date(a.FechaRegistro));
+        },
+        
+        tieneAlta(){
+            return this.Atencion.TieneAlta
         }
     },
 

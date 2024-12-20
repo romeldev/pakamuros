@@ -38,6 +38,9 @@ class DatoAdicional extends ModelBase
     public function medico(){
         return $this->belongsTo(Medico::class, 'IdMedicoTratante', 'IdMedico')->withDefault();
     }
+    public function medicoCompleto(){
+        return $this->belongsTo(Medico::class, 'IdProfesionalCompleto', 'IdMedico')->withDefault();  // Cargar el empleado relacionado;
+    }
 
     public function saveData($request): Self
     {
@@ -49,6 +52,7 @@ class DatoAdicional extends ModelBase
         $this->PuedeEnviar          = $request->PuedeEnviar;
         $this->Observaciones        = $request->Observaciones;
         $this->save();
+        $this->seguimiento->alterado();
         return $this;
     }
 }
