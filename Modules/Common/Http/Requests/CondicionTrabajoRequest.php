@@ -27,7 +27,7 @@ class CondicionTrabajoRequest extends FormRequest
 
             'Descripcion' => 'required|string|max:100|unique:sigh.TiposCondicionTrabajo,Descripcion,' . $id.',IdCondicionTrabajo',
             'Estado' => 'required|boolean',
-            'IdCondicionHis' => 'nullable|integer',
+            // 'IdCondicionHis' => 'nullable|integer',
 
         ];
 

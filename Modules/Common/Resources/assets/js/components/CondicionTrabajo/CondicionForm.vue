@@ -104,7 +104,7 @@ export default {
       form: new Form({
         IdCondicionTrabajo: null,
         Descripcion: null,
-        IdCondicionHis: null,
+        // IdCondicionHis: null,
         Estado: true,
       }),
       action: null,
