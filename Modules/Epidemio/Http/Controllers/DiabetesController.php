@@ -171,11 +171,6 @@ class DiabetesController extends Controller
         return response(DiabetesListResource::make($record));
     }
 
-
-
-
-
-
     //se agrego
     public function records(Request $request)
     {
@@ -280,7 +275,8 @@ class DiabetesController extends Controller
             "depD.Nombre AS DepartamentoDom",
             "p.DireccionDomicilio",
             "p.Telefono",
-            "dts.Descripcion AS TipoSeguro"
+            "dts.Descripcion AS TipoSeguro",
+            "ec.Descripcion AS NombreEstCaso"
 
         ];
        
@@ -307,6 +303,7 @@ class DiabetesController extends Controller
             ->join("SIGH.dbo.Provincias as provD", "provD.IdProvincia", "=", "distr.IdProvincia")
             ->join("SIGH.dbo.Departamentos as depD", "depD.IdDepartamento", "=", "provD.IdDepartamento")
             ->join("DiabetesTiposSeguros as dts", "dts.IdTipoSeguro", "=", "d.IdTipoSeguro")
+            ->join("DiabetesEstadosCasos as ec", "ec.IdEstadoCaso", "=", "dl.IdEstadoCaso")
 
 
             ->orderByRaw("d.created_at,d.updated_at");
