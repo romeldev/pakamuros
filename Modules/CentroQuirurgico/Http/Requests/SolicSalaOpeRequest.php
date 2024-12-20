@@ -31,11 +31,15 @@ class SolicSalaOpeRequest extends FormRequest
             "grupo_sanguineo"   => "nullable",
             "observacion"       => "nullable",
             "diagnosticos"      => "required|array|min:1",
-            "intervenciones"    => "required|array|min:1",
+            "diagnosticos.*.IdDiagnostico"      => "required",
+            "intervenciones"                    => "required|array|min:1",
+            "intervenciones.*.IdProducto"       => "required",
             "intervenciones.*.CodigoCIE10"      => "required",
             "intervenciones.*.tipo"             => "required",
+            "tratamientos_alt.*.IdProducto"     => "required",
             "tratamientos_alt.*.CodigoCIE10"    => "required",
             "tratamientos_alt.*.tipo"           => "required",
+            "comorbilidades.*.IdDiagnostico"     => "required",
         ];
     }
 
@@ -48,12 +52,23 @@ class SolicSalaOpeRequest extends FormRequest
         foreach ($intervenciones as $key => $value) {
             $attr["intervenciones.$key.CodigoCIE10"] = "CIE10";
             $attr["intervenciones.$key.tipo"] = "tipo";
+            $attr["intervenciones.$key.IdProducto"] = "intervencion";
         }
 
         $tratamientos_alt = (array)$this->request->get('tratamientos_alt');
         foreach ($tratamientos_alt as $key => $value) {
             $attr["tratamientos_alt.$key.CodigoCIE10"] = "CIE10";
             $attr["tratamientos_alt.$key.tipo"] = "tipo";
+            $attr["tratamientos_alt.$key.IdProducto"] = "tratamiento";
+        }
+        $diagnosticos = (array)$this->request->get('diagnosticos');
+        foreach ($diagnosticos as $key => $value) {
+            $attr["diagnosticos.$key.IdDiagnostico"] = "diagnostico";
+        }
+
+        $comorbilidades = (array)$this->request->get('comorbilidades');
+        foreach ($comorbilidades as $key => $value) {
+            $attr["comorbilidades.$key.IdDiagnostico"] = "comorbilidad";
         }
 
         return $attr;
