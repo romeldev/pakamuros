@@ -38,6 +38,7 @@ Route::prefix('his')->group(function() {
     });
 
     Route::get('actividad', 'BuscarController@buscarActividad');
+    Route::get('build/data', 'HisController@buildData');
 
     //Integracion minsa
     Route::prefix('HISMINSA')->group(function(){

@@ -369,7 +369,7 @@ export default {
             if(!this.loadedMeta) //this.getMeta()
 
             if(action=='create' || action=='preview'){
-                await this.buildItem(item.IdAtenciones, payload?.IdResponsableFinal)
+                await this.buildItem(item.IdAtencion)
             }else {
                 await this.getItem(item.Id)
             }
@@ -385,14 +385,14 @@ export default {
             this.codigosPrestacionales = []
         },
 
-        /*async buildItem(IdAtenciones, IdResponsableFinal){
+        async buildItem(IdAtencion){
             try {
                 this.loading = true
                 const params = {
-                    IdAtenciones,
-                    IdResponsableFinal,
+                    IdAtencion: IdAtencion
+
                 }
-                const {data} = await this.form.get(`/sis/fuas/build/data`, {params})
+                const {data} = await this.form.get(`/his/build/data`, {params})
                 this.fillItem(data.data)
             } catch (error) {
                 console.error(error.message)
@@ -400,7 +400,7 @@ export default {
             } finally {
                 this.loading = false
             }
-        },*/
+        },
 
         async getItem(IdHis) {
             try {

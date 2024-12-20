@@ -16,9 +16,11 @@ use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Sexo;
 use Carbon\Carbon;
 use Modules\Common\Models\Empleado;
+use Modules\His\Traits\HisBuilder;
 
 class HisAtencion extends ModelBase
 {
+    use HisBuilder;
     protected $table = 'HisAtenciones';
     protected $primaryKey   = "Id";
     public $timestamps      = false;
@@ -238,7 +240,7 @@ class HisAtencion extends ModelBase
 
     public function getActividadesAttribute()
     {   
-        return $this->diagnosticos->map(function($dx){
+        return $this->Diagnosticos->map(function($dx){
             return (Object)[
                 'Orden'         => $dx->Orden,
                 'Descripcion'   => $dx->Diagnostico->Descripcion,
@@ -253,7 +255,7 @@ class HisAtencion extends ModelBase
                 'TipoItem'      => $dx->TipoItem,
                 'CodigoLote'    => $dx->CodigoLote,
             ];
-        })->concat($this->procedimientos->map(function($procedimiento){
+        })->concat($this->Procedimientos->map(function($procedimiento){
             return (Object)[
                 'Orden' => $procedimiento->Orden,
                 'Descripcion'   => $procedimiento->Producto->Nombre,
@@ -488,11 +490,11 @@ class HisAtencion extends ModelBase
             }
         }
         
-        $this->diagnosticos()->delete();
-        $this->diagnosticos()->saveMany($arCx);
+        $this->Diagnosticos()->delete();
+        $this->Diagnosticos()->saveMany($arCx);
 
-        $this->procedimientos()->delete();
-        $this->procedimientos()->saveMany($arCp);
+        $this->Procedimientos()->delete();
+        $this->Procedimientos()->saveMany($arCp);
     }
 
     public function fillRequest($request){

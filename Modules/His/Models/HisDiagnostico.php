@@ -22,6 +22,7 @@ class HisDiagnostico extends ModelBase
         "IdHisLab2",
         "IdHisLab3",
         "TipoItem",
+        "CodigoLote"
     ];
 
     public $casts = [

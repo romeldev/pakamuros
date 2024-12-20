@@ -311,6 +311,15 @@ class HisController extends Controller
         return ActividadResource::collection($data);
     }
 
+    public function buildData(Request $request){
+        $his = new HisAtencion([
+            'IdAtencion' => $request->IdAtencion,
+        ]);
+        $his->build();
+
+        return new DetalleHisResource($his);
+    }
+
     public function send(HisSendRequest $request, HisSend $his){
         try {
             //$periodo = ServicioHisMinsa::consultarPeriodo($his->FechaIngreso->format('Ymd'));
