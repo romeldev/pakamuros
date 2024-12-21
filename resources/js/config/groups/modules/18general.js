@@ -14,7 +14,7 @@ export default {
             icon: "mdi-loupe",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Diagnosticos",
+            title: "Diagnósticos",
             to: { name: "general.diagnosticos" },
             clave: "Diagnosticos",
         },
@@ -51,7 +51,7 @@ export default {
             icon: "mdi-shopping",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Ups Hospital",
+            title: "UPS Hospital",
             to: { name: "common.ups" },
             clave: "Especialidades",
         },
@@ -173,7 +173,7 @@ export default {
         },
         {
             icon: "mdi-account-tie",
-            title: "Condicion de Trabajo",
+            title: "Condición de Trabajo",
             to: { name: "common.condiciontrabajo" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },

@@ -30,7 +30,7 @@
                     <v-col cols="8" sm="8" md="8">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Código"
                             v-model="form.Codigo"
                             hide-details="auto"
@@ -38,6 +38,7 @@
                             :error-messages="form.errors.get('Codigo')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                             maxlength="6"
                             minlength="2"
                         ></v-text-field>
@@ -50,7 +51,7 @@
                     <v-col cols="12" sm="12" md="12">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Descripción"
                             v-model="form.Descripcion"
                             hide-details="auto"
@@ -58,12 +59,13 @@
                             :error-messages="form.errors.get('Descripcion')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="6" sm="6" md="6">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Código SUNASA"
                             v-model="form.CodigoSUNASA"
                             hide-details="auto"
@@ -71,45 +73,52 @@
                             :error-messages="form.errors.get('CodigoSUNASA')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="6" sm="6" md="6">
                         <v-autocomplete
-                            dense outlined clearable
+                            dense outlined
                             label="Código HIS"
                             :items="meta.CodHIS"
                             v-model="form.CodigoHIS"
                             hide-details="auto"
                             :error="form.errors.has('CodigoHIS')"
                             :error-messages="form.errors.get('CodigoHIS')"
+                            :clearable="clearable"
+                            :disabled="readonly"
                         ></v-autocomplete>
                     </v-col>
                     <v-col cols="6" sm="6" md="6">
                         <v-autocomplete
-                            dense outlined clearable
+                            dense outlined
                             label="Código SIS"
                             :items="meta.CodSIS"
                             v-model="form.CodigoSIS"
                             hide-details="auto"
                             :error="form.errors.has('CodigoSIS')"
                             :error-messages="form.errors.get('CodigoSIS')"
+                            :clearable="clearable"
+                            :disabled="readonly"
                         ></v-autocomplete>
                     </v-col>
                     <v-col cols="6" sm="6" md="6">
                         <v-autocomplete
-                            dense outlined clearable
+                            dense outlined
                             label="Código Refcon"
                             :items="meta.CodRef"
                             v-model="form.CodigoRefcon"
                             hide-details="auto"
                             :error="form.errors.has('CodigoRefcon')"
                             :error-messages="form.errors.get('CodigoRefcon')"
+                            :clearable="clearable"
+                            :disabled="readonly"
                         ></v-autocomplete>
                     </v-col>
                     <v-col cols="6" sm="6" md="6">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Código Diabetes"
                             v-model="form.CodigoDiabetes"
                             hide-details="auto"
@@ -117,12 +126,13 @@
                             :error-messages="form.errors.get('CodigoDiabetes')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="6" sm="6" md="6">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Código PKC"
                             v-model="form.CodigoPKC"
                             hide-details="auto"
@@ -130,6 +140,7 @@
                             :error-messages="form.errors.get('CodigoPKC')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -192,7 +203,10 @@ export default {
         computed: {
             readonly() {
                 return ['delete', 'show'].includes(this.action)
-            }
+            },
+            clearable() {
+                return ['create', 'edit'].includes(this.action)
+            },
         },
 
         methods: {
