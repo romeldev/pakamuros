@@ -11,7 +11,7 @@ class EstadoComprobante extends ModelSIGH
     protected $primaryKey = 'IdEstadoComprobante';
 
     protected $fillable = [
-
+        'IdEstadoComprobante',
         'Descripcion'
     ];
 
@@ -21,7 +21,7 @@ class EstadoComprobante extends ModelSIGH
         'IdEstadoComprobante' => 'integer',
         // 'Descripcion'  => 'integer',
     ];
-
+    public $incrementing = false; // No es autoincrementable
     public $timestamps = false; // Si no estás usando timestamps
 
     public function scopeDisplaySelect($builder)
@@ -36,6 +36,7 @@ class EstadoComprobante extends ModelSIGH
     public function saveData($request)
     {
         // Asigna la descripción al modelo
+        $this->IdEstadoComprobante = $request->IdEstadoComprobante;
         $this->Descripcion = $request->Descripcion;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)

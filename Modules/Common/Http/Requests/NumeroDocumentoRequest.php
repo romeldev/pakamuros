@@ -21,18 +21,18 @@ class NumeroDocumentoRequest extends FormRequest
      */
     public function rules()
     {
-        // $id = ($model = $this->route('nroDocumento'))? $model->idNumDocumento: 'NULL';
+        // $id = ($model = $this->route('numerodocumento'))? $model->idNroDocumento: 'NULL';
 
         $rules = [
-            'IdCaja' => 'required',
-            'IdTipoComprobante' => 'required',
+            'IdCaja' => 'required|integer',
+            'IdTipoComprobante' => 'required|integer',
             'NroSerie' => 'required|string|max:4',
             'NroDocumento' => 'required',
 
             'NroDocumentoInicial' => 'nullable|string|max:12',
             'NroDocumentoFinal' => 'nullable|string|max:12',
-            'SeImprime' => 'nullable|string',
-            'FacturaSinIGV' => 'required|integer',
+            'SeImprime' => 'nullable|boolean',
+            'FacturaSinIGV' => 'nullable|boolean',
 
         ];
 

@@ -2,35 +2,37 @@
     <v-dialog
         v-model="dialog"
         scrollable
-        width="700"
+        width="600"
         persistent
-        :fullscreen="$vuetify.breakpoint.smAndDown"
+        :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card outlined>
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- Codigo -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="12" md="6">
                         <v-text-field dense outlined
-                            label="Codigo"
+                            label="Código"
                             v-model="form.Codigo"
                             hide-details="auto"
                             :error="form.errors.has('Codigo')"
                             :error-messages="form.errors.get('Codigo')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- Descripcion -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="12" md="6">
                         <v-text-field dense outlined
                             label="Descripción"
                             v-model="form.Descripcion"
@@ -39,11 +41,12 @@
                             :error-messages="form.errors.get('Descripcion')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
 
                     <!-- loginPC -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="6" md="6">
                         <v-text-field dense outlined
                             label="Login PC"
                             v-model="form.loginPC"
@@ -52,10 +55,11 @@
                             :error-messages="form.errors.get('loginPC')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- impresoraDefault -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="6" md="6">
                         <v-text-field dense outlined
                             label="Impresora Default"
                             v-model="form.ImpresoraDefault"
@@ -64,10 +68,11 @@
                             :error-messages="form.errors.get('ImpresoraDefault')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- impresora2 -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="6" md="6">
                         <v-text-field dense outlined
                             label="Impresora 02"
                             v-model="form.Impresora2"
@@ -76,70 +81,63 @@
                             :error-messages="form.errors.get('Impresora2')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
 
 
                     <!-- IdTipoComprobante -->
-                    <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
+                    <v-col cols="12" sm="6" md="6">
+                        <v-autocomplete dense outlined
                             :items="meta.TipoComprobante"
                             label="Tipo de Comprobante"
                             v-model="form.idTipoComprobante"
                             hide-details="auto"
                             :error="form.errors.has('idTipoComprobante')"
                             :error-messages="form.errors.get('idTipoComprobante')"
+                            :clearable="clearable"
+                            :disabled="readonly"
                         ></v-autocomplete>
                     </v-col>
 
-                    <!-- serieImpresoraDefault
-                    <v-col cols="12">
+                    <!-- SerieImpresoraDefault -->
+                    <v-col cols="6" sm="6" md="6">
                         <v-text-field dense outlined
                             label="Serie Impresora Default"
-                            v-model="form.serieImpresoraDefault"
+                            v-model="form.SerieImpresoraDefault"
                             hide-details="auto"
-                            :error="form.errors.has('serieImpresoraDefault')"
-                            :error-messages="form.errors.get('serieImpresoraDefault')"
+                            :error="form.errors.has('SerieImpresoraDefault')"
+                            :error-messages="form.errors.get('SerieImpresoraDefault')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
-                     serieImpresora2
-                    <v-col cols="12">
+                    <!-- SerieImpresora2 -->
+                    <v-col cols="6" sm="6" md="6">
                         <v-text-field dense outlined
                             label="Serie Impresora 02"
-                            v-model="form.serieImpresora2"
+                            v-model="form.SerieImpresora2"
                             hide-details="auto"
-                            :error="form.errors.has('serieImpresora2')"
-                            :error-messages="form.errors.get('serieImpresora2')"
+                            :error="form.errors.has('SerieImpresora2')"
+                            :error-messages="form.errors.get('SerieImpresora2')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
-                    </v-col>-->
+                    </v-col>
                 </v-row>
             </v-card-text>
 
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn text color="primary"
-                    v-if="action=='create'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
-                    Agregar
+                <v-btn color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
+                    Crear
                 </v-btn>
-                <v-btn text color="success"
-                    v-if="action=='edit'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
-                    Modificar
+                <v-btn color="success" v-if="action == 'edit'" @click="onSubmit()" :loading="saving">
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error"
-                    v-if="action=='delete'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
+                <v-btn color="error" v-if="action == 'delete'" @click="onSubmit()" :loading="saving">
                     Eliminar
                 </v-btn>
             </v-card-actions>
@@ -152,7 +150,7 @@ export default {
     data() {
         return {
             icon: 'mdi-codepen',
-            title: 'Caja - Caja',
+            title: 'CAJA AJUSTES',
             apiResource: '/common/cajacaja',
             dialog: false,
             saving: false,
@@ -186,7 +184,10 @@ export default {
     computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
-        }
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
     methods: {

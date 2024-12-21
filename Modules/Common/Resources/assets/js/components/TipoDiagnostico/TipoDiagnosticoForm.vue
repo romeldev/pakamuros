@@ -25,6 +25,7 @@
                             :error-messages="form.errors.get('Tipo')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="8" md="8">
@@ -38,6 +39,7 @@
                             :error-messages="form.errors.get('Descripcion')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -87,7 +89,10 @@ export default {
         computed: {
             readonly() {
                 return ['delete', 'show'].includes(this.action)
-            }
+            },
+            clearable() {
+                return ['create', 'edit'].includes(this.action)
+            },
         },
 
         methods: {

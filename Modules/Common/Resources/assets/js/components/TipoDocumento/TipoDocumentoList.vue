@@ -127,7 +127,7 @@
             Descripcion: null,
         }),
         items: [],
-            itemsPerPage: 25,
+            itemsPerPage: 10,
             pageCount: 0,
             page: 1,
 

@@ -1,66 +1,66 @@
 <template>
     <v-dialog
       v-model="dialog"
-      width="700"
+      width="600"
       scrollable
       persistent
-      :fullscreen="$vuetify.breakpoint.smAndDown"
+      :fullscreen="$vuetify.breakpoint.xsOnly"
     >
-      <v-card outlined>
-        <v-card-title>
-          <v-icon left v-if="icon">{{ icon }}</v-icon>
-          {{ title }}
-          <v-spacer></v-spacer>
-          <v-btn icon @click="close()">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </v-card-title>
-        <v-card-text class="pt-3">
-          <v-col cols="12" md="12">
-            <v-text-field
-              dense
-              outlined
-              type="text"
-              label="Descripcion"
-              v-model="form.Descripcion"
-              hide-details="auto"
-              :error="form.errors.has('Descripcion')"
-              :error-messages="form.errors.get('Descripcion')"
-              :loading="loadingMeta"
-              :readonly="readonly"
-            ></v-text-field>
-          </v-col>
-        </v-card-text>
+        <v-card outlined>
+            <v-card-title>
+                <v-icon left v-if="icon">{{ icon }}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="4" sm="3" md="3">
+                        <v-text-field
+                        dense outlined
+                        type="number"
+                        label="ID"
+                        v-model="form.IdEstadoComprobante"
+                        hide-details="auto"
+                        :error="form.errors.has('IdEstadoComprobante')"
+                        :error-messages="form.errors.get('IdEstadoComprobante')"
+                        :loading="loadingMeta"
+                        :readonly="idCampo"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="8" sm="9" md="9">
+                        <v-text-field
+                        dense clearable outlined
+                        type="text"
+                        label="Descripción"
+                        v-model="form.Descripcion"
+                        hide-details="auto"
+                        :error="form.errors.has('Descripcion')"
+                        :error-messages="form.errors.get('Descripcion')"
+                        :loading="loadingMeta"
+                        :clearable="clearable"
+                        :readonly="readonly"
+                        ></v-text-field>
+                    </v-col>
+                </v-row>
+            </v-card-text>
 
-
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn
-            text color="primary"
-            v-if="action == 'create'"
-            @click="onSubmit()"
-            :loading="saving"
-          >
-            Guardar
-          </v-btn>
-          <v-btn
-            text color="success"
-            v-if="action == 'edit'"
-            @click="onSubmit()"
-            :loading="saving"
-          >
-            Actualizar
-          </v-btn>
-          <v-btn
-            text color="error"
-            v-if="action == 'delete'"
-            @click="onSubmit()"
-            :loading="saving"
-          >
-            Eliminar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
+                    Crear
+                </v-btn>
+                <v-btn color="success" v-if="action == 'edit'" @click="onSubmit()" :loading="saving">
+                    Actualizar
+                </v-btn>
+                <v-btn color="error" v-if="action == 'delete'" @click="onSubmit()" :loading="saving">
+                    Eliminar
+                </v-btn>
+            </v-card-actions>
+        </v-card>
     </v-dialog>
 </template>
 
@@ -70,7 +70,7 @@ export default {
   data() {
     return {
         icon: 'mdi-marker-check',
-        title: 'Caja Estado de Comprobante',
+        title: 'CAJA ESTADO DE COMPROBANTE',
         apiResource: '/common/estadocomprobante',
         dialog: false,
         saving: false,
@@ -91,7 +91,13 @@ export default {
   computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
-        }
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
+        idCampo() {
+            return ['delete', 'show', 'edit'].includes(this.action)
+        },
     },
 
   methods: {
