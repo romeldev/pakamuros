@@ -431,6 +431,12 @@ class HisAtencion extends ModelBase
 
         $this->saveActividades($request->Actividades);
         $this->savePersonalAtiendeRegistra($request->PersonalAtiende, $request->PersonalRegistra);
+        
+        if(!$this->FgDiag){
+            $this->FgDiag = $this->Id;
+            $this->save();
+        }
+
 
         return $this;
         

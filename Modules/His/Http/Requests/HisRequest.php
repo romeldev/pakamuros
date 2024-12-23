@@ -12,8 +12,9 @@ class HisRequest extends FormRequest
     public function rules()
     {   
         $this->His = $this->route('his');
+        $id = $this->His->Id ?? 'NULL';
         $rules = [
-            'IdAtencion'   => 'required|numeric',
+            'IdAtencion'   => 'required|numeric|unique:HisAtenciones,IdAtencion,'.$id.',Id',
             'IdServicio'   => 'required|numeric',
             'IdMedico'   => 'required|numeric',
             'IdPaciente'   => 'required|numeric',
@@ -88,7 +89,7 @@ class HisRequest extends FormRequest
 
     public function validarUpdateRegistro($validator)
     {   
-        if($this->His->IdEstado == HisEstado::ENVIADO || $this->His->IdCitaMinsa){
+        if(optional($this->His)->IdEstado == HisEstado::ENVIADO || optional($this->His)->IdCitaMinsa){
             $message = "El registro ya fue enviado a HISMINSA";
             $validator->errors()->add('message', $message);
             return false;

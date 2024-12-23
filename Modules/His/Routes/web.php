@@ -27,6 +27,8 @@ Route::prefix('his')->group(function() {
     Route::get('reporte/pdf', 'HisController@reporteHis');
     Route::get('select-actividad', 'HisController@actividades');
 
+    Route::get('buscar/atenciones', 'HisController@buscarAtenciones');
+
     Route::apiResource('/otra-actividad', 'OtraActividadController')->parameters([
         'otra-actividad' => 'otraActividad'
     ]);

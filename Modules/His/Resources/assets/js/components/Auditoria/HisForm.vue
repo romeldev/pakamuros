@@ -369,7 +369,7 @@ export default {
             if(!this.loadedMeta) //this.getMeta()
 
             if(action=='create' || action=='preview'){
-                await this.buildItem(item.IdAtencion)
+                await this.buildItem(item.IdAtencion) //801148
             }else {
                 await this.getItem(item.Id)
             }

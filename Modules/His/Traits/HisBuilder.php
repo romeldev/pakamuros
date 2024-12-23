@@ -12,7 +12,7 @@ trait HisBuilder
     public function build()
     {    
         $this->IdServicio = $this->Atencion->IdServicioIngreso;
-        $this->IdMedico = $this->Atencion->IdServicioIngreso;
+        $this->IdMedico = $this->Atencion->IdMedicoIngreso;
         $this->IdPaciente = $this->Atencion->IdPaciente;
         $this->FechaIngreso = $this->Atencion->FechaIngreso;
         $this->HoraIngreso = $this->Atencion->HoraIngreso;
@@ -59,6 +59,7 @@ trait HisBuilder
         $this->setRelation("PersonalAtiendeRegistra", $this->getPersonalAtiendeRegistra());
         $this->setRelation("Diagnosticos", $this->getDiagnosticos());
         $this->setRelation("Procedimientos", $this->getProcedimientos());
+        $this->setRelation("Medico", $this->Atencion->MedicoIngreso);
             
     }
 

@@ -17,10 +17,12 @@ use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\His\Http\Requests\HisDestroyRequest;
 use Modules\His\Http\Requests\HisRequest;
 use Modules\His\Http\Requests\HisSendRequest;
 use Modules\His\Http\Resources\ActividadResource;
+use Modules\His\Http\Resources\BuscarAtencionResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
 use Modules\His\Models\HisSend;
@@ -77,19 +79,19 @@ class HisController extends Controller
         return HisResource::collection($his);
     }
 
-    /*public function store(Request $request)
+    public function store(HisRequest $request)
     {   
         DB::beginTransaction();
         try {
             $data = (new HisAtencion())->saveHis($request);
             DB::commit();
-            //return new HisResource($data);
+            return new HisResource($data);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e,500);
         }
         
-    }*/
+    }
 
     public function update(HisRequest $request ,HisAtencion $his)
     {
@@ -360,4 +362,30 @@ class HisController extends Controller
         }
 
     }
+
+    public function buscarAtenciones(Request $request){
+
+        $data = Atencion::with([
+            'ServicioIngreso',
+            'Paciente',
+            'HisAtencion',
+        ])
+        ->when($request->IdCuenta, function($q) use($request) {
+            return $q->where('IdCuentaAtencion', $request->IdCuenta);
+        })
+        ->when($request->IdServicio, function($q) use($request) {
+            return $q->where('IdServicioIngreso', $request->IdServicio);
+        })
+        ->when($request->FechaAtencion, function($q) use($request) {
+            return $q->whereDate('FechaIngreso', $request->FechaAtencion);
+        })
+        ->whereNotNull('FechaEgreso')
+        ->where('IdTipoServicio',TipoServicio::CONSULTA_EXTERNA)
+        ->orderBy('FechaIngreso', 'desc')
+        ->orderBy('HoraIngreso', 'desc')
+        ->paginate($request->itemsPerPage?? 10);
+
+        return BuscarAtencionResource::collection($data);
+    }
+
 }

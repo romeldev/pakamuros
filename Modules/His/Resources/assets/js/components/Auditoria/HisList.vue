@@ -23,6 +23,12 @@
                 <v-icon left>mdi-calendar-outline</v-icon>
                 Consultar Periodo
             </v-btn>
+            <v-btn small color="primary" rounded class="ml-3"
+                @click="$refs.SeleccionarAtencion.open()"
+            >
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
+            </v-btn>
 
         </v-card-title>
         <v-card-text class="px-0 py-0">
@@ -221,6 +227,7 @@
 
         <ListarPeriodosHis ref="ListarPeriodos" />
         <ConsultarPeriodoHis ref="ConsultarPeriodo" />
+        <SeleccionarAtencion ref="SeleccionarAtencion" @selected="clickCrud('create', $event, null, meta )" />
         <v-overlay :value="isSending" relative>
             <div>
                 <v-progress-circular indeterminate size="40" color="primary"></v-progress-circular>
@@ -234,13 +241,14 @@
 import { mapState } from 'vuex'
 import ConsultarPeriodoHis from '../Common/ConsultarPeriodoHis.vue';
 import ListarPeriodosHis from '../Common/ListarPeriodosHis.vue';
-
+import SeleccionarAtencion from './SeleccionarAtencion.vue';
 
 
 export default {
     components: {
         ListarPeriodosHis,
         ConsultarPeriodoHis,
+        SeleccionarAtencion,
     },
 
     data() {
@@ -468,6 +476,10 @@ export default {
                 this.isSending = false
             }
         },
+
+        handelSelected(){
+
+        }
 
     }
 }
