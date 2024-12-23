@@ -94,6 +94,15 @@ class Sistema extends ModelSIGH {
             // $path = $this->saveImageLogo($request->Region, 'region');
             // $this->updateValue('IMAGEN.LOGO_REGION', $path);
         }
+        if($request->Cabecera) {
+            $pathCabecera = $this->saveImage($request->Cabecera, 'cabecera');
+            $this->updateValue('IMAGEN.CABECERA', $pathCabecera);
+
+            // $path = $this->saveImageLogo($request->Cabecera, 'region');
+            // $this->updateValue('IMAGEN.LOGO_CABECERA', $path);
+        } elseif ($request->Cabecera === null) {
+            $this->updateValue('IMAGEN.CABECERA', null);
+        }
     }
 
     public function saveConsultaSis($request)
@@ -184,6 +193,7 @@ class Sistema extends ModelSIGH {
             'App' => $this->getImageB64($this->getValue('IMAGEN.APP')),
             'Hospital' => $this->getImageB64($this->getValue('IMAGEN.HOSPITAL')),
             'Region' => $this->getImageB64($this->getValue('IMAGEN.REGION')),
+            'Cabecera' => $this->getImageB64($this->getValue('IMAGEN.CABECERA')),
         ];
     }
 

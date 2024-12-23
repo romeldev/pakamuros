@@ -17,7 +17,7 @@
             <use xlink:href="#check" transform="translate(630 0)" />
             <text>
                 <tspan y="30" font-size="30" font-weight="bold">FECHA CQX:</tspan>
-                <tspan x="700" y="30" font-size="30" font-weight="bold">HC:</tspan>
+                <tspan x="600" y="30" font-size="30" font-weight="bold">N°ARCHIVO:</tspan>
                 <tspan x="1300" y="30" font-size="30" font-weight="bold">SIS:</tspan>
                 <tspan x="0" y="80" font-size="30" font-weight="bold">SERV.PROCEDE:</tspan>
                 <tspan x="900" y="80" font-size="30" font-weight="bold">EMERGENCIA:</tspan>
@@ -27,7 +27,7 @@
                 <tspan x="1300" y="130" font-size="30" font-weight="bold">EDAD:</tspan>
             </text>
             <text>
-                <tspan x="250" y="30" font-size="30">{{ $solicitud->fecha_estimada_qx }}</tspan>
+                <tspan x="250" y="30" font-size="30">{{ $solicitud->fecha_estimada_qx_fmt }}</tspan>
                 <tspan x="800" y="30" font-size="30">{{ $solicitud->NroHistoriaClinica }}</tspan>
                 <tspan x="1400" y="30" font-size="30">{{ optional($solicitud->seguroSis)->SisText }}
                 </tspan>

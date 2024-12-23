@@ -2,7 +2,7 @@
     <v-card outlined>
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
                 v-if="$canItem('Diagnosticos', 'Agregar')"
@@ -35,7 +35,7 @@
                 </template>
                 <template v-slot:[`item.EsActivo`]="{ item }" >
                     <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
-                    <v-icon small color="error" v-else>mdi-check</v-icon>
+                    <v-icon small color="error" v-else>mdi-cancel</v-icon>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -96,6 +96,7 @@ export default {
             headers: [
                 { text: 'CIE10', value: 'CodigoCIE10', width: 80 },
                 { text: 'DESCRIPCIÓN', value: 'Descripcion' },
+                // { text: 'TIPO', value: 'TipoDiagnostico', width: 120, align: 'center' },
                 { text: 'HABILITADO', value: 'EsActivo', width: 120, align: 'center' },
                 { text: 'COD.SIS', value: 'CodigoSis', width: 80, align: 'center' },
                 { text: 'F.VIGENCIA', value: 'FechaInicioVigencia', width: 120, align: 'center' },

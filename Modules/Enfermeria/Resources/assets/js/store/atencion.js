@@ -23,25 +23,19 @@ export default {
         GET_APPNAME: (state) => state.appname,
 
         GET_ESTANCIA_ACTUAL: (state) => {
-            const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion);
-            return [...estancias].sort((a, b) => b.Secuencia - a.Secuencia).at(0) || {}
-            //return [...state.estancias].sort((a, b) => b.Secuencia - a.Secuencia).at(0) || {}
+            return [...state.estancias].sort((a, b) => b.Secuencia - a.Secuencia).at(0) || {}
         },
 
         GET_EVOLUCION_ACTUAL: (state) => {
-            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion);
-            return evoluciones.at(0) ||{}
-            //return state.evoluciones.at(0) ||{}
+            return state.evoluciones.at(0) ||{}
         },
 
         GET_EVOLUCION_CERO: (state) => {
-            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion);
-            return evoluciones.at(-1) ||{}
+            return state.evoluciones.at(-1) ||{}
         },
 
         GET_ESTANCIA_INGRESO: (state) => {
-            const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion);
-            return estancias.at(-1) ||{}
+            return state.estancias.at(-1) ||{}
         }
     },
 

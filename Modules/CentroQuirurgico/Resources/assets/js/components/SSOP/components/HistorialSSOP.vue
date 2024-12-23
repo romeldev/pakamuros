@@ -23,8 +23,8 @@
                     <div :class="record.es_emergencia ? 'red--text' : ''">
                         {{ record.tipoSolicitud }}
                     </div>
-                    Fecha CQX: {{ record.fecha_estimada_qx }} <br>
-                    Fecha Creación: {{ record.created_at }} <br>
+                    Fecha CQX: {{ $moment(record.fecha_estimada_qx, "YYYY-MM-DD").format("DD/MM/YYYY")}} <br>
+                    Fecha Creación: {{ $moment(record.created_at, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }} <br>
                     <v-btn text @click="print(record.id)" color="primary" small outlined>
                         <v-icon left>mdi-printer</v-icon> SOLICITUD
                     </v-btn>
@@ -54,7 +54,7 @@ export default {
         pacienteData() {
             if (this.records.length === 0) return null;
             let paciente = this.records[0];
-            return `H.C: ${paciente.NroHistoriaClinica} - ${paciente.paciente_text}`
+            return `N°Archivo: ${paciente.NroHistoriaClinica} - ${paciente.paciente_text}`
         },
         show() {
             if (this.autoHidden) return this.records.length > 0;

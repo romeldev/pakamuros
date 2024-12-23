@@ -40,7 +40,7 @@
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdCategoria -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="8">
                         <v-autocomplete dense outlined
                             :items="_categorias"
                             label="Categoría"
@@ -50,7 +50,6 @@
                             :error-messages="form.errors.get('IdCategoria')"
                         ></v-autocomplete>
                     </v-col>
-
 
                     <!-- CodigoCIE10 -->
                     <v-col cols="12" sm="4">
@@ -63,7 +62,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- CodigoSis -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             label="Codigo SIS"
                             v-model="form.CodigoSis"
@@ -73,7 +72,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- CodigoExportacion -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             label="Codigo EXP"
                             v-model="form.CodigoExportacion"
@@ -288,7 +287,7 @@ export default {
                 DescripcionMINSA: null,
                 codigoCIEsinPto: null,
                 FechaInicioVigencia: null,
-                EsActivo: null,
+                EsActivo: true,
                 CodigoSis: null,
                 IdTipoActividad: null,
             }),

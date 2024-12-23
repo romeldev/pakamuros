@@ -1,7 +1,15 @@
 <template>
   <v-navigation-drawer style="height: calc(100%) !important; background-color: #124A71; " v-model="drawerLeft"
     :mini-variant="miniVariant" :clipped="clipped" fixed app class="drawer">
-    <v-list-item class="drawer-header" 
+    <div v-if="isDateExceeded">
+        <Tema :snowflakeCount= "30" />
+    </div>
+    <!-- En caso de que la fecha haya pasado, no se renderiza nada o se muestra algo alternativo -->
+    <div v-else>
+      <!-- Podrías dejarlo vacío o mostrar un mensaje -->
+      <!-- <Tema :snowflakeSpeed="0.2" :snowflakeCount="40" :disabled="true" /> -->
+    </div>
+    <v-list-item class="drawer-header"
       style="background-color: #124A71; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 5px;">
       <v-list-item-avatar style="margin-bottom: 4px;"> <!-- Reduce el margen inferior -->
         <v-img src="/img/logo-pakamuros-s.png" max-width="100px" max-height="100px"></v-img>
@@ -18,7 +26,7 @@
       </v-list-item> -->
        <!-- Ajusta el margen superior -->
         <!-- Contenido del menú -->
-     
+
       <v-list-group v-for="(grupo, i) in _grupos" :key="i" :value="false" :no-action="noAction"
         v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
         :class="{ 'active-item': isActiveGroup(item), 'inactive-item': !isActiveGroup(item) }"
@@ -66,14 +74,19 @@
 
 <script>
 import { groupsLeft } from '../config/groups';
-
+import Tema from "./Tema.vue";
 export default {
   props: ["drawer", "miniVariant", "clipped", "noAction"],
+  components: {
+        Tema,
+    },
   data() {
     return {
-      selectedItem: null, // Para controlar el ítem activo
-      activeGroup: null, // Para controlar el grupo activo
-      item: {} // O el valor que sea necesario
+        targetStartDate: new Date(new Date().getFullYear(), 11, 1, 0, 0), // 1 de diciembre a las 00:00 (mes = 11 porque enero es 0)
+        targetEndDate: new Date(new Date().getFullYear() + 1, 0, 1, 0, 0), // 1 de enero a las 00:00
+        selectedItem: null, // Para controlar el ítem activo
+        activeGroup: null, // Para controlar el grupo activo
+        item: {} // O el valor que sea necesario
     };
   },
   computed: {
@@ -91,6 +104,16 @@ export default {
         return grupo;
       });
     },
+    isDateExceeded() {
+            const currentDate = new Date();
+
+            // Establece las fechas sin el año, solo mes y día, por lo que se compara siempre para todos los años.
+            const startDate = new Date(currentDate.getFullYear(), 11, 1, 0, 0); // 1 de diciembre a las 00:00
+            const endDate = new Date(currentDate.getFullYear() + 1, 0, 1, 0, 0); // 1 de enero a las 00:00
+
+            // Compara si la fecha actual está dentro del rango de 1 diciembre a 1 enero
+            return currentDate >= startDate && currentDate <= endDate;
+        }
   },
   methods: {
     isActive(item) {

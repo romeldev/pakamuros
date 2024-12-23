@@ -25,6 +25,7 @@ class TriajeCeResource extends JsonResource
             'Fr' => $this->TriajeFrecRespiratoria,
             'Fc' => $this->TriajeFrecCardiaca,
             'SatO2' => $this->TriajeSaturacion,
+            'Pab' => $this->TriajePab,
             'CondicionMaterna' => $this->CondicionMaterna,
         ];
     }

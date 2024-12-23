@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Modules\Common\Models\Parametro;
 use Illuminate\Support\Facades\Storage;
+use Modules\Common\Models\Sistema;
 
 class SpaController extends Controller
 {
@@ -23,4 +24,10 @@ class SpaController extends Controller
 
         return view('spa', compact('urlLogo'));
     }
+    public function getLogos()
+    {
+        $sistema = new Sistema();
+        return response()->json(['data' => $sistema->Logos]);
+    }
+
 }

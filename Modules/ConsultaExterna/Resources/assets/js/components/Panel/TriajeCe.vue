@@ -32,6 +32,9 @@
                 FC: {{ triaje.Fc }}
             </v-tab>
             <v-tab>
+                PAB: {{ triaje.Pab }}
+            </v-tab>
+            <v-tab>
                 IMC: {{ imc }} {{ nivel? `(${nivel})`: '' }}
             </v-tab>
         </v-tabs>

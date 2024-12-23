@@ -73,7 +73,8 @@
         <v-col cols="9">
             <v-row>
                 <!-- Menu Evolucion -->
-                <v-col cols="12">
+                <v-col cols="12" class="pt-0">
+                    <TriajeEvolucion :triaje="signosVitales"/>
                     <v-bottom-navigation dense
                         v-model="btnNav"
                         color="primary"
@@ -113,10 +114,12 @@
 import { mapGetters, mapState } from 'vuex'
 
 import EvolucionNueva from './../../components/Evolucion/EvolucionNueva.vue'
+import TriajeEvolucion from '../../components/Evolucion/TriajeEvolucion.vue';
 
 export default {
     components: {
-        EvolucionNueva
+        EvolucionNueva,
+        TriajeEvolucion
     },
 
     data() {
@@ -135,13 +138,22 @@ export default {
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
             ],
             IdServicioHospi: 3,
+            IdEvolucion: null,
+        }
+    },
+
+    watch: {
+        '$route.params.IdEvolucion': {
+            immediate: true,
+            handler: function (val) {
+                this.IdEvolucion = val   
+            },
         }
     },
 
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `emer.atencion.evolucion.${menu.name}` === this.$router.currentRoute.name)
-        this.btnNav = menuIndex || 0
-        //this.addEmerHosp()           
+        this.btnNav = menuIndex || 0          
     },
 
     computed: {
@@ -190,6 +202,11 @@ export default {
 
         esHospi(){
             return this.estanciaActual.IdTipoServicio === this.IdServicioHospi
+        },
+
+        signosVitales(){
+            const evolucion = this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
+            return evolucion.SignoVital
         }
     },
 
@@ -220,7 +237,6 @@ export default {
         },
 
         handleEvolucionNueva(data) {
-            // console.log('handleEvolucionNueva', data)
 
             // Agregar evolucion al store de la atencion
             this.$store.commit('emergencia/atencion/ADD_EVOLUCION', data)
@@ -236,21 +252,7 @@ export default {
             }
             this.$router.replace(config)
         },
-        /*
-        addEmerHosp(){
-            if(this.estanciasEmerH){
-                this.estancias.push(...this.estanciasEmerH.filter(
-                    (item) => !this.estancias.includes(item)
-                ))
-                this.estancias.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
-            } 
-            if(this.evolucionesEmerH){
-                this.evoluciones.push(...this.evolucionesEmerH.filter(
-                    (item) => !this.evoluciones.includes(item)
-                ))
-                this.evoluciones.sort((a, b) => b.IdAtencion - a.IdAtencion || b.IdEvolucion - a.IdEvolucion);
-            } 
-        }*/
+
     }
 }
 </script>

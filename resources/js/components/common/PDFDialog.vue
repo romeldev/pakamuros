@@ -1,9 +1,9 @@
 <template>
     <v-dialog v-model="dialog" width="80%" scrollable>
         <v-card>
-            <v-btn elevation="0" small @click="closeForm()" color="error" title="Cerrar" fab right top absolute
+            <v-btn elevation="0" style="height: 24px; width: 24px;" @click="closeForm()" color="error" title="Cerrar" fab dark right top absolute
                 class="btn-close">
-                <v-icon color="white">mdi-close</v-icon>
+                <v-icon small>mdi-close</v-icon>
             </v-btn>
             <PDFViewer :url="url" :secondaryToolbar="secondaryToolbar" height="100rem"></PDFViewer>
         </v-card>
@@ -49,7 +49,7 @@ export default {
 .btn-close {
     /* position: fixed; */
     z-index: 10000;
-    top: 0px !important;
-    right: 0px !important;
+    top: 4px !important;
+    right: 4px !important;
 }
 </style>

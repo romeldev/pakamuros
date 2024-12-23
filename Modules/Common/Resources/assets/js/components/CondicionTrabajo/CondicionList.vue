@@ -24,10 +24,22 @@
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         label="Descripcion"
-                        v-model="form.descripcion"
+                        v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="3" md="2">
+                    <v-checkbox dense outlined class="custom-checkbox"
+                        label="Solo Activos"
+                        :true-value="true"
+                        :false-value="null"
+                        v-model="form.Estado"
+                        hide-details="auto"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
+                        @change="getData()"
+                    ></v-checkbox>
                 </v-col>
             </v-row>
 
@@ -41,9 +53,10 @@
         hide-default-footer
         :loading="loading">
 
-          <!-- <template v-slot:[`item.descripcion`]="{ item }">
-            {{ item.descripcion | capitalize }}
-          </template> -->
+                        <template v-slot:[`item.Estado`]="{ item }" >
+                            <v-icon v-if="item.Estado" color="green" small>mdi-check-bold</v-icon>
+                            <v-icon v-if="!item.Estado" color="red" small>mdi-cancel</v-icon>
+                        </template>
 
           <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-menu offset-y>
@@ -110,13 +123,16 @@
       apiResource: '/common/condiciontrabajo', //referencia a mi Routes/web.php
       loading: false,
       headers: [
-        { text: 'Id', value: 'idCondicion' },
-        { text: 'Descripción', value: 'descripcion' },
+        { text: 'ID', value: 'IdCondicionTrabajo', width: 100, align: 'center' },
+        { text: 'Descripción', value: 'Descripcion' },
+        { text: 'Estado', value: 'Estado', align: 'center' },
+        // { text: 'Condición HIS', value: 'IdCondicionHis', align: 'center'  },
         { text: 'Operaciones', value: 'actions', width: 100, align: 'center' },
       ],
       form: new Form({
-        idCondicion: null,
-        descripcion: null,
+        IdCondicionTrabajo: null,
+        Descripcion: null,
+        Estado: null,
       }),
       items: [],
         itemsPerPage: 10,
@@ -169,12 +185,12 @@
       if (action === 'create') {
         this.items.unshift(item)
       } else if (action === 'delete') {
-        const foundIndex = this.items.findIndex(x => x.idCondicion === item.idCondicion)
+        const foundIndex = this.items.findIndex(x => x.IdCondicionTrabajo === item.IdCondicionTrabajo)
         // if (foundIndex !== -1) {
           this.items.splice(foundIndex, 1)
         // }
       } else if (action === 'edit') {
-        const foundIndex = this.items.findIndex(x => x.idCondicion === item.idCondicion);
+        const foundIndex = this.items.findIndex(x => x.IdCondicionTrabajo === item.IdCondicionTrabajo);
         // if (foundIndex !== -1) {
           this.items.splice(foundIndex, 1, item);
         // }
@@ -183,23 +199,11 @@
       }
     },
 
-
-    // async getMeta() {
-    //   try {
-    //     this.loadingMeta = true;
-    //     const params = {
-    //       service: 'getMetaSelectForm',
-    //     };
-    //     const { data } = await this.form.get('/common', { params });
-    //     this.meta = data.data;
-    //     this.loadedMeta = true;
-    //   } catch (error) {
-    //     console.error(error.message);
-    //     this.$toast('error', 'Error al obtener los meta datos');
-    //   } finally {
-    //     this.loadingMeta = false;
-    //   }
-    // },
     } //revisado
   };
-  </script>
+</script>
+<style scoped>
+  .custom-checkbox >>> .v-label {
+      margin-bottom: 0 !important;
+  }
+</style>
