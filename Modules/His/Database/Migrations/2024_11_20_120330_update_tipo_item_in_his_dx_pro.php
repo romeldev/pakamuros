@@ -9,8 +9,8 @@ class UpdateTipoItemInHisDxPro extends Migration
 
     public function up()
     {
-        DB::table('HisDiagnosticos')->update(['TipoItem' => 'CX']);
-        DB::table('HisProcedimientos')->update(['TipoItem' => 'CP']);
+        DB::table('HisDiagnosticos')->where('TipoItem',null)->update(['TipoItem' => 'CX']);
+        DB::table('HisProcedimientos')->where('TipoItem', null)->update(['TipoItem' => 'CP']);
 
     }
 
