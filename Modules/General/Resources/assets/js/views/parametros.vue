@@ -1,5 +1,5 @@
 <template>
-    <Parametros class="pa-3" />
+    <Parametros />
 </template>
 
 <script>

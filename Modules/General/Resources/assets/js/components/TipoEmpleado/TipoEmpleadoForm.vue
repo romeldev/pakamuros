@@ -36,6 +36,7 @@
                         <v-autocomplete dense outlined
                             :items="meta.tiposPersonalSis"
                             :clearable="clearable"
+                            :readonly="readonly"
                             :label="`Codigo (SIS) ${form.TipoEmpleadoSis || ''}`"
                             v-model="form.TipoEmpleadoSis"
                             hide-details="auto"
@@ -61,11 +62,11 @@
                         <v-checkbox outlined dense
                             label="Es Colegiatura"
                             v-model="form.EsColegiatura"
-                            hide-details="auto"
+                            hide-details="auto" class="custom-checkbox"
                             :error="form.errors.has('EsColegiatura')"
                             :error-messages="form.errors.get('EsColegiatura')"
                             :readonly="readonly"
-                            :disabled="readonly"
+                            :clearable="clearable"
                         ></v-checkbox>
                     </v-col>
                     <!-- EsProgramado -->
@@ -73,11 +74,11 @@
                         <v-checkbox outlined dense
                             label="Es Programador"
                             v-model="form.EsProgramado"
-                            hide-details="auto"
+                            hide-details="auto" class="custom-checkbox"
                             :error="form.errors.has('EsProgramado')"
                             :error-messages="form.errors.get('EsProgramado')"
                             :readonly="readonly"
-                            :disabled="readonly"
+                            :clearable="clearable"
                         ></v-checkbox>
                     </v-col>
                 </v-row>
@@ -221,3 +222,8 @@ export default {
     }
 }
 </script>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
+</style>

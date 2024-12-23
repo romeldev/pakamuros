@@ -96,7 +96,7 @@
                             :error="form.errors.has('idTipoComprobante')"
                             :error-messages="form.errors.get('idTipoComprobante')"
                             :clearable="clearable"
-                            :disabled="readonly"
+                            :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
 

@@ -53,7 +53,7 @@
                         v-model="form.Estado"
                         hide-details="auto"
                         color="indigo"
-                        :disabled="disabled"
+                        :readonly="action !='edit'"
                     ></v-switch>
                 </v-col>
             </v-row>
@@ -120,9 +120,6 @@ export default {
   computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
-        },
-        disabled() {
-            return ['delete', 'show', 'create'].includes(this.action)
         },
         clearable() {
             return ['create', 'edit'].includes(this.action)

@@ -28,7 +28,7 @@
                         :error="form.errors.has('IdDepartamento')"
                         :error-messages="form.errors.get('IdDepartamento')"
                         :loading="loadingMeta"
-                        :readonly="idCampo"
+                        :readonly="action !='create'"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="8" sm="9" md="9">

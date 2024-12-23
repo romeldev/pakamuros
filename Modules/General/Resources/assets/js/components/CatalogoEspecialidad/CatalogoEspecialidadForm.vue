@@ -23,7 +23,7 @@
                         <v-text-field dense outlined
                             label="Descripción"
                             v-model="form.Descripcion"
-                            hide-details="auto" clearable
+                            hide-details="auto"
                             :error="form.errors.has('Descripcion')"
                             :error-messages="form.errors.get('Descripcion')"
                             :readonly="readonly"
@@ -32,7 +32,7 @@
                     </v-col>
                     <!-- IdEspecialidadSis -->
                     <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined
                             :items="meta.especialidadesSis"
                             label="Código (SIS)"
                             v-model="form.IdEspecialidadSis"
@@ -41,12 +41,12 @@
                             :error="form.errors.has('IdEspecialidadSis')"
                             :error-messages="form.errors.get('IdEspecialidadSis')"
                             :readonly="readonly"
-                            :disabled="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdEspecialidadRefcon -->
                     <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined
                             :items="meta.especialidadesRefcon"
                             label="Codigo (REFCON)"
                             v-model="form.IdEspecialidadRefcon"
@@ -55,7 +55,7 @@
                             :error="form.errors.has('IdEspecialidadRefcon')"
                             :error-messages="form.errors.get('IdEspecialidadRefcon')"
                             :readonly="readonly"
-                            :disabled="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
                 </v-row>

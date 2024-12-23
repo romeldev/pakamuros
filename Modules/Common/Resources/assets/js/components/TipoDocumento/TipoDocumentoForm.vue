@@ -24,7 +24,7 @@
                             :error="form.errors.has('IdDocIdentidad')"
                             :error-messages="form.errors.get('IdDocIdentidad')"
                             :loading="loadingMeta"
-                            :readonly="idCampo()"
+                            :readonly="action !='create'"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="8" sm="8" md="8">
@@ -86,7 +86,7 @@
                             :error="form.errors.has('CodigoHIS')"
                             :error-messages="form.errors.get('CodigoHIS')"
                             :clearable="clearable"
-                            :disabled="readonly"
+                            :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
                     <v-col cols="6" sm="6" md="6">
@@ -99,7 +99,7 @@
                             :error="form.errors.has('CodigoSIS')"
                             :error-messages="form.errors.get('CodigoSIS')"
                             :clearable="clearable"
-                            :disabled="readonly"
+                            :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
                     <v-col cols="6" sm="6" md="6">
@@ -112,7 +112,7 @@
                             :error="form.errors.has('CodigoRefcon')"
                             :error-messages="form.errors.get('CodigoRefcon')"
                             :clearable="clearable"
-                            :disabled="readonly"
+                            :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
                     <v-col cols="6" sm="6" md="6">
@@ -230,11 +230,6 @@ export default {
                 this.form.reset()
                 this.dialog = false
             },
-
-            idCampo() {
-                return ['delete', 'show', 'edit'].includes(this.action)
-            },
-
             async getMeta() {
                 try {
                     this.loadingMeta = true

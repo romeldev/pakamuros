@@ -76,7 +76,7 @@ export default {
     data() {
         return {
             icon: 'mdi-magnify',
-            title: 'SERVICIOS',
+            title: 'Servicios',
             apiResource: '/common/search/serviciosPaquetes',
             loading: false,
             dialog: false,

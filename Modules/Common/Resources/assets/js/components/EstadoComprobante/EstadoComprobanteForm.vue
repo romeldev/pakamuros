@@ -28,7 +28,7 @@
                         :error="form.errors.has('IdEstadoComprobante')"
                         :error-messages="form.errors.get('IdEstadoComprobante')"
                         :loading="loadingMeta"
-                        :readonly="idCampo"
+                        :readonly="action !='create'"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="8" sm="9" md="9">
@@ -94,9 +94,6 @@ export default {
         },
         clearable() {
             return ['create', 'edit'].includes(this.action)
-        },
-        idCampo() {
-            return ['delete', 'show', 'edit'].includes(this.action)
         },
     },
 

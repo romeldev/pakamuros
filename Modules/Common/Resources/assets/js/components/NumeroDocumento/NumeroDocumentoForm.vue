@@ -21,7 +21,7 @@
 
                     <!-- IdCajaCaja -->
                     <v-col cols="12" sm="6" md="6">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined
                             :items="meta.CajaCaja"
                             label="Caja"
                             v-model="form.IdCaja"
@@ -29,12 +29,12 @@
                             :error="form.errors.has('IdCaja')"
                             :error-messages="form.errors.get('IdCaja')"
                             :readonly="readonly"
-                            :disabled="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdTipoComprobante-->
                     <v-col cols="12" sm="6" md="6">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined
                             :items="meta.TipoComprobante"
                             label="Tipo de Comprobante"
                             v-model="form.IdTipoComprobante"
@@ -42,7 +42,7 @@
                             :error="form.errors.has('IdTipoComprobante')"
                             :error-messages="form.errors.get('IdTipoComprobante')"
                             :readonly="readonly"
-                            :disabled="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
 
@@ -52,7 +52,7 @@
                         <v-text-field dense outlined
                             label="N° de Serie"
                             v-model="form.NroSerie"
-                            hide-details="auto" clearable
+                            hide-details="auto"
                             :error="form.errors.has('NroSerie')"
                             :error-messages="form.errors.get('NroSerie')"
                             :loading="loadingMeta"
@@ -65,7 +65,7 @@
                         <v-text-field dense outlined
                             label="N° de Documento"
                             v-model="form.NroDocumento"
-                            hide-details="auto" clearable
+                            hide-details="auto"
                             :error="form.errors.has('NroDocumento')"
                             :error-messages="form.errors.get('NroDocumento')"
                             :loading="loadingMeta"
@@ -79,7 +79,7 @@
                         <v-text-field dense outlined
                             label="N° de Documento Inicial"
                             v-model="form.NroDocumentoInicial"
-                            hide-details="auto" clearable
+                            hide-details="auto"
                             :error="form.errors.has('NroDocumentoInicial')"
                             :error-messages="form.errors.get('NroDocumentoInicial')"
                             :loading="loadingMeta"
@@ -92,7 +92,7 @@
                         <v-text-field dense outlined
                             label="N° de Documento Final"
                             v-model="form.NroDocumentoFinal"
-                            hide-details="auto" clearable
+                            hide-details="auto"
                             :error="form.errors.has('NroDocumentoFinal')"
                             :error-messages="form.errors.get('NroDocumentoFinal')"
                             :loading="loadingMeta"
@@ -111,7 +111,7 @@
                             :false-value="0"
                             :error="form.errors.has('SeImprime')"
                             :error-messages="form.errors.get('SeImprime')"
-                            :disabled="readonly"
+                            :readonly="readonly"
                         ></v-checkbox>
                     </v-col>
                     <!-- facturaSinIGV PUEDES MOSTRARLA SI GUSTAS-->
@@ -125,7 +125,7 @@
                             hide-details="auto"
                             :error="form.errors.has('FacturaSinIGV')"
                             :error-messages="form.errors.get('FacturaSinIGV')"
-                            :disabled="readonly"
+                            :readonly="readonly"
                         />
                     </v-col>
                 </v-row>
