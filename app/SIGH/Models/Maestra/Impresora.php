@@ -152,9 +152,33 @@ class Impresora extends ModelBase
 
     public static function reconnect($data)
     {
-        $res = Http::post(config('printserver.url') . '/print/reconnect', $data);
+        $body = [
+            'printers' => collect($data['printers'])->map(function ($printer) {
+                return $printer['name'];
+            })->toArray(),
+            'credentials' => $data,
+        ];
+        unset($body['credentials']['printers']);
+        $res = Http::post(config('printserver.url') . '/print/reconnect', $body);
         if ($res->ok() && $res->status() == 200) {
             return $res->json();
+        } else {
+            $msg =  $res->json();
+            $msg = is_array($msg) ? (isset($msg['message']) ? $msg['message'] : json_encode($msg)) : $msg;
+            throw new \Exception($msg);
+        }
+    }
+
+    public static function sharedByHost($data)
+    {
+        $res = Http::post(config('printserver.url') . '/print/shared-by-host', $data);
+        if ($res->ok() && $res->status() == 200) {
+            $records = $res->json();
+            return collect($records)->map(function ($record) {
+                return [
+                    'name' => $record,
+                ];
+            });
         } else {
             $msg =  $res->json();
             $msg = is_array($msg) ? (isset($msg['message']) ? $msg['message'] : json_encode($msg)) : $msg;
