@@ -8,7 +8,7 @@
             </v-fab-transition>
             <v-card-title>FORMULARIO DE RECONECCIÓN DE IMPRESORA</v-card-title>
             <v-card-text>
-                <v-row>
+                <v-row dense>
                     <v-col cols="12">
                         <v-text-field dense outlined hide-details="auto" label="NOMBRE DE EQUIPO EN RED"
                             v-model="form.hostname" placeholder="HGJ0563" :error-messages="form.errors.get('hostname')"
@@ -27,10 +27,9 @@
                     <v-col cols="12">
                         <v-btn color="success" @click="fetchShared" :loading="form.busy" block>LISTAR IMPRESORAS
                             COMPARTIDAS</v-btn>
-                    </v-col>
-                    <v-col cols="12">
                         <v-data-table dense show-select item-key="name" :headers="headers" :items-per-page="-1"
-                            :items="shared" v-model="form.printers" :footer-props="{ 'items-per-page-options': [-1], }">
+                            :loading="form.busy" :items="shared" v-model="form.printers"
+                            :footer-props="{ 'items-per-page-options': [-1], }">
                         </v-data-table>
                     </v-col>
                 </v-row>
@@ -75,6 +74,12 @@ export default {
             try {
                 let { data } = await this.form.post(url);
                 this.$emit('event:success', data);
+                Swal.fire({
+                    title: "Éxito",
+                    text: "Impresora reconectada correctamente",
+                    icon: "success",
+                    confirmButtonText: "Ok",
+                });
             } catch (error) {
                 this.$toast2('error', error);
             }
