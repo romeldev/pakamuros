@@ -26,8 +26,9 @@ class AddColumIdCondicionHisInTiposCondicionTrabajo extends Migration
         DB::connection('sigh')->table('TiposCondicionTrabajo')->where('Descripcion','Agente comunitario')->update(['IdCondicionHis'=>7]);
         DB::connection('sigh')->table('TiposCondicionTrabajo')->where('Descripcion','Otros (especifique)')->update(['IdCondicionHis'=>8]);
         DB::connection('sigh')->table('TiposCondicionTrabajo')->where('Descripcion','Destacado')->update(['IdCondicionHis'=>9]);
+        DB::connection('sigh')->table('TiposCondicionTrabajo')->where('Descripcion','Locación de servicios')->update(['IdCondicionHis'=>8]);
 
-        DB::connection('sigh')->table('TiposCondicionTrabajo')->insert(['Descripcion'=>'Otra entidad', 'IdCondicionHis'=>10]);
+        DB::connection('sigh')->table('TiposCondicionTrabajo')->insert(['Descripcion'=>'Otra entidad','Estado'=>'1', 'IdCondicionHis'=>10]);
     }
 
     public function down()
