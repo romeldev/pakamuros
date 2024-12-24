@@ -27,7 +27,7 @@ export default {
             to: { name: "soporte.impresoras" }
         },
         {
-            icon: "mdi-progress-wrench",
+            icon: "mdi-archive-edit",
             title: "Fix Atención SIS",
             to: { name: "soporte.sis_atencion_fix" }
         },

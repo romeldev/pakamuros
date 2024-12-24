@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="400"
+        scrollable width="500"
         persistent
     >
         <v-card outlined :loading="loading">
@@ -9,18 +9,19 @@
                 <v-icon left>{{ icon }}</v-icon>
                 {{ _title.toUpperCase() }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
-                <div v-if="cama" class="text-center">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <div v-if="cama" class="text-center alert alert-info" outlined>
                     La cama esta ocupada por el paciente <b>{{ cama.Paciente.ApellidosNombres }}</b>. <br>
                     ¿Desea desocupar la cama?
                 </div>
             </v-card-text>
             <v-card-actions>
-                <v-btn class="primary" block text @click="onSubmit()" :loading="saving">
+                <v-btn class="error" block text @click="onSubmit()" :loading="saving">
                     DESOCUPAR
                 </v-btn>
             </v-card-actions>
