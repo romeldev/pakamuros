@@ -81,7 +81,12 @@ export default {
                     confirmButtonText: "Ok",
                 });
             } catch (error) {
-                this.$toast2('error', error);
+                Swal.fire({
+                    title: "Error",
+                    text: htt_mssg(error),
+                    icon: "error",
+                    confirmButtonText: "Ok",
+                });
             }
         },
         async fetchShared() {
