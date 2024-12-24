@@ -13,6 +13,7 @@ class AtencionHisResource extends JsonResource
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
+            'NumeroAfiliacion' => $this->DatosAdicionales->SisFiliacion->NroAfiliacion ?? null,
             'HoraIngreso' => $this->HoraIngreso,
             'FechaIngreso' => $this->FechaIngreso,
             'IdServicioIngreso' => $this->IdServicioIngreso,

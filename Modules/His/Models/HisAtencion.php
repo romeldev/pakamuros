@@ -385,6 +385,7 @@ class HisAtencion extends ModelBase
 
         $this->IdAtencion       = $request->IdAtencion;
         $this->IdPaciente       = $request->IdPaciente;
+        $this->NumeroAfiliacion = $request->NumeroAfiliacion;
         $this->IdServicio       = $request->IdServicio;
         $this->IdMedico         = $request->IdMedico;
         $this->IdTipoServicio   = $request->IdTipoServicio;
@@ -508,6 +509,7 @@ class HisAtencion extends ModelBase
         return (Object)[
             'IdAtencion'       => $request['IdAtencion'],
             'IdPaciente'       => $request['IdPaciente'],
+            'NumeroAfiliacion' => $request['NumeroAfiliacion'],
             'IdServicio'       => $request['IdServicioIngreso'],
             'IdMedico'         => $request['IdMedicoIngreso'],
             'IdTipoServicio'   => $request['IdTipoServicio'],

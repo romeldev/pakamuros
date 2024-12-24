@@ -38,7 +38,7 @@ class HisDestroyRequest extends FormRequest
     public function validarEstadoRegistro($validator)
     {   
         if( $this->His->IdEstado != HisEstado::ABIERTO){
-            $message = "El registro ya no puede ser eliminado está con estado <<".$this->His->Estado->Descripcion.">>";
+            $message = "El registro ya no puede ser eliminado, tiene estado <<".$this->His->Estado->Descripcion.">>";
             $validator->errors()->add('message', $message);
             return false;
         }

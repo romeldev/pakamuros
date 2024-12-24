@@ -10,8 +10,8 @@
         $Dia = $his->FechaIngreso->format('d');
         $puerpera = '';
         $Gestante = '';
-        $Financiamiento = $his->IdFormaPago;
-        $Etnia = $his->Etnia->IdEtniaSis;
+        $IdFinanciamiento = $his->IdFinanciamiento;
+        $Etnia = $his->IdEtnia;
         
         $ApellidosNombres = $his->ApellidoPaterno.' '.$his->ApellidoMaterno.' '.$his->PrimerNombre;
         $NroDocumento = $his->NroDocumento;
@@ -68,7 +68,7 @@
                 '_NroDocumento' => $NroDocumento,
                 '_NroHistoria' => $NroHistoria,
                 
-                '_Financiamiento' => $Financiamiento,
+                '_Financiamiento' => $IdFinanciamiento,
                 '_Etnia' => $Etnia,
         
                 '_Edad' => $Edad,

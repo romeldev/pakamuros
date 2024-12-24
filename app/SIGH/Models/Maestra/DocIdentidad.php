@@ -28,6 +28,7 @@ class DocIdentidad extends ModelSIGH {
         'IdDocIdentidad' => 'integer',
         'CodigoSIS' => 'integer',
         'CodigoRefcon' => 'integer',
+        'CodigoHIS' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)

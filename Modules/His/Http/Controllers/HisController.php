@@ -161,6 +161,7 @@ class HisController extends Controller
             ->whereRaw("CONCAT(CONVERT(VARCHAR, Atenciones.FechaIngreso, 23), ' ', Atenciones.HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
             ->with([
                 //'FuenteFinanciamiento',
+                'DatosAdicionales.SisFiliacion',
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
@@ -182,10 +183,12 @@ class HisController extends Controller
                 'OtrasActividades.HisLab2',
                 'OtrasActividades.HisLab3',
             ])
-            ->orderBy('Atenciones.FechaIngreso')->get();
+            ->orderBy('Atenciones.FechaIngreso')
+            ->orderBy('Atenciones.HoraIngreso')
+            ->get();
 
             $atenciones = $atenciones->filter(function ($atencion) {
-                return $atencion->HisAtencion === null;
+                return $atencion->HisAtencion->Id === null;
             });
 
         return AtencionHisResource::collection($atenciones);
@@ -278,6 +281,7 @@ class HisController extends Controller
             ->with([
                 'DistritoProcedencia.Provincia.Departamento',
                 'Etnia',
+                //'Fiananciador',
                 'Diagnosticos',
                 'Procedimientos',
                 'Diagnosticos.HisLab',

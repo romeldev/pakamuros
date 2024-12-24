@@ -68,7 +68,7 @@ class DetalleHisResource extends JsonResource
                                     ],
 
                                     
-            'NumeroAfiliacion' => $this->NumeroAfiliacion,//$this->Atencion->DatosAdicionales->sisFiliacion->NroAfiliacion,
+            'NumeroAfiliacion' => $this->NumeroAfiliacion ?? optional($this->Atencion->DatosAdicionales->sisFiliacion)->NroAfiliacion,
             'FechaIngreso' => $this->FechaIngreso,
             'HoraIngreso'  => $this->HoraIngreso,
             'EstadoRegistro' => $this->EstadoRegistro,
@@ -80,7 +80,7 @@ class DetalleHisResource extends JsonResource
             'Componente' => $this->Componente,
             'FechaUltimaRegla' => $this->FechaUltimaRegla,
             'IdCondicionGestante' => $this->IdCondicionGestante,
-            'IdPais' => $this->IdPais,
+            'IdPais' => $this->IdPais ?? $this->Paciente->IdPaisDomicilio,
             'IdFlag' => $this->IdFlag,
             'IdEstado' => $this->IdEstado,
             'IdCitaMinsa' => $this->IdCitaMinsa,

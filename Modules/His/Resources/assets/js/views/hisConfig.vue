@@ -116,7 +116,7 @@
                       <v-chip x-small color="teal" text-color="white">
                         {{ item.IdAtencion }}
                       </v-chip>  
-                      {{ $moment(item.FechaIngreso).format('DD/MM/YYYY') }}
+                      {{ $moment(item.FechaIngreso).format('DD/MM/YYYY') }} {{ item.HoraIngreso }}
                       <span v-if="sinActividad.includes(item.IdAtencion)" class="red--text">Atención sin actividades</span>
                     </td>
                     <td colspan="9" class="text-left"> (*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento/*, "YYYY-MM-DD"*/).format('DD/MM/YYYY') }} 
