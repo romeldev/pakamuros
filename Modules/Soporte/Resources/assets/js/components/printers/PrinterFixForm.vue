@@ -22,6 +22,9 @@
                     <v-col cols="12">
                         <v-text-field dense outlined hide-details="auto" label="CONTRASEÑA DE ACCESO EN RED"
                             v-model="form.password" placeholder="PEPAPIG1411"
+                            :append-icon="form.showPassword ? 'mdi-eye' : 'mdi-eye-off'"
+                            :type="form.showPassword ? 'text' : 'password'"
+                            @click:append="form.showPassword = !form.showPassword"
                             :error-messages="form.errors.get('password')" clearable />
                     </v-col>
                     <v-col cols="12">
@@ -54,6 +57,7 @@ export default {
             hostname: null,
             user: null,
             password: null,
+            showPassword: false,
         }),
         headers: [
             { text: 'IMPRESORAS COMPARTIDAS', value: 'name' },
