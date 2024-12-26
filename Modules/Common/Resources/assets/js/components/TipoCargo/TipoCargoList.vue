@@ -99,7 +99,7 @@ export default {
             apiResource: '/common/tipocargo', //referencia a mi Routes/web.php
             loading: false,
             headers: [
-                { text: 'ID', value: 'idTipoCargo', width: 80, align: 'center' },
+                { text: 'ID', value: 'idTipoCargo', width: 100, align: 'center' },
                 { text: 'Descripción', value: 'Cargo' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
