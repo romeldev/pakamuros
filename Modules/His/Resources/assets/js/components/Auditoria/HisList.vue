@@ -177,25 +177,25 @@
                         </template>
                         <v-list dense class="py-0">
                             
-                            <v-list-item @click="clickCrud('show', item, index, meta )" v-if="auditorConsultar">
+                            <v-list-item @click="clickCrud('show', item, index)" v-if="auditorConsultar">
                                 <v-list-item-title>
                                     <v-icon left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index, meta )" v-if="auditorModificar && !(item.Estado.Id == 3 || item.IdCitaMinsa)">
+                            <v-list-item @click="clickCrud('edit', item, index)" v-if="auditorModificar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index, meta )" v-if="auditorEliminar && !(item.Estado.Id == 3 || item.IdCitaMinsa)">
+                            <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa)">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete-actividad', item, index, meta )" v-if="auditorEliminar && item.Estado.Id == 3 && item.IdCitaMinsa">
+                            <v-list-item @click="clickCrud('delete-actividad', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
                                 <v-list-item-title>
                                     <v-icon left>mdi-folder-remove</v-icon>
                                     Eliminar Actividad
@@ -288,6 +288,7 @@ export default {
             ],
 
             items: [],
+            estadoEnviado: 3,
 
             synchronizing: [],
 
@@ -305,15 +306,15 @@ export default {
             loadingMeta: false,
             meta: {
                 servicios: [],
-                tiposDocumento: [],
-                etnias: [],
-                condiciones: [],
-                tiposEdad: [],
-                financiadores: [],
-                tiposSexo: [],
-                paises: [],
-                condicionesEmpleado: [],
-                profesiones: [],
+                //tiposDocumento: [],
+                //etnias: [],
+                //condiciones: [],
+                //tiposEdad: [],
+                //financiadores: [],
+                //tiposSexo: [],
+                //paises: [],
+                //condicionesEmpleado: [],
+                //profesiones: [],
                 hisEstados: [],
                 tiposServicio: [],
                 especialidades: [],
@@ -324,14 +325,8 @@ export default {
     },
 
     mounted() {
-
-        /*if(this.$route.query.IdCuenta) {
-            this.form.IdCuenta = this.$route.query.IdCuenta
-        }*/
         this.getData()
         this.getMeta()
-        //console.log('tipos::'+JSON.stringify(this.especialidades))
-        
     },
 
     computed:{
@@ -423,7 +418,7 @@ export default {
             try {
                 this.loadingMeta = true
                 const params = {
-                    service: 'getMetaHisForm',
+                    service: 'getMetaHisList',
                 }
                 const {data} = await axios.get(`/his/common`, {params})
                 this.meta = data

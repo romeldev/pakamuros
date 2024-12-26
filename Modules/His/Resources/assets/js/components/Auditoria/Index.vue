@@ -29,12 +29,12 @@ export default {
     },
 
     methods: {
-        handleClickCrud({action, item, meta}){
+        handleClickCrud({action, item}){
             /*if(action=='create'){
                 this.$refs.SeleccionarAtencion.open()
             }else{*/
             
-                this.$refs.ResourceForm.open({action, item, meta})
+                this.$refs.ResourceForm.open({action, item})
             //}
         },
 

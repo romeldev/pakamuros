@@ -49,4 +49,10 @@ class CommonController extends Controller
         $data['hisEstados'] = HisEstado::DisplaySelect();
         return response()->json($data);
     }
+
+    public function getMetaHisList(){
+
+        $data['hisEstados'] = HisEstado::DisplaySelect();
+        return response()->json($data);
+    }
 }

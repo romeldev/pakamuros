@@ -187,10 +187,11 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import HisCabecera from './HisCabecera.vue'
 import HisObservacion from './HisObservacion.vue'
 import HisActividades from './HisActividades.vue'
-import HisExamenFisico from './HisExamenFisico.vue';
+import HisExamenFisico from './HisExamenFisico.vue'
 
 export default {
     components: {
@@ -313,8 +314,15 @@ export default {
             codigosPrestacionales: [],
         }
     },
+    mounted(){
+        this.getMeta()
+    },
 
     computed: {
+
+        ...mapState({
+            servicios: state => state.repo.maestras.servicios,
+        }),
 
         readonly() {
             let estado = this.form.IdEstado == 3 || this.form.IdCitaMinsa
@@ -352,21 +360,21 @@ export default {
             this.$refs.FuaObservaciones.open()
         },
 
-        async open({action, item, meta, payload}){
-            
-            this.meta = meta
-            
-            if (this.$refs.HisCabecera) {
-                this.$refs.HisCabecera.clearBuscadorMedico();
-            } 
-            
+        async open({action, item}){
+
+            this.dialog = true
             this.form.clear()
             this.form.reset()
-            this.dialog = true
             this.action=action
             this.tab = 0
 
-            if(!this.loadedMeta) //this.getMeta()
+            if(!this.loadedMeta) await this.getMeta()
+            
+            if (this.$refs.HisCabecera) {
+                this.$refs.HisCabecera.clearBuscadorMedico()
+            } 
+            
+           
 
             if(action=='create' || action=='preview'){
                 await this.buildItem(item.IdAtencion) //801148
@@ -403,6 +411,8 @@ export default {
         },
 
         async getItem(IdHis) {
+            console.log('ingreso item')
+            
             try {
                 this.loading = true
                 const {data} = await axios.get(`${this.apiResource}/${IdHis}`)
@@ -481,6 +491,26 @@ export default {
                     this.tab = 0
                     return
                 }
+            }
+        },
+
+        async getMeta() {
+            try {
+                this.loading = true
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaHisForm',
+                }
+                const {data} = await axios.get(`/his/common`, {params})
+                this.meta = data
+                this.meta.servicios = this.servicios
+                this.loadedMeta = true
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos meta')
+            } finally {
+                this.loadingMeta = false
+                this.loading = false
             }
         },
     }
