@@ -22331,9 +22331,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _AdmisionHistorial_vue_vue_type_template_id_6c74eb6c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AdmisionHistorial.vue?vue&type=template&id=6c74eb6c&scoped=true& */ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=template&id=6c74eb6c&scoped=true&");
 /* harmony import */ var _AdmisionHistorial_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AdmisionHistorial.vue?vue&type=script&lang=js& */ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _AdmisionHistorial_vue_vue_type_style_index_0_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./AdmisionHistorial.vue?vue&type=style&index=0&id=6c74eb6c&scoped=true&lang=css& */ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=0&id=6c74eb6c&scoped=true&lang=css&");
-/* harmony import */ var _AdmisionHistorial_vue_vue_type_style_index_1_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css& */ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -22342,7 +22340,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_4__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _AdmisionHistorial_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
   _AdmisionHistorial_vue_vue_type_template_id_6c74eb6c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
   _AdmisionHistorial_vue_vue_type_template_id_6c74eb6c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
@@ -22386,22 +22384,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdmisionHistorial_vue_vue_type_style_index_0_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AdmisionHistorial.vue?vue&type=style&index=0&id=6c74eb6c&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=0&id=6c74eb6c&scoped=true&lang=css&");
 /* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdmisionHistorial_vue_vue_type_style_index_0_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdmisionHistorial_vue_vue_type_style_index_0_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
 /* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdmisionHistorial_vue_vue_type_style_index_0_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdmisionHistorial_vue_vue_type_style_index_0_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-
-
-/***/ }),
-
-/***/ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css&":
-/*!********************************************************************************************************************************************************!*\
-  !*** ./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css& ***!
-  \********************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdmisionHistorial_vue_vue_type_style_index_1_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdmisionHistorial_vue_vue_type_style_index_1_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdmisionHistorial_vue_vue_type_style_index_1_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdmisionHistorial_vue_vue_type_style_index_1_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdmisionHistorial_vue_vue_type_style_index_1_id_6c74eb6c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
 
 
 /***/ }),
@@ -262320,6 +262302,10 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
+  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
   }, [_c("v-card", {
     attrs: {
       outlined: ""
@@ -262385,7 +262371,7 @@ var render = function render() {
       },
       expression: "form.Interconsulta"
     }
-  }) : _vm._e()], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+  }) : _vm._e()], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "6"
@@ -263265,14 +263251,10 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
+    staticClass: "card-fixed-size",
     attrs: {
       outlined: "",
       loading: _vm.loading
-    }
-  }, [_c("v-card", {
-    staticClass: "card-fixed-size",
-    attrs: {
-      outlined: ""
     }
   }, [_c("v-card-subtitle", {
     staticClass: "d-flex py-2"
@@ -263315,7 +263297,7 @@ var render = function render() {
         }, [_vm._v("Atendido")]) : _vm._e()], 1)], 1)], 1)];
       }
     }])
-  })], 1)], 1)], 1);
+  })], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -263545,13 +263527,8 @@ var render = function render() {
     attrs: {
       outlined: ""
     }
-  }, [_c("v-card", {
-    staticClass: "card-fixed-size",
-    attrs: {
-      outlined: ""
-    }
   }, [_c("v-card-text", {
-    staticClass: "pa-0"
+    staticClass: "pa-0; card-fixed-size"
   }, [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
@@ -263652,7 +263629,7 @@ var render = function render() {
       src: "/img/avatar3.png",
       width: "100%"
     }
-  })])], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("BuscarPaciente", {
+  })])], 1)], 1)], 1)], 1), _vm._v(" "), _c("BuscarPaciente", {
     ref: "BuscarPaciente",
     on: {
       "click:select": function clickSelect($event) {
@@ -413966,26 +413943,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.v-list-item__content[data-v-6c74eb6c] {\n    padding: 0px 0px 0px 0px !important;\n}\n", ""]);
-
-// exports
-
-
-/***/ }),
-
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css&":
-/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css& ***!
-  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
-// imports
-
-
-// module
-exports.push([module.i, "\n.card-fixed-size[data-v-6c74eb6c] {\r\n  height: 200px; /* Define una altura fija para ambas tarjetas */\r\n  display: flex;\r\n  flex-direction: column;\r\n  justify-content: space-between;\n}\r\n", ""]);
+exports.push([module.i, "\n.v-list-item__content[data-v-6c74eb6c] {\n        padding: 0px 0px 0px 0px !important;\n}\n.card-fixed-size[data-v-6c74eb6c] {\n  height: 200px; /* Define una altura fija para ambas tarjetas */\n}\n", ""]);
 
 // exports
 
@@ -414023,7 +413981,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.card-fixed-size[data-v-2a17993e] {\r\n  height: 200px; /* Define una altura fija para ambas tarjetas */\r\n  display: flex;\r\n  flex-direction: column;\r\n  justify-content: space-between;\n}\r\n", ""]);
+exports.push([module.i, "\n.card-fixed-size[data-v-2a17993e] {\r\n  height: 200px; /* Altura fija en inicio */\r\n  width: 100%; /* Ocupa todo el ancho disponible */\r\n  padding: 10px;\r\n  box-sizing: border-box; /* Incluye el padding dentro del tamaño total */\r\n  display: flex;\r\n  flex-direction: column; /* Alinea los elementos verticalmente */\r\n  justify-content: flex-start; /* Alinea el contenido desde el inicio */\r\n  overflow: visible; /* Permite que el contenido se expanda sin ocultarse */\r\n  word-wrap: break-word; /* Permite que las palabras largas se ajusten */\r\n  word-break: break-word; /* Divide las palabras largas si es necesario */\r\n  white-space: normal; /* Permite que el texto pase a nuevas líneas */\n}\r\n\r\n/* Media query para pantallas más pequeñas */\n@media (max-width: 768px) {\n.card-fixed-size[data-v-2a17993e] {\r\n    height: auto; /* Permite que el contenedor crezca si el texto lo requiere */\n}\n}\r\n", ""]);
 
 // exports
 
@@ -493488,36 +493446,6 @@ if(false) {}
 
 
 var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AdmisionHistorial.vue?vue&type=style&index=0&id=6c74eb6c&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=0&id=6c74eb6c&scoped=true&lang=css&");
-
-if(typeof content === 'string') content = [[module.i, content, '']];
-
-var transform;
-var insertInto;
-
-
-
-var options = {"hmr":true}
-
-options.transform = transform
-options.insertInto = undefined;
-
-var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
-
-if(content.locals) module.exports = content.locals;
-
-if(false) {}
-
-/***/ }),
-
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css&":
-/*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css& ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-
-var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionHistorial.vue?vue&type=style&index=1&id=6c74eb6c&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 

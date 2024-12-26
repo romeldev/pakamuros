@@ -1,7 +1,7 @@
 <template>
     
-    <v-card outlined :loading="loading">
-        <v-card outlined class="card-fixed-size">
+    <v-card outlined :loading="loading" class=" card-fixed-size">
+       
          <v-card-subtitle class="d-flex py-2">
             <b>HISTORIAL</b>
             <v-spacer></v-spacer>
@@ -49,7 +49,7 @@
             </v-virtual-scroll>
         </v-card-text>
     </v-card>
-    </v-card>
+   
 
 </template>
 
@@ -81,16 +81,13 @@ export default {
 }
 </script>
 
+
 <style scoped>
-    .v-list-item__content {
+  .v-list-item__content {
         padding: 0px 0px 0px 0px !important;
     }
-</style>
-<style scoped>
 .card-fixed-size {
   height: 200px; /* Define una altura fija para ambas tarjetas */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  
 }
 </style>

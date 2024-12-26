@@ -173,6 +173,37 @@
                                                 ></v-select>
                                             </v-col>
                                             <v-col cols="12">
+                               
+                                      </v-col>
+                                            
+                                            <!-- Edad -->
+                                            <!--v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    label="Edad"
+                                                    v-model="form.Edad"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Edad')"
+                                                    :error-messages="form.errors.get('Edad')"
+                                                ></v-text-field>
+                                            </v-col-->
+                                            <!-- IdTipoEdad -->
+                                            <!--v-col cols="12" sm="6">
+                                                <v-select dense outlined
+                                                    :items="meta.tiposEdad"
+                                                    label="Tipo de edad"
+                                                    v-model="form.IdTipoEdad"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdTipoEdad')"
+                                                    :error-messages="form.errors.get('IdTipoEdad')"
+                                                ></v-select>
+                                            </v-col-->
+                                        </v-row>
+                                    </v-card-text>
+                              
+                                </v-card>
+                                
+                            </v-col>
+                            <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>TIPO ATENCIÓN</b>
@@ -214,32 +245,6 @@
                                                     color="indigo"
                                                 ></v-checkbox>
                                             </v-col>
-                                        </v-row>
-                                    </v-card-text>
-                                </v-card>
-                            </v-col>
-                                            
-                                            <!-- Edad -->
-                                            <!--v-col cols="12" sm="6">
-                                                <v-text-field dense outlined
-                                                    label="Edad"
-                                                    v-model="form.Edad"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('Edad')"
-                                                    :error-messages="form.errors.get('Edad')"
-                                                ></v-text-field>
-                                            </v-col-->
-                                            <!-- IdTipoEdad -->
-                                            <!--v-col cols="12" sm="6">
-                                                <v-select dense outlined
-                                                    :items="meta.tiposEdad"
-                                                    label="Tipo de edad"
-                                                    v-model="form.IdTipoEdad"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('IdTipoEdad')"
-                                                    :error-messages="form.errors.get('IdTipoEdad')"
-                                                ></v-select>
-                                            </v-col-->
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
