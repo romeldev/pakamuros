@@ -1,10 +1,10 @@
 <template>
     <v-dialog
       v-model="dialog"
-      width="800"
+      width="500"
       scrollable
       persistent
-      :fullscreen="$vuetify.breakpoint.smAndDown"
+      :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card outlined>
             <v-card-title>
@@ -21,7 +21,7 @@
                     <v-col cols="12" sm="12" md="12">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Descripción"
                             v-model="form.Cargo"
                             hide-details="auto"
@@ -29,6 +29,7 @@
                             :error-messages="form.errors.get('Cargo')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -93,6 +94,9 @@ export default {
   computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
         }
     },
 

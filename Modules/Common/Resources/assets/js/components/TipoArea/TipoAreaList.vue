@@ -23,7 +23,7 @@
                     <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mt-2 mb-2">
-                    <v-data-table dense
+                    <v-data-table
                         :headers="headers"
                         :items="items"
                         class="elevation-2 rounded"

@@ -4,7 +4,7 @@
       width="600"
       scrollable
       persistent
-      :fullscreen="$vuetify.breakpoint.smAndDown"
+      :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card outlined>
             <v-card-title>
@@ -21,7 +21,7 @@
                     <v-col cols="12">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Nombre"
                             v-model="form.Nombre"
                             hide-details="auto"
@@ -29,11 +29,12 @@
                             :error-messages="form.errors.get('Nombre')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- IdTipoArea -->
                     <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined
                             :items="meta.TiposArea"
                             label="Nivel de Área"
                             v-model="form.IdTipoArea"
@@ -43,11 +44,13 @@
                             :error="form.errors.has('IdTipoArea')"
                             :error-messages="form.errors.get('IdTipoArea')"
                             :loading=loadingMeta
+                            :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdPadre -->
                     <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined
                             :items="meta.TipoPadre"
                             label="Área Padre"
                             v-model="form.IdPadre"
@@ -57,6 +60,8 @@
                             :error="form.errors.has('IdPadre')"
                             :error-messages="form.errors.get('IdPadre')"
                             :loading="loadingMeta"
+                            :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
                 </v-row>
@@ -128,6 +133,9 @@ export default {
     computed: {
             readonly() {
                 return ['delete', 'show'].includes(this.action)
+            },
+            clearable() {
+                return ['create', 'edit'].includes(this.action)
             }
         },
 

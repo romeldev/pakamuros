@@ -1,10 +1,10 @@
 <template>
     <v-dialog
       v-model="dialog"
-      width="800"
+      width="600"
       scrollable
       persistent
-      :fullscreen="$vuetify.breakpoint.smAndDown"
+      :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card outlined>
             <v-card-title>
@@ -21,7 +21,7 @@
                     <v-col cols="12" sm="12" md="12">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Descripción"
                             v-model="form.Descripcion"
                             hide-details="auto"
@@ -29,17 +29,20 @@
                             :error-messages="form.errors.get('Descripcion')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="6" sm="8" md="8">
                         <v-select
                         dense outlined
-                        :items="niveles" clearable
+                        :items="niveles"
                         label="Nivel Jerárquico"
                         v-model="form.Nivel"
                         hide-details="auto"
                         :error="form.errors.has('Nivel')"
                         :error-messages="form.errors.get('Nivel')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                         ></v-select>
                     </v-col>
                     <v-col cols="6" sm="4" md="4">
@@ -51,6 +54,7 @@
                             dense inset hide-details="auto"
                             :error="form.errors.has('Estado')"
                             :error-messages="form.errors.get('Estado')"
+                            :readonly="action !='edit'"
                         ></v-switch>
                     </v-col>
                 </v-row>
@@ -118,6 +122,9 @@ export default {
   computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
         }
     },
 
