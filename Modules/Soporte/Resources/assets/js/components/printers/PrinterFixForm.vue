@@ -85,9 +85,10 @@ export default {
                     confirmButtonText: "Ok",
                 });
             } catch (error) {
+                console.log(error);
                 Swal.fire({
                     title: "Error",
-                    text: htt_mssg(error),
+                    text: this.htt_mssg(error),
                     icon: "error",
                     confirmButtonText: "Ok",
                 });
