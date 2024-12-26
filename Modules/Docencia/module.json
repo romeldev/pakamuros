@@ -1,0 +1,13 @@
+{
+    "name": "Docencia",
+    "alias": "docencia",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Docencia\\Providers\\DocenciaServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

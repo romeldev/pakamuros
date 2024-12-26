@@ -46,6 +46,7 @@ mix.webpackConfig({
             '@moduleReporte':path.resolve(__dirname, 'Modules/Reporte/Resources/assets/js'),
             '@moduleLib':path.resolve(__dirname, 'Modules/Libreria/Resources/assets/js'),
             '@moduleFirma':path.resolve(__dirname, 'Modules/Firma/Resources/assets/js'),
+            '@moduleDocencia': path.resolve(__dirname, 'Modules/Docencia/Resources/assets/js'),
             '@': path.resolve(__dirname, 'resources/js'),
         }
     }

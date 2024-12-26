@@ -7,6 +7,9 @@
             <v-tab href="#tab-padre">
                 Padre
             </v-tab>
+            <v-tab href="#tab-representante">
+                Representante Legal
+            </v-tab>
         </v-tabs>
         <v-tabs-items v-model="tab" class="p-3">
             <v-tab-item value="tab-madre">
