@@ -172,6 +172,11 @@ Route::prefix('common')->group(function() {
     ->parameters(['condiciontrabajo' => 'condiciontrabajo']);
 
     Route::apiResource('tipocargo','TipoCargoController')->parameters(['tipocargo' => 'tipocargo']);
+    Route::apiResource('/tipodocumento','TipoDocumentoController')
+    ->parameters(['tipodocumento' => 'tipodocumento']);
+
+    Route::apiResource('/tipodiagnostico','TipoDiagnosticoController')
+    ->parameters(['tipodiagnostico' => 'tipodiagnostico']);
 
     Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 

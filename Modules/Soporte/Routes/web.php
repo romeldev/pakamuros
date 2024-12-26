@@ -25,6 +25,7 @@ Route::group(['prefix' => 'soporte'], function () {
 
         Route::post('print', 'PrinterController@print');
         Route::post('reconnect', 'PrinterController@reconnect');
+        Route::post('shared-by-host', 'PrinterController@fetchSharedByHost');
         Route::get('ticket-test', 'PrinterController@ticketTest');
         Route::get('test/{printer}', 'PrinterController@test');
         Route::get('printers', 'PrinterController@printers');

@@ -22,7 +22,9 @@ class EmpleadoResource extends JsonResource
             'NroDocumento' => $this->NroDocumento,
             'IdTipoDocumento' => $this->idTipoDocumento,
             'IdTipoEmpleado' => $this->IdTipoEmpleado,
-            'IdCondicionTrabajo' => $this->IdCondicionTrabajo,
+            // 'IdCondicionTrabajo' => $this->IdCondicionTrabajo,
+            'IdCondicionTrabajo' => $this->CondicionEmpleado->Estado === true
+                                  ? $this->IdCondicionTrabajo : null, // O '' si prefieres un valor vacío
             'Activo' => $this->esActivo,
             'pais' => $this->pais,
             'IdAreaTrabajo' => $this->IdAreaTrabajo,
@@ -30,7 +32,8 @@ class EmpleadoResource extends JsonResource
 
             //relaciones
             'TipoDocumento' => $this->TipoDocumento->Descripcion,
-            'CondicionTrabajo' => $this->CondicionEmpleado->Descripcion,
+            'CondicionTrabajo' => $this->CondicionEmpleado->Estado === true
+                                ? $this->CondicionEmpleado->Descripcion : null,
             'TipoEmpleado' => $this->TipoEmpleado->Descripcion,
 
             // Lugares de trabajo asociados

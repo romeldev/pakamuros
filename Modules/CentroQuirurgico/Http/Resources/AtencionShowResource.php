@@ -87,7 +87,7 @@ class AtencionShowResource extends JsonResource
             if ($temps->count() == 0) continue;
             $values[$config->Parametro] = [
                 'Resultado' => $temps->first()->Resultado,
-                'FechaCreacion' => $temps->first()->Examen->FechaCreacion->format('d-m-Y H:i'),
+                'FechaCreacion' => $temps->first()->FechaCreacion->format('d-m-Y H:i'),
             ];
         }
         return $values;

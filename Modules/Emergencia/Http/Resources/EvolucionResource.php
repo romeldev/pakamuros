@@ -54,6 +54,7 @@ class EvolucionResource extends JsonResource
                 'Sato2',
                 'Fc',
                 'Fr',
+                'Pab',
                 'Fecha',
             ]),
 

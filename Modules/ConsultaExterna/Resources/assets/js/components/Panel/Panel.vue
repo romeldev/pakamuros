@@ -44,11 +44,7 @@
 
                     <v-spacer></v-spacer>
 
-                    <Historial ref="Historial" />
-                    <v-btn rounded small @click="$refs.Historial.open()" depressed>
-                        <v-icon left>mdi-history</v-icon>
-                        Historial
-                    </v-btn>
+                    <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                 </v-col>
             </v-row>
         </v-card-subtitle>
@@ -97,6 +93,7 @@ import { mapState } from 'vuex'
 import InfoLine from './InfoLine.vue'
 import TriajeCe from './TriajeCe.vue'
 import Historial from './../Consulta/Historial.vue'
+import atencion from '../../../../../../Emergencia/Resources/assets/js/store/atencion';
 
 export default {
     components: {

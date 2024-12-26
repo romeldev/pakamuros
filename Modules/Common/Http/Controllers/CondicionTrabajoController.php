@@ -16,10 +16,13 @@ class CondicionTrabajoController extends Controller
     public function index(Request $request)
     {
         $data = CondicionTrabajo::query()
-            ->when($request->descripcion, function ($query, $value) {
-                return $query->where('descripcion', 'like', "%$value%");
+            ->when($request->Descripcion, function ($query, $value) {
+                return $query->where('Descripcion', 'like', "%$value%");
             })
-            ->orderBy('idCondicion') //kldfjkldfkldf
+            ->when($request->Estado == true, function ($query) {
+                return $query->where('Estado', true); // Filtra solo activos
+            })
+            ->orderBy('Descripcion') //kldfjkldfkldf
             ->paginate($request->itemsPerPage?? 10);
 
         return CondicionTrabajoResource::collection($data);
@@ -64,7 +67,7 @@ class CondicionTrabajoController extends Controller
     {
         try {
             // Buscar el registro por ID
-            $deleted = CondicionTrabajo::where('idCondicion', $id)->delete();
+            $deleted = CondicionTrabajo::where('IdCondicionTrabajo', $id)->delete();
 
             if ($deleted) {
                 return response()->json(['message' => 'Registro eliminado con éxito.'], 200);

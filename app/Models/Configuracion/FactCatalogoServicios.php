@@ -45,6 +45,7 @@ class FactCatalogoServicios extends ModelSIGH
         'idOpcs' => 'integer',
         'idEstado' => 'integer',
         'idProveedor' => 'integer',
+        'NoCubreSIS' => 'boolean',
     ];
 
     public function puntosCargaPivot()
@@ -68,5 +69,10 @@ class FactCatalogoServicios extends ModelSIGH
             'IdProducto',
             'IdPuntoCarga'
         );
+    }
+
+    public function getTextAttribute()
+    {
+        return "({$this->Codigo}) {$this->Nombre}";
     }
 }

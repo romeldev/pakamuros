@@ -19,7 +19,7 @@
                     <th width="80px">O2</th>
                     <th width="80px">Peso</th>
                     <th width="80px">Talla</th>
-                    <th width="80px">Pab</th>
+                    <th width="80px">PAB</th>
                 </tr>
                 <tr class="text-center" v-if="Object.keys(form.SignoVital).length > 0" style="height: 30px;">
                     <td>

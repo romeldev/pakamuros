@@ -5,6 +5,12 @@ export default {
     title: "General",
     items: [
         {
+            icon: "mdi-medication-outline",
+            title: "Tipo de Diagnóstico",
+            to: { name: "common.tipodiagnostico" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+        {
             icon: "mdi-loupe",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
@@ -175,6 +181,13 @@ export default {
             icon: "mdi-account-switch",
             title: "Tipo de Cargo",
             to: { name: "common.tipocargo" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+
+        {
+            icon: "mdi-card-account-details-outline",
+            title: "Tipo de Documento",
+            to: { name: "common.tipodocumento" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
 

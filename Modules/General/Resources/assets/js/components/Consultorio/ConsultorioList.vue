@@ -16,7 +16,7 @@
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
-         
+
                 <v-col cols="12" sm="4">
                     <v-select dense outlined clearable
                         :items="tiposServicios"
@@ -27,8 +27,12 @@
                     ></v-select>
                 </v-col>
                 <v-col cols="12" sm="4">
+                        <v-autocomplete dense outlined v-model="form.Servicio" :items="meta.servicioList" label="Servicio"
+                            clearable hide-details="auto" @change="getData()"></v-autocomplete>
+                    </v-col>
+                <v-col cols="12" sm="4">
                     <v-text-field dense outlined
-                        type="search"
+                        type="search" clearable
                         placeholder="Nombre"
                         v-model="form.Nombre"
                         hide-details
@@ -123,7 +127,8 @@ export default {
             headers: [
                 { text: 'Código', value: 'Codigo', width: 80 },
                 { text: 'Nombre', value: 'Nombre' },
-               { text: 'Servicio', value: 'Servicio' },
+                { text: 'Tipo Servicio', value: 'tipoServicio' },
+                { text: 'Servicio', value: 'Servicio' },
                 { text: 'Estado', value: 'Activo', width: 70, align: 'center' },
                 { text: 'P.Carga', value: 'EsPuntoCarga', width: 70, align: 'center' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
@@ -133,6 +138,7 @@ export default {
                 Codigo: null,
                 Nombre: null,
                 IdTipoServicio: null,
+                Servicio: null,
             }),
 
             items: [],
@@ -142,6 +148,7 @@ export default {
 
             meta: {
                 tiposFinanciamiento: [],
+                servicioList: [],
             },
             loadedMeta: false,
             loadingMeta: false,
@@ -159,7 +166,7 @@ export default {
     computed: {
         _headers() {
             if(this.form.IdTipoFinanciamiento){
-                return this.headers 
+                return this.headers
             } else {
                 return this.headers.filter(x => x.value != 'Precio')
             }

@@ -4,15 +4,25 @@
         <navegation-drawer-left :drawer.sync="drawer" :clipped.sync="clipped" :miniVariant.sync="miniVariant"
             :noAction.sync="noAction" ></navegation-drawer-left>
 
-        <v-app-bar :clipped-left="clipped" fixed app>
-            <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
-            <v-btn icon @click="$router.push({ name: 'home.logs' })">
+        <v-app-bar :clipped-left="clipped" fixed app :style="{ backgroundImage: 'url(' + logos.Cabecera + ')' }" class="custom-app-bar" >
+            <v-app-bar-nav-icon @click.stop="drawer = !drawer" :style="logos.Cabecera ?
+                'color: white; height: 35px;' : ''"/>
+            <!-- :style="logos.Cabecera ? 'color: white; height: 35px;' : ''" -->
+            <div v-if="isDateExceeded">
+                <Tema :snowflakeSpeed="0.2" :snowflakeCount="40" />
+            </div>
+                <!-- En caso de que la fecha haya pasado, no se renderiza nada o se muestra algo alternativo -->
+            <div v-else>
+                <!-- Podrías dejarlo vacío o mostrar un mensaje -->
+                <!-- <Tema :snowflakeSpeed="0.2" :snowflakeCount="40" :disabled="true" /> -->
+            </div>
+            <v-btn icon @click="$router.push({ name: 'home.logs' })" fab :style="logos.Cabecera ? 'background-color: white; height: 35px; width: 35px;' : ''">
                 <v-icon>mdi-home</v-icon>
             </v-btn>
             <v-toolbar-title>
                 <v-menu bottom offset-y>
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn class="ma-2" v-bind="attrs" v-on="on" text>
+                        <v-btn class="ma-2" v-bind="attrs" v-on="on" text :style="logos.Cabecera ? 'background-color: white; height: 28px;' : ''">
                             <v-icon left dark>mdi-account-circle-outline
                             </v-icon>
                             {{ title }}
@@ -42,7 +52,7 @@
                 </v-menu>
                 <v-menu bottom offset-y :value="showReports">
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn class="ma-2" v-bind="attrs" v-on="on" @click="showReports = true" text>
+                        <v-btn class="ma-2" v-bind="attrs" v-on="on" @click="showReports = true" text :style="logos.Cabecera ? 'background-color: white; height: 28px;' : ''">
                             <v-icon left dark>mdi-file-document</v-icon>
                             REPORTES
                             <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
@@ -136,7 +146,7 @@
                 <v-icon>mdi-refresh</v-icon>
             </v-btn-->
 
-            <v-btn icon @click.stop="rightDrawer = !rightDrawer">
+            <v-btn icon @click.stop="rightDrawer = !rightDrawer" :style="logos.Cabecera ? 'background-color: white; width: 35px; height: 35px; margin-left: 4px; ' : ''">
                 <v-icon>mdi-cog</v-icon>
             </v-btn>
         </v-app-bar>
@@ -202,7 +212,7 @@ import { mapState } from 'vuex';
 
 import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue';
 
-
+import Tema from "./Tema.vue";
 import Clock from "./Clock.vue";
 
 export default {
@@ -213,10 +223,16 @@ export default {
         NavegationDrawerRight,
         GestionCama,
         Clock,
+        Tema,
     },
     props: ["user"],
     data() {
         return {
+            logos: {
+                Cabecera: '' // Aquí se cargará la imagen de fondo
+            },
+            targetStartDate: new Date(new Date().getFullYear(), 11, 1, 0, 0), // 1 de diciembre a las 00:00 (mes = 11 porque enero es 0)
+            targetEndDate: new Date(new Date().getFullYear() + 1, 0, 1, 0, 0), // 1 de enero a las 00:00
             darkTheme: false,
             clipped: false,
             returnPassForm: false,
@@ -224,7 +240,7 @@ export default {
             showPassForm: false,
             VueEnv: "development",
             LaravelEnv: "local",
-            drawer: false,
+            drawer: true,
             fixed: false,
             noAction: false,
             miniVariant: false,
@@ -250,7 +266,7 @@ export default {
         this.ReportGroups = reportOptions;
 
         this.$store.commit('SET_ZOOM', this.zoom);
-
+        this.fetchLogos();
         this.startSocket()
 
         // let pulling = this.$store.state.system?.config?.PrinterPulling || 600000
@@ -268,6 +284,17 @@ export default {
         ...mapState({
             zoom: state => state.config.zoom,
         }),
+        isDateExceeded() {
+            const currentDate = new Date();
+
+            // Establece las fechas sin el año, solo mes y día, por lo que se compara siempre para todos los años.
+            const startDate = new Date(currentDate.getFullYear(), 11, 1, 0, 0); // 1 de diciembre a las 00:00
+            const endDate = new Date(currentDate.getFullYear() + 1, 0, 1, 0, 0); // 1 de enero a las 00:00
+
+            // Compara si la fecha actual está dentro del rango de 1 diciembre a 1 enero
+            return currentDate >= startDate && currentDate <= endDate;
+        }
+
     },
 
     created() {
@@ -285,7 +312,14 @@ export default {
                 this.$store.commit('printer/SET_CONNECTIONS', data)
             })
         },
-
+        async fetchLogos() {
+      try {
+        const response = await axios.get('/common/sistema/logos');
+        this.logos = response.data.data; // Asume que el backend retorna un objeto con las imágenes
+      } catch (error) {
+        console.error('Error al cargar las imágenes:', error);
+      }
+    },
         handleKeyDown(event) {
             //press F3
             if (event.keyCode === 114) {
@@ -347,6 +381,25 @@ export default {
 };
 </script>
 <style scoped>
+.custom-app-bar {
+  position: absolute;
+  background-size: cover;
+  background-position: top;
+}
+
+.custom-app-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* background-image: url('/img/navidad.webp'); */
+  background-size: cover;
+  background-position: top;
+  opacity: 0.8; /* Opacidad de la imagen (0 es completamente transparente, 1 es completamente opaco) */
+  z-index: -1; /* Asegura que la imagen esté detrás del contenido */
+}
 .v-enter-active,
 .v-leave-active {
     transition: opacity 0.3s;
