@@ -2,6 +2,7 @@
 
     <div>
         <v-card outlined>
+            <v-card outlined class="card-fixed-size">
             <v-card-text class="pa-0">
                 <v-row>
                     <v-col cols="12" sm="8">
@@ -73,7 +74,7 @@
                     </v-col>
                 </v-row>
             </v-card-text>
-
+        </v-card>
         </v-card>
 
         <BuscarPaciente ref="BuscarPaciente" 
@@ -151,4 +152,12 @@ export default {
 
 <style>
 
+</style>
+<style scoped>
+.card-fixed-size {
+  height: 200px; /* Define una altura fija para ambas tarjetas */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 </style>
