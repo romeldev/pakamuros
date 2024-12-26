@@ -56,9 +56,9 @@
                         </v-list-item>
                         <v-list-item @click="logout">
                             <v-list-item-action>
-                                <v-icon light>mdi-power-standby</v-icon>
+                                <v-icon light class="error--text">mdi-power-standby</v-icon>
                             </v-list-item-action>
-                            <v-list-item-title>Cerrar sesión</v-list-item-title>
+                            <v-list-item-title class="error--text">Cerrar sesión</v-list-item-title>
                         </v-list-item>
                     </v-list>
                 </v-menu>

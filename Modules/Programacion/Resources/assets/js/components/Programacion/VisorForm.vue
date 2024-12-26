@@ -1,115 +1,103 @@
 <template>
   <v-dialog v-model="dialog" width="1080" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
     <v-card :loading="loading">
-      <v-card-title>
-        <v-icon left v-if="icon">{{ icon }}</v-icon>
-        {{ title }}
-        <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
-          <v-icon>mdi-close</v-icon>
-        </v-btn>
-      </v-card-title>
-      <v-card-text class="pt-3">
-        <v-row>
-          <v-col class="flex" md="3">
+        <v-card-title>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3">
             <v-row>
-              <v-col>
-                <v-select :loading="loadingMeta" :items="meta.periodoOptions" label="Periodo Programación"
-                  hide-details="auto" v-model="form.IdPeriodoProgramacion" :disabled="habilitaSelectores" dense
-                  outlined @change="cambiaPeriodo()">
-                </v-select>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col>
-                <v-select :loading="loadingMeta" :items="meta.departamentoOptions" label="Departamento"
-                  hide-details="auto" v-model="form.IdDepartamento" :disabled="habilitaSelectores" dense outlined
-                  @change="() => {
-    form.IdUps = null;
-    form.IdEspecialidad = null;
-  }">
-                </v-select>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col>
-                <v-select :loading="loadingMeta" :items="_upsDepartamentoHospitalOptions" label="Ups"
-                  hide-details="auto" v-model="form.IdUps" :disabled="habilitaSelectores" dense outlined @change="() => {
-    form.IdEspecialidad = null;
-  }">
-                </v-select>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col>
-                <v-select :loading="loadingMeta" :items="_servicioOptions" label="Servicio" hide-details="auto"
-                  v-model="form.IdEspecialidad" :disabled="habilitaSelectores" dense outlined @change="getData()">
-                </v-select>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col>
-                <v-select :loading="loadingMeta" :items="_medicoOptions" label="Prof. Salud" hide-details="auto"
-                  v-model="form.IdMedico" dense outlined clearable :disabled="!habilitaSelectores" @change="getData()">
-                </v-select>
-              </v-col>
-            </v-row>
+                <v-col cols="12" sm="12" md="4">
+                    <v-row>
+                        <v-col cols="12" sm="6" md="12">
+                            <v-select :loading="loadingMeta" :items="meta.periodoOptions" label="Periodo Programación" clearable
+                            hide-details="auto" v-model="form.IdPeriodoProgramacion" :disabled="habilitaSelectores" dense
+                            outlined @change="cambiaPeriodo()">
+                            </v-select>
+                        </v-col>
+                        <v-col cols="12" sm="6" md="12">
+                            <v-select :loading="loadingMeta" :items="meta.departamentoOptions" label="Departamento" clearable
+                            hide-details="auto" v-model="form.IdDepartamento" :disabled="habilitaSelectores" dense outlined
+                            @change="() => {
+                                    form.IdUps = null;
+                                    form.IdEspecialidad = null;
+                                }">
+                            </v-select>
+                        </v-col>
+                        <v-col cols="12" sm="6" md="12">
+                            <v-select :loading="loadingMeta" :items="_upsDepartamentoHospitalOptions" label="UPS" clearable
+                            hide-details="auto" v-model="form.IdUps" :disabled="habilitaSelectores" dense outlined @change="() => {
+                                    form.IdEspecialidad = null;
+                                }">
+                            </v-select>
+                        </v-col>
+                        <v-col cols="12" sm="6" md="12">
+                            <v-select :loading="loadingMeta" :items="_servicioOptions" label="Consultorio" hide-details="auto" clearable
+                            v-model="form.IdEspecialidad" :disabled="habilitaSelectores" dense outlined @change="getData()">
+                            </v-select>
+                        </v-col>
+                        <v-col cols="12" sm="12" md="12">
+                            <v-select :loading="loadingMeta" :items="_medicoOptions" label="Profesional de la Salud" hide-details="auto"
+                            v-model="form.IdMedico" dense outlined :clearable="clearable" :disabled="!habilitaSelectores" @change="getData()">
+                            </v-select>
+                        </v-col>
+                    </v-row>
+                </v-col>
+                <v-col cols="12" sm="12" md="8">
+                    <v-row>
+                        <v-col>
+                            <v-sheet height="720">
+                            <v-toolbar flat>
+                                <v-btn color="primary" @click="setToday">
+                                    Hoy
+                                </v-btn>
+                                <v-btn fab text small color="grey darken-2" @click="prev">
+                                    <v-icon small> mdi-chevron-left </v-icon>
+                                </v-btn>
+                                <v-btn fab text small color="grey darken-2" @click="next">
+                                    <v-icon small> mdi-chevron-right </v-icon>
+                                </v-btn>
+                                <v-toolbar-title v-if="$refs.calendar">
+                                    {{ $refs.calendar.title }}
+                                </v-toolbar-title>
+                                <v-spacer></v-spacer>
+                            </v-toolbar>
+                            <v-sheet>
+                                <v-row>
+                                    <v-col cols="12" sm="4" md="4">
+                                        <v-select v-model="type" :items="types"  dense  outlined hide-details  class="mr-2" label="Vista"></v-select>
 
-          </v-col>
-          <v-col class="flex" md="9">
-            <v-row>
-              <v-col>
-                <v-sheet height="720">
-                  <v-toolbar flat>
-                    <v-btn outlined class="mr-4" color="grey darken-2" @click="setToday">
-                      Hoy
-                    </v-btn>
-                    <v-btn fab text small color="grey darken-2" @click="prev">
-                      <v-icon small> mdi-chevron-left </v-icon>
-                    </v-btn>
-                    <v-btn fab text small color="grey darken-2" @click="next">
-                      <v-icon small> mdi-chevron-right </v-icon>
-                    </v-btn>                    
-                    <v-toolbar-title v-if="$refs.calendar">
-                      {{ $refs.calendar.title }}
-                    </v-toolbar-title>                                                           
-                    <v-spacer></v-spacer> 
-                  </v-toolbar>
-                  <v-sheet  tile
-                      height="54"
-                      class="d-flex">                      
-                      <v-select v-model="type" :items="types"  dense  outlined hide-details  class="ma-2" label="Vista"></v-select>
-                      <v-select
-                          v-model="mode"
-                          :items="modes"
-                          dense
-                          outlined
-                          hide-details
-                          label="Presentación"
-                          class="ma-2"
-                        ></v-select>
-                        <v-select
-                          v-model="weekday"
-                          :items="weekdays"
-                          dense
-                          outlined
-                          hide-details
-                          label="Distribución de la semana"
-                          class="ma-2"
-                        ></v-select>
-                        <v-spacer></v-spacer>
-                  </v-sheet>
-                  <v-calendar class="mi-calendario" ref="calendar" :now="today" v-model="today" :events="events"
-                    :weekdays="weekday" color="primary" :type="type" :event-overlap-mode="mode" 
-                    event-overlap-threshold="5" @click:date="OnClickDate" @click:event="OnEvent" 
-                    @mousemove:event="OnMoveEvent">
-                  </v-calendar>
-                </v-sheet>
-              </v-col>
+                                    </v-col>
+                                    <v-col cols="12" sm="4" md="4">
+                                        <v-select v-model="mode" :items="modes" dense outlined hide-details label="Presentación" class="mr-2"></v-select>
+
+                                    </v-col>
+                                    <v-col cols="12" sm="4" md="4">
+                                        <v-select v-model="weekday" :items="weekdays" dense outlined hide-details label="Distribución de la semana"></v-select>
+                                    </v-col>
+                                </v-row>
+                                <v-spacer></v-spacer>
+                            </v-sheet>
+                                <v-row>
+                                    <v-col cols="12" sm="12" md="12">
+                                        <v-calendar class="mi-calendario" ref="calendar" :now="today" v-model="today" :events="events"
+                                            :weekdays="weekday" color="primary" :type="type" :event-overlap-mode="mode"
+                                            event-overlap-threshold="5" @click:date="OnClickDate" @click:event="OnEvent"
+                                            @mousemove:event="OnMoveEvent">
+                                        </v-calendar>
+                                    </v-col>
+                                </v-row>
+                            </v-sheet>
+                        </v-col>
+                    </v-row>
+                </v-col>
             </v-row>
-          </v-col>
-        </v-row>
-      </v-card-text>
+        </v-card-text>
       <v-card-actions>
       </v-card-actions>
     </v-card>
@@ -132,7 +120,7 @@ export default {
   data() {
     return {
       icon: "mdi-clipboard-check",
-      title: "Visor - Programación",
+      title: "VISOR - PROGRAMACIÓN",
       dialog: false,
       saving: false,
       loading: false,
@@ -166,30 +154,30 @@ export default {
 
       loadingMeta: false,
       loadedMeta: false,
-      habilitaSelectores: false,     
+      habilitaSelectores: false,
       action: null,
       type: 'week',
       types:[
-        {text:'Mensual', value:'month'}, 
-        {text:'Semanal', value:'week'}, 
-        {text:'Diaria', value:'day'},            
+        {text:'Mensual', value:'month'},
+        {text:'Semanal', value:'week'},
+        {text:'Diaria', value:'day'},
       ],
       mode: 'stack',
       modes: [
-        {text:'Agrupado', value:'stack'}, 
-        {text:'Columnas', value:'column'}, 
-        
+        {text:'Agrupado', value:'stack'},
+        {text:'Columnas', value:'column'},
+
       ],
       weekday: [1, 2, 3, 4, 5, 6, 0],
-      weekdays: [        
+      weekdays: [
         { text: 'Lun - Dom', value: [1, 2, 3, 4, 5, 6, 0] },
         { text: 'Dom - Sab', value: [0, 1, 2, 3, 4, 5, 6] },
         { text: 'Lun - Vie', value: [1, 2, 3, 4, 5] },
         { text: 'Lun, Mie, Vie', value: [1, 3, 5] },
       ],
-      months: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],      
+      months: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
       items: [],
-      events: [],      
+      events: [],
       today: null,
       menu: {
         show: false,
@@ -200,10 +188,10 @@ export default {
       color: '#FFFFFF'
     };
   },
-  mounted() {      
+  mounted() {
     // console.log(this.$moment().format('DD/MM/YYYY'));
   },
-  computed: {      
+  computed: {
     _upsDepartamentoHospitalOptions() {
       return this.meta.upsDepartamentoHospitalOptions.filter(x => x.IdDepartamentosHospital == this.form.IdDepartamento);
     },
@@ -217,6 +205,10 @@ export default {
         });
       });
     },
+
+    clearable() {
+                return ['create', 'edit', 'reprogramar'].includes(this.action)
+            },
   },
 
   methods: {
@@ -243,19 +235,19 @@ export default {
           if (action == 'reprogramar') {
             const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
             this.items.splice(index, 1, item);
-          }          
+          }
           this.cargaEventos();
         } else {
           this.$store.dispatch("SWAL_MESSAGE", {
             title: "PROGRAMACIÓN",
-            message: "El medico esta programado en otro consultorio",
+            message: "El médico esta programado en otro consultorio",
             icon: "warning",
           });
         }
       } else {
         this.$store.dispatch("SWAL_MESSAGE", {
           title: "PROGRAMACIÓN",
-          message: "El consultorio esta ocupado",
+          message: "El consultorio está ocupado",
           icon: "warning",
         });
       }
@@ -277,19 +269,19 @@ export default {
           this.habilitaSelectores = true;
           this.loading = true;
           const itemTemp = JSON.parse(JSON.stringify(item));
-          this.form.fill(itemTemp);          
+          this.form.fill(itemTemp);
         } catch (error) {
-          this.toast("error", "No se pudo recuperar la informacion de turnos.");
+          this.toast("error", "No se pudo recuperar la información de turnos.");
         } finally {
-          this.loading = false;  
+          this.loading = false;
           if (!this.loadingMeta)
             {this.cambiaPeriodo();        }
         }
       }
-      this.getData();       
+      this.getData();
     },
     cambiaPeriodo(){
-      let periodo= this.meta.periodoOptions.filter(x => x.value == this.form.IdPeriodoProgramacion)     
+      let periodo= this.meta.periodoOptions.filter(x => x.value == this.form.IdPeriodoProgramacion)
       this.today= periodo[0] ? periodo[0].text+'-1' : null;
     },
     OnEvent(e) {
@@ -324,7 +316,7 @@ export default {
       let fechaActual = this.$moment().format('YYYY-MM-DD');
       fechaActual = this.$moment(fechaActual, 'YYYY-MM-DD');
       let fechaEvento = this.$moment(e.date, 'YYYY-MM-DD');
-      
+
       if (fechaEvento.isSameOrAfter(fechaActual)) {
         if (this.form.IdPeriodoProgramacion == null) {
           this.$store.dispatch("SWAL_MESSAGE", {
@@ -423,8 +415,8 @@ export default {
       } catch (error) {
         this.$toast("error", error.message);
       } finally {
-        this.loadingMeta = false;  
-        this.cambiaPeriodo();        
+        this.loadingMeta = false;
+        this.cambiaPeriodo();
       }
 
     },
@@ -437,7 +429,7 @@ export default {
             params,
           });
           this.items = data.data;
-          this.cargaEventos();          
+          this.cargaEventos();
         }
 
       } catch (error) {
@@ -445,7 +437,7 @@ export default {
       } finally {
         this.loading = false;
       }
-    },    
+    },
 
     cargaEventos() {
       this.events = [];
@@ -463,7 +455,7 @@ export default {
             fechaFin.add(1, 'days');
           }
           //this.generarColor();
-          
+
           this.events.push({
             name: data[i].NombreMedico,
             start: fechaInicio.format('YYYY-MM-DD HH:mm'),

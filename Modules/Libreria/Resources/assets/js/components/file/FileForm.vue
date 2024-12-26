@@ -1,14 +1,22 @@
 <template>
     <v-dialog v-model="showModal" max-width="50rem" :fullscreen="$vuetify.breakpoint.smAndDown" persistent>
         <v-card>
-            <v-card-title>CARGAR NUEVO ARCHIVO
-                <v-fab-transition>
+            <v-card-title>
+                <v-icon left>mdi-file-upload</v-icon>
+                CARGAR NUEVO ARCHIVO
+                <!-- <v-fab-transition>
                     <v-btn color="error" fab small dark top right absolute style="margin-top: 30px;" @click="close()">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
-                </v-fab-transition>
+
+                </v-fab-transition> -->
+                <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
+                </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row dense>
                     <v-col cols="12">
                         <v-file-input v-model="form.File" label="ARCHIVO" outlined dense show-size
@@ -17,19 +25,19 @@
                         </v-file-input>
                     </v-col>
                     <v-col cols="12">
-                        <v-text-field v-model="form.FileName" dense hide-details="auto" :readonly="!form.File"
-                            label="NOMBRE DE ARCHIVO QUE SE MOSTRARA" outlined
+                        <v-text-field v-model="form.FileName" dense hide-details="auto" clearable :readonly="!form.File"
+                            label="NOMBRE DE ARCHIVO QUE SE MOSTRARÁ" outlined
                             :error-messages="form.errors.get('FileName')" @change="changeFileName($event)">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12">
-                        <v-textarea v-model="form.Descripcion" dense hide-details="auto" :readonly="!form.File" rows="2"
+                        <v-textarea v-model="form.Descripcion" dense hide-details="auto" clearable :readonly="!form.File" rows="2"
                             label="DESCRIPCIÓN" outlined :error-messages="form.errors.get('Descripcion')" max="255">
                         </v-textarea>
                     </v-col>
                     <v-col cols="12">
                         <v-autocomplete v-model="form.EtiquetasId" :items="meta.etiquetas" dense hide-details="auto"
-                            label="ETIQUETAS" outlined :error-messages="form.errors.get('EtiquetasId')" multiple>
+                            label="ETIQUETAS" outlined clearable :error-messages="form.errors.get('EtiquetasId')" multiple>
                             <template v-slot:selection="{ item, index }">
                                 <v-chip label outlined color="primary" class="mt-1">
                                     <v-icon left>mdi-label</v-icon>

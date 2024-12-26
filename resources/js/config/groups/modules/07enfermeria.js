@@ -7,7 +7,7 @@ export default {
             icon: "mdi-bed",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Recepcion Camas",
+            title: "Gestión de Camas",
             to: { name: "enfermeria.camas" },
             clave: "GestionCama",
         },
