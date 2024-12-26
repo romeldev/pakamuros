@@ -384,6 +384,7 @@ class HisController extends Controller
             return $q->whereDate('FechaIngreso', $request->FechaAtencion);
         })
         ->whereNotNull('FechaEgreso')
+        ->where('idEstadoAtencion','<>', EstadoAtencion::ANULADO)
         ->where('IdTipoServicio',TipoServicio::CONSULTA_EXTERNA)
         ->orderBy('FechaIngreso', 'desc')
         ->orderBy('HoraIngreso', 'desc')
