@@ -152,6 +152,76 @@
                     </v-col>
                 </v-row>
             </v-tab-item>
+            <v-tab-item value="tab-representante">
+                <v-row>
+
+                    <v-col cols="12" sm="6" md="4">
+                        <v-select dense
+                            :items="documentos"
+                            label="Doc.Tipo"
+                            v-model="form.representanteTipoDocumento"
+                            hide-details="auto"
+                            :error="form.errors.has('representanteTipoDocumento')"
+                            :error-messages="form.errors.get('representanteTipoDocumento')"
+                        ></v-select>
+                    </v-col>
+
+                    <v-col cols="12" sm="6" md="4">
+                        <v-text-field dense
+                            type="number"
+                            label="N° Documento"
+                            v-model="form.representanteDocumento"
+                            hide-details="auto"
+                            :error="form.errors.has('representanteDocumento')"
+                            :error-messages="form.errors.get('representanteDocumento')"
+                            :loading="loadingPersona=='representante'"
+                            :append-icon="canSearch('representante')? 'mdi-magnify': ''"
+                            @click:append="buscarPersona('representante')"
+                            @keyup.enter="buscarPersona('representante')"
+                        ></v-text-field>
+                    </v-col>
+
+                    <v-col cols="12" sm="6" md="4">
+                        <v-text-field dense
+                            label="Ap. Paterno"
+                            v-model="form.representanteApellidoPaterno"
+                            hide-details="auto"
+                            :error="form.errors.has('padreApellidoPaterno')"
+                            :error-messages="form.errors.get('representanteApellidoPaterno')"
+                        ></v-text-field>
+                    </v-col>
+
+                    <v-col cols="12" sm="6" md="4">
+                        <v-text-field dense
+                            label="Ap. Materno"
+                            v-model="form.representanteApellidoMaterno"
+                            hide-details="auto"
+                            :error="form.errors.has('representanteApellidoMaterno')"
+                            :error-messages="form.errors.get('representanteApellidoMaterno')"
+                        ></v-text-field>
+                    </v-col>
+
+                    <v-col cols="12" sm="6" md="4">
+                        <v-text-field dense
+                            label="Primer Nombre"
+                            v-model="form.representantePrimerNombre"
+                            hide-details="auto"
+                            :error="form.errors.has('representantePrimerNombre')"
+                            :error-messages="form.errors.get('representantePrimerNombre')"
+                        ></v-text-field>
+                    </v-col>
+
+                    <v-col cols="12" sm="6" md="4">
+                        <v-text-field dense
+                            label="Segundo Nombre"
+                            v-model="form.representanteSegundoNombre"
+                            hide-details="auto"
+                            :error="form.errors.has('representanteSegundoNombre')"
+                            :error-messages="form.errors.get('representanteSegundoNombre')"
+                        ></v-text-field>
+                    </v-col>
+                </v-row>
+            </v-tab-item>
         </v-tabs-items>
     </v-card>
 </template>

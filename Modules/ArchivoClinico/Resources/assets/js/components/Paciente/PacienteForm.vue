@@ -481,6 +481,14 @@ export default {
                 padrePrimerNombre: null,
                 padreSegundoNombre: null,
 
+                // DATOS REPRESENTANTE
+                representanteTipoDocumento: null,
+                representanteDocumento: null,
+                representanteApellidoPaterno: null,
+                representanteApellidoMaterno: null,
+                representantePrimerNombre: null,
+                representanteSegundoNombre: null,
+
                 // DATOS UBIGEO
                 IdPaisDomicilio: 166,
                 IdDistritoDomicilio: null,
