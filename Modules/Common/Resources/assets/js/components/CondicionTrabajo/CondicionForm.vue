@@ -53,6 +53,8 @@
                         v-model="form.Estado"
                         hide-details="auto"
                         color="indigo"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
                         :readonly="action !='edit'"
                     ></v-switch>
                 </v-col>

@@ -1,5 +1,5 @@
 <template>
-    <Auditorias class="ma-3"/>
+    <Auditorias/>
 </template>
 
 <script>

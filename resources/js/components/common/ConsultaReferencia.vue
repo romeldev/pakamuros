@@ -3,7 +3,7 @@
         v-model="dialog"
         persistent
         scrollable
-        width="600" :fullscreen="$vuetify.breakpoint.xsOnly"
+        width="650" :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card >
             <v-card-title style="background: #339DBF;" class="mb-1">
@@ -75,7 +75,7 @@
                     <v-col cols="12">
                         <v-card outlined v-for="(referencia, key) in referencias" :key="key" class="mt-2">
                             <v-card-subtitle class="d-flex py-2">
-                                <v-icon left>mdi-pound-box</v-icon>
+                                <v-icon left small>mdi-pound-box</v-icon>
                                 <span class="font-weight-bold">{{ referencia.NumeroReferencia }}</span>
                                 <v-chip x-small class="ml-3 mt-1" :color="referencia.Estado?.Color || ''" dark>
                                     {{ referencia.Estado?.Descripcion || referencia.DescEstado }}
@@ -88,14 +88,14 @@
                                 </span>
                             </v-card-subtitle>
                             <v-card-text>
-                                <div>Estab. Origen: {{ `${referencia.EstabOrigen.Nombre} (${referencia.EstabOrigen.Codigo})` }}</div>
-                                <div>Servicio Origen: {{ `${referencia.UpsOrigen.Descripcion} (${referencia.UpsOrigen.Codigo})` }}</div>
-                                <div>Servicio Destino: {{ `${referencia.UpsDestino.Descripcion} (${referencia.UpsDestino.Codigo})` }}</div>
+                                <div><b>Establecimiento Origen:</b> {{ `${referencia.EstabOrigen.Nombre} (${referencia.EstabOrigen.Codigo})` }}</div>
+                                <div><b>Servicio Origen:</b> {{ `${referencia.UpsOrigen.Descripcion} (${referencia.UpsOrigen.Codigo})` }}</div>
+                                <div><b>Servicio Destino:</b> {{ `${referencia.UpsDestino.Descripcion} (${referencia.UpsDestino.Codigo})` }}</div>
                                 <div v-if="referencia.Especialidad">
-                                    Especialidad: {{ `${referencia.Especialidad.Descripcion} (${referencia.Especialidad.Codigo})` }}
+                                    <b>Especialidad:</b> {{ `${referencia.Especialidad.Descripcion} (${referencia.Especialidad.Codigo})` }}
                                 </div>
                                 <div class="d-flex">
-                                    Documento: {{ `${referencia.TipoDocumento.Descripcion} - ${referencia.NumeroDocumento}` }}
+                                    <b>Documento:</b> {{ `${referencia.TipoDocumento.Descripcion} - ${referencia.NumeroDocumento}` }}
                                     <v-spacer></v-spacer>
 
                                     <v-btn x-small class="success" @click="onSelect(referencia)" v-if="canSelect"
