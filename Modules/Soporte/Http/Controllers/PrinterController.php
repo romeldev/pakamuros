@@ -200,6 +200,7 @@ class PrinterController extends Controller
     {
         $data = $request->all();
         unset($data['password']);
+        unset($data['printers']);
         auditStore('Impresoras', 'SharedByHost',0, json_encode($data));
         $resp = Impresora::sharedByHost($request->all());
         return response()->json($resp);
