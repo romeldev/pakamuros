@@ -10,8 +10,10 @@ class CondicionTrabajo extends ModelSIGH {
 
     protected $primaryKey = 'IdCondicionTrabajo';
 
-    protected $fillable = [
-        'Descripcion',
+    protected $fillable = ['Descripcion', 'IdCondicionHis', 'Estado'];
+
+    protected $casts = [
+        'Estado' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)

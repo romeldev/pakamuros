@@ -45,6 +45,12 @@
                 <template slot="estado" slot-scope="{ item }">
                     <CStateV2 :values="item.estado" small></CStateV2>
                 </template>
+                <template slot="fecha_estimada_qx" slot-scope="{ item }">
+                    {{ $moment(item.fecha_estimada_qx, "YYYY-MM-DD").format("DD/MM/YYYY") }}
+                </template>
+                <template slot="created_at" slot-scope="{ item }">
+                    {{ $moment(item.created_at, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
+                </template>
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">

@@ -2,13 +2,20 @@
     <div class="text-center">
         <v-menu v-model="menu" offset-y :top="top" :close-on-content-click="false" :close-on-press-espace="true"
             ref="menu">
-            <template v-slot:activator="{ on, attrs }">
-                <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef" :placeholder="placeholder" :label="label"
-                    :outlined="outlined" :readonly="readonly || !search" v-bind="attrs">
+            <template v-slot:activator="{ attrs }">
+                <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
+                    :placeholder="placeholder" :label="label" :outlined="outlined" :readonly="readonly || !search"
+                    :error-messages="errorMessages" :background-color="backgroundColor" v-bind="attrs">
+                    <template #prepend>
+                        <slot name="prepend"></slot>
+                    </template>
+                    <template #prepend-inner>
+                        <slot name="prependInner"></slot>
+                    </template>
                     <template #append>
                         <v-btn v-if="isNull(value)" @click="clickClear()" icon dark color="primary" :disabled="readonly"
                             tabindex="-1">
-                            <v-icon>mdi-magnify</v-icon>
+                            <v-icon>mdi-cloud-search-outline</v-icon>
                         </v-btn>
                         <v-btn v-else icon dark color="error" @click="clickClear()" :disabled="readonly" tabindex="-1">
                             <v-icon>mdi-close</v-icon>
@@ -16,13 +23,19 @@
                     </template>
                 </v-text-field>
             </template>
-            <v-list ref="scrollContainer" class="scrollable-list">
-                <v-list-item-group v-model="selectedItem" color="primary">
-                    <v-list-item v-for="(item, idx) in items" :key="idx" :ref="`item${idx}`" :id="`item${idx}`"
-                        :aria-selected="idx == selectedItem" @click="clickItem(item, idx)" :disabled="item.Disabled">
-                        {{ item.text }}
-                    </v-list-item>
-                </v-list-item-group>
+            <v-list ref="scrollContainer" class="scrollable-list" dense>
+                <slot name="body" v-bind="{ items, selectedItem, clickItem }">
+                    <slot name="prepend.item"></slot>
+                    <slot name="items" v-bind="{ items, selectedItem, clickItem }">
+                        <v-list-item-group v-model="selectedItem" color="primary">
+                            <v-list-item v-for="(item, idx) in items" :key="idx" :ref="`item${idx}`" :id="`item${idx}`"
+                                :aria-selected="idx == selectedItem" @click="clickItem(item, idx)"
+                                :disabled="item.Disabled">
+                                {{ item[itemText] }}
+                            </v-list-item>
+                        </v-list-item-group>
+                    </slot>
+                </slot>
                 <v-list-item v-if="form.busy">
                     <v-progress-linear indeterminate color="green"></v-progress-linear>
                 </v-list-item>
@@ -33,10 +46,14 @@
 </template>
 
 <script>
+
 export default {
     model: { prop: "value", event: "input" },
     props: {
         label: { type: String },
+        itemValue: { type: String },
+        itemText: { type: String, default: 'text' },
+        addParams: { type: Object },
         placeholder: { type: String },
         outlined: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
@@ -45,6 +62,8 @@ export default {
         top: { type: Boolean, default: false },
         api: { type: String, required: true },
         service: { type: String },
+        backgroundColor: { type: String },
+        errorMessages: { type: String / Array },
     },
 
     data: () => ({
@@ -141,7 +160,7 @@ export default {
             if (!(!this.isNull(this.value) && this.search)) {
                 this.menu = false;
                 return;
-            };
+            }
             this.menu = true
             this.selectedItem = null;
             this.form.page = 1;
@@ -164,10 +183,17 @@ export default {
             this.$refs.prodRef.focus()
         },
         getParameters() {
-            return {
+            let temps = {
                 'service': this.service,
                 ...this.form.data(),
             };
+            if (this.itemValue) {
+                temps[this.itemValue] = this.value;
+            }
+            if (this.addParams) {
+                temps = { ...temps, ...this.addParams };
+            }
+            return temps;
         },
         async getRecords(reset = true) {
             if (this.form.busy || !this.menu) return;
@@ -178,17 +204,21 @@ export default {
             } else {
                 this.form.page++;
             }
-            let params = this.getParameters();
-            this.form.get(this.api, { params }).then(({ data }) => {
-                this.form.last_page = data.meta.last_page;
+            try {
+                let params = this.getParameters();
+                let { data } = await this.form.get(this.api, { params });
+                this.form.last_page = data.hasOwnProperty('meta') ? data.meta.last_page : data.last_page;
                 if (data.data.length) {
                     this.items.push(...data.data);
                 }
-            }).finally(() => {
-                this.searchTimeout = null;
-            });
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
         },
         clickItem(item, idx) {
+            this.selectedItem = idx;
             if (item.Disabled) return;
             this.$emit('click:item', item);
             this.selectedItem = null;
@@ -210,13 +240,13 @@ export default {
 
 <style scoped>
 /* .rm-inputline>>> ::before,
-::after {
-    content: none !important;
-}
+  ::after {
+      content: none !important;
+  }
 
-.rm-inputline>>>.v-input__slot::after {
-    content: none !important;
-} */
+  .rm-inputline>>>.v-input__slot::after {
+      content: none !important;
+  } */
 
 .scrollable-list {
     height: 300px;

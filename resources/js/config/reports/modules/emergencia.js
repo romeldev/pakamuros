@@ -34,7 +34,7 @@ export default {
         },
         {
             icon: "mdi-file-document-multiple",
-            title: "Diagnóisticos no Trasmisibles",
+            title: "Diagnósticos no Trasmisibles",
             to: {
                 name: "emer.reportes.ingresos-diagnostico-no-trasmisible",
             },

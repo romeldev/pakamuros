@@ -2,7 +2,7 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" :crud="$can(permissions, 'A')" @click:create="$emit('click:crud')">
+                @click:clean="clearForm()" clearable :crud="$can(permissions, 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
