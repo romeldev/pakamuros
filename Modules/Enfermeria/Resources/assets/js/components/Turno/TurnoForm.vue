@@ -82,6 +82,7 @@
                 outlined
                 v-model="form.Color"
                 :readonly="readonly"
+                :disabled="readonly"
               >
               </v-text-field>
               <!--v-color-picker

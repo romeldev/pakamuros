@@ -26,7 +26,20 @@ class CondicionTrabajoRequest extends FormRequest
         $rules = [
 
             'Descripcion' => 'required|string|max:100|unique:sigh.TiposCondicionTrabajo,Descripcion,' . $id.',IdCondicionTrabajo',
-            'Estado' => 'required|boolean',
+            'Estado' => [
+                'required',
+                'boolean',
+                function ($attribute, $value, $fail) use ($id) {
+                    // Si se está intentando desactivar el estado
+                    if ($value === false && $id) {
+                        $condicionTrabajo = \App\SIGH\Models\Maestra\CondicionTrabajo::find($id);
+
+                        if ($condicionTrabajo && $condicionTrabajo->empleados()->exists()) {
+                            $fail('La condición de trabajo ya tiene empleados asignados.');
+                        }
+                    }
+                },
+            ],
             // 'IdCondicionHis' => 'nullable|integer',
 
         ];

@@ -112,6 +112,7 @@
                                                     :error="form.errors.has('Color')"
                                                     :error-messages="form.errors.get('Color')"
                                                     :readonly="readonly"
+                                                    :disabled="readonly"
                                                 ></v-text-field>
                                             </v-col>
 
