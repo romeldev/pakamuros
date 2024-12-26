@@ -1,5 +1,5 @@
 export default {
-    icon: "mdi-clipboard-text",
+    icon: "mdi-alpha-h-circle",
     clave: "HI",
     title: "HIS",
     items: [
