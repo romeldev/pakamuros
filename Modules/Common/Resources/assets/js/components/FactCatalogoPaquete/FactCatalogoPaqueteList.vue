@@ -17,7 +17,6 @@
 
         <v-card-text>
             <v-row dense>
-
                         <v-col cols="12" md="3" sm="4">
                             <v-text-field dense outlined
                                 type="search" clearable
@@ -52,7 +51,6 @@
                                 :loading="loading"
                                 class="elevation-2 rounded"
                             >
-
                                 <template v-slot:[`item.actions`]="{ item, index }" >
                                     <v-menu offset-y>
                                         <template v-slot:activator="{ on, attrs }">
