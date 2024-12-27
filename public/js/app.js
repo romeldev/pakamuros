@@ -127262,6 +127262,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _InfoLine_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./InfoLine.vue */ "./Modules/Emergencia/Resources/assets/js/components/Panel/InfoLine.vue");
 /* harmony import */ var _PanelEvolucion_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./PanelEvolucion.vue */ "./Modules/Emergencia/Resources/assets/js/components/Panel/PanelEvolucion.vue");
+/* harmony import */ var _components_Laboratorio_LaboratorioList_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./../../components/Laboratorio/LaboratorioList.vue */ "./Modules/Emergencia/Resources/assets/js/components/Laboratorio/LaboratorioList.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -127271,20 +127272,20 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 
 
+
 /* harmony default export */ __webpack_exports__["default"] = (_defineProperty({
   components: {
     InfoLine: _InfoLine_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    PanelEvolucion: _PanelEvolucion_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+    PanelEvolucion: _PanelEvolucion_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    LaboratorioList: _components_Laboratorio_LaboratorioList_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
   },
   data: function data() {
     return {
       drawer: false,
       group: null,
-      menus: [{
-        text: 'LABORATORIO',
-        path: 'emer.atencion.laboratorio',
-        icon: 'mdi-flask'
-      }, {
+      menus: [
+      // { text: 'LABORATORIO', path: 'emer.atencion.laboratorio', icon: 'mdi-flask' },
+      {
         text: 'FILIACIÓN',
         path: 'emer.atencion.filiacion',
         icon: 'mdi-information-outline'
@@ -283009,7 +283010,25 @@ var render = function render() {
     attrs: {
       src: "/img/icon/enfermera.png"
     }
-  })])], 1), _vm._v(" "), _vm._l(_vm.menus, function (menu, key) {
+  })])], 1), _vm._v(" "), _c("Laboratorio", {
+    ref: "Laboratorio"
+  }), _vm._v(" "), _c("v-btn", {
+    staticClass: "mr-2",
+    attrs: {
+      rounded: "",
+      small: "",
+      depressed: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.$refs.Visor.open(_vm.paciente.NroDocumento, _vm.atencion.dniMedico, _vm.atencion.tiempoAtencion);
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-eye")]), _vm._v("\n                    Laboratorio\n                ")], 1), _vm._v(" "), _vm._l(_vm.menus, function (menu, key) {
     return [menu.path == "emer.atencion.evolucion" ? _c("v-btn", {
       key: key,
       attrs: {

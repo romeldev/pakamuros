@@ -37,6 +37,12 @@
                             <img src="/img/icon/enfermera.png">
                         </v-avatar>
                     </v-btn>
+                    
+                    <Laboratorio ref="Laboratorio" />
+                    <v-btn class="mr-2" rounded small @click="$refs.Visor.open(paciente.NroDocumento, atencion.dniMedico,atencion.tiempoAtencion)" depressed>
+                        <v-icon left>mdi-eye</v-icon>
+                        Laboratorio
+                    </v-btn>
 
                     <template v-for="(menu, key) in menus">
                         <v-btn icon dark v-if="menu.path=='emer.atencion.evolucion'"
@@ -78,11 +84,13 @@
 import { mapState, mapGetters } from 'vuex'
 import InfoLine from './InfoLine.vue'
 import PanelEvolucion from './PanelEvolucion.vue'
+import LaboratorioList from './../../components/Laboratorio/LaboratorioList.vue'
 
 export default {
     components: {
         InfoLine,
         PanelEvolucion,
+        LaboratorioList,
     },
     data() {
         return {
@@ -90,7 +98,7 @@ export default {
             group: null,
 
             menus: [
-                { text: 'LABORATORIO', path: 'emer.atencion.laboratorio', icon: 'mdi-flask' },
+                // { text: 'LABORATORIO', path: 'emer.atencion.laboratorio', icon: 'mdi-flask' },
                 { text: 'FILIACIÓN', path: 'emer.atencion.filiacion', icon: 'mdi-information-outline' },
                 { text: 'EVOLUCIÓN', path: 'emer.atencion.evolucion', icon: 'mdi-clipboard-edit-outline' },
                 { text: 'DERIVACION', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
