@@ -29,12 +29,19 @@ export default [
         name: "emer.ingresos",
         component: require('@moduleEmer/views/ingresos').default,
     },
+    
+     
 
     // ANTENCION
     {
         path: "/spa/emergencia/atencion/:id",
         component: require('./views/atencion/index.vue').default,
         children: [
+            {
+             path: "laboratorio",
+             name: "emer.atencion.laboratorio",
+             component: require('@moduleEmer/views/atencion/laboratorio').default,
+             },
             {
                 path: "",
                 redirect: "filiacion",
