@@ -10,10 +10,11 @@ class CondicionTrabajo extends ModelSIGH
 
     protected $primaryKey = 'IdCondicionTrabajo';
 
-    protected $fillable = ['Descripcion', 'Estado'];
+    protected $fillable = ['Descripcion', 'Estado', 'IdRegimenLaboral'];
 
     protected $casts = [
         'Estado' => 'boolean',
+        'IdRegimenLaboral' => 'integer'
     ];
 
     public $timestamps = false; // Si no estás usando timestamps
@@ -31,7 +32,7 @@ class CondicionTrabajo extends ModelSIGH
     {
         // Asigna la descripción al modelo
         $this->Descripcion = $request->Descripcion;
-        // $this->IdCondicionHis = $request->IdCondicionHis;
+        $this->IdRegimenLaboral = $request->IdRegimenLaboral;
         $this->Estado = $request->Estado;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
@@ -43,5 +44,10 @@ class CondicionTrabajo extends ModelSIGH
     // public function deleteData(){
     //     return $this->forceDelete();
     // }
+
+    public function tipoRegimen()
+    {                                                   //actual            pk de la otra tabla
+        return $this->belongsTo(RegimenLaboral::class, 'IdRegimenLaboral', 'IdRegimen');
+    }
 
 }

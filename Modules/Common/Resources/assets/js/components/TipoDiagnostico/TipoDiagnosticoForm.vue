@@ -17,7 +17,7 @@
                     <v-col cols="12" sm="4" md="4">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Tipo"
                             v-model="form.Tipo"
                             hide-details="auto"
@@ -31,7 +31,7 @@
                     <v-col cols="12" sm="8" md="8">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Descripción"
                             v-model="form.Descripcion"
                             hide-details="auto"

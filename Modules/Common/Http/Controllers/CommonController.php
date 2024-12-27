@@ -118,6 +118,7 @@ use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
+use Modules\Common\Models\RegimenLaboral;
 use Modules\Common\Models\RptIndicador;
 use Modules\Common\Models\TiposDocHIS;
 use Modules\Common\Models\TiposDocSIS;
@@ -171,6 +172,15 @@ class CommonController extends Controller
     {
         // Obtener y formatear los tipos de comprobante, ordenados por descripción
         $data['TipoComprobante'] = ModelsTipoComprobante::displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaTipoRegimenForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['TipoRegimen'] = RegimenLaboral::displaySelect();
 
         // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);

@@ -123,14 +123,14 @@
     data() {
     return {
         icon: 'mdi-account-tie',
-        title: 'CONDICIÓN DE TRABAJO',
+        title: 'CONDICIÓN LABORAL',
         apiResource: '/common/condiciontrabajo', //referencia a mi Routes/web.php
         loading: false,
         headers: [
             // { text: 'ID', value: 'IdCondicionTrabajo', width: 100, align: 'center' },
             { text: 'Descripción', value: 'Descripcion' },
             { text: 'Estado', value: 'Estado', align: 'center' },
-            // { text: 'Condición HIS', value: 'IdCondicionHis', align: 'center'  },
+            { text: 'Regimen Laboral', value: 'NombreRegimen' },
             { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
         ],
         form: new Form({

@@ -1,5 +1,5 @@
 <template>
-    <Roles class="ma-3" />
+    <Roles />
 </template>
 
 <script>

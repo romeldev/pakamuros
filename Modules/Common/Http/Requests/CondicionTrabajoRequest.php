@@ -40,7 +40,7 @@ class CondicionTrabajoRequest extends FormRequest
                     }
                 },
             ],
-            // 'IdCondicionHis' => 'nullable|integer',
+            'IdRegimenLaboral' => 'nullable|integer',
 
         ];
 
