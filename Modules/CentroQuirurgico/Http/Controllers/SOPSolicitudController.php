@@ -15,14 +15,7 @@ use Modules\CentroQuirurgico\Models\IntervencionSSOP;
 
 class SOPSolicitudController extends Controller
 {
-
-    public function filter()
-    {
-        $data = [];
-        response()->json($data);
-    }
-
-    public function records(Request $request)
+    public function index(Request $request)
     {
         $records = $this->getData($request);
         return SOPSolicitudListResource::collection($records->paginate());
