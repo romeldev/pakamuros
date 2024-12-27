@@ -211,7 +211,7 @@ class DiabetesController extends Controller
                 ]);
                 
                 // Configura el pie de página
-                $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+              //  $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
                 
                 $records = collect($records);
                 $pdf->loadView('pdf.epidemio.seguimiento', compact('records'));

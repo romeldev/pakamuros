@@ -3,7 +3,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 </head>
-<table border="1" style="border-collapse: collapse; width: 100%; font-size: 10pt;">
+<table border="1" style="border-collapse: collapse; width: 100%; font-size: 10pt; ">
 
 
     <tr style="height: 10px;">
@@ -338,6 +338,10 @@
                     <td style="text-align: left; padding-left: 10px;  ">• Tipo de Cáncer</td>
                     <td><input type="text" style="width: 60px;"></td>
                 </tr>
+                <tr>
+                    <td style="text-align: left; padding-left: 10px;  ">• Otra</td>
+                    <td><input type="text" style="width: 60px;"></td>
+                </tr>
                
              
             </table>
@@ -477,8 +481,55 @@
             </table>
             
         </td>
-        <td colspan="6" class="bbr bold dark">
-            <!-- Contenido de Resultados -->
+        <td colspan="6" class="bbr bold dark" style="text-align: left; padding-left: 10px; border: 1px solid black;">
+            <strong>Insulinas Análogas</strong>
+ 
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <td  style="text-align: left; padding-left: 10px;">De Acción Rápida</td>
+                    
+                </tr>
+                <tr>
+                    <td style="text-align: left; padding-left: 10px;"> • Lispro</td>
+                    <td><input type="text" style="width: 60px;"></td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; padding-left: 10px;"> • Glulisina</td>
+                    <td><input type="text" style="width: 60px;"></td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; padding-left: 10px;"> • Aspart</td>
+                    <td><input type="text" style="width: 60px;"></td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; padding-left: 10px;  "> De Acción Prolongada</td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; padding-left: 10px;  "> • Degludec</td>
+                    <td><input type="text" style="width: 60px;"></td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; padding-left: 10px;  "> • Glargina 100</td>
+                    <td><input type="text" style="width: 60px;"></td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; padding-left: 10px;  ">• Glargina 300</td>
+                    <td><input type="text" style="width: 60px;"></td>
+                </tr>
+           
+                <tr>
+                    <td width="30%" style="padding-top: 80px;">
+                        <span class="firma">Médico tratante</span>
+                    </td>
+                    <td width="70%" style="padding-top: 80px;">
+                        <span class="firma">CMP</span>
+                    </td>
+                </tr>
+            
+           
+                
+             
+            </table>
             
         </td>
     </tr>
@@ -488,6 +539,12 @@
 <style>
     td {
         text-align: center;
+
+        /* padding-left: 10px;
+        font-size: 10px; */
+    }
+    tr {
+        font-size: 30px;
 
         /* padding-left: 10px;
         font-size: 10px; */
@@ -548,4 +605,13 @@
         /* Ajusta el tamaño del punto */
         padding-left: 10px;
     }
+    .firma {
+        min-width: 220px;
+            /* background: red; */
+            display: inline-block;
+            border-top: 1px solid black;
+            margin-top: 100px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
 </style>
