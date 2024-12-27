@@ -116,6 +116,19 @@ class PacienteRequest extends FormRequest
             // $rules['padreSegundoNombre'] = ['required'];
         }
 
+        if($this['representanteTipoDocumento'] && $this['representanteTipoDocumento']!=0){
+
+            if( $this['representanteDocumento']==1 ){
+                $rules['representanteDocumento'] = ['required', 'digits:8'];
+            }else {
+                $rules['representanteDocumento'] = ['required'];
+            }
+
+            $rules['representanteApellidoPaterno'] = ['required'];
+            $rules['representanteApellidoMaterno'] = ['required'];
+            $rules['representantePrimerNombre'] = ['required'];
+        }
+
         return $rules;
     }
 

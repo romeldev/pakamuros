@@ -11,23 +11,27 @@ class CreateDocenciaConsentimientoTable extends Migration
     {
         Schema::create('DcConsentimientos', function (Blueprint $table) {
             $table->increments('IdConsentimiento');
-            $table->unsignedBigInteger('IdAtencion');
-            $table->unsignedBigInteger('IdPaciente');
+            $table->unsignedInteger('IdAtencion');
+            $table->unsignedInteger('IdServicio');
+            $table->unsignedInteger('IdPaciente');
             $table->unsignedInteger('IdTipoEdad');
             $table->unsignedInteger('Edad');
             $table->date('Fecha');
             $table->string('Hora',5);
-            $table->unsignedBigInteger('IdRepresentante');
+            $table->unsignedInteger('TipoRepresentante');
+            $table->unsignedInteger('IdTipoDocRepresentante')->nullable();
+            $table->string('NroDocRepresentante',12)->nullable();
+            $table->string('ApellidosNombreRepresentante')->nullable();
             
             $table->boolean('Autorizacion')->default(false);
             $table->boolean('Video')->default(false);
             $table->boolean('Audio')->default(false);
             $table->boolean('Foto')->default(false);
 
-            $table->unsignedBigInteger('IdUsuario');
-            $table->unsignedBigInteger('IdUsuarioModifica');
+            $table->unsignedInteger('IdUsuario');
+            $table->unsignedInteger('IdUsuarioModifica')->nullable();
             $table->dateTime('FechaRegistro');
-            $table->dateTime('FechaModifica');
+            $table->dateTime('FechaModifica')->nullable();
 
             $table->index('IdAtencion');
             $table->index('IdPaciente');

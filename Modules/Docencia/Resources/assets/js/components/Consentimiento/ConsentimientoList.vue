@@ -5,7 +5,7 @@
             {{ title }}
             <v-spacer></v-spacer>
             <v-btn small color="primary" rounded class="ml-3"
-              @click="$refs.SeleccionarAtencion.open()"
+              @click="clickCrud()"
             >
               <v-icon left>mdi-plus</v-icon>
               Nuevo
@@ -80,7 +80,7 @@
 
                 <v-col cols="12" sm="12" md="2" class="pt-0 mb-1">
                     <v-autocomplete dense outlined clearable
-                        :items="meta.tiposServicio"
+                        :items="tiposServicio"
                         label="Tipo Servicio"
                         v-model="form.IdTipoServicio"
                         hide-details="auto"
@@ -222,7 +222,7 @@ export default {
           icon: 'mdi-file-document-check',
           title: 'CONSENTIMIENTOS - DOCENCIA',
           loading: false,
-          apiResource: '/his/atenciones-his',
+          apiResource: '/docencia/consentimiento',
 
           form: new Form({
               IdCuenta: null,
@@ -245,15 +245,13 @@ export default {
           ],
 
           headers: [
-              { text: 'ID', value: 'Id' },
-              { text: 'Fecha Atención', value: 'FechaIngreso' },
+              { text: 'IdAtencion', value: 'IdAtencion' },
+              { text: 'Fecha', value: 'Fecha' },
               { text: 'Consultorio', value: 'Servicio' },
-              { text: 'Asegurado', value: 'Paciente' },
-              { text: 'F.Creación', value: 'FechaCrea' },
-              { text: 'Atiende', value: 'Atiende' },
-              { text: 'Cuenta', value: 'Cuenta' },
-              { text: 'IdCita Minsa', value: 'IdCitaMinsa'},
-              { text: 'Autorizado', value: 'Autorizado' },
+              { text: 'Paciente', value: 'Paciente' },
+              { text: 'Autorización', value: 'Autorizacion' },
+              { text: 'Personal de la Salud', value: 'UsuarioRegistra' },
+            
               { text: '', value: 'actions', width: 100, align: 'center' },
           ],
 
@@ -287,8 +285,10 @@ export default {
 
   mounted() {
       this.getData()
-      this.getMeta()
+      //this.getMeta()
   },
+
+  
 
   computed:{
       ...mapState({
@@ -323,22 +323,22 @@ export default {
       }
   },
 
-  methods: {
+    methods: {
 
-      clickCrud(action='create', item=null, index=null, meta=null) {
-          this.$emit('click:crud', { action, item, index, meta })
-      },
+        clickCrud(action='create', item=null, index=null) {
+            this.$emit('click:crud', { action, item, index})
+        },
 
-      changeTipoServicio(){
-          this.form.IdEspecialidad = null
-          this.form.IdServicio = null
-          this.getData()
-      },
+        changeTipoServicio(){
+            this.form.IdEspecialidad = null
+            this.form.IdServicio = null
+            this.getData()
+        },
 
-      changeEspecialidades(){
-          this.form.IdServicio = null
-          this.getData()
-      },
+        changeEspecialidades(){
+            this.form.IdServicio = null
+            this.getData()
+        },
 
       updateItem({ action, item }){
 
@@ -375,7 +375,7 @@ export default {
           }
       },
 
-      async getMeta() {
+      /*async getMeta() {
           try {
               this.loadingMeta = true
               const params = {
@@ -394,48 +394,12 @@ export default {
           } finally {
               this.loadingMeta = false
           }
-      },
+      },*/
 
       selected(IdMedico){
           this.form.IdMedico = IdMedico
           this.getData()
       },
-
-      sendConfirm(item){
-          const message = `Está seguro de realizar el envío a HISMINSA ?`
-              this.$store.dispatch("SHOW_CONFIRM", {
-                  title: "",
-                  message: message,
-                  callback: () => {
-                      this.send(item)
-                  },
-              });
-      },
-
-      async send(item) {
-
-          try {
-              this.isSending = true
-              const { data } = await axios.post(`${this.apiResource}/${item.Id}/send`)
-              if(data.estado == 'OK'){
-                  this.$toast("success", 'Envío exitoso, cita generada:'+data.idCita);
-                  this.updateItem({action: 'edit', item: data.His})
-              }else this.$toast("error", data.message);
-
-          } catch (error) {
-              if(error.response && error.response.status == 422){
-                  const errors = error.response.data.errors;
-                  this.$toast('error', errors.message[0])
-              }else this.$toast('error', error)
-          } finally {
-              this.form.busy = false
-              this.isSending = false
-          }
-      },
-
-      handelSelected(){
-
-      }
 
   }
 }

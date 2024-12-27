@@ -49,6 +49,7 @@ class PacienteResource extends JsonResource
             'GrupoSanguineo' => $this->GrupoSanguineo,
             'FactorRh' => $this->FactorRh,
             'madreDocumento' => $this->madreDocumento,
+            'IdDocIdentidad' => $this->IdDocIdentidad,
 
 
         ];

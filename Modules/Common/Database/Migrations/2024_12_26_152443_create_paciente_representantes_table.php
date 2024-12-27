@@ -11,14 +11,14 @@ class CreatePacienteRepresentantesTable extends Migration
     {
         Schema::create('PacienteRepresentantes', function (Blueprint $table) {
             $table->increments('IdRepresentante');
-            $table->unsignedBigInteger('IdPaciente');
+            $table->unsignedInteger('IdPaciente');
+            $table->unsignedInteger('IdTipoDoc');
+            $table->string('NroDocumento',12);
             $table->string('ApellidoPaterno',40);
             $table->string('ApellidoMaterno',40);
             $table->string('PrimerNombre',40);
             $table->string('SegundoNombre',40)->nullable();
-            $table->unsignedBigInteger('IdTipoDoc');
-            $table->string('NroDocumento',12);
-            $table->timestamps();
+            $table->boolean('Activo');
 
             $table->index('IdPaciente');
         });

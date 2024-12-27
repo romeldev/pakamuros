@@ -18,76 +18,185 @@
       </v-card-title>
       <v-card-text class="pt-3" ref="form">        
         <v-row :loading="loading">
-          <table style="width: 100%;margin: 10px;" border="1" v-if="item" >
-              <thead>
-                <tr class="head">
-                    <td rowspan="2" class="text-center" style="width: 1000px;">
-                      DIAGNÓSTICO MOTIVO DE CONSULTA Y/O ACTIVIDAD DE SALUD
-                    </td>
-                    <td colspan="3" class="text-center" style="width: 60px;"> TIPO DE DX </td>
-                    <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
-                    <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
-                </tr>
-                <tr class="head">
-                  <td class="text-center" style="width: 20px;">P</td>
-                  <td class="text-center" style="width: 20px;">D</td>
-                  <td class="text-center" style="width: 20px;">R</td>
-                  <td class="text-center" style="width: 30px;">1°</td>
-                  <td class="text-center" style="width: 30px;">2°</td>
-                  <td class="text-center" style="width: 30px;">3°</td>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                    <td class="text-left pl-1 p-color">NOMBRE Y APELLIDOS: <strong>{{ item.Paciente }}</strong></td>
-                    <td colspan="8" class="text-left">
-                      (*)FECHA DE NACIMIENTO: {{ $moment(item.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }} 
-                    </td>
-                </tr>
-                <tr v-for="(det, indexDet) in item.Detalles" :key="indexDet" class="hover-row">
-                  <td class="text-left pl-1" style="width: 1000px;">
-                      {{ det.Orden }}. {{ det.Descripcion }}
-                  </td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoP }}</td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoD }}</td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoR }}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab1 }}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab2 }}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
-                  <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
-                </tr>
-              </tbody> 
-            </table>
+          <div class="col-sm-3">
+            <search-nro-cuenta 
+              :error="form.errors.has('IdAtencion')" 
+              :disabled="false"
+              :errorMessages="form.errors.get('IdAtencion')" 
+              ref="nroCuentaRef" @selected="handleAtencion"
+              @cleared="clear">
+            </search-nro-cuenta>
+          </div>
+          <div class="col-sm-5">
+            <v-text-field dense outlined hide-details="auto" 
+              label="Apellidos y Nombres (Pciente)"
+              v-model="form.ApellidosNombres"  
+              :error="form.errors.has('ApellidosNombres')"
+              :error-messages="form.errors.get('ApellidosNombres')">
+            </v-text-field>
+          </div>
+          <div class="col-sm-2">
+            <v-text-field dense outlined hide-details="auto" 
+              :label="form.TipoDocIdentidad"
+              v-model="form.NroDocumento" >
+            </v-text-field>
+          </div>
+          <div class="col-sm-2">
+            <v-text-field dense outlined readonly hide-details="auto" 
+              label="Edad" 
+              v-model="form.EdadText"
+              :error="form.errors.has('edad')" 
+              :error-messages="form.errors.get('edad')">
+            </v-text-field>
+          </div>
+          <div class="col-4">
+            <v-autocomplete dense outlined hide-details="auto" 
+                label="Servicio"
+                  v-model="form.IdServicio" 
+                  :items="servicios"
+                  :error="form.errors.has('IdServicio')"
+                  :error-messages="form.errors.get('IdServicio')"></v-autocomplete>
+          </div>
+          <div class="col-sm-3">
+            <v-text-field dense outlined hide-details="auto" 
+              type="date" label="Fecha"
+              v-model="form.Fecha" 
+              :error="form.errors.has('Fecha')"
+              :error-messages="form.errors.get('Fecha')">
+            </v-text-field>
+          </div>
+          <div class="col-sm-2">
+            <v-text-field dense outlined hide-details="auto" 
+              type="time" 
+              label="Hora"
+              v-model="form.Hora" 
+              :error="form.errors.has('Hora')"
+              :error-messages="form.errors.get('Hora')">
+            </v-text-field>
+          </div>
+
+          <div class="col-sm-3">
+            <v-select dense outlined hide-details="auto" 
+              label="Representante"
+              :items="meta.tiposRepresentante"
+              v-model="form.TipoRepresentante" 
+              :error="form.errors.has('TipoRepresentante')"
+              :error-messages="form.errors.get('TipoRepresentante')">
+            </v-select>
+          </div>
+          <div class="col-sm-3">
+            <v-select dense outlined hide-details="auto" 
+              label="Tipo Doc"
+              :items="meta.tiposDoc"
+              v-model="form.IdTipoDocRepresentante" 
+              :error="form.errors.has('IdTipoDocRepresentante')"
+              :error-messages="form.errors.get('IdTipoDocRepresentante')">
+            </v-select>
+          </div>
+          <div class="col-sm-2">
+            <v-text-field dense outlined hide-details="auto" 
+              label="Documento Represent."
+              v-model="form.NroDocRepresentante" >
+            </v-text-field>
+          </div>
+          <div class="col-sm-7">
+            <v-text-field dense outlined hide-details="auto" 
+              label="Apellidos y Nombres (Representante)"
+              v-model="form.ApellidosNombreRepresentante" 
+              :error="form.errors.has('ApellidosNombreRepresentante')"
+              :error-messages="form.errors.get('ApellidosNombreRepresentante')">
+            </v-text-field>
+          </div>
+
+          <div class="col-sm-3">
+            <v-switch dense
+              hide-details
+              color="success"
+              class="ml-3"
+              v-model="form.Autorizacion"
+              inset
+              label="Autoriza"
+            ></v-switch>
+          </div>
+          <v-col class="col-sm-3 d-flex flex-row justify-space-between align-center"
+          >
+            <v-checkbox
+              class="custom-checkbox"
+              v-model="form.Video"
+              label="Audio"
+              color="indigo"
+              hide-details
+            ></v-checkbox>
+            <v-checkbox
+              class="custom-checkbox"
+              v-model="form.Audio"
+              label="Vídeo"
+              color="indigo"
+              hide-details
+            ></v-checkbox>
+            <v-checkbox
+              class="custom-checkbox"
+              v-model="form.Foto"
+              label="Foto"
+              color="indigo"
+              hide-details
+            ></v-checkbox>
+          </v-col>
+
         </v-row>
       </v-card-text>
-      <v-card-actions v-if="item">
+      <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn
-          color="error"
-          @click="onSubmit()"
-          v-if="action == 'delete'"
-          :loading="saving"
-          :disabled="loadingForm"
-          >Eliminar</v-btn
-        >
+        <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
+            :disabled="loadingForm">Guardar</v-btn>
+        <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving"
+            :disabled="loadingForm">Actualizar</v-btn>
+        <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
+            :disabled="loadingForm">Eliminar</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
 </template>
 
 <script>
+import { mapState } from 'vuex'
 
 export default {
   data() {
     return {
       icon: "mdi-clipboard-check",
-      title: "Actividades Hiseadas",
+      title: "CONSENTIMIENTO",
       dialog: false,
       saving: false,
       loading: false,
       loadingForm: false,
 
-      form: new Form(),
+
+      form: new Form({
+        IdAtencion: null,
+        IdServicio: null,
+        IdPaciente: null,
+        ApellidosNombres: null,
+        IdTipoEdad: null,
+        Edad: null,
+        EdadText: null,
+        TipoDocIdentidad:null,
+        TipoRepresentante: 1,
+        NroDocumento: null,
+        IdTipoDocRepresentante: null,
+        NroDocRepresentante: null,
+        ApellidosNombreRepresentante: null,
+        Autorizacion: true,
+        Video: false,
+        Audio: false,
+        Foto: false
+        
+      }),
+
+      meta: {
+        tiposRepresentante: [],
+        tiposDoc: [],
+      },
 
       item: null,
 
@@ -97,37 +206,49 @@ export default {
     };
   },
   computed: {
+    ...mapState({
+          servicios: state => state.repo.maestras.servicios,
+    }),
 
   },
   methods: {
     async open({ action = "create", item = null }) {
       this.dialog = true;
       this.action = action;
-      await this.getHisAtencion(item.IdAtencion);
+      if(!this.loadedMeta) await this.getMeta()
       
     },
 
-    async getHisAtencion(idAtencion){
-      try {
-        this.loading = true
-        const params = {IdAtencion: idAtencion}
-        const { data } = await this.form.get("/his/his-atencion", { params })
-        this.item = data.data
-        this.loading = true
-      } catch (error) {
-        this.$toast("error", error.message)
-      } finally {
-        this.loading = false
-      }
+    handleAtencion(data) {
+      this.form.IdAtencion = data.atencion.IdAtencion
+      this.form.IdPaciente = data.paciente.IdPaciente
+      this.form.ApellidosNombres = data.paciente.ApellidosNombres
+      this.form.IdTipoEdad = data.paciente.IdTipoEdad
+      this.form.Edad = data.paciente.Edad
+      this.form.EdadText = data.paciente.Edad+' '+data.paciente.TipoEdad
+      this.form.TipoDocIdentidad = data.paciente.tipoDocIdentidad
+      this.form.NroDocumento = data.paciente.NroDocumento
+      this.form.IdServicio = data.atencion.IdServicioActual
+
+      this.form.IdTipoDocRepresentante =  data.paciente.IdDocIdentidad
+      this.form.NroDocRepresentante =  data.paciente.NroDocumento
+      this.form.ApellidosNombreRepresentante = data.paciente.ApellidosNombres
+
+
+      //console.log('data::'+JSON.stringify(data))
+      
     },
+
+    clear(){
+
+    },
+
 
     close() {
       this.action = null;
       this.item = null;
       this.dialog = false;
       
-    }, 
-    mounted() {
     }, 
 
     async onSubmit() {
@@ -159,11 +280,37 @@ export default {
       this.action = null
       this.item = null
       this.dialog = false
-    },   
+    },
+    
+    async getMeta() {
+      try {
+        this.loadingMeta = true
+        const params = {
+            service: 'getMetaConsentimientoForm',
+        }
+        const {data} = await axios.get(`/docencia/common`, {params})
+        this.meta = data
+        //console.log('servicios'+JSON.stringify(this.servicios));
+        
+        this.loadedMeta = true
+      } catch (error) {
+        console.error(error.message)
+        this.$toast('error', 'Error al obtener los datos meta')
+      } finally {
+        this.loadingMeta = false
+      }
+    },
+    
 
   },
 };
 </script>
 
-<style>
+<style scoped>
+  .custom-checkbox {
+    margin-bottom: 0 !important;
+  }
+  .custom-checkbox >>> .v-label {
+    margin-bottom: 0 !important;
+  }
 </style>

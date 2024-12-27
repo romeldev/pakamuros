@@ -557,6 +557,18 @@ class Paciente extends ModelSIGH
         return $this->hasOne(PacienteDatosAdd::class, 'idPaciente', 'IdPaciente')->withDefault();
     }
 
+    public function representantes()
+    {
+        return $this->hasMany(PacienteRepresentante::class, 'IdPaciente', 'IdPaciente');
+    }
+
+    public function representanteActivo()
+    {
+        return $this->hasOne(PacienteRepresentante::class, 'IdPaciente', 'IdPaciente')
+            ->where('Activo',true)
+            ->withDefault();
+    }
+
     public function sunasaPacienteHistorico()
     {
         return $this->hasOne(SunasaPacienteHistorico::class, 'idPaciente', 'IdPaciente');

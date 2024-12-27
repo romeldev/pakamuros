@@ -17,6 +17,7 @@ class CFullAtencionResource extends JsonResource
     {
         $medico = needle($this->medico);
         $datosAdicionales = needle($this->datosAdicionales);
+        $ServicioActual = $this->EstanciaActual->Servicio ?? $this->ServicioIngreso;
         return [
             'IdAtencion'              => $this->IdAtencion,
             'IdCuentaAtencion'        => $this->IdCuentaAtencion,
@@ -39,6 +40,8 @@ class CFullAtencionResource extends JsonResource
             //SIS FILIACION
             'IdSiaSis'                => $datosAdicionales->IdSiaSis,
             'seguroSis'               => new CBasicSeguroSisResource($datosAdicionales->SeguroSis),
+            'IdServicioActual'        => $ServicioActual->IdServicio,
+            'ServicioActual'          => $ServicioActual->Nombre,
         ];
         return parent::toArray($request);
     }

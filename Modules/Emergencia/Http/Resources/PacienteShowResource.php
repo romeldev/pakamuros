@@ -73,6 +73,14 @@ class PacienteShowResource extends JsonResource
             'padrePrimerNombre' => $this->padrePrimerNombre,
             'padreSegundoNombre' => $this->padreSegundoNombre,
 
+            // DATOS REPRESENTANTE
+            'representanteTipoDocumento' => $this->RepresentanteActivo->IdTipoDoc,
+            'representanteDocumento' => $this->RepresentanteActivo->NroDocumento,
+            'representanteApellidoPaterno' => $this->RepresentanteActivo->ApellidoPaterno,
+            'representanteApellidoMaterno' => $this->RepresentanteActivo->ApellidoMaterno,
+            'representantePrimerNombre' => $this->RepresentanteActivo->PrimerNombre,
+            'representanteSegundoNombre' => $this->RepresentanteActivo->SegundoNombre,
+
             // RELACIONES
             'CentroPobladoDomicilio' => $this->CentroPobladoDomicilio->Nombre,
             'CentroPobladoNacimiento' => $this->CentroPobladoNacimiento->Nombre,

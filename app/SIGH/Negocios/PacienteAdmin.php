@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Autogenerado;
 use App\SIGH\Models\Common\GeneradorNroHistoriaClinica;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\PacienteRepresentante;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Maestra\Sexo;
 
@@ -135,6 +136,9 @@ class PacienteAdmin extends Paciente {
         // SUNASA
         $this->saveSunasa();
 
+        //representante legal
+        $this->saveRepresentante();
+
         Auditoria::AgregarV(auth()->id(), ($this->isNew? 'A': 'E'), $this->IdPaciente, "Pacientes", "0", deviceName(), "");      // 'ListBarItems.idListItem
 
         // dd('atencion success', $this->toArray());
@@ -243,5 +247,38 @@ class PacienteAdmin extends Paciente {
         $event = $this->isNew ? \Modules\HL7\Models\ADT::EVENT_REGISTER : \Modules\HL7\Models\ADT::EVENT_UPDATE;
         $hl7 = \Modules\HL7\Models\ADT::build($this->IdPaciente, null, $event);
         return $hl7->send();
+    }
+
+    public function saveRepresentante(){
+        
+        if($this->request['representanteTipoDocumento']){
+
+            PacienteRepresentante::Where('IdPaciente',$this->IdPaciente)->update(['Activo' => false]);
+            $representante = PacienteRepresentante::firstWhere([
+                'IdPaciente' => $this->IdPaciente,
+                'IdTipoDoc' => $this->request['representanteTipoDocumento'],
+                'NroDocumento' => $this->request['representanteDocumento'],
+            ]);
+
+            if($representante){
+                $representante->ApellidoPaterno = $this->request['representanteApellidoPaterno'];
+                $representante->ApellidoMaterno = $this->request['representanteApellidoMaterno'];
+                $representante->PrimerNombre = $this->request['representantePrimerNombre'];
+                $representante->SegundoNombre = $this->request['representanteSegundoNombre'];
+                $representante->Activo = true;
+                $representante->save();
+            }else {
+                PacienteRepresentante::create([
+                    'IdPaciente' => $this->IdPaciente,
+                    'IdTipoDoc' => $this->request['representanteTipoDocumento'],
+                    'NroDocumento' => $this->request['representanteDocumento'],
+                    'ApellidoPaterno' => $this->request['representanteApellidoPaterno'],
+                    'ApellidoMaterno' => $this->request['representanteApellidoMaterno'],
+                    'PrimerNombre' => $this->request['representantePrimerNombre'],
+                    'SegundoNombre' => $this->request['representanteSegundoNombre'],
+                    'Activo' => true,
+                ]);
+            }
+        }
     }
 }

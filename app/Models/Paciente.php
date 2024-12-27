@@ -34,7 +34,8 @@ class Paciente extends Model
         'IdTipoOcupacion'   => 'integer',
         'IdTipoSexo'        => 'integer',
         'NroHistoriaClinica' => 'integer',
-        'FechaNacimiento'   => 'datetime:d-m-Y'
+        'FechaNacimiento'   => 'datetime:d-m-Y',
+        'IdDocIdentidad' => 'integer',
     ];
 
 
