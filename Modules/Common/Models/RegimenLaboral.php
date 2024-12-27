@@ -8,7 +8,7 @@ class RegimenLaboral extends ModelSIGH
 {
     protected $table = 'SIGH.dbo.RegimenLaboral'; // Asegúrate de que el nombre de la tabla sea correcto
 
-    protected $primaryKey = 'IdRegimen';
+    protected $primaryKey = 'IdRegimenLaboral';
 
     protected $fillable = ['Descripcion', 'Codigo', 'Estado'];
 
@@ -22,7 +22,7 @@ class RegimenLaboral extends ModelSIGH
     {
         return $builder->where('Estado', true)->get()->transform(function ($item) {
             return [
-                'value' => $item->IdRegimen,
+                'value' => $item->IdRegimenLaboral,
                 'text'  => $item->Descripcion
             ];
         });
@@ -57,7 +57,7 @@ class RegimenLaboral extends ModelSIGH
 
     public function condicionLaboral()
     {
-        return $this->hasMany(CondicionTrabajo::class, 'IdRegimen', 'IdRegimenLaboral');
+        return $this->hasMany(CondicionTrabajo::class, 'IdRegimenLaboral', 'IdRegimenLaboral');
     }
 
 }

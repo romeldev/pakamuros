@@ -14,7 +14,7 @@ class CreateRegimenLaboralTable extends Migration
     public function up()
     {
         Schema::connection('sigh')->create('RegimenLaboral', function (Blueprint $table) {
-            $table->id('IdRegimen');
+            $table->id('IdRegimenLaboral');
             $table->string('Codigo', 50);
             $table->string('Descripcion', 255);
             $table->boolean('Estado');

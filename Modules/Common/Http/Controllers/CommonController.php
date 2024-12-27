@@ -415,7 +415,12 @@ class CommonController extends Controller
     private function getMetaEmpleadoForm(Request $request)
     {
         $meta['tiposDocumentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->displaySelect();
-        $meta['condicionesTrabajo'] = CondicionTrabajo::orderBy('Descripcion')->displaySelect();
+        // $meta['condicionesTrabajo'] = CondicionTrabajo::orderBy('Descripcion')->displaySelect();
+        $meta['RegimenLaboral'] = RegimenLaboral::where('Estado', true)->orderBy('Descripcion')->displaySelect();
+        // Filtrar las áreas de acuerdo con el tipo seleccionado, si se pasa el tipo de área
+        $tipoRegimenSeleccionado = $this->form->IdRegimenLaboral ?? null;  // Asumimos que el tipo de área viene de la solicitud
+        $meta['CondicionLaboral'] = CondicionTrabajo::orderBy('Descripcion')->displaySelect($tipoRegimenSeleccionado);
+
         $meta['tiposEmpleados'] = TipoEmpleado::displaySelect();
         $meta['hisColegios'] = HisColegio::displaySelect();
         $meta['tiposDestacados'] = TipoDestacado::displaySelect();

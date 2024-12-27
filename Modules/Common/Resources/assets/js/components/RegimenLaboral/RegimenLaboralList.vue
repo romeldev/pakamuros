@@ -118,14 +118,14 @@
         apiResource: '/common/regimenlaboral', //referencia a mi Routes/web.php
         loading: false,
         headers: [
-            { text: 'ID', value: 'IdRegimen', width: 100, align: 'center' },
+            { text: 'ID', value: 'IdRegimenLaboral', width: 100, align: 'center' },
             { text: 'Código', value: 'Codigo', align: 'center'  },
             { text: 'Descripción', value: 'Descripcion'  },
             { text: 'Estado', value: 'Estado', align: 'center'  },
             { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
         ],
         form: new Form({
-            IdRegimen: null,
+            IdRegimenLaboral: null,
             Descripcion: null,
             Estado: true,
         }),
@@ -171,12 +171,12 @@
             if (action === 'create') {
                 this.items.unshift(item)
             } else if (action === 'delete') {
-                const foundIndex = this.items.findIndex(x => x.IdRegimen === item.IdRegimen)
+                const foundIndex = this.items.findIndex(x => x.IdRegimenLaboral === item.IdRegimenLaboral)
                 // if (foundIndex !== -1) {
                 this.items.splice(foundIndex, 1)
                 // }
             } else if (action === 'edit') {
-                const foundIndex = this.items.findIndex(x => x.IdRegimen === item.IdRegimen);
+                const foundIndex = this.items.findIndex(x => x.IdRegimenLaboral === item.IdRegimenLaboral);
                 // if (foundIndex !== -1) {
                 this.items.splice(foundIndex, 1, item);
             }

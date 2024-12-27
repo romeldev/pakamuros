@@ -84,7 +84,7 @@ export default {
             loading: false,
 
             form: new Form({
-                IdRegimen: null,
+                IdRegimenLaboral: null,
                 Codigo: null,
                 Descripcion: null,
                 Estado: true,
@@ -134,7 +134,7 @@ export default {
                     this.form.clear()
 
                     const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
-                    const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdRegimen}`
+                    const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdRegimenLaboral}`
 
                     const { data } = await this.form.submit(method, url)
 

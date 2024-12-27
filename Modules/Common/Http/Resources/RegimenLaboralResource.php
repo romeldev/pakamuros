@@ -15,7 +15,7 @@ class RegimenLaboralResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdRegimen' => $this->IdRegimen,
+            'IdRegimenLaboral' => $this->IdRegimenLaboral,
             'Descripcion' => $this->Descripcion,
             'Estado' => $this->Estado,
             'Codigo' => $this->Codigo,

@@ -19,15 +19,22 @@ class CondicionTrabajo extends ModelSIGH
 
     public $timestamps = false; // Si no estás usando timestamps
 
-    public function scopeDisplaySelect($builder)
+    public function scopeDisplaySelect($builder, $idRegimenLaboral = null)
     {
+        if ($idRegimenLaboral) {
+            $builder->where('IdRegimenLaboral', $idRegimenLaboral)
+                    ->where('Estado', true);
+        }
+
         return $builder->where('Estado', true)->get()->transform(function ($item) {
             return [
                 'value' => $item->IdCondicionTrabajo,
-                'text'  => $item->Descripcion
+                'text'  => $item->Descripcion,
+                'IdRegimenLaboral' => $item->IdRegimenLaboral,
             ];
         });
     }
+
     public function saveData($request)
     {
         // Asigna la descripción al modelo
@@ -46,8 +53,14 @@ class CondicionTrabajo extends ModelSIGH
     // }
 
     public function tipoRegimen()
-    {                                                   //actual            pk de la otra tabla
-        return $this->belongsTo(RegimenLaboral::class, 'IdRegimenLaboral', 'IdRegimen');
+    {                                                   //actual            pk de la otra tabla si se está usando
+        return $this->belongsTo(RegimenLaboral::class, 'IdRegimenLaboral', 'IdRegimenLaboral');
     }
+
+    public function empleados()
+    {
+        return $this->hasMany(Empleado::class, 'IdCondicionTrabajo', 'IdCondicionTrabajo');  // Relación inversa
+    }
+
 
 }

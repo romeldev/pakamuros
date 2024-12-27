@@ -32,6 +32,8 @@ class EmpleadoResource extends JsonResource
             'CondicionTrabajo' => $this->CondicionEmpleado->Estado === true
                                 ? $this->CondicionEmpleado->Descripcion : null,
             'TipoEmpleado' => $this->TipoEmpleado->Descripcion,
+            'IdRegimenLaboral' => $this->tipoRegimen->IdRegimenLaboral ?? null,
+            'RegimenLaboral' => $this->tipoRegimen->Descripcion ?? null,
         ];
     }
 }

@@ -9,6 +9,7 @@ use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Modules\Common\Models\CondicionTrabajo as ModelsCondicionTrabajo;
 use Modules\Maestro\Models\TipoSexo;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
@@ -23,6 +24,7 @@ class Empleado extends ModelSIGH implements JWTSubject
         'ApellidoMaterno',
         'Nombres',
         'IdCondicionTrabajo',
+        'IdRegimenLaboral',
         'IdTipoEmpleado',
         'DNI',
         'CodigoPlanilla',
@@ -65,6 +67,7 @@ class Empleado extends ModelSIGH implements JWTSubject
 
     protected $casts = [
         'IdCondicionTrabajo' => 'integer',
+        'IdRegimenLaboral' => 'integer',
         'IdTipoEmpleado' => 'integer',
         'loginEstado' => 'integer',
         'idTipoDestacado' => 'integer',
@@ -139,9 +142,12 @@ class Empleado extends ModelSIGH implements JWTSubject
 
     public function condicionEmpleado()
     {
-        return $this->belongsTo(CondicionTrabajo::class, 'IdCondicionTrabajo', 'IdCondicionTrabajo')->withDefault();
+        return $this->belongsTo(CondicionTrabajo::class, 'IdCondicionTrabajo', 'IdCondicionTrabajo');
     }
-
+    public function tipoRegimen()
+    {
+        return $this->belongsTo(RegimenLaboral::class, 'IdRegimenLaboral', 'IdRegimenLaboral');
+    }
     public function tipoDocumento()
     {
         return $this->belongsTo(DocIdentidad::class, 'idTipoDocumento', 'IdDocIdentidad')->withDefault();
@@ -214,6 +220,7 @@ class Empleado extends ModelSIGH implements JWTSubject
         $this->idTipoDocumento = $request->IdTipoDocumento;
         $this->IdTipoEmpleado = $request->IdTipoEmpleado;
         $this->IdCondicionTrabajo = $request->IdCondicionTrabajo;
+        $this->IdRegimenLaboral = $request->IdRegimenLaboral;
         $this->idTipoDestacado = $request->IdTipoDestacado;
         $this->FechaNacimiento = $request->FechaNacimiento;
         $this->correo = $request->Correo;
