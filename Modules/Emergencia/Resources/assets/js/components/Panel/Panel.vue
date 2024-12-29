@@ -90,6 +90,7 @@ export default {
             group: null,
 
             menus: [
+                { text: 'LABORATORIO', path: 'emer.atencion.filiacion', icon: 'mdi-information-outline' },
                 { text: 'FILIACIÓN', path: 'emer.atencion.filiacion', icon: 'mdi-information-outline' },
                 { text: 'EVOLUCIÓN', path: 'emer.atencion.evolucion', icon: 'mdi-clipboard-edit-outline' },
                 { text: 'DERIVACION', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
