@@ -116,6 +116,7 @@
               v-model="form.Autorizado"
               inset
               label="Autoriza"
+              @change="changeAutorizado()"
             ></v-switch>
           </div>
           <v-col class="col-sm-3 d-flex flex-row justify-space-between align-center"
@@ -126,6 +127,7 @@
               label="Audio"
               color="indigo"
               hide-details
+              :disabled="!form.Autorizado"
             ></v-checkbox>
             <v-checkbox
               class="custom-checkbox"
@@ -133,6 +135,7 @@
               label="Vídeo"
               color="indigo"
               hide-details
+              :disabled="!form.Autorizado"
             ></v-checkbox>
             <v-checkbox
               class="custom-checkbox"
@@ -140,6 +143,7 @@
               label="Foto"
               color="indigo"
               hide-details
+              :disabled="!form.Autorizado"
             ></v-checkbox>
           </v-col>
 
@@ -210,14 +214,22 @@ export default {
       action: null,
     };
   },
+
   computed: {
     ...mapState({
           servicios: state => state.repo.maestras.servicios,
     }),
 
+    disabledAutoriza(){
+
+    }
+
+
   },
   methods: {
     async open({ action = "create", item = null }) {
+      this.form.clear()
+      this.form.reset()
       this.dialog = true;
       this.action = action;
       //console.log('action::'+action)
@@ -329,8 +341,6 @@ export default {
         }
         const {data} = await axios.get(`/docencia/common`, {params})
         this.meta = data
-        //console.log('servicios'+JSON.stringify(this.servicios));
-        
         this.loadedMeta = true
       } catch (error) {
         console.error(error.message)
@@ -339,6 +349,14 @@ export default {
         this.loadingMeta = false
       }
     },
+
+    changeAutorizado(){
+      if (!this.form.Autorizado) {
+        this.form.Audio = false
+        this.form.Video = false
+        this.form.Foto = false
+      }
+    }
     
 
   },

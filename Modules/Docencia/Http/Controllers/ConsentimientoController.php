@@ -19,6 +19,7 @@ class ConsentimientoController extends Controller
             'Paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,TercerNombre,IdDocIdentidad,NroDocumento,NroHistoriaClinica',
             'Paciente.DocIdentidad',
             'TipoEdad',
+            'TipoDocumentoRepresentante',
             'Atencion:IdAtencion,IdCuentaAtencion',
             'UsuarioRegistra:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
             'UsuarioModifica:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
@@ -95,10 +96,15 @@ class ConsentimientoController extends Controller
         ]);
         $title = "CONSENTIMIENTO INFORMADO PARA LAS ACTIVIDADES DE DOCENCIA DURANTE LA ATENCIÓN DE SALUD";
 
-        
-        $view = view('docencia::formatos.consentimiento', compact('title', 'consentimiento'))->render();
+        $mpdf = mpdfclass(["margin_top" => 28], false);
+        $mpdf->loadHeaderView('pdf.common.header_landscape_v2');
+        $mpdf->loadView('docencia::formatos.consentimiento', compact('title','consentimiento'));
+        return $mpdf->stream("consentimiento.pdf");
+
+        /*$view = view('docencia::formatos.consentimiento', compact('title', 'consentimiento'))->render();
         
         $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('page-size', 'A4');
         $pdf->setOption('margin-top', '30mm');
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
@@ -107,6 +113,6 @@ class ConsentimientoController extends Controller
         $pdf->setOption('header-html', view('reports.common.header')->render());
         // $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
-        return $pdf->inline();
+        return $pdf->inline();*/
     }
 }

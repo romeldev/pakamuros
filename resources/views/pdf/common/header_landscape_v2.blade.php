@@ -20,7 +20,7 @@
 
                 <td width="15%" rowspan="3" class="border-bottom">
                     <img src="{{ asset(isset($logoHospital) ? $logoHospital : 'img/logo/escudo.png') }}" alt=""
-                        style="width: 65px; height: 60px;">
+                        style="width: 125px; height: 60px;"><!-- 65 60 -->
                 </td>
                 <td width="70%" class="text-center border-bottom">
                     <strong  class="title">{{$nombre}}</strong> <br>

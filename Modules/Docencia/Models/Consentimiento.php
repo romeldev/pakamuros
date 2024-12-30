@@ -102,6 +102,11 @@ class Consentimiento extends ModelBase {
         return $this->belongsTo(DocIdentidad::class, 'IdTipoDoc','IdDocIdentidad');
     }
 
+    public function tipoDocumentoRepresentante()
+    {
+        return $this->belongsTo(DocIdentidad::class, 'IdTipoDocRepresentante','IdDocIdentidad');
+    }
+
     public function tipoEdad()
     {
         return $this->belongsTo(TipoEdad::class, 'IdTipoEdad', 'IdTipoEdad');

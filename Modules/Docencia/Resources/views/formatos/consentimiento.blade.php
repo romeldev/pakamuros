@@ -6,22 +6,28 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Consentimiento</title>
 
-    {{-- importar hce.css --}}
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-    {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    {!! cssInLine('css/oficio.css') !!}
+    <style>
+        .signature-table {
+            width: 100%;
+            text-align: center;
+            margin: 0 auto;
+            border-collapse: collapse;
+        }
+        .signature-cell {
+            padding: 20px; /* Espaciado interno */
+        }
+    </style>
+
 </head>
 <body>
-    @php
-       
-    @endphp
-
     {{-- TITULO --}}
     <div class="text-center">
         <h2>{{ $title }}</h2>
     </div>
     <br>
     <div class="text-justify">
-        Señor (a) {{ $consentimiento->Paciente->ApellidosNombres}} Buenos días (tardes-noches); usted viene a este Establecimiento de Salud para recibir atenciones sanitarias, las mismas que serán brindadas por un 
+        Señor (a) {{ $consentimiento->Paciente->ApellidosNombres}} Buenos días (tardes-noches); usted viene a este Establecimiento de Salud para recibir atenciones sanitarias, las mismas que serán brindadas por un
         profecional médico y/o de las ciencias de la salud que a la vez es docente; este profesional se encuentra acompañado de sus alumnos,
         quienes deberán aprender sobre la enfermedad que usted tiene; sólo observarán, tal vez podrán entrevistarlo (a) o participar en algún
         procedimiento médico que realice el profesional docente; siempre y cuando usted autorice que ellos estén presentes o conversar co usted
@@ -54,10 +60,29 @@
         participen durante mi atención, bajo la supervisión y observación del profesional de salud docente. Si se requiere la grabación de un vídeo o
         audio o toma fotográfica u otro medio de registro y únicamente como parte de material de enseñanza o docencia, no seré identificado (a);
         <br><br><br>
-        
-
+        Si consiento que sea grabado: Video( {{$consentimiento->Video ? 'X' : ''}} )      Audio( {{$consentimiento->Audio ? 'X' : ''}} )    Toma fotografía ( {{$consentimiento->Foto ? 'X' : ''}} )
+        <br><br>
+        No consiento que sea grabado: Video( {{$consentimiento->Video ? '' : 'X'}} )      Audio( {{$consentimiento->Audio ? '' : 'X'}} )    Toma fotografía ( {{$consentimiento->Foto ? '' : 'X'}} )
 
     </div>
+
+    <table class="signature-table" style="margin-top: 100px">
+        <tr>
+            <td class="signature-cell">
+                ----------------------------------------------------<br>
+                Firma o huella digital del paciente o <br>
+                representante legal<br>
+                {{ $consentimiento->TipoDocumentoRepresentante->Descripcion}}: {{ $consentimiento->NroDocRepresentante}}
+            </td>
+            <td class="signature-cell">
+                -----------------------------------------------------<br>
+                Firma y sello del profesional de la salud docente <br>
+                que informa y toma el consentimiento<br>
+                {{ $consentimiento->UsuarioRegistra->TipoDocumento->Descripcion}}: {{ $consentimiento->UsuarioRegistra->NroDocumento }} 
+            </td>
+        </tr>
+    </table>
+    
 
     
 </body>

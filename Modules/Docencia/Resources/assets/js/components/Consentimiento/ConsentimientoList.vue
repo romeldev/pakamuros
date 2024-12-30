@@ -140,7 +140,7 @@
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
 
-                    <v-menu offset-y v-if="auditorConsultar || auditorModificar || auditorEliminar">
+                    <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
                                 v-bind="attrs"
@@ -151,19 +151,19 @@
                         </template>
                         <v-list dense class="py-0">
                             
-                            <v-list-item @click="clickCrud('show', item, index)" v-if="auditorConsultar">
+                            <v-list-item @click="clickCrud('show', item, index)" >
                                 <v-list-item-title>
                                     <v-icon left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index)" v-if="auditorModificar">
+                            <v-list-item @click="clickCrud('edit', item, index)" :disabled="item.IdUsuario != $user().IdEmpleado">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar">
+                            <v-list-item @click="clickCrud('delete', item, index)" :disabled="item.IdUsuario != $user().IdEmpleado">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar

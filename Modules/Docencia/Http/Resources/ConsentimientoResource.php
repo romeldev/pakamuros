@@ -31,6 +31,7 @@ class ConsentimientoResource extends JsonResource
             'Edad' => $this->Edad,
             'IdTipoEdad' => $this->IdTipoEdad,
             'EdadText' => $this->Edad.' '.$this->TipoEdad->Descripcion,
+            'IdUsuario' => $this->IdUsuario,
             'UsuarioRegistra' => $this->UsuarioRegistra->ApellidosNombres ?? null,
             'UsuarioModifica' => $this->UsuarioModifica->ApellidosNombres ?? null,
 
