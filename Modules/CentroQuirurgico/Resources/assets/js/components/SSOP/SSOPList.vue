@@ -2,8 +2,8 @@
     <v-card elevation="0">
         <v-card-title>
             <CDataFilter v-model="filters.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
-                @click:create="$emit('click:crud')">
+                @click:clean="clearForm()" filter clearable crud
+                @click:create="$emit('click:crud', {})">
                 <template #body.append>
                     <div class="col-md-4 col-lg-2">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
