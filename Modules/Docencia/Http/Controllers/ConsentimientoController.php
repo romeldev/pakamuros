@@ -4,6 +4,8 @@ namespace Modules\Docencia\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\Docencia\Http\Requests\ConsentimientoRequest;
 use Modules\Docencia\Http\Resources\ConsentimientoResource;
 use Modules\Docencia\Models\Consentimiento;
 
@@ -16,6 +18,8 @@ class ConsentimientoController extends Controller
             'Servicio:IdServicio,Nombre',
             'Paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,TercerNombre,IdDocIdentidad,NroDocumento,NroHistoriaClinica',
             'Paciente.DocIdentidad',
+            'TipoEdad',
+            'Atencion:IdAtencion,IdCuentaAtencion',
             'UsuarioRegistra:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
             'UsuarioModifica:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
         ])->paginate($request->itemsPerPage);
@@ -30,9 +34,18 @@ class ConsentimientoController extends Controller
     }
 
 
-    public function store(Request $request)
-    {
-        //
+    public function store(ConsentimientoRequest $request)
+    {   
+        DB::beginTransaction();
+        try {
+            $data= (new Consentimiento())->saveData($request);
+            DB::commit();
+            return new ConsentimientoResource($data);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e, 500);
+        }
+       
     }
 
     public function show($id)
@@ -47,13 +60,53 @@ class ConsentimientoController extends Controller
     }
 
 
-    public function update(Request $request, $id)
+    public function update(Consentimiento $consentimiento, ConsentimientoRequest $request)
     {
-        //
+        DB::beginTransaction();
+        try {
+            $data= $consentimiento->saveData($request);
+            DB::commit();
+            return new ConsentimientoResource($data);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e, 500);
+        }
     }
 
-    public function destroy($id)
+    public function destroy(Consentimiento $consentimiento)
     {
-        //
+        DB::beginTransaction();
+        try {
+            $deleted = $consentimiento->delete();
+            DB::commit();
+            return response()->json(['deleted' => $deleted]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function print(Consentimiento $consentimiento){
+
+        $consentimiento->load([
+            'Paciente',
+            'TipoDocumento',
+            'UsuarioRegistra'
+        ]);
+        $title = "CONSENTIMIENTO INFORMADO PARA LAS ACTIVIDADES DE DOCENCIA DURANTE LA ATENCIÓN DE SALUD";
+
+        
+        $view = view('docencia::formatos.consentimiento', compact('title', 'consentimiento'))->render();
+        
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $consentimiento->UsuarioRegistra->ApellidosNombres);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        // $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
     }
 }

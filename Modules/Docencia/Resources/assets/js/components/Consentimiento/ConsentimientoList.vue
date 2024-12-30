@@ -128,25 +128,18 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.FechaIngreso`]="{ item }" >
-                    {{ item.FechaIngreso | moment('DD/MM/YYYY HH:mm') }}
-                </template>
-                <template v-slot:[`item.FechaCrea`]="{ item }" >
-                    {{ item.FechaCrea | moment('DD/MM/YYYY HH:mm') }}
+                <template v-slot:[`item.Fecha`]="{ item }" >
+                    {{ item.Fecha | moment('DD/MM/YYYY') }} {{ item?.Hora }}
                 </template>
 
-                <template v-slot:[`item.Estado`]="{ item }" >
-                    <v-chip x-small dark
-                        :color="item.Estado.Color"
-                    >{{item.Estado.Descripcion}}</v-chip>
+                <template v-slot:[`item.Autorizado`]="{ item }" >
+                    <v-icon small color="success" v-if="item.Autorizado">mdi-check</v-icon>
+                    <v-icon small color="error" v-else>mdi-check</v-icon>
                 </template>
+
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <template>
-                        <v-btn icon small @click="sendConfirm(item)" v-if="item.Estado.Id == '2'">
-                            <v-icon>mdi-file-send</v-icon>
-                        </v-btn>
-                    </template>
+
                     <v-menu offset-y v-if="auditorConsultar || auditorModificar || auditorEliminar">
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
@@ -164,22 +157,22 @@
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index)" v-if="auditorModificar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa)">
+                            <v-list-item @click="clickCrud('edit', item, index)" v-if="auditorModificar">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa)">
+                            <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete-actividad', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-folder-remove</v-icon>
-                                    Eliminar Actividad
+                            <v-list-item @click="printConsentimiento(item.IdConsentimiento)">
+                                <v-list-item-title class="success--text">
+                                    <v-icon left x-small color="success"> mdi-printer </v-icon>
+                                    IMPRIMIR
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -245,11 +238,11 @@ export default {
           ],
 
           headers: [
-              { text: 'IdAtencion', value: 'IdAtencion' },
+              { text: 'Cuenta', value: 'Cuenta' },
               { text: 'Fecha', value: 'Fecha' },
               { text: 'Consultorio', value: 'Servicio' },
               { text: 'Paciente', value: 'Paciente' },
-              { text: 'Autorización', value: 'Autorizacion' },
+              { text: 'Autorizado', value: 'Autorizado' },
               { text: 'Personal de la Salud', value: 'UsuarioRegistra' },
             
               { text: '', value: 'actions', width: 100, align: 'center' },
@@ -400,6 +393,10 @@ export default {
           this.form.IdMedico = IdMedico
           this.getData()
       },
+    
+      printConsentimiento(IdConsentimiento) {
+            window.open(`${this.apiResource}/print/${IdConsentimiento}`, "_blank");
+        },
 
   }
 }

@@ -6,8 +6,11 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\PacienteRepresentante;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\Servicio;
+use Modules\Maestro\Models\TipoEdad;
 
 class Consentimiento extends ModelBase {
 
@@ -28,6 +31,8 @@ class Consentimiento extends ModelBase {
         'IdAtencion',
         'IdServicio',
         'IdPaciente',
+        'IdTipoDoc',
+        'NroDoc',
         'IdTipoEdad',
         'Edad',
         'Fecha',
@@ -36,7 +41,7 @@ class Consentimiento extends ModelBase {
         'IdTipoDocRepresentante',
         'NroDocRepresentante',
         'ApellidosNombreRepresentante',
-        'Autorizacion',
+        'Autorizado',
         'Video',
         'Audio',
         'Foto',
@@ -51,11 +56,13 @@ class Consentimiento extends ModelBase {
         'IdAtencion' => 'integer',
         'IdServicio' => 'integer',
         'IdPaciente' => 'integer',
+        'IdTipoDoc' => 'integer',
         'IdTipoEdad' => 'integer',
         'Edad' => 'integer',
         'Fecha' => 'date',
         'TipoRepresentante' => 'integer',
         'IdTipoDocRepresentante' => 'integer',
+        'Autorizado' => 'boolean',
         'Video' => 'boolean',
         'Audio' => 'boolean',
         'Foto' => 'boolean',
@@ -90,19 +97,24 @@ class Consentimiento extends ModelBase {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
     }
 
-    public function representante()
+    public function tipoDocumento()
     {
-        return $this->belongsTo(PacienteRepresentante::class, 'IdRepresentante', 'IdRepresentante');
+        return $this->belongsTo(DocIdentidad::class, 'IdTipoDoc','IdDocIdentidad');
+    }
+
+    public function tipoEdad()
+    {
+        return $this->belongsTo(TipoEdad::class, 'IdTipoEdad', 'IdTipoEdad');
     }
 
     public function usuarioRegistra()
     {
-        return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdUsuario');
+        return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado');
     }
 
     public function usuarioModifica()
     {
-        return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdUsuarioModifica');
+        return $this->belongsTo(Empleado::class, 'IdUsuarioModifica', 'IdEmpleado');
     }
 
     public function saveData($request)
@@ -110,6 +122,8 @@ class Consentimiento extends ModelBase {
         $this->IdAtencion = $request->IdAtencion;
         $this->IdServicio = $request->IdServicio;
         $this->IdPaciente = $request->IdPaciente;
+        $this->IdTipoDoc = $this->Paciente->IdDocIdentidad;
+        $this->NroDoc = $this->Paciente->NroDocumento;
         $this->IdTipoEdad = $request->IdTipoEdad;
         $this->Edad = $request->Edad;
         $this->Fecha = $request->Fecha;
@@ -118,7 +132,7 @@ class Consentimiento extends ModelBase {
         $this->IdTipoDocRepresentante = $request->IdTipoDocRepresentante;
         $this->NroDocRepresentante = $request->NroDocRepresentante;
         $this->ApellidosNombreRepresentante = $request->ApellidosNombreRepresentante;
-        $this->Autorizacion = $request->Autorizacion;
+        $this->Autorizado = $request->Autorizado;
         $this->Video = $request->Video;
         $this->Audio = $request->Audio;
         $this->Foto = $request->Foto;
@@ -129,7 +143,7 @@ class Consentimiento extends ModelBase {
             $this->IdUsuario = userId();
             $this->FechaRegistro = now();
         }
-
+        $this->save();
         return $this;
 
     }

@@ -8,5 +8,6 @@ Route::prefix('docencia')->group(function() {
     Route::apiResource('/consentimiento', 'ConsentimientoController')->parameters([
         'consentimiento' => 'consentimiento'
     ]);
+    Route::get('/consentimiento/print/{consentimiento}', 'ConsentimientoController@print');
 });
 

@@ -30,9 +30,9 @@
           <div class="col-sm-5">
             <v-text-field dense outlined hide-details="auto" 
               label="Apellidos y Nombres (Pciente)"
-              v-model="form.ApellidosNombres"  
-              :error="form.errors.has('ApellidosNombres')"
-              :error-messages="form.errors.get('ApellidosNombres')">
+              v-model="form.Paciente"  
+              :error="form.errors.has('Paciente')"
+              :error-messages="form.errors.get('Paciente')">
             </v-text-field>
           </div>
           <div class="col-sm-2">
@@ -113,7 +113,7 @@
               hide-details
               color="success"
               class="ml-3"
-              v-model="form.Autorizacion"
+              v-model="form.Autorizado"
               inset
               label="Autoriza"
             ></v-switch>
@@ -166,6 +166,7 @@ export default {
     return {
       icon: "mdi-clipboard-check",
       title: "CONSENTIMIENTO",
+      apiResource: "/docencia/consentimiento",
       dialog: false,
       saving: false,
       loading: false,
@@ -173,11 +174,15 @@ export default {
 
 
       form: new Form({
+        IdConsentimiento: null,
+        Cuenta: null,
         IdAtencion: null,
         IdServicio: null,
         IdPaciente: null,
-        ApellidosNombres: null,
+        Paciente: null,
         IdTipoEdad: null,
+        Fecha: this.$moment().format('YYYY-MM-DD'),
+        Hora: this.$moment().format('HH:mm'),
         Edad: null,
         EdadText: null,
         TipoDocIdentidad:null,
@@ -186,7 +191,7 @@ export default {
         IdTipoDocRepresentante: null,
         NroDocRepresentante: null,
         ApellidosNombreRepresentante: null,
-        Autorizacion: true,
+        Autorizado: true,
         Video: false,
         Audio: false,
         Foto: false
@@ -215,6 +220,25 @@ export default {
     async open({ action = "create", item = null }) {
       this.dialog = true;
       this.action = action;
+      //console.log('action::'+action)
+      //console.log('item::'+JSON.stringify(item))
+      
+      if(action!='create'){
+        try{
+          this.loading=true;
+          this.$nextTick(() => {
+                this.$refs.nroCuentaRef.nroCuenta = this.form.Cuenta;
+            });
+          const itemTemp=  JSON.parse(JSON.stringify(item));
+          this.form.fill(itemTemp);
+          this.form.Fecha = this.$moment(this.form.Fecha).format('YYYY-MM-DD')
+        }catch(error){
+          this.toast('error', 'No se pudo recuperar la informacion!!.')
+        }finally{
+          this.loading=false
+        }
+      }
+      
       if(!this.loadedMeta) await this.getMeta()
       
     },
@@ -222,7 +246,7 @@ export default {
     handleAtencion(data) {
       this.form.IdAtencion = data.atencion.IdAtencion
       this.form.IdPaciente = data.paciente.IdPaciente
-      this.form.ApellidosNombres = data.paciente.ApellidosNombres
+      this.form.Paciente = data.paciente.ApellidosNombres
       this.form.IdTipoEdad = data.paciente.IdTipoEdad
       this.form.Edad = data.paciente.Edad
       this.form.EdadText = data.paciente.Edad+' '+data.paciente.TipoEdad
@@ -253,20 +277,35 @@ export default {
 
     async onSubmit() {
       try {
-        this.saving = true
-        this.form.clear()
-        const params = {Id: this.item.Id}
-        const { data } = await this.form.get("/his/delete", { params })
-        if(data.message){
-          this.$toast("info", "Registro eliminado");
+        this.saving = true;
+        this.form.clear();
+        const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+        const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdConsentimiento}`
+        const {data} = await this.form.submit(method, url)
+
+        if (this.action == "create") {
+          this.$toast("success", "Consentimiento Registrado!");
           this.$emit("submited", {
             action: this.action,
-            item: this.item,
+            item: data.data,
+            index: this.index,
           });
-
-          this.closeForm();
-        } else this.$toast("info", "La atención no le pertenece");
-        
+        } else if (this.action == "edit") {
+          this.$toast("success", "Consentimiento Actualizado!");
+          this.$emit("submited", {
+            action: this.action,
+            item: data.data,
+            index: this.index,
+          });
+        } else if (this.action == "delete") {
+          this.$toast("info", "Consentimiento Eliminado!");
+          this.$emit("submited", {
+            action: this.action,
+            item: this.form.data(),
+            index: this.index,
+          });
+        }
+        this.closeForm();
       } catch (error) {
         if (error.response && error.response.status != 422) {
           this.$toast("error", error.message);

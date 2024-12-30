@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Common\Http\Requests;
+namespace Modules\Docencia\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -23,7 +23,7 @@ class ConsentimientoRequest extends FormRequest
             'IdTipoDocRepresentante' => 'required',
             'NroDocRepresentante' => 'required',
             'ApellidosNombreRepresentante' => 'required',
-            'Autorizacion' => 'required',
+            'Autorizado' => 'required',
 
         ];
         return $rules;

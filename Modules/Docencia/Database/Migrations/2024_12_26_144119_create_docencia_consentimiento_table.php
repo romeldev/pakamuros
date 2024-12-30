@@ -14,6 +14,8 @@ class CreateDocenciaConsentimientoTable extends Migration
             $table->unsignedInteger('IdAtencion');
             $table->unsignedInteger('IdServicio');
             $table->unsignedInteger('IdPaciente');
+            $table->unsignedInteger('IdTipoDoc');
+            $table->string('NroDoc',12);
             $table->unsignedInteger('IdTipoEdad');
             $table->unsignedInteger('Edad');
             $table->date('Fecha');
@@ -23,7 +25,7 @@ class CreateDocenciaConsentimientoTable extends Migration
             $table->string('NroDocRepresentante',12)->nullable();
             $table->string('ApellidosNombreRepresentante')->nullable();
             
-            $table->boolean('Autorizacion')->default(false);
+            $table->boolean('Autorizado')->default(false);
             $table->boolean('Video')->default(false);
             $table->boolean('Audio')->default(false);
             $table->boolean('Foto')->default(false);

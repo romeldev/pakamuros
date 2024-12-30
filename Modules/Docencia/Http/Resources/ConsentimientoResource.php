@@ -3,6 +3,7 @@
 namespace Modules\Docencia\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use phpDocumentor\Reflection\Types\This;
 
 class ConsentimientoResource extends JsonResource
 {
@@ -12,13 +13,25 @@ class ConsentimientoResource extends JsonResource
         return [
             'IdConsentimiento'  => $this->IdConsentimiento,
             'IdAtencion'   => $this->IdAtencion,
+            'Cuenta'       => $this->Atencion->IdCuentaAtencion,
+            'IdServicio'   => $this->IdServicio,
             'Servicio'     => $this->Servicio->Nombre,
+            'IdPaciente'   => $this->IdPaciente,
             'Paciente'     => $this->Paciente->ApellidosNombres,
-            'Fecha'        => $this->Fecha->format('dd/mm/Y'),
+            'Fecha'        => $this->Fecha,
             'Hora'         => $this->Hora,
-            'Representante' => $this->ApellidosNombreRepresentante,
-            'Autorizacion' => $this->Autorizacion,
-            'UsuarioRegistra' => $this->UsuarioRegistra->ApellidosNombres,
+            'TipoRepresentante' => $this->TipoRepresentante,
+            'ApellidosNombreRepresentante' => $this->ApellidosNombreRepresentante,
+            'NroDocRepresentante' => $this->NroDocRepresentante,
+            'IdTipoDocRepresentante' => $this->IdTipoDocRepresentante,
+            'Autorizado' => $this->Autorizado,
+            'Video' => $this->Video,
+            'Audio' => $this->Audio,
+            'Foto' => $this->Foto,
+            'Edad' => $this->Edad,
+            'IdTipoEdad' => $this->IdTipoEdad,
+            'EdadText' => $this->Edad.' '.$this->TipoEdad->Descripcion,
+            'UsuarioRegistra' => $this->UsuarioRegistra->ApellidosNombres ?? null,
             'UsuarioModifica' => $this->UsuarioModifica->ApellidosNombres ?? null,
 
         ];
