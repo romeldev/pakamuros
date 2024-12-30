@@ -4,7 +4,7 @@
         <navegation-drawer-left :drawer.sync="drawer" :clipped.sync="clipped" :miniVariant.sync="miniVariant"
             :noAction.sync="noAction" ></navegation-drawer-left>
 
-        <v-app-bar :clipped-left="clipped" fixed app :style="{ backgroundImage: 'url(' + logos.Cabecera + ')' }" class="custom-app-bar" >
+        <v-app-bar :clipped-left="clipped" fixed app :style="{ backgroundImage: 'url(' + logos.Cabecera + ')' }" :class="{'drawer-open': drawer, 'drawer-closed': !drawer}" class="custom-app-bar" >
             <v-app-bar-nav-icon @click.stop="drawer = !drawer" :style="logos.Cabecera ?
                 'color: white; height: 35px;' : ''"/>
             <!-- :style="logos.Cabecera ? 'color: white; height: 35px;' : ''" -->
@@ -16,17 +16,29 @@
                 <!-- Podrías dejarlo vacío o mostrar un mensaje -->
                 <!-- <Tema :snowflakeSpeed="0.2" :snowflakeCount="40" :disabled="true" /> -->
             </div>
-            <v-btn icon @click="$router.push({ name: 'home.logs' })" fab :style="logos.Cabecera ? 'background-color: white; height: 35px; width: 35px;' : ''">
+            <!-- <v-btn icon @click="$router.push({ name: 'home.logs' })" fab :style="logos.Cabecera ? 'background-color: white; height: 35px; width: 35px;' : ''">
+                <v-icon>mdi-home</v-icon>
+            </v-btn> -->
+            <v-btn v-if="$vuetify.breakpoint.smAndDown" @click="$router.push({ name: 'home.logs' })" fab icon small class="ml-n1 ma-0 mr-n2"
+                    :style="logos.Cabecera ? 'background-color: white; height: 30px; width: 30px;' : ''">
+                <v-icon>mdi-home</v-icon>
+            </v-btn>
+            <v-btn v-else icon @click="$router.push({ name: 'home.logs' })" :style="logos.Cabecera ? 'background-color: white; height: 35px; width: 35px;' : ''">
                 <v-icon>mdi-home</v-icon>
             </v-btn>
             <v-toolbar-title>
                 <v-menu bottom offset-y>
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn class="ma-2" v-bind="attrs" v-on="on" text :style="logos.Cabecera ? 'background-color: white; height: 28px;' : ''">
-                            <v-icon left dark>mdi-account-circle-outline
-                            </v-icon>
+                        <!-- Botón para pantallas pequeñas (smAndDown) -->
+                        <v-btn v-if="$vuetify.breakpoint.smAndDown" v-bind="attrs" v-on="on" fab icon small  :title="title"
+                                :style="logos.Cabecera ? 'background-color: white; margin-left: 16px; width: 28px; height: 28px;' : ''">
+                            <v-icon dark>mdi-account-circle-outline</v-icon>
+                        </v-btn>
+                        <!-- Botón para pantallas grandes (md y superiores) -->
+                        <v-btn v-else v-bind="attrs" v-on="on" text :style="logos.Cabecera ? 'background-color: white; margin-left: 6px; height: 28px;' : ''">
+                            <v-icon left dark>mdi-account-circle-outline</v-icon>
                             {{ title }}
-                            <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
+                            <v-icon right dark>mdi-arrow-down-drop-circle-outline</v-icon>
                         </v-btn>
                     </template>
                     <v-list>
@@ -44,38 +56,44 @@
                         </v-list-item>
                         <v-list-item @click="logout">
                             <v-list-item-action>
-                                <v-icon light>mdi-power-standby</v-icon>
+                                <v-icon light class="error--text">mdi-power-standby</v-icon>
                             </v-list-item-action>
-                            <v-list-item-title>Cerrar sesión</v-list-item-title>
+                            <v-list-item-title class="error--text">Cerrar sesión</v-list-item-title>
                         </v-list-item>
                     </v-list>
                 </v-menu>
                 <v-menu bottom offset-y :value="showReports">
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn class="ma-2" v-bind="attrs" v-on="on" @click="showReports = true" text :style="logos.Cabecera ? 'background-color: white; height: 28px;' : ''">
+                        <!-- Botón para pantallas extra pequeñas (xsOnly) -->
+                        <v-btn v-if="$vuetify.breakpoint.xsOnly" v-bind="attrs" v-on="on" @click="showReports = true" fab icon small class="ma-0 mr-2"
+                                title="REPORTES" :style="logos.Cabecera ? 'background-color: white; width: 28px; height: 28px;' : ''">
+                            <v-icon dark>mdi-file-document</v-icon>
+                        </v-btn>
+                        <!-- Botón para pantallas más grandes (sm y superiores) -->
+                        <v-btn v-else v-bind="attrs" v-on="on" @click="showReports = true" text :style="logos.Cabecera ? 'background-color: white; margin-left: 6px; height: 28px;' : ''">
                             <v-icon left dark>mdi-file-document</v-icon>
                             REPORTES
-                            <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
+                            <v-icon right dark>mdi-arrow-down-drop-circle-outline</v-icon>
                         </v-btn>
                     </template>
-                    <v-list class="py-0">
+                    <v-list class="py-0" style="max-height: 80vh; overflow-y: auto;">
                         <v-menu top offset-x v-for="(grupo, i) in ReportGroups" :key="i"
                             v-if="$canReportGroup(grupo.clave)" open-on-hover>
                             <template v-slot:activator="{ on, attrs }">
                                 <v-list-item v-bind="attrs" v-on="on" link>
                                     <v-list-item-title>
-                                        <VueIcon light :color="grupo.color" :icon="grupo.icon" />
+                                        <VueIcon light :color="grupo.color" :icon="grupo.icon" style="font-size: 20px;"/>
                                         {{ grupo.title }}
                                     </v-list-item-title>
                                 </v-list-item>
                             </template>
-                            <v-list dense class="py-0">
+                            <v-list dense class="py-0" style="max-height: 70vh; overflow-y: auto;">
                                 <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to" link
                                     @click="showReports = false" router exact v-if="canReportItem(item.clave)">
                                     <v-list-item-action>
-                                        <VueIcon light :icon="item.icon" />
+                                        <VueIcon light :icon="item.icon" style="font-size: 20px;"/>
                                     </v-list-item-action>
-                                    <v-list-item-content>
+                                    <v-list-item-content style="margin-left: -20px;">
                                         <v-list-item-title>
                                             <div class="text-wrap" style="width: 6rem">
                                                 {{ item.title }}
@@ -99,59 +117,99 @@
                 <Clock />
             </div> -->
 
-            <v-chip class="ma-2" color="#3FB27F" outlined v-if="VueEnv === 'development' ? true : false">
-                <v-icon> mdi-vuejs</v-icon>
-                <!-- Dev -->
-            </v-chip>
-            <v-chip class="ma-2" color="#FF2D20" outlined v-if="LaravelEnv === 'local' ? true : false">
-                <v-icon> mdi-laravel</v-icon>
-                <!-- Dev -->
-            </v-chip>
+            <template v-if="$vuetify.breakpoint.mdAndUp">
+                <v-chip class="ma-2" color="#3FB27F" outlined v-if="VueEnv === 'development' ? true : false">
+                    <v-icon> mdi-vuejs</v-icon>
+
+                </v-chip>
+                <v-chip class="ma-2" color="#FF2D20" outlined v-if="LaravelEnv === 'local' ? true : false">
+                    <v-icon> mdi-laravel</v-icon>
+
+                </v-chip>
+            </template>
 
             <GestionCama ref="GestionCama"/>
-            <v-btn icon @click="$refs.GestionCama.open()" title="Gestión de camas" v-if="$canItem('GestionCama', 'Consultar')">
+            <!-- Botón para pantallas extra pequeñas (xsOnly) -->
+            <v-btn v-if="$vuetify.breakpoint.xsOnly && $canItem('GestionCama', 'Consultar')" class="mr-1"
+                fab dark style="width: 28px; height: 28px" color="orange" @click="$refs.GestionCama.open()" title="Gestión de camas" >
+                    <v-icon size="16">mdi-bed</v-icon> <!-- Tamaño de icono más pequeño -->
+            </v-btn>
+
+            <!-- Botón para pantallas más grandes (sm y superiores) -->
+            <v-btn v-else-if="$canItem('GestionCama', 'Consultar')" icon @click="$refs.GestionCama.open()" title="Gestión de camas">
                 <v-avatar class="orange" size="38">
-                    <v-icon color="white">mdi-bed</v-icon>
+                    <v-icon color="white">mdi-bed</v-icon> <!-- Tamaño de icono estándar -->
                 </v-avatar>
             </v-btn>
 
             <MedicamentosStocks ref="MedicamentosStocks" />
             <ConsultaReniec ref="ConsultaReniec" :show-open-btn="false" hide-button-accept />
-            <v-btn icon>
-                <v-avatar color="#7e0047" size="38" @click="$refs.ConsultaReniec.open()" title="Buscar Reniec">
-                    <span class="white--text"> <b>RE</b></span>
+            <!-- Botón para pantallas extra pequeñas (xsOnly) -->
+            <v-btn v-if="$vuetify.breakpoint.xsOnly" fab dark style="width: 28px; height: 28px" color="#7e0047" class="mr-1"
+                @click="$refs.ConsultaReniec.open()" title="Buscar Reniec" >
+                    <span class="white--text" style="font-size: 12px;"> <b>RE</b></span> <!-- Tamaño de texto más pequeño -->
+            </v-btn>
+
+            <!-- Botón para pantallas más grandes (sm y superiores) -->
+            <v-btn v-else icon @click="$refs.ConsultaReniec.open()" title="Buscar Reniec" >
+                <v-avatar color="#7e0047" size="38">
+                    <span class="white--text" style="font-size: 16px;"> <b>RE</b></span> <!-- Tamaño de texto estándar -->
                 </v-avatar>
             </v-btn>
 
             <ConsultaFiliacionSis ref="ConsultaFiliacion" :show-open-btn="false" hide-button-accept />
-            <v-btn icon>
-                <v-avatar color="#00609A" size="38" @click="$refs.ConsultaFiliacion.open()" title="Buscar Filiación">
-                    <span class="white--text"> <b>SIS</b></span>
+            <!-- Botón para pantallas extra pequeñas (xsOnly) -->
+            <v-btn v-if="$vuetify.breakpoint.xsOnly" fab dark style="width: 28px; height: 28px" color="#00609A" class="mr-1"
+                @click="$refs.ConsultaFiliacion.open()" title="Buscar Filiación" >
+                    <span class="white--text" style="font-size: 12px;"> <b>SIS</b></span> <!-- Tamaño de texto más pequeño -->
+            </v-btn>
+
+            <!-- Botón para pantallas más grandes (sm y superiores) -->
+            <v-btn v-else icon @click="$refs.ConsultaFiliacion.open()" title="Buscar Filiación" >
+                <v-avatar color="#00609A" size="38">
+                    <span class="white--text" style="font-size: 16px;"> <b>SIS</b></span> <!-- Tamaño de texto estándar -->
                 </v-avatar>
             </v-btn>
 
             <ConsultaReferencia ref="ConsultaReferencia" />
-            <v-btn icon>
-                <v-avatar color="#339DBF" size="38" @click="$refs.ConsultaReferencia.open()" title="Buscar Referencia">
-                    <span class="white--text"> <b>RC</b></span>
+            <!-- Botón para pantallas extra pequeñas (xsOnly) -->
+            <v-btn v-if="$vuetify.breakpoint.xsOnly" fab dark style="width: 28px; height: 28px" color="#339DBF" class="mr-1"
+                @click="$refs.ConsultaReferencia.open()" title="Buscar Referencia" >
+                    <span class="white--text" style="font-size: 12px;"> <b>RC</b></span> <!-- Tamaño de texto más pequeño -->
+            </v-btn>
+
+            <!-- Botón para pantallas más grandes (sm y superiores) -->
+            <v-btn v-else icon @click="$refs.ConsultaReferencia.open()" title="Buscar Referencia" >
+                <v-avatar color="#339DBF" size="38">
+                    <span class="white--text" style="font-size: 16px;"> <b>RC</b></span> <!-- Tamaño de texto estándar -->
                 </v-avatar>
             </v-btn>
 
-            <v-btn @click="onClear" fab dark title="Limpiar cache" small color="primary">
-                <v-icon>mdi-broom</v-icon>
+            <!-- Botón para pantallas extra pequeñas (xsOnly) -->
+            <v-btn v-if="$vuetify.breakpoint.xsOnly" @click="onClear" fab dark title="Limpiar caché" style="width: 28px; height: 28px" color="primary" >
+                <v-icon size="16">mdi-broom</v-icon> <!-- Tamaño de icono más pequeño -->
+            </v-btn>
+
+            <!-- Botón para pantallas más grandes (sm y superiores) -->
+            <v-btn v-else @click="onClear" fab dark title="Limpiar caché" small color="primary" >
+                <v-icon>mdi-broom</v-icon> <!-- Tamaño de icono estándar -->
             </v-btn>
 
             <!-- <notifications></notifications> -->
             <!--v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
                 <v-icon>mdi-refresh</v-icon>
             </v-btn-->
-
-            <v-btn icon @click.stop="rightDrawer = !rightDrawer" :style="logos.Cabecera ? 'background-color: white; width: 35px; height: 35px; margin-left: 4px; ' : ''">
+            <v-btn v-if="$vuetify.breakpoint.xsOnly" fab icon x-small @click.stop="rightDrawer = !rightDrawer"
+                    :style="logos.Cabecera ? 'background-color: white; width: 28px; margin-left: 4px; height: 28px; ' : ''">
+                <v-icon size="20">mdi-cog</v-icon>
+            </v-btn>
+            <v-btn v-else icon @click.stop="rightDrawer = !rightDrawer"
+                    :style="logos.Cabecera ? 'background-color: white; width: 35px; height: 35px; margin-left: 4px; ' : ''">
                 <v-icon>mdi-cog</v-icon>
             </v-btn>
         </v-app-bar>
 
-        <v-main>
+        <v-main :class="{'drawer-open': drawer, 'drawer-closed': !drawer}" style="display: flex;">
             <div>
                 <transition mode="out-in">
                     <router-view />
@@ -240,7 +298,7 @@ export default {
             showPassForm: false,
             VueEnv: "development",
             LaravelEnv: "local",
-            drawer: true,
+            drawer: !this.$vuetify.breakpoint.smAndDown, // `false` si es una pantalla pequeña, `true` si no
             fixed: false,
             noAction: false,
             miniVariant: false,
@@ -251,7 +309,14 @@ export default {
             ReportGroups: [],
         };
     },
-
+    watch: {
+        // Cuando se cambia el tamaño de la pantalla, ajustamos el valor del drawer
+        '$vuetify.breakpoint.smAndDown': function(val) {
+        if (val) {
+            this.drawer = false; // Para pantallas pequeñas, el drawer estará cerrado por defecto
+        }
+        },
+    },
     mounted() {
         const userEx = this.$store.getters.GET_USER;
         this.title = `${userEx.Nombres} ${userEx.ApellidoPaterno} ${userEx.ApellidoMaterno}`;
@@ -313,13 +378,13 @@ export default {
             })
         },
         async fetchLogos() {
-      try {
-        const response = await axios.get('/common/sistema/logos');
-        this.logos = response.data.data; // Asume que el backend retorna un objeto con las imágenes
-      } catch (error) {
-        console.error('Error al cargar las imágenes:', error);
-      }
-    },
+            try {
+                const response = await axios.get('/common/sistema/logos');
+                this.logos = response.data.data; // Asume que el backend retorna un objeto con las imágenes
+            } catch (error) {
+                console.error('Error al cargar las imágenes:', error);
+            }
+        },
         handleKeyDown(event) {
             //press F3
             if (event.keyCode === 114) {
@@ -381,6 +446,13 @@ export default {
 };
 </script>
 <style scoped>
+.drawer-open {
+    margin-left: 9px; /* Margen cuando la barra lateral está abierta */
+}
+
+.drawer-closed {
+    margin-left: 0; /* Sin margen cuando la barra lateral está cerrada */
+}
 .custom-app-bar {
   position: absolute;
   background-size: cover;

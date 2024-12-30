@@ -1,7 +1,5 @@
-
-
 <template>
-    <CondicionTrabajo class="ma-3" />
+    <CondicionTrabajo/>
 </template>
 
 <script>

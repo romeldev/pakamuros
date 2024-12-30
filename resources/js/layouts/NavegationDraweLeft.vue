@@ -1,5 +1,5 @@
 <template>
-  <v-navigation-drawer style="height: calc(100%) !important; background-color: #124A71; " v-model="drawerLeft"
+  <v-navigation-drawer style="height: calc(100%) !important;  width: 265px; background-color: #124A71; " v-model="drawerLeft"
     :mini-variant="miniVariant" :clipped="clipped" fixed app class="drawer">
     <div v-if="isDateExceeded">
         <Tema :snowflakeCount= "30" />
@@ -35,14 +35,14 @@
         <template #prependIcon>
           <!-- <VueIcon :icon="grupo.icon"></VueIcon> -->
           <!-- <VueIcon :icon="grupo.icon" class="embossed-icon"></VueIcon>-->
-          <VueIcon :icon="grupo.icon" style="margin: 5px; color: #fff;  "></VueIcon> <!-- iconos de cada modulo -->
+          <VueIcon :icon="grupo.icon" style="margin: 4px; margin-right: -20px; color: #fff;  font-size: 1.50rem;"></VueIcon> <!-- iconos de cada modulo -->
         </template>
         <template v-slot:activator>
-          <v-list-item-content>
-            <v-list-item-title :style="{
+          <v-list-item-content style="margin-left: -10px; margin-right: -20px;">
+            <v-list-item-title :style="{ marginRight: '-10px',
               color: isActiveGroup(grupo) ? '#fff' : '#fff', fontFamily: 'Roboto, sans-serif', fontSize: '1rem' // Cyan claro cuando está activo, blanco cuando está inactivo
             }" class="v-list-item-title">
-              {{ grupo.title }}
+              {{ grupo.title }} <!--Tutilo del modulo-->
             </v-list-item-title>
           </v-list-item-content>
         </template>
@@ -53,12 +53,12 @@
 
           <v-list-item-action style="display: flex; align-items: center; padding: 0;">
             <VueIcon :icon="item.icon"
-              style="color: #fff; width: 16px; margin-right: 2px; line-height: 1; font-size: 0.80rem; position: relative; top: 6px;">
+              style="color: #fff; width: 16px; margin-right: 2px; line-height: 1; font-size: 1rem; position: relative; top: 2px;">
             </VueIcon> <!-- Icono de cada item del submodulos -->
             <span style="font-family: 'Roboto', sans-serif; font-size: 0.80rem; line-height: 1;">{{ item.text }}</span>
           </v-list-item-action>
 
-          <v-list-item-content>
+          <v-list-item-content style="margin-left: -14px;">
             <v-list-item-title :style="{
               color: isActive(item) ? '#00ffff' : '#ffffff'
             }" class="v-list-item-title">
@@ -144,10 +144,10 @@ export default {
 
 <style scoped>
 /* Para la barra de desplazamiento completa */
-.drawer::-webkit-scrollbar {
+/* .drawer::-webkit-scrollbar {
   width: 1px !important;
   /* Ancho de la barra de desplazamiento */
-}
+
 
 /* Para la pista de la barra de desplazamiento (fondo) */
 .drawer::-webkit-scrollbar-track {

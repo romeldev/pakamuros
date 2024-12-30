@@ -1,111 +1,99 @@
 <template>
     <v-dialog
-      v-model="dialog"
-      width="700"
-      scrollable
-      persistent
-      :fullscreen="$vuetify.breakpoint.smAndDown"
-    >
-      <v-card outlined>
-        <v-card-title>
-          <v-icon left v-if="icon">{{ icon }}</v-icon>
-          {{ title }}
-          <v-spacer></v-spacer>
-          <v-btn icon @click="close()">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </v-card-title>
-        <v-card-text class="pt-3">
-            <v-col cols="12" md="12">
-            <v-text-field
-              dense
-              outlined
-              type="number"
-              label="ID"
-              v-model="form.IdTurno"
-              hide-details="auto"
-              :error="form.errors.has('IdTurno')"
-              :error-messages="form.errors.get('IdTurno')"
-              :loading="loadingMeta"
-              :readonly="idCampo()"
-            ></v-text-field>
-          </v-col>
-          <v-col cols="12" md="12">
-            <v-text-field
-              dense
-              outlined
-              type="text"
-              label="Descripcion"
-              v-model="form.Descripcion"
-              hide-details="auto"
-              :error="form.errors.has('Descripcion')"
-              :error-messages="form.errors.get('Descripcion')"
-              :loading="loadingMeta"
-              :readonly="readonly"
-            ></v-text-field>
-          </v-col>
-        </v-card-text>
-
-
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn
-            text color="primary"
-            v-if="action == 'create'"
-            @click="onSubmit()"
-            :loading="saving"
-          >
-            Guardar
-          </v-btn>
-          <v-btn
-            text color="success"
-            v-if="action == 'edit'"
-            @click="onSubmit()"
-            :loading="saving"
-          >
-            Actualizar
-          </v-btn>
-          <v-btn
-            text color="error"
-            v-if="action == 'delete'"
-            @click="onSubmit()"
-            :loading="saving"
-          >
-            Eliminar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
+        v-model="dialog"
+        width="600"
+        scrollable
+        persistent
+        :fullscreen="$vuetify.breakpoint.xsOnly"
+        >
+        <v-card outlined>
+            <v-card-title>
+                <v-icon left v-if="icon">{{ icon }}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="4" sm="3" md="3">
+                        <v-text-field
+                        dense outlined
+                        type="number"
+                        label="ID"
+                        v-model="form.IdTurno"
+                        hide-details="auto"
+                        :error="form.errors.has('IdTurno')"
+                        :error-messages="form.errors.get('IdTurno')"
+                        :loading="loadingMeta"
+                        :readonly="action !='create'"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="8" sm="9" md="9">
+                        <v-text-field
+                        dense outlined
+                        type="text"
+                        label="Descripción"
+                        v-model="form.Descripcion"
+                        hide-details="auto"
+                        :error="form.errors.has('Descripcion')"
+                        :error-messages="form.errors.get('Descripcion')"
+                        :loading="loadingMeta"
+                        :clearable="clearable"
+                        :readonly="readonly"
+                        ></v-text-field>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
+                    Crear
+                </v-btn>
+                <v-btn color="success" v-if="action == 'edit'" @click="onSubmit()" :loading="saving">
+                    Actualizar
+                </v-btn>
+                <v-btn color="error" v-if="action == 'delete'" @click="onSubmit()" :loading="saving">
+                    Eliminar
+                </v-btn>
+            </v-card-actions>
+        </v-card>
     </v-dialog>
-  </template>
+</template>
 
 <script>
 
 export default {
-  data() {
-    return {
-      icon: 'mdi-apple-safari',
-      title: 'Caja Turno',
-      apiResource: '/common/cajaturno',
-      dialog: false,
-      saving: false,
-      loading: false,
+    data() {
+        return {
+        icon: 'mdi-apple-safari',
+        title: 'CAJA DE TURNO',
+        apiResource: '/common/cajaturno',
+        dialog: false,
+        saving: false,
+        loading: false,
 
-      form: new Form({
-        IdTurno: null,
-        Descripcion: null,
-      }),
-      action: null,
-      loadingMeta: false,
-      loadedMeta: false,
+        form: new Form({
+            IdTurno: null,
+            Descripcion: null,
+        }),
+        action: null,
+        loadingMeta: false,
+        loadedMeta: false,
 
-    };
-  },
+        };
+    },
 
 
-  computed: {
+    computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
-        }
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
   methods: {
@@ -130,9 +118,6 @@ export default {
       this.form.reset()
       this.dialog = false
     },
-    idCampo() {
-            return ['delete', 'show', 'edit'].includes(this.action)
-        },
     async onSubmit() {
       try {
         this.saving = true

@@ -10,7 +10,7 @@ class CondicionTrabajo extends ModelSIGH
 
     protected $primaryKey = 'IdCondicionTrabajo';
 
-    protected $fillable = ['Descripcion', 'IdCondicionHis', 'Estado'];
+    protected $fillable = ['Descripcion', 'Estado'];
 
     protected $casts = [
         'Estado' => 'boolean',
@@ -31,7 +31,7 @@ class CondicionTrabajo extends ModelSIGH
     {
         // Asigna la descripción al modelo
         $this->Descripcion = $request->Descripcion;
-        $this->IdCondicionHis = $request->IdCondicionHis;
+        // $this->IdCondicionHis = $request->IdCondicionHis;
         $this->Estado = $request->Estado;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)

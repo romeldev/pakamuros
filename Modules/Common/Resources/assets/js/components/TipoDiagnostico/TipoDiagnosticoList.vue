@@ -24,7 +24,7 @@
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mb-2 mt-2">
-                    <v-data-table dense
+                    <v-data-table
                         :headers="headers"
                         :items="items"
                         disable-sort
@@ -105,7 +105,7 @@
         headers: [
             { text: 'ID', value: 'Id', width: 100, align: 'center' },
             { text: 'Tipo', value: 'Tipo', align: 'center'  },
-            { text: 'Descripción', value: 'Descripcion', align: 'center'  },
+            { text: 'Descripción', value: 'Descripcion'  },
             { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
         ],
         form: new Form({
