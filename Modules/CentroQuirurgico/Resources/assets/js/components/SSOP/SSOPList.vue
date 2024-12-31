@@ -2,26 +2,36 @@
     <v-card elevation="0">
         <v-card-title>
             <CDataFilter v-model="filters.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable crud
-                @click:create="$emit('click:crud', {})">
+                @click:clean="clearForm()" filter clearable crud @click:create="$emit('click:crud', {})">
                 <template #body.append>
-                    <div class="col-md-4 col-lg-2">
+
+                    <v-col cols="12" md="2">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
                             clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
                             @click:append="$refs.mdlPacienteRef.openModal()" @click:clear="clearPaciente"
                             v-on:keyup.enter="$refs.mdlPacienteRef.openModal()">
                         </v-text-field>
-                    </div>
-                    <div class="col-md-4 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-autocomplete hide-details dense outlined clearable :items="medicos" item-value="IdEmpleado"
                             v-model="filters.user_id" label="Especialista">
                         </v-autocomplete>
-                    </div>
-                    <div class="col-md-4 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
                             v-model="filters.srv_origen_id" label="Servicio Origen">
                         </v-autocomplete>
-                    </div>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Inicio" type="date" v-model="filters.fechaInicio" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Fin" type="date" v-model="filters.fechaFin" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -104,6 +114,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 import { mapState, mapGetters } from "vuex";
 export default {
     data: () => ({
@@ -113,11 +124,8 @@ export default {
         apiResource: "/cqx/sop/solicitud",
         headers: [],
         filters: {
-            period: "between_dates",
-            date_start: Moment().format("YYYY-MM-DD"),
-            date_end: Moment().endOf("month").format("YYYY-MM-DD"),
-            month_start: Moment().format("YYYY-MM"),
-            month_end: Moment().format("YYYY-MM"),
+            fechaInicio: moment().format('YYYY-MM-DD'),
+            fechaFin: moment().format('YYYY-MM-DD'),
             user_id: null,
             srv_origen_id: null,
             paciente_id: null,

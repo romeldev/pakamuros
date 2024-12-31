@@ -37,19 +37,18 @@ class SOPSolicitudController extends Controller
 
     private function getData($request)
     {
-        $periodo = (perdiodohelper($request->all()))->getPeriod('Y-m-d');
-        $d_start     = $periodo->start;
-        $d_end       = $periodo->end;
         $query = SOPSolicitud::with([
             'paciente.TipoDocIdentidad',
             'servicio',
             'especialista',
             'atencion'
         ])->orderBy("fecha_estimada_qx", "ASC");
-        $query->whereBetween('fecha_estimada_qx', [$d_start, $d_end]);
+        // $query->whereBetween('fecha_estimada_qx', [$d_start, $d_end]);
         isset($request->user_id) && $query->where('especialista_id', $request->user_id);
         isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
         isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
+        isset($request->fechaInicio) && $query->whereDate('fecha_estimada_qx','>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('fecha_estimada_qx','<=', $request->fechaFin);
         return $query;
     }
 
