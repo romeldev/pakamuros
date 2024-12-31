@@ -4,6 +4,9 @@
     @php
         $solicitud = needle($solicitud);
         $establecimiento = establecimiento();
+        $callbackFn = function ($item) {
+            return '(' . ($item->Codigo ?? $item->CodigoCIE10) . ') ' . $item->Descripcion;
+        };
         // dd($solicitud);
     @endphp
     <table width="100%">
@@ -15,31 +18,31 @@
         <p>Establecimiento de salud <strong class="cqx_csnmt_dotted">{{ $establecimiento->nombre }}</strong> Fecha
             <strong class="cqx_csnmt_dotted">{{ \Illuminate\Support\Carbon::now()->format('d-m-Y') }}</strong>.
         </p>
-        <p>Yo <strong class="cqx_csnmt_dotted">{{ $solicitud->paciente_text }}</strong> identificado con Documento
-            <strong class="cqx_csnmt_dotted">({{ $solicitud->tipoDocIdentidad }})</strong> N° <strong
+        <p>Yo <strong class="cqx_csnmt_dotted">{{ $solicitud->ApellidosNombres }}</strong> identificado con Documento
+            <strong class="cqx_csnmt_dotted">({{ $solicitud->TipoDocumento }})</strong> N° <strong
                 class="cqx_csnmt_dotted">{{ $solicitud->NroDocumento }}</strong> he
-            sido informado por el <strong class="cqx_csnmt_dotted">Dr. {{ $solicitud->especialista_text }}</strong>
+            sido informado por el <strong class="cqx_csnmt_dotted">Dr. {{ $solicitud->Especialista }}</strong>
             acerca de mi enfermedad, los
             estudios y tratamientos que ella requiere.
         </p>
         <p>Padezco de
             <span
-                class="cqx_csnmt_dotted">{{ $solicitud->diagnosticos->map(function ($item) {return '(' . $item->CodigoCIE10 . ') ' . $item->Descripcion;})->implode(', ') }}
+                class="cqx_csnmt_dotted">{{ $solicitud->Diagnosticos->map($callbackFn)->implode(', ') }}
             </span>
             y el tratamiento o procedimiento propuesto consiste en (descripción
             en términos sencillos)
             <span
-                class="cqx_csnmt_dotted">{{ $solicitud->intervenciones->map(function ($item) {return '(' . $item->Codigo . ') ' . $item->Descripcion;})->implode(', ') }}
+                class="cqx_csnmt_dotted">{{ $solicitud->Intervenciones->map($callbackFn)->implode(', ') }}
             </span>.
         </p>
         <p>Me ha informado de los riesgos, ventajas y beneficios del procedimiento;
 
-            @if (count($raw->complicacionesMany) > 0)
+            @if (count($raw->ComplicacionesMany) > 0)
                 <span
-                    class="cqx_csnmt_dotted">{{ $raw->complicacionesMany->map(function ($item) {return $item->descripcion;})->implode(', ') }}
+                    class="cqx_csnmt_dotted">{{ $raw->ComplicacionesMany->map(function ($item) {return $item->descripcion;})->implode(', ') }}
                 </span>
-            @elseif (strlen($raw->complicaciones) > 0)
-                <span class="cqx_csnmt_dotted">{{ $raw->complicaciones }}
+            @elseif (strlen($raw->Complicaciones) > 0)
+                <span class="cqx_csnmt_dotted">{{ $raw->Complicaciones }}
                 </span>
             @else
                 <span>{{ str_repeat('.', 418) }}
@@ -48,16 +51,16 @@
             , así como sobre la posibilidad de
             tratamientos alternativos
             <span class="cqx_csnmt_dotted">
-                {{ $solicitud->tratamientos_alt->map(function ($item) {return '(' . $item->Codigo . ') ' . $item->Descripcion;})->implode(', ') }}
+                {{ $solicitud->TratamientosAlt->map($callbackFn)->implode(', ') }}
             </span>
         </p>
         <p> y se ha referido a las consecuencias de no tratamiento;
-            @if (count($raw->consecuenciasNotratamiento) > 0)
+            @if (count($raw->ConsecuenciasNotratamiento) > 0)
                 <span class="cqx_csnmt_dotted">
-                    {{ $raw->consecuenciasNotratamiento->map(function ($item) {return $item->descripcion;})->implode(', ') }}
+                    {{ $raw->ConsecuenciasNotratamiento->map(function ($item) {return $item->descripcion;})->implode(', ') }}
                 </span>
             @else
-                <span class="cqx_csnmt_dotted">{{ $raw->consecuencias_no_trat }}
+                <span class="cqx_csnmt_dotted">{{ $raw->ConsecuenciasNoTrat }}
                 </span>
             @endif
         </p>
@@ -66,7 +69,7 @@
         <p>Por lo tanto, <strong>en forma conciente y voluntaria doy mi consentimiento</strong> para que se me realice:
             <br>
             <span
-                class="cqx_csnmt_dotted">{{ $solicitud->intervenciones->map(function ($item) {return '(' . $item->Codigo . ') ' . $item->Descripcion;})->implode(', ') }}.
+                class="cqx_csnmt_dotted">{{ $solicitud->Intervenciones->map(function ($item) {return '(' . $item->Codigo . ') ' . $item->Descripcion;})->implode(', ') }}.
             </span>
         </p>
         <p>teniendo pleno conocimiento de los posibles riesgos, complicaciones y beneficios que podrán desprenderse de

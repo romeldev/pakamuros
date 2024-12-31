@@ -7,7 +7,7 @@
                         @handleItem="handleCuenta" :readonly="readonly" apiUrl="/cqx/common" service="getAtencionesSSOP"
                         :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
                         :error="form.errors.has('IdCuenta')" :error-messages="form.errors.get('IdCuenta')"
-                        @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
+                        @keydown:enter="searchCuenta()" @click:clear="cleared()">
                     </AtencionField>
                 </v-col>
                 <v-col sm="9">
@@ -72,6 +72,9 @@ export default {
             return [];
         },
     },
+    beforeDestroy() {
+        this.$refs.nroCuentaRef.limpiarInput();
+    },
     methods: {
         cleared() {
             this.form.clear();
@@ -79,50 +82,28 @@ export default {
         },
         handleCuenta(data) {
             console.log(data)
-            this.form.ApellidosNombres = data.ApellidosNombres;
-            this.form.TipoDocumento = data.TipoDocumento;
-            this.form.NroDocumento = data.NroDocumento;
-            this.form.DireccionDomicilio = data.DireccionDomicilio;
-            this.form.NroHistoriaClinica = data.NroHistoriaClinica;
-            this.form.Edad = data.Edad;
-            this.form.TipoEdad = data.TipoEdad;
-            //
-            this.form.IdCuenta = data.IdCuenta;
+            this.form.PacienteId = data.IdPaciente;
             this.form.ServicioId = data.IdServicioIngreso;
             this.form.AtencionId = data.IdAtencion;
             this.form.TipoEdadId = data.IdTipoEdad;
             this.form.Edad = data.Edad;
             this.form.EdadText = data.EdadText;
-            this.form.PacienteId = data.IdPaciente;
+            this.form.IdSiaSis = data.IdSiaSis;
+            this.form.Hemoglobina = data.Hemoglobina ?? {},
+            this.form.GrupoSanguineo = data.GrupoSanguineo ?? {},
+            this.form.FactorRH = data.FactorRH ?? {},
+            //showing
+            this.form.ApellidosNombres = data.ApellidosNombres;
+            this.form.TipoDocumento = data.TipoDocumento;
+            this.form.NroDocumento = data.NroDocumento;
+            this.form.NroHistoriaClinica = data.NroHistoriaClinica;
+            this.form.IdCuenta = data.IdCuenta;
+            // this.form.DireccionDomicilio = data.DireccionDomicilio;
             this.form.SIS = data.SIS;
             this.form.TipoSIS = data.TipoSIS;
-            this.form.IdSiaSis = data.IdSiaSis;
             this.form.IdTipoFinanciamiento = data.IdTipoFinanciamiento;
-            // if (data.SeguroSis != null) {
-            //     // this.paciente.seguroSis = data.SeguroSis;
-            // }
-
-        },
-        handleAtencion(data) {
-            let nroCuenta = data.atencion.IdCuentaAtencion;
-            this.paciente.innerAssignForm(data.paciente);
-            this.form.servicio_id = data.atencion.IdServicioIngreso;
-            this.form.atencion_id = data.atencion.IdAtencion;
-            this.form.tipo_edad_id = data.paciente.IdTipoEdad;
-            this.form.edad = data.paciente.Edad;
-            this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
-            this.form.paciente_id = data.paciente.IdPaciente;
-            this.form.IdSiaSis = data.atencion.IdSiaSis;
-            this.form.IdTipoFinanciamiento = data.atencion.IdTipoFinanciamiento;
-            this.$refs.nroCuentaRef.nroCuenta = nroCuenta;
             this.$emit("fetchHistorico", data);
-            // this.$refs.historialSSOP.fetchHistorico(data.atencion.IdAtencion)
-            if (data.atencion.seguroSis != null) {
-                this.paciente.seguroSis = data.atencion.seguroSis;
-            }
         },
-
-
         ///
         handleDiagnostico(item) {
             this.form.IdDiagnostico = item.value;

@@ -153,7 +153,6 @@ export default {
     props: {
         readonly: { type: Boolean },
         form: { type: Object },
-        paciente: { type: Object },
         meta: { type: Object / Array, default: () => ({ tipos_interv: [] }) },
     },
     data: () => ({
@@ -195,14 +194,14 @@ export default {
             this.form.Diagnosticos[index].Descripcion = null;
         },
         addDiagnostico() {
-            let total = this.form.comorbilidades.length;
+            let total = this.form.Diagnosticos.length;
             this.form.Diagnosticos.push({
                 IdDiagnostico: null,
                 CodigoCIE10: null,
                 Descripcion: null,
                 New: true,
             });
-            this.focusDiagnostic(total);
+            this.focusDiagnostico(total);
         },
         handleDiagnostico(item, idx) {
             //prevent duplicate
@@ -225,7 +224,7 @@ export default {
         async focusIntervencion(index) {
             await this.$nextTick();
             this.$refs[`intervencion${index}`].focus();
-            this.form.intervencion[index].Descripcion = null;
+            this.form.Intervenciones[index].Descripcion = null;
         },
         addIntervencion() {
             let total = this.form.Intervenciones.length;

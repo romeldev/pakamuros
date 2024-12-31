@@ -327,54 +327,29 @@ class CommonController extends Controller
         return \Modules\CentroQuirurgico\Http\Resources\AtencionShowResource::collection($meta);
     }
 
-    private function metaRQCargaLab(){
+    private function metaRQCargaLab()
+    {
         $meta['CamposLab'] = RQCargaLab::CamposLaboratorio();
         $meta['examenes'] = ExamenPlantilla::whereDoesntHave('parents')->DisplaySelect();
         return response()->json($meta);
     }
 
-    private function getPruebasByExamenPlantilla(Request $request){
+    private function getPruebasByExamenPlantilla(Request $request)
+    {
         $examen = ExamenPlantilla::find($request->IdExamenPlantilla);
         $pruebas = $examen->AllPruebasPlantilla;
         return response()->json($pruebas);
     }
 
-    private function getAtencionesSSOP($request){
+    private function getAtencionesSSOP($request)
+    {
         $hideFutures = $request->hideFutures;
         $query = \App\SIGH\Models\Common\Atencion::with([
-            'cuenta',
-            'Estancias',
-            'Estancias.Servicio',
-            'Estancias.Diagnostico',
-            'Estancias.MedicoRecibe.Empleado',
-            'Estancias.MedicoEnvia.Empleado',
-            'Estancias.Cama',
-            'Estancias.Cama.ServicioPropietario',
-            'Estancias.Cama.ServicioUbicacionActual',
-            'Estancias.Cama.TipoCama',
-            'Estancias.Cama.EstadoCama',
-
-            'AtencionDiagnosticos',
-            'AtencionDiagnosticos.Diagnostico',
-            'AtencionDiagnosticos.SubClasificacionDx',
-            'AtencionDiagnosticos.OrdenDx',
-
-            'RecetasFarm',
-            'RecetasFarm.Estado',
-            'RecetasFarm.PuntoCarga',
-            'RecetasFarm.Detalles.Item',
-
-            'RecetasServ',
-            'RecetasServ.Estado',
-            'RecetasServ.PuntoCarga',
-            'RecetasServ.Detalles.Item',
-
-            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
-
-            'medicoIngreso.empleado',
-            'tipoServicio',
-            'servicioIngreso',
-            'datosAdicionales',
+            "ServicioIngreso.Especialidad",
+            "EstanciaActual",
+            "Cuenta.Estado",
+            "DatosAdicionales.SeguroSis",
+            "Paciente.DocIdentidad",
         ])
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc');
@@ -382,6 +357,7 @@ class CommonController extends Controller
         isset($hideFutures) && $hideFutures && $query->whereDate('FechaIngreso', '<=', date('Y-m-d'));
         isset($request->medicoId) && $query->where('IdMedicoIngreso', $request->medicoId);
         isset($request->servicioId) && $query->where('IdServicioIngreso', $request->servicioId);
+        isset($request->IdAtencion) && $query->where('IdAtencion', $request->IdAtencion);
         isset($request->IdCuentaAtencion) && $query->where('IdCuentaAtencion', $request->IdCuentaAtencion);
         isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {
             $q->where('NroHistoriaClinica', $request->hc);

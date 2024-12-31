@@ -112,7 +112,6 @@ export default {
     props: {
         readonly: { type: Boolean },
         form: { type: Object },
-        paciente: { type: Object },
         meta: { type: Object / Array, default: () => ({ tipos_interv: [] }) },
     },
     data: () => ({

@@ -152,10 +152,10 @@ export default {
     },
     methods: {
         getData() {
-            this.$refs.seleccionfiltersref.getRecordsByFilter();
+            this.$refs.dataTable.getRecords();
         },
         print(item, type) {
-            window.open(`/${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
+            window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
         },
         handlePaciente(paciente) {
             this.paciente = paciente;

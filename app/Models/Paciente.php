@@ -56,6 +56,17 @@ class Paciente extends Model
         ]));
     }
 
+    public function getApellidosNombresAttribute()
+    {
+        return trim(implode(' ', [
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
+            $this->PrimerNombre,
+            $this->SegundoNombre,
+            $this->TercerNombre
+        ]));
+    }
+
     public function getNamesAttribute()
     {
         return trim(implode(' ', [
@@ -143,6 +154,11 @@ class Paciente extends Model
     }
 
     public function TipoDocIdentidad()
+    {
+        return $this->belongsTo(TipoDocIdentidad::class, 'IdDocIdentidad');
+    }
+
+    public function DocIdentidad()
     {
         return $this->belongsTo(TipoDocIdentidad::class, 'IdDocIdentidad');
     }
