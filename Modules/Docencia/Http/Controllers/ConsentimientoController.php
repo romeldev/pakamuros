@@ -2,11 +2,14 @@
 
 namespace Modules\Docencia\Http\Controllers;
 
+use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Docencia\Http\Requests\ConsentimientoRequest;
+use Modules\Docencia\Http\Resources\ConsentimientoAtencionResource;
 use Modules\Docencia\Http\Resources\ConsentimientoResource;
+use Modules\Docencia\Http\Resources\RepresentantePacienteResource;
 use Modules\Docencia\Models\Consentimiento;
 
 class ConsentimientoController extends Controller
@@ -115,4 +118,19 @@ class ConsentimientoController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();*/
     }
+
+    public function buscarPorAtencion(Request $request){
+
+        $data = Consentimiento::where('IdAtencion', $request->IdAtencion)
+                        ->get();
+        
+        return ConsentimientoAtencionResource::collection($data);
+    }
+
+    public function buscarRepresentante(Request $request){
+        
+        $paciente = Paciente::with(['RepresentanteActivo'])->find($request->IdPaciente);
+        return RepresentantePacienteResource::make($paciente);
+    }
+
 }

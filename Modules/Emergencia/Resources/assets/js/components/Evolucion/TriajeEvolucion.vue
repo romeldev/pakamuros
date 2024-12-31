@@ -37,12 +37,20 @@
             <v-tab>
                 IMC: {{ imc }} {{ nivel? `(${nivel})`: '' }}
             </v-tab>
+            <v-tab>
+                <BtnConsentimiento :IdAtencion="923090"/>
+            </v-tab>
         </v-tabs>
     </v-card>
 </template>
 
 <script>
+
+import BtnConsentimiento from '@moduleDocencia/components/Consentimiento/BtnConsentimiento.vue'
 export default {
+    components: {
+        BtnConsentimiento,
+    },
     props: {
         triaje: { type: Object, default: () => {} }
     },
@@ -88,5 +96,8 @@ export default {
     text-transform: none !important;
     cursor: auto !important;
     color: #616161 !important;
+}
+.custom-btn.theme--light {
+  background-color: unset;
 }
 </style>

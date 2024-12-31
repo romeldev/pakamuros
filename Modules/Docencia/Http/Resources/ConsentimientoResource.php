@@ -3,7 +3,6 @@
 namespace Modules\Docencia\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use phpDocumentor\Reflection\Types\This;
 
 class ConsentimientoResource extends JsonResource
 {
@@ -33,6 +32,7 @@ class ConsentimientoResource extends JsonResource
             'EdadText' => $this->Edad.' '.$this->TipoEdad->Descripcion,
             'IdUsuario' => $this->IdUsuario,
             'UsuarioRegistra' => $this->UsuarioRegistra->ApellidosNombres ?? null,
+            'UserAbrev' => $this->UsuarioRegistra->UserAbrev,
             'UsuarioModifica' => $this->UsuarioModifica->ApellidosNombres ?? null,
 
         ];

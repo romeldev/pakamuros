@@ -171,7 +171,7 @@
                             </v-list-item>
                             <v-list-item @click="printConsentimiento(item.IdConsentimiento)">
                                 <v-list-item-title class="success--text">
-                                    <v-icon left x-small color="success"> mdi-printer </v-icon>
+                                    <v-icon left color="success"> mdi-printer </v-icon>
                                     IMPRIMIR
                                 </v-list-item-title>
                             </v-list-item>
@@ -212,7 +212,7 @@ export default {
 
   data() {
       return {
-          icon: 'mdi-file-document-check',
+          icon: 'mdi-text-box-check-outline',
           title: 'CONSENTIMIENTOS - DOCENCIA',
           loading: false,
           apiResource: '/docencia/consentimiento',
@@ -338,10 +338,10 @@ export default {
           if(action=='create'){
               this.items.unshift(item)
           } else if(action=='delete'){
-              const index = this.items.findIndex(x => x.Id == item.Id)
+              const index = this.items.findIndex(x => x.IdConsentimiento == item.IdConsentimiento)
               this.items.splice(index, 1)
           } else if(action=='edit'){
-              const index = this.items.findIndex(x => x.Id == item.Id)
+              const index = this.items.findIndex(x => x.IdConsentimiento == item.IdConsentimiento)
               this.items.splice(index, 1, item)
           }
       },

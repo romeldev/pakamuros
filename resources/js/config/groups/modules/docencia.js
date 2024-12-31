@@ -4,7 +4,7 @@ export default {
     title: "Docencia",
     items: [
         {
-            icon: "mdi-file-document-check",
+            icon: "mdi-text-box-check-outline",
             title: "Consentimiento",
             to: { name: "docencia.consentimiento" },
             clave: "Especialidades",

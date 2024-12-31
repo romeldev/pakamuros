@@ -79,6 +79,7 @@
             <v-select dense outlined hide-details="auto" 
               label="Representante"
               :items="meta.tiposRepresentante"
+              @change="changeRepresentante()"
               v-model="form.TipoRepresentante" 
               :error="form.errors.has('TipoRepresentante')"
               :error-messages="form.errors.get('TipoRepresentante')">
@@ -96,7 +97,9 @@
           <div class="col-sm-2">
             <v-text-field dense outlined hide-details="auto" 
               label="Documento Represent."
-              v-model="form.NroDocRepresentante" >
+              v-model="form.NroDocRepresentante" 
+              :error="form.errors.has('NroDocRepresentante')"
+              :error-messages="form.errors.get('NroDocRepresentante')">
             </v-text-field>
           </div>
           <div class="col-sm-7">
@@ -166,6 +169,10 @@
 import { mapState } from 'vuex'
 
 export default {
+
+  props:{
+    useComponent: { type: Boolean, default: false}
+  },
   data() {
     return {
       icon: "mdi-clipboard-check",
@@ -207,10 +214,18 @@ export default {
         tiposDoc: [],
       },
 
+      representantes:{
+        Paciente: {},
+        Padre:{},
+        Madre:{},
+        Representante: {}
+      },
+
       item: null,
 
       loading: false,
       loadedMeta: false,
+      loadedRepresentante: false,
       action: null,
     };
   },
@@ -220,21 +235,15 @@ export default {
           servicios: state => state.repo.maestras.servicios,
     }),
 
-    disabledAutoriza(){
-
-    }
-
 
   },
   methods: {
-    async open({ action = "create", item = null }) {
+    async open({ action = "create", item = null, IdAtencion=null }) {
       this.form.clear()
       this.form.reset()
       this.dialog = true;
       this.action = action;
-      //console.log('action::'+action)
-      //console.log('item::'+JSON.stringify(item))
-      
+
       if(action!='create'){
         try{
           this.loading=true;
@@ -249,6 +258,12 @@ export default {
         }finally{
           this.loading=false
         }
+      }
+      if(IdAtencion){
+        this.$nextTick(() => {
+          this.$refs.nroCuentaRef.nroCuenta = IdAtencion 
+          this.$refs.nroCuentaRef.buscarCuenta()
+        });
       }
       
       if(!this.loadedMeta) await this.getMeta()
@@ -269,9 +284,6 @@ export default {
       this.form.IdTipoDocRepresentante =  data.paciente.IdDocIdentidad
       this.form.NroDocRepresentante =  data.paciente.NroDocumento
       this.form.ApellidosNombreRepresentante = data.paciente.ApellidosNombres
-
-
-      //console.log('data::'+JSON.stringify(data))
       
     },
 
@@ -337,7 +349,7 @@ export default {
       try {
         this.loadingMeta = true
         const params = {
-            service: 'getMetaConsentimientoForm',
+          service: 'getMetaConsentimientoForm',
         }
         const {data} = await axios.get(`/docencia/common`, {params})
         this.meta = data
@@ -355,6 +367,45 @@ export default {
         this.form.Audio = false
         this.form.Video = false
         this.form.Foto = false
+      }
+    },
+
+    clearRepresentante(){
+      this.form.IdTipoDocRepresentante = null
+      this.form.NroDocRepresentante =  null
+      this.form.ApellidosNombreRepresentante = null
+    },
+    
+    representanteFill(data){
+      this.form.IdTipoDocRepresentante = data.IdTipoDocRepresentante
+      this.form.NroDocRepresentante =  data.NroDocRepresentante
+      this.form.ApellidosNombreRepresentante = data.ApellidosNombreRepresentante
+    },
+
+    async changeRepresentante(){
+      this.clearRepresentante()
+      if(!this.loadedRepresentante) await this.buscarRepresentante() 
+      if(this.form.TipoRepresentante == 1) this.representanteFill(this.representantes.Paciente)
+      if(this.form.TipoRepresentante == 2) this.representanteFill(this.representantes.Padre)
+      if(this.form.TipoRepresentante == 3) this.representanteFill(this.representantes.Madre)
+      if(this.form.TipoRepresentante == 4) this.representanteFill(this.representantes.Representante)
+    },
+
+    async buscarRepresentante(){
+      try {
+        this.loadingMeta = true
+        const params = {
+          IdPaciente: this.form.IdPaciente,
+        }
+        const {data} = await axios.get(`/docencia/representante-paciente`, {params})
+        this.representantes = data.data
+        
+        this.loadedRepresentante = true
+      } catch (error) {
+        console.error(error.message)
+        this.$toast('error', 'Error al obtener los datos meta')
+      } finally {
+        this.loadingMeta = false
       }
     }
     

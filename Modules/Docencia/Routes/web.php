@@ -9,5 +9,7 @@ Route::prefix('docencia')->group(function() {
         'consentimiento' => 'consentimiento'
     ]);
     Route::get('/consentimiento/print/{consentimiento}', 'ConsentimientoController@print');
+    Route::get('/consentimiento-atencion', 'ConsentimientoController@buscarPorAtencion');
+    Route::get('/representante-paciente', 'ConsentimientoController@buscarRepresentante');
 });
 

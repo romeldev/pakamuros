@@ -29,5 +29,17 @@ class PacienteRepresentante extends ModelBase {
         'Activo' => 'boolean',
     ];
 
+    public function getApellidosNombreAttribute()
+    {
+        $nombre = trim(implode(" ", [
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
+            $this->PrimerNombre,
+            $this->SegundoNombre,
+        ]));
+
+        return $nombre ?? null;
+    }
+
 
 }
