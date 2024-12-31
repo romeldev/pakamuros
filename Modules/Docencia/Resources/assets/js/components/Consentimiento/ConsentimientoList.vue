@@ -169,10 +169,16 @@
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="clickCrud('revocar', item, index)" :disabled="!$user().IdMedico">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-text-box-remove-outline</v-icon>
+                                    Revocar
+                                </v-list-item-title>
+                            </v-list-item>
                             <v-list-item @click="printConsentimiento(item.IdConsentimiento)">
                                 <v-list-item-title class="success--text">
                                     <v-icon left color="success"> mdi-printer </v-icon>
-                                    IMPRIMIR
+                                    Imprimir
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -303,17 +309,6 @@ export default {
           })
       },
 
-      auditorConsultar(){
-          return this.$canItem('HisAuditor', 'Consultar')
-      },
-
-      auditorModificar(){
-          return this.$canItem('HisAuditor', 'Modificar')
-      },
-
-      auditorEliminar(){
-          return this.$canItem('HisAuditor', 'Eliminar')
-      }
   },
 
     methods: {

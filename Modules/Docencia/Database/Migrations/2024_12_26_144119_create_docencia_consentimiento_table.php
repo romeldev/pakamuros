@@ -30,10 +30,19 @@ class CreateDocenciaConsentimientoTable extends Migration
             $table->boolean('Audio')->default(false);
             $table->boolean('Foto')->default(false);
 
+            $table->unsignedInteger('TipoRepresentanteRev')->nullable();
+            $table->unsignedInteger('IdTipoDocRepresentanteRev')->nullable();
+            $table->string('NroDocRepresentanteRev',12)->nullable();
+            $table->string('ApellidosNombreRepresentanteRev')->nullable();
+
             $table->unsignedInteger('IdUsuario');
             $table->unsignedInteger('IdUsuarioModifica')->nullable();
             $table->dateTime('FechaRegistro');
             $table->dateTime('FechaModifica')->nullable();
+
+            $table->unsignedInteger('IdUsuarioRev')->nullable();
+            $table->date('FechaRev')->nullable();
+            $table->string('HoraRev',5)->nullable();
 
             $table->index('IdAtencion');
             $table->index('IdPaciente');

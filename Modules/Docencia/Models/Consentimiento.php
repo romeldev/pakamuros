@@ -5,11 +5,10 @@ namespace Modules\Docencia\Models;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Common\PacienteRepresentante;
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\DocIdentidad;
-use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\Common\Models\Empleado;
-use Modules\Common\Models\Servicio;
+
 use Modules\Maestro\Models\TipoEdad;
 
 class Consentimiento extends ModelBase {

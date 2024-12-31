@@ -16,141 +16,158 @@
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
-      <v-card-text class="pt-3" ref="form">        
-        <v-row :loading="loading">
-          <div class="col-sm-3">
-            <search-nro-cuenta 
-              :error="form.errors.has('IdAtencion')" 
-              :disabled="false"
-              :errorMessages="form.errors.get('IdAtencion')" 
-              ref="nroCuentaRef" @selected="handleAtencion"
-              @cleared="clear">
-            </search-nro-cuenta>
-          </div>
-          <div class="col-sm-5">
-            <v-text-field dense outlined hide-details="auto" 
-              label="Apellidos y Nombres (Pciente)"
-              v-model="form.Paciente"  
-              :error="form.errors.has('Paciente')"
-              :error-messages="form.errors.get('Paciente')">
-            </v-text-field>
-          </div>
-          <div class="col-sm-2">
-            <v-text-field dense outlined hide-details="auto" 
-              :label="form.TipoDocIdentidad"
-              v-model="form.NroDocumento" >
-            </v-text-field>
-          </div>
-          <div class="col-sm-2">
-            <v-text-field dense outlined readonly hide-details="auto" 
-              label="Edad" 
-              v-model="form.EdadText"
-              :error="form.errors.has('edad')" 
-              :error-messages="form.errors.get('edad')">
-            </v-text-field>
-          </div>
-          <div class="col-4">
-            <v-autocomplete dense outlined hide-details="auto" 
-                label="Servicio"
-                  v-model="form.IdServicio" 
-                  :items="servicios"
-                  :error="form.errors.has('IdServicio')"
-                  :error-messages="form.errors.get('IdServicio')"></v-autocomplete>
-          </div>
-          <div class="col-sm-3">
-            <v-text-field dense outlined hide-details="auto" 
-              type="date" label="Fecha"
-              v-model="form.Fecha" 
-              :error="form.errors.has('Fecha')"
-              :error-messages="form.errors.get('Fecha')">
-            </v-text-field>
-          </div>
-          <div class="col-sm-2">
-            <v-text-field dense outlined hide-details="auto" 
-              type="time" 
-              label="Hora"
-              v-model="form.Hora" 
-              :error="form.errors.has('Hora')"
-              :error-messages="form.errors.get('Hora')">
-            </v-text-field>
-          </div>
+      <v-card-text ref="form">
+        <v-tabs
+            v-model="tab"
+            align-tabs="center"
+            >
+            <v-tab>CONSENTIMIENTO</v-tab>
+            <v-tab>REVOCATORIA</v-tab>
+        </v-tabs>
+        <v-tabs-items  v-model="tab">
+          <v-tab-item>
+            <v-row class="mt-3" :loading="loading">
+              <div class="col-sm-3">
+                <search-nro-cuenta 
+                  :error="form.errors.has('IdAtencion')" 
+                  :disabled="false"
+                  :errorMessages="form.errors.get('IdAtencion')" 
+                  ref="nroCuentaRef" @selected="handleAtencion"
+                  @cleared="clear">
+                </search-nro-cuenta>
+              </div>
+              <div class="col-sm-5">
+                <v-text-field dense outlined hide-details="auto" 
+                  label="Apellidos y Nombres (Pciente)"
+                  v-model="form.Paciente"  
+                  :error="form.errors.has('Paciente')"
+                  :error-messages="form.errors.get('Paciente')">
+                </v-text-field>
+              </div>
+              <div class="col-sm-2">
+                <v-text-field dense outlined hide-details="auto" 
+                  :label="form.TipoDocIdentidad"
+                  v-model="form.NroDocumento" >
+                </v-text-field>
+              </div>
+              <div class="col-sm-2">
+                <v-text-field dense outlined readonly hide-details="auto" 
+                  label="Edad" 
+                  v-model="form.EdadText"
+                  :error="form.errors.has('edad')" 
+                  :error-messages="form.errors.get('edad')">
+                </v-text-field>
+              </div>
+              <div class="col-4">
+                <v-autocomplete dense outlined hide-details="auto" 
+                    label="Servicio"
+                      v-model="form.IdServicio" 
+                      :items="servicios"
+                      :error="form.errors.has('IdServicio')"
+                      :error-messages="form.errors.get('IdServicio')"></v-autocomplete>
+              </div>
+              <div class="col-sm-3">
+                <v-text-field dense outlined hide-details="auto" 
+                  type="date" label="Fecha"
+                  v-model="form.Fecha" 
+                  :error="form.errors.has('Fecha')"
+                  :error-messages="form.errors.get('Fecha')">
+                </v-text-field>
+              </div>
+              <div class="col-sm-2">
+                <v-text-field dense outlined hide-details="auto" 
+                  type="time" 
+                  label="Hora"
+                  v-model="form.Hora" 
+                  :error="form.errors.has('Hora')"
+                  :error-messages="form.errors.get('Hora')">
+                </v-text-field>
+              </div>
 
-          <div class="col-sm-3">
-            <v-select dense outlined hide-details="auto" 
-              label="Representante"
-              :items="meta.tiposRepresentante"
-              @change="changeRepresentante()"
-              v-model="form.TipoRepresentante" 
-              :error="form.errors.has('TipoRepresentante')"
-              :error-messages="form.errors.get('TipoRepresentante')">
-            </v-select>
-          </div>
-          <div class="col-sm-3">
-            <v-select dense outlined hide-details="auto" 
-              label="Tipo Doc"
-              :items="meta.tiposDoc"
-              v-model="form.IdTipoDocRepresentante" 
-              :error="form.errors.has('IdTipoDocRepresentante')"
-              :error-messages="form.errors.get('IdTipoDocRepresentante')">
-            </v-select>
-          </div>
-          <div class="col-sm-2">
-            <v-text-field dense outlined hide-details="auto" 
-              label="Documento Represent."
-              v-model="form.NroDocRepresentante" 
-              :error="form.errors.has('NroDocRepresentante')"
-              :error-messages="form.errors.get('NroDocRepresentante')">
-            </v-text-field>
-          </div>
-          <div class="col-sm-7">
-            <v-text-field dense outlined hide-details="auto" 
-              label="Apellidos y Nombres (Representante)"
-              v-model="form.ApellidosNombreRepresentante" 
-              :error="form.errors.has('ApellidosNombreRepresentante')"
-              :error-messages="form.errors.get('ApellidosNombreRepresentante')">
-            </v-text-field>
-          </div>
+              <div class="col-sm-3">
+                <v-select dense outlined hide-details="auto" 
+                  label="Representante"
+                  :items="meta.tiposRepresentante"
+                  @change="changeRepresentante()"
+                  v-model="form.TipoRepresentante" 
+                  :error="form.errors.has('TipoRepresentante')"
+                  :error-messages="form.errors.get('TipoRepresentante')">
+                </v-select>
+              </div>
+              <div class="col-sm-3">
+                <v-select dense outlined hide-details="auto" 
+                  label="Tipo Doc"
+                  :items="meta.tiposDoc"
+                  v-model="form.IdTipoDocRepresentante" 
+                  :error="form.errors.has('IdTipoDocRepresentante')"
+                  :error-messages="form.errors.get('IdTipoDocRepresentante')">
+                </v-select>
+              </div>
+              <div class="col-sm-2">
+                <v-text-field dense outlined hide-details="auto" 
+                  label="Documento Representante"
+                  v-model="form.NroDocRepresentante" 
+                  :error="form.errors.has('NroDocRepresentante')"
+                  :error-messages="form.errors.get('NroDocRepresentante')">
+                </v-text-field>
+              </div>
+              <div class="col-sm-7">
+                <v-text-field dense outlined hide-details="auto" 
+                  label="Apellidos y Nombres (Representante)"
+                  v-model="form.ApellidosNombreRepresentante" 
+                  :error="form.errors.has('ApellidosNombreRepresentante')"
+                  :error-messages="form.errors.get('ApellidosNombreRepresentante')">
+                </v-text-field>
+              </div>
 
-          <div class="col-sm-3">
-            <v-switch dense
-              hide-details
-              color="success"
-              class="ml-3"
-              v-model="form.Autorizado"
-              inset
-              label="Autoriza"
-              @change="changeAutorizado()"
-            ></v-switch>
-          </div>
-          <v-col class="col-sm-3 d-flex flex-row justify-space-between align-center"
-          >
-            <v-checkbox
-              class="custom-checkbox"
-              v-model="form.Video"
-              label="Audio"
-              color="indigo"
-              hide-details
-              :disabled="!form.Autorizado"
-            ></v-checkbox>
-            <v-checkbox
-              class="custom-checkbox"
-              v-model="form.Audio"
-              label="Vídeo"
-              color="indigo"
-              hide-details
-              :disabled="!form.Autorizado"
-            ></v-checkbox>
-            <v-checkbox
-              class="custom-checkbox"
-              v-model="form.Foto"
-              label="Foto"
-              color="indigo"
-              hide-details
-              :disabled="!form.Autorizado"
-            ></v-checkbox>
-          </v-col>
+              <div class="col-sm-3">
+                <v-switch dense
+                  hide-details
+                  color="success"
+                  class="ml-3"
+                  v-model="form.Autorizado"
+                  inset
+                  label="Autoriza"
+                  @change="changeAutorizado()"
+                ></v-switch>
+              </div>
+              <v-col class="col-sm-3 d-flex flex-row justify-space-between align-center"
+              >
+                <v-checkbox
+                  class="custom-checkbox"
+                  v-model="form.Video"
+                  label="Audio"
+                  color="indigo"
+                  hide-details
+                  :disabled="!form.Autorizado"
+                ></v-checkbox>
+                <v-checkbox
+                  class="custom-checkbox"
+                  v-model="form.Audio"
+                  label="Vídeo"
+                  color="indigo"
+                  hide-details
+                  :disabled="!form.Autorizado"
+                ></v-checkbox>
+                <v-checkbox
+                  class="custom-checkbox"
+                  v-model="form.Foto"
+                  label="Foto"
+                  color="indigo"
+                  hide-details
+                  :disabled="!form.Autorizado"
+                ></v-checkbox>
+              </v-col>
 
-        </v-row>
+            </v-row>
+          </v-tab-item>
+          <v-tab-item>
+            <v-row>
+              sdadss
+            </v-row>
+          </v-tab-item>
+        </v-tabs-items>       
+        
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -182,7 +199,7 @@ export default {
       saving: false,
       loading: false,
       loadingForm: false,
-
+      tab: 0,
 
       form: new Form({
         IdConsentimiento: null,
@@ -192,8 +209,8 @@ export default {
         IdPaciente: null,
         Paciente: null,
         IdTipoEdad: null,
-        Fecha: this.$moment().format('YYYY-MM-DD'),
-        Hora: this.$moment().format('HH:mm'),
+        Fecha: null,
+        Hora: null,
         Edad: null,
         EdadText: null,
         TipoDocIdentidad:null,
@@ -260,6 +277,8 @@ export default {
         }
       }
       if(IdAtencion){
+        this.form.Fecha = this.$moment().format('YYYY-MM-DD')
+        this.form.Hora =  this.$moment().format('HH:mm')
         this.$nextTick(() => {
           this.$refs.nroCuentaRef.nroCuenta = IdAtencion 
           this.$refs.nroCuentaRef.buscarCuenta()

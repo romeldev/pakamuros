@@ -1,15 +1,18 @@
 <template>
     <div>
         <v-btn v-if="items.length == 0"
-                large depressed class="custom-btn" 
+                icon small
+                :color="Color" 
                 @click="$refs.Consentimiento.open({ IdAtencion})">
                 <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
             </v-btn>
         <v-menu bottom offset-y v-else>
             <template v-slot:activator="{ on, attrs }">
-                <v-btn class="custom-btn" large depressed v-bind="attrs"
-                v-on="on">
-                    <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
+                <v-btn icon small
+                    :color="Color" 
+                    v-bind="attrs"
+                    v-on="on">
+                        <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
                 </v-btn>
 
             </template>
@@ -41,7 +44,8 @@
 import ConsentimientoForm from '@moduleDocencia/components/Consentimiento/ConsentimientoForm.vue'
 export default {
     props: {
-        IdAtencion: { type: Number }
+        IdAtencion: { type: Number },
+        Color: { type: String, default: '#f0f8ff'}
     },
 
     components:{
@@ -100,7 +104,7 @@ export default {
 }
 </script>
 <style scoped>
-    .custom-btn.theme--light {
+    /*.custom-btn.theme--light {
         background-color: unset;
-    }
+    }*/
 </style>

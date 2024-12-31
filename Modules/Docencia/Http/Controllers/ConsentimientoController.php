@@ -39,7 +39,7 @@ class ConsentimientoController extends Controller
 
 
     public function store(ConsentimientoRequest $request)
-    {   
+    {   //dd($request->all());
         DB::beginTransaction();
         try {
             $data= (new Consentimiento())->saveData($request);
