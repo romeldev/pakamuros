@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\Models\Sis\SeguroSis;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoReferencia;
 
@@ -78,5 +79,10 @@ class AtencionDatosAdicionales extends ModelSIGH {
 
     public function sisFiliacion() {
         return $this->belongsTo(SisFiliacion::class, 'IdSiaSis', 'idSiasis')->withDefault();
+    }
+
+    public function seguroSis()
+    {
+        return $this->HasOne(SeguroSis::class, 'idNumReg', 'IdSiaSis');
     }
 }

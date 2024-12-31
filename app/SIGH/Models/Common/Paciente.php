@@ -787,17 +787,18 @@ class Paciente extends ModelSIGH
         if (is_null($examen)) return null;
         $prueba = $examen->Pruebas->first();
         if (is_null($prueba)) return null;
-        return $prueba->Resultado ?? null;
+        return $prueba;
+        // return $prueba->Resultado ?? null;
     }
 
     public function getGrupoSanguineoCalcAttribute()
     {
-        return $this->ultimoResultadoLab('86900');
+        return optional($this->ultimoResultadoLab('86900'))->Resultado;
     }
 
     public function getFactorRhCalcAttribute()
     {
-        return $this->ultimoResultadoLab('86901');
+        return optional($this->ultimoResultadoLab('86901'))->Resultado;
     }
 
     public function getEsPediatricoAttribute(){

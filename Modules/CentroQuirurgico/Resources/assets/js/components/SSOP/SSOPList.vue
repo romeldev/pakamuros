@@ -1,43 +1,49 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters iconTag="gif-cita" textTag="SOLICITUD SALA DE OPERACIÓN" :form.sync="filters" :resource="apiResource" :pdf="false" :excel="false" create
-                @clicked="getData()" @crudClicked="$emit('click:crud', {})">
-                <template v-slot:title> SOLICITUD SALA DE OPERACION </template>
-                <template slot="filters">
+            <CDataFilter v-model="filters.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
+                @click:clean="clearForm()" filter clearable crud
+                @click:create="$emit('click:crud', {})">
+                <template #body.append>
                     <div class="col-md-4 col-lg-2">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
                             clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
                             @click:append="$refs.mdlPacienteRef.openModal()" @click:clear="clearPaciente"
-                            v-on:keyup.enter="$refs.mdlPacienteRef.openModal()"></v-text-field>
+                            v-on:keyup.enter="$refs.mdlPacienteRef.openModal()">
+                        </v-text-field>
                     </div>
                     <div class="col-md-4 col-lg-2">
                         <v-autocomplete hide-details dense outlined clearable :items="medicos" item-value="IdEmpleado"
-                            v-model="filters.user_id" label="Especialista"></v-autocomplete>
+                            v-model="filters.user_id" label="Especialista">
+                        </v-autocomplete>
                     </div>
                     <div class="col-md-4 col-lg-2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
-                            v-model="filters.srv_origen_id" label="Servicio Origen"></v-autocomplete>
+                            v-model="filters.srv_origen_id" label="Servicio Origen">
+                        </v-autocomplete>
                     </div>
+                    <v-spacer></v-spacer>
                 </template>
-            </c-basic-filters>
+            </CDataFilter>
         </v-card-title>
         <v-card-text>
-            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
+            <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch queryActions
+                :filters="filters">
                 <template slot="paciente_text" slot-scope="{ item }">
-                    {{ item.paciente_text | capitalize}}
+                    {{ item.paciente_text | capitalize }}
                 </template>
 
                 <template slot="servicio_text" slot-scope="{ item }">
-                    {{ item.servicio_text | capitalize}}
+                    {{ item.servicio_text | capitalize }}
                 </template>
 
                 <template slot="especialista_text" slot-scope="{ item }">
-                    {{ item.especialista_text | capitalize}}
+                    {{ item.especialista_text | capitalize }}
                 </template>
 
                 <template slot="tipoSolicitud" slot-scope="{ item }">
-                    <v-chip :color="item.es_emergencia === null ? 'warning' : (item.es_emergencia ? 'error' : 'success')"
+                    <v-chip
+                        :color="item.es_emergencia === null ? 'warning' : (item.es_emergencia ? 'error' : 'success')"
                         text x-small>
                         {{ item.tipoSolicitud }}
                     </v-chip>
@@ -90,7 +96,8 @@
                         </v-list>
                     </v-menu>
                 </template>
-            </c-simple-data-table>
+            </CDataTable>
+            <CModalPaciente ref="mdlPacienteRef" @selected="handlePaciente"></CModalPaciente>
         </v-card-text>
         <CModalPaciente ref="mdlPacienteRef" @selected="handlePaciente"></CModalPaciente>
     </v-card>
@@ -100,7 +107,10 @@
 import { mapState, mapGetters } from "vuex";
 export default {
     data: () => ({
-        apiResource: "cqx/sop/solicitud",
+        icon: "gif-cita",
+        title: "SOLICITUD SALA DE OPERACIÓN",
+        permissions: "CqxSalaOp",
+        apiResource: "/cqx/sop/solicitud",
         headers: [],
         filters: {
             period: "between_dates",
@@ -111,6 +121,7 @@ export default {
             user_id: null,
             srv_origen_id: null,
             paciente_id: null,
+            SeeMore: true,
         },
         paciente: {},
     }),
@@ -141,10 +152,10 @@ export default {
     },
     methods: {
         getData() {
-            this.$refs.seleccionfiltersref.getRecordsByFilter();
+            this.$refs.dataTable.getRecords();
         },
         print(item, type) {
-            window.open(`/${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
+            window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
         },
         handlePaciente(paciente) {
             this.paciente = paciente;

@@ -19,14 +19,14 @@
                             <v-spacer></v-spacer>
                         </v-card-subtitle>
                         <v-data-table dense show-select single-select item-key="CodigoCIE10"
-                            :headers="headerDiagnosticos" :items-per-page="-1" :items="form.diagnosticos"
+                            :headers="headerDiagnosticos" :items-per-page="-1" :items="form.Diagnosticos"
                             v-model="selectedDiag" :footer-props="{ 'items-per-page-options': [-1], }">
                             <template v-slot:item.Descripcion="{ item, index }">
                                 <template v-if="item.New">
                                     <VSelectDiagnostico v-model="item.Descripcion" :ref="`diagnostico${index}`"
                                         :readonly="readonly" @click:item="handleDiagnostico($event, index)"
                                         @click:clear="clearDiagnostico(index)" :search="isNull(item.IdDiagnostico)"
-                                        :error-messages="form.errors.get(`diagnosticos.${index}.IdDiagnostico`)" />
+                                        :error-messages="form.errors.get(`Diagnosticos.${index}.IdDiagnostico`)" />
                                 </template>
                                 <span v-else>{{ item.Descripcion }}</span>
                             </template>
@@ -36,8 +36,8 @@
                                 </v-btn>
                             </template>
                         </v-data-table>
-                        <v-alert v-if="form.errors.has('diagnosticos')" dense type="error" outlined>
-                            {{ form.errors.get('diagnosticos') }}
+                        <v-alert v-if="form.errors.has('Diagnosticos')" dense type="error" outlined>
+                            {{ form.errors.get('Diagnosticos') }}
                         </v-alert>
                     </v-card>
                 </v-col>
@@ -48,7 +48,7 @@
                             <v-tooltip bottom>
                                 <template v-slot:activator="{ on, attrs }">
                                     <v-btn small color="primary" class="ml-3" v-bind="attrs" v-on="on" icon
-                                        :disabled="form.diagnosticos.length == 0" @click="addIntervencion()">
+                                        :disabled="form.Diagnosticos.length == 0" @click="addIntervencion()">
                                         <v-icon>mdi-plus</v-icon>
                                     </v-btn>
                                 </template>
@@ -57,27 +57,27 @@
                             <v-spacer></v-spacer>
                         </v-card-subtitle>
                         <v-data-table dense :headers="headerIntervenciones" :items-per-page="-1"
-                            :items="form.intervenciones" :footer-props="{ 'items-per-page-options': [-1], }">
+                            :items="form.Intervenciones" :footer-props="{ 'items-per-page-options': [-1], }">
                             <template v-slot:item.Descripcion="{ item, index }">
                                 <template v-if="item.New">
                                     <VSelectServicio v-model="item.Descripcion" :ref="`intervencion${index}`"
                                         :readonly="readonly" :addParams="srvParams"
                                         @click:clear="clearIntervencion(index)"
                                         @click:item="handleIntervencion($event, index)"
-                                        :error-messages="form.errors.get(`intervenciones.${index}.IdProducto`)"
+                                        :error-messages="form.errors.get(`Intervenciones.${index}.IdProducto`)"
                                         :search="isNull(item.IdProducto)" />
                                 </template>
                                 <span v-else>{{ item.Descripcion }}</span>
                             </template>
                             <template v-slot:item.CodigoCIE10="{ item, index }">
-                                <v-select :items="form.diagnosticos" item-text="CodigoCIE10" item-value="CodigoCIE10"
-                                    :error-messages="form.errors.get(`intervenciones.${index}.CodigoCIE10`)"
+                                <v-select :items="form.Diagnosticos" item-text="CodigoCIE10" item-value="CodigoCIE10"
+                                    :error-messages="form.errors.get(`Intervenciones.${index}.CodigoCIE10`)"
                                     v-model="item.CodigoCIE10" hide-details="auto" dense>
                                 </v-select>
                             </template>
                             <template v-slot:item.tipo="{ item, index }">
                                 <v-select :items="meta.tipos_interv"
-                                    :error-messages="form.errors.get(`intervenciones.${index}.tipo`)"
+                                    :error-messages="form.errors.get(`Intervenciones.${index}.tipo`)"
                                     @change="addIntervencion()" v-model="item.tipo" hide-details="auto" dense>
                                 </v-select>
                             </template>
@@ -87,8 +87,8 @@
                                 </v-btn>
                             </template>
                         </v-data-table>
-                        <v-alert v-if="form.errors.has('intervenciones')" dense type="error" outlined>
-                            {{ form.errors.get('intervenciones') }}
+                        <v-alert v-if="form.errors.has('Intervenciones')" dense type="error" outlined>
+                            {{ form.errors.get('Intervenciones') }}
                         </v-alert>
                     </v-card>
                 </v-col>
@@ -108,10 +108,10 @@
                             <v-spacer></v-spacer>
                         </v-card-subtitle>
                         <v-data-table dense :headers="headerIntervenciones" :items-per-page="-1"
-                            :items="form.tratamientos_alt" :footer-props="{ 'items-per-page-options': [-1], }">
+                            :items="form.TratamientosAlt" :footer-props="{ 'items-per-page-options': [-1], }">
                             <template v-slot:item.Descripcion="{ item, index }">
                                 <template v-if="item.New">
-                                    <VSelectServicio v-model="item.Descripcion" :ref="`tratamientos_alt${index}`"
+                                    <VSelectServicio v-model="item.Descripcion" :ref="`TratamientosAlt${index}`"
                                         :readonly="readonly" :addParams="srvParams"
                                         @click:item="handleIntervencionAlt($event, index)"
                                         @click:clear="clearIntervencionAlt(index)" :search="isNull(item.IdProducto)" />
@@ -119,14 +119,14 @@
                                 <span v-else>{{ item.Descripcion }}</span>
                             </template>
                             <template v-slot:item.CodigoCIE10="{ item, index }">
-                                <v-select :items="form.diagnosticos" item-text="CodigoCIE10" item-value="CodigoCIE10"
-                                    :error-messages="form.errors.get(`tratamientos_alt.${index}.CodigoCIE10`)"
+                                <v-select :items="form.Diagnosticos" item-text="CodigoCIE10" item-value="CodigoCIE10"
+                                    :error-messages="form.errors.get(`TratamientosAlt.${index}.CodigoCIE10`)"
                                     v-model="item.CodigoCIE10" hide-details="auto" dense>
                                 </v-select>
                             </template>
                             <template v-slot:item.tipo="{ item, index }">
                                 <v-select :items="meta.tipos_interv"
-                                    :error-messages="form.errors.get(`tratamientos_alt.${index}.tipo`)"
+                                    :error-messages="form.errors.get(`TratamientosAlt.${index}.tipo`)"
                                     @change="addIntervencionAlt()" v-model="item.tipo" hide-details="auto" dense>
                                 </v-select>
                             </template>
@@ -136,8 +136,8 @@
                                 </v-btn>
                             </template>
                         </v-data-table>
-                        <v-alert v-if="form.errors.has('tratamientos_alt')" dense type="error" outlined>
-                            {{ form.errors.get('tratamientos_alt') }}
+                        <v-alert v-if="form.errors.has('TratamientosAlt')" dense type="error" outlined>
+                            {{ form.errors.get('TratamientosAlt') }}
                         </v-alert>
                     </v-card>
                 </v-col>
@@ -147,14 +147,12 @@
 </template>
 
 <script>
-import { clear, error } from "toastr";
 import { mapState } from "vuex";
 export default {
     components: {},
     props: {
         readonly: { type: Boolean },
         form: { type: Object },
-        paciente: { type: Object },
         meta: { type: Object / Array, default: () => ({ tipos_interv: [] }) },
     },
     data: () => ({
@@ -193,44 +191,44 @@ export default {
         async focusDiagnostico(index) {
             await this.$nextTick();
             this.$refs[`diagnostico${index}`].focus();
-            this.form.diagnosticos[index].Descripcion = null;
+            this.form.Diagnosticos[index].Descripcion = null;
         },
         addDiagnostico() {
-            let total = this.form.comorbilidades.length;
-            this.form.diagnosticos.push({
+            let total = this.form.Diagnosticos.length;
+            this.form.Diagnosticos.push({
                 IdDiagnostico: null,
                 CodigoCIE10: null,
                 Descripcion: null,
                 New: true,
             });
-            this.focusDiagnostic(total);
+            this.focusDiagnostico(total);
         },
         handleDiagnostico(item, idx) {
             //prevent duplicate
-            if (this.form.diagnosticos.find((x) => x.CodigoCIE10 == item.CodigoCIE10))
+            if (this.form.Diagnosticos.find((x) => x.CodigoCIE10 == item.CodigoCIE10))
                 return;
-            this.form.diagnosticos[idx].CodigoCIE10 = item.CodigoCIE10;
-            this.form.diagnosticos[idx].Descripcion = item.Descripcion;
-            this.form.diagnosticos[idx].IdDiagnostico = item.IdDiagnostico;
-            this.form.diagnosticos[idx].New = true;
+            this.form.Diagnosticos[idx].CodigoCIE10 = item.CodigoCIE10;
+            this.form.Diagnosticos[idx].Descripcion = item.Descripcion;
+            this.form.Diagnosticos[idx].IdDiagnostico = item.IdDiagnostico;
+            this.form.Diagnosticos[idx].New = true;
             this.addDiagnostico();
         },
         rmDiagnostico(index) {
-            this.form.diagnosticos.splice(index, 1);
+            this.form.Diagnosticos.splice(index, 1);
         },
         clearDiagnostico(index) {
-            this.form.diagnosticos[index].IdDiagnostico = null;
-            this.form.diagnosticos[index].CodigoCIE10 = null;
-            this.form.diagnosticos[index].Descripcion = null;
+            this.form.Diagnosticos[index].IdDiagnostico = null;
+            this.form.Diagnosticos[index].CodigoCIE10 = null;
+            this.form.Diagnosticos[index].Descripcion = null;
         },
         async focusIntervencion(index) {
             await this.$nextTick();
             this.$refs[`intervencion${index}`].focus();
-            this.form.intervencion[index].Descripcion = null;
+            this.form.Intervenciones[index].Descripcion = null;
         },
         addIntervencion() {
-            let total = this.form.intervenciones.length;
-            this.form.intervenciones.push({
+            let total = this.form.Intervenciones.length;
+            this.form.Intervenciones.push({
                 IdProducto: null,
                 Codigo: null,
                 CodigoCIE10: null,
@@ -241,32 +239,32 @@ export default {
         },
         handleIntervencion(item, idx) {
             //prevent duplicate
-            if (this.form.intervenciones.find((x) => x.Codigo == item.Codigo))
+            if (this.form.Intervenciones.find((x) => x.Codigo == item.Codigo))
                 return;
             let CodigoCIE10 = this.selectedDiag.length > 0 ? this.selectedDiag[0].CodigoCIE10 : null;
-            this.form.intervenciones[idx].Codigo = item.Codigo;
-            this.form.intervenciones[idx].Descripcion = item.Nombre;
-            this.form.intervenciones[idx].IdProducto = item.IdProducto;
-            this.form.intervenciones[idx].CodigoCIE10 = CodigoCIE10;
-            this.form.intervenciones[idx].New = true;
+            this.form.Intervenciones[idx].Codigo = item.Codigo;
+            this.form.Intervenciones[idx].Descripcion = item.Nombre;
+            this.form.Intervenciones[idx].IdProducto = item.IdProducto;
+            this.form.Intervenciones[idx].CodigoCIE10 = CodigoCIE10;
+            this.form.Intervenciones[idx].New = true;
         },
         rmIntervencion(index) {
-            this.form.intervenciones.splice(index, 1);
+            this.form.Intervenciones.splice(index, 1);
         },
         clearIntervencion(index) {
-            this.form.intervenciones[index].IdProducto = null;
-            this.form.intervenciones[index].Codigo = null;
-            this.form.intervenciones[index].CodigoCIE10 = null;
-            this.form.intervenciones[index].Descripcion = null;
+            this.form.Intervenciones[index].IdProducto = null;
+            this.form.Intervenciones[index].Codigo = null;
+            this.form.Intervenciones[index].CodigoCIE10 = null;
+            this.form.Intervenciones[index].Descripcion = null;
         },
         async focusIntervencionAlt(index) {
             await this.$nextTick();
-            this.$refs[`tratamientos_alt${index}`].focus();
-            this.form.tratamientos_alt[index].Descripcion = null;
+            this.$refs[`TratamientosAlt${index}`].focus();
+            this.form.TratamientosAlt[index].Descripcion = null;
         },
         addIntervencionAlt() {
-            let total = this.form.tratamientos_alt.length;
-            this.form.tratamientos_alt.push({
+            let total = this.form.TratamientosAlt.length;
+            this.form.TratamientosAlt.push({
                 IdProducto: null,
                 Codigo: null,
                 CodigoCIE10: null,
@@ -277,25 +275,25 @@ export default {
         },
         handleIntervencionAlt(item, idx) {
             //prevent duplicate
-            if (this.form.tratamientos_alt.find((x) => x.Codigo == item.Codigo))
+            if (this.form.TratamientosAlt.find((x) => x.Codigo == item.Codigo))
                 return;
-            if (this.form.intervenciones.find((x) => x.Codigo == item.Codigo))
+            if (this.form.Intervenciones.find((x) => x.Codigo == item.Codigo))
                 return;
             let CodigoCIE10 = this.selectedDiag.length > 0 ? this.selectedDiag[0].CodigoCIE10 : null;
-            this.form.tratamientos_alt[idx].Codigo = item.Codigo;
-            this.form.tratamientos_alt[idx].Descripcion = item.Nombre;
-            this.form.tratamientos_alt[idx].IdProducto = item.IdProducto;
-            this.form.tratamientos_alt[idx].CodigoCIE10 = CodigoCIE10;
-            this.form.tratamientos_alt[idx].New = true;
+            this.form.TratamientosAlt[idx].Codigo = item.Codigo;
+            this.form.TratamientosAlt[idx].Descripcion = item.Nombre;
+            this.form.TratamientosAlt[idx].IdProducto = item.IdProducto;
+            this.form.TratamientosAlt[idx].CodigoCIE10 = CodigoCIE10;
+            this.form.TratamientosAlt[idx].New = true;
         },
         rmIntervencionAlt(index) {
-            this.form.tratamientos_alt.splice(index, 1);
+            this.form.TratamientosAlt.splice(index, 1);
         },
         clearIntervencionAlt(index) {
-            this.form.tratamientos_alt[index].IdProducto = null;
-            this.form.tratamientos_alt[index].Codigo = null;
-            this.form.tratamientos_alt[index].CodigoCIE10 = null;
-            this.form.tratamientos_alt[index].Descripcion = null;
+            this.form.TratamientosAlt[index].IdProducto = null;
+            this.form.TratamientosAlt[index].Codigo = null;
+            this.form.TratamientosAlt[index].CodigoCIE10 = null;
+            this.form.TratamientosAlt[index].Descripcion = null;
         },
     },
 };
