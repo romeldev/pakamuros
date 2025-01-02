@@ -12,6 +12,7 @@ use Modules\Docencia\Http\Resources\ConsentimientoAtencionResource;
 use Modules\Docencia\Http\Resources\ConsentimientoResource;
 use Modules\Docencia\Http\Resources\RepresentantePacienteResource;
 use Modules\Docencia\Models\Consentimiento;
+use App\SIGH\Models\Common\Auditoria;
 
 class ConsentimientoController extends Controller
 {
@@ -45,6 +46,7 @@ class ConsentimientoController extends Controller
         DB::beginTransaction();
         try {
             $data= (new Consentimiento())->saveData($request);
+            Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $data->IdConsentimiento, $data->getTable(), deviceName(), $data->makeHidden(['Paciente'])->toArray() );
             DB::commit();
             return new ConsentimientoResource($data);
         } catch (\Exception $e) {
@@ -83,6 +85,7 @@ class ConsentimientoController extends Controller
     {
         DB::beginTransaction();
         try {
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $consentimiento->IdConsentimiento, $consentimiento->getTable(), deviceName(), $consentimiento->toArray() );
             $deleted = $consentimiento->delete();
             DB::commit();
             return response()->json(['deleted' => $deleted]);
