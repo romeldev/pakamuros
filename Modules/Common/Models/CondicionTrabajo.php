@@ -2,35 +2,37 @@
 
 namespace Modules\Common\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class CondicionTrabajo extends Model
+class CondicionTrabajo extends ModelSIGH
 {
-    protected $table = 'condicion_trabajo'; // Asegúrate de que el nombre de la tabla sea correcto
+    protected $table = 'SIGH.dbo.TiposCondicionTrabajo'; // Asegúrate de que el nombre de la tabla sea correcto
 
-    protected $primaryKey = 'idCondicion';
+    protected $primaryKey = 'IdCondicionTrabajo';
 
-    protected $fillable = ['descripcion'];
+    protected $fillable = ['Descripcion', 'Estado'];
 
-
+    protected $casts = [
+        'Estado' => 'boolean',
+    ];
 
     public $timestamps = false; // Si no estás usando timestamps
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->where('Estado', true)->get()->transform(function ($item) {
             return [
-                'value' => $item->idCondicion,
-                'text'  => $item->descripcion
-
-
+                'value' => $item->IdCondicionTrabajo,
+                'text'  => $item->Descripcion
             ];
         });
     }
     public function saveData($request)
     {
         // Asigna la descripción al modelo
-        $this->descripcion = $request->descripcion;
+        $this->Descripcion = $request->Descripcion;
+        // $this->IdCondicionHis = $request->IdCondicionHis;
+        $this->Estado = $request->Estado;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();

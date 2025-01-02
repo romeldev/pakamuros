@@ -65,7 +65,7 @@ use Modules\BancoSangre\Models\TiposDonante;
 use Modules\Programacion\Models\Consultorio;
 use App\Http\Resources\CFullAtencionResource;
 use App\Http\Resources\CFullPacienteResource;
-use App\SIGH\Models\Maestra\CondicionTrabajo;
+use Modules\Common\Models\CondicionTrabajo;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\AreaTramitaSeguro;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
@@ -90,6 +90,7 @@ use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\FinanciamientoCatalogoServicio;
 use App\SIGH\Models\Common\Paciente as CommonPaciente;
 use App\SIGH\Models\Common\Servicio as CommonServicio;
+use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Farmacia\Almacen;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Models\Parametro as ModelsParametro;
@@ -118,7 +119,12 @@ use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RptIndicador;
+use Modules\Common\Models\TiposDocHIS;
+use Modules\Common\Models\TiposDocSIS;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
+use Modules\His\Models\HisDiagnostico;
+use Modules\Refcon\Models\CondicionPacienteCon;
+use Modules\Refcon\Models\TipoDocumento as ModelsTipoDocumento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -147,6 +153,19 @@ class CommonController extends Controller
         $data['tiposPersonalSis'] = TipoPersonalSis::orderBy('Descripcion')->displaySelect();
         return response()->json(['data' => $data]);
     }
+
+    // -------------------------------------------------------
+    private function getMetaTipoDocumentoForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción            Falta tabla
+        $data['CodHIS'] = TiposDocHIS::displaySelect();
+        $data['CodSIS'] = TiposDocSIS::displaySelect();
+        $data['CodRef'] = ModelsTipoDocumento::displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
 
     private function getMetaCajaCajaForm(Request $request)
     {
@@ -209,6 +228,7 @@ class CommonController extends Controller
     private function getMetaCatalogoBienList(Request $request)
     {
         $data['tiposFinanciamiento'] = TipoFinanciamiento::orderBy('Descripcion')->displaySelect();
+        $data['servicioList'] = Servicio::orderBy('Nombre')->displaySelect();
         return response()->json(['data' => $data]);
     }
 
@@ -385,7 +405,7 @@ class CommonController extends Controller
     private function getMetaEmpleadoForm(Request $request)
     {
         $meta['tiposDocumentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->displaySelect();
-        $meta['condicionesTrabajo'] = CondicionTrabajo::displaySelect();
+        $meta['condicionesTrabajo'] = CondicionTrabajo::orderBy('Descripcion')->displaySelect();
         $meta['tiposEmpleados'] = TipoEmpleado::displaySelect();
         $meta['hisColegios'] = HisColegio::displaySelect();
         $meta['tiposDestacados'] = TipoDestacado::displaySelect();
@@ -1143,24 +1163,53 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    private function getVSelectServicio($request)
+    public function vSelectDiagnostico($request)
     {
-        $validator = Validator::make($request->all(), [
-            'IdTipoFinanciamiento' => 'required|integer',
-        ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
-
-        $data = CatalogoServicio::query()
-            ->when($request->search, function ($query, $search) {
-                return $query->where('Codigo', $search)->ORwHERE('Nombre', 'like', "%$search%");
+        $data = Diagnostico::query()
+            ->when($request->search, function ($q, $value) {
+                $q->where('Descripcion', 'like', "%{$value}%")
+                    ->orWhere('CodigoCIE10', 'like', "%{$value}%");
             })
-            ->with(['Precios' => function ($query) use ($request) {
-                return $query->where('Activo', true)
-                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
-            }])
-            ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 
-        return \Modules\Common\Http\Resources\CatalogoVSelectServicioResource::collection($data);
+        return \Modules\Common\Http\Resources\Search\DiagnosticoResource::collection($data);
+    }
+
+    public function vSelectServicios($request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'IdTipoFinanciamiento' => 'required|integer',
+                'ptsCarga' => 'nullable|string',
+            ],
+            [],
+            [
+                'IdTipoFinanciamiento' => 'Tipo de Financiamiento',
+                'ptsCarga' => 'Puntos de Carga',
+            ]
+        );
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $records = FactCatalogoServicios::select("IdProducto", "Codigo", "NoCubreSIS")
+            ->withoutAccentsColumn("Nombre")
+            ->whereHas('FactCatalogoServiciosHosp', function ($q) use ($request) {
+                $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            })
+            ->when($request->search, function ($q, $value) {
+                $q->whereWithoutAccents('Nombre', 'like', '%' . strtoupper($value) . '%')
+                    ->orWhere('Codigo', 'like', "%{$value}%");
+            })
+            ->when($request->ptsCarga, function ($q, $value) {
+                $pto_carga = explode(',', $value);
+                $q->whereHas('puntosCargaPivot', function ($q) use ($pto_carga) {
+                    $q->whereIn('idPuntoCarga', $pto_carga);
+                });
+            })
+            ->where('idEstado', '<>', 0)
+            ->orderBy('Nombre', 'ASC')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return \Modules\Common\Http\Resources\Search\VSelectDiagnosticoResource::collection($records);
     }
 }

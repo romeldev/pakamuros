@@ -5,10 +5,16 @@ export default {
     title: "General",
     items: [
         {
+            icon: "mdi-medication-outline",
+            title: "Tipo de Diagnóstico",
+            to: { name: "common.tipodiagnostico" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+        {
             icon: "mdi-loupe",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Diagnosticos",
+            title: "Diagnósticos",
             to: { name: "general.diagnosticos" },
             clave: "Diagnosticos",
         },
@@ -34,10 +40,10 @@ export default {
 
         // General
         {
-            icon: "mdi-table",
+            icon: "mdi-format-paragraph",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Parametros",
+            title: "Parámetros",
             to: { name: "general.parametros" },
             clave: "Parametros",
         },
@@ -45,7 +51,7 @@ export default {
             icon: "mdi-shopping",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Ups Hospital",
+            title: "UPS Hospital",
             to: { name: "common.ups" },
             clave: "Especialidades",
         },
@@ -61,7 +67,7 @@ export default {
             icon: "mdi-package-up",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Punto Carga",
+            title: "Punto de Carga",
             to: { name: "common.puntoCarga" },
             clave: "Especialidades",
         },
@@ -77,7 +83,7 @@ export default {
             icon: "mdi-cash-multiple",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Fuente Financiamiento",
+            title: "Fuente de Financiamiento",
             to: { name: "common.fuenteFinanciamiento" },
             clave: "Especialidades",
         },
@@ -129,7 +135,7 @@ export default {
             icon: "mdi-table",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Catalogo de Profesiones",
+            title: "Catálogo de Profesiones",
             to: { name: "general.catalogo-profesiones" },
             clave:"CatalogoProfesiones",
         },
@@ -137,7 +143,7 @@ export default {
             icon: "mdi-sitemap",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Catalogo de Especialidades",
+            title: "Catálogo de Especialidades",
             to: { name: "general.catalogo-especialidades" },
             clave:"CatalogoEspecialidades",
         },
@@ -145,12 +151,12 @@ export default {
             icon: "mdi-account-group",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Tipos de Empleados",
+            title: "Tipo de Empleado",
             to: { name: "general.tipos-empleados" },
             clave:"TiposEmpleado",
         },
         {
-            icon: "mdi-monitor",
+            icon: "mdi-database-arrow-right",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Transacciones DB",
@@ -167,28 +173,35 @@ export default {
         },
         {
             icon: "mdi-account-tie",
-            title: "Condicion de Trabajo",
+            title: "Condición de Trabajo",
             to: { name: "common.condiciontrabajo" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+
+        {
+            icon: "mdi-card-account-details-outline",
+            title: "Tipo de Documento",
+            to: { name: "common.tipodocumento" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
 
         // 6 nuevoss modulos
         {
             icon: "mdi-marker-check",
-            title: "Caja de Estado Comprobante",
+            title: "Caja Estado de Comprobante",
             to: { name: "common.estadocomprobante" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
 
         {
             icon: "mdi-cards",
-            title: "Caja de Tipos de Comprobante",
+            title: "Caja Tipo de Comprobante",
             to: { name: "common.tipocomprobante" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
         {
             icon: "mdi-file-export",
-            title: "Caja Tipos Orden",
+            title: "Caja Tipo de Orden",
             to: { name: "common.tiposorden" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
@@ -200,13 +213,13 @@ export default {
         },
         {
             icon: "mdi-codepen",
-            title: "Caja Caja",
+            title: "Caja Ajustes",
             to: { name: "common.cajacaja" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
         {
             icon: "mdi-note-text",
-            title: "Caja de N° de Documento",
+            title: "Caja N° de Documento",
             to: { name: "common.numerodocumento" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
@@ -216,11 +229,11 @@ export default {
             to: { name: "common.factcatalogopaquete" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "CatalogoBienes",
         },
-        {
-            icon: "mdi-pokeball",
-            title: "Nuevo Nuevo",
-            to: { name: "common.nuevonuevo" }, //debe coincidir con el name de mi routes.js de mi component
-            clave: "Especialidades",
-        },
+        // {
+        //     icon: "mdi-pokeball",
+        //     title: "Nuevo Nuevo",
+        //     to: { name: "common.nuevonuevo" }, //debe coincidir con el name de mi routes.js de mi component
+        //     clave: "Especialidades",
+        // },
     ],
 };

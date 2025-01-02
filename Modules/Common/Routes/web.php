@@ -168,6 +168,12 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/condiciontrabajo','CondicionTrabajoController')
     ->parameters(['condiciontrabajo' => 'condiciontrabajo']);
 
+    Route::apiResource('/tipodocumento','TipoDocumentoController')
+    ->parameters(['tipodocumento' => 'tipodocumento']);
+
+    Route::apiResource('/tipodiagnostico','TipoDiagnosticoController')
+    ->parameters(['tipodiagnostico' => 'tipodiagnostico']);
+
     Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 
 
@@ -185,10 +191,12 @@ Route::prefix('common')->group(function() {
     ->parameters(['cajaturno' => 'cajaturno']);
 
     Route::apiResource('/cajacaja','CajaCajaController')
-    ->parameters(['cajacaja' => 'cajaCaja']);
+    ->parameters(['cajacaja' => 'cajacaja']);
 
-    Route::apiResource('/numerodocumento','NumeroDocumentoController')
-    ->parameters(['numerodocumento' => 'nroDocumento']);
+    Route::apiResource('/numerodocumento', 'NumeroDocumentoController');
+
+    Route::put('/numerodocumento/{idCaja}/{idTipoComprobante}', 'NumeroDocumentoController@update');
+    Route::delete('/numerodocumento/{idCaja}/{idTipoComprobante}', 'NumeroDocumentoController@destroy');
 
     // Nuevos modulos 9deagosto
     Route::apiResource('/factcatalogopaquete','FactCatalogoPaqueteController')

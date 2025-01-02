@@ -9,11 +9,13 @@
             <v-autocomplete dense outlined
                 class="pa-3"
                 :items="farmacias"
-                placeholder="Buscar Farmacia"
+                label="Buscar Farmacia"
                 hide-details="auto"
                 return-object
                 @change="addItem"
                 ref="buscadorFarmacia"
+                :clearable="clearable"
+                :disabled="disabled"
             ></v-autocomplete>
 
             <v-data-table dense class="data-table"
@@ -24,15 +26,14 @@
                 disable-sort
                 hide-default-footer
                 fixed-header
-                height="130px"
+                height="150px"
             >
                 <template v-slot:[`item.actions`]="{ index }" >
-                    <v-btn icon small @click="removeItem(index)">
-                        <v-icon>mdi-delete-empty-outline</v-icon>
+                    <v-btn icon x-small @click="removeItem(index)" :disabled="disabled">
+                        <v-icon color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
-            
         </v-card-text>
     </v-card>
 </template>
@@ -41,7 +42,9 @@
 export default {
     props: {
         farmacias: { type: Array, default: () => [] },
-        form: { type: Object, requied: true }
+        form: { type: Object, requied: true },
+        disabled: { type: Boolean, default: false }, // Prop para manejar el estado
+        clearable: { type: Boolean, default: false }, // Prop para manejar el estado
     },
 
     data() {
@@ -49,7 +52,7 @@ export default {
             headers: [
                 //{ text: 'Código', value: 'Codigo', width: 80 },
                 { text: 'Farmacia', value: 'Descripcion' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
         }
     },
@@ -75,18 +78,18 @@ export default {
                 this.$refs.buscadorFarmacia.reset();
                 return
             }
-            
+
             this.form.Farmacias.push({
                 IdFarmacia: e.value,
                 Descripcion: e.text,
-            });            
+            });
 
             this.$refs.buscadorFarmacia.reset();
         },
-        
+
         removeItem(index) {
             this.form.Farmacias.splice(index, 1);
-            this.$refs.buscadorCodigo.reset();
+            // this.$refs.buscadorCodigo.reset();
         }
     },
 }

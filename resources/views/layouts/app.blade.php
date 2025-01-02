@@ -262,6 +262,19 @@
                 padding: 12px;
             }
         }
+        #snowCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;  /* Asegura que no interfiera con la interacción de la página */
+}
+
+    /* Los copos de nieve se añadirán sobre el contenido sin afectar el layout */
+    #particles-js {
+        z-index: -1; /* Asegura que los copos de nieve no interfieran con el contenido */
+    }
+
     </style>
 
 
@@ -271,21 +284,96 @@
 <body>
 
     <div id="particles-js"></div>
-
-
+    <!-- blade view -->
+    <canvas id="snowCanvas" style="position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none;"></canvas>
 
     <div class="container">
         @yield('content')
 
     </div>
 
+    @php
+        $currentDate = now(); // Obtener la fecha actual
+        $startDate = now()->startOfYear(); // 1 de enero
+        $endDate = now()->setDate($currentDate->year, 11, 30)->endOfDay(); // 30 de noviembre (incluyendo las 23:59:59)
+    @endphp
 
+    <!-- Verificar si la fecha está dentro del rango entre 1 de enero y 30 de noviembre -->
+    @if ($currentDate >= $startDate && $currentDate <= $endDate)
+        <script src="{{ asset('particles.js') }}"></script>
+    @endif
 
-
-    <script src="{{ asset('particles.js') }}"></script>
+    {{-- <script src="{{ asset('particles.js') }}"></script> --}}
     <script src="{{ asset('particles/js/app.js') }}"></script>
     <script src="{{ asset('particles/js/lib/stats.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Obtener la fecha actual
+            const currentDate = new Date();
+            const startDate = new Date(currentDate.getFullYear(), 11, 1); // 1 de diciembre
+            const endDate = new Date(currentDate.getFullYear() + 1, 0, 1); // 1 de enero del siguiente año
 
+            // Condición para mostrar el canvas solo si está entre el 1 de diciembre y el 1 de enero
+            if (currentDate >= startDate && currentDate <= endDate) {
+                // Si está en el rango, mostrar el canvas
+                const canvas = document.createElement('canvas');
+                canvas.id = 'snowCanvas';
+                canvas.style.position = 'fixed';
+                canvas.style.top = '0';
+                canvas.style.left = '0';
+                canvas.style.zIndex = '9999';
+                canvas.style.pointerEvents = 'none';
+
+                // Añadir el canvas al DOM
+                document.body.appendChild(canvas);
+
+                const ctx = canvas.getContext("2d");
+
+                // Ajustar tamaño inicial del canvas
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const snowflakeCount = 120; // Cantidad de copos de nieve
+                const snowflakeSpeed = 1.5; // Velocidad de caída de los copos
+
+                // Crear copos de nieve con propiedades aleatorias
+                const snowflakes = Array.from({ length: snowflakeCount }).map(() => ({
+                    x: Math.random() * canvas.width,  // Posición aleatoria horizontal
+                    y: Math.random() * canvas.height, // Posición aleatoria vertical
+                    size: Math.random() * 35 + 10,    // Tamaño aleatorio entre 10px y 35px
+                    speed: Math.random() * snowflakeSpeed + 0.8, // Velocidad aleatoria
+                }));
+
+                // Dibujar y animar los copos de nieve
+                function draw() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height); // Limpiar el canvas
+
+                    snowflakes.forEach((flake) => {
+                        ctx.font = `${flake.size}px Arial`;
+                        ctx.fillStyle = "#d1fcfd"; // Color del copo de nieve ❆ "#aaf3f7"
+                        ctx.textAlign = "center";
+                        ctx.fillText("❆", flake.x, flake.y);
+
+                        // Animar el copo (desplazamiento hacia abajo)
+                        flake.y += flake.speed;
+
+                        // Cuando el copo llega al fondo, se reinicia en la parte superior
+                        if (flake.y > canvas.height) {
+                            flake.y = -flake.size; // Coloca el copo en la parte superior
+                            flake.x = Math.random() * canvas.width; // Reubica horizontalmente
+                        }
+                    });
+
+                    requestAnimationFrame(draw); // Continuar el ciclo de animación
+                }
+
+                draw(); // Iniciar la animación de nieve
+            } else {
+                // Si no está en el rango, no hacer nada (canvas no se agrega)
+                console.log('No es mes navideño');
+            }
+        });
+    </script>
 
 </body>
 

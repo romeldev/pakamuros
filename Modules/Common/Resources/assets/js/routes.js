@@ -85,6 +85,18 @@ export default [
         component: require('./views/condicion.vue').default,
 
     },
+    {
+        path: "/spa/common/tipodocumento",
+        name: "common.tipodocumento",
+        component: require('./views/tipodocumento.vue').default,
+
+    },
+    {
+        path: "/spa/common/tipodiagnostico",
+        name: "common.tipodiagnostico",
+        component: require('./views/tipodiagnostico.vue').default,
+
+    },
     // props: 6 modulos adicionales
     {
         path: "/spa/common/estadocomprobante",

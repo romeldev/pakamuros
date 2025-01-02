@@ -28,7 +28,7 @@ class CajaCaja extends ModelSIGH
     ];
 
     protected $casts = [
-        'IdTipoComprobante' => 'integer',
+        'idTipoComprobante' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)

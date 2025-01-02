@@ -71,7 +71,6 @@ export default {
         })
     },
     mounted() {
-        console.log('Registro', this.registro);
     },
 
 }

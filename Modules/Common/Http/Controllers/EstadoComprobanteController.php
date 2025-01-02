@@ -26,11 +26,11 @@ class EstadoComprobanteController extends Controller
     public function store(EstadoComprobanteRequest $request)
     {
         DB::connection('sigh')->beginTransaction();
+
         try {
-            $estadocomprobante = new EstadoComprobante();
-            $estadocomprobante->Descripcion = $request->Descripcion;
-            $estadocomprobante->save();
-            // return new estadoComprobanteResource($estadocomprobante);
+            // Crear el nuevo registro con el ID especificado manualmente
+            $estadocomprobante = EstadoComprobante::create($request->only('IdEstadoComprobante', 'Descripcion'));
+
             DB::connection('sigh')->commit();
             return new EstadoComprobanteResource($estadocomprobante);
         } catch (\Exception $e) {
@@ -43,8 +43,7 @@ class EstadoComprobanteController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try{
-            $estadocomprobante->Descripcion = $request->Descripcion;
-            $estadocomprobante->save();
+            $estadocomprobante->saveData($request);
             DB::connection('sigh')->commit();
             return new EstadoComprobanteResource($estadocomprobante);
         }catch(\Exception $e){

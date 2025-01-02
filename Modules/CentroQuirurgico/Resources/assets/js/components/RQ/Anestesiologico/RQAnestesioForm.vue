@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" scrollable persistent max-width="90rem" :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" scrollable persistent max-width="90rem" fullscreen>
         <v-card>
             <v-card-title>
                 <span class="headline">

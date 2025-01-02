@@ -1,7 +1,15 @@
 <template>
-  <v-navigation-drawer style="height: calc(100%) !important; background-color: #124A71; " v-model="drawerLeft"
+  <v-navigation-drawer style="height: calc(100%) !important;  width: 265px; background-color: #124A71; " v-model="drawerLeft"
     :mini-variant="miniVariant" :clipped="clipped" fixed app class="drawer">
-    <v-list-item class="drawer-header" 
+    <div v-if="isDateExceeded">
+        <Tema :snowflakeCount= "30" />
+    </div>
+    <!-- En caso de que la fecha haya pasado, no se renderiza nada o se muestra algo alternativo -->
+    <div v-else>
+      <!-- Podrías dejarlo vacío o mostrar un mensaje -->
+      <!-- <Tema :snowflakeSpeed="0.2" :snowflakeCount="40" :disabled="true" /> -->
+    </div>
+    <v-list-item class="drawer-header"
       style="background-color: #124A71; color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 5px;">
       <v-list-item-avatar style="margin-bottom: 4px;"> <!-- Reduce el margen inferior -->
         <v-img src="/img/logo-pakamuros-s.png" max-width="100px" max-height="100px"></v-img>
@@ -18,7 +26,7 @@
       </v-list-item> -->
        <!-- Ajusta el margen superior -->
         <!-- Contenido del menú -->
-     
+
       <v-list-group v-for="(grupo, i) in _grupos" :key="i" :value="false" :no-action="noAction"
         v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
         :class="{ 'active-item': isActiveGroup(item), 'inactive-item': !isActiveGroup(item) }"
@@ -27,14 +35,14 @@
         <template #prependIcon>
           <!-- <VueIcon :icon="grupo.icon"></VueIcon> -->
           <!-- <VueIcon :icon="grupo.icon" class="embossed-icon"></VueIcon>-->
-          <VueIcon :icon="grupo.icon" style="margin: 5px; color: #fff;  "></VueIcon> <!-- iconos de cada modulo -->
+          <VueIcon :icon="grupo.icon" style="margin: 4px; margin-right: -20px; color: #fff;  font-size: 1.50rem;"></VueIcon> <!-- iconos de cada modulo -->
         </template>
         <template v-slot:activator>
-          <v-list-item-content>
-            <v-list-item-title :style="{
+          <v-list-item-content style="margin-left: -10px; margin-right: -20px;">
+            <v-list-item-title :style="{ marginRight: '-10px',
               color: isActiveGroup(grupo) ? '#fff' : '#fff', fontFamily: 'Roboto, sans-serif', fontSize: '1rem' // Cyan claro cuando está activo, blanco cuando está inactivo
             }" class="v-list-item-title">
-              {{ grupo.title }}
+              {{ grupo.title }} <!--Tutilo del modulo-->
             </v-list-item-title>
           </v-list-item-content>
         </template>
@@ -45,12 +53,12 @@
 
           <v-list-item-action style="display: flex; align-items: center; padding: 0;">
             <VueIcon :icon="item.icon"
-              style="color: #fff; width: 16px; margin-right: 2px; line-height: 1; font-size: 0.80rem; position: relative; top: 6px;">
+              style="color: #fff; width: 16px; margin-right: 2px; line-height: 1; font-size: 1rem; position: relative; top: 2px;">
             </VueIcon> <!-- Icono de cada item del submodulos -->
             <span style="font-family: 'Roboto', sans-serif; font-size: 0.80rem; line-height: 1;">{{ item.text }}</span>
           </v-list-item-action>
 
-          <v-list-item-content>
+          <v-list-item-content style="margin-left: -14px;">
             <v-list-item-title :style="{
               color: isActive(item) ? '#00ffff' : '#ffffff'
             }" class="v-list-item-title">
@@ -66,14 +74,19 @@
 
 <script>
 import { groupsLeft } from '../config/groups';
-
+import Tema from "./Tema.vue";
 export default {
   props: ["drawer", "miniVariant", "clipped", "noAction"],
+  components: {
+        Tema,
+    },
   data() {
     return {
-      selectedItem: null, // Para controlar el ítem activo
-      activeGroup: null, // Para controlar el grupo activo
-      item: {} // O el valor que sea necesario
+        targetStartDate: new Date(new Date().getFullYear(), 11, 1, 0, 0), // 1 de diciembre a las 00:00 (mes = 11 porque enero es 0)
+        targetEndDate: new Date(new Date().getFullYear() + 1, 0, 1, 0, 0), // 1 de enero a las 00:00
+        selectedItem: null, // Para controlar el ítem activo
+        activeGroup: null, // Para controlar el grupo activo
+        item: {} // O el valor que sea necesario
     };
   },
   computed: {
@@ -91,6 +104,16 @@ export default {
         return grupo;
       });
     },
+    isDateExceeded() {
+            const currentDate = new Date();
+
+            // Establece las fechas sin el año, solo mes y día, por lo que se compara siempre para todos los años.
+            const startDate = new Date(currentDate.getFullYear(), 11, 1, 0, 0); // 1 de diciembre a las 00:00
+            const endDate = new Date(currentDate.getFullYear() + 1, 0, 1, 0, 0); // 1 de enero a las 00:00
+
+            // Compara si la fecha actual está dentro del rango de 1 diciembre a 1 enero
+            return currentDate >= startDate && currentDate <= endDate;
+        }
   },
   methods: {
     isActive(item) {
@@ -121,10 +144,10 @@ export default {
 
 <style scoped>
 /* Para la barra de desplazamiento completa */
-.drawer::-webkit-scrollbar {
+/* .drawer::-webkit-scrollbar {
   width: 1px !important;
   /* Ancho de la barra de desplazamiento */
-}
+
 
 /* Para la pista de la barra de desplazamiento (fondo) */
 .drawer::-webkit-scrollbar-track {

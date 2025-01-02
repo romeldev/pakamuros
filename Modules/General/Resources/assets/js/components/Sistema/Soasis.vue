@@ -10,7 +10,7 @@
                 <!-- Webservice -->
                 <v-col cols="12">
                     <v-text-field dense outlined
-                        label="Webservice"
+                        label="Web Service"
                         v-model="form.Webservice"
                         hide-details="auto"
                         :error="form.errors.has('Webservice')"
@@ -43,7 +43,7 @@
                 <!-- Autorizacion -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Autorizacion"
+                        label="Autorización"
                         v-model="form.Autorizacion"
                         hide-details="auto"
                         :error="form.errors.has('Autorizacion')"
@@ -66,7 +66,7 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn small text color="blue" @click="onSave()" :loading="saving">Guardar</v-btn>
+            <v-btn small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>

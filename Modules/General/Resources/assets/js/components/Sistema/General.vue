@@ -10,7 +10,7 @@
                 <!-- Codigo -->
                 <v-col cols="12">
                     <v-text-field dense outlined
-                        label="Codigo"
+                        label="Código"
                         v-model="form.Codigo"
                         hide-details="auto"
                         :error="form.errors.has('Codigo')"
@@ -32,7 +32,7 @@
                 <!-- Direccion -->
                 <v-col cols="12">
                     <v-text-field dense outlined
-                        label="Direccion"
+                        label="Dirección"
                         v-model="form.Direccion"
                         hide-details="auto"
                         :error="form.errors.has('Direccion')"
@@ -43,7 +43,7 @@
                 <!-- Ruc -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Ruc"
+                        label="RUC"
                         v-model="form.Ruc"
                         hide-details="auto"
                         :error="form.errors.has('Ruc')"
@@ -54,7 +54,7 @@
                 <!-- Telefono -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Telefono"
+                        label="Teléfono"
                         v-model="form.Telefono"
                         hide-details="auto"
                         :error="form.errors.has('Telefono')"
@@ -62,7 +62,7 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
-                
+
                 <!-- NombreAnio -->
                 <v-col cols="12">
                     <v-textarea dense outlined
@@ -79,7 +79,7 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn small text color="blue" @click="onSave()" :loading="saving">Guardar</v-btn>
+            <v-btn small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>

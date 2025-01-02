@@ -230,13 +230,13 @@ class AtencionController extends Controller
             ->whereIn('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA, TipoServicio::EMERGENCIA, TipoServicio::HOSPITALIZACION])
             ->where('IdCuentaAtencion', '<>', $atencion->IdCuentaAtencion)
             ->where('idEstadoAtencion','<>', EstadoAtencion::ANULADO)
-            ->whereDate('FechaIngreso', '<', $atencion->FechaIngreso->format('Y-m-d'))
+            //->whereDate('FechaIngreso', '<', $atencion->FechaIngreso->format('Y-m-d'))
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc')
             ->with([
                 'ServicioIngreso',
                 'MedicoIngreso.Empleado',
-                'AtencionCe',
+                //'AtencionCe',
             ])
             ->get();
 

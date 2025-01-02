@@ -11,39 +11,44 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
 
                     <!-- IdCajaCaja -->
-                    <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
+                    <v-col cols="12" sm="6" md="6">
+                        <v-autocomplete dense outlined
                             :items="meta.CajaCaja"
                             label="Caja"
                             v-model="form.IdCaja"
                             hide-details="auto"
                             :error="form.errors.has('IdCaja')"
                             :error-messages="form.errors.get('IdCaja')"
+                            :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdTipoComprobante-->
-                    <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
+                    <v-col cols="12" sm="6" md="6">
+                        <v-autocomplete dense outlined
                             :items="meta.TipoComprobante"
                             label="Tipo de Comprobante"
                             v-model="form.IdTipoComprobante"
                             hide-details="auto"
                             :error="form.errors.has('IdTipoComprobante')"
                             :error-messages="form.errors.get('IdTipoComprobante')"
+                            :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
 
 
                     <!-- nroserie -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="12" md="6">
                         <v-text-field dense outlined
                             label="N° de Serie"
                             v-model="form.NroSerie"
@@ -52,10 +57,11 @@
                             :error-messages="form.errors.get('NroSerie')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- nrodocumento -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="12" md="6">
                         <v-text-field dense outlined
                             label="N° de Documento"
                             v-model="form.NroDocumento"
@@ -64,11 +70,12 @@
                             :error-messages="form.errors.get('NroDocumento')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
 
                     <!-- nrodocinicial -->
-                    <v-col cols="6">
+                    <v-col cols="6" sm="6" md="6">
                         <v-text-field dense outlined
                             label="N° de Documento Inicial"
                             v-model="form.NroDocumentoInicial"
@@ -77,10 +84,11 @@
                             :error-messages="form.errors.get('NroDocumentoInicial')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- nroDocFinal -->
-                    <v-col cols="6">
+                    <v-col cols="6" sm="6" md="6">
                         <v-text-field dense outlined
                             label="N° de Documento Final"
                             v-model="form.NroDocumentoFinal"
@@ -89,56 +97,49 @@
                             :error-messages="form.errors.get('NroDocumentoFinal')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- seImprime -->
-                    <!-- <v-col cols="12">
-                        <v-text-field dense outlined
+                    <v-col cols="6" sm="6" md="6">
+                        <v-checkbox
+                            dense class="custom-checkbox"
                             label="Se Imprime"
                             v-model="form.SeImprime"
                             hide-details="auto"
+                            :true-value="1"
+                            :false-value="0"
                             :error="form.errors.has('SeImprime')"
                             :error-messages="form.errors.get('SeImprime')"
-                            :loading="loadingMeta"
                             :readonly="readonly"
-                        ></v-text-field>
-                    </v-col> -->
+                        ></v-checkbox>
+                    </v-col>
                     <!-- facturaSinIGV PUEDES MOSTRARLA SI GUSTAS-->
-                    <!-- <v-col cols="12">
-                        <v-text-field dense outlined
+                    <v-col cols="6" sm="6" md="6">
+                        <v-checkbox
+                            dense class="custom-checkbox"
                             label="Factura Sin IGV"
+                            :true-value="1"
+                            :false-value="0"
                             v-model="form.FacturaSinIGV"
                             hide-details="auto"
                             :error="form.errors.has('FacturaSinIGV')"
                             :error-messages="form.errors.get('FacturaSinIGV')"
-                            :loading="loadingMeta"
                             :readonly="readonly"
-                        ></v-text-field>
-                    </v-col> -->
+                        />
+                    </v-col>
                 </v-row>
             </v-card-text>
 
             <v-card-actions>
-                <v-spacer />
-                <v-btn text color="primary"
-                    v-if="action=='create'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
-                    Agregar
+                <v-spacer></v-spacer>
+                <v-btn color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
+                    Crear
                 </v-btn>
-                <v-btn text color="success"
-                    v-if="action=='edit'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
-                    Modificar
+                <v-btn color="success" v-if="action == 'edit'" @click="onSubmit()" :loading="saving">
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error"
-                    v-if="action=='delete'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
+                <v-btn color="error" v-if="action == 'delete'" @click="onSubmit()" :loading="saving">
                     Eliminar
                 </v-btn>
             </v-card-actions>
@@ -151,14 +152,14 @@ export default {
     data() {
         return {
             icon: 'mdi-note-text',
-            title: 'Numero de Documento',
+            title: 'CAJA N° DE DOCUMENTO',
             apiResource: '/common/numerodocumento',
             dialog: false,
             saving: false,
             loading: false,
 
             form: new Form({
-                IdNumDocumento: null,
+                // IdNumDocumento: null,
                 IdCaja: null,
                 IdTipoComprobante: null,
 
@@ -186,7 +187,10 @@ export default {
     computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
-        }
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
     methods: {
@@ -232,30 +236,51 @@ export default {
 
         async onSubmit() {
             try {
-                this.saving = true
+                this.saving = true;
                 this.form.clear()
 
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdNumDocumento}`
-                const {data} = await this.form.submit(method, url)
-                // return
-                if( this.action== 'create'){
-                    this.$toast('success', 'N° de Documento registrada!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-                }else if( this.action== 'edit'){
-                    this.$toast('success', 'N° de Documento actualizada!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-                }else if( this.action== 'delete'){
-                    this.$toast('info', 'N° de Documento eliminada!')
-                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
+                // Determina el método según la acción
+                const method = this.action === 'edit' ? 'PUT' : (this.action === 'delete' ? 'DELETE' : 'POST');
+
+                // Construye la URL
+                const url = method === 'POST'
+                    ? `${this.apiResource}`
+                    : `${this.apiResource}/${this.form.IdCaja}/${this.form.IdTipoComprobante}`;
+
+                // Verifica que IdCaja e IdTipoComprobante tengan valores válidos
+                if (method !== 'POST' && (!this.form.IdCaja || !this.form.IdTipoComprobante)) {
+                    this.$toast('error', 'IdCaja y IdTipoComprobante son requeridos para actualizar o eliminar.');
+                    return;
                 }
-                this.close()
+                console.log(this.form);
+                // Envío de datos
+                const { data } = await this.form.submit(method, url);
+
+                // Mensajes de éxito según la acción
+                if (this.action === 'create') {
+                    this.$toast('success', 'N° de Documento registrada!');
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex });
+                } else if (this.action === 'edit') {
+                    this.$toast('success', 'N° de Documento actualizada!');
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex });
+                } else if (this.action === 'delete') {
+                    this.$toast('info', 'N° de Documento eliminada!');
+                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex });
+                }
+
+                this.close(); // Cierra el diálogo después de un envío exitoso
             } catch (error) {
-                this.$toast('error', error.message)
+                console.error(error);
+                this.$toast('error', error.message);
             } finally {
-                this.saving = false
+                this.saving = false;
             }
         },
     }
 }
 </script>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
+</style>

@@ -1,109 +1,111 @@
 <template>
-    <v-card outlined>
+    <v-card class="elevation-0">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
 
-        <v-row class="ma-0">
-            <v-col cols="12" sm="6" md="3">
-                <v-text-field outlined dense
-                    clearable
-                    type="date"
-                    v-model="form.Fecha"
-                    label="Fecha"
-                    hide-details="auto"
-                ></v-text-field>
-            </v-col>
-            <v-col cols="12" sm="6" md="3">
-                <v-text-field outlined dense
-                    clearable
-                    v-model="form.Tabla"
-                    label="Tabla"
-                    hide-details="auto"
-                ></v-text-field>
-            </v-col>
-            <v-col cols="12" sm="6" md="3">
-                <v-text-field outlined dense
-                    clearable
-                    type="number"
-                    v-model="form.IdRegistro"
-                    label="Registro"
-                    hide-details="auto"
-                ></v-text-field>
-            </v-col>
-            <v-col cols="12" sm="6" md="3">
-                <v-select outlined dense
-                    clearable
-                    :items="acciones"
-                    v-model="form.Accion"
-                    label="Acción"
-                    hide-details="auto"
-                ></v-select>
-            </v-col>
-            <v-col cols="12" sm="6" md="9">
-                <v-autocomplete outlined dense
-                    clearable
-                    :items="meta.empleados"
-                    v-model="form.IdEmpleado"
-                    label="Usuario"
-                    hide-details="auto"
-                    :loading="loadingMeta"
-                ></v-autocomplete>
-            </v-col>
-            <v-col cols="12" sm="6" md="3">
-                <v-btn @click="getData()" class="primary">
-                    <v-icon>mdi-magnify</v-icon>
-                    Buscar
-                </v-btn>
-            </v-col>
-        </v-row>
-
-        <v-card-text class="pa-0">
-            <slot name="form"></slot>
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                :loading="loading"
-            >
-
-                <template v-slot:[`item.Procedimiento`]="{ item }" >
-                    {{ `${item.CodigoProducto} - ${item.NombreProducto}` }}
-                </template>
-
-                <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha? $moment(item.Fecha).format('DD/MM/YYYY HH:mm'): '' }}
-                </template>
-
-                <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn icon small @click="clickCrud('show', item )">
-                        <v-icon>mdi-eye</v-icon>
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="6" sm="6" md="3">
+                    <v-text-field outlined dense
+                        clearable
+                        type="date"
+                        v-model="form.Fecha"
+                        label="Fecha"
+                        hide-details="auto"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="6" sm="6" md="3">
+                    <v-text-field outlined dense
+                        clearable
+                        v-model="form.Tabla"
+                        label="Tabla"
+                        hide-details="auto"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="6" sm="6" md="3">
+                    <v-text-field outlined dense
+                        clearable
+                        type="number"
+                        v-model="form.IdRegistro"
+                        label="Registro"
+                        hide-details="auto"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="6" sm="6" md="3">
+                    <v-select outlined dense
+                        clearable
+                        :items="acciones"
+                        v-model="form.Accion"
+                        label="Acción"
+                        hide-details="auto"
+                    ></v-select>
+                </v-col>
+                <v-col cols="10" sm="6" md="6">
+                    <v-autocomplete outlined dense
+                        clearable
+                        :items="meta.empleados"
+                        v-model="form.IdEmpleado"
+                        label="Usuario"
+                        hide-details="auto"
+                        :loading="loadingMeta"
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="2" sm="2" md="2">
+                    <v-btn fab small @click="getData()" class="primary">
+                        <v-icon>mdi-magnify</v-icon>
                     </v-btn>
-                </template>
-            </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="12" md="12" class="mb-2">
+                    <slot name="form"></slot>
+                    <v-data-table
+                        :headers="headers"
+                        :items="items"
+                        disable-sort
+                        disable-filtering
+                        disable-pagination
+                        hide-default-footer
+                        :loading="loading"
+                        class="mt-2 elevation-2 rounded"
+                    >
+
+                        <template v-slot:[`item.Procedimiento`]="{ item }" >
+                            {{ `${item.CodigoProducto} - ${item.NombreProducto}` }}
+                        </template>
+
+                        <template v-slot:[`item.Fecha`]="{ item }" >
+                            {{ item.Fecha? $moment(item.Fecha).format('DD/MM/YYYY HH:mm'): '' }}
+                        </template>
+
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-btn icon small @click="clickCrud('show', item )">
+                                <v-icon small color="success">mdi-eye</v-icon>
+                            </v-btn>
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="5"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
+
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
     </v-card>
 </template>
 
@@ -131,13 +133,13 @@ export default {
             }),
 
             headers: [
-                { text: 'ID', value: 'IdAuditoria' },
-                { text: 'Fecha', value: 'Fecha' },
-                { text: 'Tabla', value: 'Tabla' },
-                { text: 'Registro', value: 'IdRegistro' },
-                { text: 'Accion', value: 'Accion' },
-                { text: 'Empleado', value: 'Empleado' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: 'ID', value: 'IdAuditoria', align: 'center' },
+                { text: 'Fecha', value: 'Fecha', align: 'center' },
+                { text: 'Tabla', value: 'Tabla', align: 'center' },
+                { text: 'Registro', value: 'IdRegistro', align: 'center' },
+                { text: 'Accion', value: 'Accion', align: 'center' },
+                { text: 'Empleado', value: 'Empleado'},
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
             acciones: [
@@ -149,7 +151,7 @@ export default {
             ],
 
             items: [],
-            itemsPerPage: 25,
+            itemsPerPage: 10,
             pageCount: 0,
             page: 1,
 

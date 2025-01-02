@@ -1,47 +1,42 @@
 <template>
-    <VSelectPaginate v-model="valueCmp" :top="top" :add-params="propsCmp" item-value="product_view" :readonly="readonly"
-        @click:item="$emit('click:item', $event)" ref="menu" @click:clear="$emit('click:clear')" :outlined="outlined"
-        :label="label" api="/common" service="getVSelectServicio" :search="search" :errors="errors">
-        <template #body="{ items, selectedItem, clickItem }">
-            <table width="100%">
-                <thead>
-                    <tr class="disabled">
-                        <td width="10%"><strong>CODIGO</strong></td>
-                        <td width="80%"><strong>PRODUCTO</strong></td>
-                        <td width="10%"><strong>PRECIO</strong></td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr v-for="(item, idx) in items" :key="idx" :ref="`item${idx}`" :id="`item${idx}`"
-                        :class="{ 'selected': idx == selectedItem }" @click="clickItem(item, idx)">
-                        <td width="10%">{{ item.Codigo }}</td>
-                        <td width="80%">{{ item.Nombre }}</td>
-                        <td width="10%"> S/.{{ item.Precio }}</td>
-                    </tr>
-                </tbody>
-            </table>
+    <VSelectPaginate v-model="valueCmp" :top="top" :add-params="addParams" item-value="product_view"
+        :readonly="readonly" :outlined="outlined" @click:item="$emit('click:item', $event)" ref="menu"
+        @click:clear="$emit('click:clear')" api="/common" :search="search" service="vSelectServicios"
+        :error-messages="errorMessages" :background-color="backgroundColor">
+        <template #prepend v-if="create">
+            <v-tooltip bottom>
+                <template v-slot:activator="{ on, attrs }">
+                    <v-btn icon v-bind="attrs" v-on="on" @click="$refs.formRef?.openForm()" color="primary">
+                        <v-icon>mdi-plus</v-icon>
+                    </v-btn>
+                </template>
+                <span>
+                    Agregar registro
+                </span>
+            </v-tooltip>
+            <Form ref="formRef" @event:success="$refs.menu?.onSearch()" />
         </template>
     </VSelectPaginate>
 </template>
 <script>
+import Form from "./VSelectPaginate.vue";
 export default {
+    components: {
+        Form
+    },
     model: { prop: "value", event: "input" },
     props: {
         value: { type: String, default: null },
         top: { type: Boolean, default: false },
-        label: { type: String },
-        readonly: { type: Boolean, default: false },
         outlined: { type: Boolean, default: false },
+        readonly: { type: Boolean, default: false },
         search: { type: Boolean, required: true },
-        IdTipoFinanciamiento: { type: String / Number, required: true },
-        errors: { type: String / Array }
+        create: { type: Boolean, default: false },
+        backgroundColor: { type: String, default: "blue lighten-4" },
+        addParams: { type: Object },
+        errorMessages: { type: String / Array },
     },
     computed: {
-        propsCmp() {
-            return {
-                IdTipoFinanciamiento: this.IdTipoFinanciamiento,
-            }
-        },
         valueCmp: {
             get: function () {
                 return this.value;
@@ -62,22 +57,20 @@ export default {
 <style scoped>
 .selected {
     background-color: rgba(25, 118, 210, 0.12);
+    /* Fondo con opacidad */
     color: #1976d2;
+    /* Color del texto */
     border-color: #1976d2;
+    /* Opcional: para bordes o enfoque */
 }
 
 .selected * {
     color: inherit !important;
+    /* Mantiene el color de los elementos dentro de la fila */
 }
 
 table {
     font-size: 0.8rem;
-}
-
-tr:hover {
-    background-color: rgba(25, 118, 210, 0.12);
-    color: #1976d2;
-    border-color: #1976d2;
 }
 
 .disabled {

@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Maestra;
 
 use App\Models\ModelSIGH;
+use Modules\Common\Models\Empleado;
 
 class CondicionTrabajo extends ModelSIGH {
 
@@ -10,8 +11,10 @@ class CondicionTrabajo extends ModelSIGH {
 
     protected $primaryKey = 'IdCondicionTrabajo';
 
-    protected $fillable = [
-        'Descripcion',
+    protected $fillable = ['Descripcion', 'IdCondicionHis', 'Estado'];
+
+    protected $casts = [
+        'Estado' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -23,4 +26,9 @@ class CondicionTrabajo extends ModelSIGH {
             ];
         });
     }
+    public function empleados()
+    {
+        return $this->hasMany(Empleado::class, 'IdCondicionTrabajo', 'IdCondicionTrabajo');
+    }
+
 }

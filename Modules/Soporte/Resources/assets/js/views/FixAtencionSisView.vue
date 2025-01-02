@@ -1,137 +1,44 @@
 <template>
     <v-card flat>
         <v-card-title>
-            CORRIGE IDSIASIS NO ENCONTRADO
+            <v-icon left>mdi-archive-edit</v-icon>
+            CORRIGE ID SIASIS NO ENCONTRADO
         </v-card-title>
+        <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row>
                 <v-col cols="auto">
-                    <SearchNroCuenta :error="form.errors.has('nro_cuenta')" :disabled="readonly_edit"
+                    <SearchNroCuenta :error="form.errors.has('nro_cuenta')" :disabled="readonly_edit" :loading="loading"
                         :errorMessages="form.errors.get('nro_cuenta')" ref="nroCuentaRef" @selected="handleAtencion"
                         @cleared="cleared"></SearchNroCuenta>
                 </v-col>
                 <v-col cols="auto">
-                    <template v-if="form.IdCuentaAtencion">
-                        <v-card>
-                            <v-card-text>
-                                <v-alert border="left" colored-border color="primary">
-                                    <table>
-                                        <tbody>
-                                            <tr>
-                                                <td>
-                                                    Paciente:
-                                                </td>
-                                                <td>
-                                                    {{ form.ApellidosNombres }}
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    {{ form.tipoDocIdentidad }}:
-                                                </td>
-                                                <td>
-                                                    {{ form.NroDocumento }}
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    H.C.:
-                                                </td>
-                                                <td>
-                                                    {{ form.NroHistoriaClinica }}
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    N°Cuenta:
-                                                </td>
-                                                <td>
-                                                    {{ form.IdCuentaAtencion }}
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    Edad:
-                                                </td>
-                                                <td>
-                                                    {{ form.Edad }} {{ form.TipoEdad }}
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    F.Nacimiento:
-                                                </td>
-                                                <td>
-                                                    {{ form.FechaNacimientoText }}
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    Servicio:
-                                                </td>
-                                                <td>
-                                                    {{ form.servicioIngresoText }}
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    Tipo Servicio:
-                                                </td>
-                                                <td>
-                                                    {{ form.TipoServicioText }}
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    Medico:
-                                                </td>
-                                                <td>
-                                                    {{ form.medicoText }}
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    Estado Cuenta:
-                                                </td>
-                                                <td>
-                                                    {{ form.estadoCuentaText }}
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    Fuente Fin.:
-                                                </td>
-                                                <td>
-                                                    {{ form.fuenteFinanciamientoText }}
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    IdSiaSis:
-                                                </td>
-                                                <td>
-                                                    {{ form.IdSiaSis }}
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </v-alert>
-                            </v-card-text>
-                            <v-card-actions>
-                                <v-spacer></v-spacer>
-                                <v-btn @click="fixIdSiaSis" :loading="loading_fix_idsiasis" color="primary" outlined>
-                                    <v-icon>mdi-wrench-cog-outline</v-icon>
-                                    Corregir IdSiaSis
-                                </v-btn>
-                            </v-card-actions>
-                        </v-card>
-                    </template>
-                    <template v-else>
-                        <v-alert border="left" colored-border type="warning">
-                            INGRESE NUMERO DE CUENTA Y PRESIONE ENTER PARA REALIZAR LA BUSQUEDA
-                        </v-alert>
-                    </template>
+                    <v-btn dense dark color="warning"><v-icon left default>mdi-alert</v-icon>PRESIONE ENTER PARA BUSCAR</v-btn>
+                    <!-- <v-card-subtitle class="alert alert-warning text-center" dense>
+                        <h5 style="color: #43423d; height: 20px;">INGRESE NÚMERO DE CUENTA Y PRESIONE ENTER PARA REALIZAR LA BÚSQUEDA</h5>
+                    </v-card-subtitle> -->
                 </v-col>
+                <template v-if="form.IdCuentaAtencion">
+                    <v-col cols="12">
+                        <v-data-table
+                                    :headers="headers"
+                                    :items="tableData"
+                                    :loading="loading"
+                                    disable-sort
+                                    disable-filtering
+                                    disable-pagination
+                                    hide-default-footer
+                                    class="mt-n2 elevation-2 rounded"
+                                >
+                        </v-data-table>
+                    </v-col>
+                    <v-col cols="12" class="text-right">
+                        <v-btn @click="fixIdSiaSis" :loading="loading_fix_idsiasis" color="primary">
+                            <v-icon>mdi-wrench-cog-outline</v-icon>
+                            Corregir Id SiaSis
+                        </v-btn>
+                    </v-col>
+                </template>
             </v-row>
         </v-card-text>
     </v-card>
@@ -162,11 +69,46 @@ export default {
         }),
         readonly_edit: false,
         loading_fix_idsiasis: false,
+        loading: false,
+        headers: [
+            { text: 'Paciente', value: 'Paciente', align: 'center' },
+            { text: 'Tipo Documento', value: 'tipoDocIdentidad', align: 'center' },
+            { text: 'N° Documento', value: 'NroDocumento', align: 'center' },
+            { text: 'N° HC', value: 'NroHistoriaClinica', align: 'center' },
+            { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
+            { text: 'Edad', value: 'Edad', align: 'center' },
+            { text: 'F. Nacimiento', value: 'FechaNacimientoText', align: 'center' },
+            { text: 'Consultorio', value: 'servicioIngresoText' },
+            { text: 'Tipo Servicio', value: 'TipoServicioText', align: 'center' },
+            { text: 'Médico', value: 'medicoText' },
+            { text: 'Estado Cuenta', value: 'estadoCuentaText', align: 'center' },
+            { text: 'F. Financ.', value: 'fuenteFinanciamientoText', align: 'center' },
+            { text: 'Id SiaSis', value: 'IdSiaSis', align: 'center' },
+        ],
     }),
     computed: {
         formHashMap() {
             //convert form to hashmap
             return Object.fromEntries(Object.entries(this.form.data()).map(([key, value]) => [key, value]));
+        },
+        tableData() {
+            return [
+                {
+                Paciente: this.form.ApellidosNombres,
+                tipoDocIdentidad: this.form.tipoDocIdentidad,
+                NroDocumento: this.form.NroDocumento,
+                NroHistoriaClinica: this.form.NroHistoriaClinica,
+                IdCuentaAtencion: this.form.IdCuentaAtencion,
+                Edad: `${this.form.Edad} ${this.form.TipoEdad}`,
+                FechaNacimientoText: this.form.FechaNacimientoText,
+                servicioIngresoText: this.form.servicioIngresoText,
+                TipoServicioText: this.form.TipoServicioText,
+                medicoText: this.form.medicoText,
+                estadoCuentaText: this.form.estadoCuentaText,
+                fuenteFinanciamientoText: this.form.fuenteFinanciamientoText,
+                IdSiaSis: this.form.IdSiaSis,
+                },
+            ];
         },
     },
     methods: {

@@ -8,43 +8,72 @@
     >
       <v-card outlined>
         <v-card-title>
-          <v-icon left v-if="icon">{{ icon }}</v-icon>
-          {{ title }}
-          <v-spacer></v-spacer>
-          <v-btn icon @click="close()">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
         </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text class="pt-3">
-          <v-col cols="12" md="12">
-            <v-text-field
-              dense
-              outlined
-              type="text"
-              label="Descripcion"
-              v-model="form.descripcion"
-              hide-details="auto"
-              :error="form.errors.has('descripcion')"
-              :error-messages="form.errors.get('descripcion')"
-              :loading="loadingMeta"
-              :readonly="readonly"
-            ></v-text-field>
-          </v-col>
+            <v-row>
+                <v-col cols="8" md="9">
+                    <v-text-field
+                    dense outlined
+                    :clearable="clearable"
+                    type="text"
+                    label="Descripcion"
+                    v-model="form.Descripcion"
+                    hide-details="auto"
+                    :error="form.errors.has('Descripcion')"
+                    :error-messages="form.errors.get('Descripcion')"
+                    :loading="loadingMeta"
+                    :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+                <!-- <v-col cols="8" md="6">
+                    <v-text-field
+                    dense
+                    outlined
+                    type="text"
+                    label="Condición HIS"
+                    v-model="form.IdCondicionHis"
+                    hide-details="auto" clearable
+                    :error="form.errors.has('IdCondicionHis')"
+                    :error-messages="form.errors.get('IdCondicionHis')"
+                    :loading="loadingMeta"
+                    :readonly="readonly"
+                    ></v-text-field>
+                </v-col> -->
+                <v-col cols="4" md="3">
+                    <v-switch
+                        class="mt-1 custom-checkbox"
+                        label="Estado" dense inset
+                        v-model="form.Estado"
+                        hide-details="auto"
+                        color="indigo"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
+                        :readonly="action !='edit'"
+                    ></v-switch>
+                </v-col>
+            </v-row>
         </v-card-text>
 
 
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            text color="primary"
+            color="primary"
             v-if="action == 'create'"
             @click="onSubmit()"
             :loading="saving"
           >
-            Guardar
+            Crear
           </v-btn>
           <v-btn
-            text color="success"
+            color="success"
             v-if="action == 'edit'"
             @click="onSubmit()"
             :loading="saving"
@@ -52,7 +81,7 @@
             Actualizar
           </v-btn>
           <v-btn
-            text color="error"
+            color="error"
             v-if="action == 'delete'"
             @click="onSubmit()"
             :loading="saving"
@@ -70,15 +99,17 @@ export default {
   data() {
     return {
         icon: 'mdi-account-tie',
-      title: 'Gestión - Condición de Trabajo',
+      title: 'CONDICIÓN DE TRABAJO',
       apiResource: '/common/condiciontrabajo',
       dialog: false,
       saving: false,
       loading: false,
 
       form: new Form({
-        idCondicion: null,
-        descripcion: null,
+        IdCondicionTrabajo: null,
+        Descripcion: null,
+        // IdCondicionHis: null,
+        Estado: true,
       }),
       action: null,
       loadingMeta: false,
@@ -90,8 +121,11 @@ export default {
 
   computed: {
         readonly() {
-            return ['delelte', 'show'].includes(this.action)
-        }
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
   methods: {
@@ -127,31 +161,31 @@ export default {
             :  this.action == 'delete'
             ? 'DELETE'
             : 'POST';
-          const url = 
+          const url =
             method=='POST'
               ? `${this.apiResource}`:
-              `${this.apiResource}/${this.form.idCondicion}`
+              `${this.apiResource}/${this.form.IdCondicionTrabajo}`
 
 
         const { data } = await this.form.submit(method, url)
 
         if (this.action == 'create') {
 
-          this.$toast('success', 'Condicion de Trabajo Registrado!')
+          this.$toast('success', 'Condición de Trabajo Registrado!')
           this.$emit('submited', {
             action: this.action,
             item: data.data,
             index: this.itemIndex,
           })
         } else if (this.action == 'edit') {
-          this.$toast('success', 'Condicion de Trabajo Actualizado!')
+          this.$toast('success', 'Condición de Trabajo Actualizado!')
           this.$emit('submited', {
             action: this.action,
             item: data.data,
             index: this.itemIndex,
           })
         } else if (this.action == 'delete') {
-          this.$toast('info', 'Condicion de Trabajo Eliminado!');
+          this.$toast('info', 'Condición de Trabajo Eliminado!');
           this.$emit('submited', {
             action: this.action,
             item: this.form.data(),
@@ -171,5 +205,8 @@ export default {
 }
 </script>
 
-  <style scoped>
-  </style>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
+</style>

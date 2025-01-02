@@ -1,7 +1,7 @@
 <template>
     <v-speed-dial v-model="fab" :transition="transition" :direction="direction">
         <template v-slot:activator>
-            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="ACCIONES">
+            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="Acciones">
                 <v-icon v-if="fab">
                     mdi-close
                 </v-icon>
@@ -15,16 +15,16 @@
             <slot name="opt.watch">
                 <v-tooltip bottom v-if="!(hiddeWatch || !can('C'))">
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn @click="$emit('click', 'read')" fab x-small color="primary" v-bind="attrs" v-on="on">
+                        <v-btn @click="$emit('click', 'read')" v-bind="attrs" v-on="on" fab x-small color="primary">
                             <v-icon>mdi-eye</v-icon>
                         </v-btn>
                     </template>
-                    <span>VER</span>
+                    <span>VISUALIZAR</span>
                 </v-tooltip>
             </slot>
             <v-tooltip bottom v-if="!(hiddeEdit || !can('M'))">
                 <template v-slot:activator="{ on, attrs }">
-                    <v-btn @click="$emit('click', 'edit')" fab x-small color="success" v-bind="attrs" v-on="on">
+                    <v-btn @click="$emit('click', 'edit')" v-bind="attrs" v-on="on" fab x-small color="success">
                         <v-icon>mdi-pencil</v-icon>
                     </v-btn>
                 </template>
@@ -33,7 +33,7 @@
             <slot name="opt.delete">
                 <v-tooltip bottom v-if="!(hiddeDelete || !can('E'))">
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn @click="$emit('click', 'delete')" fab x-small color="error" v-bind="attrs" v-on="on">
+                        <v-btn @click="$emit('click', 'delete')" v-bind="attrs" v-on="on" fab x-small color="error">
                             <v-icon>mdi-delete</v-icon>
                         </v-btn>
                     </template>

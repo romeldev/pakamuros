@@ -31,6 +31,7 @@ class Prueba extends ModelBase
         'ClaveInterfazado',
         'CodigoInterno',
         'IdPlantilla',
+        'FechaCreacion',
     ];
 
     protected $casts = [
@@ -41,6 +42,7 @@ class Prueba extends ModelBase
         'MaximoValorReferencial' => 'double',
         'tiene_val_ref_det' => 'boolean',
         'val_ref_det' => 'array',
+        'FechaCreacion' => 'datetime',
     ];
 
     public function plantilla()
