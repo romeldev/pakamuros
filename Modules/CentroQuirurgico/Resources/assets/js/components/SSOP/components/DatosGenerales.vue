@@ -4,10 +4,11 @@
             <v-row dense>
                 <v-col sm="3">
                     <AtencionField ref="nroCuentaRef" clearable disabledSearched v-model="form.IdCuenta"
-                        @handleItem="handleCuenta" :readonly="readonly" apiUrl="/cqx/common" service="getAtencionesSSOP"
-                        :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
-                        :error="form.errors.has('IdCuenta')" :error-messages="form.errors.get('IdCuenta')"
-                        @keydown:enter="searchCuenta()" @click:clear="cleared()">
+                        @handleItem="handleCuenta" :readonly="action != 'create'" apiUrl="/cqx/common"
+                        service="getAtencionesSSOP" :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
+                        :loading="form.busy" :error="form.errors.has('IdCuenta')"
+                        :error-messages="form.errors.get('IdCuenta')" @keydown:enter="searchCuenta()"
+                        @click:clear="cleared()">
                     </AtencionField>
                 </v-col>
                 <v-col sm="9">
@@ -27,8 +28,8 @@
                         v-model="form.NroHistoriaClinica" />
                 </v-col>
                 <v-col sm="3">
-                    <v-text-field dense outlined readonly hide-details="auto" v-model="form.SIS"
-                        :label="form.TipoSIS" :error-messages="form.errors.get('IdSiaSis')" />
+                    <v-text-field dense outlined readonly hide-details="auto" v-model="form.SIS" :label="form.TipoSIS"
+                        :error-messages="form.errors.get('IdSiaSis')" />
                 </v-col>
                 <v-col cols="3">
                     <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen" :readonly="readonly"
@@ -60,6 +61,7 @@ export default {
     props: {
         readonly: { type: Boolean },
         form: { type: Object },
+        action: { type: String, required: true },
     },
     computed: {
         ...mapState({
@@ -90,10 +92,10 @@ export default {
             this.form.EdadText = data.EdadText;
             this.form.IdSiaSis = data.IdSiaSis;
             this.form.Hemoglobina = data.Hemoglobina ?? {},
-            this.form.GrupoSanguineo = data.GrupoSanguineo ?? {},
-            this.form.FactorRH = data.FactorRH ?? {},
-            //showing
-            this.form.ApellidosNombres = data.ApellidosNombres;
+                this.form.GrupoSanguineo = data.GrupoSanguineo ?? {},
+                this.form.FactorRH = data.FactorRH ?? {},
+                //showing
+                this.form.ApellidosNombres = data.ApellidosNombres;
             this.form.TipoDocumento = data.TipoDocumento;
             this.form.NroDocumento = data.NroDocumento;
             this.form.NroHistoriaClinica = data.NroHistoriaClinica;
