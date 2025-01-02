@@ -8,7 +8,7 @@
                 <v-col cols="12" md="9">
                     <v-row dense>
                         <v-col cols="12">
-                            <DatosGenerales :readonly="readonly" :form="form"
+                            <DatosGenerales :readonly="readonly" :form="form" :action="action"
                                 @fetchHistorico="$refs.historialSSOP.fetchHistorico($event.IdAtencion)"
                                 ref="datosGenerales" />
                         </v-col>

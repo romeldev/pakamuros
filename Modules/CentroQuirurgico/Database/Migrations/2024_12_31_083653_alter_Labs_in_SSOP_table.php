@@ -21,13 +21,13 @@ class AlterLabsInSSOPTable extends Migration
         });
         $records = SOPSolicitud::get();
         $callback = function ($value) {
-            return json_encode(['Resultado' => $value, 'FechaCreacion' => null]);
+            return ['Resultado' => $value, 'FechaCreacion' => null];
         };
         foreach ($records as $key => $row) {
             // if (is_object(json_decode($row->hemoglobina)))  continue;
-            $row->hemoglobina = $callback($row->hemoglobina);
-            $row->grupo_sanguineo = $callback($row->grupo_sanguineo);
-            $row->factor_rh = $callback($row->factor_rh);
+            $row->Hemoglobina = $callback($row->hemoglobina);
+            $row->GrupoSanguineo = $callback($row->grupo_sanguineo);
+            $row->FactorRH = $callback($row->factor_rh);
             $row->save();
         }
     }
