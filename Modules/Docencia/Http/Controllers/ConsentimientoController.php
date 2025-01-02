@@ -29,7 +29,39 @@ class ConsentimientoController extends Controller
             'UsuarioRegistra:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
             'UsuarioRevoca:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
             'UsuarioModifica:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
-        ])->paginate($request->itemsPerPage);
+        ])
+        ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query){
+            $query->whereHas('Atencion', function($query){
+                $query->where('IdCuentaAtencion', request()->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($query){
+            $query->where('NroDoc', request()->BuscarTexto);
+        })
+        ->when($request->BuscarPor=='Paciente' && $request->BuscarTexto, function($query){
+            $query->whereHas('Paciente', function($query){
+                $ApellidosNombres = str_replace(" ", "", request()->BuscarTexto);
+                return $query->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre) like '%$ApellidosNombres%'");
+            });
+            
+        })
+        ->when($request->BuscarPor=='NroHistoria' && $request->BuscarTexto, function($query){
+            $query->whereHas('Paciente', function($query){
+                $query->where('NroHistoriaClinica', request()->BuscarTexto);
+            });
+        })
+        ->when($request->Autorizado, function($query){
+            $query->whereIn('Autorizado', request()->Autorizado);
+        })
+        ->when($request->IdServicio, function($query){
+            $query->where('IdServicio', request()->IdServicio);
+        })
+        ->when($request->IdMedico, function($query){
+            $query->whereHas('MedicoRegistra', function($query){
+                $query->where('IdMedico', request()->IdMedico);
+            });
+        })
+        ->paginate($request->itemsPerPage);
 
         return ConsentimientoResource::collection($data);
     }

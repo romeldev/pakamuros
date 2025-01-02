@@ -70,15 +70,15 @@
                     <v-select dense outlined multiple
                         :items="autorizacion"
                         label="Autorización"
-                        v-model="form.IdEstado"
+                        v-model="form.Autorizado"
                         hide-details="auto"
-                        :error="form.errors.has('Estado')"
-                        :error-messages="form.errors.get('Estado')"
+                        :error="form.errors.has('Autorizado')"
+                        :error-messages="form.errors.get('Autorizado')"
                         @keyup.enter="getData()"
                     ></v-select>
                 </v-col>
 
-                <v-col cols="12" sm="12" md="2" class="pt-0 mb-1">
+                <!--v-col cols="12" sm="12" md="2" class="pt-0 mb-1">
                     <v-autocomplete dense outlined clearable
                         :items="tiposServicio"
                         label="Tipo Servicio"
@@ -99,7 +99,7 @@
                         :error-messages="form.errors.get('ServicioId')"
                         @change="changeEspecialidades()"
                     ></v-autocomplete>
-                </v-col>
+                </v-col-->
                 <v-col cols="12" sm="12" md="3" class="pt-0 mb-1">
                     <v-autocomplete dense outlined clearable
                         :items="_servicios"
@@ -228,7 +228,7 @@ export default {
           apiResource: '/docencia/consentimiento',
 
           form: new Form({
-              IdCuenta: null,
+              //IdCuenta: null,
               BuscarPor: 'NroCuenta',
               BuscarTexto: null,
               FechaInicio: null,
@@ -239,6 +239,8 @@ export default {
               IdMedico: null,
               IdTipoServicio: null,
               IdEspecialidad: null,
+              Autorizado: null,
+              IdMedico: null,
 
           }),
 

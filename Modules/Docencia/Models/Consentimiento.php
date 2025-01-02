@@ -4,6 +4,7 @@ namespace Modules\Docencia\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\DocIdentidad;
@@ -135,6 +136,12 @@ class Consentimiento extends ModelBase {
     {
         return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado');
     }
+
+    public function medicoRegistra()
+    {
+        return $this->belongsTo(Medico::class, 'IdUsuario', 'IdEmpleado');
+    }
+
 
     public function usuarioRevoca()
     {
