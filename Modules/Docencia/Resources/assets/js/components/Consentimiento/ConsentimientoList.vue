@@ -109,6 +109,7 @@
                         :error="form.errors.has('ServicioId')"
                         :error-messages="form.errors.get('ServicioId')"
                         @change="getData()"
+                        @keyup.enter="getData()"
                     ></v-autocomplete>
                 </v-col>
 

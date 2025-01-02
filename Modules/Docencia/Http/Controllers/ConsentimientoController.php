@@ -61,6 +61,12 @@ class ConsentimientoController extends Controller
                 $query->where('IdMedico', request()->IdMedico);
             });
         })
+        ->when($request->FechaInicio, function($query){
+            $query->whereDate('Fecha','>=',request()->FechaInicio);
+        })
+        ->when($request->FechaFin, function($query){
+            $query->whereDate('Fecha','<=',request()->FechaFin);
+        })
         ->paginate($request->itemsPerPage);
 
         return ConsentimientoResource::collection($data);
