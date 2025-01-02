@@ -97,7 +97,7 @@
               <div class="col-sm-3">
                 <v-select dense outlined hide-details="auto" 
                   label="Representante"
-                  :items="meta.tiposRepresentante"
+                  :items="_tiposRepresentante"
                   @change="changeRepresentante()"
                   v-model="form.TipoRepresentante"
                   :disabled="revocar" 
@@ -110,7 +110,7 @@
                   label="Tipo Doc"
                   :items="meta.tiposDoc"
                   v-model="form.IdTipoDocRepresentante"
-                  :disabled="revocar" 
+                  :disabled="true" 
                   :error="form.errors.has('IdTipoDocRepresentante')"
                   :error-messages="form.errors.get('IdTipoDocRepresentante')">
                 </v-select>
@@ -119,7 +119,7 @@
                 <v-text-field dense outlined hide-details="auto" 
                   label="Documento Representante"
                   v-model="form.NroDocRepresentante"
-                  :disabled="revocar" 
+                  :disabled="true" 
                   :error="form.errors.has('NroDocRepresentante')"
                   :error-messages="form.errors.get('NroDocRepresentante')">
                 </v-text-field>
@@ -128,7 +128,7 @@
                 <v-text-field dense outlined hide-details="auto" 
                   label="Apellidos y Nombres (Representante)"
                   v-model="form.ApellidosNombreRepresentante"
-                  :disabled="revocar" 
+                  :disabled="true" 
                   :error="form.errors.has('ApellidosNombreRepresentante')"
                   :error-messages="form.errors.get('ApellidosNombreRepresentante')">
                 </v-text-field>
@@ -181,7 +181,7 @@
               <div class="col-sm-4">
                 <v-select dense outlined hide-details="auto" 
                   label="Representante"
-                  :items="meta.tiposRepresentante"
+                  :items="_tiposRepresentante"
                   @change="changeRepresentante('Rev')"
                   v-model="form.TipoRepresentanteRev" 
                   :error="form.errors.has('TipoRepresentanteRev')"
@@ -192,6 +192,7 @@
                 <v-select dense outlined hide-details="auto" 
                   label="Tipo Doc"
                   :items="meta.tiposDoc"
+                  :disabled="true"
                   v-model="form.IdTipoDocRepresentanteRev" 
                   :error="form.errors.has('IdTipoDocRepresentanteRev')"
                   :error-messages="form.errors.get('IdTipoDocRepresentanteRev')">
@@ -200,7 +201,8 @@
               <div class="col-sm-4">
                 <v-text-field dense outlined hide-details="auto" 
                   label="Documento Representante"
-                  v-model="form.NroDocRepresentanteRev" 
+                  v-model="form.NroDocRepresentanteRev"
+                  :disabled="true"
                   :error="form.errors.has('NroDocRepresentanteRev')"
                   :error-messages="form.errors.get('NroDocRepresentanteRev')">
                 </v-text-field>
@@ -208,7 +210,8 @@
               <div class="col-sm-12">
                 <v-text-field dense outlined hide-details="auto" 
                   label="Apellidos y Nombres (Representante)"
-                  v-model="form.ApellidosNombreRepresentanteRev" 
+                  v-model="form.ApellidosNombreRepresentanteRev"
+                  :disabled="true"
                   :error="form.errors.has('ApellidosNombreRepresentanteRev')"
                   :error-messages="form.errors.get('ApellidosNombreRepresentanteRev')">
                 </v-text-field>
@@ -274,6 +277,7 @@ export default {
         Video: false,
         Audio: false,
         Foto: false,
+        FechaNacimiento: null,
 
         //revocar
         TipoRepresentanteRev: 1,
@@ -311,7 +315,29 @@ export default {
 
     revocar(){
       return this.action === 'revocar'
+    },
+
+    esMayorDeEdad(){
+      const hoy = new Date();
+      const nacimiento = new Date(this.form.FechaNacimiento);
+
+      let edad = hoy.getFullYear() - nacimiento.getFullYear();
+      const mes = hoy.getMonth() - nacimiento.getMonth();
+      const dia = hoy.getDate() - nacimiento.getDate();
+
+      // Ajustar si no ha llegado al cumpleaños de este año
+      if (mes < 0 || (mes === 0 && dia < 0)) {
+          edad--;
+      }
+
+      return edad >= 18;
+    },
+
+    _tiposRepresentante(){
+      if(!this.esMayorDeEdad) return this.meta.tiposRepresentante.filter(rep => rep.value !== 1)
+      else return this.meta.tiposRepresentante
     }
+
 
 
   },
@@ -341,7 +367,8 @@ export default {
       }
       if(this.action == 'revocar'){
         this.tab = 1
-        this.form.TipoRepresentanteRev = 1
+        if( this.esMayorDeEdad) this.form.TipoRepresentanteRev = 1 //paciente
+        else this.form.TipoRepresentanteRev = 3 // madre
         this.changeRepresentante('Rev')
       } 
       
@@ -356,7 +383,7 @@ export default {
       
     },
 
-    handleAtencion(data) {
+    async handleAtencion(data) {
       this.form.IdAtencion = data.atencion.IdAtencion
       this.form.IdPaciente = data.paciente.IdPaciente
       this.form.Paciente = data.paciente.ApellidosNombres
@@ -367,13 +394,16 @@ export default {
       this.form.NroDocumento = data.paciente.NroDocumento
       this.form.IdServicio = data.atencion.IdServicioActual
 
-      this.form.IdTipoDocRepresentante =  data.paciente.IdDocIdentidad
-      this.form.NroDocRepresentante =  data.paciente.NroDocumento
-      this.form.ApellidosNombreRepresentante = data.paciente.ApellidosNombres
-
-      /*this.form.IdTipoDocRepresentanteRev =  data.paciente.IdDocIdentidad
-      this.form.NroDocRepresentanteRev =  data.paciente.NroDocumento
-      this.form.ApellidosNombreRepresentanteRev = data.paciente.ApellidosNombres*/
+      this.form.FechaNacimiento = data.paciente.FechaNacimiento
+      if (this.esMayorDeEdad){
+        this.form.IdTipoDocRepresentante =  data.paciente.IdDocIdentidad
+        this.form.NroDocRepresentante =  data.paciente.NroDocumento
+        this.form.ApellidosNombreRepresentante = data.paciente.ApellidosNombres
+      } else {
+        this.form.TipoRepresentante = 3 //madre
+        await this.changeRepresentante()
+      }
+      
       
     },
 
@@ -442,7 +472,7 @@ export default {
           service: 'getMetaConsentimientoForm',
         }
         const {data} = await axios.get(`/docencia/common`, {params})
-        this.meta = data
+        this.meta = data        
         this.loadedMeta = true
       } catch (error) {
         console.error(error.message)
@@ -476,7 +506,7 @@ export default {
 
     async changeRepresentante(revoca=''){
       this.clearRepresentante(revoca)
-      if(!this.loadedRepresentante) await this.buscarRepresentante() 
+      /*if(!this.loadedRepresentante)*/ await this.buscarRepresentante() 
       
       if(this.form[`TipoRepresentante${revoca}`] == 1) this.representanteFill(this.representantes.Paciente, revoca)
       if(this.form[`TipoRepresentante${revoca}`] == 2) this.representanteFill(this.representantes.Padre, revoca)

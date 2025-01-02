@@ -21,7 +21,7 @@ class ConsentimientoController extends Controller
     {   
         $data = Consentimiento::with([
             'Servicio:IdServicio,Nombre',
-            'Paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,TercerNombre,IdDocIdentidad,NroDocumento,NroHistoriaClinica',
+            'Paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,TercerNombre,IdDocIdentidad,NroDocumento,NroHistoriaClinica,FechaNacimiento',
             'Paciente.DocIdentidad',
             'TipoEdad',
             'TipoDocumentoRepresentante',

@@ -186,7 +186,7 @@
                             label="Ap. Paterno"
                             v-model="form.representanteApellidoPaterno"
                             hide-details="auto"
-                            :error="form.errors.has('padreApellidoPaterno')"
+                            :error="form.errors.has('representanteApellidoPaterno')"
                             :error-messages="form.errors.get('representanteApellidoPaterno')"
                         ></v-text-field>
                     </v-col>

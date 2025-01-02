@@ -818,4 +818,12 @@ class Paciente extends ModelSIGH
         return $fechaActual->greaterThanOrEqualTo($fechaFin);
     }
 
+    public function getEsMayorDeEdadAttribute(){
+        # >= 18 años
+        $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
+        $fechaFin = $fechaNacimiento->copy()->addYears(18);
+        $fechaActual = Carbon::now();
+        return $fechaActual->greaterThanOrEqualTo($fechaFin);
+    }
+
 }
