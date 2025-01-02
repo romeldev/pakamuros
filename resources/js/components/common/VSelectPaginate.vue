@@ -5,7 +5,7 @@
             <template v-slot:activator="{ attrs }">
                 <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
                     :placeholder="placeholder" :label="label" :outlined="outlined" :readonly="readonly || !search"
-                    :error-messages="errorMessages" :background-color="backgroundColor" v-bind="attrs">
+                    :error-messages="errors" :background-color="backgroundColor" v-bind="attrs">
                     <template #prepend>
                         <slot name="prepend"></slot>
                     </template>
@@ -68,7 +68,7 @@ export default {
         api: { type: String, required: true },
         service: { type: String },
         backgroundColor: { type: String },
-        errorMessages: { type: String / Array },
+        errors: { type: String / Array },
     },
 
     data: () => ({

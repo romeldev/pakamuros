@@ -2,7 +2,7 @@
     <VSelectPaginate v-model="valueCmp" :top="top" :add-params="addParams" item-value="product_view"
         :readonly="readonly" :outlined="outlined" @click:item="$emit('click:item', $event)" ref="menu"
         @click:clear="$emit('click:clear')" api="/common" :search="search" service="vSelectServicios"
-        :error-messages="errorMessages" :background-color="backgroundColor">
+        :error-messages="errors" :background-color="backgroundColor">
         <template #prepend v-if="create">
             <v-tooltip bottom>
                 <template v-slot:activator="{ on, attrs }">
@@ -34,7 +34,7 @@ export default {
         create: { type: Boolean, default: false },
         backgroundColor: { type: String, default: "blue lighten-4" },
         addParams: { type: Object },
-        errorMessages: { type: String / Array },
+        errors: { type: String / Array },
     },
     computed: {
         valueCmp: {
