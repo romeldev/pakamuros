@@ -49,6 +49,15 @@ class Consentimiento extends ModelBase {
         'FechaRegistro',
         'FechaModifica',
 
+        //revoca
+        'TipoRepresentanteRev',
+        'IdTipoDocRepresentanteRev',
+        'NroDocRepresentanteRev',
+        'ApellidosNombreRepresentanteRev',
+        'IdUsuarioRev',
+        'FechaRev',
+        'HoraRev',
+
     ];
 
     protected $casts = [
@@ -69,6 +78,12 @@ class Consentimiento extends ModelBase {
         'IdUsuarioModifica' => 'integer',
         'FechaRegistro' => 'date',
         'FechaModifica' => 'date',
+
+        // revoca
+        'TipoRepresentanteRev' => 'integer',
+        'IdTipoDocRepresentanteRev' => 'integer',
+        'IdUsuarioRev' => 'integer',
+        'FechaRev' => 'date',
     ];
 
     public static function tipoRepresentante()
@@ -106,6 +121,11 @@ class Consentimiento extends ModelBase {
         return $this->belongsTo(DocIdentidad::class, 'IdTipoDocRepresentante','IdDocIdentidad');
     }
 
+    public function tipoDocumentoRepresentanteRev()
+    {
+        return $this->belongsTo(DocIdentidad::class, 'IdTipoDocRepresentanteRev','IdDocIdentidad');
+    }
+
     public function tipoEdad()
     {
         return $this->belongsTo(TipoEdad::class, 'IdTipoEdad', 'IdTipoEdad');
@@ -114,6 +134,11 @@ class Consentimiento extends ModelBase {
     public function usuarioRegistra()
     {
         return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado');
+    }
+
+    public function usuarioRevoca()
+    {
+        return $this->belongsTo(Empleado::class, 'IdUsuarioRev', 'IdEmpleado');
     }
 
     public function usuarioModifica()
@@ -150,6 +175,20 @@ class Consentimiento extends ModelBase {
         $this->save();
         return $this;
 
+    }
+
+    public function revocar($request)
+    {
+        $this->TipoRepresentanteRev = $request->TipoRepresentanteRev;
+        $this->IdTipoDocRepresentanteRev = $request->IdTipoDocRepresentanteRev;
+        $this->NroDocRepresentanteRev = $request->NroDocRepresentanteRev;
+        $this->ApellidosNombreRepresentanteRev = $request->ApellidosNombreRepresentanteRev;
+        $this->IdUsuarioRev = userId();
+        $this->FechaRev = now();
+        $this->HoraRev = now()->format('H:i');
+        $this->save();
+
+        return $this;
     }
     
 }

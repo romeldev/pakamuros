@@ -137,6 +137,10 @@
                     <v-icon small color="error" v-else>mdi-check</v-icon>
                 </template>
 
+                <template v-slot:[`item.UsuarioRevoca`]="{ item }" >
+                    {{ item.UsuarioRevoca }}
+                </template>
+
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
 
@@ -157,7 +161,7 @@
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index)" :disabled="item.IdUsuario != $user().IdEmpleado">
+                            <v-list-item @click="clickCrud('edit', item, index)" :disabled="item.IdUsuario != $user().IdEmpleado || !!item.FechaRev">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
@@ -169,7 +173,7 @@
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('revocar', item, index)" :disabled="!$user().IdMedico">
+                            <v-list-item @click="clickCrud('revocar', item, index)" :disabled="!$user().IdMedico || !!item.FechaRev">
                                 <v-list-item-title>
                                     <v-icon left>mdi-text-box-remove-outline</v-icon>
                                     Revocar
@@ -249,7 +253,8 @@ export default {
               { text: 'Consultorio', value: 'Servicio' },
               { text: 'Paciente', value: 'Paciente' },
               { text: 'Autorizado', value: 'Autorizado' },
-              { text: 'Personal de la Salud', value: 'UsuarioRegistra' },
+              { text: 'Personal que Registra', value: 'UsuarioRegistra' },
+              { text: 'Personal que Revoca', value: 'UsuarioRevoca' },
             
               { text: '', value: 'actions', width: 100, align: 'center' },
           ],

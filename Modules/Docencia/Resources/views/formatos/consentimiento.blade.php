@@ -8,6 +8,9 @@
 
     {!! cssInLine('css/oficio.css') !!}
     <style>
+        .text-size {
+            font-size: 11px;
+        }
         .signature-table {
             width: 100%;
             text-align: center;
@@ -23,10 +26,9 @@
 <body>
     {{-- TITULO --}}
     <div class="text-center">
-        <h2>{{ $title }}</h2>
+        <h3>{{ $title }}</h3>
     </div>
-    <br>
-    <div class="text-justify">
+    <div class="text-justify text-size">
         Señor (a) {{ $consentimiento->Paciente->ApellidosNombres}} Buenos días (tardes-noches); usted viene a este Establecimiento de Salud para recibir atenciones sanitarias, las mismas que serán brindadas por un
         profecional médico y/o de las ciencias de la salud que a la vez es docente; este profesional se encuentra acompañado de sus alumnos,
         quienes deberán aprender sobre la enfermedad que usted tiene; sólo observarán, tal vez podrán entrevistarlo (a) o participar en algún
@@ -44,12 +46,12 @@
         libre y voluntaria, para la exploración, tratamiento o exhibición de imágenes con fines docentes, luego de la información brindada, le
         solicitamos su CONSENTIMIENTO si así usted lo considera, para que los estudiantes de las cincias de las salud participen en su atención. Su
         autorización contribuye a que en un futuro cercano, ya profesionales, ellos también puedan atender adecuadamente a otras personas.
-        <br><br>   
+        <br> 
     </div>
     <div class="text-center">
-        <h2>EXPRESIÓN DEL CONSENTIMIENTO INFORMADO</h2>
+        <h3>EXPRESIÓN DEL CONSENTIMIENTO INFORMADO</h3>
     </div>
-    <div class="text-justify">
+    <div class="text-justify text-size">
         Fecha: {{ $consentimiento->Fecha->format('d/m/Y')}} {{ $consentimiento->Hora }}
         <br>
         Yo, {{ $consentimiento->Paciente->ApellidosNombres}} Con {{$consentimiento->TipoDocumento->Descripcion}} N° {{ $consentimiento->NroDoc}} e Historia Clínica N° {{ $consentimiento->Paciente->NroDocumento}}
@@ -59,14 +61,14 @@
         119 del Decreto Supremo 013-2006-SA; Si( {{ $consentimiento->Autorizado ? 'X' : ''}} ) No ( {{ $consentimiento->Autorizado ? '' : 'X'}} ) doy mi consentimiento para que dos estudiantes (02) de las ciencias de la salud
         participen durante mi atención, bajo la supervisión y observación del profesional de salud docente. Si se requiere la grabación de un vídeo o
         audio o toma fotográfica u otro medio de registro y únicamente como parte de material de enseñanza o docencia, no seré identificado (a);
-        <br><br><br>
-        Si consiento que sea grabado: Video( {{$consentimiento->Video ? 'X' : ''}} )      Audio( {{$consentimiento->Audio ? 'X' : ''}} )    Toma fotografía ( {{$consentimiento->Foto ? 'X' : ''}} )
         <br><br>
+        Si consiento que sea grabado: Video( {{$consentimiento->Video ? 'X' : ''}} )      Audio( {{$consentimiento->Audio ? 'X' : ''}} )    Toma fotografía ( {{$consentimiento->Foto ? 'X' : ''}} )
+        <br>
         No consiento que sea grabado: Video( {{$consentimiento->Video ? '' : 'X'}} )      Audio( {{$consentimiento->Audio ? '' : 'X'}} )    Toma fotografía ( {{$consentimiento->Foto ? '' : 'X'}} )
 
     </div>
 
-    <table class="signature-table" style="margin-top: 100px">
+    <table class="signature-table text-size" style="margin-top: 100px">
         <tr>
             <td class="signature-cell">
                 ----------------------------------------------------<br>
@@ -82,7 +84,32 @@
             </td>
         </tr>
     </table>
-    
+    <!-- REVOCATORIA -->
+    @if ($consentimiento->FechaRev)
+        <div class="text-center">
+            <h3>REVOCATORIA/DESAUTORIZACIÓN DEL CONSENTIMIENTO</h3>
+        </div>
+        <div class="text-size">
+            Fecha: {{ $consentimiento->FechaRev->format('d/m/Y')}} {{ $consentimiento->HoraRev }}
+        </div>
+        <table class="signature-table text-size" style="margin-top: 100px">
+            <tr>
+                <td class="signature-cell">
+                    ----------------------------------------------------<br>
+                    Firma o huella digital del paciente o <br>
+                    representante legal<br>
+                    {{ $consentimiento->TipoDocumentoRepresentanteRev->Descripcion}}: {{ $consentimiento->NroDocRepresentanteRev}}
+                </td>
+                <td class="signature-cell">
+                    -----------------------------------------------------<br>
+                    Firma y sello del profesional de la salud docente <br>
+                    que informa y toma el consentimiento<br>
+                    {{ $consentimiento->UsuarioRevoca->TipoDocumento->Descripcion}}: {{ $consentimiento->UsuarioRevoca->NroDocumento }} 
+                </td>
+            </tr>
+        </table>  
+    @endif
+           
 
     
 </body>

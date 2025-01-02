@@ -35,6 +35,16 @@ class ConsentimientoResource extends JsonResource
             'UserAbrev' => $this->UsuarioRegistra->UserAbrev,
             'UsuarioModifica' => $this->UsuarioModifica->ApellidosNombres ?? null,
 
+            //revoca
+            'TipoRepresentanteRev' => $this->TipoRepresentanteRev,
+            'IdTipoDocRepresentanteRev' => $this->IdTipoDocRepresentanteRev,
+            'NroDocRepresentanteRev' => $this->NroDocRepresentanteRev,
+            'ApellidosNombreRepresentanteRev' => $this->ApellidosNombreRepresentanteRev,
+            'IdUsuarioRev' => $this->IdUsuarioRev,
+            'FechaRev' => $this->FechaRev,
+            'HoraRev' => $this->HoraRev,
+            'UsuarioRevoca' => $this->UsuarioRevoca->ApellidosNombres ?? null,
+
         ];
     }
 }

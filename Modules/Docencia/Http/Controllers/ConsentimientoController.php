@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Docencia\Http\Requests\ConsentimientoRequest;
+use Modules\Docencia\Http\Requests\RevocarConsentimientoRequest;
 use Modules\Docencia\Http\Resources\ConsentimientoAtencionResource;
 use Modules\Docencia\Http\Resources\ConsentimientoResource;
 use Modules\Docencia\Http\Resources\RepresentantePacienteResource;
@@ -25,6 +26,7 @@ class ConsentimientoController extends Controller
             'TipoDocumentoRepresentante',
             'Atencion:IdAtencion,IdCuentaAtencion',
             'UsuarioRegistra:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
+            'UsuarioRevoca:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
             'UsuarioModifica:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
         ])->paginate($request->itemsPerPage);
 
@@ -39,7 +41,7 @@ class ConsentimientoController extends Controller
 
 
     public function store(ConsentimientoRequest $request)
-    {   //dd($request->all());
+    {   
         DB::beginTransaction();
         try {
             $data= (new Consentimiento())->saveData($request);
@@ -95,7 +97,8 @@ class ConsentimientoController extends Controller
         $consentimiento->load([
             'Paciente',
             'TipoDocumento',
-            'UsuarioRegistra'
+            'UsuarioRegistra',
+            'UsuarioRevoca'
         ]);
         $title = "CONSENTIMIENTO INFORMADO PARA LAS ACTIVIDADES DE DOCENCIA DURANTE LA ATENCIÓN DE SALUD";
 
@@ -128,9 +131,21 @@ class ConsentimientoController extends Controller
     }
 
     public function buscarRepresentante(Request $request){
-        
+        //dd($request->IdPaciente);
         $paciente = Paciente::with(['RepresentanteActivo'])->find($request->IdPaciente);
         return RepresentantePacienteResource::make($paciente);
+    }
+
+    public function revocar(Consentimiento $consentimiento, RevocarConsentimientoRequest $request){
+        DB::beginTransaction();
+        try {
+            $data= $consentimiento->revocar($request);
+            DB::commit();
+            return new ConsentimientoResource($data);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e, 500);
+        }
     }
 
 }

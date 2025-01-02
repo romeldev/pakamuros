@@ -21,8 +21,8 @@
             v-model="tab"
             align-tabs="center"
             >
-            <v-tab>CONSENTIMIENTO</v-tab>
-            <v-tab>REVOCATORIA</v-tab>
+            <v-tab>REGISTRO</v-tab>
+            <v-tab v-if="action=='show' || action=='revocar'">REVOCATORIA</v-tab>
         </v-tabs>
         <v-tabs-items  v-model="tab">
           <v-tab-item>
@@ -30,7 +30,7 @@
               <div class="col-sm-3">
                 <search-nro-cuenta 
                   :error="form.errors.has('IdAtencion')" 
-                  :disabled="false"
+                  :disabled="revocar"
                   :errorMessages="form.errors.get('IdAtencion')" 
                   ref="nroCuentaRef" @selected="handleAtencion"
                   @cleared="clear">
@@ -39,7 +39,8 @@
               <div class="col-sm-5">
                 <v-text-field dense outlined hide-details="auto" 
                   label="Apellidos y Nombres (Pciente)"
-                  v-model="form.Paciente"  
+                  v-model="form.Paciente"
+                  :disabled="revocar"  
                   :error="form.errors.has('Paciente')"
                   :error-messages="form.errors.get('Paciente')">
                 </v-text-field>
@@ -47,29 +48,37 @@
               <div class="col-sm-2">
                 <v-text-field dense outlined hide-details="auto" 
                   :label="form.TipoDocIdentidad"
-                  v-model="form.NroDocumento" >
+                  v-model="form.NroDocumento"
+                  :disabled="revocar"  
+                  :error="form.errors.has('NroDocumento')"
+                  :error-messages="form.errors.get('NroDocumento')">
+                  >
                 </v-text-field>
               </div>
               <div class="col-sm-2">
                 <v-text-field dense outlined readonly hide-details="auto" 
                   label="Edad" 
                   v-model="form.EdadText"
+                  :disabled="revocar"
                   :error="form.errors.has('edad')" 
                   :error-messages="form.errors.get('edad')">
                 </v-text-field>
               </div>
               <div class="col-4">
                 <v-autocomplete dense outlined hide-details="auto" 
-                    label="Servicio"
-                      v-model="form.IdServicio" 
-                      :items="servicios"
-                      :error="form.errors.has('IdServicio')"
-                      :error-messages="form.errors.get('IdServicio')"></v-autocomplete>
+                  label="Servicio"
+                  v-model="form.IdServicio"
+                  :disabled="revocar" 
+                  :items="servicios"
+                  :error="form.errors.has('IdServicio')"
+                  :error-messages="form.errors.get('IdServicio')">
+                </v-autocomplete>
               </div>
               <div class="col-sm-3">
                 <v-text-field dense outlined hide-details="auto" 
                   type="date" label="Fecha"
-                  v-model="form.Fecha" 
+                  v-model="form.Fecha"
+                  :disabled="revocar" 
                   :error="form.errors.has('Fecha')"
                   :error-messages="form.errors.get('Fecha')">
                 </v-text-field>
@@ -78,7 +87,8 @@
                 <v-text-field dense outlined hide-details="auto" 
                   type="time" 
                   label="Hora"
-                  v-model="form.Hora" 
+                  v-model="form.Hora"
+                  :disabled="revocar" 
                   :error="form.errors.has('Hora')"
                   :error-messages="form.errors.get('Hora')">
                 </v-text-field>
@@ -89,7 +99,8 @@
                   label="Representante"
                   :items="meta.tiposRepresentante"
                   @change="changeRepresentante()"
-                  v-model="form.TipoRepresentante" 
+                  v-model="form.TipoRepresentante"
+                  :disabled="revocar" 
                   :error="form.errors.has('TipoRepresentante')"
                   :error-messages="form.errors.get('TipoRepresentante')">
                 </v-select>
@@ -98,7 +109,8 @@
                 <v-select dense outlined hide-details="auto" 
                   label="Tipo Doc"
                   :items="meta.tiposDoc"
-                  v-model="form.IdTipoDocRepresentante" 
+                  v-model="form.IdTipoDocRepresentante"
+                  :disabled="revocar" 
                   :error="form.errors.has('IdTipoDocRepresentante')"
                   :error-messages="form.errors.get('IdTipoDocRepresentante')">
                 </v-select>
@@ -106,7 +118,8 @@
               <div class="col-sm-2">
                 <v-text-field dense outlined hide-details="auto" 
                   label="Documento Representante"
-                  v-model="form.NroDocRepresentante" 
+                  v-model="form.NroDocRepresentante"
+                  :disabled="revocar" 
                   :error="form.errors.has('NroDocRepresentante')"
                   :error-messages="form.errors.get('NroDocRepresentante')">
                 </v-text-field>
@@ -114,7 +127,8 @@
               <div class="col-sm-7">
                 <v-text-field dense outlined hide-details="auto" 
                   label="Apellidos y Nombres (Representante)"
-                  v-model="form.ApellidosNombreRepresentante" 
+                  v-model="form.ApellidosNombreRepresentante"
+                  :disabled="revocar" 
                   :error="form.errors.has('ApellidosNombreRepresentante')"
                   :error-messages="form.errors.get('ApellidosNombreRepresentante')">
                 </v-text-field>
@@ -126,6 +140,7 @@
                   color="success"
                   class="ml-3"
                   v-model="form.Autorizado"
+                  :disabled="revocar"
                   inset
                   label="Autoriza"
                   @change="changeAutorizado()"
@@ -139,7 +154,7 @@
                   label="Audio"
                   color="indigo"
                   hide-details
-                  :disabled="!form.Autorizado"
+                  :disabled="!form.Autorizado || revocar"
                 ></v-checkbox>
                 <v-checkbox
                   class="custom-checkbox"
@@ -147,7 +162,7 @@
                   label="Vídeo"
                   color="indigo"
                   hide-details
-                  :disabled="!form.Autorizado"
+                  :disabled="!form.Autorizado || revocar"
                 ></v-checkbox>
                 <v-checkbox
                   class="custom-checkbox"
@@ -155,15 +170,49 @@
                   label="Foto"
                   color="indigo"
                   hide-details
-                  :disabled="!form.Autorizado"
+                  :disabled="!form.Autorizado || revocar"
                 ></v-checkbox>
               </v-col>
 
             </v-row>
           </v-tab-item>
           <v-tab-item>
-            <v-row>
-              sdadss
+            <v-row class="mt-3">
+              <div class="col-sm-4">
+                <v-select dense outlined hide-details="auto" 
+                  label="Representante"
+                  :items="meta.tiposRepresentante"
+                  @change="changeRepresentante('Rev')"
+                  v-model="form.TipoRepresentanteRev" 
+                  :error="form.errors.has('TipoRepresentanteRev')"
+                  :error-messages="form.errors.get('TipoRepresentanteRev')">
+                </v-select>
+              </div>
+              <div class="col-sm-4">
+                <v-select dense outlined hide-details="auto" 
+                  label="Tipo Doc"
+                  :items="meta.tiposDoc"
+                  v-model="form.IdTipoDocRepresentanteRev" 
+                  :error="form.errors.has('IdTipoDocRepresentanteRev')"
+                  :error-messages="form.errors.get('IdTipoDocRepresentanteRev')">
+                </v-select>
+              </div>
+              <div class="col-sm-4">
+                <v-text-field dense outlined hide-details="auto" 
+                  label="Documento Representante"
+                  v-model="form.NroDocRepresentanteRev" 
+                  :error="form.errors.has('NroDocRepresentanteRev')"
+                  :error-messages="form.errors.get('NroDocRepresentanteRev')">
+                </v-text-field>
+              </div>
+              <div class="col-sm-12">
+                <v-text-field dense outlined hide-details="auto" 
+                  label="Apellidos y Nombres (Representante)"
+                  v-model="form.ApellidosNombreRepresentanteRev" 
+                  :error="form.errors.has('ApellidosNombreRepresentanteRev')"
+                  :error-messages="form.errors.get('ApellidosNombreRepresentanteRev')">
+                </v-text-field>
+              </div>
             </v-row>
           </v-tab-item>
         </v-tabs-items>       
@@ -177,6 +226,8 @@
             :disabled="loadingForm">Actualizar</v-btn>
         <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
             :disabled="loadingForm">Eliminar</v-btn>
+        <v-btn color="success" @click="revocarConsentimiento()" v-if="action == 'revocar'" :loading="saving"
+        :disabled="loadingForm">Revocar</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -222,7 +273,13 @@ export default {
         Autorizado: true,
         Video: false,
         Audio: false,
-        Foto: false
+        Foto: false,
+
+        //revocar
+        TipoRepresentanteRev: 1,
+        IdTipoDocRepresentanteRev: null,
+        NroDocRepresentanteRev: null,
+        ApellidosNombreRepresentanteRev: null,
         
       }),
 
@@ -252,21 +309,27 @@ export default {
           servicios: state => state.repo.maestras.servicios,
     }),
 
+    revocar(){
+      return this.action === 'revocar'
+    }
+
 
   },
   methods: {
     async open({ action = "create", item = null, IdAtencion=null }) {
       this.form.clear()
       this.form.reset()
-      this.dialog = true;
-      this.action = action;
+      this.dialog = true
+      this.action = action
 
+      if(this.$refs.nroCuentaRef) this.$refs.nroCuentaRef.nroCuenta = null
+      this.form.Fecha = this.$moment().format('YYYY-MM-DD')
+      this.form.Hora =  this.$moment().format('HH:mm')
+      
       if(action!='create'){
         try{
           this.loading=true;
-          this.$nextTick(() => {
-                this.$refs.nroCuentaRef.nroCuenta = this.form.Cuenta;
-            });
+          if(this.$refs.nroCuentaRef) this.$refs.nroCuentaRef.nroCuenta = this.form.Cuenta;
           const itemTemp=  JSON.parse(JSON.stringify(item));
           this.form.fill(itemTemp);
           this.form.Fecha = this.$moment(this.form.Fecha).format('YYYY-MM-DD')
@@ -276,9 +339,13 @@ export default {
           this.loading=false
         }
       }
+      if(this.action == 'revocar'){
+        this.tab = 1
+        this.form.TipoRepresentanteRev = 1
+        this.changeRepresentante('Rev')
+      } 
+      
       if(IdAtencion){
-        this.form.Fecha = this.$moment().format('YYYY-MM-DD')
-        this.form.Hora =  this.$moment().format('HH:mm')
         this.$nextTick(() => {
           this.$refs.nroCuentaRef.nroCuenta = IdAtencion 
           this.$refs.nroCuentaRef.buscarCuenta()
@@ -303,6 +370,10 @@ export default {
       this.form.IdTipoDocRepresentante =  data.paciente.IdDocIdentidad
       this.form.NroDocRepresentante =  data.paciente.NroDocumento
       this.form.ApellidosNombreRepresentante = data.paciente.ApellidosNombres
+
+      /*this.form.IdTipoDocRepresentanteRev =  data.paciente.IdDocIdentidad
+      this.form.NroDocRepresentanteRev =  data.paciente.NroDocumento
+      this.form.ApellidosNombreRepresentanteRev = data.paciente.ApellidosNombres*/
       
     },
 
@@ -389,25 +460,28 @@ export default {
       }
     },
 
-    clearRepresentante(){
-      this.form.IdTipoDocRepresentante = null
-      this.form.NroDocRepresentante =  null
-      this.form.ApellidosNombreRepresentante = null
+    clearRepresentante(revoca=''){
+      this.form[`IdTipoDocRepresentante${revoca}`] = null
+      this.form[`NroDocRepresentante${revoca}`] =  null
+      this.form[`ApellidosNombreRepresentante${revoca}`] = null
     },
     
-    representanteFill(data){
-      this.form.IdTipoDocRepresentante = data.IdTipoDocRepresentante
-      this.form.NroDocRepresentante =  data.NroDocRepresentante
-      this.form.ApellidosNombreRepresentante = data.ApellidosNombreRepresentante
+    representanteFill(data, revoca=''){
+      
+      
+      this.form[`IdTipoDocRepresentante${revoca}`] = data.IdTipoDocRepresentante
+      this.form[`NroDocRepresentante${revoca}`] =  data.NroDocRepresentante
+      this.form[`ApellidosNombreRepresentante${revoca}`] = data.ApellidosNombreRepresentante
     },
 
-    async changeRepresentante(){
-      this.clearRepresentante()
+    async changeRepresentante(revoca=''){
+      this.clearRepresentante(revoca)
       if(!this.loadedRepresentante) await this.buscarRepresentante() 
-      if(this.form.TipoRepresentante == 1) this.representanteFill(this.representantes.Paciente)
-      if(this.form.TipoRepresentante == 2) this.representanteFill(this.representantes.Padre)
-      if(this.form.TipoRepresentante == 3) this.representanteFill(this.representantes.Madre)
-      if(this.form.TipoRepresentante == 4) this.representanteFill(this.representantes.Representante)
+      
+      if(this.form[`TipoRepresentante${revoca}`] == 1) this.representanteFill(this.representantes.Paciente, revoca)
+      if(this.form[`TipoRepresentante${revoca}`] == 2) this.representanteFill(this.representantes.Padre, revoca)
+      if(this.form[`TipoRepresentante${revoca}`] == 3) this.representanteFill(this.representantes.Madre, revoca)
+      if(this.form[`TipoRepresentante${revoca}`] == 4) this.representanteFill(this.representantes.Representante, revoca)
     },
 
     async buscarRepresentante(){
@@ -425,6 +499,25 @@ export default {
         this.$toast('error', 'Error al obtener los datos meta')
       } finally {
         this.loadingMeta = false
+      }
+    },
+
+    async revocarConsentimiento(){
+      try {
+        this.saving = true
+        const {data} = await this.form.put(`${this.apiResource}/${this.form.IdConsentimiento}/revocar`)
+        this.$toast("success", "Consentimiento Revocado!");
+        this.$emit("submited", {
+          action: 'edit',
+          item: data.data,
+          index: this.index,
+        });
+        this.closeForm();
+      } catch (error) {
+        console.error(error.message)
+        this.$toast('error', error.message)
+      } finally {
+        this.saving = false
       }
     }
     
