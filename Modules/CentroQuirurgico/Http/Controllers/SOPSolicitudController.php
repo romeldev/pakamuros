@@ -18,7 +18,7 @@ class SOPSolicitudController extends Controller
     public function index(Request $request)
     {
         $records = $this->getData($request);
-        return SOPSolicitudListResource::collection($records->paginate());
+        return SOPSolicitudListResource::collection($records->paginate($request->per_page ?? 15));
     }
 
     public function show($id)

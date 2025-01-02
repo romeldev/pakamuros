@@ -66,8 +66,7 @@
                         v-model="form.apoderado" :error="form.errors.has('apoderado')"
                         :error-messages="form.errors.get('apoderado')"></v-text-field>
                 </div>
-                <div class="col-6">
-                    <!-- <search-diagnostico @selected="handleDiagnostico($event)"></search-diagnostico> -->
+                <!-- <div class="col-6">
                     <BuscadorDiagnostico @selected="handleDiagnostico"></BuscadorDiagnostico>
                 </div>
                 <div class="col-12">
@@ -75,7 +74,44 @@
                 </div>
                 <div v-if="form.errors.has('diagnosticos')" class="col-12">
                     <span class="red--text">*{{ form.errors.get("diagnosticos") }}</span>
-                </div>
+                </div> -->
+                <v-col cols="12">
+                    <v-card outlined>
+                        <v-card-subtitle class="d-flex py-2">
+                            <b class="mt-1">DIAGNOSTICOS</b>
+                            <v-tooltip bottom>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn small color="primary" class="ml-3" v-bind="attrs" v-on="on" icon
+                                        @click="addDiagnostico()">
+                                        <v-icon>mdi-plus</v-icon>
+                                    </v-btn>
+                                </template>
+                                <span>NUEVO DIAGNOSTICO</span>
+                            </v-tooltip>
+                            <v-spacer></v-spacer>
+                        </v-card-subtitle>
+                        <v-data-table dense :headers="RespHeaders" :items-per-page="-1" :items="form.diagnosticos"
+                            :footer-props="{ 'items-per-page-options': [-1], }">
+                            <template v-slot:item.Descripcion="{ item, index }">
+                                <template v-if="item.New">
+                                    <VSelectDiagnostico v-model="item.Descripcion" :ref="`diagnostico${index}`"
+                                        :readonly="readonly" @click:item="handleDiagnostico($event, index)"
+                                        @click:clear="clearDiagnostico(index)" :search="isNull(item.IdDiagnostico)"
+                                        :error-messages="form.errors.get(`diagnosticos.${index}.IdDiagnostico`)" />
+                                </template>
+                                <span v-else>{{ item.Descripcion }}</span>
+                            </template>
+                            <template v-slot:item.actions="{ index }">
+                                <v-btn icon @click="rmDiagnostico(index)" small :disabled="readonly">
+                                    <v-icon color="error">mdi-close</v-icon>
+                                </v-btn>
+                            </template>
+                        </v-data-table>
+                        <v-alert v-if="form.errors.has('diagnosticos')" dense type="error" outlined>
+                            {{ form.errors.get('diagnosticos') }}
+                        </v-alert>
+                    </v-card>
+                </v-col>
             </div>
         </template>
         <template #actionsprependspacer>
@@ -262,15 +298,48 @@ export default {
                 this.$refs.nroCuentaRef.buscarInterfaz();
             });
         },
-        async openSSOP(){
+        async openSSOP() {
             let tmp = Object.assign({}, this.form.data());
             tmp.solicitud_hosp_id = tmp.id;
             delete tmp.id;
             this.$refs.ssopFormRef.openForm({ hosp: tmp });
         },
-        submitedSSOP(){
+        submitedSSOP() {
 
-        }
+        },
+        async focusDiagnostico(index) {
+            await this.$nextTick();
+            this.$refs[`diagnostico${index}`].focus();
+            this.form.diagnosticos[index].Descripcion = null;
+        },
+        addDiagnostico() {
+            let total = this.form.diagnosticos.length;
+            this.form.diagnosticos.push({
+                IdDiagnostico: null,
+                CodigoCIE10: null,
+                Descripcion: null,
+                New: true,
+            });
+            this.focusDiagnostico(total);
+        },
+        handleDiagnostico(item, idx) {
+            //prevent duplicate
+            if (this.form.diagnosticos.find((x) => x.CodigoCIE10 == item.CodigoCIE10))
+                return;
+            this.form.diagnosticos[idx].CodigoCIE10 = item.CodigoCIE10;
+            this.form.diagnosticos[idx].Descripcion = item.Descripcion;
+            this.form.diagnosticos[idx].IdDiagnostico = item.IdDiagnostico;
+            this.form.diagnosticos[idx].New = true;
+            this.addDiagnostico();
+        },
+        rmDiagnostico(index) {
+            this.form.diagnosticos.splice(index, 1);
+        },
+        clearDiagnostico(index) {
+            this.form.diagnosticos[index].IdDiagnostico = null;
+            this.form.diagnosticos[index].CodigoCIE10 = null;
+            this.form.diagnosticos[index].Descripcion = null;
+        },
     },
 };
 </script>
