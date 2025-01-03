@@ -127,7 +127,7 @@ export default {
         apiResource: "/hospitalizacion/solicitud",
         filters: new Form({
             fechaInicio: moment().format('YYYY-MM-DD'),
-            fechaFin: moment().format('YYYY-MM-DD'),
+            fechaFin: moment().endOf('month').format('YYYY-MM-DD'),
             paciente_id: null,
             tipo_servicio_id: null,
             tipo_alta_id: null,
