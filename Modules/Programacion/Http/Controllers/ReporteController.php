@@ -65,14 +65,11 @@ class ReporteController extends Controller
          ->when($request->servicioId, function($q, $value){
             $q->where('s.IdServicio', $value);
          })
-         ->when($request->fecha_desde || $request->fecha_hasta, function($q, $value) use($request){
-            if ($request->fecha_desde && $request->fecha_hasta) {
-               $q->whereBetween(DB::raw('CONVERT(date, pm.Fecha, 23)'), [$request->fecha_desde, $request->fecha_hasta]);
-            } elseif ($request->fecha_desde) {
-               $q->where(DB::raw('CONVERT(date, pm.Fecha, 23)'), '>=', $request->fecha_desde);
-            } else {
-               $q->where(DB::raw('CONVERT(date, pm.Fecha, 23)'), '<=', $request->fecha_hasta);
-            }
+         ->when($request->fecha_desde, function($q){
+            $q->whereDate('pm.Fecha','>=',request()->fecha_desde);
+         })
+         ->when($request->fecha_hasta, function($q){
+            $q->whereDate('pm.Fecha','<=',request()->fecha_hasta);
          })
          ->groupBy([
             'e.DNI',
