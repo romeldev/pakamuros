@@ -21,7 +21,7 @@ class Paciente extends Model
     const niño = 0;
 
     public $timestamps = false;
-    protected $table = 'Pacientes';
+    protected $table = 'SIGH.dbo.Pacientes';
     protected $primaryKey = 'IdPaciente';
     protected $connection = 'sqlsrv_sigh';
 
@@ -40,9 +40,8 @@ class Paciente extends Model
 
     public function scopeLikeFullName($builder, $apellidos_nombres)
     {
-        return $builder->whereRaw("upper(ApellidoPaterno + ' ' + ApellidoMaterno + ' '
-        + COALESCE(PrimerNombre,'')+ ' '
-         + COALESCE(SegundoNombre,'')+ ' ' + COALESCE(TercerNombre,'')) like upper('%' +'" . $apellidos_nombres . "' + '%')");
+        $query = "RTRIM(UPPER(CONCAT(ApellidoPaterno, ' ', ApellidoMaterno, ' ', COALESCE(PrimerNombre,''), ' ', COALESCE(SegundoNombre,''), ' ', COALESCE(TercerNombre,'')))) like upper('%$apellidos_nombres%')";
+        return $builder->whereRaw($query);
     }
 
     public function getFullNameAttribute()

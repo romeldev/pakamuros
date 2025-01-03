@@ -5,11 +5,21 @@
                 @click:search="$refs.dataTable.getRecords()" @click:clean="clearForm()" filter clearable crud
                 @click:create="$refs.frmRef.openForm({})">
                 <template #body.append>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
-                            clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                            @click:append="$refs.mdlPacienteRef.openModal()" @click:clear="clearPaciente"
-                            v-on:keyup.enter="$refs.mdlPacienteRef.openModal()">
+                    <!-- BuscarTexto / BuscarPor -->
+                    <v-col cols="12" sm="6" md="4">
+                        <v-text-field dense outlined type="search" placeholder="Buscar Filtro"
+                            v-model="filters.BuscarTexto" hide-details="auto" :error="filters.errors.has('BuscarTexto')"
+                            :error-messages="filters.errors.get('BuscarTexto')" @keyup.enter="getData()"
+                            class="input-prepend">
+                            <template #prepend>
+                                <div style="width: 150px;">
+                                    <v-select dense outlined :items="filtros" placeholder="Filtro"
+                                        v-model="filters.BuscarPor" hide-details="auto"
+                                        :error="filters.errors.has('BuscarPor')"
+                                        :error-messages="filters.errors.get('BuscarPor')"
+                                        @search="getData()"></v-select>
+                                </div>
+                            </template>
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -62,6 +72,18 @@
                     {{ item.Apoderado | capitalize }}
                 </template>
 
+                <template slot="HospDate" slot-scope="{ item }">
+                    {{ item.HospDate | moment('DD/MM/YYYY HH:mm') }}
+                </template>
+
+                <template slot="FechaEstimadaQx" slot-scope="{ item }">
+                    {{ item.FechaEstimadaQx | moment('DD/MM/YYYY') }}
+                </template>
+
+                <template slot="CreatedAt" slot-scope="{ item }">
+                    {{ item.CreatedAt | moment('DD/MM/YYYY HH:mm') }}
+                </template>
+
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -106,8 +128,7 @@
             </CDataTable>
         </v-card-text>
         <c-modal-paciente ref="don_mdl_don" @selected="cargarPaciente($event)"></c-modal-paciente>
-        <SolicitudHospForm :apiResource="apiResource" @submited="$refs.dataTable.getRecords()"
-            ref="frmRef">
+        <SolicitudHospForm :apiResource="apiResource" @submited="$refs.dataTable.getRecords()" ref="frmRef">
         </SolicitudHospForm>
         <SSOPForm ref="frmSalaOpeRef"></SSOPForm>
     </v-card>
@@ -128,21 +149,20 @@ export default {
         filters: new Form({
             fechaInicio: moment().format('YYYY-MM-DD'),
             fechaFin: moment().endOf('month').format('YYYY-MM-DD'),
-            paciente_id: null,
             tipo_servicio_id: null,
             tipo_alta_id: null,
             user_id: null,
             srv_origen_id: null,
             srv_destino_id: null,
+            BuscarPor: 'ApellidosNombres',
+            BuscarTexto: null,
             SeeMore: true,
         }),
-        paciente: new Form({
-            IdPaciente: null,
-            ApellidosNombres: null,
-        }),
-        tipos_periodos: [
-            { value: "fecha_admision", text: "Fecha Admisión", },
-            { value: "fecha_registro", text: "Fecha Registro" },
+        filtros: [
+            { text: 'N° Cuenta', value: 'NroCuenta' },
+            { text: 'N° Historia Clínica', value: 'NroDocumento' },
+            { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+            { text: 'Apellidos', value: 'ApellidosNombres' },
         ],
         headers: [
             { text: "N° Cuenta", value: "AtencionId", },
@@ -178,17 +198,6 @@ export default {
         print(solicitud) {
             window.open(`${this.apiResource}/print/${solicitud.id}`, "_blank");
         },
-        clearPaciente() {
-            this.paciente.clear();
-            this.paciente.reset();
-            this.filters.paciente_id = null;
-        },
-        cargarPaciente(value) {
-            if (value.IdPaciente) {
-                this.paciente.fillForce(value);
-                this.filters.paciente_id = value.IdPaciente;
-            }
-        },
         openSalaOpeForm(item) {
             let tmp = Object.assign({}, item);
             tmp.solicitud_hosp_id = tmp.id;
@@ -198,7 +207,6 @@ export default {
         clearForm() {
             this.filters.clear();
             this.filters.reset();
-            this.clearPaciente();
             this.$refs.dataTable.getRecords();
         },
         getData() {
@@ -208,4 +216,8 @@ export default {
 };
 </script>
 
-<style></style>
+<style scoped>
+.input-prepend>>>.v-input__prepend-outer {
+    margin-top: 0px !important;
+}
+</style>
