@@ -165,7 +165,10 @@ class ConsentimientoController extends Controller
 
     public function buscarPorAtencion(Request $request){
 
-        $data = Consentimiento::where('IdAtencion', $request->IdAtencion)
+        $data = Consentimiento::with(['Atencion'])
+                            ->whereHas('Atencion', function($query){
+                                $query->where('IdCuentaAtencion', request()->Cuenta);
+                            })
                         ->get();
         
         return ConsentimientoAtencionResource::collection($data);

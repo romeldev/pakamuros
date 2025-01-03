@@ -29,9 +29,9 @@
             <v-row class="mt-3">
               <div class="col-sm-3">
                 <search-nro-cuenta 
-                  :error="form.errors.has('IdAtencion')" 
+                  :error="form.errors.has('Cuenta')" 
                   :readonly="disabled"
-                  :errorMessages="form.errors.get('IdAtencion')" 
+                  :errorMessages="form.errors.get('Cuenta')" 
                   ref="nroCuentaRef" @selected="handleAtencion"
                   @cleared="clear">
                 </search-nro-cuenta>
@@ -338,11 +338,9 @@ export default {
       else return this.meta.tiposRepresentante
     }
 
-
-
   },
   methods: {
-    async open({ action = "create", item = null, IdAtencion=null }) {
+    async open({ action = "create", item = null, Cuenta=null }) {
       this.form.clear()
       this.form.reset()
       this.dialog = true
@@ -376,11 +374,11 @@ export default {
         if( this.esMayorDeEdad) this.form.TipoRepresentanteRev = 1 //paciente
         else this.form.TipoRepresentanteRev = 3 // madre
         this.changeRepresentante('Rev')
-      } 
+      }
       
-      if(IdAtencion){
+      if(Cuenta){
         this.$nextTick(() => {
-          this.$refs.nroCuentaRef.nroCuenta = IdAtencion 
+          this.$refs.nroCuentaRef.nroCuenta = Cuenta 
           this.$refs.nroCuentaRef.buscarCuenta()
         });
       }

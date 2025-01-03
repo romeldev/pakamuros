@@ -4,7 +4,7 @@
                 :disabled="!$canItem('ConsentimientoDC', 'Agregar')"
                 icon small
                 :color="Color" 
-                @click="$refs.Consentimiento.open({ IdAtencion})">
+                @click="$refs.Consentimiento.open({ Cuenta})">
                 <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
             </v-btn>
         <v-menu bottom offset-y v-else>
@@ -29,7 +29,7 @@
                     </v-list-item-title>
                 </v-list-item>
                 <v-list-item
-                    @click="$refs.Consentimiento.open({ IdAtencion})"
+                    @click="$refs.Consentimiento.open({ Cuenta})"
                 >
                     <v-list-item-title>
                         <v-icon>mdi-content-save-plus-outline</v-icon> Registrar
@@ -46,7 +46,7 @@
 import ConsentimientoForm from '@moduleDocencia/components/Consentimiento/ConsentimientoForm.vue'
 export default {
     props: {
-        IdAtencion: { type: Number },
+        Cuenta: { type: Number },
         Color: { type: String, default: '#f0f8ff'}
     },
 
@@ -74,7 +74,7 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion 
+                    Cuenta: this.Cuenta 
                 }
                 const {data} = await axios.get(`${this.apiResource}`, {params})
                 this.items = data.data

@@ -28,7 +28,7 @@
                     </span> -->
 
                     <v-spacer/>
-                    <BtnConsentimiento class="mr-2" :IdAtencion="atencion.IdAtencion"/>
+                    <BtnConsentimiento class="mr-2" :Cuenta="atencion.IdCuenta"/>
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
 
                     <v-btn
