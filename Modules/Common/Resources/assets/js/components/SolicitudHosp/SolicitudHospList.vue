@@ -154,7 +154,7 @@ export default {
             user_id: null,
             srv_origen_id: null,
             srv_destino_id: null,
-            BuscarPor: null,
+            BuscarPor: 'ApellidosNombres',
             BuscarTexto: null,
             SeeMore: true,
         }),
