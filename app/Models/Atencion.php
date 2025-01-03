@@ -19,7 +19,7 @@ use App\SIGH\Models\Facturacion\OrdenServicio;
 class Atencion extends Model
 {
     public $timestamps = false;
-    protected $table = 'Atenciones';
+    protected $table = 'SIGH.dbo.Atenciones';
     protected $primaryKey = 'IdAtencion';
     protected $connection = 'sqlsrv_sigh';
 
