@@ -26,11 +26,11 @@
         </v-tabs>
         <v-tabs-items  v-model="tab">
           <v-tab-item>
-            <v-row class="mt-3" :loading="loading">
+            <v-row class="mt-3">
               <div class="col-sm-3">
                 <search-nro-cuenta 
                   :error="form.errors.has('IdAtencion')" 
-                  :disabled="revocar"
+                  :readonly="disabled"
                   :errorMessages="form.errors.get('IdAtencion')" 
                   ref="nroCuentaRef" @selected="handleAtencion"
                   @cleared="clear">
@@ -40,7 +40,7 @@
                 <v-text-field dense outlined hide-details="auto" 
                   label="Apellidos y Nombres (Pciente)"
                   v-model="form.Paciente"
-                  :disabled="revocar"  
+                  :readonly="disabled"  
                   :error="form.errors.has('Paciente')"
                   :error-messages="form.errors.get('Paciente')">
                 </v-text-field>
@@ -49,7 +49,7 @@
                 <v-text-field dense outlined hide-details="auto" 
                   :label="form.TipoDocIdentidad"
                   v-model="form.NroDocumento"
-                  :disabled="revocar"  
+                  :readonly="disabled"  
                   :error="form.errors.has('NroDocumento')"
                   :error-messages="form.errors.get('NroDocumento')">
                   >
@@ -59,7 +59,7 @@
                 <v-text-field dense outlined readonly hide-details="auto" 
                   label="Edad" 
                   v-model="form.EdadText"
-                  :disabled="revocar"
+                  :readonly="disabled"
                   :error="form.errors.has('edad')" 
                   :error-messages="form.errors.get('edad')">
                 </v-text-field>
@@ -68,7 +68,7 @@
                 <v-autocomplete dense outlined hide-details="auto" 
                   label="Servicio"
                   v-model="form.IdServicio"
-                  :disabled="revocar" 
+                  :readonly="disabled" 
                   :items="servicios"
                   :error="form.errors.has('IdServicio')"
                   :error-messages="form.errors.get('IdServicio')">
@@ -78,7 +78,7 @@
                 <v-text-field dense outlined hide-details="auto" 
                   type="date" label="Fecha"
                   v-model="form.Fecha"
-                  :disabled="revocar" 
+                  :readonly="disabled" 
                   :error="form.errors.has('Fecha')"
                   :error-messages="form.errors.get('Fecha')">
                 </v-text-field>
@@ -88,7 +88,7 @@
                   type="time" 
                   label="Hora"
                   v-model="form.Hora"
-                  :disabled="revocar" 
+                  :readonly="disabled" 
                   :error="form.errors.has('Hora')"
                   :error-messages="form.errors.get('Hora')">
                 </v-text-field>
@@ -100,7 +100,7 @@
                   :items="_tiposRepresentante"
                   @change="changeRepresentante()"
                   v-model="form.TipoRepresentante"
-                  :disabled="revocar" 
+                  :readonly="disabled" 
                   :error="form.errors.has('TipoRepresentante')"
                   :error-messages="form.errors.get('TipoRepresentante')">
                 </v-select>
@@ -110,7 +110,7 @@
                   label="Tipo Doc"
                   :items="meta.tiposDoc"
                   v-model="form.IdTipoDocRepresentante"
-                  :disabled="true" 
+                  :readonly="true" 
                   :error="form.errors.has('IdTipoDocRepresentante')"
                   :error-messages="form.errors.get('IdTipoDocRepresentante')">
                 </v-select>
@@ -119,7 +119,7 @@
                 <v-text-field dense outlined hide-details="auto" 
                   label="Documento Representante"
                   v-model="form.NroDocRepresentante"
-                  :disabled="true" 
+                  :readonly="true" 
                   :error="form.errors.has('NroDocRepresentante')"
                   :error-messages="form.errors.get('NroDocRepresentante')">
                 </v-text-field>
@@ -128,7 +128,7 @@
                 <v-text-field dense outlined hide-details="auto" 
                   label="Apellidos y Nombres (Representante)"
                   v-model="form.ApellidosNombreRepresentante"
-                  :disabled="true" 
+                  :readonly="true" 
                   :error="form.errors.has('ApellidosNombreRepresentante')"
                   :error-messages="form.errors.get('ApellidosNombreRepresentante')">
                 </v-text-field>
@@ -140,7 +140,7 @@
                   color="success"
                   class="ml-3"
                   v-model="form.Autorizado"
-                  :disabled="revocar"
+                  :readonly="disabled"
                   inset
                   label="Autoriza"
                   @change="changeAutorizado()"
@@ -154,7 +154,7 @@
                   label="Audio"
                   color="indigo"
                   hide-details
-                  :disabled="!form.Autorizado || revocar"
+                  :readonly="!form.Autorizado || disabled"
                 ></v-checkbox>
                 <v-checkbox
                   class="custom-checkbox"
@@ -162,7 +162,7 @@
                   label="Vídeo"
                   color="indigo"
                   hide-details
-                  :disabled="!form.Autorizado || revocar"
+                  :readonly="!form.Autorizado || disabled"
                 ></v-checkbox>
                 <v-checkbox
                   class="custom-checkbox"
@@ -170,7 +170,7 @@
                   label="Foto"
                   color="indigo"
                   hide-details
-                  :disabled="!form.Autorizado || revocar"
+                  :readonly="!form.Autorizado || disabled"
                 ></v-checkbox>
               </v-col>
 
@@ -181,6 +181,7 @@
               <div class="col-sm-4">
                 <v-select dense outlined hide-details="auto" 
                   label="Representante"
+                  :readonly="action != 'revocar'"
                   :items="_tiposRepresentante"
                   @change="changeRepresentante('Rev')"
                   v-model="form.TipoRepresentanteRev" 
@@ -192,7 +193,7 @@
                 <v-select dense outlined hide-details="auto" 
                   label="Tipo Doc"
                   :items="meta.tiposDoc"
-                  :disabled="true"
+                  :readonly="true"
                   v-model="form.IdTipoDocRepresentanteRev" 
                   :error="form.errors.has('IdTipoDocRepresentanteRev')"
                   :error-messages="form.errors.get('IdTipoDocRepresentanteRev')">
@@ -202,7 +203,7 @@
                 <v-text-field dense outlined hide-details="auto" 
                   label="Documento Representante"
                   v-model="form.NroDocRepresentanteRev"
-                  :disabled="true"
+                  :readonly="true"
                   :error="form.errors.has('NroDocRepresentanteRev')"
                   :error-messages="form.errors.get('NroDocRepresentanteRev')">
                 </v-text-field>
@@ -211,7 +212,7 @@
                 <v-text-field dense outlined hide-details="auto" 
                   label="Apellidos y Nombres (Representante)"
                   v-model="form.ApellidosNombreRepresentanteRev"
-                  :disabled="true"
+                  :readonly="true"
                   :error="form.errors.has('ApellidosNombreRepresentanteRev')"
                   :error-messages="form.errors.get('ApellidosNombreRepresentanteRev')">
                 </v-text-field>
@@ -301,7 +302,6 @@ export default {
 
       item: null,
 
-      loading: false,
       loadedMeta: false,
       loadedRepresentante: false,
       action: null,
@@ -313,8 +313,8 @@ export default {
           servicios: state => state.repo.maestras.servicios,
     }),
 
-    revocar(){
-      return this.action === 'revocar'
+    disabled(){
+      return ['show','delete','revocar'].includes(this.action)
     },
 
     esMayorDeEdad(){
@@ -348,17 +348,23 @@ export default {
       this.dialog = true
       this.action = action
 
-      if(this.$refs.nroCuentaRef) this.$refs.nroCuentaRef.nroCuenta = null
+      this.$nextTick(() => {
+        if(this.$refs.nroCuentaRef) this.$refs.nroCuentaRef.nroCuenta = null 
+      });
       this.form.Fecha = this.$moment().format('YYYY-MM-DD')
       this.form.Hora =  this.$moment().format('HH:mm')
       
       if(action!='create'){
         try{
-          this.loading=true;
-          if(this.$refs.nroCuentaRef) this.$refs.nroCuentaRef.nroCuenta = this.form.Cuenta;
-          const itemTemp=  JSON.parse(JSON.stringify(item));
+          this.loading=true
+          this.tab = 0
+          const itemTemp=  JSON.parse(JSON.stringify(item))
           this.form.fill(itemTemp);
           this.form.Fecha = this.$moment(this.form.Fecha).format('YYYY-MM-DD')
+          this.$nextTick(() => {
+            if(this.$refs.nroCuentaRef) this.$refs.nroCuentaRef.nroCuenta = this.form.Cuenta 
+          });
+            
         }catch(error){
           this.toast('error', 'No se pudo recuperar la informacion!!.')
         }finally{
@@ -402,8 +408,7 @@ export default {
       } else {
         this.form.TipoRepresentante = 3 //madre
         await this.changeRepresentante()
-      }
-      
+      }  
       
     },
 
@@ -497,8 +502,6 @@ export default {
     },
     
     representanteFill(data, revoca=''){
-      
-      
       this.form[`IdTipoDocRepresentante${revoca}`] = data.IdTipoDocRepresentante
       this.form[`NroDocRepresentante${revoca}`] =  data.NroDocRepresentante
       this.form[`ApellidosNombreRepresentante${revoca}`] = data.ApellidosNombreRepresentante
@@ -516,6 +519,7 @@ export default {
 
     async buscarRepresentante(){
       try {
+        this.loading = true
         this.loadingMeta = true
         const params = {
           IdPaciente: this.form.IdPaciente,
@@ -529,6 +533,7 @@ export default {
         this.$toast('error', 'Error al obtener los datos meta')
       } finally {
         this.loadingMeta = false
+        this.loading = false
       }
     },
 

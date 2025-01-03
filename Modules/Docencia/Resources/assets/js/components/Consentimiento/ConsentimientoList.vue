@@ -4,7 +4,7 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
-            <v-btn small color="primary" rounded class="ml-3"
+            <v-btn :disabled="!$canItem('ConsentimientoDC', 'Agregar')" small color="primary" rounded class="ml-3"
               @click="clickCrud()"
             >
               <v-icon left>mdi-plus</v-icon>
@@ -162,27 +162,27 @@
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index)" :disabled="item.IdUsuario != $user().IdEmpleado || !!item.FechaRev">
+                            <v-list-item @click="clickCrud('edit', item, index)" v-if="item.IdUsuario == $user().IdEmpleado && !item.FechaRev">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index)" :disabled="item.IdUsuario != $user().IdEmpleado">
+                            <v-list-item @click="clickCrud('delete', item, index)"  v-if="item.IdUsuario == $user().IdEmpleado">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('revocar', item, index)" :disabled="!$user().IdMedico || !!item.FechaRev">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-text-box-remove-outline</v-icon>
+                            <v-list-item @click="clickCrud('revocar', item, index)"  v-if="$user().IdMedico && !item.FechaRev">
+                                <v-list-item-title class="amber--text">
+                                    <v-icon left color="amber">mdi-text-box-remove-outline</v-icon>
                                     Revocar
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="printConsentimiento(item.IdConsentimiento)">
-                                <v-list-item-title class="success--text">
-                                    <v-icon left color="success"> mdi-printer </v-icon>
+                                <v-list-item-title class="primary--text">
+                                    <v-icon left color="primary"> mdi-printer </v-icon>
                                     Imprimir
                                 </v-list-item-title>
                             </v-list-item>
@@ -292,7 +292,7 @@ export default {
 
   mounted() {
       this.getData()
-      //this.getMeta()
+      //this.getMeta()        
   },
 
   

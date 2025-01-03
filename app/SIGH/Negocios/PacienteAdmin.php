@@ -250,10 +250,8 @@ class PacienteAdmin extends Paciente {
     }
 
     public function saveRepresentante(){
-        
-        if($this->request['representanteTipoDocumento']){
-
-            PacienteRepresentante::Where('IdPaciente',$this->IdPaciente)->update(['Activo' => false]);
+        PacienteRepresentante::Where('IdPaciente',$this->IdPaciente)->update(['Activo' => false]);
+        if($this->request['representanteTipoDocumento'] != 0){
             $representante = PacienteRepresentante::firstWhere([
                 'IdPaciente' => $this->IdPaciente,
                 'IdTipoDoc' => $this->request['representanteTipoDocumento'],

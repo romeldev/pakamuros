@@ -1,6 +1,7 @@
 <template>
     <div>
         <v-btn v-if="items.length == 0"
+                :disabled="!$canItem('ConsentimientoDC', 'Agregar')"
                 icon small
                 :color="Color" 
                 @click="$refs.Consentimiento.open({ IdAtencion})">
@@ -9,6 +10,7 @@
         <v-menu bottom offset-y v-else>
             <template v-slot:activator="{ on, attrs }">
                 <v-btn icon small
+                    :disabled="!$canItem('ConsentimientoDC', 'Agregar')"
                     :color="Color" 
                     v-bind="attrs"
                     v-on="on">
