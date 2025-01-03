@@ -60,4 +60,16 @@ class KardexSolucionRequest extends FormRequest
         }
     }
 
+    public function attributes()
+    {
+        $attrs = [];
+        $insumos = $this->input('Insumos');
+        foreach ($insumos as $key => $insumo) {
+            $attrs["Insumos.$key.IdInsumo"] = 'insumo';
+            $attrs["Insumos.$key.Cantidad"] = 'cantidad';
+            $attrs["Insumos.$key.Unidad"] = 'unidad';
+        }
+        return $attrs;
+    }
+
 }

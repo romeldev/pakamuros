@@ -124,7 +124,7 @@
                                             :IdTipoFinanciamiento="form.IdTipoFinanciamiento" top :readonly="form.busy"
                                             @click:item="handleInsumo($event, index)" @click:clear="clearInsumo(index)"
                                             :search="isNull(form.Insumos[index].IdInsumo)"
-                                            :errors="`Insumos.${index}.IdInsumo`" />
+                                            :errors="form.errors.get(`Insumos.${index}.IdInsumo`)" />
                                     </td>
                                     <td>
                                         <v-text-field dense outlined v-model="form.Insumos[index].Unidad"
