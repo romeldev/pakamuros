@@ -12,6 +12,7 @@ class ConsentimientoRequest extends FormRequest
         $id  = ($model = $this->route('consentimiento'))? $model->IdConsentimiento: 'NULL';
         $rules = [
             //'IdPuntoCarga' => 'required|numeric|unique:sigh.FactPuntosCarga,IdPuntoCarga,' . $id.',IdPuntoCarga',
+            'Cuenta'       => 'required|numeric',
             'IdAtencion'   => 'required|numeric',
             'IdServicio'   => 'required|numeric',
             'IdPaciente'   => 'required|numeric',

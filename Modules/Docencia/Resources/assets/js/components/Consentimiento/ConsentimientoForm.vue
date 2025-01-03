@@ -29,9 +29,9 @@
             <v-row class="mt-3">
               <div class="col-sm-3">
                 <search-nro-cuenta 
-                  :error="form.errors.has('IdAtencion')" 
+                  :error="form.errors.has('Cuenta')" 
                   :readonly="disabled"
-                  :errorMessages="form.errors.get('IdAtencion')" 
+                  :errorMessages="form.errors.get('Cuenta')" 
                   ref="nroCuentaRef" @selected="handleAtencion"
                   @cleared="clear">
                 </search-nro-cuenta>
@@ -388,6 +388,7 @@ export default {
     },
 
     async handleAtencion(data) {
+      this.form.Cuenta = data.atencion.IdCuentaAtencion
       this.form.IdAtencion = data.atencion.IdAtencion
       this.form.IdPaciente = data.paciente.IdPaciente
       this.form.Paciente = data.paciente.ApellidosNombres

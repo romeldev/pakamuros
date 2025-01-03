@@ -67,6 +67,8 @@ class ConsentimientoController extends Controller
         ->when($request->FechaFin, function($query){
             $query->whereDate('Fecha','<=',request()->FechaFin);
         })
+        ->orderBy('Fecha','DESC')
+        ->orderBy('Hora','DESC')
         ->paginate($request->itemsPerPage);
 
         return ConsentimientoResource::collection($data);
