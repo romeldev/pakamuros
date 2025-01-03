@@ -117,7 +117,7 @@ export default {
                 { text: 'ID', value: 'IdTipoEmpleado' },
                 { text: 'Descripción', value: 'Descripcion' },
                 { text: 'Código SIS', value: 'TipoEmpleadoSis' },
-                { text: 'Profesión HIS', value: 'TipoEmpleadoHis' },
+                { text: 'Profesión HIS', value: 'TipoEmpleadoHisDescripcion' },
                 { text: 'Colegiatura', value: 'EsColegiatura' },
                 { text: 'Programador', value: 'EsProgramado' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },

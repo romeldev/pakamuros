@@ -18,7 +18,8 @@ class TipoEmpleadoResource extends JsonResource
             'IdTipoEmpleado' => $this->IdTipoEmpleado,
             'Descripcion' => $this->Descripcion,
             'TipoEmpleadoSis' => $this->TipoEmpleadoSIS,
-            'TipoEmpleadoHis' => $this->ProfesionHis->Descripcion,
+            'TipoEmpleadoHis' => $this->TipoEmpleadoHIS,
+            'TipoEmpleadoHisDescripcion' => $this->ProfesionHis->Descripcion,
             'EsColegiatura' => $this->EsColegiatura,
             'EsProgramado' => $this->EsProgramado,
         ];
