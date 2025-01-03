@@ -1,55 +1,65 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters iconTag="gif-cita" textTag="SOLICITUD DE HOSPITALIZACIÓN" :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
-                :excel="false" create @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
-                @crudClicked="$refs.frmRef.openForm($event)">
-                <template v-slot:title> SOLICITUD DE HOSPITALIZACIÓN </template>
-                <template slot="filters">
-                    <div class="col-md-4 col-lg-2">
+            <CDataFilter v-model="filters.SeeMore" :iconTag="icon" :textTag="title"
+                @click:search="$refs.dataTable.getRecords()" @click:clean="clearForm()" filter clearable crud
+                @click:create="$refs.frmRef.openForm({})">
+                <template #body.append>
+                    <v-col cols="12" md="2">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
                             clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                            @click:append="$refs.don_mdl_don.openModal()" @click:clear="clearPaciente"
-                            v-on:keyup.enter="$refs.don_mdl_don.openModal()">
+                            @click:append="$refs.mdlPacienteRef.openModal()" @click:clear="clearPaciente"
+                            v-on:keyup.enter="$refs.mdlPacienteRef.openModal()">
                         </v-text-field>
-                    </div>
-                    <div class="col-md-4 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-autocomplete hide-details dense outlined clearable :items="medicos" item-value="IdEmpleado"
-                            v-model="filters.user_id" label="Especialista"></v-autocomplete>
-                    </div>
-                    <div class="col-md-4 col-lg-2">
+                            v-model="filters.user_id" label="Especialista">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
                             v-model="filters.srv_origen_id" label="Servicio Origen"></v-autocomplete>
-                    </div>
-                    <div class="col-md-4 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
                             v-model="filters.srv_destino_id" label="Servicio Destino"></v-autocomplete>
-                    </div>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Inicio" type="date" v-model="filters.fechaInicio" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Fin" type="date" v-model="filters.fechaFin" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-spacer></v-spacer>
                 </template>
-            </c-basic-filters>
+            </CDataFilter>
         </v-card-title>
         <v-card-text class="py-1">
-            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
-                ref="seleccionfiltersref">
-
-                <template slot="paciente_text" slot-scope="{ item }">
-                    {{ item.paciente_text | capitalize}}
+            <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch queryActions
+                :filters="filters">
+                <template slot="Paciente" slot-scope="{ item }">
+                    {{ item.Paciente | capitalize }}
                 </template>
 
-                <template slot="servicio_text" slot-scope="{ item }">
-                    {{ item.servicio_text | capitalize}}
+                <template slot="Servicio" slot-scope="{ item }">
+                    {{ item.Servicio | capitalize }}
                 </template>
 
-                <template slot="serv_dest_text" slot-scope="{ item }">
-                    {{ item.serv_dest_text | capitalize}}
+                <template slot="ServDest" slot-scope="{ item }">
+                    {{ item.ServDest | capitalize }}
                 </template>
 
-                <template slot="especialista_text" slot-scope="{ item }">
-                    {{ item.especialista_text | capitalize}}
+                <template slot="Especialista" slot-scope="{ item }">
+                    {{ item.Especialista | capitalize }}
                 </template>
 
-                <template slot="apoderado" slot-scope="{ item }">
-                    {{ item.apoderado | capitalize}}
+                <template slot="Apoderado" slot-scope="{ item }">
+                    {{ item.Apoderado | capitalize }}
                 </template>
 
                 <template slot="actions" slot-scope="{ item }">
@@ -93,11 +103,12 @@
                         </v-list>
                     </v-menu>
                 </template>
-            </c-simple-data-table>
+            </CDataTable>
         </v-card-text>
         <c-modal-paciente ref="don_mdl_don" @selected="cargarPaciente($event)"></c-modal-paciente>
-        <SolicitudHospForm :apiResource="apiResource" @submited="$refs.seleccionfiltersref.getRecordsByFilter()"
-            ref="frmRef"></SolicitudHospForm>
+        <SolicitudHospForm :apiResource="apiResource" @submited="$refs.dataTable.getRecords()"
+            ref="frmRef">
+        </SolicitudHospForm>
         <SSOPForm ref="frmSalaOpeRef"></SSOPForm>
     </v-card>
 </template>
@@ -106,41 +117,46 @@
 import SolicitudHospForm from "./SolicitudHospForm.vue";
 import SSOPForm from "@moduleCQX/components/SSOP/SSOPForm.vue"
 import { mapState, mapGetters } from "vuex";
+import moment from 'moment';
 export default {
     components: { SolicitudHospForm, SSOPForm },
     data: () => ({
+        icon: "gif-cita",
+        title: "SOLICITUD DE HOSPITALIZACIÓN",
         donwload: false,
-        apiResource: "hospitalizacion/solicitud",
-        headers: [],
-        filters: {
-            period: "between_dates",
-            tipo_periodo: "fecha_admision",
-            date_start: Moment().format("YYYY-MM-DD"),
-            time_start: null,
-            date_end: Moment().endOf("month").format("YYYY-MM-DD"),
-            time_end: null,
-            month_start: Moment().format("YYYY-MM"),
-            month_end: Moment().format("YYYY-MM"),
+        apiResource: "/hospitalizacion/solicitud",
+        filters: new Form({
+            fechaInicio: moment().format('YYYY-MM-DD'),
+            fechaFin: moment().format('YYYY-MM-DD'),
             paciente_id: null,
             tipo_servicio_id: null,
             tipo_alta_id: null,
             user_id: null,
             srv_origen_id: null,
             srv_destino_id: null,
-        },
+            SeeMore: true,
+        }),
         paciente: new Form({
             IdPaciente: null,
             ApellidosNombres: null,
         }),
         tipos_periodos: [
-            {
-                value: "fecha_admision",
-                text: "Fecha Admisión",
-            },
-            {
-                value: "fecha_registro",
-                text: "Fecha Registro",
-            },
+            { value: "fecha_admision", text: "Fecha Admisión", },
+            { value: "fecha_registro", text: "Fecha Registro" },
+        ],
+        headers: [
+            { text: "N° Cuenta", value: "AtencionId", },
+            { text: "Paciente", value: "Paciente", },
+            { text: "Servicio Origen", value: "Servicio", },
+            { text: "Servicio Destino", value: "ServDest", },
+            { text: "Especialista", value: "Especialista", },
+            { text: "Fecha Hospitalización", value: "HospDate", },
+            { text: "Fecha Cirugía", value: "FechaEstimadaQx", },
+            { text: "N° Solicitud Sala Operación", value: "SolSalaOpeCount", },
+            { text: "Apoderado", value: "Apoderado", },
+            { text: "Teléfono Apoderado", value: "TelefonoApoderado", },
+            { text: "Fecha Registro", value: "CreatedAt", },
+            { text: "", value: "actions", width: "5", },
         ],
     }),
     computed: {
@@ -157,85 +173,10 @@ export default {
         if (this.inArray(this.medicos, this.userId, 'IdEmpleado')) {
             this.filters.user_id = this.userId;
         }
-        this.headers = [
-            {
-                text: "N° Cuenta",
-                align: "start",
-                sortable: false,
-                value: "atencion_id",
-            },
-            {
-                text: "Paciente",
-                align: "start",
-                sortable: false,
-                value: "paciente_text",
-            },
-            {
-                text: "Servicio Origen",
-                align: "start",
-                sortable: false,
-                value: "servicio_text",
-            },
-            {
-                text: "Servicio Destino",
-                align: "start",
-                sortable: false,
-                value: "serv_dest_text",
-            },
-            {
-                text: "Especialista",
-                align: "start",
-                sortable: false,
-                value: "especialista_text",
-            },
-            {
-                text: "Fecha Hospitalización",
-                align: "start",
-                sortable: false,
-                value: "hosp_date",
-            },
-            {
-                text: "Fecha Cirugía",
-                align: "start",
-                sortable: false,
-                value: "fecha_estimada_qx",
-            },
-            {
-                text: "N° Solicitud Sala Operación",
-                align: "start",
-                sortable: false,
-                value: "solSalaOpeCount",
-            },
-            {
-                text: "Apoderado",
-                align: "start",
-                sortable: false,
-                value: "apoderado",
-            },
-            {
-                text: "Teléfono Apoderado",
-                align: "start",
-                sortable: false,
-                value: "telefono_apoderado",
-            },
-            {
-                text: "Fecha Registro",
-                align: "start",
-                sortable: false,
-                value: "created_at",
-            },
-            {
-                text: "",
-                align: "start",
-                sortable: false,
-                value: "actions",
-                width: "5",
-            },
-        ];
     },
     methods: {
         print(solicitud) {
-            window.open(`/${this.apiResource}/print/${solicitud.id}`, "_blank");
+            window.open(`${this.apiResource}/print/${solicitud.id}`, "_blank");
         },
         clearPaciente() {
             this.paciente.clear();
@@ -253,6 +194,15 @@ export default {
             tmp.solicitud_hosp_id = tmp.id;
             delete tmp.id;
             this.$refs.frmSalaOpeRef.openForm({ hosp: tmp })
+        },
+        clearForm() {
+            this.filters.clear();
+            this.filters.reset();
+            this.clearPaciente();
+            this.$refs.dataTable.getRecords();
+        },
+        getData() {
+            this.$refs.dataTable.getRecords();
         },
     },
 };

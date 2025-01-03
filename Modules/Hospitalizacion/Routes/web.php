@@ -26,12 +26,11 @@ Route::group(['prefix' => 'hospitalizacion'], function () {
         // Peticiones asociadas a reporte notas salida por
     });
 
+    Route::apiResource('solicitud', 'SolicitudController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['solicitud' => 'solicitud']);
+
     Route::group(['prefix' => 'solicitud'], function () {
         Route::get('filter', 'SolicitudController@filter');
         Route::get('records', 'SolicitudController@records');
-        Route::post('/', 'SolicitudController@store');
-        Route::put('{solicitud}', 'SolicitudController@update');
-        Route::delete('{solicitud}', 'SolicitudController@destroy');
         Route::get('print/{orden}', 'SolicitudController@print')->middleware('auth');
         // Peticiones asociadas a reporte notas salida por
     });

@@ -42,13 +42,17 @@ class SOPSolicitudController extends Controller
             'servicio',
             'especialista',
             'atencion'
-        ])->orderBy("fecha_estimada_qx", "ASC");
-        // $query->whereBetween('fecha_estimada_qx', [$d_start, $d_end]);
+        ]);
         isset($request->user_id) && $query->where('especialista_id', $request->user_id);
         isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
         isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
-        isset($request->fechaInicio) && $query->whereDate('fecha_estimada_qx','>=', $request->fechaInicio);
-        isset($request->fechaFin) && $query->whereDate('fecha_estimada_qx','<=', $request->fechaFin);
+        isset($request->fechaInicio) && $query->whereDate('fecha_estimada_qx', '>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('fecha_estimada_qx', '<=', $request->fechaFin);
+        //orderby
+        ($request->OrderBy == 'FechaEstimadaQxAsc') && $query->orderBy('fecha_estimada_qx', 'ASC');
+        ($request->OrderBy == 'FechaEstimadaQxDesc') && $query->orderBy('fecha_estimada_qx', 'DESC');
+        ($request->OrderBy == 'FechaCreacionAsc') && $query->orderBy('created_at', 'ASC');
+        ($request->OrderBy == 'FechaCreacionDesc') && $query->orderBy('created_at', 'DESC');
         return $query;
     }
 
@@ -85,6 +89,7 @@ class SOPSolicitudController extends Controller
 
             $html = view('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
             $pdf->loadHTML($html);
+            $pdf->loadHTML('<pagebreak>');
             $pdf->loadHTML($html);
             // $pdf->addView('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
             return $pdf->stream();
