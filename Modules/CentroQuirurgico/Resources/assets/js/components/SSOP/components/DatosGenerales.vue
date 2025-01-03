@@ -83,7 +83,6 @@ export default {
             this.form.reset();
         },
         handleCuenta(data) {
-            console.log(data)
             this.form.PacienteId = data.IdPaciente;
             this.form.ServicioId = data.IdServicioIngreso;
             this.form.AtencionId = data.IdAtencion;

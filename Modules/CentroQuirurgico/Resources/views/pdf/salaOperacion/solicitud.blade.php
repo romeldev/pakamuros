@@ -131,7 +131,7 @@
             </td>
             <td>
                 {{ $solicitud->Hemoglobina->Resultado }}
-                ({{ $solicitud->Hemoglobina->FechaCreacion }})
+                ({{optional($solicitud->Hemoglobina)->FechaCreacion }})
             </td>
             <td>
                 <strong>GRUPO SANGUINEO:</strong>
@@ -139,7 +139,7 @@
             <td>
                 {{ $solicitud->GrupoSanguineo->Resultado }}
                 {{ $solicitud->FactorRH->Resultado }}
-                ({{ $solicitud->FactorRH->FechaCreacion }})
+                ({{ optional($solicitud->FactorRH)->FechaCreacion }})
             </td>
         </tr>
         <tr>
