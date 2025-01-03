@@ -29,9 +29,9 @@
             <v-row class="mt-3">
               <div class="col-sm-3">
                 <search-nro-cuenta 
-                  :error="form.errors.has('Cuenta')" 
+                  :error="form.errors.has('IdAtencion')" 
                   :readonly="disabled"
-                  :errorMessages="form.errors.get('Cuenta')" 
+                  :errorMessages="form.errors.get('IdAtencion')" 
                   ref="nroCuentaRef" @selected="handleAtencion"
                   @cleared="clear">
                 </search-nro-cuenta>
