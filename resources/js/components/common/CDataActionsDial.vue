@@ -1,7 +1,7 @@
 <template>
     <v-speed-dial v-model="fab" :transition="transition" :direction="direction">
         <template v-slot:activator>
-            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="ACCIONES">
+            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="Acciones">
                 <v-icon v-if="fab">
                     mdi-close
                 </v-icon>
@@ -24,7 +24,7 @@
             </slot>
             <v-tooltip bottom v-if="!(hiddeEdit || !can('M'))">
                 <template v-slot:activator="{ on, attrs }">
-                    <v-btn @click="$emit('click', 'edit')" v-bind="attrs" v-on="on" fab x-small color="warning">
+                    <v-btn @click="$emit('click', 'edit')" v-bind="attrs" v-on="on" fab x-small color="success">
                         <v-icon>mdi-pencil</v-icon>
                     </v-btn>
                 </template>

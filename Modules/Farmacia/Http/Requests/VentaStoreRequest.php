@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Requests;
 
 use App\SIGH\Models\Common\Atencion;
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
 use Modules\Farmacia\Rules\StockPuedeDispensarRule;
@@ -22,6 +23,8 @@ class VentaStoreRequest extends FormRequest
         $IsPreVenta = $this->TipoVenta === 'P';
         $IsVentaN = $this->TipoVenta === 'N';
         $param247 = $this->Parametros->where('IdParametro', 247)->first()->ValorTexto; //MAX_ITEM_TICKET
+        $current = Carbon::now();
+        $current->addMinute();
         return [
             // 'MovNumero'               => 'required',
             'DocumentoNumero'         => 'nullable',
@@ -58,7 +61,7 @@ class VentaStoreRequest extends FormRequest
             // 'EstadoCuentaColor'       => $IsVentaD ? 'required' : 'nullable',
             'NroHistoriaClinica'      => $IsVentaD ? 'required' : 'nullable',
             'Paciente'                => $IsVentaD ? 'required' : 'nullable',
-            'FechaHoraPrescribe'      => 'required|date|before_or_equal:now',
+            'FechaHoraPrescribe'      => 'required|date|before_or_equal:' . $current->format('Y-m-d H:i'),
             'IAFANoCubre'             => 'required',
             'Despachado'              => 'required',
             #P,D,N

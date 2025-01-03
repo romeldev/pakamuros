@@ -27,40 +27,40 @@ class CajaCajaController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $cajaCaja = (new CajaCaja())->saveData($request);
-            // return new CajaCajaResource($cajaCaja);
+            $cajacaja = (new CajaCaja())->saveData($request);
+            // return new CajaCajaResource($cajacaja);
             DB::connection('sigh')->commit();
-            return new CajaCajaResource($cajaCaja);
+            return new CajaCajaResource($cajacaja);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function update(CajaCajaRequest $request, CajaCaja $cajaCaja)
+    public function update(CajaCajaRequest $request, CajaCaja $cajacaja)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $cajaCaja->saveData($request);
-            // return new CajaCajaResource($cajaCaja);
+            $cajacaja->saveData($request);
+            // return new CajaCajaResource($cajacaja);
             DB::connection('sigh')->commit();
-            return new CajaCajaResource($cajaCaja);
+            return new CajaCajaResource($cajacaja);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function show(CajaCaja $cajaCaja)
+    public function show(CajaCaja $cajacaja)
     {
-        return new CajaCajaResource($cajaCaja);
+        return new CajaCajaResource($cajacaja);
     }
 
-    public function destroy(CajaCaja $cajaCaja)
+    public function destroy(CajaCaja $cajacaja)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $deleted = $cajaCaja->deleteData();
+            $deleted = $cajacaja->deleteData();
             // return response()->json(['deleted' => $deleted]);
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);

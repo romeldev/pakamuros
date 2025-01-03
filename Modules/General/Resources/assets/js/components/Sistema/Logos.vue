@@ -25,7 +25,7 @@
                 <!-- LogoReg -->
                 <v-col cols="12" sm="4">
                     <InputImage
-                        label="Region"
+                        label="Región"
                         v-model="form.Region"
                         class="mx-auto"
                     />
@@ -41,7 +41,7 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn small text color="blue" @click="onSave()" :loading="saving">Guardar</v-btn>
+            <v-btn small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>

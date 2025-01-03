@@ -1,5 +1,5 @@
 <template>
-    <TiposEmpleados class="pa-3" />
+    <TiposEmpleados />
 </template>
 
 <script>

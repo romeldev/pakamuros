@@ -1,35 +1,36 @@
 <template>
   <v-dialog
     v-model="dialog"
-    width="380"
+    width="450"
     scrollable
     persistent
-    :fullscreen="$vuetify.breakpoint.smAndDown"
+    :fullscreen="$vuetify.breakpoint.xsOnly"
   >
-    <v-card :loading="loading">
+  <v-card :loading="loading">
       <v-card-title>
         <v-icon left v-if="icon">{{ icon }}</v-icon>
         {{ title }}
 
         <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
-          <v-icon>mdi-close</v-icon>
-        </v-btn>
+        <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
       </v-card-title>
-      <v-card-text>
-        <br />
+      <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3">
         <v-row>
           <!-- Periodo-->
-          <v-col cols="12" md="8">
+          <v-col cols="12" md="12">
             <v-text-field
-              dense
-              outlined
+              dense outlined
               type="month"
               :label="'Periodo'"
               v-model="form.AnioMes"
               hide-details="auto"
               :error="form.errors.has('AnioMes')"
               :error-messages="form.errors.get('AnioMes')"
+              :clearable="clearable"
+              :readonly="readonly"
             ></v-text-field>
           </v-col>
         </v-row>
@@ -42,7 +43,7 @@
           v-if="action == 'create'"
           :loading="saving"
           :disabled="loadingForm"
-          >Guardar</v-btn
+          >Crear</v-btn
         >
         <v-btn
           color="success"
@@ -71,7 +72,7 @@ export default {
   data() {
     return {
       icon: "mdi-calendar",
-      title: "Gestión - Periodos",
+      title: "GESTIÓN - PERIODOS",
       dialog: false,
       saving: false,
       loading: false,
@@ -84,7 +85,14 @@ export default {
       action: null,
     };
   },
-
+        computed: {
+            readonly() {
+                return ['delete', 'show'].includes(this.action)
+            },
+            clearable() {
+                return ['create', 'edit'].includes(this.action)
+            },
+        },
   methods: {
     async open({ action = "create", item = null }) {
       this.form.clear();

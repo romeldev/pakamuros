@@ -1,26 +1,27 @@
 <template>
     <v-dialog
       v-model="dialog"
-      width="600"
+      width="700"
       scrollable
       persistent
       :fullscreen="$vuetify.breakpoint.smAndDown"
     >
       <v-card outlined>
         <v-card-title>
-          <v-icon left v-if="icon">{{ icon }}</v-icon>
-          {{ title }}
-          <v-spacer></v-spacer>
-          <v-btn icon @click="close()">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
+            <v-icon left v-if="icon">{{ icon }}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="close()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
         </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text class="pt-3">
             <v-row>
                 <v-col cols="8" md="9">
                     <v-text-field
-                    dense
-                    outlined
+                    dense outlined
+                    :clearable="clearable"
                     type="text"
                     label="Descripcion"
                     v-model="form.Descripcion"
@@ -52,6 +53,9 @@
                         v-model="form.Estado"
                         hide-details="auto"
                         color="indigo"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
+                        :readonly="action !='edit'"
                     ></v-switch>
                 </v-col>
             </v-row>
@@ -61,15 +65,15 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn
-            text color="primary"
+            color="primary"
             v-if="action == 'create'"
             @click="onSubmit()"
             :loading="saving"
           >
-            Guardar
+            Crear
           </v-btn>
           <v-btn
-            text color="success"
+            color="success"
             v-if="action == 'edit'"
             @click="onSubmit()"
             :loading="saving"
@@ -77,7 +81,7 @@
             Actualizar
           </v-btn>
           <v-btn
-            text color="error"
+            color="error"
             v-if="action == 'delete'"
             @click="onSubmit()"
             :loading="saving"
@@ -95,7 +99,7 @@ export default {
   data() {
     return {
         icon: 'mdi-account-tie',
-      title: 'Gestión - Condición de Trabajo',
+      title: 'CONDICIÓN DE TRABAJO',
       apiResource: '/common/condiciontrabajo',
       dialog: false,
       saving: false,
@@ -104,7 +108,7 @@ export default {
       form: new Form({
         IdCondicionTrabajo: null,
         Descripcion: null,
-        IdCondicionHis: null,
+        // IdCondicionHis: null,
         Estado: true,
       }),
       action: null,
@@ -117,8 +121,11 @@ export default {
 
   computed: {
         readonly() {
-            return ['delelte', 'show'].includes(this.action)
-        }
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
   methods: {
@@ -164,21 +171,21 @@ export default {
 
         if (this.action == 'create') {
 
-          this.$toast('success', 'Condicion de Trabajo Registrado!')
+          this.$toast('success', 'Condición de Trabajo Registrado!')
           this.$emit('submited', {
             action: this.action,
             item: data.data,
             index: this.itemIndex,
           })
         } else if (this.action == 'edit') {
-          this.$toast('success', 'Condicion de Trabajo Actualizado!')
+          this.$toast('success', 'Condición de Trabajo Actualizado!')
           this.$emit('submited', {
             action: this.action,
             item: data.data,
             index: this.itemIndex,
           })
         } else if (this.action == 'delete') {
-          this.$toast('info', 'Condicion de Trabajo Eliminado!');
+          this.$toast('info', 'Condición de Trabajo Eliminado!');
           this.$emit('submited', {
             action: this.action,
             item: this.form.data(),

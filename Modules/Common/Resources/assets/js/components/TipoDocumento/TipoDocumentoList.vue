@@ -32,7 +32,7 @@
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mb-2 mt-2">
-                    <v-data-table dense
+                    <v-data-table
                         :headers="headers"
                         :items="items"
                         disable-sort
@@ -127,7 +127,7 @@
             Descripcion: null,
         }),
         items: [],
-            itemsPerPage: 25,
+            itemsPerPage: 10,
             pageCount: 0,
             page: 1,
 

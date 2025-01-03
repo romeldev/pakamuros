@@ -11,17 +11,19 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- Descripcion -->
                     <v-col cols="12">
                         <v-text-field dense outlined
                             label="Descripción"
                             v-model="form.Descripcion"
+                            :clearable="clearable"
                             hide-details="auto"
                             :error="form.errors.has('Descripcion')"
                             :error-messages="form.errors.get('Descripcion')"
@@ -31,8 +33,10 @@
                     </v-col>
                     <!-- TipoEmpleadoSis -->
                     <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined
                             :items="meta.tiposPersonalSis"
+                            :clearable="clearable"
+                            :readonly="readonly"
                             :label="`Codigo (SIS) ${form.TipoEmpleadoSis || ''}`"
                             v-model="form.TipoEmpleadoSis"
                             hide-details="auto"
@@ -52,25 +56,27 @@
                         ></v-autocomplete>
                     </v-col>
                     <!-- EsColegiatura -->
-                    <v-col cols="12" sm="6">
-                        <v-checkbox dense outlined
+                    <v-col cols="6" sm="6">
+                        <v-checkbox outlined dense
                             label="Es Colegiatura"
                             v-model="form.EsColegiatura"
-                            hide-details="auto"
+                            hide-details="auto" class="custom-checkbox"
                             :error="form.errors.has('EsColegiatura')"
                             :error-messages="form.errors.get('EsColegiatura')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-checkbox>
                     </v-col>
                     <!-- EsProgramado -->
-                    <v-col cols="12" sm="6">
-                        <v-checkbox dense outlined
+                    <v-col cols="6" sm="6">
+                        <v-checkbox outlined dense
                             label="Es Programador"
                             v-model="form.EsProgramado"
-                            hide-details="auto"
+                            hide-details="auto" class="custom-checkbox"
                             :error="form.errors.has('EsProgramado')"
                             :error-messages="form.errors.get('EsProgramado')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-checkbox>
                     </v-col>
                 </v-row>
@@ -78,21 +84,21 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -109,7 +115,7 @@ export default {
     data() {
         return {
             tab: 0,
-            icon: 'mdi-table',
+            icon: 'mdi-account-group',
             title: 'TIPO DE EMPLEADO',
             apiResource: '/common/tipos-empleados',
             dialog: false,
@@ -138,8 +144,11 @@ export default {
 
     computed: {
         readonly() {
-            return ['delelte', 'show'].includes(this.action)
-        }
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
     methods: {
@@ -212,3 +221,8 @@ export default {
     }
 }
 </script>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
+</style>
