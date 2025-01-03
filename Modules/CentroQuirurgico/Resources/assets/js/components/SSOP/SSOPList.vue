@@ -23,12 +23,12 @@
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Inicio" type="date" v-model="filters.fechaInicio" hide-details dense
+                        <v-text-field label="Fecha Inicio Qx" type="date" v-model="filters.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Fin" type="date" v-model="filters.fechaFin" hide-details dense
+                        <v-text-field label="Fecha Fin Qx" type="date" v-model="filters.fechaFin" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
