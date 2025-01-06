@@ -411,8 +411,6 @@ export default {
         },
 
         async getItem(IdHis) {
-            console.log('ingreso item')
-            
             try {
                 this.loading = true
                 const {data} = await axios.get(`${this.apiResource}/${IdHis}`)

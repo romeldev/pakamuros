@@ -31,11 +31,12 @@ class HisController extends Controller
 {
     public function index(Request $request)
     {   
-        $fechaInicio = Carbon::create($request->FechaInicio);
-        $fechaFin = Carbon::create($request->FechaFin);
+        $fechaInicio = $request->FechaInicio ? Carbon::create($request->FechaInicio) : null;
+        $fechaFin = $request->FechaFin ? Carbon::create($request->FechaFin) : null;
 
-        if($fechaInicio->format('H:i') === '00:00') $fechaInicio->setTime(00, 01);
-        if($fechaFin->format('H:i') === '00:00') $fechaFin->setTime(23, 59); 
+        if($fechaInicio && $fechaInicio->format('H:i') === '00:00') $fechaInicio->setTime(00, 01);
+        if($fechaFin && $fechaFin->format('H:i') === '00:00') $fechaFin->setTime(23, 59);
+        
         $his = HisAtencion::with(['usuarioCrea'])
                                 ->when($request->IdTipoServicio, function($q, $value){
                                     $q->whereHas('Servicio', function($query) use($value){
@@ -71,7 +72,15 @@ class HisController extends Controller
                                 ->when($request->BuscarPor=='IdCitaMinsa' && $request->BuscarTexto, function($query){
                                     $query->where('IdCitaMinsa', request()->BuscarTexto);
                                 })
-                                ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
+                                ->when($fechaInicio, function($query) use($fechaInicio){
+                                    $query->whereDate('FechaIngreso','>=', $fechaInicio)
+                                    ->whereTime('HoraIngreso','>=', $fechaInicio->format('H:i'));
+                                })
+                                ->when($fechaFin, function($query) use($fechaFin){
+                                    $query->whereDate('FechaIngreso','<=', $fechaFin)
+                                    ->whereTime('HoraIngreso','<=', $fechaFin->format('H:i'));
+                                })
+                                //->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
                                 ->orderBy('FechaIngreso','desc')
                                 ->orderBy('HoraIngreso','desc')
                                 ->paginate($request->itemsPerPage);
