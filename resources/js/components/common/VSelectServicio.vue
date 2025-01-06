@@ -1,5 +1,5 @@
 <template>
-    <VSelectPaginate v-model="valueCmp" :top="top" :add-params="addParams" item-value="product_view"
+    <VSelectPaginate v-model="valueCmp" :top="top" :add-params="addParamsCmp" item-value="product_view"
         :readonly="readonly" :outlined="outlined" @click:item="$emit('click:item', $event)" ref="menu"
         @click:clear="$emit('click:clear')" api="/common" :search="search" service="vSelectServicios"
         :error-messages="errors" :background-color="backgroundColor">
@@ -35,6 +35,7 @@ export default {
         backgroundColor: { type: String, default: "blue lighten-4" },
         addParams: { type: Object },
         errors: { type: String / Array },
+        IdTipoFinanciamiento: { type: String / Number, required: true },
     },
     computed: {
         valueCmp: {
@@ -45,6 +46,13 @@ export default {
                 this.$emit("input", newValue);
             },
         },
+        addParamsCmp() {
+            if (this.addParams) {
+                return Object.assign({}, this.addParams, { IdTipoFinanciamiento: this.IdTipoFinanciamiento });
+            } else {
+                return { IdTipoFinanciamiento: this.IdTipoFinanciamiento };
+            }
+        }
     },
     methods: {
         focus() {

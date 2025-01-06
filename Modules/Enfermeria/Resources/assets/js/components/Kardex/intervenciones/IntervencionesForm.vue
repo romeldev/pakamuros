@@ -19,8 +19,8 @@
                     </v-col>
                     <v-col cols="12" v-if="form.IdTipo == 8">
                         <VSelectServicio v-model="form.Producto" ref="prodRef" label="Otro Servicio"
-                            :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top outlined
-                            :readonly="form.busy || !isNull(form.IdProducto)" @click:item="handleProduct($event)"
+                            :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top outlined clearable
+                            :readonly="form.busy " @click:item="handleProduct($event)"
                             @click:clear="clearProduct()" :search="isNull(form.IdProducto)"
                             :errors="form.errors.get('IdProducto')" />
                     </v-col>
@@ -94,6 +94,7 @@ export default {
         },
     },
     created() {
+        console.log(this.atencion);
         this.fetchMeta();
     },
     methods: {

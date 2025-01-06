@@ -27,12 +27,13 @@ class KardexIntervencion extends ModelBase
     ];
 
     protected $casts = [
-        'IdKardex' => 'integer',
-        'IdTipo' => 'integer',
-        'IdProducto' => 'integer',
-        'IdFrecuencia' => 'integer',
-        'FechaHoraRegistro' => 'datetime',
-        'IdEmpleado' => 'integer',
+        'IdKardex'              => 'integer',
+        'IdTipo'                => 'integer',
+        'IdProducto'            => 'integer',
+        'IdFrecuencia'          => 'integer',
+        'IdTipoFinanciamiento'  => 'integer',
+        'FechaHoraRegistro'     => 'datetime',
+        'IdEmpleado'            => 'integer',
     ];
 
     public function kardex()
