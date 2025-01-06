@@ -13,7 +13,7 @@ class AddGrupoDocencia extends Migration
             'IdListGrupo' => ListBarGrupo::max('IdListGrupo') + 1,
             'Texto' => 'Docencia',
             'Clave' => 'DC',
-            'Indice' => 37
+            'Indice' => ListBarGrupo::max('Indice') + 1,
         ]);
 
     }

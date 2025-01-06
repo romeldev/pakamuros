@@ -28,7 +28,6 @@
                     </span> -->
 
                     <v-spacer/>
-                    <BtnConsentimiento class="mr-2" :Cuenta="atencion.IdCuenta"/>
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
 
                     <v-btn
@@ -83,14 +82,12 @@ import { mapState, mapGetters } from 'vuex'
 import InfoLine from './InfoLine.vue'
 import PanelEvolucion from './PanelEvolucion.vue'
 import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue'
-import BtnConsentimiento from '@moduleDocencia/components/Consentimiento/BtnConsentimiento.vue'
 
 export default {
     components: {
         InfoLine,
         PanelEvolucion,
         Historial,
-        BtnConsentimiento,
     },
     data() {
         return {

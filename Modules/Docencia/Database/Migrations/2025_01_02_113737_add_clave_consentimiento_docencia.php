@@ -1,19 +1,19 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
+use Modules\Common\Models\BarGrupo;
 
 class AddClaveConsentimientoDocencia extends Migration
 {
 
     public function up()
-    {
+    {   
+        $grupo = BarGrupo::where('Texto','Docencia')->where('Clave','DC')->first();
         DB::connection('sigh')->table('ListBarItems')->insert([
             'Texto' => 'Consentimiento',
             'Clave' => 'ConsentimientoDC',
-            'IdListGrupo' => 2016,
+            'IdListGrupo' => $grupo->IdListGrupo,
             'Indice' => 1
         ]);
     }

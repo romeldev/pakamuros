@@ -16,6 +16,9 @@
             <v-col cols="12" sm="6">
                 <FiliacionEgreso :alta="alta" />
             </v-col>
+            <v-col cols="12" sm="6">
+                <FiliacionConsentimiento :alta="alta" :atencion="atencion"/>
+            </v-col>
         </v-row>
     </v-card>
 </template>
@@ -27,13 +30,16 @@ import FiliacionCama from './../../components/Filiacion/FiliacionCama.vue'
 import FiliacionPaciente from './../../components/Filiacion/FiliacionPaciente.vue'
 import FiliacionIngreso from './../../components/Filiacion/FiliacionIngreso.vue'
 import FiliacionEgreso from '../../components/Filiacion/FiliacionEgreso.vue';
+import FiliacionConsentimiento from '../../components/Filiacion/FiliacionConsentimiento.vue';
+
 
 export default {
     components: {
         FiliacionCama,
         FiliacionPaciente,
         FiliacionIngreso,
-        FiliacionEgreso
+        FiliacionEgreso,
+        FiliacionConsentimiento,
     },
 
     computed: {

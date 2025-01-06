@@ -1,6 +1,7 @@
 <template>
     <div>
         <v-btn v-if="items.length == 0"
+                :title="Title"
                 :disabled="!$canItem('ConsentimientoDC', 'Agregar')"
                 icon small
                 :color="Color" 
@@ -10,6 +11,7 @@
         <v-menu bottom offset-y v-else>
             <template v-slot:activator="{ on, attrs }">
                 <v-btn icon small
+                    :title="Title"
                     :disabled="!$canItem('ConsentimientoDC', 'Agregar')"
                     :color="Color" 
                     v-bind="attrs"
@@ -47,7 +49,8 @@ import ConsentimientoForm from '@moduleDocencia/components/Consentimiento/Consen
 export default {
     props: {
         Cuenta: { type: Number },
-        Color: { type: String, default: '#f0f8ff'}
+        Color: { type: String, default: '#f0f8ff'},
+        Title: { type: String, default:'' },
     },
 
     components:{
