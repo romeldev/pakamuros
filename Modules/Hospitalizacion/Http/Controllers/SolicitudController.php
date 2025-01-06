@@ -14,6 +14,11 @@ class SolicitudController extends Controller
 {
     public function index(Request $request)
     {
+        //VALIDATE IF HAVE BuscarTexto SHOULD HAVE BuscarPor
+        $request->validate(
+            ['BuscarPor' => $request->BuscarTexto ? 'required' : ''],
+            ['BuscarPor.required' => 'Debe seleccionar filtro de búsqueda']
+        );
         $per_page = $request->per_page ?? 10;
         $records = $this->getRecords($request);
         return HospSolicResource::collection($records->paginate($per_page));
@@ -95,8 +100,21 @@ class SolicitudController extends Controller
             'diagnosticosPivot.diagnostico',
         ])
             ->withCount('solicitudesSalaOperacion')
+            ->when($request->BuscarTexto, function ($query, $value) use ($request) {
+                ($request->BuscarPor == 'NroCuenta') && $query->whereHas('atencion', function ($query) use ($value) {
+                    $query->where('IdCuentaAtencion', $value);
+                });
+                ($request->BuscarPor == 'NroDocumento') && $query->whereHas('paciente', function ($query) use ($value) {
+                    $query->where('NroDocumento', $value);
+                });
+                ($request->BuscarPor == 'NroHistoriaClinica') && $query->whereHas('paciente', function ($query) use ($value) {
+                    $query->where('NroHistoriaClinica', $value);
+                });
+                ($request->BuscarPor == 'ApellidosNombres') && $query->whereHas('paciente', function ($query) use ($value) {
+                    $query->LikeFullName($value);
+                });
+            })
             ->orderBy("fecha_hospitalizacion", "ASC");
-        isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
         isset($request->user_id) && $query->where('especialista_id', $request->user_id);
         isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
         isset($request->srv_dest_id) && $query->where('serv_dest_id', $request->srv_dest_id);

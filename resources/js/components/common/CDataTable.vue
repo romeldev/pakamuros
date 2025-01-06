@@ -1,11 +1,11 @@
 <template>
     <v-row dense>
         <v-col cols="12" sm="12" md="12">
-            <v-data-table disable-sort :headers="headerComputed" :items="records" :loading="loading" loading-text="Cargando..."
-                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="mt-2 mb-2 elevation-2 rounded"
-                :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true"
-                :sort-by="sortBy" :show-expand="showExpand" :single-expand="singleExpand" :item-key="itemKey"
-                :sort-desc="sortDesc">
+            <v-data-table disable-sort :headers="headerComputed" :items="records" :loading="loading"
+                loading-text="Cargando..." @click:row="$emit('click:row', $event)" @dblclick:row="dblclick"
+                class="mt-2 mb-2 elevation-2 rounded" :height="height ? height : 'auto'" disable-pagination
+                :hide-default-footer="true" :sort-by="sortBy" :show-expand="showExpand" :single-expand="singleExpand"
+                :item-key="itemKey" :sort-desc="sortDesc">
                 <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item, index }">
                     <slot :name="head.value" :item="item" :index="index">{{ item[head.value] }}</slot>
                 </template>
@@ -15,9 +15,8 @@
             </v-data-table>
         </v-col>
         <v-col cols="12" sm="2" md="2">
-            <v-select  outlined v-model="pagination.per_page" :items="pagesOpts" dense hide-details
-                :disabled="loading" label="Items por página"
-                @change="handlePageSizeChange"></v-select>
+            <v-select outlined v-model="pagination.per_page" :items="pagesOpts" dense hide-details :disabled="loading"
+                label="Items por página" @change="handlePageSizeChange"></v-select>
         </v-col>
         <v-col cols="12" sm="10" md="10">
             <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="6"
@@ -152,6 +151,10 @@ export default {
             if (this.queryActions) this.saveQueryFilter(this.filtersComp);
             let params = this.filtersComp.depureEmpty();
             try {
+                //clear errors
+                if (this.filters.errors) {
+                    this.filters.errors.clear();
+                }
                 let { data } = await axios.get(apiResource, { params: params });
                 this.records = data.data || data;
                 if (data?.data?.length === 1) {
@@ -176,6 +179,9 @@ export default {
                 }
             } catch (error) {
                 this.$toast('error', error);
+                if (error.response && error.response.status === 422 && this.filters.errors) {
+                    this.filters.errors.set((new Form({})).extractErrors(error.response));
+                }
             } finally {
                 this.loading = false;
             }
