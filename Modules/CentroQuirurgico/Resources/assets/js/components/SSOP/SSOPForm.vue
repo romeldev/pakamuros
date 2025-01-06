@@ -244,10 +244,11 @@ export default {
                 });
             }
             if (hosp) {
+                // console.log(hosp);
                 this.$nextTick(() => {
-                    this.fetchAtencionData(hosp.atencion_id);
+                    this.fetchAtencionData(hosp.AtencionId);
                     this.form.innerAssignForm(hosp);
-                    this.$refs.historialSSOP.fetchHistorico(hosp.atencion_id)
+                    this.$refs.historialSSOP.fetchHistorico(hosp.AtencionId)
                 });
             }
         },
