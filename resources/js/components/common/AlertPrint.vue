@@ -12,7 +12,7 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- PrintName -->
-                    <v-col cols="12" v-if="form.PrintName">
+                    <v-col cols="12">
                         <v-autocomplete dense outlined :items="printers" label="Impresora"
                             v-model="form.IdPrinterTicket" hide-details="auto"
                             :error="form.errors.has('IdPrinterTicket')"
@@ -53,7 +53,8 @@
                     <v-icon left>mdi-web</v-icon>
                     Online
                 </v-btn>
-                <v-btn v-if="form.PrintName" class="info" dark outlined :loading="loading" @click="onPrint(true)">
+                <v-btn :disabled="isNull(form.PrintName)" color="primary" outlined :loading="loading"
+                    @click="onPrint(true)">
                     <v-icon left>mdi-server</v-icon>
                     Directa
                 </v-btn>
@@ -132,7 +133,7 @@ export default {
         changePrinter() {
             localStorage.setItem('printserver.Id', this.form.IdPrinterTicket)
         },
-        printerStorage(){
+        printerStorage() {
             let id = localStorage.getItem('printserver.Id')
             if (this.isNull(id)) return null
             let printer = this.printers.find(p => p.IdImpresora == id)
