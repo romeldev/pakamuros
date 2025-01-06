@@ -28,7 +28,9 @@ class KardexIntervencionResource extends JsonResource
             'Tipo'                       => $this->Tipo->Descripcion,
             'Producto'                   => $this->Servicio->Nombre,
             'Frecuencia'                 => $this->Frecuencia->Descripcion,
-            'Empleado'                   => $this->Empleado->ApellidosNombres
+            'Empleado'                   => $this->Empleado->ApellidosNombres,
+            //
+            'Intervencion'               => $this->IdProducto ? $this->Servicio->Nombre : $this->Tipo->Descripcion,
         ];
     }
 }

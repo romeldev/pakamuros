@@ -36,12 +36,12 @@
                             :error="form.errors.has('FrecuenciaPersonalizada')"
                             :error-messages="form.errors.get('FrecuenciaPersonalizada')" />
                     </v-col>
-                    <v-col cols="12" v-if="tipoIntervencion.RequiereResultado">
+                    <!-- <v-col cols="12" v-if="tipoIntervencion.RequiereResultado">
                         <v-text-field dense outlined label="Valor Intervención"
                             v-model="form.Resultado" hide-details="auto"
                             :error="form.errors.has('Resultado')"
                             :error-messages="form.errors.get('Resultado')" />
-                    </v-col>
+                    </v-col> -->
                     <v-col cols="12">
                         <v-textarea dense outlined label="Observaciones" rows="2"
                             v-model="form.Observaciones" hide-details="auto"

@@ -15,12 +15,7 @@
                 disable-filtering disable-pagination hide-default-footer :loading="busy" :height="calHeight()"
                 @click:row="clickRow($event)">
                 <template v-slot:[`item.Tipo`]="{ item }">
-                    <template v-if="item.IdTipo != 8">
-                        {{ item.Tipo }}
-                    </template>
-                    <template v-else>
-                        {{ item.Producto }}
-                    </template>
+                        {{ item.Intervencion }}
                 </template>
                 <template v-slot:[`item.actions`]="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)"></CDataActionsDial>
@@ -55,7 +50,7 @@ export default {
         headers: [
             { text: 'Intervención', value: 'Tipo' },
             { text: 'Frecuencia', value: 'Frecuencia', width: '13%' },
-            { text: 'Valor', value: 'Resultado', width: '13%' },
+            // { text: 'Valor', value: 'Resultado', width: '13%' },
             { text: '', value: 'actions', align: 'center', width: '5%' },
         ],
     }),

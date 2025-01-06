@@ -19,6 +19,7 @@ class CreateEnfKardexIntervencionesEjecutadasTable extends Migration
             $table->foreignId('IdIntervencion')->references('IdIntervencion')->on('EnfKardexIntervenciones');
             $table->foreignId('IdTurno')->references('Id')->on('enfTurnos');
             $table->foreignId('IdEstado')->references('IdEstado')->on('EnfKardexEstadosEjecucion');
+            $table->longText('Valor')->nullable();
             $table->dateTime('FechaHoraEjecucion')->useCurrent();
             $table->dateTime('FechaHoraRegistro')->useCurrent();
             $table->softDeletes();

@@ -37,9 +37,9 @@ class KardexIntervencionRequest extends FormRequest
         if ($tipo->IdTipoIntervencion == 8 && !$this->input('IdProducto')) {
             $validator->errors()->add('IdProducto', 'El producto es requerido');
         }
-        if ($tipo->RequiereResultado && !$this->input('Resultado')) {
-            $validator->errors()->add('Resultado', 'El resultado es requerido');
-        }
+        // if ($tipo->RequiereResultado && !$this->input('Resultado')) {
+        //     $validator->errors()->add('Resultado', 'El resultado es requerido');
+        // }
         if ($tipo->RequiereFrecuencia) {
             if (!$this->input('IdFrecuencia')) {
                 $validator->errors()->add('IdFrecuencia', 'La frecuencia es requerida');

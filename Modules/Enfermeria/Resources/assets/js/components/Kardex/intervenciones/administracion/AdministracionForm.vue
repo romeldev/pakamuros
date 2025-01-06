@@ -12,9 +12,9 @@
             <v-card-text class="pt-3">
                 <v-row dense>
                     <v-col cols="12">
-                        <v-autocomplete dense outlined label="Medicamento" :items="medicamentos" v-model="form.IdMedicamento"
-                            hide-details="auto" :error="form.errors.has('IdMedicamento')" item-value="IdMedicamento"
-                            item-text="Insumo" :error-messages="form.errors.get('IdMedicamento')" :readonly="form.busy">
+                        <v-autocomplete dense outlined label="Intervención" :items="items" v-model="form.IdIntervencion"
+                            hide-details="auto" :error="form.errors.has('IdIntervencion')" item-value="IdIntervencion"
+                            item-text="Intervencion" :error-messages="form.errors.get('IdIntervencion')" :readonly="form.busy">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12">
@@ -50,14 +50,14 @@ import { mapState } from 'vuex';
 export default {
     data: () => ({
         icon: 'mdi-table',
-        title: 'ADMINISTRACIÓN',
+        title: 'EJECUCIÓN',
         action: 'create',
         dialog: false,
         apiUrl: '/enfermeria/kardex/seguimiento/medicamento/administracion',
         meta: {},
         form: new Form({
-            IdMedicamentoAdministracion: null,
-            IdMedicamento: null,
+            IdIntervencionEjecutada: null,
+            IdIntervencion: null,
             IdSeguimiento: null,
             IdEstado: 1,
             IdTurno: null,
@@ -67,7 +67,7 @@ export default {
     }),
     computed: {
         ...mapState({
-            medicamentos: state => state.enfermeria.kardex.form.Medicamentos || [],
+            items: state => state.enfermeria.kardex.form.Intervenciones || [],
         }),
     },
     created() {
@@ -103,12 +103,12 @@ export default {
                     this.$emit("event:success", this.action, data.data);
                 } else if (this.action === "delete") {
                     let { data } = await this.form.delete(
-                        `${this.apiUrl}/${this.form.IdMedicamentoAdministracion}`
+                        `${this.apiUrl}/${this.form.IdIntervencionEjecutada}`
                     );
                     this.$emit("event:success", this.action, this.form.data());
                 } else if (this.action === "edit") {
                     let { data } = await this.form.put(
-                        `${this.apiUrl}/${this.form.IdMedicamentoAdministracion}`
+                        `${this.apiUrl}/${this.form.IdIntervencionEjecutada}`
                     );
                     this.$emit("event:success", this.action, data.data);
                 }

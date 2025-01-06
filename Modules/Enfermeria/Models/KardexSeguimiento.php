@@ -64,6 +64,11 @@ class KardexSeguimiento extends ModelBase {
         return $this->hasMany(KardexInterconsultaEjecutada::class, 'IdSeguimiento');
     }
 
+    public function intervencionesEjecutadas()
+    {
+        return $this->hasMany(KardexIntervencionEjecutada::class, 'IdSeguimiento');
+    }
+
     public function saveData($data)
     {
         $exits = isset($this->IdKardex);

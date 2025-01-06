@@ -21,7 +21,6 @@ class CreateEnfKardexIntervencionesTable extends Migration
             $table->unsignedBigInteger('IdProducto')->nullable();
             $table->unsignedBigInteger('IdFrecuencia');
             $table->string('FrecuenciaPersonalizada')->nullable();
-            $table->longText('Resultado')->nullable();
             $table->longText('Observaciones')->nullable();
 
             $table->unsignedBigInteger('IdEmpleado');

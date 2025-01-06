@@ -56,7 +56,7 @@ export default {
             TipoSolucion: null,
         }),
         headers: [
-            { text: 'ID', value: 'IdMedicamentoAdministracion', align: 'start' },
+            { text: 'ID', value: 'IdIntervencionEjecutada', align: 'start' },
             { text: 'N°Seg.', value: 'IdSeguimiento', align: 'start' },
             { text: 'Insumo', value: 'Insumo', align: 'start' },
             { text: 'Estado', value: 'Estado', align: 'start' },
@@ -74,17 +74,17 @@ export default {
         }),
         titleCmp() {
             if (this.isNull(this.IdIntervencion)) return 'EJECUCIONES DE INTERVENCIONES';
-            return `EJECUCIONES DE INTERVENCION (${this.medicamento.Insumo?.toUpperCase()})`;
+            return `EJECUCIONES DE INTERVENCION (${this.selected.Intervencion?.toUpperCase()})`;
         },
         seguimiento() {
             return this.seguimientos.find(x => x.IdSeguimiento == this.IdSeguimiento) || {};
         },
-        medicamento() {
+        selected() {
             return this.intervenciones.find(x => x.IdIntervencion == this.IdIntervencion) || {};
         },
         administraciones() {
-            let filters = this.seguimiento.MedicamentoAdministraciones;
-            if (!this.AdminEnSeguimiento) filters = this.seguimientos.map(x => x.MedicamentoAdministraciones).flat();
+            let filters = this.seguimiento.IntervencionesEjecutadas;
+            if (!this.AdminEnSeguimiento) filters = this.seguimientos.map(x => x.IntervencionesEjecutadas).flat();
             if (this.isNull(this.IdIntervencion)) return filters;
             return filters.filter(x => x.IdIntervencion == this.IdIntervencion);
         },
@@ -100,14 +100,14 @@ export default {
     },
     methods: {
         update(event, data) {
-            let index = this.seguimiento.MedicamentoAdministraciones.findIndex(x => x.IdMedicamentoAdministracion == data.IdMedicamentoAdministracion);
+            let index = this.seguimiento.IntervencionesEjecutadas.findIndex(x => x.IdIntervencionEjecutada == data.IdIntervencionEjecutada);
             if (event == 'create') {
-                this.seguimiento.MedicamentoAdministraciones.unshift(data);
+                this.seguimiento.IntervencionesEjecutadas.unshift(data);
             } else if (event == 'edit') {
-                this.seguimiento.MedicamentoAdministraciones[index] = data;
-                this.seguimiento.MedicamentoAdministraciones = JSON.parse(JSON.stringify(this.seguimiento.MedicamentoAdministraciones));
+                this.seguimiento.IntervencionesEjecutadas[index] = data;
+                this.seguimiento.IntervencionesEjecutadas = JSON.parse(JSON.stringify(this.seguimiento.IntervencionesEjecutadas));
             } else if (event == 'delete') {
-                this.seguimiento.MedicamentoAdministraciones.splice(index, 1);
+                this.seguimiento.IntervencionesEjecutadas.splice(index, 1);
             }
         },
         calHeight() {
