@@ -374,14 +374,18 @@
                             </v-card-text>
                         </v-card>
                     </v-col>
-                    <!-- DATOS MADRE PADRE (TUTOR) -->
+                    <!-- VINCULO DEL PACIENTE -->
                     <v-col cols="12">
+                        <PacienteVinculo :form="form" :documentos="meta.documentos" />
+                    </v-col>
+                    <!-- DATOS MADRE PADRE (TUTOR) -->
+                    <!--v-col cols="12">
                         <PacienteTutor
                             ref="PacienteTutor"
                             :form="form"
                             :documentos="meta.documentos"
                         />
-                    </v-col>
+                    </v-col-->
                     <!-- DATOS UBIGEO -->
                     <v-col cols="12">
                         <PacienteUbigeo
@@ -421,11 +425,13 @@
 <script>
 import PacienteUbigeo from './PacienteUbigeo.vue'
 import PacienteTutor from './PacienteTutor.vue'
+import PacienteVinculo from './PacienteVinculo.vue'
 
 export default {
     components: {
         PacienteUbigeo,
         PacienteTutor,
+        PacienteVinculo,
     },
 
     data() {
