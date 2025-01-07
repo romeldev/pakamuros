@@ -136,11 +136,11 @@
 import { mapActions, mapState } from "vuex";
 import SSOPForm from "@moduleCQX/components/SSOP/SSOPForm.vue"
 export default {
-    props: { apiResource: { type: String } },
     components: { SSOPForm },
     data: () => ({
         icon: "mdi-clipboard-list",
         title: "SOLICITUD DE HOSPITALIZACIÓN",
+        apiResource: "/hospitalizacion/solicitud",
         dialog: false,
         dialogWidth: "60rem",
         metaService: "getMetaCRUDOrdenHosp", //si es null no hace request
