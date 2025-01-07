@@ -144,8 +144,9 @@
                                     <v-btn class="font-custom control-label" :disabled="disable.Foraneo" small text
                                         @click="changeForaneo()" :readonly="readonly">
                                         <v-icon>
-                                            {{ form.Foraneo ? 'mdi-checkbox-marked-outline' :
-        'mdi-checkbox-blank-outline' }}
+                                            {{ form.Foraneo ?
+                                                'mdi-checkbox-marked-outline' :
+                                                'mdi-checkbox-blank-outline' }}
                                         </v-icon>
                                         Paciente Foráneo
                                     </v-btn>
@@ -234,6 +235,11 @@
                             <span style="font-size: 0.7rem;">{{ item.FechaDocumento }}</span>
                         </template>
 
+                        <template #TipoFinanciamiento="{ item }">
+                            <span style="font-size: 0.7rem;">{{ item.TipoFinanciamiento }}</span>
+                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.TipoFinanciamiento`)" />
+                        </template>
+
                         <template #AlmacenOrigen="{ item }">
                             <span style="font-size: 0.7rem;">{{ item.AlmacenOrigen }}</span>
                             <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.IdAlmacenOrigen`)" />
@@ -248,12 +254,7 @@
                                 <strong class="primary--text">({{ item.Item ?? index + 1 }})
                                 </strong> {{ item.Nombre }}
                             </span><br>
-                            <ErrorsMsg
-                                :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}`) || form.errors.get('Detalles')" />
-                            <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
-                                v-model="item.Nombre">
-                            </v-text-field> -->
+                            <ErrorsMsg :errors="detailError(item.idx_xyz)" />
                         </template>
 
                         <template #TipoSalidaBienInsumo="{ item }">
@@ -286,7 +287,8 @@
 
                         <template #Cantidad="{ item }">
                             <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                :background-color="detailsColor" v-model="item.Cantidad" @keyup="changeCantidad(item)"
+                                :background-color="(disable.DetallesCant || readonly) ? null : 'blue lighten-5'"
+                                v-model="item.Cantidad" @keyup="changeCantidad(item)"
                                 :readonly="disable.DetallesCant || readonly">
                             </v-text-field>
                         </template>
@@ -305,6 +307,7 @@
                 <v-spacer></v-spacer>
                 <strong>TOTAL: {{ form.Total }}</strong>
             </v-card-actions>
+            <VentaDetallesPorCuenta ref="VentaDetallesPorCuenta" @click:select="handleVentaDetail" />
         </template>
     </CDataForm>
 </template>
@@ -312,9 +315,11 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import BuscarMedicamento from './BuscarMedicamento.vue'
+import VentaDetallesPorCuenta from "./VentaDetallesPorCuenta.vue";
 export default {
     components: {
-        BuscarMedicamento
+        BuscarMedicamento,
+        VentaDetallesPorCuenta
     },
     data: () => ({
         title: "FORMULARIO NOTA DE INGRESO FARMACIA",
@@ -396,9 +401,10 @@ export default {
             let headers = [
                 { text: "N° Doc.", value: "DocumentoNumero", sortable: false, "width": "5rem" },
                 { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
+                { text: "T.Financ.", value: "TipoFinanciamiento", sortable: false, "width": "10rem" },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
-                { text: "Nombre Producto", value: "Nombre", sortable: false },
+                { text: "Nombre Producto", value: "Nombre", sortable: true },
                 { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
                 { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
@@ -523,7 +529,7 @@ export default {
         async handleBuscarMedicamento({ item }) {
             this.disable.DetallesHeaderAdd = true;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
-            if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
+            // if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,
@@ -654,8 +660,15 @@ export default {
             }
         },
         async searchCuenta() {
-            if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
-            await this.$refs.atencionFieldRef.search()
+            try {
+                this.form.busy = true;
+                if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
+                await this.$refs.atencionFieldRef.search()
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
         },
         async handleAtencion(item) {
             if (item.IdEstadoCuenta != 1) {
@@ -670,8 +683,15 @@ export default {
             this.disable.HC = true;
             if (this.form.IdTipoConcepto == 21) {
                 //DEVOLUCION PACIENTE
-                await this.findMovVentaDetallesPorCuenta();
+                // await this.findMovVentaDetallesPorCuenta();
+                this.$refs.VentaDetallesPorCuenta.open(item.IdCuenta);
             }
+        },
+        handleVentaDetail(detail) {
+            this.disable.Detalles = true;
+            this.disable.DetallesHeaderAdd = false;
+            this.form.Detalles.push(detail);
+            this.calcTotal();
         },
         handleVentasWithDetails(ventas) {
             this.disable.Detalles = true;
@@ -701,6 +721,7 @@ export default {
                     });
                 }
             }
+            this.calcTotal();
         },
         changeAlmacen(value) {
             this.clearForm();
@@ -828,19 +849,34 @@ export default {
 
         validateForm() {
             this.form.errors.clear();
-            let pass = true;
             //validate only one farmacia
+            let idsTipoFinan = this.form.Detalles.map(x => x.IdTipoFinanciamiento);
+            idsTipoFinan = [...new Set(idsTipoFinan)];
             this.form.Detalles.forEach(x => {
                 if (!this.isNull(x.IdAlmacenOrigen) && x.IdAlmacenOrigen != this.form.IdAlmacenDestino) {
                     this.form.errors.set(`Detalles.${x.idx_xyz}.IdAlmacenOrigen`, 'Debe ser igual que la farmacia destino');
-                    pass = false;
+                }
+                if (idsTipoFinan.length > 1) {
+                    this.form.errors.set(`Detalles.${x.idx_xyz}.TipoFinanciamiento`, 'Debe ser el mismo tipo de financiamiento');
                 }
             });
             if (this.action == 'delete' && this.isNull(this.form.IdMotivoAnulacion)) {
                 this.form.errors.set('IdMotivoAnulacion', 'El motivo de anulación es requerido');
-                pass = false;
             }
-            return pass;
+            if (this.form.Detalles.length === 0) {
+                this.form.errors.set('Detalles', 'Debe agregar al menos un producto');
+            }
+            return !this.form.errors.any();
+        },
+
+        detailError(idx) {
+            return this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.IdProducto`)
+                || this.form.errors.get(`Detalles.${idx}.IdTipoSalidaBienInsumo`)
+                || this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.FechaVencimiento`)
+                || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Total`)
         },
     },
 }

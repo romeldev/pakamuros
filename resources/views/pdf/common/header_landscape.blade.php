@@ -19,14 +19,15 @@
         <tr class="">
             <td width="15%" rowspan="3" class="border-bottom">
                 @if ($logoHospital)
-                    <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 60px;">
+                    <img src="{{ $logoHospital }}" alt="Logo" style="width: 65px; height: 60px;">
                 @endif
 
                
             </td>
             <td width="70%" class="text-center border-bottom">
                 <strong class="title">{{ $nombre}}</strong> <br>
-                <span class="">RUC : {{ $ruc }}</span> <br>
+                <span class="">TELÉFONO: {{ $telefono }}</span>
+                <span class="">| RUC: {{ $ruc }}</span> <br>
                 <span class="">{{$direccion}}</span> <br>
             </td>
             <td width="15%" class="border-bottom mr-0">

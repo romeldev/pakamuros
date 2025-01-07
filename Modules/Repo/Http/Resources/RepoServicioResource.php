@@ -16,6 +16,7 @@ class RepoServicioResource extends JsonResource
     {
         return [
             'IdServicio' => $this->IdServicio,
+            'IdDepartamento' => $this->IdDepartamento,
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdEspecialidad' => $this->IdEspecialidad,
             'Nombre' => $this->Nombre,
@@ -25,6 +26,11 @@ class RepoServicioResource extends JsonResource
             'FuaCodigoPrestacion' => $this->CodigoPrestacional? $this->CodigoPrestacional->FuaCodigoPrestacion: null,
             'EsObservacionEmergencia' => $this->EsObservacionEmergencia,
             'TipoEmergencia' => $this->TipoEmergencia,
+            'RegistraCondicionMaterna' => $this->RegistraCondicionMaterna,
+            'UsaModuloMaterno' => $this->UsaModuloMaterno,
+            'GeneraFuaEnBuzon' => $this->GeneraFuaEnBuzon,
+            'GeneraFuaEnCita' => $this->GeneraFuaEnCita,
+            'IdDepartamento' => $this->Especialidad->IdDepartamento,
         ];
     }
 }

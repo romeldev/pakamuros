@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Almacen\Models\SIGA;
+namespace Modules\SIGA\Models;
 
 use App\Traits\HasCompositePrimaryKey;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +10,7 @@ use Awobaz\Compoships\Compoships;
 class Almacen extends Model
 {
     use HasCompositePrimaryKey, Compoships;
-    protected $connection   = "sqlsrv_siga";
+    protected $connection   = "siga";
     protected $dateFormat   = 'd-m-Y H:i:s';
     public    $timestamps   = false;
     protected $table        = 'SIG_ALMACEN';

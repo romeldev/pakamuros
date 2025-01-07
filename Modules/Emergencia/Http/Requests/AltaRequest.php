@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
+use App\SIGH\Models\Maestra\TipoAlta;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AltaRequest extends FormRequest
@@ -22,23 +23,37 @@ class AltaRequest extends FormRequest
     public function rules()
     {
         $rules = [
+            'IdMedico' => 'required',
+            'IdServicio' => 'required',
+
             // VALIDA DATOS DE LA ATENCION
-            'IdDestinoAtencion' => 'required',
-            'IdTipoAlta' => 'required',
-            'IdCondicionAlta' => 'required',
-            'IdMedicoEgreso' => 'required',
+            'IdDestino' => 'required',
+            'IdTipo' => 'required',
+            'IdCondicion' => 'required',
+            'NroActaDef' => 'nullable',
 
             // diagnosticoEgreso
-            'DiagnosticosEgreso' => 'required|array|min:1',
-            'DiagnosticosEgreso.*.IdDiagnostico' => 'required',
-            'DiagnosticosEgreso.*.IdOrdenDx' => 'required',
-            'DiagnosticosEgreso.*.IdSubClasificacionDx' => 'required',
+            'Diagnosticos' => 'required|array|min:1',
+            'Diagnosticos.*.IdDiagnostico' => 'required',
+            'Diagnosticos.*.IdOrden' => 'required',
+            'Diagnosticos.*.SubClasificacion' => 'required',
+            // 'Diagnosticos.*.IdSubClasificacion' => 'required',
+            
+            
         ];
 
         if( in_array($this->IdDestinoAtencion, [24, 77, 78, 79])){
             $rules['IdTipoReferenciaDestino'] = 'required';
             $rules['IdEstablecimientoDestino'] = 'required';
             // $rules['NroReferenciaDestino'] = 'required';
+        }
+
+        if($this->IdTipo != TipoAlta::TRASLADO_HOPITALIZACION){
+            $rules['Pronostico'] = 'required';
+            $rules['Recomendaciones'] = 'required';
+            $rules['Enfermedad'] = 'required';
+            $rules['Procedimientos'] = 'required';
+            $rules['Tratamientos'] = 'required';
         }
 
         return $rules;

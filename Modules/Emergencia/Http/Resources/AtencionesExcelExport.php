@@ -22,7 +22,7 @@ class AtencionesExcelExport  implements FromView,WithEvents
     {
         return [
             AfterSheet::class => function (AfterSheet $event) {
-                $event->sheet->getStyle('AF2:BK2')->applyFromArray([
+                $event->sheet->getStyle('AF2:CQ2')->applyFromArray([
                     'font' => [
                         'bold' => true,
                         'color' => ['rgb' => '212529'],
@@ -39,10 +39,30 @@ class AtencionesExcelExport  implements FromView,WithEvents
                     ],
                     'alignment' => [
                         'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
-                        //'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+                        'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
                     ],
                 ]);
-                $event->sheet->getStyle('A3:BK3')->applyFromArray([
+                $event->sheet->getStyle('AF3:CI3')->applyFromArray([
+                    'font' => [
+                        'bold' => true,
+                        'color' => ['rgb' => '212529'],
+                    ],
+                    'fill' => [
+                        'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                        'startColor' => ['rgb' => '99ccff'],
+                    ],
+                    'borders' => [
+                        'allBorders' => [
+                            'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                            'color' => ['rgb' => '0000ff'],
+                        ],
+                    ],
+                    'alignment' => [
+                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                        'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+                    ],
+                ]);
+                $event->sheet->getStyle('A4:CQ4')->applyFromArray([
                     'font' => [
                         'bold' => true,
                         'color' => ['rgb' => '212529'],

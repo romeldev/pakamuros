@@ -2,9 +2,9 @@
 
 namespace Modules\CentroQuirurgico\Http\Resources;
 
-use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
+use Modules\CentroQuirurgico\Models\RQConfigLab;
+use Modules\Laboratorio\Models\v1\Examen;
 
 class AtencionShowResource extends JsonResource
 {
@@ -18,41 +18,78 @@ class AtencionShowResource extends JsonResource
     {
         return [
             // ATENCION
-            'IdAtencion' => $this->IdAtencion,
-            'IdCuenta' => $this->IdCuenta,
-            'FechaHoraIngreso' => $this->FechaHoraIngreso,
-            'IdServicioIngreso' => $this->IdServicioIngreso,
-            'ServicioIngreso' => $this->ServicioIngreso->Nombre,
-            'IdMedicoIngreso' => $this->IdMedicoIngreso,
-            'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
-            'IdEmpleadoMedicoIngreso' => $this->MedicoIngreso->Empleado->IdEmpleado,
-            'Edad' => $this->EdadText,
-            'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
-            'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
-            'TipoFinanciamiento' => $this->TipoFinanciamiento->Descripcion,
-            'FuenteFinanciamiento' => $this->FuenteFinanciamiento->Descripcion,
-
-            'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
-            'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
-
-            'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
-            'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
-
-            'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
-
-
-            // PACIENTE
-            'Paciente' => [
-                'IdPaciente' => $this->Paciente->IdPaciente,
-                'ApellidosNombres' => $this->Paciente->ApellidosNombres,
-                'NumeroHistoria' => $this->Paciente->NumeroHistoria,
-                'NumeroArchivo' => $this->Paciente->NumeroArchivo,
-                'FechaNacimiento' => $this->Paciente->FechaNacimiento? $this->Paciente->FechaNacimiento->format('Y-m-d') : null,
-                'Sexo' => $this->Paciente->Sexo->Descripcion,
-                'Telefono' => $this->Paciente->Telefono,
-            ],
-
-            'Programacion' => new ProgramacionShowResource($this->ProgramacionCqx),
+            'IdAtencion'                => $this->IdAtencion,
+            'IdCuenta'                  => $this->IdCuenta,
+            'IdPaciente'                => $this->IdPaciente,
+            'IdEspecialidadIngreso'     => $this->ServicioIngreso->Especialidad->IdEspecialidad,
+            'IdEspecialidadActual'      => $this->EstanciaActual->IdServicio,
+            'CuentaInfo'                => $this->InfoText,
+            'CuentaColor'               => $this->Cuenta->Estado->Color,
+            'Antecedentes'              => $this->antecedentes(),
+            'EF'                        => $this->examenFisico(),
+            'Laboratorio'               => $this->laboratorio(),
         ];
+    }
+
+    private function antecedentes()
+    {
+        return [
+            'Quirurgicos' => $this->Paciente->DatosAdicionales->antecedQuirurgico,
+            'Patologicos' => $this->Paciente->DatosAdicionales->antecedPatologico,
+            'Obstetricos' => $this->Paciente->DatosAdicionales->antecedObstetrico,
+            'Alergicos' => $this->Paciente->DatosAdicionales->antecedAlergico,
+            'Familiares' => $this->Paciente->DatosAdicionales->antecedFamiliar,
+            'Otros' => $this->Paciente->DatosAdicionales->antecedentes,
+        ];
+    }
+
+    private function examenFisico()
+    {
+        $examenFisico = $this->AtencionCe->CitaExamenClinicoJson;
+        return [
+            'General' => $examenFisico->General ?? null,
+            'Cardiovascular' => $examenFisico->Cardiovascular ?? null,
+            'Neurologico' => $examenFisico->Neurologico ?? null,
+            'Locomotor' => $examenFisico->Locomotor ?? null,
+            'Respiratorio' => $examenFisico->Respiratorio ?? null,
+            'Abdomen' => $examenFisico->Abdomen ?? null,
+            'Genitourinario' => $examenFisico->Genitourinario ?? null,
+            'Otros' => $examenFisico->Otros ?? null,
+        ];
+    }
+
+    private function laboratorio()
+    {
+
+        $values = array();
+        $configsLab = RQConfigLab::all();
+        $codigos = $configsLab->pluck('Codigo')->toArray();
+        $codigos = array_reduce($codigos, 'array_merge', array());
+        $closure = function ($query) use ($codigos) {
+            $query->whereHas('Plantilla', function ($query) use ($codigos) {
+                $query->whereIn('CodigoInterno', $codigos);
+            });
+        };
+        $examenes = Examen::query()
+            ->whereHas('Orden', function ($query) {
+                $query->where('IdPaciente', $this->IdPaciente);
+            })
+            ->whereHas('Pruebas', $closure)
+            ->with(['Pruebas' => $closure])
+            ->orderBy('FechaCreacion', 'desc')
+            ->get();
+        $pruebas = $examenes->pluck('Pruebas')->flatten();
+        foreach ($configsLab as $config) {
+            $values[$config->Parametro] = ['Resultado' => null, 'FechaCreacion' => null];
+            $temps = $pruebas->filter(function ($item) use ($config) {
+                return  in_array(trim($item->Plantilla->CodigoInterno), $config->Codigo);
+            });
+            if ($temps->count() == 0) continue;
+            $values[$config->Parametro] = [
+                'Resultado' => $temps->first()->Resultado,
+                'FechaCreacion' => $temps->first()->FechaCreacion->format('d-m-Y H:i'),
+            ];
+        }
+        return $values;
     }
 }

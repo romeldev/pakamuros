@@ -8,6 +8,17 @@
             {{ paciente.ApellidosNombres || 'Nombre:' }} <br>
             Edad: {{ atencion.EdadText }} <br>
             Sexo: {{ paciente.Sexo }} <br>
+            <!-- Gestante: {{ (paciente.EsGestante == 1) ? 'Si' : (paciente.EsGestante == 0) ? 'No' : '-' }} <br> -->
+            <div v-if="paciente.Sexo !== 'Masculino'">
+                <div v-if="paciente.IdCondicionMaterna !== 2">
+ 
+                    Gestante: {{ 
+                        (paciente.IdCondicionMaterna == 1) ? 'Si' : 
+                        (paciente.IdCondicionMaterna == 0) ? 'No' : 
+                        (paciente.IdCondicionMaterna == 2) ? 'Puérpera' : '-' 
+                    }} <br>
+                </div>
+        </div>
             <span v-if="paciente.NroDocumento">
                 {{ paciente.DocIdentidad }}: {{ paciente.NroDocumento }} <br>
             </span>

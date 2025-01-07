@@ -1,17 +1,14 @@
 <template>
-    <div>
-        <v-btn @click="$refs.Firma.open()">FIRMAR</v-btn>
-        <Firma ref="Firma" />
+
+    <div class="ma-3">
+        <v-btn @click="openFirmaDigital">Open</v-btn>
+        <firma-digital ref="FirmaDigital" @signature:ok="handleSignatureOk" />
     </div>
 </template>
 
 <script>
-import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
-export default {
-    components: {
-        AdmisionForm
-    },
 
+export default {
     data() {
         return {
 
@@ -19,18 +16,26 @@ export default {
     },
 
     methods: {
-        
-    },
+        handleSignatureOk({docs}) {
+            console.log('Signature OK', docs)
+        },
 
-    mounted() {
-        this.$nextTick(() => {
-            this.$refs.AdmisionForm.open({
-                action: 'edit',
-                item: {
-                    IdAtencion: '631557'
+        openFirmaDigital() {
+            const config = {
+                onSignature: false, // Abre el formulario y se ejecuta la firma directamente
+                token: {
+                    meta: {
+                        docs: [
+                            { TipoReporte: 'FORMATO_CE', IdReporte: 780077, Source: 'http://pakamuros.test/externa/reportes/780077/formato' },
+                        ]
+                    },
+                    param: {
+                        oneByOne: true, // true: Firmar un documento a la vez (cuando hay varios documentos)
+                    }
                 }
-            })
-        })
+            }
+            this.$refs.FirmaDigital.open(config)
+        }
     }
 }
 </script>

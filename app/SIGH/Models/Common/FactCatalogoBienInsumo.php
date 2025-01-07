@@ -2,7 +2,11 @@
 
 namespace App\SIGH\Models\Common;
 
+use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
+use Modules\Common\Models\FactCatalogoBienesInsumosHosp;
+use Modules\Common\Models\FacturacionCatalogoPaquetes;
 
 class FactCatalogoBienInsumo extends ModelSIGH {
 
@@ -37,4 +41,9 @@ class FactCatalogoBienInsumo extends ModelSIGH {
         'TipoProductoSismed',
         'esPaquete',
     ];
+
+    public function productoBienesInsumosHosp()
+    {
+        return $this->belongsTo(CatalogoBienInsumoHosp::class);
+    }
 }

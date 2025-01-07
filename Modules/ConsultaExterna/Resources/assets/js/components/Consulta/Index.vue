@@ -10,6 +10,9 @@
             <v-col cols="12" class="col-border-top">
                 <ExamenFisico :form="form" :readonly="readonly" />
             </v-col>
+            <!-- <v-col cols="12" class="col-border-top">
+                <FuncionesFisiologicas :form="form" :readonly="readonly" />
+            </v-col> -->
             <v-col cols="12" class="col-border-top" v-if="atencion.Paciente.IdTipoSexo == 2">
                 <ExamenGestante :form="form" :readonly="readonly" />
             </v-col>
@@ -39,6 +42,7 @@ import Antecedentes from './Antecedentes.vue'
 import Anamnesis from './Anamnesis.vue'
 import ExamenFisico from './ExamenFisico.vue'
 import ExamenGestante from './ExamenGestante.vue'
+// import FuncionesFisiologicas from './FuncionesFisiologicas.vue'
 
 export default {
     props: {
@@ -51,6 +55,7 @@ export default {
         Anamnesis,
         ExamenFisico,
         ExamenGestante,
+        // FuncionesFisiologicas,
     },
 
     data() {
@@ -69,6 +74,7 @@ export default {
                     MotivoConsulta: null,
                     TiempoEnfermedad: null,
                     Relato: null,
+                    FuncionesBiologicas: null,
                 },
                 EF: {
                     General: null,
@@ -83,12 +89,21 @@ export default {
                 Gestante: {
                     IdCondicionMaterna: null,
                     AlturaUterina: null,
+                    FechaUltimaMenstruacion: null,
                     FechaProbableParto: null,
+                    FechaParto:null,
                     EdadGestacionalSemanas: null,
                     EdadGestacionalDias: null,
-                    FechaParto:null,
 
-                }
+                },
+                // FuncionesFisiologicas: {
+                //     Suenio: null,
+                //     Diuresis: null,
+                //     Hidratacion: null,
+                //     Deposiciones: null,
+                //     Alimentacion: null,
+                //     Catarsis: null,
+                // }
             }),
 
             formData: null,
@@ -127,6 +142,7 @@ export default {
                             MotivoConsulta: value.Anamnesis?.MotivoConsulta || '',
                             TiempoEnfermedad: value.Anamnesis?.TiempoEnfermedad || '',
                             Relato: value.Anamnesis?.Relato || '',
+                            FuncionesBiologicas: value.Anamnesis?.FuncionesBiologicas || '',
                         },
                         EF: {
                             General: value.EF?.General || '',
@@ -139,7 +155,8 @@ export default {
                             Otros: value.EF?.Otros || '',
                         },
                         Gestante: {
-                            IdCondicionMaterna: value.Gestante?.IdCondicionMaterna || null,
+                            IdCondicionMaterna: value.Gestante?.IdCondicionMaterna,
+                            FechaUltimaMenstruacion: value.Gestante?.FechaUltimaMenstruacion || null,
                             FechaProbableParto: value.Gestante?.FechaProbableParto || null,
                             FechaParto: value.Gestante?.FechaParto || null,
                             AlturaUterina: value.Gestante?.AlturaUterina || null,
@@ -147,6 +164,9 @@ export default {
                             EdadGestacionalDias: value.Gestante?.EdadGestacionalDias || null,
                         }
                     }
+
+                    console.warn(this.formData)
+
                     this.form.fill(JSON.parse(JSON.stringify(this.formData)))
                 }
             }

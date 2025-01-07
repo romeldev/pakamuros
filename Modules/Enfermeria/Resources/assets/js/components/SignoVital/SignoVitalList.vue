@@ -4,14 +4,14 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
+            <!-- <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
                 <v-icon left>mdi-chart-line</v-icon> Grafica
-            </v-btn>
+            </v-btn> -->
 
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickCrud('create')"
-                v-if="!readMode"
+                v-if="!readMode && !tieneAlta"
                 :disabled="!itemsLoaded"
             >
                 <v-icon small left>mdi-plus</v-icon> Nuevo
@@ -20,11 +20,9 @@
         <v-card-text class="pa-0">
             <v-data-table dense
                 :headers="headers"
-                :items="items"
+                :items="_sortedItems"
                 disable-filtering
-                disable-pagination
                 disable-sort
-                hide-default-footer
                 :loading="loading"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
@@ -48,13 +46,13 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdUsuario != $user().IdEmpleado">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdUsuario != $user().IdEmpleado">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
@@ -72,6 +70,7 @@
 
 <script>
 import SignosVitalesGrafica from './SignosVitalesGrafica.vue'
+import {mapState} from 'vuex'
 export default {
     props: {
         IdAtencion: { type: Number },
@@ -92,7 +91,7 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdSignoVital' },
-                { text: 'Fecha', value: 'Fecha' },
+                { text: 'F.Registro', value: 'Fecha' },
                 { text: 'Temp', value: 'Temp' },
                 { text: 'Presion', value: 'Presion' },
                 { text: 'Pulso', value: 'Pulso' },
@@ -101,8 +100,10 @@ export default {
                 { text: 'Sato2', value: 'Sato2' },
                 { text: 'Peso', value: 'Peso' },
                 { text: 'Talla', value: 'Talla' },
+                { text: 'Pab', value: 'Pab' },
+                { text: 'Servicio', value: 'Servicio' },
                 { text: 'Usuario', value: 'Usuario' },
-                { text: 'Evolucion', value: 'IdEvolucion' },
+                // { text: 'Evolucion', value: 'IdEvolucion' },
                 { text: '', value: 'actions' },
             ],
 
@@ -120,12 +121,24 @@ export default {
         // this.$nextTick(() => {
         //     this.$refs.SignosVitalesGrafica.open()
         // })
+
+
+    },
+
+    computed: {
+        _sortedItems() {
+            return this.items.slice().sort((a, b) => new Date(b.Fecha) - new Date(a.Fecha));
+        },
+
+        tieneAlta(){
+            return this.Atencion.TieneAlta
+        }
     },
 
     methods: {
         clickCrud(action='create', item=null, index=null){
             if(action=='create') {
-                item = [...this.items].sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
+                item = [...this.items].filter(sv => sv.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
                 // item = {
                 //     IdAtencion: this.IdAtencion,
                 //     Sato2: this.IdAtencion,
@@ -146,11 +159,12 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion
+                    IdAtencion: this.IdAtencion,
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
-                this.itemsLoaded = true
+                this.itemsLoaded = true     
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -171,9 +185,11 @@ export default {
         updateItem({action, item, index}){
             if(action=='create'){
                 this.items.unshift(item)
+                this.$emit('submited', { item: item, action : action })
             } else if(action=='delete'){
                 const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
                 this.items.splice(foundIndex, 1)
+                this.$emit('submited', { item: item, action : action })
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
                 this.items.splice(foundIndex, 1, item)

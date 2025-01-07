@@ -6,10 +6,12 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Especialidad;
 use Modules\Common\Models\Empleado;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use Modules\Common\Models\CatalogoEspecialidad;
+use Modules\Common\Models\HisColegio;
 
 class Medico extends ModelSIGH {
 
-    protected $table = 'Medicos';
+    protected $table = 'sigh.dbo.Medicos';
     protected $primaryKey = 'IdMedico';
 
     protected $fillable = [
@@ -57,5 +59,15 @@ class Medico extends ModelSIGH {
     public function programacionesMedicas()
     {
         return $this->hasMany(ProgramacionMedica::class, 'IdMedico', 'IdMedico');
+    }
+
+    public function especialidad()
+    {
+        return $this->belongsTo(CatalogoEspecialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
+    }
+
+    public function colegio()
+    {
+        return $this->belongsTo(HisColegio::class, 'idColegioHIS', 'IdColegio')->withDefault();
     }
 }

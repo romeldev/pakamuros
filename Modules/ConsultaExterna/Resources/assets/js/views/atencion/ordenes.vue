@@ -10,6 +10,7 @@
                 :IdServicio="atencion.IdServicioIngreso"
                 :items="recetasFarm"
                 :IdFarmacia="8"
+                :enablePrescriptor="enablePrescriptor"
             />
         </v-col>
         <!-- ApoyoDx -->
@@ -25,14 +26,23 @@
         </v-col>
         <!-- SolicitudesProcedimientos -->
         <v-col cols="12">
-            <SolicitudesProcedimientos ref="SolicitudesProcedimientos"
+            <v-card outlined>
+                <v-card-subtitle class="warning--text py-2">
+                    <v-icon color="warning" class="mr-2">mdi-alert</v-icon>
+                    <b>SOLICITUDES DE OTROS PROCEDIMIENTOS (No se agregan al FUA de la atención actual)</b>
+                </v-card-subtitle>
+                <v-card-text class="warning--text pb-0">
+                    Esta opción ya no se encuentra disponible. Usar la opcion de "SOLICITUDES - APOYO DX Y PROCEDIMIENTOS"
+                </v-card-text>
+            </v-card>
+            <!-- <SolicitudesProcedimientos ref="SolicitudesProcedimientos"
                 :readonly="readonly"
                 :IdCuenta="atencion.IdCuenta"
                 :diagnosticos="diagnosticos"
                 :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                 :IdPuntoCarga="atencion.IdPuntoCargaSI"
                 :items="solicitudesProcedimientos"
-            />
+            /> -->
         </v-col>
         <!-- OrdenTerapias -->
         <v-col cols="12">
@@ -47,6 +57,20 @@
                 :readMode="readonly"
             />
         </v-col>
+        <!-- Otras Actividades para His -->
+        <v-col cols="12" v-if="diagnosticos.length === 0 && atencion.HisProgramas">
+            <OtrasActividades ref="OtrasActividades"
+                :readonly="readonly"
+                :IdAtencion="atencion.IdAtencion"
+                :IdPaciente="atencion.IdPaciente"
+                :IdServicio="atencion.IdServicioIngreso"
+                :IdMedico="atencion.IdMedicoIngreso"
+                :items="OtrasActividades"
+                :Diagnosticos="diagnosticos"
+                :readMode="readonly"
+                :SubClasificacionesDx="SubClasificacionesDx"
+            />
+        </v-col>
     </v-row>
 </template>
 
@@ -56,6 +80,7 @@ import Recetas from '../../components/Receta/Index.vue'
 import ApoyoDx from '../../components/ApoyoDx/Index.vue'
 import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimiento/Index.vue'
 import OrdenTerapias from '@moduleReh/components/OrdenTerapia/Index.vue'
+import OtrasActividades from '@moduleHis/views/OtrasActividades.vue'
 
 export default {
     components: {
@@ -63,6 +88,7 @@ export default {
         ApoyoDx,
         SolicitudesProcedimientos,
         OrdenTerapias,
+        OtrasActividades
     },
 
     data() {
@@ -80,11 +106,18 @@ export default {
             solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
             ordenesTerapias: (state) => state.externa.atencion.ordenesTerapias,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
+            servicios: (state) => state.repo.maestras.servicios,
+            SubClasificacionesDx: state => state.repo.maestras.subclasificacionesDx, // agregado
+            OtrasActividades: state => state.externa.atencion.otrasActividades, //agregado
         }),
 
         readonly() {
-            const FechaAtencionValida =  this.atencionFechaExacta? (this.$moment().format('DD/MM/YYYY') == this.$moment(this.atencion.FechaHoraIngreso).format('DD/MM/YYYY')) : true
-            return !(this.atencion.IdMedicoIngreso === this.$user().IdMedico && this.$canItem('AtencionesCE', 'Modificar')===true && FechaAtencionValida)
+            return !this.ateCeEditable
+        },
+
+        enablePrescriptor() {
+            const servicio = this.servicios.find(x => x.IdServicio == this.atencion.IdServicioIngreso)
+            return servicio?.GeneraFuaEnBuzon===true
         },
     },
 }

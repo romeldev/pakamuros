@@ -14,8 +14,12 @@
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" md="1">
                         <VCheckbox3 v-model="form.idEstado" valueTrue="1" valueFalse="0" label="ESTADO"
+                            @keydown.enter="getData()"></VCheckbox3>
+                    </v-col>
+                    <v-col cols="12" md="1">
+                        <VCheckbox3 v-model="form.esFarmacia" valueTrue="1" valueFalse="0" label="ES FARMACIA"
                             @keydown.enter="getData()"></VCheckbox3>
                     </v-col>
                     <v-spacer></v-spacer>
@@ -34,6 +38,9 @@
                 </template>
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
+                </template>
+                <template #EsFarmacia="{ item }">
+                    <v-chip :color="item.EsFarmacia ? 'primary' : 'secondary'" label outlined small>{{ item.EsFarmacia ? 'SI' : 'NO' }}</v-chip>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" :permissions="permissions">
@@ -58,7 +65,8 @@ export default {
         form: new Form({
             descripcion: null,
             codigoSISMED: null,
-            idEstado: null
+            idEstado: null,
+            esFarmacia: null,
         }),
         meta: [],
         headers: [
@@ -71,6 +79,7 @@ export default {
             { text: 'Hora Reg.', value: 'RegenerarHora' },
             { text: 'Estado Reg.', value: 'RegenerarEstadoText' },
             { text: 'Estado', value: 'Estado' },
+            { text: 'Es Farmacia', value: 'EsFarmacia' },
             { text: '', value: 'actions', width: '2rem' },
         ],
     }),

@@ -129,16 +129,23 @@ export default {
 
             programacion: null,
             item: null,
-            estadoModal: false
+            action: false, // si es falso no se llego a registrar la accion y libera el cupo | si es true se llego a realizar la accion y el cupo se libera desde el mismo registro
 
         }
     },
 
-    mounted(){
-        //console.log('programacion::'+this.programacion);
+    created(){
+        window.addEventListener('beforeunload', this.handleBeforeUnload);
     },
 
     methods: {
+
+        async handleBeforeUnload(event) {
+            
+            if(!this.action && this.item) await this.ocuparLiberarCupo(this.item,'cerrar')
+            Echo.leave("cita");
+            Echo.leave("cupo");
+        },
         
         mostrarMensaje(item){
             let mensaje = ''
@@ -165,13 +172,21 @@ export default {
         },
 
         async onSelect(data) {
-            await this.transferirCita(data);
+            if (data.IdRecetaV) {
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: "",
+                    message: 'La Cita tiene una atención vinculada',
+                    callback: () => {
+                        this.transferirCita(data);
+                    },
+                });
+            }else await this.transferirCita(data);
         },
 
         async open(programacion, item) {
             this.programacion = programacion
             this.item = item
-            this.estadoModal = false
+            this.action = false
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -179,7 +194,7 @@ export default {
 
         async close() {
    
-            if(!this.estadoModal)  await this.lanzarEvento(this.item,'cerrar')
+            if(!this.action)  await this.ocuparLiberarCupo(this.item,'cerrar')
             this.form.clear()
             this.form.reset()
             this.dialog = false
@@ -187,15 +202,18 @@ export default {
             this.page = 1
             this.pageCount = 0
         },
-        async lanzarEvento(item,action){
+        async ocuparLiberarCupo(item,action){
             try {
                 await axios.post(`/externa/admisiones/evento/message`,{
-                    formData: { ...item, 'action':action }
+                    ...item, 'action':action
                 })
-                this.estadoModal = true
+                this.action = true
             } catch (error) {
                 console.error(error)
-                this.$toast('info', 'Cupo Ocupado!!')
+                this.$toast("error", error.message);
+                if (error.response && error.response.status == 419) {
+                    window.location.reload(true);
+                }           
             }
         },
 
@@ -205,16 +223,19 @@ export default {
                     cita: cita,
                     cupo: this.item
                 })
-                if (data.message != '') {
-                    this.$toast('info', data.message)
-                    
-                }else {
-                    this.estadoModal = true // para que al momento del close() no llame a await this.lanzarEvento(this.item,'cerrar')
-                    this.close()
-                }
+  
+                this.action = true // para que al momento del close() no llame a await this.ocuparLiberarCupo(this.item,'cerrar')
+                this.close()
                 
             } catch (error) {
-                console.log(error);
+                if (error.response && error.response.status == 422) {
+                    let errors = error.response.data.errors                 
+                    this.$toast("info", errors.reprogramacion[0]);
+                }else{
+                    this.$toast("error", error.message);
+                    console.log(error);
+                }
+                
             }
         },
 
@@ -234,9 +255,7 @@ export default {
                 this.items = data.data
 
                 this.pageCount = data.data.length==0? 0: data.meta.last_page
-                /*if (this.items.length == 1) {
-                    this.onSelect(this.items[0])
-                }*/
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al obtener los datos')

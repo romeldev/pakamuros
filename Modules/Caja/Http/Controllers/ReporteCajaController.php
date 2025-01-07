@@ -3,6 +3,7 @@
 namespace Modules\Caja\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Services\TicketGenerator;
 use Modules\Caja\Models\Caja;
 use Barryvdh\DomPDF\Facade as PDF;
 use Illuminate\Http\Request;
@@ -175,7 +176,7 @@ class ReporteCajaController extends Controller
         $collection = $collection->groupBy([['NombreCajero'], ['tipo_origen'], ['DescripcionTipo']]);
 
         //dd($collection);
-
+        /*
         $format_pdf = "ticket";
         $width = 78;
         $margin_right = 10;
@@ -197,7 +198,11 @@ class ReporteCajaController extends Controller
         $html = $vista->render();
         $pdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
         $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);
-        $pdf->output('', 'I');
+        $pdf->output('', 'I');*/
+        $mpdf = mpdfclass(["margin_top" => 22]);
+        $mpdf->loadHeaderView('pdf.common.header_landscape');
+        $mpdf->loadView('caja.reporte.diario_caja.pdf_diario_caja_caja', compact('cabecera', 'collection'));
+        return $mpdf->stream();
     }
     public function pdf_reporte_diario_cajero($idCajaGestion, $format_pdf)
     {
@@ -218,6 +223,7 @@ class ReporteCajaController extends Controller
             ->groupBy('Codigo', 'NombreProducto', 'Cantidad', 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
             ->select('Codigo', 'NombreProducto', DB::raw('sum(cantidad) as Cantidad'), 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
             ->orderBy('TipoOrigen', 'desc')->get();
+        // dd($productos->toArray());
         $productosColeccion = $productos->groupBy('TipoOrigen');
 
         //update razon social
@@ -233,41 +239,17 @@ class ReporteCajaController extends Controller
             return $item->groupBy('DescripcionTipo');
         });
 
-        $width = 78;
-        $margin_right = 4;
-        $margin_left = 4;
-        $path_css = asset('css/style_pdf_print.css');
-        $stylesheet = file_get_contents($path_css);
         if ($format_pdf === 'a4') {
-            $margin_right = 10;
-            $margin_left = 10;
-            $pdf = new Mpdf([
-                'mode' => 'utf-8',
-                //'format' => [$width, 110],
-                'margin_top' => 7,
-                'margin_right' => $margin_right,
-                'margin_bottom' => 20,
-                'margin_left' => $margin_left
-            ]);
-
             $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-            $pdf->SetFooter('{DATE d-m-Y h:i A}|' . $usuarioGenera . '|{PAGENO}/{nbpg}');
-            $vista = view('caja.reporte.diario_caja.pdf_diario_caja_cajero', compact('cabecera', 'collection', 'productosColeccion'));
-        } else {
-            $pdf = new Mpdf([
-                'mode' => 'utf-8',
-                'format' => [$width, 110],
-                'margin_top' => 0,
-                'margin_right' => $margin_right,
-                'margin_bottom' => 0,
-                'margin_left' => $margin_left
-            ]);
-            $vista = view('caja.reporte.diario_caja.pdf_diario_caja_cajero_ticket', compact('cabecera', 'collection'));
-        }
+            $mpdf = mpdfclass(["margin_top" => 22]);
+            $mpdf->loadHeaderView('pdf.common.header_landscape');
+            $mpdf->getMpdf()->SetFooter("| $usuarioGenera |");
+            $mpdf->loadView('caja.reporte.diario_caja.pdf_diario_caja_cajero', compact('cabecera', 'collection', 'productosColeccion'));
+            return $mpdf->stream();
 
-        $html = $vista->render();
-        $pdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
-        $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);
-        $pdf->output('', 'I');
+        }else {
+            $view = view('caja.reporte.diario_caja.pdf_diario_caja_cajero_ticket', compact('cabecera', 'collection'))->render();
+            return TicketGenerator::make($view, 80, 90);
+        }
     }
 }

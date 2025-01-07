@@ -10,8 +10,9 @@
 
         :IdEvolucion="evolucion.IdEvolucion"
 
-        :readMode="!esEvolucionActual"
+        :readMode="!evoEmEditable"
         :IdFarmacia="_IdFarmacia"
+        :evoluciones="evoluciones"
     />
 </template>
 
@@ -54,19 +55,13 @@ export default {
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
         }),
 
-        esEvolucionActual(){
-            const esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico
-            const esEvolucionActual = this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion
-            return esEvolucionActual && esMedicoDeEvolucion
-        },
-
         _IdFarmacia() {
             const evoServicio =  this.servicios.find(x => x.value == this.evolucion.IdServicio)
             if(evoServicio?.TipoEmergencia == 1) { // EMERGENCIA ADULTO
                 return 211 //FARMACIA 6 - EMERGENCIA (NUEVA) - SISMED
             } else if(evoServicio?.TipoEmergencia == 2) { // EMERGENCIA MADRE NINO
                 return 6 //FARMACIA 1 PRINCIPAL-SISMED
-            }
+            }//else return 8
         }
     },
 

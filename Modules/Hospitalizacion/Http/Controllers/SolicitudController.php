@@ -6,63 +6,33 @@ use App\Models\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Hospitalizacion\Entities\HospDiagnosticoSolicitud;
 use Modules\Hospitalizacion\Entities\HospSolicitud;
 use Modules\Hospitalizacion\Http\Requests\HospSolicRequest;
 use Modules\Hospitalizacion\Http\Resources\HospSolicResource;
-use Mpdf\Tag\B;
 
 class SolicitudController extends Controller
 {
-    public function filter()
+    public function index(Request $request)
     {
-        $meta = array();
-        $filter = "idTipoLocales='F' and idEstado=1";
-        return $meta;
-    }
-    //records
-    public function records(Request $request)
-    {
+        //VALIDATE IF HAVE BuscarTexto SHOULD HAVE BuscarPor
+        $request->validate(
+            ['BuscarPor' => $request->BuscarTexto ? 'required' : ''],
+            ['BuscarPor.required' => 'Debe seleccionar filtro de búsqueda']
+        );
         $per_page = $request->per_page ?? 10;
         $records = $this->getRecords($request);
         return HospSolicResource::collection($records->paginate($per_page));
     }
 
-    //getRecords
-    private function getRecords($request)
-    {
-        $periodo = (perdiodohelper($request->all()))->getPeriod('Y-m-d');
-        $d_start     = $periodo->start;
-        $d_end       = $periodo->end;
-        $query = HospSolicitud::with([
-            'paciente.TipoDocIdentidad', 'servicio', 'especialista',
-            'diagnosticosPivot.diagnostico',
-        ])
-            ->withCount('solicitudesSalaOperacion')
-            ->orderBy("fecha_hospitalizacion", "ASC");
-        $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
-        isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
-        isset($request->user_id) && $query->where('especialista_id', $request->user_id);
-        isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
-        isset($request->srv_dest_id) && $query->where('serv_dest_id', $request->srv_dest_id);
-        return $query;
-    }
     //store
     public function store(HospSolicRequest $request)
     {
         DB::beginTransaction();
         try {
             $orden = new HospSolicitud();
+
             $user_id = auth()->user()->IdEmpleado;
-            $request->merge(['especialista_id' => $user_id]);
-            $orden->fill($request->all());
-            $orden->save();
-            $diagnosticos = collect($request->diagnosticos)->map(function ($item) {
-                return new HospDiagnosticoSolicitud([
-                    'diagnostico_id' => $item['IdDiagnostico']
-                ]);
-            });
-            $orden->diagnosticosPivot()->saveMany($diagnosticos);
+            $orden->saveData($request);
             Auditoria::Registrar($user_id, 'hosp_solicitudes', 'Registrar', $orden->id, $request->ip());
             DB::commit();
             return response()->json(new HospSolicResource($orden));
@@ -76,25 +46,8 @@ class SolicitudController extends Controller
     {
         DB::beginTransaction();
         try {
-
             $user_id = auth()->user()->IdEmpleado;
-            // $solicitud->especialista_id = $user_id;
-            $solicitud->servicio_id = $request->servicio_id;
-            $solicitud->serv_dest_id = $request->serv_dest_id;
-            $solicitud->fecha_hospitalizacion = $request->fecha_hospitalizacion;
-            $solicitud->hora_hospitalizacion = $request->hora_hospitalizacion;
-            $solicitud->fecha_estimada_qx = $request->fecha_estimada_qx;
-            $solicitud->telefono_apoderado = $request->telefono_apoderado;
-            $solicitud->apoderado = $request->apoderado;
-            $solicitud->save();
-            //update diagnosticos
-            $solicitud->diagnosticosPivot()->delete();
-            $diagnosticos = collect($request->diagnosticos)->map(function ($item) {
-                return new HospDiagnosticoSolicitud([
-                    'diagnostico_id' => $item['IdDiagnostico']
-                ]);
-            });
-            $solicitud->diagnosticosPivot()->saveMany($diagnosticos);
+            $solicitud->saveData($request);
             Auditoria::Registrar($user_id, 'hosp_solicitudes', 'Editar', $solicitud->id, $request->ip());
             DB::commit();
             return response()->json(new HospSolicResource($solicitud));
@@ -109,9 +62,10 @@ class SolicitudController extends Controller
         $orden = (new HospSolicResource($orden))->resolve();
         $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A5", "title" => "ORDEN HOSPIZACION", 'orientation' => 'L']);
         $pdf->loadHeaderView('pdf.common.header_landscape');
-        //$pdf->loadFooterView('pdf.common.footer_landscape');
-        $pdf->loadView('hospitalizacion::pdf.orden', compact('orden'));
-        $pdf->addView('hospitalizacion::pdf.orden', compact('orden'));
+        $html = view('hospitalizacion::pdf.orden', compact('orden'))->render();
+        $pdf->loadHTML($html);
+        $pdf->loadHTML('<pagebreak>');
+        $pdf->loadHTML($html);
         return $pdf->stream();
     }
 
@@ -133,5 +87,39 @@ class SolicitudController extends Controller
             DB::rollback();
             return response()->json(['error' => $th->getMessage()], 422);
         }
+    }
+
+    //getRecords
+    private function getRecords($request)
+    {
+        $query = HospSolicitud::with([
+            'paciente.TipoDocIdentidad',
+            'servicio',
+            'especialista',
+            'atencion',
+            'diagnosticosPivot.diagnostico',
+        ])
+            ->withCount('solicitudesSalaOperacion')
+            ->when($request->BuscarTexto, function ($query, $value) use ($request) {
+                ($request->BuscarPor == 'NroCuenta') && $query->whereHas('atencion', function ($query) use ($value) {
+                    $query->where('IdCuentaAtencion', $value);
+                });
+                ($request->BuscarPor == 'NroDocumento') && $query->whereHas('paciente', function ($query) use ($value) {
+                    $query->where('NroDocumento', $value);
+                });
+                ($request->BuscarPor == 'NroHistoriaClinica') && $query->whereHas('paciente', function ($query) use ($value) {
+                    $query->where('NroHistoriaClinica', $value);
+                });
+                ($request->BuscarPor == 'ApellidosNombres') && $query->whereHas('paciente', function ($query) use ($value) {
+                    $query->LikeFullName($value);
+                });
+            })
+            ->orderBy("fecha_hospitalizacion", "ASC");
+        isset($request->user_id) && $query->where('especialista_id', $request->user_id);
+        isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
+        isset($request->srv_dest_id) && $query->where('serv_dest_id', $request->srv_dest_id);
+        isset($request->fechaInicio) && $query->whereDate('fecha_hospitalizacion', '>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('fecha_hospitalizacion', '<=', $request->fechaFin);
+        return $query;
     }
 }

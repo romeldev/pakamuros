@@ -19,19 +19,17 @@ class OrdenEvent implements ShouldBroadcastNow
     public $action;
     public $display_message;
     public $message;
+    public $userId;
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct(Int $orden_id, String $action, Int $user_id, $display_message = true, $message = null)
+    public function __construct(Int $IdOrden, String $action, Int $user_id, $display_message = true, $message = null)
     {
-        if ($action === 'Eliminar') {
-            $ordenTemp = $message;
-        } else {
-            $ordenTemp = Orden::find($orden_id);
-            $ordenTemp = OrdenListResources::make($ordenTemp)->resolve();
-        }
+
+        $ordenTemp = Orden::find($IdOrden);
+        $ordenTemp = OrdenListResources::make($ordenTemp)->resolve();
         $temp_user = User::find($user_id);
         $temp_mssg = "";
         switch ($action) {
@@ -74,6 +72,7 @@ class OrdenEvent implements ShouldBroadcastNow
         $this->action = $action;
         $this->display_message = $display_message;
         $this->message = $temp_user->Nombres . " " . $temp_user->ApellidoPaterno . " " . $temp_mssg;
+        $this->userId = $user_id;
     }
 
     /**

@@ -6,14 +6,20 @@ use App\Events\GenericEvent;
 use App\Services\Jasper;
 use App\Services\Procedure;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Http\Requests\AdmisionBuscarCuentaOrigenRequest;
+use Modules\Emergencia\Http\Requests\AdmisionBuscarTriajeIngresoRequest;
 use Modules\Emergencia\Http\Requests\AdmisionRequest;
+use Modules\Emergencia\Http\Resources\AdmisionBuscarTriajeResource;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
+use Modules\Emergencia\Models\Admision;
+use Modules\Emergencia\Models\Triaje;
 
 class AdmisionController extends Controller
 {
@@ -28,8 +34,16 @@ class AdmisionController extends Controller
             'Cuenta.UsuarioCrea',
             'Estado',
             'Fua',
+            'EstanciaActual.Servicio',
         ])
-        ->where('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS]) //emergencia
+        // ->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]) //emergencia
+
+        ->when($request->IdTipoServicio, function($query) use($request) {
+            $query->where('IdTipoServicio', $request->IdTipoServicio);
+        }, function($query){
+            $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]);
+        })
+
         ->where('EsPacienteExterno', '<>', 1)
         ->when($request->TipoFecha=='Ingreso' && $request->Fecha, function($query) use($request){
             return $query->whereDate('FechaIngreso', $request->Fecha);
@@ -58,31 +72,41 @@ class AdmisionController extends Controller
                 $ApellidosNombres = str_replace(" ", "", request()->BuscarTexto);
                 return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
             });
-        });
+        })
+        ;
 
         $data = $query->orderBy('FechaIngreso', 'desc')
 
         ->orderBy('HoraIngreso', 'desc')
-        ->paginate($request->itemsPerPage?? 10);
+        ->paginate($request->itemsPerPage?? 10)
+        // ->get()
+        ;
 
         return AtencionResource::collection($data);
     }
 
     public function store(AdmisionRequest $request)
     {
-
         Procedure::HomologarIdCuentaAtencion();
         DB::connection('sigh')->beginTransaction();
         try {
             $atencion = new AtencionAdmin();
             $atencion->saveData($request);
+            $estancia = $atencion->EstanciaActual;
 
             $payload =  [
                 'IdAtencion' => $atencion->IdAtencion,
                 'IdCuenta' => $atencion->IdCuenta,
-                'IdIngreso' => $atencion->triajeIngreso->IdIngreso,
-                'IdTriaje' => $atencion->triajeIngreso->IdTriaje,
-                'Mensaje' => 'Nueva admisión ('.$atencion->IdCuenta.') de emergencia para el triaje ('.$atencion->triajeIngreso->IdTriaje.')',
+                'IdIngreso' => $atencion->TriajeIngreso->IdIngreso,
+                'IdTriaje' => $atencion->TriajeIngreso->IdTriaje,
+                'Mensaje' => 'Nueva admisión ('.$atencion->IdCuenta.') de emergencia para el triaje ('.$atencion->TriajeIngreso->IdTriaje.')',
+
+                'IdEstanciaActual' => $estancia->IdEstancia,
+                'IdServicioActual' => $estancia->IdServicio,
+                'Recibido' => $estancia->Recibido,
+                'ServicioActual' => $estancia->Servicio->Nombre,
+                'IdMedicoRecibe' => $estancia->IdMedicoRecibe,
+                'MedicoRecibe' => $estancia->MedicoRecibe->Empleado->ApellidosNombres,
             ];
             GenericEvent::dispatch('auth', 'emergencia-nueva-admision', $payload);
             // return new AtencionResource($atencion);
@@ -98,7 +122,8 @@ class AdmisionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $atencion->updateData($request);
+            $atencion->saveData($request);
+            // $atencion->updateData($request);
             // return new AtencionResource($atencion);
             DB::connection('sigh')->commit();
             return new AtencionResource($atencion);
@@ -110,6 +135,12 @@ class AdmisionController extends Controller
 
     public function show(Atencion $atencion)
     {
+        $atencion->load([
+            'DiagnosticosIngreso.Orden',
+            'DiagnosticosIngreso.Tipo',
+            'DiagnosticosIngreso.Diagnostico',
+        ]);
+
         $data = new AtencionFormResource($atencion);
         return $data;
     }
@@ -222,5 +253,40 @@ class AdmisionController extends Controller
         $pdf->setOption('header-html', $viewHeader);
         $pdf->loadHTML($view);
         return $pdf->inline();
+    }
+
+    public function buscarTriajeIngreso(AdmisionBuscarTriajeIngresoRequest $request)
+    {
+        $admision = Admision::buildFromTriajeIngreso($request->IdTriaje);
+        return new AtencionFormResource($admision);
+    }
+
+    public function buscarCuentaOrigen(AdmisionBuscarCuentaOrigenRequest $request)
+    {
+        $admision = Admision::buildFromCuentaOrigen($request->IdCuenta);
+        return new AtencionFormResource($admision);
+
+    }
+
+    public function validarUnicoIngreso(Request $request){
+        if(!$request->IdPaciente){ // viene de emergencia ingreso
+            $paciente = Paciente::where('IdDocIdentidad',$request->IdDocIdentidad)
+                        ->where('NroDocumento', $request->NroDocumento)
+                        ->select('IdPaciente')
+                        ->first();
+            if(!$paciente) return response()->json(['exist'=> false, 'data' => null]);
+            $request['IdPaciente'] = $paciente->IdPaciente;
+            $request['IdTipoServicio'] = TipoServicio::CONSULTORIOS_EMERGENCIA;
+        }
+        $atencion = Atencion::with(['Cuenta'])
+                                ->where('IdPaciente', $request->IdPaciente)
+                                ->where('IdTipoServicio', $request->IdTipoServicio)
+                                ->whereDate('FechaIngreso', now()->format('Y-m-d'))
+                                ->orderBy('FechaIngreso', 'desc')
+                                ->select('IdAtencion','IdCuentaAtencion')
+                                ->first();
+        if($atencion) return response()->json(['exist'=> true, 'data' => $atencion]);
+        else return response()->json(['exist'=> false, 'data' => null]);
+
     }
 }

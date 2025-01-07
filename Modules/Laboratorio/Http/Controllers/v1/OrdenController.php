@@ -2,13 +2,18 @@
 
 namespace Modules\Laboratorio\Http\Controllers\v1;
 
-use App\SIGH\Models\Common\Atencion;
-use Hamcrest\Type\IsNumeric;
+use App\Classes\MPDFClass;
+use App\Events\Laboratorio\OrdenEvent;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
 use Modules\Laboratorio\Models\v1\Orden;
+use Modules\Laboratorio\Http\Requests\OrdenStoreRequest;
+use Modules\Laboratorio\Models\v1\Examen;
 
 class OrdenController extends Controller
 {
@@ -20,64 +25,158 @@ class OrdenController extends Controller
         return OrdenListResources::collection($data);
     }
 
-    public function test(Request $request)
+    public function store(OrdenStoreRequest $request)
     {
-        $records = Orden::with('receta')
-        ->where('TipoReferencia', 'N° Orden')
-        ->whereHas('receta', function ($q) {
-            $q->where('idEstado', 1);
-        })
-        ->whereNotNull('IdReceta')
-        ->orderBy('IdOrdenLaboratorio', 'desc')
-        ->get();
-        $errors = collect();
-        foreach ($records as $key => $row) {
-
-            $row->despacharReceta();
-            // if (ctype_digit($row->CodigoReferencia)) {
-            //     $row->IdReceta = $row->CodigoReferencia;
-            //     $row->save();
-            // }else{
-            //     $errors->push($row);
-            // }
+        try {
+            DB::beginTransaction();
+            $orden = (new Orden())->storeData($request);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            throw $th;
         }
-        return response()->json([
-            'message' => 'Registros actualizados',
-            'errors' => $errors->toArray()
-        ]);
+        return response()->json('Ok');
     }
 
-    public function fix()
+    public function update(Request $request, Orden $orden)
     {
-        // $records = Orden::where('Estado', 'Procesando')
-        //     ->limit(100)
-        //     ->orderBy('IdOrdenLaboratorio', 'desc')
-        //     ->get();
-
-        // foreach ($records as $record) {
-        //     $record->updateEstado();
-        // }
-
-        // return response()->json([
-        //     'message' => 'Estados actualizados'
-        // ]);
-        $updated = 0;
-        $records = Orden::whereHas('atencion', function ($q) {
-            $q->where('Atenciones.IdPaciente', '!=', DB::raw('OrdenesLaboratorio.IdPaciente'));
-        })
-            ->where('IdPaciente', '!=', 0)
-            ->orderBy('IdOrdenLaboratorio', 'desc')
-            ->get();
-        foreach ($records as $key => $value) {
-            $cuenta = Atencion::whereDate('FechaIngreso', $value->FechaCreacion)
-                ->where('IdPaciente', $value->IdPaciente)
-                ->first();
-            if (!$cuenta) continue;
-            $value->id_atencion = $cuenta->IdCuenta;
-            $value->save();
-            $updated++;
+        try {
+            DB::beginTransaction();
+            $orden->updateExamenes($request->examenes);
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            throw $th;
         }
-        dd($updated, $records->toArray());
+        return response()->json('Ok');
+    }
+
+    public function destroy(Orden $orden)
+    {
+        DB::beginTransaction();
+        try {
+            $ordenRes = $orden->anular();
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            throw $th;
+        }
+
+        return response()->json($ordenRes);
+    }
+
+    public function export(Orden $orden, Request $request)
+    {
+        $user = Auth::user();
+        $idexamen = $request->idexamen;
+        $customView = $request->custom_view;
+        $idArea = $request->idarea;
+
+        $usuarioGenera = $user->FullName;
+        $onlyView = $request->onlyview ?? 1;
+        $onlyView = (bool)$onlyView;
+        $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
+        $idOrden = $orden->IdOrdenLaboratorio;
+        $query = Examen::query()
+            ->where('IdOrdenLaboratorio', $idOrden)
+            ->haventParent()
+            ->with([
+                'childs.valido',
+                'childs.verifico',
+                'childs.pruebas',
+                'valido',
+                'verifico',
+                'area',
+                'pruebas',
+            ]);
+        if (!$canSeeCondifencial) {
+            $query = $query->HaventConfidenciales();
+        }
+        if ($idexamen) {
+            $query = $query->where('IdExamen', $idexamen);
+        }
+
+        if ($customView) {
+            $query = $query->where('Examenes.custom_view', $customView);
+        }
+
+        if ($idArea) {
+            $query = $query->where('Examenes.IdAreaLaboratorio', $idArea);
+        }
+
+        $tempQuery = clone $query;
+        $items = $tempQuery->haventCustomView()->get()->groupBy('area.Nombre');
+        $pdf = new MPDFClass();
+        if ($onlyView) {
+            $watermark = $user->generateWatermark();
+            $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
+        } else {
+            $pdf->getMpdf()->SetWatermarkImage(asset("img/hosp-svg.jpg"), 0.1, 'F', 'P');
+        }
+        $html = view('laboratorio::reports.pdf.orden.header', compact('orden'))->render();
+        $pdf->loadHeaderHtml($html);
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . "Generado por: " . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pageBreaker = true;
+        $cantSinPlantilla = count($items);
+        if ($cantSinPlantilla > 0) {
+            $html = view('laboratorio::reports.pdf.orden.exportarResultadoPorAreaMPDF', compact('orden', 'items'))->render();
+            $pdf->loadHTML($html);
+        }
+
+        $items = $query->haveCustomView()->get()->groupBy('area.Nombre', true);
+        $p_area = null;
+        $num = 0;
+        foreach ($items as $akey => $area) {
+            foreach ($area as $plkey => $plantilla) {
+                if ($p_area === $akey) {
+                    $num++;
+                } else {
+                    $num = 0;
+                }
+                if ($p_area === null) {
+                    $p_area = $akey;
+                } elseif ($p_area != $akey) {
+                    $p_area = $akey;
+                }
+                if ($cantSinPlantilla === 0 || $plantilla->child) {
+                    $pageBreaker = false;
+                } elseif (!$plantilla->child) {
+                    $pageBreaker = true;
+                }
+                $pdf->addView('laboratorio::reports.pdf.orden.custom_view.' . $plantilla->custom_view, compact('orden', 'plantilla', 'akey', 'area', 'num'), [], $pageBreaker);
+            }
+        }
+        return $pdf->stream("Orden_" . $orden->IdOrdenLaboratorio . ".pdf");
+    }
+
+    public function asociarPago(Request $request)
+    {
+        $request->validate([
+            'IdOrden' => 'required|integer',
+            'Serie' => 'required',
+            'Numero' => 'required'
+        ]);
+        $serie = $request->Serie;
+        $numero = cajaDocNumeroFormat($request->Numero);
+        $comprobante = CajaComprobantePago::where('NroSerie', $serie)
+            ->where('NroDocumento', $numero)
+            ->first();
+        if (!$comprobante) {
+            throw new \Exception('Comprobante no encontrado');
+        }
+        $exits = Orden::where('CodigoReferencia', $comprobante->ComprobanteFMT)->where('TipoReferencia', 'N° Boleta')->first();
+        if ($exits) {
+            throw new \Exception('Comprobante registrado en otra orden de laboratorio');
+        }
+        $orden = Orden::find($request->IdOrden);
+        $orden->CodigoReferencia = $comprobante->ComprobanteFMT;
+        $orden->TipoReferencia = 'N° Boleta';
+        $orden->Estado = 'Ingresado';
+        $orden->save();
+        event(new OrdenEvent($orden->IdOrdenLaboratorio, "ActualizoImpresion", auth()->id()));
+        return response()->json([
+            'message' => 'Pago asociado correctamente'
+        ]);
     }
 
     private function getData($request)
@@ -85,13 +184,21 @@ class OrdenController extends Controller
         $query = Orden::with([
             'TipoServicio',
             'Areas',
-            'CustomViews'
+            'CustomViews',
+            'FuenteFinanciamiento'
         ])
             ->orderBy('IdOrdenLaboratorio', 'desc');
 
+        isset($request->IdExamenPlantilla) && $query->whereHas('Examenes', function ($q) use ($request) {
+            $q->where('clave_e', $request->IdExamenPlantilla);
+        });
+        isset($request->NroDocumento) && $query->where('NroDocumento', $request->NroDocumento);
+        isset($request->IdServicio) && $query->where('IdServicio', $request->IdServicio);
         isset($request->Estado) && $query->where('Estado', $request->Estado);
         isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);
         isset($request->IdReceta) && $query->where('IdReceta', $request->IdReceta);
+        isset($request->Cuenta) && $query->where('id_atencion', $request->Cuenta);
+        isset($request->CodigoReferencia) && $query->where('CodigoReferencia', $request->CodigoReferencia);
         isset($request->ApellidosNombres) && $query->where('ApellidosNombres', 'like', '%' . $request->ApellidosNombres . '%');
         isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('fechaCreacion', '<=', $request->fechaFin);

@@ -1,0 +1,10 @@
+<?php
+
+
+Route::prefix('reporte')->group(function() {
+    Route::post('/catpre', 'ReporteController@catpre');
+
+    Route::get('/receta-medicamentos/{receta}', 'ReporteController@recetaMedicamentos');
+    Route::get('/receta-indicaciones/{receta}', 'ReporteController@recetaIndicaciones');
+    Route::get('/formato-ce/{atencion}', 'ReporteController@formatoCe');
+});

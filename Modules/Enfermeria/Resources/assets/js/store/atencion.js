@@ -23,7 +23,7 @@ export default {
         GET_APPNAME: (state) => state.appname,
 
         GET_ESTANCIA_ACTUAL: (state) => {
-            return state.estancias.at(0) ||{}
+            return [...state.estancias].sort((a, b) => b.Secuencia - a.Secuencia).at(0) || {}
         },
 
         GET_EVOLUCION_ACTUAL: (state) => {
@@ -46,6 +46,7 @@ export default {
 
         SET_ATENCION: (state, value) => {
             state.atencion = value
+            state.paciente = value.paciente
             state.atencionLoaded = true
         },
 

@@ -9,10 +9,6 @@
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
-
-
-
-
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()" tabindex="-1">
                     <v-icon>mdi-close</v-icon>
@@ -42,165 +38,248 @@
                     </v-col>
                     <!-- CITA -->
                     <v-col cols="12" sm="6">
-                        <v-card outlined>
-                            <v-card-subtitle class="d-flex py-2">
-                                <b>CITA</b>
-                            </v-card-subtitle>
-                            <v-divider class="my-0"></v-divider>
-                            <v-card-text>
-                                <v-row>
-                                    <!-- IdTipoServicio -->
-                                    <v-col cols="12">
-                                        <v-select dense outlined
-                                            :items="meta.tiposServicios"
-                                            label="Tipo de servicio"
-                                            v-model="form.IdTipoServicio"
-                                            hide-details="auto"
-                                            :error="form.errors.has('IdTipoServicio')"
-                                            :error-messages="form.errors.get('IdTipoServicio')"
-                                            disabled
-                                        ></v-select>
-                                    </v-col>
-                                    <!-- IdOrigenAtencion -->
-                                    <v-col cols="12">
-                                        <v-select dense outlined
-                                            :items="meta.origenesAtencion"
-                                            label="Origen de atención"
-                                            v-model="form.IdOrigenAtencion"
-                                            hide-details="auto"
-                                            :error="form.errors.has('IdOrigenAtencion')"
-                                            :error-messages="form.errors.get('IdOrigenAtencion')"
-                                        ></v-select>
-                                    </v-col>
-                                    <!-- IdEspecialidad -->
-                                    <v-col cols="12">
-                                        <v-select dense outlined
-                                            :items="meta.especialidades"
-                                            label="Especialidad"
-                                            v-model="form.IdEspecialidad"
-                                            hide-details="auto"
-                                            :error="form.errors.has('IdEspecialidad')"
-                                            :error-messages="form.errors.get('IdEspecialidad')"
-                                            disabled
-                                        ></v-select>
-                                    </v-col>
-                                    <!-- IdServicioIngreso -->
-                                    <v-col cols="12">
-                                        <v-select dense outlined
-                                            :items="meta.servicios"
-                                            label="Servicio"
-                                            v-model="form.IdServicioIngreso"
-                                            hide-details="auto"
-                                            :error="form.errors.has('IdServicioIngreso')"
-                                            :error-messages="form.errors.get('IdServicioIngreso')"
-                                            disabled
-                                        ></v-select>
-                                    </v-col>
-                                    <!-- IdMedicoIngreso -->
-                                    <v-col cols="12">
-                                        <v-select dense outlined
-                                            :items="meta.medicos"
-                                            label="Profesional de la salud"
-                                            v-model="form.IdMedicoIngreso"
-                                            hide-details="auto"
-                                            :error="form.errors.has('IdMedicoIngreso')"
-                                            :error-messages="form.errors.get('IdMedicoIngreso')"
-                                            disabled
-                                        ></v-select>
-                                    </v-col>
-                                    <!-- FechaIngreso -->
-                                    <v-col cols="12">
-                                        <v-text-field dense outlined
-                                            type="date"
-                                            label="Fecha"
-                                            v-model="form.FechaIngreso"
-                                            hide-details="auto"
-                                            :error="form.errors.has('FechaIngreso')"
-                                            :error-messages="form.errors.get('FechaIngreso')"
-                                            disabled
-                                        ></v-text-field>
-                                    </v-col>
-                                    <!-- HoraInicio -->
-                                    <v-col cols="12" sm="6">
-                                        <v-text-field dense outlined
-                                            type="time"
-                                            label="Hora Inicio"
-                                            v-model="form.HoraInicio"
-                                            hide-details="auto"
-                                            :error="form.errors.has('HoraInicio')"
-                                            :error-messages="form.errors.get('HoraInicio')"
-                                            disabled
-                                        ></v-text-field>
-                                    </v-col>
-                                    <!-- HoraFin -->
-                                    <v-col cols="12" sm="6">
-                                        <v-text-field dense outlined
-                                            type="time"
-                                            label="Hora Fin"
-                                            v-model="form.HoraFin"
-                                            hide-details="auto"
-                                            :error="form.errors.has('HoraFin')"
-                                            :error-messages="form.errors.get('HoraFin')"
-                                            disabled
-                                        ></v-text-field>
-                                    </v-col>
-                                    <!-- IdProductoCita -->
-                                    <v-col cols="12">
-                                        <v-select dense outlined
-                                            :items="_tiposConsulta"
-                                            label="Tipo de consulta"
-                                            v-model="form.IdProductoCita"
-                                            hide-details="auto"
-                                            :error="form.errors.has('IdProductoCita')"
-                                            :error-messages="form.errors.get('IdProductoCita')"
-                                        ></v-select>
-                                    </v-col>
-                                    <!-- Edad -->
-                                    <v-col cols="12" sm="6">
-                                        <v-text-field dense outlined
-                                            label="Edad"
-                                            v-model="form.Edad"
-                                            hide-details="auto"
-                                            :error="form.errors.has('Edad')"
-                                            :error-messages="form.errors.get('Edad')"
-                                        ></v-text-field>
-                                    </v-col>
-                                    <!-- IdTipoEdad -->
-                                    <v-col cols="12" sm="6">
-                                        <v-select dense outlined
-                                            :items="meta.tiposEdad"
-                                            label="Tipo de edad"
-                                            v-model="form.IdTipoEdad"
-                                            hide-details="auto"
-                                            :error="form.errors.has('IdTipoEdad')"
-                                            :error-messages="form.errors.get('IdTipoEdad')"
-                                        ></v-select>
-                                    </v-col>
-                                </v-row>
-                            </v-card-text>
-                        </v-card>
+                        <v-row>
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2 justify-space-between">
+                                        <b>CITA</b>
+                                        <div>
+                                            <!-- Botón que muestra el valor de Cuenta -->
+
+                                            <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
+                                                CUENTA:
+                                                <span  >{{ form.IdCuenta }}</span>
+                                            </v-btn>
+
+
+
+                                            <!-- Botón que muestra el valor de Orden de pago -->
+                                            <v-btn outlined rounded x-small class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px" v-if="action !== 'create'">
+                                                O.P:
+                                                <span>{{ form.IdOrdenPago }}</span>
+
+                                            </v-btn>
+                                        </div>
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text>
+                                        <v-row>
+                                            <!-- IdTipoServicio -->
+                                            <v-col cols="12">
+                                                <v-select dense outlined
+                                                    :items="meta.tiposServicios"
+                                                    label="Tipo de servicio"
+                                                    v-model="form.IdTipoServicio"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdTipoServicio')"
+                                                    :error-messages="form.errors.get('IdTipoServicio')"
+                                                    disabled
+                                                ></v-select>
+                                            </v-col>
+                                            <!-- IdOrigenAtencion -->
+                                            <v-col cols="12">
+                                                <v-select dense outlined
+                                                    :items="meta.origenesAtencion"
+                                                    label="Origen de atención"
+                                                    v-model="form.IdOrigenAtencion"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdOrigenAtencion')"
+                                                    :error-messages="form.errors.get('IdOrigenAtencion')"
+                                                    disabled
+                                                ></v-select>
+                                            </v-col>
+                                            <!-- IdEspecialidad -->
+                                            <v-col cols="12">
+                                                <v-select dense outlined
+                                                    :items="meta.especialidades"
+                                                    label="Servicio"
+                                                    v-model="form.IdEspecialidad"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdEspecialidad')"
+                                                    :error-messages="form.errors.get('IdEspecialidad')"
+                                                    disabled
+                                                ></v-select>
+                                            </v-col>
+                                            <!-- IdServicioIngreso -->
+                                            <v-col cols="12">
+                                                <v-select dense outlined
+                                                    :items="meta.servicios"
+                                                    label="Consultorio"
+                                                    v-model="form.IdServicioIngreso"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdServicioIngreso')"
+                                                    :error-messages="form.errors.get('IdServicioIngreso')"
+                                                    disabled
+                                                ></v-select>
+                                            </v-col>
+                                            <!-- IdMedicoIngreso -->
+                                            <v-col cols="12">
+                                                <v-select dense outlined
+                                                    :items="meta.medicos"
+                                                    label="Profesional de la salud"
+                                                    v-model="form.IdMedicoIngreso"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdMedicoIngreso')"
+                                                    :error-messages="form.errors.get('IdMedicoIngreso')"
+                                                    disabled
+                                                ></v-select>
+                                            </v-col>
+                                            <!-- FechaIngreso -->
+                                            <v-col cols="12">
+                                                <v-text-field dense outlined
+                                                    type="date"
+                                                    label="Fecha"
+                                                    v-model="form.FechaIngreso"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('FechaIngreso')"
+                                                    :error-messages="form.errors.get('FechaIngreso')"
+                                                    disabled
+                                                ></v-text-field>
+                                            </v-col>
+                                            <!-- HoraInicio -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    type="time"
+                                                    label="Hora Inicio"
+                                                    v-model="form.HoraInicio"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('HoraInicio')"
+                                                    :error-messages="form.errors.get('HoraInicio')"
+                                                    disabled
+                                                ></v-text-field>
+                                            </v-col>
+                                            <!-- HoraFin -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    type="time"
+                                                    label="Hora Fin"
+                                                    v-model="form.HoraFin"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('HoraFin')"
+                                                    :error-messages="form.errors.get('HoraFin')"
+                                                    disabled
+                                                ></v-text-field>
+                                            </v-col>
+                                            <!-- IdProductoCita -->
+                                            <v-col cols="12">
+                                                <v-select dense outlined
+                                                    :items="_tiposConsulta"
+                                                    label="Tipo de consulta"
+                                                    v-model="form.IdProductoCita"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdProductoCita')"
+                                                    :error-messages="form.errors.get('IdProductoCita')"
+                                                    disabled
+                                                ></v-select>
+                                            </v-col>
+                                            <v-col cols="12">
+                               
+                                      </v-col>
+                                            
+                                            <!-- Edad -->
+                                            <!--v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    label="Edad"
+                                                    v-model="form.Edad"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Edad')"
+                                                    :error-messages="form.errors.get('Edad')"
+                                                ></v-text-field>
+                                            </v-col-->
+                                            <!-- IdTipoEdad -->
+                                            <!--v-col cols="12" sm="6">
+                                                <v-select dense outlined
+                                                    :items="meta.tiposEdad"
+                                                    label="Tipo de edad"
+                                                    v-model="form.IdTipoEdad"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdTipoEdad')"
+                                                    :error-messages="form.errors.get('IdTipoEdad')"
+                                                ></v-select>
+                                            </v-col-->
+                                        </v-row>
+                                    </v-card-text>
+                              
+                                </v-card>
+                                
+                            </v-col>
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        <b>TIPO ATENCIÓN</b>
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text class="pt-0">
+                                        <v-row class="align-center">
+                                            <v-col md="6">
+                                                <v-radio-group class="mt-2 custom-label"
+                                                    outlined
+                                                    hide-details="auto"
+                                                    v-model="form.IntraExtraMural"
+                                                    column
+                                                    :error="form.errors.has('IntraExtraMural')"
+                                                    :error-messages="form.errors.get('IntraExtraMural')"
+                                                    >
+                                                    <v-radio
+                                                        label="Intra mural"
+                                                        value="I"
+                                                        :disabled="action !='create'"
+                                                    ></v-radio>
+                                                    <v-radio
+                                                        label="Extra mural"
+                                                        value="E"
+                                                        :disabled="action !='create'"
+                                                    ></v-radio>
+                                                </v-radio-group>
+
+                                            </v-col>
+                                            <v-col md="4">
+                                                <v-checkbox dense
+                                                    v-if="form.IntraExtraMural == 'I'"
+                                                    class="custom-label"
+                                                    outlined
+                                                    hide-details="auto"
+                                                    v-model="form.Interconsulta"
+                                                    label="Interconsulta"
+                                                    :disabled="action !='create'"
+                                                    color="indigo"
+                                                ></v-checkbox>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col>
+
+                        </v-row>
+
                     </v-col>
+
                     <!-- FINANCIAMIENTO y REFERENCIA -->
                     <v-col cols="12" sm="6">
                         <v-row>
-                            <!-- FINANCIAMIENTO -->
+                            <!-- FINANCIAMIENTO   @click:accept="handleConsultaFiliacion"-->
                             <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>FINANCIAMIENTO</b>
 
                                         <v-spacer></v-spacer>
-                                        <ConsultaFiliacionSis
+                                        <div 
+                                        :style="{ pointerEvents: action !== 'create' ? 'none' : 'auto', opacity: action !== 'create' ? 0.5 : 1 }">
+                                        <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px"
                                             ref="ConsultaFiliacion"
                                             @click:accept="handleConsultaFiliacion"
                                             show-open-btn
+                                            :disabled="action !='create'"
+                                           
                                         />
+                                    </div>
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
                                             <!-- IdFuenteFinanciamiento -->
-                                            <v-col cols="12">
+                                            <v-col cols="6">
                                                 <v-select dense outlined
                                                     :items="meta.fuentesFinanciamiento"
                                                     label="Fuente de financiamiento"
@@ -213,10 +292,11 @@
                                                         form.Filiacion.IdSiaSis = null
                                                         form.Filiacion.CodigoAsegurado = null
                                                     }"
+                                                     :disabled="action !='create'"
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdTipoFinanciamiento -->
-                                            <v-col cols="12">
+                                            <v-col cols="6">
                                                 <v-select dense outlined
                                                     :items="_tiposFinanciamiento"
                                                     label="Tipo de financiamiento"
@@ -224,6 +304,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdTipoFinanciamiento')"
                                                     :error-messages="form.errors.get('IdTipoFinanciamiento')"
+                                                     :disabled="action !='create'"
                                                 ></v-select>
                                             </v-col>
                                             <v-col cols="12" v-if="form.IdFuenteFinanciamiento===3">
@@ -234,9 +315,7 @@
                                                     v-html="form.errors.get('Filiacion.FechaCaducidad')"
                                                 ></span>
                                             </v-col>
-
-                                            <!-- IdCuenta -->
-                                            <v-col cols="12" sm="6">
+                                            <!-- <v-col cols="12" sm="6" v-if="action !== 'create'">
                                                 <v-text-field dense outlined
                                                     label="Cuenta"
                                                     v-model="form.IdCuenta"
@@ -246,8 +325,31 @@
                                                     disabled
                                                 ></v-text-field>
                                             </v-col>
+                                            <v-col cols="12" sm="6" v-if="action !== 'create'">
+                                                <v-text-field dense outlined
+                                                    label="Orden de pago"
+                                                    v-model="form.IdOrdenPago"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdOrdenPago')"
+                                                    :error-messages="form.errors.get('IdOrdenPago')"
+                                                    show-open-btn
+                                                    disabled
+                                                ></v-text-field>
+                                            </v-col> -->
+
+                                            <!-- IdCuenta -->
+                                            <!--v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    label="Cuenta"
+                                                    v-model="form.IdCuenta"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdCuenta')"
+                                                    :error-messages="form.errors.get('IdCuenta')"
+                                                    disabled
+                                                ></v-text-field>
+                                            </v-col-->
                                             <!-- IdOrdenPago -->
-                                            <v-col cols="12" sm="6">
+                                            <!--v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
                                                     label="Orden de pago"
                                                     v-model="form.IdOrdenPago"
@@ -256,23 +358,24 @@
                                                     :error-messages="form.errors.get('IdOrdenPago')"
                                                     disabled
                                                 ></v-text-field>
-                                            </v-col>
+                                            </v-col-->
                                             <!-- NroExpediente -->
-                                            <v-col cols="12">
+                                            <!--v-col cols="12">
                                                 <v-text-field dense outlined
                                                     label="N° Expediente (Casos Especiales)"
                                                     v-model="form.NroExpediente"
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroExpediente')"
                                                     :error-messages="form.errors.get('NroExpediente')"
-                                                ></v-text-field>
-                                            </v-col>
+
+                                                    ></v-text-field>
+                                            </v-col-->
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
                             </v-col>
                             <!-- REFERENCIA -->
-                            <v-col cols="12">
+                            <v-col cols="12" v-if="!esDeNuestroEstab">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>REFERENCIA</b>
@@ -316,6 +419,7 @@
                                                     }"
                                                     :readonly="tieneIdReferencia"
                                                     :clearable="!tieneIdReferencia"
+                                                    :disabled="action !='create'"
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdEstablecimientoOrigen -->
@@ -329,19 +433,19 @@
                                                     :append-icon="form.IdTipoReferenciaOrigen? ( !tieneIdReferencia? 'mdi-magnify': null): null"
                                                     @click:append="openSearchEstablecimiento()"
                                                     readonly
-                                                    :disabled="!form.IdTipoReferenciaOrigen"
+                                                     :disabled="!form.IdTipoReferenciaOrigen || action != 'create'"
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- NroReferenciaOrigen -->
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
-                                                    label="Numero"
+                                                    label="Número"
                                                     placeholder="00000-00000"
                                                     v-model="form.NroReferenciaOrigen"
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroReferenciaOrigen')"
                                                     :error-messages="form.errors.get('NroReferenciaOrigen')"
-                                                    :disabled="!form.IdTipoReferenciaOrigen"
+                                                    :disabled="!form.IdTipoReferenciaOrigen || action != 'create'"
                                                     :readonly="tieneIdReferencia"
                                                 ></v-text-field>
                                             </v-col>
@@ -354,7 +458,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('FechaReferencia')"
                                                     :error-messages="form.errors.get('FechaReferencia')"
-                                                    :disabled="!form.IdTipoReferenciaOrigen "
+                                                    :disabled="!form.IdTipoReferenciaOrigen || action != 'create' "
                                                     :readonly="tieneIdReferencia"
                                                 ></v-text-field>
                                             </v-col>
@@ -367,9 +471,313 @@
                                     </v-card-text>
                                 </v-card>
                             </v-col>
+
+                            <!-- Tipo atencion -->
+                            <!-- <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        <b>TIPO ATENCIÓN</b>
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text class="pt-0">
+                                        <v-row class="align-center">
+                                            <v-col md="6">
+                                                <v-radio-group class="mt-2 custom-label"
+                                                    outlined
+                                                    hide-details="auto"
+                                                    v-model="form.IntraExtraMural"
+                                                    column
+                                                    :error="form.errors.has('IntraExtraMural')"
+                                                    :error-messages="form.errors.get('IntraExtraMural')"
+                                                    >
+                                                    <v-radio
+                                                        label="Intra mural"
+                                                        value="I"
+                                                        :disabled="action !='create'"
+                                                    ></v-radio>
+                                                    <v-radio
+                                                        label="Extra mural"
+                                                        value="E"
+                                                        :disabled="action !='create'"
+                                                    ></v-radio>
+                                                </v-radio-group>
+
+                                            </v-col>
+                                            <v-col md="4">
+                                                <v-checkbox dense
+                                                    v-if="form.IntraExtraMural == 'I'"
+                                                    class="custom-label"
+                                                    outlined
+                                                    hide-details="auto"
+                                                    v-model="form.Interconsulta"
+                                                    label="Interconsulta"
+                                                    :disabled="action !='create'"
+                                                    color="indigo"
+                                                ></v-checkbox>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col> -->
+                             <!-- DATOS SOLICITANTE -->
+                             <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        <b>SOLICITANTE</b>
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text >
+                                        <v-row class="align-center">
+                                            <v-col cols="12"  >
+                                                <v-text-field dense outlined
+                                                   type="text"
+                                                    label="Nombres Completos"
+                                                    v-model="form.NombreSolicitante"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('NombreSolicitante')"
+                                                    :error-messages="form.errors.get('NombreSolicitante')"
+                                                    @input="cleanNumbers"
+                                                    :disabled="action !='create'"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <v-col cols="12"  >
+                                                <v-text-field dense outlined
+                                                    v-mask="'############'"
+                                                    label="Teléfono"
+                                                    v-model="form.Telefono"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Telefono')"
+                                                    :error-messages="form.errors.get('Telefono')"
+                                                     maxlength="9"
+                                                     @input="validatePhone"
+                                                    :disabled="action !='create'"
+                                                ></v-text-field>
+                                             
+                                            </v-col>
+                                            <v-col cols="12"  >
+                                                <v-card outlined>
+                                                    <v-card-subtitle class="warning--text py-2">
+                                                        <v-icon color="warning" class="mr-2">mdi-alert</v-icon>
+                                                        <b>  Aviso: Los datos ingresados serán verificados y auditados regularmente. 
+                                                            Proporcionar información falsa podría derivar en sanciones.</b>
+                                                    </v-card-subtitle>
+                                                </v-card>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col>
+
                         </v-row>
                     </v-col>
+                </v-row>
+                <v-row>
+                    <!-- ATENCIÓN VINCULADA -->
+                    <v-col cols="12" v-if="form.GeneraOrden">
+                        <v-card outlined>
+                            <v-card-subtitle class="d-flex py-2">
+                                <b>ATENCIÓN VINCULADA</b>
+                                <v-btn color="info" x-small
+                                    @click="buscarReceta('ver')"
+                                    v-if="action !='create' && form.IdRecetaV"
+                                >
+                                    <v-icon small>mdi-table-eye</v-icon>
+                                </v-btn>
 
+                                <v-spacer></v-spacer>
+                            </v-card-subtitle>
+                            <v-divider class="my-0"></v-divider>
+                            <v-card-text class=pt-0>
+                                <v-tabs
+                                    v-model="tab"
+                                    align-tabs="center"
+                                    >
+                                    <v-tab>Orden</v-tab>
+                                    <v-tab v-if="form.OrdenExterna">Diagnósticos</v-tab>
+                                    <v-tab v-if="form.OrdenExterna">Procedimientos</v-tab>
+                                </v-tabs>
+                                <v-tabs-items v-model="tab">
+                                    <v-tab-item>
+                                        <v-row class="mt-2">
+                                            <v-col cols="12" class="pb-0">
+                                                <label>
+                                                    <input type="checkbox"
+                                                    @change="OrdenExterna"
+                                                    :disabled="action !='create'"
+                                                    v-model="form.OrdenExterna"  />
+                                                    Con orden externa
+                                                </label>
+                                            </v-col>
+                                            <v-col cols="12">
+                                                <v-text-field dense outlined
+                                                    label="N° Orden"
+                                                    v-model="form.IdRecetaV"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdRecetaV')"
+                                                    :error-messages="form.errors.get('IdRecetaV')"
+                                                    type="number"
+                                                    :disabled="action !='create' || form.OrdenExterna"
+                                                    @keyup.enter="buscarReceta('validar')"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <v-col cols="12" v-if="form.SincronizaLab == '1'">
+                                                <v-autocomplete  dense outlined
+                                                    :disabled="action !='create'"
+                                                    :items="meta.empleados"
+                                                    label="Usuario Toma Prueba"
+                                                    v-model="form.IdEmpleadoPrueba"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdEmpleadoPrueba')"
+                                                    :error-messages="form.errors.get('IdEmpleadoPrueba')"
+                                                ></v-autocomplete >
+                                            </v-col>
+                                            <v-col cols="12" v-if="form.SincronizaLab == '1'">
+                                                <label class="grey--text">Es programa </label>
+                                                <v-radio-group
+                                                    :disabled="action !='create'"
+                                                    class="mt-0"
+                                                    v-model="form.EsPrograma"
+                                                    row
+                                                    >
+                                                    <v-radio
+                                                        label="Si"
+                                                        value="1"
+                                                        >
+                                                    </v-radio>
+                                                    <v-radio
+                                                        label="No"
+                                                        value="0"
+                                                    ></v-radio>
+                                                </v-radio-group>
+                                            </v-col>
+                                        </v-row>
+                                    </v-tab-item>
+
+                                    <v-tab-item>
+
+                                        <v-row class="mt-1">
+                                            <!-- DIAGNOSTICOS -->
+                                            <v-col cols="12" sm="12">
+                                                <SelectDx
+                                                    ref="SelectDx"
+                                                    :IdFuenteFinanciamiento="form.IdFuenteFinanciamiento"
+                                                    @change="changeDiagnostico"
+                                                    return-object
+                                                    :disabled="action !='create'"
+                                                />
+                                                <error-message class="ml-2" :message="this.form.errors.get('Diagnosticos')"></error-message>
+                                            </v-col>
+                                        </v-row>
+                                        <v-data-table disable-sort disable-filtering hide-default-footer
+                                            v-if="form.Diagnosticos.length > 0"
+                                            :headers="headersDx"
+                                            :items="form.Diagnosticos"
+                                            :items-per-page="20"
+                                            class="mt-2">
+
+                                            <template v-slot:[`item.Nombre`]="{ item }">
+                                                <span>{{ item.Nombre.substring(0, 70) | capitalize }}</span>
+                                            </template>
+                                            <template v-slot:[`item.IdSubClasificacionDx`]="{ item, index }" >
+                                                <select
+                                                    :disabled="action !='create'"
+                                                    v-model="item.IdSubClasificacionDx"
+                                                    :class="{
+                                                        'input-cell': true,
+                                                        'input-invalid': form.errors.has(`Diagnosticos.${index}.IdSubClasificacionDx`)
+                                                    }"
+                                                >
+                                                    <option
+                                                        v-for="(x, key) in meta.subClasificacionDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)"
+                                                        :key="key"
+                                                        :value="x.value"
+                                                    >
+                                                        {{ x.text }}
+                                                    </option>
+                                                </select>
+                                            </template>
+
+                                            <template v-if="action =='create'" v-slot:[`item.delete`]="{ item }">
+                                                <v-btn icon color="red" @click="removeDxProc(item,'Dx')">
+                                                    <v-icon>mdi-delete</v-icon>
+                                                </v-btn>
+                                            </template>
+
+                                    </v-data-table>
+
+                                    </v-tab-item>
+
+                                    <v-tab-item>
+                                        <v-row class="mt-1">
+                                            <!-- PROCEDIMIENTOS -->
+                                            <v-col cols="12" sm="12">
+                                                <SelectProcedimiento label="Procedimiento"
+                                                v-if="form.IdTipoFinanciamiento && form.IdServicioIngreso"
+                                                    ref="SelectProcedimiento"
+                                                    :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                                                    :IdServicioIngreso="form.IdServicioIngreso"
+                                                    @change="changeProcedimiento"
+                                                    return-object
+                                                    :disabled="action !='create'"
+                                                />
+                                                <error-message class="ml-2" :message="this.form.errors.get('Procedimientos')"></error-message>
+                                            </v-col>
+                                        </v-row>
+                                        <v-data-table disable-sort disable-filtering hide-default-footer
+                                            v-if="form.Procedimientos.length > 0"
+                                            :headers="headersProc"
+                                            :items="form.Procedimientos"
+                                            :items-per-page="20"
+                                            class="mt-2">
+
+                                            <template v-slot:[`item.Nombre`]="{ item }">
+                                                <span>{{ item.Nombre.substring(0, 50) | capitalize }}</span>
+                                            </template>
+                                            <template v-slot:[`item.IdDiagnostico`]="{ item, index }" >
+                                                <select
+                                                    v-model="item.IdDiagnostico"
+                                                    :disabled="action !='create'"
+                                                    :class="{
+                                                        'input-cell': true,
+                                                        'input-invalid': form.errors.has(`Procedimientos.${index}.IdDiagnostico`)
+                                                    }"
+                                                >
+                                                    <option
+                                                        v-for="(x, key) in form.Diagnosticos"
+                                                        :key="key"
+                                                        :value="x.IdDiagnostico"
+                                                    >
+                                                        {{ x.Nombre }}
+                                                    </option>
+                                                </select>
+                                            </template>
+
+                                            <template v-slot:[`item.Cantidad`]="{ item, index }" >
+                                                <input
+                                                    v-model="item.Cantidad"
+                                                    :readonly="action !='create'"
+                                                    :class="{
+                                                        'input-cell': true,
+                                                        'input-invalid': form.errors.has(`Procedimientos.${index}.Cantidad`)
+                                                    }"
+                                                >
+                                                </input>
+                                            </template>
+
+                                            <template v-if="action =='create'" v-slot:[`item.delete`]="{ item }">
+                                                <v-btn icon color="red" @click="removeDxProc(item,'Proc')">
+                                                    <v-icon>mdi-delete</v-icon>
+                                                </v-btn>
+                                            </template>
+
+                                        </v-data-table>
+                                    </v-tab-item>
+
+                                </v-tabs-items>
+
+                            </v-card-text>
+                        </v-card>
+                    </v-col>
                     <v-col cols="12" class="py-0" v-if="_deleteErrors.length">
                         <v-alert text color="warning" class="mb-0">
                             <ul class="mb-0">
@@ -453,6 +861,7 @@
         />
 
         <ConsultaReferencia ref="ConsultaReferencia" can-select @click:select="handleConsultaReferencia" />
+        <RecetaVinculada ref="RecetaVinculada"/>
     </v-dialog>
 </template>
 
@@ -464,6 +873,10 @@ import InfoFiliacion from './InfoFiliacion.vue'
 import PrintTicket from './PrintTicket.vue'
 import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
 import AdmisionHistorial from './AdmisionHistorial.vue'
+import RecetaVinculada from './RecetaVinculada.vue'
+
+import SelectProcedimiento from '@moduleCE/components/Procedimiento/SelectProcedimiento.vue'
+import SelectDx from '@moduleCommon/components/Select/SelectDx.vue'
 
 export default {
     components: {
@@ -473,6 +886,9 @@ export default {
         PrintTicket,
         FuaForm,
         AdmisionHistorial,
+        RecetaVinculada,
+        SelectProcedimiento,
+        SelectDx
     },
     data() {
         return {
@@ -493,6 +909,8 @@ export default {
                 FechaIngreso: null,
                 HoraInicio: null,
                 HoraFin: null,
+                NombreSolicitante: null,
+                Telefono: null,
                 IdTipoEdad: null,
                 Edad: null,
                 IdFua: null, // (new)
@@ -547,7 +965,26 @@ export default {
                 IdProductoCita: null,
                 IdCita: null,
                 EsCitaAdicional: false,
+
+                //IdCuentaVinculada:null,
+                IdRecetaV:null,
+                IdEmpleadoPrueba: null,
+                EsPrograma: '0',
+                OrdenExterna: false,
+                SincronizaLab: null,
+                GeneraOrden:false,
+
+                Procedimientos: [],
+                Diagnosticos: [],
+
+                IntraExtraMural: 'I',
+                Interconsulta: null,
+
+
             }),
+
+            IdDiagnostico: null, //REVISAR
+            IdProducto: null, //REVISAR
 
             action: null,
 
@@ -561,6 +998,8 @@ export default {
                 tiposReferencia: [],
                 tiposEdad: [],
                 servicios: [],
+                empleados: [],
+                subClasificacionDx: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -573,13 +1012,27 @@ export default {
 
             itemAux: null, // pra websocket
             ocupado: null,
+            estadoCupo: false, // maneja estado cupo si fue liberado
+
+            tab: 0,
+
+            headersDx: [
+                { text: "Diagnóstico", value: "Nombre" },
+                { text: "Tipo", value: "IdSubClasificacionDx",align: "center" },
+                { text: "", value: "delete" },
+            ],
+            headersProc: [
+                { text: "Procedimiento", value: "Nombre" },
+                { text: "Diagnóstico", value: "IdDiagnostico", align: "center" },
+                { text: "Cant. Solicitada", value: "Cantidad", align: "center" },
+                { text: "", value: "delete" },
+            ],
+            IdClasificacionDx: 1,
         }
     },
 
-    mounted() {
-    },
     created(){
-        //this.websocket();
+        window.addEventListener('beforeunload', this.handleBeforeUnload);
     },
 
     computed: {
@@ -589,6 +1042,10 @@ export default {
 
         _codigoEstab() {
             return this.config.CodigoEstablecimiento
+        },
+
+        esDeNuestroEstab() {
+            return this.form.Filiacion.CodigoEstab == this.config.CodigoEstablecimiento //this.config.CodigoEstablecimiento
         },
 
         _tiposFinanciamiento() {
@@ -602,7 +1059,7 @@ export default {
         _deleteErrors() {
             let errors = []
 
-            const keys = ['Atencion', 'Consumos', 'Triaje']
+            const keys = ['Atencion', 'Consumos', 'Triaje', 'MovimientoHistoria', 'Cita']
 
             keys.forEach(key => {
                 if(this.form.errors.has(key)) {
@@ -622,22 +1079,73 @@ export default {
     },
 
     methods: {
+
+        async handleBeforeUnload(event) {
+            if(this.estadoCupo && this.itemAux) await this.ocuparLiberarCupo(this.itemAux,'cerrar')
+            Echo.leave("cita");
+            Echo.leave("cupo");
+        },
+    
+        cleanNumbers(event) {
+            // Eliminar los números del texto ingresado
+            this.form.NombreSolicitante = this.form.NombreSolicitante.replace(/[0-9]/g, '');
+            this.form.NombreSolicitante = this.form.NombreSolicitante.trim();
+        },
+        cleanPhoneInput() {
+            // Eliminar caracteres no numéricos (como - o +)
+            this.form.Telefono = this.form.Telefono.replace(/[^0-9]/g, '');
+        },
+        
+        validatePhone(value) {
+            const invalidNumbers = [
+                "0000000", // Fijo
+                "1234567", // Fijo
+                "1111111", // Fijo
+                "9999999", // Fijo
+                "2222222",
+                "3333333",
+                "4444444",
+                "5555555",
+                "6666666",
+                "7777777",
+                "8888888",
+                "000000000", // Móvil
+                "123456789", // Móvil
+                "111111111", // Móvil
+                "999999999", // Móvil
+            ];
+            // Limpiar cualquier carácter no numérico
+            let cleanedValue = value.replace(/[^0-9]/g, '');
+
+            // Verificar si el número está en la lista de números inválidos
+            if (invalidNumbers.includes(cleanedValue)) {
+                this.form.Telefono = ''; // Resetea si el número es inválido
+                return;
+            }
+
+            // // Validar que el número tenga entre 7 y 9 caracteres
+            if (cleanedValue.length  && cleanedValue.length ) {
+                this.form.Telefono = cleanedValue; // Asignar el número limpio si es válido
+            } else {
+                this.form.Telefono = ''; // Limpiar el campo si el número no es válido
+            }
+         
+        },
         goHojaFiliacion(IdPaciente) {
             window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
         },
-        
-        async lanzarEvento(item,action){
+
+        async ocuparLiberarCupo(item,action){
             try {
                 await axios.post(`${this.apiResource}/evento/message`,{
-                    formData: { ...item, 'action':action }
+                    ...item, 'action':action
                 })
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al eliminar cupo')
-            } finally {
-                this.loadingHistorial = false
             }
         },
+
         openBuscarReferencia() {
             const payload = {
                 IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
@@ -759,6 +1267,7 @@ export default {
             this.dialog = true
             this.action = action
             this.itemAux = item
+            this.estadoCupo = true
 
 
             if(action=='create') {
@@ -769,15 +1278,19 @@ export default {
 
             if(!this.loadedMeta) await this.getMeta()
             if(action==='create') {
-                
+
                 const programacion = await this.getProgramacion(item.IdProgramacion)
                 this.form.IdProgramacion = programacion.IdProgramacion
                 this.form.IdTipoServicio = programacion.IdTipoServicio
                 this.form.IdEspecialidad = programacion.IdEspecialidad
                 this.form.IdServicioIngreso = programacion.IdServicio
+                this.form.SincronizaLab = programacion.SincronizaLab
+                this.form.GeneraOrden = programacion.GeneraOrden
                 this.form.IdMedicoIngreso = programacion.IdMedico
                 this.form.FechaIngreso =  this.$moment(programacion.Fecha).format('YYYY-MM-DD')
                 this.form.HoraInicio = item.HoraInicio
+                this.form.NombreSolicitante = item.NombreSolicitante
+                this.form.Telefono = item.Telefono
                 this.form.HoraFin = item.HoraFin
                 this.form.EsCitaAdicional = false
                 this.form.IdOrigenAtencion = 10 // CE - Domicilio
@@ -789,7 +1302,7 @@ export default {
                 if( this._tiposConsulta.length > 0) {
                     this.form.IdProductoCita = this._tiposConsulta[0].value
                 }
-            }else {
+            } else {
                 const admision = await this.getAdmision(item.IdAtencion)
                 admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
                 admision.FechaReferencia = admision.FechaReferencia? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD'): null
@@ -800,13 +1313,14 @@ export default {
         },
         async close() {
             //elimino el cupo creado y lanzo websocket
-            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
-                await this.lanzarEvento(this.itemAux,'cerrar')
+            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {
+                await this.ocuparLiberarCupo(this.itemAux,'cerrar')
             }
             this.form.clear()
             this.form.reset()
             this.dialog = false
             this.historial = []
+            this.estadoCupo = false
         },
 
         async getHistorial(IdPaciente) {
@@ -906,7 +1420,7 @@ export default {
                 return fecha.isAfter(now, 'day')
             })
 
-            if(citasPosteriores.length > 0) { 
+            if(citasPosteriores.length > 0) {
                 //if(!confirm(message)) return
                 const message = `Existen ${citasPosteriores.length} CITAS mayores a HOY (color rojo). ¿Desea continuar?`
                 this.$store.dispatch("SHOW_CONFIRM", {
@@ -920,11 +1434,10 @@ export default {
                 await this.submit();
             }
 
-            
+
         },
 
         async submit() {
-
             try {
                 this.saving = true
                 this.form.clear()
@@ -958,14 +1471,159 @@ export default {
                 }
             } catch (error) {
                 this.$toast('error', error.message)
+                if(error.response && error.response.data && error.response.data.errors){
+                    this.errorTab(error.response.data.errors)
+                }
+
             } finally {
                 this.saving = false
             }
         },
+
+        errorTab(validationErrors){
+
+            for (const [field, messages] of Object.entries(validationErrors)) {
+                if(field == 'IdRecetaV' || field == 'IdEmpleadoPrueba'){
+                    this.tab = 0
+                    return
+                }
+                if(field.substring(0,4) == 'Diag'){
+                    this.tab = 1
+                    return
+                }
+                if(field.substring(0,4) == 'Proc'){
+                    this.tab = 2
+                    return
+                }
+            }
+        },
+
+        async buscarReceta(action){
+
+            try {
+                this.loading = true
+                const params = {
+                    IdRecetaV: this.form.IdRecetaV,
+                    IdPaciente: this.form.Paciente.IdPaciente,
+                    IdAtencion: this.form.IdAtencion,
+                    action: action
+                }
+                const {data} = await this.form.get(`/externa/receta-vinculada`, {params})
+
+                this.$refs.RecetaVinculada.open(data)
+            } catch (error) {
+                if (error.response && error.response.status != 422) {
+                    this.$toast("error", error.message);
+                }
+                console.error(error.message)
+            } finally {
+                this.loading = false
+            }
+
+        },
+
+        changeProcedimiento(data){
+
+            let proc = {
+                'IdProducto'    : null,
+                'Nombre'        : null,
+            }
+
+            if(data) {
+
+                const existe      = this.form.Procedimientos.findIndex(x => x.IdProducto == data.IdProducto)
+                if (existe >= 0) {
+                    this.$toast("info", "Procedimiento ya registrado")
+                    this.$refs.SelectProcedimiento.$refs.autocomplete.internalValue = null
+                    return
+                }
+                proc.IdProducto = data.IdProducto
+                proc.Nombre = data.Codigo+' '+data.Nombre
+                this.form.Procedimientos.push(proc)
+            }
+            this.$refs.SelectProcedimiento.$refs.autocomplete.internalValue = null
+
+
+
+        },
+
+        changeDiagnostico(data) {
+
+            let dx = {
+                'IdDiagnostico'    : null,
+                'Nombre'           : null,
+                'IdClasificacionDx': 1,
+            }
+
+            if(data) {
+
+                const existe      = this.form.Diagnosticos.findIndex(x => x.IdDiagnostico == data.IdDiagnostico)
+                if (existe >= 0) {
+                    this.$toast("info", "Diagnostico ya registrado")
+                    this.$refs.SelectDx.$refs.autocomplete.internalValue = null
+                    return
+                }
+                dx.IdDiagnostico = data.IdDiagnostico
+                dx.Nombre = data.Codigo+' '+data.Descripcion
+                this.form.Diagnosticos.push(dx)
+
+            }
+            this.$refs.SelectDx.$refs.autocomplete.internalValue = null
+        },
+
+        removeDxProc(item, tipo){
+
+            if (tipo == 'Dx') {
+                const index = this.form.Diagnosticos.findIndex(x => x.IdDiagnostico == item.IdDiagnostico)
+                if(index >= 0){
+                    this.form.Diagnosticos.splice(index, 1)
+                    const procedimiento = this.form.Procedimientos.find(x => x.IdDiagnostico == item.IdDiagnostico)
+                    if(procedimiento) procedimiento.IdDiagnostico = null
+                    this.$toast("info", "Diagóstico eliminado")
+                }
+            }
+            if(tipo == 'Proc'){
+                const index = this.form.Procedimientos.findIndex(x => x.IdProducto == item.IdProducto)
+                if(index >= 0){
+                    this.form.Procedimientos.splice(index, 1)
+                    this.$toast("info", "Procedimiento eliminado")
+                }
+            }
+
+        },
+
+        OrdenExterna(){
+            if(this.form.OrdenExterna) this.form.IdRecetaV = ''
+        }
+        // comentario prueba
     }
 }
 </script>
 
-<style>
+<style scoped>
+.input-cell {
+
+    width: 100% !important;
+    outline: 0 !important;
+
+    text-align-last:center !important;
+    background-color: #f1f1f1;
+}
+.input-cell:focus {
+        border: solid;
+        border-width: 1px !important;
+        border-color: #2B81D6 !important
+}
+
+.input-invalid {
+    border: solid;
+    border-width: 1px !important;
+    border-color: red !important
+}
+
+.custom-label >>> .v-label {
+    margin-bottom: 0 !important;
+}
 
 </style>
+

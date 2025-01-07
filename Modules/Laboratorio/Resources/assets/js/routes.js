@@ -10,4 +10,24 @@ export default [
         component: require('@moduleLab/components/resultados/ResultadoForm.vue').default,
         props: true
     },
+    {
+        path: "/spa/laboratorio/cargafua",
+        name: "laboratorio.cargafua",
+        component: require('./views/CargaFua/IndexView.vue').default,
+    },
+    {
+        path: "/spa/laboratorio/plantilla/examen",
+        name: "lab.plantilla.examen",
+        component: require('./views/ExamenPlantillaView.vue').default,
+    },
+    {
+        path: "/spa/laboratorio/plantilla/prueba",
+        name: "lab.plantilla.prueba",
+        component: require('./views/PruebaPlantillaView.vue').default,
+    },
+    {
+        path: "/spa/laboratorio/reportes/produccion",
+        name: "lab.reporte.produccion_area",
+        component: require('./views/reports/ProduccionArea.vue').default,
+    },
 ];

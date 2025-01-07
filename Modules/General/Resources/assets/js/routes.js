@@ -39,6 +39,12 @@ export default [
         //props: { clave: "FacturacionCatalogoServicios" },
     },
     {
+        path: "/spa/general/departamentos",
+        name: "general.departamentos",
+        component: require('./views/departamentos.vue').default,
+        //props: { clave: "FacturacionCatalogoServicios" },
+    },
+    {
         path: "/spa/general/tareas-programadas",
         name: "general.tareas-programadas",
         component: require('./views/TareaProgramadaView.vue').default,
@@ -47,6 +53,12 @@ export default [
         path: "/spa/general/tipos-empleados",
         name: "general.tipos-empleados",
         component: require('./views/tipos-empleados.vue').default,
+        props: { clave: "TiposEmpleados" },
+    },
+    {
+        path: "/spa/general/gestion-camas",
+        name: "general.gestion-camas",
+        component: require('./views/gestion-camas.vue').default,
         props: { clave: "TiposEmpleados" },
     },
     {

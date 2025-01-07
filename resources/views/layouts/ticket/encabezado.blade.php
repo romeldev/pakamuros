@@ -14,7 +14,7 @@
 
 <div class="text-center">
     @if ($logoHospital)
-        <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 100px;">
+        <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 90px;">
     @endif
     <!--img src="{{ asset('img/hosp-logo.jpg') }}" alt="Logo" style="width: 100px; height: 100px;"-->
     <div class="text-bold">{{ $nombre }}</div>

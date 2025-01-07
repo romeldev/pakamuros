@@ -3,25 +3,37 @@ export default [
         path: "/spa/common/seguridad/empleados",
         name: "common.seguridad.empleados",
         component: require('./views/seguridad/empleados.vue').default,
-        props: { clave: "Empleado" },
     },
     {
         path: "/spa/common/seguridad/roles",
         name: "common.seguridad.roles",
         component: require('./views/seguridad/roles.vue').default,
-        props: { clave: "Roles" },
-    },    
+    },
+    {
+        path: "/spa/common/seguridad/tokens",
+        name: "common.seguridad.tokens",
+        component: require('./views/seguridad/tokens/Index.vue').default,
+    },
+    {
+        path: "/spa/common/seguridad/auditoria",
+        name: "common.seguridad.auditoria",
+        component: require('./views/seguridad/auditoria.vue').default,
+    },
+
+
     {
         path: "/spa/common/ups",
         name: "common.ups",
         component: require('./views/ups.vue').default,
     },
+
+
     {
         path: "/spa/common/servicio",
         name: "common.servicio",
         component: require('./views/servicio.vue').default,
     },
-    {    
+    {
         path: "/spa/common/punto-carga",
         name: "common.puntoCarga",
         component: require('./views/PuntoCarga.vue').default,
@@ -49,4 +61,92 @@ export default [
         component: require('./views/establecimientos.vue').default,
         props: { clave: "Establecimientos" },
     },
+    {
+        path: "/spa/common/departamentos",
+        name: "common.departamentos",
+        component: require('./views/departamentos.vue').default,
+        props: { clave: "Departamentos" },
+    },
+    // REPORTES
+    {
+        path: "/spa/common/rpt/indicadores",
+        name: "rpt.indicadores",
+        component: require('./views/report/RptIndicadores.vue').default,
+    },
+    {
+        path: "/spa/common/hl7",
+        name: "hl7.test",
+        component: require('./components/hl7/Test.vue').default,
+    },
+
+    {
+        path: "/spa/common/condiciontrabajo",
+        name: "common.condiciontrabajo",
+        component: require('./views/condicion.vue').default,
+
+    },
+    {
+        path: "/spa/common/tipodocumento",
+        name: "common.tipodocumento",
+        component: require('./views/tipodocumento.vue').default,
+
+    },
+    {
+        path: "/spa/common/tipodiagnostico",
+        name: "common.tipodiagnostico",
+        component: require('./views/tipodiagnostico.vue').default,
+
+    },
+    // props: 6 modulos adicionales
+    {
+        path: "/spa/common/estadocomprobante",
+        name: "common.estadocomprobante",
+        component: require('./views/estadocomprobante.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/tipocomprobante",
+        name: "common.tipocomprobante",
+        component: require('./views/tipocomprobante.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/tiposorden",
+        name: "common.tiposorden",
+        component: require('./views/tiposorden.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/cajaturno",
+        name: "common.cajaturno",
+        component: require('./views/cajaturno.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/cajacaja",
+        name: "common.cajacaja",
+        component: require('./views/cajacaja.vue').default,
+        // props: { clave: "Especialidad" },
+    },
+    {
+        path: "/spa/common/numerodocumento",
+        name: "common.numerodocumento",
+        component: require('./views/numerodocumento.vue').default,
+        // props: { clave: "Especialidad" }, CajaNroDocumentoController
+    },
+    {
+         path: "/spa/common/factcatalogopaquete",
+         name: "common.factcatalogopaquete",
+        //  component: require('./views/ordenes.vue').default,
+         //component: require('./views/paquetes-medicamentos.vue').default,
+        component: require('./views/factcatalogopaquete.vue').default,
+    },
+    {
+        path: "/spa/common/nuevonuevo",
+        name: "common.nuevonuevo",
+       //  component: require('./views/ordenes.vue').default,
+        //component: require('./views/paquetes-medicamentos.vue').default,
+       component: require('./views/nuevonuevo.vue').default,
+    },
+
 ];

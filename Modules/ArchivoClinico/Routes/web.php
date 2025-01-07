@@ -35,18 +35,22 @@ Route::prefix('archivoclinico')->group(function () {
 
     Route::apiResource('movimiento-hc', 'MovimientoHCController'); //cambiar aqui
     Route::get('cita-asignada-list','MovimientoHCController@listCitasAsignadasFilter');// MovimientoHCController::class, 'listCitasAsignadasFilter');
-    Route::get('hospitalizacion-list','MovimientoHCController@listHospitalizacionFilter');
+    //Route::get('hospitalizacion-list','MovimientoHCController@listHospitalizacionFilter');
     Route::get('devolucion-hc','MovimientoHCController@devolucionHc');
     Route::get('movimiento-generico','MovimientoHCController@movimientoGenerico');
     Route::get('hc-last','MovimientoHCController@hcLast');
     Route::post('empleado-busq','MovimientoHCController@listEmpleadoFilter');
 
     Route::apiResource('archivero-hc','ArchiveroHCController');
-    Route::get('archivero-servicio','ArchiveroHCController@archiveroServiciosPaginate');
-    Route::get('servicios','ArchiveroHCController@archiveroServicios');
-
-
+    Route::get('archivero-servicio','ArchiveroHCController@archiveroServicios');
+    Route::get('archivero-servicio-all','ArchiveroHCController@archiveroServiciosAll');
 
     Route::get('pacientes/{paciente}/hoja-filiacion','PacienteController@hojaFiliacion');
+
+    Route::get('pacienteNN', 'PacienteNNController@buscarPacienteNN');
+    Route::get('paciente-asignado', 'PacienteNNController@buscarPacientePorHc');
+    Route::post('asignar-cuenta', 'PacienteNNController@asignarCuenta');
+
+    Route::get('seguimiento', 'SeguimientoController@listHistoriaClinica');
 
 });

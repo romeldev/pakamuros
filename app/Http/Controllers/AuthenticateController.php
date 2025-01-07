@@ -9,6 +9,7 @@ use Illuminate\Foundation\Auth\ThrottlesLogins;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\ValidationException;
 
@@ -131,9 +132,14 @@ class AuthenticateController extends Controller
      */
     protected function sendFailedLoginResponse(Request $request)
     {
-        throw ValidationException::withMessages([
-            'email' => [trans('auth.failed')],
-        ]);
+        // throw ValidationException::withMessages([
+        //     'email' => [trans('auth.failed')],
+        // ]);
+        return redirect()->back()
+            ->withInput($request->only('email', 'remember','in','out'))
+            ->withErrors([
+                'email' => Lang::get('auth.failed'),
+            ]);
     }
     /**
      * Log the user out of the application.

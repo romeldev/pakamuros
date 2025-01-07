@@ -1,21 +1,21 @@
 <template>
-    <div class="pa-3">
+    <div>
 
       <ResourceList
-              ref="ResourceList"   
+              ref="ResourceList"
           />
     </div>
   </template>
-  
+
   <script>
   import ResourceList from '../components/Cupos/CuposOcupadosList.vue'
-  
+
   export default {
       components:{
             ResourceList
       },
   }
   </script>
-  
+
   <style>
   </style>

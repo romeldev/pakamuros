@@ -24,8 +24,8 @@ class InventarioResource extends JsonResource
        $fechaModidicacion = Carbon::parse($this->FechaModificacion);
        $fechaCierre = Carbon::parse($this->FechaCierre);
        $fechaVencimiento = Carbon::parse($this->FechaVencimiento);
-  
-  
+
+
        //Datos de InventarioCabecera
 
        $inventarioCabeceras = InventarioCabecera::where('idInventario', $this->idInventario)->get();
@@ -43,20 +43,12 @@ class InventarioResource extends JsonResource
             'idInventario' => $this->idInventario,
             'idCabecera'=> $this->idCabecera,
             'idProducto' => $this->idProducto,
-         //   'codigo'=>$this->catalogoBienInsumo->Codigo,
-        //    'nombreProducto'=>$this->catalogoBienInsumo->Nombre,
             'Cantidad' => $this->Cantidad,
-         //   'nombreProducto' => $this->catalogoBienInsumo->Nombre,
-            
-           // 'codigo' => $this->catalogoBienInsumo->Codigo,
-         //   'tipoSalida' => $this->catalogoBienInsumo->idTipoSalidaBienInsumo,
-         
             'Precio' => $this->Precio,
             'Total' => $this->Total,
             'CantidadSaldo' => $this->CantidadSaldo,
             'CantidadFaltante' => $this->CantidadFaltante,
             'CantidadSobrante' => $this->CantidadSobrante,
-           // 'nombreProducto' => $this->catalogoBienInsumo->Nombre,
            ];
        }
 
@@ -67,14 +59,13 @@ class InventarioResource extends JsonResource
            $catalogoBienInsumo = $inventarioDetalle->catalogoBienInsumo;
            if ($catalogoBienInsumo) {
             $nombre = $catalogoBienInsumo->Nombre;
-          
+
            }
-       
+
            $inventarioCabeceraDetalleArray[] = [
                'idInventario' => $this->idInventario,
                'idProducto' => $this->idProducto,
                'Lote' => $this->Lote,
-               // 'FechaVencimiento' => $inventarioCabecerasDetalle->FechaVencimiento->format('d-m-Y H:i'),
                'FechaVencimiento' => $fechaVencimiento->format('Y-m-d'),
                'IdTipoSalidaBienInsumo' =>  $this->IdTipoSalidaBienInsumo,
              //  'ts' => $this->tipoSalida->tipo,
@@ -88,19 +79,6 @@ class InventarioResource extends JsonResource
                'EsHistoricoSaldo' => $this->EsHistoricoSaldo,
            ];
        }
-
-
-     
-
-    //    $catalogoBienInsumo = $this->InventarioCabecera->catalogoBienInsumo;
-    //    if ($catalogoBienInsumo) {
-    //     $nombre = $catalogoBienInsumo->Nombre;
-    //     $codigo = $catalogoBienInsumo->Codigo;
-    // } else {
-    //     // Manejar el caso en el que no hay relación o no se encuentra un objeto relacionado
-    //     $nombre = null;
-    //     $codigo = null;
-    // }
         return [
             'idInventario' => $this->idInventario,
             //'IdTipoServicio' => $this->IdTipoServicio,
@@ -122,7 +100,7 @@ class InventarioResource extends JsonResource
             'inventarioCabeceraDetalle' => $inventarioCabeceraDetalle,
             // 'nombreCatalogo' => $nombre,
             // 'codigoCatalogo' => $codigo,
-   
+
         ];
     }
 

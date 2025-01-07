@@ -31,6 +31,26 @@ export default [
         component: require('@moduleCE/views/reportes/his.vue').default,
     },
     {
+        path: "/spa/externa/reportes/citas",
+        name: "externa.reportes.citas",
+        component: require('@moduleCE/views/reportes/ReporteCitas.vue').default,
+    },
+    {
+        path: "/spa/externa/reportes/his-reporte",
+        name: "externa.reportes.his2",
+        component: require('@moduleHis/views/reportes/his.vue').default,
+    },
+    { // armar his
+        path: "/spa/externa/reportes/his-config",
+        name: "externa.reportes.hisConfig",
+        component: require('@moduleHis/views/HisConfig.vue').default,
+    },
+    { // atenciones hiseadas
+        path: "/spa/externa/reportes/his-atenciones",
+        name: "externa.reportes.his.atenciones",
+        component: require('@moduleHis/views/HisAtenciones.vue').default,
+    },
+    {
         path: "/spa/externa/atenciones",
         name: "externa.atenciones",
         component: require('@moduleCE/views/atenciones').default,

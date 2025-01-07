@@ -47,7 +47,13 @@
                                     </v-list-item-content>
 
                                     <v-list-item-action>
-                                        <v-chip outlined x-small> DX: {{ diagnostico(detalle.IdDiagnostico).Codigo }}</v-chip>
+                                        <div>
+                                            <v-chip outlined x-small> DX: {{ diagnostico(detalle.IdDiagnostico).Codigo }}</v-chip>
+    
+                                            <!-- <v-btn small icon color="warning" title="Receta especial estupefacientes y psicotropicos" @click="goRecetaPsico(item.IdReceta, detalle.IdItem)">
+                                                <v-icon>mdi-file-certificate-outline</v-icon>
+                                            </v-btn> -->
+                                        </div>
                                     </v-list-item-action>
                                 </v-list-item>
 
@@ -106,6 +112,18 @@
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
+                            <!-- <v-list-item @click="$showReport(`receta-medicamentos/${item.IdReceta}`)">
+                                <v-list-item-title>
+                                    <v-icon left color="red darken-3">mdi-file-pdf-box</v-icon>
+                                    Receta
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="$showReport(`receta-indicaciones/${item.IdReceta}`)">
+                                <v-list-item-title>
+                                    <v-icon left color="red darken-3">mdi-file-pdf-box</v-icon>
+                                    Indicaciones
+                                </v-list-item-title>
+                            </v-list-item> -->
                         </v-list>
                     </v-menu>
                 </template>
@@ -159,6 +177,11 @@ export default {
     },
 
     methods: {
+        goRecetaPsico(IdReceta, IdItem) {
+            const codigo = `${IdReceta}-${IdItem}`
+            window.open(`/common/receta-psico/${codigo}`,'_blank');
+        },
+
         diagnostico(id) {
             return this.diagnosticos.find(x => x.IdDiagnostico == id) || {}
         },
@@ -220,6 +243,10 @@ export default {
 
         generaPrescripcion(item) {
             window.open(`/common/receta-farms/${item.IdReceta}/prescripcion`,'_blank');
+        },
+
+        $showReport(resource) {
+            window.open(`/reporte/${resource}`,'_blank');
         },
     }
 }

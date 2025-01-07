@@ -3,7 +3,7 @@
         <!-- Interconsultas -->
         <v-col cols="12" sm="6">
             <Interconsultas
-                :readonly="readonly"
+                :readonly="!this.ateCeEditable"
                 :IdAtencion="atencion.IdAtencion"
                 :IdPaciente="atencion.IdPaciente"
                 :IdServicio="atencion.IdServicioIngreso"
@@ -18,7 +18,7 @@
         <!-- DestinoAtencion -->
         <v-col cols="12" sm="6">
             <DestinoAtencion
-                :readonly="readonly"
+                :readonly="!this.ateCeEditable"
                 :Atencion="atencion"
                 :Egreso="atencion.Egreso"
             />
@@ -54,13 +54,7 @@ export default {
             recetasServ: (state) => state.externa.atencion.recetasServ,
             solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
             ordenesTerapias: (state) => state.externa.atencion.ordenesTerapias,
-            atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
         }),
-
-        readonly() {
-            const FechaAtencionValida =  this.atencionFechaExacta? (this.$moment().format('DD/MM/YYYY') == this.$moment(this.atencion.FechaHoraIngreso).format('DD/MM/YYYY')) : true
-            return !(this.atencion.IdMedicoIngreso === this.$user().IdMedico && this.$canItem('AtencionesCE', 'Modificar')===true && FechaAtencionValida)
-        },
     },
 }
 </script>

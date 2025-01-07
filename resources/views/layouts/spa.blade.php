@@ -1,15 +1,9 @@
-@php
-    use Modules\Common\Models\Parametro;
-    use Illuminate\Support\Facades\Storage;
-    $pathLogoApp = Parametro::findKey('IMAGEN.APP');
-    $urlLogo = Storage::disk('public')->exists($pathLogoApp)? Storage::disk('public')->url($pathLogoApp): null;
-@endphp
-
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {{-- <meta name="viewport" content="user-scalable=no" /> --}}
 
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -19,9 +13,8 @@
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 
-    @if ($urlLogo)
-        <link rel="shortcut icon" href="{{$urlLogo}}" />
-    @endif
+    <link rel="shortcut icon" href="/logo/app-32.png" />
+
 
     <script src="{{ mix('/js/app.js') }}" defer></script>
 

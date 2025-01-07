@@ -14,6 +14,12 @@
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
+            <v-btn rounded class="ml-3 info" x-small
+                @click="$refs.recetaHistory.open()"
+                v-if="existeHistorial"
+            >
+                <v-icon small left>mdi-timeline</v-icon> Historial
+            </v-btn>
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">
@@ -25,7 +31,19 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
-            >
+            >   
+                <template v-slot:[`item.IdReceta`]="{ item}">
+                    {{ item.IdReceta }}
+                    <v-chip
+                        v-if="item.RecetaInterna"
+                        x-small
+                        class="m-0 ml-3"
+                        color="orange"
+                        outlined
+                        >
+                        Rápida
+                    </v-chip>
+                </template>
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
@@ -84,10 +102,13 @@
                 </template>
             </v-data-table>
         </v-card-text>
+        <RecetaHistory :IdEvolucion="IdEvolucion" :evoluciones="evoluciones" ref="recetaHistory"/>
     </v-card>
 </template>
 
 <script>
+import RecetaHistory from './RecetaHistory.vue'
+
 export default {
     props: {
         readMode: { type: Boolean, default: false },
@@ -102,6 +123,12 @@ export default {
 
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
+
+        evoluciones: { type: Array, default: () => [] },
+    },
+
+    components:{
+        RecetaHistory
     },
 
     data() {
@@ -128,7 +155,14 @@ export default {
     },
 
     mounted() {
-        // this.getData()
+     
+    },
+
+    computed:{
+
+        existeHistorial(){
+            return this.evoluciones.some(item => item.RecetasFarm.length > 0);
+        }
     },
 
     methods: {

@@ -66,4 +66,14 @@ export default [
         name: "archivo.archiverohc",
         component: require('./views/HCArchivero.vue').default,
     },
+    {
+        path: "/spa/archivo/paciente-nn",
+        name: "archivo.pacienteNN",
+        component: require('./components/pacienteNN/Index.vue').default,
+    },
+    {
+        path: "/spa/archivo/seguimiento",
+        name: "archivo.seguimiento",
+        component: require('./views/Seguimiento.vue').default,
+    },
 ];

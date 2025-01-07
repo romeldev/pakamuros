@@ -2,53 +2,50 @@
 
 namespace App\Services;
 
-use App\Classes\RENIEC;
+use App\Classes\MIGRATIONS;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\DocIdentidad;
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use App\Services\Reniec as ReniecService;
+
 
 class Identidad extends Model
 {
     // 43707693: persona con tres nombres
 
-    public static function buscar($IdDocIdentidad, $NroDocumento)
-    {
-        $data = self::buscarLocal($IdDocIdentidad, $NroDocumento);
+    public static function buscar($IdDocIdentidad, $NroDocumento, $busquedaLocal=true)
+    {   
+        if($busquedaLocal){
+            $data = self::buscarLocal($IdDocIdentidad, $NroDocumento);
+            if($data['success']) return $data;
+        }
+        
+        if($IdDocIdentidad==DocIdentidad::DNI) { //SOLO DNI
+            return  self::buscarReniec($NroDocumento);
+        }
+        else if($IdDocIdentidad==DocIdentidad::CARNET_EXT){
+            
+            return  MIGRATIONS::consultaCarnetExt($NroDocumento);
 
-        if($data==null && $IdDocIdentidad==DocIdentidad::DNI) { //SOLO DNI
-            $data = self::buscarReniec($NroDocumento);
         }
 
-        return $data;
+        return [ 'success' => false, 'source' => 'NINGUNO', 'message'=> 'Servicio de consulta no disponible', 'data' => null ];
     }
 
     public static function buscarReniec($NroDocumento)
     {
-        $result = RENIEC::searchDNI($NroDocumento);
-        $persona = count((array)$result)? $result: null;
+        $result = ReniecService::consulta($NroDocumento);
+        if($result['success']){
 
-        if($persona) {
-            $nombres = explode(' ', $persona->Nombres);
+            $persona = Paciente::fillFromReniec($result['data']);
+            $data = ['success' => true, 'source' => 'RENIEC', 'data' => $persona ];
 
-            $fechaNacimiento =
-            $data = [
-                'IdDocIdentidad' => DocIdentidad::DNI,
-                'NroDocumento' => $persona->NroDocumento,
-                'ApellidoPaterno' => $persona->ApellidoPaterno,
-                'ApellidoMaterno' => $persona->ApellidoMaterno,
-                'PrimerNombre' => self::getIndexNombre($nombres, 0),
-                'SegundoNombre' => self::getIndexNombre($nombres, 1),
-                'TercerNombre' => self::getIndexNombre($nombres, 2),
-                'FechaNacimiento' => Carbon::createFromFormat('Y-m-d h:i:s', $persona->FechaNacimiento.' 00:00:00'),
-                'EdadText' => $persona->EdadText,
-                'IdTipoEdad' => $persona->IdTipoEdad,
-                'Edad' => $persona->Edad,
-                'Source' => 'reniec',
-            ];
-            return $data;
+        }else{
+
+            $data = [ 'success' => false, 'source' => null, 'message'=> $result['message'],  'data' => null ];
         }
-        return null;
+        return  $data;
+
     }
 
     public static function buscarLocal($IdDocIdentidad, $NroDocumento)
@@ -59,7 +56,7 @@ class Identidad extends Model
         ])->first();
 
         if($paciente) {
-            $data = [
+            /*$data = [
                 'IdDocIdentidad' => $paciente->IdDocIdentidad,
                 'NroDocumento' => $paciente->NroDocumento,
                 'ApellidoPaterno' => $paciente->ApellidoPaterno,
@@ -74,9 +71,12 @@ class Identidad extends Model
                 'IdTipoEdad' => $paciente->IdTipoEdad,
                 'Source' => 'local',
             ];
+            return $data;*/
+            
+            $data = [ 'success' => true, 'source' => 'LOCAL', 'data' => $paciente ];
             return $data;
         }
-        return null;
+        return  $data = [ 'success' => false];
     }
 
     public static function getIndexNombre($array, $index)

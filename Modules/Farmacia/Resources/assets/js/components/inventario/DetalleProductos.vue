@@ -3,17 +3,12 @@
         <v-card-subtitle class="d-flex py-2">
             <!-- <b>DETALLE PRODUCTOS</b> -->
              <b style="margin-bottom: 25px;"></b>
-     
-            <!-- <v-btn x-small rounded class="primary ml-3" @click="openBuscarMedicamento()">
-                Buscar
-            </v-btn> -->
+
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense :headers="headers" :items="form" disable-filtering disable-pagination
                 disable-sort hide-default-footer>
-                <!-- <template v-slot:[`item.Lote`]="{ item, index }">
-                    <textarea rows="1" v-model="item.Lote"/>
-                </template> -->
+
                 <template v-slot:[`item.nombreProducto`]="{ item, index }">
                     <input type="text" v-model="item.nombreProducto" :disabled="habilita" />
                 </template>
@@ -21,10 +16,10 @@
                     <input type="date" v-model="item.FechaVencimiento" :disabled="habilita" />
                 </template>
                 <template v-slot:[`item.idTipoSalidaBienInsumo`]="{ item, index }">
-                    <textarea rows="1" v-model="item.idTipoSalidaBienInsumo" />
+                    <textarea rows="1" v-model="item.idTipoSalidaBienInsumo"  :disabled="habilita" />
                 </template>
                 <template v-slot:[`item.Cantidad`]="{ item, index }">
-                    <input type="number" v-model="item.Cantidad" />
+                    <input type="number" v-model="item.Cantidad"   :readonly="action !='edit'" />
                 </template>
                 <template v-slot:[`item.PrecioDistribucion`]="{ item, index }">
                     <input type="number" v-model="item.Precio" :disabled="habilita" />
@@ -36,26 +31,18 @@
                     <textarea rows="1" v-model="item.Lote" />
                 </template>
 
-              
+
                 <template v-slot:[`item.actions`]="{ item }">
                     <v-btn @click="removeDetail(item)" icon small>
                         <v-icon>mdi-delete-empty-outline</v-icon>
                     </v-btn>
                 </template>
-                <!-- <template #actions="{ item }">
-                    <v-btn icon @click="removeDetail(item.idx_xyz)" x-small :disable="readonly">
-                        <v-icon color="error">mdi-delete</v-icon>
-                    </v-btn>
-                </template> -->
             </v-data-table>
         </v-card-text>
-
-        <!-- <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento" :closeAfterSelect="false" /> -->
     </v-card>
 </template>
 
 <script>
-// import BuscarMedicamento from './BuscarMedicamento.vue'
 export default {
     components: {
         // BuscarMedicamento
@@ -71,19 +58,19 @@ export default {
             type: Array,
             default: () => []
         },
-        
+
         form_detalle: {
             type: Array,
             required: true,
         },
-     
+
         handleChange: Function
 
-        
+
     },
 
     data() {
-    
+
         return {
             cab:null,
             habilita: true, //disabled
@@ -117,36 +104,18 @@ export default {
         },
 
     methods: {
-    //     removeDetail(index) {
-    //         let rm = this.form.splice(index, 1);
-    //        //metodo para eliminar
-    //        //validar => id
-    //        if(index.idCabeceraDetalle == undefined){
-    //         //registrando
-    //        }else{
-    //         //edit
-    //         let id = index.idCabeceraDetalle;
-    //         //metodo para eliminar;
 
-    //        }
-    //        //back if(id != 'nodeleted'){ eliminar }
-    //        console.log('index--->',index.idCabeceraDetalle
-           
-    //    )
-                //     },
             removeDetail(index) {
-            // Suponiendo que 'idCabeceraDetalle' es el identificador del detalle que quieres eliminar
             let idCabeceraDetalle = index.idCabeceraDetalle;
             let idprod = index.idProducto
             let cantidad = index.Cantidad
             let cabecera = this.form_detalle;
-            
+
             cabecera.forEach(cab => {
                 if(cab.idProducto == idprod){
                     cab.Cantidad = cab.Cantidad - cantidad;
                 }
             });
-            this.handleChange([])
 
             // Realizar la solicitud para eliminar el detalle al backend
             if (idCabeceraDetalle !== undefined) {
@@ -158,7 +127,7 @@ export default {
 
                         // Eliminar el detalle localmente en el formulario después de la respuesta exitosa del servidor
                         this.form.splice(index, 1);
-                        
+
                     })
                     .catch(error => {
                         // Manejar errores en la solicitud
@@ -166,10 +135,10 @@ export default {
                     });
             } else {
                 // Si no hay un id definido, simplemente elimina el detalle localmente en el formulario
-                this.form.splice(index, 1);
+                this.form.splice(index.cont, 1);
             }
         },
-        
+
                 async getData(resetPage = true) {
                     if (resetPage) this.page = 1
                     try {
@@ -191,7 +160,7 @@ export default {
                         this.loading = false
                     }
                 },
-            
+
             }
         }
 

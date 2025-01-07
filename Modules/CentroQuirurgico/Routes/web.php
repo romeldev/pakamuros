@@ -25,8 +25,7 @@ Route::prefix('cqx')->group(function () {
         Route::prefix('solicitud')->group(function () {
             Route::post('complicacion', 'SOPSolicitudController@complicacionStore');
             Route::post('consecuencia-notratam', 'SOPSolicitudController@consecuenciaNotratamStore');
-            Route::get('records', 'SOPSolicitudController@records');
-            Route::get('filter', 'SOPSolicitudController@filter');
+            Route::get('index', 'SOPSolicitudController@index');
             Route::get('print/{solicitud}', 'SOPSolicitudController@print');
         });
         Route::resource('solicitud', SOPSolicitudController::class);
@@ -35,20 +34,20 @@ Route::prefix('cqx')->group(function () {
         Route::resource('programacion', SOPProgramacionController::class);
     });
 
-
-    Route::get('solicitudes-sop/{solicitudSop}', [SolicitudSopController::class, 'show']);
+    // Route::get('solicitudes-sop/{solicitudSop}', [SolicitudSopController::class, 'show']);
+    // Route::get('solicitudes-sop/{solicitudSop}', 'SolicitudSopController@show');
 
     Route::apiResource('reportes-anestesiologicos', 'ReporteAnestesiologoController')->parameters([
         'reportes-anestesiologicos' => 'reporteAnestesiologo'
     ]);
 
-    Route::get('reportes-anestesiologicos/calc/report', [ ReporteAnestesiologoController::class, 'calcReport' ]);
-    Route::get('reportes-anestesiologicos/{reporteAnestesiologo}/reporte', [ ReporteAnestesiologoController::class, 'report' ]);
+    Route::get('reportes-anestesiologicos/calc/report', [ReporteAnestesiologoController::class, 'calcReport']);
+    Route::get('reportes-anestesiologicos/{reporteAnestesiologo}/reporte', [ReporteAnestesiologoController::class, 'report']);
 
 
-    Route::get('/programaciones/buscar/cuentas', [ ProgramacionController::class, 'buscarCuentas' ]);
-    Route::get('/programaciones/buscar/solicitudes-sop', [ ProgramacionController::class, 'buscarSolicitudesSop' ]);
-    Route::get('/programaciones/generar/reporte', [ ProgramacionController::class, 'generarReporte' ]);
+    Route::get('/programaciones/buscar/cuentas', [ProgramacionController::class, 'buscarCuentas']);
+    Route::get('/programaciones/buscar/solicitudes-sop', [ProgramacionController::class, 'buscarSolicitudesSop']);
+    Route::get('/programaciones/generar/reporte', [ProgramacionController::class, 'generarReporte']);
 
 
     Route::apiResource('programaciones', 'ProgramacionController')->parameters([
@@ -71,15 +70,25 @@ Route::prefix('cqx')->group(function () {
     Route::get('reporte-anestesiologo/{reporteAnestesiologo}/report', 'ReporteAnestesiologoController@report');
 
 
-    Route::get('/atenciones/{atencion}', [ AtencionController::class, 'show' ]);
+    Route::get('/atenciones/{atencion}', [AtencionController::class, 'show']);
 
 
     Route::apiResource('/reportes-chequeos-pre-sop', 'ReporteChequeoPreSopController')->parameters([
         'reportes-chequeos-pre-sop' => 'reporteChequeoPreSop'
     ]);
 
-    Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ ReporteChequeoPreSopController::class, 'reporte' ]);
+    Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ReporteChequeoPreSopController::class, 'reporte']);
 
+    Route::prefix('rq')->group(function () {
+        Route::apiResource('cardiologico', 'RQCardioController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['cardiologico' => 'seguimiento']);
+        Route::get('cardiologico/{seguimiento}/{format}', 'RQCardioController@export');
 
+        Route::apiResource('anestesiologico', 'RQAnestesioController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['anestesiologico' => 'seguimiento']);
+        Route::get('anestesiologico/{seguimiento}/{format}', 'RQAnestesioController@export');
 
+        Route::apiResource('otro', 'RQOtroController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['otro' => 'seguimiento']);
+        Route::get('otro/{seguimiento}/{format}', 'RQOtroController@export');
+
+        Route::apiResource('carga-lab', 'RQCargaLabController')->only(['index', 'show', 'store', 'destroy'])->parameters(['carga-lab' => 'cargaLab']);
+    });
 });

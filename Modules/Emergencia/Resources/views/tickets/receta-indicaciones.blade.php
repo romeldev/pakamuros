@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Receta - Indicaciones</title>
-    <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}"> --}}
+    {!! cssInLine('/css/ticket.css') !!}
 
 
     <style>
@@ -65,7 +66,7 @@
             @include('consultaexterna::reports.atencion.encabezado')
         </div>
         <hr class="line">
-    
+
         <div class="text text-center text-bold">
             RECETA UNICA ESTANDARIZADA
         </div>
@@ -88,7 +89,7 @@
         <div><b>PACIENTE:</b> {{ $atencion->Paciente->ApellidosNombres }}</div>
 
 
-        <ol style="padding-left: 14px;">
+        <ol>
             @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
                 <li>{{ $detalle->Indicacion }}</li>
             @endforeach
@@ -98,8 +99,8 @@
         <div class="prescriptor">
             {{ $atencion->MedicoIngreso->Empleado->ApellidosNombres }}
         </div>
-    
-    
+
+
         <br>
         <div class="text-center">
             <table width="100%">

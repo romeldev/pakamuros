@@ -3,9 +3,12 @@
 namespace Modules\Farmacia\Http\Requests;
 
 use App\SIGH\Models\Common\Atencion;
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
 use Modules\Farmacia\Rules\StockPuedeDispensarRule;
+use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
 class VentaStoreRequest extends FormRequest
 {
@@ -17,8 +20,11 @@ class VentaStoreRequest extends FormRequest
     public function rules()
     {
         $IsVentaD = $this->TipoVenta === 'D';
+        $IsPreVenta = $this->TipoVenta === 'P';
         $IsVentaN = $this->TipoVenta === 'N';
         $param247 = $this->Parametros->where('IdParametro', 247)->first()->ValorTexto; //MAX_ITEM_TICKET
+        $current = Carbon::now();
+        $current->addMinute();
         return [
             // 'MovNumero'               => 'required',
             'DocumentoNumero'         => 'nullable',
@@ -39,6 +45,10 @@ class VentaStoreRequest extends FormRequest
             'FuenteFinanciamiento'    => 'nullable',
             #D
             'IdPrescriptor'           => $IsVentaD ? 'required' : 'nullable',
+            #P
+            'IdFactDocIdent'          => $IsPreVenta ? 'required' : 'nullable',
+            'DocIdentidadExt'         => $IsPreVenta ? 'required' : 'nullable',
+            'PacienteExt'             => $IsPreVenta ? 'required' : 'nullable',
             #P,D,N
             'IdTipoReceta'            => 'required',
             'IdDiagnostico'           => 'nullable',
@@ -48,10 +58,10 @@ class VentaStoreRequest extends FormRequest
             'IdPaciente'              => $IsVentaD || ($IsVentaN && in_array($this->IdTipoFinanciamiento, [6, 10])) ? 'required' : 'nullable',
             'IdServicioPaciente'      => $IsVentaD ? 'required' : 'nullable',
             'AtencionText'            => $IsVentaD ? 'required' : 'nullable',
-            'EstadoCuentaColor'       => $IsVentaD ? 'required' : 'nullable',
+            // 'EstadoCuentaColor'       => $IsVentaD ? 'required' : 'nullable',
             'NroHistoriaClinica'      => $IsVentaD ? 'required' : 'nullable',
             'Paciente'                => $IsVentaD ? 'required' : 'nullable',
-            'FechaHoraPrescribe'      => 'required|date|before_or_equal:now',
+            'FechaHoraPrescribe'      => 'required|date|before_or_equal:' . $current->format('Y-m-d H:i'),
             'IAFANoCubre'             => 'required',
             'Despachado'              => 'required',
             #P,D,N
@@ -73,11 +83,25 @@ class VentaStoreRequest extends FormRequest
                     $validator->errors()->add('FechaHoraPrescribe', 'No puede ser menor a la fecha de ingreso de la cuenta');
                 }
             }
+            $this->validateDetallesUnique($validator);
             $this->validateDetallesCantidad($validator);
+            $this->validateFinanciamientoPermitido($validator);
         });
     }
 
-    public function validateDetallesCantidad($validator){
+    public function validateDetallesUnique($validator)
+    {
+        $detalles = collect($this->Detalles);
+        foreach ($detalles as $key => $detalle) {
+            $items = $detalles->where('IdProducto', $detalle['IdProducto']);
+            if ($items->count() > 1) {
+                $validator->errors()->add("Detalles.{$key}.IdProducto", 'El producto solo se puede registrar una vez');
+            }
+        }
+    }
+
+    public function validateDetallesCantidad($validator)
+    {
         $param220 = $this->Parametros->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTAs
         foreach ($this->Detalles as $key => $detalle) {
             $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
@@ -88,6 +112,31 @@ class VentaStoreRequest extends FormRequest
             }
         }
     }
+
+    public function validateFinanciamientoPermitido($validator)
+    {
+        $tipoFinanciamiento = TipoFinanciamiento::find($this->IdTipoFinanciamiento);
+        $ids = array_unique(array_column($this->Detalles, 'IdTipoSalidaBienInsumo'));
+        //16: estrategia
+        if (in_array($tipoFinanciamiento->idTipoConcepto, [16]) || in_array(2, $ids)) {
+            $validator->errors()->add('IdTipoFinanciamiento', 'El tipo de financiamiento no permitido en venta');
+        }
+    }
+
+    // public function validateTipoSalidaDetalles($validator)
+    // {
+    //     dd($this->Detalles);
+    //     $ids = array_unique(array_column($this->Detalles, 'IdTipoSalidaBienInsumo'));
+    //     $salidas = TipoSalidaBienInsumo::whereIn('IdTipoSalidaBienInsumo', $ids)->get();
+    //     //2 intervencion sanitaria
+    //     //4 donacion
+    //     foreach ($this->Detalles as $key => $row) {
+    //         $tipoSalida = $salidas->where('IdTipoSalidaBienInsumo', $row['IdTipoSalidaBienInsumo'])->first();
+    //         if (in_array($tipoSalida->IdTipoSalidaBienInsumo, [2, 4])) {
+    //             $validator->errors()->add("Detalles.{$key}.IdProducto", "$tipoSalida->tipo no permitido en venta");
+    //         }
+    //     }
+    // }
 
     public function attributes()
     {
@@ -100,7 +149,10 @@ class VentaStoreRequest extends FormRequest
             "IdTipoReceta" => "Tipo Receta",
         ];
         foreach ($this->Detalles as $key => $detalle) {
-            $attr["Detalles.{$key}.Cantidad"] = "";
+            $attr["Detalles.{$key}.Cantidad"] = "Cantidad";
+            $attr["Detalles.{$key}.IdProducto"] = "Producto";
+            $attr["Detalles.{$key}.Precio"] = "Precio";
+            $attr["Detalles.{$key}.Total"] = "Total";
         }
         return $attr;
     }
@@ -110,6 +162,7 @@ class VentaStoreRequest extends FormRequest
         return [
             'FuaCodigoPrestacion.required' => 'No tiene FuaCodigoPrestacion',
             'FechaHoraPrescribe.before_or_equal' => 'La fecha de prescripción no puede ser mayor a la fecha actual',
+            'IdServicioPaciente.required' => 'Servicio de paciente es requerido',
         ];
     }
 }

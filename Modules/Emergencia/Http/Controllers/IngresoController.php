@@ -34,8 +34,10 @@ class IngresoController extends Controller
             'DocIdentidad',
             'FiliacionSis',
             'SignosVitales',
-            'Triaje.Atencion',
             'SisFiliacion',
+            
+            'Triaje.Atencion.EstanciaActual.Servicio',
+            'Triaje.Atencion.EstanciaActual.MedicoRecibe.Empleado',
         ])
         ->when($request->IdServicioTriaje, function($query) use($request){
             return $query->where('IdServicioTriaje', $request->IdServicioTriaje);

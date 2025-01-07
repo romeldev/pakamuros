@@ -14,6 +14,7 @@ class AtencionResource extends JsonResource
      */
     public function toArray($request)
     {
+      
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
@@ -41,7 +42,8 @@ class AtencionResource extends JsonResource
             // RELACIONES
             'IdServicioIngreso' => $this->IdServicioIngreso,
             'ServicioIngreso' => $this->ServicioIngreso->Nombre,
-
+   
+            
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
@@ -55,6 +57,7 @@ class AtencionResource extends JsonResource
             'FechaTriaje' => $this->AtencionCe->TriajeFecha,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
+           
         ];
     }
 }

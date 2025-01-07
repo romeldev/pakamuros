@@ -21,9 +21,11 @@ class EvolucionInfoResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'IdEvolucion' => $this->IdEvolucion,
             'IdServicio' => $this->IdServicio,
+            'IdTipoServicio' => $this->Servicio->IdTipoServicio,
             'IdMedico' => $this->IdMedico,
             'Fecha' => $this->Fecha,
             'SecuenciaEstancia' => $this->SecuenciaEstancia,
+            'GeneraNuevoIngreso' => $this->GeneraNuevoIngreso,
 
             // (new)
             'Evolucion' => $this->Evolucion,
@@ -67,7 +69,19 @@ class EvolucionInfoResource extends JsonResource
                 'Fc',
                 'Fr',
                 'Fecha',
+                'Pab'
             ]),
+
+
+            'Rams' => $this->Extras['Rams']?? null,
+            'Transfusiones' => $this->Extras['Transfusiones']?? null,
+
+            'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
+
+            'Indicaciones' => EvolucionIndicacionResource::collection($this->EvolucionIndicaciones),
+
+            //'GeneraEnfermedadActual' => $this->GeneraEnfermedadActual,
+            'SeHospitaliza' => $this->SeHospitaliza ? 'SI' : 'NO',
         ];
     }
 }

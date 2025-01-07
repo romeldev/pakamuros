@@ -61,7 +61,7 @@ export default {
         },
         downloadInformePacienteByArea({ IdAreaLaboratorio }) {
             window.open(
-                `/laboratorio/orden/resultado/exportar/${this.parametro}/${IdAreaLaboratorio}`,
+                `/lab/orden/export/${this.parametro}/?idarea=${IdAreaLaboratorio}`,
                 "_blank"
             );
             this.dialogState = false;

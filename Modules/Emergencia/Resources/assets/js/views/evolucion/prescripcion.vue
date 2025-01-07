@@ -1,18 +1,28 @@
 <template>
-    <Prescripcion ref="Prescripcion"
-        :IdEvolucion="evolucion.IdEvolucion"
-        :evoluciones="evoluciones"
-        :readMode="!esEvolucionActual"
-    />
+
+    <div class="mb-3">
+        <!-- <Indicacion
+            :IdEvolucion="evolucion.IdEvolucion"
+            :items="indicaciones"
+        /> -->
+
+        <Prescripcion ref="Prescripcion"
+            :IdEvolucion="evolucion.IdEvolucion"
+            :evoluciones="evoluciones"
+            :readonly="!evoEmEditable"
+        />
+    </div>
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 import Prescripcion from './../../components/Prescripcion/Index.vue'
+// import Indicacion from './../../components/Indicacion/Index.vue'
 
 export default {
     components: {
         Prescripcion,
+        // Indicacion,
     },
 
     data() {
@@ -39,6 +49,10 @@ export default {
             const esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico
             const esEvolucionActual = this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion
             return esEvolucionActual && esMedicoDeEvolucion
+        },
+
+        indicaciones() {
+            return this.evolucion.Indicaciones || []
         },
     },
     

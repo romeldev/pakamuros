@@ -56,6 +56,7 @@ class NotaCreditoController extends Controller
             if ($objComprobante->IdOrdenPago > 0) {
                 $ordenSrvPago = $objComprobante->ordenSrvPago;
                 $ordenSrvPago->IdEstadoFacturacion = 3;
+                $ordenSrvPago->idComprobantePago = null;
                 $ordenSrvPago->save();
                 $ordenSrv = $ordenSrvPago->ordenSrv;
                 $ordenSrv->IdEstadoFacturacion = 3;
@@ -93,11 +94,13 @@ class NotaCreditoController extends Controller
             'Comprobante.DatoAdicional.FactIdenDoc',
             'Comprobante.Paciente',
             'Comprobante.Farmacia',
+            'Comprobante.DetallesView',
             'Comprobante',
             'Usuario',
             'Gestion.Caja'
         ]);
         $data['document'] = $this;
+        // dd($devolucion->Comprobante->DetallesView->toArray());
         $html = view("caja::pdf.notaCredito.ticket", compact('devolucion'))->render();
         // return $html;
         return MPDFClass::makeTicket($html, $format);

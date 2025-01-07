@@ -1,26 +1,47 @@
 <template>
-    <v-card flat>
+    <v-card flat tile>
         <v-card-subtitle class="emergencia white--text" dark>
             <v-row no-gutters>
-                <v-col cols="12" class="d-flex">
-
-                     <v-chip class="mr-3"
+                <v-col cols="12" class="d-flex justify-center align-center">
+                    <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/emergencia/atenciones')">
+                        <v-icon>mdi-arrow-left-bold</v-icon>
+                    </v-btn>
+                    <v-chip class="mr-3"
                         color="white"
-                        label
-                        title="cuenta"
+                        label small
+                        title="Cuenta"
                     >
                         <v-icon left>mdi-cash</v-icon>
-                        {{atencion.IdCuenta}}
+                        <b>{{atencion.IdCuenta}}</b>
                     </v-chip>
 
                     <span class="pt-1">
                         <b>{{ menu.text }}</b>
                     </span>
-                    <v-spacer/>
 
+
+                    <!-- <span class="ml-3">
+                        Alta: {{ ateEmTieneAlta }}
+                    </span>
+                    <span class="ml-3">
+                        Evo(edit): {{ evoEmEditable }}
+                    </span> -->
+
+                    <v-spacer/>
+                    <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
+
+                    <v-btn
+                        icon
+                        class="mr-2"
+                        title="Ir a la atención de enfermería"
+                        @click="goAtencionEnf()"
+                    >
+                        <v-avatar size="32">
+                            <img src="/img/icon/enfermera.png">
+                        </v-avatar>
+                    </v-btn>
 
                     <template v-for="(menu, key) in menus">
-
                         <v-btn icon dark v-if="menu.path=='emer.atencion.evolucion'"
                             :key="key"
                             :to="defaultRouteEvolucion"
@@ -40,7 +61,6 @@
                             <v-icon>{{menu.icon}}</v-icon>
                         </v-btn>
                     </template>
-
                 </v-col>
                 <v-col cols="12" md="6">
                     <InfoLine
@@ -51,7 +71,7 @@
                 </v-col>
             </v-row>
         </v-card-subtitle>
-        <v-card-text class="pt-3 px-0">
+        <v-card-text class="pt-3">
             <router-view />
         </v-card-text>
     </v-card>
@@ -61,11 +81,13 @@
 import { mapState, mapGetters } from 'vuex'
 import InfoLine from './InfoLine.vue'
 import PanelEvolucion from './PanelEvolucion.vue'
+import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue'
 
 export default {
     components: {
         InfoLine,
         PanelEvolucion,
+        Historial,
     },
     data() {
         return {
@@ -97,13 +119,13 @@ export default {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
             paciente: (state) => state.emergencia.atencion.paciente,
+            estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
 
             navigationLoading: state => state.config.navigationLoading,
             navigationIdEvolucion: state => state.config.navigationIdEvolucion,
         }),
 
         ...mapGetters({
-            estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
         }),
 
@@ -122,6 +144,12 @@ export default {
             this.drawer = false
         },
     },
+
+    methods: {
+        goAtencionEnf() {
+            window.open(`/spa/enfermeria/atencion/${this.atencion.IdAtencion}`, '_blank')
+        },
+    }
 }
 </script>
 

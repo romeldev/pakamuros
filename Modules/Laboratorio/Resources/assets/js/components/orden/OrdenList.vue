@@ -5,7 +5,7 @@
                 @click:clean="clearForm()" filter clearable :crud="$can('OrdenesPatologia', 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" md="1">
+                    <v-col cols="12" md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
                     </v-col>
@@ -19,15 +19,10 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" md="1">
+                    <v-col cols="12" md="2">
                         <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
-                    </v-col>
-                    <v-col cols="12" md="1">
-                        <v-text-field label="N°Orden" v-model="form.IdReceta" hide-details dense outlined clearable
-                            @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
@@ -39,6 +34,21 @@
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="N°Orden Med." v-model="form.IdReceta" hide-details dense outlined clearable
+                            v-mask="'################'" @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="N°Cuenta" v-model="form.Cuenta" hide-details dense outlined clearable
+                            v-mask="'################'" @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Referencia" v-model="form.CodigoReferencia" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -46,6 +56,15 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
+                <template slot="IdOrdenLaboratorio" slot-scope="{ item }">
+                    <v-chip label x-small outlined>{{ item.IdOrdenLaboratorio }}</v-chip>
+                    <v-chip label x-small outlined
+                        :color="item.GeneraPago && isNull(item.CodigoReferencia) ? 'error' : ''">
+                        <v-icon left v-if="item.GeneraPago && isNull(item.CodigoReferencia)"
+                            title="NO TIENE PAGO EN CAJA">mdi-alert</v-icon>
+                        {{ item.CodigoReferencia }}
+                    </v-chip>
+                </template>
                 <template slot="ApellidosNombres" slot-scope="{ item }">
                     {{ item.ApellidosNombres | capitalize }}
                 </template>
@@ -59,22 +78,6 @@
                     </v-chip>
                 </template>
                 <template #Areas="{ item }">
-                    <!-- <div :set="areasGroups = item.Areas.divide()">
-                        <table width="100%">
-                            <tr>
-                                <td v-for="(group, g) in areasGroups" :key="g"
-                                    :width="areasGroups.length > 1 ? '50%' : '100%'" class="align-top">
-                                    <table>
-                                        <tr v-for="(row, r) in group" :key="r">
-                                            <td>
-                                                <span style="font-size: 0.6rem" class="py-0 my-0">{{ row.Nombre }}</span>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                        </table>
-                    </div> -->
                     <ul class="p-0 m-0">
                         <li v-for="(area, i) in item.Areas" :key="i" class="p-0 m-0 font-weight-bold">
                             <span style="font-size: 0.6rem" class="py-0 my-0">{{ area.Nombre }}</span>
@@ -102,7 +105,7 @@
                 <template #actions="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small>
+                            <v-btn class="ma-2" v-bind="attrs" v-on="on" color="primary" small :loading="form.busy">
                                 Acciones
                                 <v-icon right>
                                     mdi-arrow-down-drop-circle-outline
@@ -120,6 +123,12 @@
                                 <v-list-item-title class="success--text">
                                     <v-icon color="success" left> mdi-file-document </v-icon>
                                     Visualizar Reporte</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="item.TipoReferencia == 'N° Boleta' && isNull(item.CodigoReferencia)"
+                                @click="addPay(item)">
+                                <v-list-item-title class="warning--text">
+                                    <v-icon color="warning" left> mdi-currency-usd </v-icon>
+                                    Asociar Pago</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="downloadInformePaciente(item)" v-if="puedeImprimir">
                                 <v-list-item-title class="red--text">
@@ -142,7 +151,7 @@
                                     Editar exámenes</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="eliminar(item)" color="red" v-if="verificarPermiso(item) && puedeEliminar
-                ">
+                            ">
                                 <v-list-item-title class="red--text">
                                     <v-icon color="red" left>mdi-trash-can-outline</v-icon>
                                     Eliminar</v-list-item-title>
@@ -152,12 +161,12 @@
                 </template>
             </CDataTable>
         </v-card-text>
-        <ModalEditarExamenes :return.sync="realizoCambios" :searchParam="searchParam"
-            :showModal.sync="showModalEditarExamenes" />
+        <ModalEditarExamenes ref="editExamns" />
         <DialogTipoReporte :parametro="idOrdenSelected" :lista="areas" :showDialog.sync="reportByArea" />
         <DialogCustomReports :parametro="idOrdenSelected" :lista="customViews" :showDialog.sync="reportByCustomView" />
-        <FormPersonaRecogio :showModal.sync="showFormPersonaRecoge" :ordenId="idOrdenSelected" />
+        <FormPersonaRecogio ref="personaRecoge" />
         <PDFDialog ref="pdfDialog"></PDFDialog>
+        <ModalAsociarPago ref="asociarPago" />
     </v-card>
 </template>
 
@@ -166,6 +175,7 @@ import ModalEditarExamenes from "./ModalEditarExamenes.vue";
 import DialogTipoReporte from "./DialogTipoReporte.vue";
 import DialogCustomReports from "./DialogCustomReports";
 import FormPersonaRecogio from "./FormPersonaRecogio";
+import ModalAsociarPago from "./ModalAsociarPago";
 import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {
@@ -174,13 +184,13 @@ export default {
         DialogTipoReporte,
         DialogCustomReports,
         FormPersonaRecogio,
+        ModalAsociarPago,
     },
     data: () => ({
         title: "ORDENES-LAB",
         icon: "gif-jeringuilla",
         apiUrl: "/lab/orden",
         showModalEditarExamenes: false,
-        showFormPersonaRecoge: false,
         reportByCustomView: false,
         realizoCambios: false,
         searchParam: null,
@@ -202,9 +212,11 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
             seeMore: false,
             IdReceta: null,
+            Cuenta: null,
+            CodigoReferencia: null,
         }),
         headers: [
-            { text: "N°Orden", value: "IdOrdenLaboratorio", width: "4rem" },
+            { text: "N°Orden/ Codigo", value: "IdOrdenLaboratorio", width: "4rem" },
             { text: "N°Orden Med.", value: "IdReceta", width: "4rem" },
             { text: "Estados", value: "Estado", width: "5rem", sortable: false },
             { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
@@ -270,18 +282,21 @@ export default {
             });
         },
         ingresarResultados(item) {
+            if (item.TipoReferencia == 'N° Boleta' && this.isNull(item.CodigoReferencia)) {
+                this.$refs.asociarPago.openModal(item);
+                return;
+            }
             this.$router.push({
                 name: "laboratorio.orden.resultados",
                 params: { IdOrden: item.IdOrdenLaboratorio, },
             });
         },
         verReporte(item) {
-            let url = `/laboratorio/orden/resultado/exportar/${item.IdOrdenLaboratorio}?onlyview=1`;
+            let url = `${this.apiUrl}/export/${item.IdOrdenLaboratorio}?onlyview=1`;
             this.$refs.pdfDialog.openForm(url);
         },
         downloadInformePaciente(item) {
-            this.showFormPersonaRecoge = true;
-            this.idOrdenSelected = item.IdOrdenLaboratorio;
+            this.$refs.personaRecoge.openForm(item.IdOrdenLaboratorio);
         },
         displayReportByCustomViews({ CustomViews, IdOrdenLaboratorio }) {
             this.customViews = CustomViews;
@@ -294,18 +309,11 @@ export default {
             this.reportByArea = true;
         },
         editarExamenes({ IdOrdenLaboratorio, EstadoImpresion }) {
-            if (EstadoImpresion === "Impreso") {
-                if (!this.cargos("Respons.Laboratorio")) {
-                    Toast.fire({
-                        icon: "warning",
-                        title: "No tienes autorización para editar examenes impresos",
-                    });
-                    return true;
-                }
+            if (EstadoImpresion === "Impreso" && !this.cargos("Respons.Laboratorio")) {
+                this.$toast2("warning", "No tienes autorización para editar examenes impresos");
+                return true;
             }
-            this.searchParam = IdOrdenLaboratorio;
-            this.showModalEditarExamenes = true;
-            this.realizoCambios = false;
+            this.$refs.editExamns.openForm(IdOrdenLaboratorio);
         },
         verificarPermiso(item) {
             let _estado = false;
@@ -319,8 +327,8 @@ export default {
             }
             return _estado;
         },
-        eliminar(orden) {
-            Swal.fire({
+        async eliminar(orden) {
+            let result = await Swal.fire({
                 title: "Estas seguro?",
                 text: "Esta acción no se podrá revertir!",
                 icon: "warning",
@@ -329,51 +337,29 @@ export default {
                 cancelButtonColor: "#d33",
                 confirmButtonText: "Si, borrar!",
                 cancelButtonText: "Cancelar",
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    this.loading = true;
-                    //Empleado
-                    let id = this.$store.getters.GET_USER_ID;
-                    this.$store.dispatch("STORE_LOG", {
-                        accion: "click-eliminar-orden",
-                        tabla: "OrdenesLaboratorio",
-                        id_referencia: orden.IdOrdenLaboratorio,
-                        detalle: {
-                            FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
-                            detalles: orden,
-                        },
-                        id_empleado: id,
-                    });
-                    axios
-                        .post(`/api/laboratorio/orden/eliminar`, {
-                            IdOrdenLaboratorio: orden.IdOrdenLaboratorio,
-                            IdEmpleado: id,
-                        })
-                        .then(({ data }) => {
-                            if (data.message == "OK") {
-                                this.searchOrdenes();
-                            } else {
-                                this.swalMessage(data.message);
-                            }
-                        })
-                        .catch((error) => {
-                            if (error.response) {
-                                if (error.response.status === 401) {
-                                }
-                            } else if (error.request) {
-                                // console.log(error.request);
-                            } else {
-                                // console.log("Error", error.message);
-                            }
-                            // console.log(error.config);
-                        })
-                        .finally(() => {
-                            this.loading = false;
-                        });
-                }
             });
+            if (!result.isConfirmed) return;
+            try {
+                this.loading = true;
+                let id = this.$store.getters.GET_USER_ID;
+                this.$store.dispatch("STORE_LOG", {
+                    accion: "click-eliminar-orden",
+                    tabla: "OrdenesLaboratorio",
+                    id_referencia: orden.IdOrdenLaboratorio,
+                    detalle: {
+                        FechaHoraEvento: Moment().format("Y-M-D HH:mm:ss"),
+                        detalles: orden,
+                    },
+                    id_empleado: id,
+                });
+                let { data } = await this.form.delete(`${this.apiUrl}/${orden.IdOrdenLaboratorio}`);
+            } catch (error) {
+                this.$toast2("error", error);
+            } finally {
+                this.loading = false;
+            }
         },
-        echoAction({ action, orden, message }) {
+        echoAction({ action, orden, message, userId }) {
             if (!this.matchFilter(orden)) return;
             let foundIndex = null;
             let customToast = Toastr;
@@ -397,7 +383,10 @@ export default {
                 case "Registrar":
                     customToast.info(message);
                     this.$refs.dataTable?.records.unshift(orden);
-                    this.$refs.dataTable?.records.splice(-1, 1);
+                    if (this.$refs.dataTable?.records.length > this.$refs.dataTable?.pagination.per_page) {
+                        this.$refs.dataTable?.records.pop();
+                    }
+                    // this.$refs.dataTable?.records.splice(-1, 1);
                     break;
                 case "Resultado":
                     customToast.warning(message);
@@ -412,6 +401,8 @@ export default {
                     customToast.success(message);
                     break;
                 case "EditarExamenes":
+                    let id = this.$store.getters.GET_USER_ID;
+                    // if (userId == id) break;
                     Swal.fire({
                         title: "Mensaje informativo",
                         text: message + " ¿Desea revisar la orden?",
@@ -421,16 +412,12 @@ export default {
                         cancelButtonColor: "#d33",
                         confirmButtonText: "Si",
                         cancelButtonText: "Ignorar",
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            this.$router.push({
-                                name: "laboratorio.orden.resultados",
-                                params: {
-                                    IdOrdenLaboratorio: orden.IdOrdenLaboratorio,
-                                    Paciente: orden.ApellidosNombres,
-                                },
-                            });
-                        }
+                    }).then(({ isConfirmed }) => {
+                        if (!isConfirmed) return;
+                        let params = new Object();
+                        params.name = "laboratorio.orden.resultados";
+                        params.params = { IdOrden: orden.IdOrdenLaboratorio };
+                        this.$router.push(params);
                     });
                     break;
                 case "Eliminar":
@@ -483,6 +470,9 @@ export default {
                 match = match && item.IdReceta == filter.IdReceta;
             }
             return match;
+        },
+        addPay(item) {
+            this.$refs.asociarPago.openModal(item);
         }
     },
 };

@@ -19,6 +19,7 @@
                     <th width="80px">O2</th>
                     <th width="80px">Peso</th>
                     <th width="80px">Talla</th>
+                    <th width="80px">PAB</th>
                 </tr>
                 <tr class="text-center" v-if="Object.keys(form.SignoVital).length > 0" style="height: 30px;">
                     <td>
@@ -28,10 +29,10 @@
                         {{form.SignoVital.Presion}}
                     </td>
                     <td>
-                        {{form.SignoVital.Fc}}
+                        {{form.SignoVital.Fr}}
                     </td>
                     <td>
-                        {{form.SignoVital.Fr}}
+                        {{form.SignoVital.Fc}}
                     </td>
                     <td>
                         {{form.SignoVital.Sato2}}
@@ -41,6 +42,9 @@
                     </td>
                     <td>
                         {{form.SignoVital.Talla}}
+                    </td>
+                    <td>
+                        {{form.SignoVital.Pab}}
                     </td>
                 </tr>
             </table>

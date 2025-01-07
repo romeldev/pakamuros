@@ -1,9 +1,90 @@
-import { template } from "lodash"
-import Vue from "vue"
-
+import { map, template } from "lodash"
+import Vue, { computed } from "vue"
+import { mapState } from "vuex"
 const mixin = {
 
+    computed: {
+
+        ...mapState({
+            atencionCe: state => state.externa.atencion.atencion,
+            consultaCe: (state) => state.externa.atencion.consulta,
+            triajeCe: (state) => state.externa.atencion.atencion.Triaje,
+            atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta == '1',
+
+
+            atencionEm: state => state.emergencia.atencion.atencion || {},
+            altaEm: state => state.emergencia.atencion.alta,
+            evolucionesEm: state => state.emergencia.atencion.evoluciones || [],
+
+        }),
+
+        ateCeEditable() {
+
+
+            // console.warn('ateCeEditable', {
+            //     'FechaEgreso': this.atencionCe.FechaHoraEgreso,
+            //     'Egreso.FechaEgreso': this.atencionCe.Egreso?.FechaHoraEgreso,
+            // });
+
+            const atencion = this.atencionCe
+
+            // Validar si la fecha de atencion es la fecha actual
+            const esDiaAtencion = this.atencionFechaExacta ? this.$moment().format('YYYY-MM-DD') == this.$moment(atencion.FechaHoraIngreso).format('YYYY-MM-DD') : true
+
+            // Validar si el usuario es el medico de la atencion
+            const esMedicoAtencion = this.$user().IdMedico == atencion.IdMedicoIngreso
+
+            // Validar que el fua sea editable (Abierto y Observado)
+            const fuaEditable = atencion.IdFua ? [1, 5].includes(atencion.IdEstadoFua) : true
+
+            // Validar que la atencion no tenga egreso
+            const atencionSinEgreso = !atencion.Egreso?.FechaHoraEgreso
+
+            return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso
+        },
+
+        pacienteEsGestante() {
+            return this.triajeCe.CondicionMaterna == 1
+        },
+
+        ateEmTieneAlta() {
+            return !!this.altaEm?.Fecha
+        },
+
+        evoEmEditable() {
+
+            const ultimaEvolucion = this.evolucionesEm[0] || null
+            const IdUltimaEvolucion = ultimaEvolucion?.IdEvolucion ?? null
+
+
+            const IdEvolucion = this.$route.params.IdEvolucion ?? null
+            const evolucion = IdEvolucion ? this.evolucionesEm.find(x => x.IdEvolucion == IdEvolucion) : null
+            const IdMedicoEvolucion = evolucion?.IdMedico ?? null
+
+            const IdMedicoUsuario = this.$user().IdMedico
+
+            const TieneAlta = this.ateEmTieneAlta
+
+            const params = {
+                TieneAlta,
+                IdEvolucion,
+                IdMedicoEvolucion,
+                IdMedicoUsuario,
+                IdUltimaEvolucion,
+            }
+            //console.log('evoEditable', params)
+
+            if (TieneAlta) {
+                return false
+            } else {
+                return IdEvolucion == IdUltimaEvolucion && IdMedicoEvolucion == IdMedicoUsuario
+            }
+        }
+    },
+
     methods: {
+
+
 
         $showDoc(id) {
             window.open(`/firma/docs/${id}`, '_blank')
@@ -132,6 +213,25 @@ const mixin = {
                     query: newQuery.toObject()
                 })
             }
+        },
+
+        async $fetchCommon(url, _params, fallback = () => { }) {
+            let service = _params;
+            let params = {};
+            if (typeof _params === 'object') {
+                service = _params.service;
+                params = _params.params;
+            }
+            return new Promise((resolve, reject) => {
+                axios.get(url, { params: { service: service, ...params } })
+                    .then((response) => {
+                        resolve(response);
+                    })
+                    .catch((error) => {
+                        fallback(error);
+                        reject(error);
+                    });
+            });
         }
     }
 }

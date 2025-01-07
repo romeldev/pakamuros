@@ -9,7 +9,7 @@ class Pktool
         return base_path('bin\\pktools\\pktools');
     }
 
-    public static function exec($args)
+    public static function exec($action, $args)
     {
         $bin = self::bin();
         $cmd = null;

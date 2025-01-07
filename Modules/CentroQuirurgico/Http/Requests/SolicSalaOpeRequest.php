@@ -14,28 +14,36 @@ class SolicSalaOpeRequest extends FormRequest
     public function rules()
     {
         return [
-            "usuario_id"        => "nullable",
-            "atencion_id"       => "required",
-            "paciente_id"       => "required",
-            "especialista_id"   => "required",
-            "asistentes_ids"    => "required|array|min:1",
-            "servicio_id"       => "required",
-            "tipo_edad_id"      => "required",
-            "edad"              => "required",
-            "solicitud_hosp_id" => "nullable",
-            "IdSiaSis"          => "nullable",
-            "es_emergencia"     => "nullable",
-            "tiempo_operatorio" => "required",
-            "fecha_estimada_qx" => "required",
-            "hemoglobina"       => "nullable",
-            "grupo_sanguineo"   => "nullable",
-            "observacion"       => "nullable",
-            "diagnosticos"      => "required|array|min:1",
-            "intervenciones"    => "required|array|min:1",
-            "intervenciones.*.CodigoCIE10"      => "required",
-            "intervenciones.*.tipo"             => "required",
-            "tratamientos_alt.*.CodigoCIE10"    => "required",
-            "tratamientos_alt.*.tipo"           => "required",
+            "EspecialistaId"                    => "required",
+            "PacienteId"                        => "required",
+            "ServicioId"                        => "required",
+            "AtencionId"                        => "required",
+            "SolicitudHospId"                   => "nullable",
+            "TipoEdadId"                        => "required",
+            "Edad"                              => "required",
+            "IdSiaSis"                          => "nullable",
+            "EsEmergencia"                      => "nullable",
+            "TiempoOperatorio"                  => "required",
+            "FechaEstimadaQx"                   => "required",
+            "Hemoglobina"                       => "nullable",
+            "GrupoSanguineo"                    => "nullable",
+            "FactorRH"                          => "nullable",
+            "Observacion"                       => "nullable",
+            "ConsecuenciasNoTrat"               => "required",
+            "EstadoId"                          => "nullable",
+            "Diagnosticos"                      => "required|array|min:1",
+            "Diagnosticos.*.IdDiagnostico"      => "required",
+            "Comorbilidades.*.IdDiagnostico"    => "required",
+            "ComplicacionesIds"                 => "nullable|array",
+            "ConsecuenciasIds"                  => "nullable|array",
+            "AsistentesIds"                     => "required|array|min:1",
+            "TratamientosAlt.*.IdProducto"      => "required",
+            "TratamientosAlt.*.CodigoCIE10"     => "required",
+            "TratamientosAlt.*.tipo"            => "required",
+            "Intervenciones"                    => "required|array|min:1",
+            "Intervenciones.*.IdProducto"       => "required",
+            "Intervenciones.*.CodigoCIE10"      => "required",
+            "Intervenciones.*.tipo"             => "required",
         ];
     }
 
@@ -44,16 +52,27 @@ class SolicSalaOpeRequest extends FormRequest
         $attr = [
             "asistente_id" => "asistente"
         ];
-        $intervenciones = (array)$this->request->get('intervenciones');
+        $intervenciones = (array)$this->request->get('Intervenciones');
         foreach ($intervenciones as $key => $value) {
-            $attr["intervenciones.$key.CodigoCIE10"] = "CIE10";
-            $attr["intervenciones.$key.tipo"] = "tipo";
+            $attr["Intervenciones.$key.CodigoCIE10"] = "CIE10";
+            $attr["Intervenciones.$key.tipo"] = "tipo";
+            $attr["Intervenciones.$key.IdProducto"] = "intervencion";
         }
 
-        $tratamientos_alt = (array)$this->request->get('tratamientos_alt');
+        $tratamientos_alt = (array)$this->request->get('TratamientosAlt');
         foreach ($tratamientos_alt as $key => $value) {
-            $attr["tratamientos_alt.$key.CodigoCIE10"] = "CIE10";
-            $attr["tratamientos_alt.$key.tipo"] = "tipo";
+            $attr["TratamientosAlt.$key.CodigoCIE10"] = "CIE10";
+            $attr["TratamientosAlt.$key.tipo"] = "tipo";
+            $attr["TratamientosAlt.$key.IdProducto"] = "tratamiento";
+        }
+        $diagnosticos = (array)$this->request->get('Diagnosticos');
+        foreach ($diagnosticos as $key => $value) {
+            $attr["Diagnosticos.$key.IdDiagnostico"] = "diagnostico";
+        }
+
+        $comorbilidades = (array)$this->request->get('Comorbilidades');
+        foreach ($comorbilidades as $key => $value) {
+            $attr["Comorbilidades.$key.IdDiagnostico"] = "comorbilidad";
         }
 
         return $attr;

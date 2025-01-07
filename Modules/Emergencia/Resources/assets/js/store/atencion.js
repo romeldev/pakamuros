@@ -36,26 +36,42 @@ export default {
 
         alergias: [],
         alergiasLoaded: false,
+
+        emerHospi: {},
+        emerHospiLoaded: false,
+
+        alta: null,
+
+        estanciaActual: null,
     },
 
     getters: {
         GET_APPNAME: (state) => state.appname,
 
         GET_ESTANCIA_ACTUAL: (state) => {
-            return state.estancias.at(0) ||{}
+            const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion);
+            return estancias.at(0) ||{}
         },
 
         GET_EVOLUCION_ACTUAL: (state) => {
-            return state.evoluciones.at(0) ||{}
+            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion);
+            return evoluciones.at(0) ||{}
         },
 
         GET_EVOLUCION_CERO: (state) => {
-            return state.evoluciones.at(-1) ||{}
+            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion);
+            return evoluciones.at(-1) ||{}
         },
 
         GET_ESTANCIA_INGRESO: (state) => {
-            return state.estancias.at(-1) ||{}
-        }
+            const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion);
+            return estancias.at(-1) ||{}
+        },
+
+        GET_EVOLUCION_CERO_ATENCION: (state) => (IdAtencion) => {
+            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === IdAtencion);
+            return evoluciones.at(-1) || {};
+        },
     },
 
     mutations: {
@@ -125,6 +141,27 @@ export default {
             }
         },
 
+        SET_ALTA: (state, value) => {
+            state.alta = value
+        },
+
+        SET_ESTANCIA_ACTUAL: (state, value) => {
+            state.estanciaActual = value
+        },
+
+        SET_EMER_HOSP: (state, value) => {
+            state.emerHospi = value
+            if(state.emerHospi?.Estancias){
+                state.estancias.push(...state.emerHospi.Estancias)
+                state.estancias.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
+            }
+            if(state.emerHospi?.Evoluciones){
+                state.evoluciones.push(...state.emerHospi.Evoluciones)
+                state.evoluciones.sort((a, b) => b.IdAtencion - a.IdAtencion || b.IdEvolucion - a.IdEvolucion)
+            } 
+            
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -159,6 +196,9 @@ export default {
 
             state.alergias = []
             state.alergiasLoaded = false
+
+            state.alta = null
+            state.estanciaActual = null
         },
 
         SET_PACIENTE_ALERGIAS: (state, value) => {
@@ -182,6 +222,16 @@ export default {
                 evolucion[val] = value[val]
             })
         },
+
+        UPDATE_EVOLUCION_SE_HOSPITALIZA: (state, payload) => {
+            const { Id, Valor } = payload;
+            let evolucion = state.evoluciones.find(x => x.IdEvolucion == Id)
+            if (evolucion) {
+                evolucion['SeHospitaliza'] = Valor
+            } 
+        },
+
+        
     },
 
     actions: {
@@ -208,12 +258,28 @@ export default {
                 url: `/emergencia/atenciones/${IdAtencion}/info`,
                 method: 'GET',
             }).then( data => {
-                commit('SET_ATENCION', data)
+                commit('SET_ALTA', data.Alta)
+                delete data.Alta
+
                 commit('SET_PACIENTE', data.Paciente)
-                commit('SET_ESTANCIAS', data.Estancias)
-                commit('SET_DIAGNOSTICOS', data.Diagnosticos)
+                delete data.Paciente
+                
                 commit('SET_EVOLUCIONES', data.Evoluciones)
-                // dispatch('getEstancias')
+                delete data.Evoluciones
+
+                commit('SET_DIAGNOSTICOS', data.Diagnosticos)
+                delete data.Diagnosticos
+
+                commit('SET_ESTANCIAS', data.Estancias)
+                delete data.Estancias
+
+                commit('SET_EMER_HOSP', data.EmerHosp);
+                delete data.EmerHosp
+
+                commit('SET_ESTANCIA_ACTUAL', data.EstanciaActual)
+                delete data.EstanciaActual
+
+                commit('SET_ATENCION', data)
             })
         },
 

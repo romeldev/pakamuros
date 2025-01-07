@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Edad;
+use Modules\Common\Models\TipoDiagnostico;
 
 class Diagnostico extends ModelSIGH {
 
@@ -157,5 +158,10 @@ class Diagnostico extends ModelSIGH {
         $this->save();
         // dd('dx', $this->toArray());
         return $this;
+    }
+    public function deleteData()
+    {
+        $this->delete();
+        return true;
     }
 }

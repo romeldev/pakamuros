@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[14],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/Example.vue?vue&type=script&lang=js&":
@@ -134,3 +135,6 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[14],{mnRW:function(t,n,e){"use strict";e.r(n);var i={data:function(){return{}},methods:{handleSignatureOk:function(t){var n=t.docs;console.log("Signature OK",n)},openFirmaDigital:function(){this.$refs.FirmaDigital.open({onSignature:!1,token:{meta:{docs:[{TipoReporte:"FORMATO_CE",IdReporte:780077,Source:"http://pakamuros.test/externa/reportes/780077/formato"}]},param:{oneByOne:!0}}})}}},a=e("KHd+"),o=Object(a.a)(i,(function(){var t=this._self._c;return t("div",{staticClass:"ma-3"},[t("v-btn",{on:{click:this.openFirmaDigital}},[this._v("Open")]),this._v(" "),t("firma-digital",{ref:"FirmaDigital",on:{"signature:ok":this.handleSignatureOk}})],1)}),[],!1,null,null,null);n.default=o.exports}}]);
+>>>>>>> 65b555ad1ee938b2d239f3a31ce7bd5845f41b3b

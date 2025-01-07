@@ -34,17 +34,19 @@ class Repo extends ModelBase {
         ->with([
             'Empleado',
             'Especialidades.Servicios',
-            'Servicios'
+            'Servicios',
         ])
         ->get();
 
         $servicios = Servicio::withoutAccents('Nombre')
             ->where('idEstado', Servicio::ESTADO_HABILITADO)
-            ->with('CodigoPrestacional')
+            ->with(['CodigoPrestacional'])
             ->get();
-        $especialidades = Especialidad::get();
-        // $diagnosticos = Diagnostico::get();
-
+        $especialidades = Especialidad::where('Estado',Especialidad::ESTADO_HABILITADO)->get();
+        $servicios->map(function($row) use ($especialidades) {
+            $row->Especialidad = $especialidades->where('IdEspecialidad',$row->IdEspecialidad)->first();
+            return $row;
+        });
         $data['medicos'] = RepoMedicoResource::collection($medicos);
         $data['servicios'] = RepoServicioResource::collection($servicios);
         $data['especialidades'] = RepoEspecialidadResource::collection($especialidades);
@@ -91,6 +93,7 @@ class Repo extends ModelBase {
 
 
         $data['tiposCondicionPaciente'] = CondicionPaciente::all();
+
 
         return $data;
     }

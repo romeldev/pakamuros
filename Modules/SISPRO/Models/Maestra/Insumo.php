@@ -17,10 +17,17 @@ class Insumo extends ModelSISPRO
         'Concentracion',
         'FormaFarmaceutica',
         'Activo',
+
+        'FechaBaja',
+        'FechaActualiza',
+        'Actualizado',
     ];
 
     protected $casts = [
         'Activo' => 'boolean',
+        'FechaBaja' => 'datetime',
+        'FechaActualiza' => 'datetime',
+        'Actualizado' => 'boolean',
     ];
 
     public function getDescripcionAttribute()
@@ -34,5 +41,26 @@ class Insumo extends ModelSISPRO
         if(trim($this->FormaFarmaceutica)!=='') $value .= " {$this->FormaFarmaceutica}";
         
         return $value;
+    }
+
+    public function getCaracteristicasAttribute()
+    {
+        $value = null;
+
+        $presentacion = trim($this->Presentacion);
+        $concentracion = trim($this->Concentracion);
+        // $forma = trim($this->FormaFarmaceutica);
+
+        if($presentacion!=='') $value .= " P: {$presentacion}";
+        if($concentracion!=='') $value .= " C: {$concentracion}";
+        // if($forma!=='') $value .= " F: {$forma}";
+
+        return $value;
+    }
+
+    public function getPrAttribute()
+    {
+        $value = trim($this->FormaFarmaceutica);
+        return $value!==''? $value: null;
     }
 }

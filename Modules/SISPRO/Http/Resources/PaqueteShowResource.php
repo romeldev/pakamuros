@@ -41,6 +41,7 @@ class PaqueteShowResource extends JsonResource
             'RespuestaConsulta' => $this->RespuestaConsulta,
 
             'Fuas' => PaqueteFuaResource::collection($this->Fuas),
+            'Nota' => $this->Nota,
         ];
     }
 }

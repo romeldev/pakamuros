@@ -2,14 +2,29 @@
 
 namespace App\Models\Admision;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
+use Modules\Caja\Models\FactIdenDoc;
 
-class TipoDocIdentidad extends Model
+class TipoDocIdentidad extends ModelSIGH
 {
-    public $timestamps = false;
     protected $table = 'TiposDocIdentidad';
     protected $primaryKey = 'IdDocIdentidad';
-    protected $connection = 'sqlsrv_sigh';
+
+    protected $fillable = [
+        'Descripcion',
+        'CodigoSUNASA',
+        'CodigoHIS',
+        'CodigoSIS',
+        'CodigoRefcon',
+        'CodigoDiabetes',
+    ];
+
+    protected $casts = [
+        'IdDocIdentidad' => 'integer',
+        'CodigoSIS' => 'integer',
+        'CodigoRefcon' => 'integer',
+        'CodigoDiabetes' => 'integer',
+    ];
 
     public function scopeDisplaySelect($builder)
     {
@@ -30,5 +45,10 @@ class TipoDocIdentidad extends Model
             ['id' => 3, 'value' => '7', 'text' => 'PASAPORTE', 'length' => 12, 'lengExacto' => false, 'type' => 'text'],
             ['id' => null, 'value' => '0', 'text' => 'PART.NACIMIENTO', 'length' => 15, 'lengExacto' => false, 'type' => 'text'],
         ];
+    }
+
+    public function documentoFact()
+    {
+        return $this->hasOne(FactIdenDoc::class, 'sigh_doc_id', 'IdDocIdentidad');
     }
 }

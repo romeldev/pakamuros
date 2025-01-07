@@ -19,9 +19,8 @@ class SignoVitalController extends Controller
             'IdAtencion' => 'required|integer',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
-
-        $data = SignoVital::where('IdAtencion', $request->IdAtencion)
-            ->with(['Usuario', 'Evolucion'])
+        $data = SignoVital::whereIn('IdAtencion', [$request->IdAtencion,$request->IdEmerHosp])
+            ->with(['Responsable'])
             ->orderBy('Fecha', 'desc')
             ->get();
 

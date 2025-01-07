@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CondicionTrabajoController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,6 +21,7 @@ DB::listen(function($e){
 Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index'])->middleware('watch.logs');
 
 Route::get('/test', 'TestController@index');
+Route::get('/dev', 'TestController@index');
 
 Route::view('fua', 'consultaexterna::fua');
 
@@ -41,16 +43,17 @@ Route::get('numberformat', function () {
 //Route::get('mantenimiento/prestacion-sis', 'Mantenimiento\PrestacionSisController@clonar');
 
 //Laboratorio
-Route::group(['prefix' => 'laboratorio', 'namespace' => 'Laboratorio'], function () {
-    Route::get('orden/resultado/exportar/{orden}', 'OrdenLaboratorioController@ExportPDF')->middleware('auth');
-    Route::get('orden/resultado/exportar/{orden}/{area}', 'OrdenLaboratorioController@ExportPDFPorArea')->middleware('auth');
-    Route::get('orden/resultado/custom-reports', 'OrdenLaboratorioController@CustomReports')->middleware('auth');
-    Route::get('orden/resultado/revisar/{orden}', 'OrdenLaboratorioController@visualizarResultadosPDF');
-    Route::get('orden/informe/custom-reports', 'OrdenLaboratorioController@ExportExcel')->middleware('auth');
-    Route::get('prueba/{orden}', 'OrdenLaboratorioController@prueba');
-    Route::get('reports/orden/resultados/area-servicio/custom-reports', 'ReportsController@ResultadosPorAreaServicio')->middleware('auth');
-    Route::get('reports/examenes-by-paciente', 'ReportsController@examenesByPaciente')->middleware('auth');
-});
+// Route::group(['prefix' => 'laboratorio', 'namespace' => 'Laboratorio'], function () {
+//     Route::get('orden/resultado/consolidado/{idcuenta}', 'OrdenLaboratorioController@ExportByCuenta')->middleware('auth');
+//     Route::get('orden/resultado/exportar/{orden}', 'OrdenLaboratorioController@ExportPDF')->middleware('auth');
+//     Route::get('orden/resultado/exportar/{orden}/{area}', 'OrdenLaboratorioController@ExportPDFPorArea')->middleware('auth');
+//     Route::get('orden/resultado/custom-reports', 'OrdenLaboratorioController@CustomReports')->middleware('auth');
+//     Route::get('orden/resultado/revisar/{orden}', 'OrdenLaboratorioController@visualizarResultadosPDF');
+//     Route::get('orden/informe/custom-reports', 'OrdenLaboratorioController@ExportExcel')->middleware('auth');
+//     Route::get('prueba/{orden}', 'OrdenLaboratorioController@prueba');
+    Route::get('laboratorio/reports/orden/resultados/area-servicio/custom-reports', 'laboratorio\ReportsController@ResultadosPorAreaServicio')->middleware('auth');
+//     Route::get('reports/examenes-by-paciente', 'ReportsController@examenesByPaciente')->middleware('auth');
+// });
 
 // Authentication Routes...
 Route::get('login', 'Auth\LoginController@showLoginForm')->name('login');
@@ -70,6 +73,7 @@ Route::get('/authenticate/me', 'AuthenticateController@me');
 Route::get('/home', 'HomeController@index')->name('home');
 
 Route::get('/spa', 'SpaController@index')->name('spa.index');
+Route::get('/common/sistema/logos', 'SpaController@getLogos')->name('logos');
 
 Route::get('/spa/{any}', 'SpaController@index')->name('spa')->where('any', '.*');
 
@@ -105,6 +109,8 @@ Route::group(['prefix' => 'hc', 'namespace' => 'HC'], function () {
         Route::get('filter', 'MovimientoController@filters');
         Route::get('{type}', 'MovimientoController@donwload');
         Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
+        // Route::get('recordsMov', 'MovimientoController@records');
+        Route::apiResource('recordsMov', 'MovimientoController');
     });
 });
 
@@ -144,6 +150,8 @@ Route::group(['prefix' => 'buscar'], function () {
 
 
     Route::get('dx', 'BuscarController@buscarDx');
+    Route::get('empleado', 'BuscarController@buscarEmpleado');
+
 });
 
 Route::group(['prefix' => 'buscarV2'], function () {
@@ -169,9 +177,9 @@ Route::group(['prefix' => 'api/sis', 'namespace' => 'SSis'], function () {
 
 // Route::get('common','CommonController@index'); // se movio al modulo Common
 
-Route::get('solicitudes-interconsulta', '\Modules\Emergencia\Http\Controllers\InterconsultaController@solicitudes');
-Route::get('interconsultas/{interconsulta}/info', '\Modules\Emergencia\Http\Controllers\InterconsultaController@info');
-Route::put('interconsultas/{interconsulta}/respuesta', '\Modules\Emergencia\Http\Controllers\InterconsultaController@updateRespuesta');
+// Route::get('solicitudes-interconsulta', '\Modules\Emergencia\Http\Controllers\InterconsultaController@solicitudes');
+// Route::get('interconsultas/{interconsulta}/info', '\Modules\Emergencia\Http\Controllers\InterconsultaController@info');
+// Route::put('interconsultas/{interconsulta}/respuesta', '\Modules\Emergencia\Http\Controllers\InterconsultaController@updateRespuesta');
 
 Route::group(['prefix' => 'supervisor'], function () {
     Route::get('tokens', 'Auth\TokenController@tokens');

@@ -46,7 +46,7 @@
                 <!-- Estado -->
                 <v-col cols="12" sm="6" md="2">
                     <v-select dense outlined multiple
-                        :items="fuaEstados"
+                        :items="meta.fuaEstados"
                         label="Estado"
                         v-model="form.Estado"
                         hide-details="auto"
@@ -93,6 +93,22 @@
                         hide-details="auto"
                         @change="getData()"
                     ></v-checkbox>
+                </v-col>
+
+                <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
+                    <v-select dense outlined clearable
+                        :items="meta.mServicios"
+                        label="Servicio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('ServicioId')"
+                        :error-messages="form.errors.get('ServicioId')"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+
+                <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
+                    <CBuscadorEmpleado @selected="selected" :label="'Digitador'" />
                 </v-col>
 
             </v-row>
@@ -226,13 +242,16 @@ export default {
 
             form: new Form({
                 IdCuenta: null,
-                BuscarTexto: null,
                 BuscarPor: 'NroCuenta',
+                BuscarTexto: null,
+                // BuscarPor: 'IdFua',
+                // BuscarTexto: '766106',
                 FechaInicio: null,
-                // FechaInicio: this.$moment().format('YYYY-MM-DD'),
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
                 Estado: null,
                 FormatoManual: 0,
+                IdServicio: null,
+                IdDigitador: null
             }),
 
             headers: [
@@ -268,13 +287,20 @@ export default {
                 { text: 'ID', value: 'IdFua' },
             ],
 
-            fuaEstados: [
+            /*fuaEstados: [
                 { text: 'ABIERTO', value: 1 },
                 { text: 'CERRADO', value: 2 },
                 { text: 'EMPAQUETADO', value: 3 },
                 { text: 'ENVIADO', value: 4 },
                 { text: 'OBSERVADO', value: 5 },
-            ],
+            ],*/
+
+            loadingMeta: false,
+            meta:{
+                mServicios: [],
+                fuaEstados: [],
+            }
+
         }
     },
 
@@ -285,6 +311,7 @@ export default {
             this.form.IdCuenta = this.$route.query.IdCuenta
         }
         this.getData()
+        this.getMeta()
     },
 
     methods: {
@@ -376,6 +403,25 @@ export default {
         generaReporte(item) {
             window.open(`/sis/fuas/${item.IdFua}/pdf`,'_blank');
         },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = {service: "getMetaFuaList"};
+                const { data } = await this.form.get("/sis/common", { params });
+                this.meta = data;
+                this.loadedMeta = true;
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
+
+        selected(IdEmpleado){
+            this.form.IdDigitador = IdEmpleado
+            this.getData()
+        }
     }
 }
 </script>

@@ -21,7 +21,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Ticket</title>
-    <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}"> --}}
+
+    {!! cssInline('css/ticket.css') !!}
 </head>
 <style>
      .bordered {
@@ -43,7 +45,8 @@
 </style>
 <body>
     <div class="text-center">
-        <img src="{{ asset('img/hosp-logo.jpg') }}" alt="Logo" style="height: 50px;">
+        {{-- <img src="{{ asset('img/hosp-logo.jpg') }}" alt="Logo" style="height: 50px;"> --}}
+        <img src="{{ imgInline('img/hosp-logo.jpg') }}" alt="Logo" style="height: 50px;">
         <div class="text-bold" style="font-size: 12px">{{ $nombre }}</div>
         <div style="font-size: 9px;">RUC: {{ $ruc }}</div>
         <div style="font-size: 9px;">{{ $direccion }}</div>
@@ -97,6 +100,7 @@
                                 SpO2: {{ $sv->Sato2 }} % <br>
                                 Peso: {{ $sv->Peso }} kg <br>
                                 Talla: {{ $sv->Talla }} cm <br>
+                                PAB: {{ $sv->Pab }} cm <br>
                                 <br>
                             </td>
                         </tr>
@@ -135,12 +139,41 @@
             <tr>
                 <td>{{ ucwords(mb_convert_case($triaje->servicio->Nombre, MB_CASE_LOWER, "UTF-8")) }}</td>
             </tr>
+
+
+            <tr>
+                <td class="td-firma">
+                    <div class="firma">
+                        {{ $triaje->Usuario->ApellidosNombres }} <br>
+                        
+                        @if( trim($triaje->Usuario->Medico->Colegiatura) !== '' )
+                            CMP: {{ $triaje->Usuario->Medico->Colegiatura }}
+                        @endif
+                    </div>
+                </td>
+            </tr>
+
             <tr class="text-right text-italic">
-                <td>Fecha: {{ $triaje->FechaCreacion->format('d/m/Y') }}</td>
+                <td>F.Ingreso: {{ $triaje->FechaCreacion->format('d/m/Y H:i') }}</td>
             </tr>
     
         </table>
         <br><br><br><br><br><br><br><br><br>.
     </div><!-- fin cuerpo -->
+
+    <style>
+        .td-firma {
+            height: 150px;
+            /* background: rgb(219, 185, 227); */
+            text-align: center;
+            vertical-align: bottom;
+        }
+
+        .firma {
+            display: inline-block;
+            padding: 5px 20px;
+            border-top: 2px dotted black;
+        }
+    </style>
 </body>
 </html>

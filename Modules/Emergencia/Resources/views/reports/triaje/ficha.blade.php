@@ -7,7 +7,8 @@
         {{-- HEADER --}}
         <div class="row">
             <div class="col-xs-3 text-center">
-                <img src="{{url('/img/logo/logo-wab.png')}}" alt="" height="80">
+                {{-- <img src="{{url('/img/logo/logo-wab.png')}}" alt="" height="80"> --}}
+                <img src="{{imgInLine('/img/logo/logo-wab.png')}}" alt="" height="80">
             </div>
             <div class="col-xs-9">
                 <div class="panel panel-default text-center" style="margin-top: 20px">

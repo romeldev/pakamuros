@@ -15,12 +15,14 @@
         </tr>
     </table>
     <hr class="line" style="margin: 4px">
-    <div class="font-size-9" style="margin-bottom: 2px">
-        <span>Fecha Movimiento:</span>
-        {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A')  }}
+    <div class="font-size-12" style="margin-bottom: 2px">
+        <span>Fecha:</span>
+        {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}
         <br>
-        <span>Almacén Origen:</span>
-        {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($venta->movimiento->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
+        {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . capitalize($venta->movimiento->origen->descripcion) }}
+        <br>
+        <span>N°Mov:</span>
+        {{ $venta->movNumero }}
         <br>
         @if ($venta->idPreVenta > 0)
             <span>Preventa:</span>
@@ -28,84 +30,94 @@
             <br>
         @endif
         @if ($venta->paciente)
+            <hr class="line" style="margin: 4px">
+            <strong>
+                <span>N°Arhivo:</span>
+                {{ $venta->paciente->NroHistoriaClinica }}
+            </strong>
+            <br>
             <span>Paciente:</span>
-            {{ implode(' ', [$venta->paciente->NroHistoriaClinica, ucwords(mb_convert_case($venta->paciente->FullName, MB_CASE_LOWER, "UTF-8"))]) }}
+            {{ capitalize($venta->paciente->FullName) }}
+            <br>
+            <span>N°Historia:</span>
+            {{ $venta->paciente->NroDocumento }}
+            <br>
+        @endif
+        @if ($venta->atencion)
+            <span>N°Cuenta:</span>
+            {{ $venta->atencion->IdCuentaAtencion }}
+            <br>
+            {{ $venta->atencion->InfoText }}
             <br>
         @endif
         @if ($venta->diagnostico)
-            <span>Diagnóstico:</span>
+            <span>Dx:</span>
             {{ implode(' ', ['(' . $venta->diagnostico->CodigoCIE10 . ')', $venta->diagnostico->Descripcion]) }}
-            <br>
-        @endif
-        <span>N° Movimiento:</span>
-        {{ $venta->movNumero }}
-        <br>
-        @if ($venta->atencion)
-            <span>N° Cuenta:</span>
-            {{ $venta->atencion->IdCuentaAtencion . ' - ' . $venta->atencion->InfoText }}
             <br>
         @endif
 
     </div>
-    <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse">
+    <table width="100%" class="no-collapse">
         <thead>
             <tr>
-                <th class="text-left border-bottom border-top">PRODUCTO</th>
-                <th class="text-center border-bottom border-top" width="10%">UM</th>
-                <th class="text-center border-bottom border-top" width="13%">CANT</th>
-                <th class="text-center border-bottom border-top" width="13%">P.UNIT</th>
-                <th class="text-right border-bottom border-top" width="13%">TOTAL</th>
+                <th class="text-left border-bottom border-top" colspan="2">PRODUCTO</th>
+                <th class="text-center border-bottom border-top" width="12%">CANT</th>
+                <th class="text-center border-bottom border-top" width="15%">P.UNIT</th>
+                <th class="text-right border-bottom border-top" width="15%">TOTAL</th>
             </tr>
         </thead>
         <tbody>
             @foreach ($venta->detalles as $detalle)
                 <tr>
+                    <td class="style-detalles align-top text-left custom-text" width="18%">({{ $detalle->bien->Codigo }})</td>
                     <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
-                    <td class="style-detalles align-top text-center">
-                        {{ substr($detalle->bien->FormaFarmaceutica, 0, 3) }}
-                    </td>
-                    <td class="style-detalles align-top text-center">{{ $detalle->cantidad }}</td>
-                    <td class="style-detalles align-top text-center">{{ formatMoney($detalle->precio) }}</td>
-                    <td class="style-detalles  align-top text-right">{{ formatMoney($detalle->total) }}</td>
+                    <td class="style-detalles align-top text-center custom-text">{{ $detalle->cantidad }}</td>
+                    <td class="style-detalles align-top text-center custom-text">{{ formatMoney($detalle->precio) }}</td>
+                    <td class="style-detalles  align-top text-right custom-text">{{ formatMoney($detalle->total) }}</td>
                 </tr>
             @endforeach
             <tr>
-                <td class="style-detalles  align-top text-left border-top">
+                <td class="style-detalles  align-top text-left border-top" colspan="2">
                     TOTAL:
                 </td>
-                <td colspan="4" class="style-detalles  align-top text-right border-top">
+                <td colspan="3" class="style-detalles  align-top text-right border-top">
                     {{ formatMoney($venta->detalles->sum('total')) }}
                 </td>
             </tr>
         </tbody>
     </table>
     <br>
-    <div class="font-size-9">Creado Por:
-        {{ ucwords(mb_convert_case($venta->movimiento->empleado->FullName, MB_CASE_LOWER, "UTF-8")) }}
+    <div class="font-size-12">Creado Por:
+        {{ capitalize($venta->movimiento->empleado->FullName) }}
     </div>
-    <div class="font-size-9" style="margin-left: 54px">{{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}</div>
-    <div class="font-size-9">
+    <div class="font-size-12" style="margin-left: 54px">{{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}
+    </div>
+    <div class="font-size-12">
         Impreso Por:
-        {{ ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? '', MB_CASE_LOWER, "UTF-8")) }}
+        {{ capitalize(getUserAuth()->ApellidosNombres ?? '') }}
 
     </div>
-    <div class="font-size-9" style="margin-left: 54px">{{ now()->format('d/m/Y h:i A') }}</div>
+    <div class="font-size-12" style="margin-left: 54px">{{ now()->format('d/m/Y h:i A') }}</div>
 </body>
 <style>
     .style-detalles {
-        font-size: 9px;
+        font-size: 12px;
+        font-family: 'MS Gothic'
+    }
+
+    .custom-text{
     }
 
     span {
-        font-size: 10px;
+        font-size: 12px;
     }
 
-    .font-size-9 {
-        font-size: 9px;
+    .font-size-12 {
+        font-size: 12px;
     }
 
     th {
-        font-size: 8px;
+        font-size: 9px;
     }
 </style>
 

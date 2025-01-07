@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Classes\MPDFClass;
+use App\Services\TicketGenerator;
 use Modules\Farmacia\Models\Venta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -13,6 +14,9 @@ use Modules\Farmacia\Http\Requests\VentaStoreRequest;
 use Modules\Farmacia\Http\Resources\Venta\VentaListResource;
 use Modules\Farmacia\Http\Resources\Venta\VentaShowResource;
 use Modules\Farmacia\Models\FarmPreVenta;
+use App\Models\Auditoria;
+use App\Exports\CommonExport;
+use Carbon\Carbon;
 
 class VentaController extends Controller
 {
@@ -26,6 +30,19 @@ class VentaController extends Controller
     {
         $query = $this->getData($request);
         return VentaListResource::collection($query->paginate($request->per_page));
+    }
+
+    public function export(Request $request, $type)
+    {
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
+        $data = $this->getData($request)->without(['movimiento'])->get();
+        $resources = [];
+        // dd($data, $request->all());
+        $resources['records'] = VentaListResource::collection($data)->toArray($request);
+        Auditoria::Registrar(auth()->user()->IdEmpleado, 'farmMovimientoVentas', 'EXCEL', '');
+
+        return (new CommonExport())->resources($resources, 'farmacia::reports.venta.ventaExcel')->download('Ventas farmacia' . Carbon::now() . '.xlsx');
     }
 
     public function show(Venta $venta)
@@ -58,11 +75,16 @@ class VentaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             if ($tipoVenta === 'P') {
-                $preventa = FarmPreVenta::storePreVenta($request);
+                $data = FarmPreVenta::storePreVenta($request);
+                DB::connection('sigh')->commit();
+                $data = \Modules\Farmacia\Http\Resources\Venta\PreventaListResource::make($data);
+                return response()->json($data);
             } else {
-                $mov = Venta::storeVentaDirecta($request);
+                $data = Venta::storeVentaDirecta($request);
+                DB::connection('sigh')->commit();
+                $data = VentaListResource::make($data);
+                return response()->json($data);
             }
-            DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
@@ -89,7 +111,7 @@ class VentaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function ticket(Venta $venta, $formato = '70')
+    public function ticket(Venta $venta, $formato = '80')
     {
         $venta->load([
             "atencion",
@@ -99,10 +121,12 @@ class VentaController extends Controller
             "detalles.bien",
         ]);
         $tipoComprobante = TipoComprobante::UseInFarm()->first();
+        $venta->detalles = $venta->detalles->sortBy('bien.Nombre');
         $html = view('farmacia::reports.venta.ticket', compact('venta', 'tipoComprobante'))->render();
         return MPDFClass::makeTicket($html,  $formato);
-    }
+        // return TicketGenerator::make($html, 80, 90);
 
+    }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
@@ -115,6 +139,7 @@ class VentaController extends Controller
         ])->OrderBy('movNumero', 'desc');
 
         isset($request->idCuenta) && $query->where('idCuentaAtencion', $request->idCuenta);
+        isset($request->movimiento) && $query->where('movNumero', $request->movimiento);
         isset($request->idFuenteFinanciamiento) && $query->where('idFuenteFinanciamiento', $request->idFuenteFinanciamiento);
         isset($request->fechaInicio) && $query->whereHas('movimiento', function ($q) use ($request) {
             $q->whereDate('fechaCreacion', '>=', $request->fechaInicio);
@@ -127,6 +152,9 @@ class VentaController extends Controller
         });
         isset($request->almacenId) && $query->whereHas('movimiento', function ($q) use ($request) {
             $q->where('idAlmacenOrigen', $request->almacenId)->orWhere('idAlmacenDestino', $request->almacenId);
+        });
+        isset($request->IdEmpleado) && $query->whereHas('movimiento', function ($q) use ($request) {
+            $q->where('idUsuario', $request->IdEmpleado);
         });
         isset($request->docNumero) && $query->whereHas('movimiento', function ($q) use ($request) {
             $q->where('DocumentoNumero', $request->docNumero);

@@ -16,19 +16,7 @@ export default {
             clave: "NotaCredito",
         },
         {
-            icon: "mdi-file-document",
-            title: "Reporte caja diario",
-            to: { name: "caja-reporte" },
-            clave: "GestionCaja",
-        },
-        {
-            icon: "mdi-file-document",
-            title: "Reporte detallado",
-            to: { name: "caja.comprobante.detalle" },
-            clave: "GestionCaja",
-        },
-        {
-            icon: "gif-recibo",
+            icon: "mdi-receipt",
             title: "Fact control",
             to: { name: "caja.fact.control" },
             clave: "FactControl",

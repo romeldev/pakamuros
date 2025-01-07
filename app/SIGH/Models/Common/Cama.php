@@ -25,6 +25,10 @@ class Cama extends ModelSIGH {
         'IdCondicionOcupacion',
         'IdEstadoCama',
         'IdPaciente',
+        
+        // (new)
+        'IdEstancia',
+        'IdAtencion',
     ];
 
     protected $casts = [
@@ -34,7 +38,51 @@ class Cama extends ModelSIGH {
         'IdCondicionOcupacion' => 'integer',
         'IdEstadoCama' => 'integer',
         'IdPaciente' => 'integer',
+
+        'IdEstancia' => 'integer',
+        'IdAtencion' => 'integer',
     ];
+    
+
+    public function getIdServicioActualAttribute()
+    {
+        return $this->IdServicioUbicacionActual;
+    }
+
+    public function setIdServicioActualAttribute($value)
+    {
+        $this->attributes['IdServicioUbicacionActual'] = $value;
+    }
+
+    public function getIdEstadoAttribute()
+    {
+        return $this->IdEstadoCama;
+    }
+
+    public function setIdEstadoAttribute($value)
+    {
+        $this->attributes['IdEstadoCama'] = $value;
+    }
+
+    public function getIdTipoAttribute()
+    {
+        return $this->IdTiposCama;
+    }
+
+    public function setIdTipoAttribute($value)
+    {
+        $this->attributes['IdTiposCama'] = $value;
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function estancia()
+    {
+        return $this->belongsTo(Estancia::class, 'IdEstancia', 'IdEstancia')->withDefault();
+    }
 
     public function paciente()
     {
@@ -56,7 +104,17 @@ class Cama extends ModelSIGH {
         return $this->belongsTo(EstadoCama::class, 'IdEstadoCama', 'IdEstadoCama')->withDefault();
     }
 
+    public function estado()
+    {
+        return $this->belongsTo(EstadoCama::class, 'IdEstadoCama', 'IdEstadoCama')->withDefault();
+    }
+
     public function servicioPropietario()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioPropietario', 'IdServicio')->withDefault();
+    }
+
+    public function servicioActual()
     {
         return $this->belongsTo(Servicio::class, 'IdServicioPropietario', 'IdServicio')->withDefault();
     }
@@ -84,6 +142,8 @@ class Cama extends ModelSIGH {
             $cama->update([
                 'IdEstadoCama' => Cama::ESTADO_DISPONIBLE,
                 'IdPaciente' => null,
+                'IdEstancia' => null, //add
+                'IdAtencion' => null, //add
             ]);
         });
 
@@ -106,5 +166,64 @@ class Cama extends ModelSIGH {
         if($IdCama) {
             Cama::find('IdCama', $IdCama)->update('IdPaciente', $IdPaciente);
         }
+    }
+
+
+    public static function liberar($IdPaciente=null, $IdCama=null)
+    {
+        if($IdCama || $IdPaciente) {
+            $result = Cama::query()
+                ->when($IdPaciente, function($q, $value) {
+                    $q->where('IdPaciente', $value);
+                })
+                ->when($IdCama, function($q, $value) {
+                    $q->where('IdCama', $value);
+                })
+                ->update([
+                    'IdEstadoCama' => Cama::ESTADO_DISPONIBLE,
+                    'IdPaciente' => null,
+                ]);
+            return $result;
+        }
+        return null;
+    }
+
+    public static function recibir($IdPaciente, $IdCama, $IdServicio, $autoDesocupar=true)
+    {
+        if($autoDesocupar) {
+            Cama::liberar($IdPaciente, $IdCama);
+        }
+
+        $cama = Cama::find($IdCama);
+        $cama->IdPaciente = $IdPaciente;
+        $cama->IdServicioUbicacionActual = $IdServicio?? $cama->IdServicioPropietario; 
+        $cama->IdEstadoCama = Cama::ESTADO_OCUPADA;
+        $cama->save();
+        return $cama;
+    }
+
+    public function ocupar2($IdCama=null, $IdPaciente=null)
+    {
+
+    }
+
+    public static function desocupar2($IdCama=null, $IdPaciente=null)
+    {
+        if($IdCama || $IdPaciente) {
+            $result = Cama::query()
+                ->when($IdPaciente, function($q, $value) {
+                    $q->where('IdPaciente', $value);
+                })
+                ->when($IdCama, function($q, $value) {
+                    $q->where('IdCama', $value);
+                })
+                ->update([
+                    'IdEstadoCama' => Cama::ESTADO_DISPONIBLE,
+                    'IdPaciente' => null,
+                ]);
+            return $result;
+        }
+
+        return null;
     }
 }

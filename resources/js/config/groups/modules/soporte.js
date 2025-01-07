@@ -27,7 +27,7 @@ export default {
             to: { name: "soporte.impresoras" }
         },
         {
-            icon: "mdi-progress-wrench",
+            icon: "mdi-archive-edit",
             title: "Fix Atención SIS",
             to: { name: "soporte.sis_atencion_fix" }
         },
@@ -35,6 +35,11 @@ export default {
             icon: "mdi-pill",
             title: "Discriminar Med/Ins",
             to: { name: "soporte.discriminar_med_ins" }
+        },
+        {
+            icon: "mdi-cloud-sync-outline",
+            title: "Actualizaciónes",
+            to: { name: "soporte.update" }
         },
     ],
 };

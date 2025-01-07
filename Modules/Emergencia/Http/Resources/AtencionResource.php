@@ -14,7 +14,8 @@ class AtencionResource extends JsonResource
      */
     public function toArray($request)
     {
-        $ultimaEstancia = $this->Estancias->sortByDesc('Secuencia')->first();
+        // $ultimaEstancia = $this->Estancias->sortByDesc('Secuencia')->first();
+        $estancia = $this->EstanciaActual;
 
         return [
             'IdAtencion' => $this->IdAtencion,
@@ -27,20 +28,30 @@ class AtencionResource extends JsonResource
             'FechaNacimiento' => $this->Paciente->FechaNacimiento,
             'FechaIngreso' => $this->FechaIngreso,
             'FechaEgreso' => $this->FechaEgreso,
+            'TieneEgreso' => $this->TieneEgreso,
 
-            'IdServicioActual' => $this->IdServicioEgreso,
-            'IdEspecialidadActual' => $this->ServicioEgreso->IdEspecialidad,
+            // 'IdServicioActual' => $this->IdServicioEgreso,
+            // 'IdEspecialidadActual' => $this->ServicioEgreso->IdEspecialidad,
 
             // 'IdServicioActual' => $this->ultimoServicio->IdServicio,
             // 'IdEspecialidadActual' => $this->ultimoServicio->servicio->IdEspecialidad,
 
-            'ServicioActual' => $this->ServicioEgreso->Nombre,
-
+            
             'TipoNumeracion' => $this->Paciente->TipoNumeracion->Descripcion,
             'Plan' => $this->FuenteFinanciamiento->Descripcion,
             'NroEstancias' => count($this->Estancias),
-            'LlegoAlServicio' => $ultimaEstancia->LlegoAlServicio,
-            'IdUltimaEstancia' => $ultimaEstancia->IdEstanciaHospitalaria,
+            
+
+            'IdEstanciaActual' => $estancia->IdEstancia,
+            'IdServicioActual' => $estancia->IdServicio,
+            'ServicioActual' => $estancia->Servicio->Nombre,
+            'LlegoAlServicio' => $estancia->LlegoAlServicio,
+            'IdUltimaEstancia' => $estancia->IdEstanciaHospitalaria,
+            'IdMedicoRecibe' => $estancia->IdMedicoRecibe,
+            'IdEspecialidadActual' => $estancia->Servicio->IdEspecialidad,
+            'Recibido' => $estancia->Recibido,
+            'MedicoRecibe' => $estancia->MedicoRecibe->Empleado->ApellidosNombres,
+
 
             'IdEstado' => $this->IdEstadoAtencion,
             'Estado' => $this->Estado->Descripcion,
@@ -48,6 +59,7 @@ class AtencionResource extends JsonResource
 
             // CALCULADOS
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
+            'FechaHoraEgreso' => $this->FechaHoraEgreso,
 
             // RELACIONES
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
@@ -74,6 +86,8 @@ class AtencionResource extends JsonResource
 
             'NumeroHistoria' => $this->Paciente->NumeroHistoria,
             'NumeroArchivo' => $this->Paciente->NumeroArchivo,
+            'TieneEgreso' => $this->TieneEgreso,
+
         ];
     }
 }

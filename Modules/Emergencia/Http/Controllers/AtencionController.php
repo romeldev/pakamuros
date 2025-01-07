@@ -6,9 +6,10 @@ use App\SIGH\Models\Common\Alta;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\AtencionEmergencia;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Negocios\AltaAdmin;
-use App\SIGH\Negocios\AtencionAlta;
+// use App\SIGH\Negocios\AtencionAlta;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -19,7 +20,7 @@ use Modules\Emergencia\Http\Requests\AtencionEmergenciaRequest;
 use Modules\Emergencia\Http\Requests\HistoriaEmergenciaRequest;
 use Modules\Emergencia\Http\Requests\PreAltaRequest;
 use Modules\Emergencia\Http\Resources\ConsultaEmergenciaResource;
-use Modules\Emergencia\Http\Resources\AtencionAltaResource;
+use Modules\Emergencia\Http\Resources\AltaResource;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\AtencionEnRecetaResource;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
@@ -31,9 +32,11 @@ use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 use Modules\Emergencia\Http\Resources\HistoriaEmergenciaResource;
 use Modules\Emergencia\Http\Resources\IngresoFullResource;
 use Modules\Emergencia\Http\Resources\PreAltaResource;
+use Modules\Emergencia\Models\AtencionAlta;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeDiagnostico;
+use App\SIGH\Models\Maestra\TipoServicio;
 
 class AtencionController extends Controller
 {
@@ -46,16 +49,32 @@ class AtencionController extends Controller
             'Estancias.Servicio',
             'Cuenta.Estado',
             'Cuenta.UsuarioCrea',
+            'EstanciaActual.Servicio',
+            'EstanciaActual.MedicoRecibe.Empleado',
         ])
-        ->where('IdTipoServicio', [2, 4]) //emergencia
+        ->when($request->IdTipoServicio, function($query) use($request) {
+            $query->where('IdTipoServicio', $request->IdTipoServicio);
+        }, function($query){
+            $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]);
+        })
         ->where('EsPacienteExterno', '<>', 1);
 
         $query->when($request->Fecha, function($query) use($request){
             return $query->whereDate('FechaIngreso', $request->Fecha);
         });
 
-        $query->when($request->IdServicio, function($query) use($request){
-            return $query->where('IdServicioEgreso', $request->IdServicio);
+        // $query->when($request->IdServicio, function($query) use($request){
+        //     return $query->where('IdServicioEgreso', $request->IdServicio);
+        // });
+
+        $query->when($request->SoloSinEgreso==='1', function($q) {
+            $q->where('FechaEgreso');
+        });
+
+        $query->when($request->IdServicio, function($q) use($request){
+            $q->whereHas('EstanciaActual', function($q) use($request){
+                return $q->where('IdServicio', $request->IdServicio);
+            });
         });
 
         $query->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use($request){
@@ -83,7 +102,9 @@ class AtencionController extends Controller
 
         $data = $query->orderBy('FechaIngreso', 'desc')
         ->orderBy('HoraIngreso', 'desc')
-        ->paginate($request->itemsPerPage?? 10);
+        ->paginate($request->itemsPerPage?? 10)
+        // ->get()
+        ;
 
         return AtencionResource::collection($data);
     }
@@ -107,7 +128,7 @@ class AtencionController extends Controller
             'diagnosticosEgreso.subClasificacionDx',
             'diagnosticosEgreso.ordenDx',
         ]);
-        return new AtencionAltaResource($atencion);
+        return new AltaResource($atencion);
     }
 
     public function destroy($id)
@@ -164,6 +185,11 @@ class AtencionController extends Controller
                     'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
 
                     'SignoVital',
+
+
+                    'Procedimientos.Producto',
+                    'Procedimientos.Diagnostico',
+                    'EvolucionIndicaciones',
                 ]);
             },
         ]);
@@ -222,28 +248,26 @@ class AtencionController extends Controller
         }
     }
 
-
-    public function saveAlta(AltaRequest $request, AtencionAlta $atencion)
+    public function saveAlta(AltaRequest $request, Atencion $atencion)
     {
+        $alta = $atencion->AtencionAlta;
         DB::connection('sigh')->beginTransaction();
         try {
-            $atencion->saveAlta();
-            $data['message'] = 'Alta registrada!';
-            // return response()->json(['data' => $data]);
+            $alta->saveData($request);
+            // return new AltaResource($alta);
             DB::connection('sigh')->commit();
-            return response()->json(['data' => $data]);
+            return new AltaResource($alta);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function deleteAlta(AltaRevertirRequest $request, AtencionAlta $atencion)
+    public function deleteAlta(AltaRevertirRequest $request, Atencion $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $atencion->revertAlta($request);
-            $data['message'] = 'Se a revertido el alta!';
+            $data['success'] = $atencion->AtencionAlta->deleteData($request);
             // return response()->json(['data' => $data]);
             DB::connection('sigh')->commit();
             return response()->json(['data' => $data]);
@@ -293,6 +317,8 @@ class AtencionController extends Controller
             'Interconsultas.MedicoSolicitado.Empleado',
             'Interconsultas.TipoInterconsulta',
             'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+           
         ]);
 
         // return $atencion;
@@ -331,7 +357,7 @@ class AtencionController extends Controller
         }
     }
 
-    public function historia(Request $request, Atencion $atencion)
+    public function historiaOld(Request $request, Atencion $atencion)
     {
         $viewHeader = view('emergencia::reports.common.header')->render();
         $view = view('emergencia::reports.atencion.historia', compact('atencion'))->render();
@@ -344,30 +370,74 @@ class AtencionController extends Controller
         return $pdf->inline();
     }
 
-    public function papeleta(Request $request, Atencion $atencion)
+    public function historia(Request $request, Atencion $atencion)
     {
-        $view = view('emergencia::reports.atencion.papeleta', compact('atencion'))->render();
+        $atencion->load([
+            'AtencionDiagnosticosEgreso.Diagnostico',
+            'AtencionDiagnosticosEgreso.SubClasificacionDx',
+        ]);
 
-        if($request->format=='html'){
-            return $view;
-        }
+        $evolucion = $atencion->EvolucionCero;
+        $countEvoluciones = count($atencion->Evoluciones);
+
+        $evolucion->load([
+            'EvolucionDiagnosticos.Diagnostico',
+            'EvolucionDiagnosticos.SubClasificacionDx',
+            'RecetasDetallesServ.Item',
+            'RecetasDetallesServ.Diagnostico',
+            'RecetasDetallesServ.RecetaServ.PuntoCarga',
+            'Interconsultas.EspecialidadSolicitada',
+            'Interconsultas.MotivoInterconsulta',
+
+            'RecetasDetallesFarm.Item',
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+
+        ]);
+
+        $view = view('emergencia::reports.historia', compact('atencion', 'evolucion','countEvoluciones'))->render();
+        if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $evolucion->Medico->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        // $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function papeleta(Request $request, Atencion $atencion)
+    {
+        $view = view('emergencia::reports.papeleta', compact('atencion'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
 
-    public function epicrisis(Atencion $atencion)
+    public function epicrisis(Atencion $atencion, Request $request)
     {
-        $viewHeader = view('emergencia::reports.common.header')->render();
-        $view = view('emergencia::reports.atencion.epicrisis', compact('atencion'))->render();
-        // return $view;
+        $view = view('emergencia::reports.epicrisis', compact('atencion'))->render();
+        if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('header-html', $viewHeader);
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
@@ -386,6 +456,22 @@ class AtencionController extends Controller
         $pdf->setOption('margin-bottom', '20mm');
         $pdf->setOption('header-html', $viewHeader);
         $pdf->setOption('footer-html', $viewFooter);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function informeAlta(Request $request, Atencion $atencion)
+    {
+        $view = view('emergencia::reports.informe-alta', compact('atencion'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
@@ -444,7 +530,6 @@ class AtencionController extends Controller
         }
     }
 
-
     public function getHistoriaEmergencia(Atencion $atencion)
     {
         $historia = $atencion->HistoriaEmergencia;
@@ -453,7 +538,6 @@ class AtencionController extends Controller
         }
         return new HistoriaEmergenciaResource($historia);
     }
-
 
     public function getHistoriaEmergenciaRegenerar(Atencion $atencion)
     {
@@ -494,5 +578,83 @@ class AtencionController extends Controller
         }
 
         return $atencion;
+    }
+
+    public function recibirPaciente(Request $request, Atencion $atencion)
+    {
+        $request->validate([
+            'IdMedico' => 'required'
+        ]);
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $estancia = Estancia::find($request->IdEstancia);
+            $estancia->ocupar($request->IdMedico);
+            // return new AtencionResource($atencion);
+            DB::connection('sigh')->commit();
+            return new AtencionResource($atencion);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function informeMedico(Request $request, Atencion $atencion)
+    {   
+        $title = 'INFORME MÉDICO';
+        $view = view('emergencia::reports.informe-medico', compact('atencion','title'))->render();
+        //if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function historiaAll(Request $request, Atencion $atencion)
+    {
+        $atencion->load([
+            'AtencionDiagnosticosEgreso.Diagnostico',
+            'AtencionDiagnosticosEgreso.SubClasificacionDx',
+        ]);
+
+        //$evolucion = $atencion->EvolucionCero;
+        $evoluciones = $atencion->Evoluciones;
+
+        //$evolucion->load([
+        $evoluciones->load([
+            'EvolucionDiagnosticos.Diagnostico',
+            'EvolucionDiagnosticos.SubClasificacionDx',
+            'RecetasDetallesServ.Item',
+            'RecetasDetallesServ.Diagnostico',
+            'RecetasDetallesServ.RecetaServ.PuntoCarga',
+            'Interconsultas.EspecialidadSolicitada',
+            'Interconsultas.MotivoInterconsulta',
+
+            'RecetasDetallesFarm.Item',
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+
+        ]);
+
+        $evoluciones->sortBy('IdEvolucion');
+
+        $view = view('emergencia::reports.historiaAll', compact('atencion', 'evoluciones'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', ''/*$evolucion->Medico->Empleado->ApellidosNombres*/);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        // $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
     }
 }

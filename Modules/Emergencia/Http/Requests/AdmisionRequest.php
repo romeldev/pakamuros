@@ -2,30 +2,22 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AdmisionRequest extends FormRequest
 {
-    /**
-     * Determina si el usuario tiene autorización
-     * @return bool
-     */
+
     public function authorize()
     {
         return true;
     }
 
-    /**
-     *  Reglas de validación que se aplicaran al request
-     * @return array
-     */
     public function rules()
     {
-        $refOrigenes = [21, 22, 35, 55];
+        $refOrigenes = [21/*, 22, 35, 55*/];
 
         $rules = [
             'IdPaciente' => 'required',
@@ -33,19 +25,20 @@ class AdmisionRequest extends FormRequest
             'IdOrigenAtencion' => 'required',
             'IdServicioIngreso' => 'required',
             'IdMedicoIngreso' => 'required',
-            'IdTipoGravedad' => 'required',
             'IdFuenteFinanciamiento' => 'required',
-            // 'IdFormaPago' => 'required',
             'IdTipoFinanciamiento' => 'required',
-
-            'IdCausaExternaMorbilidad' => 'required',
             'IdTipoEdad' => 'required',
             'Edad' => 'required|integer|gte:0',
         ];
 
+        if($this->IdTipoServicio === TipoServicio::EMERGENCIA) {
+            $rules['IdTipoGravedad'] = 'required';
+            $rules['Causas.IdCausaExternaMorbilidad'] = 'required';
+        }
+
         if( in_array($this->IdOrigenAtencion, $refOrigenes) ){
             $rules['IdTipoReferenciaOrigen'] = 'required';
-            $rules['NroReferenciaOrigen'] = ['required', 'digits:8'];
+            $rules['NroReferenciaOrigen'] = ['required'];
             $rules['IdEstablecimientoOrigen'] = 'required';
         }
 
@@ -53,10 +46,9 @@ class AdmisionRequest extends FormRequest
             $rules['FechaHoraIngreso'] = ['date_format:Y-m-d\TH:i', 'before_or_equal:now'];
         }
 
-        if( $this->IdServicioIngreso && $servicio = Servicio::find($this->IdServicioIngreso)){
-            if($servicio->EsObservacionEmergencia){
-                $rules['IdCamaIngreso'] = 'required|integer';
-            }
+
+        if($this->IdTipoServicio === TipoServicio::HOSPITALIZACION) {
+            $rules['DiagnosticosIngreso'] = 'required|array|min:1';
         }
 
         return $rules;
@@ -66,54 +58,29 @@ class AdmisionRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                $servicioIngreso = Servicio::find($this->IdServicioIngreso);
+                /*$servicioIngreso = Servicio::find($this->IdServicioIngreso);
                 $paciente = Paciente::find($this->IdPaciente);
-
-
-                // if( $errors = $this->validarCamaRequeridaYDisponible($servicioIngreso) ){
-                //     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
-                // }
 
                 if( $errors = $servicioIngreso->validarSexoYEdad($paciente->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
                     foreach($errors as $key => $message) $validator->errors()->add('IdServicioIngreso', $message);
-                }
+                }*/
 
+                if(!$this->validarSexoEdadEnServicio($validator)) return;
             });
         }
     }
 
+    public function validarSexoEdadEnServicio($validator){
 
-    public function validarCamaRequeridaYDisponible(Servicio $servicio)
-    {
-        $errors = null;
+        $servicioIngreso = Servicio::find($this->IdServicioIngreso);
+        $paciente = Paciente::find($this->IdPaciente);
 
-        $changePaciente = false;
-
-        if($this->IdAtencion){
-            $atencion = Atencion::find($this->IdAtencion);
-            $beforeIdPaciente = $atencion->IdPaciente;
-            $changePaciente = $beforeIdPaciente!=$this->IdPaciente;
-        }
-
-        // dd($beforeIdPaciente, $this->IdPaciente);
-
-        if($servicio->EsObservacionEmergencia==1) {
-            if(!$this->IdCamaIngreso){
-                $errors['IdCamaIngreso'][] = 'La cama de ingreso es requerida';
+        if( $errors = $servicioIngreso->validarSexoYEdad($paciente->IdTipoSexo, $this->IdTipoEdad, $this->Edad) ){
+            foreach($errors as $key => $message){
+                $validator->errors()->add('IdServicioIngreso', $message);
             }
+            return false; 
         }
-
-        if($this->IdCamaIngreso) {
-            $cama = Cama::find($this->IdCamaIngreso);
-
-            // si el paciente cambia no se valida la cama ya que en la actualizacion de datos se liberara
-            if($changePaciente==false){
-                if( $cama && $cama->IdEstadoCama!=1 && $cama->IdPaciente!=$this->IdPaciente ){
-                    $errors['IdCamaIngreso'][] = 'La cama de no esta disponible';
-                }
-            }
-        }
-
-        return $errors;
+        return true;
     }
 }

@@ -1,6 +1,6 @@
 <template>
     <v-card outlined>
-        <v-simple-table dense>
+        <v-simple-table dense class="theme--light.v-data-table">
             <template v-slot:default>
                 <thead>
                     <tr>
@@ -32,7 +32,7 @@
                     </tr>
 
                     <tr>
-                        <th>Servicio</th>
+                        <th>Consultorio</th>
                         <td>{{ estanciaIngreso.Servicio }}</td>
                     </tr>
 
@@ -42,35 +42,30 @@
                     </tr>
 
                     <tr>
-                        <th>Medico</th>
+                        <th>Médico</th>
                         <td>{{ estanciaIngreso.MedicoRecibe }}</td>
                     </tr>
 
+                    <tr>
+                        <th>Diagnósticos</th>
+                        <td>
+                            <ul style="padding-left: 0px; margin-bottom: 0; list-style-type: none;">
+                                <li v-for="(diagnostico, key) in diagnosticos" :key="key">
+                                    <b>{{ diagnostico.Codigo }}:</b> {{ diagnostico.Diagnostico }}
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
                     <tr>
                         <th>Motivo Emergencia</th>
                         <td>{{ atencion?.Triaje?.MotivoConsulta }}</td>
                     </tr>
 
-
-                    <tr>
-                        <th>Diagnosticos</th>
-                        <td>
-                            <ul class="mb-0">
-                                <li
-                                    v-for="(diagnostico, key) in diagnosticos"
-                                    :key="key"
-                                    v-html="`${diagnostico.Codigo} - ${diagnostico.Diagnostico}`"
-                                ></li>
-                            </ul>
-
-                        </td>
-                    </tr>
-
-                    <tr>
+                    <!--tr>
                         <th>Estancia Hospitalaria</th>
-                        <!-- <td>{{ $moment( atencion.FechaHoraIngreso ).countdown().toString() }}</td> -->
+                        <td>{{ $moment( atencion.FechaHoraIngreso ).countdown().toString() }}</td>
                         <td>{{ countdown }}</td>
-                    </tr>
+                    </tr-->
                 </tbody>
             </template>
         </v-simple-table>
@@ -87,7 +82,7 @@ export default {
 
     data() {
         return {
-            title: 'I.- INFORMACION - INGRESO',
+            title: 'I.- INFORMACIÓN - INGRESO',
 
             countdown: '',
 
@@ -95,8 +90,8 @@ export default {
     },
 
     mounted() {
-        this.updateCountdown();
-        this.timer = setInterval(this.updateCountdown, 1000);
+        //this.updateCountdown();
+        //this.timer = setInterval(this.updateCountdown, 1000);
     },
 
     beforeDestroy() {
@@ -133,6 +128,27 @@ export default {
 }
 </script>
 
-<style>
 
+<style scoped>
+/* Estilo para los encabezados de la tabla específica */
+
+.theme--light.v-data-table .v-data-table__wrapper th {
+    background: #fff; /* Color de  124A71 fondo oscuro */
+    color: rgb(15, 14, 14) !important;
+}
+
+/* Estilo para el cuerpo de la tabla (por defecto) */
+.custom-table tbody td {
+    background: #ffffff; /* Fondo de las celdas del cuerpo */
+    color: #333333; /* Color del texto de las celdas */
+}
+
+/* Opcional: fondo alternativo para filas pares e impares */
+.custom-table tbody tr:nth-child(even) {
+    background: #f9f9f9; /* Fondo alternativo para las filas pares */
+}
+
+.custom-table tbody tr:nth-child(odd) {
+    background: #ffffff; /* Fondo alternativo para las filas impares */
+}
 </style>

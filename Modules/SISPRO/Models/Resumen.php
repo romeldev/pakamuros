@@ -122,6 +122,47 @@ class Resumen extends ModelSISPRO {
         return implode("\n", $parts);
     }
 
+    public function getTrama()
+    {
+        // 1. Año (4 dígitos)
+        $parts[] = $this->Anio;
+        // 2. Mes (2 dígitos) p.ej. "01" es “Enero”.
+        $parts[] = $this->Mes;
+        // 3. Numero de Envío (5 dígitos) p.ej. “00001”
+        $parts[] = $this->NroEnvio;
+        // 4. Nombre del Paquete (incluyendo la extensión .zip)
+        $parts[] = $this->NombrePaquete;
+        // 5. Versión de la Trama
+        $parts[] = $this->VersionTrama;
+        // 6. Cantidad de registros del archivo ATENCION.txt
+        $parts[] = $this->CantATE;
+        // 7. Cantidad de registros del archivo ATENCIONSMI.txt
+        $parts[] = $this->CantSMI;
+        // 8. Cantidad de registros del archivo ATENCIONDIA.txt
+        $parts[] = $this->CantDIA;
+        // 9. Cantidad de registros del archivo ATENCIONMED.txt
+        $parts[] = $this->CantMED;
+        // 10. Cantidad de registros del archivo ATENCIONINS.txt
+        $parts[] = $this->CantINS;
+        // 11. Cantidad de registros del archivo ATENCIONPRO.txt
+        $parts[] = $this->CantPRO;
+        // 12. Cantidad de registros del archivo ATENCIONSER.txt
+        $parts[] = $this->CantSER;
+        // 13. Cantidad de registros del archivo ATENCIONRN.txt
+        $parts[] = $this->CantNRN;
+        // 14. Nombre del Aplicativo
+        $parts[] = $this->NombreApp;
+        // 15. Versión de la Trama
+        $parts[] = $this->VersionApp;
+        // 16. Versión de envío
+        $parts[] = $this->VersionEnvio;
+        // 17. Tipo de documento del responsable de envío (1=DNI, 3=CE)
+        $parts[] = $this->IdTipoDocEmisor;
+        // 18. Número de documento del responsable de envío
+        $parts[] = $this->NroDocEmisor;
+
+        return implode("\n", $parts);
+    }
 
     public function deleteData()
     {

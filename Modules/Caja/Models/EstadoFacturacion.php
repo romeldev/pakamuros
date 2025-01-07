@@ -25,4 +25,12 @@ class EstadoFacturacion extends ModelSIGH
             ];
         });
     }
+
+    public function getPorPagarAttribute()
+    {
+        return $this->IdEstadoFacturacion == 3
+            || $this->IdEstadoFacturacion == 6
+            || $this->IdEstadoFacturacion == 9
+            || $this->IdEstadoFacturacion == 15;
+    }
 }

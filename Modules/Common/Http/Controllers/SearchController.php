@@ -7,6 +7,7 @@ use App\Services\ConsultaSis;
 use App\Services\PkCenter;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\CentroPoblado;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\Establecimiento;
@@ -184,7 +185,7 @@ class SearchController extends Controller
                     $q->where('Codigo', $request->Codigo);
                 })
                 ->paginate($request->itemsPerPage ?? 10);
-    
+
             return EstablecimientoNoMinsaResource::collection($data);
         }
     }
@@ -256,4 +257,31 @@ class SearchController extends Controller
 
         return ServicioResource::collection($data);
     }
+
+
+    //PARA FCTURA CATALOGO PAQUETE -------------------------------------------------------------
+    public function medicamentosPaquetes(Request $request)
+    {
+        $data = CatalogoBienInsumo::query()
+            ->when($request->nombreProducto, function($q, $value){
+                $q->where('Nombre', 'like', "%{$value}%")
+                    ->orWhere('Codigo', 'like', "%{$value}%");
+            })
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return ServicioResource::collection($data);
+    }
+
+    public function serviciosPaquetes(Request $request)
+    {
+        $data = CatalogoServicio::query()
+            ->when($request->nombreProducto, function($q, $value){
+                $q->where('Nombre', 'like', "%{$value}%")
+                    ->orWhere('Codigo', 'like', "%{$value}%");
+            })
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return ServicioResource::collection($data);
+    }
+    //-----------------------------------------------------------------------------------------
 }

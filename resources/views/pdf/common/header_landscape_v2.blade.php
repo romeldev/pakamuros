@@ -12,14 +12,15 @@
         $direccion =  $getValue('DIRECCION');
         $telefono =  $getValue('TELEFONO');
         $logoHospital = logoHospital('base64');
+        $logoRegion = logoRegion('base64');
     @endphp
     <header>
-        <table width="100%">            
+        <table width="100%">
             <tr>
-                
+
                 <td width="15%" rowspan="3" class="border-bottom">
                     <img src="{{ asset(isset($logoHospital) ? $logoHospital : 'img/logo/escudo.png') }}" alt=""
-                        style="width: 70px; height: 60px;">
+                        style="width: 65px; height: 60px;">
                 </td>
                 <td width="70%" class="text-center border-bottom">
                     <strong  class="title">{{$nombre}}</strong> <br>
@@ -30,7 +31,7 @@
                     <span>{{ isset($servicio) ? $servicio : '' }}</span>
                 </td>
                 <td width="15%" class="border-bottom mr-0">
-                    <img src="{{ asset(isset($img_2) ? $img_2 : 'img/logo/grc.png') }}" alt=""
+                    <img src="{{ asset(isset($img_2) ? $img_2 : $logoRegion )}} " alt=""
                         style="width: 80px; height: 60px;">
                 </td>
             </tr>

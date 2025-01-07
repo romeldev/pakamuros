@@ -13,12 +13,13 @@ use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Hospitalizacion\Entities\AtencionEstanciaHospitalaria;
 use App\SIGH\Models\Common\Cita;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 
 class Atencion extends Model
 {
     public $timestamps = false;
-    protected $table = 'Atenciones';
+    protected $table = 'SIGH.dbo.Atenciones';
     protected $primaryKey = 'IdAtencion';
     protected $connection = 'sqlsrv_sigh';
 
@@ -176,5 +177,11 @@ class Atencion extends Model
 
     public function cita(){
         return $this->belongsTo(Cita::class, 'IdAtencion','IdAtencion');
+    }
+
+
+    public function estanciaActual()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
     }
 }

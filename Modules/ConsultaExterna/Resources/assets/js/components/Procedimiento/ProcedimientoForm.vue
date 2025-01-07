@@ -7,7 +7,7 @@
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
-                </v-btn>
+                </v-btn>                
             </v-card-title>
             <v-card-text>
                 <v-row class="mt-1">
@@ -24,11 +24,26 @@
                         <v-select dense outlined item-value="IdDiagnostico"
                             :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" :items="diagnosticos" label="Diagnóstico"
                             v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
-                            :error-messages="form.errors.get('IdDiagnostico')"></v-select>
+                            :error-messages="form.errors.get('IdDiagnostico')"
+                            @change="selectDx(diagnosticos, $event)"
+                            >
+                        </v-select>
+                    </v-col>
+
+                    <!-- tipo diagnostico -->
+                    <v-col cols="12" v-if="HisProgramas" sm="2">
+                        <v-select dense outlined 
+                            :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
+                            label="Tipo"
+                            v-model="form.IdSubclasificacionDx"
+                            hide-details="auto" 
+                            :error="form.errors.has('IdSubclasificacionDx')"
+                            :error-messages="form.errors.get('IdSubclasificacionDx')">
+                        </v-select>
                     </v-col>
 
                     <!-- CantidadSolicitada -->
-                    <v-col cols="12" sm="3">
+                    <v-col cols="12" :sm="HisProgramas ? 2 : 3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
@@ -36,11 +51,57 @@
                     </v-col>
 
                     <!-- CantidadEjecutada -->
-                    <v-col cols="12" sm="3">
+                    <v-col cols="12" :sm="HisProgramas ? 2 : 3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"
                             :error-messages="form.errors.get('CantidadEjecutada')"></v-text-field>
+                    </v-col>
+                     <!-- campo lab 1 -->
+                     <v-col cols="12" sm="4" v-if="HisProgramas">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.hisLab"
+                            label="Lab 1"
+                            v-model="form.IdHisLab"
+                            hide-details="auto"
+                            :error="form.errors.has('IdHisLab')"
+                            :error-messages="form.errors.get('IdHisLab')"
+                        >
+                        </v-autocomplete>
+                    </v-col>
+
+                    <!-- campo lab 2 -->
+                    <v-col cols="12" sm="4" v-if="HisProgramas">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.hisLab"
+                            label="Lab 2"
+                            v-model="form.IdHisLab2"
+                            hide-details="auto"
+                            :error="form.errors.has('IdHisLab2')"
+                            :error-messages="form.errors.get('IdHisLab2')"
+                        >
+                        </v-autocomplete>
+                    </v-col>
+
+                    <!-- campo lab 3 -->
+                    <v-col cols="12" sm="4" v-if="HisProgramas">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.hisLab"
+                            label="Lab 3"
+                            v-model="form.IdHisLab3"
+                            hide-details="auto"
+                            :error="form.errors.has('IdHisLab3')"
+                            :error-messages="form.errors.get('IdHisLab3')"
+                        >
+                        </v-autocomplete>
+                    </v-col>
+
+                    <!-- Resultado -->
+                    <v-col cols="12">
+                        <v-text-field dense outlined type="text" min="1" label="Resultado"
+                            v-model="form.Resultado" hide-details="auto" maxlength="50"
+                            :error="form.errors.has('Resultado')"
+                            :error-messages="form.errors.get('Resultado')"></v-text-field>
                     </v-col>
 
                     <!-- Observacion -->
@@ -73,6 +134,9 @@ export default {
         IdTipoFinanciamiento: { type: Number },
         IdPuntoCarga: { type: Number },
         diagnosticos: { type: Array, default: () => [] },
+        IdClasificacionDx: { type: Number },
+        SubClasificacionesDx: { type: Array, default: () => [] },
+        HisProgramas: { type: Boolean },
     },
 
     components: {
@@ -97,10 +161,23 @@ export default {
                 CantidadEjecutada: null,
                 Observacion: null,
                 IdEvolucion: null,
+                Resultado:null,
+
+                IdSubclasificacionDx: null,
+                IdHisLab: null,
+                IdHisLab2: null,
+                IdHisLab3: null,
             }),
 
             action: null,
+            meta: {
+                hisLab: []
+            }
         }
+    },
+
+    created(){
+        this.getMeta()
     },
 
     methods: {
@@ -132,6 +209,11 @@ export default {
             // this.$refs.SelectProcedimiento.initFocus()
         },
 
+        selectDx(diagnosticos, event){
+            const diagnostico = diagnosticos.find( dx => dx.IdDiagnostico==event)
+            this.form.IdSubclasificacionDx = diagnostico.IdSubClasificacionDx;
+        },
+
         async onSubmit() {
             try {
                 this.saving = true
@@ -157,7 +239,19 @@ export default {
             } finally {
                 this.saving = false
             }
-        }
+        },
+
+        async getMeta() {
+            try {
+                const params = {service: "getMetaLabList"};
+                const { data } = await this.form.get("/externa/common", { params });
+                this.meta = data;
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                //this.loadingMeta = false;
+            }
+        },
     }
 }
 </script>

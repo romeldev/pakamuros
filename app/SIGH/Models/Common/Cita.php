@@ -31,6 +31,9 @@ class Cita extends ModelSIGH {
         'HoraSolicitud',
         'EsCitaAdicional',
         'FechaReferencia',
+        'IdEmpleadoPrueba',
+        'NombreSolicitante',
+        'Telefono',
     ];
 
     protected $casts = [
@@ -42,6 +45,7 @@ class Cita extends ModelSIGH {
         'IdAtencion' => 'integer',
         'IdMedico' => 'integer',
         'IdEspecialidad' => 'integer',
+        'IdEmpleadoPrueba' => 'integer',
         'IdServicio' => 'integer',
         'IdProgramacion' => 'integer',
         'IdProducto' => 'integer',
@@ -187,6 +191,8 @@ class Cita extends ModelSIGH {
         $this->IdProducto = $request->IdProducto;
         $this->EsCitaAdicional = $request->EsCitaAdicional?? false;
         $this->FechaReferencia = $request->FechaReferencia? Carbon::create($request->FechaReferencia)->format('d/m/Y') : null;
+        $this->NombreSolicitante = $request->NombreSolicitante;
+        $this->Telefono = $request->Telefono;
         $this->save();
         // dd('cita', $this->toArray([
         //     'FechaSolicitud',
@@ -212,6 +218,36 @@ class Cita extends ModelSIGH {
     {
         $this->Atencion->deleteIngreso();
         $this->delete();
+    }
+
+    public function updateCitaTransferencia($cupo){
+
+        $fecha = Carbon::parse($cupo['Fecha']);
+        
+        $this->IdProgramacion = $cupo['IdProgramacion'];
+        $this->Fecha        = $cupo['Fecha'];
+        $this->HoraInicio   = $cupo['HoraInicio'];
+        $this->HoraFin      = $cupo['HoraFin'];
+        $this->IdMedico     = $cupo['IdMedico'];
+        $this->IdEspecialidad = $cupo['IdEspecialidad'];
+        $this->IdServicio   = $cupo['IdServicio'];
+        $this->EsCitaAdicional = 0;
+
+        $this->atencion->FechaIngreso = $cupo['Fecha'];
+        $this->atencion->HoraIngreso  = $cupo['HoraInicio'];
+        $this->atencion->IdMedicoIngreso  = $cupo['IdMedico'];
+        $this->atencion->IdEspecialidadMedico  = $cupo['IdEspecialidad'];
+        $this->atencion->IdServicioIngreso  = $cupo['IdServicio'];
+
+        $this->atencion->solicitudHistoria->FechaRequerida = $cupo['Fecha'];
+        $this->atencion->solicitudHistoria->HoraRequerida = $cupo['HoraInicio'];
+        $this->atencion->solicitudHistoria->IdServicio = $cupo['IdServicio'];
+        $this->atencion->solicitudHistoria->Observacion = "CITA CE: Ubicar historia clinica - Fecha: {$fecha->format('d/m/Y')} ({$cupo['HoraInicio']} - {$cupo['HoraFin']})";
+        
+        $this->atencion->solicitudHistoria->save();
+        $this->atencion->save();
+        $this->save();
+        return $this;
     }
 
 }

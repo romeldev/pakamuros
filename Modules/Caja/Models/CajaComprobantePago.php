@@ -12,6 +12,7 @@ use App\Models\Paciente;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Resources\ComprobanteDocResource;
+use Modules\Common\Models\Parametro;
 use Modules\Farmacia\Models\FarmPreVenta;
 
 class CajaComprobantePago extends ModelSIGH
@@ -97,8 +98,16 @@ class CajaComprobantePago extends ModelSIGH
 
     public function scopeWhereNroDocumento($query, int $numero)
     {
-        $numero = str_pad($numero, 6, '0', STR_PAD_LEFT);
-        return $query->where('NroDocumento', $numero);
+        return $query->where(DB::raw("TRY_CAST(NroDocumento AS bigint)"), $numero);
+    }
+
+    public function scopeWhereSerieCorrelativo($query, $documento)
+    {
+        $parts = explode('-', $documento, 2);
+        if (count($parts) != 2) throw new \Exception('Formato de N° Boleta no válido');
+        $serie = $parts[0];
+        $correlativo = $parts[1];
+        return $query->WhereSerie($serie)->WhereNroDocumento($correlativo);
     }
 
     public static function detalleComprobante($serie, $correlativo)
@@ -108,6 +117,11 @@ class CajaComprobantePago extends ModelSIGH
     public static function detalleComprobanteFarmacia($serie, $correlativo)
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$serie', @NroDocumento='$correlativo';");
+    }
+
+    public function getEsValidoAttribute()
+    {
+        return $this->IdEstadoComprobante == 4;
     }
 
     public function getEsFArmaciaAttribute()
@@ -168,8 +182,7 @@ class CajaComprobantePago extends ModelSIGH
 
     public function getUrlEmisionFactControlAttribute()
     {
-        $configuracion      = app('config')->get('facturacion');
-        $url = $configuracion['url'];
+        $url = Parametro::findKey('FACTURACION.URL');
         $factControl = $this->facturacionElectronicaEmitida;
         if ($factControl && $factControl->respuesta && $factControl->respuesta->success) {
             return $url . "print/document/{$factControl->respuesta->data->external_id}";
@@ -264,7 +277,7 @@ class CajaComprobantePago extends ModelSIGH
 
     public function estadoComprobante()
     {
-        return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante');
+        return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante')->withDefault();
     }
 
     public function tipoComprobante()
@@ -318,12 +331,21 @@ class CajaComprobantePago extends ModelSIGH
         return $this->belongsTo(FactOrdenServicioPago::class,'IdOrdenPago', 'idOrdenPago')->withDefault();
     }
 
+    public function detallesPago(){
+        return $this->hasMany(ComprobanteDetalle::class, 'IdComprobantePago', 'IdComprobantePago');
+    }
+
+    public function detallesView(){
+        return $this->hasMany(ComprobanteDetalleView::class, 'IdComprobantePago', 'IdComprobantePago');
+    }
+
     public function getTicket($format = 80, $height = null)
     {
         /*boost the memory limit if it's low */
         ini_set('memory_limit', '256M');
         $data['document'] = $this;
         $html = view("caja::pdf.ticket", $data)->render();
+        ini_set('pcre.backtrack_limit', strlen($html) + 1000);
         return MPDFClass::makeTicket($html, $format) ;
     }
 

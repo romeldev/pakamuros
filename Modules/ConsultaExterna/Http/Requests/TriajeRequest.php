@@ -27,13 +27,12 @@ class TriajeRequest extends FormRequest
         return true;
     }
 
-    /**
-     *  Reglas de validación que se aplicaran al request
-     * @return array
-     */
+    public $atencion = null;
+
     public function rules()
     {
         $now = now()->format('Y-m-d');
+        $this->atencion = Atencion::find($this->IdAtencion);
 
         $rules = [
             'IdAtencion' => [
@@ -49,22 +48,33 @@ class TriajeRequest extends FormRequest
             'SatO2' => ['required', 'numeric' ],
             'FrecCardiaca' => [ 'nullable', 'numeric' ],
             'FrecRespiratoria' => ['required', 'numeric' ],
+            
+            // 'CondicionMaterna' => 'integer',
+
+
+        //    'CondicionMaterna' => 'required|integer',
+           
 
             'Fecha' =>'required|date|date_equals:'.$now,
-
             'Presion' => 'nullable|regex:/^\d{1,3}\/\d{1,3}$/',
         ];
 
         $rules = $this->validarValoresNormales($rules);
 
 
-        $atencion = Atencion::find($this->IdAtencion);
+        //$atencion = Atencion::find($this->IdAtencion);
         $triaje = TriajeCe::find($this->IdAtencion);
         $esNuevo = !($triaje && $triaje->TriajeFecha);
 
-        if($esNuevo && $atencion && $atencion->idFuenteFinanciamiento== FuenteFinanciamiento::SIS){
+        if($esNuevo && $this->atencion && $this->atencion->idFuenteFinanciamiento== FuenteFinanciamiento::SIS){
             $rules['Filiacion.IdSiaSis'] = 'required';
             $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:'.$now;
+        }
+
+        if($this->atencion->Edad >= 12) {
+            $rules['Pab'] = 'nullable|integer|gte:30';
+        }else {
+            $rules['Pab'] = 'nullable|integer|gte:30';
         }
 
         return $rules;
@@ -75,6 +85,8 @@ class TriajeRequest extends FormRequest
         return [
             'Fecha.date_equals' => 'El triaje solo puede ser registrado el mismo día de la cita',
             'Filiacion.FechaCaducidad.after_or_equal' => 'La filiacion SIS a expirado a la fecha de hoy',
+            // 'CondicionMaterna.required' => 'Debe seleccionar una opción para la condición materna',
+            // 'CondicionMaterna.integer' => 'La condición materna debe ser un valor numérico válido',
         ];
     }
 
@@ -86,6 +98,7 @@ class TriajeRequest extends FormRequest
                 // $this->validarSisActivo();
 
                 $this->validarPagosPendientes();
+                $this->validarAtencion();
             });
         }
     }
@@ -185,6 +198,14 @@ class TriajeRequest extends FormRequest
             }
         }
         return $rules;
+    }
+
+    public function validarAtencion(){
+        if($this->atencion->FechaEgreso){
+            $this->validator->errors()->add('message', 'El Paciente ya fue atendido');
+            return;
+        }
+        
     }
 
 

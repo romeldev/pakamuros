@@ -10,7 +10,7 @@
                 <!-- Url -->
                 <v-col cols="12">
                     <v-text-field dense outlined
-                        label="Url"
+                        label="URL"
                         v-model="form.Url"
                         hide-details="auto"
                         :error="form.errors.has('Url')"
@@ -40,6 +40,30 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
+                <!-- Pkoc -->
+                <v-col cols="12" sm="6">
+                    <v-switch dense
+                        class="ma-0 pl-3 custom-switch"
+                        color="success"
+                        v-model="form.PkocActivo"
+                        inset
+                        label="Habilitar plugin PKOC"
+                        hide-details
+                        true-value="1"
+                        false-value="0"
+                    ></v-switch>
+                </v-col>
+                <!-- Clave -->
+                <v-col cols="12" sm="6">
+                    <v-text-field dense outlined
+                        label="PKOC URL"
+                        v-model="form.PkocUrl"
+                        hide-details="auto"
+                        :error="form.errors.has('PkocUrl')"
+                        :error-messages="form.errors.get('PkocUrl')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
             </v-row>
         </v-card-text>
         <v-card-actions>
@@ -54,7 +78,7 @@
             ></v-switch>
 
             <v-spacer></v-spacer>
-            <v-btn small text color="blue" @click="onSave()" :loading="saving">Guardar</v-btn>
+            <v-btn small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -81,6 +105,9 @@ export default {
                 Usuario: null,
                 Clave: null,
                 Activo: null,
+
+                PkocActivo: null,
+                PkocUrl: null,
             })
         }
     },

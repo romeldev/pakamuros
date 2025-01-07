@@ -2,11 +2,10 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Exports\AtencionDiagnosticoExport;
+use App\Exports\IngresosDiagnosticosNoTrasmisiblesExport;
 use App\Exports\TriajeExport;
 use App\Exports\ViewExport;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -17,13 +16,13 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Resources\ReporteAtencionIngresoResource;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Http\Response;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoReportResource;
 use Modules\Emergencia\Http\Resources\AtencionesExcelExport;
-use Modules\Emergencia\Http\Resources\AtencionesExport;
+use Modules\Emergencia\Http\Resources\IngresoDiagnosticoNoTrasmisibleResource;
 use Modules\Emergencia\Http\Resources\ReporteServicioCamaResource;
 use Modules\Emergencia\Http\Resources\ReporteTriajeResource;
+use Modules\Emergencia\Models\Ingreso;
 use Modules\Emergencia\Models\Triaje;
 
 class ReporteController extends Controller
@@ -149,6 +148,7 @@ class ReporteController extends Controller
     }
 
     public function getRecortsHospitalizacion($request){
+
         $parametroFecha = $request->filtroFecha == 'I' ? 'FechaIngreso' : 'FechaEgreso';
         $data = Atencion::with(['paciente:IdPaciente,NroHistoriaClinica,NroDocumento,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,IdTipoSexo,IdDistritoDomicilio,IdCentroPobladoProcedencia',
                                 'condicionAlta:IdCondicionAlta,Descripcion',
@@ -158,7 +158,6 @@ class ReporteController extends Controller
                                 'cuenta:IdCuentaAtencion,IdEstado,IdUsuarioCrea,FechaCreacion',
                                 'cuenta.usuarioCrea:IdEmpleado,Usuario,ApellidoPaterno,ApellidoMaterno,Nombres',
                                 'cuenta.estado',
-                                'atencionCe:idAtencion,TriajePresion,TriajeTemperatura,TriajeSaturacion,TriajeFrecRespiratoria,TriajeFrecCardiaca',
                                 'paciente.sexo',
                                 'paciente.distritoDomicilio.provincia.departamento',
                                 'paciente.centroPobladoProcedencia',
@@ -171,31 +170,39 @@ class ReporteController extends Controller
                                 'atencionDiagnosticosEgreso.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10',
                                 'estancias',
                                 'estancias.servicio:IdServicio,Nombre',
-                                'estancias.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10'])
+                                'estancias.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10',
+                                'estancias.medicoEnvia.empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
+                                'estancias.medicoRecibe.empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres'
+                            ])
                     ->where('idEstadoAtencion','!=',0)
-                    ->when($request->archivo, function($q,$value){
-                        $q->whereHas('paciente', function($q) use($value){
-                            $q->where('NroHistoriaClinica', 'LIKE', "%$value%");
+                    ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($q){
+                        $q->where('IdCuentaAtencion', request()->BuscarTexto);
+                    })
+                    ->when($request->BuscarPor=='NumeroArchivo' && $request->BuscarTexto, function($q){
+                        $q->whereHas('paciente', function($q){
+                            $q->where('NroHistoriaClinica', request()->BuscarTexto);
                         });
                     })
-                    ->when($request->cuentaAtencion, function($q,$value){
-                        $q->where('IdCuentaAtencion',$value);
-                    })
-                    ->when($request->pacienteId, function($q,$value){
-                        $q->where('IdPaciente', $value);
-
-                    })
-                    ->when($request->historia, function($q) use($request){
-                        $q->whereHas('paciente',function($q) use($request){
-                            $q->where('NroDocumento',$request->historia);
+                    ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($q){
+                        $q->whereHas('paciente', function($q){
+                            $q->where('NroDocumento', request()->BuscarTexto);
                         });
-
                     })
-                    ->when($request->tipoServicio, function($q, $value){ // H:hospitalización ; E:emergencia
+                    ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($q){
+                        $q->whereHas('paciente', function($q) {
+                            $ApellidosNombres = str_replace(" ", "", request()->BuscarTexto);
+                            $q->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre) like '%$ApellidosNombres%'");
+                        });
+                    })
+                    ->when($request->tipoServicio, function($q, $value) use($parametroFecha){ // H:hospitalización ; E:emergencia
                         if($value == 'H'){
-                            $q->where('IdTipoServicio', TipoServicio::HOSPITALIZACION); //Hospitalización:3
+                            $q->where('IdTipoServicio', TipoServicio::HOSPITALIZACION) //Hospitalización:3
+                            ->with('atencionCe:idAtencion,TriajePresion,TriajeTemperatura,TriajeSaturacion,TriajeFrecRespiratoria,TriajeFrecCardiaca');
                         }if($value == 'E'){
                             $q->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS]); //Emergencia
+                            if($parametroFecha == 'FechaIngreso'){
+                                $q->with('triajeIngreso.signosVitales:IdIngreso,Presion,Temp,Sato2,Fr,Fc');
+                            }else $q->with('ultimosSignosVitalesEnf:IdAtencion,Presion,Temp,Sato2,Fr,Fc');
                         }
                     })
                     ->when($request->servicioId, function($q, $value){
@@ -248,12 +255,18 @@ class ReporteController extends Controller
     }
 
     public function excel(Request $request)
-    {   if($request->tipoServicio == 'H')$archivoName = 'Hospitalizacion.xlsx';
+    {   
+
+        if($request->tipoServicio == 'H')$archivoName = 'Hospitalizacion.xlsx';
         if($request->tipoServicio == 'E')$archivoName = 'Emergencia.xlsx';
         $data = $this->getRecortsHospitalizacion($request)->get();
-        $view =  view('emergencia::reports.diagnostico.reportExcel', ['atenciones' => $data, 'fechaInicio'=> $request->fecha_desde, 'fechaFin'=> $request->fecha_hasta, 'tipoServicio'=>$request->tipoServicio]);
+        $view =  view('emergencia::reports.diagnostico.reportExcel', ['atenciones' => $data, 
+                                                                        'fechaInicio'=> $request->fecha_desde, 
+                                                                        'fechaFin'=> $request->fecha_hasta,
+                                                                        'filtro' => $request->filtroFecha, 
+                                                                        'tipoServicio'=>$request->tipoServicio]);
         return Excel::download(new AtencionesExcelExport ($view), $archivoName);
-        //return Excel::download(new AtencionDiagnosticoExport ($data,$request->fecha_desde,$request->fecha_hasta,$request->tipoServicio), $archivoName);
+
     }
 
     public function buscarPaciente(Request $request){
@@ -266,5 +279,74 @@ class ReporteController extends Controller
         }
         return $data;
   
+    }
+
+    public function getIngresosDiagnosticoNoTrasmisible($request){
+        
+        $data = Ingreso::with(['signosVitales', 'servicioTriaje', 'triaje', 'triaje.servicio', 'triaje.atencion', 'triaje.triajeDiagnosticos', 'triaje.triajeDiagnosticos.diagnostico'])
+                            ->whereHas('signosVitales')
+                            ->whereHas('triaje')
+                            ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($q){
+                                $q->whereHas('triaje.atencion', function($q){
+                                    $q->where('IdCuentaAtencion', request()->BuscarTexto);
+                                });
+                            })
+                            ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($q){
+                                $q->where('NroDocumento', request()->BuscarTexto);
+                            })
+
+                            ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($q){
+                                $ApellidosNombres = str_replace(" ", "", request()->BuscarTexto);
+                                return $q->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno, Nombres) like '%$ApellidosNombres%'");
+                            })
+                            ->when($request->IdServicio, function($q, $value){
+                                $q->where('IdServicioTriaje',$value);
+                            })
+                            ->when($request->IdTipoAtencion, function($q){
+                                $q->whereHas('triaje', function($query){
+                                    $query->where('TipoAtencion', request()->IdTipoAtencion);
+                                });
+                            })
+                            ->when($request->Sistolica, function ($q, $value) {
+                                $q->whereHas('signosVitales', function ($q) use ($value) {
+                                    $q->whereRaw('
+                                        TRY_CAST(SUBSTRING(Presion, 1, CHARINDEX(\'/\', Presion) - 1) AS INT) >= ?
+                                    ', [$value]);
+                                });
+                            })
+                            ->when($request->Diasistolica, function ($q, $value) {
+                                $q->whereHas('signosVitales', function ($q) use ($value) {
+                                    $q->whereRaw('
+                                        TRY_CAST(SUBSTRING(Presion, CHARINDEX(\'/\', Presion) + 1, LEN(Presion)) AS INT) >= ?
+                                    ', [$value]);
+                                });
+                            })
+                            ->when(($request->FechaDesde || $request->FechaHasta), function ($q) use ($request) {
+                                if ($request->FechaDesde && $request->FechaHasta) {
+                                    $q->whereDate('FechaRegistro', '>=', $request->FechaDesde)
+                                        ->whereDate('FechaRegistro', '<=', $request->FechaHasta);
+                                } elseif ($request->FechaDesde) {
+                                    $q->whereDate('FechaRegistro', '>=', $request->FechaDesde);
+                                } else {
+                                    $q->whereDate('FechaRegistro', '<=', $request->FechaHasta);
+                                }
+                            });
+                                
+                    
+        return  $data;           
+    }
+
+    public function ingresosDiagnosticoNoTrasmisible(Request $request){
+        $data = $this->getIngresosDiagnosticoNoTrasmisible($request)->paginate($request->itemsPerPage);
+        return IngresoDiagnosticoNoTrasmisibleResource::collection($data);
+    }
+
+    public function diagnosticoNoTrasmisibleExcel(Request $request){
+
+        $data = $this->getIngresosDiagnosticoNoTrasmisible($request)->get();
+        $view =  view('emergencia::reports.diagnostico.reportNoTrasmisibleExcel', ['Ingresos' => $data, 
+                                                                        'FechaInicio'=> $request->FechaDesde, 
+                                                                        'FechaFin'=> $request->FechaHasta]);
+        return Excel::download(new IngresosDiagnosticosNoTrasmisiblesExport ($view), 'NoTrasmisible.xlsx');
     }
 }

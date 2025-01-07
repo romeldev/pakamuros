@@ -107,7 +107,7 @@
             height: 100%; /* Asegura que la celda ocupe toda la altura disponible */
         }
 
-   
+
         th, td {
             padding: 8px;
         }
@@ -127,6 +127,7 @@
         $ruc =  $getValue('RUC_EESS');
         $direccion =  $getValue('DIRECCION');
         $telefono =  $getValue('TELEFONO');
+        $logoHospital = logoHospital('base64');
 
         $now = now();
 
@@ -134,7 +135,7 @@
         $edad = $atencion? $atencion->EdadText: null;
     @endphp
 
-    
+
 
     <table width="100%" border="0">
         {{-- <tr>
@@ -149,7 +150,8 @@
 
         <tr>
             <td colspan="1">
-                <img src="{{ asset('img/hosp-logo.jpg') }}" alt="Logo" style="width: 100px; height: 100px;">
+                <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 100px;">
+                {{-- <img src="{{imgInLine('img/logo/logo-ticket-exact.png')}}" alt="Logo" style="width: 200px;"> --}}
             </td>
             <td colspan="5" class="text-center">
                 <div class="text-center">
@@ -210,7 +212,7 @@
             <td colspan="1">Estado Civil:</td>
             <td colspan="1">{{ $paciente->EstadoCivil->Descripcion }}</td>
             <td colspan="1">Etnia:</td>
-            <td colspan="1">{{ $paciente->Etnia->nombre }}</td>
+            <td colspan="1">{{ ucfirst(strtolower($paciente->Etnia->nombre)) }}</td>
         </tr>
 
         <tr>
@@ -228,13 +230,21 @@
                 {{ $paciente->GrupoSanguineo.''.$paciente->FactorRh }}
             </td>
             <td colspan="1">Religion:</td>
-            <td colspan="1">{{ $paciente->Religion }}</td>
+            <td colspan="1">{{ ucfirst(strtolower($paciente->Religion)) }}</td>
             <td colspan="1">Seguro:</td>
             <td colspan="1">
-                {{ $fuenteFinanciamiento? $fuenteFinanciamiento->Descripcion: '' }}
+                {{ $fuenteFinanciamiento? ucfirst(strtolower($fuenteFinanciamiento->Descripcion)): '' }}
                 {{ $filiacion? ': '.$filiacion->NroAfiliacion: ''}}
             </td>
+
         </tr>
+        <tr>
+            <td colspan="1">Ocupación:</td>
+            <td colspan="2">{{ ucfirst(strtolower($paciente->Ocupacion->descripcion)) }}</td>
+            <td colspan="1">N° Archivo:</td>
+            <td colspan="1">{{ ucfirst(strtolower($paciente->NroHistoriaClinica)) }}</td>
+        </tr>
+
 
         <tr>
             <td colspan="7">
@@ -244,28 +254,35 @@
             </td>
         </tr>
         <tr>
-            <td colspan="1">Lugar de Domicilio:</td>
+            <td colspan="1">Domicilio Actual:</td>
             <td colspan="2">{{ $paciente->DistritoDomicilio->Nombre }}</td>
             <td colspan="2">{{ $paciente->DistritoDomicilio->Provincia->Nombre }}</td>
             <td colspan="2">{{ $paciente->DistritoDomicilio->Provincia->Departamento->Nombre }}</td>
+            <td colspan="1">{{ $paciente->paisDomicilio->Nombre }}</td>
+        </tr>
+        <tr>
+            <td colspan="1"></td>
+            <td colspan="2">{{ucfirst(strtolower($paciente->DireccionDomicilio))}}</td>
         </tr>
         <tr>
             <td colspan="1">Lugar de Nacimiento:</td>
             <td colspan="2">{{ $paciente->DistritoNacimiento->Nombre }}</td>
             <td colspan="2">{{ $paciente->DistritoNacimiento->Provincia->Nombre }}</td>
             <td colspan="2">{{ $paciente->DistritoNacimiento->Provincia->Departamento->Nombre }}</td>
+            <td colspan="1">{{$paciente->paisNacimiento->Nombre }}</td>
         </tr>
         <tr>
             <td colspan="1">Lugar de Procedencia:</td>
             <td colspan="2">{{ $paciente->DistritoProcedencia->Nombre }}</td>
             <td colspan="2">{{ $paciente->DistritoProcedencia->Provincia->Nombre }}</td>
             <td colspan="2">{{ $paciente->DistritoProcedencia->Provincia->Departamento->Nombre }}</td>
+            <td colspan="1">{{$paciente->paisProcedencia->Nombre }}</td>
         </tr>
 
         <tr>
             <td colspan="7">
                 <div class="card-border">
-                    DATOS DEL APODERADO
+                    DATOS DEL APODERADO/ACOMPAÑANTE
                 </div>
             </td>
         </tr>
@@ -297,7 +314,6 @@
                 </div>
             </td>
         </tr>
-
     </table>
 </body>
 </html>

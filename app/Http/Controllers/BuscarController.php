@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Classes\MIGRATIONS;
 use App\Classes\RENIEC;
 use App\Http\Requests\ConsultaFiliacionSisRequest;
 use App\Http\Resources\Buscar\DiagnosticosResource;
+use App\Http\Resources\Buscar\PacienteIdentidadResource;
 use App\Http\Resources\BuscarEmpleadoMedicoResource;
 use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
+use App\Http\Resources\PacienteNNResource;
 use App\Services\ConsultaSis;
 use App\Services\ConsultaSis2;
 use App\Services\Identidad;
@@ -28,6 +31,7 @@ use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Farmacia\Saldo;
 use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
@@ -84,13 +88,24 @@ class BuscarController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'IdDocIdentidad' => 'required',
-            'NroDocumento' => 'required',
+            'NroDocumento' => [
+                'required','digits_between:8,12',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->input('IdDocIdentidad') == DocIdentidad::DNI && strlen($value) != 8) {
+                        $fail('Debe contener 8 caracteres');
+                    }
+                },
+            ],
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $data = Identidad::buscar($request->IdDocIdentidad, $request->NroDocumento);
+        if($data['data']){
+            $data['data'] =  PacienteIdentidadResource::make($data['data']);
+        }
 
-        return response()->json(['data' => $data]);
+        return response()->json($data);
+
     }
 
     public function searchUbigeo(Request $request)
@@ -713,46 +728,25 @@ class BuscarController extends Controller
 
     public function consultaReniec(Request $request){
         $validator = Validator::make($request->all(), [
-            'NroDocumento' => 'required|digits_between:8,12',
+            'NroDocumento' => [
+                'required','digits_between:8,12',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->input('TipoDocumento') == DocIdentidad::DNI && strlen($value) != 8) {
+                        $fail('Debe contener 8 caracteres');
+                    }
+                },
+            ],
             'TipoDocumento' => 'required',
+            
         ]);
 
         if($validator->fails()) return response()->json($validator->errors(), 422);
-
-        if($request->TipoDocumento == 1) { //consulta reniec
+        if($request->TipoDocumento == DocIdentidad::DNI) { //consulta reniec
             $result = ServicesReniec::consulta($request->NroDocumento);
             if($result['success'] == true){
-                $data = $result['data'];
-                $data = [
-                    'IdTipoDocumento' => (int) $request->TipoDocumento,
-                    'numero_dni' => $data['numero_dni'],
-                    'apellido_paterno' => $data['apellido_paterno'],
-                    'apellido_materno' => $data['apellido_materno'],
-                    'nombres' => $data['nombres'],
-                    'sexo' => $data['sexo'],
-                    'estado_civil' => $data['estado_civil'],
-                    'fecha_naci' => $data['fecha_naci'],
-                    'depa_domi' => $data['depa_domi'],
-                    'prov_domi' => $data['prov_domi'],
-                    'dist_domi' => $data['dist_domi'],
-                    'depa_naci' => $data['depa_naci'],
-                    'prov_naci' => $data['prov_naci'],
-                    'dist_naci' => $data['dist_naci'],
-                    'imagen' => $data['imagen'],
-                    'direccion' => $data['direccion'],
-                    'numero_direccion' => $data['numero_direccion'],
-                    'urbanizacion' => $data['urbanizacion'],
-                    'etapa' => $data['etapa'],
-                    'manzana' => $data['manzana'],
-                    'lote' => $data['lote'],
-                    'nombre_padre' => $data['nombre_padre'],
-                    'nombre_madre' => $data['nombre_madre'],
-                    'fecha_expedicion' => $data['fecha_expedicion'],
-                    'digito_verificacion' => $data['digito_verificacion']
-                ];
                 return response()->json([
                     'success' => true,
-                    'data' => $data,
+                    'data' => Paciente::fillAllFromReniec($result['data']),
                 ]);
             }else {
                 return response()->json([
@@ -760,6 +754,8 @@ class BuscarController extends Controller
                     'message' => $result['message'],
                 ]);
             }
+        }else if($request->TipoDocumento == DocIdentidad::CARNET_EXT){
+            return MIGRATIONS::consultaCarnetExt($request->NroDocumento);
         }else{
             return response()->json([
                 'success' => false,
@@ -767,24 +763,24 @@ class BuscarController extends Controller
             ]);
         }
 
-        /*if($request->TipoDocumento == 2) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Servicio de consulta no disponible',
-            ]);
-        }*/
     }
 
     public function consultaReniecPdf(Request $request){
-        $result = ServicesReniec::consulta($request->NroDocumento);
-        //dd($result);
-        $data = $result['data'];
-        $mpdf = mpdfclass(["margin_top" => 10], false);
-        //$img_1 = 'img/logo/hospi.png';
-        //$mpdf->loadHeaderView('pdf.common.header_landscape_v2', compact('img_1'));
+
+        if($request->TipoDoc == DocIdentidad::DNI){
+            $result = ServicesReniec::consulta($request->NroDocumento);
+            $data = Paciente::fillAllFromReniec($result['data']);
+            $data = $data->toArray();
+        }else if($request->TipoDoc == DocIdentidad::CARNET_EXT){
+            $result = MIGRATIONS::consultaCarnetExt($request->NroDocumento);
+            $data = $result['data']->toArray();
+        }
+        
+        $mpdf = mpdfclass(["margin_top" => 28], false);
+        $mpdf->loadHeaderView('pdf.common.header_landscape_v2');
         $mpdf->loadView('pdf.consulta_reniec.consulta', compact('data'));
         return $mpdf->stream();
-        //return view('pdf.consulta_reniec.consulta', compact('data'));
+
     }
 
 
@@ -808,6 +804,8 @@ class BuscarController extends Controller
         }else if($request->TipoBusqueda=='PorIdPaciente'){
 
             $paciente = Paciente::find($request->IdPaciente);
+            $tipoDoc = DocIdentidad::find($paciente->IdDocIdentidad);
+            $paciente->IdDocIdentidad = $tipoDoc->CodigoSIS;
             $res = $consultaSis->consulta(1, $paciente->IdDocIdentidad, $paciente->NroDocumento, null, null, null, null);
 
             $success = $res['success']?? false;
@@ -1089,5 +1087,21 @@ class BuscarController extends Controller
         ->get();
 
         return BuscarEmpleadoMedicoResource::collection($data);
+    }
+
+    public function buscarEmpleado(Request $request){
+        $data = [];
+        $value = $request->data;
+        if($value){
+            $query = Empleado::query();
+            if($request->type == 'ID'){
+                $query = $query->where('IdEmpleado',$value);
+            }else{
+                $query = $query->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',Nombres) LIKE ?", ["%$value%"]); 
+            }
+            $data = $query->displaySelect();
+        }
+        return $data;
+  
     }
 }

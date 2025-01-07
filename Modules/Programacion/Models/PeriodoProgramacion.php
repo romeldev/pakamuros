@@ -16,11 +16,20 @@ class PeriodoProgramacion extends ModelSIGH
         'FechaInicio',
         'FechaCierre',
         'Abierto',
+        'IdUsuarioCrea',
+        'IdUsuarioModifica',
+        'FechaCrea',
+        'FechaModifica',
     ];
     protected $casts = [
         'IdPeriodoProgramacion' => 'integer',
         'FechaInicio' => 'datetime',
         'FechaCierre' => 'datetime',
+        'IdUsuarioCrea' => 'integer',
+        'IdUsuarioModifica'=> 'integer',
+        'FechaCrea' => 'datetime',
+        'FechaModifica' => 'datetime'
+
     ];
 
     public function scopeDisplaySelect($builder)
@@ -40,6 +49,11 @@ class PeriodoProgramacion extends ModelSIGH
     public function saveData($request){   
         if($this->IdPeriodoProgramacion==null){
             $this->FechaInicio=now();
+            $this->IdUsuarioCrea = userId();
+            $this->FechaCrea = now();
+        }else{
+            $this->IdUsuarioModifica = userId();
+            $this->FechaModifica = now();
         }
         
         $this->Anio=explode('-', $request->AnioMes)[0];

@@ -5,6 +5,7 @@ namespace Modules\SISPRO\Http\Controllers;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -29,17 +30,26 @@ class FuaController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        
+
+        $manual = $request->FormatoManual==1;
+
         $data = Fua::query()
-        ->with(['Digitador', 'Servicio', 'Estado', 'Atenciones'])
+        ->with([
+            'Digitador',
+            'Servicio',
+            'Estado',
+            'Atenciones',
+            'FuaResponsable.Empleado',
+        ])
         ->when($request->Estado, function($query, $value){
             $query->whereIn('IdEstado', $value);
         })
         ->whereIn('IdTipoAtencion', [TipoAtencion::AMBULATORIA, TipoAtencion::REFERENCIA]) // TODO: solo consulta externa de momento
 
-        ->when($request->FormatoManual=='1', function($query, $value){
-            $query->where('Manual', $value);
-        })
+        ->where('Manual', $manual)
+        // ->when($request->FormatoManual=='1', function($query, $value){
+        //     $query->where('Manual', $value);
+        // })
         ->when($request->FechaInicio, function($query){
             $query->whereDate('FechaAtencion', '>=', request()->FechaInicio);
         })
@@ -68,6 +78,16 @@ class FuaController extends Controller
             $query->whereHas('Atenciones.Paciente', function($query){
                 $query->where('NroHistoriaClinica', request()->BuscarTexto);
             });
+        })
+        ->when($request->IdServicio, function($query){
+            $query->whereHas('Servicio', function($query){
+                $query->where('IdServicio', request()->IdServicio);
+            });
+
+        })
+        ->when($request->IdDigitador, function($query){
+                $query->where('IdDigitador', request()->IdDigitador);
+
         })
         ->orderBy('FechaAtencion', 'desc')
         ->paginate($request->itemsPerPage?? 10)
@@ -215,7 +235,11 @@ class FuaController extends Controller
 
     public function buildData(Request $request)
     {
-        $fua = new Fua(['IdAtencion' => $request->IdAtenciones[0]]);
+        //dd($request->IdAtenciones[0]);
+        $fua = new Fua([
+            'IdAtencion' => $request->IdAtenciones[0],
+            'IdResponsableFinal' => $request->IdResponsableFinal,
+        ]);
         $fua->build();
 
         return new FuaShowResource($fua);
@@ -223,12 +247,15 @@ class FuaController extends Controller
 
     public function listadoPendientesEnvio(BuscarFuaPendienteEnvioRequest $request)
     {
-        $data = Fua::with(['Estado'])
-        ->whereDate('FechaAtencion', '>=' , $request->FechaInicio)
-        ->whereDate('FechaAtencion', '<=' , $request->FechaFin)
-        ->where('IdEstado', EstadoFua::CERRADO)
-        ->get();
+        $desde = Carbon::create($request->FechaInicio)->format('Y-m-d H:i:s');
+        $hasta = Carbon::create($request->FechaFin)->format('Y-m-d H:i:s');
 
+        $data = Fua::with(['Estado'])
+        ->whereRaw("FechaAtencion >= {ts'$desde'}")
+        ->whereRaw("FechaAtencion <= {ts'$hasta'}")
+        ->where('IdEstado', EstadoFua::CERRADO)
+        ->get()
+        ;
         return PaqueteFuaResource::collection($data);
     }
 

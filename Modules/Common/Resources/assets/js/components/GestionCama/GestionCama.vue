@@ -1,0 +1,311 @@
+<template>
+    <v-dialog
+        v-model="dialog"
+        scrollable width="900"
+        persistent
+        :fullscreen="$vuetify.breakpoint.smAndDown"
+    >
+        <v-card outlined :loading="loading">
+            <v-card-title>
+                <v-icon left>{{ icon }}</v-icon>
+                {{ title }}
+                <v-btn small icon
+                    @click="getData()"
+                    :loading="loading"
+                    class="ml-3"
+                    color="info"
+                >
+                    <v-icon>mdi-reload</v-icon>
+                </v-btn>
+                <!-- <v-btn small @click="getMeta()" :loading="loadingMeta" class="info ml-3">Meta</v-btn> -->
+                <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="12" sm="6">
+                        <v-select
+                            dense clearable
+                            outlined
+                            :items="meta.tiposServicios"
+                            item-value="IdTipoServicio"
+                            item-text="Descripcion"
+                            label="Tipo de servicio"
+                            v-model="form.IdTipoServicio"
+                            hide-details="auto"
+                            @change="() => {
+                                form.IdServicio = null
+                                getData()
+                            }"
+                            :loading="loadingMeta"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-autocomplete
+                            dense
+                            outlined
+                            clearable
+                            :items="_servicios"
+                            item-value="IdServicio"
+                            item-text="Nombre"
+                            v-model="form.IdServicio"
+                            hide-details="auto"
+                            @change="getData()"
+                        ></v-autocomplete>
+                    </v-col>
+
+                    <!-- BuscarPor -->
+                    <v-col cols="12" sm="6" md="6">
+                        <v-select dense outlined clearable
+                            :items="opcionesBuscar"
+                            label="Buscar por"
+                            v-model="form.BuscarPor"
+                            hide-details="auto"
+                        ></v-select>
+                    </v-col>
+                    <!-- BuscarTexto -->
+                    <v-col cols="12" sm="6" md="6">
+                        <v-text-field clearable dense outlined
+                            type="search"
+                            label="Buscar texto"
+                            v-model="form.BuscarTexto"
+                            hide-details="auto"
+                            @search="getData()"
+                        ></v-text-field>
+                    </v-col>
+
+                </v-row>
+                <v-row>
+                    <v-col cols="12" v-for="(servicio, i) in _serviciosYCamas" :key="i">
+                        <v-row>
+                            <v-col cols="12" class="py-1">
+                                <span class="font-weight-bold text-uppercase text-h6">{{ servicio.Nombre }}</span>
+                            </v-col>
+                            <v-col cols="12" sm="6" md="4" v-for="(cama, j) in servicio.Camas" :key="j">
+                                <Cama :cama="cama"
+                                    @click:liberar="openDesocuparCama"
+                                    @click:recibir="openSeleccionarPaciente"
+                                />
+                            </v-col>
+                        </v-row>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+        </v-card>
+
+        <DesocuparCama ref="DesocuparCama" @submited="handleDesocuparCama" />
+        <SeleccionarPaciente
+            ref="SeleccionarPaciente"
+            @submited="handleSeleccionarPaciente"
+            :tiposServicios="meta.tiposServicios"
+            :servicios="meta.servicios"
+        />
+    </v-dialog>
+</template>
+
+<script>
+import Cama from './Cama.vue'
+import DesocuparCama from './DesocuparCama.vue'
+import SeleccionarPaciente from './SeleccionarPaciente.vue'
+
+export default {
+    components: {
+        Cama,
+        DesocuparCama,
+        SeleccionarPaciente,
+    },
+
+    data() {
+        return {
+            icon: 'mdi-bed',
+            title: 'GESTIÓN DE CAMAS',
+            dialog: false,
+            saving: false,
+            loading: false,
+            form: new Form({
+                IdTipoServicio: 2,
+                IdServicio: null,
+                IdEstado: null,
+                IdTipo: null,
+                NumeroHistoria: "",
+                IdCuenta: "",
+                Apellidos: "",
+
+                BuscarPor: "Cama",
+                BuscarTexto: ""
+            }),
+
+            opcionesBuscar: [
+                { value: 'Cama', text: 'Cama' },
+                { value: 'Cuenta', text: 'Cuenta' },
+                { value: 'Historia', text: 'Historia' },
+                { value: 'Apellidos', text: 'Apellidos' },
+            ],
+
+            items: [],
+
+            meta: {
+                tipos: [],
+                estados: [],
+                servicios: [],
+                tiposServicios: [],
+            },
+            loadedMeta: false,
+            loadingMeta: false,
+        }
+    },
+
+    watch: {
+        'form.IdTipoServicio': (val) => {
+            if(val){
+                localStorage.setItem('GestionCama.IdTipoServicio', val)
+            }else {
+                localStorage.removeItem('GestionCama.IdTipoServicio')
+            }
+        },
+
+        'form.IdServicio': (val) => {
+            if(val){
+                localStorage.setItem('GestionCama.IdServicio', val)
+            }else {
+                localStorage.removeItem('GestionCama.IdServicio')
+            }
+        },
+    },
+
+    mounted() {
+        // this.open()
+    },
+
+    computed: {
+        _servicios() {
+            if(this.form.IdTipoServicio) {
+                return this.meta.servicios.filter(x => x.IdTipoServicio === this.form.IdTipoServicio)
+            }else {
+                return this.meta.servicios
+            }
+        },
+
+        _serviciosYCamas() {
+            // let IdServicios = this.items.flatMap(cama => [cama.IdServicioPropietario, cama.IdServicioActual]);
+            let IdServicios = this.items.flatMap(cama => cama.IdServicioPropietario);
+
+            let servicios = [...new Set(IdServicios)].map(IdServicio => {
+                let servicio =  this.meta.servicios.find(x => x.IdServicio === IdServicio)
+                if(servicio) {
+                    let camas = this.items.filter(cama => cama.IdServicioPropietario === IdServicio)
+                    servicio.Camas = camas
+                    return servicio
+                }else {
+                    return null
+                }
+            })
+            .filter(x => x)
+            .sort((a, b) => a.Nombre.localeCompare(b.Nombre))
+            ;
+            return servicios;
+        }
+    },
+
+    beforeDestroy() {
+        this.finishSocket()
+    },
+
+    methods: {
+
+        startSocket() {
+            Echo.private('auth').listen('.cama-desocupar', (e) => {
+                const data = e.payload
+                this.handleEventCama('desocupar', data)
+            })
+
+            Echo.private('auth').listen('.cama-ocupar', (e) => {
+                const data = e.payload
+                this.handleEventCama('ocupar', data)
+            })
+        },
+
+        stopSocket() {
+            Echo.private('auth').stopListening('.cama-desocupar')
+        },
+
+        handleEventCama(action, item) {
+            if(action=='desocupar' || action=='ocupar') {
+                const index = this.items.findIndex(x => x.IdCama === item.IdCama)
+                if(index >= 0) {
+                    this.items.splice(index, 1, item)
+                }
+            }
+        },
+
+        openDesocuparCama(data) {
+            this.$refs.DesocuparCama.open(data)
+        },
+
+        handleDesocuparCama(data) {
+
+        },
+
+        openSeleccionarPaciente(cama) {
+            this.$refs.SeleccionarPaciente.open(cama)
+        },
+
+        handleSeleccionarPaciente(data) {
+            console.log('handleSeleccionarPaciente', data)
+        },
+
+        async open() {
+            this.startSocket()
+            this.dialog = true
+            if(!this.loadedMeta) await this.getMeta()
+
+
+            if(localStorage.getItem('GestionCama.IdTipoServicio')) this.form.IdTipoServicio = parseInt(localStorage.getItem('GestionCama.IdTipoServicio'))
+            if(localStorage.getItem('GestionCama.IdServicio')) this.form.IdServicio = parseInt(localStorage.getItem('GestionCama.IdServicio'))
+
+            this.getData()
+        },
+
+        close() {
+            this.stopSocket()
+            this.dialog = false
+        },
+
+        async getData() {
+            try {
+                this.loading = true
+                const params = {
+                    ...this.form.data()
+                }
+                const { data } = await this.form.get('/common/camas', {params})
+                this.items = data.data
+            } catch (error) {
+                this.$toast('error', 'Error al cargar las camas')
+            } finally {
+                this.loading = false
+            }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = { service: 'getMetaCamaForm' }
+                const {data} = await axios.get('/common', {params})
+                this.meta = data
+                this.loadedMeta = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+    }
+}
+</script>
+
+<style>
+
+</style>

@@ -15,22 +15,16 @@ class EstanciaResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdEstanciaHospitalaria' => $this->IdEstanciaHospitalaria,
             'IdEstancia' => $this->IdEstancia,
             'Secuencia' => $this->Secuencia,
-            'FechaOcupacion' => $this->FechaOcupacion,
-            'HoraOcupacion' => $this->HoraOcupacion,
-            'FechaDesocupacion' => $this->FechaDesocupacion,
-            'HoraDesocupacion' => $this->HoraDesocupacion,
+            'FechaRegistro' => $this->FechaRegistro,
+            'FechaHoraOcupacion' => $this->FechaHoraOcupacion,
+            'FechaHoraDesocupacion' => $this->FechaHoraDesocupacion,
             'IdServicio' => $this->IdServicio,
             'IdCama' => $this->IdCama,
-            'DiasEstancia' => $this->DiasEstancia,
-            'IdFacturacionServicio' => $this->IdFacturacionServicio,
             'IdAtencion' => $this->IdAtencion,
-            'LlegoAlServicio' => $this->LlegoAlServicio,
-            'idProducto' => $this->idProducto,
+            'Recibido' => $this->Recibido,
             'IdDiagnostico' => $this->IdDiagnostico,
-            'IdUsuarioAuditoria' => $this->IdUsuarioAuditoria,
 
             'IdMedicoEnvia' => $this->IdMedicoEnvia,
             'IdMedicoRecibe' => $this->IdMedicoRecibe,
@@ -39,16 +33,13 @@ class EstanciaResource extends JsonResource
             'MedicoEnvia' => $this->MedicoEnvia->Empleado->ApellidosNombres,
 
             // RELACIONES
-            'FechaHoraOcupacion' => $this->FechaHoraOcupacion,
             'Servicio' => $this->Servicio->Nombre,
-            'Diagnostico' => $this->Diagnostico->Descripcion,
-            'CodigoDiagnostico' => $this->Diagnostico->CodigoCIE10,
-            'EsObservacionEmergencia' => $this->Servicio->EsObservacionEmergencia,
-
-            'IdEspecialidad' => $this->Servicio->IdEspecialidad,
+            'Diagnostico' => optional($this->Diagnostico)->Descripcion,
+            'CodigoDiagnostico' => optional($this->Diagnostico)->CodigoCIE10,
             'IdTipoServicio' => $this->Servicio->IdTipoServicio,
-
-            'Cama' => $this->IdCama? new CamaResource($this->Cama) : null,
+            'Cama' => new EstanciaCamaResource($this->Cama),
+            'TieneSignos' => $this->SignosVitales ? $this->SignosVitales->count()  : 0,
+            'Especialidad' => $this->Servicio->Especialidad->Nombre,
         ];
     }
 }

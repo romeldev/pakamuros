@@ -54,8 +54,13 @@ class EvolucionResource extends JsonResource
                 'Sato2',
                 'Fc',
                 'Fr',
+                'Pab',
                 'Fecha',
             ]),
+
+            'Rams' => $this->Extras['Rams']?? null,
+            'Transfusiones' => $this->Extras['Transfusiones']?? null,
+            'SeHospitaliza' => $this->SeHospitaliza ? 'SI' : 'NO',
         ];
     }
 }

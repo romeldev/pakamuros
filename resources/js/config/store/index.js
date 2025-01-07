@@ -29,6 +29,8 @@ import labv1 from '@moduleLab/store';
 
 import printer from './printer';
 import system from './system';
+import epidemio from '@moduleEpi/store';
+import hl7 from '@moduleHL7/store';
 
 const dataState = new createPersistedState({
     paths: [
@@ -46,8 +48,10 @@ const dataState = new createPersistedState({
         'farmacia.maestras.IdFarmNIF',
         'farmacia.maestras.IdFarmNSF',
         'farmacia.maestras.IdFarmNI',
+        'farmacia.maestras.IdFarmNS',
         'farmacia.maestras.IdFarmIntervSan',
         'farmacia.maestras.IdFarmDonacion',
+        'farmacia.maestras.ShowProductoVencido',
         'labv1.orden'
     ],
     storage: {
@@ -80,6 +84,8 @@ export default new Vuex.Store({
         farmacia,
         system,
         labv1,
+        epidemio,
+        hl7,
     },
     plugins: [dataState],
 });

@@ -13,6 +13,8 @@ use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Common\Http\Resources\RecetaServResource;
 use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
 use Modules\Emergencia\Http\Resources\EstanciaResource;
+use Modules\His\Http\Resources\OtraActividadResource;
+use Modules\His\Models\OtraActividad;
 use Modules\Odonto\Http\Resources\EvaluacionShowResource;
 use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
 
@@ -47,6 +49,8 @@ class AtencionShowResource extends JsonResource
             'RecienNacido' => $this->DatosAdicionales->RecienNacido,
             'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
             'EdadText' => $this->EdadText,
+            'IdRecetaV'=> $this->IdRecetaV,
+            'IdAtencionV'=>$this->IdAtencionV,
 
             // FINANCIAMIENTO
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
@@ -66,6 +70,9 @@ class AtencionShowResource extends JsonResource
             'EsObservacionEmergencia' => $this->ServicioIngreso->EsObservacionEmergencia,
             'UsaFUA' => $this->ServicioIngreso->UsaFUA,
             'UsaGalenHos' => $this->ServicioIngreso->UsaGalenHos,
+            'UsaModuloMaterno' => $this->ServicioIngreso->UsaModuloMaterno,
+            'UsaModuloOdontologico' => $this->ServicioIngreso->UsaModuloOdontologico,
+            'RegistraCondicionMaterna' => $this->ServicioIngreso->RegistraCondicionMaterna,
             'TieneDatosAdicionales' => $this->DatosAdicionales->idAtencion != null,
             'CodigoPrestacionSISFUA' => $this->SisFua->FuaCodigoPrestacion ?? null,
             'CodigoPrestacionServicio' => $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion ?? null,
@@ -91,6 +98,7 @@ class AtencionShowResource extends JsonResource
             'TipoServicioAbreviatura' => $this->TipoServicio->Abreviatura,
             'Origen' => $this->origen->Descripcion,
             'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'SincronizaLab'=>$this->ServicioIngreso->SincronizaLab,
             'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
             'Gravedad' => $this->gravedad->Descripcion,
             'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,
@@ -103,6 +111,7 @@ class AtencionShowResource extends JsonResource
 
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+
 
             'Paciente' => new PacienteShowResource($this->Paciente),
 
@@ -131,14 +140,21 @@ class AtencionShowResource extends JsonResource
             'Consulta' => new ConsultaResource($this),
 
             'IdFua' => $this->Fua->IdFua?? null,
+            'IdEstadoFua' => $this->Fua->IdEstado?? null,
 
             //ESTANCIA ACTUAL
-            'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
-
+            // 'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
+            'EstanciaActual' => $this->EstanciaActual,
 
             'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
             'OdontoEvaluacion' => EvaluacionShowResource::make($this->ultimaOdontoEvaluacion),
+
+            //OTRAS ACTIVIDADES HIS
+            'OtrasActividades' => OtraActividadResource::collection($this->OtrasActividades),
+            'HisProgramas'=> $this->ServicioIngreso->HisProgramas,
+
+            'IdReporteHistoriaCe' => $this->ReporteHistoriaCe->Firmado? $this->ReporteHistoriaCe->IdDoc: null,
         ];
     }
 }

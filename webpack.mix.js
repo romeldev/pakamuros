@@ -25,6 +25,7 @@ mix.webpackConfig({
             '@moduleEmer': path.resolve(__dirname, 'Modules/Emergencia/Resources/assets/js'),
             '@moduleCQX': path.resolve(__dirname, 'Modules/CentroQuirurgico/Resources/assets/js'),
             '@moduleCE': path.resolve(__dirname, 'Modules/ConsultaExterna/Resources/assets/js'),
+            '@moduleHis': path.resolve(__dirname, 'Modules/His/Resources/assets/js'),
             '@common': path.resolve(__dirname, 'resources/js/components/common'),
             '@moduleRepo': path.resolve(__dirname, 'Modules/Repo/Resources/assets/js'),
             '@moduleCaja': path.resolve(__dirname, 'Modules/Caja/Resources/assets/js'),
@@ -40,6 +41,11 @@ mix.webpackConfig({
             '@moduleProg':path.resolve(__dirname, 'Modules/Programacion/Resources/assets/js'),
             '@moduleRefcon':path.resolve(__dirname, 'Modules/Refcon/Resources/assets/js'),
             '@moduleOdonto':path.resolve(__dirname, 'Modules/Odonto/Resources/assets/js'),
+            '@moduleEpi':path.resolve(__dirname, 'Modules/Epidemio/Resources/assets/js'),
+            '@moduleHL7':path.resolve(__dirname, 'Modules/HL7/Resources/assets/js'),
+            '@moduleReporte':path.resolve(__dirname, 'Modules/Reporte/Resources/assets/js'),
+            '@moduleLib':path.resolve(__dirname, 'Modules/Libreria/Resources/assets/js'),
+            '@moduleFirma':path.resolve(__dirname, 'Modules/Firma/Resources/assets/js'),
             '@': path.resolve(__dirname, 'resources/js'),
         }
     }
@@ -49,7 +55,13 @@ mix.js('resources/js/app.js', 'public/js')
     .sass('resources/sass/app.scss', 'public/css')
     .copy('resources/sass/style_pdf_print.css', 'public/css')
     .copy('resources/sass/svg_styles.css', 'public/css')
-    .copy('resources/img', 'public/img');
+    .copy('resources/img', 'public/img')
+    .copy('resources/sass/oficio.css', 'public/css/oficio.css')
+    .copy('resources/sass/ticket.css', 'public/css/ticket.css')
+    .copy('resources/logo', 'public/logo')
+    .copy('resources/sass/oficio.css', 'public/css/oficio.css')
+    .copy('resources/build', 'public/build')
+    ;
 
     mix.version();
 if (!mix.inProduction()) {

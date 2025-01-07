@@ -11,15 +11,15 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <!-- FechaHoraRecepcion -->
+                    <!-- FechaRegistro -->
                     <v-col cols="12">
                         <v-text-field dense outlined
                             type="datetime-local"
-                            label="Fecha Recepcion"
-                            v-model="form.FechaHoraRecepcion"
+                            label="Fecha de registro"
+                            v-model="form.FechaRegistro"
                             hide-details="auto"
-                            :error="form.errors.has('FechaHoraRecepcion')"
-                            :error-messages="form.errors.get('FechaHoraRecepcion')"
+                            :error="form.errors.has('FechaRegistro')"
+                            :error-messages="form.errors.get('FechaRegistro')"
                             :readonly="readonly"
                         ></v-text-field>
                     </v-col>
@@ -49,7 +49,6 @@
                             hide-details="auto"
                             :error="form.errors.has('IdServicio')"
                             :error-messages="form.errors.get('IdServicio')"
-                            @change="changeServicio()"
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
@@ -109,19 +108,15 @@ export default {
             loading: false,
 
             form: new Form({
-                IdEstanciaHospitalaria: null,
+                IdEstancia: null,
                 IdAtencion: null,
-                IdMedicoEnvia: null,
-                MedicoEnvia: null,
                 IdServicio: null,
-                IdMedicoRecibe: null,
+                IdMedicoEnvia: null,
                 IdDiagnostico: null,
-
-                Diagnostico: null,
-                EsObservacionEmergencia: false,
+                FechaRegistro: null,
+                MedicoEnvia: null,
             }),
 
-            index: null,
             action: null,
         }
     },
@@ -129,8 +124,6 @@ export default {
     mounted() {
 
     },
-
-
 
     computed: {
         readonly() {
@@ -140,10 +133,12 @@ export default {
         ...mapState({
             medicos: (state) => state.repo.maestras.medicos,
             servicios: (state) => state.repo.maestras.servicios,
+            estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
         }),
 
         serviciosEmergencia() {
-            return this.servicios.filter(servicio => servicio.IdTipoServicio==2)
+            //return this.servicios.filter(servicio => servicio.IdTipoServicio==2)
+            return this.servicios.filter(servicio => servicio.IdTipoServicio==this.estanciaActual.IdTipoServicio)
         },
 
         ...mapGetters({
@@ -167,11 +162,7 @@ export default {
             this.form.MedicoEnvia = medico.ApellidosNombres
         },
 
-        changeServicio() {
-            this.form.IdMedicoRecibe = null
-        },
-
-        async openForm({action='create', item=null, index=null, config}){
+        async openForm({action, item}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -179,16 +170,12 @@ export default {
 
             if(action!='create'){
                 this.form.fill(item)
-                this.form.FechaHoraRecepcion = this.$moment(item.FechaHoraOcupacion).format('YYYY-MM-DDTHH:mm')
+                this.form.FechaRegistro = this.$moment(item.FechaRegistro).format('YYYY-MM-DDTHH:mm')
             }else{
-                this.form.IdAtencion = config.IdAtencion
-                this.form.FechaHoraRecepcion = this.$moment().format('YYYY-MM-DDTHH:mm')
-
-                //asignar medico automatico
-                if(this.$user().IdMedico){
-                    this.form.IdMedicoEnvia = this.$user().IdMedico
-                    this.form.MedicoEnvia = this.$user().ApellidosNombres
-                }
+                this.form.IdAtencion = item.IdAtencion
+                this.form.IdMedicoEnvia = item.IdMedicoEnvia
+                this.form.MedicoEnvia = item.MedicoEnvia
+                this.form.FechaRegistro = this.$moment().format('YYYY-MM-DDTHH:mm')
             }
         },
 
@@ -196,30 +183,25 @@ export default {
             this.form.clear()
             this.form.reset()
             this.action = null,
-            this.item = null,
-            this.index = null,
             this.dialog = false
         },
-
 
         async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
-
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/estancias`: `/emergencia/estancias/${this.form.IdEstanciaHospitalaria}`
+                const url = method=='POST'? `/emergencia/estancias`: `/emergencia/estancias/${this.form.IdEstancia}`
                 const {data} = await this.form.submit(method, url)
-                // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Derivacion registrada!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$toast('success', 'Derivación registrada!')
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Derivacion actualizada!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$toast('success', 'Derivación actualizada!')
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Derivacion eliminada!')
-                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                    this.$toast('info', 'Derivación eliminada!')
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
                 }
                 this.closeForm()
             } catch (error) {

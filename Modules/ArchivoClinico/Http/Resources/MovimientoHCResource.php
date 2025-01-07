@@ -29,19 +29,31 @@ class MovimientoHCResource extends JsonResource
             'IdEmpleadoRecepcion'=> $this->IdEmpleadoRecepcion,
             'IdGrupoMovimiento'=> $this->IdGrupoMovimiento,
             'IdAtencion'=> $this->IdAtencion,
-            'paciente'  => $this->paciente,
-            'pacienteNombre' => $this->paciente->ApellidoPaterno.' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
-            'origen'    => $this->origen,
-            'destino'   => $this->destino,
-            'motivo'    => $this->motivo,
-            'cita'      => $this->cita,
-            "fecha_cita"        => $this->cita ? dateFormat($this->cita->Fecha->format('d-m-Y').' '.$this->cita->HoraInicio, 'd-m-Y H:i') : '',
-            "fecha_solicitud"        => $this->cita ? dateFormat($this->cita->FechaSolicitud->format('d-m-Y').' '.$this->cita->HoraSolicitud, 'd-m-Y H:i') : '',
-            'atencion' => $this->atencion,
-            'empleadoTransporte' => $this->empleadoTransporte,
-            'empleadoRecepcion' => $this->empleadoRecepcion,
-            'empleadoArchivo' =>$this->empleadoArchivo,
-            'empleadoArchivoNombres' =>$this->empleadoArchivo->ApellidoPaterno.' '.$this->empleadoArchivo->ApellidoMaterno.' '.$this->empleadoArchivo->Nombres,
+            'Paciente'  => $this->paciente,
+            'PacienteNombre' => $this->paciente->FullName,
+            'Origen'    => $this->origen,
+            'Destino'   => $this->destino,
+            'Motivo'    => $this->motivo,
+            'Cita'      => $this->cita,
+            "FechaCita"        => $this->cita ? dateFormat($this->cita->Fecha->format('d-m-Y').' '.$this->cita->HoraInicio, 'd-m-Y H:i') : '',
+            "FechaSolicitud"   => $this->cita ? dateFormat($this->cita->FechaSolicitud->format('d-m-Y').' '.$this->cita->HoraSolicitud, 'd-m-Y H:i') : '',
+            'Atencion' => $this->atencion,
+            'EmpleadoTransporte' => [
+                                        [
+                                        'value' => $this->empleadoTransporte->IdEmpleado,
+                                        'text' => $this->empleadoTransporte->ApellidosNombres,
+                                        ]
+                                    ],
+            'EmpleadoRecepcion' => [
+                                        [
+                                        'value' => $this->empleadoRecepcion->IdEmpleado,
+                                        'text' => $this->empleadoRecepcion->ApellidosNombres,
+                                        ]
+                                    ],
+            'EmpleadoArchivo' =>$this->empleadoArchivo,
+            'EmpleadoArchivoNombres' =>$this->empleadoArchivo->ApellidosNombres,
+
+            
 
         ];
     }

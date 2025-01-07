@@ -8,40 +8,51 @@
         <v-card-text>
             <v-row>
                 <!-- LogoApp -->
-                <v-col cols="12" sm="4">
+                <!-- <v-col cols="12" sm="4">
                     <InputImage
                         label="App"
                         v-model="form.App"
                     />
-                </v-col>
+                </v-col> -->
                 <!-- LogoHos -->
                 <v-col cols="12" sm="4">
                     <InputImage
                         label="Hospital"
                         v-model="form.Hospital"
+                        class="mx-auto"
                     />
                 </v-col>
                 <!-- LogoReg -->
                 <v-col cols="12" sm="4">
                     <InputImage
-                        label="Region"
+                        label="Región"
                         v-model="form.Region"
+                        class="mx-auto"
+                    />
+                </v-col>
+                <v-col cols="12" sm="4">
+                    <InputImageCab
+                        label="Cabecera"
+                        v-model="form.Cabecera"
+                        class="mx-auto"
                     />
                 </v-col>
             </v-row>
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn small text color="blue" @click="onSave()" :loading="saving">Guardar</v-btn>
+            <v-btn small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>
 
 <script>
 import InputImage from './InputImage.vue'
+import InputImageCab from './InputImageCab.vue'
 export default {
     components: {
         InputImage,
+        InputImageCab,
     },
 
     props: {
@@ -63,6 +74,7 @@ export default {
                 App: null,
                 Hospital: null,
                 Region: null,
+                Cabecera: null,
             })
         }
     },
@@ -86,6 +98,9 @@ export default {
                 const {data} = await this.form.put('/common/sistema/logos')
                 this.$emit('update', data.data)
                 this.$toast('success', 'Imagenes guardadas!')
+                setTimeout(() => {
+                    window.location.reload();
+                }, 500); // Dar un breve retraso para que el usuario vea el mensaje
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al guardar los datos')

@@ -5,6 +5,7 @@ namespace App\SIGH\Models\Facturacion;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Servicio;
 use Modules\Common\Models\Ups;
+use Modules\Facturacion\Models\PuntoCargaHL7Type;
 use Modules\Programacion\Models\Consultorio;
 
 class PuntoCarga extends ModelSIGH {
@@ -26,6 +27,7 @@ class PuntoCarga extends ModelSIGH {
         'IdUPS',
         'idServicio',
         'GeneraOrdenMedica', // (new)
+        'HL7DefaultType', // (new)
     ];
 
     protected $casts = [
@@ -70,7 +72,30 @@ class PuntoCarga extends ModelSIGH {
         return $query->whereIn('IdPuntoCarga', array_values(self::puntosRecetasProcedimientos()) );
     }
 
+    //------------------------------------------------------------------------------------ SIN USO POR AHORA
+    public static function puntoCargaDisp(): array
+    {
+        return [
+            'Patologia Clinica' => 2,
+            'Anatomia Patologica' => 3,
+            'Farmacia' => 5,
+            'Banco de Sangre' => 11,
+            'Ecografia General' => 20,
+            'Rayos X' => 21,
+            'Tomografia' => 22,
+            'Ecografia Obestetrica' => 23,
+            'Procedimientos' => 2040,
+        ];
+    }
+
+    public function scopePuntosCargaDisp($query)
+    {
+        return $query->whereIn('IdPuntoCarga', array_values(self::puntoCargaDisp()) );
+    }
+    //------------------------------------------------------------------------------------
+
     public function servicio()
+                                             // de esta tabla -- de la otra tabla
     {
         return $this->belongsTo(Servicio::class, 'idServicio', 'IdServicio');
     }
@@ -86,18 +111,31 @@ class PuntoCarga extends ModelSIGH {
         return $this->hasMany(CatalogoPaquete::class, 'IdPuntoCarga', 'IdPuntoCarga');
     }
 
+    public function hl7Types(){
+        return $this->hasMany(PuntoCargaHL7Type::class, 'IdPuntoCarga', 'IdPuntoCarga');
+    }
+
+    public function catalogoSrv(){
+        return $this->belongsToMany(
+            \App\SIGH\Models\Facturacion\CatalogoServicio::class,
+            'Fact\App\SIGH\Models\Facturacion\sPtos',
+            'IdProducto', 'IdPuntoCarga',
+            'idProducto', 'idPuntoCarga',
+        );
+    }
+
     public function getDescripcionAttribute()
     {
         return trim($this->attributes['Descripcion']);
     }
-    public function saveData($request){                  
-        $this->GeneraOrdenMedica = $request->GeneraOrdenMedica?? false;   
-        $this->IdPuntoCarga = $request->IdPuntoCarga;   
+    public function saveData($request){
+        $this->GeneraOrdenMedica = $request->GeneraOrdenMedica?? false;
+        $this->IdPuntoCarga = $request->IdPuntoCarga;
         $this->Descripcion=$request->Descripcion;
-        $this->TipoPunto=$request->TipoPunto;                     
+        $this->TipoPunto=$request->TipoPunto;
         $this->IdUPS=$request->IdUPS;
-        $this->idServicio = $request->idServicio;                  
-        $this->save();   
+        $this->idServicio = $request->idServicio;
+        $this->save();
         return $this;
-    } 
+    }
 }

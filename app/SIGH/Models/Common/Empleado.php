@@ -5,9 +5,8 @@ namespace App\SIGH\Models\Common;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\TipoEmpleado;
-use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class Empleado extends ModelSIGH implements JWTSubject {
+class Empleado extends ModelSIGH {
 
     protected $table = 'Empleados';
 
@@ -73,16 +72,6 @@ class Empleado extends ModelSIGH implements JWTSubject {
         });
     }
 
-    public function getJWTIdentifier()
-    {
-        return $this->getKey();
-    }
-
-    public function getJWTCustomClaims()
-    {
-        return [];
-    }
-
     public function getApellidosNombresAttribute()
     {
 
@@ -136,5 +125,20 @@ class Empleado extends ModelSIGH implements JWTSubject {
         }
 
         return $codigo;
+    }
+    public function getUserAbrevAttribute()
+    {
+        $values[] = explode(' ', $this->Nombres)[0];
+
+        $values[] = " ";
+
+        if($this->ApellidoPaterno) {
+            $values[] = substr($this->ApellidoPaterno, 0, 1);
+        }
+        if($this->ApellidoMaterno) {
+            $values[] = substr($this->ApellidoMaterno, 0, 1);
+        }
+
+        return implode('', $values);
     }
 }

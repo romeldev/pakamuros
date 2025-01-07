@@ -14,7 +14,7 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 
 class Empleado extends ModelSIGH implements JWTSubject
 {
-    protected $table = 'Empleados';
+    protected $table = 'sigh.dbo.Empleados';
 
     protected $primaryKey = 'IdEmpleado';
 
@@ -60,6 +60,7 @@ class Empleado extends ModelSIGH implements JWTSubject
         'IdTipoSexo',
 
         'NroDocumento', // (new)
+        'api_token', // (new)
     ];
 
     protected $casts = [
@@ -95,6 +96,11 @@ class Empleado extends ModelSIGH implements JWTSubject
     public function getJWTCustomClaims()
     {
         return [];
+    }
+
+    public function getIdAttribute()
+    {
+        return $this->IdEmpleado;
     }
 
     public function scopeDisplaySelect($builder)
@@ -222,6 +228,7 @@ class Empleado extends ModelSIGH implements JWTSubject
         if($isNew){
             $this->esActivo = true;
             $this->AccedeVWeb = true;
+            $this->api_token = Str::random(60);
             $this->FechaIngreso = now();
             $this->FechaAlta = now();
 
@@ -304,5 +311,22 @@ class Empleado extends ModelSIGH implements JWTSubject
             $this->Medico->Especialidades2()->detach();
             $this->Medico->delete();
         }
+    }
+
+
+    public function getUserAbrevAttribute()
+    {
+        $values[] = explode(' ', $this->Nombres)[0];
+
+        $values[] = " ";
+
+        if($this->ApellidoPaterno) {
+            $values[] = substr($this->ApellidoPaterno, 0, 1);
+        }
+        if($this->ApellidoMaterno) {
+            $values[] = substr($this->ApellidoMaterno, 0, 1);
+        }
+
+        return implode('', $values);
     }
 }

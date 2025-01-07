@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Requests;
 
 use App\Rules\MedicoPerteneceAlServicio;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Foundation\Http\FormRequest;
 
 class EvolucionRequest extends FormRequest
@@ -44,7 +45,7 @@ class EvolucionRequest extends FormRequest
 
         $atencion = Atencion::with(['evoluciones'])->find($this->IdAtencion);
 
-        if($atencion->evoluciones->count()==0 || $atencion->evoluciones->first()->IdEvolucion==$this->IdEvolucion){
+        if(($atencion->evoluciones->count()==0 || $atencion->evoluciones->first()->IdEvolucion==$this->IdEvolucion) && $atencion->IdTipoServicio == TipoServicio::EMERGENCIA){
             $rules['Motivo'] = 'required';
             $rules['TiempoEnfermedad'] = 'required';
             $rules['Relato'] = 'required';

@@ -32,5 +32,14 @@ export default {
             clave: "ID_Emergencia",
             color: "",
         },
+        {
+            icon: "mdi-file-document-multiple",
+            title: "Diagnósticos no Trasmisibles",
+            to: {
+                name: "emer.reportes.ingresos-diagnostico-no-trasmisible",
+            },
+            clave: "ID_Emergencia",
+            color: "",
+        },
     ],
 };

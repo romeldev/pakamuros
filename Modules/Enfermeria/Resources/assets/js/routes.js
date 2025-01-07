@@ -11,10 +11,16 @@ export default [
         component: require('@moduleEnfermeria/views/atenciones').default,
     },
 
+    {
+        path: "/spa/enfermeria/turnos",
+        name: "enfermeria.turnos",
+        component: require('@moduleEnfermeria/views/turnos').default,
+    },
+
     // ANTENCION
     {
         path: "/spa/enfermeria/atencion/:id",
-        component: require('@moduleEnfermeria/views/atencion/index').default,
+        component: require('./views/atencion/index.vue').default,
         children: [
             {
                 path: "",
@@ -26,6 +32,17 @@ export default [
                 name: "enfermeria.atencion.signos",
                 component: require('@moduleEnfermeria/views/atencion/signos').default,
             },
+            {
+                path: "notas",
+                name: "enfermeria.atencion.notas",
+                component: require('@moduleEnfermeria/views/atencion/notas').default,
+            },
+            {
+                path: "gestioncamas",
+                name: "enfermeria.atencion.gestioncamas",
+                component: require('@moduleEnfermeria/views/atencion/gestioncamas').default,
+            },
+    
             {
                 path: "visitas",
                 name: "enfermeria.atencion.visitas",
@@ -50,6 +67,11 @@ export default [
                 path: "kardex-recetas",
                 name: "enfermeria.atencion.kardex-recetas",
                 component: require('@moduleEnfermeria/views/atencion/kardex-recetas').default,
+            },
+            {
+                path: "balance-hidrico",
+                name: "enfermeria.atencion.balance-hidrico",
+                component: require('@moduleEnfermeria/views/atencion/balance-hidrico').default,
             },
         ]
     },

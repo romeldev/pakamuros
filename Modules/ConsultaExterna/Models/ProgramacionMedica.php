@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Servicio;
 
 class ProgramacionMedica extends ModelSIGH {
 
@@ -44,4 +45,9 @@ class ProgramacionMedica extends ModelSIGH {
         'HoraFinProgramacion' => 'integer',
         'IdPeriodoProgramacion' => 'integer',
     ];
+
+    public function servicio()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
+    }
 }

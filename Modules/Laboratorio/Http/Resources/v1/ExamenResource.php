@@ -14,11 +14,12 @@ class ExamenResource extends JsonResource
      */
     public function toArray($request)
     {
+        $descripcion = $this->NroExamen > 1 ? $this->Descripcion.' (N°'.$this->NroExamen.')' : $this->Descripcion;
         return [
             "IdExamen"              => $this->IdExamen,
             "ClaveE"                => $this->clave_e,
             "IdOrden"               => $this->IdOrdenLaboratorio,
-            "Descripcion"           => $this->Descripcion,
+            "Descripcion"           => $descripcion,
             "Comentarios"           => $this->Comentarios,
             "FechaCreacion"         => $this->FechaCreacion,
             "IdArea"                => $this->IdAreaLaboratorio,
@@ -50,7 +51,7 @@ class ExamenResource extends JsonResource
                 'ApellidosNombres'  => $this->Valido->ApellidosNombres ?? null,
             ],
             "Childs"                => ExamenResource::collection($this->Childs),
-            "Pruebas"               =>  PruebaResource::collection($this->Pruebas),
+            "Pruebas"               => PruebaResource::collection($this->Pruebas),
             "Automatico"            => $this->Plantilla->automatico,
         ];
         return parent::toArray($request);

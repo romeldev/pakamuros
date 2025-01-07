@@ -1,12 +1,16 @@
 <template>
-    <v-card outlined :loading="loading">
-        <v-card-subtitle class="d-flex py-2">
+    
+    <v-card outlined :loading="loading" class=" card-fixed-size">
+       
+         <v-card-subtitle class="d-flex py-2">
             <b>HISTORIAL</b>
             <v-spacer></v-spacer>
             <v-icon small @click="$emit('click:search')">mdi-reload</v-icon>
-        </v-card-subtitle>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
+        </v-card-subtitle> 
+        <v-divider class="ma-0"></v-divider> 
+        <v-card-text  class="pa-3">
+           
+
             <!-- <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -19,14 +23,14 @@
                 height="120px"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm')  height="123"}}
                 </template>
             </v-data-table> -->
 
             <v-virtual-scroll
                 :items="items"
                 :item-height="40"
-                height="123"
+                height="139"
             >
                     <template v-slot:default="{ item }">
                         <v-list-item link :class="mayorAHoy(item.Fecha)? 'red lighten-4': 'grey lighten-3'" dense>
@@ -41,9 +45,12 @@
                             </v-list-item-content>
                         </v-list-item>
                     </template>
+           
             </v-virtual-scroll>
         </v-card-text>
     </v-card>
+   
+
 </template>
 
 <script>
@@ -74,8 +81,13 @@ export default {
 }
 </script>
 
+
 <style scoped>
-    .v-list-item__content {
+  .v-list-item__content {
         padding: 0px 0px 0px 0px !important;
     }
+.card-fixed-size {
+  height: 200px; /* Define una altura fija para ambas tarjetas */
+  
+}
 </style>

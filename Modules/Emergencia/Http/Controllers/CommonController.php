@@ -56,6 +56,7 @@ use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\DietaConsistencia;
@@ -548,6 +549,14 @@ class CommonController extends Controller
         $data['destinosAtencion'] = DestinoAtencion::where('IdTipoServicio', 2)->displaySelect();
         $data['tiposAlta'] = TipoAlta::displaySelect();
         $data['condicionesAlta'] = CondicionAlta::displaySelect();
+
+        $data['camas'] = Cama::get()->map(function($item) {
+            return [
+                'value' => $item->IdCama,
+                'text' => $item->Codigo,
+                'IdServicio' => $item->IdServicioPropietario,
+            ];
+        });
         return response()->json($data);
     }
 
@@ -571,6 +580,18 @@ class CommonController extends Controller
         $data['especialidades']= Especialidad::displaySelect();
         $data['servicios']= Consultorio::DisplaySelectPc();
         return response()->json($data);
+    }
+
+    public function getMetaRecibirPaciente(){
+        $data['ParametroRecibirPaciente'] = Parametro::findKey('EMER_HOSPI.RECIBIR_PACIENTE');
+        return response()->json($data);
+    }
+
+    public function getMetaDxNoTrasmisibles(){
+        $data['serviciosTriaje'] = Servicio::where('EsTriaje', true)->displaySelect();
+        $data['tiposAtencion'] = Triaje::tiposAtencion();
+        return response()->json($data);
+
     }
 
 }

@@ -45,6 +45,15 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
 
+    Route::get('report-citas', 'ReporteCitasController@records');
+    Route::get('records', 'ReporteCitasController@records');
+    // Route::get('report-citas', 'ReporteCitasController@reporteCitas');
+    Route::get('{type}/download', 'ReporteCitasController@donwload');
+    // Route::get('{type}', 'ReporteCitasController@donwload');
+    // Route::get('report-citas/{type}', 'ReporteCitasController@donwload');
+    Route::post('buscar-servicio', 'ReporteCitasController@buscarServicios');
+    Route::get('reporte-citas/pdf', 'ReporteCitasController@searchReport');
+
     Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
     Route::put('atenciones/{atencion}/odonto/evaluacion', 'AtencionController@saveEvaluacionOdonto');
     Route::get('atenciones/{atencion}/consulta', 'AtencionController@getConsulta');
@@ -54,7 +63,7 @@ Route::group(['prefix' => 'externa'], function () {
     Route::get('atenciones/{atencion}/historial', 'AtencionController@historial');
     Route::get('atenciones/reporte/his', 'AtencionController@reporteHis');
     Route::get('atenciones/{atencion}/ticket', 'AtencionController@ticket');
-
+    Route::get('atenciones/{atencion}/historia', 'AtencionController@historia');
 
     Route::put('atenciones/{atencion}/egreso', 'AtencionController@saveEgreso');
     Route::delete('atenciones/{atencion}/egreso', 'AtencionController@deleteEgreso');
@@ -68,6 +77,8 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::apiResource('atencion-procedimientos', 'AtencionProcedimientoController')->only(['store', 'update', 'destroy'])
         ->parameters(['atencion-procedimientos' => 'atencionProcedimiento']);
+
+    Route::put('atenciones/{atencion}/sincronizaLab', 'AtencionController@updateSincronizaLab') ;
 
     Route::apiResource('citas', 'CitaController')->only(['store', 'show', 'update', 'destroy'])
         ->parameters(['citas' => 'cita']);
@@ -94,4 +105,8 @@ Route::group(['prefix' => 'externa'], function () {
     // transferencia cita
     Route::get('citas-periodo-servicio','CitaController@listarCitaPeriodoServicio');
     Route::post('transferir-cita','CitaController@transferirCita');
+
+    //fua71
+    Route::get('receta-vinculada','AdmisionController@listarRecetaVinculada');
+
 });

@@ -15,8 +15,8 @@ class CatalogoMedicamentoResource extends JsonResource
     public function toArray($request)
     {
         $precio = $this->Precios->first();
-
-        $SaldosFarm = $this->Saldos->where('idAlmacen', $request->IdFarmacia);
+        //$SaldosFarm = $this->Saldos->where('idAlmacen', $request->IdFarmacia);
+        $SaldosFarm = $this->Saldos->whereIn('idAlmacen', $request->IdsFarmacia);
 
         return [
             'IdProducto' => $this->IdProducto,
@@ -26,7 +26,17 @@ class CatalogoMedicamentoResource extends JsonResource
             'StockGeneral' => $this->Saldos->sum('cantidad'),
             'Precio' => $precio? $precio->PrecioUnitario : 0,
 
-            '_Saldos' => $this->Saldos,
+            '_Saldos' => $this->Saldos->map(function ($saldo) {
+                return  [
+                    'IdTipoSalidaBienInsumo' => $saldo->IdTipoSalidaBienInsumo,
+                    'Precio' => $saldo->Precio,
+                    'idAlmacen' => $saldo->idAlmacen,
+                    'Almacen' => $saldo->Almacen->descripcion,
+                    'cantidad' => $saldo->cantidad,
+                    'idProducto' => $saldo->idProducto,
+                    'Text' => "($saldo->cantidad) - {$saldo->Almacen->descripcion}"
+                ];
+            }),
             '_SaldosFarm' => $this->Saldos,
 
             // 'Precios' => $this->Precios->map(function($precio) {

@@ -2,7 +2,10 @@
 
 namespace Modules\Emergencia\Http\Resources;
 
+use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Emergencia\Models\Triaje;
 
@@ -53,7 +56,25 @@ class TriajeAdmisionResource extends JsonResource
             'AcompanianteNombre' => $this->ingreso->AcompanianteNombre,
 
             'Paciente' => $paciente? new PacienteResource($paciente): null,
+
+            'Diagnosticos' =>  AdmisionDiagnosticoRequest::collection($this->getDiagnosticos()),
         ];
+    }
+
+    public function getDiagnosticos()
+    {
+        $diagnosticos = $this->triajeDiagnosticos->map(function($dx){
+            // $codigo = $dx->SubClasificacionDx->Codigo;
+            // $subClasificacion = SubClasificacionDx::where('Codigo', $codigo)->where('IdClasificacionDx', ClasificacionDx::INGRESO_EMER_HOSP)->first();
+            $model = new AtencionDiagnostico();
+            $model->IdClasificacionDx = ClasificacionDx::INGRESO_EMER_HOSP;
+            $model->IdDiagnostico = $dx->IdDiagnostico;
+            $model->IdTipo = $dx->IdSubclasificacionDx;
+            $model->IdOrden = $dx->IdOrdenDx;
+            return $model;
+        });
+
+        return $diagnosticos;
     }
 
     public function getPaciente()

@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle>
-            <b>Responsable de la atencion</b>
+            <b>Responsable de la atención</b>
         </v-card-subtitle>
         <v-card-text>
             <v-row>
@@ -16,6 +16,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Responsable.IdTipoDocumento')"
                         :error-messages="form.errors.get('Responsable.IdTipoDocumento')"
+                        :readonly="readonly"
                     ></v-select>
                 </v-col>
 
@@ -28,6 +29,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Responsable.NumeroDocumento')"
                         :error-messages="form.errors.get('Responsable.NumeroDocumento')"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
 
@@ -40,6 +42,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Responsable.IdTipoPersonal')"
                         :error-messages="form.errors.get('Responsable.IdTipoPersonal')"
+                        :readonly="readonly"
                     ></v-select>
                 </v-col>
 
@@ -52,6 +55,7 @@
                         :error="form.errors.has('Responsable.Colegiatura')"
                         :error-messages="form.errors.get('Responsable.Colegiatura')"
                         disabled
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
 
@@ -64,6 +68,7 @@
                         :error="form.errors.has('Responsable.IdEmpleado')"
                         :error-messages="form.errors.get('Responsable.IdEmpleado')"
                         disabled
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
 
@@ -76,6 +81,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Responsable.IdEspecialidad')"
                         :error-messages="form.errors.get('Responsable.IdEspecialidad')"
+                        :readonly="readonly"
                     ></v-autocomplete>
                 </v-col>
 
@@ -87,6 +93,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Responsable.Rne')"
                         :error-messages="form.errors.get('Responsable.Rne')"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
 
@@ -101,6 +108,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Responsable.EsEgresado')"
                         :error-messages="form.errors.get('Responsable.EsEgresado')"
+                        :readonly="readonly"
                     ></v-checkbox>
                 </v-col>
             </v-row>
@@ -113,6 +121,7 @@ export default {
     props: {
         form: { type: Object },
         meta: { type: Object },
+        readonly: { type: Boolean, default: false },
     },
 }
 </script>

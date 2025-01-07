@@ -14,6 +14,8 @@
 
             :items="items"
             :loading="loading"
+
+            :evoluciones="evoluciones"
         />
 
         <ResourceForm ref="ResourceForm"
@@ -22,8 +24,8 @@
             :diagnosticos="diagnosticos"
             @generaTicket="$refs.ResourceList.generaTicket($event)"
             @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)"
-
-            :IdFarmacia="IdFarmacia"
+            :IdServicio="IdServicio"
+            :IdFarmacia="IdFarmacia" 
         />
     </div>
 </template>
@@ -48,6 +50,8 @@ export default {
         loading: { type: Boolean, default: false },
 
         IdFarmacia: { type: Number },
+
+        evoluciones: { type: Array, default: () => [] },
     },
 
     components: {

@@ -7,10 +7,40 @@
                 <v-icon >mdi-magnify</v-icon>
             </v-btn>
             <v-spacer></v-spacer>
+            
         </v-card-title>
 
         <v-card-text class="pa-0">
             <v-row class="pa-3 mb-3">
+
+                <!-- IdTipoServicio -->
+                <v-col cols="12" md="3" sm="6">
+                    <v-autocomplete dense outlined clearable
+                        :items="_tiposServicios"
+                        label="Tipo de servicio"
+                        v-model="form.IdTipoServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdTipoServicio')"
+                        :error-messages="form.errors.get('IdTipoServicio')"
+                        @change="() => {
+                            form.IdServicio = null
+                            getData()
+                        }"
+                    ></v-autocomplete>
+                </v-col>
+
+                <!-- IdServicio -->
+                <v-col cols="12" sm="6" md="5">
+                    <v-autocomplete dense outlined clearable
+                        :items="_servicios"
+                        label="Servicio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
 
                 <!-- Fecha -->
                 <v-col cols="12" sm="6" md="4">
@@ -23,19 +53,6 @@
                         :error-messages="form.errors.get('Fecha')"
                         @keyup.enter="getData()"
                     ></v-text-field>
-                </v-col>
-
-                <!-- IdServicio -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-autocomplete dense outlined clearable
-                        :items="serviciosEmergencia"
-                        label="Servicio"
-                        v-model="form.IdServicio"
-                        hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')"
-                        @change="getData()"
-                    ></v-autocomplete>
                 </v-col>
 
                 <!-- BuscarTexto / BuscarPor -->
@@ -65,6 +82,22 @@
                         </template>
                     </v-text-field>
                 </v-col>
+
+                <!-- SoloSinEgreso -->
+                <v-col cols="12" sm="6" md="2">
+                    <v-switch dense inset
+                        class="mt-1"
+                        true-value="1"
+                        false-value="0"
+                        label="SOLO SIN ALTA"
+                        v-model="form.SoloSinEgreso"
+                        hide-details="auto"
+                        :error="form.errors.has('SoloSinEgreso')"
+                        :error-messages="form.errors.get('SoloSinEgreso')"
+                        @change="getData()"
+                    ></v-switch>
+                </v-col>
+
             </v-row>
 
             <v-data-table
@@ -79,7 +112,6 @@
             >
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
-                    <!-- horas: {{ horasTranscurridas(item.FechaHoraIngreso)}} -->
                 </template>
                 
                 <template v-slot:[`item.Paciente`]="{item}">
@@ -102,22 +134,24 @@
                     >{{item.Estado}}</v-chip>
                 </template>
 
-                <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
-                    <v-icon color="green" v-if="item.LlegoAlServicio" small title="Confirmado">mdi-check</v-icon>
-                    <v-icon color="error" v-else small title="Pendiente">mdi-clock-outline</v-icon>
+                <template v-slot:[`item.Recibido`]="{ item }" >
+                    <v-icon color="green" v-if="item.Recibido" title="Confirmado">mdi-check-bold</v-icon>
+                    <v-icon color="error" v-else title="Pendiente">mdi-clock-outline</v-icon>
+                </template>
+                <template v-slot:[`item.TieneEgreso`]="{ item }" >
+                    <span>{{ item.TieneEgreso? 'SI': 'NO' }}</span>
                 </template>
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn x-small rounded outlined
-                        color="info"
-                        @click="$router.push({name: 'emer.atencion.filiacion', params: {id: item.IdAtencion} })"
+                        :color="item.Recibido ? 'info' : 'grey'"
+                        @click="goAtencion(item)"
+                        title="Atender"
                     >
                         Atencion
                     </v-btn>
-
-                    <v-btn icon class="heartbeat-chip" v-if="mostrarAlerta(item)" :title="horasTranscurridas(item.FechaHoraIngreso)+' horas'">
+                    <!-- <v-btn icon class="heartbeat-chip" v-if="mostrarAlerta(item)" :title="horasTranscurridas(item.FechaHoraIngreso)+' horas'">
                         <v-icon :color="colorAlerta(item)">mdi-bell-alert</v-icon>
-                    </v-btn>
-
+                    </v-btn> -->
                 </template>
             </v-data-table>
         </v-card-text>
@@ -139,29 +173,35 @@
                 @input="getData(false)"
             ></v-pagination>
         </v-card-actions>
+
+        <RecibirPaciente ref="RecibirPaciente" @submited="handleRecibirPaciente" />
     </v-card>
 </template>
 
 <script>
-import { duration } from 'moment'
 import {mapState} from 'vuex'
+import RecibirPaciente from './RecibirPaciente.vue'
 
 export default {
+    components: {
+        RecibirPaciente
+    },
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ANTENCIONES DE EMERGENCIA',
+            title: 'ANTENCIONES - EMERGENCIA | HOSPITALIZACIÓN',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
 
             form: new Form({
-                Fecha: this.$moment().format('YYYY-MM-DD'),
-                // Fecha: null,
+                // Fecha: this.$moment().format('YYYY-MM-DD'),
+                Fecha: null,
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 IdServicio: null,
                 page: 1,
+                SoloSinEgreso: '1',
             }),
 
             filtros: [
@@ -175,12 +215,13 @@ export default {
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
-                { text: 'N° Historia Clínica', value: 'NroDocumento' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
+                { text: 'N° Historia', value: 'NumeroHistoria' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
-                { text: 'Llego AS', value: 'LlegoAlServicio', align: 'center' },
-                { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
-                { text: 'Tipo Financiamiento', value: 'Plan' },
+                { text: 'Recibido', value: 'Recibido', align: 'center' },
+                // { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
+                { text: 'Egreso', value: 'TieneEgreso', align: 'center' },
+                { text: 'Financ.', value: 'Plan' },
                 { text: '', value: 'actions', align: 'center' },
             ],
 
@@ -197,14 +238,39 @@ export default {
         }
     },
 
+    watch: {
+        'form.IdServicio': (val) => {
+            if(val){
+                localStorage.setItem('Emergencia.Atenciones.IdServicio', val)
+            }else {
+                localStorage.removeItem('Emergencia.Atenciones.IdServicio')
+            }
+        },
+    },
+
+    created() {
+        if(localStorage.getItem('Emergencia.Atenciones.IdServicio')) {
+            this.form.IdServicio = parseInt(localStorage.getItem('Emergencia.Atenciones.IdServicio'))
+        }
+    },
+
     computed: {
         ...mapState({
             servicios: state => state.repo.maestras.servicios,
+            tiposServicios: state => state.repo.maestras.tiposServicios,
         }),
 
-        serviciosEmergencia() {
+        /*serviciosEmergencia() {
             return this.servicios.filter(servicio => servicio.IdTipoServicio == 2)
-        }
+        },*/
+
+        _tiposServicios() {
+            return this.tiposServicios.filter( x => [2, 3].includes(x.IdTipoServicio))
+        },
+
+        _servicios() {
+            return this.servicios.filter( x => x.IdTipoServicio === this.form.IdTipoServicio)
+        },
     },
 
     mounted() {
@@ -213,12 +279,30 @@ export default {
 
     methods: {
 
+        handleRecibirPaciente(data) {
+            // console.log('handleRecibirPaciente', data)
+            let atencion = this.items.find(x => x.IdAtencion == data.IdAtencion)
+            if(atencion) {
+                atencion.Recibido = true
+                atencion.IdMedicoRecibe  = data.IdMedicoRecibe
+                atencion.MedicoRecibe = data.MedicoRecibe
+            }
+        },
+
+        goAtencion(item) {
+            if(item.Recibido) {
+                this.$router.push({name: 'emer.atencion.filiacion', params: {id: item.IdAtencion} })
+                return
+            }
+            this.$refs.RecibirPaciente.open(item)
+        },
+
         mostrarAlerta(item) {
+            // console.log('mostrarAlerta', item)
             const horasTranscurridas = this.horasTranscurridas(item.FechaHoraIngreso)
             const servicioActual = this.servicios.find(x => x.IdServicio==item.IdServicioActual)
-
             if(item.EstadoCuenta=='Abierto'){
-                if(servicioActual.EsTriaje){
+                if(servicioActual && servicioActual.EsTriaje){
                     return horasTranscurridas >= 6
                 }else{
                     return horasTranscurridas >= 12
@@ -231,7 +315,7 @@ export default {
         colorAlerta(item) {
             const horasTranscurridas = this.horasTranscurridas(item.FechaHoraIngreso)
             const servicioActual = this.servicios.find(x => x.IdServicio==item.IdServicioActual)
-            const esTriaje = servicioActual.EsTriaje
+            const esTriaje = servicioActual?.EsTriaje || false
 
             if(esTriaje < 12) {
                 return 'orange'

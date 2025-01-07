@@ -23,4 +23,9 @@ class Diagnostico extends Model
             ];
         });
     }
+
+    public function getTextAttribute()
+    {
+        return '(' . trim($this->CodigoCIE10) . ') ' . $this->Descripcion;
+    }
 }

@@ -30,6 +30,7 @@ class EstablecimientoController extends Controller
             ->when($request->Codigo, function($q, $value){
                 $q->where("Codigo", "like", "%{$value}%");
             })
+            
             ->when($request->Nombre, function($q, $value){
                 $q->where("Nombre", "like", "%{$value}%");
             })

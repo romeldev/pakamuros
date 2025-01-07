@@ -9,12 +9,13 @@ use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Models\DetalleInventario;
 use Modules\Farmacia\Models\RegistroSanitarioView;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\Traits\HasCompositePrimaryKey;
 
 class SaldoDetallado extends ModelSIGH
 {
-    use Compoships;
+    use Compoships, HasCompositePrimaryKey;
     protected $table        = "farmSaldoDetallado";
-    protected $primaryKey   = null;
+    protected $primaryKey   = ['idAlmacen', 'idProducto', 'Lote', 'FechaVencimiento', 'IdTipoSalidaBienInsumo'];
     public    $incrementing = false;
 
     protected $fillable     = [
@@ -32,8 +33,8 @@ class SaldoDetallado extends ModelSIGH
         "IdTipoSalidaBienInsumo" => "integer",
         "idProducto" => "integer",
         "idAlmacen" => "integer",
-        "Cantidad" => "float:2",
-        "Precio" => "float:2",
+        "Cantidad" => "float",
+        "Precio" => "float",
         "FechaVencimiento" => "date:Y-m-d",
     ];
 
@@ -69,6 +70,11 @@ class SaldoDetallado extends ModelSIGH
         });
     }
 
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('FechaVencimiento', 'asc');
+    }
+
     /**
      * DevuelveDetalleProductosConLotes
      * @param  int  $idsProducto
@@ -92,7 +98,7 @@ class SaldoDetallado extends ModelSIGH
         return $query->whereProducto($idProducto)
             ->whereAlmacen($idAlmacen)
             ->WhereLote($lote)
-            ->whereHasSaldo()
+            // ->whereHasSaldo()
             ->whereHasSaldoCab()
             ->whereDate('FechaVencimiento', $fVencimiento)
             ->when($param347, function ($query) use ($idTipoSalida) {
@@ -104,7 +110,7 @@ class SaldoDetallado extends ModelSIGH
     {
         $param347 = Parametros::where('IdParametro', 347)->first();
         return $query->whereProductoIn($idsProducto)->whereAlmacen($idAlmacen)
-            ->whereHasSaldo()
+            // ->whereHasSaldo()
             ->whereHasSaldoCab()
             ->when($param347->ValorTexto !== 'S', function ($query) use ($idTipoSalida) {
                 return $query->where("IdTipoSalidaBienInsumo", $idTipoSalida);
@@ -145,7 +151,7 @@ class SaldoDetallado extends ModelSIGH
 
     public function registroSanitarioView()
     {
-        return $this->hasOne(RegistroSanitarioView::class, ['idProducto', 'Lote', 'IdTipoSalidaBienInsumo'], ['IdProducto', 'Lote', 'IdTipoSalidaBienInsumo'])->withDefault();
+        return $this->hasOne(RegistroSanitarioView::class, ['IdProducto', 'Lote', 'IdTipoSalidaBienInsumo'], ['idProducto', 'Lote', 'IdTipoSalidaBienInsumo'])->withDefault();
     }
 
     public function saldoCab()
@@ -157,5 +163,9 @@ class SaldoDetallado extends ModelSIGH
     {
         return $this->belongsTo(DetalleInventario::class, "FechaVencimiento", "FechaVencimiento");
     }
-    
+
+    public function almacen(){
+        return $this->belongsTo(Almacen::class, 'idAlmacen', 'idAlmacen');
+    }
+
 }

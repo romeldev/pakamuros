@@ -369,7 +369,7 @@ export default {
                     IdColegioHis: null,
                     Egresado: null,
                     Especialidades: [],
-                    // IdEspecialidad: [], (new)
+                    IdEspecialidad: null,
                 },
 
                 Firma: null,
@@ -418,6 +418,15 @@ export default {
                     NroDocumento: this.form.NroDocumento,
                 }
                 const {data} = await this.form.get('/common/seguridad/empleados/consulta/identidad', {params})
+
+                if(!data.success) {
+                    if(data.message.includes('Error: 5114')){
+                        this.$toast('warning', 'No se encontraron resultados')
+                        return
+                    }
+                    this.$toast('warning', data.message)
+                    return
+                }
 
                 if(data.success) {
                     this.form.NroDocumento = data.data.NroDocumento
@@ -500,7 +509,7 @@ export default {
                 const {data} = await this.form.get(`${this.apiResource}/${id}`)
                 let item = data.data
                 if( item.FechaNacimiento ) item.FechaNacimiento = this.$moment(item.FechaNacimiento).format('YYYY-MM-DD')
-                this.form.fill(item)
+                this.form.fill(item)     
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

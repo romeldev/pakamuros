@@ -4,7 +4,9 @@ namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Evolucion;
+use Modules\Common\Models\Empleado as ModelsEmpleado;
 
 class SignoVital extends ModelBase {
 
@@ -26,12 +28,17 @@ class SignoVital extends ModelBase {
         'Fr',
         'Fecha',
         'IdUsuario',
+        'FechaCreacion',
+        'IdEstanciaHospitalaria',
+        'Pab'
     ];
 
     protected $casts = [
         'IdAtencion' => 'integer',
         'IdUsuario' => 'integer',
         'Fecha' => 'datetime',
+        'FechaCreacion' => 'datetime',
+        'IdEstanciaHospitalaria' => 'integer',
     ];
 
     public function atencion()
@@ -44,9 +51,28 @@ class SignoVital extends ModelBase {
         return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado')->withDefault();
     }
 
+    public function responsable()
+    {
+        return $this->belongsTo(ModelsEmpleado::class, 'IdUsuario', 'IdEmpleado')->withDefault();
+    }
+
     public function evolucion()
     {
         return $this->hasOne(Evolucion::class, 'IdSignoVital', 'IdSignoVital');
+    }
+    public function estancias()
+    {
+        return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
+   
+    }
+    public function estancia()
+    {
+        return $this->belongsTo(Estancia::class, 'IdEstanciaHospitalaria');
+    }
+
+    public function ultimaEstancia()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
     }
 
     public function getPresionSistolicaAttribute()
@@ -65,9 +91,11 @@ class SignoVital extends ModelBase {
     {
         if(!$this->IdSignoVital){
             $this->IdAtencion = $request->IdAtencion;
-            $this->Fecha = now();
             $this->IdUsuario = auth()->id();
+            $this->FechaCreacion = now();
+            $this->IdEstanciaHospitalaria = $this->UltimaEstancia->IdEstanciaHospitalaria;
         }
+        $this->Fecha = $request->Fecha;
         $this->Presion = $request->PresionSistolica.'/'.$request->PresionDiastolica;
         $this->Temp = $request->Temp;
         $this->Peso = $request->Peso;
@@ -76,6 +104,7 @@ class SignoVital extends ModelBase {
         $this->Sato2 = $request->Sato2;
         $this->Fc = $request->Fc;
         $this->Fr = $request->Fr;
+        $this->Pab = $request->Pab;
 
         $this->save();
         return $this;

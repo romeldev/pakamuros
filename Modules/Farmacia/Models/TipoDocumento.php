@@ -3,7 +3,6 @@
 namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
-use Illuminate\Support\Facades\DB;
 
 class TipoDocumento extends ModelSIGH
 {
@@ -15,10 +14,12 @@ class TipoDocumento extends ModelSIGH
         "Nombre",
         "Abreviatura",
         "Correlativo",
+        "UniqueInYear"
     ];
 
     protected $casts = [
         "Correlativo" => "integer",
+        "UniqueInYear" => "boolean",
     ];
 
     public function scopeDisplaySelect($query)

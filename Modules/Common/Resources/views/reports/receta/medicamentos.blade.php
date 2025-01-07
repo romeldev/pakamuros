@@ -36,13 +36,14 @@
         $servicio = $receta->Servicio;
     }
 
-    if($atencion->IdTipoServicio == 2){ // emergencia
+    if(in_array($atencion->IdTipoServicio,[2,3])){ // emergencia y hospi
         $servicio = $receta->Evolucion->Servicio;
     }
     $logoHospital = logoHospital('base64');
-    
+
     $diagnosticos = $receta->Detalles->pluck('Diagnostico')->unique('Codigo')->values();
-    
+    ($headerPage = \App\Helpers\PDFHelper::getDatosEncabezadoPdf())
+
 
 @endphp
     <div class="row">
@@ -50,19 +51,30 @@
             <div class="panel panel-default">
                 <div class="panel-body">
                     <div class="row">
-                        <div class="col-xs-4">  
-                            @if ($logoHospital)                                
-                                <img src="{{ $logoHospital }}" alt="Logo" height="50px">
-                            @endif                                
+                        <div class="col-xs-4">
+                            @if ($logoHospital)
+                                <img src="{{ $logoHospital }}" alt="Logo" height="60px" style="margin-top: -10px;">
+                            @endif
                         </div>
-                        <div class="col-xs-8 text-right">
+                        {{-- <div class="col-xs-4 margin-left: 60px;; text-center "> --}}
+                            <div  class="col-xs-8 d-flex flex-column justify-content-center" style="font-size: 12px; text-align: right;">
+                            <strong class="title">{{ $headerPage->nombre_establecimiento }}</strong> <br>
+                            <span class="">RUC: {{ $headerPage->ruc }}</span> <br>
+                            {{-- <span class="">{{ $headerPage->direccion }}</span> <br> --}}
+                            <span class="single-line;" style="white-space: nowrap;  margin-left: -55px;">{{ $headerPage->direccion }}</span> <br>
+                        </div>
+                        {{-- </td> --}}
+                        {{-- <div class="col-xs-4 text-right">
                             <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
-                        </div>
-                    </div>
+                        </div> --}}
+                    </div><br>
 
                     <div class="row">
                         <div class="col-xs-12 text-bold text-center">
                             RECETA ÚNICA ESTANDARIZADA
+                        </div>
+                        <div class="col-xs-12 text-bold text-center">
+                            <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
                         </div>
                     </div>
 
@@ -70,6 +82,8 @@
                         <div class="col-xs-6">
                             <b>Paciente:</b> {{$paciente->ApellidosNombres}} <br>
                             <b>F.Nacimiento:</b> {{ $paciente->FechaNacimiento? $receta->Paciente->FechaNacimiento->format('d/m/Y') : '' }}<br>
+                            <b>Edad:</b> {{ $paciente->FechaNacimiento ? \Carbon\Carbon::parse($paciente->FechaNacimiento)->age . ' años' : '' }}<br>
+
                             <b>{{$paciente->DocIdentidad->Descripcion}}:</b> {{ $paciente->NroDocumento }} <br>
                             <b>Historia:</b> {{$paciente->NroHistoriaClinica }} <br>
                             <b>Cuenta:</b> {{$atencion->IdCuenta }}
@@ -99,7 +113,6 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-
                                     @foreach ($receta->Detalles as $key => $detalle)
                                         <tr class="text-center">
                                             <td>{{ $key+1 }}</td>
@@ -169,20 +182,25 @@
             <div class="panel panel-default">
                 <div class="panel-body">
 
-                    <div class="row">
-                        <div class="col-xs-6">
-                            @if ($logoHospital)                                
-                                <img src="{{ $logoHospital }}" alt="Logo" height="50px">
-                            @endif                             
+                    <div class="row d-flex align-items-center">
+                        <div class="col-xs-4" >
+                            @if ($logoHospital)
+                            <img src="{{ $logoHospital }}" alt="Logo" height="40px" style="margin-top: -10px;">
+                        @endif
                         </div>
-                        <div class="col-xs-6 text-right">
-                            <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
+                        <div class="col-xs-8 d-flex flex-column justify-content-center" style="font-size: 9px; text-align: right;">
+                            <strong class="title " >{{ $headerPage->nombre_establecimiento }}</strong> <br>
+                            <span >RUC: {{ $headerPage->ruc }}</span> <br>
+                            <span class="single-line" style="white-space: nowrap;  font-size: 8px">{{ $headerPage->direccion }}</span> <br>
                         </div>
                     </div>
 
                     <div class="row mt-20">
                         <div class="col-xs-12 text-bold text-center">
                             RECETA ÚNICA ESTANDARIZADA
+                        </div>
+                        <div class="col-xs-12 text-bold text-center" >
+                            <span class="receta-codigo" >N° {{ $receta->idReceta }}</span>
                         </div>
                         <div class="col-xs-12 text-bold text-center" style="margin-top: 10px;">
                             <span class="title-indicaciones">INDICACIONES</span>
@@ -194,33 +212,39 @@
                             <b>Paciente:</b> {{$paciente->ApellidosNombres }}
                         </div>
                     </div>
-
-                    <div class="row mt-20">
-                        <div class="col-xs-12">
-                            <span class="text-bold">Medicamentos: </span>
-                            <ol style="padding-left: 14px;">
-                                @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
-                                    <li>{{ $detalle->Indicacion }}</li>
-                                @endforeach
-                            </ol>
+                    @if ($receta->RecetaInterna)
+                        <br><br>
+                        <div class="col-xs-12 text-bold text-center">
+                            RECETA RÁPIDA
                         </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-xs-12 text-center text-bold" style="margin-top: 50px">
-                            <span class="firma">
-                                {{ $receta->Medico->Empleado->ApellidosNombres }}
-                            </span>
-                            <br>
-                            N° Colegiatura: {{ $receta->Medico->Colegiatura }}
+                    @else
+                        <div class="row mt-20">
+                            <div class="col-xs-12">
+                                <span class="text-bold">Medicamentos: </span>
+                                <ol style="padding-left: 14px;">
+                                    @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
+                                        <li>{{ $detalle->Indicacion }}</li>
+                                    @endforeach
+                                </ol>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="row mt-20">
-                        <div class="col-xs-6">Fecha indicada: {{$receta->FechaReceta->format('d/m/Y')}}</div>
-                        <div class="col-xs-6 text-right">Valida Hasta: {{$receta->fechaVigencia->format('d/m/Y')}}</div>
-                    </div>
-                </div>
+                        <div class="row">
+                            <div class="col-xs-12 text-center text-bold" style="margin-top: 50px">
+                                <span class="firma">
+                                    {{ $receta->Medico->Empleado->ApellidosNombres }}
+                                </span>
+                                <br>
+                                N° Colegiatura: {{ $receta->Medico->Colegiatura }}
+                            </div>
+                        </div>
+
+                        <div class="row mt-20">
+                            <div class="col-xs-6">Fecha indicada: {{$receta->FechaReceta->format('d/m/Y')}}</div>
+                            <div class="col-xs-6 text-right">Valida Hasta: {{$receta->fechaVigencia->format('d/m/Y')}}</div>
+                        </div>
+                    @endif
+                </div>       
             </div>
         </div>
     </div>

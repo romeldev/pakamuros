@@ -1,0 +1,49 @@
+<?php
+
+namespace Modules\ArchivoClinico\Http\Resources;
+
+use App\SIGH\Models\Maestra\TipoServicio;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class SeguimientoAtencionResource extends JsonResource
+{
+
+    public function toArray($request)
+    {   
+        $diagnosticoIngreso = [];
+        $diagnosticoEgreso = [];
+        $evoluciones = [];
+        
+        if (in_array($this->IdTipoServicio, [TipoServicio::CONSULTA_EXTERNA])){
+            $diagnosticoIngreso = SeguimientoDiagnosticosResource::collection($this->AtencionDiagnosticos);
+        }
+        if(in_array($this->IdTipoServicio, [TipoServicio::HOSPITALIZACION, TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS])){
+            $diagnosticoIngreso = SeguimientoDiagnosticosResource::collection($this->AtencionDiagnosticosIngreso);
+            $diagnosticoEgreso = SeguimientoDiagnosticosResource::collection($this->AtencionDiagnosticosEgreso);
+            $evoluciones = $this->Evoluciones->map(function($evo){
+                return [
+                    'IdEvolucion' => $evo->IdEvolucion,
+                    'Diagnosticos' => SeguimientoDiagnosticosResource::collection($evo->evolucionDiagnosticos)
+                ];
+            });
+        }
+        return [
+
+            'IdAtencion'        => $this->IdAtencion,
+            'IdCuentaAtencion'  => $this->IdCuentaAtencion,
+            'IdPaciente'        => $this->IdPaciente,
+            'IdEstadoAtencion'  => $this->idEstadoAtencion,
+            'IdTipoServicio'    => $this->IdTipoServicio,
+            'TipoServicio'      => $this->TipoServicio->Descripcion,
+            'FechaHoraIngreso'  => $this->FechaHoraIngreso2,
+            'FechaEgreso'       => $this->FechaEgreso,
+            'Especialidad'      => $this->ServicioIngreso->Especialidad->Nombre,
+            'ServicioIngreso'   => $this->ServicioIngreso->Nombre,
+            'MedicoIngreso'     => $this->MedicoIngreso->Empleado->ApellidosNombres,
+            'CitaMotivo'        => $this->AtencionCe->CitaMotivo,
+            'DiagnosticoIngreso'  =>  $diagnosticoIngreso,
+            'DiagnosticoEgreso' => $diagnosticoEgreso,
+            'Evoluciones'     => $evoluciones,
+        ];
+    }
+}

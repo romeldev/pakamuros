@@ -14,11 +14,14 @@
 
             :items="items"
             :loading="loading"
+
+            :evoluciones="evoluciones"
         />
 
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
             :atencion="atencion"
+            :IdServicio="IdServicio"
             :diagnosticos="diagnosticos"
         />
     </div>
@@ -42,15 +45,14 @@ export default {
 
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
+
+        evoluciones: { type: Array, default: () => [] },
+        
     },
 
     components: {
         ResourceForm,
         ResourceList,
-    },
-
-    mounted() {
-
     },
 
     methods: {
