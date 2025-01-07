@@ -14,8 +14,13 @@
                     <v-col cols="12">
                         <v-autocomplete dense outlined label="Intervención" :items="items" v-model="form.IdIntervencion"
                             hide-details="auto" :error="form.errors.has('IdIntervencion')" item-value="IdIntervencion"
-                            item-text="Intervencion" :error-messages="form.errors.get('IdIntervencion')" :readonly="form.busy">
+                            item-text="Intervencion" :error-messages="form.errors.get('IdIntervencion')"
+                            :readonly="form.busy">
                         </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-text-field dense outlined label="Valor" v-model="form.Valor" hide-details="auto"
+                            :error="form.errors.has('Valor')" :error-messages="form.errors.get('Valor')" />
                     </v-col>
                     <v-col cols="12">
                         <v-autocomplete dense outlined label="Turno" :items="meta.turnos" v-model="form.IdTurno"
@@ -53,7 +58,7 @@ export default {
         title: 'EJECUCIÓN',
         action: 'create',
         dialog: false,
-        apiUrl: '/enfermeria/kardex/seguimiento/medicamento/administracion',
+        apiUrl: '/enfermeria/kardex/seguimiento/intervencion/ejecucion',
         meta: {},
         form: new Form({
             IdIntervencionEjecutada: null,
@@ -61,6 +66,7 @@ export default {
             IdSeguimiento: null,
             IdEstado: 1,
             IdTurno: null,
+            Valor: null,
             FechaHoraRegistro: null,
             FechaHoraEjecucion: moment().format('YYYY-MM-DDTHH:mm'),
         }),

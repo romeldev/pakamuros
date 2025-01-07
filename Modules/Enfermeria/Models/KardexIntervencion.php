@@ -61,9 +61,14 @@ class KardexIntervencion extends ModelBase
         return $this->belongsTo(User::class, 'IdEmpleado')->withDefault();
     }
 
-    public function administraciones()
+    public function ejecuciones()
     {
-        return $this->hasMany(KardexMedicamentoAdministracion::class, 'IdMedicamento');
+        return $this->hasMany(KardexIntervencionEjecutada::class, 'IdMedicamento');
+    }
+
+    public function getIntervencionAttribute()
+    {
+        return $this->IdProducto ? $this->Servicio->Nombre : $this->Tipo->Descripcion;
     }
 
 

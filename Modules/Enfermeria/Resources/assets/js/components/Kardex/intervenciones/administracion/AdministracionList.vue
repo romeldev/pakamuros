@@ -3,7 +3,7 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ titleCmp }}</b>
-            <VueSwitch class="mt-1 ml-2" labelTrue="SOLO ADMINISTRADO EN EL SEGUIMIENTO" v-model="AdminEnSeguimiento" />
+            <VueSwitch class="mt-1 ml-2" labelTrue="SOLO EJECUTADOS EN EL SEGUIMIENTO" v-model="AdminEnSeguimiento" />
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3 info" x-small
                 @click="$emit('click:crud', 'create', { IdIntervencion: IdIntervencion, IdSeguimiento: IdSeguimiento })">
@@ -58,7 +58,7 @@ export default {
         headers: [
             { text: 'ID', value: 'IdIntervencionEjecutada', align: 'start' },
             { text: 'N°Seg.', value: 'IdSeguimiento', align: 'start' },
-            { text: 'Insumo', value: 'Insumo', align: 'start' },
+            { text: 'Intervencion', value: 'Intervencion', align: 'start' },
             { text: 'Estado', value: 'Estado', align: 'start' },
             { text: 'Turno', value: 'Turno', align: 'start' },
             { text: 'F.Administración', value: 'FechaHoraEjecucion', align: 'start' },

@@ -50,13 +50,19 @@ class KardexIntervencionEjecutada extends ModelBase
         return $this->belongsTo(KardexIntervencion::class, 'IdIntervencion')->withDefault();
     }
 
+    public function getIntervencionTextAttribute()
+    {
+        return $this->Intervencion->IdProducto ? $this->Intervencion->Servicio->Nombre : $this->Intervencion->Tipo->Descripcion;
+    }
+
     public function saveData($data)
     {
         $exits = $this->exists;
         $this->IdSeguimiento    = $data['IdSeguimiento'];
-        $this->IdIntervencion  = $data['IdIntervencion'];
+        $this->IdIntervencion   = $data['IdIntervencion'];
         $this->IdTurno          = $data['IdTurno'];
         $this->IdEstado         = $data['IdEstado'];
+        $this->Valor            = $data['Valor'];
         $this->FechaHoraEjecucion   = $data['FechaHoraEjecucion'] ?? now();
         $this->FechaHoraRegistro    = $data['FechaHoraRegistro'] ?? now();
         $this->save();
@@ -67,8 +73,9 @@ class KardexIntervencionEjecutada extends ModelBase
 
     public function deleteData()
     {
+        $clone = clone $this;
         $this->delete();
-        auditStore($this, 'ELIMINO');
+        auditStore($clone, 'ELIMINO');
         return true;
     }
 }

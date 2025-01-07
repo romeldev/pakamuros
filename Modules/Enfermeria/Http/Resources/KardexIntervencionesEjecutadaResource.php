@@ -13,13 +13,14 @@ class KardexIntervencionesEjecutadaResource extends JsonResource
             'IdSeguimiento'                     => $this->IdSeguimiento,
             'IdIntervencion'                    => $this->IdIntervencion,
             'IdTurno'                           => $this->IdTurno,
-            'IdEstado'                          => $this->IdEstado,
             'Valor'                             => $this->Valor,
-            'FechaHoraEjecucion'                => $this->FechaHoraEjecucion->format('Y-m-d H:i:s'),
-            'FechaHoraRegistro'                 => $this->FechaHoraRegistro->format('Y-m-d H:i:s'),
-            //
             'Turno'                             => $this->Turno->Descripcion,
-            'Estado'                            => $this->Estado->Descripcion,
+            'IdEstado'                          => $this->IdEstado,
+            'Estado'                            => $this->Estado->EstadoFmt,
+            'EstadoColor'                       => $this->Estado->Color,
+            'Intervencion'                      => $this->IntervencionText,
+            'FechaHoraRegistro'                 => $this->FechaHoraRegistro->format('Y-m-d H:i:s'),
+            'FechaHoraEjecucion'                => $this->FechaHoraEjecucion->format('Y-m-d H:i:s'),
         ];
     }
 }
