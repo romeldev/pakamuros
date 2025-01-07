@@ -79,7 +79,7 @@ export default {
 
     data() {
         return {
-            title: 'SERVICIO INTEGRACIÓN - HISMINSA',
+            title: 'HISMINSA',
             saving: false,
             form: new Form({
                 ListarPeriodos: null,
