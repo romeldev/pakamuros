@@ -86,6 +86,7 @@
                 disable-pagination
                 hide-default-footer
                 mobile-breakpoint="0"
+                class="custom-table"
             >
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
@@ -339,13 +340,27 @@ export default {
 }
 </script>
 
-<style scoped>
+<style scope>
     .input-prepend >>> .v-input__prepend-outer {
         margin-top: 0px !important;
     }
+</style>
+<style>
+    .custom-table .v-data-table__wrapper {
+    max-height: calc(80vh - 100px); /* Ajusta la altura máxima de la tabla */
+    overflow-y: auto; /* Habilita el scroll solo para el cuerpo de la tabla */
+    }
 
-    /* work with scoped */
-    /* /deep/ .v-input__prepend-outer {
-        margin-top: 0px !important;
-    } */
+    .custom-table thead {
+    position: sticky;
+    top: 0;
+    background-color: white; /* Fondo para los encabezados */
+    z-index: 2; /* Asegura que los encabezados estén por encima del contenido */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Agrega sombra para mejorar la visibilidad */
+    }
+
+    .custom-table th {
+    padding: 10px; /* Ajuste de espacio interno para los encabezados */
+    text-align: center; /* Alineación de texto centrada en encabezados */
+    }
 </style>
