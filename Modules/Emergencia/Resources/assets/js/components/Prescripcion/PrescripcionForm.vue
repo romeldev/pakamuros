@@ -61,7 +61,7 @@
                 x-small
             >
                 <v-icon left>mdi-file-eye-outline</v-icon>
-                Pescripción
+                Prescripción
             </v-btn>
         </v-card-subtitle>
         <v-card-text>
