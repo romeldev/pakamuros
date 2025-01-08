@@ -194,6 +194,7 @@ export default {
             this.form.Diagnosticos[index].Descripcion = null;
         },
         addDiagnostico() {
+            if (this.form.Diagnosticos.find((x) => x.CodigoCIE10 == null)) return;
             let total = this.form.Diagnosticos.length;
             this.form.Diagnosticos.push({
                 IdDiagnostico: null,
@@ -205,8 +206,7 @@ export default {
         },
         handleDiagnostico(item, idx) {
             //prevent duplicate
-            if (this.form.Diagnosticos.find((x) => x.CodigoCIE10 == item.CodigoCIE10))
-                return;
+            if (this.form.Diagnosticos.find((x) => x.CodigoCIE10 == item.CodigoCIE10)) return;
             this.form.Diagnosticos[idx].CodigoCIE10 = item.CodigoCIE10;
             this.form.Diagnosticos[idx].Descripcion = item.Descripcion;
             this.form.Diagnosticos[idx].IdDiagnostico = item.IdDiagnostico;
@@ -227,6 +227,7 @@ export default {
             this.form.Intervenciones[index].Descripcion = null;
         },
         addIntervencion() {
+            if (this.form.Intervenciones.find((x) => x.IdProducto == null)) return;
             let total = this.form.Intervenciones.length;
             this.form.Intervenciones.push({
                 IdProducto: null,
@@ -263,6 +264,7 @@ export default {
             this.form.TratamientosAlt[index].Descripcion = null;
         },
         addIntervencionAlt() {
+            if (this.form.TratamientosAlt.find((x) => x.IdProducto == null)) return;
             let total = this.form.TratamientosAlt.length;
             this.form.TratamientosAlt.push({
                 IdProducto: null,
