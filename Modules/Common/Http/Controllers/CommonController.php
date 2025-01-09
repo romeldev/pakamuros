@@ -126,6 +126,10 @@ use Modules\His\Models\HisDiagnostico;
 use Modules\Refcon\Models\CondicionPacienteCon;
 use Modules\Refcon\Models\TipoDocumento as ModelsTipoDocumento;
 
+use Modules\Common\Models\UpsHis;
+use Modules\His\Models\HisFinanciador;
+use Modules\His\Models\HisTipoActividad;
+
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
@@ -151,6 +155,7 @@ class CommonController extends Controller
     private function getMetaTipoEmpleadoForm(Request $request)
     {
         $data['tiposPersonalSis'] = TipoPersonalSis::orderBy('Descripcion')->displaySelect();
+        $data['profesionesHis'] = HisProfesion::displaySelect();
         return response()->json(['data' => $data]);
     }
 
@@ -289,6 +294,7 @@ class CommonController extends Controller
         $data['centrosCosto'] = CentroCosto::orderBy('Descripcion')->displaySelect();
         $data['partidas'] = PartidaPresupuestal::orderBy('Descripcion')->displaySelect();
         $data['tiposFinanciamiento'] = TipoFinanciamiento::where('activo', 1)->where('esFuenteFinanciamiento', 1)->orderBy('Descripcion')->displaySelect();
+        $data['tiposActividad'] = HisTipoActividad::displaySelect();
         return response()->json(['data' => $data]);
     }
 
@@ -325,6 +331,7 @@ class CommonController extends Controller
         $meta['tipoServicioOptions'] = TipoServicio::displaySelect();
         $meta['servicioMedicoOptions'] = [['value' => 0, 'text' => 'No Medico'], ['value' => 1, 'text' => 'Medico']];
         $meta['catalogoServicioOptions'] = CatalogoServicio::displaySelect();
+        $meta['UpsHis'] = UpsHis::displaySelect(); // para cargar IdUpsHis de la nueva tabla
 
         return response()->json($meta);
     }
@@ -371,7 +378,8 @@ class CommonController extends Controller
     {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento', 1)->displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento',1)->displaySelect();
+        $meta['financiadoresHis'] = HisFinanciador::displaySelect();
 
         return response()->json($meta);
     }

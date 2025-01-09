@@ -16,6 +16,8 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Modules\Common\Events\RegenerarCodigoSigaEvent;
 use Modules\Common\Models\TipoDiagnostico;
 
+use Modules\His\Models\HisTipoActividad;
+
 class CommonController extends Controller
 {
     public function index(Request $request)
@@ -35,6 +37,7 @@ class CommonController extends Controller
         $data['grupos'] = DiagnosticoGrupo::displaySelect();
         $data['categorias'] = DiagnosticoCategoria::displaySelect();
         // $data['TipoDiag'] = TipoDiagnostico::displaySelect();
+        $data['tiposActividad'] = HisTipoActividad::displaySelect();
         return response()->json($data);
     }
 

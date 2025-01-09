@@ -17,6 +17,7 @@ class Sexo extends ModelSIGH {
     protected $fillable = [
         'Descripcion',
         'IdSexoSis',
+        'CodigoHis'
     ];
 
     protected $casts = [
