@@ -128,7 +128,7 @@
             </CDataTable>
         </v-card-text>
         <c-modal-paciente ref="don_mdl_don" @selected="cargarPaciente($event)"></c-modal-paciente>
-        <SolicitudHospForm :apiResource="apiResource" @submited="$refs.dataTable.getRecords()" ref="frmRef">
+        <SolicitudHospForm @submited="$refs.dataTable.getRecords()" ref="frmRef">
         </SolicitudHospForm>
         <SSOPForm ref="frmSalaOpeRef"></SSOPForm>
     </v-card>
