@@ -98,6 +98,7 @@ export default {
     computed: {
         ...mapState({
             registro: state => state.enfermeria.kardex.form || [],
+            seguimientos: state => state.enfermeria.kardex.form.Seguimientos || [],
             seguimientoActual: state => state.enfermeria.kardex.SeguimientoActual
         }),
         ...mapGetters({
@@ -107,7 +108,7 @@ export default {
             return this.menusRaw
         },
         defaultRouteSeguimiento() {
-            let IdSeguimiento = this.seguimientoActual.IdSeguimiento ?? 0;
+            let IdSeguimiento = this.$route.params.IdSeguimiento ?? 0;
             return {
                 name: `enfermeria.kardex.seguimiento.${IdSeguimiento ? 'soluciones' : 'blank'}`,
                 params: {

@@ -27,7 +27,8 @@ class KardexSolicitudEjecutadaResource extends JsonResource
             'FechaHoraRegistro'           => $this->FechaHoraRegistro->format('Y-m-d H:i:s'),
             //
             'Turno'                       => $this->Turno->Descripcion,
-            'Estado'                      => $this->Estado->Descripcion,
+            'Estado'                      => $this->Estado->EstadoFmt,
+            'EstadoColor'                 => $this->Estado->Color,
             'Producto'                    => $this->Item->CodigoNombre,
             'PuntoCarga'                  => $this->PuntoCarga->Descripcion,
         ];

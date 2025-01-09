@@ -1,3 +1,4 @@
+import router from '@/routes';
 export default {
     namespaced: true,
     state: () => ({
@@ -45,33 +46,44 @@ export default {
     getters: {
         altered: state => {
             return state.dataOriginal != JSON.stringify(state.form.data());
+        },
+        readonlySeguimientoActual: state => {
+            return state.SeguimientoActual.FechaCierre != null;
         }
     },
     mutations: {
         SET_MAESTRAS(state, value) {
             state.meta = value;
         },
-
+        SET_SEGUIMIENTO_ACTUAL(state, value) {
+            state.SeguimientoActual = value;
+        }
     },
 
     actions: {
-        async find({ dispatch, commit, state }, IdRegistro) {
+        async find({ dispatch, commit, state }, { id, IdSeguimiento = null }) {
             try {
-                let { data } = await state.form.get(`/enfermeria/kardex/${IdRegistro}`);
+                let { data } = await state.form.get(`/enfermeria/kardex/${id}`);
                 state.form.fill(data);
                 state.loaded = true;
+                dispatch('getSeguimientoActual', IdSeguimiento);
                 dispatch('resetDataOriginal');
             } catch (error) {
                 let { COMMON } = providers;
                 console.error(COMMON.http_msg(error));
             }
         },
-        getRegistro({ dispatch, state }, IdRegistro) {
+        getRegistro({ dispatch, state }, { id, IdSeguimiento = null }) {
             if (state.loaded) {
+                dispatch('getSeguimientoActual', IdSeguimiento);
                 return state.form;
             } else {
-                return dispatch('find', IdRegistro)
+                return dispatch('find', { id, IdSeguimiento })
             }
+        },
+        getSeguimientoActual({ commit, state }, IdSeguimiento) {
+            let seguimiento = state.form.Seguimientos.find(s => s.IdSeguimiento == IdSeguimiento) || {};
+            commit('SET_SEGUIMIENTO_ACTUAL', seguimiento);
         },
         resetState({ state }) {
             state.form.reset();

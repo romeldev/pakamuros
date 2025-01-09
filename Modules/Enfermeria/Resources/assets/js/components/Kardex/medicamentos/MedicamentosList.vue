@@ -4,7 +4,7 @@
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
-            <v-btn-toggle rounded>
+            <v-btn-toggle rounded v-if="!readonly">
                 <v-tooltip bottom>
                     <template v-slot:activator="{ on, attrs }">
                         <v-btn small icon rounded @click="addClearInsumo()" :disabled="busy" v-bind="attrs" v-on="on">
@@ -80,7 +80,7 @@
                     <span v-else>{{ items[index].DuracionTratamiento }}</span>
                 </template>
                 <template v-slot:[`item.actions`]="{ index }">
-                    <v-btn icon small @click="rmInsumo(index)" :disabled="busy">
+                    <v-btn icon small @click="rmInsumo(index)" :disabled="busy || readonly">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </template>

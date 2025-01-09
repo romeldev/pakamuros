@@ -44,7 +44,10 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="primary" @click="onSubmit()" :loading="form.busy">GUARDAR</v-btn>
+                <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="form.busy">CREAR</v-btn>
+                <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'"
+                    :loading="form.busy">Actualizar</v-btn>
+                <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="form.busy">Eliminar</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>

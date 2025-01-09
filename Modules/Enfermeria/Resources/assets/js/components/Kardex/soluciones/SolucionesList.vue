@@ -26,19 +26,8 @@
                     </span>
                 </template>
                 <template v-slot:[`item.actions`]="{ index, item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)">
-                        <!-- <template #body.append>
-                            <v-tooltip bottom>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn @click="$emit('click')" fab x-small color="primary"
-                                        v-bind="attrs" v-on="on">
-                                        <v-icon>mdi-clipboard-plus-outline</v-icon>
-                                    </v-btn>
-                                </template>
-<span>NUEVO REGISTRO</span>
-</v-tooltip>
-</template> -->
-                    </CDataActionsDial>
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hidde-edit="readonly"
+                        :hidde-delete="readonly" />
                 </template>
             </v-data-table>
         </v-card-text>
