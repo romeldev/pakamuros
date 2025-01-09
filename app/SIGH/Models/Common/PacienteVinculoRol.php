@@ -1,0 +1,32 @@
+<?php
+
+namespace App\SIGH\Models\Common;
+
+use App\Models\ModelBase;
+
+class PacienteVinculoRol extends ModelBase {
+
+    protected $table = 'PacienteVinculoRol';
+
+    protected $primaryKey = 'IdVinculoRol';
+
+    protected $fillable = [
+        'Descripcion',
+        'Activo',
+    ];
+
+    protected $casts = [
+        'Activo' => 'boolean',
+    ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdVinculoRol,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
+
+}

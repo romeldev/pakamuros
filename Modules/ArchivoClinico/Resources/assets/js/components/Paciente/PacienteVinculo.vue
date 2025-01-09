@@ -1,113 +1,86 @@
 <template>
     <v-row>
         <!-- DATOS HISTORIA -->
-        <v-col cols="12" sm="8">
+        <v-col cols="12" sm="12">
             <v-card outlined>
-                <v-card-subtitle class="mb-3">VÍNCULO DEL PACIENTE</v-card-subtitle>
+                <v-card-subtitle class="pb-1">
+                    VÍNCULO DEL PACIENTE
+                    <v-btn icon @click="$refs.PacienteVinculoForm.open({})">
+                        <v-icon>mdi-account-plus</v-icon>
+                    </v-btn>
+                    
+                </v-card-subtitle>
                 <v-card-text>
-                    <v-row>
-                        <!-- IdDocIdentidad -->
-                        <v-col cols="12" sm="6">
-                            <v-select dense
-                                :items="documentos"
-                                label="Doc.Tipo"
-                                v-model="form.IdDocIdentidad"
-                                hide-details="auto"
-                                :error="form.errors.has('IdDocIdentidad')"
-                                :error-messages="form.errors.get('IdDocIdentidad')"
-                            ></v-select>
-                        </v-col>
-                        <!-- NroDocumento -->
-                        <v-col cols="12" sm="6">
-                            <v-text-field dense
-                                label="N° Documento"
-                                v-model="form.NroDocumento"
-                                hide-details="auto"
-                                :error="form.errors.has('NroDocumento')"
-                                :error-messages="form.errors.get('NroDocumento')"
-                                append-icon="mdi-magnify"
-                                @click:append="searchPaciente()"
-                                @keyup.enter="searchPaciente()"
-                            ></v-text-field>
-                        </v-col>
-                        <v-col cols="12" sm="6">
-                            <v-text-field dense
-                                label="Numero"
-                                v-model="form.NroHistoriaClinica"
-                                hide-details="auto"
-                                :error="form.errors.has('NroHistoriaClinica')"
-                                :error-messages="form.errors.get('NroHistoriaClinica')"
-                            ></v-text-field>
-                        </v-col>
-                        <!-- FechaCreacion -->
-                        <v-col cols="12" sm="6">
-                            <v-text-field dense
-                                type="date"
-                                label="Fecha creacion"
-                                v-model="form.FechaCreacion"
-                                hide-details="auto"
-                                :error="form.errors.has('FechaCreacion')"
-                                :error-messages="form.errors.get('FechaCreacion')"
-                            ></v-text-field>
-                        </v-col>
-                    </v-row>
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        hide-default-footer
+                        disable-pagination
+                        disable-filtering
+                        disable-sort
+                    >
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+                            <v-btn icon small @click="removeItem(index, item)">
+                                <v-icon>mdi-delete</v-icon>
+                            </v-btn>
+                            <!--v-btn icon small @click="removeItem(item)">
+                                <v-icon>mdi-account-edit-outline</v-icon>
+                            </v-btn-->
+                        </template>
+                    </v-data-table>
                 </v-card-text>
             </v-card>
         </v-col>
+        <PacienteVinculoForm ref="PacienteVinculoForm" :form="form" :documentos="documentos" />
     </v-row>
 </template>
 
 <script>
+import PacienteVinculoForm from './PacienteVinculoForm.vue';
 export default {
     props: {
         form: { type: Object },
         documentos: { type: Array, default: () => [] },
     },
 
+    components:{
+        PacienteVinculoForm
+    },
+
     data() {
         return{
-            tab: 'tab-madre',
-
+            
             loadingPersona: null,
+
+            headers: [
+                { text: 'Apellidos y Nombres', value: 'ApellidosNombres'/*,width: '100'*/ },
+                { text: 'Parentesco', value: 'Parentesco' },
+                { text: 'Rol', value: 'Rol' },
+                { text: '', value: 'actions', align: 'center', width: '60' },
+            ],
+            
+            //items: [],
+        }
+    },
+
+    computed:{
+        items(){
+           return this.form.Vinculos.filter( item => !(item.hasOwnProperty('Action') && item.Action === 'delete')) || []
         }
     },
 
     methods: {
-        canSearch(context) {
-            return [1,2,3,4,11].includes(this.form[`${context}TipoDocumento`])
-        },
 
-        async buscarPersona(context) {
-            try {
-
-                this.form[`${context}ApellidoPaterno`] = null
-                this.form[`${context}ApellidoMaterno`] = null
-                this.form[`${context}PrimerNombre`] = null
-                this.form[`${context}SegundoNombre`] = null
-
-                this.loadingPersona = context
-                const params = {
-                    IdDocIdentidad: this.form[`${context}TipoDocumento`],
-                    NroDocumento: this.form[`${context}Documento`],
-                }
-                const { data } = await axios.get(`/buscar/identidad`, {params})
-
-                const identidad = data.data
-
-                // this.form[`${context}TipoDocumento`] =  identidad.IdDocIdentidad
-                // this.form[`${context}Documento`] =  identidad.NroDocumento
-                this.form[`${context}ApellidoPaterno`] = identidad.ApellidoPaterno
-                this.form[`${context}ApellidoMaterno`] = identidad.ApellidoMaterno
-                this.form[`${context}PrimerNombre`] = identidad.PrimerNombre
-                this.form[`${context}SegundoNombre`] = identidad.SegundoNombre
-
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'No se pudo buscar la persona')
-            } finally {
-                this.loadingPersona = null
+        removeItem(index, item){
+            if(this.items[index].hasOwnProperty('IdPacienteVinculo')){
+                this.items[index].Action = 'delete'
+            }else{
+                console.log('index'+index)
+                
+                this.items.splice(index, 1)
             }
-        },
+
+        }
     }
 }
 </script>

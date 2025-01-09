@@ -532,6 +532,7 @@ export default {
 
                 Imagen: null,
                 Firma: null,
+                Vinculos: [],
             }),
 
             meta: {
@@ -749,12 +750,12 @@ export default {
                 }
             }
 
-            this.$nextTick(() => {
+            /*this.$nextTick(() => {
                 this.$refs.PacienteTutor.tab = 'tab-madre'
                 this.$refs.PacienteUbigeo.tab = 'tab-domicilio'
                 this.$refs.PacienteUbigeo.procedenciaIgualQueDomicilio = false
                 this.$refs.PacienteUbigeo.nacimientoIgualQueDomicilio = false
-            })
+            })*/
         },
 
         close(){

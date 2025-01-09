@@ -87,7 +87,7 @@ class PacienteController extends Controller
     }
 
     public function update(PacienteRequest $request, PacienteAdmin $paciente)
-    {
+    {//dd($request->all());
         DB::connection('sigh')->beginTransaction();
         try {
             $paciente->saveData($request);

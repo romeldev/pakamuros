@@ -4,6 +4,8 @@ namespace Modules\ArchivoClinico\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\PacienteParentesco;
+use App\SIGH\Models\Common\PacienteVinculoRol;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -194,5 +196,13 @@ class CommonController extends Controller
         ->where('idEstado',1)
         ->get(['IdProducto', 'Nombre']);
         return response()->json($meta);
+    }
+
+    public function getMetaPacienteVinculoForm(){
+        $data['vinculoRoles'] = PacienteVinculoRol::where('Activo',true)
+                                ->DisplaySelect();
+        $data['parentescos'] = PacienteParentesco::where('Activo', true)
+                                ->DisplaySelect();
+        return response()->json($data);
     }
 }

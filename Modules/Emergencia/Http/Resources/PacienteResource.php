@@ -36,6 +36,25 @@ class PacienteResource extends JsonResource
             'NumeroArchivo' => $this->NumeroArchivo,
             'Imagen' => $this->Imagen,
             'Telefono' => $this->Telefono,
+            'Vinculos' => $this->Vinculos->map(function($item){
+                return [
+                    'IdVinculoRol' => $item->IdVinculoRol,
+                    "IdParentesco" => $item->IdParentesco,
+                    "IdTipoDoc" => $item->IdTipoDoc,
+                    "NroDocumento" => $item->NroDocumento,
+                    "ApellidoPaterno" => $item->ApellidoPaterno,
+                    "ApellidoMaterno" => $item->ApellidoMaterno,
+                    "Nombres" => $item->Nombre,
+                    "Telefono" => null,
+                    "Email" => null,
+                    "IdDistrito" => null,
+                    "Direccion" => null,
+                    "Distrito" => null,
+                    "Parentesco" => "Padre",
+                    "Rol" => "Otros",
+                    "ApellidosNombres" => "VALVERDE ALTAMIRANO CLINGER LALITO",
+                ];
+            }),
         ];
     }
 }

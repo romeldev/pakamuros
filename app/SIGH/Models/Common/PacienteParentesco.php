@@ -1,0 +1,32 @@
+<?php
+
+namespace App\SIGH\Models\Common;
+
+use App\Models\ModelBase;
+
+class PacienteParentesco extends ModelBase {
+
+    protected $table = 'PacienteParentesco';
+
+    protected $primaryKey = 'IdParentesco';
+
+    protected $fillable = [
+        'Descripcion',
+        'Activo',
+    ];
+
+    protected $casts = [
+        'Activo' => 'boolean',
+    ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdParentesco,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
+
+}

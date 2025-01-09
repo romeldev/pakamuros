@@ -74,12 +74,12 @@ class PacienteShowResource extends JsonResource
             'padreSegundoNombre' => $this->padreSegundoNombre,
 
             // DATOS REPRESENTANTE
-            'representanteTipoDocumento' => $this->RepresentanteActivo->IdTipoDoc,
+            /*'representanteTipoDocumento' => $this->RepresentanteActivo->IdTipoDoc,
             'representanteDocumento' => $this->RepresentanteActivo->NroDocumento,
             'representanteApellidoPaterno' => $this->RepresentanteActivo->ApellidoPaterno,
             'representanteApellidoMaterno' => $this->RepresentanteActivo->ApellidoMaterno,
             'representantePrimerNombre' => $this->RepresentanteActivo->PrimerNombre,
-            'representanteSegundoNombre' => $this->RepresentanteActivo->SegundoNombre,
+            'representanteSegundoNombre' => $this->RepresentanteActivo->SegundoNombre,*/
 
             // RELACIONES
             'CentroPobladoDomicilio' => $this->CentroPobladoDomicilio->Nombre,
@@ -122,6 +122,9 @@ class PacienteShowResource extends JsonResource
             'Religion' => $this->Religion,
             'EsPediatrico' => $this->EsPediatrico,
             'EsAdulto' => $this->EsAdulto,
+
+            // vinculos relacionales del paciente
+            'Vinculos' => $this->Vinculos,
         ];
     }
 }

@@ -85,7 +85,7 @@ class PacienteRequest extends FormRequest
 
             $edad = $this->FechaNacimiento? Carbon::parse($this->FechaNacimiento)->age: 0;
 
-            if( ($edad < 18 && $this->IdDocIdentidad != "10") || ($this->IdDocIdentidad == "8" || $this->IdDocIdentidad == "9")) {
+            /*if( ($edad < 18 && $this->IdDocIdentidad != "10") || ($this->IdDocIdentidad == "8" || $this->IdDocIdentidad == "9")) {
                 $rules['madreTipoDocumento'] = ['required'];
                 if( $this->madreTipoDocumento==1 ){
                     $rules['madreDocumento'] = ['required', 'digits:8'];
@@ -95,7 +95,7 @@ class PacienteRequest extends FormRequest
                 $rules['madreApellidoPaterno'] = ['required'];
                 $rules['madreApellidoMaterno'] = ['required'];
                 $rules['madrePrimerNombre'] = ['required'];
-            }
+            }*/
 
 
         }else {

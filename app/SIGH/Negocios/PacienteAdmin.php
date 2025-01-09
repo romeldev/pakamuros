@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Autogenerado;
 use App\SIGH\Models\Common\GeneradorNroHistoriaClinica;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\PacienteRepresentante;
+use App\SIGH\Models\Common\PacienteVinculo;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Maestra\Sexo;
 
@@ -91,7 +92,7 @@ class PacienteAdmin extends Paciente {
         $this->Religion = $this->request['Religion'];
 
         // DATOS MADRE
-        $this->madreTipoDocumento = $this->request['madreTipoDocumento'];
+        /*$this->madreTipoDocumento = $this->request['madreTipoDocumento'];
         $this->madreDocumento = $this->request['madreDocumento'];
         $this->madreApellidoPaterno = $this->request['madreApellidoPaterno'];
         $this->madreApellidoMaterno = $this->request['madreApellidoMaterno'];
@@ -104,7 +105,7 @@ class PacienteAdmin extends Paciente {
         $this->padreApellidoPaterno = $this->request['padreApellidoPaterno'];
         $this->padreApellidoMaterno = $this->request['padreApellidoMaterno'];
         $this->padrePrimerNombre = $this->request['padrePrimerNombre'];
-        $this->padreSegundoNombre = $this->request['padreSegundoNombre'];
+        $this->padreSegundoNombre = $this->request['padreSegundoNombre'];*/
 
         // DATOS UBIGEO
         $this->IdPaisDomicilio = $this->request['IdPaisDomicilio'];
@@ -137,7 +138,7 @@ class PacienteAdmin extends Paciente {
         $this->saveSunasa();
 
         //representante legal
-        $this->saveRepresentante();
+        $this->saveVinculos();
 
         Auditoria::AgregarV(auth()->id(), ($this->isNew? 'A': 'E'), $this->IdPaciente, "Pacientes", "0", deviceName(), "");      // 'ListBarItems.idListItem
 
@@ -277,6 +278,31 @@ class PacienteAdmin extends Paciente {
                     'Activo' => true,
                 ]);
             }
+        }
+    }
+
+    public function saveVinculos(){
+        if(count($this->request['Vinculos'])){
+            $data = collect($this->request['Vinculos']);
+            foreach ($data as $key => $vinculo) {
+                if ($vinculo->Action == 'create') {
+                    PacienteVinculo::create([
+                        'IdPaciente' => $this->IdPaciente,
+                        'IdVinculoRol' => $this->request['IdVinculoRol'],
+                        'IdParentesco' => $this->request['IdParentesco'],
+                        'IdTipoDoc' => $this->request['IdTipoDoc'],
+                        'NroDocumento' => $this->request['NroDocumento'],
+                        'ApellidoPaterno' => $this->request['ApellidoPaterno'],
+                        'ApellidoMaterno' => $this->request['ApellidoMaterno'],
+                        'Nombres' => $this->request['Nombres'],
+                        'Telefono' => $this->request['Telefono'],
+                        'Email' => $this->request['Email'],
+                        'IdDistrito' => $this->request['IdDistrito'],
+                        'Direccion' => $this->request['Direccion'],
+                    ]);
+                }
+            }
+            
         }
     }
 }
