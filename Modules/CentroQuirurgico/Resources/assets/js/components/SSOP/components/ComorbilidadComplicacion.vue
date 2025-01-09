@@ -145,6 +145,7 @@ export default {
     },
     methods: {
         async addDiagnostico() {
+            if (this.form.Comorbilidades.find((x) => x.CodigoCIE10 == null)) return;
             let total = this.form.Comorbilidades.length;
             this.form.Comorbilidades.push({
                 IdDiagnostico: null,

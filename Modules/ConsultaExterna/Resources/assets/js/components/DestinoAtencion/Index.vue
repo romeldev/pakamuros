@@ -107,7 +107,7 @@
             </v-btn>
 
             <v-btn
-                @click="onSave()" 
+                @click="onSave()"
                 :loading="saving"
                 v-if="!form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
                 color="primary">
@@ -122,7 +122,7 @@
 
         <v-card-actions v-if="form.IdDestinoAtencion == 11">
             <!-- <v-spacer /> -->
-            <v-btn text color="primary" @click="openHospForm()" :loading="saving" >
+            <v-btn text outlined color="primary" @click="openHospForm()" :loading="saving" >
                 HOSPITALIZAR
             </v-btn>
         </v-card-actions>
@@ -134,7 +134,7 @@
 
 
         <ReferenciaForm ref="ReferenciaForm" @submited="handleReferenciaForm" />
-        <SolicitudHospForm apiResource="hospitalizacion/solicitud" ref="frmRef"></SolicitudHospForm>
+        <SolicitudHospForm ref="frmRef"></SolicitudHospForm>
     </v-card>
 </template>
 
@@ -353,7 +353,9 @@ export default {
         },
         async openHospForm(){
             await this.$refs.frmRef.openForm({action: 'create'})
-            this.$refs.frmRef.setCuentaAndSearch(this.Atencion.IdCuenta)
+            this.$refs.frmRef.form.IdCuenta = this.Atencion.IdCuenta;
+            await this.$nextTick();
+            this.$refs.frmRef.searchCuenta();
         }
     }
 }

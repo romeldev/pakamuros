@@ -23,14 +23,19 @@
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Inicio" type="date" v-model="filters.fechaInicio" hide-details dense
+                        <v-text-field label="Fecha Inicio Qx" type="date" v-model="filters.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Fin" type="date" v-model="filters.fechaFin" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
+                        <v-text-field label="Fecha Fin Qx" type="date" v-model="filters.fechaFin" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-select hide-details dense outlined :items="OrderOpts" v-model="filters.OrderBy"
+                            @change="getData()" label="Ordenar por">
+                        </v-select>
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>
@@ -129,9 +134,16 @@ export default {
             user_id: null,
             srv_origen_id: null,
             paciente_id: null,
+            OrderBy: 'FechaEstimadaQxAsc',
             SeeMore: true,
         },
         paciente: {},
+        OrderOpts: [
+            { text: "Fecha Cirugía ASC", value: "FechaEstimadaQxAsc" },
+            { text: "Fecha Cirugía DESC", value: "FechaEstimadaQxDesc" },
+            { text: "Fecha Registro ASC", value: "FechaCreacionAsc" },
+            { text: "Fecha Registro DESC", value: "FechaCreacionDesc" },
+        ],
     }),
     computed: {
         ...mapState({

@@ -39,6 +39,7 @@ return [
         'timeout' => false,
         'options' => [
             // Global options
+            'encoding' => 'UTF-8',
             'collate' => null,
             'no-collate' => null,
             'cookie-jar' => null,
