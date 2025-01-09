@@ -54,7 +54,8 @@ class ConsultaRefcon extends ModelBase
         // $model->descUpsOrigen = $data['descUpsOrigen'];
         $model->CodigoUpsDestino = $data['upsDestino'];
         // $model->descUpsDestino = $data['descUpsDestino'];
-        $model->CodigoEstabOrigen = fill($data['codigoEstablecimientoOrigen'], '0', 5);
+
+        $model->CodigoEstabOrigen = fill($data['codigoEstablecimientoOrigen'], '0', 8);
         // $model->establecimientoOrigen = $data['establecimientoOrigen'];
         $model->IdTipoDocumento = (int) $data['tipoDocumento'];
         $model->NumeroDocumento = $data['numeroDocumento'];
@@ -81,7 +82,7 @@ class ConsultaRefcon extends ModelBase
 
     public function estabOrigen()
     {
-        return $this->belongsTo(Establecimiento::class, 'CodigoEstabOrigen', 'Codigo')->withDefault();
+        return $this->belongsTo(Establecimiento::class, 'CodigoEstabOrigen', 'CodigoSusalud')->withDefault();
     }
 
     public function especialidad()

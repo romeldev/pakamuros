@@ -3,17 +3,10 @@
 namespace Modules\Refcon\Models;
 
 use App\Services\ServicioRefcon;
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\ConsultaExterna\Establecimiento;
-use App\SIGH\Models\Maestra\TipoServicio;
-use Modules\Common\Models\Ups;
-use Modules\Firma\Models\Documento;
-use Modules\Firma\Traits\Documentable;
+use Modules\Refcon\Models\Maestro\Estado;
 use Modules\Refcon\Services\Reporter;
 
 class Contrareferencia extends Solicitud {
-
-    use Documentable;
 
     public $timestamps = false;
 
@@ -39,47 +32,36 @@ class Contrareferencia extends Solicitud {
 
     public function deleteData()
     {
-        $this->Documento()->delete();
         $this->delete();
     }
 
     public function saveData($request)
     {
-
         if(!$this->IdSolicitud) {
-            $estado = EstadoSolicitud::find(EstadoSolicitud::REGISTRADO);
-            $this->IdEstado = $estado->IdEstado;
-            $this->EstadoDescripcion = $estado->Descripcion;
+            $this->IdEstado = Estado::REGISTRADO;
+            $this->EstadoDescripcion = $this->Estado->Descripcion;
             $this->FechaCreacion = now();
         }
 
-        // $this->Numero = $request->Numero;
-        $this->IdEstabOrigen = $request->IdEstabOrigen;
-        $this->IdEstabDestino = $request->IdEstabDestino;
-        $this->IdServicioOrigen = $request->IdServicioOrigen;
-        $this->IdServicioDestino = $request->IdServicioDestino;
+        $this->CodigoTipoRegistro = $request->CodigoTipoRegistro;
+        $this->CodigoTipoAtencion = $request->CodigoTipoAtencion;
+        $this->CodigoTipoEnvio = $request->CodigoTipoEnvio;
         $this->FechaRegistro = $request->FechaRegistro;
-        $this->IdTipoAtencion = $request->IdTipoAtencion;
-        $this->IdTipoEnvio = $request->IdTipoEnvio;
-        $this->IdTipoRegistro = $request->IdTipoRegistro;
-        $this->IdEspecialidad = $request->IdEspecialidad;
-        $this->IdCondicionPacienteCon = $request->IdCondicionPacienteCon;
-        $this->NotasObs = $request->NotasObs;
+        $this->CodigoIpressOrigen = $request->CodigoIpressOrigen;
+        $this->CodigoUpssOrigen = $request->CodigoUpssOrigen;
+        $this->CodigoCondicion = $request->CodigoCondicion;
+        $this->CodigoMotivo = $request->CodigoMotivo;
+        $this->CodigoCalificacion = $request->CodigoCalificacion;
+        $this->CalificacionDescripcion = $request->CalificacionDescripcion;
         $this->Recomendaciones = $request->Recomendaciones;
-        $this->DescServicioOrigen = $request->DescServicioOrigen;
-        $this->DescServicioDestino = $request->DescServicioDestino;
-        // $this->IdSolicitudRefcon = $request->IdSolicitudRefcon;
-
-        $this->IdAtencion = $request->IdAtencion;
-        // $this->IdRefcon = $request->IdRefcon;
-        // $this->IdMotivoReferencia = $request->IdMotivoReferencia;
-        // $this->MotivoReferenciaObs = $request->MotivoReferenciaObs;
-        $this->IdCalificacionReferencia = $request->IdCalificacionReferencia;
-        $this->CalificacionReferenciaComentario = $request->CalificacionReferenciaComentario;
-        $this->IdReferencia = $request->IdReferencia;
-        $this->NroReferencia = $request->NroReferencia;
-
+        $this->NotasObs = $request->NotasObs;
+        $this->IdReferenciaOrigen = $request->IdReferenciaOrigen;
+        $this->NroReferenciaOrigen = $request->NroReferenciaOrigen;
+        $this->CodigoIpressDestino = $request->CodigoIpressDestino;
+        $this->CodigoUpssDestino = $request->CodigoUpssDestino;
+        $this->CodigoEspecialidad = $request->CodigoEspecialidad;
         $this->save();
+
         $this->saveTransportes($request->Transportes);
         $this->saveCita($request->Cita);
         $this->savePaciente($request->Paciente);
@@ -87,26 +69,29 @@ class Contrareferencia extends Solicitud {
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveTratamientos($request->Tratamientos);
 
-        // $this->load([
-        //     'SolicitudResponsable',
-        //     'SolicitudDiagnosticos',
-        //     'SolicitudTratamientos',
-        // ]);
-        // dd('contrareferencia', $this->toArray());
+        $this->load([
+            'solicitudTransportes',
+            'solicitudCita',
+            'solicitudPaciente',
+            'SolicitudResponsable',
+            'SolicitudDiagnosticos',
+            'SolicitudTratamientos',
+        ]);
+        dd('contrareferencia', $this->toArray());
         return $this;
     }
 
     public function saveResponsable($data)
     {
         $this->solicitudResponsable->IdEmpleado = $data['IdEmpleado'];
-        $this->solicitudResponsable->IdTipoDocumento = $data['IdTipoDocumento'];
+        $this->solicitudResponsable->CodigoDocumento = $data['CodigoDocumento'];
         $this->solicitudResponsable->NroDocumento = $data['NroDocumento'];
         $this->solicitudResponsable->ApellidoPaterno = $data['ApellidoPaterno'];
         $this->solicitudResponsable->ApellidoMaterno = $data['ApellidoMaterno'];
         $this->solicitudResponsable->Nombres = $data['Nombres'];
-        $this->solicitudResponsable->IdProfesion = $data['IdProfesion'];
-        $this->solicitudResponsable->IdColegio = $data['IdColegio'];
-        $this->solicitudResponsable->IdTipoSexo = $data['IdTipoSexo'];
+        $this->solicitudResponsable->CodigoProfesion = $data['CodigoProfesion'];
+        $this->solicitudResponsable->CodigoColegio = $data['CodigoColegio'];
+        $this->solicitudResponsable->CodigoSexo = $data['CodigoSexo'];
         $this->solicitudResponsable->FechaNacimiento = $data['FechaNacimiento'];
         $this->solicitudResponsable->save();
         // dd('responsable', $this->solicitudResponsable->toArray());
@@ -163,7 +148,7 @@ class Contrareferencia extends Solicitud {
             'direccion' =>  $this->SolicitudPaciente->Direccion,
             'fechnacpac' =>  $this->SolicitudPaciente->FechaNacimiento? $this->SolicitudPaciente->FechaNacimiento->format('Ymd'): null,
             'idsexo' =>  $this->SolicitudPaciente->TipoSexo->Codigo,
-            'idtipodoc' =>  $this->SolicitudPaciente->IdTipoDocumento,
+            'idtipodoc' =>  $this->SolicitudPaciente->CodigoDocumento,
             'nombpac' =>  $this->SolicitudPaciente->Nombres,
             'nrohis' =>  $this->SolicitudPaciente->NroHistoria,
             'numdoc' =>  $this->SolicitudPaciente->NroDocumento,
@@ -176,10 +161,10 @@ class Contrareferencia extends Solicitud {
             'apelmatrefiere' => $this->SolicitudResponsable->ApellidoMaterno,
             'apelpatrefiere' => $this->SolicitudResponsable->ApellidoPaterno,
             'fechanacrefiere' => $this->SolicitudResponsable->FechaNacimiento? $this->SolicitudResponsable->FechaNacimiento->format('Ymd'): null,
-            'idcolegioref' => $this->SolicitudResponsable->IdColegio? fill($this->SolicitudResponsable->IdColegio, '0', 2): '00',
-            'idprofesionref' => $this->SolicitudResponsable->IdProfesion,
+            'CodigoColegioref' => $this->SolicitudResponsable->CodigoColegio? fill($this->SolicitudResponsable->CodigoColegio, '0', 2): '00',
+            'CodigoProfesionref' => $this->SolicitudResponsable->CodigoProfesion,
             'idsexorefiere' => $this->SolicitudResponsable->TipoSexo->Codigo,
-            'idtipodocref' => $this->SolicitudResponsable->IdTipoDocumento,
+            'idtipodocref' => $this->SolicitudResponsable->CodigoDocumento,
             'nombperrefiere' => $this->SolicitudResponsable->Nombres,
             'numdocref' => $this->SolicitudResponsable->NroDocumento,
         ];
@@ -211,13 +196,8 @@ class Contrareferencia extends Solicitud {
             $this->NroContrareferencia = $data['nro_contrareferencia'];
             $this->ResEnvio = $res;
             $this->FechaEnvio = now();
-            $this->IdEstado = EstadoSolicitud::PENDIENTE;
+            $this->IdEstado = Estado::PENDIENTE;
             $this->save();
-
-            $this->saveDocumento(
-                $this->makeDocumento('b64'),
-                ['title' => 'CREF-'.$this->NroContrareferencia]
-            );
         }
         return $res;
     }
@@ -345,127 +325,6 @@ class Contrareferencia extends Solicitud {
         }
         $html .= '</table>';
         return $html;
-    }
-
-
-    public static function generateData($IdAtencion)
-    {
-        $atencion = Atencion::find($IdAtencion);
-
-        $atencionResponsable = $atencion->MedicoIngreso->Empleado;
-
-        $atencionDiagnosticos = $atencion->AtencionDiagnosticos->load(['Diagnostico', 'SubClasificacionDx']);
-
-        $recetas = $atencion->RecetasFarm->load(['Detalles.Item', 'Detalles.Diagnostico']);
-
-        $paciente = new SolicitudPaciente([
-            'IdPaciente' => $atencion->Paciente->IdPaciente,
-            'IdTipoDocumento' => $atencion->Paciente->DocIdentidad->CodigoRefcon,
-            'NroDocumento' => $atencion->Paciente->NroDocumento,
-            'NroHistoria' => $atencion->Paciente->NroHistoriaClinica,
-            'ApellidoMaterno' => $atencion->Paciente->ApellidoMaterno,
-            'ApellidoPaterno' => $atencion->Paciente->ApellidoPaterno,
-            'Nombres' => $atencion->Paciente->Nombres,
-            'IdTipoSexo' => $atencion->Paciente->IdTipoSexo,
-            'FechaNacimiento' => $atencion->Paciente->FechaNacimiento,
-            'Direccion' => $atencion->Paciente->DireccionDomicilio,
-            'IdDistritoActual' => $atencion->Paciente->IdDistritoDomicilio,
-            'IdDistritoReniec' => $atencion->Paciente->IdDistritoProcedencia,
-            'Celular' => $atencion->Paciente->Telefono,
-        ]);
-
-        $responsable = new SolicitudResponsable([
-            'IdTipoDocumento' => $atencionResponsable->TipoDocumento->CodigoRefcon,
-            'NroDocumento' => trim($atencionResponsable->NroDocumento),
-            'ApellidoPaterno' => $atencionResponsable->ApellidoPaterno,
-            'ApellidoMaterno' => $atencionResponsable->ApellidoMaterno,
-            'Nombres' => $atencionResponsable->Nombres,
-            'IdProfesion' => $atencionResponsable->Medico->Especialidad->IdEspecialidadRefcon,
-            'IdColegio' => $atencionResponsable->Medico->Colegio->CodigoRefcon,
-            'IdTipoSexo' => $atencionResponsable->IdTipoSexo,
-            'FechaNacimiento' => $atencionResponsable->FechaNacimiento,
-        ]);
-
-        $cita = new SolicitudCita([
-            'IdSiaSis' => $atencion->DatosAdicionales->SisFiliacion->idSiasis,
-            'IdFinanciador' => Financiador::SIS,
-            'IdTipoSeguro' => $atencion->DatosAdicionales->SisFiliacion->IdTipoSeguro,
-            'NroSeguro' => $atencion->DatosAdicionales->SisFiliacion->NroAfiliacion,
-            'FechaVenceSeguro' => $atencion->DatosAdicionales->SisFiliacion->FechaCaducidad,
-        ]);
-
-        $diagnosticos = $atencionDiagnosticos->map(function($item, $key){
-            $tipoDx = TipoDx::where('Codigo', $item->SubClasificacionDx->Codigo)->first();
-            return new SolicitudDiagnostico([
-                'Codigo' => trim($item->Diagnostico->codigoCIEsinPto),
-                'NumeroDx' => $key+1,
-                'IdTipoDx' => $tipoDx? $tipoDx->IdTipoDx : null,
-            ]);
-        });
-
-
-        $tratamientos = collect([]);
-        $nroTratamiento = 1;
-        foreach($recetas as $receta) {
-            foreach($receta->Detalles as $detalle) {
-                $esMedicamento = $detalle->Item->TipoProducto==0;
-                if(!$esMedicamento) continue;
-                $codigoDx = trim($detalle->Diagnostico->codigoCIEsinPto);
-                $solicitudDx = $diagnosticos->where('Codigo', $codigoDx)->first();
-                $numeroDx = $solicitudDx? $solicitudDx->NumeroDx : null;
-
-                $tratamiento = new SolicitudTratamiento([
-                    'Numero' => $nroTratamiento,
-                    'Codigo' => $detalle->Item->Codigo,
-                    'Cantidad' => $detalle->CantidadPedida,
-                    'Frecuencia' => $detalle->Frecuencia,
-                    'Periodo' => null,
-                    'IdUnidadTiempo' => null,
-                    'CodigoDx' => $codigoDx,
-                    'NumeroDx' => $numeroDx,
-                ]);
-                $tratamientos->push($tratamiento);
-                $nroTratamiento++;
-            }
-        }
-
-        $codigoUps = $atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? '220000'
-            : ($atencion->IdTipoServicio==TipoServicio::EMERGENCIA? '230000'
-            : ($atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION? '240000': null));
-
-        $upsOrigen = $codigoUps? Ups::where('CodigoSuSalud', $codigoUps)->first() : null;
-
-        $estabOrigen = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
-
-        $contrareferencia = new Contrareferencia([
-            'IdAtencion' => $atencion->IdAtencion,
-            'IdCuenta' => $atencion->IdCuenta,
-            'IdTipoRegistro' => TipoRegistro::SIHCE_EXTERNOS,
-            'IdTipoAtencion' => TipoAtencion::CONTRAREFERENCIA,
-            'IdTipoEnvio' => TipoEnvio::CONTRAREFERENCIA,
-            'FechaRegistro' => now(),
-            'IdEstabOrigen' => $estabOrigen? $estabOrigen->IdEstablecimiento : null,
-            'IdEstabDestino' => null,
-            'IdServicioOrigen' => $upsOrigen? $upsOrigen->Codigo : null,
-            'IdServicioDestino' => null,
-            'IdEspecialidad' => null,
-            'IdCondicionPaciente' => null,
-            'IdCalificacionReferencia' => null,
-            'CalificacionReferenciaComentario' => null,
-            'DescServicioOrigen' => $upsOrigen? $upsOrigen->Descripcion : null,
-            'DescServicioDestino' => null,
-            'Recomendaciones' => null,
-            'NotasObs' => null,
-            'IdReferencia' => null,
-            'NroReferencia' => null,
-        ]);
-
-        $contrareferencia->setRelation('SolicitudCita', $cita);
-        $contrareferencia->setRelation('SolicitudResponsable', $responsable);
-        $contrareferencia->setRelation('SolicitudPaciente', $paciente);
-        $contrareferencia->setRelation('SolicitudDiagnosticos', $diagnosticos);
-        $contrareferencia->setRelation('SolicitudTratamientos', $tratamientos);
-        return $contrareferencia;
     }
 
     public static function formatNroReferencia($nroReferencia, $codEstab=null)

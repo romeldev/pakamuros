@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Core\DBase;
 use App\Core\JPKTool;
+use App\Models\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
@@ -10,6 +11,9 @@ use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Common\EstanciaActual2;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\TipoServicio as MaestraTipoServicio;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\AuditoriaReniec;
@@ -31,15 +35,81 @@ use Faker\Factory as Faker;
 use Modules\Firma\Models\Firma;
 use Modules\Reporte\Models\ReporteRecetaFarmacia;
 
+use Modules\Refcon\Models\Maestro\CalificacionReferencia;
+use Modules\Refcon\Models\Maestro\CatalogoDiagnostico;
+use Modules\Refcon\Models\Maestro\CatalogoMedicamento;
+use Modules\Refcon\Models\Maestro\CatalogoServicio;
+use Modules\Refcon\Models\Maestro\Colegio;
+use Modules\Refcon\Models\Maestro\CondicionPaciente;
+use Modules\Refcon\Models\Maestro\Especialidad;
+use Modules\Refcon\Models\Maestro\EstadoSolicitud;
+use Modules\Refcon\Models\Maestro\Financiador;
+use Modules\Refcon\Models\Maestro\MotivoReferencia;
+use Modules\Refcon\Models\Maestro\Profesion;
+use Modules\Refcon\Models\Maestro\TipoAtencion;
+use Modules\Refcon\Models\Maestro\TipoDocumento;
+use Modules\Refcon\Models\Maestro\TipoDx;
+use Modules\Refcon\Models\Maestro\TipoEnvio;
+use Modules\Refcon\Models\Maestro\TipoRegistro;
+use Modules\Refcon\Models\Maestro\TipoSeguro;
+use Modules\Refcon\Models\Maestro\TipoSexo;
+use Modules\Refcon\Models\Maestro\TipoTransporte;
+use Modules\Refcon\Models\Maestro\UnidadTiempo;
+
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        
-        $this->devAtencionCeFull();
+        // dd(EstadoSolicitud::all()->toArray());
+        // dd(TipoDocumento::all()->toArray());
+        // dd(Especialidad::all()->toArray());
+        // dd(MotivoReferencia::all()->toArray());
+        // dd(CondicionPaciente::all()->toArray());
+        // dd(CalificacionReferencia::all()->toArray());
+        // dd(TipoTransporte::all()->toArray());
+        // dd(Colegio::all()->toArray());
+        // dd(Profesion::with('Colegio')->get()->toArray());
+        // dd(TipoSexo::get()->toArray());
+        // dd(TipoSeguro::get()->toArray());
+        // dd(Financiador::with('tiposSeguro')->get()->toArray());
+        // dd(UnidadTiempo::get()->toArray());
+        // dd(TipoAtencioTipoEnvion::get()->toArray());
+        // dd(TipoEnvio::get()->toArray());
+        // dd(TipoRegistro::get()->toArray());
+        // dd(TipoDx::get()->toArray());
+        // dd(CatalogoDiagnostico::limit(10)->get()->toArray());
+        // dd(CatalogoMedicamento::limit(10)->get()->toArray());
+        dd(CatalogoServicio::limit(10)->get()->toArray());
 
-        dd('test');
+        // $this->devAtencionCeFull();
+        // $this->atencionesParaContrareferencias();
         // $this->recetaUnicaMedicamentos();
+    }
+
+    public function atencionesParaContrareferencias()
+    {
+        $atenciones = Atencion::query()
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+            ->where('IdTipoServicio', MaestraTipoServicio::CONSULTA_EXTERNA)
+            ->whereHas('OrigenAtencion', function($q) {
+                $q->where('Codigo', 'R');
+            })
+            ->whereHas('DestinoAtencion', function($q) {
+                $q->where('Codigo', 'C');
+            })
+            ->whereNotNull('FechaEgreso')
+
+            
+            // ->where('IdServicioIngreso', 160)
+            // ->where('IdMedicoEgreso', 140) // ID medico oliva
+            // ->get();
+            ->count();
+        ;
+
+        dd($atenciones);
+
+
+        dd($atenciones->pluck('IdAtencion')->toArray());
     }
 
     public function devAtencionCeFull()

@@ -73,7 +73,7 @@ export default {
             headers: [
                 { text: 'CIEX', value: 'Codigo' },
                 { text: 'Descripcion', value: 'Descripcion' },
-                { text: 'Tipo DX', value: 'IdTipoDx', width: 120, align: 'center' },
+                { text: 'Tipo', value: 'CodigoTipoDx', width: 120, align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'right' }
             ],
         }

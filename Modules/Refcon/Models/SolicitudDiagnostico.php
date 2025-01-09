@@ -3,6 +3,8 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
+use Modules\Refcon\Models\Maestro\Diagnostico;
+use Modules\Refcon\Models\Maestro\TipoDx;
 
 class SolicitudDiagnostico extends ModelBase {
 
@@ -15,24 +17,23 @@ class SolicitudDiagnostico extends ModelBase {
     protected $fillable = [
         'IdSolicitud',
         'Codigo',
-        'IdTipoDx',
+        'CodigoTipoDx',
         'NumeroDx',
     ];
 
     protected $casts = [
         'IdSolicitud' => 'integer',
-        'IdTipoDx' => 'integer',
         'NumeroDx' => 'integer',
     ];
 
     public function diagnostico()
     {
-        return $this->hasOne(CatalogoDiagnostico::class, 'CodigoSinPto', 'Codigo')->withDefault();
+        return $this->hasOne(Diagnostico::class, 'CodigoSinPto', 'Codigo')->withDefault();
     }
 
     public function TipoDx()
     {
-        return $this->belongsTo(TipoDx::class, 'IdTipoDx', 'IdTipoDx')->withDefault();
+        return $this->belongsTo(TipoDx::class, 'CodigoTipoDx', 'Codigo')->withDefault();
     }
 }
 

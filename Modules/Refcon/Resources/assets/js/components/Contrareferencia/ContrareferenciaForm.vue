@@ -193,66 +193,62 @@ export default {
             }),
 
             form: new Form({
-                // propios
-                IdSolicitud: null,
                 IdAtencion: null,
-                IdCuenta: null,
-                // IdCarteraServicio: null,
-                // DescCarteraServicio: null,
-                IdTipoRegistro: 4, // SIHCE  Externos
-                IdTipoAtencion: 2, //1 = C, 2 = R
-                IdTipoEnvio: 2, // 1 = C, 2 = R
+                CodigoTipoRegistro: null,
+                CodigoTipoAtencion: null,
+                CodigoTipoEnvio: null,
                 FechaRegistro: null,
-                IdEstabOrigen: null,
-                IdEstabDestino: null,
-                IdServicioOrigen: null,
-                IdServicioDestino: null,
-                IdEspecialidad: null,
-                IdCondicionPacienteCon: null,
-                IdCalificacionReferencia: null,
-                CalificacionReferenciaComentario: null,
-
-                DescEstabOrigen: null,
-                DescEstabDestino: null,
-                DescServicioOrigen: null,
-                DescServicioDestino: null,
-
+                CodigoIpressOrigen: null,
+                CodigoUpssOrigen: null,
+                CodigoCondicion: null,
+                CodigoMotivo: null,
+                CodigoCalificacion: null,
+                CalificacionDescripcion: null,
                 Recomendaciones: null,
                 NotasObs: null,
 
-                IdReferencia: null,
-                NroReferencia: null,
+                IdReferenciaOrigen: null,
+                NroReferenciaOrigen: null,
+                CodigoIpressDestino: null,
+                CodigoUpssDestino: null,
+                CodigoEspecialidad: null,
+
+                // memory
+                IpressDestinoDescripcion: null,
+                UpssDestinoDescripcion: null,
+                UpssOrigenDescripcion: null,
 
                 Responsable: {
-                    IdTipoDocumento: 1,
-                    NroDocumento: null,
-                    ApellidoPaterno: null,
-                    ApellidoMaterno: null,
-                    Nombres: null,
-                    IdProfesion: null,
-                    IdColegio: null,
-                    DescColegio: null,
-                    IdSexo: null,
-                    FechaNacimiento: null,
                     IdEmpleado: null,
+                    ApellidoMaterno: null,
+                    ApellidoPaterno: null,
+                    DescColegio: null,
+                    FechaNacimiento: null,
+                    IdColegio: null,
+                    IdProfesion: null,
+                    IdTipoSexo: null,
+                    IdTipoDocumento: null,
+                    Nombres: null,
+                    NroDocumento: null,
                 },
 
                 Paciente: {
                     IdPaciente: null,
-                    IdTipoDocumento: 1,
+                    CodigoDocumento: null,
                     NroDocumento: null,
                     NroHistoria: null,
                     ApellidoMaterno: null,
                     ApellidoPaterno: null,
                     Nombres: null,
-                    IdTipoSexo: null,
+                    CodigoSexo: null,
                     FechaNacimiento: null,
                     Direccion: null,
-                    IdDistritoActual: null,
-                    IdDistritoReniec: null,
+                    UbigeoActual: null,
+                    UbigeoReniec: null,
                     Celular: null,
-                    DescDistritoActual: null,
-                    DescDistritoReniec: null,
+
+                    UbigeoActualDescripcion: null,
+                    UbigeoReniecDescripcion: null,
                 },
 
                 Cita: {
@@ -279,19 +275,20 @@ export default {
             action: null,
 
             meta: {
-                tiposDocumento: [],
+                financiadores: [],
+                seguros: [],
+                documentos: [],
                 especialidades: [],
-                motivosReferencia: [],
-                condicionesPacienteRef: [],
-                condicionesPacienteCon: [],
-                tiposTransporte: [],
-                profesiones: [],
-                tiposSexo: [],
-                aseguradoras: [],
-                tiposSeguro: [],
-                unidadesTiempo: [],
+                motivos: [],
+                calificaciones: [],
+                condiciones: [],
+                transportes: [],
+                sexos: [],
+                tiposRegistro: [],
+                unidades: [],
+                tiposDx: [],
                 colegios: [],
-                calificacionesReferencia: [],
+                profesiones: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -436,7 +433,7 @@ export default {
                 this.searching = true
                 const {data} = await this.formSearch.get(`/refcon/contrareferencias/buscar/cuenta?NroCuenta=${this.formSearch.NumeroCuenta}`)
                 this.fillForm(data.data)
-                this.buscarReferencia(this.form.IdCuenta)
+                // this.buscarReferencia(this.form.IdCuenta)
                 // let item = data.data
                 // item.FechaRegistro = item.FechaRegistro? this.$moment(item.FechaRegistro).format('YYYY-MM-DD\THH:mm'): null
                 // this.form.fill(item)
@@ -461,24 +458,24 @@ export default {
                 const {data} = await this.formSearch.get(`/refcon/contrareferencias/buscar/referencia?NroCuenta=${NroCuenta}`)
                 const referencias = data.data
 
-                console.log('referencias', referencias)
 
                 if(referencias.length==0) {
                     this.$toast('error', 'No se encontró registros de referencias.')
                     return;
                 } else if(referencias.length==1) {
                     const referencia = referencias[0]
-                    const estado = referencia.estado
+                    console.log(referencia);
+                    const estado = referencia.Estado.Descripcion
 
-                    if(estado=='PACIENTE RECIBIDO'){
-                        this.form.IdReferencia = referencia.idReferencia
-                        this.form.NroReferencia = referencia.numeroReferencia
+                    if(estado=='RECIBIDO'){
+                        this.form.IdReferencia = referencia.IdReferencia
+                        this.form.NroReferencia = referencia.NumeroReferencia
 
-                        this.form.IdEstabDestino = referencia.codigoEstablecimientoOrigen
-                        this.form.DescEstabDestino = referencia.descEstablecimientoOrigen
+                        this.form.IdEstabDestino = referencia.EstabOrigen.IdEstablecimiento
+                        this.form.DescEstabDestino = referencia.EstabOrigen.Nombre
 
-                        this.form.IdServicioDestino = referencia.upsOrigen
-                        this.form.DescServicioDestino = referencia.descUpsOrigen
+                        this.form.IdServicioDestino = referencia.Codigo
+                        this.form.DescServicioDestino = referencia.Descripcion
                     }else {
                         this.$toast('warning', `El estado <b>${estado}</b> no permite contrareferir`)
                     }

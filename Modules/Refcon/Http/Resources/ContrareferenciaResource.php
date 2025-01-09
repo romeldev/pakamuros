@@ -29,8 +29,6 @@ class ContrareferenciaResource extends JsonResource
             
             'Enviado' => $this->FechaEnvio? $this->FechaEnvio->format('d/m/Y H:i'): null,
             'Estado' => $this->Estado,
-            'IdDocumento' => $this->Documento->Uuid,
-            'TieneFirmas' => $this->Documento->TieneFirmas,
         ];
     }
 }

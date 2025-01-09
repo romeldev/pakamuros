@@ -16,13 +16,11 @@ class CreateRefSolicitudesCitasTable extends Migration
         Schema::create('RefSolicitudesCitas', function (Blueprint $table) {
             $table->id('IdSolicitudCita');
             $table->foreignId('IdSolicitud')->constrained('RefSolicitudes', 'IdSolicitud')->onDelete('cascade');
-
-            $table->foreignId('IdSiaSis')->nullable();
-            $table->foreignId('IdFinanciador')->constrained('RefFinanciadores', 'IdFinanciador');
-            $table->foreignId('IdTipoSeguro')->nullable()->constrained('RefTiposSeguro', 'IdTipoSeguro');
+            $table->string('IdSiaSis')->nullable();
+            $table->string('CodigoFinanciador', 2);
+            $table->string('CodigoSeguro', 3)->nullable();
             $table->string('NroSeguro')->nullable();
             $table->datetime('FechaVenceSeguro')->nullable();
-
             $table->text('ResumenAnamnesis')->nullable();
             $table->text('ResumenExamenFisico')->nullable();
             $table->string('Temperatura')->nullable();
@@ -31,6 +29,8 @@ class CreateRefSolicitudesCitasTable extends Migration
             $table->string('Presion')->nullable();
             $table->string('FrecuenciaCardiaca')->nullable();
             $table->string('FrecuenciaRespiratoria')->nullable();
+
+            $table->foreign('CodigoFinanciador')->references('Codigo')->on('RefFinanciadores');
         });
     }
 

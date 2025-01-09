@@ -130,9 +130,17 @@ class ServicioRefcon
 
 	public function consultaReferenciaPaciente($CodEstabDestino, $IdTipoDocumento, $NroDocumento)
 	{
+
+		// dd([
+		// 	'CodEstabDestino' => $CodEstabDestino,
+		// 	'IdTipoDocumento' => $IdTipoDocumento,
+		// 	'NroDocumento' => $NroDocumento,
+		// ]);
+
 		$slug = 'refcon/integracion/v1.0/referencia/consultaReferenciaPaciente';
 
 		$url = $this->urlIntegra.'/'.$slug;
+
 
 		$data = [
 			'establecimientoDestino' => fill($CodEstabDestino, '0', 8),
@@ -143,13 +151,13 @@ class ServicioRefcon
 		try {
 			$res = $this->http('post', $url, $data);
 
-
 			if($res->status()==200){
 				$data = $res->json();
 				$codigo = $data['codRespuesta'];
 				$message = $this->getError('consultaReferencia', $codigo);
 				$data = $data['referencia'];
 				$success = $codigo==='0000';
+
 
 				if($success) $data = $this->collectionConsultas($data);
 
