@@ -185782,11 +185782,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'Enviado',
         value: 'Enviado'
       }, {
-        text: 'Estab. Destino',
-        value: 'EstabDestino'
+        text: 'IPRESS Destino',
+        value: 'IpressDestino'
       }, {
-        text: 'Servicio Destino',
-        value: 'ServicioDestino'
+        text: 'UPSS Destino',
+        value: 'UpssDestino'
       }, {
         text: 'Paciente',
         value: 'Paciente'

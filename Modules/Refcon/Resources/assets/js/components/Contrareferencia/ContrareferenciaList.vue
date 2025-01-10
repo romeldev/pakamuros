@@ -120,7 +120,6 @@
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar') && item.Estado.IdEstado==1">
-                            <!-- <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar')"> -->
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -162,8 +161,8 @@ export default {
                 { text: 'N°', value: 'NroContrareferencia' },
                 { text: 'Registro', value: 'Registro' },
                 { text: 'Enviado', value: 'Enviado' },
-                { text: 'Estab. Destino', value: 'EstabDestino' },
-                { text: 'Servicio Destino', value: 'ServicioDestino' },
+                { text: 'IPRESS Destino', value: 'IpressDestino' },
+                { text: 'UPSS Destino', value: 'UpssDestino' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Edad', value: 'Edad' },
                 { text: 'Responsable', value: 'Responsable' },

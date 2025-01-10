@@ -77,7 +77,7 @@ class Contrareferencia extends Solicitud {
             'SolicitudDiagnosticos',
             'SolicitudTratamientos',
         ]);
-        dd('contrareferencia', $this->toArray());
+        // dd('contrareferencia', $this->toArray());
         return $this;
     }
 
@@ -97,39 +97,40 @@ class Contrareferencia extends Solicitud {
         // dd('responsable', $this->solicitudResponsable->toArray());
     }
 
-    public function buildTrama()
+    public function buildTramaJson()
     {
         $data['cita'] = [
             'fecha_vencimiento_sis' => $this->SolicitudCita->FechaVenceSeguro? $this->SolicitudCita->FechaVenceSeguro->format('Ymd') : null,
-            'id_financiador' => $this->SolicitudCita->IdFinanciador,
+            'id_financiador' => $this->SolicitudCita->CodigoFinanciador,
             'num_afil' => $this->SolicitudCita->NroSeguro,
         ];
 
-        $idTipoTransporte = $this->SolicitudTransportes->pluck('IdTipoTransporte')->toArray();
-        $idTipoTransporte = count($idTipoTransporte)==1? $idTipoTransporte[0] : $idTipoTransporte;
+
+        $CodigoTransporte = $this->SolicitudTransportes->pluck('CodigoTransporte')->toArray();
+        $CodigoTransporte = count($CodigoTransporte)==1? $CodigoTransporte[0] : $CodigoTransporte;
 
         $data['datosContrareferencia'] = [
             'codEspecialidad' => $this->Especialidad->Codigo,
-            'condicion' => $this->condicionPacienteCon->Codigo,
+            'condicion' => $this->Condicion->Codigo,
+            'idCarteraServicio' => null,
             'desc_cartera_servicio' => null,
             'fechacontrareferencia' => $this->FechaRegistro->format('Ymd'),
-            'fgRegistro' => $this->IdTipoRegistro,
+            'fgRegistro' => $this->CodigoTipoRegistro,
             'horaContrareferencia' => $this->FechaRegistro->format('H:i:s'),
-            'idCarteraServicio' => null,
-            'idEnvio' => $this->TipoEnvio->Codigo,
-            'idTipoAtencion' => $this->TipoAtencion->Codigo,
-            'idTipoTransporte' => $idTipoTransporte,
-            'idestabDestino' => fill($this->EstabDestino->Codigo, '0', 6),
-            'idestabOrigen' => fill($this->EstabOrigen->Codigo, '0', 6),
-            'idreferencia' => $this->IdReferencia,
-            'idupsOrigen' => $this->IdServicioOrigen,
-            'idupsdestino' => $this->IdServicioDestino,
+            'idEnvio' => $this->CodigoTipoEnvio,
+            'idTipoAtencion' => $this->CodigoTipoAtencion,
+            'CodigoTransporte' => $CodigoTransporte,
+            'idestabDestino' => $this->CodigoIpressDestino,
+            'idestabOrigen' => $this->CodigoIpressOrigen,
+            'idreferencia' => $this->IdReferenciaOrigen,
+            'idupsOrigen' => $this->CodigoUpssOrigen,
+            'idupsdestino' => $this->CodigoUpssDestino,
             'recomendacion' => $this->Recomendaciones,
             'notasobs' => $this->NotasObs,
 
             'calificacionReferencia' => [
-                'calificacion' => $this->CalificacionReferencia->Codigo,
-                'calificacionComentario' => $this->CalificacionReferenciaComentario, 
+                'calificacion' => $this->CodigoCalificacion,
+                'calificacionComentario' => $this->CalificacionDescripcion, 
             ],
         ];
 
@@ -137,23 +138,23 @@ class Contrareferencia extends Solicitud {
             return [
                 'diagnostico' => $item->Codigo,
                 'nro_diagnostico' => $item->NumeroDx,
-                'tipo_diagnostico' => $item->TipoDx->Codigo,
+                'tipo_diagnostico' => $item->CodigoTipoDx,
             ];
         })->toArray();
-        
+
 
         $data['paciente'] = [
             'apelmatpac' =>  $this->SolicitudPaciente->ApellidoMaterno,
             'apelpatpac' =>  $this->SolicitudPaciente->ApellidoPaterno,
             'direccion' =>  $this->SolicitudPaciente->Direccion,
             'fechnacpac' =>  $this->SolicitudPaciente->FechaNacimiento? $this->SolicitudPaciente->FechaNacimiento->format('Ymd'): null,
-            'idsexo' =>  $this->SolicitudPaciente->TipoSexo->Codigo,
+            'idsexo' =>  $this->SolicitudPaciente->CodigoSexo,
             'idtipodoc' =>  $this->SolicitudPaciente->CodigoDocumento,
             'nombpac' =>  $this->SolicitudPaciente->Nombres,
             'nrohis' =>  $this->SolicitudPaciente->NroHistoria,
             'numdoc' =>  $this->SolicitudPaciente->NroDocumento,
-            'ubigeoactual' =>  fill( $this->SolicitudPaciente->DistritoActual->IdReniec, '0', 6),
-            'ubigeoreniec' =>  fill( $this->SolicitudPaciente->DistritoActual->IdReniec, '0', 6),
+            'ubigeoactual' =>  $this->SolicitudPaciente->UbigeoActual,
+            'ubigeoreniec' =>  $this->SolicitudPaciente->UbigeoActual,
             'celularpac' =>  $this->SolicitudPaciente->Celular,
         ];
 
@@ -161,9 +162,9 @@ class Contrareferencia extends Solicitud {
             'apelmatrefiere' => $this->SolicitudResponsable->ApellidoMaterno,
             'apelpatrefiere' => $this->SolicitudResponsable->ApellidoPaterno,
             'fechanacrefiere' => $this->SolicitudResponsable->FechaNacimiento? $this->SolicitudResponsable->FechaNacimiento->format('Ymd'): null,
-            'CodigoColegioref' => $this->SolicitudResponsable->CodigoColegio? fill($this->SolicitudResponsable->CodigoColegio, '0', 2): '00',
+            'CodigoColegioref' => $this->SolicitudResponsable->CodigoColegio,
             'CodigoProfesionref' => $this->SolicitudResponsable->CodigoProfesion,
-            'idsexorefiere' => $this->SolicitudResponsable->TipoSexo->Codigo,
+            'idsexorefiere' => $this->SolicitudResponsable->CodigoSexo,
             'idtipodocref' => $this->SolicitudResponsable->CodigoDocumento,
             'nombperrefiere' => $this->SolicitudResponsable->Nombres,
             'numdocref' => $this->SolicitudResponsable->NroDocumento,
@@ -171,12 +172,12 @@ class Contrareferencia extends Solicitud {
 
         $data['tratamiento'] = $this->SolicitudTratamientos->map(function($detalle){
             return [
-                'nro_tratamiento' => null,
+                'nro_tratamiento' => $detalle->Numero,
                 'cantidad' => $detalle->Cantidad,
                 'codigo_medicamento' => $detalle->Codigo,
                 'frecuencia' => $detalle->Frecuencia,
                 'periodo' => $detalle->Periodo,
-                'unidad_tiempo' => $detalle->UnidadTiempo->Codigo,
+                'unidad_tiempo' => $detalle->CodigoUnidad,
                 'nro_diagnostico' => $detalle->NumeroDx,
             ];
         })->toArray();
@@ -187,7 +188,9 @@ class Contrareferencia extends Solicitud {
 
     public function enviar()
     {
-        $trama = $this->buildTrama();
+        $trama = $this->buildTramaJson();
+
+        dd('listo para enviar trama de contrareferencia', $trama);
         $servicio = new ServicioRefcon();
         $res = $servicio->generarContrareferencia($trama);
 

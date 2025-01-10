@@ -79,10 +79,10 @@ class TestController extends Controller
         // dd(TipoDx::get()->toArray());
         // dd(CatalogoDiagnostico::limit(10)->get()->toArray());
         // dd(CatalogoMedicamento::limit(10)->get()->toArray());
-        dd(CatalogoServicio::limit(10)->get()->toArray());
+        // dd(CatalogoServicio::limit(10)->get()->toArray());
 
         // $this->devAtencionCeFull();
-        // $this->atencionesParaContrareferencias();
+        $this->atencionesParaContrareferencias();
         // $this->recetaUnicaMedicamentos();
     }
 
@@ -94,10 +94,11 @@ class TestController extends Controller
             ->whereHas('OrigenAtencion', function($q) {
                 $q->where('Codigo', 'R');
             })
-            ->whereHas('DestinoAtencion', function($q) {
-                $q->where('Codigo', 'C');
-            })
+            // ->whereHas('DestinoAtencion', function($q) {
+            //     $q->where('Codigo', 'C');
+            // })
             ->whereNotNull('FechaEgreso')
+            ->whereYear('FechaIngreso', 2024)
 
             
             // ->where('IdServicioIngreso', 160)

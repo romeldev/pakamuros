@@ -241,7 +241,7 @@ class Solicitud extends ModelBase {
 
     public function calificacion()
     {
-        return $this->hasOne(Calificacion::class, 'CodigoCalificacion', 'Codigo')->withDefault();
+        return $this->belongsTo(Calificacion::class, 'CodigoCalificacion', 'Codigo')->withDefault();
     }
 
     public function getEdadDetailAttribute()

@@ -23,11 +23,11 @@ class ContrareferenciaController extends Controller
         $data = Contrareferencia::query()
             ->with([
                 'Atencion.Cuenta',
-                'EstabDestino',
+                'IpressDestino',
                 'SolicitudPaciente',
                 'SolicitudResponsable',
-                'CondicionPacienteCon',
-                'CalificacionReferencia',
+                'Condicion',
+                'Calificacion',
                 'Estado',
             ])
             ->when($request->BuscarPor=='Numero' && $request->BuscarTexto, function($query) use ($request){
@@ -106,11 +106,7 @@ class ContrareferenciaController extends Controller
 
     public function hoja(Request $request, Contrareferencia $contrareferencia)
     {
-        $doc = $contrareferencia->saveDocumento(
-            $contrareferencia->makeDocumento('b64'),
-            ['title' => 'CONTRAREF-'.$contrareferencia->NroContrareferencia]
-        );
-        return $doc->content('inline');
+        
     }
 
     public function enviar(Request $request, Contrareferencia $contrareferencia)
