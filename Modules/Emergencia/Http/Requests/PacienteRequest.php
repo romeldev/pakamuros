@@ -8,6 +8,8 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Parametro;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use item;
 
 class PacienteRequest extends FormRequest
 {
@@ -96,6 +98,12 @@ class PacienteRequest extends FormRequest
                 $rules['madreApellidoMaterno'] = ['required'];
                 $rules['madrePrimerNombre'] = ['required'];
             }*/
+            if( ($edad < 18 && $this->IdDocIdentidad != "10") || ($this->IdDocIdentidad == "8" || $this->IdDocIdentidad == "9")) {
+                $rules = array_merge($rules,[
+                    'Vinculos' => 'required|array',
+                    'Vinculos.*.IdParentesco' => 'required'
+                ]);
+            }
 
 
         }else {
@@ -132,10 +140,27 @@ class PacienteRequest extends FormRequest
         return $rules;
     }
 
+    public function messages()
+    {
+        return [
+            'Vinculos.required' => 'Registrar el vínculo de la Madre',
+        ];
+    }
+
     public function withValidator($validator)
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+
+                if ($this->has('Vinculos')) {
+                    $existe = collect($this->Vinculos)->filter(function ($item) {
+                        return $item['IdParentesco'] == 2;
+                    })->filter(function($item){
+                        if((isset($item['Action']) && $item['Action'] != 'delete') || !isset($item['Action'])) return $item;
+                    })->first();
+                    if(!$existe)  $validator->errors()->add("Vinculos", 'Registrar vínculo de la Madre');
+                    
+                }
 
                 if( $errors = $this->autogeneradoUnico() ){
                     foreach($errors as $key => $message) $validator->errors()->add($key, $message);

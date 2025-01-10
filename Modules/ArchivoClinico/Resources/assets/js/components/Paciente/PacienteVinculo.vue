@@ -3,12 +3,12 @@
         <!-- DATOS HISTORIA -->
         <v-col cols="12" sm="12">
             <v-card outlined>
-                <v-card-subtitle class="pb-1">
+                <v-card-subtitle class="pb-1 d-flex align-items-center">
                     VÍNCULO DEL PACIENTE
                     <v-btn icon @click="$refs.PacienteVinculoForm.open({})">
                         <v-icon>mdi-account-plus</v-icon>
                     </v-btn>
-                    
+                    <error-message class="ml-2" :message="this.form.errors.get('Vinculos')"></error-message>
                 </v-card-subtitle>
                 <v-card-text>
                     <v-data-table dense

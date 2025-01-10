@@ -262,7 +262,7 @@ export default {
                     this.loading=true
                     this.formCrud.fill(item)
                 }catch(error){
-                    this.toast('error', 'No se pudo recuperar la informacion!!.')
+                    this.$toast('error', 'No se pudo recuperar la informacion!!.')
                 }finally{
                     this.loading=false
                 }
@@ -272,6 +272,16 @@ export default {
 
         onSubmit(){
             if(!this.validateForm()) return
+            const existe = this.form.Vinculos.find((item, index) => index !== this.index &&
+                                            item.IdVinculoRol == this.formCrud.IdVinculoRol && 
+                                            item.IdParentesco == this.formCrud.IdParentesco  &&
+                                            item.NroDocumento == this.formCrud.NroDocumento &&
+                                            item.IdTipoDoc == this.formCrud.IdTipoDoc &&
+                                            item.Action !== 'delete')
+            if(existe) {
+                this.$toast('info', 'Ya existe Persona con este vínculo')
+                return
+            }
             const item = {
                 IdPacienteVinculo: this.formCrud.IdPacienteVinculo,
                 IdVinculoRol: this.formCrud.IdVinculoRol,
