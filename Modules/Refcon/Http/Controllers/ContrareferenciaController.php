@@ -7,7 +7,6 @@ use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Common\Models\Establecimiento;
 use Modules\Refcon\Core\ContrareferenciaBuilder;
 use Modules\Refcon\Http\Requests\ContrareferenciaBuscarCuentaRequest;
 use Modules\Refcon\Http\Requests\ContrareferenciaRequest;
@@ -102,11 +101,6 @@ class ContrareferenciaController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
-    }
-
-    public function hoja(Request $request, Contrareferencia $contrareferencia)
-    {
-        
     }
 
     public function enviar(Request $request, Contrareferencia $contrareferencia)
