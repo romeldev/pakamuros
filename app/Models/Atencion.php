@@ -184,4 +184,9 @@ class Atencion extends Model
     {
         return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
     }
+
+    public function getIdTipoFinanciamientoAttribute()
+    {
+        return $this->IdFormaPago;
+    }
 }
