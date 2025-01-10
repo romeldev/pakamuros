@@ -2,13 +2,10 @@
 
 namespace Modules\Programacion\Http\Requests;
 
-use App\Models\OrdenLaboratorio;
+use App\SIGH\Models\Common\Parametro;
 use Modules\Programacion\Models\ProgramacionMedica;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
-use Modules\Caja\Models\FactOrdenBien;
-use Modules\Farmacia\Models\FarmMovimiento;
-use Modules\Farmacia\Models\FarmMovimientoVenta;
 use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Programacion\Models\Consultorio;
 use Modules\Programacion\Models\Medico;
@@ -16,6 +13,7 @@ use Modules\Programacion\Models\Medico;
 class ReprogramacionMedicaRequest extends FormRequest
 {
     public $programacionMedica;
+    public $periodoReprogramar;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -32,7 +30,8 @@ class ReprogramacionMedicaRequest extends FormRequest
     public function rules()
     {
         $this->programacionMedica = $this->route('programacionMedica');
-
+        $value = Parametro::findKey('PROGRAMACION.PERIODO_REPROGRAMAR') ?? 0;
+        $this->periodoReprogramar = intval($value);
         $rules = [
             'IdProgramacion' => 'required|integer',
             // 'IdMedico' => 'required|exists:Medicos,IdMedico',
@@ -123,7 +122,7 @@ class ReprogramacionMedicaRequest extends FormRequest
                          if ($this->TiempoPromedioAtencion == $this->programacionMedica->TiempoPromedioAtencion) {
                             $fechaProg=Carbon::parse($this->programacionMedica->Fecha)->format('Y-m-d');
                             $fechaHoraProg=$fechaProg.' '.$this->programacionMedica->HoraInicio. ':00';
-                             if (Carbon::parse($fechaHoraProg)->gte(Carbon::now())) { //valida mayor o igual a la fecha actual
+                             if (Carbon::parse($fechaHoraProg)->addMinutes($this->periodoReprogramar)->gte(Carbon::now())) { //valida mayor o igual a la fecha actual
                                  foreach ($this->Fechas as $key => $fecha) {
                                      $consultorioProgramado = $this->consultorioProgramado($fecha, $this->HoraInicio, $this->HoraFin, $this->IdServicio, $this->IdProgramacion, $this->IdTurno);
                                      $medicoProgramado = $this->medicoProgramado($fecha, $this->HoraInicio, $this->HoraFin, $this->IdMedico, $this->IdProgramacion, $this->IdTurno);
@@ -137,7 +136,7 @@ class ReprogramacionMedicaRequest extends FormRequest
                                      }
                                  }
                              } else {
-                                 $validator->errors()->add("Fechas.{$this->programacionMedica->Fecha}", "Una programación con fecha " . Carbon::parse($this->programacionMedica->Fecha)->format('d-m-Y') . " ya no es posible reprogramar");
+                                 $validator->errors()->add("Fechas.{$this->programacionMedica->Fecha}", "Una programación con fecha " . Carbon::parse($this->programacionMedica->Fecha)->format('d-m-Y').' '. $this->programacionMedica->HoraInicio . " ya no es posible reprogramar");
                              }
                          } else {
                              $validator->errors()->add("TiempoPromedioAtencion", "En el consultorio que desea reprogramar el tiempo de " . $this->TiempoPromedioAtencion . " min no es igual al consultorio inicial");

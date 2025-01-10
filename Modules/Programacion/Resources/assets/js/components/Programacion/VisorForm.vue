@@ -150,6 +150,7 @@ export default {
         departamentoOptions: [],
         periodoOptions: [],
         medicoOptions: [],
+        periodoReprogramar: 0
       },
 
       loadingMeta: false,
@@ -313,6 +314,8 @@ export default {
     },
     //Método para registrar nuevas programaciones
     OnClickDate(e) {
+      console.log('date::'+JSON.stringify(e))
+      
       let fechaActual = this.$moment().format('YYYY-MM-DD');
       fechaActual = this.$moment(fechaActual, 'YYYY-MM-DD');
       let fechaEvento = this.$moment(e.date, 'YYYY-MM-DD');
