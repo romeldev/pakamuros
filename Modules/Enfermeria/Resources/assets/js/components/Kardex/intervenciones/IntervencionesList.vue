@@ -4,7 +4,7 @@
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3 info" x-small @click="$emit('click:crud')">
+            <v-btn v-if="!readonly" rounded class="ml-3 info" x-small @click="$emit('click:crud')">
                 <v-icon small left>mdi-plus</v-icon> NUEVO
             </v-btn>
 
@@ -15,10 +15,11 @@
                 disable-filtering disable-pagination hide-default-footer :loading="busy" :height="calHeight()"
                 @click:row="clickRow($event)">
                 <template v-slot:[`item.Tipo`]="{ item }">
-                        {{ item.Intervencion }}
+                    {{ item.Intervencion }}
                 </template>
                 <template v-slot:[`item.actions`]="{ item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)"></CDataActionsDial>
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hidde-edit="readonly"
+                        :hidde-delete="readonly" />
                 </template>
             </v-data-table>
         </v-card-text>
@@ -31,12 +32,12 @@ import VSelectMedicamento from '../VSelectMedicamento.vue';
 import RecetasModal from '../RecetasFamModal.vue';
 import { Errors } from 'vform';
 export default {
+    props: {
+        readonly: { type: Boolean, default: false },
+    },
     components: {
         VSelectMedicamento,
         RecetasModal
-    },
-    props: {
-        readonly: { type: Boolean, default: false },
     },
     data: () => ({
         icon: 'mdi-account-injury',

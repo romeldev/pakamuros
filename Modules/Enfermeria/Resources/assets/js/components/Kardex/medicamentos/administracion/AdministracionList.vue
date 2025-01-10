@@ -5,7 +5,7 @@
             <b class="mt-1">{{ titleCmp }}</b>
             <VueSwitch class="mt-1 ml-2" labelTrue="SOLO ADMINISTRADO EN EL SEGUIMIENTO" v-model="AdminEnSeguimiento" />
             <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3 info" x-small
+            <v-btn v-if="!readonly" rounded class="ml-3 info" x-small
                 @click="$emit('click:crud', 'create', { IdMedicamento: IdMedicamento, IdSeguimiento: IdSeguimiento })">
                 <v-icon small left>mdi-plus</v-icon> NUEVO
             </v-btn>
@@ -31,8 +31,8 @@
                             {{ item.FechaHoraFin | moment('DD/MM/YYYY HH:mm') }}
                         </template>
                         <template v-slot:[`item.actions`]="{ item }">
-                            <CDataActionsDial @click="$emit('click:crud', $event, item)" :disabled="disabledCrud(item)">
-                            </CDataActionsDial>
+                            <CDataActionsDial @click="$emit('click:crud', $event, item)" :disabled="disabledCrud(item)"
+                                :hidde-edit="readonly" :hidde-delete="readonly" />
                         </template>
                     </v-data-table>
                 </v-col>

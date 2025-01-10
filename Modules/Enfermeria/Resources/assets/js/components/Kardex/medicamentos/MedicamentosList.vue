@@ -99,12 +99,12 @@ import VSelectMedicamento from '../VSelectMedicamento.vue';
 import RecetasModal from '../RecetasFamModal.vue';
 import { Errors } from 'vform';
 export default {
+    props: {
+        readonly: { type: Boolean, default: false },
+    },
     components: {
         VSelectMedicamento,
         RecetasModal
-    },
-    props: {
-        readonly: { type: Boolean, default: false },
     },
     data: () => ({
         icon: 'mdi-pill',

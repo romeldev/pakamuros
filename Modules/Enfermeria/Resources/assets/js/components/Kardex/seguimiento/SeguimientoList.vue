@@ -67,7 +67,6 @@ export default {
     props: {
         readMode: { type: Boolean, default: false },
     },
-
     data: () => ({
         icon: 'mdi-pill',
         title: 'KARDEX - SEGUIMIENTOS',
