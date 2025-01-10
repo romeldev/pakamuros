@@ -56,6 +56,7 @@ use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\PacienteParentesco;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\ClasificacionDx;
@@ -123,6 +124,7 @@ class CommonController extends Controller
 
         // $data['sisServicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro();
         $data['sisServicios'] = []; // deprecated
+        $data['parentescos'] = PacienteParentesco::where('Activo',true)->DisplaySelect();
 
         return response()->json($data);
     }

@@ -102,7 +102,7 @@ class PacienteRequest extends FormRequest
             $rules['IdTipoSexo'] = 'required';
         }
 
-        if($this['padreTipoDocumento'] && $this['padreTipoDocumento']!=0){
+        /*if($this['padreTipoDocumento'] && $this['padreTipoDocumento']!=0){
 
             if( $this['padreTipoDocumento']==1 ){
                 $rules['padreDocumento'] = ['required', 'digits:8'];
@@ -127,7 +127,7 @@ class PacienteRequest extends FormRequest
             $rules['representanteApellidoPaterno'] = ['required'];
             $rules['representanteApellidoMaterno'] = ['required'];
             $rules['representantePrimerNombre'] = ['required'];
-        }
+        }*/
 
         return $rules;
     }

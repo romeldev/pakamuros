@@ -525,6 +525,7 @@ export default {
         }
         const {data} = await axios.get(`/docencia/representante-paciente`, {params})
         this.representantes = data.data
+        console.log('repres::'+JSON.stringify(this.representantes))
         
         this.loadedRepresentante = true
       } catch (error) {

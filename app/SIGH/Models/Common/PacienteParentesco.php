@@ -9,6 +9,7 @@ class PacienteParentesco extends ModelBase {
     protected $table = 'PacienteParentesco';
 
     protected $primaryKey = 'IdParentesco';
+    public $timestamps = false;
 
     protected $fillable = [
         'Descripcion',

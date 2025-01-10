@@ -250,59 +250,51 @@ class PacienteAdmin extends Paciente {
         return $hl7->send();
     }
 
-    public function saveRepresentante(){
-        PacienteRepresentante::Where('IdPaciente',$this->IdPaciente)->update(['Activo' => false]);
-        if($this->request['representanteTipoDocumento'] != 0){
-            $representante = PacienteRepresentante::firstWhere([
-                'IdPaciente' => $this->IdPaciente,
-                'IdTipoDoc' => $this->request['representanteTipoDocumento'],
-                'NroDocumento' => $this->request['representanteDocumento'],
-            ]);
-
-            if($representante){
-                $representante->ApellidoPaterno = $this->request['representanteApellidoPaterno'];
-                $representante->ApellidoMaterno = $this->request['representanteApellidoMaterno'];
-                $representante->PrimerNombre = $this->request['representantePrimerNombre'];
-                $representante->SegundoNombre = $this->request['representanteSegundoNombre'];
-                $representante->Activo = true;
-                $representante->save();
-            }else {
-                PacienteRepresentante::create([
-                    'IdPaciente' => $this->IdPaciente,
-                    'IdTipoDoc' => $this->request['representanteTipoDocumento'],
-                    'NroDocumento' => $this->request['representanteDocumento'],
-                    'ApellidoPaterno' => $this->request['representanteApellidoPaterno'],
-                    'ApellidoMaterno' => $this->request['representanteApellidoMaterno'],
-                    'PrimerNombre' => $this->request['representantePrimerNombre'],
-                    'SegundoNombre' => $this->request['representanteSegundoNombre'],
-                    'Activo' => true,
-                ]);
-            }
-        }
-    }
-
     public function saveVinculos(){
         if(count($this->request['Vinculos'])){
             $data = collect($this->request['Vinculos']);
-            foreach ($data as $key => $vinculo) {
-                if ($vinculo->Action == 'create') {
-                    PacienteVinculo::create([
-                        'IdPaciente' => $this->IdPaciente,
-                        'IdVinculoRol' => $this->request['IdVinculoRol'],
-                        'IdParentesco' => $this->request['IdParentesco'],
-                        'IdTipoDoc' => $this->request['IdTipoDoc'],
-                        'NroDocumento' => $this->request['NroDocumento'],
-                        'ApellidoPaterno' => $this->request['ApellidoPaterno'],
-                        'ApellidoMaterno' => $this->request['ApellidoMaterno'],
-                        'Nombres' => $this->request['Nombres'],
-                        'Telefono' => $this->request['Telefono'],
-                        'Email' => $this->request['Email'],
-                        'IdDistrito' => $this->request['IdDistrito'],
-                        'Direccion' => $this->request['Direccion'],
-                    ]);
+            foreach ($data as $vinculo) {
+                if(isset($vinculo['Action'])){
+                    if ($vinculo['Action'] == 'delete') PacienteVinculo::find($vinculo['IdPacienteVinculo'])->delete();
+
+                    if ($vinculo['Action'] == 'edit' || $vinculo['Action'] == 'create') {
+                        $activo = $vinculo['Activo'] ?? false;
+                        if($activo){
+                            PacienteVinculo::where('IdPaciente',$this->IdPaciente)
+                                                ->where('IdVinculoRol',$vinculo['IdVinculoRol'])
+                                                ->update(['Activo' => false]);
+                        }
+                        if($vinculo['Action'] == 'edit'){
+                            $pacienteVinculo = PacienteVinculo::find($vinculo['IdPacienteVinculo']);
+                            $pacienteVinculo->saveData($this->getObjetPcienteVinculo($vinculo));
+                        }else{
+                            $pacienteVinculo = new PacienteVinculo();
+                            $pacienteVinculo->saveData($this->getObjetPcienteVinculo($vinculo));
+                        }
+                    }
                 }
+                
             }
             
         }
+    }
+
+    public function getObjetPcienteVinculo($vinculo)
+    {
+        return (Object) [
+            'IdPaciente' => $this->IdPaciente,
+            'IdVinculoRol' => $vinculo['IdVinculoRol'],
+            'IdParentesco' => $vinculo['IdParentesco'],
+            'IdTipoDoc' => $vinculo['IdTipoDoc'],
+            'NroDocumento' => $vinculo['NroDocumento'],
+            'ApellidoPaterno' => $vinculo['ApellidoPaterno'],
+            'ApellidoMaterno' => $vinculo['ApellidoMaterno'],
+            'Nombres' => $vinculo['Nombres'],
+            'Telefono' => $vinculo['Telefono'],
+            'Email' => $vinculo['Email'],
+            'IdDistrito' => $vinculo['IdDistrito'],
+            'Direccion' => $vinculo['Direccion'],
+            'Activo' => $vinculo['Activo'] ?? false,
+        ];
     }
 }

@@ -1,7 +1,7 @@
 <template>
     <v-dialog
       v-model="dialog"
-      width="700"
+      width="750"
       scrollable
       persistent    
       :fullscreen="$vuetify.breakpoint.smAndDown"
@@ -140,18 +140,16 @@
                     ></v-text-field>
                 </v-col>
   
-                <!--div class="col-sm-3">
+                <div class="col-sm-3">
                   <v-switch dense
                     hide-details
                     color="success"
                     class="ml-3"
-                    v-model="form.Autorizado"
-                    :readonly="disabled"
+                    v-model="formCrud.Activo"
                     inset
-                    label="Autoriza"
-                    @change="changeAutorizado()"
+                    label="Activo"
                   ></v-switch>
-                </div-->
+                </div>
   
               </v-row>
         </v-card-text>
@@ -206,10 +204,10 @@ export default {
                 IdDistrito: null,
                 Distrito: null,
                 Direccion: null,
-                Activo: null,
+                Activo: true,
                 Action: 'create',
             }),
-
+            index: null,
             headers: [
                 { text: 'Apellidos y Nombres', value: 'ApellidosNombres'/*,width: '100'*/ },
                 { text: 'Parentesco', value: 'Parentesco' },
@@ -251,18 +249,18 @@ export default {
     },
 
     methods: {
-        async open({ action = "create", item = null}) {
+        async open({ action = "create", item = null, index= null}) {
             this.formCrud.clear()
             this.formCrud.reset()
             this.dialog = true
             this.action = action
+            this.index = index
             if(!this.loadedMeta) await this.getMeta()
 
             if(action!='create'){
                 try{
                     this.loading=true
-                    //const itemTemp=  JSON.parse(JSON.stringify(item))
-                    this.formCrud.fill(item);
+                    this.formCrud.fill(item)
                 }catch(error){
                     this.toast('error', 'No se pudo recuperar la informacion!!.')
                 }finally{
@@ -274,27 +272,34 @@ export default {
 
         onSubmit(){
             if(!this.validateForm()) return
-            
-            if(this.action == 'create'){
-                this.form.Vinculos.push({
-                    IdVinculoRol: this.formCrud.IdVinculoRol,
-                    IdParentesco: this.formCrud.IdParentesco,
-                    IdTipoDoc: this.formCrud.IdTipoDoc,
-                    NroDocumento: this.formCrud.NroDocumento,
-                    ApellidoPaterno: this.formCrud.ApellidoPaterno,
-                    ApellidoMaterno: this.formCrud.ApellidoMaterno,
-                    Nombres: this.formCrud.Nombres,
-                    Telefono: this.formCrud.Telefono,
-                    Email: this.formCrud.Email,
-                    IdDistrito: this.formCrud.IdDistrito,
-                    Direccion: this.formCrud.Direccion,
+            const item = {
+                IdPacienteVinculo: this.formCrud.IdPacienteVinculo,
+                IdVinculoRol: this.formCrud.IdVinculoRol,
+                IdParentesco: this.formCrud.IdParentesco,
+                IdTipoDoc: this.formCrud.IdTipoDoc,
+                NroDocumento: this.formCrud.NroDocumento,
+                ApellidoPaterno: this.formCrud.ApellidoPaterno,
+                ApellidoMaterno: this.formCrud.ApellidoMaterno,
+                Nombres: this.formCrud.Nombres,
+                Telefono: this.formCrud.Telefono,
+                Email: this.formCrud.Email,
+                IdDistrito: this.formCrud.IdDistrito,
+                Direccion: this.formCrud.Direccion,
 
-                    Distrito: this.formCrud.Distrito,
-                    Parentesco: this.parentesco,
-                    Rol: this.rol,
-                    ApellidosNombres: this.apellidosNombres,
-                    Action: this.formCrud.Action,
-                })
+                Distrito: this.formCrud.Distrito,
+                Parentesco: this.parentesco,
+                Rol: this.rol,
+                ApellidosNombres: this.apellidosNombres,
+                Activo: this.formCrud.Activo,
+                Action: this.formCrud.IdPacienteVinculo ? this.action : 'create', // si no tiene Id será un nuevo registro
+            }
+            if(this.action == 'create'){
+                this.form.Vinculos.push(item)
+                this.$toast('success', 'Vinculo agregado')
+            }
+            if(this.action == 'edit'){
+                this.form.Vinculos.splice(this.index, 1, item)
+                this.$toast('success', 'Vinculo actualizado')
             }
             this.dialog = false
         },
@@ -358,6 +363,9 @@ export default {
                 this.formCrud.ApellidoPaterno = identidad.ApellidoPaterno
                 this.formCrud.ApellidoMaterno = identidad.ApellidoMaterno
                 this.formCrud.Nombres = identidad.PrimerNombre+' '+(identidad.SegundoNombre ? identidad.SegundoNombre :  '')
+                this.formCrud.Direccion = identidad.DireccionDomicilio
+                this.formCrud.IdDistrito = identidad.IdDistritoDomicilio
+                this.formCrud.Distrito = identidad.DistritoDomicilio
 
             } catch (error) {
                 console.error(error.message)

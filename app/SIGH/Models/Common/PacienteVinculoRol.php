@@ -9,6 +9,7 @@ class PacienteVinculoRol extends ModelBase {
     protected $table = 'PacienteVinculoRol';
 
     protected $primaryKey = 'IdVinculoRol';
+    public $timestamps = false;
 
     protected $fillable = [
         'Descripcion',

@@ -19,13 +19,18 @@
                         disable-filtering
                         disable-sort
                     >
+                        <template v-slot:[`item.Rol`]="{ item }">
+                            {{ item.Rol }}
+                            <v-icon x-small color="green" v-if="item.Activo">mdi-check-circle</v-icon>
+                            <v-icon x-small color="red" v-if="!item.Activo">mdi-minus-circle</v-icon>
+                        </template>
                         <template v-slot:[`item.actions`]="{ item, index }" >
-                            <v-btn icon small @click="removeItem(index, item)">
+                            <v-btn icon x-small @click="removeItem(index, item)">
                                 <v-icon>mdi-delete</v-icon>
                             </v-btn>
-                            <!--v-btn icon small @click="removeItem(item)">
-                                <v-icon>mdi-account-edit-outline</v-icon>
-                            </v-btn-->
+                            <v-btn icon x-small @click="$refs.PacienteVinculoForm.open({action: 'edit', item, index})">
+                                <v-icon>mdi-pencil</v-icon>
+                            </v-btn>
                         </template>
                     </v-data-table>
                 </v-card-text>
@@ -56,7 +61,7 @@ export default {
                 { text: 'Apellidos y Nombres', value: 'ApellidosNombres'/*,width: '100'*/ },
                 { text: 'Parentesco', value: 'Parentesco' },
                 { text: 'Rol', value: 'Rol' },
-                { text: '', value: 'actions', align: 'center', width: '60' },
+                { text: '', value: 'actions', align: 'center'/*, width: '80'*/ },
             ],
             
             //items: [],
@@ -65,21 +70,19 @@ export default {
 
     computed:{
         items(){
-           return this.form.Vinculos.filter( item => !(item.hasOwnProperty('Action') && item.Action === 'delete')) || []
+           return this.form.Vinculos.filter(item =>  !item.hasOwnProperty('Action') || item.Action !== 'delete')
         }
     },
 
     methods: {
 
         removeItem(index, item){
-            if(this.items[index].hasOwnProperty('IdPacienteVinculo')){
-                this.items[index].Action = 'delete'
+            if(this.form.Vinculos[index].hasOwnProperty('IdPacienteVinculo')){
+                //this.form.Vinculos[index].Action = 'delete'
+                this.$set(this.form.Vinculos[index], 'Action', 'delete');
             }else{
-                console.log('index'+index)
-                
-                this.items.splice(index, 1)
+                this.form.Vinculos.splice(index, 1)
             }
-
         }
     }
 }

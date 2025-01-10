@@ -50,6 +50,11 @@ class AdmisionRequest extends FormRequest
         if($this->IdTipoServicio === TipoServicio::HOSPITALIZACION) {
             $rules['DiagnosticosIngreso'] = 'required|array|min:1';
         }
+        
+        if(!$this->VieneSolo){
+            $rules['NombreAcompaniante'] = 'required';
+            $rules['IdParentescoAcompaniante'] = 'required';
+        }
 
         return $rules;
     }

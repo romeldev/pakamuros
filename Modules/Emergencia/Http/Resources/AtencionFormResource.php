@@ -35,6 +35,9 @@ class AtencionFormResource extends JsonResource
             'IdCamaIngreso' => $this->IdCamaIngreso,
             'IdTipoGravedad' => $this->IdTipoGravedad,
             'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
+            'IdParentescoAcompaniante' => $this->DatosAdicionales->IdParentescoAcompaniante,
+            'TelefonoAcompaniante' => $this->DatosAdicionales->TelefonoAcompaniante,
+            'EmailAcompaniante' => $this->DatosAdicionales->EmailAcompaniante,
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
             'IdEstadoAtencion' => $this->IdEstado,
 

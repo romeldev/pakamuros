@@ -124,7 +124,7 @@ class PacienteShowResource extends JsonResource
             'EsAdulto' => $this->EsAdulto,
 
             // vinculos relacionales del paciente
-            'Vinculos' => $this->Vinculos,
+            'Vinculos' => PacienteVinculoResource::collection($this->Vinculos),
         ];
     }
 }

@@ -484,7 +484,11 @@ class AtencionAdmin extends Atencion {
         $this->DatosAdicionales->FechaReferencia = $request->FechaReferencia;
 
         $this->DatosAdicionales->DireccionDomicilio = $this->paciente->DireccionDomicilio;
-        $this->DatosAdicionales->NombreAcompaniante = $request->NombreAcompaniante;
+        
+        // ACOMPAÑANTE
+        $this->DatosAdicionales->IdParentescoAcompaniante = $request->IdParentescoAcompaniante;
+        $this->DatosAdicionales->TelefonoAcompaniante = $request->TelefonoAcompaniante;
+        $this->DatosAdicionales->EmailAcompaniante = $request->EmailAcompaniante;
 
         $consultorio = Consultorio::find($this->IdServicioIngreso);
         if($consultorio) {

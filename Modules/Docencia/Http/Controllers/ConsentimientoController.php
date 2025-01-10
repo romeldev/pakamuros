@@ -13,6 +13,8 @@ use Modules\Docencia\Http\Resources\ConsentimientoResource;
 use Modules\Docencia\Http\Resources\RepresentantePacienteResource;
 use Modules\Docencia\Models\Consentimiento;
 use App\SIGH\Models\Common\Auditoria;
+use App\SIGH\Models\Common\PacienteVinculo;
+use Modules\Emergencia\Http\Resources\PacienteVinculoResource;
 
 class ConsentimientoController extends Controller
 {
@@ -177,8 +179,7 @@ class ConsentimientoController extends Controller
     }
 
     public function buscarRepresentante(Request $request){
-        //dd($request->IdPaciente);
-        $paciente = Paciente::with(['RepresentanteActivo'])->find($request->IdPaciente);
+        $paciente = Paciente::with(['Vinculos'])->find($request->IdPaciente);
         return RepresentantePacienteResource::make($paciente);
     }
 

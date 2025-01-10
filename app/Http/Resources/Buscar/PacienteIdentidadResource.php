@@ -31,6 +31,8 @@ class PacienteIdentidadResource extends JsonResource
             'EdadText' => $this->EdadText,
             'Edad' => $this->Edad,
             'DireccionDomicilio' => $this->DireccionDomicilio,
+            'IdDistritoDomicilio' => $this->IdDistritoDomicilio,
+            'DistritoDomicilio' => $this->DistritoDomicilio->Nombre,
            
         ];
     }

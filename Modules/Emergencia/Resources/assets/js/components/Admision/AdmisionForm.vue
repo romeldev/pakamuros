@@ -191,15 +191,8 @@
                                         ></v-select>
                                     </v-col>
                                     <!-- NombreAcompaniante -->
-                                    <v-col cols="12">
-                                        <v-text-field dense outlined
-                                            label="Acompañante"
-                                            v-model="form.NombreAcompaniante"
-                                            hide-details="auto"
-                                            :error="form.errors.has('NombreAcompaniante')"
-                                            :error-messages="form.errors.get('NombreAcompaniante')"
-                                        ></v-text-field>
-                                    </v-col>
+                                    <Acompaniante :form="form" :vinculosPaciente="vinculosPaciente" :parentescos="meta.parentescos" />
+                                      
                                 </v-row>
                             </v-card-text>
                         </v-card>
@@ -443,6 +436,7 @@ import InfoPaciente from '@moduleCE/components/Admision/InfoPaciente.vue'
 import InfoFiliacion from '@moduleCE/components/Admision/InfoFiliacion.vue'
 import PacienteForm from '@moduleArchivo/components/Paciente/PacienteForm.vue'
 import DiagnosticosIngreso from './DiagnosticosIngreso.vue'
+import Acompaniante from './Acompaniante.vue'
 
 import BtnFua from './BtnFua.vue'
 
@@ -456,6 +450,7 @@ export default {
         PacienteForm,
         BtnFua,
         DiagnosticosIngreso,
+        Acompaniante
     },
 
     data() {
@@ -484,7 +479,14 @@ export default {
                 IdTipoSexo: null,
                 RecienNacido: null,
                 IdTipoGravedad: null,
+
+                //ACOMPAÑANTE
                 NombreAcompaniante: null,
+                IdParentescoAcompaniante: null,
+                TelefonoAcompaniante: null,
+                EmailAcompaniante: null,
+                VieneSolo: false,
+
 
                 // FINANCIAMIENTO
                 IdFuenteFinanciamiento: null,
@@ -570,6 +572,7 @@ export default {
                 tiposFinanciamiento: [],
                 fuentesFinanciamiento: [], // incluye tiposFinanciamiento
                 sisServicios: [],
+                parentescos: [],
             },
 
             loadingMeta: false,
@@ -601,6 +604,7 @@ export default {
             },
 
             showBtnFua: false,
+            vinculosPaciente: [],
         }
     },
 
@@ -777,6 +781,8 @@ export default {
 
             this.form.IdTipoEdad = data.IdTipoEdad
             this.form.Edad = data.Edad
+            this.vinculosPaciente = data.Vinculos
+            this.filteredItems = data.Vinculos
 
             if(beforeIdPaciente!=data.IdPaciente){
                 this.form.Filiacion.IdSiaSis = null
@@ -952,7 +958,8 @@ export default {
                 this.form.fill(item)
                 if(item.IdFuenteFinanciamiento == 3) this.showBtnFua = true
                 if(this.form.IdCausaExternaMorbilidad) this.$refs.AtencionCausasEM.loadDataSelects()
-
+                if(this.form.NombreAcompaniante)  this.form.VieneSolo = false  
+                else this.form.VieneSolo = true
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -1164,6 +1171,4 @@ export default {
 }
 </script>
 
-<style>
 
-</style>

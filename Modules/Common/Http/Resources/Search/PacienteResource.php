@@ -3,6 +3,7 @@
 namespace Modules\Common\Http\Resources\Search;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Emergencia\Http\Resources\PacienteVinculoResource;
 
 class PacienteResource extends JsonResource
 {
@@ -36,6 +37,7 @@ class PacienteResource extends JsonResource
             'NumeroArchivo' => $this->NumeroArchivo,
             'Imagen' => $this->Imagen,
             'Telefono' => $this->Telefono,
+            'Vinculos' => PacienteVinculoResource::collection($this->Vinculos),
         ];
     }
 }

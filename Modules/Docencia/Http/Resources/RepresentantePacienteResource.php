@@ -9,7 +9,7 @@ class RepresentantePacienteResource  extends JsonResource
 
     public function toArray($request)
     {   
-        $representante = $this->RepresentanteActivo;
+
         return [
             'Paciente'  => [
                 'IdTipoDocRepresentante' => $this->IdDocIdentidad, 
@@ -21,37 +21,46 @@ class RepresentantePacienteResource  extends JsonResource
                 'ApellidosNombreRepresentante' => $this->ApellidosNombres,
                 
             ],
-            'Padre'  => [
-                'IdTipoDocRepresentante' => $this->padreTipoDocumento, 
-                'NroDocRepresentante' => $this->padreDocumento,
-                'ApellidoPaterno' => $this->padreApellidoPaterno,
-                'ApellidoMaterno' => $this->padreApellidoMaterno,
-                'PrimerNombre' => $this->padrePrimerNombre,
-                'SegundoNombre' => $this->padreSegundoNombre,
-                'ApellidosNombreRepresentante' => $this->NombrePadre,
-                
-            ],
-            'Madre'  => [
-                'IdTipoDocRepresentante' => $this->madreTipoDocumento, 
-                'NroDocRepresentante' => $this->madreDocumento,
-                'ApellidoPaterno' => $this->madreApellidoPaterno,
-                'ApellidoMaterno' => $this->madreApellidoMaterno,
-                'PrimerNombre' => $this->madrePrimerNombre,
-                'SegundoNombre' => $this->madreSegundoNombre,
-                'ApellidosNombreRepresentante' => $this->NombreMadre,
-                
-            ],
-            'Representante'  => [
-                'IdTipoDocRepresentante' => $representante->IdTipoDoc, 
-                'NroDocRepresentante' => $representante->NroDocumento,
-                'ApellidoPaterno' => $representante->ApellidoPaterno,
-                'ApellidoMaterno' => $representante->ApellidoMaterno,
-                'PrimerNombre' => $representante->PrimerNombre,
-                'SegundoNombre' => $representante->SegundoNombre,
-                'ApellidosNombreRepresentante' => $representante->ApellidosNombre,
-                
-            ],
+            'Padre'  =>$this->getPadre(),
+            'Madre'  => $this->getMadre(),
+            'Representante'  => $this->getRepresentanteLegal(),
 
+        ];
+    }
+
+    public function getPadre(){
+        $padre = $this->Vinculos->first(function ($vinculo) {
+            return $vinculo->parentesco->Descripcion == 'Padre';
+        });
+
+        return [
+            'IdTipoDocRepresentante' => $padre->IdTipoDoc ?? null, 
+            'NroDocRepresentante' => $padre->NroDocumento ?? null,
+            'ApellidosNombreRepresentante' => $padre->ApellidosNombres ?? null,
+        ];
+    }
+
+    public function getMadre(){
+        $madre = $this->Vinculos->first(function ($vinculo) {
+            return $vinculo->parentesco->Descripcion == 'Madre';
+        });
+
+        return [
+            'IdTipoDocRepresentante' => $madre->IdTipoDoc ?? null, 
+            'NroDocRepresentante' => $madre->NroDocumento ?? null,
+            'ApellidosNombreRepresentante' => $madre->ApellidosNombres ?? null,
+        ];
+    }
+
+    public function getRepresentanteLegal(){
+        $legal = $this->Vinculos->first(function ($vinculo) {
+            return $vinculo->rol->Descripcion == 'Representante Legal';
+        });
+
+        return [
+            'IdTipoDocRepresentante' => $legal->IdTipoDoc ?? null, 
+            'NroDocRepresentante' => $legal->NroDocumento ?? null,
+            'ApellidosNombreRepresentante' => $legal->ApellidosNombres ?? null,
         ];
     }
 }
