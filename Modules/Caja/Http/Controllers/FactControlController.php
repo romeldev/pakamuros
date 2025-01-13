@@ -27,8 +27,9 @@ class FactControlController extends Controller
         $data = HGJFacturacionElectronicaControl::where('enviado', 0)
         ->orWhereRaw("LEN(CAST(respuesta AS VARCHAR(MAX))) = 0")
         ->orderBy('id', 'asc')
-        ->limit(500)
+        ->limit(1000)
         ->get();
+        // dd($data->toSql());
         $data->each(function ($item) {
             if (trim($item->respuesta) != '') {
                 $respuesta = $item->respuesta;
