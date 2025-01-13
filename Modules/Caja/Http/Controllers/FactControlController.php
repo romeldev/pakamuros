@@ -25,6 +25,8 @@ class FactControlController extends Controller
     public function store()
     {
         $data = HGJFacturacionElectronicaControl::where('enviado', 0)
+        ->orWhere('respuesta', null)
+        ->orWhere('respuesta', '')
         ->orderBy('id', 'asc')
         ->get();
         $data->each(function ($item) {
