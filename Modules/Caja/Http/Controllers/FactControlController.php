@@ -25,12 +25,12 @@ class FactControlController extends Controller
     public function store()
     {
         $data = HGJFacturacionElectronicaControl::where('enviado', 0)
-        ->orWhere('respuesta', null)
-        ->orWhere('respuesta', '')
+        ->orWhereRaw("LEN(CAST(respuesta AS VARCHAR(MAX))) = 0")
         ->orderBy('id', 'asc')
+        ->limit(500)
         ->get();
         $data->each(function ($item) {
-            if (isset($item->respuesta)) {
+            if (trim($item->respuesta) != '') {
                 $respuesta = $item->respuesta;
                 if (isset($respuesta->success) && $respuesta->success) {
                     $item->procesado = 1;
