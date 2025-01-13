@@ -13,47 +13,59 @@
                 <v-row dense>
                     <!-- FechaApertura -->
                     <v-col cols="12">
-                        <v-text-field dense outlined type="datetime-local" label="FechaApertura"
+                        <v-text-field dense outlined type="datetime-local" label="Fecha Apertura"
                             v-model="form.FechaApertura" hide-details="auto" :error="form.errors.has('FechaApertura')"
-                            :error-messages="form.errors.get('FechaApertura')"></v-text-field>
+                            :error-messages="form.errors.get('FechaApertura')">
+                        </v-text-field>
                     </v-col>
                     <v-col cols="12">
                         <v-text-field dense outlined label="Dieta" v-model="form.Dieta" hide-details="auto"
-                            :error="form.errors.has('Dieta')" :error-messages="form.errors.get('Dieta')"></v-text-field>
+                            :error="form.errors.has('Dieta')" :error-messages="form.errors.get('Dieta')">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" v-if="action != 'create'">
+                        <v-text-field dense outlined type="datetime-local" label="Fecha Cierre"
+                            v-model="form.FechaCierre" hide-details="auto" :error="form.errors.has('FechaCierre')"
+                            :error-messages="form.errors.get('FechaCierre')">
+                        </v-text-field>
                     </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving">CREAR</v-btn>
-                <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving">ACTUALIZAR</v-btn>
-                <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving">ELIMINAR</v-btn>
+                <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="form.busy">CREAR</v-btn>
+                <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="form.busy">ACTUALIZAR</v-btn>
+                <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="form.busy">ANULAR</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
 
 <script>
+import { mapState, mapActions, mapMutations } from 'vuex';
 export default {
     data() {
         return {
             icon: 'mdi-table',
             title: 'SEGUIMIENTO',
             dialog: false,
-            saving: false,
             loading: false,
             apiResource: '/enfermeria/kardex/seguimiento',
-
             form: new Form({
                 IdSeguimiento: null,
                 IdKardex: null,
                 Dieta: null,
                 FechaApertura: null,
+                FechaCierre: null,
             }),
-
             index: null,
             action: null,
         }
+    },
+    computed: {
+        ...mapState({
+            Seguimientos: state => state.enfermeria.kardex.form.Seguimientos || [],
+        })
     },
 
     mounted() {
@@ -69,6 +81,9 @@ export default {
     },
 
     methods: {
+        ...mapMutations({
+            'setSeguimientos': 'enfermeria/kardex/SET_SEGUIMIENTOS',
+        }),
         async open(action = 'create', item = null) {
             this.form.clear()
             this.form.reset()
@@ -95,27 +110,29 @@ export default {
 
         async onSubmit() {
             try {
-                this.saving = true
+                let validate = await this.validateOpen();
+                if (!validate) return;
+                this.form.busy = true
                 this.form.clear()
 
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
-                const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdKardex}`
+                const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdSeguimiento}`
                 const { data } = await this.form.submit(method, url)
                 // return
                 if (this.action == 'create') {
-                    this.$toast('success', 'Kardex Registrado!')
+                    this.$toast('success', 'Seguimiento Registrado!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                 } else if (this.action == 'edit') {
-                    this.$toast('success', 'Kardex Actualizado!')
+                    this.$toast('success', 'Seguimiento Actualizado!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                 } else if (this.action == 'delete') {
-                    this.$toast('info', 'Kardex Eliminado!')
+                    this.$toast('info', 'Seguimiento Eliminado!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index })
                 }
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
-                this.saving = false
+                this.form.busy = false
             }
             this.close()
         },
@@ -125,10 +142,42 @@ export default {
             this.form.Empleado = item.text;
             this.$toast2("success", item.text + " agregado correctamente");
         },
+
         clearResponsable() {
             this.form.IdEmpleado = null;
             this.form.Empleado = null;
         },
+
+        async validateOpen() {
+            if (this.action !== 'create') return true;
+            let opened = this.Seguimientos.some(item => this.isNull(item.FechaCierre));
+            if (!opened) return true;
+            let { isConfirmed } = await Swal.fire({
+                title: "¿Está seguro de querer abrir un nuevo seguimiento?",
+                text: "Ya existe un seguimiento abierto, si continua se cerrará el seguimiento actual y se abrirá uno nuevo.",
+                icon: 'question',
+                showDenyButton: true,
+                confirmButtonText: "SI, ABRIR NUEVO!",
+                denyButtonText: "CANCELAR",
+            });
+            if (isConfirmed) {
+                await this.closeAllOpen();
+            }
+            return isConfirmed;
+        },
+
+        async closeAllOpen() {
+            try {
+                this.form.busy = true;
+                let { data } = await this.$fetchCommon('/enfermeria/common', 'closeKardexSeguimientos', { IdKardex: this.form.IdKardex });
+                this.setSeguimientos(data);
+                // console.log(data);
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        }
     }
 }
 </script>

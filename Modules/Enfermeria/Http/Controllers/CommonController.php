@@ -414,4 +414,14 @@ class CommonController extends Controller
 
         return response()->json(\Modules\Enfermeria\Http\Resources\KardexMetaInterconsultaResource::collection($records));
     }
+
+    private function closeKardexSeguimientos($request)
+    {
+        $validator = Validator::make($request->all(), ['IdKardex' => 'required|integer']);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $records = \Modules\Enfermeria\Models\KardexSeguimiento::closeAllOpen($request->IdKardex);
+        $records = \Modules\Enfermeria\Http\Resources\KardexSeguimientoResource::collection($records);
+        return response()->json($records);
+    }
 }

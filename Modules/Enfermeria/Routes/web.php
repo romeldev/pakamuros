@@ -78,8 +78,6 @@ Route::prefix('enfermeria')->group(function () {
 
     Route::get('kardex-recetas', 'KardexController@recetas');
 
-    Route::apiResource('kardex', 'KardexController')->parameters(['kardex' => 'kardex']);
-    Route::apiResource('kardex/seguimiento', 'KardexSeguimientoController')->parameters(['seguimiento' => 'seguimiento']);
     Route::apiResource('kardex/seguimiento/solucion', 'KardexSolucionController')->parameters(['solucion' => 'solucion']);
     Route::apiResource('kardex/seguimiento/solucion/administracion', 'KardexSolucionAdminController')->parameters(['administracion' => 'administracion']);
     Route::apiResource('kardex/seguimiento/medicamento/administracion', 'KardexMedicamentoAdminController')->parameters(['administracion' => 'administracion']);
@@ -88,6 +86,8 @@ Route::prefix('enfermeria')->group(function () {
     Route::apiResource('kardex/seguimiento/intervencion', 'KardexIntervencionController')->parameters(['intervencion' => 'intervencion']);
     Route::apiResource('kardex/seguimiento/intervencion/ejecucion', 'KardexIntervencionEjecucionController')->parameters(['ejecucion' => 'ejecucion']);
     Route::post('kardex/seguimiento/medicamento/{kardex}', 'KardexController@updateMedicamentos');
+    Route::apiResource('kardex/seguimiento', 'KardexSeguimientoController')->parameters(['seguimiento' => 'seguimiento']);
+    Route::apiResource('kardex', 'KardexController')->parameters(['kardex' => 'kardex']);
 
 
     Route::get('grafica-sv', 'EnfermeriaController@graficaSv');

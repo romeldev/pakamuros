@@ -92,14 +92,18 @@ export default {
         Vue.prototype.can = function (clave, accion) {
             const ObPermissions = store.getters.GET_ITEMS;
             accion = accion == 'A' ? 'Agregar' : accion == 'M' ? 'Modificar' : accion == 'E' ? 'Eliminar' : accion == 'C' ? 'Consultar' : accion;
-            var _return = false;
-            for (var i = 0; i < ObPermissions.length; i++) {
-                if (ObPermissions[i].ClaveItem === clave && ObPermissions[i][accion]) {
-                    _return = true;
-                    break;
-                }
-            }
-            return _return;
+            return ObPermissions.some(function (item) {
+                return item.ClaveItem === clave && item[accion];
+            });
+            // var _return = false;
+
+            // for (var i = 0; i < ObPermissions.length; i++) {
+            //     if (ObPermissions[i].ClaveItem === clave && ObPermissions[i][accion]) {
+            //         _return = true;
+            //         break;
+            //     }
+            // }
+            // return _return;
         }
         Vue.prototype.$can = Vue.prototype.can;
 

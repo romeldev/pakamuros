@@ -59,6 +59,7 @@ export default {
             { text: 'ID', value: 'IdIntervencionEjecutada', align: 'start' },
             { text: 'N°Seg.', value: 'IdSeguimiento', align: 'start' },
             { text: 'Intervencion', value: 'Intervencion', align: 'start' },
+            { text: 'Valor', value: 'Valor', align: 'start' },
             { text: 'Estado', value: 'Estado', align: 'start' },
             { text: 'Turno', value: 'Turno', align: 'start' },
             { text: 'F.Administración', value: 'FechaHoraEjecucion', align: 'start' },

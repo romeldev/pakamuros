@@ -11,12 +11,17 @@ use Modules\Enfermeria\Models\KardexSeguimiento;
 
 class KardexSeguimientoController extends Controller
 {
+    public function index(Request $request)
+    {
+        $kardexRegistros =$this->getData($request)->get();
+        return KardexSeguimientoResource::collection($kardexRegistros);
+    }
+
     public function store(KardexSeguimientoRequest $request)
     {
         DB::connection()->beginTransaction();
         try {
             $kardexRegistro = (new KardexSeguimiento())->saveData($request);
-            // return new KardexRegistroResource($kardexRegistro);
             DB::connection()->commit();
             return new KardexSeguimientoResource($kardexRegistro);
         } catch (\Exception $e) {
@@ -25,36 +30,47 @@ class KardexSeguimientoController extends Controller
         }
     }
 
-    public function show(KardexSeguimiento $kardexRegistro)
-    {
+    public function show(KardexSeguimiento $kardexRegistro) {}
 
-    }
-
-    public function update(KardexSeguimientoRequest $request, KardexSeguimiento $kardexRegistro)
+    public function update(KardexSeguimientoRequest $request, KardexSeguimiento $seguimiento)
     {
         DB::connection()->beginTransaction();
         try {
-            $kardexRegistro->saveData($request);
-            // return new KardexRegistroResource($kardexRegistro);
+            $seguimiento->saveData($request);
             DB::connection()->commit();
-            return new KardexSeguimientoResource($kardexRegistro);
+            return new KardexSeguimientoResource($seguimiento);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function destroy(KardexSeguimiento $kardexRegistro)
+    public function destroy(KardexSeguimiento $seguimiento)
     {
         DB::connection()->beginTransaction();
         try {
-            $deleted = $kardexRegistro->deleteData();
-            // return response()->json([ 'deleted' => $deleted ]);
+            $deleted = $seguimiento->deleteData();
             DB::connection()->commit();
-            return response()->json([ 'deleted' => $deleted ]);
+            return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    private function getData($request)
+    {
+        return KardexSeguimiento::with([
+            'Empleado',
+            'SolucionAdministraciones',
+            'MedicamentoAdministraciones',
+            'SolicitudesEjecutadas',
+            'InterconsultasEjecutadas',
+            'IntervencionesEjecutadas',
+        ])
+            ->when($request->IdKardex, function ($query, $IdKardex) {
+                return $query->where('IdKardex', $IdKardex);
+            })
+            ->orderBy('FechaApertura', 'desc');
     }
 }

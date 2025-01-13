@@ -5,8 +5,10 @@ namespace Modules\Enfermeria\Models;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Cama;
 use App\User;
+use Carbon\Carbon;
 
-class KardexSeguimiento extends ModelBase {
+class KardexSeguimiento extends ModelBase
+{
 
     use \Awobaz\Compoships\Compoships;
     protected $table = 'EnfKardexSeguimientos';
@@ -76,13 +78,11 @@ class KardexSeguimiento extends ModelBase {
         $this->Dieta = $data['Dieta'];
         $this->FechaApertura = $data['FechaApertura'];
         $this->FechaCierre = $data['FechaCierre'];
-
-        if (!$exits) {
-            $this->IdEmpleado = $data['IdEmpleado'] ?? auth()->user()->IdEmpleado;
-        }
+        $this->IdEmpleado = $data['IdEmpleado'] ?? auth()->user()->IdEmpleado;
+        $json = $exits ?  json_encode($this->getChanges()) : $this->toJson();
         $this->save();
 
-        auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
+        auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO', null, $json);
         return $this;
     }
 
@@ -90,5 +90,12 @@ class KardexSeguimiento extends ModelBase {
     {
         return $this->delete();
     }
-}
 
+    public static function closeAllOpen($idKardex)
+    {
+        KardexSeguimiento::where('IdKardex', $idKardex)
+            ->whereNull('FechaCierre')
+            ->update(['FechaCierre' => Carbon::now()->format('d-m-Y H:i:s')]);
+        return KardexSeguimiento::where('IdKardex', $idKardex)->orderByDesc('FechaApertura')->get();
+    }
+}

@@ -57,6 +57,9 @@ export default {
         },
         SET_SEGUIMIENTO_ACTUAL(state, value) {
             state.SeguimientoActual = value;
+        },
+        SET_SEGUIMIENTOS(state, value) {
+            state.form.Seguimientos = value;
         }
     },
 
@@ -81,7 +84,8 @@ export default {
                 return dispatch('find', { id, IdSeguimiento })
             }
         },
-        getSeguimientoActual({ commit, state }, IdSeguimiento) {
+        getSeguimientoActual({ commit, state }, IdSeguimiento = null) {
+            if (!IdSeguimiento) return;
             let seguimiento = state.form.Seguimientos.find(s => s.IdSeguimiento == IdSeguimiento) || {};
             commit('SET_SEGUIMIENTO_ACTUAL', seguimiento);
         },
