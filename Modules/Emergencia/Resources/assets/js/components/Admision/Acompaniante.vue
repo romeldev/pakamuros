@@ -91,7 +91,7 @@
 export default {
     props: {
         form: { type: Object },
-        vinculosPaciente: { type: Array},
+        //vinculosPaciente: { type: Array},
         parentescos: { type: Array},
     },
 
@@ -109,13 +109,13 @@ export default {
 
     methods: {
         openMenu() {
-            this.filteredItems = this.vinculosPaciente
+            this.filteredItems = this.form.Paciente.Vinculos
             this.menu = true
             
             //this.menu = this.filteredItems.length > 0; // Abre el menú si hay datos
         },
         filterItems() {
-            this.filteredItems = this.vinculosPaciente.filter((item) =>
+            this.filteredItems = this.form.Paciente.Vinculos.filter((item) =>
                 item.ApellidosNombres.toLowerCase().includes(this.form.NombreAcompaniante.toLowerCase())
             );
             this.menu = this.filteredItems.length > 0;

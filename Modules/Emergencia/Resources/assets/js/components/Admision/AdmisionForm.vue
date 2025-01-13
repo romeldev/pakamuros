@@ -191,7 +191,7 @@
                                         ></v-select>
                                     </v-col>
                                     <!-- NombreAcompaniante -->
-                                    <Acompaniante :form="form" :vinculosPaciente="vinculosPaciente" :parentescos="meta.parentescos" />
+                                    <Acompaniante :form="form"  :parentescos="meta.parentescos" />
                                       
                                 </v-row>
                             </v-card-text>
@@ -536,6 +536,7 @@ export default {
                     NumeroHistoria: null,
                     NumeroArchivo: null,
                     Imagen: null,
+                    Vinculos: [],
                 },
 
                 Filiacion: {
@@ -604,7 +605,7 @@ export default {
             },
 
             showBtnFua: false,
-            vinculosPaciente: [],
+            
         }
     },
 
@@ -778,11 +779,12 @@ export default {
             this.form.Paciente.NumeroHistoria = data.NumeroHistoria
             this.form.Paciente.NumeroArchivo = data.NumeroArchivo
             this.form.Paciente.Imagen = data.Imagen
+            this.form.Paciente.Vinculos = data.Vinculos
 
             this.form.IdTipoEdad = data.IdTipoEdad
             this.form.Edad = data.Edad
-            this.vinculosPaciente = data.Vinculos
-            this.filteredItems = data.Vinculos
+            //this.vinculosPaciente = data.Vinculos
+            //this.filteredItems = data.Vinculos
 
             if(beforeIdPaciente!=data.IdPaciente){
                 this.form.Filiacion.IdSiaSis = null
@@ -1070,7 +1072,6 @@ export default {
                 let admision = data.data
                 admision.FechaHoraIngreso = this.$moment(admision.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
                 this.form.fill(admision)
-
                 if(!admision.IdPaciente) {
                     const payload = admision.PacientePayload
                     this.$refs.PacienteForm.open({action: 'create', item: null, payload})
