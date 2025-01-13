@@ -486,6 +486,7 @@ class AtencionAdmin extends Atencion {
         $this->DatosAdicionales->DireccionDomicilio = $this->paciente->DireccionDomicilio;
         
         // ACOMPAÑANTE
+        $this->DatosAdicionales->NombreAcompaniante = $request->NombreAcompaniante;
         $this->DatosAdicionales->IdParentescoAcompaniante = $request->IdParentescoAcompaniante;
         $this->DatosAdicionales->TelefonoAcompaniante = $request->TelefonoAcompaniante;
         $this->DatosAdicionales->EmailAcompaniante = $request->EmailAcompaniante;
