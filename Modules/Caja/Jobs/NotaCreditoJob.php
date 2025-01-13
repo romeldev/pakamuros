@@ -60,7 +60,8 @@ class NotaCreditoJob implements ShouldQueue
                 $devolucion->save();
             }
             $objFacturacionControl->save();
-        } catch (\Exception $th) {
+        } catch (\Throwable $th) {
+            $objFacturacionControl->ErrorMsg   = $th->getMessage();
             $this->failed($th);
         }
     }

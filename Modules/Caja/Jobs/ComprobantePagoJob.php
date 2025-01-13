@@ -52,10 +52,10 @@ class ComprobantePagoJob implements ShouldQueue
                 $objFacturacionControl->procesado     = 1;
             }
             $objFacturacionControl->save();
-        } catch (\Exception $e) {
-            $this->failed($e);
-            $objFacturacionControl->respuesta   = $e->getMessage();
+        } catch (\Throwable $th) {
+            $objFacturacionControl->ErrorMsg   = $th->getMessage();
             $objFacturacionControl->save();
+            $this->failed($th);
         }
     }
 

@@ -25,6 +25,7 @@ class HGJFacturacionElectronicaControl extends Model
         "origen",
         "respuesta",
         "IdDevolucion",
+        "ErrorMsg",
     ];
 
     protected $casts = [
