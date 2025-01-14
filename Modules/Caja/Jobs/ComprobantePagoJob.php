@@ -39,6 +39,9 @@ class ComprobantePagoJob implements ShouldQueue
             ->where('idComprobantePago', $this->IdComprobantePago)
             ->where('tipo_operacion', 1)
             ->first();
+        if ($control && $control->enviado && $control->procesado) {
+            return;
+        }
         try {
             $comprobante = CajaComprobantePago::find($this->IdComprobantePago);
             if (!$comprobante) {
@@ -59,13 +62,14 @@ class ComprobantePagoJob implements ShouldQueue
             $control->save();
             if (($respuesta = json_decode($respuestaJSON)) && $respuesta->success) {
                 $control->procesado     = 1;
+                $control->save();
             }
-            $control->save();
         } catch (\Throwable $th) {
             $control->ErrorMsg   = $th->getMessage();
             $control->save();
             $this->failed($th);
         }
+        // dd($control->toArray());
     }
 
     public function failed(\Throwable $exception)
