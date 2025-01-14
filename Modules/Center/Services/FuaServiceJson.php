@@ -107,7 +107,7 @@ class FuaServiceJson
             "idDisaAsegurado" => $this->fua->AfiliacionDisa,
             "idLoteAsegurado" => $this->fua->AfiliacionTipoFormato,
             "idCorrelativoAsegurado" => $this->fua->AfiliacionNroFormato,
-            "idSecuenciaAsegurado" => trim($this->fua->AfiliacionNroIntegrante)===''? '-' : $this->fua->AfiliacionNroIntegrante,
+            "idSecuenciaAsegurado" => trim($this->fua->AfiliacionNroIntegrante)===''? '0' : $this->fua->AfiliacionNroIntegrante,
             "idTablaAsegurado" => $this->fua->AfiliacionCodigo,
             "idContratoAsegurado" => $this->fua->IdSiasis,
             "idPlan" => $this->fua->AfiliacionIdPlan,
@@ -169,7 +169,7 @@ class FuaServiceJson
             "idTipoDocDigitador" => (string) $digitador->TipoDocumento->CodigoSIS,
             "numDocDigitador" => $digitador->NroDocumento,
             "fecHoraRegistro" => $this->fua->FechaAtencion->setTimezone('UTC')->format('Y-m-d\TH:i:s.v\Z'),
-            "observacion" => str_replace(["\r", "\n"], '', $this->fua->Observacion),
+            "observacion" =>  $this->fua->Observacion ===null ? null: str_replace(["\r", "\n"], " ", $this->fua->Observacion),
             "versionAplicativo" => $appVersion,
 
             "codigoAcreditacion" => null,
@@ -236,7 +236,8 @@ class FuaServiceJson
     {
         return $this->fua->fuaProcedimientos->map(function($detalle) {
             return [
-                'codigo' => $detalle->Codigo,
+                //'codigo' => $detalle->Codigo,
+                'codigo' => $detalle->CodigoCPMS,
                 'nroDiagnostico' => $detalle->NumeroDx,
                 'cantPrescrita' => $detalle->CantidadPrescrita,
                 'cantEntregada' => $detalle->CantidadEjecutada,
