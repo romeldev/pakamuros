@@ -29,6 +29,8 @@ class CreateRefCondicionesTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('RefCondicionesPacienteCon');
+        Schema::dropIfExists('RefCondicionesPacienteRef');
         Schema::dropIfExists('RefCondiciones');
     }
 

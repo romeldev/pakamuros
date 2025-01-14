@@ -33,6 +33,8 @@ class CreateRefUpssTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('RefUps');
+
         Schema::dropIfExists('RefUpss');
     }
 

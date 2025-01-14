@@ -29,6 +29,8 @@ class CreateRefDocumentosTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('RefTiposDocumento');
+
         Schema::dropIfExists('RefDocumentos');
     }
 

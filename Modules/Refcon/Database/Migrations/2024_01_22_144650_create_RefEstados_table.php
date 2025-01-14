@@ -31,6 +31,8 @@ class CreateRefEstadosTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('RefEstadosSolicitud');
+
         Schema::dropIfExists('RefEstados');
     }
 

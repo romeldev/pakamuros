@@ -30,6 +30,8 @@ class CreateRefCalificacionesTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('RefCalificacionesReferencia');
+
         Schema::dropIfExists('RefCalificaciones');
     }
 

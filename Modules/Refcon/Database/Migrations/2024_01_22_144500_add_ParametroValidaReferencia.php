@@ -37,8 +37,6 @@ class addParametroValidaReferencia extends Migration
      */
     public function down()
     {
-        dd('down valida referencia');
-        
         Parametro::where([
             'Tipo' => 'ADMISION',
             'Codigo' => 'VALIDA_REFERENCIA',

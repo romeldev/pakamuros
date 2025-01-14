@@ -13,6 +13,7 @@ class CreateRefMotivosTable extends Migration
      */
     public function up()
     {
+        dd('Stop in RefMotivos');
         Schema::create('RefMotivos', function (Blueprint $table) {
             $table->string('Codigo', 2);
             $table->string('Descripcion');
@@ -29,6 +30,7 @@ class CreateRefMotivosTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('RefMotivosReferencia');
         Schema::dropIfExists('RefMotivos');
     }
 

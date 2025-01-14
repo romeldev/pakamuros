@@ -29,6 +29,8 @@ class CreateRefTransportesTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('RefTiposTransporte');
+
         Schema::dropIfExists('RefTransportes');
     }
 
