@@ -29,6 +29,8 @@ class CreateRefTiposSeguroTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('RefReferencias');
+        
         Schema::dropIfExists('RefTiposSeguro');
     }
 
