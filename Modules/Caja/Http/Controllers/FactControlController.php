@@ -41,9 +41,9 @@ class FactControlController extends Controller
                     $job = new NotaCreditoJob($item->IdDevolucion);
                     dispatch($job);
                 } else {
-                    // $item->sendInvoice();
-                    $job = new ComprobantePagoJob($item->idComprobantePago);
-                    dispatch($job);
+                    $item->sendInvoice();
+                    // $job = new ComprobantePagoJob($item->idComprobantePago);
+                    // dispatch($job);
                 }
             }
         });
