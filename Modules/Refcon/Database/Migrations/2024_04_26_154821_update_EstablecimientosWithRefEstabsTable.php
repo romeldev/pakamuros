@@ -23,18 +23,18 @@ class UpdateEstablecimientosWithRefEstabsTable extends Migration
     {
         // $this->seed();
 
-        Schema::connection('sigh')->table('Establecimientos', function (Blueprint $table) {
-            if( !Schema::connection('sigh')->hasColumn('Establecimientos', 'CreatedAt') ){
-                $table->datetime('CreatedAt')->nullable();
-            }
-            if( !Schema::connection('sigh')->hasColumn('Establecimientos', 'UpdatedAt') ){
-                $table->datetime('UpdatedAt')->nullable();
-            }
-            if( !Schema::connection('sigh')->hasColumn('Establecimientos', 'DeletedAt') ){
-                $table->datetime('DeletedAt')->nullable();
-            }
-        });
-        $this->seed();
+        // Schema::connection('sigh')->table('Establecimientos', function (Blueprint $table) {
+        //     if( !Schema::connection('sigh')->hasColumn('Establecimientos', 'CreatedAt') ){
+        //         $table->datetime('CreatedAt')->nullable();
+        //     }
+        //     if( !Schema::connection('sigh')->hasColumn('Establecimientos', 'UpdatedAt') ){
+        //         $table->datetime('UpdatedAt')->nullable();
+        //     }
+        //     if( !Schema::connection('sigh')->hasColumn('Establecimientos', 'DeletedAt') ){
+        //         $table->datetime('DeletedAt')->nullable();
+        //     }
+        // });
+        // $this->seed();
     }
 
     /**
@@ -44,17 +44,17 @@ class UpdateEstablecimientosWithRefEstabsTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sigh')->table('Establecimientos', function (Blueprint $table) {
-            if(Schema::connection('sigh')->hasColumn('Establecimientos', 'CreatedAt') ){
-                $table->dropColumn('CreatedAt');
-            }
-            if(Schema::connection('sigh')->hasColumn('Establecimientos', 'UpdatedAt') ){
-                $table->dropColumn('UpdatedAt');
-            }
-            if(Schema::connection('sigh')->hasColumn('Establecimientos', 'DeletedAt') ){
-                $table->dropColumn('DeletedAt');
-            }
-        });
+        // Schema::connection('sigh')->table('Establecimientos', function (Blueprint $table) {
+        //     if(Schema::connection('sigh')->hasColumn('Establecimientos', 'CreatedAt') ){
+        //         $table->dropColumn('CreatedAt');
+        //     }
+        //     if(Schema::connection('sigh')->hasColumn('Establecimientos', 'UpdatedAt') ){
+        //         $table->dropColumn('UpdatedAt');
+        //     }
+        //     if(Schema::connection('sigh')->hasColumn('Establecimientos', 'DeletedAt') ){
+        //         $table->dropColumn('DeletedAt');
+        //     }
+        // });
     }
 
 

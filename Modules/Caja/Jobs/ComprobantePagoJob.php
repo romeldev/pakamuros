@@ -4,6 +4,7 @@ namespace Modules\Caja\Jobs;
 
 use App\Http\Controllers\Facturacion\IntegracionFacturacionController;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionFarmaciaController;
+use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\SerializesModels;
@@ -34,9 +35,19 @@ class ComprobantePagoJob implements ShouldQueue
      */
     public function handle()
     {
-        $comprobante = CajaComprobantePago::find($this->IdComprobantePago);
-        $objFacturacionControl = $comprobante->facturacionElectronicaEmitida;
+        $control = HGJFacturacionElectronicaControl::query()
+            ->where('idComprobantePago', $this->IdComprobantePago)
+            ->where('tipo_operacion', 1)
+            ->first();
+        if ($control && $control->enviado && $control->procesado) {
+            return;
+        }
         try {
+            $comprobante = CajaComprobantePago::find($this->IdComprobantePago);
+            if (!$comprobante) {
+                $control->ErrorMsg   =  "Comprobante no encontrado";
+                $control->save();
+            }
             if ($comprobante->idFarmacia) {
                 $objetoFacturador = new IntegracionFacturacionFarmaciaController();
             } else {
@@ -46,27 +57,25 @@ class ComprobantePagoJob implements ShouldQueue
             if (gettype($respuestaJSON) === "integer") {
                 $respuestaJSON = (string) $respuestaJSON;
             }
-            $objFacturacionControl->respuesta   = (string) $respuestaJSON;
-            $objFacturacionControl->enviado     = 1;
+            $control->respuesta   = (string) $respuestaJSON;
+            $control->enviado     = 1;
+            $control->save();
             if (($respuesta = json_decode($respuestaJSON)) && $respuesta->success) {
-                $objFacturacionControl->procesado     = 1;
+                $control->procesado     = 1;
+                $control->save();
             }
-            $objFacturacionControl->save();
-        } catch (\Exception $e) {
-            $this->failed($e);
-            $objFacturacionControl->respuesta   = $e->getMessage();
-            $objFacturacionControl->save();
+        } catch (\Throwable $th) {
+            $control->ErrorMsg   = $th->getMessage();
+            $control->save();
+            $this->failed($th);
         }
+        // dd($control->toArray());
     }
 
-    public function failed($exception)
+    public function failed(\Throwable $exception)
     {
         echo $exception->getMessage() . "\n";
         ComprobantePagoJob::dispatch($this->IdComprobantePago)->delay(Carbon::now()->addSeconds(5));
-        try {
-            //code...
-        } catch (\Throwable $th) {
-            //throw $th;
-        }
+        // throw $exception;
     }
 }
