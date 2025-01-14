@@ -39,34 +39,35 @@ class ComprobantePagoJob implements ShouldQueue
             ->where('idComprobantePago', $this->IdComprobantePago)
             ->where('tipo_operacion', 1)
             ->first();
-        if ($control && $control->enviado && $control->procesado) return;
-        try {
-            $comprobante = CajaComprobantePago::find($this->IdComprobantePago);
-            if (!$comprobante) {
-                $control->ErrorMsg   =  "Comprobante no encontrado";
-                $control->save();
-            }
-            if ($comprobante->idFarmacia) {
-                $objetoFacturador = new IntegracionFacturacionFarmaciaController();
-            } else {
-                $objetoFacturador = new IntegracionFacturacionController();
-            }
-            $respuestaJSON = $objetoFacturador->newInvoice($this->IdComprobantePago);
-            if (gettype($respuestaJSON) === "integer") {
-                $respuestaJSON = (string) $respuestaJSON;
-            }
-            $control->respuesta   = (string) $respuestaJSON;
-            $control->enviado     = 1;
-            $control->save();
-            if (($respuesta = json_decode($respuestaJSON)) && $respuesta->success) {
-                $control->procesado     = 1;
-                $control->save();
-            }
-        } catch (\Throwable $th) {
-            $control->ErrorMsg   = $th->getMessage();
-            $control->save();
-            $this->failed($th);
-        }
+        $control->sendInvoice();
+        // if ($control && $control->enviado && $control->procesado) return;
+        // try {
+        //     $comprobante = CajaComprobantePago::find($this->IdComprobantePago);
+        //     if (!$comprobante) {
+        //         $control->ErrorMsg   =  "Comprobante no encontrado";
+        //         $control->save();
+        //     }
+        //     if ($comprobante->idFarmacia) {
+        //         $objetoFacturador = new IntegracionFacturacionFarmaciaController();
+        //     } else {
+        //         $objetoFacturador = new IntegracionFacturacionController();
+        //     }
+        //     $respuestaJSON = $objetoFacturador->newInvoice($this->IdComprobantePago);
+        //     if (gettype($respuestaJSON) === "integer") {
+        //         $respuestaJSON = (string) $respuestaJSON;
+        //     }
+        //     $control->respuesta   = (string) $respuestaJSON;
+        //     $control->enviado     = 1;
+        //     $control->save();
+        //     if (($respuesta = json_decode($respuestaJSON)) && $respuesta->success) {
+        //         $control->procesado     = 1;
+        //         $control->save();
+        //     }
+        // } catch (\Throwable $th) {
+        //     $control->ErrorMsg   = $th->getMessage();
+        //     $control->save();
+        //     $this->failed($th);
+        // }
     }
 
     public function failed(\Throwable $exception)

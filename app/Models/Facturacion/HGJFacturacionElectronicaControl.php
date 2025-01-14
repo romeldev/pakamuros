@@ -103,7 +103,7 @@ class HGJFacturacionElectronicaControl extends Model
         } catch (\Throwable $th) {
             $this->ErrorMsg   = $th->getMessage();
             $this->save();
-            // throw $th;
+            throw $th;
         }
     }
 }
