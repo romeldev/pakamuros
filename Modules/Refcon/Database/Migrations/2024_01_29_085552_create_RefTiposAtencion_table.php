@@ -30,6 +30,10 @@ class CreateRefTiposAtencionTable extends Migration
      */
     public function down()
     {
+        Schema::table('RefReferencias', function (Blueprint $table) {
+            $table->dropForeign(['IdTipoAtencion']);
+        });
+
         Schema::dropIfExists('RefTiposAtencion');
     }
 
