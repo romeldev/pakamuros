@@ -30,11 +30,9 @@ class FactControlController extends Controller
         ->orderBy('id', 'asc')
         ->get();
         $data->each(function ($item) {
-            if (trim($item->respuesta) != '') {
+            if ($item->respuesta != '' && isset($respuesta->success) && $respuesta->success) {
                 $respuesta = $item->respuesta;
-                if (isset($respuesta->success) && $respuesta->success) {
-                    $item->procesado = 1;
-                }
+                $item->procesado = 1;
                 $item->enviado = 1;
                 $item->save();
             } else {
