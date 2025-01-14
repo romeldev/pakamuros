@@ -29,6 +29,10 @@ class CreateRefTiposEnvioTable extends Migration
      */
     public function down()
     {
+        Schema::table('RefReferencias', function (Blueprint $table) {
+            $table->dropForeign(['IdTipoEnvio']);
+        });
+
         Schema::dropIfExists('RefTiposEnvio');
     }
 

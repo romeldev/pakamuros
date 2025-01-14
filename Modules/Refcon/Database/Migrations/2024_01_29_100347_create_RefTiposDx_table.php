@@ -29,7 +29,6 @@ class CreateRefTiposDxTable extends Migration
      */
     public function down()
     {
-
         Schema::table('RefReferenciasDiagnosticos', function (Blueprint $table) {
             $table->dropForeign(['IdTipoDx']);
         });
