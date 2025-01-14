@@ -29,7 +29,7 @@ class CreateRefUnidadesTiempoTable extends Migration
      */
     public function down()
     {
-        Schema::table('RefSolicitudesTratamientos', function (Blueprint $table) {
+        Schema::table('RefReferenciasTratamientos', function (Blueprint $table) {
             $table->dropForeign(['IdUnidadTiempo']);
         });
 
