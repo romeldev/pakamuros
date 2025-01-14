@@ -155,6 +155,9 @@ class AtencionShowResource extends JsonResource
             'HisProgramas'=> $this->ServicioIngreso->HisProgramas,
 
             'IdReporteHistoriaCe' => $this->ReporteHistoriaCe->Firmado? $this->ReporteHistoriaCe->IdDoc: null,
+
+            'Contrareferencia' => new AtencionContrareferenciaResource($this->Contrareferencia),
         ];
     }
+
 }

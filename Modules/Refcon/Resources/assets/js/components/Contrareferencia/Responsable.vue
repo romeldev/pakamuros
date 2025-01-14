@@ -131,26 +131,29 @@ export default {
                     CodigoDocumento: this.form[this.formKey].CodigoDocumento,
                     NroDocumento: this.form[this.formKey].NroDocumento,
                 }
-                const {data} = await axios.get('/refcon/buscar-responsable', {params})
-
-                if(data.success) {
-                    this.form[this.formKey].IdEmpleado = data.data.IdEmpleado
-                    this.form[this.formKey].CodigoDocumento = data.data.CodigoDocumento
-                    this.form[this.formKey].NroDocumento = data.data.NroDocumento
-                    this.form[this.formKey].ApellidoPaterno = data.data.ApellidoPaterno
-                    this.form[this.formKey].ApellidoMaterno = data.data.ApellidoMaterno
-                    this.form[this.formKey].Nombres = data.data.Nombres
-                    this.form[this.formKey].CodigoProfesion = data.data.CodigoProfesion
-                    this.form[this.formKey].CodigoColegio = data.data.CodigoColegio
-                    this.form[this.formKey].DescColegio = data.data.DescColegio
-                    this.form[this.formKey].CodigoSexo = data.data.CodigoSexo
-                    this.form[this.formKey].FechaNacimiento = data.data.FechaNacimiento
+                const res = await axios.get('/refcon/buscar-responsable', {params})
+                const data  = res.data.data
+                if(res) {
+                    this.form[this.formKey].IdEmpleado = data.IdEmpleado
+                    this.form[this.formKey].CodigoDocumento = data.CodigoDocumento
+                    this.form[this.formKey].NroDocumento = data.NroDocumento
+                    this.form[this.formKey].ApellidoPaterno = data.ApellidoPaterno
+                    this.form[this.formKey].ApellidoMaterno = data.ApellidoMaterno
+                    this.form[this.formKey].Nombres = data.Nombres
+                    this.form[this.formKey].CodigoProfesion = data.CodigoProfesion
+                    this.form[this.formKey].CodigoColegio = data.CodigoColegio
+                    this.form[this.formKey].DescColegio = data.DescColegio
+                    this.form[this.formKey].CodigoSexo = data.CodigoSexo
+                    this.form[this.formKey].FechaNacimiento = data.FechaNacimiento
                 }else {
                     this.$toast('warning', data.message)
                 }
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al buscar el responsable.')
+                if(error.response?.status === 404) {
+                    this.$toast('warning', 'No se encontraron resultados')
+                }else {
+                    this.$toast('error', 'Ocurrió un error al buscar el responsable.')
+                }
             } finally {
                 this.searching = false
             }

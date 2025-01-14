@@ -38,8 +38,6 @@ class AtencionController extends Controller
 {
     public function index(Request $request)
     {
-
-
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
 

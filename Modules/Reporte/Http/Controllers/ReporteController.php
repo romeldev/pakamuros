@@ -35,6 +35,6 @@ class ReporteController extends Controller
 
     public function hojaContrareferencia(Contrareferencia $contrareferencia)
     {
-        dd($contrareferencia);
+        return $contrareferencia->reporteHojaContrareferenciaPdf();
     }
 }

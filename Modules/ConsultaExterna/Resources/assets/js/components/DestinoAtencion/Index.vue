@@ -1,141 +1,147 @@
 <template>
-    <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-        </v-card-subtitle>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text>
-            <!-- Editable {{  !readonly  }} -->
-            <v-row>
-                <v-col cols="12" sm="6">
-                    <v-text-field dense outlined type="datetime-local" label="Fecha" v-model="form.FechaHoraEgreso"
-                        hide-details="auto" :error="form.errors.has('FechaHoraEgreso')"
-                        :error-messages="form.errors.get('FechaHoraEgreso')" :readonly="readonly"></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-select dense outlined :items="destinosAtencionPorTipoServicio" label="Destino"
-                        v-model="form.IdDestinoAtencion" hide-details="auto"
-                        :error="form.errors.has('IdDestinoAtencion')"
-                        :error-messages="form.errors.get('IdDestinoAtencion')" @change="changeDestino"
-                        :readonly="readonly"></v-select>
-                </v-col>
-                <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion === 60">
-                    <v-text-field dense outlined type="date" label="Proxima Cita" v-model="form.ProximaCita"
-                        hide-details="auto" :error="form.errors.has('ProximaCita')"
-                        :error-messages="form.errors.get('ProximaCita')" :readonly="readonly"></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-select dense outlined :clearable="!form.IdReferencia" :items="tiposReferencia"
-                        label="Tipo de referencia" v-model="form.IdTipoReferencia" hide-details="auto"
-                        :error="form.errors.has('IdTipoReferencia')"
-                        :error-messages="form.errors.get('IdTipoReferencia')" @change="changeTipoReferencia"
-                        :disabled="!enableReferencia" :readonly="readonly"></v-select>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-text-field dense outlined label="N° Referencia" v-model="form.NroReferencia" hide-details="auto"
-                        :error="form.errors.has('NroReferencia')" :error-messages="form.errors.get('NroReferencia')"
-                        :disabled="!enableReferencia" :readonly="readonly"></v-text-field>
-                </v-col>
-                <v-col cols="12">
-                    <select-establecimiento dense outlined ref="SelectEstablecimiento"
-                        :label="`Estab. Referencia ${form.IdEstablecimiento || ''}`" v-model="form.IdEstablecimiento"
-                        hide-details="auto" :error="form.errors.has('IdEstablecimiento')"
-                        :error-messages="form.errors.get('IdEstablecimiento')" :IdTipoReferencia="form.IdTipoReferencia"
-                        :disabled="!enableReferencia" :readonly="readonly"></select-establecimiento>
-                </v-col>
-                <v-col cols="12">
-                    <v-textarea dense outlined rows="2" label="Observaciones" v-model="form.Observaciones"
-                        hide-details="auto" :error="form.errors.has('Observaciones')"
-                        :error-messages="form.errors.get('Observaciones')" :readonly="readonly"></v-textarea>
-                </v-col>
-            </v-row>
-        </v-card-text>
-        <v-card-actions>
-
-            <BtnFormatoCe />
-            <!-- <div>
-                <v-btn small title="Firmar historia">
-                    <v-icon left color="red">mdi-draw</v-icon>
-                    FIRMAR HISTORIA
+    <div>
+        <v-card outlined>
+            <v-card-subtitle class="d-flex py-2">
+                <v-icon left>{{ icon }}</v-icon>
+                <b class="mt-1">{{ title }}</b>
+            </v-card-subtitle>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text>
+                <!-- Editable {{  !readonly  }} -->
+                <v-row>
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined type="datetime-local" label="Fecha" v-model="form.FechaHoraEgreso"
+                            hide-details="auto" :error="form.errors.has('FechaHoraEgreso')"
+                            :error-messages="form.errors.get('FechaHoraEgreso')" :readonly="readonly"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-select dense outlined :items="destinosAtencionPorTipoServicio" label="Destino"
+                            v-model="form.IdDestinoAtencion" hide-details="auto"
+                            :error="form.errors.has('IdDestinoAtencion')"
+                            :error-messages="form.errors.get('IdDestinoAtencion')" @change="changeDestino"
+                            :readonly="readonly"></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion === 60">
+                        <v-text-field dense outlined type="date" label="Proxima Cita" v-model="form.ProximaCita"
+                            hide-details="auto" :error="form.errors.has('ProximaCita')"
+                            :error-messages="form.errors.get('ProximaCita')" :readonly="readonly"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-select dense outlined :clearable="!form.IdReferencia" :items="tiposReferencia"
+                            label="Tipo de referencia" v-model="form.IdTipoReferencia" hide-details="auto"
+                            :error="form.errors.has('IdTipoReferencia')"
+                            :error-messages="form.errors.get('IdTipoReferencia')" @change="changeTipoReferencia"
+                            :disabled="!enableReferencia" :readonly="readonly"></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined label="N° Referencia" v-model="form.NroReferencia" hide-details="auto"
+                            :error="form.errors.has('NroReferencia')" :error-messages="form.errors.get('NroReferencia')"
+                            :disabled="!enableReferencia" :readonly="readonly"></v-text-field>
+                    </v-col>
+                    <v-col cols="12">
+                        <select-establecimiento dense outlined ref="SelectEstablecimiento"
+                            :label="`Estab. Referencia ${form.IdEstablecimiento || ''}`" v-model="form.IdEstablecimiento"
+                            hide-details="auto" :error="form.errors.has('IdEstablecimiento')"
+                            :error-messages="form.errors.get('IdEstablecimiento')" :IdTipoReferencia="form.IdTipoReferencia"
+                            :disabled="!enableReferencia" :readonly="readonly"></select-establecimiento>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-textarea dense outlined rows="2" label="Observaciones" v-model="form.Observaciones"
+                            hide-details="auto" :error="form.errors.has('Observaciones')"
+                            :error-messages="form.errors.get('Observaciones')" :readonly="readonly"></v-textarea>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+            <v-card-actions>
+    
+                <BtnFormatoCe />
+    
+                
+                <!-- <div>
+                    <v-btn small title="Firmar historia">
+                        <v-icon left color="red">mdi-draw</v-icon>
+                        FIRMAR HISTORIA
+                    </v-btn>
+                    <v-btn small>
+                        <v-icon left color="orange">mdi-file-lock-open</v-icon>
+                        VER HISTORIA
+                    </v-btn>
+                </div> -->
+    
+                <!-- Genera Referencia -->
+                <!-- <div v-if="form.TieneEgreso && esSis && enableReferencia">
+                    <v-btn small color="#339DBF" dark
+                        @click="openReferenciaForm()"
+                        v-if="!form.IdReferencia"
+                        title="Generar Referencia"
+                    >
+                        <v-icon left>mdi-auto-fix</v-icon>
+                        1. Referencia
+                    </v-btn>
+                    <v-btn small color="#339DBF" dark @click="openReferenciaForm('show', { IdReferencia: form.IdReferencia })"
+                        v-else title="Ver Referencia">
+                        <v-icon left>mdi-eye</v-icon>
+                        1. Referencia
+                    </v-btn>
+                </div> -->
+    
+                <!-- Genera Fua -->
+                <!-- <div v-if="form.TieneEgreso && esSis && enableReferencia" class="ml-3">
+                    <v-btn small color="#005B8C" dark
+                        @click="openFuaForm({ action: 'create', item: { IdAtencion: Atencion.IdAtencion } })"
+                        v-if="!Atencion.IdFua" title="Generar FUA">
+                        <v-icon left>mdi-auto-fix</v-icon>
+                        2. FUA
+                    </v-btn>
+                    <v-btn small color="#005B8C" dark @click="openFuaForm({ action: 'edit', item: { IdFua: Atencion.IdFua } })"
+                        v-else title="Ver FUA">
+                        <v-icon left>mdi-eye</v-icon>
+                        2. FUA
+                    </v-btn>
+                </div> -->
+    
+                <v-spacer></v-spacer>
+                <v-btn
+                    @click="onDelete()"
+                    :loading="deleting"
+                    v-if="form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
+                    color="error">
+                    Anular
                 </v-btn>
-                <v-btn small>
-                    <v-icon left color="orange">mdi-file-lock-open</v-icon>
-                    VER HISTORIA
+    
+                <v-btn
+                    @click="onSave()"
+                    :loading="saving"
+                    v-if="!form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
+                    color="primary">
+                    Guardar
                 </v-btn>
-            </div> -->
-
-            <!-- Genera Referencia -->
-            <!-- <div v-if="form.TieneEgreso && esSis && enableReferencia">
-                <v-btn small color="#339DBF" dark
-                    @click="openReferenciaForm()"
-                    v-if="!form.IdReferencia"
-                    title="Generar Referencia"
-                >
-                    <v-icon left>mdi-auto-fix</v-icon>
-                    1. Referencia
+    
+                <!-- <v-btn text small @click="onSave()" :loading="saving" :disabled="readonly"
+                    :color="form.TieneEgreso ? 'success' : 'primary'">
+                    {{ form.TieneEgreso ? 'Actualizar' : 'Guardar' }}
+                </v-btn> -->
+            </v-card-actions>
+    
+            <v-card-actions v-if="form.IdDestinoAtencion == 11">
+                <!-- <v-spacer /> -->
+                <v-btn text outlined color="primary" @click="openHospForm()" :loading="saving" >
+                    HOSPITALIZAR
                 </v-btn>
-                <v-btn small color="#339DBF" dark @click="openReferenciaForm('show', { IdReferencia: form.IdReferencia })"
-                    v-else title="Ver Referencia">
-                    <v-icon left>mdi-eye</v-icon>
-                    1. Referencia
-                </v-btn>
-            </div> -->
+            </v-card-actions>
+    
+            <span v-if="form.errors.has('Diagnosticos')" class="text-caption red--text ml-3 font-weight-bold">{{
+                    form.errors.get('Diagnosticos') }}</span>
+    
+            <FuaForm ref="FuaForm" @submited="handleFuaForm" />
+    
+    
+            <ReferenciaForm ref="ReferenciaForm" @submited="handleReferenciaForm" />
+            <SolicitudHospForm ref="frmRef"></SolicitudHospForm>
+        </v-card>
 
-            <!-- Genera Fua -->
-            <!-- <div v-if="form.TieneEgreso && esSis && enableReferencia" class="ml-3">
-                <v-btn small color="#005B8C" dark
-                    @click="openFuaForm({ action: 'create', item: { IdAtencion: Atencion.IdAtencion } })"
-                    v-if="!Atencion.IdFua" title="Generar FUA">
-                    <v-icon left>mdi-auto-fix</v-icon>
-                    2. FUA
-                </v-btn>
-                <v-btn small color="#005B8C" dark @click="openFuaForm({ action: 'edit', item: { IdFua: Atencion.IdFua } })"
-                    v-else title="Ver FUA">
-                    <v-icon left>mdi-eye</v-icon>
-                    2. FUA
-                </v-btn>
-            </div> -->
-
-            <v-spacer></v-spacer>
-            <v-btn
-                @click="onDelete()"
-                :loading="deleting"
-                v-if="form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
-                color="error">
-                Anular
-            </v-btn>
-
-            <v-btn
-                @click="onSave()"
-                :loading="saving"
-                v-if="!form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
-                color="primary">
-                Guardar
-            </v-btn>
-
-            <!-- <v-btn text small @click="onSave()" :loading="saving" :disabled="readonly"
-                :color="form.TieneEgreso ? 'success' : 'primary'">
-                {{ form.TieneEgreso ? 'Actualizar' : 'Guardar' }}
-            </v-btn> -->
-        </v-card-actions>
-
-        <v-card-actions v-if="form.IdDestinoAtencion == 11">
-            <!-- <v-spacer /> -->
-            <v-btn text outlined color="primary" @click="openHospForm()" :loading="saving" >
-                HOSPITALIZAR
-            </v-btn>
-        </v-card-actions>
-
-        <span v-if="form.errors.has('Diagnosticos')" class="text-caption red--text ml-3 font-weight-bold">{{
-                form.errors.get('Diagnosticos') }}</span>
-
-        <FuaForm ref="FuaForm" @submited="handleFuaForm" />
-
-
-        <ReferenciaForm ref="ReferenciaForm" @submited="handleReferenciaForm" />
-        <SolicitudHospForm ref="frmRef"></SolicitudHospForm>
-    </v-card>
+        
+    </div>
 </template>
 
 <script>
@@ -156,7 +162,7 @@ export default {
         FuaForm,
         ReferenciaForm,
         SolicitudHospForm,
-        BtnFormatoCe
+        BtnFormatoCe,
     },
 
     props: {

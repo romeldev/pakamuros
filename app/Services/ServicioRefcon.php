@@ -286,7 +286,6 @@ class ServicioRefcon
 		}
 	}
 
-
 	public function getError($context, $codigo)
 	{
 		$error = null;

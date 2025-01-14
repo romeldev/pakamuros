@@ -60,6 +60,11 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+
+        $mpdf = new \Mpdf\Mpdf();
+        $fonts = $mpdf->getFontFamilies();
+        dd($fonts);
+
         // dd(EstadoSolicitud::all()->toArray());
         // dd(TipoDocumento::all()->toArray());
         // dd(Especialidad::all()->toArray());

@@ -9,11 +9,34 @@
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Modules_ConsultaExterna_Resources_assets_js_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue");
+
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    AdmisionForm: _Modules_ConsultaExterna_Resources_assets_js_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  },
   data: function data() {
     return {};
   },
+  mounted: function mounted() {
+    this.openAdmisionCe();
+  },
   methods: {
+    openAdmisionCe: function openAdmisionCe() {
+      this.$refs.AdmisionForm.open({
+        action: 'create',
+        items: {
+          "IdCita": null,
+          "IdProgramacion": 66630,
+          "Fecha": "2025-01-28",
+          "HoraInicio": "08:00",
+          "HoraFin": "08:15",
+          "IdMedico": 2604,
+          "IdServicio": 289,
+          "IdEspecialidad": 1
+        }
+      });
+    },
     handleSignatureOk: function handleSignatureOk(_ref) {
       var docs = _ref.docs;
       console.log('Signature OK', docs);
@@ -68,6 +91,8 @@ var render = function render() {
     on: {
       "signature:ok": _vm.handleSignatureOk
     }
+  }), _vm._v(" "), _c("AdmisionForm", {
+    ref: "AdmisionForm"
   })], 1);
 };
 var staticRenderFns = [];

@@ -102,7 +102,12 @@ class CommonController extends Controller
             [ 'value' => 'consultaReferenciaPaciente', 'text' => 'Consulta Referencia Paciente' ],
             // [ 'value' => 'estadoReferencia', 'text' => 'Estado Referencia' ],
         ];
-        $data['tiposDocumento'] = Documento::displaySelect();
+        $data['tiposDocumento'] = Documento::get()->transform(function($item){
+            return [
+                'value' => (int) $item->Codigo,
+                'text' => $item->Descripcion,
+            ];
+        });
         return response()->json(['data' => $data]);
     }
 }

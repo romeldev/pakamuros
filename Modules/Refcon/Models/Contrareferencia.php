@@ -5,8 +5,11 @@ namespace Modules\Refcon\Models;
 use App\Services\ServicioRefcon;
 use Modules\Refcon\Models\Maestro\Estado;
 use Modules\Refcon\Services\Reporter;
+use Modules\Reporte\Traits\ReporteHojaContrareferencia;
 
 class Contrareferencia extends Solicitud {
+
+    use ReporteHojaContrareferencia;
 
     public $timestamps = false;
 
@@ -33,6 +36,7 @@ class Contrareferencia extends Solicitud {
     public function deleteData()
     {
         $this->delete();
+        return true;
     }
 
     public function saveData($request)
@@ -43,6 +47,7 @@ class Contrareferencia extends Solicitud {
             $this->FechaCreacion = now();
         }
 
+        $this->IdAtencion = $request->IdAtencion;
         $this->CodigoTipoRegistro = $request->CodigoTipoRegistro;
         $this->CodigoTipoAtencion = $request->CodigoTipoAtencion;
         $this->CodigoTipoEnvio = $request->CodigoTipoEnvio;
@@ -62,20 +67,20 @@ class Contrareferencia extends Solicitud {
         $this->CodigoEspecialidad = $request->CodigoEspecialidad;
         $this->save();
 
-        $this->saveTransportes($request->Transportes);
         $this->saveCita($request->Cita);
         $this->savePaciente($request->Paciente);
         $this->saveResponsable($request->Responsable);
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveTratamientos($request->Tratamientos);
+        $this->saveTransportes($request->Transportes);
 
         $this->load([
-            'solicitudTransportes',
-            'solicitudCita',
-            'solicitudPaciente',
+            'SolicitudCita',
+            'SolicitudPaciente',
             'SolicitudResponsable',
             'SolicitudDiagnosticos',
             'SolicitudTratamientos',
+            'solicitudTransportes',
         ]);
         // dd('contrareferencia', $this->toArray());
         return $this;
@@ -119,9 +124,9 @@ class Contrareferencia extends Solicitud {
             'horaContrareferencia' => $this->FechaRegistro->format('H:i:s'),
             'idEnvio' => $this->CodigoTipoEnvio,
             'idTipoAtencion' => $this->CodigoTipoAtencion,
-            'CodigoTransporte' => $CodigoTransporte,
-            'idestabDestino' => $this->CodigoIpressDestino,
-            'idestabOrigen' => $this->CodigoIpressOrigen,
+            'idTipoTransporte' => $CodigoTransporte,
+            'idestabDestino' => (string) (int) $this->CodigoIpressDestino,
+            'idestabOrigen' => (string) (int) $this->CodigoIpressOrigen,
             'idreferencia' => $this->IdReferenciaOrigen,
             'idupsOrigen' => $this->CodigoUpssOrigen,
             'idupsdestino' => $this->CodigoUpssDestino,
@@ -162,8 +167,8 @@ class Contrareferencia extends Solicitud {
             'apelmatrefiere' => $this->SolicitudResponsable->ApellidoMaterno,
             'apelpatrefiere' => $this->SolicitudResponsable->ApellidoPaterno,
             'fechanacrefiere' => $this->SolicitudResponsable->FechaNacimiento? $this->SolicitudResponsable->FechaNacimiento->format('Ymd'): null,
-            'CodigoColegioref' => $this->SolicitudResponsable->CodigoColegio,
-            'CodigoProfesionref' => $this->SolicitudResponsable->CodigoProfesion,
+            'idcolegioref' => $this->SolicitudResponsable->CodigoColegio,
+            'idprofesionref' => $this->SolicitudResponsable->CodigoProfesion,
             'idsexorefiere' => $this->SolicitudResponsable->CodigoSexo,
             'idtipodocref' => $this->SolicitudResponsable->CodigoDocumento,
             'nombperrefiere' => $this->SolicitudResponsable->Nombres,

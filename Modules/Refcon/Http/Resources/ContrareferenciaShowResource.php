@@ -15,7 +15,9 @@ class ContrareferenciaShowResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'IdSolicitud' => $this->IdSolicitud,
             'IdAtencion' => $this->IdAtencion,
+            'IdCuenta' => $this->Atencion->IdCuenta,
             'CodigoTipoRegistro' => $this->CodigoTipoRegistro,
             'CodigoTipoAtencion' => $this->CodigoTipoAtencion,
             'CodigoTipoEnvio' => $this->CodigoTipoEnvio,
@@ -44,7 +46,7 @@ class ContrareferenciaShowResource extends JsonResource
             "Paciente" => new SolicitudPacienteResource($this->SolicitudPaciente),
             "Diagnosticos" => SolicitudDiagnosticoResource::collection($this->SolicitudDiagnosticos),
             "Tratamientos" => SolicitudTratamientoResource::collection($this->SolicitudTratamientos),
-            "Transportes" => $this->SolicitudTransportes->pluck('IdTipoTransporte'),
+            "Transportes" => $this->SolicitudTransportes->pluck('CodigoTransporte'),
 
             // 'Enviado' => $this->FechaEnvio? $this->FechaEnvio->format('d/m/Y H:i'): null,
             // 'Estado' => $this->Estado,

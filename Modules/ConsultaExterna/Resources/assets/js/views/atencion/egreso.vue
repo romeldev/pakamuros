@@ -22,6 +22,12 @@
                 :Atencion="atencion"
                 :Egreso="atencion.Egreso"
             />
+
+            <BtnContrareferencia
+                class="mt-3"
+                :IdCuenta="atencion.IdCuenta"
+                :Contrareferencia="contrareferencia"
+            />
         </v-col>
     </v-row>
 </template>
@@ -31,11 +37,13 @@ import { mapState } from 'vuex'
 
 import DestinoAtencion from '../../components/DestinoAtencion/Index.vue'
 import Interconsultas from '@moduleCommon/components/Interconsulta2/Index.vue'
+import BtnContrareferencia from '../../components/Egreso/BtnContrareferencia.vue'
 
 export default {
     components: {
         DestinoAtencion,
         Interconsultas,
+        BtnContrareferencia,
     },
 
     data() {
@@ -49,6 +57,7 @@ export default {
             atencion: (state) => state.externa.atencion.atencion,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             interconsultas: (state) => state.externa.atencion.interconsultas,
+            contrareferencia: (state) => state.externa.atencion.contrareferencia,
 
             recetasFarm: (state) => state.externa.atencion.recetasFarm,
             recetasServ: (state) => state.externa.atencion.recetasServ,

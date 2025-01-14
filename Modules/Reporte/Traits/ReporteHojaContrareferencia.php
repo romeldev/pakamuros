@@ -33,32 +33,35 @@ trait ReporteHojaContrareferencia
             return $this->reporteHojaContrareferencia->inline();
         }
 
-        $receta = $this;
-        $receta->load([
-            'Atencion.AtencionDiagnosticos.Diagnostico',
-            'Atencion.AtencionDiagnosticos.SubClasificacionDx',
-            'Detalles.Diagnostico',
-            'Detalles.Item',
+        $contrareferencia = $this;
+        $contrareferencia->load([
+            'SolicitudCita',
+            'SolicitudPaciente',
+            'SolicitudResponsable',
+            'SolicitudDiagnosticos',
+            'SolicitudTratamientos',
+            'solicitudTransportes',
         ]);
 
         $pdf = \App::make('snappy.pdf.wrapper');
 
-        $html = view('reporte::receta-medicamentos.body', compact('receta'))->render();
-        $htmlHeader = view('reporte::receta-medicamentos.header', compact('receta'))->render();
-        $htmlFooter = view('reporte::receta-medicamentos.footer', compact('receta'))->render();
+        $html = view('reporte::hoja-contrareferencia.index', compact('contrareferencia'))->render();
+        $htmlHeader = view('reporte::hoja-contrareferencia.header', compact('contrareferencia'))->render();
+        // $htmlFooter = view('reporte::contrareferencia.footer', compact('contrareferencia'))->render();
+        $htmlFooter = '<div></div>';
 
-        if(request()->format=='html') return $view;
+        if(request()->format=='html') return $html;
         if(request()->format=='html-header') return $htmlHeader;
-        if(request()->format=='html-footer') return $htmlFooter;
+        // if(request()->format=='html-footer') return $htmlFooter;
 
         $htmlHeader && $pdf->setOption('header-html', $htmlHeader);
         $htmlFooter && $pdf->setOption('footer-html', $htmlFooter);
 
-        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-top', '20mm');
         $pdf->setOption('margin-left', '10mm');
         $pdf->setOption('margin-right', '10mm');
         $pdf->setOption('footer-line', false);
-        $pdf->setOption('margin-bottom', '40mm');
+        $pdf->setOption('margin-bottom', '10mm');
         $pdf->loadHTML($html);
         return $pdf->inline("RECETA - MEDICAMENTOS.pdf");
     }

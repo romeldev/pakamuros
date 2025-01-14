@@ -99,7 +99,7 @@ class ContrareferenciaBuilder
             $model->NroReferenciaOrigen = $referenciaRefcon->NumeroReferencia;
             $model->CodigoIpressDestino = $referenciaRefcon->CodigoEstabOrigen; // se devuelve al establecimiento que origino la referencia
             $model->CodigoUpssDestino = $referenciaRefcon->CodigoUpsOrigen; // se devuelve a la ups que origino la referencia
-            $model->CodigoEspecialidad = $referenciaRefcon->CodigoEspecialidad; // se devuelve a la especialidad que origino la referencia
+            // $model->CodigoEspecialidad = $referenciaRefcon->CodigoEspecialidad; // Especialidad que devuelve la referencia (asigna el medico)
         }
 
         return $model;
@@ -190,7 +190,7 @@ class ContrareferenciaBuilder
                 'Numero' => ($key+1),
                 'Codigo' => $detalle->Item->Codigo,
                 'Cantidad' => $detalle->CantidadPedida,
-                'Frecuencia' => $detalle->Frecuencia,
+                // 'Frecuencia' => $detalle->Frecuencia,
                 'Periodo' => null,
                 'CodigoUnidad' => null,
                 'CodigoDx' => $codigoDx,

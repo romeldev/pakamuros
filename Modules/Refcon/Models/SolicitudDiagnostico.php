@@ -14,7 +14,12 @@ class SolicitudDiagnostico extends ModelBase {
 
     public $timestamps = false;
 
+    const TIPO_ORIGEN = 'O';
+    const TIPO_INGRESO = 'I';
+    const TIPO_EGRESO = 'E';
+
     protected $fillable = [
+        'Tipo',
         'IdSolicitud',
         'Codigo',
         'CodigoTipoDx',

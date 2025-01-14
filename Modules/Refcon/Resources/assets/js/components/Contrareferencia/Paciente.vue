@@ -109,7 +109,7 @@
                 <v-col cols="12" sm="6">
                     <v-select dense outlined
                         :items="meta.financiadores"
-                        :label="`Seguro ${form.Cita.IdSiaSis||''}`"
+                        :label="`Financiador ${form.Cita.IdSiaSis? `(${form.Cita.IdSiaSis})` : ''}`"
                         v-model="form.Cita.CodigoFinanciador"
                         hide-details="auto"
                         :error="form.errors.has('Cita.CodigoFinanciador')"
@@ -166,7 +166,7 @@
                 <!-- Paciente.UbigeoActual -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Ubigeo Actual"
+                        :label="`Ubigeo Actual ${form.Paciente.UbigeoActual? `(${form.Paciente.UbigeoActual})` : ''}`"
                         v-model="form.Paciente.UbigeoActualDescripcion"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.UbigeoActual')"
@@ -179,7 +179,7 @@
                 <!-- Paciente.UbigeoReniec -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Ubigeo Reniec"
+                        :label="`Ubigeo Reniec ${form.Paciente.UbigeoReniec? `(${form.Paciente.UbigeoReniec})` : ''}`"
                         v-model="form.Paciente.UbigeoReniecDescripcion"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.UbigeoReniec')"
@@ -248,7 +248,6 @@ export default {
 
                 const beforeIdPaciente = this.form.Paciente.IdPaciente
 
-
                 this.form.Paciente.IdPaciente = data.data.IdPaciente
                 this.form.Paciente.CodigoDocumento = data.data.CodigoDocumento
                 this.form.Paciente.NroDocumento = data.data.NroDocumento
@@ -258,14 +257,12 @@ export default {
                 this.form.Paciente.Nombres = data.data.Nombres
                 this.form.Paciente.CodigoSexo = data.data.CodigoSexo
                 this.form.Paciente.FechaNacimiento = data.data.FechaNacimiento
-                this.form.Paciente.NroHis = data.data.NroHis
                 this.form.Paciente.Direccion = data.data.Direccion
                 this.form.Paciente.UbigeoActual = data.data.UbigeoActual
                 this.form.Paciente.UbigeoReniec = data.data.UbigeoReniec
                 this.form.Paciente.Celular = data.data.Celular
-
-                this.form.Paciente.DescUbigeoActual = data.data.DescUbigeoActual
-                this.form.Paciente.DescUbigeoReniec = data.data.DescUbigeoReniec
+                this.form.Paciente.UbigeoActualDescripcion = data.data.UbigeoActualDescripcion
+                this.form.Paciente.UbigeoReniecDescripcion = data.data.UbigeoReniecDescripcion
 
                 if(beforeIdPaciente!=data.data.IdPaciente){
                     this.form.Cita.IdSiaSis = null
@@ -273,7 +270,6 @@ export default {
                     this.form.Cita.CodigoTipoSeguro = null
                     this.form.Cita.NroSeguro = null
                     this.form.Cita.FechaVenceSeguro = null
-
                     this.consultarFiliacion(this.form.Paciente.IdPaciente)
                 }
 
@@ -296,8 +292,8 @@ export default {
         handleConsultarFiliacion({filiacion}) {
             if(filiacion!==null) {
                 this.form.Cita.IdSiaSis = filiacion.IdSiaSis
-                this.form.Cita.IdFinanciador = 2
-                this.form.Cita.CodigoSeguro = parseInt(filiacion.CodigoSeguro)
+                this.form.Cita.CodigoFinanciador = "2"
+                this.form.Cita.CodigoSeguro = parseInt(filiacion.IdTipoSeguro)+""
                 this.form.Cita.NroSeguro = filiacion.NroAfiliacion
                 this.form.Cita.FechaVenceSeguro = filiacion.Fbaja
             }

@@ -22,6 +22,9 @@ class ContrareferenciaRequest extends FormRequest
     public function rules()
     {
         $rules = [
+            // Atencion
+            'IdAtencion' => 'required|integer',
+
             // Paciente
             'Paciente.IdPaciente' => 'required|integer',
             'Paciente.CodigoDocumento' => 'required|integer|exists:RefDocumentos,Codigo',
@@ -88,7 +91,7 @@ class ContrareferenciaRequest extends FormRequest
             $rules['Tratamientos'] = 'array';
             $rules['Tratamientos.*.Codigo'] = 'required|string|min:4|max:5';
             $rules['Tratamientos.*.Cantidad'] = 'required|integer|lt:100';
-            $rules['Tratamientos.*.Frecuencia'] = 'required|string|max:20';
+            $rules['Tratamientos.*.Frecuencia'] = 'nullable|string|max:20';
             $rules['Tratamientos.*.Periodo'] = 'nullable|integer|lt:10';
             $rules['Tratamientos.*.UnidadTiempo'] = 'nullable|integer|exists:RefUnidadesTiempo,IdUnidadTiempo';
             $rules['Tratamientos.*.CodigoDx'] = 'required|string|min:4';

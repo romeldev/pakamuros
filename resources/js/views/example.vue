@@ -3,19 +3,46 @@
     <div class="ma-3">
         <v-btn @click="openFirmaDigital">Open</v-btn>
         <firma-digital ref="FirmaDigital" @signature:ok="handleSignatureOk" />
+
+        <AdmisionForm ref="AdmisionForm" />
     </div>
 </template>
 
 <script>
-
+import AdmisionForm from '../../../Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue';
 export default {
+    components: {
+        AdmisionForm,
+    },
+
     data() {
         return {
 
         }
     },
 
+    mounted() {
+        this.openAdmisionCe()
+    },
+
     methods: {
+
+        openAdmisionCe() {
+            this.$refs.AdmisionForm.open({
+                action: 'create',
+                items: {
+                    "IdCita": null,
+                    "IdProgramacion": 66630,
+                    "Fecha": "2025-01-28",
+                    "HoraInicio": "08:00",
+                    "HoraFin": "08:15",
+                    "IdMedico": 2604,
+                    "IdServicio": 289,
+                    "IdEspecialidad": 1
+                }
+            })
+        },
+
         handleSignatureOk({docs}) {
             console.log('Signature OK', docs)
         },

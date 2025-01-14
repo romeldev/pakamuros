@@ -86,7 +86,7 @@ class ContrareferenciaController extends Controller
 
     public function trama(Contrareferencia $contrareferencia)
     {
-        return response()->json($contrareferencia->trama);
+        return $contrareferencia->buildTramaJson();
     }
 
     public function destroy(Request $request, Contrareferencia $contrareferencia)
@@ -103,7 +103,7 @@ class ContrareferenciaController extends Controller
         }
     }
 
-    public function enviar(Request $request, Contrareferencia $contrareferencia)
+    public function send(Request $request, Contrareferencia $contrareferencia)
     {
         DB::beginTransaction();
         try {

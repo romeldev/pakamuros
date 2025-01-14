@@ -57,6 +57,7 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Emergencia\Models\EvolucionActual;
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\OtraActividad;
+use Modules\Refcon\Models\Contrareferencia;
 use Modules\Reporte\Traits\ReporteHistoriaCe;
 
 class Atencion extends ModelSIGH
@@ -231,6 +232,11 @@ class Atencion extends ModelSIGH
         ]);
     }
 
+    public function contrareferencia()
+    {
+        return $this->hasOne(Contrareferencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
     public function programacionCqx()
     {
         return $this->hasOne(ProgramacionCqx::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -319,18 +325,6 @@ class Atencion extends ModelSIGH
     public function atencionOrigen()
     {
         return $this->belongsTo(Atencion::class, 'IdCuentaOrigen', 'IdCuentaAtencion')->withDefault();
-    }
-
-    // public function fua()
-    // {
-    //     return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
-    // }
-
-    public function contrareferencia()
-    {
-        return $this->hasOne(SolicitudRefcon::class, 'IdAtencion', 'IdAtencion')
-            ->where('tipo', SolicitudRefcon::TIPO_CONTRAREFERENCIA)
-            ->withDefault();
     }
 
     public function fua()

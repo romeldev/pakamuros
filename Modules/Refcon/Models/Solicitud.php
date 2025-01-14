@@ -89,6 +89,10 @@ class Solicitud extends ModelBase {
         'FechaRegistro' => 'datetime',
     ];
 
+    public function getIsSentAttribute()
+    {
+        return $this->FechaEnvio !== null;
+    }
 
     public function estado()
     {
@@ -313,6 +317,7 @@ class Solicitud extends ModelBase {
         $data = collect($data)->mapWithKeys(function ($row, $key) {
             return [
                 $row['Codigo'] => [
+                    'Tipo' => SolicitudDiagnostico::TIPO_EGRESO,
                     'CodigoTipoDx' => $row['CodigoTipoDx'],
                     'NumeroDx' => $key+1,
                 ]
