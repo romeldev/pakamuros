@@ -68,14 +68,10 @@ class ComprobantePagoJob implements ShouldQueue
         }
     }
 
-    public function failed($exception)
+    public function failed(\Throwable $exception)
     {
         echo $exception->getMessage() . "\n";
         ComprobantePagoJob::dispatch($this->IdComprobantePago)->delay(Carbon::now()->addSeconds(5));
-        try {
-            //code...
-        } catch (\Throwable $th) {
-            //throw $th;
-        }
+        throw $exception;
     }
 }
