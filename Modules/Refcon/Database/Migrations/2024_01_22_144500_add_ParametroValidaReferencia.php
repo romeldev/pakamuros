@@ -37,6 +37,7 @@ class addParametroValidaReferencia extends Migration
      */
     public function down()
     {
+        dd('No se puede revertir mas');
         Parametro::where([
             'Tipo' => 'ADMISION',
             'Codigo' => 'VALIDA_REFERENCIA',
