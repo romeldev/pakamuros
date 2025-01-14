@@ -172,6 +172,8 @@ export default {
             ConsecuenciasIds: [1],
             ComplicacionesIds: [],
             TratamientosAlt: [],
+            FuenteFinanciamiento: null,
+            Sexo: null,
         }),
         // paciente: new Form({
         //     IdPaciente: null,

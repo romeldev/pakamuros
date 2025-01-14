@@ -66,7 +66,7 @@ class Atencion extends Model
      */
     public function fuenteFinanciamiento()
     {
-        return $this->belongsTo(FuenteFinanciamiento::class, 'IdFuenteFinanciamiento', 'IdFuenteFinanciamiento');
+        return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
     }
     public function formaPago()
     {

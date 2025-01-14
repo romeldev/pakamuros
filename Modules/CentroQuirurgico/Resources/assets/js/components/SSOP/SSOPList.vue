@@ -5,11 +5,25 @@
                 @click:clean="clearForm()" filter clearable crud @click:create="$emit('click:crud', {})">
                 <template #body.append>
 
-                    <v-col cols="12" md="2">
+                    <!--v-col cols="12" md="2">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
                             clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
                             @click:append="$refs.mdlPacienteRef.openModal()" @click:clear="clearPaciente"
                             v-on:keyup.enter="$refs.mdlPacienteRef.openModal()">
+                        </v-text-field>
+                    </v-col-->
+                    <v-col cols="12" md="4">
+                        <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
+                            v-model="filters.BuscarTexto" hide-details="auto" 
+                            @keyup.enter="getData()">
+                            <template #prepend>
+
+                                <v-select dense outlined
+                                    style="min-width: 200px; height: 40px; margin-bottom: 16px; transform: translateY(-8px);"
+                                    :items="filtros" placeholder="Filtro" v-model="filters.BuscarPor" hide-details="auto"
+                                    @search="getData()"></v-select>
+
+                            </template>
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -19,7 +33,7 @@
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
-                            v-model="filters.srv_origen_id" label="Servicio Origen">
+                            v-model="filters.srv_origen_id" label="Consultorio Origen">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -92,8 +106,11 @@
                             <v-list-item @click="print(item)">
                                 <v-list-item-title class="success--text">
                                     <v-icon left x-small color="success"> mdi-printer </v-icon>
-                                    GENERAR SOLICITUD
+                                    IMPRIMIR SOLICITUD
                                 </v-list-item-title>
+                                <v-list-item-action>
+                                    <BtnFormato :solicitud="item" />
+                                </v-list-item-action>
                             </v-list-item>
                             <v-list-item @click="print(item, 'consentimiento')">
                                 <v-list-item-title class="success--text">
@@ -121,7 +138,12 @@
 <script>
 import moment from 'moment';
 import { mapState, mapGetters } from "vuex";
+import BtnFormato from '../BtnFormato.vue';
 export default {
+    components:{
+        BtnFormato,
+    },
+
     data: () => ({
         icon: "gif-cita",
         title: "SOLICITUD SALA DE OPERACIÓN",
@@ -136,6 +158,8 @@ export default {
             paciente_id: null,
             OrderBy: 'FechaEstimadaQxAsc',
             SeeMore: true,
+            BuscarPor: 'NroCuenta',
+            BuscarTexto: null,
         },
         paciente: {},
         OrderOpts: [
@@ -143,6 +167,13 @@ export default {
             { text: "Fecha Cirugía DESC", value: "FechaEstimadaQxDesc" },
             { text: "Fecha Registro ASC", value: "FechaCreacionAsc" },
             { text: "Fecha Registro DESC", value: "FechaCreacionDesc" },
+        ],
+        filtros: [
+            { text: 'N° Cuenta', value: 'NroCuenta' },
+            { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
+            { text: 'N° Archivo', value: 'NumeroArchivo' },
+            { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+
         ],
     }),
     computed: {
@@ -161,7 +192,8 @@ export default {
         this.headers = [
             { text: "N° Cuenta", value: "IdCuentaAtencion", },
             { text: "Paciente", value: "paciente_text", },
-            { text: "Serv.Origen", value: "servicio_text", },
+            { text: "N° Historia Clínica", value: "NroDocumento", },
+            { text: "Consultorio Origen", value: "servicio_text", },
             { text: "Tipo", value: "tipoSolicitud", },
             { text: "Cirujano", value: "especialista_text", },
             { text: "F.Cirugía", value: "fecha_estimada_qx", },
@@ -174,6 +206,9 @@ export default {
         getData() {
             this.$refs.dataTable.getRecords();
         },
+        /*print(item, type) {
+            window.open(`/reporte/solicitud-sop/${item.id}`, '_blank')
+        },*/
         print(item, type) {
             window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
         },

@@ -76,6 +76,7 @@ class ProgramacionShowResource extends JsonResource
                 'ServicioOrigen' => $this->SolicitudSop->Servicio->Nombre,
                 'IdCirujano' => $this->SolicitudSop->Especialista->IdEmpleado,
                 'Cirujano' => $this->SolicitudSop->Especialista->ApellidosNombres,
+                'fecha_estimada_qx' => $this->SolicitudSop->fecha_estimada_qx,
             ],
 
             'Especialidad' => $this->Especialidad->Descripcion,

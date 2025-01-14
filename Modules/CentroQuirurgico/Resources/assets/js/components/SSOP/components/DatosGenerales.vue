@@ -15,24 +15,36 @@
                     <v-text-field dense outlined hide-details="auto" label="APELLIDOS Y NOMBRES (PACIENTE)"
                         v-model="form.ApellidosNombres" readonly />
                 </v-col>
-                <v-col sm="3">
-                    <v-text-field dense outlined hide-details="auto" :label="form.TipoDocumento"
+                <v-col sm="2">
+                    <v-text-field dense outlined hide-details="auto" label="N° Historia Clínica"
                         v-model="form.NroDocumento" readonly />
                 </v-col>
-                <v-col sm="3">
+                <!--v-col sm="3">
+                    <v-text-field dense outlined hide-details="auto" :label="form.TipoDocumento"
+                        v-model="form.NroDocumento" readonly />
+                </v-col-->
+                <v-col sm="2">
                     <v-text-field dense outlined readonly hide-details="auto" label="EDAD" v-model="form.EdadText"
                         :error="form.errors.has('edad')" :error-messages="form.errors.get('Edad')" />
                 </v-col>
+
+                <v-col sm="2">
+                    <v-text-field dense outlined readonly hide-details="auto" label="Sexo" v-model="form.Sexo" />
+                </v-col>
                 <v-col sm="3">
+                    <v-text-field dense outlined readonly hide-details="auto" label="Financiamiento"
+                        v-model="form.FuenteFinanciamiento" />
+                </v-col>
+                <!--v-col sm="3">
                     <v-text-field dense outlined readonly hide-details="auto" label="N°ARCHIVO"
                         v-model="form.NroHistoriaClinica" />
-                </v-col>
+                </v-col-->
                 <v-col sm="3">
                     <v-text-field dense outlined readonly hide-details="auto" v-model="form.SIS" :label="form.TipoSIS"
                         :error-messages="form.errors.get('IdSiaSis')" />
                 </v-col>
                 <v-col cols="3">
-                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen" :readonly="readonly"
+                    <v-autocomplete dense outlined hide-details="auto" label="Consultorio Origen" :readonly="readonly"
                         v-model="form.ServicioId" :items="servicios" :error-messages="form.errors.get('ServicioId')">
                     </v-autocomplete>
                 </v-col>
@@ -89,6 +101,8 @@ export default {
             this.form.TipoEdadId = data.IdTipoEdad;
             this.form.Edad = data.Edad;
             this.form.EdadText = data.EdadText;
+            this.form.Sexo = data.Sexo;
+            this.form.FuenteFinanciamiento = data.FuenteFinanciamiento;
             this.form.IdSiaSis = data.IdSiaSis;
             this.form.Hemoglobina = data.Hemoglobina ?? {},
                 this.form.GrupoSanguineo = data.GrupoSanguineo ?? {},

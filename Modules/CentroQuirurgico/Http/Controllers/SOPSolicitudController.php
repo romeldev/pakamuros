@@ -48,6 +48,30 @@ class SOPSolicitudController extends Controller
         isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
         isset($request->fechaInicio) && $query->whereDate('fecha_estimada_qx', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('fecha_estimada_qx', '<=', $request->fechaFin);
+
+        $query->when($request->BuscarPor == 'NroCuenta' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('atencion', function($query){
+                $query->where('IdCuentaAtencion', request()->BuscarTexto);
+            });
+        });
+        $query->when($request->BuscarPor == 'NumeroHistoria' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('paciente', function($query){
+                $query->where('NroDocumento', request()->BuscarTexto);
+            });
+        });
+
+        $query->when($request->BuscarPor == 'NumeroArchivo' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('paciente', function($query){
+                $query->where('NroHistoriaClinica', request()->BuscarTexto);
+            });
+        });
+        $query->when($request->BuscarPor == 'ApellidosNombres' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('paciente', function($query){
+                $name = str_replace(' ', '', trim(request()->BuscarTexto));
+                $query->whereRaw("RTRIM(CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre)) like '%$name%'");
+            });
+
+        });
         //orderby
         ($request->OrderBy == 'FechaEstimadaQxAsc') && $query->orderBy('fecha_estimada_qx', 'ASC');
         ($request->OrderBy == 'FechaEstimadaQxDesc') && $query->orderBy('fecha_estimada_qx', 'DESC');
@@ -87,7 +111,7 @@ class SOPSolicitudController extends Controller
             $pdf = mpdfclass($pdf_config);
             $pdf->loadHeaderView('pdf.common.header_landscape');
 
-            $html = view('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
+            $html = view('centroquirurgico::pdf.salaOperacion.solicitud-deprecated', compact('solicitud'));
             $pdf->loadHTML($html);
             $pdf->loadHTML('<pagebreak>');
             $pdf->loadHTML($html);
