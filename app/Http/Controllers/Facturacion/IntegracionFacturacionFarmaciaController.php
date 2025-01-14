@@ -449,7 +449,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
             CURLOPT_POSTFIELDS => $jsonToSend,
             CURLOPT_HTTPHEADER => array(
                 'Content-Type: application/json',
-                "Authorization: Bearer zzz$keyAutorization"
+                "Authorization: Bearer $keyAutorization"
             ),
         ));
 
