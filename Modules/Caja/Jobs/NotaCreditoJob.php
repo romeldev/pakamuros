@@ -4,6 +4,7 @@ namespace Modules\Caja\Jobs;
 
 use App\Http\Controllers\Facturacion\IntegracionFacturacionController;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionFarmaciaController;
+use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\SerializesModels;
@@ -38,6 +39,11 @@ class NotaCreditoJob implements ShouldQueue
     public function handle()
     {
         try {
+            $control = HGJFacturacionElectronicaControl::query()
+                ->where('IdDevolucion', $this->IdDevolucion)
+                ->where('tipo_operacion', 2)
+                ->first();
+
             $devolucion = CajaDevoluciones::find($this->IdDevolucion);
             $comprobante = $devolucion->comprobante;
             if ($comprobante->idFarmacia) {
@@ -49,19 +55,18 @@ class NotaCreditoJob implements ShouldQueue
             if (gettype($respuestaJSON) === "integer") {
                 $respuestaJSON = (string) $respuestaJSON;
             }
-            $objFacturacionControl = $devolucion->control;
-            $objFacturacionControl->respuesta = (string) $respuestaJSON;
-            $objFacturacionControl->enviado = 1;
+            $control->respuesta = (string) $respuestaJSON;
+            $control->enviado = 1;
             if (($respuesta = json_decode($respuestaJSON)) && $respuesta->success) {
-                $objFacturacionControl->procesado = 1;
+                $control->procesado = 1;
                 $respuesta->url = Parametro::findKey('FACTURACION.URL');
-                $objFacturacionControl->respuesta = json_encode($respuesta);
+                $control->respuesta = json_encode($respuesta);
                 $devolucion->external_id = $respuesta->data->external_id;
                 $devolucion->save();
             }
-            $objFacturacionControl->save();
+            $control->save();
         } catch (\Throwable $th) {
-            $objFacturacionControl->ErrorMsg   = $th->getMessage();
+            $control->ErrorMsg   = $th->getMessage();
             $this->failed($th);
         }
     }
