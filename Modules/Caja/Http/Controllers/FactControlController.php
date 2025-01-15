@@ -29,6 +29,7 @@ class FactControlController extends Controller
         // ->orWhereRaw("LEN(CAST(respuesta AS VARCHAR(MAX))) = 0")
         ->orderBy('id', 'asc')
         ->get();
+        // dd($data->toArray());
         $data->each(function ($item) {
             if ($item->respuesta != '' && isset($respuesta->success) && $respuesta->success) {
                 $respuesta = $item->respuesta;
