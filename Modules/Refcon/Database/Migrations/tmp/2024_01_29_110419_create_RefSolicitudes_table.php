@@ -13,6 +13,8 @@ class CreateRefSolicitudesTable extends Migration
      */
     public function up()
     {
+        // dd('RefSolicitudes');
+
         Schema::create('RefSolicitudes', function (Blueprint $table) {
             $table->id('IdSolicitud');
             $table->string('Tipo', 1);    // R = Referencia, C = Contrareferencia

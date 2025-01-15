@@ -280336,12 +280336,6 @@ var render = function render() {
       Atencion: _vm.atencion,
       Egreso: _vm.atencion.Egreso
     }
-  }), _vm._v(" "), _c("BtnContrareferencia", {
-    staticClass: "mt-3",
-    attrs: {
-      IdCuenta: _vm.atencion.IdCuenta,
-      Contrareferencia: _vm.contrareferencia
-    }
   })], 1)], 1);
 };
 var staticRenderFns = [];

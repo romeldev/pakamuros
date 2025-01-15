@@ -14,6 +14,7 @@ use Modules\Refcon\Models\SolicitudPaciente;
 use Modules\Refcon\Models\SolicitudResponsable;
 use Modules\Refcon\Models\SolicitudTratamiento;
 use App\SIGH\Models\ConsultaExterna\Establecimiento;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Refcon\Models\Maestro\TipoAtencion;
 use Modules\Refcon\Models\Maestro\TipoEnvio;
 use Modules\Refcon\Models\Maestro\TipoRegistro;
@@ -73,11 +74,13 @@ class ContrareferenciaBuilder
 
         $ipressOrigen = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
 
-        $upssOrigen = $this->atencion->ServicioEgreso->Especialidad->ServicioCatalogo;
+        // $CodigoUpssOrigen = $this->atencion->ServicioEgreso->Especialidad->ServicioCatalogo->CodigoSuSalud;
 
-        // $codigoUps = $atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? '220000'
-        //     : ($atencion->IdTipoServicio==TipoServicio::EMERGENCIA? '230000'
-        //     : ($atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION? '240000': null));
+        $CodigoUpssOrigen = $this->atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? '220000'
+            : ($this->atencion->IdTipoServicio==TipoServicio::EMERGENCIA? '230000'
+            : ($this->atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION? '240000': null));
+
+        // dd($CodigoUpssOrigen);
 
         $referenciaRefcon = $this->findReferenciaRefcon();
 
@@ -87,7 +90,7 @@ class ContrareferenciaBuilder
         $model->CodigoTipoEnvio = TipoEnvio::CONTRAREFERENCIA;
         $model->FechaRegistro = now();
         $model->CodigoIpressOrigen = $ipressOrigen? $ipressOrigen->CodigoSusalud : null;
-        $model->CodigoUpssOrigen = $upssOrigen? $upssOrigen->CodigoSuSalud : null;
+        $model->CodigoUpssOrigen = $CodigoUpssOrigen;
         $model->CodigoCondicion = null;
         $model->CodigoMotivo = null;
         $model->CodigoCalificacion = null;
@@ -97,8 +100,8 @@ class ContrareferenciaBuilder
         if($referenciaRefcon) {
             $model->IdReferenciaOrigen = $referenciaRefcon->IdReferencia;
             $model->NroReferenciaOrigen = $referenciaRefcon->NumeroReferencia;
-            $model->CodigoIpressDestino = $referenciaRefcon->CodigoEstabOrigen; // se devuelve al establecimiento que origino la referencia
-            $model->CodigoUpssDestino = $referenciaRefcon->CodigoUpsOrigen; // se devuelve a la ups que origino la referencia
+            $model->CodigoIpressDestino = $referenciaRefcon->CodigoIpressOrigen; // se devuelve al establecimiento que origino la referencia
+            $model->CodigoUpssDestino = $referenciaRefcon->CodigoUpssOrigen; // se devuelve a la ups que origino la referencia
             // $model->CodigoEspecialidad = $referenciaRefcon->CodigoEspecialidad; // Especialidad que devuelve la referencia (asigna el medico)
         }
 
@@ -210,9 +213,10 @@ class ContrareferenciaBuilder
         $consultaReferencias = (new ServicioRefcon())->consultaReferenciaPaciente($CodigoEstab, $IdTipoDocumento, $NroDocumento);
         $referenciasOrigen = collect($consultaReferencias['data']?? []);
 
-        $referenciaOrigen = $referenciasOrigen->filter(function($item) {
 
-            $_ipress = (int) $item->CodigoEstabOrigen;
+        $referenciaOrigen = $referenciasOrigen->filter(function($item, $key) {
+
+            $_ipress = (int) $item->CodigoIpressOrigen;
             $_numero = $item->NumeroReferencia;
             $_parts = explode('-', $_numero);
             $_correlativo = (int) end($_parts);
@@ -230,6 +234,7 @@ class ContrareferenciaBuilder
             //     'numero' => $numero,
             //     'correlativo' => $correlativo,
             // ]);
+
             return $_ipress===$ipress && $_correlativo===$correlativo;
         })->first();
 

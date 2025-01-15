@@ -23,11 +23,11 @@
                 :Egreso="atencion.Egreso"
             />
 
-            <BtnContrareferencia
+            <!-- <BtnContrareferencia
                 class="mt-3"
                 :IdCuenta="atencion.IdCuenta"
                 :Contrareferencia="contrareferencia"
-            />
+            /> -->
         </v-col>
     </v-row>
 </template>

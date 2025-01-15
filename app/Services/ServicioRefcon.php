@@ -130,7 +130,6 @@ class ServicioRefcon
 
 	public function consultaReferenciaPaciente($CodEstabDestino, $IdTipoDocumento, $NroDocumento)
 	{
-
 		// dd([
 		// 	'CodEstabDestino' => $CodEstabDestino,
 		// 	'IdTipoDocumento' => $IdTipoDocumento,
@@ -140,7 +139,6 @@ class ServicioRefcon
 		$slug = 'refcon/integracion/v1.0/referencia/consultaReferenciaPaciente';
 
 		$url = $this->urlIntegra.'/'.$slug;
-
 
 		$data = [
 			'establecimientoDestino' => fill($CodEstabDestino, '0', 8),

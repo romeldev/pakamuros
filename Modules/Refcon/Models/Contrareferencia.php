@@ -4,6 +4,7 @@ namespace Modules\Refcon\Models;
 
 use App\Services\ServicioRefcon;
 use Modules\Refcon\Models\Maestro\Estado;
+use Modules\Refcon\Services\RefconService;
 use Modules\Refcon\Services\Reporter;
 use Modules\Reporte\Traits\ReporteHojaContrareferencia;
 
@@ -194,10 +195,26 @@ class Contrareferencia extends Solicitud {
     public function enviar()
     {
         $trama = $this->buildTramaJson();
+        $service = new RefconService(false);
+        $service->saveContrareferencia($trama);
+        // $res = $servicio->generarContrareferencia($trama);
 
-        dd('listo para enviar trama de contrareferencia', $trama);
+        if($res['success']){
+            $data = $res['data'];
+            $this->NroContrareferencia = $data['nro_contrareferencia'];
+            $this->ResEnvio = $res;
+            $this->FechaEnvio = now();
+            $this->IdEstado = Estado::PENDIENTE;
+            $this->save();
+        }
+        return $res;
+    }
+
+    public function enviarReal()
+    {
+        $trama = $this->buildTramaJson();
         $servicio = new ServicioRefcon();
-        $res = $servicio->generarContrareferencia($trama);
+        // $res = $servicio->generarContrareferencia($trama);
 
         if($res['success']){
             $data = $res['data'];
