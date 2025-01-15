@@ -31,7 +31,7 @@ class FactControlController extends Controller
             ->get();
 
         $data->each(function ($item) {
-            if (($respuesta = $item->respuesta) && $respuesta != '' && gettype($respuesta) == 'object') {
+            if (($respuesta = $item->respuesta) && gettype($respuesta) == 'object') {
                 if ($respuesta->success) {
                     $item->procesado = 1;
                     $item->enviado = 1;
