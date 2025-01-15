@@ -25,17 +25,21 @@ class FactControlController extends Controller
     public function store()
     {
         $data = HGJFacturacionElectronicaControl::where('enviado', 0)
-        ->orWhere('procesado', 0)
-        // ->orWhereRaw("LEN(CAST(respuesta AS VARCHAR(MAX))) = 0")
-        ->orderBy('id', 'asc')
-        ->get();
-        // dd($data->toArray());
+            ->orWhere('procesado', 0)
+            // ->orWhereRaw("LEN(CAST(respuesta AS VARCHAR(MAX))) = 0")
+            ->orderBy('id', 'asc')
+            ->get();
+
         $data->each(function ($item) {
-            if ($item->respuesta != '' && isset($respuesta->success) && $respuesta->success) {
-                $respuesta = $item->respuesta;
-                $item->procesado = 1;
-                $item->enviado = 1;
-                $item->save();
+            if (($respuesta = $item->respuesta) && $respuesta != '' && gettype($respuesta) == 'object') {
+                if ($respuesta->success) {
+                    $item->procesado = 1;
+                    $item->enviado = 1;
+                    $item->save();
+                }
+                if (\Illuminate\Support\Str::contains($respuesta->message, "ya se encuentra registrado")) {
+                    $item->requestStatus();
+                }
             } else {
                 if ($item->tipo_operacion == 2) {
                     $job = new NotaCreditoJob($item->IdDevolucion);
