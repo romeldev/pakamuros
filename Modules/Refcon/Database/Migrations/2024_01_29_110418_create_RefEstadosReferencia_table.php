@@ -23,6 +23,15 @@ class CreateRefEstadosReferenciaTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('RefReferenciasDiagnosticos');
+        Schema::dropIfExists('RefReferenciasResponsables');
+        Schema::dropIfExists('RefReferenciasTratamientos');
+        Schema::dropIfExists('RefReferenciasProcedimientos');
+        Schema::dropIfExists('RefReferenciasTransportes');
+        Schema::dropIfExists('RefReferenciasPacientes');
+        Schema::dropIfExists('RefReferenciasCitas');
+        Schema::dropIfExists('RefReferencias');
+        
         Schema::dropIfExists('RefEstadosReferencia');
     }
 }
