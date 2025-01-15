@@ -77,6 +77,7 @@ class HGJFacturacionElectronicaControl extends Model
 
     public function sendInvoice()
     {
+        if ($this->enviado && $this->procesado) return;
         $comprobante = CajaComprobantePago::find($this->idComprobantePago);
         if (!$comprobante) {
             $this->ErrorMsg   =  "Comprobante no encontrado";
@@ -102,7 +103,7 @@ class HGJFacturacionElectronicaControl extends Model
         } catch (\Throwable $th) {
             $this->ErrorMsg   = $th->getMessage();
             $this->save();
-            // throw $th;
+            throw $th;
         }
     }
 }
