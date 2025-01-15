@@ -53,6 +53,9 @@ export default {
 
         otrasActividades: [],
         otrasActividadesLoaded: false,
+
+        contrareferencia: {},
+        contrareferenciaLoaded: false,
     },
 
     getters: {
@@ -161,6 +164,11 @@ export default {
             state.atencion[prop] = value
         },
 
+        SET_CONTRAREFERENCIA: (state, value={}) => {
+            state.contrareferencia = value
+            state.contrareferenciaLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -230,7 +238,6 @@ export default {
                 url: `/externa/atenciones/${IdAtencion}`,
                 method: 'GET',
             }).then( data => {
-                commit('SET_ATENCION', data)
                 commit('SET_CONSULTA', data.Consulta)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
@@ -245,6 +252,12 @@ export default {
                 commit('SET_ODONTO_EVALUACION', data.OdontoEvaluacion)
 
                 commit('SET_ACTIVIDADES', data.OtrasActividades) //His
+
+                commit('SET_CONTRAREFERENCIA', data.Contrareferencia)
+                delete data.Contrareferencia
+
+                commit('SET_ATENCION', data)
+
             })
         },
         //Para Farmacia e Insumos

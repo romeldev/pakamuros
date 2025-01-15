@@ -16,11 +16,10 @@ class SolicitudCitaResource extends JsonResource
     {
         return [
             'IdSiaSis' => $this->IdSiaSis,
-            'IdFinanciador' => $this->IdFinanciador,
-            'IdTipoSeguro' => $this->IdTipoSeguro,
+            'CodigoFinanciador' => $this->CodigoFinanciador,
+            'CodigoSeguro' => $this->CodigoSeguro,
             'NroSeguro' => $this->NroSeguro,
             'FechaVenceSeguro' => $this->FechaVenceSeguro,
-            'IdSolicitud' => $this->IdSolicitud,
             
             'ResumenAnamnesis' => $this->ResumenAnamnesis,
             'ResumenExamenFisico' => $this->ResumenExamenFisico,
