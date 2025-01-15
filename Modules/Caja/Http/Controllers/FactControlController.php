@@ -25,14 +25,15 @@ class FactControlController extends Controller
     public function store()
     {
         $data = HGJFacturacionElectronicaControl::where('enviado', 0)
+        ->orWhere('procesado', 0)
+        // ->orWhereRaw("LEN(CAST(respuesta AS VARCHAR(MAX))) = 0")
         ->orderBy('id', 'asc')
         ->get();
+        // dd($data->toArray());
         $data->each(function ($item) {
-            if (isset($item->respuesta)) {
+            if ($item->respuesta != '' && isset($respuesta->success) && $respuesta->success) {
                 $respuesta = $item->respuesta;
-                if (isset($respuesta->success) && $respuesta->success) {
-                    $item->procesado = 1;
-                }
+                $item->procesado = 1;
                 $item->enviado = 1;
                 $item->save();
             } else {
@@ -40,6 +41,7 @@ class FactControlController extends Controller
                     $job = new NotaCreditoJob($item->IdDevolucion);
                     dispatch($job);
                 } else {
+                    // $item->sendInvoice();
                     $job = new ComprobantePagoJob($item->idComprobantePago);
                     dispatch($job);
                 }

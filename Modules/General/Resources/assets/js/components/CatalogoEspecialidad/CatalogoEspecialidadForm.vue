@@ -44,16 +44,16 @@
                             :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
-                    <!-- IdEspecialidadRefcon -->
+                    <!-- CodigoProfesionRefcon -->
                     <v-col cols="12">
                         <v-autocomplete dense outlined
-                            :items="meta.especialidadesRefcon"
+                            :items="meta.profesionesRefcon"
                             label="Codigo (REFCON)"
-                            v-model="form.IdEspecialidadRefcon"
+                            v-model="form.CodigoProfesionRefcon"
                             hide-details="auto"
                             :loading="loadingMeta"
-                            :error="form.errors.has('IdEspecialidadRefcon')"
-                            :error-messages="form.errors.get('IdEspecialidadRefcon')"
+                            :error="form.errors.has('CodigoProfesionRefcon')"
+                            :error-messages="form.errors.get('CodigoProfesionRefcon')"
                             :readonly="readonly"
                             :clearable="clearable"
                         ></v-autocomplete>
@@ -104,14 +104,14 @@ export default {
                 IdEspecialidad: null,
                 Descripcion: null,
                 IdEspecialidadSis: null,
-                IdEspecialidadRefcon: null,
+                CodigoProfesionRefcon: null,
             }),
 
             action: null,
 
             meta: {
                 especialidadesSis: [],
-                especialidadesRefcon: [],
+                profesionesRefcon: [],
             },
             loadingMeta: false,
             loadedMeta: false,
