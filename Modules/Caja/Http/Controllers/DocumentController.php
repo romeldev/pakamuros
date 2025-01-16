@@ -36,7 +36,6 @@ class DocumentController extends Controller
 {
     public function store(ComprobanteStoreRequest $request)
     {
-        dd($request->all());
         $totalDetalles = array_sum(array_column($request->detalles, 'Total'));
         $totalCal = $totalDetalles - ($request->PagoCuenta ?? 0);
         $totalCal -= ($request->Exoneraciones ?? 0);
