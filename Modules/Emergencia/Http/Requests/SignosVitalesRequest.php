@@ -28,7 +28,7 @@ class SignosVitalesRequest extends FormRequest
             'IdIngreso' => ['required'],
             'Temp' => ['required', 'numeric' ],
             'Peso' => ['required', 'numeric' ],
-            'Talla' => ['required', 'numeric' ],
+            'Talla' => ['required', 'integer' ],
             'Pulso' => ['required', 'integer' ],
             'Sato2' => ['required', 'numeric' ],
             'Fc' => ['required', 'integer' ],
