@@ -36,7 +36,7 @@ trait ReporteHosp
 
         $solicitud = $this;
         $solicitud = (new HospSolicResource($solicitud))->resolve();
-        $fechaImpresion = date('d/m/Y').' '.  date('H:i A');
+        //$fechaImpresion = date('d/m/Y').' '.  date('H:i A');
         $pdf_config = ["margin_top" => 25, "margin_bottom" => 15];
 
         $pdf = \App::make('snappy.pdf.wrapper');
@@ -56,7 +56,7 @@ trait ReporteHosp
         $pdf->setOption('enable-smart-shrinking', true);
         $pdf->setOption('margin-bottom', '20mm');
         $pdf->setOption('footer-left', '');
-        $pdf->setOption('footer-center', $fechaImpresion );
+        //$pdf->setOption('footer-center', $fechaImpresion );
         $pdf->loadHTML($html);
 
         if(!$output) {

@@ -59,6 +59,7 @@ class HospSolicResource extends JsonResource
 
             'FuenteFinanciamiento'  => $this->atencion->fuenteFinanciamiento->Descripcion,
             'Sexo'                  => $paciente->tipoSexo->Descripcion,
+            'Firma'                 => $this->reporteSolicitudHosp,
         ];
     }
 }

@@ -94,7 +94,7 @@
                                 </v-icon></v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item v-if="barItem('KH.OH', 'Modificar')"
+                            <v-list-item v-if="barItem('KH.OH', 'Modificar') && !item.Firma?.IdDoc"
                                 @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary"> mdi-pencil </v-icon>
@@ -116,13 +116,15 @@
                                 </v-list-item-title>
                                 <v-list-item-action>
                                     <BtnFormato title="Firmar Solicitud"
-                                                tipoReporte="SOLICITUD_HOSP"
-                                                :idReporte="item.id"
-                                                pageSize="A5"
-                                                url="solicitud-hosp"/>
+                                        :item="item"
+                                        tipoReporte="SOLICITUD_HOSP"
+                                        pageSize="A5"
+                                        url="solicitud-hosp"
+                                        @submited=submited
+                                    />
                                 </v-list-item-action>
                             </v-list-item>
-                            <v-list-item v-if="barItem('KH.OH', 'Eliminar')"
+                            <v-list-item v-if="barItem('KH.OH', 'Eliminar') && !item.Firma?.IdDoc"
                                 @click="$refs.frmRef.openForm({ action: 'delete', item: item })">
                                 <v-list-item-title class="error--text">
                                     <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>
@@ -227,6 +229,12 @@ export default {
         getData() {
             this.$refs.dataTable.getRecords();
         },
+        submited(item){
+            const data = this.$refs.dataTable.records
+            const index = data.findIndex(x => x.id==item.id)
+            if(index >=0 ) this.$refs.dataTable.records.splice(index, 1, item)
+            else this.$toast('error', 'No se encontró registro') 
+        }
     },
 };
 </script>

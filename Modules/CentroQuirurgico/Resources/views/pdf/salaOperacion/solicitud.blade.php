@@ -1,41 +1,57 @@
 <html>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
 
 <body>
     @php
         $solicitud = needle($solicitud);
     @endphp
-    <h2 class="text-center"><strong>SOLICITUD SALA DE OPERACIONES {{--N°  $solicitud->id --}}</strong></h2>
+    <h3 class="text-center"><strong>SOLICITUD SALA DE OPERACIONES N° {{ $solicitud->id }}</strong></h3>
     <div style="width: 100%">
-        <table width="100%" class="mt-2">
-            <tr>
-                <td> <span class="text-bold">FECHA CQX:</span> {{ $solicitud->FechaEstimadaQ }}</td>
-                <td><span class="text-bold">N° Historia Clínica:</span> {{ $solicitud->NroDocumento }}</td>
-                <td><span class="text-bold">Financiamiento:</span> {{ $solicitud->FuenteFinanciamiento }}</td>
-            </tr>
-            <tr>
-                <td><span class="text-bold">CONS. PROCEDE:</span> {{ $solicitud->Servicio }}</td>
-                <td><span class="text-bold">TIPO CIRUGÍA:</span> {{ $solicitud->TipoCirugia }}</td>
-                <!--td><span class="text-bold">SIS:</span> {{ $solicitud->SIS }}</td-->
-                <td><span class="text-bold">EDAD:</span> {{ $solicitud->EdadText }}</td>   
-            </tr>
-            <tr>
-                <td><span class="text-bold">PACIENTE:</span> {{ $solicitud->ApellidosNombres }}</td>
-                <td><span class="text-bold">SEXO:</span> {{ $solicitud->Sexo }}</td>
-                
-            </tr>
-        </table>    
+        <svg viewBox="0 0 1900 150" preserveAspectRatio="none">
+            <style>
+                .font-bold {
+                    font-weight: bold;
+                }
+            </style>
+            <rect id="check" x="1130" y="45" width="50" height="40" stroke="black" fill="white" />
+            <use xlink:href="#check" transform="translate(250 0)" />
+            <use xlink:href="#check" transform="translate(630 0)" />
+            <text>
+                <tspan y="30" font-size="30" font-weight="bold">FECHA CQX:</tspan>
+                <tspan x="600" y="30" font-size="30" font-weight="bold">N°ARCHIVO:</tspan>
+                <tspan x="1300" y="30" font-size="30" font-weight="bold">SIS:</tspan>
+                <tspan x="0" y="80" font-size="30" font-weight="bold">SERV.PROCEDE:</tspan>
+                <tspan x="900" y="80" font-size="30" font-weight="bold">EMERGENCIA:</tspan>
+                <tspan x="1200" y="80" font-size="30" font-weight="bold">ELECTIVA:</tspan>
+                <tspan x="1450" y="80" font-size="30" font-weight="bold">CIRUGIA DIA/PROC:</tspan>
+                <tspan x="0" y="130" font-size="30" font-weight="bold">PACIENTE:</tspan>
+                <tspan x="1300" y="130" font-size="30" font-weight="bold">EDAD:</tspan>
+            </text>
+            <text>
+                <tspan x="250" y="30" font-size="30">{{ $solicitud->FechaEstimadaQxFmt }}</tspan>
+                <tspan x="800" y="30" font-size="30">{{ $solicitud->NroHistoriaClinica }}</tspan>
+                <tspan x="1400" y="30" font-size="30">{{ $solicitud->SIS }}
+                </tspan>
+                <tspan x="250" y="80" font-size="30">{{ $solicitud->Servicio }}</tspan>
+                @if ($solicitud->EsEmergencia)
+                    <tspan x="1140" y="80" font-size="30" font-weight="bold">X</tspan>
+                @endif
+                @if ($solicitud->EsEmergencia !== null && !$solicitud->EsEmergencia)
+                    <tspan x="1395" y="80" font-size="30" font-weight="bold">X</tspan>
+                @endif
+                @if ($solicitud->EsEmergencia === null)
+                    <tspan x="1775" y="80" font-size="30" font-weight="bold">X</tspan>
+                @endif
+                <tspan x="250" y="130" font-size="30">{{ $solicitud->ApellidosNombres }}</tspan>
+                <tspan x="1400" y="130" font-size="30">{{ $solicitud->EdadText }}</tspan>
+            </text>
+        </svg>
     </div>
-    <br>
-    <table width="100%">
+    <table width="100%" class="mt-2">
         <thead>
-            <tr class="table-border">
+            <tr>
                 <th width="5%">#</th>
                 <th width="10%">CIE10</th>
-                <th>DIAGNÓSTICO</th>
+                <th>DIAGNOSTICO</th>
             </tr>
         </thead>
         <tbody>
@@ -48,12 +64,11 @@
             @endforeach
         </tbody>
     </table>
-    <br>
-    <table width="100%">
+    <table width="100%" class="mt-2">
         <thead>
-            <tr class="table-border">
+            <tr>
                 <th width="5%">#</th>
-                <th width="10%">CPMS</th>
+                <th width="10%">Codigo</th>
                 <th width="10%">CIE10</th>
                 <th width="5%">Tipo</th>
                 <th>INTERVENCIÓN QUIRÚRGICA</th>
@@ -74,7 +89,6 @@
             @endforeach
         </tbody>
     </table>
-    <br>
     @if (count($solicitud->Comorbilidades) > 0)
         <table width="100%" class="mt-2">
             <thead>
@@ -117,7 +131,7 @@
             </td>
             <td>
                 {{ $solicitud->Hemoglobina->Resultado }}
-                ({{isset($solicitud->Hemoglobina->FechaCreacion) ? \Carbon\Carbon::parse($solicitud->Hemoglobina->FechaCreacion)->format('d/m/Y H:i') : '' }})
+                ({{optional($solicitud->Hemoglobina)->FechaCreacion }})
             </td>
             <td>
                 <strong>GRUPO SANGUINEO:</strong>
@@ -125,7 +139,7 @@
             <td>
                 {{ $solicitud->GrupoSanguineo->Resultado }}
                 {{ $solicitud->FactorRH->Resultado }}
-                ({{ isset($solicitud->FactorRH->FechaCreacion) ? \Carbon\Carbon::parse($solicitud->FactorRH->FechaCreacion)->format('d/m/Y H:i') : '' }})
+                ({{ optional($solicitud->FactorRH)->FechaCreacion }})
             </td>
         </tr>
         <tr>
@@ -137,12 +151,29 @@
                 <strong>TIEMPO OPER:</strong>
             </td>
             <td>
-                {{ $solicitud->TiempoOperatorio }} Horas
+                {{ $solicitud->TiempoOperatorio }}
             </td>
         </tr>
-      
+        <tr>
+            <td colspan="2">
+                <svg viewBox="0 0 240 80">
+                    <line x1="0" y1="47" x2="230" y2="47" stroke="black"
+                        stroke-width="1px" stroke-dasharray="5,5" />
+                    <text x="10" y="60">{{ $solicitud->Usuario }}</text>
+                    <text x="10" y="75">FIRMA Y SELLO</text>
+                </svg>
+            </td>
+        </tr>
     </table>
 </body>
 
 </html>
+<style>
+    svg {
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 62rem;
+        height: 87rem;
+    }
 </style>

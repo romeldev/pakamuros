@@ -94,7 +94,7 @@ class SOPSolicitudController extends Controller
         return response()->json(SOPSolicitudShowResource::make($record));
     }
 
-    public function print(SOPSolicitud $solicitud, Request $request)
+    public function print(SOPSolicitud $solicitud, Request $request) // deprecated
     {
         $raw = $solicitud;
         $solicitud = (new SOPSolicitudShowResource($solicitud))->resolve();
@@ -112,7 +112,7 @@ class SOPSolicitudController extends Controller
             $pdf = mpdfclass($pdf_config);
             $pdf->loadHeaderView('pdf.common.header_landscape');
 
-            $html = view('centroquirurgico::pdf.salaOperacion.solicitud-deprecated', compact('solicitud'));
+            $html = view('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
             $pdf->loadHTML($html);
             $pdf->loadHTML('<pagebreak>');
             $pdf->loadHTML($html);

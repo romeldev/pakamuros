@@ -112,8 +112,6 @@
                                     <BtnFormato title="Firmar Solicitud"
                                         :item="item"
                                         tipoReporte="SOLICITUD_SOP"
-                                        :idDoc="item.Firma?.IdDoc"
-                                        :idReporte="item.id"
                                         pageSize="A5"
                                         url="solicitud-sop"
                                         @submited=submited

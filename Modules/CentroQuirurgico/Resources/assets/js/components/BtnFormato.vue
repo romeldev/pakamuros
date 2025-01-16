@@ -2,22 +2,22 @@
     <div>
         <v-btn-toggle>
             <v-btn
-                v-if="!idDoc"
+                v-if="!tieneFirma"
                 small
                 @click.stop="firmar"
                 :title="title"
-                :disabled="item.IdUsuario != $user().IdEmpleado"
+                :disabled="item.IdUsuario == $user().IdEmpleado"
                 color="orange"
                 style="min-width: 32px; padding: 0 8px;"
             >
                 <v-icon small color="white">mdi-draw</v-icon>
             </v-btn>
             <v-btn
-                v-if="idDoc"
+                v-if="tieneFirma"
                 small
                 @click.stop="anularFirma"
                 title="Anular Firma"
-                :disabled="item.IdUsuario != $user().IdEmpleado"
+                :disabled="item.IdUsuario == $user().IdEmpleado"
                 color="red"
                 style="min-width: 32px; padding: 0 8px;"
             >
@@ -40,10 +40,8 @@ export default {
 
     props: {
         item: { type: Object},
-        idDoc: { type: String},
         title: { type: String},
         tipoReporte: { type: String },
-        idReporte: { type: Number },
         url: { type: String },
         pageSize: { type: String, default : 'A4'},
         disabled: { type: Boolean, default: false}
@@ -84,8 +82,8 @@ export default {
             }
         },
 
-        _canFirmar(){
-            return !!this.idDoc
+        tieneFirma(){
+            return !!this.item.Firma.IdDoc
         }
 
         
@@ -108,7 +106,7 @@ export default {
                 token: {
                     meta: {
                         docs: [
-                            { TipoReporte: this.tipoReporte, IdReporte: this.item.IdReporte, Source: `${originUrl}/reporte/${this.url}/${this.item.IdReporte}` },
+                            { TipoReporte: this.tipoReporte, IdReporte: this.item.Firma.IdReporte, Source: `${originUrl}/reporte/${this.url}/${this.item.Firma.IdReporte}` },
                         ]
                     },
                     param: {
@@ -142,7 +140,7 @@ export default {
         async anular() {
             try {
                 this.deleting = true
-                const {data} = await axios.delete(`/firma/docs/${this.idDoc}`)
+                const {data} = await axios.delete(`/firma/docs/${this.item.Firma.IdDoc}`)
                 console.log('firma eliminada')
                 this.item.Firma.IdDoc = null
                 this.$emit("submited", this.item)

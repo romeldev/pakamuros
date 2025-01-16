@@ -15,7 +15,7 @@
         <tr>
             <td width="14%"><strong>PACIENTE:</strong></td>
             <td colspan="3">{{ $orden->Paciente }}</td>
-            <td width="15%"><strong>N° Historia Clinica:</strong></td>
+            <td width="15%"><strong>N° HISTORIA CLÍNICA:</strong></td>
             <td width="15%">{{ $orden->NroDocumento }}</td>
         </tr>
         <tr>
@@ -38,9 +38,9 @@
         </tr>
         <tr>
             <td><strong>FECHA HOSP.:</strong></td>
-            <td colspan="3">{{ $orden->HospDate }}</td>
+            <td colspan="3">{{ $orden->HospDate ? \Carbon\Carbon::parse($orden->HospDate)->format('d/m/Y H:i') : '' }}</td>
             <td><strong>FECHA CIRUGIA:</strong></td>
-            <td>{{ $orden->FechaEstimadaQx }}</td>
+            <td>{{ $orden->FechaEstimadaQx ? \Carbon\Carbon::parse($orden->FechaEstimadaQx)->format('d/m/Y') : '' }}</td>
         </tr>
         <tr>
             <td><strong>RESPONSABLE:</strong></td>
