@@ -106,7 +106,6 @@ class HGJFacturacionElectronicaControl extends Model
                 $objetoFacturador = new IntegracionFacturacionController();
             }
             $respuestaJSON = $objetoFacturador->newInvoice($this->idComprobantePago);
-            dd($respuestaJSON, $comprobante);
             $this->processHttpResponse($respuestaJSON);
 
         } catch (\Throwable $th) {
