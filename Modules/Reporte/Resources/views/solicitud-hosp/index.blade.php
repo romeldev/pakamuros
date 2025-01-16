@@ -15,7 +15,7 @@
         <tr>
             <td width="14%"><strong>PACIENTE:</strong></td>
             <td colspan="3">{{ $orden->Paciente }}</td>
-            <td width="15%"><strong>N° HISTORIA CLÍNICA:</strong></td>
+            <td width="18%"><strong>N° HISTORIA CLÍNICA:</strong></td>
             <td width="15%">{{ $orden->NroDocumento }}</td>
         </tr>
         <tr>
@@ -39,13 +39,13 @@
         <tr>
             <td><strong>FECHA HOSP.:</strong></td>
             <td colspan="3">{{ $orden->HospDate ? \Carbon\Carbon::parse($orden->HospDate)->format('d/m/Y H:i') : '' }}</td>
-            <td><strong>FECHA CIRUGIA:</strong></td>
+            <td><strong>FECHA CIRUGÍA:</strong></td>
             <td>{{ $orden->FechaEstimadaQx ? \Carbon\Carbon::parse($orden->FechaEstimadaQx)->format('d/m/Y') : '' }}</td>
         </tr>
         <tr>
             <td><strong>RESPONSABLE:</strong></td>
             <td colspan="3"> {{ $orden->Apoderado }} </td>
-            <td><strong>TELEFONO:</strong></td>
+            <td><strong>TELÉFONO:</strong></td>
             <td> {{ $orden->TelefonoApoderado }} </td>
         </tr>
     </table>
@@ -53,7 +53,7 @@
     <table width="100%">
         <thead>
             <tr>
-                <td colspan="3" class="title text-left text-bold">DIAGNOSTICOS</td>
+                <td colspan="3" class="title text-left text-bold">DIAGNÓSTICOS</td>
             </tr>
             <tr class="table-border">
                 <th width="5%">#</th>
@@ -71,20 +71,7 @@
             @endforeach
         </tbody>
     </table>
-    <!--table width="100%">
-        <tr>
-            <td width="60%" class="height-45"></td>
-            <td width="30%"></td>
-        </tr>
-        <tr>
-            <td></td>
-            <td class="border-top dotted text-center">{{ $orden->Especialista }}</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td class="text-center">FIRMA Y SELLO</td>
-        </tr>
-    </table-->
+
 </body>
 
 </html>
