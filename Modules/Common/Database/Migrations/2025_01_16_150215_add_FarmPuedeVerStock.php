@@ -1,11 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 use Modules\Common\Models\Permiso;
 
-class AddFarmPuedeVerVencidos extends Migration
+class AddFarmPuedeVerStock extends Migration
 {
     /**
      * Run the migrations.
@@ -16,7 +14,7 @@ class AddFarmPuedeVerVencidos extends Migration
     {
         Permiso::create([
             'IdPermiso' => Permiso::max('IdPermiso') + 1,
-            'Descripcion' => 'Farmacia - Puede ver medicamentos vencidos',
+            'Descripcion' => 'Farmacia - Puede ver stock de medicamentos',
             'Modulo' => 'Farmacia',
         ]);
     }
@@ -28,6 +26,6 @@ class AddFarmPuedeVerVencidos extends Migration
      */
     public function down()
     {
-        Permiso::where('Descripcion', 'Farmacia - Puede ver medicamentos vencidos')->delete();
+        Permiso::where('Descripcion', 'Farmacia - Puede ver stock de medicamentos')->delete();
     }
 }
