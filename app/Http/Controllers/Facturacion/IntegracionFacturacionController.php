@@ -32,6 +32,9 @@ class IntegracionFacturacionController extends Controller
     {
         //        $idCajaComprobantePago              = 1109;
         $objComprobante = CajaComprobantePago::find($idCajaComprobantePago);
+        // if(empty($objComprobante)){
+        //     throw new \Exception("No se ha encontrado el comprobante con el ID $idCajaComprobantePago");
+        // }
         $datosAdicales = $objComprobante->datoAdicional;
         if ($datosAdicales){
             $factDocIdReceptor = $datosAdicales->fact_doc_id_receptor;
