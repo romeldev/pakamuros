@@ -118,7 +118,7 @@ export default {
         icon: "gif-jeringuilla",
         permissions: "Ventas",
         form: new Form({
-            SeeMore: false,
+            SeeMore: true,
             hc: null,
             preventa: false,
             almacenId: null,
@@ -148,7 +148,7 @@ export default {
     }),
     computed: {
         ...mapState({
-            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
+            _almacenes: state => state.farmacia.maestras.meta.almacenes || [],
             financiamientos: state => state.farmacia.maestras.meta.financiamientos || [],
             vendedores: state => state.farmacia.maestras.meta.vendedores || [],
         }),
@@ -169,6 +169,9 @@ export default {
         apiUrl() {
             return this.form.preventa ? '/farmacia/preventa' : '/farmacia/venta';
         },
+        almacenes(){
+            return this._almacenes.filter(x => x.esFarmacia);
+        }
     },
     created() {
         this.getMaestras();
