@@ -10,6 +10,7 @@ use App\SIGH\Models\Common\Cama;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
+use Modules\Firma\Models\Doc;
 use Modules\Reporte\Traits\ReporteHosp;
 
 class HospSolicitud extends Model
@@ -91,6 +92,13 @@ class HospSolicitud extends Model
     public function cama_sgh()
     {
         return $this->belongsTo(Cama::class, 'cama_id');
+    }
+
+    public function firma()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'id')
+            ->where('TipoReporte', Doc::SOLICITUD_HOSP)
+            ->withDefault(['TipoReporte' => Doc::SOLICITUD_HOSP]);
     }
 
     public function getEdadTextAttribute()

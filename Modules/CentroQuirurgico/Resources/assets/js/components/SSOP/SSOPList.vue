@@ -58,6 +58,20 @@
         <v-card-text>
             <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="filters">
+                <template slot="IdCuentaAtencion" slot-scope="{ item }">
+                    <div class="d-flex align-center">
+                    {{ item.IdCuentaAtencion }}
+                    
+                        <v-icon color="firma" v-if="item.Firma.IdDoc" class="mr-2">mdi-seal-variant</v-icon>
+                        <BtnFormato title="Firmar Solicitud"
+                            :item="item"
+                            tipoReporte="SOLICITUD_SOP"
+                            pageSize="A5"
+                            url="solicitud-sop"
+                            @submited=submited
+                        />
+                    </div>
+                </template>
                 <template slot="paciente_text" slot-scope="{ item }">
                     {{ item.paciente_text | capitalize }}
                 </template>
@@ -90,7 +104,6 @@
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
-                                ACCIONES
                                 <v-icon right>
                                     mdi-arrow-down-drop-circle-outline
                                 </v-icon></v-btn>
@@ -108,15 +121,6 @@
                                     <v-icon left x-small color="success"> mdi-printer </v-icon>
                                     IMPRIMIR SOLICITUD
                                 </v-list-item-title>
-                                <v-list-item-action>
-                                    <BtnFormato title="Firmar Solicitud"
-                                        :item="item"
-                                        tipoReporte="SOLICITUD_SOP"
-                                        pageSize="A5"
-                                        url="solicitud-sop"
-                                        @submited=submited
-                                        />
-                                </v-list-item-action>
                             </v-list-item>
                             <v-list-item @click="print(item, 'consentimiento')">
                                 <v-list-item-title class="success--text">
@@ -230,7 +234,10 @@ export default {
         submited(item){
             const data = this.$refs.dataTable.records
             const index = data.findIndex(x => x.id==item.id)
-            if(index >=0 ) this.$refs.dataTable.records.splice(index, 1, item)
+            if(index >=0 ){
+                let updatedItem = { ...item }
+                this.$refs.dataTable.records.splice(index, 1, updatedItem)
+            } 
             else this.$toast('error', 'No se encontró registro') 
         }
     }

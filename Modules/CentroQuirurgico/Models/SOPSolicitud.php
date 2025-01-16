@@ -221,6 +221,13 @@ class SOPSolicitud extends Model
         return $this->belongsTo(User::class, 'usuario_id');
     }
 
+    public function firma()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'id')
+            ->where('TipoReporte', Doc::SOLICITUD_SOP)
+            ->withDefault(['TipoReporte' => Doc::SOLICITUD_SOP]);
+    }
+
     public function saveData($data): Self
     {
         $this->usuario_id = $data['UsuarioId'] ?? auth()->id();

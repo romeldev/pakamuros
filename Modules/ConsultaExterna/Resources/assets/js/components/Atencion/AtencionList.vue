@@ -87,6 +87,10 @@
                 hide-default-footer
                 mobile-breakpoint="0"
             >
+                <template v-slot:[`item.IdCuentaAtencion`]="{ item }" >
+                    {{ item.IdCuentaAtencion }}
+                    <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
+                </template>
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                 </template>

@@ -38,7 +38,7 @@ class SOPSolicitudListResource extends JsonResource
             'fecha_estimada_qx'     => $this->fecha_estimada_qx,
             'created_at'            => dateFormat($this->created_at, 'Y-m-d H:i:s'),
             'updated_at'            => $this->updated_at,
-            'Firma'                 => $this->reporteSolicitudSop,
+            'Firma'                 => FirmaResource::make($this->firma),
             'IdUsuario'             => $this->usuario_id,
         ];
     }

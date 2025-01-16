@@ -2,22 +2,20 @@
     <div>
         <v-btn-toggle>
             <v-btn
-                v-if="!tieneFirma"
-                small
+                v-if="!estaFirmado && item.IdUsuario == $user().IdEmpleado"
+                x-small
                 @click.stop="firmar"
                 :title="title"
-                :disabled="item.IdUsuario == $user().IdEmpleado"
-                color="orange"
+                color="firma"
                 style="min-width: 32px; padding: 0 8px;"
             >
                 <v-icon small color="white">mdi-draw</v-icon>
             </v-btn>
             <v-btn
-                v-if="tieneFirma"
-                small
+                v-if="estaFirmado && item.IdUsuario == $user().IdEmpleado"
+                x-small
                 @click.stop="anularFirma"
                 title="Anular Firma"
-                :disabled="item.IdUsuario == $user().IdEmpleado"
                 color="red"
                 style="min-width: 32px; padding: 0 8px;"
             >
@@ -43,6 +41,7 @@ export default {
         title: { type: String},
         tipoReporte: { type: String },
         url: { type: String },
+        icon: { type: Boolean, default: false },
         pageSize: { type: String, default : 'A4'},
         disabled: { type: Boolean, default: false}
     },
@@ -82,8 +81,8 @@ export default {
             }
         },
 
-        tieneFirma(){
-            return !!this.item.Firma.IdDoc
+        estaFirmado(){
+            return this.item.Firma.EstaFirmado
         }
 
         
@@ -94,6 +93,7 @@ export default {
         handleSignatureOk({docs}) {
             const IdDoc = docs[0].IdDoc
             this.item.Firma.IdDoc = IdDoc
+            this.item.Firma.EstaFirmado = true            
             this.$emit("submited", this.item)
         },
 
@@ -143,6 +143,7 @@ export default {
                 const {data} = await axios.delete(`/firma/docs/${this.item.Firma.IdDoc}`)
                 console.log('firma eliminada')
                 this.item.Firma.IdDoc = null
+                this.item.Firma.EstaFirmado = false
                 this.$emit("submited", this.item)
                 this.$toast('success', "Firma anulada")
             } catch (error) {

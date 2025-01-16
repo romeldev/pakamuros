@@ -100,6 +100,7 @@ class SolicitudController extends Controller
             'diagnosticosPivot.diagnostico',
             'atencion.fuenteFinanciamiento',
             'paciente.tipoSexo',
+            'firma',
         ])
             ->withCount('solicitudesSalaOperacion')
             ->when($request->BuscarTexto, function ($query, $value) use ($request) {

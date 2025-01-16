@@ -3,6 +3,7 @@
 namespace Modules\Hospitalizacion\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\CentroQuirurgico\Http\Resources\FirmaResource;
 
 class HospSolicResource extends JsonResource
 {
@@ -59,7 +60,7 @@ class HospSolicResource extends JsonResource
 
             'FuenteFinanciamiento'  => $this->atencion->fuenteFinanciamiento->Descripcion,
             'Sexo'                  => $paciente->tipoSexo->Descripcion,
-            'Firma'                 => $this->reporteSolicitudHosp,
+            'Firma'                 => FirmaResource::make($this->firma),
         ];
     }
 }

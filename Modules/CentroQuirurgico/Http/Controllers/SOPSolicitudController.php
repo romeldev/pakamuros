@@ -42,7 +42,7 @@ class SOPSolicitudController extends Controller
             'servicio',
             'especialista',
             'atencion',
-            //'reporteSolicitudHosp',
+            'firma',
         ]);
         isset($request->user_id) && $query->where('especialista_id', $request->user_id);
         isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
