@@ -3,7 +3,10 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Distrito;
+use Modules\Refcon\Models\Maestro\Documento;
+use Modules\Refcon\Models\Maestro\Sexo;
 
 class SolicitudPaciente extends ModelBase {
 
@@ -16,56 +19,57 @@ class SolicitudPaciente extends ModelBase {
     protected $fillable = [
         'IdSolicitud',
         'IdPaciente',
-        'IdTipoDocumento',
+        'CodigoDocumento',
         'NroDocumento',
         'NroHistoria',
         'ApellidoMaterno',
         'ApellidoPaterno',
         'Nombres',
-        'IdTipoSexo',
+        'CodigoSexo',
         'FechaNacimiento',
         'Direccion',
-        'IdDistritoActual',
-        'IdDistritoReniec',
+        'UbigeoActual',
+        'UbigeoReniec',
         'Celular',
     ];
 
     protected $casts = [
         'IdSolicitud' => 'integer',
         'IdPaciente' => 'integer',
-        'IdTipoDocumento' => 'integer',
-        'IdTipoSexo' => 'integer',
-        'FechaNacimiento' => 'date',
-        'IdDistritoActual' => 'integer',
-        'IdDistritoReniec' => 'integer',
+        'FechaNacimiento' => 'datetime',
     ];
+
+    public function paciente()
+    {
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
+    }
 
     public function distritoActual()
     {
-        return $this->belongsTo(Distrito::class, 'IdDistritoActual', 'IdDistrito')->withDefault();
+        return $this->belongsTo(Distrito::class, 'UbigeoActual', 'IdDistrito')->withDefault();
     }
 
     public function distritoReniec()
     {
-        return $this->belongsTo(Distrito::class, 'IdDistritoReniec', 'IdDistrito')->withDefault();
+        return $this->belongsTo(Distrito::class, 'UbigeoReniec', 'IdDistrito')->withDefault();
     }
-
-    public function tipoSexo()
+    
+    public function documento()
     {
-        return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+        return $this->belongsTo(Documento::class, 'CodigoDocumento', 'Codigo')->withDefault();
     }
 
-    public function tipoDocumento()
+    public function sexo()
     {
-        return $this->belongsTo(TipoDocumento::class, 'IdTipoDocumento', 'IdTipoDocumento')->withDefault();
+        return $this->belongsTo(Sexo::class, 'CodigoSexo', 'Codigo')->withDefault();
     }
-
 
     public function getDistritoReniecDescripcionAttribute()
     {
         $value = $this->DistritoReniec->Nombre.'/'.$this->DistritoReniec->Provincia->Nombre.'/'.$this->DistritoReniec->Provincia->Departamento->Nombre;
         return strtoupper($value);
     }
+    
     public function getDistritoActualDescripcionAttribute()
     {
         $value = $this->DistritoActual->Nombre.'/'.$this->DistritoActual->Provincia->Nombre.'/'.$this->DistritoActual->Provincia->Departamento->Nombre;
@@ -98,6 +102,4 @@ class SolicitudPaciente extends ModelBase {
         }
         return trim($edadText);
     }
-
 }
-

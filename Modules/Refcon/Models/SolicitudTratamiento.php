@@ -3,6 +3,8 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
+use Modules\Refcon\Models\Maestro\Medicamento;
+use Modules\Refcon\Models\Maestro\Unidad;
 
 class SolicitudTratamiento extends ModelBase {
 
@@ -13,34 +15,32 @@ class SolicitudTratamiento extends ModelBase {
     public $timestamps = false;
 
     protected $fillable = [
-        'Numero',
         'IdSolicitud',
+        'Numero',
         'Codigo',
         'Cantidad',
         'Frecuencia',
         'Periodo',
-        'IdUnidadTiempo',
+        'CodigoUnidad',
         'CodigoDx',
         'NumeroDx',
     ];
 
     protected $casts = [
-        'Numero' => 'integer',
         'IdSolicitud' => 'integer',
+        'Numero' => 'integer',
         'Cantidad' => 'integer',
         'Periodo' => 'integer',
-        'IdUnidadTiempo' => 'integer',
         'NumeroDx' => 'integer',
     ];
 
     public function medicamento()
     {
-        return $this->hasOne(CatalogoMedicamento::class, 'Codigo', 'Codigo')->withDefault();
+        return $this->hasOne(Medicamento::class, 'Codigo', 'Codigo')->withDefault();
     }
 
-    public function unidadTiempo()
+    public function unidad()
     {
-        return $this->belongsTo(UnidadTiempo::class, 'IdUnidadTiempo', 'IdUnidadTiempo')->withDefault();
+        return $this->belongsTo(Unidad::class, 'CodigoUnidad', 'Codigo')->withDefault();
     }
 }
-

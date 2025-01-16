@@ -7,7 +7,6 @@ trait ReporteRecetaMedicamentos
 {
     public function reporteRecetaMedicamentos()
     {
-
         return $this->hasOne(Doc::class, 'IdReporte', 'idReceta')
             ->where('TipoReporte', Doc::RECETA_MEDICAMENTOS)
             ->withDefault(['TipoReporte' => Doc::RECETA_MEDICAMENTOS]);

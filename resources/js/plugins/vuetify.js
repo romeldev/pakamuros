@@ -28,6 +28,10 @@ export default new Vuetify({
                 // enfermeria: '#F5A8C4',
                 enfermeria: '#19c3d5',
                 cqx: '#2CBDB7',
+                // refcon: '#69C2E9',
+                // refcon: '#3C6B8E',
+                refcon: '#016F94',
+                firma: '#FCB32C',
             },
             options: {
                 customProperties: true,
