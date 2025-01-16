@@ -43,7 +43,7 @@ class TriajeRequest extends FormRequest
             'NroHistoria' => ['required'],
             'Temperatura' => ['required', 'numeric' ],
             'Peso' => ['required', 'numeric' ],
-            'Talla' => ['required', 'integer' ],
+            'Talla' => ['required', 'numeric','gt:3'],
             'Pulso' => ['required', 'numeric' ],
             'SatO2' => ['required', 'numeric' ],
             'FrecCardiaca' => [ 'nullable', 'numeric' ],
