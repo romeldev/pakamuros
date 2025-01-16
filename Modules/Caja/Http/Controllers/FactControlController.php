@@ -26,10 +26,8 @@ class FactControlController extends Controller
     {
         $data = HGJFacturacionElectronicaControl::where('enviado', 0)
             ->orWhere('procesado', 0)
-            // ->orWhereRaw("LEN(CAST(respuesta AS VARCHAR(MAX))) = 0")
             ->orderBy('id', 'asc')
             ->get();
-
         $data->each(function ($item) {
             if (($respuesta = $item->respuesta) && gettype($respuesta) == 'object') {
                 if ($respuesta->success) {
@@ -40,7 +38,8 @@ class FactControlController extends Controller
                 if (\Illuminate\Support\Str::contains($respuesta->message, "ya se encuentra registrado")) {
                     $item->requestStatus();
                 }
-            } else {
+            }
+            if (($respuesta = $item->respuesta) && (gettype($respuesta) == 'object' && $respuesta->success == false) || !$respuesta) {
                 if ($item->tipo_operacion == 2) {
                     $job = new NotaCreditoJob($item->IdDevolucion);
                     dispatch($job);

@@ -93,13 +93,17 @@ class HGJFacturacionElectronicaControl extends Model
     public function sendInvoice()
     {
         if ($this->enviado && $this->procesado) return;
-        $comprobante = CajaComprobantePago::find($this->idComprobantePago);
-        if (!$comprobante) {
-            $this->ErrorMsg   =  "Comprobante no encontrado";
-            $this->save();
-            throw new \Exception("Comprobante no encontrado");
-        }
         try {
+            if (!$this->comprobante()->exists()) {
+                $this->ErrorMsg   =  "Comprobante no encontrado";
+                $this->save();
+                throw new \Exception("Comprobante no encontrado");
+            }
+            $comprobante = $this->comprobante;
+            if (isset($this->comprobante->datoAdicional) && $this->id_tipo_comprobante == 2) {
+                $this->comprobante->datoAdicional->fact_doc_id_receptor = 6;
+                $this->comprobante->datoAdicional->save();
+            }
             if ($comprobante->idFarmacia) {
                 $objetoFacturador = new IntegracionFacturacionFarmaciaController();
             } else {
@@ -107,7 +111,6 @@ class HGJFacturacionElectronicaControl extends Model
             }
             $respuestaJSON = $objetoFacturador->newInvoice($this->idComprobantePago);
             $this->processHttpResponse($respuestaJSON);
-
         } catch (\Throwable $th) {
             $this->ErrorMsg   = $th->getMessage();
             $this->save();
@@ -115,10 +118,11 @@ class HGJFacturacionElectronicaControl extends Model
         }
     }
 
-    public function requestStatus(){
+    public function requestStatus()
+    {
         $key = Parametro::findKey('FACTURACION.TOKEN');
         $endpoint = Parametro::findKey('FACTURACION.URL');
-        $url = $endpoint."documents/status";
+        $url = $endpoint . "documents/status";
         $curl = curl_init();
         $comprobante = $this->comprobante;
         $serie_number = $comprobante->NroSerie . '-' . (int)$comprobante->NroDocumento;
