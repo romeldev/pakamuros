@@ -54,6 +54,12 @@ class FactControlController extends Controller
         return response()->json("ok");
     }
 
+    public function update(HGJFacturacionElectronicaControl $control)
+    {
+        $control->sendInvoice();
+        return response()->json(FactControlResource::make($control->fresh()));
+    }
+
     public function getData($request)
     {
         $query = HGJFacturacionElectronicaControl::select([

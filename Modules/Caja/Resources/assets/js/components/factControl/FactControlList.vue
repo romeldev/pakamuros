@@ -1,8 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="gif-recibo" textTag="CONTROL DE FACTURACION"
-                @click:search="$refs.dataTable.getRecords()" filter crud>
+            <CDataFilter :iconTag="icon" :textTag="title" @click:search="$refs.dataTable.getRecords()" filter crud>
                 <template #body.append>
                     <v-col cols="12" md="2">
                         <VCheckbox3 v-model="form.sync" valueTrue="1" valueFalse="0" label="SYNC"
@@ -28,18 +27,29 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form" showExpand
                 singleExpand>
-                <template #enviado="{ item }">
-                    <v-chip :color="item.enviado ? 'success' : 'error'" x-small>{{ item.enviado ? 'SI' : 'NO'
-                        }}</v-chip>
-                </template>
-                <template #procesado="{ item }">
-                    <v-chip :color="item.procesado ? 'success' : 'error'" x-small>{{ item.procesado ? 'SI' : 'NO'
-                        }}</v-chip>
-                </template>
                 <template #expandedItem="{ item, headers }">
                     <td :colspan="headers.length" class="px-0">
-                        {{item.respuesta}}
+                        {{ item.respuesta }}
                     </td>
+                </template>
+                <template #enviado="{ item }">
+                    <v-chip :color="item.enviado ? 'success' : 'error'" x-small>
+                        {{ item.enviado ? 'SI' : 'NO' }}</v-chip>
+                </template>
+                <template #procesado="{ item }">
+                    <v-chip :color="item.procesado ? 'success' : 'error'" x-small>
+                        {{ item.procesado ? 'SI' : 'NO' }}</v-chip>
+                </template>
+                <template #actions="{ item }">
+                    <v-tooltip bottom>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn @click="send(item)" small :loading="form.busy" v-bind="attrs" v-on="on"
+                                :disabled="item.procesado">
+                                <v-icon>mdi-send</v-icon>
+                            </v-btn>
+                        </template>
+                        <span>ENVIAR A CDC</span>
+                    </v-tooltip>
                 </template>
             </CDataTable>
         </v-card-text>
@@ -49,13 +59,10 @@
 <script>
 import { mapState } from "vuex";
 export default {
-    props: {
-        apiUrl: {
-            type: String,
-            default: "/caja/fact-control",
-        },
-    },
     data: () => ({
+        icon: "gif-recibo",
+        title: "CONTROL DE FACTURACION",
+        apiUrl: "/caja/fact-control",
         showModal: true,
         form: new Form({
             sync: 0,
@@ -94,6 +101,18 @@ export default {
             this.form.post(this.apiUrl).then(() => {
                 this.$refs.dataTable.getRecords();
             });
+        },
+        async send(item) {
+            try {
+                this.form.busy = true;
+                let { data } = await axios.put(`${this.apiUrl}/${item.id}`);
+                this.getData();
+                this.$toast2("success", data.message);
+            } catch (error) {
+                this.$toast2("error", error)
+            } finally {
+                this.form.busy = false;
+            }
         }
     },
 };

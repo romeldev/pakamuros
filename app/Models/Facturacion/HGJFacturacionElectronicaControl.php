@@ -97,6 +97,7 @@ class HGJFacturacionElectronicaControl extends Model
         if (!$comprobante) {
             $this->ErrorMsg   =  "Comprobante no encontrado";
             $this->save();
+            throw new \Exception("Comprobante no encontrado");
         }
         try {
             if ($comprobante->idFarmacia) {
@@ -105,6 +106,7 @@ class HGJFacturacionElectronicaControl extends Model
                 $objetoFacturador = new IntegracionFacturacionController();
             }
             $respuestaJSON = $objetoFacturador->newInvoice($this->idComprobantePago);
+            dd($respuestaJSON, $comprobante);
             $this->processHttpResponse($respuestaJSON);
 
         } catch (\Throwable $th) {

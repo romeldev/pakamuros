@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Facturacion;
 
 use App\Http\Controllers\Controller;
-use App\Jobs\NuevoComprobante;
 use Modules\Caja\Models\CajaGestion;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaComprobantePago;
@@ -11,9 +10,7 @@ use App\Models\Facturacion\Empleado;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\Models\Facturacion\Paciente;
 use App\Models\Facturacion\Proveedor;
-use Carbon\Carbon;
 use Exception;
-use Illuminate\Http\Request;
 use Modules\Caja\Models\CajaDevoluciones;
 use Modules\Common\Models\Parametro;
 
