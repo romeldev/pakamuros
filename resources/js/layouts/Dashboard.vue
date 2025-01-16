@@ -387,7 +387,8 @@ export default {
         },
         handleKeyDown(event) {
             //press F3
-            if (event.keyCode === 114) {
+            let can = this.$canPermissions('Farmacia - Puede ver medicamentos vencidos');
+            if (event.keyCode === 114 && can) {
                 this.$refs.MedicamentosStocks.open();
                 event.preventDefault()
             }
