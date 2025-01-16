@@ -23,46 +23,13 @@
                                     <CDataActionsDial @click="$refs.ResourceForm.open($event, seguimiento)"
                                         :permissions="permission" direction="right" :hiddeEdit="readMode">
                                     </CDataActionsDial>
-                                    <!-- <v-speed-dial v-model="seguimiento.fab" transition="slide-x-transition"
-                                        direction="right">
-                                        <template v-slot:activator>
-                                            <v-btn v-model="seguimiento.fab" color="primary" fab x-small text
-                                                title="Acciones"
-                                                :disabled="readMode || !isNull(seguimiento.FechaCierre)">
-                                                <v-icon>
-                                                    {{ seguimiento.fab ? 'mdi-close' : 'mdi-cog' }}
-                                                </v-icon>
-                                            </v-btn>
-                                        </template>
-<v-tooltip bottom>
-    <template v-slot:activator="{ on, attrs }">
-                                                <v-btn v-bind="attrs" v-on="on" fab x-small color="success"
-                                                    :disabled="readMode || !isNull(seguimiento.FechaCierre)"
-                                                    @click="$refs.ResourceForm.open('edit', seguimiento)">
-                                                    <v-icon>mdi-pencil</v-icon>
-                                                </v-btn>
-                                            </template>
-    <span>EDITAR</span>
-</v-tooltip>
-<v-tooltip bottom>
-    <template v-slot:activator="{ on, attrs }">
-                                                <v-btn v-bind="attrs" v-on="on" fab x-small color="error"
-                                                    :disabled="readMode || !isNull(seguimiento.FechaCierre)"
-                                                    @click="$refs.ResourceForm.open('delete', seguimiento)">
-                                                    <v-icon>mdi-lock-outline</v-icon>
-                                                </v-btn>
-                                            </template>
-    <span>ANULAR</span>
-</v-tooltip>
-</v-speed-dial> -->
                                     <v-tooltip bottom>
                                         <template v-slot:activator="{ on, attrs }">
-                                            <v-btn v-bind="attrs" v-on="on" icon x-small
+                                            <v-icon left v-bind="attrs" v-on="on" small
                                                 :color="!!isNull(seguimiento.FechaCierre) ? 'success' : 'error'">
-                                                <v-icon left>{{ !!isNull(seguimiento.FechaCierre) ?
+                                                {{ !!isNull(seguimiento.FechaCierre) ?
                                                     'mdi-lock-open-variant-outline' : 'mdi-lock-outline' }}
-                                                </v-icon>
-                                            </v-btn>
+                                            </v-icon>
                                         </template>
                                         <span>
                                             {{ !!isNull(seguimiento.FechaCierre) ? 'ABIERTO' : 'CERRADO' }}
@@ -85,21 +52,6 @@
                                         DIETA: {{ seguimiento.Dieta }}
                                     </v-list-item-subtitle>
                                 </v-list-item-content>
-                                <!-- <v-list-item-action>
-                                    <v-tooltip bottom>
-                                        <template v-slot:activator="{ on, attrs }">
-                                            <v-btn v-bind="attrs" v-on="on" icon x-small
-                                                :color="isNull(seguimiento.FechaCierre) ? 'success' : 'error'">
-                                                <v-icon>{{ isNull(seguimiento.FechaCierre) ?
-                                                    'mdi-lock-open-variant-outline' : 'mdi-lock-outline' }}
-                                                </v-icon>
-                                            </v-btn>
-                                        </template>
-                                        <span>
-                                            {{ isNull(seguimiento.FechaCierre) ? 'ABIERTO' : 'CERRADO' }}
-                                        </span>
-                                    </v-tooltip>
-                                </v-list-item-action> -->
                             </v-list-item>
                         </v-card>
                         <v-divider :key="`div2-${seguimiento.IdEvolucion}`" class="ma-0"></v-divider>
