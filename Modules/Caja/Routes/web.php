@@ -46,6 +46,6 @@ Route::prefix('caja')->group(function() {
         Route::get('nota-credito/{devolucion}/{format}', 'NotaCreditoController@formato');
     });
 
-    Route::apiResource('fact-control', 'FactControlController')->only(['index', 'show','store']);
+    Route::apiResource('fact-control', 'FactControlController')->only(['index', 'show', 'store', 'update'])->parameters(['fact-control' => 'control']);
 });
 
