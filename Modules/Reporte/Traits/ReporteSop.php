@@ -8,22 +8,22 @@ trait ReporteSop
 {
     public function reporteSolicitudSop()
     {
-        return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')
-            ->where('TipoReporte', Doc::HISTORIA_CE)
-            ->withDefault(['TipoReporte' => Doc::HISTORIA_CE]);
+        return $this->hasOne(Doc::class, 'IdReporte', 'id')
+            ->where('TipoReporte', Doc::SOLICITUD_SOP)
+            ->withDefault(['TipoReporte' => Doc::SOLICITUD_SOP]);
     }
 
-    public function saveReporteHistoriaCe()
+    public function saveReporteSolicitudSop()
     {
-        $this->deleteReporteHistoriaCe();
-        $this->reporteHistoriaCe->Original = base64_encode($this->reporteHistoriaCePdf(true));
-        $this->reporteHistoriaCe->save();
+        $this->deleteSolicitudSop();
+        $this->reporteSolicitudSop->Original = base64_encode($this->reporteSolicitudSopPdf(true));
+        $this->reporteSolicitudSop->save();
     }
 
-    public function deleteReporteHistoriaCe()
+    public function deleteSolicitudSop()
     {
-        if($this->reporteHistoriaCe->IdDoc) {
-            $this->reporteHistoriaCe->delete();
+        if($this->reporteSolicitudSop->IdDoc) {
+            $this->reporteSolicitudSop->delete();
             $this->load('reporteHistoriaCe');
         }
     }
@@ -56,8 +56,9 @@ trait ReporteSop
         $pdf->setOption('footer-line', true);
         $pdf->setOption('enable-smart-shrinking', true);
         $pdf->setOption('margin-bottom', '20mm');
-        $pdf->setOption('footer-left', $fechaImpresion );
-        $pdf->loadHTML($html.'<div style="page-break-before: always;"></div>'.$html);
+        $pdf->setOption('footer-left', '');
+        $pdf->setOption('footer-center', $fechaImpresion );
+        $pdf->loadHTML($html);
 
         if(!$output) {
             return $pdf->inline("Solicitud - SOP.pdf");
@@ -65,7 +66,5 @@ trait ReporteSop
             return $pdf->output();
         }
         //return $pdf->stream();
-
-        
     }
 }

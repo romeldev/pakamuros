@@ -10,9 +10,11 @@ use App\SIGH\Models\Common\Cama;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
+use Modules\Reporte\Traits\ReporteHosp;
 
 class HospSolicitud extends Model
-{
+{   
+    use ReporteHosp;
     protected $connection = 'sqlsrv';
     protected $dateFormat = "d-m-Y H:i:s";
     protected $table = "hosp_solicitudes";

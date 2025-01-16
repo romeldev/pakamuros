@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\RecetaFarm;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
+use Modules\Hospitalizacion\Entities\HospSolicitud;
 use Modules\Reporte\Models\CatpreGenerator;
 
 class ReporteController extends Controller
@@ -36,5 +37,10 @@ class ReporteController extends Controller
     public function solicitudSop(SOPSolicitud $solicitud)
     {
         return $solicitud->reporteSolicitudSopPdf();
+    }
+
+    public function solicitudHosp(HospSolicitud $solicitud)
+    {
+        return $solicitud->reporteSolicitudHospPdf();
     }
 }

@@ -96,7 +96,7 @@
                                 </v-icon></v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item v-if="barItem('SalaOp', 'Modificar')"
+                            <v-list-item v-if="barItem('SalaOp', 'Modificar') && !item.Firma?.IdDoc"
                                 @click="$emit('click:crud', { action: 'edit', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary"> mdi-pencil </v-icon>
@@ -109,7 +109,15 @@
                                     IMPRIMIR SOLICITUD
                                 </v-list-item-title>
                                 <v-list-item-action>
-                                    <BtnFormato :solicitud="item" />
+                                    <BtnFormato title="Firmar Solicitud"
+                                        :item="item"
+                                        tipoReporte="SOLICITUD_SOP"
+                                        :idDoc="item.Firma?.IdDoc"
+                                        :idReporte="item.id"
+                                        pageSize="A5"
+                                        url="solicitud-sop"
+                                        @submited=submited
+                                        />
                                 </v-list-item-action>
                             </v-list-item>
                             <v-list-item @click="print(item, 'consentimiento')">
@@ -118,7 +126,7 @@
                                     GENERAR CONSENTIMIENTO
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="barItem('SalaOp', 'Eliminar')"
+                            <v-list-item v-if="barItem('SalaOp', 'Eliminar') && !item.Firma?.IdDoc"
                                 @click="$emit('click:crud', { action: 'delete', item: item })">
                                 <v-list-item-title class="error--text">
                                     <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>
@@ -206,12 +214,12 @@ export default {
         getData() {
             this.$refs.dataTable.getRecords();
         },
-        /*print(item, type) {
-            window.open(`/reporte/solicitud-sop/${item.id}`, '_blank')
-        },*/
         print(item, type) {
-            window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
+            window.open(`/reporte/solicitud-sop/${item.id}`, '_blank')
         },
+        /*print(item, type) {
+            window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
+        },*/
         handlePaciente(paciente) {
             this.paciente = paciente;
             this.filters.paciente_id = paciente.IdPaciente;
@@ -220,6 +228,13 @@ export default {
             this.paciente = {};
             this.filters.paciente_id = null;
         },
+
+        submited(item){
+            const data = this.$refs.dataTable.records
+            const index = data.findIndex(x => x.id==item.id)
+            if(index >=0 ) this.$refs.dataTable.records.splice(index, 1, item)
+            else this.$toast('error', 'No se encontró registro') 
+        }
     }
 }
 </script>

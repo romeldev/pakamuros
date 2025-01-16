@@ -85,6 +85,8 @@ class SOPSolicitudShowResource extends JsonResource
                 return $item->FullName;
             })->implode(', '),
             'Usuario'               => $this->usuario->FullName,
+            'TipoCirugia'           => $this->TipoCirugia,
+            'FechaEstimadaQ'        => $this->fecha_estimada_qx->format('d/m/Y'),
 
             // /** BEGIN PACIENTE**/
             // 'paciente_text'         => $paciente->FullName,

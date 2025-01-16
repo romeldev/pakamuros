@@ -13,6 +13,7 @@ use App\Models\SisFiliacion;
 use App\SIGH\Models\Common\Atencion as AtencionMaster;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Firma\Models\Doc;
 use Modules\Reporte\Traits\ReporteSop;
 
 class SOPSolicitud extends Model

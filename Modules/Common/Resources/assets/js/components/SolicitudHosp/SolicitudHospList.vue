@@ -112,8 +112,15 @@
                             <v-list-item @click="print(item)">
                                 <v-list-item-title class="success--text">
                                     <v-icon left x-small color="success"> mdi-printer </v-icon>
-                                    GENERAR SOLICITUD
+                                    IMPRIMIR SOLICITUD
                                 </v-list-item-title>
+                                <v-list-item-action>
+                                    <BtnFormato title="Firmar Solicitud"
+                                                tipoReporte="SOLICITUD_HOSP"
+                                                :idReporte="item.id"
+                                                pageSize="A5"
+                                                url="solicitud-hosp"/>
+                                </v-list-item-action>
                             </v-list-item>
                             <v-list-item v-if="barItem('KH.OH', 'Eliminar')"
                                 @click="$refs.frmRef.openForm({ action: 'delete', item: item })">
@@ -137,10 +144,15 @@
 <script>
 import SolicitudHospForm from "./SolicitudHospForm.vue";
 import SSOPForm from "@moduleCQX/components/SSOP/SSOPForm.vue"
+import BtnFormato from "@moduleCQX/components/BtnFormato.vue";
 import { mapState, mapGetters } from "vuex";
 import moment from 'moment';
 export default {
-    components: { SolicitudHospForm, SSOPForm },
+    components: { 
+        SolicitudHospForm, 
+        SSOPForm,
+        BtnFormato
+     },
     data: () => ({
         icon: "gif-cita",
         title: "SOLICITUD DE HOSPITALIZACIÓN",
@@ -195,8 +207,11 @@ export default {
         }
     },
     methods: {
-        print(solicitud) {
+        /*print(solicitud) {
             window.open(`${this.apiResource}/print/${solicitud.id}`, "_blank");
+        },*/
+        print(solicitud, type) {
+            window.open(`/reporte/solicitud-hosp/${solicitud.id}`, '_blank')
         },
         openSalaOpeForm(item) {
             let tmp = Object.assign({}, item);

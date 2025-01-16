@@ -9,4 +9,5 @@ Route::prefix('reporte')->group(function() {
     Route::get('/formato-ce/{atencion}', 'ReporteController@formatoCe');
 
     Route::get('/solicitud-sop/{solicitud}', 'ReporteController@solicitudSop');
+    Route::get('/solicitud-hosp/{solicitud}', 'ReporteController@solicitudHosp');
 });

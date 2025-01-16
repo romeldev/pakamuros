@@ -12,18 +12,20 @@
     <div style="width: 100%">
         <table width="100%" class="mt-2">
             <tr>
-                <td> <span class="text-bold">FECHA CQX:</span> {{ $solicitud->FechaEstimadaQxFmt }}</td>
+                <td> <span class="text-bold">FECHA CQX:</span> {{ $solicitud->FechaEstimadaQ }}</td>
                 <td><span class="text-bold">N° Historia Clínica:</span> {{ $solicitud->NroDocumento }}</td>
                 <td><span class="text-bold">Financiamiento:</span> {{ $solicitud->FuenteFinanciamiento }}</td>
             </tr>
             <tr>
                 <td><span class="text-bold">CONS. PROCEDE:</span> {{ $solicitud->Servicio }}</td>
+                <td><span class="text-bold">TIPO CIRUGÍA:</span> {{ $solicitud->TipoCirugia }}</td>
                 <!--td><span class="text-bold">SIS:</span> {{ $solicitud->SIS }}</td-->
-                <td><span class="text-bold">Sexo:</span> {{ $solicitud->Sexo }}</td>
                 <td><span class="text-bold">EDAD:</span> {{ $solicitud->EdadText }}</td>   
             </tr>
             <tr>
                 <td><span class="text-bold">PACIENTE:</span> {{ $solicitud->ApellidosNombres }}</td>
+                <td><span class="text-bold">SEXO:</span> {{ $solicitud->Sexo }}</td>
+                
             </tr>
         </table>    
     </div>

@@ -41,7 +41,8 @@ class SOPSolicitudController extends Controller
             'paciente.TipoDocIdentidad',
             'servicio',
             'especialista',
-            'atencion'
+            'atencion',
+            //'reporteSolicitudHosp',
         ]);
         isset($request->user_id) && $query->where('especialista_id', $request->user_id);
         isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);

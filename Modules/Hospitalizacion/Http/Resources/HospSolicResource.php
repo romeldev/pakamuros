@@ -56,6 +56,9 @@ class HospSolicResource extends JsonResource
             'SolSalaOpeCount'       => $this->solicitudes_sala_operacion_count,
             'CreatedAt'             => dateFormat($this->created_at, 'Y-m-d H:i:s'),
             'UpdatedAt'             => $this->updated_at,
+
+            'FuenteFinanciamiento'  => $this->atencion->fuenteFinanciamiento->Descripcion,
+            'Sexo'                  => $paciente->tipoSexo->Descripcion,
         ];
     }
 }
