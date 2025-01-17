@@ -98,12 +98,12 @@ class PacienteRequest extends FormRequest
                 $rules['madreApellidoMaterno'] = ['required'];
                 $rules['madrePrimerNombre'] = ['required'];
             }*/
-            if( ($edad < 18 && $this->IdDocIdentidad != "10") || ($this->IdDocIdentidad == "8" || $this->IdDocIdentidad == "9")) {
+            /*if( ($edad < 18 && $this->IdDocIdentidad != "10") || ($this->IdDocIdentidad == "8" || $this->IdDocIdentidad == "9")) {
                 $rules = array_merge($rules,[
                     'Vinculos' => 'required|array',
                     'Vinculos.*.IdParentesco' => 'required'
                 ]);
-            }
+            }*/
 
 
         }else {
@@ -143,7 +143,7 @@ class PacienteRequest extends FormRequest
     public function messages()
     {
         return [
-            'Vinculos.required' => 'Registrar el vínculo de la Madre',
+            //'Vinculos.required' => 'Registrar datos de la Madre',
         ];
     }
 
@@ -152,15 +152,17 @@ class PacienteRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
 
-                if ($this->has('Vinculos')) {
+                /*if ($this->has('Vinculos')) {
+                    $edad = $this->FechaNacimiento? Carbon::parse($this->FechaNacimiento)->age: 0;
                     $existe = collect($this->Vinculos)->filter(function ($item) {
                         return $item['IdParentesco'] == 2;
                     })->filter(function($item){
                         if((isset($item['Action']) && $item['Action'] != 'delete') || !isset($item['Action'])) return $item;
                     })->first();
-                    if(!$existe)  $validator->errors()->add("Vinculos", 'Registrar vínculo de la Madre');
+                    if(!$existe && $edad < 18 )  $validator->errors()->add("Vinculos", 'Registrar datos de la Madre');
                     
-                }
+                }*/
+                $this->validarVinculo($validator);
 
                 if( $errors = $this->autogeneradoUnico() ){
                     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
@@ -255,4 +257,20 @@ class PacienteRequest extends FormRequest
         }
         return $errors;
     }
+
+    public function validarVinculo($validator){
+
+        $edad = $this->FechaNacimiento? Carbon::parse($this->FechaNacimiento)->age: 0;
+        if( ($edad < 18 && $this->IdDocIdentidad != "10") || ($this->IdDocIdentidad == "8" || $this->IdDocIdentidad == "9")) {
+            $existe = collect($this->Vinculos)->filter(function ($item) {
+                return $item['IdParentesco'] == 2;
+            })->filter(function($item){
+                if((isset($item['Action']) && $item['Action'] != 'delete') || !isset($item['Action'])) return $item;
+            })->first();
+            if(!$existe && $edad < 18 )  $validator->errors()->add("Vinculos", 'Registrar datos de la Madre');
+        }
+            
+        }
+
+    
 }

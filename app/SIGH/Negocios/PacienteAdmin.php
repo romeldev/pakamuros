@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Autogenerado;
 use App\SIGH\Models\Common\GeneradorNroHistoriaClinica;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\PacienteParentesco;
 use App\SIGH\Models\Common\PacienteRepresentante;
 use App\SIGH\Models\Common\PacienteVinculo;
 use App\SIGH\Models\Common\Parametro;
@@ -29,22 +30,37 @@ class PacienteAdmin extends Paciente {
     }
 
     public function makeNroDocumento()
-    {
+    {   
+        $madre = ($this->getMadre($this->request['Vinculos'])); //add
         if( $this->request->IdDocIdentidad == 8 ){ //Madre: TipoDoc + DNI + N°Hjo
-            $parts = [
+            /*$parts = [
                 $this->request['madreTipoDocumento'],
                 $this->request['madreDocumento'],
                 $this->request['NroOrdenHijo'],
+            ];*/
+            $parts = [
+                $madre['IdTipoDoc'],
+                $madre['NroDocumento'],
+                $this->request['NroOrdenHijo'],
             ];
+            //dd(implode("", $parts));
             return implode("", $parts);
+            
         }
 
         if( $this->request->IdDocIdentidad == 9 ){ //Madre: Autogenerado + N°Hjo
-            $madreAutogenerado = Autogenerado::makeSimple(
+            /*$madreAutogenerado = Autogenerado::makeSimple(
                 $this->request['madreApellidoPaterno'],
                 $this->request['madreApellidoMaterno'],
                 $this->request['madrePrimerNombre'],
                 $this->request['madreSegundoNombre']?? ''
+            );*/
+            $nombres = explode(' ', $madre['Nombres'], 2);
+            $madreAutogenerado = Autogenerado::makeSimple(
+                $madre['ApellidoPaterno'],
+                $madre['ApellidoMaterno'],
+                $nombres[0],
+                $nombres[1]?? ''
             );
 
             $parts = [
@@ -127,16 +143,16 @@ class PacienteAdmin extends Paciente {
 
         $this->save();
         // dd('paciente', $this->toArray());
-
+        
         // DATOS ADICIONALES
         $this->saveDatosAdicionales();
-
+        
         // HISTORIA CLINICA
         if($this->isNew || !$this->historia) $this->saveHistoria();
-
+        
         // SUNASA
         $this->saveSunasa();
-
+        
         //representante legal
         $this->saveVinculos();
 
@@ -296,5 +312,12 @@ class PacienteAdmin extends Paciente {
             'Direccion' => $vinculo['Direccion'],
             'Activo' => $vinculo['Activo'] ?? false,
         ];
+    }
+
+    public function getMadre($data){
+        return collect($data)->first(function($vinculo){
+            return $vinculo['IdParentesco'] == PacienteParentesco::ID_MADRE;
+        });
+
     }
 }
