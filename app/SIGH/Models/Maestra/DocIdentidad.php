@@ -27,7 +27,9 @@ class DocIdentidad extends ModelSIGH {
     protected $casts = [
         'IdDocIdentidad' => 'integer',
         'CodigoSIS' => 'integer',
-        'CodigoRefcon' => 'integer',
+        'CodigoRefcon' => 'string',
+
+        
         'CodigoHIS' => 'integer',
     ];
 

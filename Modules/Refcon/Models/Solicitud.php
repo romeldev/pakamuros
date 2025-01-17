@@ -3,9 +3,21 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
-use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Establecimiento;
+use Modules\Refcon\Models\Maestro\Calificacion;
+use Modules\Refcon\Models\Maestro\Condicion;
+use Modules\Refcon\Models\Maestro\Diagnostico;
+use Modules\Refcon\Models\Maestro\Especialidad;
+use Modules\Refcon\Models\Maestro\Estado;
+use Modules\Refcon\Models\Maestro\Medicamento;
+use Modules\Refcon\Models\Maestro\Motivo;
+use Modules\Refcon\Models\Maestro\Servicio;
+use Modules\Refcon\Models\Maestro\TipoAtencion;
+use Modules\Refcon\Models\Maestro\TipoEnvio;
+use Modules\Refcon\Models\Maestro\TipoRegistro;
+use Modules\Refcon\Models\Maestro\Transporte;
+use Modules\Refcon\Models\Maestro\Upss;
 use Modules\SISPRO\Traits\ReferenciaBuilder;
 
 class Solicitud extends ModelBase {
@@ -24,37 +36,35 @@ class Solicitud extends ModelBase {
 
     protected $fillable = [
         'Tipo',
-        'IdReferencia',
-        'NroReferencia',
-        'IdContrareferencia',
-        'NroContrareferencia',
-        'IdEstado',
-        'IdEstabOrigen',
-        'IdEstabDestino',
-        'IdServicioOrigen',
-        'IdServicioDestino',
-        'IdTipoAtencion',
-        'IdTipoEnvio',
-        'IdTipoRegistro',
-        'IdEspecialidad',
-        'IdCondicionPacienteRef',
-        'IdCondicionPacienteCon',
-        'NotasObs',
-        'Recomendaciones',
-        'DescServicioOrigen',
-        'DescServicioDestino',
-        'IdSolicitudRefcon',
-        'ResEnvio',
-        'ResConsulta',
-
         'IdAtencion',
         'IdRefcon',
+        'Numero',
+        'Correlativo',
 
-        'IdMotivoReferencia',
-        'MotivoReferenciaObs',
+        'IdReferenciaOrigen',
+        'NroReferenciaOrigen',
+        'CodigoIpressDestino',
+        'CodigoUpssDestino',
 
-        'IdCalificacionReferencia',
-        'CalificacionReferenciaComentario',
+        'CodigoIpressOrigen',
+        'CodigoUpssOrigen',
+        'IdEstado',
+        'CodigoTipoAtencion',
+        'CodigoTipoEnvio',
+        'CodigoTipoRegistro',
+        'CodigoEspecialidad',
+        'CodigoCondicion',
+
+        'NotasObs',
+        'Recomendaciones',
+        'CodigoMotivo',
+        'MotivoDescripcion',
+        'CodigoCalificacion',
+        'CalificacionDescripcion',
+
+        'EstadoDescripcion',
+        'ResEnvio',
+        'ResConsulta',
 
         'FechaCreacion',
         'FechaEnvio',
@@ -64,27 +74,13 @@ class Solicitud extends ModelBase {
     ];
 
     protected $casts = [
-        'IdReferencia' => 'integer',
-        'IdContrareferencia' => 'integer',
-        'IdEstado' => 'integer',
-        'IdEstabOrigen' => 'integer',
-        'IdEstabDestino' => 'integer',
-        // 'IdServicioOrigen' => 'integer',
-        // 'IdServicioDestino' => 'integer',
-        'IdTipoAtencion' => 'integer',
-        'IdTipoEnvio' => 'integer',
-        'IdTipoRegistro' => 'integer',
-        'IdEspecialidad' => 'integer',
-        'IdCondicionPacienteRef' => 'integer',
-        'IdCondicionPacienteCon' => 'integer',
-        'ResEnvio' => 'array',
-        'ResConsulta' => 'array',
-        
         'IdAtencion' => 'integer',
         'IdRefcon' => 'integer',
+        'IdReferenciaOrigen' => 'integer',
+        'IdEstado' => 'integer',
 
-        'IdMotivoReferencia' => 'integer',
-        'IdCalificacionReferencia' => 'integer',
+        'ResEnvio' => 'array',
+        'ResConsulta' => 'array',
 
         'FechaCreacion' => 'datetime',
         'FechaEnvio' => 'datetime',
@@ -93,30 +89,19 @@ class Solicitud extends ModelBase {
         'FechaRegistro' => 'datetime',
     ];
 
-
-    // public function referencia()
-    // {
-    //     return $this->belongsTo(Referencia::class, 'IdReferencia', 'IdReferencia')->withDefault();
-    // }
-
-    // public function contrareferencia()
-    // {
-    //     return $this->belongsTo(Referencia::class, 'IdContrareferencia', 'IdContrareferencia')->withDefault();
-    // }
+    public function getIsSentAttribute()
+    {
+        return $this->FechaEnvio !== null;
+    }
 
     public function estado()
     {
-        return $this->belongsTo(EstadoSolicitud::class, 'IdEstado', 'IdEstado')->withDefault();
+        return $this->belongsTo(Estado::class, 'IdEstado', 'IdEstado')->withDefault();
     }
 
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
-    }
-
-    public function calificacionReferencia()
-    {
-        return $this->hasOne(CalificacionReferencia::class, 'IdCalificacionReferencia', 'IdCalificacionReferencia')->withDefault();
     }
 
     public function solicitudCita()
@@ -156,24 +141,24 @@ class Solicitud extends ModelBase {
 
     public function diagnosticos()
     {
-        return $this->belongsToMany(CatalogoDiagnostico::class, SolicitudDiagnostico::class, 'IdSolicitud', 'Codigo', 'IdSolicitud', 'CodigoSinPto')
+        return $this->belongsToMany(Diagnostico::class, SolicitudDiagnostico::class, 'IdSolicitud', 'Codigo', 'IdSolicitud', 'CodigoSinPto')
             ->withPivot('IdTipoDx', 'NumeroDx')
         ;
     }
 
     public function tratamientos()
     {
-        return $this->belongsToMany(CatalogoMedicamento::class, SolicitudTratamiento::class, 'IdSolicitud', 'Codigo', 'IdSolicitud', 'Codigo');
+        return $this->belongsToMany(Medicamento::class, SolicitudTratamiento::class, 'IdSolicitud', 'Codigo', 'IdSolicitud', 'Codigo');
     }
 
     public function procedimientos()
     {
-        return $this->belongsToMany(CatalogoServicio::class, SolicitudProcedimiento::class, 'IdSolicitud', 'Codigo', 'IdSolicitud', 'Codigo');
+        return $this->belongsToMany(Servicio::class, SolicitudProcedimiento::class, 'IdSolicitud', 'Codigo', 'IdSolicitud', 'Codigo');
     }
 
     public function transportes()
     {
-        return $this->belongsToMany(TipoTransporte::class, SolicitudTransporte::class, 'IdSolicitud', 'IdTipoTransporte', 'IdSolicitud', 'IdTipoTransporte');
+        return $this->belongsToMany(Transporte::class, SolicitudTransporte::class, 'IdSolicitud', 'CodigoTransporte', 'IdSolicitud', 'CodigoTransporte');
     }
 
     public function responsableSolicitud()
@@ -203,54 +188,64 @@ class Solicitud extends ModelBase {
             ]);
     }
 
-    public function estabDestino()
+    public function ipressOrigen()
     {
-        return $this->belongsTo(Establecimiento::class, 'IdEstabDestino', 'IdEstablecimiento')->withDefault();
+        return $this->belongsTo(Establecimiento::class, 'CodigoIpressOrigen', 'CodigoSusalud')->withDefault();
     }
 
-    public function estabOrigen()
+    public function ipressDestino()
     {
-        return $this->belongsTo(Establecimiento::class, 'IdEstabOrigen', 'IdEstablecimiento')->withDefault();
+        return $this->belongsTo(Establecimiento::class, 'CodigoIpressDestino', 'CodigoSusalud')->withDefault();
+    }
+
+    public function upssOrigen()
+    {
+        return $this->belongsTo(Upss::class, 'CodigoUpssOrigen', 'Codigo')->withDefault();
+    }
+
+    public function upssDestino()
+    {
+        return $this->belongsTo(Upss::class, 'CodigoUpssDestino', 'Codigo')->withDefault();
     }
 
     public function estadoSolicitud()
     {
-        return $this->belongsTo(EstadoSolicitud::class, 'IdEstado', 'IdEstado')->withDefault();
-    }
-
-    public function especialidad()
-    {
-        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
-    }
-
-    public function condicionPacienteRef()
-    {
-        return $this->belongsTo(CondicionPacienteRef::class, 'IdCondicionPacienteRef', 'IdCondicionPacienteRef')->withDefault();
-    }
-
-    public function condicionPacienteCon()
-    {
-        return $this->belongsTo(CondicionPacienteCon::class, 'IdCondicionPacienteCon', 'IdCondicionPacienteCon')->withDefault();
-    }
-
-    public function tipoRegistro()
-    {
-        return $this->belongsTo(TipoRegistro::class, 'IdTipoRegistro', 'IdTipoRegistro')->withDefault();
-    }
-
-    public function tipoEnvio()
-    {
-        return $this->belongsTo(TipoEnvio::class, 'IdTipoEnvio', 'IdTipoEnvio')->withDefault();
+        return $this->belongsTo(Estado::class, 'IdEstado', 'IdEstado')->withDefault();
     }
 
     public function tipoAtencion()
     {
-        return $this->belongsTo(TipoAtencion::class, 'IdTipoAtencion', 'IdTipoAtencion')->withDefault();
+        return $this->belongsTo(TipoAtencion::class, 'CodigoTipoAtencion', 'Codigo')->withDefault();
+    }
+    
+    public function tipoEnvio()
+    {
+        return $this->belongsTo(TipoEnvio::class, 'CodigoTipoEnvio', 'Codigo')->withDefault();
     }
 
-    public function motivoSolicitud()
+    public function tipoRegistro()
     {
-        return $this->belongsTo(MotivoSolicitud::class, 'IdMotivoReferencia', 'IdMotivoReferencia')->withDefault();
+        return $this->belongsTo(TipoRegistro::class, 'CodigoTipoRegistro', 'Codigo')->withDefault();
+    }
+
+    public function especialidad()
+    {
+        return $this->belongsTo(Especialidad::class, 'CodigoEspecialidad', 'Codigo')->withDefault();
+    }
+
+    public function condicion()
+    {
+        return $this->belongsTo(Condicion::class, 'CodigoCondicion', 'Codigo')->withDefault();
+    }
+
+    public function motivo()
+    {
+        return $this->belongsTo(Motivo::class, 'CodigoMotivo', 'Codigo')->withDefault();
+    }
+
+    public function calificacion()
+    {
+        return $this->belongsTo(Calificacion::class, 'CodigoCalificacion', 'Codigo')->withDefault();
     }
 
     public function getEdadDetailAttribute()
@@ -280,8 +275,8 @@ class Solicitud extends ModelBase {
     public function saveCita($data)
     {
         $this->SolicitudCita->IdSiaSis = $data['IdSiaSis'];
-        $this->SolicitudCita->IdFinanciador = $data['IdFinanciador'];
-        $this->SolicitudCita->IdTipoSeguro = $data['IdTipoSeguro'];
+        $this->SolicitudCita->CodigoFinanciador = $data['CodigoFinanciador'];
+        $this->SolicitudCita->CodigoSeguro = $data['CodigoSeguro'];
         $this->SolicitudCita->NroSeguro = $data['NroSeguro'];
         $this->SolicitudCita->FechaVenceSeguro = $data['FechaVenceSeguro'];
 
@@ -302,18 +297,18 @@ class Solicitud extends ModelBase {
     public function savePaciente($data)
     {
         $this->SolicitudPaciente->IdPaciente = $data['IdPaciente'];
-        $this->SolicitudPaciente->IdTipoDocumento = $data['IdTipoDocumento'];
+        $this->SolicitudPaciente->CodigoDocumento = $data['CodigoDocumento'];
         $this->SolicitudPaciente->NroDocumento = $data['NroDocumento'];
         $this->SolicitudPaciente->NroHistoria = $data['NroHistoria'];
-        $this->SolicitudPaciente->ApellidoMaterno = $data['ApellidoMaterno'];
         $this->SolicitudPaciente->ApellidoPaterno = $data['ApellidoPaterno'];
+        $this->SolicitudPaciente->ApellidoMaterno = $data['ApellidoMaterno']?? null;
         $this->SolicitudPaciente->Nombres = $data['Nombres'];
-        $this->SolicitudPaciente->IdTipoSexo = $data['IdTipoSexo'];
+        $this->SolicitudPaciente->CodigoSexo = $data['CodigoSexo'];
         $this->SolicitudPaciente->FechaNacimiento = $data['FechaNacimiento'];
         $this->SolicitudPaciente->Direccion = $data['Direccion'];
-        $this->SolicitudPaciente->IdDistritoActual = $data['IdDistritoActual'];
-        $this->SolicitudPaciente->IdDistritoReniec = $data['IdDistritoReniec'];
-        $this->SolicitudPaciente->Celular = $data['Celular'];
+        $this->SolicitudPaciente->UbigeoActual = $data['UbigeoActual']?? null;
+        $this->SolicitudPaciente->UbigeoReniec = $data['UbigeoReniec']?? null;
+        $this->SolicitudPaciente->Celular = $data['Celular']?? null;
         $this->SolicitudPaciente->save();
     }
 
@@ -322,7 +317,8 @@ class Solicitud extends ModelBase {
         $data = collect($data)->mapWithKeys(function ($row, $key) {
             return [
                 $row['Codigo'] => [
-                    'IdTipoDx' => $row['IdTipoDx'],
+                    'Tipo' => SolicitudDiagnostico::TIPO_EGRESO,
+                    'CodigoTipoDx' => $row['CodigoTipoDx'],
                     'NumeroDx' => $key+1,
                 ]
             ];
@@ -340,8 +336,8 @@ class Solicitud extends ModelBase {
                     'Numero' => $key+1,
                     'Cantidad' => $row['Cantidad'],
                     'Frecuencia' => $row['Frecuencia'],
-                    'Periodo' => $row['Periodo'],
-                    'IdUnidadTiempo' => $row['IdUnidadTiempo'],
+                    'Periodo' => $row['Periodo']?? null,
+                    'CodigoUnidad' => $row['CodigoUnidad']?? null,
                     'CodigoDx' => $dx->Codigo,
                     'NumeroDx' => $dx->NumeroDx,
                 ]

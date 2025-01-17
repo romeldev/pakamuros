@@ -88,14 +88,14 @@
                                 </span>
                             </v-card-subtitle>
                             <v-card-text>
-                                <div><b>Establecimiento Origen:</b> {{ `${referencia.EstabOrigen.Nombre} (${referencia.EstabOrigen.Codigo})` }}</div>
-                                <div><b>Servicio Origen:</b> {{ `${referencia.UpsOrigen.Descripcion} (${referencia.UpsOrigen.Codigo})` }}</div>
-                                <div><b>Servicio Destino:</b> {{ `${referencia.UpsDestino.Descripcion} (${referencia.UpsDestino.Codigo})` }}</div>
+                                <div><b>Establecimiento Origen:</b> {{ `${referencia.IpressOrigen.Nombre} (${referencia.IpressOrigen.Codigo})` }}</div>
+                                <div><b>Servicio Origen:</b> {{ `${referencia.UpssOrigen.Descripcion} (${referencia.UpssOrigen.Codigo})` }}</div>
+                                <div><b>Servicio Destino:</b> {{ `${referencia.UpssDestino.Descripcion} (${referencia.UpssDestino.Codigo})` }}</div>
                                 <div v-if="referencia.Especialidad">
                                     <b>Especialidad:</b> {{ `${referencia.Especialidad.Descripcion} (${referencia.Especialidad.Codigo})` }}
                                 </div>
                                 <div class="d-flex">
-                                    <b>Documento:</b> {{ `${referencia.TipoDocumento.Descripcion} - ${referencia.NumeroDocumento}` }}
+                                    <b>Documento:</b> {{ `${referencia.Documento.Descripcion} - ${referencia.NumeroDocumento}` }}
                                     <v-spacer></v-spacer>
 
                                     <v-btn x-small class="success" @click="onSelect(referencia)" v-if="canSelect"
@@ -142,7 +142,7 @@ export default {
                 TipoConsulta: 'consultaReferenciaPaciente',
                 IdTipoDocumento: 1,
                 NumeroDocumento: null,
-                CodigoEstab: null, //demo
+                CodigoEstab: null,      //demo
             }),
 
             meta: {

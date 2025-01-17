@@ -1156,12 +1156,10 @@ export default {
         },
 
         handleConsultaReferencia(data) {
-            // console.log('handleConsultaReferencia', data)
-
-            this.form.IdEstablecimientoOrigen = data.EstabOrigen.IdEstablecimiento;
+            this.form.IdEstablecimientoOrigen = data.IpressOrigen.IdEstablecimiento;
             this.form.NroReferenciaOrigen = data.NumeroReferencia;
             this.form.FechaReferencia = data.FechaEnvio? this.$moment(data.FechaEnvio).format('YYYY-MM-DD'): null;
-            this.form.EstablecimientoOrigen = `${data.EstabOrigen.Codigo} - ${data.EstabOrigen.Nombre}`
+            this.form.EstablecimientoOrigen = `${data.IpressOrigen.Codigo} - ${data.IpressOrigen.Nombre}`
             this.form.IdReferenciaOrigen = data.IdReferencia
         },
 
@@ -1262,13 +1260,13 @@ export default {
         },
 
         async open({action, item=null}) {
+            console.warn('AdmisionForm.vue > open', action, item)
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
             this.itemAux = item
             this.estadoCupo = true
-
 
             if(action=='create') {
                 this.$nextTick(() => {
