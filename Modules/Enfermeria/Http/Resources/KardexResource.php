@@ -32,7 +32,7 @@ class KardexResource extends JsonResource
             'Alergias'                  => $this->Alergias,
             'FechaRegistro'             => $this->FechaRegistro,
             'FechaApertura'             => $this->FechaApertura,
-            'FechaCierre'               => $this->FechaCierre,
+            'FechaCierre'               => optional($this->FechaCierre)->format('Y-m-d H:i:s'),
             'IdServicio'                => $this->Estancia->IdServicio,
             'Servicio'                  => $this->Estancia->Servicio->Nombre,
             'Empleado'                  => $this->Empleado->ApellidosNombres,

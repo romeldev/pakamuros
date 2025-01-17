@@ -139,23 +139,24 @@ class Kardex extends ModelBase
     public function saveData($data)
     {
         $exits = isset($this->IdKardex);
-        $this->IdAtencion = $data['IdAtencion'];
-        $this->IdEmpleado = $data['IdEmpleado'];
-        $this->IdServicio = $data['IdServicio'];
-        $this->Secuencia = $data['Secuencia'];
-        $this->Piso = $data['Piso'];
+        $this->IdAtencion   = $data['IdAtencion'];
+        $this->IdEmpleado   = $data['IdEmpleado'];
+        $this->IdServicio   = $data['IdServicio'];
+        $this->Secuencia    = $data['Secuencia'];
+        $this->Piso         = $data['Piso'];
         if (!$exits) {
-            $this->Edad = $this->atencion->Edad;
-            $this->IdTipoEdad = $this->atencion->IdTipoEdad;
-            $this->Peso = $this->atencion->atencionCe->TriajePeso;
-            $this->IdFuenteFinanciamiento = $this->atencion->idFuenteFinanciamiento;
-            $this->IdTipoFinanciamiento = $this->atencion->IdFormaPago;
-            $this->CodigoAsegurado = $this->atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado;
+            $this->Edad                     = $this->atencion->Edad;
+            $this->IdTipoEdad               = $this->atencion->IdTipoEdad;
+            $this->Peso                     = $this->atencion->atencionCe->TriajePeso;
+            $this->IdFuenteFinanciamiento   = $this->atencion->idFuenteFinanciamiento;
+            $this->IdTipoFinanciamiento     = $this->atencion->IdFormaPago;
+            $this->CodigoAsegurado          = $this->atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado;
         }
-        $this->DiagnosticosEnf = $data['DiagnosticosEnf'] ?? [''];
-        $this->IdGradoDependencia = $data['IdGradoDependencia'] ?? null;
-        $this->Alergias = $data['Alergias'] ?? null;
-        $this->FechaApertura = $data['FechaApertura'];
+        $this->DiagnosticosEnf     = $data['DiagnosticosEnf'] ?? [''];
+        $this->IdGradoDependencia  = $data['IdGradoDependencia'] ?? null;
+        $this->Alergias            = $data['Alergias'] ?? null;
+        $this->FechaApertura       = $data['FechaApertura'];
+        $this->FechaCierre         = $data['FechaCierre'];
         $this->save();
 
         $diagnosticos = $data['Diagnosticos'] ?? [];
@@ -164,7 +165,9 @@ class Kardex extends ModelBase
         });
         $this->diagnosticos()->sync($diagnosticos);
 
-        auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
+        $json = $exits ?  json_encode($this->getChanges()) : $this->toJson();
+        $accion = $exits ? 'ACTUALIZO' : 'REGISTRO';
+        auditStore($this, $accion, null, $json);
         return $this;
     }
 
@@ -188,6 +191,9 @@ class Kardex extends ModelBase
 
     public function deleteData()
     {
-        return $this->delete();
+        $json = $this->toJson();
+        $this->delete();
+        auditStore($this, 'ELIMINO', null, $json);
+        return true;
     }
 }

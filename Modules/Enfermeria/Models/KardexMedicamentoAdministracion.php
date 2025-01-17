@@ -57,7 +57,7 @@ class KardexMedicamentoAdministracion extends ModelBase
 
     public function saveData($data)
     {
-        $exits = $this->exists;
+        $exits = isset($this->IdMedicamentoAdministracion);
         $this->IdMedicamento = $data['IdMedicamento'];
         $this->IdSeguimiento = $data['IdSeguimiento'];
         $this->IdEstado = $data['IdEstado'];
@@ -66,14 +66,17 @@ class KardexMedicamentoAdministracion extends ModelBase
         $this->FechaHoraRegistro = $data['FechaHoraRegistro'] ?? now();
         $this->save();
 
-        auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
+        $json = $exits ?  json_encode($this->getChanges()) : $this->toJson();
+        $accion = $exits ? 'ACTUALIZO' : 'REGISTRO';
+        auditStore($this, $accion, null, $json);
         return $this;
     }
 
     public function deleteData()
     {
+        $json = $this->toJson();
         $this->delete();
-        auditStore($this, 'ELIMINO');
+        auditStore($this, 'ELIMINO', null, $json);
         return true;
     }
 }

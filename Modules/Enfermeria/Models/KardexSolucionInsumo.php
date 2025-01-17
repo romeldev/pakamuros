@@ -49,13 +49,18 @@ class KardexSolucionInsumo extends ModelBase {
         $this->Total = $data['Cantidad'] * $data['Precio'];
         $this->save();
 
-        auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
+        $json = $exits ?  json_encode($this->getChanges()) : $this->toJson();
+        $accion = $exits ? 'ACTUALIZO' : 'REGISTRO';
+        auditStore($this, $accion, null, $json);
         return $this;
     }
 
     public function deleteData()
     {
-        return $this->delete();
+        $json = $this->toJson();
+        $this->delete();
+        auditStore($this, 'ELIMINO', null, $json);
+        return true;
     }
 }
 

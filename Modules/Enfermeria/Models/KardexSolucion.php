@@ -114,15 +114,18 @@ class KardexSolucion extends ModelBase
             return $item->saveData($insumo);
         });
 
-        auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
+        $json = $exits ?  json_encode($this->getChanges()) : $this->toJson();
+        $accion = $exits ? 'ACTUALIZO' : 'REGISTRO';
+        auditStore($this, $accion, null, $json);
         return $this;
     }
 
     public function deleteData()
     {
         if ($this->administraciones()->count() > 0)  throw new \Exception("No se puede eliminar la solución, ya tiene administraciones registradas");
+        $json = $this->toJson();
         $this->delete();
-        auditStore($this, 'ELIMINO');
+        auditStore($this, 'ELIMINO', null, $json);
         return true;
     }
 }

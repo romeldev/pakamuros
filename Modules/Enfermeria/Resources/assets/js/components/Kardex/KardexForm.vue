@@ -29,6 +29,12 @@
                             v-model="form.Piso" hide-details="auto" :error="form.errors.has('Piso')"
                             :error-messages="form.errors.get('Piso')"></v-text-field>
                     </v-col>
+                    <v-col cols="12" v-if="action != 'create'">
+                        <v-text-field dense outlined type="datetime-local" label="Fecha Cierre"
+                            v-model="form.FechaCierre" hide-details="auto" :error="form.errors.has('FechaCierre')"
+                            :error-messages="form.errors.get('FechaCierre')">
+                        </v-text-field>
+                    </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -60,6 +66,7 @@ export default {
                 IdServicio: null,
                 Secuencia: null,
                 FechaApertura: null,
+                FechaCierre: null,
                 Piso: null,
             }),
 

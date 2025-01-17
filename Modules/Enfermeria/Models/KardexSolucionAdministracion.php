@@ -64,14 +64,17 @@ class KardexSolucionAdministracion extends ModelBase
         $this->FechaHoraFin = $data['FechaHoraFin'];
         $this->save();
 
-        auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
+        $json = $exits ?  json_encode($this->getChanges()) : $this->toJson();
+        $accion = $exits ? 'ACTUALIZO' : 'REGISTRO';
+        auditStore($this, $accion, null, $json);
         return $this;
     }
 
     public function deleteData()
     {
+        $json = $this->toJson();
         $this->delete();
-        auditStore($this, 'ELIMINO');
+        auditStore($this, 'ELIMINO', null, $json);
         return true;
     }
 }

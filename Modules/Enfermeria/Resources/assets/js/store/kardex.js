@@ -1,4 +1,5 @@
-import router from '@/routes';
+import providers from '@/providers';
+let { PERMISSIONS } = providers();
 export default {
     namespaced: true,
     state: () => ({
@@ -48,7 +49,9 @@ export default {
             return state.dataOriginal != JSON.stringify(state.form.data());
         },
         readonlySeguimientoActual: state => {
-            return state.SeguimientoActual.FechaCierre != null;
+            return state.form.FechaCierre != null
+                || state.SeguimientoActual.FechaCierre != null
+                || !PERMISSIONS.CAN('KardexSeguimiento', 'M')
         }
     },
     mutations: {

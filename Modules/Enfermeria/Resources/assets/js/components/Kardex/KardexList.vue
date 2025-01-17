@@ -15,40 +15,49 @@
                 <template v-slot:[`item.FechaApertura`]="{ item }">
                     {{ item.FechaApertura | moment('DD/MM/YYYY HH:mm A') }}
                 </template>
+                <template v-slot:[`item.FechaCierre`]="{ item }">
+                    {{ item.FechaCierre | moment('DD/MM/YYYY HH:mm A') }}
+                </template>
+                <template v-slot:[`item.FechaRegistro`]="{ item }">
+                    {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm A') }}
+                </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }">
+                    <v-btn-toggle rounded>
+                        <v-btn small icon color="enfermeria" @click="openRegistro(item)" :loading="loading">
+                            <v-icon>mdi-play </v-icon>
+                        </v-btn>
+                        <CDataActionsDial @click="clickCrud($event, item, index)" />
+                    </v-btn-toggle>
 
-                    <v-btn small icon color="enfermeria" @click="openRegistro(item)" :loading="loading">
-                        <v-icon>mdi-play </v-icon>
-                    </v-btn>
 
-                    <v-menu offset-y>
+                    <!-- <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small v-bind="attrs" v-on="on">
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list dense>
-                            <v-list-item @click="clickCrud('show', item, index)">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-eye</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index)" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-pencil</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Editar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index)" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon color="error">mdi-delete</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Eliminar</v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
+<v-list dense>
+    <v-list-item @click="clickCrud('show', item, index)">
+        <v-list-item-icon>
+            <v-icon>mdi-eye</v-icon>
+        </v-list-item-icon>
+        <v-list-item-title>Ver</v-list-item-title>
+    </v-list-item>
+    <v-list-item @click="clickCrud('edit', item, index)" v-if="!readMode">
+        <v-list-item-icon>
+            <v-icon>mdi-pencil</v-icon>
+        </v-list-item-icon>
+        <v-list-item-title>Editar</v-list-item-title>
+    </v-list-item>
+    <v-list-item @click="clickCrud('delete', item, index)" v-if="!readMode">
+        <v-list-item-icon>
+            <v-icon color="error">mdi-delete</v-icon>
+        </v-list-item-icon>
+        <v-list-item-title>Eliminar</v-list-item-title>
+    </v-list-item>
+</v-list>
+</v-menu> -->
                 </template>
             </v-data-table>
         </v-card-text>
@@ -74,11 +83,13 @@ export default {
 
         headers: [
             { text: 'ID', value: 'IdKardex' },
-            { text: 'Fecha', value: 'FechaApertura' },
             { text: 'Servicio', value: 'Servicio' },
             { text: 'Cama', value: 'Cama' },
             { text: 'Piso', value: 'Piso' },
             { text: 'Usuario', value: 'Empleado' },
+            { text: 'Fecha Apertura', value: 'FechaApertura' },
+            { text: 'Fecha Cierre', value: 'FechaCierre' },
+            { text: 'Fecha Creación', value: 'FechaRegistro' },
             { text: '', value: 'actions', width: '6rem' },
         ],
 

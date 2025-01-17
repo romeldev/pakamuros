@@ -57,7 +57,7 @@ class KardexIntervencionEjecutada extends ModelBase
 
     public function saveData($data)
     {
-        $exits = $this->exists;
+        $exits = isset($this->IdIntervencionEjecutada);
         $this->IdSeguimiento    = $data['IdSeguimiento'];
         $this->IdIntervencion   = $data['IdIntervencion'];
         $this->IdTurno          = $data['IdTurno'];
@@ -67,15 +67,17 @@ class KardexIntervencionEjecutada extends ModelBase
         $this->FechaHoraRegistro    = $data['FechaHoraRegistro'] ?? now();
         $this->save();
 
-        auditStore($this, $exits ? 'ACTUALIZO' : 'REGISTRO');
+        $json = $exits ?  json_encode($this->getChanges()) : $this->toJson();
+        $accion = $exits ? 'ACTUALIZO' : 'REGISTRO';
+        auditStore($this, $accion, null, $json);
         return $this;
     }
 
     public function deleteData()
     {
-        $clone = clone $this;
+        $json = $this->toJson();
         $this->delete();
-        auditStore($clone, 'ELIMINO');
+        auditStore($this, 'ELIMINO', null, $json);
         return true;
     }
 }

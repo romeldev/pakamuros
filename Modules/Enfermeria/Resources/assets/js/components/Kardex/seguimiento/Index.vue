@@ -7,7 +7,8 @@
                     <span>SEGUIMIENTOS</span>
                     <v-spacer></v-spacer>
                     <v-btn rounded class="ml-3 info" x-small
-                        @click="$refs.ResourceForm.open('create', { IdKardex: data.IdKardex })" :disabled="readMode">
+                        @click="$refs.ResourceForm.open('create', { IdKardex: data.IdKardex })"
+                        :disabled="!$can(permission, 'A') || readonly">
                         <v-icon small left>mdi-plus</v-icon> NUEVO
                     </v-btn>
                     <ResourceForm ref="ResourceForm" @submited="updateItem($event)" />
@@ -21,7 +22,8 @@
                                 style="text-decoration: none;">
                                 <v-list-item-action>
                                     <CDataActionsDial @click="$refs.ResourceForm.open($event, seguimiento)"
-                                        :permissions="permission" direction="right" :hiddeEdit="readMode">
+                                        :permissions="permission" direction="right" :hiddeEdit="readonly"
+                                        :hiddeDelete="readonly">
                                     </CDataActionsDial>
                                     <v-tooltip bottom>
                                         <template v-slot:activator="{ on, attrs }">
@@ -94,10 +96,9 @@
 </template>
 
 <script>
-
 import ResourceForm from './SeguimientoForm.vue'
 import ResourceList from './SeguimientoList.vue'
-import { mapState, mapActions } from "vuex";
+import { mapState } from "vuex";
 
 export default {
     props: {
@@ -136,12 +137,14 @@ export default {
         },
         disabled() {
             return this.$route.params.IdSeguimiento == 0;
+        },
+        readonly() {
+            return !this.isNull(this.data.FechaCierre)
         }
     },
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `enfermeria.kardex.seguimiento.${menu.name}` === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
-
     },
     methods: {
         updateItem({ action, item }) {
