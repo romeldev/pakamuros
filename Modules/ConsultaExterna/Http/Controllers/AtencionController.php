@@ -38,8 +38,6 @@ class AtencionController extends Controller
 {
     public function index(Request $request)
     {
-
-
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
 
@@ -53,6 +51,7 @@ class AtencionController extends Controller
             'Estado',
             'AtencionCe',
             'MedicoIngreso.Empleado',
+            'Firma',
         ])
             ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
             ->where('EsPacienteExterno', '<>', 1);

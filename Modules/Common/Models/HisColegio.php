@@ -19,7 +19,7 @@ class HisColegio  extends ModelBase
     ];
 
     protected $casts = [
-        'CodigoRefcon' => 'integer',
+        'CodigoRefcon' => 'string',
     ];
 
     public function scopeDisplaySelect($builder)

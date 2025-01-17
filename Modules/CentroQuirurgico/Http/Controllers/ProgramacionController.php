@@ -33,13 +33,20 @@ class ProgramacionController extends Controller
                 'Anestesiologos',
                 'ProgramacionDiagnosticos.Diagnostico',
                 'ProgramacionProcedimientos.Procedimiento',
+                'SolicitudSop',
                 'SolicitudSop.Comorbilidades',
             ])
-            ->when(($request->FechaInicio && $request->FechaInicio!='null'), function ($q) use ($request) {
-                return $q->whereDate('FechaProg', '>=', $request->FechaInicio);
+            ->when(($request->FechaInicio /*&& $request->FechaInicio!='null'*/), function ($q) use ($request) {
+                $q->whereHas('SolicitudSop', function($q){
+                    $q->whereDate('fecha_estimada_qx','>=', request()->FechaInicio);
+                });
+                //return $q->whereDate('FechaProg', '>=', $request->FechaInicio);
             })
-            ->when(($request->FechaFin && $request->FechaFin!='null'), function ($q) use ($request) {
-                return $q->whereDate('FechaProg', '<=', $request->FechaFin);
+            ->when(($request->FechaFin /*&& $request->FechaFin!='null'*/), function ($q) use ($request) {
+                $q->whereHas('SolicitudSop', function($q){
+                    $q->whereDate('fecha_estimada_qx','<=', request()->FechaFin);
+                });
+                //return $q->whereDate('FechaProg', '<=', $request->FechaFin);
             })
             ->when(($request->IdSala && $request->IdSala!='null'), function ($q) use ($request) {
                 return $q->where('IdSala', $request->IdSala);

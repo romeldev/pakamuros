@@ -17,7 +17,7 @@ class SolicitudDiagnosticoResource extends JsonResource
         return [
             'Descripcion' => $this->Diagnostico->Descripcion,
             'Codigo' => $this->Codigo,
-            'IdTipoDx' => $this->IdTipoDx,
+            'CodigoTipoDx' => $this->CodigoTipoDx,
             'TipoDx' => $this->TipoDx->Descripcion,
         ];
     }

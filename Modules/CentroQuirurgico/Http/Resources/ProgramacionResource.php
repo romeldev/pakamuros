@@ -50,6 +50,7 @@ class ProgramacionResource extends JsonResource
                     'Tipo' => $item->Tipo,
                 ];
             }),
+            'Fecha_estimada_qx' => $this->SolicitudSop->fecha_estimada_qx,
 
         ];
     }

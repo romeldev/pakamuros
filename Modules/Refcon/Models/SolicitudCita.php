@@ -3,6 +3,8 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
+use Modules\Refcon\Models\Maestro\Financiador;
+use Modules\Refcon\Models\Maestro\Seguro;
 
 class SolicitudCita extends ModelBase {
 
@@ -14,6 +16,11 @@ class SolicitudCita extends ModelBase {
 
     protected $fillable = [
         'IdSolicitud',
+        'IdSiaSis',
+        'CodigoFinanciador',
+        'CodigoSeguro',
+        'NroSeguro',
+        'FechaVenceSeguro',
         'ResumenAnamnesis',
         'ResumenExamenFisico',
         'Temperatura',
@@ -22,20 +29,10 @@ class SolicitudCita extends ModelBase {
         'Presion',
         'FrecuenciaCardiaca',
         'FrecuenciaRespiratoria',
-
-        'IdSiaSis',
-        'IdFinanciador',
-        'IdTipoSeguro',
-        'NroSeguro',
-        'FechaVenceSeguro',
     ];
 
     protected $casts = [
         'IdSolicitud' => 'integer',
-
-        'IdSiaSis' => 'integer',
-        'IdFinanciador' => 'integer',
-        'IdTipoSeguro' => 'integer',
         'FechaVenceSeguro' => 'datetime',
     ];
 
@@ -53,12 +50,13 @@ class SolicitudCita extends ModelBase {
 
     public function financiador()
     {
-        return $this->belongsTo(Financiador::class, 'IdFinanciador', 'IdFinanciador')->withDefault();
+        return $this->belongsTo(Financiador::class, 'CodigoFinanciador', 'Codigo')->withDefault();
     }
 
-    public function tipoSeguro()
+    public function seguro()
     {
-        return $this->belongsTo(TipoSeguro::class, 'IdTipoSeguro', 'IdTipoSeguro')->withDefault();
+        // TODO: foreign key composable (CodigoFinanciador + CodigoSeguro)
+        return $this->belongsTo(Seguro::class, 'CodigoSeguro', 'Codigo')->withDefault();
     }
 }
 

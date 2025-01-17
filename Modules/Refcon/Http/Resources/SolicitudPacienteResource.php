@@ -14,30 +14,23 @@ class SolicitudPacienteResource extends JsonResource
      */
     public function toArray($request)
     {
-
         return [
             'IdPaciente' => $this->IdPaciente,
-            'IdTipoDocumento' => $this->IdTipoDocumento,
+            'CodigoDocumento' => $this->CodigoDocumento,
             'NroDocumento' => $this->NroDocumento,
             'NroHistoria' => $this->NroHistoria,
             'ApellidoMaterno' => $this->ApellidoMaterno,
             'ApellidoPaterno' => $this->ApellidoPaterno,
             'Nombres' => $this->Nombres,
-            'IdTipoSexo' => $this->IdTipoSexo,
-            'FechaNacimiento' => $this->FechaNacimiento? $this->FechaNacimiento->format('Y-m-d') : null,
+            'CodigoSexo' => $this->CodigoSexo,
+            'FechaNacimiento' => $this->FechaNacimiento? $this->FechaNacimiento->format('Y-m-d'): null,
             'Direccion' => $this->Direccion,
-            'IdDistritoActual' => $this->IdDistritoActual,
-            'IdDistritoReniec' => $this->IdDistritoReniec,
+            'UbigeoActual' => $this->UbigeoActual,
+            'UbigeoReniec' => $this->UbigeoReniec,
             'Celular' => $this->Celular,
 
-            // 'IdSiaSis' => $this->IdSiaSis,
-            // 'IdFinanciador' => $this->IdFinanciador,
-            // 'IdTipoSeguro' => $this->IdTipoSeguro,
-            // 'NroSeguro' => $this->NroSeguro,
-            // 'FechaVenceSeguro' => $this->FechaVenceSeguro? $this->FechaVenceSeguro->format('Y-m-d') : null,
-
-            'DescDistritoActual' => $this->DistritoActual->Descripcion,
-            'DescDistritoReniec' => $this->DistritoReniec->Descripcion,
+            'UbigeoActualDescripcion' => $this->DistritoActual->Descripcion,
+            'UbigeoReniecDescripcion' => $this->DistritoReniec->Descripcion,
         ];
     }
 }

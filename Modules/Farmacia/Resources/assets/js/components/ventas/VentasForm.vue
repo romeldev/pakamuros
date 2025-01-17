@@ -346,7 +346,7 @@ export default {
             fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
         }),
         almacenes() {
-            return this.almacenesCmp.filter(x => x.TipoSuministro == 1);
+            return this.almacenesCmp.filter(x => x.TipoSuministro == 1 && x.esFarmacia);
         },
         readonly() {
             return this.action === 'read';

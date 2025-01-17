@@ -40,6 +40,8 @@ class AtencionSSOPShowResource extends JsonResource
             'IdTipoEdad'                => $this->Paciente->IdTipoEdad,
             'Edad'                      => $this->Paciente->Edad,
             'EdadText'                  => $this->Paciente->EdadText,
+            'Sexo'                      => $this->Paciente->Sexo->Descripcion,
+            'FuenteFinanciamiento'      => $this->FuenteFinanciamiento->Descripcion,
             //SIS
             'TipoSIS'                   => optional($this->DatosAdicionales->SeguroSis)->descTipoSeguro,
             'SIS'                       => optional($this->DatosAdicionales->SeguroSis)->SisText,
