@@ -20,6 +20,9 @@ class PacienteParentesco extends ModelBase {
         'Activo' => 'boolean',
     ];
 
+    const PADRE = 'Padre';
+    const MADRE = 'Madre';
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

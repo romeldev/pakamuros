@@ -16,6 +16,8 @@ class PacienteVinculoRol extends ModelBase {
         'Activo',
     ];
 
+    const REPRESENTANTE_LEGAL = 'Representante Legal';
+
     protected $casts = [
         'Activo' => 'boolean',
     ];

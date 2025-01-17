@@ -1,8 +1,7 @@
 <template>
-    <div>
+    <div><!-- :disabled="!$canItem('ConsentimientoDC', 'Agregar')" -->
         <v-btn v-if="items.length == 0"
                 :title="Title"
-                :disabled="!$canItem('ConsentimientoDC', 'Agregar')"
                 icon small
                 :color="Color" 
                 @click="$refs.Consentimiento.open({ Cuenta})">
@@ -12,7 +11,6 @@
             <template v-slot:activator="{ on, attrs }">
                 <v-btn icon small
                     :title="Title"
-                    :disabled="!$canItem('ConsentimientoDC', 'Agregar')"
                     :color="Color" 
                     v-bind="attrs"
                     v-on="on">
@@ -31,6 +29,7 @@
                     </v-list-item-title>
                 </v-list-item>
                 <v-list-item
+                    :disabled="!$canItem('ConsentimientoDC', 'Agregar')"
                     @click="$refs.Consentimiento.open({ Cuenta})"
                 >
                     <v-list-item-title>

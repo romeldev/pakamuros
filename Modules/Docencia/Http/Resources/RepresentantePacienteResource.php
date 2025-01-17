@@ -2,6 +2,8 @@
 
 namespace Modules\Docencia\Http\Resources;
 
+use App\SIGH\Models\Common\PacienteParentesco;
+use App\SIGH\Models\Common\PacienteVinculoRol;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class RepresentantePacienteResource  extends JsonResource
@@ -21,46 +23,33 @@ class RepresentantePacienteResource  extends JsonResource
                 'ApellidosNombreRepresentante' => $this->ApellidosNombres,
                 
             ],
-            'Padre'  =>$this->getPadre(),
-            'Madre'  => $this->getMadre(),
-            'Representante'  => $this->getRepresentanteLegal(),
+            'Padre'  =>$this->getData('PARENTESCO', PacienteParentesco::PADRE),
+            'Madre'  => $this->getData('PARENTESCO', PacienteParentesco::MADRE),
+            'Representante'  => $this->getData('ROL', PacienteVinculoRol::REPRESENTANTE_LEGAL),
 
         ];
     }
 
-    public function getPadre(){
-        $padre = $this->Vinculos->first(function ($vinculo) {
-            return $vinculo->parentesco->Descripcion == 'Padre';
-        });
+    public function getData($tipo, $persona){
+        
+        $data = null;
+        if( $tipo == 'PARENTESCO'){
+            $data = $this->Vinculos->first(function ($vinculo) use($persona) {
+                return $vinculo->parentesco->Descripcion == $persona;
+            });
+        }
+        if( $tipo == 'ROL'){
+            $data = $this->Vinculos->first(function ($vinculo) use($persona) {
+                
+                return $vinculo->rol->Descripcion == $persona && $vinculo->Activo == true;
+            });
+        }
 
         return [
-            'IdTipoDocRepresentante' => $padre->IdTipoDoc ?? null, 
-            'NroDocRepresentante' => $padre->NroDocumento ?? null,
-            'ApellidosNombreRepresentante' => $padre->ApellidosNombres ?? null,
+            'IdTipoDocRepresentante' => $data->IdTipoDoc ?? null, 
+            'NroDocRepresentante' => $data->NroDocumento ?? null,
+            'ApellidosNombreRepresentante' => $data->ApellidosNombres ?? null,
         ];
     }
 
-    public function getMadre(){
-        $madre = $this->Vinculos->first(function ($vinculo) {
-            return $vinculo->parentesco->Descripcion == 'Madre';
-        });
-
-        return [
-            'IdTipoDocRepresentante' => $madre->IdTipoDoc ?? null, 
-            'NroDocRepresentante' => $madre->NroDocumento ?? null,
-            'ApellidosNombreRepresentante' => $madre->ApellidosNombres ?? null,
-        ];
-    }
-
-    public function getRepresentanteLegal(){
-        $legal = $this->Vinculos->first(function ($vinculo) {
-            return $vinculo->rol->Descripcion == 'Representante Legal';
-        });
-
-        return [
-            'IdTipoDocRepresentante' => $legal->IdTipoDoc ?? null, 
-            'NroDocRepresentante' => $legal->NroDocumento ?? null,
-            'ApellidosNombreRepresentante' => $legal->ApellidosNombres ?? null,
-        ];
-    }
 }
