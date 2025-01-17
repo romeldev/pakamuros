@@ -17,29 +17,6 @@ class  ComprobanteStoreRequest extends FormRequest
      */
     public function rules()
     {
-        $ruleDocRecep = "required";
-        $isFarm = $this->idFarmacia === 'FARMACIA';
-        $tipoComprobante = $this->get('IdTipoComprobante');
-        $facDocs = FactIdenDoc::get();
-        $callValDoc = function ($docId) use ($facDocs) {
-            $ruleDocRecep = "required";
-            $facDoc = $facDocs->where('id', $docId)->first();
-            if ($facDoc->type != 'text') {
-                $ruleDocRecep .= "|numeric";
-            }
-            if ($facDoc->exact_length) {
-                $ruleDocRecep .= "|digits:" . $facDoc->length;
-            } else {
-                $ruleDocRecep .= "|max:" . $facDoc->length;
-            }
-            return $ruleDocRecep;
-        };
-
-        if ($tipoComprobante == 2) {
-            $ruleDocRecep .= "|numeric|digits:11";
-        } else {
-            $ruleDocRecep = $callValDoc($this->get('fact_doc_id_receptor'));
-        }
         $reqServSocialId = $this->get('TipoOperacionId') == 1 && $this->get('Exoneraciones') > 0 ? "required" : "nullable";
 
         return [
@@ -81,7 +58,7 @@ class  ComprobanteStoreRequest extends FormRequest
             "detalles.*.Total"          => "required|gt:0|numeric",
             //DATOS ADICIONALES
             "fact_doc_id_receptor"      => "required",
-            "nro_doc_receptor"          => $ruleDocRecep,
+            "nro_doc_receptor"          => "required",
             "razon_social_receptor"     => "required",
         ];
     }
@@ -99,6 +76,7 @@ class  ComprobanteStoreRequest extends FormRequest
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {
+            $this->validateIdenDoc($validator);
             $IdReceta = $this->input('IdReceta');
             // dd($IdReceta);
             if (isset($IdReceta)) {
@@ -115,6 +93,22 @@ class  ComprobanteStoreRequest extends FormRequest
                 }
             }
         });
+    }
+
+    public function validateIdenDoc($validator)
+    {
+        $idenDocId = $this->get('fact_doc_id_receptor');
+        $docNumber = $this->get('nro_doc_receptor');
+        $facDoc = FactIdenDoc::where('id', $idenDocId)->first();
+        if ($facDoc->type == 'number' && !is_numeric($docNumber)) {
+            $validator->errors()->add('nro_doc_receptor', "El tipo de documento $facDoc->name debe ser numérico");
+        }
+        if ($facDoc->exact_length && strlen($docNumber) != $facDoc->length) {
+            $validator->errors()->add('nro_doc_receptor', "El tipo de documento $facDoc->name debe tener $facDoc->length dígitos");
+        }
+        if (!$facDoc->exact_length && strlen($docNumber) > $facDoc->length) {
+            $validator->errors()->add('nro_doc_receptor', "El tipo de documento $facDoc->name debe tener máximo $facDoc->length dígitos");
+        }
     }
 
     public function validateServicios($validator)

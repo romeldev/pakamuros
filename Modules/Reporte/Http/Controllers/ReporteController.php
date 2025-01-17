@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaFarm;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Refcon\Models\Contrareferencia;
 use Modules\Reporte\Models\CatpreGenerator;
 
 class ReporteController extends Controller
@@ -30,5 +31,10 @@ class ReporteController extends Controller
     public function formatoCe(Atencion $atencion)
     {
         return $atencion->reporteHistoriaCePdf();
+    }
+
+    public function hojaContrareferencia(Contrareferencia $contrareferencia)
+    {
+        return $contrareferencia->reporteHojaContrareferenciaPdf();
     }
 }

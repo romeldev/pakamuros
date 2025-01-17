@@ -15,17 +15,17 @@ class SolicitudResponsableResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'Tipo' => $this->Tipo,
             'IdEmpleado' => $this->IdEmpleado,
-            'ApellidoMaterno' => $this->ApellidoMaterno,
-            'ApellidoPaterno' => $this->ApellidoPaterno,
-            'DescColegio' => $this->DescColegio,
-            'FechaNacimiento' => $this->FechaNacimiento? $this->FechaNacimiento->format('Y-m-d') : null,
-            'IdColegio' => $this->IdColegio,
-            'IdProfesion' => $this->IdProfesion,
-            'IdTipoSexo' => $this->IdTipoSexo,
-            'IdTipoDocumento' => $this->IdTipoDocumento,
-            'Nombres' => $this->Nombres,
+            'CodigoDocumento' => $this->CodigoDocumento,
             'NroDocumento' => $this->NroDocumento,
+            'ApellidoPaterno' => $this->ApellidoPaterno,
+            'ApellidoMaterno' => $this->ApellidoMaterno,
+            'Nombres' => $this->Nombres,
+            'CodigoProfesion' => $this->CodigoProfesion,
+            'CodigoColegio' => $this->CodigoColegio,
+            'CodigoSexo' => $this->CodigoSexo,
+            'FechaNacimiento' => $this->FechaNacimiento? $this->FechaNacimiento->format('Y-m-d'): null,
         ];
     }
 }

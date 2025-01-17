@@ -96,7 +96,6 @@ use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Facturacion\Models\CatalogoServicioSeccion;
 use Modules\Maestro\Models\TipoSexo as TipoSexoMaestro;
-use Modules\Refcon\Models\Profesion as ProfesionRefcon;
 use App\SIGH\Models\Maestra\Distrito as MaestraDistrito;
 use Modules\Facturacion\Models\CatalogoServicioSubGrupo;
 use Modules\Facturacion\Models\InsumoGrupoFarmacologico;
@@ -124,6 +123,7 @@ use Modules\Common\Models\TiposDocSIS;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 use Modules\His\Models\HisDiagnostico;
 use Modules\Refcon\Models\CondicionPacienteCon;
+use Modules\Refcon\Models\Maestro\Profesion AS ProfesionRefcon;
 use Modules\Refcon\Models\TipoDocumento as ModelsTipoDocumento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
@@ -144,7 +144,7 @@ class CommonController extends Controller
     private function getMetaCatalogoEspecialidadForm(Request $request)
     {
         $data['especialidadesSis'] = EspecialidadSis::orderBy('Descripcion')->displaySelect();
-        $data['especialidadesRefcon'] = ProfesionRefcon::orderBy('Descripcion')->displaySelect();
+        $data['profesionesRefcon'] = ProfesionRefcon::orderBy('Descripcion')->displaySelect();
         return response()->json(['data' => $data]);
     }
 

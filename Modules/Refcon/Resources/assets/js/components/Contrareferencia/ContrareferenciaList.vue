@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-title class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon left color="refcon">{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
             <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
@@ -14,7 +14,6 @@
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
-
             <v-row class="pa-3">
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
@@ -120,7 +119,6 @@
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar') && item.Estado.IdEstado==1">
-                            <!-- <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar')"> -->
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -152,7 +150,7 @@
 export default {
     data() {
         return {
-            icon: 'mdi-table',
+            icon: 'mdi-file-document-multiple',
             title: 'CONTRAREFERENCIAS',
             apiResource: '/refcon/contrareferencias',
             loading: false,
@@ -160,10 +158,11 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdSolicitud' },
                 { text: 'N°', value: 'NroContrareferencia' },
+                { text: 'Cuenta', value: 'IdCuenta' },
                 { text: 'Registro', value: 'Registro' },
-                { text: 'Enviado', value: 'Enviado' },
-                { text: 'Estab. Destino', value: 'EstabDestino' },
-                { text: 'Servicio Destino', value: 'ServicioDestino' },
+                // { text: 'Enviado', value: 'Enviado' },
+                { text: 'IPRESS Destino', value: 'IpressDestino' },
+                { text: 'UPSS Destino', value: 'UpssDestino' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Edad', value: 'Edad' },
                 { text: 'Responsable', value: 'Responsable' },
@@ -234,10 +233,10 @@ export default {
 
         updateItem({action, item}){
             if(action=='create'){
-                this.items.unshift(item)
+                // this.items.unshift(item)
+                this.getData()
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
-                this.items.splice(foundIndex, 1)
+                this.getData()
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
                 this.items.splice(foundIndex, 1, item)

@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
     "/js/app.js": "/js/app.js?id=5015c398297675c7311c",
+=======
+    "/js/app.js": "/js/app.js?id=a8414eaca838c7dc8c1d",
+>>>>>>> 5b6001441e2cf53ab894fb571e7124ce3dd648e5
     "/css/app.css": "/css/app.css?id=a9f7636bb965edf13286",
     "/css/style_pdf_print.css": "/css/style_pdf_print.css?id=43d475797e0e68afee6e",
     "/css/svg_styles.css": "/css/svg_styles.css?id=888845d18fbf7d03ff9b",
