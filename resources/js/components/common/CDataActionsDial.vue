@@ -1,7 +1,7 @@
 <template>
     <v-speed-dial v-model="fab" :transition="transition" :direction="direction">
         <template v-slot:activator>
-            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="Acciones">
+            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="Acciones" :loading="loading">
                 <v-icon v-if="fab">
                     mdi-close
                 </v-icon>
@@ -48,33 +48,14 @@
 <script>
 export default {
     props: {
-        hiddeWatch: {
-            type: Boolean,
-            default: false,
-        },
-        hiddeEdit: {
-            type: Boolean,
-            default: false,
-        },
-        hiddeDelete: {
-            type: Boolean,
-            default: false,
-        },
-        permissions: {
-            type: String,
-        },
-        direction: {
-            type: String,
-            default: "left",
-        },
-        disabled: {
-            type: Boolean,
-            default: false,
-        },
-        transition: {
-            type: String,
-            default: "slide-x-transition",
-        },
+        hiddeWatch: { type: Boolean, default: false, },
+        hiddeEdit: { type: Boolean, default: false, },
+        hiddeDelete: { type: Boolean, default: false, },
+        permissions: { type: String, },
+        direction: { type: String, default: "left", },
+        disabled: { type: Boolean, default: false, },
+        transition: { type: String, default: "slide-x-transition", },
+        loading: { type: Boolean, default: false, },
     },
     data: () => ({
         fab: false,
