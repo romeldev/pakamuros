@@ -163,7 +163,7 @@ export default {
             { text: "", value: "actions", sortable: false, width: "5rem" },
         ],
         headerIntervenciones: [
-            { text: "Codigo", value: "Codigo", sortable: false, width: "4rem" },
+            { text: "CPMS", value: "Codigo", sortable: false, width: "4rem" },
             { text: "Nombre", value: "Descripcion", sortable: false },
             { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
             { text: "Tipo", value: "tipo", sortable: false, width: "4rem" },

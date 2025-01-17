@@ -33,7 +33,7 @@
                 <v-col cols="12" sm="6" md="5">
                     <v-autocomplete dense outlined clearable
                         :items="_servicios"
-                        label="Servicio"
+                        label="Consultorio"
                         v-model="form.IdServicio"
                         hide-details="auto"
                         :error="form.errors.has('IdServicio')"
@@ -142,13 +142,21 @@
                     <span>{{ item.TieneEgreso? 'SI': 'NO' }}</span>
                 </template>
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn x-small rounded outlined
+                    <v-btn icon
+                        :color="item.Recibido ? 'info' : 'grey'"
+                        title="Atender"
+                        @click="goAtencion(item)"
+                    >
+                        <!-- Atencion -->
+                        <v-icon>mdi-arrow-right-drop-circle</v-icon>
+                    </v-btn>
+                    <!--v-btn x-small rounded outlined
                         :color="item.Recibido ? 'info' : 'grey'"
                         @click="goAtencion(item)"
                         title="Atender"
                     >
                         Atencion
-                    </v-btn>
+                    </v-btn-->
                     <!-- <v-btn icon class="heartbeat-chip" v-if="mostrarAlerta(item)" :title="horasTranscurridas(item.FechaHoraIngreso)+' horas'">
                         <v-icon :color="colorAlerta(item)">mdi-bell-alert</v-icon>
                     </v-btn> -->
@@ -217,11 +225,11 @@ export default {
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'N° Historia', value: 'NumeroHistoria' },
-                { text: 'Servicio Actual', value: 'ServicioActual' },
+                { text: 'Consultorio Actual', value: 'ServicioActual' },
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
                 // { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Egreso', value: 'TieneEgreso', align: 'center' },
-                { text: 'Financ.', value: 'Plan' },
+                { text: 'Financiamiento', value: 'Plan' },
                 { text: '', value: 'actions', align: 'center' },
             ],
 
@@ -265,7 +273,12 @@ export default {
         },*/
 
         _tiposServicios() {
-            return this.tiposServicios.filter( x => [2, 3].includes(x.IdTipoServicio))
+            return this.tiposServicios.filter( x => [2, 3].includes(x.IdTipoServicio)).map( item => {
+                return {
+                    value: item.value,
+                    text: item.Descripcion
+                }
+            })
         },
 
         _servicios() {

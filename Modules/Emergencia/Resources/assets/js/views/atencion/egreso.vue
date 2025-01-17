@@ -174,7 +174,7 @@
                 
             </v-row>
         </v-card-text>
-        <v-card-actions>
+        <v-card-actions class="d-flex flex-wrap">
             <v-btn v-if="ateEmTieneAlta" outlined color="success" @click="generatePapeleta()" :disabled="trasladoHospi">
                 <v-icon left>mdi-file-document-arrow-right-outline</v-icon>
                 PAPELETA
@@ -197,6 +197,15 @@
                 HISTORIA
             </v-btn>
             <v-btn
+                v-if="evolucionEnfermedadActual.IdEvolucion && ateEmTieneAlta"
+                @click="printEnfermedadActual(evolucionEnfermedadActual.IdEvolucion)"
+                title="Enfermedad Actual"
+                color="warning"
+            >
+                <v-icon left>mdi-file-document-outline</v-icon>
+                Enf. Actual
+            </v-btn>
+            <v-btn
                 v-if="(!esEvolucionCero || esHospi) && evolucionActual.SeHospitaliza=='SI' && ateEmTieneAlta"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
@@ -213,7 +222,6 @@
 </template>
 
 <script>
-import { readonly } from 'vue';
 import { mapState, mapGetters } from 'vuex';
 
 export default {
@@ -274,6 +282,7 @@ export default {
         ...mapGetters({
             evolucionCero: 'emergencia/atencion/GET_EVOLUCION_CERO',
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
+            evolucionEnfermedadActual:'emergencia/atencion/GET_EVOLUCION_ENFERMEDAD_ACTUAL',
         }),
 
         readonly() {
@@ -307,6 +316,10 @@ export default {
 
         esHospi(){
             return this.estanciaActual.IdTipoServicio === 3
+        },
+
+        enfermedadActual(){
+
         }
 
     },
@@ -444,6 +457,10 @@ export default {
 
         printEvolucion(tipo='evolucion') {
             window.open(`/emergencia/evoluciones/${this.evolucionActual.IdEvolucion}/reporte?tipo=${tipo}`, '_blank')
+        },
+
+        printEnfermedadActual(IdEvolucion) {
+            window.open(`/emergencia/evoluciones/${IdEvolucion}/reporteEnfermedad`, '_blank')
         },
     },
 

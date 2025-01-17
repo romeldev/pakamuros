@@ -111,6 +111,33 @@
                 <template v-slot:[`item.FechaProg`]="{ item }" >
                     {{  $moment(item.FechaProg).format('DD/MM/YYYY') }}
                 </template>
+                <!-- style="font-size: 0.6rem" -->
+                <template v-slot:[`item.Sala`]="{ item }">
+                    <ul class="p-0 m-0">
+                        <li class="p-0 m-0">
+                            <span class="py-0 my-0">{{ item.Sala }}</span>
+                        </li>
+                        <li class="p-0 m-0">
+                            <span class="font-weight-bold">N° Oden:</span> {{ item.Orden }}
+                        </li>
+                        <li class="p-0 m-0">
+                            <span class="font-weight-bold">Tiempo: </span>{{ item.TiempoHoras }}
+                        </li>
+                        <li class="p-0 m-0">
+                            <span class="font-weight-bold">Tipo Cx: </span> {{ item.TipoCirugia }}
+                        </li>
+                    </ul>
+                </template>
+                <template v-slot:[`item.Paciente`]="{ item }">
+                    {{ item.Paciente }}<br>
+                    <v-chip class="font-weight-bold" label outlined x-small
+                        v-text="item.Edad">
+                    </v-chip>
+                </template>
+                
+                <template v-slot:[`item.Fecha_estimada_qx`]="{ item }" >
+                    {{  $moment(item.Fecha_estimada_qx).format('DD/MM/YYYY') }}
+                </template>
                 <template v-slot:[`item.Diagnosticos`]="{ item }" >
                     <div v-html="diagnosticosText(item.Diagnosticos)"
                         :title="item.Diagnosticos.map(x => `${x.Codigo}: ${x.Descripcion}`).join('\n')"
@@ -190,17 +217,18 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'ID', value: 'IdProgramacion' },
-                { text: 'Fecha', value: 'FechaProg' },
+                //{ text: 'ID', value: 'IdProgramacion' },
                 { text: 'Cuenta', value: 'IdCuenta' },
-                { text: 'Sala', value: 'Sala' },
-                { text: 'Tipo', value: 'TipoCirugia' },
-                { text: 'Orden', value: 'Orden' },
+                { text: 'Fecha Cirugía', value: 'Fecha_estimada_qx' },
+                //{ text: 'Fecha', value: 'FechaProg' },
+                { text: 'Sala', value: 'Sala', width: 130},
+                //{ text: 'Tipo', value: 'TipoCirugia' },
+                //{ text: 'Orden', value: 'Orden' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Archivo', value: 'NumeroArchivo' },
+                //{ text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'N° Historia', value: 'NumeroHistoria' },
-                { text: 'Edad', value: 'Edad' },
-                { text: 'Diagnostico', value: 'Diagnosticos' },
+                //{ text: 'Edad', value: 'Edad' },
+                { text: 'Diagnóstico', value: 'Diagnosticos' },
                 { text: 'Procedimiento', value: 'Procedimientos' },
                 // { text: 'Comorbilidad', value: 'Comorbilidades' },
                 { text: 'Especialidad', value: 'Especialidad' },
@@ -208,7 +236,7 @@ export default {
                 { text: 'Cirujano', value: 'Cirujanos' },
                 { text: 'Anestesiologo', value: 'Anestesiologos' },
                 { text: 'Observación', value: 'Observaciones' },
-                { text: 'Tiempo', value: 'TiempoHoras' },
+                //{ text: 'Tiempo', value: 'TiempoHoras' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
@@ -221,7 +249,7 @@ export default {
             }),
 
             items: [],
-            itemsPerPage: 50,
+            itemsPerPage: 10,
             pageCount: 0,
             page: 1,
 
@@ -256,9 +284,10 @@ export default {
             let lines = []
             for(let item of items){
                 let text = `${item.Codigo}: ${item.Descripcion}`
-                if(text.length > 30){
-                    text = text.substring(0, 30) + '...'
-                }
+                //if(text.length > 30){
+                    text = text.substring(0, item.Codigo.length)
+                    //text = text.substring(0, 30) + '...'
+                //}
                 lines.push(text)
             }
             return lines.join('<br>')

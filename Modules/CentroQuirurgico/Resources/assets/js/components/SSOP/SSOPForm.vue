@@ -172,6 +172,8 @@ export default {
             ConsecuenciasIds: [1],
             ComplicacionesIds: [],
             TratamientosAlt: [],
+            FuenteFinanciamiento: null,
+            Sexo: null,
         }),
         // paciente: new Form({
         //     IdPaciente: null,
@@ -264,8 +266,11 @@ export default {
             this.selectedDiag = [];
             this.tab = "tab-1";
         },
-        print(type) {
+        /*print(type) {
             window.open(`/${this.apiResource}/print/${this.form.id}?tipo=${type}`, "_blank");
+        },*/
+        print(item, type) {
+            window.open(`/reporte/solicitud-sop/${this.form.id}`, '_blank')
         },
         async fetchMeta() {
             if (!this.metaService) return;

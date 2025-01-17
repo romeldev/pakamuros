@@ -13,10 +13,12 @@ use App\Models\SisFiliacion;
 use App\SIGH\Models\Common\Atencion as AtencionMaster;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Firma\Models\Doc;
+use Modules\Reporte\Traits\ReporteSop;
 
 class SOPSolicitud extends Model
 {
-
+    use ReporteSop;
     protected $dateFormat = "d-m-Y H:i:s";
     protected $table = 'cqx_solicitud_sala_operaciones';
 
@@ -217,6 +219,13 @@ class SOPSolicitud extends Model
     public function usuario()
     {
         return $this->belongsTo(User::class, 'usuario_id');
+    }
+
+    public function firma()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'id')
+            ->where('TipoReporte', Doc::SOLICITUD_SOP)
+            ->withDefault(['TipoReporte' => Doc::SOLICITUD_SOP]);
     }
 
     public function saveData($data): Self
