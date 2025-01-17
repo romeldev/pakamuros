@@ -314,7 +314,6 @@ export default {
     },
     //Método para registrar nuevas programaciones
     OnClickDate(e) {
-      console.log('date::'+JSON.stringify(e))
       
       let fechaActual = this.$moment().format('YYYY-MM-DD');
       fechaActual = this.$moment(fechaActual, 'YYYY-MM-DD');

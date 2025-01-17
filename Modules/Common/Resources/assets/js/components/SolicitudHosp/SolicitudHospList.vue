@@ -177,7 +177,7 @@ export default {
             user_id: null,
             srv_origen_id: null,
             srv_destino_id: null,
-            BuscarPor: 'ApellidosNombres',
+            BuscarPor: 'NroCuenta',
             BuscarTexto: null,
             SeeMore: true,
         }),

@@ -30,7 +30,8 @@ class SOPSolicitudController extends Controller
             'diagnosticos',
             'comorbilidades',
             'intervencionesPivot.producto',
-            'intervencionesPivot.diagnostico'
+            'intervencionesPivot.diagnostico',
+            'atencion.fuenteFinanciamiento_sgh',
         ])->findOrFail($id);
         return response()->json(new SOPSolicitudShowResource($solic));
     }

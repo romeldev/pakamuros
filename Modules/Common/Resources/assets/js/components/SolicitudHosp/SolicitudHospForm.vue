@@ -219,8 +219,11 @@ export default {
             this.form.clear();
             this.form.reset();
         },
-        print() {
+        /*print() {
             window.open(`${this.apiResource}/print/${this.form.id}`, "_blank");
+        },*/
+        print(solicitud, type) {
+            window.open(`/reporte/solicitud-hosp/${this.form.id}`, '_blank')
         },
         async openForm({ action = "create", item = null }) {
             this.form.clear();

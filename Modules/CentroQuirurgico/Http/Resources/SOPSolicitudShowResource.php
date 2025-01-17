@@ -71,7 +71,7 @@ class SOPSolicitudShowResource extends JsonResource
             'IdCuenta'              => $this->atencion->IdCuentaAtencion,
             'NroHistoriaClinica'    => $paciente->NroHistoriaClinica,
             'IdTipoFinanciamiento'  => $this->atencion->IdTipoFinanciamiento,
-            'FuenteFinanciamiento'  => $this->atencion->fuenteFinanciamiento->Descripcion ?? null,
+            'FuenteFinanciamiento'  => $this->atencion->fuenteFinanciamiento_sgh->Descripcion ?? null,
             'TipoSIS'               => optional($this->atencion->DatosAdicionales->SeguroSis)->descTipoSeguro,
             'SIS'                   => optional($this->atencion->DatosAdicionales->SeguroSis)->SisText,
             'TipoDocumento'         => $this->Paciente->DocIdentidad->Descripcion,
@@ -87,6 +87,7 @@ class SOPSolicitudShowResource extends JsonResource
             'Usuario'               => $this->usuario->FullName,
             'TipoCirugia'           => $this->TipoCirugia,
             'FechaEstimadaQ'        => $this->fecha_estimada_qx->format('d/m/Y'),
+            'IdUsuario'             => $this->usuario_id,
 
             // /** BEGIN PACIENTE**/
             // 'paciente_text'         => $paciente->FullName,

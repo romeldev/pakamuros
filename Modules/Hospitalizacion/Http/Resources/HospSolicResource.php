@@ -58,9 +58,10 @@ class HospSolicResource extends JsonResource
             'CreatedAt'             => dateFormat($this->created_at, 'Y-m-d H:i:s'),
             'UpdatedAt'             => $this->updated_at,
 
-            'FuenteFinanciamiento'  => $this->atencion->fuenteFinanciamiento->Descripcion,
+            'FuenteFinanciamiento'  => optional($this->atencion->fuenteFinanciamiento_sgh)->Descripcion,
             'Sexo'                  => $paciente->tipoSexo->Descripcion,
             'Firma'                 => FirmaResource::make($this->firma),
+            'IdUsuario'             => $this->especialista_id,
         ];
     }
 }

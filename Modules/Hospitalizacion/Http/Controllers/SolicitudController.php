@@ -101,6 +101,7 @@ class SolicitudController extends Controller
             'atencion.fuenteFinanciamiento',
             'paciente.tipoSexo',
             'firma',
+            'atencion.fuenteFinanciamiento_sgh'
         ])
             ->withCount('solicitudesSalaOperacion')
             ->when($request->BuscarTexto, function ($query, $value) use ($request) {

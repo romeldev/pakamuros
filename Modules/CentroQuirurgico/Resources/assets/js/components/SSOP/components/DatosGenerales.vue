@@ -87,7 +87,7 @@ export default {
         },
     },
     beforeDestroy() {
-        this.$refs.nroCuentaRef.limpiarInput();
+        //this.$refs.nroCuentaRef.limpiarInput();
     },
     methods: {
         cleared() {

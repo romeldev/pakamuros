@@ -266,8 +266,11 @@ export default {
             this.selectedDiag = [];
             this.tab = "tab-1";
         },
-        print(type) {
+        /*print(type) {
             window.open(`/${this.apiResource}/print/${this.form.id}?tipo=${type}`, "_blank");
+        },*/
+        print(item, type) {
+            window.open(`/reporte/solicitud-sop/${this.form.id}`, '_blank')
         },
         async fetchMeta() {
             if (!this.metaService) return;
