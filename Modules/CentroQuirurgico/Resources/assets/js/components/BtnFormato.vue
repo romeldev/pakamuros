@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="ml-1">
         <v-btn-toggle>
             <v-btn
                 v-if="!estaFirmado && item.IdUsuario == $user().IdEmpleado"
@@ -7,7 +7,7 @@
                 @click.stop="firmar"
                 :title="title"
                 color="firma"
-                style="min-width: 32px; padding: 0 8px;"
+                style="min-width: 23px; padding: 0 1px;"
             >
                 <v-icon small color="white">mdi-draw</v-icon>
             </v-btn>
@@ -17,7 +17,7 @@
                 @click.stop="anularFirma"
                 title="Anular Firma"
                 color="red"
-                style="min-width: 32px; padding: 0 8px;"
+                style="min-width: 23px; padding: 0 1px;"
             >
                 <v-icon small color="white">mdi-pencil-remove</v-icon>
             </v-btn>
@@ -32,7 +32,6 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
 
 export default {
 
@@ -41,9 +40,7 @@ export default {
         title: { type: String},
         tipoReporte: { type: String },
         url: { type: String },
-        icon: { type: Boolean, default: false },
         pageSize: { type: String, default : 'A4'},
-        disabled: { type: Boolean, default: false}
     },
 
     data() {
@@ -53,22 +50,6 @@ export default {
     },
 
     computed: {
-        ...mapState({
-            atencion: (state) => state.externa.atencion.atencion,
-        }),
-
-        tieneEgreso()
-        {
-            return  true;//this.atencion.Egreso.TieneEgreso
-        },
-
-        _canFirmar() {
-            return true
-            /*
-            return this.tieneEgreso
-                && !this.atencion.IdReporteHistoriaCe
-                && this.$user().IdMedico === this.atencion.IdMedicoIngreso*/
-        },
 
         _pageSize(){
             switch (this.pageSize) {
@@ -99,8 +80,6 @@ export default {
 
         firmar() {
             const originUrl = window.location.origin
-            //console.log(`url::${originUrl}/reporte/${this.url}/${this.idReporte}`);
-            
             const config = {
                 onSignature: true, // Abre el formulario y se ejecuta la firma directamente
                 token: {
@@ -126,7 +105,6 @@ export default {
             this.$refs.FirmaDigital.open(config)
         },
         async anularFirma(){
-            //this.saving = true
             const message = `Está seguro de anular Firma?`
             this.$store.dispatch("SHOW_CONFIRM", {
                 title: "",
@@ -141,7 +119,6 @@ export default {
             try {
                 this.deleting = true
                 const {data} = await axios.delete(`/firma/docs/${this.item.Firma.IdDoc}`)
-                console.log('firma eliminada')
                 this.item.Firma.IdDoc = null
                 this.item.Firma.EstaFirmado = false
                 this.$emit("submited", this.item)
@@ -157,14 +134,5 @@ export default {
 </script>
 
 <style scoped>
-    v-list-item {
-        display: flex;
-        align-items: center;
-        cursor: pointer;
-        padding: 8px;
-        transition: background-color 0.2s;
-    }
-    .v-list-item:hover {
-        background-color: rgba(0, 0, 0, 0.04);
-    }
+
 </style>

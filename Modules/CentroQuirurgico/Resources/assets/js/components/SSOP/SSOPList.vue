@@ -59,10 +59,9 @@
             <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="filters">
                 <template slot="IdCuentaAtencion" slot-scope="{ item }">
-                    <div class="d-flex align-center">
+                    <div class="d-flex">
                     {{ item.IdCuentaAtencion }}
-                    
-                        <v-icon color="firma" v-if="item.Firma.IdDoc" class="mr-2">mdi-seal-variant</v-icon>
+                        <v-icon color="firma" v-if="item.Firma.EstaFirmado" >mdi-seal-variant</v-icon>
                         <BtnFormato title="Firmar Solicitud"
                             :item="item"
                             tipoReporte="SOLICITUD_SOP"
@@ -103,7 +102,7 @@
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
+                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" small icon>
                                 <v-icon right>
                                     mdi-arrow-down-drop-circle-outline
                                 </v-icon></v-btn>
@@ -202,12 +201,12 @@ export default {
         this.headers = [
             { text: "N° Cuenta", value: "IdCuentaAtencion", },
             { text: "Paciente", value: "paciente_text", },
-            { text: "N° Historia Clínica", value: "NroDocumento", },
+            { text: "N° Historia", value: "NroDocumento", },
             { text: "Consultorio Origen", value: "servicio_text", },
             { text: "Tipo", value: "tipoSolicitud", },
             { text: "Cirujano", value: "especialista_text", },
-            { text: "F.Cirugía", value: "fecha_estimada_qx", },
-            { text: "Reg.", value: "created_at", },
+            { text: "Fecha Cirugía", value: "fecha_estimada_qx", },
+            { text: "Fecha Registro", value: "created_at", },
             // { text: "Estado", value: "estado", },
             { text: "", value: "actions", width: "5", },
         ];

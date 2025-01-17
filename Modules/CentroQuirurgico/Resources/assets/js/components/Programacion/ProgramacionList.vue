@@ -219,7 +219,7 @@ export default {
             headers: [
                 //{ text: 'ID', value: 'IdProgramacion' },
                 { text: 'Cuenta', value: 'IdCuenta' },
-                { text: 'F. Cirugía', value: 'Fecha_estimada_qx' },
+                { text: 'Fecha Cirugía', value: 'Fecha_estimada_qx' },
                 //{ text: 'Fecha', value: 'FechaProg' },
                 { text: 'Sala', value: 'Sala', width: 130},
                 //{ text: 'Tipo', value: 'TipoCirugia' },

@@ -15,7 +15,7 @@
         <tr>
             <td width="14%"><strong>PACIENTE:</strong></td>
             <td colspan="3">{{ $orden->Paciente }}</td>
-            <td width="18%"><strong>N° HISTORIA CLÍNICA:</strong></td>
+            <td width="18%"><strong>N° HISTORIA:</strong></td>
             <td width="15%">{{ $orden->NroDocumento }}</td>
         </tr>
         <tr>

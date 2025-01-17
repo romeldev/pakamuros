@@ -54,10 +54,9 @@
                 :filters="filters">
 
                 <template slot="AtencionId" slot-scope="{ item }">
-                    <div class="d-flex align-center">
+                    <div class="d-flex">
                     {{ item.AtencionId}}
-                    
-                        <v-icon color="firma" v-if="item.Firma.IdDoc" class="mr-2">mdi-seal-variant</v-icon>
+                        <v-icon color="firma" v-if="item.Firma.EstaFirmado" >mdi-seal-variant</v-icon>
                         <BtnFormato 
                             title="Firmar Solicitud"
                             :item="item"
@@ -103,7 +102,7 @@
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
+                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" small icon>
                                 
                                 <v-icon right>
                                     mdi-arrow-down-drop-circle-outline
@@ -196,9 +195,9 @@ export default {
             { text: "Especialista", value: "Especialista", },
             { text: "Fecha Hospitalización", value: "HospDate", },
             { text: "Fecha Cirugía", value: "FechaEstimadaQx", },
-            { text: "N° Solicitud Sala Operación", value: "SolSalaOpeCount", },
-            { text: "Apoderado", value: "Apoderado", },
-            { text: "Teléfono Apoderado", value: "TelefonoApoderado", },
+            //{ text: "N° Solicitud Sala Operación", value: "SolSalaOpeCount", },
+            //{ text: "Apoderado", value: "Apoderado", },
+            //{ text: "Teléfono Apoderado", value: "TelefonoApoderado", },
             { text: "Fecha Registro", value: "CreatedAt", },
             { text: "", value: "actions", width: "5", },
         ],

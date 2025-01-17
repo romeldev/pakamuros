@@ -13,7 +13,7 @@
         <table width="100%" class="mt-2">
             <tr>
                 <td> <span class="text-bold">FECHA CQX:</span> {{ $solicitud->FechaEstimadaQ }}</td>
-                <td><span class="text-bold">N° HISTORIA ClÍNICA:</span> {{ $solicitud->NroDocumento }}</td>
+                <td><span class="text-bold">N° HISTORIA:</span> {{ $solicitud->NroDocumento }}</td>
                 <td><span class="text-bold">FINANCIAMIENTO:</span> {{ $solicitud->FuenteFinanciamiento }}</td>
             </tr>
             <tr>
