@@ -47,6 +47,29 @@ class KardexController extends Controller
 
     public function show(Kardex $kardex)
     {
+        $kardex->load([
+            'Servicio',
+            'Empleado',
+            'TipoEdad',
+            'FuenteFinanciamiento',
+            'TipoFinanciamiento',
+            'Diagnosticos',
+            'GradoDependencia',
+            'GradoDependencia',
+            'Seguimientos.SolucionAdministraciones.Turno',
+            'Seguimientos.MedicamentoAdministraciones.Turno',
+            'Seguimientos.SolicitudesEjecutadas.Estado',
+            'Seguimientos.SolicitudesEjecutadas.Item',
+            'Seguimientos.SolicitudesEjecutadas.PuntoCarga',
+            'Seguimientos.InterconsultasEjecutadas.Turno',
+            'Seguimientos.InterconsultasEjecutadas.Estado',
+            'Seguimientos.InterconsultasEjecutadas.EspecialidadSolicitada',
+            'Seguimientos.InterconsultasEjecutadas.ServicioSolicitado',
+            'Seguimientos.IntervencionesEjecutadas.Turno',
+            'Seguimientos.IntervencionesEjecutadas.Estado',
+            'Soluciones',
+            'Medicamentos',
+        ]);
         return response()->json(KardexShowResource::make($kardex));
     }
 
@@ -121,5 +144,32 @@ class KardexController extends Controller
         ;
 
         return RecetaKardexResource::collection($data);
+    }
+
+    public function export(Kardex $kardex)
+    {
+        $kardex->load([
+            'Servicio',
+            'Empleado',
+            'TipoEdad',
+            'FuenteFinanciamiento',
+            'TipoFinanciamiento',
+            'Diagnosticos',
+            'GradoDependencia',
+            'GradoDependencia',
+            'Seguimientos.SolucionAdministraciones.Turno',
+            'Seguimientos.MedicamentoAdministraciones.Turno',
+            'Seguimientos.SolicitudesEjecutadas.Estado',
+            'Seguimientos.SolicitudesEjecutadas.Item',
+            'Seguimientos.SolicitudesEjecutadas.PuntoCarga',
+            'Seguimientos.InterconsultasEjecutadas.Turno',
+            'Seguimientos.InterconsultasEjecutadas.Estado',
+            'Seguimientos.InterconsultasEjecutadas.EspecialidadSolicitada',
+            'Seguimientos.InterconsultasEjecutadas.ServicioSolicitado',
+            'Seguimientos.IntervencionesEjecutadas.Turno',
+            'Seguimientos.IntervencionesEjecutadas.Estado',
+            'Soluciones.Insumos',
+            'Medicamentos',
+        ]);
     }
 }

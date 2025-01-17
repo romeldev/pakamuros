@@ -33,7 +33,7 @@ class KardexShowResource extends JsonResource
             'Piso'                      => $this->Piso,
             'Edad'                      => $this->Edad,
             'IdTipoEdad'                => $this->IdTipoEdad,
-            'TipoEdad'                  => $this->tipoEdad->Descripcion,
+            'TipoEdad'                  => $this->TipoEdad->Descripcion,
             'Peso'                      => $this->Peso,
             'IdFuenteFinanciamiento'    => $this->IdFuenteFinanciamiento,
             'FuenteFinanciamiento'      => $this->FuenteFinanciamiento->Descripcion,

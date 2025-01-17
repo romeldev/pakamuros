@@ -26,7 +26,19 @@
                     <v-btn small icon color="enfermeria" @click="openRegistro(item)" :loading="loading">
                         <v-icon>mdi-play </v-icon>
                     </v-btn>
-                    <CDataActionsDial @click="clickCrud($event, item, index)" :loading="loading" />
+                    <CDataActionsDial @click="clickCrud($event, item, index)" :loading="loading">
+                        <!-- <template #body.append>
+                            <v-tooltip bottom v-if="!(hiddeEdit || !can('M'))">
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn @click="$emit('click', 'edit')" v-bind="attrs" v-on="on" fab x-small
+                                        color="error">
+                                        <v-icon>mdi-file</v-icon>
+                                    </v-btn>
+                                </template>
+                                <span>REPORTE</span>
+                            </v-tooltip>
+                        </template> -->
+                    </CDataActionsDial>
                 </template>
             </v-data-table>
         </v-card-text>

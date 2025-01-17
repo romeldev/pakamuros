@@ -41,7 +41,7 @@
                     <span v-else>{{ items[index].Insumo }}</span>
                 </template>
                 <template v-slot:[`item.Via`]="{ index }">
-                    <v-autocomplete dense :items="meta.vias" v-if="items[index].New"
+                    <v-autocomplete dense :items="meta.vias" v-if="items[index].New" :ref="`viaRef${index}`"
                         v-model="items[index].IdViaAdministracion" class="rm-inputline" hide-details="auto"
                         :error-messages="errors.get(`Medicamentos.${index}.IdViaAdministracion`)" :readonly="busy">
                     </v-autocomplete>
@@ -218,9 +218,9 @@ export default {
             this.items[index].Precio = item.Precio;
             this.items[index].UnidadMedida = item.FormaFarmaceutica;
             this.items[index].IdTipoFinanciamiento = this.atencion.IdTipoFinanciamiento
-            await this.$nextTick();
-            const insRef = this.$refs[`cantRef${index}`];
-            Array.isArray(insRef) ? insRef[0].focus() : insRef.focus();
+            // await this.$nextTick();
+            // const insRef = this.$refs[`viaRef${index}`];
+            // Array.isArray(insRef) ? insRef[0].focus() : insRef.focus();
         },
         async handleInsumoReceta(item) {
             this.items.push({
