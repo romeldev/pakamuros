@@ -25,7 +25,7 @@ class EvolucionInfoResource extends JsonResource
             'IdMedico' => $this->IdMedico,
             'Fecha' => $this->Fecha,
             'SecuenciaEstancia' => $this->SecuenciaEstancia,
-            'GeneraNuevoIngreso' => $this->GeneraNuevoIngreso,
+            'GeneraEnfermedadActual' => $this->GeneraEnfermedadActual,
 
             // (new)
             'Evolucion' => $this->Evolucion,
