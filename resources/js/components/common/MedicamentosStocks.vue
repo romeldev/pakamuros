@@ -125,8 +125,9 @@ export default {
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
         handleKeyDown(event) {
-            //press F2
-            if (event.keyCode === 114) {
+            //press F3
+            let can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
+            if (event.keyCode === 114 && can) {
                 this.open();
                 event.preventDefault()
             }

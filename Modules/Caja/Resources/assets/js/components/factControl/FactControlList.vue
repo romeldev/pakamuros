@@ -29,7 +29,9 @@
                 singleExpand>
                 <template #expandedItem="{ item, headers }">
                     <td :colspan="headers.length" class="px-0">
-                        {{ item.respuesta }}
+                        <div class="text-wrap" style="width: 95vw">
+                            {{ item.respuesta }}
+                        </div>
                     </td>
                 </template>
                 <template #enviado="{ item }">
