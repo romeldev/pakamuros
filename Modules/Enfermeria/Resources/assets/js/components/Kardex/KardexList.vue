@@ -23,41 +23,10 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }">
-                    <v-btn-toggle rounded>
-                        <v-btn small icon color="enfermeria" @click="openRegistro(item)" :loading="loading">
-                            <v-icon>mdi-play </v-icon>
-                        </v-btn>
-                        <CDataActionsDial @click="clickCrud($event, item, index)" />
-                    </v-btn-toggle>
-
-
-                    <!-- <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small v-bind="attrs" v-on="on">
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
-                        </template>
-<v-list dense>
-    <v-list-item @click="clickCrud('show', item, index)">
-        <v-list-item-icon>
-            <v-icon>mdi-eye</v-icon>
-        </v-list-item-icon>
-        <v-list-item-title>Ver</v-list-item-title>
-    </v-list-item>
-    <v-list-item @click="clickCrud('edit', item, index)" v-if="!readMode">
-        <v-list-item-icon>
-            <v-icon>mdi-pencil</v-icon>
-        </v-list-item-icon>
-        <v-list-item-title>Editar</v-list-item-title>
-    </v-list-item>
-    <v-list-item @click="clickCrud('delete', item, index)" v-if="!readMode">
-        <v-list-item-icon>
-            <v-icon color="error">mdi-delete</v-icon>
-        </v-list-item-icon>
-        <v-list-item-title>Eliminar</v-list-item-title>
-    </v-list-item>
-</v-list>
-</v-menu> -->
+                    <v-btn small icon color="enfermeria" @click="openRegistro(item)" :loading="loading">
+                        <v-icon>mdi-play </v-icon>
+                    </v-btn>
+                    <CDataActionsDial @click="clickCrud($event, item, index)" :loading="loading" />
                 </template>
             </v-data-table>
         </v-card-text>
