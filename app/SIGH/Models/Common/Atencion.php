@@ -345,7 +345,7 @@ class Atencion extends ModelSIGH
 
     public function hisAtencion()
     {
-        return $this->hasOne(HisAtencion::class,'IdAtencion', 'IdAtencion');//->withDefault();
+        return $this->hasOne(HisAtencion::class,'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function admisionProcedimientos()

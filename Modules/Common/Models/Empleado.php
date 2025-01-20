@@ -5,6 +5,7 @@ namespace Modules\Common\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use Illuminate\Support\Facades\Storage;
@@ -113,6 +114,27 @@ class Empleado extends ModelSIGH implements JWTSubject
         });
     }
 
+    public function scopeDisplaySelectHis($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEmpleado,
+                'text'  => $item->ApellidosNombres,
+                'Empleado'  => [
+                    'IdEmpleado' => $item->IdEmpleado,
+                    'Empleado' => $item->ApellidosNombres,
+                    'IdSexo' => $item->IdTipoSexo,
+                    'NumeroDocumento' => $item->NroDocumento,
+                    'IdTipoDocumento' => $item->idTipoDocumento,
+                    'IdPais' => $item->pais,
+                    'IdTipoEmpleado' => $item->IdTipoEmpleado,
+                    'IdCondicion' => $item->IdCondicionTrabajo,
+                    'FechaNacimiento' => $item->FechaNacimiento,
+                ]
+            ];
+        });
+    }
+
     public function getApellidosNombresAttribute()
     {
         return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]));
@@ -175,6 +197,11 @@ class Empleado extends ModelSIGH implements JWTSubject
     public function tipoSexo()
     {
         return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+    }
+
+    public function paiss()
+    {
+        return $this->belongsTo(Pais::class, 'pais', 'IdPais');
     }
 
     public function syncImage()
