@@ -172,7 +172,7 @@ class KardexController extends Controller
             'Medicamentos',
         ]);
         $html = view('enfermeria::reports.kardex.kardexPDF', compact('kardex'))->render();
-        dd($html);
+        // dd($html);
         return $html;
         dd($kardex->toArray());
     }
