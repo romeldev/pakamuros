@@ -37,7 +37,7 @@ class SOPSolicitudController extends Controller
     }
 
     private function getData($request)
-    {
+    { 
         $query = SOPSolicitud::with([
             'paciente.TipoDocIdentidad',
             'servicio',
@@ -50,6 +50,8 @@ class SOPSolicitudController extends Controller
         isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
         isset($request->fechaInicio) && $query->whereDate('fecha_estimada_qx', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('fecha_estimada_qx', '<=', $request->fechaFin);
+
+
 
         $query->when($request->BuscarPor == 'NroCuenta' && !empty($request->BuscarTexto), function($query) {
             $query->whereHas('atencion', function($query){
@@ -79,6 +81,7 @@ class SOPSolicitudController extends Controller
         ($request->OrderBy == 'FechaEstimadaQxDesc') && $query->orderBy('fecha_estimada_qx', 'DESC');
         ($request->OrderBy == 'FechaCreacionAsc') && $query->orderBy('created_at', 'ASC');
         ($request->OrderBy == 'FechaCreacionDesc') && $query->orderBy('created_at', 'DESC');
+
         return $query;
     }
 
