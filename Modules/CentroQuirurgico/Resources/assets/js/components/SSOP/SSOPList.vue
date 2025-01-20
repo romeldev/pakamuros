@@ -215,12 +215,18 @@ export default {
         getData() {
             this.$refs.dataTable.getRecords();
         },
-        print(item, type) {
-            window.open(`/reporte/solicitud-sop/${item.id}`, '_blank')
+        print(item, type=null) {           
+            if (type != null){
+                window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");    
+            }else{
+                window.open(`/reporte/solicitud-sop/${item.id}`, '_blank')
+            } 
         },
+        
         /*print(item, type) {
             window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
         },*/
+
         handlePaciente(paciente) {
             this.paciente = paciente;
             this.filters.paciente_id = paciente.IdPaciente;

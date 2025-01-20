@@ -14,24 +14,24 @@ class ServicioController extends Controller
 
     public function index(Request $request)
     {
-        $query =  Servicio::query()      
-        ->when($request->IdTipoServicio,function($query, $value){          
+        $query =  Servicio::query()
+        ->when($request->IdTipoServicio,function($query, $value){
             $query->where('IdTipoServicio',$value);
         })
-        ->when($request->IdDepartamento,function($query, $value){          
+        ->when($request->IdDepartamento,function($query, $value){
             $query->where('IdDepartamento',$value);
         })
-        ->when($request->IdServicioCatalogo,function($query, $value){          
+        ->when($request->IdServicioCatalogo,function($query, $value){
             $query->where('IdServicioCatalogo',$value);
         })
         ->when($request->Nombre, function($query, $value){
             $query->where("Nombre", "like", "%{$value}%");
-        });       
+        });
         $query
             ->orderBy('IdDepartamento')
             ->orderBy('Nombre');
-                    
-        $records = $query->paginate($request->itemsPerPage);      
+
+        $records = $query->paginate($request->itemsPerPage);
         return ServicioResource::collection($records);
     }
 
@@ -39,7 +39,7 @@ class ServicioController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try{
-            $turno= (new Servicio())->saveData($request);          
+            $turno= (new Servicio())->saveData($request);
             DB::connection('sigh')->commit();
             return new ServicioResource($turno);
         }catch(\Exception $e){
@@ -55,9 +55,14 @@ class ServicioController extends Controller
 
     public function update(ServicioRequest $request, Servicio $servicio)
     {
+        // $data = $request->all();
+
+        // Verifica que el valor de IdUpsHis esté presente en los datos
+        // dd($data);
+
         DB::connection('sigh')->beginTransaction();
         try{
-            $servicio->saveData($request);          
+            $servicio->saveData($request);
             DB::connection('sigh')->commit();
             return new ServicioResource($servicio);
         }catch(\Exception $e){

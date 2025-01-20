@@ -26,13 +26,14 @@ class ServicioRequest extends FormRequest
             'IdServicioCatalogo' => 'required|integer',
 
             'Nombre' => 'required',
-            #'Nombre' => "required|unique:sigh.Especialidades,Nombre,$id,IdEspecialidad", 
+            #'Nombre' => "required|unique:sigh.Especialidades,Nombre,$id,IdEspecialidad",
             'MedicoNoMedico' => 'required',
 
             'TiempoPromedioAtencion' => 'nullable',
             'Piso' => 'nullable|integer',
+            'IdUpsHis' => 'nullable|integer',
         ];
-        
+
         if(TipoServicio::CONSULTA_EXTERNA == $this->IdTipoServicio){
             $rules['EspecialidadCE.IdProductoConsulta']  = 'required';
             $rules['EspecialidadCE.IdProductoInterconsulta']  = 'required';

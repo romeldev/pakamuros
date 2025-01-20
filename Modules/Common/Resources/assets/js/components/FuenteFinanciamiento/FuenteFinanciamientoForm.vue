@@ -137,18 +137,18 @@
                   </v-col>
 
                   <v-col cols="6" sm="6" md="6">
-                      <v-text-field
+                    <v-select
                       v-model="form.CodigoHIS"
-                      label="Código Sistema His"
+                      :items="meta.financiadoresHis"
+                      label="Fiananciador His"
                       :error="form.errors.has('CodigoHIS')"
                       :error-messages="form.errors.get('CodigoHIS')"
                       hide-details="auto"
-                      dense :clearable="clearable"
-                      outlined
-                      maxlength="2"
+                      dense
+                      outlined 
                       :readonly="readonly"
                       >
-                      </v-text-field>
+                    </v-select>
                   </v-col >
 
                   <!-- TARIFARIO  -->
@@ -285,6 +285,7 @@ export default {
         utilizadoEn: [],
         areaTramitaSeguro: [],
         tipoFinanciamiento: [],
+        financiadoresHis: [],
       },
       tipoFinanciador: [],
       tipoConcepto: [],
