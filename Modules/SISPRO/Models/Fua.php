@@ -336,7 +336,17 @@ class Fua extends ModelSISPRO {
 
     public function estado()
     {
-        return $this->belongsTo(EstadoFua::class, 'IdEstado', 'IdEstado');
+        return $this->belongsTo(EstadoFua::class, 'IdEstado', 'IdEstado')->withDefault();
+    }
+
+    public function getIsSentAttribute()
+    {
+        return $this->IdEstado == EstadoFua::ENVIADO;
+    }
+
+    public function getIsSignedAttribute()
+    {
+        return false;
     }
 
     public function getOrigenRefNumeroFormatAttribute()

@@ -30,21 +30,18 @@ class EgresoRequest extends FormRequest
             // 'FechaHoraEgreso' => 'required|date|after:'. $atencion->FechaHoraIngreso->format('Y-m-d H:i'),
             'FechaHoraEgreso' => 'required|date',
             'IdDestinoAtencion' => 'required|integer',
+            'IdCondicionAlta' => 'required|integer',
         ];
 
-        if($this->IdDestinoAtencion) {
-            if($destinoAtencion = DestinoAtencion::find($this->IdDestinoAtencion)) {
-                if($destinoAtencion->Codigo == 'C' || $destinoAtencion->Codigo == 'R') {
-                    $rules['IdTipoReferencia'] = 'required|integer';
-                    $rules['IdEstablecimiento'] = 'required|integer';
-                    $rules['NroReferencia'] = 'nullable|string|max:20';
-                    // $rules['NroReferencia'] = 'nullable|digits_between:0,8';
-                    // $rules['Observaciones'] = 'nullable';
-                }
-            }
-
-
-        }
+        // if($this->IdDestinoAtencion) {
+        //     if($destinoAtencion = DestinoAtencion::find($this->IdDestinoAtencion)) {
+        //         if($destinoAtencion->Codigo == 'C' || $destinoAtencion->Codigo == 'R') {
+        //             $rules['IdTipoReferencia'] = 'required|integer';
+        //             $rules['IdEstablecimiento'] = 'required|integer';
+        //             $rules['NroReferencia'] = 'nullable|string|max:20';
+        //         }
+        //     }
+        // }
 
         return $rules;
     }

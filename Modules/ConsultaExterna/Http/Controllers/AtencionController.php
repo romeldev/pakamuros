@@ -20,6 +20,7 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Modules\Facturacion\Models\OrdenServicioPago;
 use Modules\Common\Models\Parametro as ModelsParametro;
+use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
@@ -195,7 +196,7 @@ class AtencionController extends Controller
         }
     }
 
-    public function deleteEgreso(Atencion $atencion)
+    public function deleteEgreso(AnularEgresoRequest $request, Atencion $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {

@@ -1106,21 +1106,22 @@ class Atencion extends ModelSIGH
         $this->IdMedicoEgreso = $this->IdMedicoIngreso;
         $this->IdServicioEgreso = $this->IdServicioIngreso;
         $this->IdDestinoAtencion = $request->IdDestinoAtencion;
+        $this->IdCondicionAlta = $request->IdCondicionAlta;
         $this->save();
 
-        if (in_array($this->DestinoAtencion->Codigo, ['C', 'R'])) {
-            $this->DatosAdicionales->IdTipoReferenciaDestino = $request->IdTipoReferencia;
-            $this->DatosAdicionales->IdEstablecimientoDestino = $request->IdTipoReferencia == TipoReferencia::MINSA ? $request->IdEstablecimiento : null;
-            $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = $request->IdTipoReferencia == TipoReferencia::NO_MINSA ? $request->IdEstablecimiento : null;
-            $this->DatosAdicionales->NroReferenciaDestino = $request->NroReferencia;
-        } else {
-            $this->DatosAdicionales->IdTipoReferenciaDestino = null;
-            $this->DatosAdicionales->IdEstablecimientoDestino = null;
-            $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
-            $this->DatosAdicionales->NroReferenciaDestino = null;
-            $this->DatosAdicionales->ProximaCita=$request->ProximaCita;
-        }
-        $this->DatosAdicionales->save();
+        // if (in_array($this->DestinoAtencion->Codigo, ['C', 'R'])) {
+        //     $this->DatosAdicionales->IdTipoReferenciaDestino = $request->IdTipoReferencia;
+        //     $this->DatosAdicionales->IdEstablecimientoDestino = $request->IdTipoReferencia == TipoReferencia::MINSA ? $request->IdEstablecimiento : null;
+        //     $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = $request->IdTipoReferencia == TipoReferencia::NO_MINSA ? $request->IdEstablecimiento : null;
+        //     $this->DatosAdicionales->NroReferenciaDestino = $request->NroReferencia;
+        // } else {
+        //     $this->DatosAdicionales->IdTipoReferenciaDestino = null;
+        //     $this->DatosAdicionales->IdEstablecimientoDestino = null;
+        //     $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
+        //     $this->DatosAdicionales->NroReferenciaDestino = null;
+        //     $this->DatosAdicionales->ProximaCita=$request->ProximaCita;
+        // }
+        // $this->DatosAdicionales->save();
 
         $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
         $this->AtencionCe->CitaObservaciones = $request->Observaciones;
@@ -1167,10 +1168,10 @@ class Atencion extends ModelSIGH
         // $this->IdDestinoAtencion = null;
         $this->save();
 
-        // $this->DatosAdicionales->IdTipoReferenciaDestino = null;
-        // $this->DatosAdicionales->IdEstablecimientoDestino = null;
+        $this->DatosAdicionales->IdTipoReferenciaDestino = null;
+        $this->DatosAdicionales->IdEstablecimientoDestino = null;
         // $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
-        // $this->DatosAdicionales->NroReferenciaDestino = null;
+        $this->DatosAdicionales->NroReferenciaDestino = null;
         $this->DatosAdicionales->save();
 
         // $this->AtencionCe->CitaObservaciones = null;

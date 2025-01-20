@@ -42,7 +42,7 @@ class ContrareferenciaShowResource extends JsonResource
             'UpssOrigenDescripcion' => $this->UpssOrigen->Descripcion,
 
             "Cita" => new SolicitudCitaResource($this->SolicitudCita),
-            "Responsable" => new SolicitudResponsableResource($this->SolicitudResponsable),
+            "Responsable" => new ResponsableSolicitudResource($this->ResponsableSolicitud),
             "Paciente" => new SolicitudPacienteResource($this->SolicitudPaciente),
             "Diagnosticos" => SolicitudDiagnosticoResource::collection($this->SolicitudDiagnosticos),
             "Tratamientos" => SolicitudTratamientoResource::collection($this->SolicitudTratamientos),

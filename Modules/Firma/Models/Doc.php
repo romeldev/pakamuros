@@ -16,6 +16,8 @@ class Doc extends BaseModel
 
     const RECETA_MEDICAMENTOS = 'RECETA_MEDICAMENTOS';
     const RECETA_INDICACIONES = 'RECETA_INDICACIONES';
+    const CONTRAREFERENCIA = 'CONTRAREFERENCIA';
+    const REFERENCIA = 'REFERENCIA';
 
     protected $fillable = [
         'TipoReporte',

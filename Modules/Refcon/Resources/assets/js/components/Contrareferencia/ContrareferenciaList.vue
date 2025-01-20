@@ -246,7 +246,7 @@ export default {
         async enviar(IdSolicitud) {
             try {
                 this.sending.push(IdSolicitud)
-                const {data} = await axios.put(`${this.apiResource}/${IdSolicitud}/enviar`)
+                const {data} = await axios.post(`${this.apiResource}/${IdSolicitud}/send`)
                 const envio = data.data
                 if(envio.success) {
                     this.$toast('success', envio.message)

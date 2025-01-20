@@ -23,7 +23,7 @@ class ContrareferenciaRequest extends FormRequest
     {
         $rules = [
             // Atencion
-            'IdAtencion' => 'required|integer',
+            // 'IdAtencion' => 'required|integer',
 
             // Paciente
             'Paciente.IdPaciente' => 'required|integer',

@@ -156,7 +156,11 @@ class AtencionShowResource extends JsonResource
 
             'IdReporteHistoriaCe' => $this->ReporteHistoriaCe->Firmado? $this->ReporteHistoriaCe->IdDoc: null,
 
-            // 'Contrareferencia' => new AtencionContrareferenciaResource($this->Contrareferencia),
+            'Contrareferencia' => new AtencionContrareferenciaResource($this->Contrareferencia),
+            'Fua' => new AtencionFuaResource($this->Fua),
+            'HistoriaCe' => new AtencionHistoriaCeResource($this),
+
+            'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
         ];
     }
 
