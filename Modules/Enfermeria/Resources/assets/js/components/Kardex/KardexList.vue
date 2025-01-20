@@ -27,17 +27,17 @@
                         <v-icon>mdi-play </v-icon>
                     </v-btn>
                     <CDataActionsDial @click="clickCrud($event, item, index)" :loading="loading">
-                        <!-- <template #body.append>
-                            <v-tooltip bottom v-if="!(hiddeEdit || !can('M'))">
+                        <template #body.append>
+                            <v-tooltip bottom>
                                 <template v-slot:activator="{ on, attrs }">
-                                    <v-btn @click="$emit('click', 'edit')" v-bind="attrs" v-on="on" fab x-small
+                                    <v-btn @click="download(item)" v-bind="attrs" v-on="on" fab x-small outlined
                                         color="error">
                                         <v-icon>mdi-file</v-icon>
                                     </v-btn>
                                 </template>
-                                <span>REPORTE</span>
+                                <span>PDF</span>
                             </v-tooltip>
-                        </template> -->
+                        </template>
                     </CDataActionsDial>
                 </template>
             </v-data-table>
@@ -148,6 +148,10 @@ export default {
             this.loading = true;
             this.$router.push({ name: 'enfermeria.kardex.resumen', params: { id: item.IdKardex } })
         },
+
+        download(item){
+            window.open(`/enfermeria/kardex/${item.IdKardex}/pdf`, '_blank');
+        }
     }
 }
 </script>

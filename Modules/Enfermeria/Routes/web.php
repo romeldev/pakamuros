@@ -87,6 +87,7 @@ Route::prefix('enfermeria')->group(function () {
     Route::apiResource('kardex/seguimiento/intervencion/ejecucion', 'KardexIntervencionEjecucionController')->parameters(['ejecucion' => 'ejecucion']);
     Route::post('kardex/seguimiento/medicamento/{kardex}', 'KardexController@updateMedicamentos');
     Route::apiResource('kardex/seguimiento', 'KardexSeguimientoController')->parameters(['seguimiento' => 'seguimiento']);
+    Route::get('kardex/{kardex}/pdf', 'KardexController@pdf');
     Route::apiResource('kardex', 'KardexController')->parameters(['kardex' => 'kardex']);
 
 

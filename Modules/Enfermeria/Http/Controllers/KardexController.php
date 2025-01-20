@@ -146,7 +146,7 @@ class KardexController extends Controller
         return RecetaKardexResource::collection($data);
     }
 
-    public function export(Kardex $kardex)
+    public function pdf(Kardex $kardex)
     {
         $kardex->load([
             'Servicio',
@@ -171,5 +171,9 @@ class KardexController extends Controller
             'Soluciones.Insumos',
             'Medicamentos',
         ]);
+        $html = view('enfermeria::reports.kardex.kardexPDF', compact('kardex'))->render();
+        dd($html);
+        return $html;
+        dd($kardex->toArray());
     }
 }
