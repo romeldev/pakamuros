@@ -116,10 +116,10 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdTipoEmpleado' },
                 { text: 'Descripción', value: 'Descripcion' },
-                { text: 'Código SIS', value: 'TipoEmpleadoSis' },
+                { text: 'Código SIS', value: 'TipoEmpleadoSis', align: 'center' },
                 { text: 'Profesión HIS', value: 'TipoEmpleadoHisDescripcion' },
-                { text: 'Colegiatura', value: 'EsColegiatura' },
-                { text: 'Programador', value: 'EsProgramado' },
+                { text: 'Colegiatura', value: 'EsColegiatura', align: 'center' },
+                { text: 'Programador', value: 'EsProgramado', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 

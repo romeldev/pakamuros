@@ -568,12 +568,12 @@ export default {
                 this.saving = false
             }
         },
-        watch: {
-        // Este watch detecta cambios en el régimen y automáticamente filtra las condiciones
-        'form.IdRegimenLaboral'(newValue) {
-        this.onTipoRegimenChange();
-        },
-    },
+    //     watch: {
+    //     // Este watch detecta cambios en el régimen y automáticamente filtra las condiciones
+    //     'form.IdRegimenLaboral'(newValue) {
+    //     this.onTipoRegimenChange();
+    //     },
+    // },
     }
 }
 </script>
