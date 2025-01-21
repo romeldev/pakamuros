@@ -15,14 +15,14 @@
                 disable-sort
                 hide-default-footer
             >
-                <template v-slot:[`item.IdTipoDx`]="{ item, index }" >
+                <template v-slot:[`item.CodigoTipoDx`]="{ item, index }" >
                     <select
-                        v-model="item.IdTipoDx"
+                        v-model="item.CodigoTipoDx"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`Diagnosticos.${index}.IdTipoDx`)
+                            'input-invalid': form.errors.has(`Diagnosticos.${index}.CodigoTipoDx`)
                         }"
-                        :title="form.errors.get(`Diagnosticos.${index}.IdTipoDx`) || '' "
+                        :title="form.errors.get(`Diagnosticos.${index}.CodigoTipoDx`) || '' "
                     >
                         <option :value="null">Select</option>
                         <option
@@ -122,6 +122,7 @@ export default {
         outline: 0 !important;
 
         text-align-last:center !important;
+        background: rgb(230, 230, 230);
     }
 
     .input-cell:focus {

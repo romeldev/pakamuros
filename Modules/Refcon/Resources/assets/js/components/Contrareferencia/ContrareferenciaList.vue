@@ -112,6 +112,9 @@
                             </v-btn>
                         </template>
                         <v-list class="py-0" dense>
+                            <v-list-item @click="onReport(item.IdSolicitud)" v-if="$canItem('Contrareferencias', 'Consultar')">
+                                <v-list-item-title>Reporte</v-list-item-title>
+                            </v-list-item>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Contrareferencias', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
@@ -246,7 +249,7 @@ export default {
         async enviar(IdSolicitud) {
             try {
                 this.sending.push(IdSolicitud)
-                const {data} = await axios.put(`${this.apiResource}/${IdSolicitud}/enviar`)
+                const {data} = await axios.post(`${this.apiResource}/${IdSolicitud}/send`)
                 const envio = data.data
                 if(envio.success) {
                     this.$toast('success', envio.message)
@@ -281,6 +284,10 @@ export default {
             } finally {
                 this.loadingMeta = false
             }
+        },
+
+        onReport(id) {
+            window.open(`/reporte/hoja-contrareferencia/${id}`, '_blank')
         },
     }
 }

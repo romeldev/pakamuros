@@ -60,7 +60,7 @@ class ContrareferenciaBuilder
         $contrareferencia = $this->buildContrareferencia();
 
         $contrareferencia->setRelation('SolicitudPaciente', $paciente);
-        $contrareferencia->setRelation('SolicitudResponsable', $responsable);
+        $contrareferencia->setRelation('ResponsableSolicitud', $responsable);
         $contrareferencia->setRelation('SolicitudCita', $cita);
         $contrareferencia->setRelation('SolicitudDiagnosticos', $diagnosticos);
         $contrareferencia->setRelation('SolicitudTratamientos', $tratamientos);
@@ -91,7 +91,7 @@ class ContrareferenciaBuilder
         $model->FechaRegistro = now();
         $model->CodigoIpressOrigen = $ipressOrigen? $ipressOrigen->CodigoSusalud : null;
         $model->CodigoUpssOrigen = $CodigoUpssOrigen;
-        $model->CodigoCondicion = null;
+        $model->CodigoCondicion = $this->atencion->CondicionAlta->CodigoContrareferencia;
         $model->CodigoMotivo = null;
         $model->CodigoCalificacion = null;
         $model->Recomendaciones = null;

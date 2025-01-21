@@ -17,11 +17,11 @@ class SolicitudResponsable extends ModelBase {
 
     public $timestamps = false;
 
-    const TIPO_REFERENCIA = 1;
-    CONST TIPO_ESTABL = 2;
-    CONST TIPO_ACOMPANIA = 3;
-
-    CONST TIPO_CONTRAREFERENCIA = 4;
+    const TIPO_REFERENCIA = 'R';
+    const TIPO_CONTRAREFERENCIA = 'C';
+    const TIPO_ACOMPANIA = 'A';
+    const TIPO_ESTABLECIMIENTO = 'E';
+    const TIPO_REGISTRO = 'U';
 
     protected $fillable = [
         'IdSolicitud',
@@ -40,7 +40,7 @@ class SolicitudResponsable extends ModelBase {
 
     protected $casts = [
         'IdSolicitud' => 'integer',
-        'Tipo' => 'integer',
+        'Tipo' => 'string',
         'IdEmpleado' => 'integer',
         'FechaNacimiento' => 'datetime',
     ];

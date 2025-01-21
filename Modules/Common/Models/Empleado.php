@@ -199,6 +199,11 @@ class Empleado extends ModelSIGH implements JWTSubject
         return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
     }
 
+    public function docIdentidad()
+    {
+        return $this->belongsTo(DocIdentidad::class, 'idTipoDocumento', 'IdDocIdentidad')->withDefault();
+    }
+
     public function paiss()
     {
         return $this->belongsTo(Pais::class, 'pais', 'IdPais');

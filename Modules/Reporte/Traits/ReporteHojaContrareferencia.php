@@ -7,9 +7,9 @@ trait ReporteHojaContrareferencia
 {
     public function reporteHojaContrareferencia()
     {
-        return $this->hasOne(Doc::class, 'IdReporte', 'idReceta')
-            ->where('TipoReporte', Doc::RECETA_MEDICAMENTOS)
-            ->withDefault(['TipoReporte' => Doc::RECETA_MEDICAMENTOS]);
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdSolicitud')
+            ->where('TipoReporte', Doc::CONTRAREFERENCIA)
+            ->withDefault(['TipoReporte' => Doc::CONTRAREFERENCIA]);
     }
 
     public function saveReporteHojaContrareferencia()
@@ -37,10 +37,10 @@ trait ReporteHojaContrareferencia
         $contrareferencia->load([
             'SolicitudCita',
             'SolicitudPaciente',
-            'SolicitudResponsable',
             'SolicitudDiagnosticos',
             'SolicitudTratamientos',
             'solicitudTransportes',
+            'ResponsableSolicitud',
         ]);
 
         $pdf = \App::make('snappy.pdf.wrapper');

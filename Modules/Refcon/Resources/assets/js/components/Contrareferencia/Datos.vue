@@ -34,12 +34,12 @@
                         <!-- CodigoUpssOrigen -->
                         <v-col cols="12">
                             <v-text-field dense outlined
-                                label="Servicio de origen"
+                                :label="`Servicio de origen ${form.CodigoUpssOrigen? `(${form.CodigoUpssOrigen})`: ''}`"
                                 v-model="form.UpssOrigenDescripcion"
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoUpssOrigen')"
                                 :error-messages="form.errors.get('CodigoUpssOrigen')"
-                                :append-icon="form.IdEstabOrigen? 'mdi-magnify': null"
+                                :append-icon="!!form.CodigoIpressOrigen? 'mdi-magnify': null"
                                 @click:append="openBuscarServicios('Origen')"
                                 readonly
                             ></v-text-field>
@@ -167,7 +167,11 @@
         <BuscarServicios ref="BuscarServicios" @click:select="handleBuscarServicios" />
         <BuscarEstablecimiento ref="BuscarEstablecimiento" @click:select="handleBuscarEstab" />
 
-        <ConsultaReferencia ref="ConsultaReferencia" can-select @click:select="handleConsultaReferencia" />
+        <ConsultaReferencia 
+            ref="ConsultaReferencia"
+            can-select
+            @click:select="handleConsultaReferencia"
+        />
     </v-card>
 </template>
 
@@ -218,17 +222,17 @@ export default {
 
         handleConsultaReferencia(data)
         {
-            // console.log('handleConsultaReferencia', data)
-            this.form.IdReferenciaOrigen = data.IdReferenciaOrigen
+            // datos generales
+            this.form.IdReferenciaOrigen = data.IdReferencia
             this.form.NroReferenciaOrigen = data.NumeroReferencia
-        },
 
-        changeMotivo() {
-            const motivo = this.meta.motivosReferencia.find(x => x.value === this.form.IdMotivoReferencia)
+            // establecer la ipress de destino
+            this.form.CodigoIpressDestino = data.IpressOrigen.CodigoSusalud
+            this.form.IpressDestinoDescripcion = data.IpressOrigen.Nombre
 
-            if(motivo) {
-                this.form.DetalleMotivo = motivo.text
-            }
+            // establecer la ipress de origen
+            this.form.CodigoUpssDestino = data.UpssOrigen.Codigo
+            this.form.UpssDestinoDescripcion = data.UpssOrigen.Descripcion
         },
 
         openBuscarEstab(context){
@@ -237,20 +241,28 @@ export default {
         },
 
         handleBuscarEstab({item}) {
-            this.form[`IdEstab${this.contextBuscarEstab}`] = item.IdEstablecimiento
-            this.form[`DescEstab${this.contextBuscarEstab}`] = item.Nombre
-            this.form[`IdServicio${this.contextBuscarEstab}`] = null
-            this.form[`DescServicio${this.contextBuscarEstab}`] = null
+
+            // console.log(handleBuscarEstab)
+
+            this.form[`CodigoIpress${this.contextBuscarEstab}`] = item.CodigoSusalud
+            this.form[`Ipress${this.contextBuscarEstab}Descripcion`] = item.Nombre
+            this.form[`CodigoUpss${this.contextBuscarEstab}`] = null
+            this.form[`Upss${this.contextBuscarEstab}Descripcion`] = null
         },
 
         openBuscarServicios(context) {
             this.contextBuscarServicio = context
-            this.$refs.BuscarServicios.open(this.form[`IdEstab${context}`])
+            this.$refs.BuscarServicios.open(this.form[`CodigoIpress${context}`])
         },
 
         handleBuscarServicios(item) {
-            this.form[`IdServicio${this.contextBuscarServicio}`] = item.codUps
-            this.form[`DescServicio${this.contextBuscarServicio}`] = item.descripcion
+            console.log({
+                'contextBuscarServicio': this.contextBuscarServicio,
+                'item': item,
+            })
+
+            this.form[`CodigoUpss${this.contextBuscarServicio}`] = item.codUps
+            this.form[`Upss${this.contextBuscarServicio}Descripcion`] = item.descripcion
         },
     }
 }

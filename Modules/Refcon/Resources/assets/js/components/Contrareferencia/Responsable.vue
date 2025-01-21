@@ -41,7 +41,7 @@
         <v-col cols="12">
             <v-autocomplete dense outlined clearable
                 :items="meta.profesiones"
-                label="Profesion"
+                :label="`Profesión ${form[formKey].CodigoProfesion? '('+form[formKey].CodigoProfesion+')': '' }`"
                 v-model="form[formKey].CodigoProfesion"
                 hide-details="auto"
                 :error="form.errors.has(`${formKey}.CodigoProfesion`)"
@@ -53,7 +53,7 @@
         <v-col cols="12">
             <v-select dense outlined
                 :items="meta.colegios"
-                :label="`Colegio ${form[formKey].CodigoColegio||''}`"
+                :label="`Colegio ${form[formKey].CodigoColegio? '('+form[formKey].CodigoColegio+')': '' }`"
                 v-model="form[formKey].CodigoColegio"
                 hide-details="auto"
                 :error="form.errors.has(`${formKey}.CodigoColegio`)"

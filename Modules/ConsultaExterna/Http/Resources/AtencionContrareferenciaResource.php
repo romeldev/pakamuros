@@ -19,8 +19,13 @@ class AtencionContrareferenciaResource extends JsonResource
             'IdRefcon' => $this->IdRefcon,
             'Numero' => $this->Numero,
             'IdEstado' => $this->IdEstado,
-            'Estado' => $this->Estado,
             'IsSent' => $this->IsSent,
+            'IsSigned' => $this->IsSigned,
+            'Estado' => $this->Estado->only([
+                'IdEstado',
+                'Descripcion',
+                'Color',
+            ]),
         ];
     }
 }

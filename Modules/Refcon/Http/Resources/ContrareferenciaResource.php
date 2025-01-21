@@ -21,7 +21,7 @@ class ContrareferenciaResource extends JsonResource
             'UpssDestino' => $this->UpssDestino->Descripcion,
             'Paciente' => $this->SolicitudPaciente->ApellidosNombres,
             'Edad' => $this->EdadDetail,
-            'Responsable' => $this->SolicitudResponsable->ApellidosNombres,
+            'Responsable' => $this->ResponsableSolicitud->ApellidosNombres,
             'IdSolicitud' => $this->IdSolicitud,
             'Condicion' => $this->Condicion->Descripcion,
             'Calificacion' => $this->Calificacion->Descripcion,

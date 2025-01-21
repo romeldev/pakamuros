@@ -72,7 +72,11 @@
                         <Paciente :meta="meta" :form="form" class="ma-5"/>
                     </v-tab-item>
                     <v-tab-item value="datos">
-                        <Datos :meta="meta" :form="form" class="ma-5" :searchingReferencia="searchingReferencia"/>
+                        <Datos
+                            :meta="meta"
+                            :form="form"
+                            class="ma-5"
+                        />
                     </v-tab-item>
                     <v-tab-item value="diagnostico-tratamiento">
                         <v-row class="ma-2">
@@ -151,6 +155,8 @@
                 </v-btn>
             </v-card-actions>
         </v-card>
+
+        
     </v-dialog>
 </template>
 
@@ -308,36 +314,22 @@ export default {
 
     mounted() {
         // this.open({action: 'create'})
+
+        console.warn(this._miCodigoIpresSusalud)
     },
 
     computed: {
         ...mapState({
             CodigoEstablecimiento: state => state.system.config.CodigoEstablecimiento,
             IdEstablecimiento: state => state.system.config.IdEstablecimiento,
-        })
+        }),
+
+        _miCodigoIpresSusalud() {
+            return this.CodigoEstablecimiento? this.CodigoEstablecimiento.padStart(8, '0'): null
+        }
     },
 
     methods: {
-        async enviar(IdSolicitud) {
-            try {
-                this.sending = true
-                const {data} = await axios.put(`${this.apiResource}/${IdSolicitud}/enviar`)
-                const envio = data.data
-                if(envio.success) {
-                    this.$toast('success', 'Contrareferencia enviada!')
-                    this.fillForm(envio.solicitud)
-                }else {
-                    this.$toast('error', envio.message)
-                }
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al enviar la contrareferencia')
-            } finally {
-                this.sending = false
-            }
-        },
-
-
         hasErrors(tab) {
             
             
@@ -464,9 +456,8 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
 
             if(action==='create'){
-                this.form.IdEstabOrigen = this.IdEstablecimiento
                 this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD HH:mm')
-
+                this.form.CodigoIpressOrigen = this._miCodigoIpresSusalud
                 if(item?.IdCuenta) {
                     this.form.IdAtencion = item.IdAtencion
                     this.form.IdCuenta = item.IdCuenta
@@ -552,22 +543,54 @@ export default {
         },
 
         async onSend(id) {
-            var sending = false;
             try {
-                this.deleting = true
+                this.sending = true
                 this.form.clear()
                 const {data} = await axios.post(`${this.apiResource}/${id}/send`)
-                this.$toast('info', 'Contrareferencia enviada!')
-                this.$emit('submited', { action: 'delete', item: { IdSolicitud:  id } })
+
+                if(data.contrareferencia.IsSent) {
+                    this.$toast('success', 'Contrareferencia enviada!')
+                }else {
+                    this.$toast('warning', 'Ocurrio en el envio de la contrareferencia!')
+                }
+
+                this.$emit('submited', { action: 'send', item: data.contrareferencia })
                 this.close();
-                deleted = true;
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.deleting = false
-                return sending;
             }
-        }
-    }
+        },
+
+        async onSign(id) {
+            const originUrl = window.location.origin
+            const config = {
+                onSignature: true, // Abre el formulario y se ejecuta la firma directamente
+                token: {
+                    meta: {
+                        docs: [
+                            { TipoReporte: 'CONTRAREFERENCIA', IdReporte: id, Source: `${originUrl}/reporte/hoja-contrareferencia/${id}` },
+                        ]
+                    },
+                    param: {
+                        // oneByOne: true, // true: Firmar un documento a la vez (cuando hay varios documentos)
+                        certificationSignature: true, // Unico firmante
+                        // para especificar la posicion de la firma visiblePosition debe ser false
+                        visiblePosition : true,
+                        positionx: 20,
+                        positiony: 800,
+                        // stampWordWrap: 60,
+                        signatureStyle: 2,
+                    }
+                }
+            }
+
+            this.$refs.FirmaDigital.open(config)
+        },
+
+
+    },
+
 }
 </script>
