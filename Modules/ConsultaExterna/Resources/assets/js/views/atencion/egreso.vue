@@ -31,6 +31,7 @@
                 :Contrareferencia="contrareferencia"
                 ref="BtnContrareferencia"
                 @submited="handleContrareferenciaForm"
+                :EsAutor="_esAutor"
             />
 
             <BtnFua
@@ -43,6 +44,7 @@
                 :CodigoDestino="_codigoDestino"
                 :IdContrareferencia="contrareferencia.IdSolicitud"
                 :IdReferencia="referencia.IdSolicitud"
+                :EsAutor="_esAutor"
             />
 
             <BtnHistoriaCe
@@ -52,6 +54,7 @@
                 :IdAtencion="atencion.IdAtencion"
                 :HistoriaCe="historiaCe"
                 ref="BtnHistoriaCe"
+                :EsAutor="_esAutor"
             />
         </v-col>
     </v-row>
@@ -114,6 +117,10 @@ export default {
 
         _codigoDestino() {
             return this.egreso.DestinoAtencionCodigo
+        },
+
+        _esAutor() {
+            return this.atencion.IdMedicoIngreso == this.$user().IdMedico
         },
     },
 
