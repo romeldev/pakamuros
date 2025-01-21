@@ -22,7 +22,7 @@ class BuscarPacienteRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'IdTipoDocumento' => 'required|integer',
+            'CodigoDocumento' => 'required|integer',
             'NroDocumento' => 'required|digits_between:8,15',
         ];
 

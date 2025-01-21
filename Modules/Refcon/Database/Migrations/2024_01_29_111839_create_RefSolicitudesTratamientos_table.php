@@ -21,9 +21,11 @@ class CreateRefSolicitudesTratamientosTable extends Migration
             $table->integer('Cantidad')->nullable();
             $table->string('Frecuencia')->nullable();
             $table->integer('Periodo')->nullable();
-            $table->foreignId('IdUnidadTiempo')->nullable()->constrained('RefUnidadesTiempo', 'IdUnidadTiempo');
-            $table->string('CodigoDx');
+            $table->string('CodigoUnidad', 2)->nullable();
+            $table->string('CodigoDx', 8);
             $table->integer('NumeroDx');
+
+            $table->foreign('CodigoUnidad')->references('Codigo')->on('RefUnidades');
         });
     }
 

@@ -8,160 +8,107 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\CentroQuirurgico\Http\Requests\SolicSalaOpeRequest;
 use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
-use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudResource;
+use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudShowResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
 use Modules\CentroQuirurgico\Models\IntervencionSSOP;
 
 class SOPSolicitudController extends Controller
 {
-
-    public function filter()
-    {
-        $data = [];
-        response()->json($data);
-    }
-
-    public function records(Request $request)
+    public function index(Request $request)
     {
         $records = $this->getData($request);
-        return SOPSolicitudListResource::collection($records->paginate());
+        return SOPSolicitudListResource::collection($records->paginate($request->per_page ?? 15));
     }
 
     public function show($id)
     {
         $solic = SOPSolicitud::with([
-            'paciente.TipoDocIdentidad', 'servicio', 'especialista', 'diagnosticos',
-            'comorbilidades', 'intervencionesPivot.producto', 'intervencionesPivot.diagnostico'
+            'paciente.TipoDocIdentidad',
+            'servicio',
+            'especialista',
+            'diagnosticos',
+            'comorbilidades',
+            'intervencionesPivot.producto',
+            'intervencionesPivot.diagnostico',
+            'atencion.fuenteFinanciamiento_sgh',
         ])->findOrFail($id);
-        return response()->json(new SOPSolicitudResource($solic));
+        return response()->json(new SOPSolicitudShowResource($solic));
     }
 
     private function getData($request)
-    {
-        $periodo = (perdiodohelper($request->all()))->getPeriod('Y-m-d');
-        $d_start     = $periodo->start;
-        $d_end       = $periodo->end;
+    { 
         $query = SOPSolicitud::with([
-            'paciente.TipoDocIdentidad', 'servicio', 'especialista', 'atencion'
-        ])->orderBy("fecha_estimada_qx", "ASC");
-        $query->whereBetween('fecha_estimada_qx', [$d_start, $d_end]);
+            'paciente.TipoDocIdentidad',
+            'servicio',
+            'especialista',
+            'atencion',
+            'firma',
+        ]);
         isset($request->user_id) && $query->where('especialista_id', $request->user_id);
         isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
         isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
+        isset($request->fechaInicio) && $query->whereDate('fecha_estimada_qx', '>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('fecha_estimada_qx', '<=', $request->fechaFin);
+
+
+
+        $query->when($request->BuscarPor == 'NroCuenta' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('atencion', function($query){
+                $query->where('IdCuentaAtencion', request()->BuscarTexto);
+            });
+        });
+        $query->when($request->BuscarPor == 'NumeroHistoria' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('paciente', function($query){
+                $query->where('NroDocumento', request()->BuscarTexto);
+            });
+        });
+
+        $query->when($request->BuscarPor == 'NumeroArchivo' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('paciente', function($query){
+                $query->where('NroHistoriaClinica', request()->BuscarTexto);
+            });
+        });
+        $query->when($request->BuscarPor == 'ApellidosNombres' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('paciente', function($query){
+                $name = str_replace(' ', '', trim(request()->BuscarTexto));
+                $query->whereRaw("RTRIM(CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre)) like '%$name%'");
+            });
+
+        });
+        //orderby
+        ($request->OrderBy == 'FechaEstimadaQxAsc') && $query->orderBy('fecha_estimada_qx', 'ASC');
+        ($request->OrderBy == 'FechaEstimadaQxDesc') && $query->orderBy('fecha_estimada_qx', 'DESC');
+        ($request->OrderBy == 'FechaCreacionAsc') && $query->orderBy('created_at', 'ASC');
+        ($request->OrderBy == 'FechaCreacionDesc') && $query->orderBy('created_at', 'DESC');
+
         return $query;
     }
 
     //store
     public function store(SolicSalaOpeRequest $request)
     {
-        $user_id = auth()->user()->IdEmpleado;
-        $request->merge(['usuario_id' => $user_id]);
-        $solic = new SOPSolicitud();
-
-        $solic->fill($request->all());
-        $solic->save();
-        $callDiag = function ($item) {
-            return $item['IdDiagnostico'];
-        };
-        $diagnosticos = collect($request->diagnosticos)->map($callDiag);
-        $solic->diagnosticos()->sync($diagnosticos->toArray());
-
-        $comorbilidades = collect($request->comorbilidades)->map($callDiag);
-        $solic->comorbilidades()->sync($comorbilidades->toArray());
-
-        $complicaciones_ids = $request->complicaciones_ids;
-        $solic->complicacionesMany()->sync($complicaciones_ids);
-
-        $consecuencias_ids = $request->consecuencias_ids;
-        $solic->consecuenciasNotratamiento()->sync($consecuencias_ids);
-
-        $asistentes_ids = $request->asistentes_ids;
-        $solic->asistentes()->sync($asistentes_ids);
-
-        $tratamientos_alt = collect($request->tratamientos_alt)->mapWithKeys(function ($item) {
-            return [
-                $item['IdProducto'] => [
-                    'producto_id' => $item['IdProducto'],
-                    'CodigoCIE10' => trim($item['CodigoCIE10']),
-                    'tipo' => $item['tipo'],
-                ]
-            ];
-        });
-        $solic->tratamientos_alt()->sync($tratamientos_alt);
-
-        $intervenciones = collect($request->intervenciones)->map(function ($item) {
-            return new IntervencionSSOP([
-                'producto_id' => $item['IdProducto'],
-                'CodigoCIE10' => trim($item['CodigoCIE10']),
-                'tipo' => $item['tipo'],
-            ]);
-        });
-        $solic->intervencionesPivot()->saveMany($intervenciones);
-
-        // throw new \Exception("Error Processing Request", 1);
-        Auditoria::Registrar($user_id, 'cqx_solicitud_sala_operaciones', 'Registrar', $solic->id, $request->ip());
-        return response()->json(new SOPSolicitudResource($solic));
+        $record = (new SOPSolicitud())->saveData($request->all());
+        return response()->json(SOPSolicitudShowResource::make($record));
     }
     //store
     public function update(SOPSolicitud $solicitud, SolicSalaOpeRequest $request)
     {
-        $user_id = auth()->user()->IdEmpleado;
-        $request->merge(['usuario_id' => $user_id]);
-        $solicitud->fill($request->all());
-        $solicitud->save();
-        $callDiag = function ($item) {
-            return $item['IdDiagnostico'];
-        };
-        $diagnosticos = collect($request->diagnosticos)->map($callDiag);
-        $solicitud->diagnosticos()->sync($diagnosticos->toArray());
-
-        $comorbilidades = collect($request->comorbilidades)->map($callDiag);
-        $solicitud->comorbilidades()->sync($comorbilidades->toArray());
-
-        $complicaciones_ids = $request->complicaciones_ids;
-        $solicitud->complicacionesMany()->sync($complicaciones_ids);
-
-        $consecuencias_ids = $request->consecuencias_ids;
-        $solicitud->consecuenciasNotratamiento()->sync($consecuencias_ids);
-
-        $asistentes_ids = $request->asistentes_ids;
-        $solicitud->asistentes()->sync($asistentes_ids);
-
-        $tratamientos_alt = collect($request->tratamientos_alt)->mapWithKeys(function ($item) {
-            return [
-                $item['IdProducto'] => [
-                    'producto_id' => $item['IdProducto'],
-                    'CodigoCIE10' => trim($item['CodigoCIE10']),
-                    'tipo' => $item['tipo'],
-                ]
-            ];
-        });
-        $solicitud->tratamientos_alt()->sync($tratamientos_alt);
-
-        $intervenciones = collect($request->intervenciones)->map(function ($item) {
-            return new IntervencionSSOP([
-                'producto_id' => $item['IdProducto'],
-                'CodigoCIE10' => trim($item['CodigoCIE10']),
-                'tipo' => $item['tipo'],
-            ]);
-        });
-        $solicitud->intervencionesPivot()->delete();
-        $solicitud->intervencionesPivot()->saveMany($intervenciones);
-        Auditoria::Registrar($user_id, 'cqx_solicitud_sala_operaciones', 'Actualizar', $solicitud->id, $request->ip());
-        return response()->json(new SOPSolicitudResource($solicitud));
+        $record = $solicitud->saveData($request->all());
+        return response()->json(SOPSolicitudShowResource::make($record));
     }
 
-    public function print(SOPSolicitud $solicitud, Request $request)
+    public function print(SOPSolicitud $solicitud, Request $request) // deprecated
     {
         $raw = $solicitud;
-        $solicitud = (new SOPSolicitudResource($solicitud))->resolve();
-        $diagnosticos = $solicitud['diagnosticos'];
+        $solicitud = (new SOPSolicitudShowResource($solicitud))->resolve();
+        // $diagnosticos = $solicitud['Diagnosticos'];
         $pdf_config = ["margin_top" => 25, "margin_bottom" => 15];
         if (isset($request->tipo) && $request->tipo == 'consentimiento') {
             $pdf = mpdfclass($pdf_config);
             $pdf->loadHeaderView('pdf.common.header_landscape');
-            $pdf->loadView('centroquirurgico::pdf.salaOperacion.consentimiento', compact('solicitud', 'raw'));
+            $html = view('centroquirurgico::pdf.salaOperacion.consentimiento', compact('solicitud', 'raw'));
+            $pdf->loadHTML($html);
             return $pdf->stream();
         } else {
             $pdf_config['format'] = 'A5';
@@ -169,8 +116,11 @@ class SOPSolicitudController extends Controller
             $pdf = mpdfclass($pdf_config);
             $pdf->loadHeaderView('pdf.common.header_landscape');
 
-            $pdf->loadView('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
-            $pdf->addView('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
+            $html = view('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
+            $pdf->loadHTML($html);
+            $pdf->loadHTML('<pagebreak>');
+            $pdf->loadHTML($html);
+            // $pdf->addView('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
             return $pdf->stream();
         }
     }
@@ -200,6 +150,7 @@ class SOPSolicitudController extends Controller
         $complicacion = Complicacion::create($request->all());
         return response()->json($complicacion);
     }
+
     public function consecuenciaNotratamStore(Request $request)
     {
         //validate request

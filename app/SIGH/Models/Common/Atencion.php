@@ -55,8 +55,10 @@ use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Emergencia\Models\EvolucionActual;
+use Modules\Firma\Models\Doc;
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\OtraActividad;
+use Modules\Refcon\Models\Contrareferencia;
 use Modules\Reporte\Traits\ReporteHistoriaCe;
 
 class Atencion extends ModelSIGH
@@ -231,6 +233,11 @@ class Atencion extends ModelSIGH
         ]);
     }
 
+    public function contrareferencia()
+    {
+        return $this->hasOne(Contrareferencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
     public function programacionCqx()
     {
         return $this->hasOne(ProgramacionCqx::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -321,18 +328,6 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(Atencion::class, 'IdCuentaOrigen', 'IdCuentaAtencion')->withDefault();
     }
 
-    // public function fua()
-    // {
-    //     return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
-    // }
-
-    public function contrareferencia()
-    {
-        return $this->hasOne(SolicitudRefcon::class, 'IdAtencion', 'IdAtencion')
-            ->where('tipo', SolicitudRefcon::TIPO_CONTRAREFERENCIA)
-            ->withDefault();
-    }
-
     public function fua()
     {
         return $this->hasOneThrough(Fua::class, FuaAtencion::class, 'IdAtencion', 'IdFua', 'IdAtencion', 'IdFua')->withDefault();
@@ -350,7 +345,7 @@ class Atencion extends ModelSIGH
 
     public function hisAtencion()
     {
-        return $this->hasOne(HisAtencion::class,'IdAtencion', 'IdAtencion');//->withDefault();
+        return $this->hasOne(HisAtencion::class,'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function admisionProcedimientos()
@@ -433,6 +428,11 @@ class Atencion extends ModelSIGH
     }
 
     public function origen()
+    {
+        return $this->belongsTo(OrigenAtencion::class, 'IdOrigenAtencion', 'IdOrigenAtencion')->withDefault();
+    }
+
+    public function origenAtencion()
     {
         return $this->belongsTo(OrigenAtencion::class, 'IdOrigenAtencion', 'IdOrigenAtencion')->withDefault();
     }
@@ -942,6 +942,13 @@ class Atencion extends ModelSIGH
         }
     }
 
+    public function firma()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')
+            ->where('TipoReporte', Doc::HISTORIA_CE)
+            ->withDefault(['TipoReporte' => Doc::HISTORIA_CE]);
+    }
+    
     public function getTieneAltaAttribute()
     {
         return !!$this->FechaEgreso;
@@ -1107,21 +1114,22 @@ class Atencion extends ModelSIGH
         $this->IdMedicoEgreso = $this->IdMedicoIngreso;
         $this->IdServicioEgreso = $this->IdServicioIngreso;
         $this->IdDestinoAtencion = $request->IdDestinoAtencion;
+        $this->IdCondicionAlta = $request->IdCondicionAlta;
         $this->save();
 
-        if (in_array($this->DestinoAtencion->Codigo, ['C', 'R'])) {
-            $this->DatosAdicionales->IdTipoReferenciaDestino = $request->IdTipoReferencia;
-            $this->DatosAdicionales->IdEstablecimientoDestino = $request->IdTipoReferencia == TipoReferencia::MINSA ? $request->IdEstablecimiento : null;
-            $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = $request->IdTipoReferencia == TipoReferencia::NO_MINSA ? $request->IdEstablecimiento : null;
-            $this->DatosAdicionales->NroReferenciaDestino = $request->NroReferencia;
-        } else {
-            $this->DatosAdicionales->IdTipoReferenciaDestino = null;
-            $this->DatosAdicionales->IdEstablecimientoDestino = null;
-            $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
-            $this->DatosAdicionales->NroReferenciaDestino = null;
-            $this->DatosAdicionales->ProximaCita=$request->ProximaCita;
-        }
-        $this->DatosAdicionales->save();
+        // if (in_array($this->DestinoAtencion->Codigo, ['C', 'R'])) {
+        //     $this->DatosAdicionales->IdTipoReferenciaDestino = $request->IdTipoReferencia;
+        //     $this->DatosAdicionales->IdEstablecimientoDestino = $request->IdTipoReferencia == TipoReferencia::MINSA ? $request->IdEstablecimiento : null;
+        //     $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = $request->IdTipoReferencia == TipoReferencia::NO_MINSA ? $request->IdEstablecimiento : null;
+        //     $this->DatosAdicionales->NroReferenciaDestino = $request->NroReferencia;
+        // } else {
+        //     $this->DatosAdicionales->IdTipoReferenciaDestino = null;
+        //     $this->DatosAdicionales->IdEstablecimientoDestino = null;
+        //     $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
+        //     $this->DatosAdicionales->NroReferenciaDestino = null;
+        //     $this->DatosAdicionales->ProximaCita=$request->ProximaCita;
+        // }
+        // $this->DatosAdicionales->save();
 
         $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
         $this->AtencionCe->CitaObservaciones = $request->Observaciones;
@@ -1168,10 +1176,10 @@ class Atencion extends ModelSIGH
         // $this->IdDestinoAtencion = null;
         $this->save();
 
-        // $this->DatosAdicionales->IdTipoReferenciaDestino = null;
-        // $this->DatosAdicionales->IdEstablecimientoDestino = null;
+        $this->DatosAdicionales->IdTipoReferenciaDestino = null;
+        $this->DatosAdicionales->IdEstablecimientoDestino = null;
         // $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
-        // $this->DatosAdicionales->NroReferenciaDestino = null;
+        $this->DatosAdicionales->NroReferenciaDestino = null;
         $this->DatosAdicionales->save();
 
         // $this->AtencionCe->CitaObservaciones = null;

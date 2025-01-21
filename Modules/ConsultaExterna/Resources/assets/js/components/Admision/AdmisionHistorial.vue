@@ -1,13 +1,15 @@
 <template>
     
-    <v-card outlined :loading="loading">
-        <v-card-subtitle class="d-flex py-2">
+    <v-card outlined :loading="loading" class=" card-fixed-size">
+       
+         <v-card-subtitle class="d-flex py-2">
             <b>HISTORIAL</b>
             <v-spacer></v-spacer>
             <v-icon small @click="$emit('click:search')">mdi-reload</v-icon>
-        </v-card-subtitle>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
+        </v-card-subtitle> 
+        <v-divider class="ma-0"></v-divider> 
+        <v-card-text  class="pa-3">
+           
 
             <!-- <v-data-table dense
                 :headers="headers"
@@ -43,10 +45,11 @@
                             </v-list-item-content>
                         </v-list-item>
                     </template>
+           
             </v-virtual-scroll>
         </v-card-text>
-
     </v-card>
+   
 
 </template>
 
@@ -78,8 +81,13 @@ export default {
 }
 </script>
 
+
 <style scoped>
-    .v-list-item__content {
+  .v-list-item__content {
         padding: 0px 0px 0px 0px !important;
     }
+.card-fixed-size {
+  height: 200px; /* Define una altura fija para ambas tarjetas */
+  
+}
 </style>

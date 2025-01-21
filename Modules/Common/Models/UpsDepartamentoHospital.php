@@ -6,7 +6,7 @@ use App\Models\ModelSIGH;
 
 class UpsDepartamentoHospital extends ModelSIGH
 {
-  protected $table = 'UpsDepartamentosHospital'; 
+  protected $table = 'UpsDepartamentosHospital';
     protected $primaryKey = 'IdUpsDepartamentosHospital';
     protected $fillable = [
         'IdUps',
@@ -18,9 +18,9 @@ class UpsDepartamentoHospital extends ModelSIGH
         'IdUpsDepartamentosHospital' => 'integer',
         'IdUps' => 'integer',
         'IdDepartamentosHospital' => 'integer',
-        'Estado' => 'integer',   
+        'Estado' => 'integer',
     ];
-    
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
@@ -53,19 +53,19 @@ class UpsDepartamentoHospital extends ModelSIGH
     }
 
 
-    public function saveData($request){                  
-             
+    public function saveData($request){
+
         $this->IdUps=$request->IdUps;
-        $this->IdDepartamentosHospital=$request->IdDepartamentosHospital;                     
-        $this->Estado=$request->Estado;                     
-        $this->save();   
+        $this->IdDepartamentosHospital=$request->IdDepartamentosHospital;
+        $this->Estado=$request->Estado;
+        $this->save();
         return $this;
-    } 
+    }
 
     public function deleteData(){
         return $this->delete();
-    }  
-    
+    }
+
 
 
 }

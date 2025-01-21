@@ -21,6 +21,7 @@ class EstablecimientoNoMinsaResource extends JsonResource
             'Distrito' => $this->Distrito->Nombre,
             'Provincia' => $this->Distrito->Provincia->Nombre,
             'Departamento' => $this->Distrito->Provincia->Departamento->Nombre,
+            'CodigoSusalud' => $this->CodigoSusalud,
         ];
     }
 }

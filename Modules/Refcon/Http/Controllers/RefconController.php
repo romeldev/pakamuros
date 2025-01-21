@@ -24,9 +24,10 @@ class RefconController extends Controller
     public function buscarPaciente(BuscarPacienteRequest $request)
     {
         $data = Paciente::query()
-            ->where('IdDocIdentidad', $request->IdTipoDocumento)
+            ->where('IdDocIdentidad', $request->CodigoDocumento)
             ->where('NroDocumento', $request->NroDocumento)
             ->first();
+
 
         return new BuscarPacienteResource($data);
     }
@@ -51,21 +52,11 @@ class RefconController extends Controller
     public function buscarResponsable(Request $request)
     {
         $data = Empleado::query()
-            ->where('idTipoDocumento', $request->IdTipoDocumento)
-            ->where('DNI', $request->NroDocumento)
-            ->first();
+            // ->where('idTipoDocumento', $request->CodigoDocumento)
+            ->where('NroDocumento', $request->NroDocumento)
+            ->firstOrFail();
 
-        if($data) {
-            return [
-                'success' => true,
-                'data' => new BuscarResponsableResource($data),
-            ];
-        }else {
-            return response()->json([
-                'success' => false,
-                'message' => 'No se encontró el responsable',
-            ]);
-        }
+        return new BuscarResponsableResource($data);
     }
 
     public function buscarDiagnosticoCiex($ciex)
@@ -138,9 +129,9 @@ class RefconController extends Controller
 
                 $consultas->load([
                 	'Estado',
-                	'UpsOrigen',
-                	'UpsDestino',
-                	'EstabOrigen',
+                	'UpssOrigen',
+                	'UpssDestino',
+                	'IpressOrigen',
                 	'Especialidad',
                 ]);
 
@@ -152,7 +143,7 @@ class RefconController extends Controller
         if($request->TipoConsulta==='consultaReferencia') {
 
             dd('aki');
-
+            
             $res = $servicioRefcon->consultaReferencia(
                 $request->CodigoEstab,
                 $request->IdTipoDocumento,

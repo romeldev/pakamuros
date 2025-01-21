@@ -117,7 +117,7 @@ export default {
                 { text: 'ID', value: 'IdEspecialidad', align: 'center' },
                 { text: 'Descripción', value: 'Descripcion' },
                 { text: 'Código SIS', width: 100, value: 'IdEspecialidadSis', align: 'center' },
-                { text: 'Código REFCON', width: 150, value: 'IdEspecialidadRefcon', align: 'center' },
+                { text: 'Código REFCON', width: 150, value: 'CodigoProfesionRefcon', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 

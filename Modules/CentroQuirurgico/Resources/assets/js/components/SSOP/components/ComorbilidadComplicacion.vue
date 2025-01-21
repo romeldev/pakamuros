@@ -20,13 +20,13 @@
                             <v-spacer></v-spacer>
                         </v-card-subtitle>
                         <v-data-table dense show-select single-select item-key="CodigoCIE10"
-                            :headers="headerDiagnosticos" :items-per-page="-1" :items="form.comorbilidades"
+                            :headers="headerDiagnosticos" :items-per-page="-1" :items="form.Comorbilidades"
                             v-model="selectedDiag" :footer-props="{ 'items-per-page-options': [-1], }">
                             <template v-slot:item.Descripcion="{ item, index }">
                                 <template v-if="item.New">
                                     <VSelectDiagnostico v-model="item.Descripcion" :ref="`comorbilidad${index}`"
                                         :readonly="readonly" @click:item="handleDiagnostico($event, index)"
-                                        :error-messages="form.errors.get(`comorbilidades.${index}.IdDiagnostico`)"
+                                        :error-messages="form.errors.get(`Comorbilidades.${index}.IdDiagnostico`)"
                                         @click:clear="clearDiagnostico(index)" :search="isNull(item.IdDiagnostico)" />
                                 </template>
                                 <span v-else>{{ item.Descripcion }}</span>
@@ -37,8 +37,8 @@
                                 </v-btn>
                             </template>
                         </v-data-table>
-                        <v-alert v-if="form.errors.has('comorbilidades')" dense type="error" outlined>
-                            {{ form.errors.get('comorbilidades') }}
+                        <v-alert v-if="form.errors.has('Comorbilidades')" dense type="error" outlined>
+                            {{ form.errors.get('Comorbilidades') }}
                         </v-alert>
                     </v-card>
                 </v-col>
@@ -46,15 +46,15 @@
                 <v-col cols="12" md="6">
                     <v-card outlined>
                         <v-card-subtitle class="d-flex py-2">
-                            <CCrudAutocomplete dense clearable label="COMPLICACIONES" v-model="form.complicaciones_ids"
+                            <CCrudAutocomplete dense clearable label="COMPLICACIONES" v-model="form.ComplicacionesIds"
                                 outlined :items="meta['complicaciones']" @click:crud="$refs.complicacionForm.openForm()"
-                                multiple rows="4" :errorMessages="form.errors.get('complicaciones_ids')" hiddeSelected>
+                                multiple rows="4" :errorMessages="form.errors.get('ComplicacionesIds')" hiddeSelected>
                             </CCrudAutocomplete>
                             <v-spacer></v-spacer>
                         </v-card-subtitle>
                         <table width="100%">
                             <tbody>
-                                <tr v-for="(id, index) in form.complicaciones_ids" :key="id">
+                                <tr v-for="(id, index) in form.ComplicacionesIds" :key="id">
                                     <td width="95%">
                                         <v-autocomplete hide-details dense :items="meta['complicaciones']" :value="id"
                                             readonly append-icon="" class="rm-inputline mx-2"></v-autocomplete>
@@ -73,15 +73,15 @@
                     <v-card outlined>
                         <v-card-subtitle class="d-flex py-2">
                             <CCrudAutocomplete dense clearable label="CONSECUENCIAS DE NO TRATAMIENTO"
-                                v-model="form.consecuencias_ids" outlined :items="meta['consecuencias']" hiddeSelected
+                                v-model="form.ConsecuenciasIds" outlined :items="meta['consecuencias']" hiddeSelected
                                 @click:crud="$refs.consecuenciaForm.openForm()" multiple rows="4"
-                                :errorMessages="form.errors.get('consecuencias_ids')">
+                                :errorMessages="form.errors.get('ConsecuenciasIds')">
                             </CCrudAutocomplete>
                             <v-spacer></v-spacer>
                         </v-card-subtitle>
                         <table width="100%">
                             <tbody>
-                                <tr v-for="(id, index) in form.consecuencias_ids" :key="id">
+                                <tr v-for="(id, index) in form.ConsecuenciasIds" :key="id">
                                     <td width="95%">
                                         <v-autocomplete hide-details dense :items="meta['consecuencias']" :value="id"
                                             readonly append-icon="" class="rm-inputline mx-2"></v-autocomplete>
@@ -112,7 +112,6 @@ export default {
     props: {
         readonly: { type: Boolean },
         form: { type: Object },
-        paciente: { type: Object },
         meta: { type: Object / Array, default: () => ({ tipos_interv: [] }) },
     },
     data: () => ({
@@ -146,8 +145,9 @@ export default {
     },
     methods: {
         async addDiagnostico() {
-            let total = this.form.comorbilidades.length;
-            this.form.comorbilidades.push({
+            if (this.form.Comorbilidades.find((x) => x.CodigoCIE10 == null)) return;
+            let total = this.form.Comorbilidades.length;
+            this.form.Comorbilidades.push({
                 IdDiagnostico: null,
                 CodigoCIE10: null,
                 Descripcion: null,
@@ -158,31 +158,31 @@ export default {
         async focusDiagnostico(index) {
             await this.$nextTick();
             this.$refs[`comorbilidad${index}`].focus();
-            this.form.comorbilidades[index].Descripcion = null;
+            this.form.Comorbilidades[index].Descripcion = null;
         },
         handleDiagnostico(item, idx) {
             //prevent duplicate
-            if (this.form.comorbilidades.find((x) => x.CodigoCIE10 == item.CodigoCIE10))
+            if (this.form.Comorbilidades.find((x) => x.CodigoCIE10 == item.CodigoCIE10))
                 return;
-            this.form.comorbilidades[idx].CodigoCIE10 = item.CodigoCIE10;
-            this.form.comorbilidades[idx].Descripcion = item.Descripcion;
-            this.form.comorbilidades[idx].IdDiagnostico = item.IdDiagnostico;
-            this.form.comorbilidades[idx].New = true;
+            this.form.Comorbilidades[idx].CodigoCIE10 = item.CodigoCIE10;
+            this.form.Comorbilidades[idx].Descripcion = item.Descripcion;
+            this.form.Comorbilidades[idx].IdDiagnostico = item.IdDiagnostico;
+            this.form.Comorbilidades[idx].New = true;
             this.addDiagnostico();
         },
         rmDiagnostico(index) {
-            this.form.comorbilidades.splice(index, 1);
+            this.form.Comorbilidades.splice(index, 1);
         },
         clearDiagnostico(index) {
-            this.form.comorbilidades[index].IdDiagnostico = null;
-            this.form.comorbilidades[index].CodigoCIE10 = null;
-            this.form.comorbilidades[index].Descripcion = null;
+            this.form.Comorbilidades[index].IdDiagnostico = null;
+            this.form.Comorbilidades[index].CodigoCIE10 = null;
+            this.form.Comorbilidades[index].Descripcion = null;
         },
         rmComplicacion(index) {
-            this.form.complicaciones_ids.splice(index, 1);
+            this.form.ComplicacionesIds.splice(index, 1);
         },
         rmConsecuencia(index) {
-            this.form.consecuencias_ids.splice(index, 1);
+            this.form.ConsecuenciasIds.splice(index, 1);
         },
     },
 };

@@ -39,6 +39,7 @@ return [
         'timeout' => false,
         'options' => [
             // Global options
+            'encoding' => 'UTF-8',
             'collate' => null,
             'no-collate' => null,
             'cookie-jar' => null,
@@ -108,7 +109,7 @@ return [
             'load-error-handling' => null,
             'load-media-error-handling' => null,
             'disable-local-file-access' => null,
-            'enable-local-file-access' => null,
+            'enable-local-file-access' => true,
             'minimum-font-size' => null,
             'exclude-from-outline' => null,
             'include-in-outline' => null,

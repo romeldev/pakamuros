@@ -43,7 +43,6 @@
                             <v-col cols="12" sm="6" md="7">
                                 <v-select dense outlined
                                     :items="_codigosPrestacionales"
-                                    :item-text="item => `${item.value} - ${item.text}`"
                                     label="Cod. Prestacion"
                                     v-model="form.CodigoPrestacion"
                                     hide-details="auto"
@@ -203,7 +202,10 @@
                     <v-icon>mdi-file-pdf-box</v-icon>
                     HISTORIA
                 </v-btn>
-                RF: {{ form.IdResponsableFinal }}
+
+                <v-span title="Responsable final" v-if="form.IdResponsableFinal">
+                    RF: {{ form.IdResponsableFinal }}
+                </v-span>
 
                 <v-spacer></v-spacer>
                 <v-btn color="error"
@@ -501,6 +503,12 @@ export default {
             this.dialog = true
             this.action=action
             this.tab = 0
+
+            console.warn({
+                action,
+                item,
+                payload
+            })
 
             if(!this.loadedMeta) this.getMeta()
 

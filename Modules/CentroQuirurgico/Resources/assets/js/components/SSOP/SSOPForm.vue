@@ -8,79 +8,84 @@
                 <v-col cols="12" md="9">
                     <v-row dense>
                         <v-col cols="12">
-                            <DatosGenerales :readonly="readonly" :form="form" :paciente="paciente"
-                                @fetchHistorico="$refs.historialSSOP.fetchHistorico($event.atencion.IdAtencion)"
+                            <DatosGenerales :readonly="readonly" :form="form" :action="action"
+                                @fetchHistorico="$refs.historialSSOP.fetchHistorico($event.IdAtencion)"
                                 ref="datosGenerales" />
                         </v-col>
                         <v-col cols="12">
                             <v-tabs v-model="tab" centered dense>
                                 <v-tabs-slider></v-tabs-slider>
                                 <v-tab href="#tab-1">
-                                    <v-icon v-if="form.errors.has('diagnosticos') || form.errors.has('intervenciones')"
+                                    <v-icon v-if="form.errors.has('Diagnosticos') || form.errors.has('Intervenciones')"
                                         left color="error">
                                         mdi-alert</v-icon>
                                     DIAGNOSTICOS/INTERVENCIÓN
                                 </v-tab>
                                 <v-tab href="#tab-2">
-                                    <v-icon v-if="form.errors.has('comorbilidades')" left
+                                    <v-icon v-if="form.errors.has('Comorbilidades')" left
                                         color="error">mdi-alert</v-icon>
                                     COMORBILIDADES/COMPLICACIONES
                                 </v-tab>
                             </v-tabs>
                             <v-tabs-items v-model="tab">
                                 <v-tab-item value="tab-1">
-                                    <DiagnosticoIntervencion :readonly="readonly" :form="form" :paciente="paciente" :meta="meta">
-                                    </DiagnosticoIntervencion>
+                                    <DiagnosticoIntervencion :readonly="readonly" :form="form" :meta="meta" />
                                 </v-tab-item>
                                 <v-tab-item value="tab-2">
-                                    <ComorbilidadComplicacion :readonly="readonly" :form="form" :paciente="paciente" :meta="meta">
-                                    </ComorbilidadComplicacion>
+                                    <ComorbilidadComplicacion :readonly="readonly" :form="form" :meta="meta" />
                                 </v-tab-item>
                             </v-tabs-items>
                         </v-col>
                         <v-col sm="4">
                             <v-autocomplete dense outlined hide-details="auto" label="CIRUJANO"
-                                v-model="form.especialista_id" :items="meta.usuarios"
-                                :error-messages="form.errors.get('especialista_id')"></v-autocomplete>
+                                v-model="form.EspecialistaId" :items="meta.usuarios"
+                                :error-messages="form.errors.get('EspecialistaId')">
+                            </v-autocomplete>
                         </v-col>
                         <v-col sm="8">
                             <v-autocomplete dense outlined hide-details="auto" label="ASISTENTES"
-                                v-model="form.asistentes_ids" :items="meta.usuarios"
-                                :error-messages="form.errors.get('asistentes_ids')" multiple>
+                                v-model="form.AsistentesIds" :items="meta.usuarios"
+                                :error-messages="form.errors.get('AsistentesIds')" multiple>
                                 <template v-slot:selection="{ item, index }">
                                     <span v-if="index === 0">
                                         {{ item.text }}
                                     </span>
                                     <span v-if="index === 1" class="ml-2 grey--text text-caption">
-                                        (+{{ form.asistentes_ids.length - 1 }} otros)
+                                        (+{{ form.AsistentesIds.length - 1 }} otros)
                                     </span>
                                 </template>
                             </v-autocomplete>
                         </v-col>
                         <v-col sm="3">
                             <v-text-field dense outlined hide-details="auto" type="number" label="TIEMPO OPER. (Hrs)"
-                                :error-messages="form.errors.get('tiempo_operatorio')"
-                                v-model="form.tiempo_operatorio"></v-text-field>
+                                :error-messages="form.errors.get('TiempoOperatorio')"
+                                v-model="form.TiempoOperatorio"></v-text-field>
                         </v-col>
                         <v-col sm="3">
-                            <v-text-field dense outlined hide-details="auto" label="HEMOGLOBINA"
-                                v-model="form.hemoglobina" :error-messages="form.errors.get('hemoglobina')"
-                                :loading="loadingPacDetalle"></v-text-field>
+                            <v-text-field dense outlined label="HEMOGLOBINA" v-model="form.Hemoglobina.Resultado"
+                                :hint="form.Hemoglobina.FechaCreacion" persistent-hint hide-details="auto"
+                                :error="form.errors.has('Hemoglobina')" :loading="form.busy"
+                                :error-messages="form.errors.get('Hemoglobina')" :readonly="readonly">
+                            </v-text-field>
                         </v-col>
                         <v-col sm="3">
-                            <v-text-field dense outlined hide-details="auto" label="GRUPO SANGUINEO"
-                                v-model="form.grupo_sanguineo" :error-messages="form.errors.get('grupo_sanguineo')"
-                                :loading="loadingPacDetalle"></v-text-field>
+                            <v-text-field dense outlined label="GRUPO SANGUINEO" v-model="form.GrupoSanguineo.Resultado"
+                                :hint="form.GrupoSanguineo.FechaCreacion" persistent-hint hide-details="auto"
+                                :error="form.errors.has('GrupoSanguineo')" :loading="form.busy"
+                                :error-messages="form.errors.get('GrupoSanguineo')" :readonly="readonly">
+                            </v-text-field>
                         </v-col>
                         <v-col sm="3">
-                            <v-text-field dense outlined hide-details="auto" label="FACTOR RH" v-model="form.factor_rh"
-                                :error-messages="form.errors.get('factor_rh')"
-                                :loading="loadingPacDetalle"></v-text-field>
+                            <v-text-field dense outlined label="FACTOR RH" v-model="form.FactorRH.Resultado"
+                                :hint="form.FactorRH.FechaCreacion" persistent-hint hide-details="auto"
+                                :error="form.errors.has('FactorRH')" :loading="form.busy"
+                                :error-messages="form.errors.get('FactorRH')" :readonly="readonly">
+                            </v-text-field>
                         </v-col>
                         <v-col cols="12">
                             <v-textarea dense outlined hide-details="auto" label="OBSERVACIONES" rows="4"
-                                v-model="form.observacion"
-                                :error-messages="form.errors.get('observacion')"></v-textarea>
+                                v-model="form.Observacion" :error-messages="form.errors.get('Observacion')">
+                            </v-textarea>
                         </v-col>
                     </v-row>
                 </v-col>
@@ -92,7 +97,7 @@
             </ConsecuenciaNotratamForm>
         </template>
         <template #actionsprependspacer>
-            <v-btn color="primary" @click="print('consentimiento')" :disabled="!form.id">
+            <v-btn color="primary" @click="printConsentimiento('consentimiento')" :disabled="!form.id">
                 <v-icon>mdi-printer</v-icon>
                 <span>CONSENTIMIENTO</span>
             </v-btn>
@@ -132,47 +137,55 @@ export default {
         loadingPacDetalle: false,
         complic_selected: null,
         form: new Form({
-            IdDiagnostico: null,
-
             id: null,
-            usuario_id: null,
-            atencion_id: null,
-            paciente_id: null,
-            especialista_id: null,
-            asistentes_ids: [],
-            servicio_id: null,
-            tipo_edad_id: null,
-            edad: null,
-            solicitud_hosp_id: null,
-            IdSiaSis: null,
-            es_emergencia: null,
-            tiempo_operatorio: null,
-            fecha_estimada_qx: Moment().format("YYYY-MM-DD"),
-            hemoglobina: null,
-            grupo_sanguineo: null,
-            factor_rh: null,
-            IdTipoFinanciamiento: null,
-
-            diagnosticos: [],
-            comorbilidades: [],
-            intervenciones: [],
-            consecuencias_ids: [1],
-            complicaciones_ids: [],
-            tratamientos_alt: [],
-            observacion: null,
-            consecuencias_no_trat: "Progresión de la enfermedad",
-        }),
-        paciente: new Form({
-            IdPaciente: null,
-            ApellidosNombres: null,
-            tipoDocIdentidad: null,
-            NroDocumento: null,
-            DireccionDomicilio: null,
-            NroHistoriaClinica: null,
+            UsuarioId: null,
+            EspecialistaId: null,
+            PacienteId: null,
+            ServicioId: null,
+            AtencionId: null,
+            SolicitudHospId: null,
+            TipoEdadId: null,
             Edad: null,
-            TipoEdad: null,
-            seguroSis: {}
+            IdSiaSis: null,
+            EsEmergencia: null,
+            TiempoOperatorio: null,
+            FechaEstimadaQx: Moment().format("YYYY-MM-DD"),
+            Hemoglobina: {},
+            GrupoSanguineo: {},
+            FactorRH: {},
+            Observacion: null,
+            ConsecuenciasNoTrat: "Progresión de la enfermedad",
+            EstadoId: null,
+            //ADITIONALS
+            IdCuenta: null,
+            IdTipoFinanciamiento: null,
+            SIS: null,
+            NroHistoriaClinica: null,
+            ApellidosNombres: null,
+            TipoDocIdentidad: null,
+            NroDocumento: null,
+            EdadText: null,
+            AsistentesIds: [],
+            Diagnosticos: [],
+            Comorbilidades: [],
+            Intervenciones: [],
+            ConsecuenciasIds: [1],
+            ComplicacionesIds: [],
+            TratamientosAlt: [],
+            FuenteFinanciamiento: null,
+            Sexo: null,
         }),
+        // paciente: new Form({
+        //     IdPaciente: null,
+        //     ApellidosNombres: null,
+        //     tipoDocIdentidad: null,
+        //     NroDocumento: null,
+        //     DireccionDomicilio: null,
+        //     NroHistoriaClinica: null,
+        //     Edad: null,
+        //     TipoEdad: null,
+        //     seguroSis: {}
+        // }),
         headerDiagnosticos: [
             { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
             { text: "Nombre", value: "Descripcion", sortable: false },
@@ -204,11 +217,11 @@ export default {
         },
     },
     watch: {
-        "form.es_emergencia": {
+        "form.EsEmergencia": {
             deep: true,
             handler(val) {
                 if (val) {
-                    this.form.fecha_estimada_qx = Moment().format("YYYY-MM-DD");
+                    this.form.FechaEstimadaQx = Moment().format("YYYY-MM-DD");
                 }
             }
         }
@@ -221,21 +234,6 @@ export default {
             fetchCQXCommon: "cqx/config/FETCH_TO_COMMON",
             fetchCommon: "FETCH_TO_COMMON",
         }),
-        closeForm() {
-            this.dialog = false;
-            this.tab = "tab-1";
-            this.cleanForm();
-        },
-        cleanForm() {
-            this.cleared();
-            this.$refs.nroCuentaRef.limpiarInput();
-            this.$refs.historialSSOP.clean();
-            this.selectedDiag = [];
-            this.tab = "tab-1";
-        },
-        print(type) {
-            window.open(`/${this.apiResource}/print/${this.form.id}?tipo=${type}`, "_blank");
-        },
         async openForm({ action = 'create', item, hosp }) {
             this.form.clear();
             this.form.reset();
@@ -243,56 +241,62 @@ export default {
             this.dialog = true;
             if (item) {
                 this.$nextTick(() => {
-                    this.fetchSolicitud(item.id);
+                    this.find(item.id);
                     this.$refs.historialSSOP.fetchHistorico(item.atencion_id)
                 });
             }
             if (hosp) {
+                // console.log(hosp);
                 this.$nextTick(() => {
+                    this.fetchAtencionData(hosp.AtencionId);
                     this.form.innerAssignForm(hosp);
-                    this.fetchAtencionData(hosp.atencion_id);
-                    this.fetchPacienteDatosAdicionales(hosp.paciente_id);
-                    this.$refs.historialSSOP.fetchHistorico(hosp.atencion_id)
+                    this.$refs.historialSSOP.fetchHistorico(hosp.AtencionId)
                 });
             }
+        },
+        closeForm() {
+            this.dialog = false;
+            this.tab = "tab-1";
+            this.cleanForm();
+        },
+        cleanForm() {
+            this.cleared();
+            // this.$refs.datosGenerales.$refs.nroCuentaRef.limpiarInput();
+            this.$refs.historialSSOP.clean();
+            this.selectedDiag = [];
+            this.tab = "tab-1";
+        },
+        printConsentimiento(type) {
+            window.open(`/${this.apiResource}/print/${this.form.id}?tipo=${type}`, "_blank");
+        },
+        print(item, type) {
+            window.open(`/reporte/solicitud-sop/${this.form.id}`, '_blank')
         },
         async fetchMeta() {
             if (!this.metaService) return;
             const { data } = await this.fetchCQXCommon(this.metaService);
             this.meta = data;
         },
-        async fetchPacienteDatosAdicionales(paciente_id) {
-            let params = {
-                service: "getPacienteDatosAdicionales",
-                params: { paciente_id: paciente_id }
-            }
-            this.loadingPacDetalle = true;
-            try {
-                const { data } = await this.fetchCQXCommon(params);
-                this.form.grupo_sanguineo = data.GrupoSanguineo;
-                this.form.factor_rh = data.FactorRH;
-                this.form.hemoglobina = data.Hemoglobina;
-
-            } finally {
-                this.loadingPacDetalle = false;
-            }
-        },
         async fetchAtencionData(atencion_id) {
-            let params = {
-                service: "getAtencionesFullData",
-                params: { atencion_id: atencion_id }
+            let params = {};
+            params.service = "getAtencionesSSOP";
+            params.params = { IdCuentaAtencion: atencion_id };
+            const { data } = await this.$fetchCommon('/cqx/common', params);
+            if (data.data.length == 0) {
+                this.$toast2("error", "No se encontraron datos de la atención");
+                return;
             }
-            const { data } = await this.fetchCommon(params);
-            this.$refs.datosGenerales.handleAtencion(data);
+            this.$refs.datosGenerales.handleCuenta(data.data[0]);
         },
-        async fetchSolicitud(id) {
+        async find(id) {
             try {
-                axios.get(`/${this.apiResource}/${id}`).then(({ data }) => {
-                    this.form.innerAssignForm(data);
-                    this.fetchAtencionData(data.atencion_id);
-                });
+                this.form.busy = true;
+                let { data } = await axios.get(`/${this.apiResource}/${id}`);
+                this.form.innerAssignForm(data);
             } catch (error) {
-                this.$store.dispatch("SHOW_ERROR", error);
+                this.$toast2("error", error);
+            } finally {
+                this.form.busy = false;
             }
         },
         async submit(data) {
@@ -319,14 +323,12 @@ export default {
 
                 this.$emit("submited", data);
             } catch (error) {
-                this.$store.dispatch("SHOW_ERROR", error);
+                this.$toast2("error", error);
             }
         },
         cleared() {
             this.form.clear();
             this.form.reset();
-            this.paciente.clear();
-            this.paciente.reset();
         },
     },
 };
@@ -335,6 +337,7 @@ export default {
 .v-radio>>>label {
     margin-bottom: 0 !important;
 }
+
 .rm-inputline>>> ::before,
 ::after {
     content: none !important;

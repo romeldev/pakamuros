@@ -53,6 +53,15 @@ export default {
 
         otrasActividades: [],
         otrasActividadesLoaded: false,
+
+        contrareferencia: {},
+        contrareferenciaLoaded: false,
+
+        fua: {},
+        fuaLoaded: false,
+
+        historiaCe: {},
+        historiaCeLoaded: false,
     },
 
     getters: {
@@ -161,6 +170,21 @@ export default {
             state.atencion[prop] = value
         },
 
+        SET_CONTRAREFERENCIA: (state, value={}) => {
+            state.contrareferencia = value
+            state.contrareferenciaLoaded = true
+        },
+
+        SET_FUA: (state, value={}) => {
+            state.fua = value
+            state.fuaLoaded = true
+        },
+
+        SET_HISTORIA_CE: (state, value={}) => {
+            state.historiaCe = value
+            state.historiaCeLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -203,6 +227,15 @@ export default {
 
             state.otrasActividades = [], //His
             state.otrasActividadesLoaded = false //His
+
+            state.contrareferencia = {}
+            state.contrareferenciaLoaded = false
+
+            state.fua = {}
+            state.fuaLoaded = false
+            
+            state.historiaCe = {}
+            state.historiaCeLoaded = false
         },
     },
 
@@ -230,7 +263,6 @@ export default {
                 url: `/externa/atenciones/${IdAtencion}`,
                 method: 'GET',
             }).then( data => {
-                commit('SET_ATENCION', data)
                 commit('SET_CONSULTA', data.Consulta)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
@@ -245,6 +277,18 @@ export default {
                 commit('SET_ODONTO_EVALUACION', data.OdontoEvaluacion)
 
                 commit('SET_ACTIVIDADES', data.OtrasActividades) //His
+
+                commit('SET_CONTRAREFERENCIA', data.Contrareferencia)
+                delete data.Contrareferencia
+
+                commit('SET_FUA', data.Fua)
+                delete data.Fua
+
+                commit('SET_HISTORIA_CE', data.HistoriaCe)
+                delete data.HistoriaCe
+
+                commit('SET_ATENCION', data)
+
             })
         },
         //Para Farmacia e Insumos

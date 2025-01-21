@@ -3,8 +3,19 @@
 namespace Modules\His\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\Etnia;
+use App\SIGH\Models\Maestra\Pais;
 use Illuminate\Http\Request;
+use Modules\Common\Models\HisProfesion;
 use Modules\ConsultaExterna\Models\HisLab;
+use Modules\His\Models\HisCondicion;
+use Modules\His\Models\HisEstado;
+use Modules\His\Models\HisFinanciador;
+use Modules\His\Models\HisTipoActividad;
+use Modules\His\Models\HisTipoDocumento;
+use Modules\Maestro\Models\TipoEdad;
+use Modules\Maestro\Models\TipoSexo;
 
 class CommonController extends Controller
 {
@@ -20,6 +31,28 @@ class CommonController extends Controller
 
     public function getMetaLabList(){
         $meta['hisLab']       = HisLab::where('Estado','1')->displaySelect();
+        $meta['TiposActividad'] = HisTipoActividad::displaySelect();
         return response()->json($meta);
+    }
+
+    public function getMetaHisForm(){
+
+        $data['tiposDocumento'] = HisTipoDocumento::DisplaySelect();
+        $data['etnias'] = Etnia::where('IdEtniaSis','<>', null)->DisplaySelectHis();
+        $data['condiciones'] = Atencion::tiposCondicion();
+        $data['tiposEdad'] = TipoEdad::whereIn('Codigo',['A','M','D'])->DisplaySelect();
+        $data['financiadores'] = HisFinanciador::DisplaySelect();
+        $data['tiposSexo'] = TipoSexo::DisplaySelect();
+        $data['paises'] = Pais::DisplaySelect();
+        $data['profesiones'] = HisProfesion::DisplaySelect();
+        $data['condicionesEmpleado'] = HisCondicion::where('Estado','1')->DisplaySelect();
+        $data['hisEstados'] = HisEstado::DisplaySelect();
+        return response()->json($data);
+    }
+
+    public function getMetaHisList(){
+
+        $data['hisEstados'] = HisEstado::DisplaySelect();
+        return response()->json($data);
     }
 }

@@ -46,16 +46,14 @@
                     </v-col>
                     <!-- TipoEmpleadoHis -->
                     <v-col cols="12">
-                        <v-text-field dense outlined
-                            :items="meta.TipoEmpleadoHis"
-                            :clearable="clearable"
-                            :readonly="readonly"
-                            label="Codigo (HIS)"
+                        <v-autocomplete dense outlined
+                            :items="meta.profesionesHis"
+                            label="Profesiones (HIS)"
                             v-model="form.TipoEmpleadoHis"
                             hide-details="auto"
                             :error="form.errors.has('TipoEmpleadoHis')"
                             :error-messages="form.errors.get('TipoEmpleadoHis')"
-                        ></v-text-field>
+                        ></v-autocomplete>
                     </v-col>
                     <!-- EsColegiatura -->
                     <v-col cols="6" sm="6">
@@ -137,6 +135,7 @@ export default {
 
             meta: {
                 tiposPersonalSis:  [],
+                profesionesHis: [],
             },
             loadingMeta: false,
             loadedMeta: false,

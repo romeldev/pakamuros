@@ -17,6 +17,7 @@ class CondicionTrabajo extends ModelSIGH {
 
     protected $casts = [
         'Estado' => 'boolean',
+        'IdCondicionHis' => 'integer'
     ];
 
     public function scopeDisplaySelect($builder)

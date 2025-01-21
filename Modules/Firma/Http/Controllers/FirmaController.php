@@ -293,7 +293,6 @@ class FirmaController extends Controller
             $param[$key] = $value;
         }
 
-
         // dd($param);
 
         $token = JWTAuth::claims([

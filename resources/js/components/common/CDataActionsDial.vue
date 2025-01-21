@@ -1,7 +1,7 @@
 <template>
-    <v-speed-dial v-model="fab" :transition="transition" :direction="direction">
+    <v-speed-dial class="fix-dial" v-model="fab" :transition="transition" :direction="direction">
         <template v-slot:activator>
-            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="Acciones">
+            <v-btn v-model="fab" color="primary" icon x-small :disabled="disabled" title="Acciones" :loading="loading">
                 <v-icon v-if="fab">
                     mdi-close
                 </v-icon>
@@ -48,57 +48,18 @@
 <script>
 export default {
     props: {
-        hiddeWatch: {
-            type: Boolean,
-            default: false,
-        },
-        hiddeEdit: {
-            type: Boolean,
-            default: false,
-        },
-        hiddeDelete: {
-            type: Boolean,
-            default: false,
-        },
-        permissions: {
-            type: String,
-        },
-        direction: {
-            type: String,
-            default: "left",
-        },
-        disabled: {
-            type: Boolean,
-            default: false,
-        },
-        transition: {
-            type: String,
-            default: "slide-x-transition",
-        },
+        hiddeWatch: { type: Boolean, default: false, },
+        hiddeEdit: { type: Boolean, default: false, },
+        hiddeDelete: { type: Boolean, default: false, },
+        permissions: { type: String, },
+        direction: { type: String, default: "left", },
+        disabled: { type: Boolean, default: false, },
+        transition: { type: String, default: "slide-x-transition", },
+        loading: { type: Boolean, default: false, },
     },
     data: () => ({
         fab: false,
     }),
-    computed: {
-        // hiddeWatchComp() {
-        //     if (this.permissions) {
-        //         return !this.$can(this.permissions, "Consultar") && this.hiddeWatch;
-        //     }
-        //     return this.hiddeWatch;
-        // },
-        // hiddeEditComp() {
-        //     if (this.permissions) {
-        //         return !this.$can(this.permissions, "Modificar") && this.hiddeEdit;
-        //     }
-        //     return this.hiddeEdit;
-        // },
-        // hiddeDeleteComp() {
-        //     if (this.permissions) {
-        //         return !this.$can(this.permissions, "Eliminar") && this.hiddeDelete;
-        //     }
-        //     return this.hiddeDelete;
-        // },
-    },
     methods: {
         can(action) {
             return this.permissions ? this.$can(this.permissions, action) : true;
@@ -106,5 +67,10 @@ export default {
     },
 }
 </script>
-
-<style></style>
+<style scoped>
+.fix-dial {
+    display: inline !important;
+    width: 24px !important;
+    height: 24px !important;
+}
+</style>

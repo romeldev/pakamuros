@@ -16,7 +16,8 @@ class CreateRefSolicitudesTransportesTable extends Migration
         Schema::create('RefSolicitudesTransportes', function (Blueprint $table) {
             $table->id('IdSolicitudTransporte');
             $table->foreignId('IdSolicitud')->constrained('RefSolicitudes', 'IdSolicitud')->onDelete('cascade');
-            $table->foreignId('IdTipoTransporte')->constrained('RefTiposTransporte', 'IdTipoTransporte');
+            $table->string('CodigoTransporte', 2);
+            $table->foreign('CodigoTransporte')->references('Codigo')->on('RefTransportes');
         });
     }
 

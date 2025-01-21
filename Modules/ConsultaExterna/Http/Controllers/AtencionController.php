@@ -20,6 +20,7 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Modules\Facturacion\Models\OrdenServicioPago;
 use Modules\Common\Models\Parametro as ModelsParametro;
+use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
@@ -38,8 +39,6 @@ class AtencionController extends Controller
 {
     public function index(Request $request)
     {
-
-
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
 
@@ -53,6 +52,7 @@ class AtencionController extends Controller
             'Estado',
             'AtencionCe',
             'MedicoIngreso.Empleado',
+            'Firma',
         ])
             ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
             ->where('EsPacienteExterno', '<>', 1);
@@ -197,7 +197,7 @@ class AtencionController extends Controller
         }
     }
 
-    public function deleteEgreso(Atencion $atencion)
+    public function deleteEgreso(AnularEgresoRequest $request, Atencion $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {

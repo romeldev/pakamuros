@@ -2,40 +2,55 @@
     <v-card outlined>
         <v-card-text>
             <v-row dense>
-
                 <v-col sm="3">
-                    <SearchNroCuenta :error="form.errors.has('atencion_id')" :disabled="readonly"
-                        :errorMessages="form.errors.get('atencion_id')" ref="nroCuentaRef" @selected="handleAtencion"
-                        @cleared="cleared" />
+                    <AtencionField ref="nroCuentaRef" clearable disabledSearched v-model="form.IdCuenta"
+                        @handleItem="handleCuenta" :readonly="action != 'create'" apiUrl="/cqx/common"
+                        service="getAtencionesSSOP" :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
+                        :loading="form.busy" :error="form.errors.has('IdCuenta')"
+                        :error-messages="form.errors.get('IdCuenta')" @keydown:enter="searchCuenta()"
+                        @click:clear="cleared()">
+                    </AtencionField>
                 </v-col>
                 <v-col sm="9">
                     <v-text-field dense outlined hide-details="auto" label="APELLIDOS Y NOMBRES (PACIENTE)"
-                        v-model="paciente.ApellidosNombres" readonly />
+                        v-model="form.ApellidosNombres" readonly />
+                </v-col>
+                <v-col sm="2">
+                    <v-text-field dense outlined hide-details="auto" label="N° Historia Clínica"
+                        v-model="form.NroDocumento" readonly />
+                </v-col>
+                <!--v-col sm="3">
+                    <v-text-field dense outlined hide-details="auto" :label="form.TipoDocumento"
+                        v-model="form.NroDocumento" readonly />
+                </v-col-->
+                <v-col sm="2">
+                    <v-text-field dense outlined readonly hide-details="auto" label="EDAD" v-model="form.EdadText"
+                        :error="form.errors.has('edad')" :error-messages="form.errors.get('Edad')" />
+                </v-col>
+
+                <v-col sm="2">
+                    <v-text-field dense outlined readonly hide-details="auto" label="Sexo" v-model="form.Sexo" />
                 </v-col>
                 <v-col sm="3">
-                    <v-text-field dense outlined hide-details="auto" :label="paciente.tipoDocIdentidad"
-                        v-model="paciente.NroDocumento" readonly />
+                    <v-text-field dense outlined readonly hide-details="auto" label="Financiamiento"
+                        v-model="form.FuenteFinanciamiento" />
                 </v-col>
-                <v-col sm="3">
-                    <v-text-field dense outlined readonly hide-details="auto" label="EDAD" v-model="form.edad_text"
-                        :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')" />
-                </v-col>
-                <v-col sm="3">
+                <!--v-col sm="3">
                     <v-text-field dense outlined readonly hide-details="auto" label="N°ARCHIVO"
-                        v-model="paciente.NroHistoriaClinica" />
-                </v-col>
+                        v-model="form.NroHistoriaClinica" />
+                </v-col-->
                 <v-col sm="3">
-                    <v-text-field dense outlined readonly hide-details="auto" v-model="paciente.seguroSis.sis"
-                        :label="paciente.seguroSis.id ? paciente.seguroSis.descTipoSeguro : 'SIS'"
+                    <v-text-field dense outlined readonly hide-details="auto" v-model="form.SIS" :label="form.TipoSIS"
                         :error-messages="form.errors.get('IdSiaSis')" />
                 </v-col>
                 <v-col cols="3">
-                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen" :readonly="readonly"
-                        v-model="form.servicio_id" :items="servicios" :error-messages="form.errors.get('servicio_id')">
+                    <v-autocomplete dense outlined hide-details="auto" label="Consultorio Origen" :readonly="readonly"
+                        v-model="form.ServicioId" :items="servicios" :error-messages="form.errors.get('ServicioId')">
                     </v-autocomplete>
                 </v-col>
                 <v-col sm="6">
-                    <v-radio-group v-model="form.es_emergencia" row :error-messages="form.errors.get('es_emergencia')" class="mt-1">
+                    <v-radio-group v-model="form.EsEmergencia" row :error-messages="form.errors.get('EsEmergencia')"
+                        class="mt-1">
                         <v-radio label="CIRUGIA DIA/PROCEDIMIENTO" :value="null" class="fix_radio"></v-radio>
                         <v-radio label="EMERGENCIA" :value="true" class="fix_radio"></v-radio>
                         <v-radio label="ELECTIVA" :value="false" class="fix_radio"></v-radio>
@@ -43,8 +58,8 @@
                 </v-col>
                 <v-col sm="3">
                     <v-text-field dense outlined hide-details="auto" type="date" label="FECHA (CIRUGÍA)"
-                        :error-messages="form.errors.get('fecha_estimada_qx')" :disabled="form.es_emergencia"
-                        v-model="form.fecha_estimada_qx" />
+                        :error-messages="form.errors.get('FechaEstimadaQx')" :disabled="form.EsEmergencia"
+                        v-model="form.FechaEstimadaQx" />
                 </v-col>
             </v-row>
         </v-card-text>
@@ -58,7 +73,7 @@ export default {
     props: {
         readonly: { type: Boolean },
         form: { type: Object },
-        paciente: { type: Object },
+        action: { type: String, required: true },
     },
     computed: {
         ...mapState({
@@ -71,33 +86,39 @@ export default {
             return [];
         },
     },
+    beforeDestroy() {
+        //this.$refs.nroCuentaRef.limpiarInput();
+    },
     methods: {
         cleared() {
             this.form.clear();
             this.form.reset();
-            this.paciente.clear();
-            this.paciente.reset();
         },
-        handleAtencion(data) {
-            let nroCuenta = data.atencion.IdCuentaAtencion;
-            this.paciente.innerAssignForm(data.paciente);
-            this.form.servicio_id = data.atencion.IdServicioIngreso;
-            this.form.atencion_id = data.atencion.IdAtencion;
-            this.form.tipo_edad_id = data.paciente.IdTipoEdad;
-            this.form.edad = data.paciente.Edad;
-            this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
-            this.form.paciente_id = data.paciente.IdPaciente;
-            this.form.IdSiaSis = data.atencion.IdSiaSis;
-            this.form.IdTipoFinanciamiento = data.atencion.IdTipoFinanciamiento;
-            this.$refs.nroCuentaRef.nroCuenta = nroCuenta;
+        handleCuenta(data) {
+            this.form.PacienteId = data.IdPaciente;
+            this.form.ServicioId = data.IdServicioIngreso;
+            this.form.AtencionId = data.IdAtencion;
+            this.form.TipoEdadId = data.IdTipoEdad;
+            this.form.Edad = data.Edad;
+            this.form.EdadText = data.EdadText;
+            this.form.Sexo = data.Sexo;
+            this.form.FuenteFinanciamiento = data.FuenteFinanciamiento;
+            this.form.IdSiaSis = data.IdSiaSis;
+            this.form.Hemoglobina = data.Hemoglobina ?? {},
+                this.form.GrupoSanguineo = data.GrupoSanguineo ?? {},
+                this.form.FactorRH = data.FactorRH ?? {},
+                //showing
+                this.form.ApellidosNombres = data.ApellidosNombres;
+            this.form.TipoDocumento = data.TipoDocumento;
+            this.form.NroDocumento = data.NroDocumento;
+            this.form.NroHistoriaClinica = data.NroHistoriaClinica;
+            this.form.IdCuenta = data.IdCuenta;
+            // this.form.DireccionDomicilio = data.DireccionDomicilio;
+            this.form.SIS = data.SIS;
+            this.form.TipoSIS = data.TipoSIS;
+            this.form.IdTipoFinanciamiento = data.IdTipoFinanciamiento;
             this.$emit("fetchHistorico", data);
-            // this.$refs.historialSSOP.fetchHistorico(data.atencion.IdAtencion)
-            if (data.atencion.seguroSis != null) {
-                this.paciente.seguroSis = data.atencion.seguroSis;
-            }
         },
-
-
         ///
         handleDiagnostico(item) {
             this.form.IdDiagnostico = item.value;
@@ -117,6 +138,14 @@ export default {
             this.form.IdProcedimiento = null;
             this.form.Procedimiento = null;
         },
+        async searchCuenta() {
+            if (this.isNull(this.form.IdCuenta) || this.$refs.nroCuentaRef.searched) return;
+            this.clearCuenta();
+            this.form.busy = true;
+            await this.$refs.nroCuentaRef.search();
+            this.form.busy = false;
+        },
+        async clearCuenta() { },
     },
 };
 </script>

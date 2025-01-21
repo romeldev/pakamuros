@@ -1,18 +1,18 @@
 <template>
     <v-row>
         <v-card-subtitle style="width: 100%" class=" font-weight-bold py-2">{{ title }}</v-card-subtitle>
-        <!-- ResponsableReferencia.IdTipoDocumento -->
+        <!-- CodigoDocumento -->
         <v-col cols="12" sm="6">
             <v-select dense outlined
-                :items="_tiposDocumento"
+                :items="meta.documentos"
                 label="Tipo"
-                v-model="form[formKey].IdTipoDocumento"
+                v-model="form[formKey].CodigoDocumento"
                 hide-details="auto"
-                :error="form.errors.has(`${formKey}.IdTipoDocumento`)"
-                :error-messages="form.errors.get(`${formKey}.IdTipoDocumento`)"
+                :error="form.errors.has(`${formKey}.CodigoDocumento`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoDocumento`)"
             ></v-select>
         </v-col>
-        <!-- ResponsableReferencia.NroDocumento -->
+        <!-- NroDocumento -->
         <v-col cols="12" sm="6">
             <v-text-field dense outlined
                 label="Numero"
@@ -37,38 +37,38 @@
                 disabled
             ></v-text-field>
         </v-col>
-        <!-- ResponsableReferencia.IdProfesion -->
+        <!-- CodigoProfesion -->
         <v-col cols="12">
             <v-autocomplete dense outlined clearable
                 :items="meta.profesiones"
-                label="Profesion"
-                v-model="form[formKey].IdProfesion"
+                :label="`Profesión ${form[formKey].CodigoProfesion? '('+form[formKey].CodigoProfesion+')': '' }`"
+                v-model="form[formKey].CodigoProfesion"
                 hide-details="auto"
-                :error="form.errors.has(`${formKey}.IdProfesion`)"
-                :error-messages="form.errors.get(`${formKey}.IdProfesion`)"
+                :error="form.errors.has(`${formKey}.CodigoProfesion`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoProfesion`)"
                 @change="changeProfesion"
             ></v-autocomplete>
         </v-col>
-        <!-- IdColegio -->
+        <!-- CodigoColegio -->
         <v-col cols="12">
             <v-select dense outlined
                 :items="meta.colegios"
-                :label="`Colegio ${form[formKey].IdColegio||''}`"
-                v-model="form[formKey].IdColegio"
+                :label="`Colegio ${form[formKey].CodigoColegio? '('+form[formKey].CodigoColegio+')': '' }`"
+                v-model="form[formKey].CodigoColegio"
                 hide-details="auto"
-                :error="form.errors.has(`${formKey}.IdColegio`)"
-                :error-messages="form.errors.get(`${formKey}.IdColegio`)"
+                :error="form.errors.has(`${formKey}.CodigoColegio`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoColegio`)"
             ></v-select>
         </v-col>
-        <!-- IdTipoSexo -->
+        <!-- CodigoSexo -->
         <v-col cols="12" sm="6">
             <v-select dense outlined
-                :items="meta.tiposSexo"
+                :items="meta.sexos"
                 label="Sexo"
-                v-model="form[formKey].IdTipoSexo"
+                v-model="form[formKey].CodigoSexo"
                 hide-details="auto"
-                :error="form.errors.has(`${formKey}.IdTipoSexo`)"
-                :error-messages="form.errors.get(`${formKey}.IdTipoSexo`)"
+                :error="form.errors.has(`${formKey}.CodigoSexo`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoSexo`)"
             ></v-select>
         </v-col>
         <!-- FechaNacimiento -->
@@ -103,15 +103,6 @@ export default {
     },
 
     computed: {
-        _tiposDocumento() {
-            return this.meta.tiposDocumento.map(x => {
-                return {
-                    value: x.value,
-                    text: `${x.value} - ${x.text}`
-                }
-            })
-        },
-
         _fullname() {
             let value = ''
             if(this.form[this.formKey].ApellidoPaterno) value += this.form[this.formKey].ApellidoPaterno
@@ -123,12 +114,12 @@ export default {
 
     methods: {
         changeProfesion() {
-            if(this.form[this.formKey].IdProfesion) {
-                const profesion = this.meta.profesiones.find(x => x.value == this.form[this.formKey].IdProfesion)
-                this.form[this.formKey].IdColegio = profesion.IdColegio
+            if(this.form[this.formKey].CodigoProfesion) {
+                const profesion = this.meta.profesiones.find(x => x.value == this.form[this.formKey].CodigoProfesion)
+                this.form[this.formKey].CodigoColegio = profesion.CodigoColegio
                 this.form[this.formKey].DescColegio = profesion.DescColegio
             }else {
-                this.form[this.formKey].IdColegio = null
+                this.form[this.formKey].CodigoColegio = null
                 this.form[this.formKey].DescColegio = null
             }
         },
@@ -137,29 +128,32 @@ export default {
             try {
                 this.searching = true
                 const params = {
-                    IdTipoDocumento: this.form[this.formKey].IdTipoDocumento,
+                    CodigoDocumento: this.form[this.formKey].CodigoDocumento,
                     NroDocumento: this.form[this.formKey].NroDocumento,
                 }
-                const {data} = await axios.get('/refcon/buscar-responsable', {params})
-
-                if(data.success) {
-                    this.form[this.formKey].IdEmpleado = data.data.IdEmpleado
-                    this.form[this.formKey].IdTipoDocumento = data.data.IdTipoDocumento
-                    this.form[this.formKey].NroDocumento = data.data.NroDocumento
-                    this.form[this.formKey].ApellidoPaterno = data.data.ApellidoPaterno
-                    this.form[this.formKey].ApellidoMaterno = data.data.ApellidoMaterno
-                    this.form[this.formKey].Nombres = data.data.Nombres
-                    this.form[this.formKey].IdProfesion = data.data.IdProfesion
-                    this.form[this.formKey].IdColegio = data.data.IdColegio
-                    this.form[this.formKey].DescColegio = data.data.DescColegio
-                    this.form[this.formKey].IdTipoSexo = data.data.IdTipoSexo
-                    this.form[this.formKey].FechaNacimiento = data.data.FechaNacimiento
+                const res = await axios.get('/refcon/buscar-responsable', {params})
+                const data  = res.data.data
+                if(res) {
+                    this.form[this.formKey].IdEmpleado = data.IdEmpleado
+                    this.form[this.formKey].CodigoDocumento = data.CodigoDocumento
+                    this.form[this.formKey].NroDocumento = data.NroDocumento
+                    this.form[this.formKey].ApellidoPaterno = data.ApellidoPaterno
+                    this.form[this.formKey].ApellidoMaterno = data.ApellidoMaterno
+                    this.form[this.formKey].Nombres = data.Nombres
+                    this.form[this.formKey].CodigoProfesion = data.CodigoProfesion
+                    this.form[this.formKey].CodigoColegio = data.CodigoColegio
+                    this.form[this.formKey].DescColegio = data.DescColegio
+                    this.form[this.formKey].CodigoSexo = data.CodigoSexo
+                    this.form[this.formKey].FechaNacimiento = data.FechaNacimiento
                 }else {
                     this.$toast('warning', data.message)
                 }
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al buscar el responsable.')
+                if(error.response?.status === 404) {
+                    this.$toast('warning', 'No se encontraron resultados')
+                }else {
+                    this.$toast('error', 'Ocurrió un error al buscar el responsable.')
+                }
             } finally {
                 this.searching = false
             }
