@@ -112,6 +112,9 @@
                             </v-btn>
                         </template>
                         <v-list class="py-0" dense>
+                            <v-list-item @click="onReport(item.IdSolicitud)" v-if="$canItem('Contrareferencias', 'Consultar')">
+                                <v-list-item-title>Reporte</v-list-item-title>
+                            </v-list-item>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Contrareferencias', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
@@ -281,6 +284,10 @@ export default {
             } finally {
                 this.loadingMeta = false
             }
+        },
+
+        onReport(id) {
+            window.open(`/reporte/hoja-contrareferencia/${id}`, '_blank')
         },
     }
 }
