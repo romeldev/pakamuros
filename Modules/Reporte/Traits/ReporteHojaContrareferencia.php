@@ -27,7 +27,7 @@ trait ReporteHojaContrareferencia
         }
     }
 
-    public function reporteHojaContrareferenciaPdf()
+    public function reporteHojaContrareferenciaPdf($output = false)
     {
         if($this->reporteHojaContrareferencia->IdDoc) {
             return $this->reporteHojaContrareferencia->inline();
@@ -67,6 +67,11 @@ trait ReporteHojaContrareferencia
         $pdf->setOption('footer-left', '');
 
         $pdf->loadHTML($html);
-        return $pdf->inline("HOJA-CONTRAREFERENCIA.pdf");
+
+        if(!$output) {
+            return $pdf->inline("HISTORIA - CE.pdf");
+        }else {
+            return $pdf->output();
+        }
     }
 }
