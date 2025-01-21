@@ -60,9 +60,13 @@ trait ReporteHojaContrareferencia
         $pdf->setOption('margin-top', '20mm');
         $pdf->setOption('margin-left', '10mm');
         $pdf->setOption('margin-right', '10mm');
-        $pdf->setOption('footer-line', false);
         $pdf->setOption('margin-bottom', '10mm');
+
+        $pdf->setOption('header-line', false);
+        $pdf->setOption('footer-line', false);
+        $pdf->setOption('footer-left', '');
+
         $pdf->loadHTML($html);
-        return $pdf->inline("RECETA - MEDICAMENTOS.pdf");
+        return $pdf->inline("HOJA-CONTRAREFERENCIA.pdf");
     }
 }
