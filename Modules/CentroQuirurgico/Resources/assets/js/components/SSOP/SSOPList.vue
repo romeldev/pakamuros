@@ -5,11 +5,25 @@
                 @click:clean="clearForm()" filter clearable crud @click:create="$emit('click:crud', {})">
                 <template #body.append>
 
-                    <v-col cols="12" md="2">
+                    <!--v-col cols="12" md="2">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
                             clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
                             @click:append="$refs.mdlPacienteRef.openModal()" @click:clear="clearPaciente"
                             v-on:keyup.enter="$refs.mdlPacienteRef.openModal()">
+                        </v-text-field>
+                    </v-col-->
+                    <v-col cols="12" md="4">
+                        <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
+                            v-model="filters.BuscarTexto" hide-details="auto" 
+                            @keyup.enter="getData()">
+                            <template #prepend>
+
+                                <v-select dense outlined
+                                    style="min-width: 200px; height: 40px; margin-bottom: 16px; transform: translateY(-8px);"
+                                    :items="filtros" placeholder="Filtro" v-model="filters.BuscarPor" hide-details="auto"
+                                    @search="getData()"></v-select>
+
+                            </template>
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -19,7 +33,7 @@
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
-                            v-model="filters.srv_origen_id" label="Servicio Origen">
+                            v-model="filters.srv_origen_id" label="Consultorio Origen">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -44,6 +58,19 @@
         <v-card-text>
             <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="filters">
+                <template slot="IdCuentaAtencion" slot-scope="{ item }">
+                    <div class="d-flex">
+                    {{ item.IdCuentaAtencion }}
+                        <v-icon color="firma" v-if="item.Firma.EstaFirmado" >mdi-seal-variant</v-icon>
+                        <BtnFormato title="Firmar Solicitud"
+                            :item="item"
+                            tipoReporte="SOLICITUD_SOP"
+                            pageSize="A5"
+                            url="solicitud-sop"
+                            @submited=submited
+                        />
+                    </div>
+                </template>
                 <template slot="paciente_text" slot-scope="{ item }">
                     {{ item.paciente_text | capitalize }}
                 </template>
@@ -75,14 +102,13 @@
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
-                                ACCIONES
+                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" small icon>
                                 <v-icon right>
                                     mdi-arrow-down-drop-circle-outline
                                 </v-icon></v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item v-if="barItem('SalaOp', 'Modificar')"
+                            <v-list-item v-if="barItem('SalaOp', 'Modificar') && !item.Firma?.IdDoc"
                                 @click="$emit('click:crud', { action: 'edit', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary"> mdi-pencil </v-icon>
@@ -92,7 +118,7 @@
                             <v-list-item @click="print(item)">
                                 <v-list-item-title class="success--text">
                                     <v-icon left x-small color="success"> mdi-printer </v-icon>
-                                    GENERAR SOLICITUD
+                                    IMPRIMIR SOLICITUD
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="print(item, 'consentimiento')">
@@ -101,7 +127,7 @@
                                     GENERAR CONSENTIMIENTO
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="barItem('SalaOp', 'Eliminar')"
+                            <v-list-item v-if="barItem('SalaOp', 'Eliminar') && !item.Firma?.IdDoc"
                                 @click="$emit('click:crud', { action: 'delete', item: item })">
                                 <v-list-item-title class="error--text">
                                     <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>
@@ -121,7 +147,12 @@
 <script>
 import moment from 'moment';
 import { mapState, mapGetters } from "vuex";
+import BtnFormato from '../BtnFormato.vue';
 export default {
+    components:{
+        BtnFormato,
+    },
+
     data: () => ({
         icon: "gif-cita",
         title: "SOLICITUD SALA DE OPERACIÓN",
@@ -136,6 +167,8 @@ export default {
             paciente_id: null,
             OrderBy: 'FechaEstimadaQxAsc',
             SeeMore: true,
+            BuscarPor: 'NroCuenta',
+            BuscarTexto: null,
         },
         paciente: {},
         OrderOpts: [
@@ -143,6 +176,13 @@ export default {
             { text: "Fecha Cirugía DESC", value: "FechaEstimadaQxDesc" },
             { text: "Fecha Registro ASC", value: "FechaCreacionAsc" },
             { text: "Fecha Registro DESC", value: "FechaCreacionDesc" },
+        ],
+        filtros: [
+            { text: 'N° Cuenta', value: 'NroCuenta' },
+            { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
+            { text: 'N° Archivo', value: 'NumeroArchivo' },
+            { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+
         ],
     }),
     computed: {
@@ -161,11 +201,12 @@ export default {
         this.headers = [
             { text: "N° Cuenta", value: "IdCuentaAtencion", },
             { text: "Paciente", value: "paciente_text", },
-            { text: "Serv.Origen", value: "servicio_text", },
+            { text: "N° Historia", value: "NroDocumento", },
+            { text: "Consultorio Origen", value: "servicio_text", },
             { text: "Tipo", value: "tipoSolicitud", },
             { text: "Cirujano", value: "especialista_text", },
-            { text: "F.Cirugía", value: "fecha_estimada_qx", },
-            { text: "Reg.", value: "created_at", },
+            { text: "Fecha Cirugía", value: "fecha_estimada_qx", },
+            { text: "Fecha Registro", value: "created_at", },
             // { text: "Estado", value: "estado", },
             { text: "", value: "actions", width: "5", },
         ];
@@ -174,9 +215,18 @@ export default {
         getData() {
             this.$refs.dataTable.getRecords();
         },
-        print(item, type) {
-            window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
+        print(item, type=null) {           
+            if (type != null){
+                window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");    
+            }else{
+                window.open(`/reporte/solicitud-sop/${item.id}`, '_blank')
+            } 
         },
+        
+        /*print(item, type) {
+            window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
+        },*/
+
         handlePaciente(paciente) {
             this.paciente = paciente;
             this.filters.paciente_id = paciente.IdPaciente;
@@ -185,6 +235,16 @@ export default {
             this.paciente = {};
             this.filters.paciente_id = null;
         },
+
+        submited(item){
+            const data = this.$refs.dataTable.records
+            const index = data.findIndex(x => x.id==item.id)
+            if(index >=0 ){
+                let updatedItem = { ...item }
+                this.$refs.dataTable.records.splice(index, 1, updatedItem)
+            } 
+            else this.$toast('error', 'No se encontró registro') 
+        }
     }
 }
 </script>

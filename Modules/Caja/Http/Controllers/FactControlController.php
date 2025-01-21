@@ -25,18 +25,21 @@ class FactControlController extends Controller
     public function store()
     {
         $data = HGJFacturacionElectronicaControl::where('enviado', 0)
-        ->orWhere('procesado', 0)
-        // ->orWhereRaw("LEN(CAST(respuesta AS VARCHAR(MAX))) = 0")
-        ->orderBy('id', 'asc')
-        ->get();
-        // dd($data->toArray());
+            ->orWhere('procesado', 0)
+            ->orderBy('id', 'asc')
+            ->get();
         $data->each(function ($item) {
-            if ($item->respuesta != '' && isset($respuesta->success) && $respuesta->success) {
-                $respuesta = $item->respuesta;
-                $item->procesado = 1;
-                $item->enviado = 1;
-                $item->save();
-            } else {
+            if (($respuesta = $item->respuesta) && gettype($respuesta) == 'object') {
+                if ($respuesta->success) {
+                    $item->procesado = 1;
+                    $item->enviado = 1;
+                    $item->save();
+                }
+                if (\Illuminate\Support\Str::contains($respuesta->message, "ya se encuentra registrado")) {
+                    $item->requestStatus();
+                }
+            }
+            if (($respuesta = $item->respuesta) && (gettype($respuesta) == 'object' && $respuesta->success == false) || !$respuesta) {
                 if ($item->tipo_operacion == 2) {
                     $job = new NotaCreditoJob($item->IdDevolucion);
                     dispatch($job);
@@ -48,6 +51,12 @@ class FactControlController extends Controller
             }
         });
         return response()->json("ok");
+    }
+
+    public function update(HGJFacturacionElectronicaControl $control)
+    {
+        $control->sendInvoice();
+        return response()->json(FactControlResource::make($control->fresh()));
     }
 
     public function getData($request)

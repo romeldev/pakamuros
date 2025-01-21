@@ -34,13 +34,27 @@
                             :error="form.errors.has('IdUps')" :clearable="clearable" :readonly="readonly"
                             :error-messages="form.errors.get('IdUps')"
                             dense outlined>
+                            <template v-slot:item="{ item }">
+                                <strong>{{ item.CodigoSuSalud }} - {{ item.text }}</strong>
+                            </template>
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" sm="12" md="12">
+                    <v-col cols="12" sm="12" md="6">
                         <v-autocomplete :loading="loadingMeta" :items="_servicioCatalogoOptions" label="Categoría de Servicio"
                             hide-details="auto" v-model="form.IdServicioCatalogo"
                             :error="form.errors.has('IdServicioCatalogo')" :clearable="clearable" :readonly="readonly"
                             :error-messages="form.errors.get('IdServicioCatalogo')"
+                            dense outlined>
+                        </v-autocomplete>
+                    </v-col>
+                    <!-- Nombre del nuevo campo IdUpsHis -->
+                    <v-col class="d-flex" cols="12" md="6">
+                        <v-autocomplete :loading="loadingMeta" :items="meta.UpsHis" label="UPS HIS"
+                            hide-details="auto" v-model="form.IdUpsHis"
+                            :error="form.errors.has('IdUpsHis')"
+                            :error-messages="form.errors.get('IdUpsHis')"
+                            :item-value="'value'"
+                            :item-text="'text'"
                             dense outlined>
                         </v-autocomplete>
                     </v-col>
@@ -169,6 +183,7 @@ export default {
                 MedicoNoMedico: null,
                 IdServicioCatalogo: null,
                 IdUps: null,
+                IdUpsHis: null, //nuevo campo para form
                 IdTipoServicio: null,
                 buscar:null,
                 //Tabla Especialidad CE
@@ -192,6 +207,7 @@ export default {
                 servicioCatalogoOptions: [],
                 tipoServicioOptions: [],
                 servicioMedicoOptions: [],
+                UpsHis: [], //nuevo autocomplete para meta
             },
 
             loadingMeta: false,

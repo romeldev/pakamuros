@@ -8,13 +8,13 @@
                         {{ textTag }}
                     </v-chip>
 
-                    <template v-if="filter">
+                    <!-- <template v-if="filter">
                         <v-btn class="font-weight-bold font-custom control-label"
                             :color="seeMoreCmp ? 'error' : 'primary'" small text @click="clickSeeMore">
                             <strong> {{ seeMoreCmp ? "- Filtros" : "+ Filtros" }}
                             </strong>
                         </v-btn>
-                    </template>
+                    </template> -->
                      <template>
                            <!-- <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
                             :loading="loading">
@@ -55,7 +55,7 @@
         </legend>
 
         <template v-if="seeMoreCmp">
-            <v-row class="mt-2" dense>
+            <v-row dense>
                 <!-- <slot name="body.prepend">
                 </slot> -->
                 <!-- <slot name="date-filter">
@@ -104,7 +104,8 @@ export default {
     computed: {
         seeMoreCmp: {
             get() {
-                return this.isNotNull(this.value) ? this.value : this.seeMore;
+                // return this.isNotNull(this.value) ? this.value : this.seeMore;
+                return true;
             },
             set(value) {
                 this.seeMore = value;

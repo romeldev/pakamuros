@@ -350,6 +350,7 @@ class CommonController extends Controller
             "Cuenta.Estado",
             "DatosAdicionales.SeguroSis",
             "Paciente.DocIdentidad",
+            "FuenteFinanciamiento",
         ])
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc');

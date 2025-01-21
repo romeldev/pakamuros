@@ -39,7 +39,7 @@
                 <v-col cols="12" sm="6" md="4">
                     <v-autocomplete dense outlined clearable
                         :items="serviciosCE"
-                        label="Servicio"
+                        label="Consultorio"
                         v-model="form.IdServicio"
                         hide-details="auto"
                         :error="form.errors.has('IdServicio')"
@@ -87,6 +87,10 @@
                 hide-default-footer
                 mobile-breakpoint="0"
             >
+                <template v-slot:[`item.IdCuentaAtencion`]="{ item }" >
+                    {{ item.IdCuentaAtencion }}
+                    <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
+                </template>
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                 </template>
@@ -131,7 +135,7 @@
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon
                         color="info"
-                        title="Ir a consulta"
+                        title="Atender"
                         @click="goToConsulta(item)"
                         :loading="itemPlaying===item.IdAtencion"
                         :disabled="itemPlaying!==null"
@@ -199,11 +203,11 @@ export default {
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica' },
-                { text: 'N° Historia Clínica', value: 'NroDocumento' },
+                { text: 'N° Historia', value: 'NroDocumento' },
                 // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Estado Atención', value: 'Estado', align: 'center' },
-                { text: 'Tipo Financiamiento', value: 'Plan' },
-                { text: 'Servicio', value: 'ServicioIngreso' },
+                { text: 'Financiamiento', value: 'Plan' },
+                { text: 'Consultorio', value: 'ServicioIngreso' },
                 { text: 'Médico', value: 'MedicoIngreso' },
                 { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },

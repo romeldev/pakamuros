@@ -28,7 +28,7 @@
                     <v-btn text @click="print(record.id)" color="primary" small outlined>
                         <v-icon left>mdi-printer</v-icon> SOLICITUD
                     </v-btn>
-                    <v-btn text @click="print(record.id, 'consentimiento')" color="primary" small outlined>
+                    <v-btn text @click="printConsentimiento(record.id, 'consentimiento')" color="primary" small outlined>
                         <v-icon left>mdi-printer</v-icon> CONSENTIM.
                     </v-btn>
                 </td>
@@ -80,8 +80,11 @@ export default {
                 this.busy = false;
             }
         },
-        print(id, type) {
+        printConsentimiento(id, type) {
             window.open(`/cqx/sop/solicitud/print/${id}?tipo=${type}`, "_blank");
+        },
+        print(id, type) {
+            window.open(`/reporte/solicitud-sop/${id}`, '_blank')
         },
         clean() {
             this.records = [];

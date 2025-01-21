@@ -3,6 +3,7 @@
 namespace Modules\Facturacion\Models;
 
 use App\Models\ModelSIGH;
+use Modules\His\Models\HisTipoActividad;
 
 class CatalogoServicio extends ModelSIGH {
 
@@ -30,6 +31,7 @@ class CatalogoServicio extends ModelSIGH {
 
         // (new)
         'CodigoCpt',
+        'IdTipoActividad',
     ];
 
     protected $casts = [
@@ -43,6 +45,7 @@ class CatalogoServicio extends ModelSIGH {
         'idEstado' => 'integer',
         'CodMINSAnoActualiza' => 'boolean',
         'NoCubreSIS' => 'boolean',
+        'IdTipoActividad' => 'integer',
     ];
 
     public $appends = [
@@ -78,6 +81,11 @@ class CatalogoServicio extends ModelSIGH {
     public function getNombreMINSAAttribute()
     {
         return trim($this->attributes['NombreMINSA']);
+    }
+
+    public function tipoActividad()
+    {
+        return $this->belongsTo(HisTipoActividad::class, 'IdTipoActividad', 'Id')->withDefault();
     }
 
     public function scopeCatalogo($query, $IdPuntoCarga, $IdFuenteFiananciamiento=0)

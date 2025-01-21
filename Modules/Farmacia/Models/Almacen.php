@@ -37,6 +37,7 @@ class Almacen  extends ModelSIGH
                 'text'  => $item->descripcion,
                 'TipoAlmacen'   => $item->idTipoLocales,
                 'TipoSuministro' => $item->idTipoSuministro,
+                'esFarmacia'    => $item->esFarmacia,
             ];
         });
     }

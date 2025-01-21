@@ -31,14 +31,8 @@ export default {
                 let condiciones = Array.from(diente.condiciones).map((value) => {
                     return value[1];
                 });
-                //unique condiciones by condicion_id
-                // condiciones = condiciones.filter((cond, index, self) => {
-                //     return index === self.findIndex((t) => t.condicion_id === cond.condicion_id);
-                // });
-                // console.log(condiciones);
-                //sort by seccion_nombre
                 condiciones.sort((a, b) => {
-                    return a.seccion_nombre.localeCompare(b.seccion_nombre);
+                    return a.seccion_nombre?.localeCompare(b.seccion_nombre);
                 });
                 return {
                     cuadrante: diente.cuadrante,

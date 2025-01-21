@@ -49,6 +49,7 @@
                                                 {{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm') }}
                                                 <v-spacer></v-spacer>
                                                 <v-chip x-small class="emergencia" dark v-if="evolucion.IdEvolucion==$store.getters['emergencia/atencion/GET_EVOLUCION_CERO_ATENCION'](evolucion.IdAtencion).IdEvolucion && evolucion.IdTipoServicio != IdServicioHospi">Historia</v-chip>
+                                                <v-chip x-small class="ml-1" color="orange" dark v-if="evolucion.GeneraEnfermedadActual">Enf. Actual</v-chip>
                                             </v-list-item-title>
                                             <v-list-item-subtitle class="text--primary">
                                                 ID: {{ evolucion.IdEvolucion }}
@@ -153,7 +154,7 @@ export default {
 
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => `emer.atencion.evolucion.${menu.name}` === this.$router.currentRoute.name)
-        this.btnNav = menuIndex || 0          
+        this.btnNav = menuIndex || 0                  
     },
 
     computed: {

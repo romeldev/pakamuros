@@ -17,17 +17,19 @@ class HisDiagnostico extends ModelBase
         "IdHis",
         "Codigo",
         "TipoDx",
-        "IdSubclasificacionDx",
+        //"IdSubclasificacionDx",
         "Orden",
         "IdHisLab",
         "IdHisLab2",
-        "IdHisLab3"
+        "IdHisLab3",
+        "TipoItem",
+        "CodigoLote"
     ];
 
     public $casts = [
         'IdHis'     => 'integer',
         'Orden'     => 'integer',
-        'IdSubclasificacionDx' => 'integer',
+        //'IdSubclasificacionDx' => 'integer',
         'IdHisLab'  => 'integer',
         'IdHisLab2' => 'integer',
         'IdHisLab3' => 'integer',

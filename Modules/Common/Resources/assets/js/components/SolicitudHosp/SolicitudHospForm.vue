@@ -20,15 +20,25 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" sm="3">
-                    <v-text-field dense outlined hide-details="auto" :label="form.TipoDocumento"
+                    <v-text-field dense outlined hide-details="auto" label="N° Historia Clínica"
                         v-model="form.NroDocumento" readonly>
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="9">
+                <v-col cols="12" sm="4">
+                    <v-text-field dense outlined hide-details="auto" label="Sexo"
+                        v-model="form.Sexo" readonly>
+                    </v-text-field>
+                </v-col>
+                <v-col cols="12" sm="5">
+                    <v-text-field dense outlined hide-details="auto" label="Financiamiento"
+                        v-model="form.FuenteFinanciamiento" readonly>
+                    </v-text-field>
+                </v-col>
+                <!--v-col cols="12" sm="9">
                     <v-text-field dense outlined hide-details="auto" label="Dirección (Paciente)"
                         v-model="form.DireccionDomicilio" readonly>
                     </v-text-field>
-                </v-col>
+                </v-col-->
                 <!-- <v-col cols="12" sm="3">
                     <v-text-field dense outlined readonly hide-details="auto" label="Edad" v-model="form.EdadText"
                         :error="form.errors.has('Edad')" :error-messages="form.errors.get('Edad')"></v-text-field>
@@ -39,13 +49,13 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" sm="4">
-                    <v-autocomplete dense outlined hide-details="auto" label="Servicio Origen"
+                    <v-autocomplete dense outlined hide-details="auto" label="Consultorio Origen"
                         :readonly="readonly || readonly_edit" v-model="form.ServicioId" :items="servicios"
                         :error="form.errors.has('ServicioId')" :error-messages="form.errors.get('ServicioId')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12" sm="5">
-                    <v-autocomplete dense outlined hide-details="auto" label="Servicio Destino"
+                    <v-autocomplete dense outlined hide-details="auto" label="Consultorio Destino"
                         v-model="form.ServDestId" :items="serv_dest" :error="form.errors.has('ServDestId')"
                         :error-messages="form.errors.get('ServDestId')">
                     </v-autocomplete>
@@ -171,6 +181,8 @@ export default {
             NroDocumento: null,
             TipoDocumento: null,
             DireccionDomicilio: null,
+            Sexo: null,
+            FuenteFinanciamiento: null,
         }),
         RespHeaders: [
             { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
@@ -207,8 +219,11 @@ export default {
             this.form.clear();
             this.form.reset();
         },
-        print() {
+        /*print() {
             window.open(`${this.apiResource}/print/${this.form.id}`, "_blank");
+        },*/
+        print(solicitud, type) {
+            window.open(`/reporte/solicitud-hosp/${this.form.id}`, '_blank')
         },
         async openForm({ action = "create", item = null }) {
             this.form.clear();
@@ -242,6 +257,8 @@ export default {
             this.form.TipoDocumento = data.TipoDocumento;
             this.form.NroDocumento = data.NroDocumento;
             this.form.DireccionDomicilio = data.DireccionDomicilio;
+            this.form.FuenteFinanciamiento = data.FuenteFinanciamiento;
+            this.form.Sexo = data.Sexo;
         },
         async getCamasDisponibles() {
             const { data } = await this.fetchHospCommon("getCamasDisponibles");

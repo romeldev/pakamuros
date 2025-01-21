@@ -18,6 +18,8 @@ class Doc extends BaseModel
     const RECETA_INDICACIONES = 'RECETA_INDICACIONES';
     const CONTRAREFERENCIA = 'CONTRAREFERENCIA';
     const REFERENCIA = 'REFERENCIA';
+    const SOLICITUD_SOP       = 'SOLICITUD_SOP';
+    const SOLICITUD_HOSP      = 'SOLICITUD_HOSP';
 
     protected $fillable = [
         'TipoReporte',

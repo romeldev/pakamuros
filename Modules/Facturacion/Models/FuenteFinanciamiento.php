@@ -6,6 +6,7 @@ use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\TipoFinanciador;
 use App\SIGH\Models\Maestra\AreaTramitaSeguro;
+use Modules\His\Models\HisFinanciador;
 
 class FuenteFinanciamiento extends ModelSIGH {
 
@@ -46,6 +47,7 @@ class FuenteFinanciamiento extends ModelSIGH {
         'EsUsadoEnCaja' => 'integer',
         'idTipoFinanciador' => 'integer',
         'esActivo' => 'integer',
+        'CodigoHIS' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -111,6 +113,11 @@ class FuenteFinanciamiento extends ModelSIGH {
     }
     public function tarifario(){
         return $this->hasMany(Tarifa::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
+    }
+
+    public function fiananciadorHis()
+    {
+        return $this->belongsTo(HisFinanciador::class, 'CodigoHIS', 'IdCodigoFinancHis');
     }
 
     public function saveData($request)
