@@ -33,7 +33,7 @@
                 title="Generar"
                 @click="onGenerate"
                 color="blue"
-                v-if="!_hasIdSolicitud"
+                v-if="!_hasIdSolicitud && EsAutor"
                 class="heartbeat"
             >
                 <v-icon small class="text-white">mdi-auto-fix</v-icon>
@@ -43,7 +43,7 @@
                 elevation="0"
                 title="Enviar"
                 @click="onSend"
-                v-if="_hasIdSolicitud && !_isSent"
+                v-if="_hasIdSolicitud && !_isSent && EsAutor"
                 color="refcon"
                 :loading="sending"
             >
@@ -54,7 +54,7 @@
                 elevation="0"
                 title="Firmar contrareferencia"
                 @click="onSign"
-                v-if="_isSent && !_isSigned"
+                v-if="_isSent && !_isSigned && EsAutor"
                 color="firma"
             >
                 <v-icon small class="text-white">mdi-draw</v-icon>
@@ -87,12 +87,12 @@
                             Reporte
                         </v-list-item-title>
                     </v-list-item>
-                    <v-list-item @click="onEdit" v-if="_hasIdSolicitud && !_isSent">
+                    <v-list-item @click="onEdit" v-if="_hasIdSolicitud && !_isSent && EsAutor">
                         <v-list-item-title>
                             Editar
                         </v-list-item-title>
                     </v-list-item>
-                    <v-list-item @click="onAnular" v-if="_hasIdSolicitud && !_isSent">
+                    <v-list-item @click="onAnular" v-if="_hasIdSolicitud && !_isSent && EsAutor">
                         <v-list-item-title>
                             Anular
                         </v-list-item-title>
@@ -122,6 +122,7 @@ export default {
     props: {
         IdCuenta: { type: Number },
         Contrareferencia: { type: Object, default: {} },
+        EsAutor: { type: Boolean, default: false },
     },
 
     components: {
@@ -150,7 +151,7 @@ export default {
 
         _isSigned() {
             return this.Contrareferencia.IsSigned===true
-        }
+        },
     },
     
     methods: {

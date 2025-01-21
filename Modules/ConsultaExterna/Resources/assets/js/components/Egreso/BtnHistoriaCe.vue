@@ -16,7 +16,7 @@
                 elevation="0"
                 title="Firmar historia"
                 @click="onSign"
-                v-if="!_isSigned"
+                v-if="!_isSigned && EsAutor"
                 color="firma"
             >
                 <v-icon small class="text-white">mdi-draw</v-icon>
@@ -71,6 +71,7 @@ export default {
         IdAtencion: { type: Number },
         IdCuenta: { type: Number },
         HistoriaCe: { type: Object, default: {} },
+        EsAutor: { type: Boolean, default: false },
     },
 
     data() {

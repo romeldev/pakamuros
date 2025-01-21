@@ -25,7 +25,7 @@
                 title="Generar"
                 @click="onGenerate"
                 color="blue"
-                v-if="!_hasIdFua && _hasRefCon"
+                v-if="!_hasIdFua && _hasRefCon && EsAutor"
                 class="heartbeat"
             >
                 <v-icon small class="text-white">mdi-auto-fix</v-icon>
@@ -53,7 +53,7 @@
                             Reporte
                         </v-list-item-title>
                     </v-list-item>
-                    <v-list-item @click="onEdit" v-if="_hasIdFua && !_isSent && _fuaAbierto">
+                    <v-list-item @click="onEdit" v-if="_hasIdFua && !_isSent && _fuaAbierto && EsAutor">
                         <v-list-item-title>
                             Editar
                         </v-list-item-title>
@@ -89,6 +89,7 @@ export default {
         CodigoDestino: { type: String, default: null },
         IdContrareferencia: { type: Number, default: null },
         IdReferencia: { type: Number, default: null },
+        EsAutor: { type: Boolean, default: false },
     },
 
     components: {
@@ -134,7 +135,7 @@ export default {
 
         _fuaAbierto() {
             return this.Fua.Estado.IdEstado === 1
-        }
+        },
     },
     
     methods: {

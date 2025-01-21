@@ -207,12 +207,12 @@ export default {
                     this.form.fill(data)
 
 
-                    if (this.form.IdEstablecimiento && this.autoloadEstabOnlyOnce) {
-                        this.$nextTick(() => {
-                            this.$refs.SelectEstablecimiento.findAndSelect(this.form.IdEstablecimiento, this.form.IdTipoReferencia)
-                        })
-                        this.autoloadEstabOnlyOnce = false
-                    }
+                    // if (this.form.IdEstablecimiento && this.autoloadEstabOnlyOnce) {
+                    //     this.$nextTick(() => {
+                    //         this.$refs.SelectEstablecimiento.findAndSelect(this.form.IdEstablecimiento, this.form.IdTipoReferencia)
+                    //     })
+                    //     this.autoloadEstabOnlyOnce = false
+                    // }
                 } else {
                     this.form.reset()
                 }

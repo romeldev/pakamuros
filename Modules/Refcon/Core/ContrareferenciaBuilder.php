@@ -133,7 +133,7 @@ class ContrareferenciaBuilder
     {
         $model = new SolicitudResponsable();
         $atencionResponsable = $this->atencion->MedicoIngreso->Empleado;
-
+        
         $model->Tipo = SolicitudResponsable::TIPO_CONTRAREFERENCIA;
         $model->IdEmpleado = $atencionResponsable->IdEmpleado;
         $model->CodigoDocumento = $atencionResponsable->TipoDocumento->CodigoRefcon;
