@@ -45,7 +45,7 @@ class EvolucionRequest extends FormRequest
 
         $atencion = Atencion::with(['evoluciones'])->find($this->IdAtencion);
 
-        if(($atencion->evoluciones->count()==0 || $atencion->evoluciones->first()->IdEvolucion==$this->IdEvolucion) && $atencion->IdTipoServicio == TipoServicio::EMERGENCIA){
+        if(($atencion->evoluciones->count()==0 || $atencion->evoluciones->sortBy('IdEvolucion')->first()->IdEvolucion==$this->IdEvolucion) && $atencion->IdTipoServicio == TipoServicio::EMERGENCIA){
             $rules['Motivo'] = 'required';
             $rules['TiempoEnfermedad'] = 'required';
             $rules['Relato'] = 'required';
