@@ -1,5 +1,5 @@
 <template>
-    <Establecimientos class="ma-3" />
+    <Establecimientos />
 </template>
 
 <script>

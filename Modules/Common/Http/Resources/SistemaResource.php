@@ -24,7 +24,9 @@ class SistemaResource extends JsonResource
             'Refcon' => $this->Refcon,
             'PkCenter' => $this->PkCenter,
             'Arfsis' => $this->Arfsis,
+            'Diabetes' => $this->Diabetes,
             'Migraciones' => $this->Migraciones,
+            'HisMinsa' => $this->HisMinsa,
         ];
     }
 }

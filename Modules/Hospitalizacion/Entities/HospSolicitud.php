@@ -10,9 +10,12 @@ use App\SIGH\Models\Common\Cama;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
+use Modules\Firma\Models\Doc;
+use Modules\Reporte\Traits\ReporteHosp;
 
 class HospSolicitud extends Model
-{
+{   
+    use ReporteHosp;
     protected $connection = 'sqlsrv';
     protected $dateFormat = "d-m-Y H:i:s";
     protected $table = "hosp_solicitudes";
@@ -48,7 +51,7 @@ class HospSolicitud extends Model
 
     public function atencion()
     {
-        return $this->belongsTo(Atencion::class, 'atencion_id');
+        return $this->belongsTo(Atencion::class, 'atencion_id')->withDefault();
     }
 
     public function paciente()
@@ -91,6 +94,13 @@ class HospSolicitud extends Model
         return $this->belongsTo(Cama::class, 'cama_id');
     }
 
+    public function firma()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'id')
+            ->where('TipoReporte', Doc::SOLICITUD_HOSP)
+            ->withDefault(['TipoReporte' => Doc::SOLICITUD_HOSP]);
+    }
+
     public function getEdadTextAttribute()
     {
         return $this->edad . ' ' . needle($this->tipo_edad)->Descripcion;
@@ -102,5 +112,30 @@ class HospSolicitud extends Model
             "CAMA ".$this->cama_sgh->Codigo,
             $this->cama_sgh->servicioUbicacionActual->Nombre,
         ])) : $this->cama;
+    }
+
+    public function saveData($data){
+        $this->especialista_id = $data['EspecialistaId'] ?? auth()->id();
+        $this->paciente_id = $data['PacienteId'];
+        $this->servicio_id = $data['ServicioId'];
+        $this->atencion_id = $data['AtencionId'];
+        $this->tipo_edad_id = $data['TipoEdadId'];
+        $this->edad = $data['Edad'];
+        $this->fecha_hospitalizacion = $data['FechaHospitalizacion'];
+        $this->hora_hospitalizacion = $data['HoraHospitalizacion'];
+        $this->fecha_estimada_qx = $data['FechaEstimadaQx'];
+        $this->apoderado = $data['Apoderado'];
+        $this->serv_dest_id = $data['ServDestId'];
+        $this->telefono_apoderado = $data['TelefonoApoderado'];
+        $this->observacion = $data['Observacion'];
+        $this->save();
+        $diagnosticos = collect($data['Diagnosticos'])->map(function ($item) {
+            return new HospDiagnosticoSolicitud([
+                'diagnostico_id' => $item['IdDiagnostico']
+            ]);
+        });
+        $this->diagnosticosPivot()->delete();
+        $this->diagnosticosPivot()->saveMany($diagnosticos);
+        return $this;
     }
 }

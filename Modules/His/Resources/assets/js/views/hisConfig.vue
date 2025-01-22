@@ -93,9 +93,10 @@
                     <td rowspan="2" class="text-center" style="width: 1000px;">
                       DIAGNÓSTICO MOTIVO DE CONSULTA Y/O ACTIVIDAD DE SALUD
                     </td>
-                    <td colspan="3" class="text-center" style="width: 60px;"> TIPO DE DX </td>
+                    <td colspan="3" class="text-center" style="width: 68px;"> TIPO DE DX </td>
                     <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
                     <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
+                    <td rowspan="2" class="text-center" style="width: 60px;">TIPO</td>
                     <td colspan="2" rowspan="2" class="text-center" style="width: 60px;"></td>
                 </tr>
                 <tr class="head">
@@ -109,13 +110,14 @@
 
               </thead>
               <tbody>
-                <tr>
+                <tr :class="sinActividad.includes(item.IdAtencion) ? 'custom-row' : ''">
                     <td class="text-left pl-1 p-color">APELLIDOS Y NOMBRE : 
                       <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong> | 
                       <v-chip x-small color="teal" text-color="white">
                         {{ item.IdAtencion }}
                       </v-chip>  
-                      {{ $moment(item.FechaIngreso).format('DD/MM/YYYY') }}
+                      {{ $moment(item.FechaIngreso).format('DD/MM/YYYY') }} {{ item.HoraIngreso }}
+                      <span v-if="sinActividad.includes(item.IdAtencion)" class="red--text">Atención sin actividades</span>
                     </td>
                     <td colspan="9" class="text-left"> (*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento/*, "YYYY-MM-DD"*/).format('DD/MM/YYYY') }} 
                       <v-btn small icon @click="updateAtencion(item.IdAtencion)">
@@ -125,7 +127,7 @@
                       </v-btn>
                     </td>
                 </tr>
-                <tr v-for="(det, indexDet) in item.Detalles" :key="indexDet" class="hover-row">
+                <tr v-for="(det, indexDet) in item.Actividades" :key="indexDet" class="hover-row">
                   <td class="text-left pl-1" style="width: 1000px;">
                     <!--input
                         :class="{
@@ -136,13 +138,17 @@
                       -->
                       {{ det.Descripcion }}
                   </td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoP }}</td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoD }}</td>
-                  <td class="text-center" style="width: 20px;">{{ det.TipoR }}</td>
+                  <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'P' ? 'X' : '' }}</td>
+                  <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'D' ? 'X' : '' }}</td>
+                  <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'R' ? 'X' : ''}}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab1 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab2 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
-                  <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
+                  <td :class="[!det.Codigo ? 'custom-row': '' , 'text-center']" style="width: 60px;">{{ det.Codigo }}</td>
+                  <td :class="[!det.TipoItem ? 'custom-row': '' , 'text-center']" style="width: 60px;">
+                    <v-chip v-if="det.TipoItem" class="ma-2" x-small>{{ det.TipoItem }}</v-chip>
+                    <v-chip v-else class="ma-2" color="red" text-color="white" x-small></v-chip>
+                  </td>
                   <td class="text-center" style="width: 30px;">
                       <v-btn v-if="indexDet != 0" small icon @click="handleAccion('SUBIR', item.IdAtencion, det)">
                         <v-icon small>
@@ -206,6 +212,7 @@ export default {
         FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
         FechaFin: this.$moment().format("YYYY-MM-DD 13:59"),
       }),
+      sinActividad: [],
 
       meta: {
         servicios: [],
@@ -226,6 +233,10 @@ export default {
     await this.getMeta();
     this.autoSelectMedico();
     this.autoSelectTurno();
+  },
+
+  computed:{
+
   },
 
   methods: {
@@ -260,7 +271,7 @@ export default {
       if (accion == 'ELIMINAR') {
         const index = this.items.findIndex(item => item.IdAtencion == idAtencion)
         if (index !== -1) {
-          const detalles = this.items[index].Detalles
+          const detalles = this.items[index].Actividades
           const indexDetalle = detalles.findIndex(detalle => detalle.Orden == orden)
           if (indexDetalle !== -1)detalles.splice(indexDetalle, 1)
         }
@@ -269,17 +280,23 @@ export default {
       if (accion == 'SUBIR') {
         const atencion = this.items.find(item => item.IdAtencion === idAtencion);
         if (!atencion) return;
-        const index = atencion.Detalles.findIndex(detalle => detalle.Orden === orden);
+        const index = atencion.Actividades.findIndex(detalle => detalle.Orden === orden);
         if (index <= 0) return; // Si el detalle está en la primera posición o no se encuentra, salir
-        [atencion.Detalles[index].Orden, atencion.Detalles[index - 1].Orden] = [atencion.Detalles[index - 1].Orden, atencion.Detalles[index].Orden];
-        [atencion.Detalles[index], atencion.Detalles[index - 1]] = [atencion.Detalles[index - 1], atencion.Detalles[index]];
+        [atencion.Actividades[index].Orden, atencion.Actividades[index - 1].Orden] = [atencion.Actividades[index - 1].Orden, atencion.Actividades[index].Orden];
+        [atencion.Actividades[index], atencion.Actividades[index - 1]] = [atencion.Actividades[index - 1], atencion.Actividades[index]];
         this.$forceUpdate();
       }
 
     },
 
     confirmar(){
-
+      const actividades = this.validarData()
+      this.sinActividad = actividades.filter(actividad => !actividad.Actividades || actividad.Actividades.length === 0 )
+                                      .map(item => item.IdAtencion)      
+      if(actividades.length > 0){
+        this.$toast("info", "Existen actividades sin información requerida")
+        return 
+      }
       const message = `¿Desea continuar?`
       this.$store.dispatch("SHOW_CONFIRM", {
           title: "",
@@ -311,6 +328,14 @@ export default {
         this.isSending = false
       }
 
+    },
+
+    validarData(){
+      return  this.items.filter(item =>
+        !item.Actividades ||
+        item.Actividades.length === 0 ||
+        item.Actividades.some(actividad => !actividad.TipoItem || !actividad.Codigo || !actividad.TipoDx)
+      );
     },
 
     autoSelectMedico() {
@@ -378,6 +403,7 @@ export default {
         const { data } = await this.form.get("/his/config",{ params });
         this.items = data.data
         if(data.data.length == 0) this.$toast('info', 'Sin Atenciones por Hisear')
+           
       }catch (error) {
         if (error.response && error.response.status != 422) {
           this.$toast("error", error.message);
@@ -408,13 +434,12 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
 table, td.nb {
-    /*border: none !important;*/
-    border-color: #c5c5c3;
+  border-color: #c5c5c3;
 }
 .hover-row:hover {
-  background-color: #f0f0f0;
+  background-color: #f1f1f1;
 }
 .input-cell {
   width: 100% !important;
@@ -422,10 +447,13 @@ table, td.nb {
 }
 
 .head{
-  background-color: #ededed;
+  background-color: #124a71;
+  color: white;
 }
 .p-color{
   background-color: #e5e5e5;
 }
-
+.custom-row {
+  border: 1px solid red;
+}
 </style>

@@ -4,9 +4,11 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Awobaz\Compoships\Compoships;
 use Modules\Common\Models\Interconsulta;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\Emergencia\Models\EvolucionIndicacion;
 use Modules\Enfermeria\Models\SignoVital;
 
 class Evolucion extends ModelBase {
@@ -48,7 +50,8 @@ class Evolucion extends ModelBase {
 
         'Prescripcion',
         'Extras',
-        'GeneraNuevoIngreso',
+        'GeneraEnfermedadActual',
+        'SeHospitaliza',
     ];
 
     protected $casts = [
@@ -60,7 +63,8 @@ class Evolucion extends ModelBase {
         'Secuencia' => 'integer',
         'IdSignoVital' => 'integer',
         'Extras' => 'array',
-        'GeneraNuevoIngreso' => 'boolean',
+        'GeneraEnfermedadActual' => 'boolean',
+        'SeHospitaliza' => 'boolean',
     ];
 
     public function getExamenFisicoAttribute()
@@ -122,6 +126,11 @@ class Evolucion extends ModelBase {
     public function signoVital()
     {
         return $this->belongsTo(SignoVital::class, 'IdSignoVital', 'IdSignoVital')->withDefault();
+    }
+
+    public function evolucionIndicaciones()
+    {
+        return $this->hasMany(EvolucionIndicacion::class, 'IdEvolucion', 'IdEvolucion');
     }
 
     public function evolucionRecetasFarmDetalles()
@@ -232,28 +241,7 @@ class Evolucion extends ModelBase {
         $horasTranscurridas = $fechaIngreo->diffInHours($this->Fecha);
 
         if($horasTranscurridas >= 24) {
-            // verificar si aun no hay una evolucion que ya haya generado "nuevo ingreso"
-            $nuevoIngresoExiste = $this->Atencion->Evoluciones()
-                ->where('GeneraNuevoIngreso', true)
-                ->where('IdEvolucion', '<>', $this->IdEvolucion)
-                ->exists();
-
-            if($nuevoIngresoExiste===false) {
-                $this->GeneraNuevoIngreso = true;
-            }else {
-                $this->GeneraNuevoIngreso = false;
-            }
-        }else {
-            $this->GeneraNuevoIngreso = false;
-        }
-        $this->save();
-    }
-
-    /*public function generaEnfermedadActual(){
-        $fechaIngreo = $this->Atencion->FechaHoraIngreso;
-        $horasTranscurridas = $fechaIngreo->diffInHours($this->Fecha);
-
-        if($horasTranscurridas >= 24) {
+            // verificar si aun no hay una evolucion que ya haya generado "enfermedad actual"
             $existe = $this->Atencion->Evoluciones()
                 ->where('GeneraEnfermedadActual', true)
                 ->where('IdEvolucion', '<>', $this->IdEvolucion)
@@ -268,7 +256,7 @@ class Evolucion extends ModelBase {
             $this->GeneraEnfermedadActual = false;
         }
         $this->save();
-    }*/
+    }
 
     public function updateData($request)
     {
@@ -309,6 +297,8 @@ class Evolucion extends ModelBase {
         $extras['Transfusiones'] = $request->Transfusiones;
         $this->Extras = $extras;
 
+        $this->SeHospitaliza = $request->SeHospitaliza == 'SI' ? true : false;
+
         $this->save();
 
         if($isNew) {
@@ -345,7 +335,7 @@ class Evolucion extends ModelBase {
         $atencionEmergencia->Evolucion = $this->Evolucion;
         $atencionEmergencia->save();
 
-        $this->update(['Subjetivo' => $this->Motivo]);
+        if($this->atencion->IdTipoServicio == TipoServicio::EMERGENCIA)$this->update(['Subjetivo' => $this->Motivo]);
         // dd('atencionEmergencia', $atencionEmergencia->toArray());
     }
 

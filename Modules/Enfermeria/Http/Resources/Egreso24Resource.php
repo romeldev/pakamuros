@@ -22,7 +22,7 @@ class Egreso24Resource extends JsonResource
             'SecEstancia' => $this->SecEstancia,
             'FechaRegistro' => $this->FechaRegistro,
             'Responsable' => $this->Responsable->UserAbrev,
-
+            'Servicio' => $this->Estancia->Servicio->Nombre ?? '',
             'Detalles' => $this->Detalles->map(function($detalle) {
                 return [
                     'Codigo' => $detalle->Codigo,

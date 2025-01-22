@@ -14,9 +14,12 @@ class CreateRefProfesionesTable extends Migration
     public function up()
     {
         Schema::create('RefProfesiones', function (Blueprint $table) {
-            $table->id('IdProfesion');
+            $table->string('Codigo', 2);
             $table->string('Descripcion');
-            $table->string('IdColegio')->nullable();
+            $table->string('CodigoColegio', 2)->nullable();
+
+            $table->primary('Codigo');
+            $table->foreign('CodigoColegio')->references('Codigo')->on('RefColegios');
         });
 
         $this->seed();
@@ -34,277 +37,343 @@ class CreateRefProfesionesTable extends Migration
 
     public function seed()
     {
-        DB::unprepared('SET IDENTITY_INSERT RefProfesiones ON');
+        // DB::unprepared('SET IDENTITY_INSERT RefProfesiones ON');
         DB::table('RefProfesiones')->insert($this->data());
-        DB::unprepared('SET IDENTITY_INSERT RefProfesiones OFF');
+        // DB::unprepared('SET IDENTITY_INSERT RefProfesiones OFF');
     }
 
     public function data()
     {
         return [
             [
-                "IdProfesion" => "01",
-                "Descripcion" => "MEDICO GENERAL"
+                "Codigo" => "01",
+                "Descripcion" => "MEDICO GENERAL",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "02",
-                "Descripcion" => "MEDICO NEUMOLOGO"
+                "Codigo" => "02",
+                "Descripcion" => "MEDICO NEUMOLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "03",
-                "Descripcion" => "MEDICO CARDIOLOGO"
+                "Codigo" => "03",
+                "Descripcion" => "MEDICO CARDIOLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "04",
-                "Descripcion" => "MEDICO NEUROLOGO"
+                "Codigo" => "04",
+                "Descripcion" => "MEDICO NEUROLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "05",
-                "Descripcion" => "MEDICO GASTROENTEROLOGO"
+                "Codigo" => "05",
+                "Descripcion" => "MEDICO GASTROENTEROLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "06",
-                "Descripcion" => "MEDICO DERMATOLOGO"
+                "Codigo" => "06",
+                "Descripcion" => "MEDICO DERMATOLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "07",
-                "Descripcion" => "MEDICO NEFROLOGO"
+                "Codigo" => "07",
+                "Descripcion" => "MEDICO NEFROLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "08",
-                "Descripcion" => "MEDICO ONCOLOGO"
+                "Codigo" => "08",
+                "Descripcion" => "MEDICO ONCOLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "09",
-                "Descripcion" => "MEDICO PSIQUIATRA"
+                "Codigo" => "09",
+                "Descripcion" => "MEDICO PSIQUIATRA",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "10",
-                "Descripcion" => "MEDICO CIRUJANO GENERAL"
+                "Codigo" => "10",
+                "Descripcion" => "MEDICO CIRUJANO GENERAL",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "11",
-                "Descripcion" => "MEDICO TRAUMATOLOGO ORTOPEDISTA"
+                "Codigo" => "11",
+                "Descripcion" => "MEDICO TRAUMATOLOGO ORTOPEDISTA",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "12",
-                "Descripcion" => "MEDICO OTORRINOLARINGOLOGO"
+                "Codigo" => "12",
+                "Descripcion" => "MEDICO OTORRINOLARINGOLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "13",
-                "Descripcion" => "MEDICO OFTALMOLOGO"
+                "Codigo" => "13",
+                "Descripcion" => "MEDICO OFTALMOLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "14",
-                "Descripcion" => "MEDICO UROLOGO"
+                "Codigo" => "14",
+                "Descripcion" => "MEDICO UROLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "15",
-                "Descripcion" => "MEDICO CIRUJANO ONCOLOGO"
+                "Codigo" => "15",
+                "Descripcion" => "MEDICO CIRUJANO ONCOLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "16",
-                "Descripcion" => "MEDICO PATOLOGO"
+                "Codigo" => "16",
+                "Descripcion" => "MEDICO PATOLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "17",
-                "Descripcion" => "MEDICO OTROS CIRUGIA"
+                "Codigo" => "17",
+                "Descripcion" => "MEDICO OTROS CIRUGIA",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "18",
-                "Descripcion" => "MEDICO PEDIATRA"
+                "Codigo" => "18",
+                "Descripcion" => "MEDICO PEDIATRA",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "19",
-                "Descripcion" => "MEDICO GINECO-OBSTETRA"
+                "Codigo" => "19",
+                "Descripcion" => "MEDICO GINECO-OBSTETRA",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "20",
-                "Descripcion" => "MEDICO EPIDEMIOLOGO"
+                "Codigo" => "20",
+                "Descripcion" => "MEDICO EPIDEMIOLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "21",
-                "Descripcion" => "MEDICO RADIOLOGO"
+                "Codigo" => "21",
+                "Descripcion" => "MEDICO RADIOLOGO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "22",
-                "Descripcion" => "MEDICO OTRAS ESPECIALIDADES"
+                "Codigo" => "22",
+                "Descripcion" => "MEDICO OTRAS ESPECIALIDADES",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "23",
-                "Descripcion" => "OBSTETRIZ"
+                "Codigo" => "23",
+                "Descripcion" => "OBSTETRIZ",
+                "CodigoColegio" => "05",
             ],
             [
-                "IdProfesion" => "24",
-                "Descripcion" => "NUTRICIONISTA"
+                "Codigo" => "24",
+                "Descripcion" => "NUTRICIONISTA",
+                "CodigoColegio" => "10",
             ],
             [
-                "IdProfesion" => "25",
-                "Descripcion" => "ODONTOLOGO"
+                "Codigo" => "25",
+                "Descripcion" => "ODONTOLOGO",
+                "CodigoColegio" => "03",
             ],
             [
-                "IdProfesion" => "26",
-                "Descripcion" => "QUIMICO FARMACEUTICO"
+                "Codigo" => "26",
+                "Descripcion" => "QUIMICO FARMACEUTICO",
+                "CodigoColegio" => "02",
             ],
             [
-                "IdProfesion" => "27",
-                "Descripcion" => "RADIOTERAPEUTA"
+                "Codigo" => "27",
+                "Descripcion" => "RADIOTERAPEUTA",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "28",
-                "Descripcion" => "PSICOLOGO"
+                "Codigo" => "28",
+                "Descripcion" => "PSICOLOGO",
+                "CodigoColegio" => "08",
             ],
             [
-                "IdProfesion" => "29",
-                "Descripcion" => "ENFERMERA (O)"
+                "Codigo" => "29",
+                "Descripcion" => "ENFERMERA (O)",
+                "CodigoColegio" => "06",
             ],
             [
-                "IdProfesion" => "30",
-                "Descripcion" => "TECNOLOGO MEDICO"
+                "Codigo" => "30",
+                "Descripcion" => "TECNOLOGO MEDICO",
+                "CodigoColegio" => "09",
             ],
             [
-                "IdProfesion" => "31",
-                "Descripcion" => "BIOLOGO"
+                "Codigo" => "31",
+                "Descripcion" => "BIOLOGO",
+                "CodigoColegio" => "04",
             ],
             [
-                "IdProfesion" => "32",
-                "Descripcion" => "VETERINARIO"
+                "Codigo" => "32",
+                "Descripcion" => "VETERINARIO",
+                "CodigoColegio" => "11",
             ],
             [
-                "IdProfesion" => "33",
-                "Descripcion" => "ASISTENTA SOCIAL"
+                "Codigo" => "33",
+                "Descripcion" => "ASISTENTA SOCIAL",
+                "CodigoColegio" => "07",
             ],
             [
-                "IdProfesion" => "34",
-                "Descripcion" => "TECNICOS DE SALUD"
+                "Codigo" => "34",
+                "Descripcion" => "TECNICOS DE SALUD",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "35",
-                "Descripcion" => "TECNICAS DE ENFERMERIA"
+                "Codigo" => "35",
+                "Descripcion" => "TECNICAS DE ENFERMERIA",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "36",
-                "Descripcion" => "TECNICO DE LABORATORIO"
+                "Codigo" => "36",
+                "Descripcion" => "TECNICO DE LABORATORIO",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "37",
-                "Descripcion" => "TECNICO RADIOLOGO"
+                "Codigo" => "37",
+                "Descripcion" => "TECNICO RADIOLOGO",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "38",
-                "Descripcion" => "TECNICO DENTAL"
+                "Codigo" => "38",
+                "Descripcion" => "TECNICO DENTAL",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "39",
-                "Descripcion" => "TECNICO SANEAMIENTO AMBIENTAL"
+                "Codigo" => "39",
+                "Descripcion" => "TECNICO SANEAMIENTO AMBIENTAL",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "40",
-                "Descripcion" => "AUXILIARES DE SALUD"
+                "Codigo" => "40",
+                "Descripcion" => "AUXILIARES DE SALUD",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "41",
-                "Descripcion" => "OTROS TECNICOS Y AUXILIARES"
+                "Codigo" => "41",
+                "Descripcion" => "OTROS TECNICOS Y AUXILIARES",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "42",
-                "Descripcion" => "OTROS NO ESPECIFICADOS"
+                "Codigo" => "42",
+                "Descripcion" => "OTROS NO ESPECIFICADOS",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "43",
-                "Descripcion" => "INTERNO DE MEDICINA"
+                "Codigo" => "43",
+                "Descripcion" => "INTERNO DE MEDICINA",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "44",
-                "Descripcion" => "INTERNOS NO MEDICOS"
+                "Codigo" => "44",
+                "Descripcion" => "INTERNOS NO MEDICOS",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "45",
-                "Descripcion" => "SERUMISTA MEDICO"
+                "Codigo" => "45",
+                "Descripcion" => "SERUMISTA MEDICO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "46",
-                "Descripcion" => "SERUMISTA ENFERMERA"
+                "Codigo" => "46",
+                "Descripcion" => "SERUMISTA ENFERMERA",
+                "CodigoColegio" => "06",
             ],
             [
-                "IdProfesion" => "47",
-                "Descripcion" => "SERUMISTA ODONTOLOGO"
+                "Codigo" => "47",
+                "Descripcion" => "SERUMISTA ODONTOLOGO",
+                "CodigoColegio" => "03",
             ],
             [
-                "IdProfesion" => "48",
-                "Descripcion" => "SERUMISTA OBSTETRIZ"
+                "Codigo" => "48",
+                "Descripcion" => "SERUMISTA OBSTETRIZ",
+                "CodigoColegio" => "05",
             ],
             [
-                "IdProfesion" => "49",
-                "Descripcion" => "SERUMISTA SERVICIO SOCIAL"
+                "Codigo" => "49",
+                "Descripcion" => "SERUMISTA SERVICIO SOCIAL",
+                "CodigoColegio" => "07",
             ],
             [
-                "IdProfesion" => "50",
-                "Descripcion" => "SERUMISTA PSICOLOGO"
+                "Codigo" => "50",
+                "Descripcion" => "SERUMISTA PSICOLOGO",
+                "CodigoColegio" => "08",
             ],
             [
-                "IdProfesion" => "51",
-                "Descripcion" => "MEDICO RESIDENTE"
+                "Codigo" => "51",
+                "Descripcion" => "MEDICO RESIDENTE",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "52",
-                "Descripcion" => "AGENTE COMUNITARIO"
+                "Codigo" => "52",
+                "Descripcion" => "AGENTE COMUNITARIO",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "53",
-                "Descripcion" => "ESTADISTICO"
+                "Codigo" => "53",
+                "Descripcion" => "ESTADISTICO",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "54",
-                "Descripcion" => "MEDICO CIRUJANO"
+                "Codigo" => "54",
+                "Descripcion" => "MEDICO CIRUJANO",
+                "CodigoColegio" => "01",
             ],
             [
-                "IdProfesion" => "55",
-                "Descripcion" => "CIRUJANO DENTISTA"
+                "Codigo" => "55",
+                "Descripcion" => "CIRUJANO DENTISTA",
+                "CodigoColegio" => "03",
             ],
             [
-                "IdProfesion" => "56",
-                "Descripcion" => "LICENCIADO EN BIOLOGIA"
+                "Codigo" => "56",
+                "Descripcion" => "LICENCIADO EN BIOLOGIA",
+                "CodigoColegio" => "04",
             ],
             [
-                "IdProfesion" => "57",
-                "Descripcion" => "LICENCIADO EN OBSTETRIZ"
+                "Codigo" => "57",
+                "Descripcion" => "LICENCIADO EN OBSTETRIZ",
+                "CodigoColegio" => "05",
             ],
             [
-                "IdProfesion" => "58",
-                "Descripcion" => "LICENCIADO EN ENFERMERÍA"
+                "Codigo" => "58",
+                "Descripcion" => "LICENCIADO EN ENFERMERÍA",
+                "CodigoColegio" => "06",
             ],
             [
-                "IdProfesion" => "59",
-                "Descripcion" => "LICENCIADO EN TRABAJO SOCIAL"
+                "Codigo" => "59",
+                "Descripcion" => "LICENCIADO EN TRABAJO SOCIAL",
+                "CodigoColegio" => "07",
             ],
             [
-                "IdProfesion" => "60",
-                "Descripcion" => "LICENCIADO EN SERVICIO SOCIAL"
+                "Codigo" => "60",
+                "Descripcion" => "LICENCIADO EN SERVICIO SOCIAL",
+                "CodigoColegio" => "07",
             ],
             [
-                "IdProfesion" => "61",
-                "Descripcion" => "LIC. EN PSICOLOGIA"
+                "Codigo" => "61",
+                "Descripcion" => "LIC. EN PSICOLOGIA",
+                "CodigoColegio" => "08",
             ],
             [
-                "IdProfesion" => "62",
-                "Descripcion" => "LICENCIADO EN NUTRICION"
+                "Codigo" => "62",
+                "Descripcion" => "LICENCIADO EN NUTRICION",
+                "CodigoColegio" => "10",
             ],
             [
-                "IdProfesion" => "63",
-                "Descripcion" => "LICENCIADO EN NUTRICION Y DIETETICA"
+                "Codigo" => "63",
+                "Descripcion" => "LICENCIADO EN NUTRICION Y DIETETICA",
+                "CodigoColegio" => "10",
             ],
             [
-                "IdProfesion" => "64",
-                "Descripcion" => "MEDICO VETERINARIO"
+                "Codigo" => "64",
+                "Descripcion" => "MEDICO VETERINARIO",
+                "CodigoColegio" => "11",
             ],
             [
-                "IdProfesion" => "65",
-                "Descripcion" => "TECNICOS Y AUXILIARES"
+                "Codigo" => "65",
+                "Descripcion" => "TECNICOS Y AUXILIARES",
+                "CodigoColegio" => null,
             ],
             [
-                "IdProfesion" => "66",
-                "Descripcion" => "OTRAS PROFESIONES"
+                "Codigo" => "66",
+                "Descripcion" => "OTRAS PROFESIONES",
+                "CodigoColegio" => null,
             ]
         ];
     }

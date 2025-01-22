@@ -9,43 +9,48 @@
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-
+            <v-divider class="ma-0 mb-4"></v-divider>
             <v-card-text>
-                <v-row>
-                    <v-col cols="3">
-                        <v-text-field dense outlined placeholder="Código" v-model="form.idProducto" hide-details="auto"
+                <v-row dense>
+                    <v-col cols="12" sm="4" md="4">
+                        <v-text-field dense outlined label="Código" v-model="form.CodigoDet" hide-details="auto" clearable
                             @keyup.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="9">
-                        <v-text-field dense outlined placeholder="Descripción" v-model="form.nombreProducto"
+                    <v-col cols="10" sm="6" md="6">
+                        <v-text-field dense outlined label="Descripción" v-model="form.nombreProducto" clearable
                             hide-details="auto" @keyup.enter="getData()"></v-text-field>
                     </v-col>
+                    <v-col cols="2" sm="2" md="2" class="text-left">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
+                    <v-col cols="12" class="mb-2">
+                        <v-data-table dense :headers="headers" :items="items" disable-pagination disable-filtering class="elevation-2 rounded"
+                            disable-sort :loading="loading" :search.sync="search" hide-default-footer>
+                            <template v-slot:[`item.Select`]="{ item }">
+                                <v-btn icon @click="$emit('select', item)" title="Seleccionar"
+                                    :loading="loading">
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
+
+                        </v-data-table>
+                    </v-col>
+                    <v-col cols="12" sm="2" md="2">
+                        <v-select dense outlined
+                            v-model="itemsPerPage"
+                            :items="[10, 25, 50, 100]"
+                            label="Ítems por página"
+                            hide-details="auto"
+                            @change="getData()"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="10" md="10">
+                        <v-pagination v-model="page" :length="pageCount" total-visible="7"
+                            @input="getData(false)">
+                        </v-pagination>
+                    </v-col>
                 </v-row>
-
-                <v-data-table dense :headers="headers" :items="items" disable-pagination disable-filtering
-                    disable-sort :loading="loading" :search.sync="search" mobile-breakpoint="0" hide-default-footer>
-                    <template v-slot:[`item.Select`]="{ item }">
-                        <v-btn icon @click="$emit('select', item)" title="Seleccionar"
-                            :loading="loading">
-                            <v-icon>mdi-cursor-pointer</v-icon>
-                        </v-btn>
-                    </template>
-
-                </v-data-table>
             </v-card-text>
-            <v-card-actions>
-                <div style="width: 120px;">
-                    <v-select dense outlined
-                        v-model="itemsPerPage"
-                        :items="[10, 25, 50, 100]"
-                        label="Item por pagina"
-                        hide-details="auto"
-                        @change="getData()"
-                    ></v-select>
-                </div>
-                <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="7"
-                    @input="getData(false)"></v-pagination>
-            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -71,21 +76,23 @@ export default {
     data() {
         return {
             icon: 'mdi-magnify',
-            title: 'SERVICIOS',
+            title: 'Servicios',
             apiResource: '/common/search/serviciosPaquetes',
             loading: false,
             dialog: false,
 
             headers: [
-                { text: '', value: 'Select', width: 40 },
-                { text: 'Pto. C', value: 'idPuntoCarga', width: 120, align: 'center'},
-                { text: 'Codigo', value: 'idProducto', width: 120 },
+                { text: 'Seleccionar', value: 'Select', width: 40, align: 'center' },
+                // { text: 'Pto. C', value: 'idPuntoCarga', width: 120, align: 'center'},
+                { text: 'Código', value: 'CodigoDet', width: 120, align: 'center' },
+                // { text: 'Codigo', value: 'idProducto', width: 120 },
                 { text: 'Nombre', value: 'nombreProducto' },
-                { text: 'Precio', value: 'Precio', width: 40 },
+                { text: 'Precio', value: 'Precio', width: 40, align: 'center' },
             ],
 
             form: new Form({
                 idProducto: null,
+                CodigoDet: null,
                 nombreProducto: null,
             }),
 

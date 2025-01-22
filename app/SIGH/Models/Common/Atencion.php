@@ -21,6 +21,7 @@ use Modules\ConsultaExterna\Models\AdmisionDiagnostico;
 use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Epidemio\Models\EpiPaciente;
 use Modules\Farmacia\Models\FarmPreVenta;
 use App\SIGH\Models\Maestra\CondicionAlta;
 use App\SIGH\Models\Facturacion\PuntoCarga;
@@ -54,14 +55,15 @@ use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Emergencia\Models\EvolucionActual;
-
+use Modules\Firma\Models\Doc;
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\OtraActividad;
-use Modules\Refcon\Models\Referencia;
+use Modules\Refcon\Models\Contrareferencia;
+use Modules\Reporte\Traits\ReporteHistoriaCe;
 
 class Atencion extends ModelSIGH
 {
-    use \Awobaz\Compoships\Compoships;
+    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe;
 
     protected $table = 'SIGH.dbo.Atenciones';
 
@@ -72,6 +74,9 @@ class Atencion extends ModelSIGH
     const TC_REINGRESANTE = 2;
 
     const TC_CONTINUADOR = 3;
+
+    const INTRA_MURAL = "I";
+    const EXTRA_MURAL = "E";
 
     protected $fillable = [
         'IdCuentaAtencion',
@@ -117,6 +122,10 @@ class Atencion extends ModelSIGH
 
         // (new)
         'IdFua',
+        'IdCuentaOrigen',
+        'IdTriajeIngreso',
+        'IntraExtraMural',
+        'Interconsulta'
     ];
 
     protected $casts = [
@@ -163,6 +172,11 @@ class Atencion extends ModelSIGH
         'AlturaUterina' => 'float',
         'CondicionMaterna' => 'integer',
         'OrdenExterna' => 'boolean',
+
+        // (new)
+        'IdCuentaOrigen' => 'integer',
+        'IdTriajeIngreso' => 'integer',
+        'Interconsulta' => 'boolean',
     ];
 
     protected $appends = [
@@ -217,6 +231,11 @@ class Atencion extends ModelSIGH
             (object)['value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R'],
             (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
         ]);
+    }
+
+    public function contrareferencia()
+    {
+        return $this->hasOne(Contrareferencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function programacionCqx()
@@ -304,16 +323,9 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(Fua::class, 'IdFua', 'IdFua')->withDefault();
     }
 
-    // public function fua()
-    // {
-    //     return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
-    // }
-
-    public function contrareferencia()
+    public function atencionOrigen()
     {
-        return $this->hasOne(SolicitudRefcon::class, 'IdAtencion', 'IdAtencion')
-            ->where('tipo', SolicitudRefcon::TIPO_CONTRAREFERENCIA)
-            ->withDefault();
+        return $this->belongsTo(Atencion::class, 'IdCuentaOrigen', 'IdCuentaAtencion')->withDefault();
     }
 
     public function fua()
@@ -333,7 +345,7 @@ class Atencion extends ModelSIGH
 
     public function hisAtencion()
     {
-        return $this->hasOne(HisAtencion::class,'IdAtencion', 'IdAtencion');//->withDefault();
+        return $this->hasOne(HisAtencion::class,'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function admisionProcedimientos()
@@ -390,9 +402,14 @@ class Atencion extends ModelSIGH
         return $this->hasOne(TriajeCe::class, 'idAtencion', 'IdAtencion')->withDefault();
     }
 
+    // public function triajeIngreso()
+    // {
+    //     return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    // }
+
     public function triajeIngreso()
     {
-        return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
+        return $this->belongsTo(Triaje::class, 'IdTriajeIngreso', 'IdTriaje')->withDefault();
     }
 
     public function signosVitalesEnf()
@@ -405,7 +422,17 @@ class Atencion extends ModelSIGH
         return $this->hasOne(SignoVital::class, 'IdAtencion', 'IdAtencion')->latest('Fecha')->withDefault();
     }
 
+    public function primerSignosVitalesEnf()
+    {
+        return $this->hasOne(SignoVital::class, 'IdAtencion', 'IdAtencion')->oldest('Fecha')->withDefault();
+    }
+
     public function origen()
+    {
+        return $this->belongsTo(OrigenAtencion::class, 'IdOrigenAtencion', 'IdOrigenAtencion')->withDefault();
+    }
+
+    public function origenAtencion()
     {
         return $this->belongsTo(OrigenAtencion::class, 'IdOrigenAtencion', 'IdOrigenAtencion')->withDefault();
     }
@@ -515,6 +542,11 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
     }
 
+    public function epiPaciente(): BelongsTo
+    {
+        return $this->belongsTo(EpiPaciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
+    }
+
     // TODO: deprecated
     public function cuentaAtencion(): BelongsTo
     {
@@ -564,6 +596,7 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA);
     }
+    
     public function atencionDiagnosticosEgreso(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA);
@@ -899,6 +932,23 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(CondicionPaciente::class, 'IdTipoCondicionAlServicio', 'IdTipoCondicionPaciente');
     }
 
+    public function emerHosp()
+    {   
+        if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
+        }
+        if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
+            return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
+        }
+    }
+
+    public function firma()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')
+            ->where('TipoReporte', Doc::HISTORIA_CE)
+            ->withDefault(['TipoReporte' => Doc::HISTORIA_CE]);
+    }
+    
     public function getTieneAltaAttribute()
     {
         return !!$this->FechaEgreso;
@@ -916,6 +966,7 @@ class Atencion extends ModelSIGH
 
     public function getFechaHoraIngresoAttribute()
     {
+        if ( !$this->FechaIngreso) return null;
         $fechaHora = Carbon::parse($this->FechaIngreso->format('d-m-Y') . ' ' . $this->HoraIngreso);
         return $fechaHora;
     }
@@ -1060,22 +1111,25 @@ class Atencion extends ModelSIGH
         $fechaHoraEgreso = Carbon::parse($request->FechaHoraEgreso);
         $this->FechaEgreso = $fechaHoraEgreso->format('Y-m-d');
         $this->HoraEgreso = $fechaHoraEgreso->format('H:i');
+        $this->IdMedicoEgreso = $this->IdMedicoIngreso;
+        $this->IdServicioEgreso = $this->IdServicioIngreso;
         $this->IdDestinoAtencion = $request->IdDestinoAtencion;
+        $this->IdCondicionAlta = $request->IdCondicionAlta;
         $this->save();
 
-        if (in_array($this->DestinoAtencion->Codigo, ['C', 'R'])) {
-            $this->DatosAdicionales->IdTipoReferenciaDestino = $request->IdTipoReferencia;
-            $this->DatosAdicionales->IdEstablecimientoDestino = $request->IdTipoReferencia == TipoReferencia::MINSA ? $request->IdEstablecimiento : null;
-            $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = $request->IdTipoReferencia == TipoReferencia::NO_MINSA ? $request->IdEstablecimiento : null;
-            $this->DatosAdicionales->NroReferenciaDestino = $request->NroReferencia;
-        } else {
-            $this->DatosAdicionales->IdTipoReferenciaDestino = null;
-            $this->DatosAdicionales->IdEstablecimientoDestino = null;
-            $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
-            $this->DatosAdicionales->NroReferenciaDestino = null;
-            $this->DatosAdicionales->ProximaCita=$request->ProximaCita;
-        }
-        $this->DatosAdicionales->save();
+        // if (in_array($this->DestinoAtencion->Codigo, ['C', 'R'])) {
+        //     $this->DatosAdicionales->IdTipoReferenciaDestino = $request->IdTipoReferencia;
+        //     $this->DatosAdicionales->IdEstablecimientoDestino = $request->IdTipoReferencia == TipoReferencia::MINSA ? $request->IdEstablecimiento : null;
+        //     $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = $request->IdTipoReferencia == TipoReferencia::NO_MINSA ? $request->IdEstablecimiento : null;
+        //     $this->DatosAdicionales->NroReferenciaDestino = $request->NroReferencia;
+        // } else {
+        //     $this->DatosAdicionales->IdTipoReferenciaDestino = null;
+        //     $this->DatosAdicionales->IdEstablecimientoDestino = null;
+        //     $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
+        //     $this->DatosAdicionales->NroReferenciaDestino = null;
+        //     $this->DatosAdicionales->ProximaCita=$request->ProximaCita;
+        // }
+        // $this->DatosAdicionales->save();
 
         $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
         $this->AtencionCe->CitaObservaciones = $request->Observaciones;
@@ -1086,6 +1140,9 @@ class Atencion extends ModelSIGH
 
         // Guardar condicion el paciente
         $this->saveCondicionPaciente();
+
+        // Generar reporte de historia clinica de consulta externa
+        $this->saveReporteHistoriaCe();
     }
 
     public function saveCondicionPaciente()
@@ -1114,17 +1171,23 @@ class Atencion extends ModelSIGH
     {
         $this->FechaEgreso = null;
         $this->HoraEgreso = null;
-        $this->IdDestinoAtencion = null;
+        // $this->IdMedicoEgreso = null;
+        // $this->IdServicioEgreso = null;
+        // $this->IdDestinoAtencion = null;
         $this->save();
 
         $this->DatosAdicionales->IdTipoReferenciaDestino = null;
         $this->DatosAdicionales->IdEstablecimientoDestino = null;
-        $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
+        // $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
         $this->DatosAdicionales->NroReferenciaDestino = null;
         $this->DatosAdicionales->save();
 
-        $this->AtencionCe->CitaObservaciones = null;
+        // $this->AtencionCe->CitaObservaciones = null;
         $this->AtencionCe->save();
+
+
+        // anular reporte de historia clinica de consulta externa
+        $this->ReporteHistoriaCe()->delete();
     }
 
 
@@ -1154,13 +1217,19 @@ class Atencion extends ModelSIGH
         $this->Paciente->DatosAdicionales->save();
         // dd('antecedentes', $this->Paciente->DatosAdicionales->toArray());
 
+
+        // GUARDAR ATENCION CE
+        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+
         // GUARDAR ANAMNESIS
         $data = null;
         if (trim($request['Anamnesis.MotivoConsulta']) != '') $data['MotivoConsulta'] = $request['Anamnesis.MotivoConsulta'];
         if (trim($request['Anamnesis.TiempoEnfermedad']) != '') $data['TiempoEnfermedad'] = $request['Anamnesis.TiempoEnfermedad'];
         if (trim($request['Anamnesis.Relato']) != '') $data['Relato'] = $request['Anamnesis.Relato'];
-        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
-        $this->AtencionCe->CitaMotivo = json_encode($data);
+        if (trim($request['Anamnesis.FuncionesBiologicas']) != '') $data['FuncionesBiologicas'] = $request['Anamnesis.FuncionesBiologicas'];
+
+
+        $this->AtencionCe->CitaMotivo = $data!==null? json_encode($data): null;
         $this->AtencionCe->save();
         // dd('anamnesis', $this->AtencionCe->CitaMotivo);
 
@@ -1176,7 +1245,7 @@ class Atencion extends ModelSIGH
         if (trim($request['EF.Otros']) != '') $data['Otros'] = $request['EF.Otros'];
 
         $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
-        $this->AtencionCe->CitaExamenClinico = json_encode($data);
+        $this->AtencionCe->CitaExamenClinico = $data!==null? json_encode($data): null;
         $this->AtencionCe->save();
         // dd('examen fisico', $this->AtencionCe->CitaExamenClinico);
     }

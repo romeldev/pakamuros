@@ -21,12 +21,26 @@ class CondicionTrabajoRequest extends FormRequest
      */
     public function rules()
     {
-        $id = ($model = $this->route('condiciontrabajo'))? $model->idCondicion: 'NULL';
+        $id = ($model = $this->route('condiciontrabajo'))? $model->IdCondicionTrabajo: 'NULL';
 
         $rules = [
 
-            'descripcion' => 'required|string|max:100|unique:condicion_trabajo,descripcion,' . $id.',idCondicion',
+            'Descripcion' => 'required|string|max:100|unique:sigh.TiposCondicionTrabajo,Descripcion,' . $id.',IdCondicionTrabajo',
+            'Estado' => [
+                'required',
+                'boolean',
+                function ($attribute, $value, $fail) use ($id) {
+                    // Si se está intentando desactivar el estado
+                    if ($value === false && $id) {
+                        $condicionTrabajo = \App\SIGH\Models\Maestra\CondicionTrabajo::find($id);
 
+                        if ($condicionTrabajo && $condicionTrabajo->empleados()->exists()) {
+                            $fail('La condición laboral ya tiene empleados asignados.');
+                        }
+                    }
+                },
+            ],
+            'IdRegimenLaboral' => 'nullable|integer',
 
         ];
 

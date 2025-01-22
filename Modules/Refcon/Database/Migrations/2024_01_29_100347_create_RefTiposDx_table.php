@@ -14,9 +14,9 @@ class CreateRefTiposDxTable extends Migration
     public function up()
     {
         Schema::create('RefTiposDx', function (Blueprint $table) {
-            $table->id('IdTipoDx');
-            $table->string('Codigo');
+            $table->string('Codigo', 2);
             $table->string('Descripcion');
+            $table->primary('Codigo');
         });
 
         $this->seed();
@@ -34,17 +34,17 @@ class CreateRefTiposDxTable extends Migration
 
     public function seed()
     {
-        DB::unprepared('SET IDENTITY_INSERT RefTiposDx ON');
+        // DB::unprepared('SET IDENTITY_INSERT RefTiposDx ON');
         DB::table('RefTiposDx')->insert($this->data());
-        DB::unprepared('SET IDENTITY_INSERT RefTiposDx OFF');
+        // DB::unprepared('SET IDENTITY_INSERT RefTiposDx OFF');
     }
 
     public function data()
     {
         return [
-            [ 'IdTipoDx' => 1, 'Codigo' => 'D', 'Descripcion' => 'DEFINITIVO' ],
-            [ 'IdTipoDx' => 2, 'Codigo' => 'P', 'Descripcion' => 'PRESUNTIVO' ],
-            [ 'IdTipoDx' => 3, 'Codigo' => 'R', 'Descripcion' => 'REPETITIVO' ],
+            [ 'Codigo' => 'D', 'Descripcion' => 'DEFINITIVO' ],
+            [ 'Codigo' => 'P', 'Descripcion' => 'PRESUNTIVO' ],
+            [ 'Codigo' => 'R', 'Descripcion' => 'REPETITIVO' ],
         ];
     }
 }

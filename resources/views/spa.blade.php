@@ -2,7 +2,7 @@
 
 @section('content')
     @php
-        $user = Auth::user()->append(['ApellidosNombres']);
+        $user = Auth::user()->append(['ApellidosNombres','ApiTokenAuthorization']);
         $user->IdMedico = $user->medico? $user->medico->IdMedico: null;
 
         $maestras = Modules\Repo\Models\Repo::maestras();

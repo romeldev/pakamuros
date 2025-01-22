@@ -16,6 +16,7 @@ class CommonDatabaseSeeder extends Seeder
     {
         Model::unguard();
 
+        $this->call(TiposDocHISTableSeeder::class);
         // $this->call("OthersTableSeeder");
     }
 }

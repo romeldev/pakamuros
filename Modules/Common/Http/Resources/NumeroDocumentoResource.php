@@ -15,9 +15,11 @@ class NumeroDocumentoResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdNumDocumento' => $this->IdNumDocumento,
+            // 'IdNumDocumento' => $this->IdNumDocumento,
             'IdTipoComprobante' => $this->IdTipoComprobante,
+            'nombreComprobante' => $this->tipoComprobante->Descripcion,
             'IdCaja' => $this->IdCaja,
+            // 'nombreCaja' => $this->cajaCaja->Descripcion,
 
             'NroSerie' => $this->NroSerie,
             'NroDocumento' => $this->NroDocumento,

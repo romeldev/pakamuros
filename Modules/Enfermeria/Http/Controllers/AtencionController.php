@@ -3,6 +3,7 @@
 namespace Modules\Enfermeria\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Enfermeria\Http\Resources\AtencionShowResource;
@@ -19,13 +20,53 @@ class AtencionController extends Controller
             'Estancias.Servicio',
             'Cuenta.Estado',
             'Cuenta.UsuarioCrea',
+
         ])
-        ->where('IdTipoServicio', [2, 4]) //emergencia
+        ->whereHas('cuenta', function ($query) {
+            $query->whereHas('estado', function ($query) {
+                $query->where('IdEstado', '<>', 9);
+            });
+        })
+
+   
+
+
+
+
+        ->when($request->IdTipoServicio, function($query) use($request) {
+            $query->where('IdTipoServicio', $request->IdTipoServicio);
+        }, function($query){
+            $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]);
+        })
+        //->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
+
+        // if ($request->SoloSinEgreso === '1') {
+        //     $query->whereHas('cuenta', function ($query) {
+        //         $query->whereHas('estado', function ($query) {
+        //             $query->whereNotIn('IdEstado', [1, 5, 9]);
+        //         });
+        //     });
+        // }
 
         $query->when($request->Fecha, function($query) use($request){
             return $query->whereDate('FechaIngreso', $request->Fecha);
         });
+        // $query->when($request->SoloSinEgreso==='1', function($q) {
+        //     $q->where('FechaEgreso');
+        // });
+
+        $query->when($request->SoloSinEgreso === '1', function ($q) {
+            $q->whereNull('FechaEgreso');
+        })
+        ->when($request->SoloSinEgreso === '0', function ($q) {
+            $q->whereNotNull('FechaEgreso');
+        });
+
+
+        // $query->when($request->SoloSinEgreso==='1',function($query) use($request) {
+        //     return $query->whereDate('FechaEgreso', $request->SoloSinEgreso);
+        // });
 
         $query->when($request->IdServicio, function($query) use($request){
             return $query->where('IdServicioEgreso', $request->IdServicio);

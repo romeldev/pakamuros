@@ -10,6 +10,7 @@ use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Maestra\CondicionAlta;
 use App\SIGH\Models\Maestra\DestinoAtencion;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
@@ -34,7 +35,7 @@ class Repo extends ModelBase {
         ->with([
             'Empleado',
             'Especialidades.Servicios',
-            'Servicios'
+            'Servicios',
         ])
         ->get();
 
@@ -93,6 +94,7 @@ class Repo extends ModelBase {
 
 
         $data['tiposCondicionPaciente'] = CondicionPaciente::all();
+        $data['condicionesAlta'] = CondicionAlta::all();
 
         return $data;
     }

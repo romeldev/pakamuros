@@ -23,8 +23,9 @@ class AtencionHistorialResource extends JsonResource
 
             'ServicioIngreso' => $this->ServicioIngreso->Nombre,
             'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
+            'IdTipoServicio' => $this->IdTipoServicio,
 
-            'Triaje' => new TriajeCeResource($this->AtencionCe),
+            //'Triaje' => new TriajeCeResource($this->AtencionCe),
         ];
     }
 }

@@ -16,8 +16,18 @@ class UpsDepartamentoHospitalController extends Controller
      * @return Renderable
      */
     public function index(Request $request)
-    {   
-        $query = UpsDepartamentoHospital::query();
+    {
+        $query = UpsDepartamentoHospital::query()
+        ->when($request->NombreDepartamento, function ($q, $value) {
+            $q->whereHas('DepartamentoHospital', function ($q) use ($value) {
+                $q->where('Nombre', 'like', "%{$value}%");
+            });
+        })
+        ->when($request->NombreUps, function ($q, $value) {
+            $q->whereHas('Ups', function ($q) use ($value) {
+                $q->where('Denominacion', 'like', "%{$value}%");
+            });
+        });
         $query->orderBy('IdDepartamentosHospital');
         $records=$query->paginate($request->itemsPerPage);
         return UpsDepartamentoHospitalResource::collection($records);
@@ -43,7 +53,7 @@ class UpsDepartamentoHospitalController extends Controller
         try{
             $turno= (new UpsDepartamentoHospital())->saveData($request);
             //return new TurnoResource($turno);
-            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");
             DB::connection('sigh')->commit();
             return new UpsDepartamentoHospitalResource($turno);
         }catch(\Exception $e){
@@ -84,7 +94,7 @@ class UpsDepartamentoHospitalController extends Controller
         try{
             $UpsDepartamentoHospital->saveData($request);
            // return new TurnoResource($turno);
-            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");
             DB::connection('sigh')->commit();
             return new UpsDepartamentoHospitalResource($UpsDepartamentoHospital);
         }catch(\Exception $e){
@@ -101,7 +111,7 @@ class UpsDepartamentoHospitalController extends Controller
     public function destroy(UpsDepartamentoHospital $UpsDepartamentoHospital)
     {
         DB::connection('sigh')->beginTransaction();
-        try {            
+        try {
             $deleted = $UpsDepartamentoHospital->deleteData();
             //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
             // return response()->json([ 'deleted' => $deleted ]);

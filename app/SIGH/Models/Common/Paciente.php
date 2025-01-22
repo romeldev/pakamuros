@@ -20,6 +20,8 @@ use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Carbon\Carbon;
 use Modules\Emergencia\Http\Resources\BuscarPacienteResource;
+use Modules\Laboratorio\Models\v1\Examen;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class Paciente extends ModelSIGH
 {
@@ -301,7 +303,7 @@ class Paciente extends ModelSIGH
     public static function fillFromMigrations($values){
         //dd($values);
         $datosPersonales = $values;//$values['datosPersonales'];
-    
+
         $model = new self();
 
         $model->IdDocIdentidad = DocIdentidad::CARNET_EXT;
@@ -320,7 +322,7 @@ class Paciente extends ModelSIGH
     }
 
     public static function fillAllFromReniec($values){
-        
+
         $data = Paciente::fillFromReniec($values);
         $data['Nombres'] = $data->Nombres;
         $data['DepartamentoDom'] = $values['depa_domi'];
@@ -645,6 +647,11 @@ class Paciente extends ModelSIGH
         return $this->belongsTo(GradoInstruccion::class, 'IdGradoInstruccion', 'IdGradoInstruccion')->withDefault();
     }
 
+    public function examenesLab()
+    {
+        return $this->hasManyThrough(Examen::class, Orden::class, 'IdPaciente', 'IdOrdenLaboratorio', 'IdPaciente', 'IdOrdenLaboratorio');
+    }
+
     public function lastAtencionGestante()
     {
         return $this->hasOne(Atencion::class, 'IdPaciente', 'IdPaciente')
@@ -753,6 +760,50 @@ class Paciente extends ModelSIGH
         return $dias % 7;
     }
 
-    
+    public function ultimoResultadoLab($codigo)
+    {
+        $cond = function ($q)  use ($codigo) {
+            $q->whereHas('Plantilla', function ($q) use ($codigo) {
+                $q->where('CodigoInterno', $codigo);
+            })
+                ->whereNotNull('Resultado');
+        };
+        $examen = $this->examenesLab()
+            ->whereHas('Pruebas', $cond)
+            ->with(['Plantilla', 'Pruebas' => $cond])
+            ->orderBy('FechaCreacion', 'DESC')->first();
+        if (is_null($examen)) return null;
+        $prueba = $examen->Pruebas->first();
+        if (is_null($prueba)) return null;
+        return $prueba;
+        // return $prueba->Resultado ?? null;
+    }
+
+    public function getGrupoSanguineoCalcAttribute()
+    {
+        return optional($this->ultimoResultadoLab('86900'))->Resultado;
+    }
+
+    public function getFactorRhCalcAttribute()
+    {
+        return optional($this->ultimoResultadoLab('86901'))->Resultado;
+    }
+
+    public function getEsPediatricoAttribute(){
+        # de 29 dias hasta 14 años 11 meses 29 dias
+        $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
+        $fechaInicio = $fechaNacimiento->copy()->addDays(29);
+        $fechaFin = $fechaNacimiento->copy()->addYears(14)->addMonths(11)->addDays(29);
+        $fechaActual = Carbon::now();
+        return $fechaActual->greaterThanOrEqualTo($fechaInicio) && $fechaActual->lessThanOrEqualTo($fechaFin);
+    }
+
+    public function getEsAdultoAttribute(){
+        # >= 15 años
+        $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
+        $fechaFin = $fechaNacimiento->copy()->addYears(15);
+        $fechaActual = Carbon::now();
+        return $fechaActual->greaterThanOrEqualTo($fechaFin);
+    }
 
 }

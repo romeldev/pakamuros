@@ -28,7 +28,7 @@ class SignoVitalRequest extends FormRequest
             'IdAtencion' => ['required'],
             'Temp' => ['required', 'numeric' ],
             'Peso' => ['required', 'numeric' ],
-            'Talla' => ['required', 'numeric' ],
+            'Talla' => ['required', 'numeric','gt:3' ],
             'Pulso' => ['required', 'numeric' ],
             'Sato2' => ['required', 'numeric' ],
             'Fc' => ['required', 'numeric' ],
@@ -36,6 +36,7 @@ class SignoVitalRequest extends FormRequest
             'PresionSistolica' => ['nullable', 'numeric' ],
             'PresionDiastolica' => ['nullable', 'numeric' ],
             'Fecha' => ['required', 'date' ],
+            'Pab' => ['nullable', 'numeric' ],
         ];
 
         $rules = $this->validarValoresNormales($rules);

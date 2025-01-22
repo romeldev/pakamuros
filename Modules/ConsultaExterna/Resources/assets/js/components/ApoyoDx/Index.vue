@@ -20,6 +20,7 @@
             @submited="$refs.ResourceList.updateItem($event)"
             :atencion="atencion"
             :diagnosticos="diagnosticos"
+            :IdServicio="IdServicio"
         />
     </div>
 </template>

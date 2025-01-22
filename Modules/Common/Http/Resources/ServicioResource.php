@@ -13,7 +13,7 @@ class ServicioResource extends JsonResource
      * @return array
      */
     public function toArray($request)
-    {   
+    {
         //dd($this->EspecialidadCE->IdEspecialidad);
         return [
             'IdServicio'=> $this->IdServicio,
@@ -25,12 +25,15 @@ class ServicioResource extends JsonResource
             'TiempoPromedioAtencion'=>  $this->TiempoPromedioAtencion,
             'MedicoNoMedico'=>  $this->MedicoNoMedico,
             //relaciones
-            'NombreTipoServicio'=> $this->TipoServicio->Descripcion,   
+            'NombreTipoServicio'=> $this->TipoServicio->Descripcion,
             'NombreServicio'=> $this->ServicioCatalogo->Denominacion,
             'NombreUps'=> $this->Ups->Denominacion,
             'NombreDepartamento'=> $this->DepartamentoHospital->Nombre,
             'EspecialidadCE' => EspecialidadCEResource::make($this->EspecialidadCE),
-            'Estado' => $this->Estado,             
+            'Estado' => $this->Estado,
+            'Piso' => $this->Piso,
+
+            'IdUpsHis' => $this->IdUpsHis,  //nuevo campo
         ];
     }
 }

@@ -19,6 +19,7 @@ class RolController extends Controller
             ->when($request->BuscarPor=='Nombre' && $request->BuscarTexto, function($q) use($request){
                 $q->where('Nombre', 'like', '%'.$request->BuscarTexto.'%');
             })
+            ->orderBy('Estado', 'desc')
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage?? 10);
 

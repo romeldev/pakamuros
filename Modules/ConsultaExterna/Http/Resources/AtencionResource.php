@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\CentroQuirurgico\Http\Resources\FirmaResource;
 
 class AtencionResource extends JsonResource
 {
@@ -57,6 +58,7 @@ class AtencionResource extends JsonResource
             'FechaTriaje' => $this->AtencionCe->TriajeFecha,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
+            'Firma' => FirmaResource::make($this->Firma),
            
         ];
     }

@@ -4,6 +4,7 @@ namespace Modules\His\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Diagnostico;
+use Modules\Common\Models\TipoDocumento;
 use Modules\ConsultaExterna\Models\HisLab;
 
 class HisDiagnostico extends ModelBase
@@ -16,22 +17,34 @@ class HisDiagnostico extends ModelBase
         "IdHis",
         "Codigo",
         "TipoDx",
-        "IdSubclasificacionDx",
+        //"IdSubclasificacionDx",
         "Orden",
         "IdHisLab",
         "IdHisLab2",
-        "IdHisLab3"
+        "IdHisLab3",
+        "TipoItem",
+        "CodigoLote"
     ];
 
     public $casts = [
         'IdHis'     => 'integer',
         'Orden'     => 'integer',
-        'IdSubclasificacionDx' => 'integer',
+        //'IdSubclasificacionDx' => 'integer',
         'IdHisLab'  => 'integer',
         'IdHisLab2' => 'integer',
         'IdHisLab3' => 'integer',
     ];
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->Id,
+                'text'  => $item->Codigo,
 
+
+            ];
+        });
+    }
 
     public function diagnostico()
     {
@@ -53,7 +66,6 @@ class HisDiagnostico extends ModelBase
     public function hisLab3(){
         return $this->belongsTo(HisLab::class,'IdHisLab3','Id');
     }
-
 
 
 }

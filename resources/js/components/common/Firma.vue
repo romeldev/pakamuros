@@ -121,7 +121,8 @@ export default {
 
             this.startSocket()
 
-            console.log('orden', orden);
+            // console.log('orden', orden);
+            console.log('url', this.url);
         },
 
         close() {

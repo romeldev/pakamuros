@@ -37,7 +37,10 @@
                             v-if="esAtencionSis"
                             :loading="loadingFiliacion"   
                         />
-
+                        <span class="text-caption red--text pl-3"
+                            v-if="form.errors.has('Filiacion.IdSiaSis')"
+                            v-html="form.errors.get('Filiacion.IdSiaSis')"
+                        ></span><br>
                         <span class="text-caption red--text pl-3"
                             v-if="form.errors.has('Filiacion.FechaCaducidad')"
                             v-html="form.errors.get('Filiacion.FechaCaducidad')"
@@ -195,6 +198,9 @@
             <v-card-actions>
                 <v-alert dense outlined type="error" v-if="_faltaPagarConsulta" icon="mdi-cash-clock">
                     El paciente es particular, no pagó consulta médica
+                </v-alert>
+                <v-alert dense outlined type="error" v-if="this.form.errors.has('message')" icon="mdi-alert">
+                    {{ this.form.errors.get('message') }}
                 </v-alert>
 
                 <v-spacer></v-spacer>
@@ -493,7 +499,7 @@ export default {
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
 
-                    let esmasculino = paciente.Sexo === 'Masculino';
+                    let esmasculino = this.paciente.Sexo === 'Masculino';
                
 
                     this.filtrar_elementos_sexo(esmasculino)

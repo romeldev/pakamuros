@@ -6,7 +6,7 @@ use App\Models\ModelBase;
 
 class HisColegio  extends ModelBase
 {
-    protected $table = 'HisColegios'; 
+    protected $table = 'SISJAEN.dbo.HisColegios';
 
     protected $primaryKey = 'IdColegio';
 
@@ -19,7 +19,7 @@ class HisColegio  extends ModelBase
     ];
 
     protected $casts = [
-        'CodigoRefcon' => 'integer',
+        'CodigoRefcon' => 'string',
     ];
 
     public function scopeDisplaySelect($builder)

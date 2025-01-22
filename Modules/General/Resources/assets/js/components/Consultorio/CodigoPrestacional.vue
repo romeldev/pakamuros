@@ -9,30 +9,30 @@
             <v-autocomplete dense outlined
                 class="pa-3"
                 :items="_serviciosSis"
-                placeholder="Buscar código"
+                label="Buscar código"
                 hide-details="auto"
                 return-object
                 @change="addItem"
                 ref="buscadorCodigo"
+                :clearable="clearable"
+                :disabled="disabled"
             ></v-autocomplete>
 
-            <v-data-table dense
+            <v-data-table dense class="data-table"
                 :headers="headers"
                 :items="form.ServiciosSis"
                 disable-filtering
                 disable-pagination
                 disable-sort
                 hide-default-footer
-                fixed-header
                 height="130px"
             >
                 <template v-slot:[`item.actions`]="{ index }" >
-                    <v-btn icon small @click="removeItem(index)">
-                        <v-icon>mdi-delete-empty-outline</v-icon>
+                    <v-btn icon x-small @click="removeItem(index)" :disabled="disabled">
+                        <v-icon color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
-            
         </v-card-text>
     </v-card>
 </template>
@@ -47,15 +47,23 @@ export default {
         form: {
             type: Object,
             requied: true
-        }
+        },
+        disabled: {
+            type: Boolean,
+            default: false
+        }, // Prop para manejar el estado
+        clearable: {
+            type: Boolean,
+            default: false
+        }, // Prop para manejar el estado
     },
 
     data() {
         return {
             headers: [
-                { text: 'Código', value: 'Codigo', width: 80 },
+                { text: 'Código', value: 'Codigo', width: 50, align: 'center' },
                 { text: 'Servicio SIS', value: 'Descripcion' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 50, align: 'center' },
             ],
         }
     },
@@ -76,7 +84,7 @@ export default {
         addItem(e) {
             const found = this.form.ServiciosSis.find(item => item.Codigo === e.IdServicio);
             if(found) {
-                this.$toast('warning', `El codigo ${e.IdServicio} ya se encuentra agregado.`)
+                this.$toast('warning', `El código ${e.IdServicio} ya se encuentra agregado.`)
                 return
             }
 
@@ -87,7 +95,7 @@ export default {
 
             this.$refs.buscadorCodigo.reset();
         },
-        
+
         removeItem(index) {
             this.form.ServiciosSis.splice(index, 1);
             this.$refs.buscadorCodigo.reset();
@@ -96,6 +104,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+    .data-table >>> thead th {
+        background: #124A71 !important;
+    }
 </style>

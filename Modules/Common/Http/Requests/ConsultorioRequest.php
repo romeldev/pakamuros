@@ -52,6 +52,7 @@ class ConsultorioRequest extends FormRequest
             'UsaModuloOdontologico' => 'UsaModuloOdontologico|integer',
             'RegistraCondicionMaterna' => 'nullable|boolean',
             'UsaModuloOdontologico' => 'nullable|boolean',
+            'Farmacias' => 'nullable|array',
         ];
 
         if($this->IdTipoEdad) {

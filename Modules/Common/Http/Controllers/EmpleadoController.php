@@ -18,7 +18,6 @@ use App\SIGH\Models\Maestra\DocIdentidad;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Http\Resources\EmpleadoReniecResource;
-use Modules\Common\Http\Resources\EmpleadoResource as ResourcesEmpleadoResource;
 
 class EmpleadoController extends Controller
 {
@@ -112,7 +111,7 @@ class EmpleadoController extends Controller
 
         if($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $data = Identidad::buscar($request->IdTipoDocumento, $request->NroDocumento);
+        $data = Identidad::buscar($request->IdTipoDocumento, $request->NroDocumento, false);
         if($data['data']){
             $data['data'] = EmpleadoReniecResource::make($data['data']);
         }
@@ -164,7 +163,7 @@ class EmpleadoController extends Controller
     {
         if($request->IdTipoDocumento == DocIdentidad::DNI){
             $res = Reniec::search($request->NroDocumento);
-            
+
             if($res['status']==true){
                 $data = $res['data'];
                 $fechaNacimiento = $data['FechaNaci']? Carbon::createFromFormat('d/m/Y', $data['FechaNaci'])->format('Y-m-d') : null;

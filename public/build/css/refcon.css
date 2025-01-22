@@ -1,0 +1,36 @@
+body {
+    background-color: white;
+    color: black;
+    font-size: 10px;
+    font-family: "Verdana";
+}
+
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-justify { text-align: justify; }
+.text-bold { font-weight: bold; }
+.text-cursive { font-style: italic;  }
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+.table tr, .table td {
+    padding: 5px;
+}
+
+
+.table-condensed tr, .table-condensed td {
+    padding: 0px !important;
+}
+
+
+.table-border td, .table-border th {
+    border: 1px solid #000000;
+}
+
+.bg-gray { background-color: #E2E2E2; }
+.bg-yellow { background-color: #FAFCE2; }

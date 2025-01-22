@@ -32,7 +32,7 @@
                     </tr>
 
                     <tr>
-                        <th>Servicio</th>
+                        <th>Consultorio</th>
                         <td>{{ atencion.ServicioIngreso }}</td>
                     </tr>
 
@@ -58,14 +58,23 @@
                     </tr>
 
                     <tr>
-                        <th>Cond.Estab</th>
+                        <th>Cond. Estab</th>
                         <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlEstab)?.text }}</td>
                     </tr>
                     <tr>
-                        <th>Cond.Servicio</th>
+                        <th>Cond. Servicio</th>
                         <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlServicio)?.text }}</td>
                     </tr>
-
+                    <tr>
+                        <th>Origen</th>
+                        <td>
+                            {{ _origenAtencion?.Descripcion }}
+                            <span
+                                v-if="_origenAtencion?.Codigo==='R'"
+                                class="text-caption"
+                            >({{ atencion.NroReferenciaOrigen }})</span>
+                        </td>
+                    </tr>
                 </tbody>
             </template>
         </v-simple-table>
@@ -85,7 +94,7 @@ export default {
 
     data() {
         return {
-            title: 'I.- INFORMACION - INGRESO',
+            title: 'I.- INFORMACIÓN - INGRESO',
 
             countdown: '',
 
@@ -95,7 +104,12 @@ export default {
     computed: {
         ...mapState({
             condiciones: state => state.repo.maestras.tiposCondicionPaciente,
+            origenesAtencion: state => state.repo.maestras.origenesAtencion,
         }),
+
+        _origenAtencion() {
+            return this.origenesAtencion.find(x => x.value == this.atencion.IdOrigenAtencion)
+        }
     },
 
     mounted() {

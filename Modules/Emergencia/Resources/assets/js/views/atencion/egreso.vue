@@ -1,8 +1,8 @@
 <template>
-    <v-card outlined width="700" class="mx-auto">
+    <v-card outlined width="765" class="mx-auto">
         <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
-            <span>{{ title }}</span>
+            <span>{{ trasladoHospi ? 'TRANSFERENCIA' : title }}</span>
         </v-card-title>
         <v-card-text>
             <v-row>
@@ -49,7 +49,7 @@
                 </v-col>
 
                  <!-- Alerta responsable ultima evolucion diferente del responsable actual -->
-                 <v-col cols="12" v-if="form.IdMedico !== $user().IdMedico && form.TieneAlta===false">
+                 <v-col cols="12" v-if="!registraAlta && form.TieneAlta===false">
                     <v-alert dense
                         outlined
                         type="error"
@@ -75,7 +75,7 @@
                         hide-details="auto"
                         :error="form.errors.has('IdDestino')"
                         :error-messages="form.errors.get('IdDestino')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                         :loading="loadingMeta"
                     ></v-select>
                 </v-col>
@@ -88,7 +88,7 @@
                         hide-details="auto"
                         :error="form.errors.has('IdTipo')"
                         :error-messages="form.errors.get('IdTipo')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-select>
                 </v-col>
                 <!-- IdCondicion -->
@@ -100,7 +100,7 @@
                         hide-details="auto"
                         :error="form.errors.has('IdCondicion')"
                         :error-messages="form.errors.get('IdCondicion')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-select>
                 </v-col>
                 <!-- NroActaDef -->
@@ -111,9 +111,10 @@
                         hide-details="auto"
                         :error="form.errors.has('NroActaDef')"
                         :error-messages="form.errors.get('NroActaDef')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-text-field>
                 </v-col>
+                <template v-if="!trasladoHospi">
                 <!-- Enfermedad -->
                 <v-col cols="12">
                     <v-textarea dense rows="2" outlined
@@ -122,7 +123,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Enfermedad')"
                         :error-messages="form.errors.get('Enfermedad')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-textarea>
                 </v-col>
                 <!-- Procedimientos -->
@@ -133,7 +134,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Procedimientos')"
                         :error-messages="form.errors.get('Procedimientos')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-textarea>
                 </v-col>
                 <!-- Tratamientos -->
@@ -144,7 +145,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Tratamientos')"
                         :error-messages="form.errors.get('Tratamientos')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-textarea>
                 </v-col>
                 <!-- Pronostico -->
@@ -155,7 +156,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Pronostico')"
                         :error-messages="form.errors.get('Pronostico')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-textarea>
                 </v-col>
                 <!-- Recomendaciones -->
@@ -166,33 +167,62 @@
                         hide-details="auto"
                         :error="form.errors.has('Recomendaciones')"
                         :error-messages="form.errors.get('Recomendaciones')"
-                        :readonly="readonly"
+                        :readonly="readonly || !registraAlta"
                     ></v-textarea>
                 </v-col>
+                </template>
+                
             </v-row>
         </v-card-text>
-        <v-card-actions>
-            <v-btn v-if="ateEmTieneAlta" outlined color="success" @click="generatePapeleta()">
+        <v-card-actions class="d-flex flex-wrap">
+            <v-btn v-if="ateEmTieneAlta" outlined color="success" @click="generatePapeleta()" :disabled="trasladoHospi">
                 <v-icon left>mdi-file-document-arrow-right-outline</v-icon>
                 PAPELETA
             </v-btn>
-            <v-btn v-if="ateEmTieneAlta" outlined color="orange" @click="generateEpicrisis()">
+            <v-btn v-if="ateEmTieneAlta" outlined color="orange" @click="generateEpicrisis()" :disabled="trasladoHospi">
                 <v-icon left>mdi-file-replace-outline</v-icon>
                 EPICRISIS
             </v-btn>
-            <v-btn v-if="ateEmTieneAlta" outlined color="info" @click="generateInformeAlta()">
+            <v-btn v-if="ateEmTieneAlta" outlined color="info" @click="generateInformeAlta()" :disabled="trasladoHospi">
                 <v-icon left>mdi-file-document-outline</v-icon>
                 INFORME
             </v-btn>
+            <v-btn
+                v-if="esEvolucionCero && !esHospi && evolucionActual.SeHospitaliza=='SI' && ateEmTieneAlta"
+                @click="printHistoria()"
+                title="Historia de emergencia"
+                class="emergencia"
+            >
+                <v-icon left>mdi-file-document-outline</v-icon>
+                HISTORIA
+            </v-btn>
+            <v-btn
+                v-if="evolucionEnfermedadActual.IdEvolucion && ateEmTieneAlta"
+                @click="printEnfermedadActual(evolucionEnfermedadActual.IdEvolucion)"
+                title="Enfermedad Actual"
+                color="warning"
+            >
+                <v-icon left>mdi-file-document-outline</v-icon>
+                Enf. Actual
+            </v-btn>
+            <v-btn
+                v-if="(!esEvolucionCero || esHospi) && evolucionActual.SeHospitaliza=='SI' && ateEmTieneAlta"
+                @click="printEvolucion()"
+                title="Imprimir evolucion"
+                class="info"
+            >
+                <v-icon left>mdi-file-eye-outline</v-icon>
+                EVOLUCIÓN
+            </v-btn>
             <v-spacer></v-spacer>
-            <v-btn class="success" :loading="saving" @click="onSave()" v-if="!readonly">DAR DE ALTA</v-btn>
-            <v-btn class="error" :loading="saving" @click="onDelete()" v-else>REVERTIR ALTA</v-btn>
+            <v-btn class="success" :loading="saving" @click="onSave()" v-if="!readonly" :disabled="!registraAlta">{{ btn }}</v-btn>
+            <v-btn class="error" :loading="saving" @click="onDelete()" v-else :disabled="!registraAlta">{{ btn }}</v-btn>
         </v-card-actions>
     </v-card>
 </template>
 
 <script>
-import { mapState } from 'vuex';
+import { mapState, mapGetters } from 'vuex';
 
 export default {
 
@@ -242,15 +272,56 @@ export default {
     computed: {
         ...mapState({
             atencion: state => state.emergencia.atencion.atencion,
-            estancias: state => state.emergencia.atencion.estancias || [],
-            evoluciones: state => state.emergencia.atencion.evoluciones || [],
+            //estancias: state => state.emergencia.atencion.estancias || [],
+            //evoluciones: state => state.emergencia.atencion.evoluciones || [],
             alta: state => state.emergencia.atencion.alta,
             estanciaActual: state => state.emergencia.atencion.estanciaActual,
+            estanciasEmerH: state => state.emergencia.atencion.atencion.EmerHosp?.Estancias,
+        }),
+
+        ...mapGetters({
+            evolucionCero: 'emergencia/atencion/GET_EVOLUCION_CERO',
+            evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
+            evolucionEnfermedadActual:'emergencia/atencion/GET_EVOLUCION_ENFERMEDAD_ACTUAL',
         }),
 
         readonly() {
             return !!this.alta?.Fecha
         },
+
+        btn(){
+            if(!this.readonly){
+                return this.form.IdTipo == 6 ? 'TRANSFERIR' : 'DAR DE ALTA'
+            }else {
+                return this.form.IdTipo == 6 ? 'REVERTIR TRANSFERENCIA' : 'REVERTIR ALTA'
+            }
+            
+        },
+         
+        recibidoHospi(){
+            return this.estanciasEmerH ? this.estanciasEmerH[0]?.Recibido : false
+        },
+
+        trasladoHospi(){
+            return this.form.IdTipo == 6
+        },
+
+        registraAlta(){
+            return this.form.IdMedico == this.$user().IdMedico
+        },
+
+        esEvolucionCero(){
+            return this.evolucionActual.IdEvolucion == this.evolucionCero.IdEvolucion
+        },
+
+        esHospi(){
+            return this.estanciaActual.IdTipoServicio === 3
+        },
+
+        enfermedadActual(){
+
+        }
+
     },
 
     watch: {
@@ -272,11 +343,12 @@ export default {
 
     mounted() {
         this.getMeta()
+        
     },
 
     methods: {
         initForm() {
-            const evolucion = this.evoluciones[0]?? null
+            const evolucion = this.evolucionActual ?? null // this.evoluciones[0]?? null         
 
             if(evolucion) {
                 this.form.TieneAlta = false
@@ -327,6 +399,7 @@ export default {
                 const {data} = await this.form.put(`/emergencia/atenciones/${this.atencion.IdAtencion}/alta`)
                 this.$toast('success', 'Alta registrada correctamente!')
                 this.$store.commit('emergencia/atencion/SET_ALTA', data.data)
+                this.$store.commit('emergencia/atencion/UPDATE_EVOLUCION_SE_HOSPITALIZA',  { Id: this.evolucionActual.IdEvolucion, Valor: 'SI'})
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocrrió un error al registrar el alta')
@@ -336,6 +409,12 @@ export default {
         },
 
         async onDelete() {
+            if(this.form.IdTipo == 6 && this.recibidoHospi){
+                return this.$store.dispatch("SWAL_MESSAGE", {
+                    title: "",
+                    message: "El Paciente ya fue recibido en Hospitalización"
+                });
+            }
             var comentario = prompt("Por favor, introduce un comentario para confirmar la operación:");
             if(comentario===null) return
             if(comentario.trim()==='') {
@@ -348,6 +427,7 @@ export default {
                 const {data} = await axios.delete(`/emergencia/atenciones/${this.atencion.IdAtencion}/alta`, { data: { Motivo: comentario } })
                 this.$toast('success', 'Se ha revertido el alta correctamente')
                 this.$store.commit('emergencia/atencion/SET_ALTA', null)
+                this.$store.commit('emergencia/atencion/UPDATE_EVOLUCION_SE_HOSPITALIZA',  { Id: this.evolucionActual.IdEvolucion, Valor: 'NO'})
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al revertir el alta')
@@ -369,6 +449,18 @@ export default {
         generateInformeAlta() {
             const url = `/emergencia/atenciones/${this.atencion.IdAtencion}/informe-alta`
             window.open(url,'_blank');
+        },
+
+        printHistoria() {
+            window.open(`/emergencia/atenciones/${this.atencion.IdAtencion}/historia`, '_blank')
+        },
+
+        printEvolucion(tipo='evolucion') {
+            window.open(`/emergencia/evoluciones/${this.evolucionActual.IdEvolucion}/reporte?tipo=${tipo}`, '_blank')
+        },
+
+        printEnfermedadActual(IdEvolucion) {
+            window.open(`/emergencia/evoluciones/${IdEvolucion}/reporteEnfermedad`, '_blank')
         },
     },
 

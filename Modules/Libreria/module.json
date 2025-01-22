@@ -1,0 +1,13 @@
+{
+    "name": "Libreria",
+    "alias": "libreria",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Libreria\\Providers\\LibreriaServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

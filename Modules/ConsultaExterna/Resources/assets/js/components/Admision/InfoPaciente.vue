@@ -2,19 +2,12 @@
 
     <div>
         <v-card outlined>
-            <v-card-text class="pa-0">
+            
+            <v-card-text class="pa-0; card-fixed-size">
+               
                 <v-row>
                     <v-col cols="12" sm="8">
-                        <!-- <v-card-title class="d-flex py-2">
-                            <b>PACIENTE</b>
-                            <v-btn  x-small class="ml-3" color="blue" rounded outlined
-                                @click="openBuscarPaciente()"
-                                v-if="!loading"
-                            >
-                                <v-icon small left>mdi-magnify</v-icon>Buscar
-                            </v-btn>
-                            <v-spacer></v-spacer>
-                        </v-card-title> -->
+                      
 
                         <v-row no-gutters class="pa-3">
                             <v-col cols="12" class="d-flex">
@@ -73,8 +66,8 @@
                     </v-col>
                 </v-row>
             </v-card-text>
-
         </v-card>
+      
 
         <BuscarPaciente ref="BuscarPaciente" 
             @click:select="handleSelectPaciente($event)"
@@ -151,4 +144,27 @@ export default {
 
 <style>
 
+</style>
+<style scoped>
+
+.card-fixed-size {
+  height: 200px; /* Altura fija en inicio */
+  width: 100%; /* Ocupa todo el ancho disponible */
+  padding: 10px;
+  box-sizing: border-box; /* Incluye el padding dentro del tamaño total */
+  display: flex;
+  flex-direction: column; /* Alinea los elementos verticalmente */
+  justify-content: flex-start; /* Alinea el contenido desde el inicio */
+  overflow: visible; /* Permite que el contenido se expanda sin ocultarse */
+  word-wrap: break-word; /* Permite que las palabras largas se ajusten */
+  word-break: break-word; /* Divide las palabras largas si es necesario */
+  white-space: normal; /* Permite que el texto pase a nuevas líneas */
+}
+
+/* Media query para pantallas más pequeñas */
+@media (max-width: 768px) {
+  .card-fixed-size {
+    height: auto; /* Permite que el contenedor crezca si el texto lo requiere */
+  }
+}
 </style>

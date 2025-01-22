@@ -3,6 +3,7 @@
 namespace Modules\His\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class OtraActividadRequest extends FormRequest
 {
@@ -15,7 +16,13 @@ class OtraActividadRequest extends FormRequest
     {   
 
         $rules = [
-            'IdProducto'   => 'required|numeric',
+            'IdAtencion'   => 'required|numeric',
+            'IdProducto'   => [
+                'required','numeric',
+                Rule::unique('OtrasActividades')->where(function ($query) {
+                    return $query->where('IdAtencion', request('IdAtencion'));
+                })->ignore($this->Id),
+            ],
             'IdSubclasificacionDx'   => 'required|numeric',
         ];
         return $rules;

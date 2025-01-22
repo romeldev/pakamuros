@@ -94,6 +94,15 @@ class Sistema extends ModelSIGH {
             // $path = $this->saveImageLogo($request->Region, 'region');
             // $this->updateValue('IMAGEN.LOGO_REGION', $path);
         }
+        if($request->Cabecera) {
+            $pathCabecera = $this->saveImage($request->Cabecera, 'cabecera');
+            $this->updateValue('IMAGEN.CABECERA', $pathCabecera);
+
+            // $path = $this->saveImageLogo($request->Cabecera, 'region');
+            // $this->updateValue('IMAGEN.LOGO_CABECERA', $path);
+        } elseif ($request->Cabecera === null) {
+            $this->updateValue('IMAGEN.CABECERA', null);
+        }
     }
 
     public function saveConsultaSis($request)
@@ -152,6 +161,15 @@ class Sistema extends ModelSIGH {
         $this->updateValue('ARFSIS.PKOC_URL', $request->PkocUrl);
     }
 
+    public function saveDiabetes($request)
+    {
+        $this->updateValue('CDC_DIABETES.ClientId', $request->ClientId);
+        $this->updateValue('CDC_DIABETES.ClientSecret', $request->ClientSecret);
+        $this->updateValue('CDC_DIABETES.GrantType', $request->GrantType);
+        $this->updateValue('CDC_DIABETES.UrlAuth', $request->UrlAuth);
+        $this->updateValue('CDC_DIABETES.UrlService', $request->UrlService);
+    }
+
     public function saveMigraciones($request)
     {
         $this->updateValue('MIGRACIONES.URL', $request->Url);
@@ -161,12 +179,21 @@ class Sistema extends ModelSIGH {
         $this->updateValue('MIGRACIONES.NIVELACCESO', $request->NivelAcceso);
     }
 
+    public function saveHisMinsa($request)
+    {
+        $this->updateValue('HISMINSA.LISTARPERIODOS', $request->ListarPeriodos);
+        $this->updateValue('HISMINSA.CONSULTARPERIODO', $request->ConsultarPeriodo);
+        $this->updateValue('HISMINSA.ACTUALIZARPAQUETE', $request->ActualizarPaquete);
+        $this->updateValue('HISMINSA.ELIMINARDX', $request->EliminarDx);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
             'App' => $this->getImageB64($this->getValue('IMAGEN.APP')),
             'Hospital' => $this->getImageB64($this->getValue('IMAGEN.HOSPITAL')),
             'Region' => $this->getImageB64($this->getValue('IMAGEN.REGION')),
+            'Cabecera' => $this->getImageB64($this->getValue('IMAGEN.CABECERA')),
         ];
     }
 
@@ -200,7 +227,7 @@ class Sistema extends ModelSIGH {
             'Clave' => $this->getValue('CONSULTA_SIS.CLAVE'),
         ];
     }
-    
+
     public function getFacturacionAttribute()
     {
         return (object)[
@@ -257,6 +284,17 @@ class Sistema extends ModelSIGH {
         ];
     }
 
+    public function getDiabetesAttribute()
+    {
+        return (object)[
+            'ClientId' => $this->getValue('CDC_DIABETES.ClientId'),
+            'ClientSecret' => $this->getValue('CDC_DIABETES.ClientSecret'),
+            'GrantType' => $this->getValue('CDC_DIABETES.GrantType'),
+            'UrlAuth' => $this->getValue('CDC_DIABETES.UrlAuth'),
+            'UrlService' => $this->getValue('CDC_DIABETES.UrlService'),
+        ];
+    }
+
     public function getMigracionesAttribute()
     {
         return (object)[
@@ -265,6 +303,16 @@ class Sistema extends ModelSIGH {
             'Password' => $this->getValue('MIGRACIONES.PASSWORD'),
             'Ip' => $this->getValue('MIGRACIONES.IP'),
             'NivelAcceso' => $this->getValue('MIGRACIONES.NIVELACCESO'),
+        ];
+    }
+
+    public function getHisMinsaAttribute()
+    {
+        return (object)[
+            'ListarPeriodos' => $this->getValue('HISMINSA.LISTARPERIODOS'),
+            'ConsultarPeriodo' => $this->getValue('HISMINSA.CONSULTARPERIODO'),
+            'ActualizarPaquete' => $this->getValue('HISMINSA.ACTUALIZARPAQUETE'),
+            'EliminarDx' => $this->getValue('HISMINSA.ELIMINARDX'),
         ];
     }
 

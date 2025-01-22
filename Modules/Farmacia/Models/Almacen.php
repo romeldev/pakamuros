@@ -21,10 +21,12 @@ class Almacen  extends ModelSIGH
         'regenerarDias',
         'regenerarHora',
         'regenerarEstado',
+        'esFarmacia',
     ];
     protected $casts = [
         'idAlmacen' => 'integer',
         'idEstado' => 'boolean',
+        'esFarmacia' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -35,6 +37,7 @@ class Almacen  extends ModelSIGH
                 'text'  => $item->descripcion,
                 'TipoAlmacen'   => $item->idTipoLocales,
                 'TipoSuministro' => $item->idTipoSuministro,
+                'esFarmacia'    => $item->esFarmacia,
             ];
         });
     }
@@ -110,6 +113,7 @@ class Almacen  extends ModelSIGH
         $this->regenerarDias = $request->RegenerarDias;
         $this->regenerarHora = $request->RegenerarHora;
         $this->regenerarEstado = $request->RegenerarEstado;
+        $this->esFarmacia = $request->EsFarmacia;
         if ($this->idAlmacen > 0) {
             $action = 'M';
             //UPDATE

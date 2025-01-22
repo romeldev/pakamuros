@@ -13,6 +13,35 @@
         <v-card-text class="pa-0">
             <v-row class="pa-3 mb-3">
 
+                <!-- IdTipoServicio -->
+                <v-col cols="12" md="3" sm="6">
+                    <v-autocomplete dense outlined clearable
+                        :items="_tiposServicios"
+                        label="Tipo de servicio"
+                        v-model="form.IdTipoServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdTipoServicio')"
+                        :error-messages="form.errors.get('IdTipoServicio')"
+                        @change="() => {
+                            form.IdServicio = null
+                            getData()
+                        }"
+                    ></v-autocomplete>
+                </v-col>
+
+                <!-- IdServicio -->
+                <v-col cols="12" sm="6" md="5">
+                    <v-autocomplete dense outlined clearable
+                        :items="_servicios"
+                        label="Consultorio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+
                 <!-- Fecha -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense clearable outlined
@@ -24,19 +53,6 @@
                         :error-messages="form.errors.get('Fecha')"
                         @keyup.enter="getData()"
                     ></v-text-field>
-                </v-col>
-
-                <!-- IdServicio -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-autocomplete dense outlined clearable
-                        :items="serviciosEmergencia"
-                        label="Servicio"
-                        v-model="form.IdServicio"
-                        hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')"
-                        @change="getData()"
-                    ></v-autocomplete>
                 </v-col>
 
                 <!-- BuscarTexto / BuscarPor -->
@@ -68,7 +84,7 @@
                 </v-col>
 
                 <!-- SoloSinEgreso -->
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="2">
                     <v-switch dense inset
                         class="mt-1"
                         true-value="1"
@@ -126,13 +142,21 @@
                     <span>{{ item.TieneEgreso? 'SI': 'NO' }}</span>
                 </template>
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn x-small rounded outlined
+                    <v-btn icon
+                        :color="item.Recibido ? 'info' : 'grey'"
+                        title="Atender"
+                        @click="goAtencion(item)"
+                    >
+                        <!-- Atencion -->
+                        <v-icon>mdi-arrow-right-drop-circle</v-icon>
+                    </v-btn>
+                    <!--v-btn x-small rounded outlined
                         :color="item.Recibido ? 'info' : 'grey'"
                         @click="goAtencion(item)"
                         title="Atender"
                     >
                         Atencion
-                    </v-btn>
+                    </v-btn-->
                     <!-- <v-btn icon class="heartbeat-chip" v-if="mostrarAlerta(item)" :title="horasTranscurridas(item.FechaHoraIngreso)+' horas'">
                         <v-icon :color="colorAlerta(item)">mdi-bell-alert</v-icon>
                     </v-btn> -->
@@ -173,7 +197,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ANTENCIONES DE EMERGENCIA',
+            title: 'ANTENCIONES - EMERGENCIA | HOSPITALIZACIÓN',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
@@ -201,11 +225,11 @@ export default {
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'N° Historia', value: 'NumeroHistoria' },
-                { text: 'Servicio Actual', value: 'ServicioActual' },
+                { text: 'Consultorio Actual', value: 'ServicioActual' },
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
                 // { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Egreso', value: 'TieneEgreso', align: 'center' },
-                { text: 'Financ.', value: 'Plan' },
+                { text: 'Financiamiento', value: 'Plan' },
                 { text: '', value: 'actions', align: 'center' },
             ],
 
@@ -241,11 +265,25 @@ export default {
     computed: {
         ...mapState({
             servicios: state => state.repo.maestras.servicios,
+            tiposServicios: state => state.repo.maestras.tiposServicios,
         }),
 
-        serviciosEmergencia() {
+        /*serviciosEmergencia() {
             return this.servicios.filter(servicio => servicio.IdTipoServicio == 2)
-        }
+        },*/
+
+        _tiposServicios() {
+            return this.tiposServicios.filter( x => [2, 3].includes(x.IdTipoServicio)).map( item => {
+                return {
+                    value: item.value,
+                    text: item.Descripcion
+                }
+            })
+        },
+
+        _servicios() {
+            return this.servicios.filter( x => x.IdTipoServicio === this.form.IdTipoServicio)
+        },
     },
 
     mounted() {

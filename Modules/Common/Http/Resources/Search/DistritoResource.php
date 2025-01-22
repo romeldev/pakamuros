@@ -24,6 +24,8 @@ class DistritoResource extends JsonResource
 
             'IdDepartamento' => $this->Provincia->Departamento->IdDepartamento,
             'Departamento' => $this->Provincia->Departamento->Nombre,
+
+            'CodigoReniec' => $this->CodigoReniec,
         ];
     }
 }

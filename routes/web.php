@@ -73,6 +73,7 @@ Route::get('/authenticate/me', 'AuthenticateController@me');
 Route::get('/home', 'HomeController@index')->name('home');
 
 Route::get('/spa', 'SpaController@index')->name('spa.index');
+Route::get('/common/sistema/logos', 'SpaController@getLogos')->name('logos');
 
 Route::get('/spa/{any}', 'SpaController@index')->name('spa')->where('any', '.*');
 
@@ -108,6 +109,8 @@ Route::group(['prefix' => 'hc', 'namespace' => 'HC'], function () {
         Route::get('filter', 'MovimientoController@filters');
         Route::get('{type}', 'MovimientoController@donwload');
         Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
+        // Route::get('recordsMov', 'MovimientoController@records');
+        Route::apiResource('recordsMov', 'MovimientoController');
     });
 });
 

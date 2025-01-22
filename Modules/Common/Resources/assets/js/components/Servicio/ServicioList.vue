@@ -1,81 +1,101 @@
 <template>
-    <v-card outlined>
+    <v-card class="elevation-0">
         <v-card-title>
-            <v-row>
-                <v-col cols="12" class="d-flex">
-                    <v-icon left>{{ icon }}</v-icon>{{ title }}
-                    <v-spacer></v-spacer>
-                    <v-btn color="primary" small rounded @click="clickCrud()">
-                        <v-icon left>mdi-plus</v-icon>
-                        Nuevo
-                    </v-btn>
-                </v-col>
-            </v-row>
+            <v-icon left>{{icon}}</v-icon>
+            <b>{{ title }}</b>
+            <v-btn small icon color="primary" class="ml-1"
+                @click="clickCrud()"
+            >
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
+
+            <v-spacer></v-spacer>
         </v-card-title>
-        <v-card-text class="px-0 py-0">
-            <v-row class="pt-3">
-                <v-col class="flex" md="3">
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="12" sm="6" md="3">
                     <v-autocomplete label="Departamento" :items="meta.departamentosHospitalOptions" v-model="form.IdDepartamento"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
                 </v-col>
-                <v-col class="flex" md="3">
-                    <v-autocomplete label="Catálogo Servicio" :items="meta.servicioCatalogoOptions" v-model="form.IdServicioCatalogo"
+                <v-col cols="12" sm="6" md="3">
+                    <v-autocomplete label="Categoría de Servicio" :items="meta.servicioCatalogoOptions" v-model="form.IdServicioCatalogo"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
                 </v-col>
-                <v-col class="flex" md="3">
-                    <v-autocomplete label="TipoServicio" :items="meta.tipoServicioOptions" v-model="form.IdTipoServicio"
+                <v-col cols="12" sm="6" md="3">
+                    <v-autocomplete label="Tipo de Servicio" :items="meta.tipoServicioOptions" v-model="form.IdTipoServicio"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
                 </v-col>
-                <v-col class="flex" md="3">
+                <v-col cols="10" sm="5" md="2">
                     <v-text-field dense outlined
-                        type="search"
-                        placeholder="Nombre"
+                        type="search" clearable
+                        label="Descripción"
                         v-model="form.Nombre"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                
-            </v-row>
+                <v-col cols="2" sm="1" md="1" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+                <v-col cols="12" class="mb-2">
+                    <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+                        hide-default-footer :items-per-page="itemsPerPage" class="elevation-2 rounded">
+                        <template v-slot:[`item.Estado`]="{ item }" >
+                            <v-icon v-if="item.Estado" color="green" small>mdi-check-bold</v-icon>
+                            <v-icon v-if="!item.Estado" color="red" small>mdi-cancel</v-icon></template>
+                        <template v-slot:[`item.actions`]="{ item }">
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small v-bind="attrs" v-on="on">
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list dense>
+                                    <v-list-item @click="clickCrud('show', item)">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item)">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item)">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
 
-            <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-                hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0">
-                <template v-slot:[`item.Estado`]="{ item }" >
-                    <v-icon v-if="item.Estado" color="green" small>mdi-check-bold</v-icon>
-                    <!--v-icon v-if="!item.Estado" color="red" small>mdi-close-thick</v-icon-->
-                </template>
-                <template v-slot:[`item.actions`]="{ item }">
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small v-bind="attrs" v-on="on">
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
                         </template>
-                        <v-list dense>
-                            <v-list-item @click="clickCrud('show', item)">
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item)">
-                                <v-list-item-title>Editar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)">
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
 
-                </template>
-
-            </v-data-table>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 180px">
-                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
-                    hide-details="auto" @change="getData()"></v-select>
-            </div>
-            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
-                @input="getData()"></v-pagination>
-        </v-card-actions>
     </v-card>
 </template>
 
@@ -85,7 +105,7 @@ export default {
     data() {
         return {
             icon: "mdi-store-cog-outline",
-            title: "Gestión de Servicios",
+            title: "GESTIÓN DE SERVICIOS",
             loading: false,
             form: new Form({
                 IdServicio: null,
@@ -105,12 +125,13 @@ export default {
             loadedMeta: false,
 
             headers: [
-                { text: "Codigo", value: "IdServicio" },
-                { text: "Denominación", value: "Nombre" },
-                { text: "Servicio", value: "NombreServicio" },
-                { text: "Departamento", value: "NombreDepartamento" },
-                { text: "Estado", value: "Estado" },
-                { text: "Operaciones", value: "actions", width: 100, align: "center" },
+                { text: "ID", value: "IdServicio", width: 100, align: "center" },
+                { text: "Descripción", value: "Nombre" },
+                { text: "Categoría de Servicio", value: "NombreServicio" },
+                { text: "Tipo de Servicio", value: "NombreTipoServicio", align: "center" },
+                { text: "Departamento", value: "NombreDepartamento", align: "center" },
+                { text: "Estado", value: "Estado", align: "center" },
+                { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
 
             items: [],
@@ -120,7 +141,7 @@ export default {
             itemsPerPage: 10,
             pageOptions: [10, 25, 50, 100],
             filtros: [
-                { text: "Denominación", value: "Nombre" },
+                { text: "Descripción", value: "Nombre" },
                 { text: "Servicio", value: "NombreServicio" },
                 { text: "Departamento", value: "NombreDepartamento" },
             ],
@@ -162,14 +183,14 @@ export default {
             }
         },
         async getDataDepartamentos() {
-           
+
             try {
                 this.loading = true;
                 const params = {};
                 const { data } = await this.form.get("/common/departamento", {
                     params,
                 });
-                this.departamentos = data.data;                
+                this.departamentos = data.data;
 
             } catch (error) {
                 this.$toast("error", error.message);

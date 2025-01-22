@@ -8,6 +8,12 @@
                 <span class="ml-3">
                     CUENTA: {{ form.IdCuentas }}
                 </span>
+
+                <span class="ml-3 orange--text" v-if="form.Manual">
+                    <v-icon color="orange">mdi-file-document-outline</v-icon>
+                    Formato manual
+                </span>
+
                 <span class="error--text text-caption ml-3 font-weight-bold"
                     v-if="form.errors.has('IdAtencion')"
                 >
@@ -181,11 +187,6 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-chip class="mr-3" color="warning" v-if="form.Manual">
-                    <v-icon left>mdi-file-document-edit-outline</v-icon>
-                    Formato Manual
-                </v-chip>
-
                 <v-btn color="grey" dark
                     @click="onPrint()"
                     v-if="form.IdFua"
@@ -201,7 +202,10 @@
                     <v-icon>mdi-file-pdf-box</v-icon>
                     HISTORIA
                 </v-btn>
-                RF: {{ form.IdResponsableFinal }}
+
+                <v-span title="Responsable final" v-if="form.IdResponsableFinal">
+                    RF: {{ form.IdResponsableFinal }}
+                </v-span>
 
                 <v-spacer></v-spacer>
                 <v-btn color="error"
@@ -499,6 +503,12 @@ export default {
             this.dialog = true
             this.action=action
             this.tab = 0
+
+            console.warn({
+                action,
+                item,
+                payload
+            })
 
             if(!this.loadedMeta) this.getMeta()
 

@@ -75,7 +75,7 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
-            >   
+            >
                 <template v-slot:[`item.ApellidosNombres`]="{ item}">
                     {{ item.ApellidosNombres | capitalize }}
                 </template>
@@ -114,7 +114,7 @@
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                   
+
                         </v-list>
                     </v-menu>
                 </template>
@@ -152,6 +152,7 @@ export default {
            form: new Form({
                 BuscarPor: 'NroDocumento',
                 BuscarTexto: null,
+                IdRegimenLaboral: null,
                 // BuscarTexto: '44477551', // oliva
                 SoloMedicos: 0,
             }),
@@ -167,7 +168,7 @@ export default {
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Nombre', value: 'ApellidosNombres' },
                 { text: 'Tipo Empleado', value: 'TipoEmpleado' },
-                { text: 'Condición Trabajo', value: 'CondicionTrabajo' },
+                { text: 'Condición Laboral', value: 'CondicionTrabajo' },
                 { text: 'Activo', value: 'Activo', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],

@@ -13,7 +13,7 @@ use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 
 class Servicio extends ModelSIGH {
 
-    protected $table = 'Servicios';
+    protected $table = 'SIGH.dbo.Servicios';
 
     protected $primaryKey = 'IdServicio';
 
@@ -223,5 +223,13 @@ class Servicio extends ModelSIGH {
         }
 
         return $errors;
+    }
+
+    public function getCodigoPrestacionalFuaAttribute(){
+
+        $codigos = $this->codigosPrestacionales->toArray();
+        if(count($codigos) == 1) return $codigos[0]['FuaCodigoPrestacion'];
+        else return null;
+
     }
 }

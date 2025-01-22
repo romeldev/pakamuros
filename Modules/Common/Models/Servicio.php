@@ -14,27 +14,31 @@ class Servicio  extends ModelSIGH
     protected $table = 'VServicios';
 
     protected $primaryKey = 'IdServicio';
-    
+
     protected $fillable = [
         'Nombre',
         'IdDepartamento',
         'TiempoPromedioAtencion',
         'MedicoNoMedico',
         'IdServicioCatalogo',
-        'IdUps',        
+        'IdUps',
         'IdTipoServicio',
         'Estado',
-        
+        'Piso',
+        'IdUpsHis' //nuevo campo de modelo UpsHis
+
     ];
     protected $casts = [
         'IdServicio' => 'integer',
-        'IdDepartamento'=>'integer',        
+        'IdDepartamento'=>'integer',
         'IdServicioCatalogo' => 'integer',
-        'IdUps'=>'integer',   
-        'IdTipoServicio' => 'integer',   
+        'IdUps'=>'integer',
+        'IdTipoServicio' => 'integer',
         'MedicoNoMedico' => 'integer',
         'TiempoPromedioAtencion' => 'integer',
-        'Estado' => 'boolean'
+        'Estado' => 'boolean',
+        'Piso' => 'integer',
+        'IdUpsHis' => 'integer', //nuevo campo de modelo UpsHis
     ];
 
     public function scopeDisplaySelect($builder)
@@ -46,7 +50,6 @@ class Servicio  extends ModelSIGH
                 'IdUps'  => $item->IdUps,
                 'IdTipoServicio'  => $item->IdTipoServicio,
                 'IdDepartamento'=>$item->IdDepartamento,
-                
             ];
         });
     }
@@ -54,7 +57,6 @@ class Servicio  extends ModelSIGH
     public function TipoServicio(){
         return $this->belongsTo(TipoServicio::class,'IdTipoServicio')->withDefault();
     }
-  
     public function DepartamentoHospital(){
         return $this->belongsTo(DepartamentoHospital::class,'IdDepartamento')->withDefault();
     }
@@ -66,6 +68,10 @@ class Servicio  extends ModelSIGH
     public function Ups(){
         return $this->belongsTo(Ups::class,'IdUps')->withDefault();
     }
+    public function upsHis()
+    {
+        return $this->belongsTo(UpsHis::class, 'IdUpsHis', 'Id')->withDefault();
+    }
 
     public function especialidadCE(){
         return $this->hasOne(EspecialidadCe::class,'IdEspecialidad','IdServicio');
@@ -75,17 +81,18 @@ class Servicio  extends ModelSIGH
     {
         return $this->hasMany(Cama::class, 'IdServicioPropietario', 'IdServicio');
     }
-    
     public function saveData($request){
 
         $this->Nombre=$request->Nombre;
-        $this->IdDepartamento=$request->IdDepartamento;                     
-        $this->TiempoPromedioAtencion=$request->TiempoPromedioAtencion;  
-        $this->MedicoNoMedico=$request->MedicoNoMedico;  
-        $this->IdServicioCatalogo=$request->IdServicioCatalogo;  
-        $this->IdUps=$request->IdUps;                     
+        $this->IdDepartamento=$request->IdDepartamento;
+        $this->TiempoPromedioAtencion=$request->TiempoPromedioAtencion;
+        $this->MedicoNoMedico=$request->MedicoNoMedico;
+        $this->IdServicioCatalogo=$request->IdServicioCatalogo;
+        $this->IdUps=$request->IdUps;
         $this->IdTipoServicio=$request->IdTipoServicio;
-        $this->Estado = $request->Estado;                     
+        $this->Estado = $request->Estado;
+        $this->Piso = $request->Piso;
+        $this->IdUpsHis = $request->IdUpsHis;
         $this->save();
         if($request->EspecialidadCE){
             $especialidadCE = $this->EspecialidadCE ?? new EspecialidadCe();
@@ -94,17 +101,17 @@ class Servicio  extends ModelSIGH
             $especialidadCE->IdProductoConsulta = $request->EspecialidadCE['IdProductoConsulta'];
             $especialidadCE->IdProductoInterconsulta = $request->EspecialidadCE['IdProductoInterconsulta'];
             //$this->especialidadCE()->associate($especialidadCE);
-            $especialidadCE->save();            
+            $especialidadCE->save();
         }
 
         return $this;
-    } 
-    
+    }
+
     public function deleteData(){
         if ($this->EspecialidadCE) {
             $this->EspecialidadCE->delete();
         }
         return $this->delete();
-    } 
+    }
 
 }

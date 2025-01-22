@@ -16,17 +16,23 @@ class CreateRefSolicitudesResponsablesTable extends Migration
         Schema::create('RefSolicitudesResponsables', function (Blueprint $table) {
             $table->id('IdSolicitudResponsable');
             $table->foreignId('IdSolicitud')->constrained('RefSolicitudes', 'IdSolicitud')->onDelete('cascade');
-            $table->integer('Tipo');
+            $table->string('Tipo', 10);
             $table->foreignId('IdEmpleado')->nullable();
-            $table->foreignId('IdTipoDocumento')->nullable()->constrained('RefTiposDocumento', 'IdTipoDocumento');
-            $table->string('NroDocumento')->nullable();
+            $table->string('CodigoDocumento', 2)->nullable();
+            $table->string('NroDocumento', 15)->nullable();
             $table->string('ApellidoPaterno')->nullable();
             $table->string('ApellidoMaterno')->nullable();
             $table->string('Nombres')->nullable();
-            $table->foreignId('IdProfesion')->nullable()->constrained('RefProfesiones', 'IdProfesion');
-            $table->foreignId('IdColegio')->nullable()->constrained('RefColegios', 'IdColegio');
-            $table->foreignId('IdTipoSexo')->nullable()->constrainted('RefTiposSexo', 'IdTipoSexo');
+            $table->string('CodigoProfesion', 2)->nullable();
+            $table->string('CodigoColegio', 2)->nullable();
+            $table->string('CodigoSexo', 2)->nullable();
             $table->datetime('FechaNacimiento')->nullable();
+
+            $table->foreign('CodigoDocumento')->references('Codigo')->on('RefDocumentos');
+            $table->foreign('CodigoSexo')->references('Codigo')->on('RefSexos');
+            $table->foreign('CodigoProfesion')->references('Codigo')->on('RefProfesiones');
+            $table->foreign('CodigoColegio')->references('Codigo')->on('RefColegios');
+
         });
     }
 

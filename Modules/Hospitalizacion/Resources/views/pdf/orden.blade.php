@@ -11,35 +11,35 @@
         </tr>
         <tr>
             <td width="14%"><strong>PACIENTE:</strong></td>
-            <td colspan="3">{{ $orden->paciente_text }}</td>
-            <td width="15%"><strong>{{ $orden->tipoDocIdentidad }}:</strong></td>
+            <td colspan="3">{{ $orden->Paciente }}</td>
+            <td width="15%"><strong>{{ $orden->TipoIdentidad }}:</strong></td>
             <td width="15%">{{ $orden->NroDocumento }}</td>
         </tr>
         <tr>
             <td><strong>DIR.DOMICILIO:</strong></td>
             <td colspan="3"> {{ $orden->DireccionDomicilio }}</td>
             <td><strong>EDAD:</strong></td>
-            <td> {{ $orden->edad_text }}</td>
+            <td> {{ $orden->EdadText }}</td>
         </tr>
         <tr>
             <td><strong>SERV.ORIGEN:</strong></td>
-            <td colspan="5">{{ $orden->servicio_text }}</td>
+            <td colspan="5">{{ $orden->Servicio }}</td>
         </tr>
         <tr>
             <td><strong>SERV.DESTINO:</strong></td>
-            <td colspan="5"> {{ $orden->serv_dest_text }} </td>
+            <td colspan="5"> {{ $orden->ServDest }} </td>
         </tr>
         <tr>
             <td><strong>FECHA HOSP.:</strong></td>
-            <td colspan="3">{{ $orden->fecha_hospitalizacion }} {{ $orden->hora_hospitalizacion }}</td>
+            <td colspan="3">{{ $orden->HospDate }}</td>
             <td><strong>FECHA CIRUGIA:</strong></td>
-            <td>{{ $orden->fecha_estimada_qx }}</td>
+            <td>{{ $orden->FechaEstimadaQx }}</td>
         </tr>
         <tr>
             <td><strong>APODERADO:</strong></td>
-            <td colspan="3"> {{ $orden->apoderado }} </td>
+            <td colspan="3"> {{ $orden->Apoderado }} </td>
             <td><strong>TELEFONO:</strong></td>
-            <td> {{ $orden->telefono_apoderado }} </td>
+            <td> {{ $orden->TelefonoApoderado }} </td>
         </tr>
     </table>
     <table width="100%">
@@ -54,7 +54,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($orden->diagnosticos as $detalle)
+            @foreach ($orden->Diagnosticos as $detalle)
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
                     <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
@@ -70,7 +70,7 @@
         </tr>
         <tr>
             <td></td>
-            <td class="border-top dotted text-center">{{ $orden->especialista_text }}</td>
+            <td class="border-top dotted text-center">{{ $orden->Especialista }}</td>
         </tr>
         <tr>
             <td></td>

@@ -27,7 +27,7 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/receta-farms', 'RecetaFarmController');
     Route::get('/receta-farms/{recetaFarm}/ticket', 'RecetaFarmController@ticket');
     Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
-    Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@indicaciones');
+    Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@formatoIndicaciones');
     Route::get('/receta-farms/{recetaFarm}/receta', 'RecetaFarmController@receta');
 
     Route::get('/receta-psico/{codigo}', 'RecetaFarmController@reporteRecetaPsico');
@@ -126,7 +126,9 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/refcon','SistemaController@updateRefcon');
     Route::put('/sistema/pkcenter','SistemaController@updatePkCenter');
     Route::put('/sistema/arfsis','SistemaController@updateArfsis');
+    Route::put('/sistema/diabetes','SistemaController@updateDiabetes');
     Route::put('/sistema/migraciones','SistemaController@updateMigraciones');
+    Route::put('/sistema/HISMINSA','SistemaController@updateHisMinsa');
 
     Route::get('/sistema/check-updates','SistemaController@checkUpdates');
     Route::post('/sistema/make-updates','SistemaController@makeUpdates');
@@ -167,6 +169,15 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/condiciontrabajo','CondicionTrabajoController')
     ->parameters(['condiciontrabajo' => 'condiciontrabajo']);
 
+    Route::apiResource('/regimenlaboral','RegimenLaboralController')
+    ->parameters(['regimenlaboral' => 'regimenlaboral']);
+
+    Route::apiResource('/tipodocumento','TipoDocumentoController')
+    ->parameters(['tipodocumento' => 'tipodocumento']);
+
+    Route::apiResource('/tipodiagnostico','TipoDiagnosticoController')
+    ->parameters(['tipodiagnostico' => 'tipodiagnostico']);
+
     Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 
 
@@ -184,14 +195,19 @@ Route::prefix('common')->group(function() {
     ->parameters(['cajaturno' => 'cajaturno']);
 
     Route::apiResource('/cajacaja','CajaCajaController')
-    ->parameters(['cajacaja' => 'cajaCaja']);
+    ->parameters(['cajacaja' => 'cajacaja']);
 
-    Route::apiResource('/numerodocumento','NumeroDocumentoController')
-    ->parameters(['numerodocumento' => 'nroDocumento']);
+    Route::apiResource('/numerodocumento', 'NumeroDocumentoController');
+
+    Route::put('/numerodocumento/{idCaja}/{idTipoComprobante}', 'NumeroDocumentoController@update');
+    Route::delete('/numerodocumento/{idCaja}/{idTipoComprobante}', 'NumeroDocumentoController@destroy');
 
     // Nuevos modulos 9deagosto
     Route::apiResource('/factcatalogopaquete','FactCatalogoPaqueteController')
      ->parameters(['factcatalogopaquete' => 'factCatalogoPaquete']);
+
+    Route::get('factcatalogopaquete/{idpaquete}/{paquete}', 'PaqueteController@index');
+    Route::get('paquete/lista', 'PaqueteController@listaPaquete');
 
      Route::apiResource('/nuevonuevo','NuevoNuevoController')
      ->parameters(['nuevonuevo' => 'nuevonuevo']);

@@ -43,7 +43,7 @@
                 <!-- Pkoc -->
                 <v-col cols="12" sm="6">
                     <v-switch dense
-                        class="ma-0 pl-5 custom-switch"
+                        class="ma-0 pl-3 custom-switch"
                         color="success"
                         v-model="form.PkocActivo"
                         inset
@@ -78,7 +78,7 @@
             ></v-switch>
 
             <v-spacer></v-spacer>
-            <v-btn small text color="blue" @click="onSave()" :loading="saving">Guardar</v-btn>
+            <v-btn small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>

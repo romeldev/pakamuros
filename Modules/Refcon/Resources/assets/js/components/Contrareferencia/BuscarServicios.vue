@@ -16,7 +16,7 @@
             </v-card-title>
             <v-card-text class="pa-0">
 
-                <v-row no-gutters class="px-5">
+                <v-row no-gutters class="pa-3">
                     <v-col cols="12">
                         <div style="width: 250px">
                             <v-text-field dense outlined
@@ -27,6 +27,7 @@
                         </div>
                     </v-col>
                 </v-row>
+
                 <v-data-table
                     :headers="headers"
                     :items="items"
@@ -68,7 +69,7 @@ export default {
                 { text: 'Descripcion', value: 'descripcion' },
             ],
 
-            IdEstab: null,
+            CodigoIpress: null,
 
             search: null,
             items: [],
@@ -82,15 +83,15 @@ export default {
             if(this.closeAfterSelect) this.close()
         },
 
-        open(IdEstab=null){
-            this.IdEstab = IdEstab
+        open(CodigoIpress=null){
+            this.CodigoIpress = CodigoIpress
             this.dialog = true
 
             this.getData()
         },
 
         close() {
-            this.IdEstab = null
+            this.CodigoIpress = null
             this.items = []
             this.dialog = false
         },
@@ -101,7 +102,7 @@ export default {
                 this.items = []
                 const params = {
                     service: 'getServiciosPorEstab',
-                    IdEstab: this.IdEstab
+                    CodigoIpress: this.CodigoIpress
                 }
                 const { data } = await axios.get(`/refcon/common`, { params })
 

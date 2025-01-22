@@ -31,6 +31,7 @@ class ConsultaResource extends JsonResource
                 'MotivoConsulta' => $anamnesis->MotivoConsulta ?? null,
                 'TiempoEnfermedad' => $anamnesis->TiempoEnfermedad ?? null,
                 'Relato' => $anamnesis->Relato ?? null,
+                'FuncionesBiologicas' => $anamnesis->FuncionesBiologicas ?? null,
             ],
 
             'EF' => [

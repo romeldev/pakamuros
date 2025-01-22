@@ -11,13 +11,13 @@ export default {
             clave: "ID_LabTipoAnalisisResultados",
             color: "",
         },
-        // {
-        //     icon: "mdi-file-document",
-        //     title: "Producion por Área",
-        //     to: { name: "laboratorio.reportes.produccion.area" },
-        //     clave: "ID_LabProduccion",
-        //     color: "",
-        // },
+        {
+            icon: "mdi-file-document",
+            title: "Producción por Área",
+            to: { name: "lab.reporte.produccion_area" },
+            clave: "ID_LabProduccion",
+            color: "",
+        },
         // {
         //     icon: "mdi-file-document",
         //     title: "Producion Diaria",
@@ -46,12 +46,12 @@ export default {
             clave: "ID_LabProduccion",
             color: "",
         },
-        // {
-        //     icon: "mdi-file-document",
-        //     title: "Atenciones Diarias",
-        //     to: { name: "lb.reportes.atencion.diaria" },
-        //     clave: "ID_LabProduccion",
-        //     color: "",
-        // },
+        {
+            icon: "mdi-file-document",
+            title: "Atenciones Diarias",
+            to: { name: "lb.reportes.atencion.diaria" },
+            clave: "ID_LabProduccion",
+            color: "",
+        },
     ],
 };

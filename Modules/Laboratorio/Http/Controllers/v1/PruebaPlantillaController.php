@@ -4,6 +4,7 @@ namespace Modules\Laboratorio\Http\Controllers\v1;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Laboratorio\Http\Requests\PruebaPlantillaStoreRequest;
 use Modules\Laboratorio\Http\Requests\PruebaPlantillaUpdateRequest;
 use Modules\Laboratorio\Http\Resources\v1\PruebaPlantillaListResource;
@@ -43,10 +44,10 @@ class PruebaPlantillaController extends Controller
         $query = PruebaPlantilla::query()
             ->with(['ExamenesPlantillas' => $examenFn])
             ->withCount(['ExamenesPlantillas' => $examenFn])
-            ->when($request->Descripcion, function ($q, $value) {
+            ->when($request->Search, function ($q, $value) {
                 $value = trim($value);
                 return $q->where(function ($q) use ($value) {
-                    $q->where('Descripcion', 'like', "$value%")
+                    $q->where(DB::raw("RTRIM(LTRIM(Descripcion)) COLLATE SQL_Latin1_General_CP1_CI_AI"),  'like', "$value%")
                         ->orWhere('CodigoInterno', 'like', "$value%");
                 });
             })

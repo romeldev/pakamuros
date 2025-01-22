@@ -5,6 +5,8 @@ namespace Modules\Common\Models;
 use App\Models\Servicio;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\ServicioCodPrestacional;
+use App\SIGH\Models\Farmacia\Almacen;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Common\Models\ServicioV;
 use Modules\Facturacion\Models\PuntoCarga;
 use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
@@ -49,6 +51,8 @@ class Consultorio  extends ModelSIGH
         'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
         'GeneraFuaEnBuzon',
+        'HisProgramas',
+        'IdsFarmacia',
     ];
 
     protected $casts = [
@@ -107,6 +111,10 @@ class Consultorio  extends ModelSIGH
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
     }
+    public function TipoServicios()
+    {
+        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio')->withDefault();
+    }
 
     public function serviciosSis()
     {
@@ -114,10 +122,16 @@ class Consultorio  extends ModelSIGH
         // return $this->belongsToMany(CatalogoBien::class, 'RecetaDetalle',                    'idReceta',    'idItem',        'idReceta',            'IdProducto')
     }
 
+    public function getFarmaciasAttribute(){
+        $ids =  explode(";", $this->IdsFarmacia);
+        return !empty($this->IdsFarmacia) ? Almacen::whereIn('idAlmacen',$ids)->get() : collect([]);
+    }
+
     public function saveData($request)
     {
         $this->IdServicio = $request->IdServicio;
-        $this->IdTipoServicio = $this->Servicio->IdTipoServicio;
+        $this->IdTipoServicio = $this->servicio->IdTipoServicio;
+                       //SE CAMBIO DE 'Servicio' a 'servicio' en la relación pues no dejaba guardar
         $this->Nombre = $request->Nombre;
         $this->Codigo = $request->Codigo;
         $this->GeneraFua = $request->GeneraFua;
@@ -148,13 +162,13 @@ class Consultorio  extends ModelSIGH
         $this->SincronizaLab=$request->SincronizaLab;
         $this->GeneraOrden = $request->GeneraOrden;
         $this->HisProgramas = $request->HisProgramas;
-
+        $this->IdsFarmacia = $this->getFarmacias($request->Farmacias);
         $this->save();
 
         $this->saveServicios($request);
         $this->savePuntoCarga($request);
         $this->saveServiciosSis($request->ServiciosSis);
-      
+
         return $this;
     }
 
@@ -210,6 +224,12 @@ class Consultorio  extends ModelSIGH
         }else {
             $this->PuntoCarga()->delete();
         }
+    }
+
+    public function getFarmacias($data){
+
+        $ids = collect($data)->pluck('IdFarmacia')->implode(';');
+        return $ids == '' ? null : $ids;
     }
 
     public function deleteData()

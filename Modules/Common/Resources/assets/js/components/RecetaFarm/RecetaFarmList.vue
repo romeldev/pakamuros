@@ -31,7 +31,19 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
-            >
+            >   
+                <template v-slot:[`item.IdReceta`]="{ item}">
+                    {{ item.IdReceta }}
+                    <v-chip
+                        v-if="item.RecetaInterna"
+                        x-small
+                        class="m-0 ml-3"
+                        color="orange"
+                        outlined
+                        >
+                        Rápida
+                    </v-chip>
+                </template>
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
@@ -143,6 +155,7 @@ export default {
     },
 
     mounted() {
+     
     },
 
     computed:{

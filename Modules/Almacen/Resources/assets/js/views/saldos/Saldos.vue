@@ -1,10 +1,11 @@
 <template>
   <v-card elevation="0">
     <v-card-title>
-      <c-basic-filters
+      <c-basic-filters iconTag="gif-cita" textTag="SALDOS DISPONIBLES" 
         :form.sync="filters"
         :resource="apiResource"
         :dateFilters="false"
+         :excel='false'
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
       >
         <template v-slot:title> SALDOS DISPONIBLES </template>

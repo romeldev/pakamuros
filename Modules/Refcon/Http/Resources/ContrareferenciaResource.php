@@ -17,20 +17,19 @@ class ContrareferenciaResource extends JsonResource
         return [
             'IdSolicitud' => $this->IdSolicitud,
             'Registro' => $this->FechaRegistro->format('d/m/Y H:i'),
-            'EstabDestino' => $this->EstabDestino->Nombre,
-            'ServicioDestino' => $this->DescServicioDestino,
+            'IpressDestino' => $this->IpressDestino->Nombre,
+            'UpssDestino' => $this->UpssDestino->Descripcion,
             'Paciente' => $this->SolicitudPaciente->ApellidosNombres,
             'Edad' => $this->EdadDetail,
-            'Responsable' => $this->SolicitudResponsable->ApellidosNombres,
+            'Responsable' => $this->ResponsableSolicitud->ApellidosNombres,
             'IdSolicitud' => $this->IdSolicitud,
-            'Condicion' => $this->CondicionPacienteCon->Descripcion,
-            'Calificacion' => $this->CalificacionReferencia->Descripcion,
-            'NroContrareferencia' => $this->NroContrareferencia,
+            'Condicion' => $this->Condicion->Descripcion,
+            'Calificacion' => $this->Calificacion->Descripcion,
             
             'Enviado' => $this->FechaEnvio? $this->FechaEnvio->format('d/m/Y H:i'): null,
             'Estado' => $this->Estado,
-            'IdDocumento' => $this->Documento->Uuid,
-            'TieneFirmas' => $this->Documento->TieneFirmas,
+            'IdAtencion' => $this->Atencion->IdAtencion,
+            'IdCuenta' => $this->Atencion->IdCuenta,
         ];
     }
 }

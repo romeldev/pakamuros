@@ -32,7 +32,7 @@
                     </tr>
 
                     <tr>
-                        <th>Servicio</th>
+                        <th>Consultorio</th>
                         <td>{{ estanciaIngreso.Servicio }}</td>
                     </tr>
 
@@ -47,28 +47,25 @@
                     </tr>
 
                     <tr>
+                        <th>Diagnósticos</th>
+                        <td>
+                            <ul style="padding-left: 0px; margin-bottom: 0; list-style-type: none;">
+                                <li v-for="(diagnostico, key) in diagnosticos" :key="key">
+                                    <b>{{ diagnostico.Codigo }}:</b> {{ diagnostico.Diagnostico }}
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
                         <th>Motivo Emergencia</th>
                         <td>{{ atencion?.Triaje?.MotivoConsulta }}</td>
                     </tr>
 
-                    <tr>
-                        <th>Diagnósticos</th>
-                        <td>
-                            <ul class="mb-0">
-                                <li
-                                    v-for="(diagnostico, key) in diagnosticos"
-                                    :key="key"
-                                    v-html="`${diagnostico.Codigo} - ${diagnostico.Diagnostico}`"
-                                ></li>
-                            </ul>
-                        </td>
-                    </tr>
-
-                    <tr>
+                    <!--tr>
                         <th>Estancia Hospitalaria</th>
-                        <!-- <td>{{ $moment( atencion.FechaHoraIngreso ).countdown().toString() }}</td> -->
+                        <td>{{ $moment( atencion.FechaHoraIngreso ).countdown().toString() }}</td>
                         <td>{{ countdown }}</td>
-                    </tr>
+                    </tr-->
                 </tbody>
             </template>
         </v-simple-table>
@@ -93,8 +90,8 @@ export default {
     },
 
     mounted() {
-        this.updateCountdown();
-        this.timer = setInterval(this.updateCountdown, 1000);
+        //this.updateCountdown();
+        //this.timer = setInterval(this.updateCountdown, 1000);
     },
 
     beforeDestroy() {

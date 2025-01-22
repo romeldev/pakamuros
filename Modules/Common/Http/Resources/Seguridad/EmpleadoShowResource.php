@@ -24,9 +24,13 @@ class EmpleadoShowResource extends JsonResource
             'NroDocumento' => $this->NroDocumento,
             'IdTipoDocumento' => $this->idTipoDocumento,
             'IdTipoEmpleado' => $this->IdTipoEmpleado,
-            'IdCondicionTrabajo' => $this->IdCondicionTrabajo,
+            // 'IdCondicionTrabajo' => $this->IdCondicionTrabajo,
+            'IdCondicionTrabajo' => $this->CondicionEmpleado->Estado == true
+                                  ? $this->IdCondicionTrabajo : null, // O '' si prefieres un valor vacío
             'IdTipoDestacado' => $this->idTipoDestacado,
             'EsActivo' => $this->esActivo,
+            'IdRegimenLaboral' => $this->tipoRegimen->IdRegimenLaboral ?? null,
+            'RegimenLaboral' => $this->tipoRegimen->Descripcion ?? null,
 
             'FechaNacimiento' => $this->FechaNacimiento,
             'Correo' => $this->correo=='0' ? null : $this->correo,

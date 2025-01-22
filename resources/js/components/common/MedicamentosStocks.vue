@@ -87,6 +87,7 @@ export default {
             title: 'STOCK DE MEDICAMENTOS',
             loading: false,
             dialog: false,
+            metaLoaded: false,
             meta: [],
 
             headers: [
@@ -113,7 +114,6 @@ export default {
     },
 
     created() {
-        this.getResources()
         window.addEventListener('keydown', this.handleKeyDown);
     },
     beforeDestroy() {
@@ -125,8 +125,9 @@ export default {
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
         handleKeyDown(event) {
-            //press F2
-            if (event.keyCode === 114) {
+            //press F3
+            let can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
+            if (event.keyCode === 114 && can) {
                 this.open();
                 event.preventDefault()
             }
@@ -136,10 +137,12 @@ export default {
             this.getData();
         },
         async getResources() {
+            if (this.metaLoaded) return;
             try {
                 this.filtro.busy = true;
                 let { data } = await this.fetchCommon('listStockDisponible');
                 this.meta = data;
+                this.metaLoaded = true;
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
@@ -148,6 +151,7 @@ export default {
         },
 
         open() {
+            this.getResources()
             let IdFarmacia = localStorage.getItem('Common.IdFarmacia');
             if (!this.isNull(IdFarmacia)) {
                 this.filtro.IdFarmacia = parseInt(IdFarmacia);

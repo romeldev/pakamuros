@@ -26,7 +26,8 @@ class TipoEmpleadoRequest extends FormRequest
         $rules = [
             'Descripcion' => 'required|unique:sigh.TiposEmpleado,Descripcion,'.$id.',IdTipoEmpleado|max:100',
             'TipoEmpleadoSis' => 'nullable|string|digits_between:1,2',
-            'TipoEmpleadoHis' => 'nullable|string|digits_between:1,2',
+            //'TipoEmpleadoHis' => 'nullable|string|digits_between:1,2',
+            'TipoEmpleadoHis' => 'required|integer',
             'EsProgramado' => 'nullable|boolean',
             'EsColegiatura' => 'nullable|boolean',
         ];

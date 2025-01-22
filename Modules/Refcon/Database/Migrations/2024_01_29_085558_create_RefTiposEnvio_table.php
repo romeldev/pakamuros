@@ -14,9 +14,9 @@ class CreateRefTiposEnvioTable extends Migration
     public function up()
     {
         Schema::create('RefTiposEnvio', function (Blueprint $table) {
-            $table->id('IdTipoEnvio');
-            $table->string('Codigo');
+            $table->string('Codigo', 1);
             $table->string('Descripcion');
+            $table->primary('Codigo');
         });
 
         $this->seed();
@@ -34,21 +34,19 @@ class CreateRefTiposEnvioTable extends Migration
 
     public function seed()
     {
-        DB::unprepared('SET IDENTITY_INSERT RefTiposEnvio ON');
+        // DB::unprepared('SET IDENTITY_INSERT RefTiposEnvio ON');
         DB::table('RefTiposEnvio')->insert($this->data());
-        DB::unprepared('SET IDENTITY_INSERT RefTiposEnvio OFF');
+        // DB::unprepared('SET IDENTITY_INSERT RefTiposEnvio OFF');
     }
 
     public function data()
     {
         return [
             [
-                "IdTipoEnvio" => 1,
                 "Codigo" => "R",
                 "Descripcion" => "REFERENCIA"
             ],
             [
-                "IdTipoEnvio" => 2,
                 "Codigo" => "C",
                 "Descripcion" => "CONTRAREFERENCIA"
             ],

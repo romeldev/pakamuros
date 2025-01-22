@@ -5,15 +5,18 @@ namespace Modules\Common\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Modules\Common\Models\CondicionTrabajo as ModelsCondicionTrabajo;
 use Modules\Maestro\Models\TipoSexo;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class Empleado extends ModelSIGH
+class Empleado extends ModelSIGH implements JWTSubject
 {
-    protected $table = 'Empleados';
+    protected $table = 'sigh.dbo.Empleados';
 
     protected $primaryKey = 'IdEmpleado';
 
@@ -22,6 +25,7 @@ class Empleado extends ModelSIGH
         'ApellidoMaterno',
         'Nombres',
         'IdCondicionTrabajo',
+        'IdRegimenLaboral',
         'IdTipoEmpleado',
         'DNI',
         'CodigoPlanilla',
@@ -59,10 +63,12 @@ class Empleado extends ModelSIGH
         'IdTipoSexo',
 
         'NroDocumento', // (new)
+        'api_token', // (new)
     ];
 
     protected $casts = [
         'IdCondicionTrabajo' => 'integer',
+        'IdRegimenLaboral' => 'integer',
         'IdTipoEmpleado' => 'integer',
         'loginEstado' => 'integer',
         'idTipoDestacado' => 'integer',
@@ -86,12 +92,48 @@ class Empleado extends ModelSIGH
         'IdTipoSexo' => 'integer',
     ];
 
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims()
+    {
+        return [];
+    }
+
+    public function getIdAttribute()
+    {
+        return $this->IdEmpleado;
+    }
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdEmpleado,
                 'text'  => $item->ApellidosNombres,
+            ];
+        });
+    }
+
+    public function scopeDisplaySelectHis($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEmpleado,
+                'text'  => $item->ApellidosNombres,
+                'Empleado'  => [
+                    'IdEmpleado' => $item->IdEmpleado,
+                    'Empleado' => $item->ApellidosNombres,
+                    'IdSexo' => $item->IdTipoSexo,
+                    'NumeroDocumento' => $item->NroDocumento,
+                    'IdTipoDocumento' => $item->idTipoDocumento,
+                    'IdPais' => $item->pais,
+                    'IdTipoEmpleado' => $item->IdTipoEmpleado,
+                    'IdCondicion' => $item->IdCondicionTrabajo,
+                    'FechaNacimiento' => $item->FechaNacimiento,
+                ]
             ];
         });
     }
@@ -122,9 +164,12 @@ class Empleado extends ModelSIGH
 
     public function condicionEmpleado()
     {
-        return $this->belongsTo(CondicionTrabajo::class, 'IdCondicionTrabajo', 'IdCondicionTrabajo')->withDefault();
+        return $this->belongsTo(CondicionTrabajo::class, 'IdCondicionTrabajo', 'IdCondicionTrabajo');
     }
-
+    public function tipoRegimen()
+    {
+        return $this->belongsTo(RegimenLaboral::class, 'IdRegimenLaboral', 'IdRegimenLaboral');
+    }
     public function tipoDocumento()
     {
         return $this->belongsTo(DocIdentidad::class, 'idTipoDocumento', 'IdDocIdentidad')->withDefault();
@@ -158,6 +203,16 @@ class Empleado extends ModelSIGH
     public function tipoSexo()
     {
         return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+    }
+
+    public function docIdentidad()
+    {
+        return $this->belongsTo(DocIdentidad::class, 'idTipoDocumento', 'IdDocIdentidad')->withDefault();
+    }
+
+    public function paiss()
+    {
+        return $this->belongsTo(Pais::class, 'pais', 'IdPais');
     }
 
     public function syncImage()
@@ -197,6 +252,7 @@ class Empleado extends ModelSIGH
         $this->idTipoDocumento = $request->IdTipoDocumento;
         $this->IdTipoEmpleado = $request->IdTipoEmpleado;
         $this->IdCondicionTrabajo = $request->IdCondicionTrabajo;
+        $this->IdRegimenLaboral = $request->IdRegimenLaboral;
         $this->idTipoDestacado = $request->IdTipoDestacado;
         $this->FechaNacimiento = $request->FechaNacimiento;
         $this->correo = $request->Correo;
@@ -211,6 +267,7 @@ class Empleado extends ModelSIGH
         if($isNew){
             $this->esActivo = true;
             $this->AccedeVWeb = true;
+            $this->api_token = Str::random(60);
             $this->FechaIngreso = now();
             $this->FechaAlta = now();
 

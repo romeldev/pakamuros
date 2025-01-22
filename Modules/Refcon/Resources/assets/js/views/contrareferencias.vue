@@ -3,7 +3,7 @@
 </template>
 
 <script>
-import Contrareferencias from '../components/ContraReferencia/Index.vue';
+import Contrareferencias from '../components/Contrareferencia/Index.vue';
 export default {
     components: {
         Contrareferencias

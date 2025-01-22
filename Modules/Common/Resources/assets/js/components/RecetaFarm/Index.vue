@@ -24,8 +24,8 @@
             :diagnosticos="diagnosticos"
             @generaTicket="$refs.ResourceList.generaTicket($event)"
             @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)"
-
-            :IdFarmacia="IdFarmacia"
+            :IdServicio="IdServicio"
+            :IdFarmacia="IdFarmacia" 
         />
     </div>
 </template>
