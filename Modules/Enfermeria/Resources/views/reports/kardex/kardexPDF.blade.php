@@ -6,95 +6,167 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Module Enfermeria</title>
-    <link href="{{ mix('css/style_pdf_print.css') }}" rel="stylesheet">
-
-    {{-- Laravel Mix - CSS File --}}
-    {{-- <link rel="stylesheet" href="{{ mix('css/enfermeria.css') }}"> --}}
+    {!! cssInLine('css/style_pdf_print.css') !!}
+    {{-- <link href="{{ mix('css/style_pdf_print.css') }}" rel="stylesheet"> --}}
 
 </head>
 
 <body>
     <table width="100%">
-        <tbody>
-            {{-- PACIENTE --}}
-            <tr>
-                <th class="border-box">APELLIDO PATERNO</th>
-                <th class="border-box">APELLIDO MATERNO</th>
-                <th class="border-box">NOMBRES</th>
-                <th class="border-box">EDAD</th>
-                <th class="border-box">PESO</th>
-                <th class="border-box">GRUPO SANGUINEO Y FACTOR</th>
-                <th class="border-box">FECHA INGRESO</th>
-                <th class="border-box">HORA INGRESO</th>
-            </tr>
-            <tr>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->Atencion->Paciente->ApellidoPaterno}}</td>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->Atencion->Paciente->ApellidoMaterno}}</td>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->Atencion->Paciente->Nombres}}</td>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->Atencion->Paciente->EdadText}}</td>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->Atencion->AtencionCe->TriajePeso}}</td>
-                <td class="border-box" style="text-transform: uppercase;">
-                    {{$kardex->Atencion->Paciente->GrupoSanguineoCalc}}
-                    {{$kardex->Atencion->Paciente->FactorRhCalc}}
-                </td>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->Atencion->FechaIngreso->format('d-m-Y')}}</td>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->Atencion->HoraIngreso}}</td>
-            </tr>
-            {{-- ATENCION --}}
-            <tr>
-                <th class="border-box">UPSS</th>
-                <th class="border-box">SERVICIO</th>
-                <th class="border-box">PISO</th>
-                <th class="border-box">N°CAMA</th>
-                <th class="border-box">N°HC</th>
-                <th class="border-box">TIPO DE SEGURO</th>
-                <th class="border-box">NRO DE SEGURO</th>
-                <th class="border-box"></th>
-            </tr>
-            <tr>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->Servicio->Especialidad->Nombre}}</td>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->Servicio->Nombre}}</td>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->Piso}}</td>
-                <td class="border-box" style="text-transform: uppercase;"></td>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->Atencion->Paciente->NroDocumento}}</td>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->FuenteFinanciamiento->Descripcion }}</td>
-                <td class="border-box" style="text-transform: uppercase;">{{$kardex->CodigoAsegurado }}</td>
-                <td class="border-box" style="text-transform: uppercase;"></td>
-            </tr>
-            {{-- DIAGNOSTICOS --}}
-            <tr>
-                <th class="border-box" colspan="2">DIAGNOSTICO MÉDICO</th>
-                <th class="border-box" colspan="2">DIAGNOSTICO ENFERMERIA</th>
-                <th class="border-box text-center" colspan="5">GRADO DE DEPENDENCIA</th>
-            </tr>
-            <tr>
-                <td class="border-box" style="text-transform: uppercase;">
-                    {{ $kardex->Diagnosticos->map(function($medicamento){
+        {{-- PACIENTE --}}
+        <tr>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+            <th width="5%"></th>
+        </tr>
+        <tr>
+            <th colspan="3" class="border-box">APELLIDO PATERNO</th>
+            <th colspan="3" class="border-box">APELLIDO MATERNO</th>
+            <th colspan="3" class="border-box">NOMBRES</th>
+            <th colspan="2" class="border-box">EDAD</th>
+            <th colspan="2" class="border-box">PESO</th>
+
+            <th colspan="3" class="border-box">GRUPO SANGUINEO Y FACTOR</th>
+            <th colspan="2" class="border-box">FECHA INGRESO</th>
+            <th colspan="2" class="border-box">HORA INGRESO</th>
+        </tr>
+        <tr>
+            <td colspan="3" class="border-box  text-center" style="text-transform: uppercase;">
+                {{ $kardex->Atencion->Paciente->ApellidoPaterno }}</td>
+            <td colspan="3" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->Atencion->Paciente->ApellidoMaterno }}</td>
+            <td colspan="3" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->Atencion->Paciente->Nombres }}
+            </td>
+            <td colspan="2" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->Atencion->Paciente->EdadText }}
+            </td>
+            <td colspan="2" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->Atencion->AtencionCe->TriajePeso }}</td>
+            <td colspan="3" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->Atencion->Paciente->GrupoSanguineoCalc }}
+                {{ $kardex->Atencion->Paciente->FactorRhCalc }}
+            </td>
+            <td colspan="2" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->Atencion->FechaIngreso->format('d-m-Y') }}</td>
+            <td colspan="2" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->Atencion->HoraIngreso }}</td>
+        </tr>
+        <tr>
+            <th colspan="3" class="border-box">UPSS</th>
+            <th colspan="3" class="border-box">SERVICIO</th>
+            <th class="border-box">PISO</th>
+            <th class="border-box">N°CAMA</th>
+            <th colspan="4" class="border-box">N°HC</th>
+            <th colspan="4" class="border-box">TIPO DE SEGURO</th>
+            <th colspan="4" class="border-box">NRO DE SEGURO</th>
+        </tr>
+        <tr>
+            <td colspan="3" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->Servicio->Especialidad->Nombre }}
+            </td>
+            <td colspan="3" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->Servicio->Nombre }}
+            </td>
+            <td class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->Piso }}</td>
+            <td class="border-box text-center" style="text-transform: uppercase;">
+            </td>
+
+            <td colspan="4" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->Atencion->Paciente->NroDocumento }}</td>
+            <td colspan="4" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->FuenteFinanciamiento->Descripcion }}</td>
+            <td colspan="4" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->CodigoAsegurado }}</td>
+        </tr>
+        <tr>
+            <th colspan="6" class="border-box">DIAGNOSTICO MÉDICO</th>
+            <th colspan="6" class="border-box">DIAGNOSTICO ENFERMERIA</th>
+            <th colspan="8" class="border-box">GRADO DE DEPENDENCIA</th>
+        </tr>
+        <tr>
+            <td colspan="6" class="border-box" style="text-transform: uppercase;">
+                {{ $kardex->Diagnosticos->map(function ($medicamento) {
                         return "($medicamento->CodigoCIE10) $medicamento->Descripcion";
                     })->implode(', ') }}
-                </td>
-                <td class="border-box" style="text-transform: uppercase;">
-                    {{ collect($kardex->DiagnosticosEnf)->implode(', ') }}
-                </td>
-                <td class="border-box text-center" colspan="6" style="text-transform: uppercase;">{{$kardex->GradoDependencia->Descripcion }}</td>
-            </tr>
-            {{-- SEGUIMIENTO --}}
+            </td>
+            <td colspan="6" class="border-box" style="text-transform: uppercase;">
+                {{ collect($kardex->DiagnosticosEnf)->implode(', ') }}
+            </td>
+            <td colspan="8" class="border-box text-center" style="text-transform: uppercase;">
+                {{ $kardex->GradoDependencia->Descripcion }}</td>
+        </tr>
+        @php($axis_x = [])
+        <tr>
+            <th colspan="8" class="border-box">FECHA INICIO Y SUSPENSION DE TEREAPEUTICA</th>
             @foreach ($kardex->Seguimientos as $key => $row)
-                <tr>
-                    @if ($key == 0)
-                        <th class="border-box" colspan="2">FECHA INICIO Y SUSPENSION DE TEREAPEUTICA</th>
-                    @endif
-                    <td class="border-box">{{$row->FechaApertura->format('d-m-Y')}}</td>
-                </tr>
-                <tr>
-                    @if ($key == 0)
-                        <th class="border-box" colspan="2">DIETA</th>
-                    @endif
-                    <td class="border-box">{{$row->Dieta}}</td>
-                </tr>
+                @php($axis_x[$key] = $row)
+                <td colspan="3" class="border-box text-center">{{ $row->FechaApertura->format('d-m-Y') }}</td>
             @endforeach
-        </tbody>
+        </tr>
+        <tr>
+            <th colspan="8" class="border-box">DIETA</th>
+            @foreach ($kardex->Seguimientos as $row)
+                <td colspan="3" class="border-box text-center">{{ $row->Dieta }}</td>
+            @endforeach
+        </tr>
+        <tr>
+            <th colspan="5" class="border-box">SOLUCIONES PARENTALES / HEMOPARENTALES</th>
+            <th colspan="1" class="border-box">VIA</th>
+            <th colspan="2" class="border-box">FRECUENCIA</th>
+            <th colspan="12" class="border-box">HORARIO DE ADMINISTRACIÓN</th>
+        </tr>
+        @foreach ($kardex->Soluciones as $row)
+            <tr>
+                <td colspan="5" class="border-box text-center">{{ $row->Solucion }}</td>
+                <td colspan="1" class="border-box text-center">{{ $row->Via->Descripcion }}</td>
+                <td colspan="2" class="border-box text-center">{{ $row->Frecuencia->Descripcion }}</td>
+                @foreach ($axis_x as $seg)
+                    <td colspan="3" class="border-box text-center">
+                        @foreach ($row->Administraciones->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
+                            <div class="admin-width">
+                                @include('enfermeria::reports.kardex.components.administracion', [
+                                    'text' => intToRoman($key + 1),
+                                ])
+                                {{ intToRoman($key + 1) }}
+                            </div>
+                        @endforeach
+                    </td>
+                @endforeach
+            </tr>
+        @endforeach
     </table>
 </body>
 
 </html>
+<style>
+    /* tr th {
+        font-size: 9px;
+        font-weight: bold;
+    } */
+    svg {
+        width: 40;
+        height: 120;
+    }
+    .admin-width {
+        width: 40px;
+    }
+</style>

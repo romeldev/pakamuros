@@ -173,7 +173,20 @@ class KardexController extends Controller
         ]);
         $html = view('enfermeria::reports.kardex.kardexPDF', compact('kardex'))->render();
         // dd($html);
-        return $html;
+        // return $html;
+        // $pdf_config = ["margin_top" => 25, "margin_bottom" => 15];
+        // $pdf = mpdfclass($pdf_config);
+        // $pdf->loadHTML($html);
+        // return $pdf->stream();
+        $pdf = snappy([
+            "title" => "KARDEX ENFERMERIA",
+            "page-size" => "A4",
+            "margin-top" => "7mm",
+            "margin-bottom" => "0mm",
+            "margin-right" => "5mm",
+            "margin-left" => "5mm",
+        ]);
+        return $pdf->loadHTMLRaw($html)->stream();
         dd($kardex->toArray());
     }
 }

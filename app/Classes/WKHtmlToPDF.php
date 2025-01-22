@@ -42,12 +42,11 @@ class WKHtmlToPDF
     public function loadHTML($view)
     {
         return $this->snappy->loadHTML($view->render());
+    }
 
-        /*$file = 'data:image/png;base64,' . base64_encode($image->inline()->getContent());
-        return [
-            'format' => 'image',
-            'file' => $file
-        ];*/
+    public function loadHTMLRaw($html)
+    {
+        return $this->snappy->loadHTML($html);
     }
 
     /**

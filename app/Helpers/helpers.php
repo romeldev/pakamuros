@@ -659,3 +659,8 @@ function eliminarNulos($data) {
     }
     return $data;
 }
+
+function intToRoman(int $num) {
+    $nf = new NumberFormatter('@numbers=roman', NumberFormatter::DECIMAL);
+    return $nf->format($num);
+}
