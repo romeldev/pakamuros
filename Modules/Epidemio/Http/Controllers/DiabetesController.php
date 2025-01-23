@@ -276,7 +276,24 @@ class DiabetesController extends Controller
             "p.DireccionDomicilio",
             "p.Telefono",
             "dts.Descripcion AS TipoSeguro",
-            "ec.Descripcion AS NombreEstCaso"
+            "ec.Descripcion AS NombreEstCaso",
+            "dc.FechaCaptacion",
+            "dc.TiempoEnfAnios",
+            "diabtip.Descripcion AS TipoDiab",
+            "dc.Peso",
+            "dc.Talla",
+            "dc.PerimetroCintura",
+            "dc.NroConsultas",
+            "dc.NroHospi",
+            "dl.Glicemia", "dl.GlicemiaPostPrandial","dl.TTG","dl.HemoGlicolisada","dl.Microalbuminuria","dl.Proteinuria","dl.ColesterolLDL","dl.ColesterolTotal","dl.Trigliceridos",
+            "dl.ColesterolHDL","dl.CreatininaSerica",
+            "ec.Descripcion AS estadosCasos",
+            "dcom.HipertensionArt", "dcom.Obesidad","dcom.Dislipidemia","dcom.Anemia","dcom.HigadoGraso","dcom.EnfTiroidea", "dcom.Tuberculosis",
+            "dcom.Tabaquismo", "dcom.Cancer", "dcom.OtraComorbilidad",
+            "dcomp.Evaluado", "dcomp.NoProliferativa","dcomp.Proliferativa","dcomp.SinAmputacion","dcomp.ConAmputacion","dcomp.Hipoglicemia",
+            "dcomp.Nefropatia","dcomp.EnfIsquemica","dcomp.EnfCerebroVascular","dcomp.EnfArterial",
+            "dt.TratamientoNoMed","dt.Metformina","dt.Sulfolinurea","dt.InhibidoresDPP4","dt.InsulinaHuman","dt.InsulinaAnalogas","dt.Glitazonas",
+            "dt.Glifozinas","dt.Agonistas","dt.OtroTratamiento","dt.TiempoAnios","dt.TiempoMeses","dt.Educacion"
 
         ];
        
@@ -304,6 +321,7 @@ class DiabetesController extends Controller
             ->join("SIGH.dbo.Departamentos as depD", "depD.IdDepartamento", "=", "provD.IdDepartamento")
             ->join("DiabetesTiposSeguros as dts", "dts.IdTipoSeguro", "=", "d.IdTipoSeguro")
             ->join("DiabetesEstadosCasos as ec", "ec.IdEstadoCaso", "=", "dl.IdEstadoCaso")
+            ->join("DiabetesTipos as diabtip", "diabtip.IdTipoDiabetes", "=", "dc.IdTipoDiabetes")
 
 
             ->orderByRaw("d.created_at,d.updated_at");
