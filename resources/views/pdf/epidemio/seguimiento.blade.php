@@ -10,64 +10,64 @@
         <td colspan="4" style="border: 1px solid black; padding: 1px; text-align: left;">
             <img src="{{ imgInline('fua/logo.png') }}" alt="" width="300px">
         </td>
-        <td colspan="8" class="bbr bold dark table-header">DIABETES FICHA DE SEGUIMIENTO </td>
+        <td colspan="8" class="bbr bold dark table-header titulo">DIABETES FICHA DE SEGUIMIENTO </td>
     </tr>
     <tr>
-        <td colspan="4" class="bbr bold dark table-header">Establecimiento</td>
-        <td colspan="4" class="bbr bold dark table-header"> N° H.C</td>
-        <td colspan="4" class="bbr bold dark table-header"> N° de Ficha</td>
+        <td colspan="4" class="bbr bold dark table-header titulo">Establecimiento</td>
+        <td colspan="4" class="bbr bold dark table-header titulo"> N° H.C</td>
+        <td colspan="4" class="bbr bold dark table-header titulo"> N° de Ficha</td>
     </tr>
     @foreach ($records as $record)
         <tr>
-            <td colspan="4" class="bbrl">{{ $record->EESS }}</td>
-            <td colspan="4" class="bbr">{{ $record->NroDocumento }}</td>
-            <td colspan="4" class="bbr"></td>
+            <td colspan="4" class="bbrl contenido">{{ $record->EESS }}</td>
+            <td colspan="4" class="bbr contenido">{{ $record->NroDocumento }}</td>
+            <td colspan="4" class="bbr contenido"></td>
         </tr>
     @endforeach
     <tr>
-        <td colspan="12" class="bbr bold dark table-header">I. Datos del Paciente</td>
+        <td colspan="12" class="bbr bold dark table-header titulo">I. Datos del Paciente</td>
     </tr>
     <tr>
-        <td colspan="4" class="bbr bold dark table-header">Ap. Paterno</td>
-        <td colspan="4" class="bbr bold dark table-header">Ap. Materno</td>
-        <td colspan="4" class="bbr bold dark table-header"> Nombres</td>
+        <td colspan="4" class="bbr bold dark table-header titulo">Ap. Paterno</td>
+        <td colspan="4" class="bbr bold dark table-header titulo">Ap. Materno</td>
+        <td colspan="4" class="bbr bold dark table-header titulo"> Nombres</td>
     </tr>
     @foreach ($records as $record)
         <tr>
-            <td colspan="4" class="bbrl">{{ $record->ApellidoPaterno }}</td>
-            <td colspan="4" class="bbr">{{ $record->ApellidoMaterno }}</td>
-            <td colspan="4" class="bbr">{{ $record->PrimerNombre }} @if ($record->SegundoNombre)
+            <td colspan="4" class="bbrl contenido">{{ $record->ApellidoPaterno }}</td>
+            <td colspan="4" class="bbr contenido">{{ $record->ApellidoMaterno }}</td>
+            <td colspan="4" class="bbr contenido">{{ $record->PrimerNombre }} @if ($record->SegundoNombre)
                     {{ $record->SegundoNombre }}
                 @endif
             </td>
         </tr>
     @endforeach
     <tr>
-        <td colspan="2" class="bbrl bold dark table-header">SEXO</td>
-        <td colspan="2" class="bbr bold dark table-header">FECHA</td>
-        <td colspan="2" class="bbr bold dark table-header">DIA</td>
-        <td colspan="2" class="bbr bold dark table-header">MES</td>
-        <td colspan="2" class="bbr bold dark table-header">AÑO</td>
-        <td colspan="2" class="bbr bold dark table-header">Edad</td>
+        <td colspan="2" class="bbrl bold dark table-header titulo">SEXO</td>
+        <td colspan="2" class="bbr bold dark table-header titulo">FECHA</td>
+        <td colspan="2" class="bbr bold dark table-header titulo">DIA</td>
+        <td colspan="2" class="bbr bold dark table-header titulo">MES</td>
+        <td colspan="2" class="bbr bold dark table-header titulo">AÑO</td>
+        <td colspan="2" class="bbr bold dark table-header titulo">Edad</td>
     </tr>
     <tr>
-        <td colspan="2" class="bbr bold dark table-header">MASCULINO</td>
-        <td colspan="1" class="bbr">
+        <td colspan="2" class="bbr bold dark table-header titulo">MASCULINO</td>
+        <td colspan="1" class="bbr contenido">
             @if ($record->Descripcion == 'Masculino')
                 X
             @else
                 &nbsp;
             @endif
         </td>
-        <td colspan="1" class="bbr bold dark table-header" rowspan="2">FECHA NACIMIENTO</td>
-        <td colspan="2" class="bbr" rowspan="2">{{ $record->DiaNacimiento }}</td>
-        <td colspan="2" class="bbr" rowspan="2">{{ $record->MesNacimiento }}</td>
-        <td colspan="2" class="bbr" rowspan="2">{{ $record->AnoNacimiento }}</td>
-        <td colspan="2" class="bbr" rowspan="2">{{ $record->Edad }}</td>
+        <td colspan="1" class="bbr bold dark table-header titulo" rowspan="2">FECHA NACIMIENTO</td>
+        <td colspan="2" class="bbr contenido" rowspan="2">{{ $record->DiaNacimiento }}</td>
+        <td colspan="2" class="bbr contenido" rowspan="2">{{ $record->MesNacimiento }}</td>
+        <td colspan="2" class="bbr contenido" rowspan="2">{{ $record->AnoNacimiento }}</td>
+        <td colspan="2" class="bbr contenido" rowspan="2">{{ $record->Edad }}</td>
     </tr>
     <tr>
-        <td colspan="2" class="bbr bold dark table-header">FEMENINO</td>
-        <td colspan="1" class="bbr">
+        <td colspan="2" class="bbr bold dark table-header contenido">FEMENINO</td>
+        <td colspan="1" class="bbr contenido">
             @if ($record->Descripcion == 'Femenino')
                 X
             @else
@@ -76,458 +76,437 @@
         </td>
     </tr>
     <tr>
-        <td colspan="4" class="bbr bold dark table-header">TDI</td>
-        <td colspan="8" class="bbr bold dark table-header">N° DOCUMENTO DE IDENTIDAD</td>
+        <td colspan="4" class="bbr bold dark table-header titulo">TDI</td>
+        <td colspan="8" class="bbr bold dark table-header titulo">N° DOCUMENTO DE IDENTIDAD</td>
     </tr>
     <tr>
-        <td colspan="4" class="bbr">{{ $record->NombreDoc }}</td>
-        <td colspan="8" class="bbr">{{ $record->NroDocumento }}</td>
+        <td colspan="4" class="bbr contenido">{{ $record->NombreDoc }}</td>
+        <td colspan="8" class="bbr contenido">{{ $record->NroDocumento }}</td>
     </tr>
     <tr>
-        <td colspan="4" class="bbr bold dark table-header">GRADO DE INSTRUCCIÓN</td>
-        <td colspan="4" class="bbr bold dark table-header">ETNIA</td>
-        <td colspan="4" class="bbr bold dark table-header">IDIOMA</td>
+        <td colspan="4" class="bbr bold dark table-header titulo">GRADO DE INSTRUCCIÓN</td>
+        <td colspan="4" class="bbr bold dark table-header titulo">ETNIA</td>
+        <td colspan="4" class="bbr bold dark table-header titulo">IDIOMA</td>
     </tr>
     <tr>
-        <td colspan="4" class="bbrl">{{ $record->GradoI }}</td>
-        <td colspan="4" class="bbr">{{ $record->desetni }}</td>
-        <td colspan="4" class="bbr">{{ $record->Lengua }}</td>
+        <td colspan="4" class="bbrl contenido">{{ $record->GradoI }}</td>
+        <td colspan="4" class="bbr contenido">{{ $record->desetni }}</td>
+        <td colspan="4" class="bbr contenido">{{ $record->Lengua }}</td>
     </tr>
     <tr>
-        <td colspan="3" class="bbr bold dark table-header">PAIS</td>
-        <td colspan="3" class="bbr bold dark table-header">DEPARTAMENTO</td>
-        <td colspan="3" class="bbr bold dark table-header">PROVINCIA</td>
-        <td colspan="3" class="bbr bold dark table-header">DISTRITO</td>
+        <td colspan="3" class="bbr bold dark table-header titulo">PAIS</td>
+        <td colspan="3" class="bbr bold dark table-header titulo">DEPARTAMENTO</td>
+        <td colspan="3" class="bbr bold dark table-header titulo">PROVINCIA</td>
+        <td colspan="3" class="bbr bold dark table-header titulo">DISTRITO</td>
     </tr>
     <tr>
-        <td colspan="3" class="bbrl">{{ $record->NombrePais }}</td>
-        <td colspan="3" class="bbr">{{ $record->NombreDep }}</td>
-        <td colspan="3" class="bbr">{{ $record->NombreProv }}</td>
-        <td colspan="3" class="bbr">{{ $record->NombreDis }}</td>
+        <td colspan="3" class="bbrl contenido">{{ $record->NombrePais }}</td>
+        <td colspan="3" class="bbr contenido">{{ $record->NombreDep }}</td>
+        <td colspan="3" class="bbr contenido">{{ $record->NombreProv }}</td>
+        <td colspan="3" class="bbr contenido">{{ $record->NombreDis }}</td>
     </tr>
     <tr>
-        <td colspan="3" class="bbr bold dark table-header">PAIS</td>
-        <td colspan="3" class="bbr bold dark table-header">DEPARTAMENTO</td>
-        <td colspan="3" class="bbr bold dark table-header">PROVINCIA</td>
-        <td colspan="3" class="bbr bold dark table-header">DISTRITO</td>
+        <td colspan="3" class="bbr bold dark table-header titulo">PAIS</td>
+        <td colspan="3" class="bbr bold dark table-header titulo">DEPARTAMENTO</td>
+        <td colspan="3" class="bbr bold dark table-header titulo">PROVINCIA</td>
+        <td colspan="3" class="bbr bold dark table-header titulo">DISTRITO</td>
     </tr>
     <tr>
-        <td colspan="3" class="bbrl">{{ $record->PaisDom }}</td>
-        <td colspan="3" class="bbr">{{ $record->DepartamentoDom }}</td>
-        <td colspan="3" class="bbr">{{ $record->ProvinciaDom }}</td>
-        <td colspan="3" class="bbr">{{ $record->DistritoDom }}</td>
+        <td colspan="3" class="bbrl contenido">{{ $record->PaisDom }}</td>
+        <td colspan="3" class="bbr contenido">{{ $record->DepartamentoDom }}</td>
+        <td colspan="3" class="bbr contenido">{{ $record->ProvinciaDom }}</td>
+        <td colspan="3" class="bbr contenido">{{ $record->DistritoDom }}</td>
     </tr>
     <tr>
-        <td colspan="4" class="bbr bold dark table-header">DIRECCIÓN</td>
-        <td colspan="4" class="bbr bold dark table-header">TELEFONO FIJO</td>
-        <td colspan="4" class="bbr bold dark table-header">CELULAR</td>
+        <td colspan="4" class="bbr bold dark table-header titulo">DIRECCIÓN</td>
+        <td colspan="4" class="bbr bold dark table-header titulo">TELEFONO FIJO</td>
+        <td colspan="4" class="bbr bold dark table-header titulo">CELULAR</td>
     </tr>
     <tr>
-        <td colspan="4" class="bbrl">{{ $record->DireccionDomicilio }}</td>
-        <td colspan="4" class="bbr"></td>
-        <td colspan="4" class="bbr">{{ $record->Telefono }}</td>
+        <td colspan="4" class="bbrl contenido">{{ $record->DireccionDomicilio }}</td>
+        <td colspan="4" class="bbr contenido"></td>
+        <td colspan="4" class="bbr contenido">{{ $record->Telefono }}</td>
     </tr>
     <tr>
-        <td colspan="12" class="bbr bold dark table-header">TIPO DE SEGURO DE SALUD</td>
+        <td colspan="12" class="bbr bold dark table-header titulo">TIPO DE SEGURO DE SALUD</td>
 
     </tr>
-
     <tr>
-        <td colspan="12" class="bbr">{{ $record->TipoSeguro }}</td>
+        <td colspan="12" class="bbr contenido">{{ $record->TipoSeguro }}</td>
     </tr>
-
 
     <!-- Fila para IV. Comorbilidad, V. Complicaciones, VI. Tratamiento y VII. Resultados -->
     <tr>
-        <td colspan="3" class="bbr bold dark table-header">II. Fecha de Catación</td>
-        <td colspan="3" class="bbr bold dark table-header">{{ $record->FechaCaptacion }}</td>
-        <td colspan="6" class="bbr bold dark table-header">III. Datos de Laboratorio</td>
+        <td colspan="3" class="bbr bold dark table-header titulo">II. Fecha de Catación</td>
+        <td colspan="3" style="font-size: 20px;">{{ $record->FechaCaptacion }}</td>
+        <td colspan="6" class="bbr bold dark table-header titulo">III. Datos de Laboratorio</td>
     </tr>
     <!-- Fila para contenido de IV. Comorbilidad y V. Complicaciones -->
     <tr>
-        <td colspan="6" class="bbr bold dark" style="text-align: left; padding-left: 10px; background-color: #f0f0f0;">
+        <td colspan="6" class="bbr bold dark"
+            style="text-align: left; padding-left: 10px; background-color: #f0f0f0;">
             <!-- Contenido de Comorbilidad -->
-            <strong >Edad (al diagnóstico de diabetes)</strong>
-            <input type="text" style="width: 60px;" value="{{ $record->TiempoEnfAnios }}">
+            <strong class="complicaciones">Edad (al diagnóstico de diabetes)</strong>
+            <input type="text" class="casilleroD" value="{{ $record->TiempoEnfAnios }}">
             <br>
-            <strong>Tipo de diabetes:</strong>
+            <strong class="complicaciones">Tipo de diabetes:</strong>
             <ul class="custom-list">
-                <li>{{ $record->TipoDiab }}</li>
+                <li style="font-size: 22px">{{ $record->TipoDiab }}</li>
             </ul>
-
         </td>
+
         <td colspan="6" rowspan="2" class="general-style">
-            
+
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Gilcemia (ayunas)</td>
-                    <td ><input type="text" style="width: 30px;"  value="{{ $record->Glicemia }}"></td>
-                    <td class="medidas-style">mg/dL</td>
+                    <td class="contenidocasillero"> Gilcemia (ayunas)</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->Glicemia }}"></td>
+                    <td class="medidas-style contenido">mg/dL</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Gilcemia Post Prandial</td>
-                    <td ><input type="text" style="width: 30px;" value="{{ $record->GlicemiaPostPrandial }}"></td>
-                    <td class="medidas-style">mg/dL</td>
+                    <td class="contenidocasillero">Gilcemia Post Prandial</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->GlicemiaPostPrandial }}"></td>
+                    <td class="medidas-style contenido">mg/dL</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">TTG (2 horas)</td>
-                    <td ><input type="text" style="width: 30px;" value="{{ $record->TTG }}"></td>
-                    <td class="medidas-style">mg/dL</td>
+                    <td class="contenidocasillero">TTG (2 horas)</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->TTG }}"></td>
+                    <td class="medidas-style contenido">mg/dL</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Hemoglobina Glicosilada</td>
-                    <td ><input type="text" style="width: 30px;" value="{{ $record->HemoGlicolisada }}"></td>
-                    <td class="medidas-style">%</td>
+                    <td class="contenidocasillero">Hemoglobina Glicosilada</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->HemoGlicolisada }}"></td>
+                    <td class="medidas-style contenido">%</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Microalbuminuria</td>
-                    <td ><input type="text" style="width: 30px;" value="{{ $record->Microalbuminuria }}"></td>
-                    <td class="medidas-style">mg/24 horas</td>
+                    <td class="contenidocasillero">Microalbuminuria</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->Microalbuminuria }}"></td>
+                    <td class="medidas-style contenido">mg/24 horas</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Proteinuria (24 h)</td>
-                    <td ><input type="text" style="width: 30px;" value="{{ $record->Proteinuria }}"></td>
-                    <td class="medidas-style">g/24 horas</td>
+                    <td class="contenidocasillero">Proteinuria (24 h)</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->Proteinuria }}"></td>
+                    <td class="medidas-style contenido">g/24 horas</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Colesterol LDL</td>
-                    <td ><input type="text" style="width: 30px;" value="{{ $record->ColesterolLDL }}"></td>
-                    <td class="medidas-style"> g/24 horas</td>
+                    <td class="contenidocasillero">Colesterol LDL</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->ColesterolLDL }}"></td>
+                    <td class="medidas-style contenido"> g/24 horas</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Colesterol Total </td>
-                    <td ><input type="text" style="width: 30px;"  value="{{ $record->ColesterolTotal }}"></td>
-                    <td class="medidas-style">mg/dL</td>
+                    <td class="contenidocasillero">Colesterol Total </td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->ColesterolTotal }}"></td>
+                    <td class="medidas-style contenido">mg/dL</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Triglicéridos </td>
-                    <td ><input type="text" style="width: 30px;" value="{{ $record->Trigliceridos }}"></td>
-                    <td class="medidas-style">mg/dL</td>
+                    <td class="contenidocasillero">Triglicéridos </td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->Trigliceridos }}"></td>
+                    <td class="medidas-style contenido">mg/dL</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Colesterol HDL </td>
-                    <td ><input type="text" style="width: 30px;" value="{{ $record->ColesterolHDL }}"></td>
-                    <td class="medidas-style">mg/dL</td>
+                    <td class="contenidocasillero">Colesterol HDL </td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->ColesterolHDL }}"></td>
+                    <td class="medidas-style contenido">mg/dL</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Creatinina sérica </td>
-                    <td ><input type="text" style="width: 30px;" value="{{ $record->CreatininaSerica }}"></td>
-                    <td class="medidas-style"> mg/dL</td>
+                    <td class="contenidocasillero">Creatinina sérica </td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->CreatininaSerica }}"></td>
+                    <td class="medidas-style contenido"> mg/dL</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Cociente albúminacreatinina </td>
-                    <td ><input type="text" style="width: 30px;"></td>
-                    <td class="medidas-style">mg albúmina/gramo de creatinuria</td>
+                    <td class="contenidocasillero">Cociente albúminacreatinina </td>
+                    <td><input type="text" class="casilleroD"></td>
+                    <td class="medidas-style contenido">mg albúmina/gramo de creatinuria</td>
                 </tr>
-    
                 <tr>
-                    <td class="general-style">Estado del caso al momento de la consulta</td>
-                </tr>
-          
-                <tr>
-                    <td class="custom-list">
-                        <ul class="custom-list">
-                            <li>{{ $record->estadosCasos }}</li>
-                        </ul>
+                    <td class="general-style complicaciones"
+                        style="text-align: left; vertical-align: top; line-height: 1.5;">
+                        Estado del caso al momento de la consulta<br>
+                        <span style="font-weight: normal;">• {{ $record->estadosCasos }}</span>
                     </td>
                 </tr>
-                
             </table>
-            <!-- Contenido de Complicaciones -->
-        
         </td>
-    </tr> 
-    
+    </tr>
+
     <tr>
-        <td colspan="6" class="bbr bold dark"  style="border: 1px solid black;">
+        <td colspan="6" class="bbr bold dark" style="border: 1px solid black;">
             <!-- Tabla de datos de laboratorio -->
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Peso corporal</td>
-                    <td><input type="text" style="width: 30px;" value="{{ $record->Peso }}"></td>
-                    <td class="medidass-style">Kg</td>
+                    <td class="contenidocasillero"> Peso corporal</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->Peso }}"></td>
+                    <td class="medidass-style contenido">Kg</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Talla</td>
-                    <td><input type="text" style="width: 30px;" value="{{ $record->Talla }}"></td>
-                    <td class="medidass-style">m</td>
+                    <td class="contenidocasillero"> Talla</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->Talla }}"></td>
+                    <td class="medidass-style contenido">m</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">Perímetro de cintura</td>
-                    <td><input type="text" style="width: 30px;" value="{{ $record->PerimetroCintura }}"></td>
-                    <td class="medidass-style">cm</td>
+                    <td class="contenidocasillero"> Perímetro de cintura</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->PerimetroCintura }}"></td>
+                    <td class="medidass-style contenido">cm</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;">PA sistólica</td>
-                    <td><input type="text" style="width: 30px;"></td>
-                    <td class="medidass-style"> mm Hg</td>
+                    <td class="contenidocasillero"> PA sistólica</td>
+                    <td><input type="text" class="casilleroD"></td>
+                    <td class="medidass-style contenido"> mm Hg</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  ">PA diastólica</td>
-                    <td><input type="text" style="width: 30px;"></td>
-                    <td class="medidass-style"> mm Hg</td>
+                    <td class="contenidocasillero"> PA diastólica</td>
+                    <td><input type="text" class="casilleroD"></td>
+                    <td class="medidass-style contenido"> mm Hg</td>
                 </tr>
 
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;"><strong>Número de consultas (últimos 12
+                    <td style="text-align: left; padding-left: 10px; font-size: 22px"><strong>Número de consultas
+                            (últimos 12
                             meses)</strong></td>
                     <td>
-                        <input type="text" style="width: 30px;" value="{{ $record->NroConsultas }}">
+                        <input type="text" class="casilleroD" value="{{ $record->NroConsultas }}">
                         <!-- Texto dentro del casillero -->
                     </td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;"><strong>Número de hospitalizaciones (últimos 12
+                    <td style="text-align: left; padding-left: 10px; font-size: 22px"><strong>Número de
+                            hospitalizaciones (últimos 12
                             meses)</strong></td>
                     <td>
-                        <input type="text" style="width: 30px;" value="{{ $record->NroHospi }}">
+                        <input type="text" class="casilleroD" value="{{ $record->NroHospi }}">
                         <!-- Texto dentro del casillero -->
                     </td>
                 </tr>
             </table>
         </td>
     </tr>
-    
+
     <!-- Fila para IV. Comorbilidad, V. Complicaciones, VI. Tratamiento y VII. Resultados -->
     <tr>
-        <td colspan="6" class="bbr bold dark table-header">IV. Comorbilidad</td>
-        <td colspan="6" class="bbr bold dark table-header">V. Complicaciones</td>
+        <td colspan="6" class="bbr bold dark table-header titulo">IV. Comorbilidad</td>
+        <td colspan="6" class="bbr bold dark table-header titulo">V. Complicaciones</td>
     </tr>
     <!-- Fila para contenido de IV. Comorbilidad y V. Complicaciones -->
     <tr>
-        <td colspan="6" class="bbr bold dark" style="text-align: left; padding-left: 10px; border: 1px solid black; ">
-         
+        <td colspan="6" class="bbr bold dark"
+            style="text-align: left; padding-left: 10px; border: 1px solid black; ">
+
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
-                    <td style="text-align: left; ">• Hipertensión arterial</td>
+                    <td class="contenidocasillero">• Hipertensión arterial</td>
                     <td style="padding-right: 200px; ">
-                        <input type="text" style="width: 20px;"  value="{{ $record->HipertensionArt == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; "> • Hipertensión obesidad</td>
-                    <td style="padding-right: 200px; "><input type="text" style="width: 20PX;"  value="{{ $record->Obesidad == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; "> • Dislipidemia</td>
-                    <td style="padding-right: 200px; "><input type="text" style="width: 20PX;" value="{{ $record->Dislipidemia == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; "> • Anemia</td>
-                    <td style="padding-right: 200px; "><input type="text" style="width: 20PX;" value="{{ $record->Anemia == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left;   "> • Higado graso</td>
-                    <td style="padding-right: 200px; "><input type="text" style="width: 20PX;"  value="{{ $record->HigadoGraso == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left;   "> • Enf. Tiroidea</td>
-                    <td style="padding-right: 200px;"><input type="text" style="width: 20PX;" value="{{ $record->EnfTiroidea == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left;   "> • Tuberculosis</td>
-                    <td style="padding-right: 200px; "><input type="text" style="width: 20PX;" value="{{ $record->Tuberculosis == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left;   ">• Fuma actualmente</td>
-                    <td style="padding-right: 200px; "><input type="text" style="width: 20PX;" value="{{ $record->Tabaquismo == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left;   ">• Cáncer</td>
-                    <td style="padding-right: 200px; "><input type="text" style="width: 20PX;"  value="{{ $record->Cancer == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left;   ">• Tipo de Cáncer</td>
-                    <td style="padding-right: 200px; "><input type="text" style="width: 20PX;"></td>
-                </tr>
-                {{-- <tr>
-                    <td style="text-align: left;   ">• Otra</td>
-                    <td><input type="text" style="width: 60px;"  value="{{ $record->OtraComorbilidad }}"></td>
-                </tr> --}}
-                <tr>
-                    <td style="text-align: left;  vertical-align: bottom;">• Otra</td>
-                    <td style="border-bottom: 1px solid #000; padding-right: 200px;">
-                        <span>{{ $record->OtraComorbilidad }}</span>
+                        <input type="text" class="casilleroD"
+                            value="{{ $record->HipertensionArt == 1 ? 'X' : '' }}">
                     </td>
                 </tr>
-               
-             
-            </table>
-
+                <tr>
+                    <td class="contenidocasillero"> • Hipertensión obesidad</td>
+                    <td style="padding-right: 200px; "><input type="text" class="casilleroD"
+                            value="{{ $record->Obesidad == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="contenidocasillero"> • Dislipidemia</td>
+                    <td style="padding-right: 200px; "><input type="text" class="casilleroD"
+                            value="{{ $record->Dislipidemia == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="contenidocasillero"> • Anemia</td>
+                    <td style="padding-right: 200px; "><input type="text" class="casilleroD"
+                            value="{{ $record->Anemia == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="contenidocasillero"> • Higado graso</td>
+                    <td style="padding-right: 200px; "><input type="text" class="casilleroD"
+                            value="{{ $record->HigadoGraso == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="contenidocasillero"> • Enf. Tiroidea</td>
+                    <td style="padding-right: 200px;"><input type="text" class="casilleroD"
+                            value="{{ $record->EnfTiroidea == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="contenidocasillero"> • Tuberculosis</td>
+                    <td style="padding-right: 200px; "><input type="text" class="casilleroD"
+                            value="{{ $record->Tuberculosis == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="contenidocasillero">• Fuma actualmente</td>
+                    <td style="padding-right: 200px; "><input type="text" class="casilleroD"
+                            value="{{ $record->Tabaquismo == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="contenidocasillero">• Cáncer</td>
+                    <td style="padding-right: 200px; "><input type="text" class="casilleroD"
+                            value="{{ $record->Cancer == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="contenidocasillero">• Tipo de Cáncer</td>
+                    <td style="padding-right: 200px; "><input type="text" class="casilleroD"></td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; vertical-align: top; font-size: 22px; padding-left: 10px; ">
+                        • Otra: <br>
+                        <span
+                            style=" text-transform: capitalize;  border-bottom: 1.5px solid #000; padding-left: 20px; font-size: 22px">
+                            {{ ucfirst(strtolower($record->OtraComorbilidad)) }}
+                        </span>
+                    </td>
+                </tr>
+            </table><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
         </td>
-        <td colspan="6" class="bbr bold dark" style="text-align: left; padding-left: 10px; border: 1px solid black;">
 
-             
-            {{-- <tr>
-                <td class="general-style">Estado del caso al momento de la consulta</td>
-            </tr>
-      
-            <tr>
-                <td class="custom-list">
-                    <ul class="custom-list">
-                        <li>{{ $record->estadosCasos }}</li>
-                    </ul>
-                </td>
-            </tr> --}}
-            <strong>El Caso fue Evaluado?</strong>
-           
-                <ul class="custom-list">
-                   
-                    <li>
-                        {{ $record->Evaluado == 1 ? ' Si' : 'No' }}
-                    </li>
-                </ul>
-            <strong>Complicación(es) detectada(s) en la evaluación</strong>
- 
+        <td colspan="6" class="bbr bold dark"
+            style="text-align: left; padding-left: 10px; border: 1px solid black;">
+
+            <strong class="complicaciones">El caso fue evaluado?</strong>
+
+            <ul class="custom-list">
+
+                <li class="complicaciones">
+                    {{ $record->Evaluado == 1 ? ' Si' : 'No' }}
+                </li>
+            </ul>
+            <strong class="complicaciones">Complicación(es) detectada(s) en la evaluación</strong>
+
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
-                    <td  style="text-align: left; padding-left: 10px;"> • Polineuropatía</td>
-                    <td><input type="text" style="width: 20px;"  ></td>
+                    <td class="complicaciones"> • Polineuropatía</td>
+                    <td style="padding-right: 100px; "><input type="text" class="casilleroD"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;"> • Retinopatía no proliferativ</td>
-                    <td><input type="text" style="width: 20px;" value="{{ $record->NoProliferativa == 1 ? 'X' : '' }}"></td>
+                    <td class="complicaciones"> • Retinopatía no proliferativ</td>
+                    <td style="padding-right: 100px; "><input type="text" class="casilleroD"
+                            value="{{ $record->NoProliferativa == 1 ? 'X' : '' }}"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;"> • Retinopatía proliferativa</td>
-                    <td><input type="text" style="width: 20px;" value="{{ $record->NoProliferativa == 1 ? 'X' : '' }}"></td>
+                    <td class="complicaciones"> • Retinopatía proliferativa</td>
+                    <td style="padding-right: 100px; "><input type="text" class="casilleroD"
+                            value="{{ $record->NoProliferativa == 1 ? 'X' : '' }}"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;"> • Pie diabético (s/amputaci)</td>
-                    <td><input type="text" style="width: 20px;"  value="{{ $record->SinAmputacion == 1 ? 'X' : '' }}"></td>
+                    <td class="complicaciones"> • Pie diabético (s/amputaci)</td>
+                    <td style="padding-right: 100px; "><input type="text" class="casilleroD"
+                            value="{{ $record->SinAmputacion == 1 ? 'X' : '' }}"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  "> • Pie diabético (c/amputación)</td>
-                    <td><input type="text" style="width: 20px;"  value="{{ $record->ConAmputacion == 1 ? 'X' : '' }}"></td>
+                    <td class="complicaciones"> • Pie diabético (c/amputación)</td>
+                    <td style="padding-right: 100px; "><input type="text" class="casilleroD"
+                            value="{{ $record->ConAmputacion == 1 ? 'X' : '' }}"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  "> • Episodios de hipoglicemia (últimos 6 meses)</td>
-                    <td><input type="text" style="width: 20px;"  value="{{ $record->Hipoglicemia == 1 ? 'X' : '' }}"></td>
+                    <td class="complicaciones"> • Episodios de hipoglicemia (últimos 6 meses)</td>
+                    <td style="padding-right: 100px; "><input type="text" class="casilleroD"
+                            value="{{ $record->Hipoglicemia == 1 ? 'X' : '' }}"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  "> • Cetoacidosis</td>
-                    <td><input type="text" style="width: 20px;"></td>
+                    <td class="complicaciones"> • Cetoacidosis</td>
+                    <td style="padding-right: 100px; "><input type="text" class="casilleroD"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  ">• Nefropatía diabética</td>
-                    <td><input type="text" style="width: 20px;"  value="{{ $record->Nefropatia == 1 ? 'X' : '' }}"></td>
+                    <td class="complicaciones">• Nefropatía diabética</td>
+                    <td style="padding-right: 100px; "><input type="text" class="casilleroD"
+                            value="{{ $record->Nefropatia == 1 ? 'X' : '' }}"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  ">• Enf. Isquémica corazón</td>
-                    <td><input type="text" style="width: 20px;" value="{{ $record->EnfIsquemica == 1 ? 'X' : '' }}"></td>
+                    <td class="complicaciones">• Enf. Isquémica corazón</td>
+                    <td style="padding-right: 100px; "><input type="text" class="casilleroD"
+                            value="{{ $record->EnfIsquemica == 1 ? 'X' : '' }}"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  ">• Enf. Cerebrovascular</td>
-                    <td><input type="text" style="width: 20px;"  value="{{ $record->EnfCerebroVascular == 1 ? 'X' : '' }}"></td>
+                    <td class="complicaciones">• Enf. Cerebrovascular</td>
+                    <td style="padding-right: 100px; "><input type="text" class="casilleroD"
+                            value="{{ $record->EnfCerebroVascular == 1 ? 'X' : '' }}"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  ">• Enf. Arterial periférica</td>
-                    <td><input type="text" style="width: 20px;"  value="{{ $record->EnfArterial == 1 ? 'X' : '' }}"></td>
+                    <td class="complicaciones">• Enf. Arterial periférica</td>
+                    <td style="padding-right: 100px; "><input type="text" class="casilleroD"
+                            value="{{ $record->EnfArterial == 1 ? 'X' : '' }}"></td>
                 </tr>
-             
-            </table>
 
-            
+            </table><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
         </td>
     </tr>
+
     <!-- Fila para VI. Tratamiento y VII. Resultados -->
     <tr>
-        <td colspan="6" class="bbr bold dark table-header">VI. Tratamiento</td>
-        <td colspan="6" class="bbr bold dark table-header">VII. Resultados</td>
+        <td colspan="6" class="bbr bold dark table-header titulo">VI. Tratamiento</td>
+        <td colspan="6" class="bbr bold dark table-header titulo">VII. Resultados</td>
     </tr>
     <!-- Fila para contenido de VI. Tratamiento y VII. Resultados -->
     <tr>
-        <td colspan="6" class="bbr bold dark" style="text-align: left; padding-left: 10px; border: 1px solid black;">
+        <td colspan="6" class="bbr bold dark"
+            style="text-align: left; padding-left: 10px; border: 1px solid black;">
             <!-- Contenido de Tratamiento -->
-              
-            <strong>Tratamiento Medicamentoso</strong><br>
+            <strong class="complicaciones">Tratamiento Medicamentoso</strong><br>
             <ul class="custom-list">
-                   
-                <li>
+
+                <li class="complicaciones">
                     {{ $record->TratamientoNoMed == 1 ? ' Si' : 'No' }}
                 </li>
             </ul>
-            <span>Tipo de Medicamento (seleccione una o mas) </span>
+            <span class="complicaciones">Tipo de Medicamento (seleccione una o mas) </span>
 
- 
+
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
-                    <td  style="text-align: left; padding-left: 10px;"> 1. Metformina</td>
-                    <td><input type="text" style="width: 20px;" value="{{ $record->Metformina == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; padding-left: 10px;"> 2.  Sulfonilureas (Glibenclamida, Glicazida, Glimepirida)</td>
-                    <td><input type="text" style="width: 20px;" value="{{ $record->Sulfolinurea == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; padding-left: 10px;"> 3. Inhibidores DPP-4 (Linagliptina, Sitagliptina, Vildagliptina, Saxagliptina)</td>
-                    <td><input type="text" style="width: 20px;" value="{{ $record->InhibidoresDPP4 == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; padding-left: 10px;"> 4. Insulinas Humanas (Rápida y NPH)</td>
-                    <td><input type="text" style="width: 20px;" value="{{ $record->InsulinaHuman == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; padding-left: 10px;  "> 5. Insulinas análoga</td>
-                    <td><input type="text" style="width: 20px;" value="{{ $record->InsulinaAnalogas == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; padding-left: 10px;  "> 6.  Glitazonas: (Pioglitazona)</td>
-                    <td><input type="text" style="width: 20px;" value="{{ $record->Glitazonas == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; padding-left: 10px;  "> 7.  Glifozinas (Empaglifozina, Dapagliflozin)</td>
-                    <td><input type="text" style="width: 20px;" value="{{ $record->Glifozinas == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; padding-left: 10px;  ">8. Agonistas de receptores GLP 1 </td>
-                    <td><input type="text" style="width: 20px;"  value="{{ $record->Agonistas == 1 ? 'X' : '' }}"></td>
-                </tr>
-                <tr>
-                    <td style="text-align: left; padding-left: 10px;  ">9. Otros</td>
-                    <td><input type="text" style="width: 20px;" value="{{ $record->OtroTratamiento }}"></td>
-                </tr>
-               
-              
-                {{-- <tr>
-                    <td style="text-align: left; padding-left: 10px;"><strong>Tiempo tratamiento años</strong></td> <br>
-                        <input type="text" style="width: 60px;" value="{{ $record->TiempoAnios }}">                 
-                </tr>
-                <tr>
-                    <td style="text-align: left; padding-left: 10px;"><strong>Tiempo tratamiento meses</strong></td> <br>
-                        <input type="text" style="width: 60px;" value="{{ $record->TiempoMeses }}">                 
-                </tr> --}}
-                {{-- <tr>
-                    <td style="text-align: left; padding-left: 10px;"><strong>Recibió educación en diabetes</strong></td> <br>
-
-                    <td>
-                              
-                    <ul class="custom-list">
-                   
-                        <li>
-                            {{ $record->Educacion == 1 ? 'NO' : ($record->Educacion == 2 ? 'SI' : '') }}
-                        </li>
-                    </ul>
+                    <td class="complicaciones"> 1. Metformina</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->Metformina == 1 ? 'X' : '' }}">
                     </td>
-                </tr> --}}
-                {{-- <tr>
-                    <td style="text-align: left; padding-left: 10px;"><strong>Cumplimiento del tratamiento</strong></td> <br>
-                    <strong>-</strong>
-                                        
-                </tr> --}}
-             
+                </tr>
+                <tr>
+                    <td class="complicaciones"> 2. Sulfonilureas (Glibenclamida, Glicazida, Glimepirida)</td>
+                    <td><input type="text" class="casilleroD"
+                            value="{{ $record->Sulfolinurea == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="complicaciones"> 3. Inhibidores DPP-4 (Linagliptina, Sitagliptina, Vildagliptina,
+                        Saxagliptina)</td>
+                    <td><input type="text" class="casilleroD"
+                            value="{{ $record->InhibidoresDPP4 == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="complicaciones"> 4. Insulinas Humanas (Rápida y NPH)</td>
+                    <td><input type="text" class="casilleroD"
+                            value="{{ $record->InsulinaHuman == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="complicaciones"> 5. Insulinas análoga</td>
+                    <td><input type="text" class="casilleroD"
+                            value="{{ $record->InsulinaAnalogas == 1 ? 'X' : '' }}"></td>
+                </tr>
+                <tr>
+                    <td class="complicaciones"> 6. Glitazonas: (Pioglitazona)</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->Glitazonas == 1 ? 'X' : '' }}">
+                    </td>
+                </tr>
+                <tr>
+                    <td class="complicaciones"> 7. Glifozinas (Empaglifozina, Dapagliflozin)</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->Glifozinas == 1 ? 'X' : '' }}">
+                    </td>
+                </tr>
+                <tr>
+                    <td class="complicaciones">8. Agonistas de receptores GLP 1 </td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->Agonistas == 1 ? 'X' : '' }}">
+                    </td>
+                </tr>
+                <tr>
+                    <td class="complicaciones">9. Otros</td>
+                    <td><input type="text" class="casilleroD" value="{{ $record->OtroTratamiento }}">
+                </tr>
+
             </table>
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
                     <td style="text-align: left; padding-right: 20px;">
-                        <strong>Tiempo tratamiento años</strong>
+                        <strong class="complicaciones">Tiempo tratamiento años</strong>
                         <ul class="custom-list">
-                            <li>{{ $record->TiempoAnios }}</li>
+                            <li class="complicaciones">{{ $record->TiempoAnios }}</li>
                         </ul>
                     </td>
                     <td style="text-align: left;">
-                        <strong>Tiempo tratamiento meses</strong>
+                        <strong class="complicaciones">Tiempo tratamiento meses</strong>
                         <ul class="custom-list">
-                            <li>{{ $record->TiempoMeses }}</li>
+                            <li class="complicaciones"> {{ $record->TiempoMeses }}</li>
                         </ul>
                     </td>
                 </tr>
@@ -535,57 +514,58 @@
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
                     <td style="text-align: left; padding-right: 10px;">
-                        <strong>Recibió educación en diabetes</strong>
+                        <strong class="complicaciones">Recibió educación en diabetes</strong>
                         <ul class="custom-list">
-                            <li>{{ $record->Evaluado == 1 ? ' Si' : 'No' }}</li>
+                            <li class="complicaciones">{{ $record->Evaluado == 1 ? ' Si' : 'No' }}</li>
                         </ul>
                     </td>
                     <td style="text-align: left;">
-                        <strong>Cumplimiento del tratamiento</strong>
+                        <strong class="complicaciones">Cumplimiento del tratamiento</strong>
                         <ul class="custom-list">
-                            <li>-</li>
+                            <li class="complicaciones">-</li>
                         </ul>
                     </td>
                 </tr>
             </table>
-      
+
         </td>
-        <td colspan="6" class="bbr bold dark" style="text-align: left; padding-left: 10px; border: 1px solid black;">
-            <strong>Insulinas Análogas</strong>
- 
+        <td colspan="6" class="bbr bold dark"
+            style="text-align: left; padding-left: 10px; border: 1px solid black;">
+            <strong class="complicaciones">Insulinas Análogas</strong>
+
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
-                    <td  style="text-align: left; padding-left: 10px;">De Acción Rápida</td>
-                    
+                    <td class="complicaciones">De Acción Rápida</td>
+
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;"> • Lispro</td>
-                    <td><input type="text" style="width: 20px;"></td>
+                    <td class="complicaciones"> • Lispro</td>
+                    <td><input type="text" class="casilleroD"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;"> • Glulisina</td>
-                    <td><input type="text" style="width: 20px;"></td>
+                    <td class="complicaciones"> • Glulisina</td>
+                    <td><input type="text" class="casilleroD"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;"> • Aspart</td>
-                    <td><input type="text" style="width: 20px;"></td>
+                    <td class="complicaciones"> • Aspart</td>
+                    <td><input type="text" class="casilleroD"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  "> De Acción Prolongada</td>
+                    <td class="complicaciones"> De Acción Prolongada</td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  "> • Degludec</td>
-                    <td><input type="text" style="width: 20px;"></td>
+                    <td class="complicaciones"> • Degludec</td>
+                    <td><input type="text" class="casilleroD"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  "> • Glargina 100</td>
-                    <td><input type="text" style="width: 20px;"></td>
+                    <td class="complicaciones"> • Glargina 100</td>
+                    <td><input type="text" class="casilleroD"></td>
                 </tr>
                 <tr>
-                    <td style="text-align: left; padding-left: 10px;  ">• Glargina 300</td>
-                    <td><input type="text" style="width: 20px;"></td>
+                    <td class="complicaciones">• Glargina 300</td>
+                    <td><input type="text" class="casilleroD"></td>
                 </tr>
-           
+
                 <tr>
                     <td width="30%" style="padding-top: 80px;">
                         <span class="firma">Médico tratante</span>
@@ -594,12 +574,9 @@
                         <span class="firma">CMP</span>
                     </td>
                 </tr>
-            
-           
-                
-             
+
             </table>
-            
+
         </td>
     </tr>
 
@@ -612,6 +589,7 @@
         /* padding-left: 10px;
         font-size: 10px; */
     }
+
     tr {
         font-size: 30px;
 
@@ -674,13 +652,43 @@
         /* Ajusta el tamaño del punto */
         padding-left: 10px;
     }
+
     .firma {
         min-width: 220px;
-            /* background: red; */
-            display: inline-block;
-            border-top: 1px solid black;
-            margin-top: 100px;
-            font-weight: bold;
-            margin-bottom: 30px;
-        }
+        /* background: red; */
+        display: inline-block;
+        border-top: 1px solid black;
+        margin-top: 100px;
+        font-weight: bold;
+        margin-bottom: 30px;
+        font-size: 22px;
+    }
+
+    .complicaciones {
+
+        text-align: left;
+        padding-left: 10px;
+        font-size: 22px;
+    }
+
+    .contenido {
+
+        font-size: 22px;
+    }
+
+    .titulo {
+
+        font-size: 25px;
+    }
+
+    .casilleroD {
+        width: 60px;
+        font-size: 22px;
+    }
+
+    .contenidocasillero {
+        text-align: left;
+        padding-left: 10px;
+        font-size: 22px
+    }
 </style>
