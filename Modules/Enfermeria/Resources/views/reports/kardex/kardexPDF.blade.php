@@ -262,7 +262,7 @@
                 @endforeach
             @endforeach
         </tr>
-        @include('enfermeria::reports.kardex.components.intervenciones', ['kardex' => $kardex])
+        @include('enfermeria::reports.kardex.components.intervenciones', ['kardex' => $kardex, 'axis_x' => $axis_x])
     </table>
 </body>
 

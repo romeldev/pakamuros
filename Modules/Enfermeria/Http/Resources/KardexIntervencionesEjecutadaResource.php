@@ -22,7 +22,7 @@ class KardexIntervencionesEjecutadaResource extends JsonResource
             'FechaHoraRegistro'                 => $this->FechaHoraRegistro->format('Y-m-d H:i:s'),
             'FechaHoraEjecucion'                => $this->FechaHoraEjecucion->format('Y-m-d H:i:s'),
             'Tipo'                              => $this->Tipo->Descripcion,
-            'TipoIntervencion'                  => $this->IdTipo == 8 ?  $this->Servicio->CodigoNombre : $this->Tipo->Descripcion,
+            'TipoIntervencion'                  => $this->IntervencionText,
             'Turno'                             => $this->Turno->Descripcion,
             'Frecuencia'                        => $this->Frecuencia->Descripcion,
             'Estado'                            => $this->Estado->EstadoFmt,

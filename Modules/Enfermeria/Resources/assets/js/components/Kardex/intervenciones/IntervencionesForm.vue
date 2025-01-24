@@ -23,10 +23,25 @@
                             :readonly="form.busy" @click:item="handleProduct($event)" @click:clear="clearProduct()"
                             :search="isNull(form.IdProducto)" :errors="form.errors.get('IdProducto')" />
                     </v-col>
-                    <v-col cols="12">
+                    <v-col cols="12" v-if="tipoIntervencion?.RequiereResultado || form.IdTipo == 8">
                         <v-text-field dense outlined label="Valor" v-model="form.Valor" hide-details="auto"
                             :error="form.errors.has('Valor')" :error-messages="form.errors.get('Valor')" />
                     </v-col>
+                    <template v-if="tipoIntervencion?.RequiereFrecuencia || form.IdTipo == 8">
+                        <v-col cols="12" md="6">
+                            <v-autocomplete dense outlined label="Frecuencia" :items="meta.frecuencias"
+                                v-model="form.IdFrecuencia" hide-details="auto" :error="form.errors.has('IdFrecuencia')"
+                                @change="changeFrecuencia" :error-messages="form.errors.get('IdFrecuencia')"
+                                :readonly="form.busy">
+                            </v-autocomplete>
+                        </v-col>
+                        <v-col v-if="form.IdFrecuencia === 1" cols="12" md="6">
+                            <v-text-field dense outlined label="Frecuencia Personalizada"
+                                v-model="form.FrecuenciaPersonalizada" hide-details="auto"
+                                :error="form.errors.has('FrecuenciaPersonalizada')"
+                                :error-messages="form.errors.get('FrecuenciaPersonalizada')" />
+                        </v-col>
+                    </template>
                     <v-col cols="12">
                         <v-autocomplete dense outlined label="Turno" :items="meta.turnos" v-model="form.IdTurno"
                             hide-details="auto" :error="form.errors.has('IdTurno')"
@@ -173,7 +188,10 @@ export default {
             let time = moment().format('HH:mm');
             let turno = this.meta.turnos.find(t => t.inicio <= time && t.fin >= time);
             this.form.IdTurno = turno?.value || 3;
-        }
+        },
+        changeFrecuencia() {
+            this.form.FrecuenciaPersonalizada = null;
+        },
     }
 }
 </script>

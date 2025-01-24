@@ -27,7 +27,7 @@ class CreateEnfKardexTiposIntervencionesTable extends Migration
             ['Descripcion' => 'SONDA VESICAL', 'RequiereResultado' => false, 'RequiereFrecuencia' => false],
             ['Descripcion' => 'OXIGENOTERAPIA', 'RequiereResultado' => false, 'RequiereFrecuencia' => false],
             ['Descripcion' => 'CONTROL DE FUNCIONES VITALES', 'RequiereResultado' => false, 'RequiereFrecuencia' => false],
-            ['Descripcion' => 'VALANCE HÍDRICO', 'RequiereResultado' => false, 'RequiereFrecuencia' => false],
+            ['Descripcion' => 'BALANCE HÍDRICO', 'RequiereResultado' => false, 'RequiereFrecuencia' => false],
             ['Descripcion' => 'HEMOGLUCOTEST', 'RequiereResultado' => true, 'RequiereFrecuencia' => true],
             ['Descripcion' => 'OTROS', 'RequiereResultado' => false, 'RequiereFrecuencia' => false],
         ]);

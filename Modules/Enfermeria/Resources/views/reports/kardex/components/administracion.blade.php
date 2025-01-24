@@ -48,7 +48,7 @@
         </text>
         @if ($admin->Estado->Representacion == '/')
             <line id="line" x1="0" y1="{{ $slash_ini }}" x2="{{ $slah_end }}" y2="4"
-                stroke="red" stroke-width="2" />
+                stroke="red" stroke-width="1.5" />
         @endif
         @if ($admin->Estado->Representacion == '//')
             <use xlink:href="#line" />

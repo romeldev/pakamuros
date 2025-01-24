@@ -74,13 +74,13 @@ class KardexIntervencionEjecutada extends ModelBase
         return $this->belongsTo(EstadoEjecucion::class, 'IdEstado')->withDefault();
     }
 
-    public function intervencion(){
-        return $this->belongsTo(KardexIntervencion::class, 'IdIntervencion')->withDefault();
-    }
+    // public function intervencion(){
+    //     return $this->belongsTo(KardexIntervencion::class, 'IdIntervencion')->withDefault();
+    // }
 
     public function getIntervencionTextAttribute()
     {
-        return $this->Intervencion->IdProducto ? $this->Intervencion->Servicio->Nombre : $this->Intervencion->Tipo->Descripcion;
+        return $this->IdTipo == 8 ? $this->Servicio->Nombre : $this->Tipo->Descripcion;
     }
 
     public function saveData($data)

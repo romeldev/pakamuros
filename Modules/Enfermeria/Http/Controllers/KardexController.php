@@ -168,6 +168,7 @@ class KardexController extends Controller
             'Seguimientos.InterconsultasEjecutadas.ServicioSolicitado',
             'Seguimientos.IntervencionesEjecutadas.Turno',
             'Seguimientos.IntervencionesEjecutadas.Estado',
+            'Seguimientos.IntervencionesEjecutadas.Servicio',
             'Soluciones.Insumos',
             'Medicamentos',
         ]);
