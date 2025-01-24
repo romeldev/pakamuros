@@ -9,6 +9,9 @@
     {!! cssInLine('css/style_pdf_print.css') !!}
     {{-- <link href="{{ mix('css/style_pdf_print.css') }}" rel="stylesheet"> --}}
     @php
+        $axis_x = [];
+        $maxElements = 4;
+        $cellLess = $maxElements - $kardex->Seguimientos->count();
         $solicitudes = $kardex->Seguimientos
             ->map(function ($seg) {
                 return $seg->SolicitudesEjecutadas;
@@ -30,26 +33,47 @@
     <table width="100%">
         {{-- PACIENTE --}}
         <tr>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
-            <th width="5%"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+            <th width="5%" class="border-none"></th>
+        </tr>
+        <tr>
+            <th colspan="16" class="border-box text-center">
+                <div style="font-size: 3rem;">KARDEX DE ENFERMERÍA</div>
+            </th>
+            <th colspan="4" class="border-box text-center">
+                ALERGIAS A MEDICAMENTOS <br>
+                @if ($kardex->Atencion->Paciente->TieneAlergias == 'SI')
+                    <label for="si" style="font-size: 1.3rem;">SI</label>
+                    <input type="checkbox" name="si" checked>
+                    <label for="no" style="font-size: 1.3rem;" class="pl-5">NO</label>
+                    <input type="checkbox" name="no">
+                @else
+                    <label for="si" style="font-size: 1.3rem;">SI</label>
+                    <input type="checkbox" name="si">
+                    <label for="no" style="font-size: 1.3rem;" class="pl-5">NO</label>
+                    <input type="checkbox" name="no" checked>
+                @endif
+                <br>
+                {{ $kardex->Atencion->Paciente->Alergias }}
+            </th>
         </tr>
         <tr>
             <th colspan="3" class="border-box">APELLIDO PATERNO</th>
@@ -129,19 +153,24 @@
             <td colspan="8" class="border-box text-center" style="text-transform: uppercase;">
                 {{ $kardex->GradoDependencia->Descripcion }}</td>
         </tr>
-        @php($axis_x = [])
         <tr>
             <th colspan="8" class="border-box">FECHA INICIO Y SUSPENSION DE TEREAPEUTICA</th>
             @foreach ($kardex->Seguimientos as $key => $row)
                 @php($axis_x[$key] = $row)
                 <td colspan="3" class="border-box text-center">{{ $row->FechaApertura->format('d-m-Y') }}</td>
             @endforeach
+            @for ($i = 0; $i < $cellLess; $i++)
+                <td colspan="3" class="border-box text-center"></td>
+            @endfor
         </tr>
         <tr>
             <th colspan="8" class="border-box">DIETA</th>
             @foreach ($kardex->Seguimientos as $row)
                 <td colspan="3" class="border-box text-center">{{ $row->Dieta }}</td>
             @endforeach
+            @for ($i = 0; $i < $cellLess; $i++)
+                <td colspan="3" class="border-box text-center"></td>
+            @endfor
         </tr>
         <tr>
             <th colspan="5" class="border-box">SOLUCIONES PARENTALES / HEMOPARENTALES</th>
@@ -171,6 +200,9 @@
                         </div>
                     </td>
                 @endforeach
+                @for ($i = 0; $i < $cellLess; $i++)
+                    <td colspan="3" class="border-box text-center"></td>
+                @endfor
             </tr>
         @endforeach
         <tr>
@@ -201,6 +233,9 @@
                         </div>
                     </td>
                 @endforeach
+                @for ($i = 0; $i < $cellLess; $i++)
+                    <td colspan="3" class="border-box text-center"></td>
+                @endfor
             </tr>
         @endforeach
         <tr>
@@ -217,6 +252,9 @@
                     @endforeach
                 </td>
             @endforeach
+            @for ($i = 0; $i < $cellLess; $i++)
+                <td colspan="3" class="border-box text-center"></td>
+            @endfor
         </tr>
         <tr>
             <th colspan="3" class="border-box">IMÁGENES</th>
@@ -231,6 +269,9 @@
                     @endforeach
                 </td>
             @endforeach
+            @for ($i = 0; $i < $cellLess; $i++)
+                <td colspan="3" class="border-box text-center"></td>
+            @endfor
         </tr>
         <tr>
             <th colspan="8" class="border-box">REGISTRO DE INTERCONSULTAS</th>
@@ -238,19 +279,22 @@
                 <td colspan="3" class="border-box text-left">
                     @foreach (collect($interconsultas)->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
                         @include('enfermeria::reports.kardex.components.administracion', [
-                            'text' => $admin->ServicioSolicitado->Nombre,
+                            'text' => $admin->EspecialidadSolicitada->Nombre,
                             'textColor' => $admin->Turno->Color,
                             'admin' => $admin,
                         ])
                     @endforeach
                 </td>
             @endforeach
+            @for ($i = 0; $i < $cellLess; $i++)
+                <td colspan="3" class="border-box text-center"></td>
+            @endfor
         </tr>
         <tr>
-            <th colspan="8" class="border-box">EXAMENES DE AYUDA AL DIAGNOSTICO</th>
-            @foreach ($solicitudesGrouped as $key => $row)
-                @foreach ($axis_x as $seg)
-                    <td colspan="3" class="border-box text-center">
+            <th colspan="8" class="border-box">REGISTRO DE PRUEBAS ESPECIALES(ECO, BIOPSIA, OTROS)</th>
+            @foreach ($axis_x as $seg)
+                <td colspan="3" class="border-box text-center">
+                    @foreach ($solicitudesGrouped as $key => $row)
                         @foreach (collect($row)->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
                             @include('enfermeria::reports.kardex.components.administracion', [
                                 'text' => $admin->Item->Nombre,
@@ -258,11 +302,31 @@
                                 'admin' => $admin,
                             ])
                         @endforeach
-                    </td>
-                @endforeach
+                    @endforeach
+                </td>
             @endforeach
+            @for ($i = 0; $i < $cellLess; $i++)
+                <td colspan="3" class="border-box text-center"></td>
+            @endfor
         </tr>
-        @include('enfermeria::reports.kardex.components.intervenciones', ['kardex' => $kardex, 'axis_x' => $axis_x])
+        @include('enfermeria::reports.kardex.components.intervenciones', [
+            'kardex' => $kardex,
+            'axis_x' => $axis_x,
+            'cellLess' => $cellLess,
+        ])
+        <tr style="height:150px">
+            <th colspan="5" rowspan="2" class="border-box">FIRMA Y SELLO DE ENFERMERA(O) RESPONSABLE</th>
+            <th colspan="3" class="border-box">TURNO DIURNO</th>
+            @for ($i = 0; $i < $maxElements; $i++)
+                <td colspan="3" class="border-box text-center"></td>
+            @endfor
+        </tr>
+        <tr style="height:150px">
+            <th colspan="3" class="border-box">TURNO NOCHE</th>
+            @for ($i = 0; $i < $maxElements; $i++)
+                <td colspan="3" class="border-box text-center"></td>
+            @endfor
+        </tr>
     </table>
 </body>
 
@@ -297,5 +361,11 @@
     .vertical-text {
         -webkit-transform: rotate(270deg);
         -webkit-transform-origin: center bottom auto;
+    }
+
+    th,
+    td {
+        padding-bottom: 4px;
+        padding-top: 4px;
     }
 </style>

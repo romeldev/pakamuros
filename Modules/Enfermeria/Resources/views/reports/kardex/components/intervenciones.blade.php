@@ -14,7 +14,7 @@
     $otros = $intervenciones->where('IdTipo', 8);
 @endphp
 <tr>
-    <th width="5%" rowspan="8" colspan="2" class="border-box text-left vertical-text">
+    <th width="5%" rowspan="9" colspan="2" class="border-box text-left vertical-text">
         INTERVENCIONES DE ENFERMERIA
     </th>
     <th colspan="6" class="border-box text-left">CATÉTER INTRAVENOSO PERIFÉRICO</th>
@@ -29,6 +29,9 @@
             @endforeach
         </td>
     @endforeach
+    @for ($i = 0; $i < $cellLess; $i++)
+        <td colspan="3" class="border-box text-center"></td>
+    @endfor
 </tr>
 <tr>
     <th colspan="6" class="border-box text-left">SONDA NASOGÁSTRICA/SONDA OROGÁSTRICA</th>
@@ -43,6 +46,9 @@
             @endforeach
         </td>
     @endforeach
+    @for ($i = 0; $i < $cellLess; $i++)
+        <td colspan="3" class="border-box text-center"></td>
+    @endfor
 </tr>
 <tr>
     <th colspan="6" class="border-box text-left">SONDA VESICAL</th>
@@ -57,6 +63,9 @@
             @endforeach
         </td>
     @endforeach
+    @for ($i = 0; $i < $cellLess; $i++)
+        <td colspan="3" class="border-box text-center"></td>
+    @endfor
 </tr>
 <tr>
     <th colspan="6" class="border-box text-left">OXIGENOTERAPIA</th>
@@ -71,6 +80,9 @@
             @endforeach
         </td>
     @endforeach
+    @for ($i = 0; $i < $cellLess; $i++)
+        <td colspan="3" class="border-box text-center"></td>
+    @endfor
 </tr>
 <tr>
     <th colspan="6" class="border-box text-left">CONTROL DE FUNCIONES VITALES</th>
@@ -85,6 +97,9 @@
             @endforeach
         </td>
     @endforeach
+    @for ($i = 0; $i < $cellLess; $i++)
+        <td colspan="3" class="border-box text-center"></td>
+    @endfor
 </tr>
 <tr>
     <th colspan="6" class="border-box text-left">BALANCE HIDRICO</th>
@@ -99,41 +114,51 @@
             @endforeach
         </td>
     @endforeach
+    @for ($i = 0; $i < $cellLess; $i++)
+        <td colspan="3" class="border-box text-center"></td>
+    @endfor
 </tr>
-@foreach ($axis_x as $key => $seg)
+@foreach ($axis_x as $key_x => $seg)
     <tr>
-        @if ($key == 0)
+        @if ($key_x === 0)
             <th colspan="3" rowspan="2" class="border-box text-left">HEMOGLUCOTEST</th>
             <th colspan="3" class="border-box text-left">FRECUENCIA</th>
         @endif
         <td colspan="3" class="border-box text-left">
             @foreach (collect($hemotest)->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
                 @include('enfermeria::reports.kardex.components.administracion', [
-                    'text' => $admin->Turno->Codigo . ' = ' . $admin->Valor,
-                    'textColor' => $admin->Turno->Color,
+                    'text' => $admin->FrecuenciaText,
+                    'hiddenState' => true,
                     'admin' => $admin,
                 ])
             @endforeach
         </td>
+        @for ($i = 0; $i < $cellLess; $i++)
+            <td colspan="3" class="border-box text-center"></td>
+        @endfor
     </tr>
     <tr>
-        @if ($key == 0)
+        @if ($key_x === 0)
             <th colspan="3" class="border-box text-left">HORARIO-RESULTADO</th>
         @endif
         <td colspan="3" class="border-box text-left">
             @foreach (collect($hemotest)->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
                 @include('enfermeria::reports.kardex.components.administracion', [
-                    'text' => $admin->Turno->Codigo . ' = ' . $admin->Valor,
+                    'text' => $admin->FechaHoraEjecucion->format('H'),
                     'textColor' => $admin->Turno->Color,
+                    'textSup' => $admin->Valor,
                     'admin' => $admin,
                 ])
             @endforeach
         </td>
+        @for ($i = 0; $i < $cellLess; $i++)
+            <td colspan="3" class="border-box text-center"></td>
+        @endfor
     </tr>
 @endforeach
 
 <tr>
-    <th colspan="6" class="border-box text-left"></th>
+    <th colspan="6" class="border-box text-left">OTROS</th>
     @foreach ($axis_x as $seg)
         <td colspan="3" class="border-box text-left">
             @foreach (collect($otros)->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
@@ -145,4 +170,7 @@
             @endforeach
         </td>
     @endforeach
+    @for ($i = 0; $i < $cellLess; $i++)
+        <td colspan="3" class="border-box text-center"></td>
+    @endfor
 </tr>

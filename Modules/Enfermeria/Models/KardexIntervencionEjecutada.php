@@ -78,6 +78,11 @@ class KardexIntervencionEjecutada extends ModelBase
     //     return $this->belongsTo(KardexIntervencion::class, 'IdIntervencion')->withDefault();
     // }
 
+    public function getFrecuenciaTextAttribute()
+    {
+        return $this->IdFrecuencia == 1 ? $this->FrecuenciaPersonalizada : $this->frecuencia->Descripcion;
+    }
+
     public function getIntervencionTextAttribute()
     {
         return $this->IdTipo == 8 ? $this->Servicio->Nombre : $this->Tipo->Descripcion;
