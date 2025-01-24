@@ -6,10 +6,10 @@
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
-            
+
             <v-row>
 
-                <v-col cols="12" sm="12">
+                <v-col cols="12" sm="6" md="6">
                     <v-text-field dense outlined
                         label="Listar Periodos de apertura"
                         v-model="form.ListarPeriodos"
@@ -20,7 +20,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- Url -->
-                <v-col cols="12" sm="12">
+                <v-col cols="12" sm="6" md="6">
                     <v-text-field dense outlined
                         label="Consultar periodo de apertura"
                         v-model="form.ConsultarPeriodo"
@@ -30,9 +30,9 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
-                
+
                 <!-- password -->
-                <v-col cols="12" sm="12">
+                <v-col cols="12" sm="6" md="6">
                     <v-text-field dense outlined
                         label="Actualizar Paquete"
                         v-model="form.ActualizarPaquete"
@@ -44,9 +44,9 @@
                 </v-col>
 
                 <!-- ip -->
-                <v-col cols="12" sm="12">
+                <v-col cols="12" sm="6" md="6">
                     <v-text-field dense outlined
-                        label="Eliminar Dignóstico"
+                        label="Eliminar Diagnóstico"
                         v-model="form.EliminarDx"
                         hide-details="auto"
                         :error="form.errors.has('EliminarDx')"
@@ -59,7 +59,7 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn small text color="blue" @click="onSave()" :loading="saving">Guardar</v-btn>
+            <v-btn small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -79,7 +79,7 @@ export default {
 
     data() {
         return {
-            title: 'HISMINSA',
+            title: 'HIS MINSA',
             saving: false,
             form: new Form({
                 ListarPeriodos: null,

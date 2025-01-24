@@ -664,3 +664,44 @@ function intToRoman(int $num) {
     $nf = new NumberFormatter('@numbers=roman', NumberFormatter::DECIMAL);
     return $nf->format($num);
 }
+
+function splitTextIntoChunks($text, $maxLength = 50) {
+    // Dividimos el texto en palabras usando espacios como separador.
+    $words = explode(' ', $text);
+    $chunks = [];
+    $currentChunk = '';
+
+    foreach ($words as $word) {
+        // Si agregar esta palabra supera el límite de longitud.
+        if (strlen($currentChunk . ' ' . $word) > $maxLength) {
+            // Agregamos el fragmento actual al array de fragmentos.
+            $chunks[] = trim($currentChunk);
+            // Reiniciamos el fragmento actual con la palabra actual.
+            $currentChunk = $word;
+        } else {
+            // Agregamos la palabra al fragmento actual.
+            $currentChunk .= ($currentChunk === '' ? '' : ' ') . $word;
+        }
+    }
+
+    // Asegurarse de agregar el último fragmento al array si no está vacío.
+    if (!empty($currentChunk)) {
+        $chunks[] = trim($currentChunk);
+    }
+    // if (strlen($text) == 82) {
+    //     foreach ($chunks as $key => $value) {
+    //         dd($value, strlen($value));
+    //     }
+    //     // dd($text, $chunks, strlen($text));
+    // }
+
+    return $chunks;
+}
+
+function maxTextLen(array $texts) {
+    $max = 0;
+    foreach ($texts as $word) {
+        $max = max($max, strlen($word));
+    }
+    return $max;
+}

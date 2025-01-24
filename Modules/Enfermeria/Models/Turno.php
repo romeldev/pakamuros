@@ -17,6 +17,7 @@ class Turno extends ModelBase {
         'Descripcion',
         'Inicio',
         'Fin',
+        'Color',
     ];
 
     protected $casts = [];

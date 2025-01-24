@@ -29,6 +29,8 @@ class EmpleadoShowResource extends JsonResource
                                   ? $this->IdCondicionTrabajo : null, // O '' si prefieres un valor vacío
             'IdTipoDestacado' => $this->idTipoDestacado,
             'EsActivo' => $this->esActivo,
+            'IdRegimenLaboral' => $this->tipoRegimen->IdRegimenLaboral ?? null,
+            'RegimenLaboral' => $this->tipoRegimen->Descripcion ?? null,
 
             'FechaNacimiento' => $this->FechaNacimiento,
             'Correo' => $this->correo=='0' ? null : $this->correo,

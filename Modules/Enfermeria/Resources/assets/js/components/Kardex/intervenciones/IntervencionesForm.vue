@@ -12,80 +12,85 @@
             <v-card-text class="pt-3">
                 <v-row dense>
                     <v-col cols="12">
-                        <v-autocomplete dense :items="meta.tipos" v-model="form.IdTipo" hide-details="auto" label="Intervención"
-                            outlined :error-messages="form.errors.get(`IdTipo`)" @change="changeTipo()"
-                            :readonly="form.busy">
+                        <v-autocomplete dense :items="meta.tipos" v-model="form.IdTipo" hide-details="auto"
+                            label="Intervención" outlined :error-messages="form.errors.get(`IdTipo`)"
+                            @change="changeTipo()" :readonly="form.busy">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" v-if="form.IdTipo == 8">
                         <VSelectServicio v-model="form.Producto" ref="prodRef" label="Otro Servicio"
                             :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento" top outlined clearable
-                            :readonly="form.busy " @click:item="handleProduct($event)"
-                            @click:clear="clearProduct()" :search="isNull(form.IdProducto)"
-                            :errors="form.errors.get('IdProducto')" />
+                            :readonly="form.busy" @click:item="handleProduct($event)" @click:clear="clearProduct()"
+                            :search="isNull(form.IdProducto)" :errors="form.errors.get('IdProducto')" />
                     </v-col>
                     <v-col cols="12">
-                        <v-autocomplete dense outlined :items="meta.frecuencias" v-model="form.IdFrecuencia"
-                            hide-details="auto" label="Frecuencia" :error-messages="form.errors.get(`IdFrecuencia`)"
-                            @change="changeFrecuencia()" :readonly="form.busy">
+                        <v-text-field dense outlined label="Valor" v-model="form.Valor" hide-details="auto"
+                            :error="form.errors.has('Valor')" :error-messages="form.errors.get('Valor')" />
+                    </v-col>
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined label="Turno" :items="meta.turnos" v-model="form.IdTurno"
+                            hide-details="auto" :error="form.errors.has('IdTurno')"
+                            :error-messages="form.errors.get('IdTurno')" :readonly="form.busy">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" v-if="form.IdFrecuencia == 1">
-                        <v-text-field dense outlined label="Frecuencia Personalizada"
-                            v-model="form.FrecuenciaPersonalizada" hide-details="auto"
-                            :error="form.errors.has('FrecuenciaPersonalizada')"
-                            :error-messages="form.errors.get('FrecuenciaPersonalizada')" />
-                    </v-col>
-                    <!-- <v-col cols="12" v-if="tipoIntervencion.RequiereResultado">
-                        <v-text-field dense outlined label="Valor Intervención"
-                            v-model="form.Resultado" hide-details="auto"
-                            :error="form.errors.has('Resultado')"
-                            :error-messages="form.errors.get('Resultado')" />
-                    </v-col> -->
                     <v-col cols="12">
-                        <v-textarea dense outlined label="Observaciones" rows="2"
-                            v-model="form.Observaciones" hide-details="auto"
-                            :error="form.errors.has('Observaciones')"
-                            :error-messages="form.errors.get('Observaciones')" />
+                        <v-autocomplete dense outlined label="Estado" :items="meta.estados" v-model="form.IdEstado"
+                            hide-details="auto" :error="form.errors.has('IdEstado')"
+                            :error-messages="form.errors.get('IdEstado')" :readonly="form.busy">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-text-field dense outlined label="Fecha Hora Administración" type="datetime-local"
+                            v-model="form.FechaHoraEjecucion" hide-details="auto"
+                            :error="form.errors.has('FechaHoraEjecucion')"
+                            :error-messages="form.errors.get('FechaHoraEjecucion')" />
                     </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="primary" @click="onSubmit()" :loading="form.busy">GUARDAR</v-btn>
+                <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="form.busy">CREAR</v-btn>
+                <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'"
+                    :loading="form.busy">Actualizar</v-btn>
+                <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="form.busy">Eliminar</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
 <script>
-import InterconsultasModal from '../InterconsultasModal.vue';
+import moment from 'moment';
 import { mapState } from 'vuex';
 export default {
-    components: {
-        InterconsultasModal,
-    },
     data: () => ({
         icon: 'mdi-table',
-        title: 'FORMULARIO DE INTERVENCIONES',
+        title: 'EJECUCIÓN',
         action: 'create',
         dialog: false,
-        apiUrl: '/enfermeria/kardex/seguimiento/intervencion',
-        meta: {},
+        apiUrl: '/enfermeria/kardex/seguimiento/intervencion/ejecutada',
+        meta: {
+            turnos: [],
+        },
         form: new Form({
-            IdIntervencion: null,
-            IdKardex: null,
+            IdIntervencionEjecutada: null,
+            IdSeguimiento: null,
             IdTipo: null,
             IdProducto: null,
             Producto: null,
             IdFrecuencia: null,
-            IdTipoFinanciamiento: null,
             FrecuenciaPersonalizada: null,
             IdEmpleado: null,
+            IdTurno: null,
+            IdEstado: 1,
+            IdTipoFinanciamiento: null,
+            Valor: null,
             Observaciones: null,
+            FechaHoraRegistro: null,
+            FechaHoraEjecucion: moment().format('YYYY-MM-DDTHH:mm'),
         }),
     }),
     computed: {
         ...mapState({
+            items: state => state.enfermeria.kardex.form.Intervenciones || [],
             atencion: (state) => state.enfermeria.kardex.form.Atencion,
         }),
         tipoIntervencion() {
@@ -94,7 +99,6 @@ export default {
         },
     },
     created() {
-        console.log(this.atencion);
         this.fetchMeta();
     },
     methods: {
@@ -106,9 +110,9 @@ export default {
         open(action = "create", data) {
             this.action = action;
             this.dialog = true;
-            if (data) {
-                this.form.fillMatch(data);
-            } else {
+            this.form.fillMatch(data);
+            if (this.isNull(this.form.IdIntervencionEjecutada)) {
+                this.currentTurno();
                 let params = this.$route.params;
                 this.form.IdKardex = params.id;
                 this.form.IdTipoFinanciamiento = this.atencion.IdTipoFinanciamiento;
@@ -130,12 +134,12 @@ export default {
                     this.$emit("event:success", this.action, data.data);
                 } else if (this.action === "delete") {
                     let { data } = await this.form.delete(
-                        `${this.apiUrl}/${this.form.IdIntervencion}`
+                        `${this.apiUrl}/${this.form.IdIntervencionEjecutada}`
                     );
                     this.$emit("event:success", this.action, this.form.data());
                 } else if (this.action === "edit") {
                     let { data } = await this.form.put(
-                        `${this.apiUrl}/${this.form.IdIntervencion}`
+                        `${this.apiUrl}/${this.form.IdIntervencionEjecutada}`
                     );
                     this.$emit("event:success", this.action, data.data);
                 }
@@ -153,9 +157,6 @@ export default {
                 this.$toast2("error", error);
             }
         },
-        changeFrecuencia() {
-            this.form.FrecuenciaPersonalizada = null;
-        },
         changeTipo() {
             this.form.IdProducto = null;
             this.form.Producto = null;
@@ -168,6 +169,11 @@ export default {
             this.form.IdProducto = null;
             this.form.Producto = null;
         },
+        currentTurno() {
+            let time = moment().format('HH:mm');
+            let turno = this.meta.turnos.find(t => t.inicio <= time && t.fin >= time);
+            this.form.IdTurno = turno?.value || 3;
+        }
     }
 }
 </script>

@@ -235,7 +235,7 @@ class Contrareferencia extends Solicitud {
 
     public function enviar()
     {
-        dd('listo para enviar');
+        // dd('listo para enviar');
         $trama = $this->buildTramaJson();
         $service = new RefconService(true);
         $data = $service->saveContrareferencia($trama);

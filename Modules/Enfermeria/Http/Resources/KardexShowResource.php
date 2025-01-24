@@ -19,7 +19,7 @@ class KardexShowResource extends JsonResource
         $seguimientos = $this->Seguimientos->sortByDesc('FechaApertura');
         $soluciones = $this->Soluciones->sortByDesc('FechaRegistro');
         $medicamentos = $this->Medicamentos->sortBy('Insumo.Nombre');
-        $intervenciones = $this->Intervenciones->sortBy('FechaRegistro');
+        // $intervenciones = $this->Intervenciones->sortBy('FechaRegistro');
         // $procedimientos = $this->Procedimientos->sortBy('Insumo.Nombre');
         return [
             'IdKardex'                  => $this->IdKardex,
@@ -57,7 +57,7 @@ class KardexShowResource extends JsonResource
             'Seguimientos'              => KardexSeguimientoResource::collection($seguimientos),
             'Soluciones'                => KardexSolucionResource::collection($soluciones),
             'Medicamentos'              => KardexMedicamentoResource::collection($medicamentos),
-            'Intervenciones'            => KardexIntervencionResource::collection($intervenciones),
+            // 'Intervenciones'            => KardexIntervencionResource::collection($intervenciones),
             'Estancia'                  => $this->estancia(),
             'Atencion'                  => $this->atencion(),
             'Paciente'                  => $this->paciente(),

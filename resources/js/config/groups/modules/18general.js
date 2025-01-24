@@ -172,8 +172,14 @@ export default {
             clave: "Especialidades",
         },
         {
+            icon: "mdi-account-hard-hat",
+            title: "Régimen Laboral",
+            to: { name: "common.regimenlaboral" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
+        },
+        {
             icon: "mdi-account-tie",
-            title: "Condición de Trabajo",
+            title: "Condición Laboral",
             to: { name: "common.condiciontrabajo" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },

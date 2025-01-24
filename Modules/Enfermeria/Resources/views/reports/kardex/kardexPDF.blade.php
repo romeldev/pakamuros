@@ -8,7 +8,22 @@
     <title>Module Enfermeria</title>
     {!! cssInLine('css/style_pdf_print.css') !!}
     {{-- <link href="{{ mix('css/style_pdf_print.css') }}" rel="stylesheet"> --}}
-
+    @php
+        $solicitudes = $kardex->Seguimientos
+            ->map(function ($seg) {
+                return $seg->SolicitudesEjecutadas;
+            })
+            ->flatten();
+        $solicitudesLab = $solicitudes->whereIn('PuntoCarga.IdPuntoCarga', [2]);
+        $solicitudesImg = $solicitudes->whereIn('PuntoCarga.IdPuntoCarga', [20, 21, 22, 23]);
+        $solicitudesFiltered = $solicitudes->whereNotIn('PuntoCarga.IdPuntoCarga', [2, 20, 21, 22, 23]);
+        $solicitudesGrouped = $solicitudesFiltered->groupBy('PuntoCarga.Descripcion');
+        $interconsultas = $kardex->Seguimientos
+            ->map(function ($seg) {
+                return $seg->InterconsultasEjecutadas;
+            })
+            ->flatten();
+    @endphp
 </head>
 
 <body>
@@ -138,35 +153,149 @@
             <tr>
                 <td colspan="5" class="border-box text-center">{{ $row->Solucion }}</td>
                 <td colspan="1" class="border-box text-center">{{ $row->Via->Descripcion }}</td>
-                <td colspan="2" class="border-box text-center">{{ $row->Frecuencia->Descripcion }}</td>
+                <td colspan="2" class="border-box text-center">{{ $row->FrecuenciaText }}</td>
                 @foreach ($axis_x as $seg)
                     <td colspan="3" class="border-box text-center">
-                        @foreach ($row->Administraciones->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
-                            <div class="admin-width">
-                                @include('enfermeria::reports.kardex.components.administracion', [
-                                    'text' => intToRoman($key + 1),
-                                ])
-                                {{ intToRoman($key + 1) }}
-                            </div>
-                        @endforeach
+                        <div class="admin-row">
+                            @foreach ($row->Administraciones->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
+                                <div class="admin-cell">
+                                    @include('enfermeria::reports.kardex.components.administracion', [
+                                        'text' => intToRoman($key + 1),
+                                        'tipo' =>
+                                            $admin->Solucion->IdTipoSolucion == 1 ? 'parenteral' : 'hemoderivado',
+                                        'textColor' => $admin->Turno->Color,
+                                        'admin' => $admin,
+                                    ])
+                                </div>
+                            @endforeach
+                        </div>
                     </td>
                 @endforeach
             </tr>
         @endforeach
+        <tr>
+            <th colspan="4" class="border-box">MEDICAMENTOS</th>
+            <th colspan="1" class="border-box">DOSIS</th>
+            <th colspan="1" class="border-box">VIA</th>
+            <th colspan="2" class="border-box">FRECUENCIA</th>
+            <th colspan="12" class="border-box">HORARIO DE ADMINISTRACIÓN</th>
+        </tr>
+        @foreach ($kardex->Medicamentos as $row)
+            <tr>
+                <td colspan="4" class="border-box text-center">{{ $row->Insumo->CodigoNombre }}</td>
+                <td colspan="1" class="border-box text-center">{{ $row->DosisUnitaria }}</td>
+                <td colspan="1" class="border-box text-center">{{ $row->Via->Descripcion }}</td>
+                <td colspan="2" class="border-box text-center">{{ $row->FrecuenciaText }}</td>
+                @foreach ($axis_x as $seg)
+                    <td colspan="3" class="border-box text-center">
+                        <div class="admin-row">
+                            @foreach ($row->Administraciones->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
+                                <div class="admin-cell">
+                                    @include('enfermeria::reports.kardex.components.administracion', [
+                                        'text' => $admin->FechaHoraEjecucion->format('H'),
+                                        'textColor' => $admin->Turno->Color,
+                                        'admin' => $admin,
+                                    ])
+                                </div>
+                            @endforeach
+                        </div>
+                    </td>
+                @endforeach
+            </tr>
+        @endforeach
+        <tr>
+            <th colspan="5" rowspan="2" class="border-box">EXAMENES DE AYUDA AL DIAGNOSTICO</th>
+            <th colspan="3" class="border-box">LABORATORIO</th>
+            @foreach ($axis_x as $seg)
+                <td colspan="3" class="border-box text-left">
+                    @foreach (collect($solicitudesLab)->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
+                        @include('enfermeria::reports.kardex.components.administracion', [
+                            'text' => $admin->Item->Nombre,
+                            'textColor' => $admin->Turno->Color,
+                            'admin' => $admin,
+                        ])
+                    @endforeach
+                </td>
+            @endforeach
+        </tr>
+        <tr>
+            <th colspan="3" class="border-box">IMÁGENES</th>
+            @foreach ($axis_x as $seg)
+                <td colspan="3" class="border-box text-left">
+                    @foreach (collect($solicitudesImg)->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
+                        @include('enfermeria::reports.kardex.components.administracion', [
+                            'text' => $admin->Item->Nombre,
+                            'textColor' => $admin->Turno->Color,
+                            'admin' => $admin,
+                        ])
+                    @endforeach
+                </td>
+            @endforeach
+        </tr>
+        <tr>
+            <th colspan="8" class="border-box">REGISTRO DE INTERCONSULTAS</th>
+            @foreach ($axis_x as $seg)
+                <td colspan="3" class="border-box text-left">
+                    @foreach (collect($interconsultas)->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
+                        @include('enfermeria::reports.kardex.components.administracion', [
+                            'text' => $admin->ServicioSolicitado->Nombre,
+                            'textColor' => $admin->Turno->Color,
+                            'admin' => $admin,
+                        ])
+                    @endforeach
+                </td>
+            @endforeach
+        </tr>
+        <tr>
+            <th colspan="8" class="border-box">EXAMENES DE AYUDA AL DIAGNOSTICO</th>
+            @foreach ($solicitudesGrouped as $key => $row)
+                @foreach ($axis_x as $seg)
+                    <td colspan="3" class="border-box text-center">
+                        @foreach (collect($row)->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
+                            @include('enfermeria::reports.kardex.components.administracion', [
+                                'text' => $admin->Item->Nombre,
+                                'textColor' => $admin->Turno->Color,
+                                'admin' => $admin,
+                            ])
+                        @endforeach
+                    </td>
+                @endforeach
+            @endforeach
+        </tr>
+        @include('enfermeria::reports.kardex.components.intervenciones', ['kardex' => $kardex])
     </table>
 </body>
 
 </html>
 <style>
-    /* tr th {
-        font-size: 9px;
-        font-weight: bold;
-    } */
-    svg {
-        width: 40;
-        height: 120;
+    .admin-row {
+        display: -webkit-inline-box;
+        display: flex;
+        -webkit-box-pack: center;
+        justify-content: center;
     }
-    .admin-width {
-        width: 40px;
+
+    .admin-row>div {
+        -webkit-box-flex: 1;
+        -webkit-flex: 1;
+        flex: 1;
+    }
+
+    .admin-row>div:last-child {
+        margin-right: 0;
+    }
+
+    .admin-col {
+        display: flex;
+        flex-direction: column;
+        /* Ajusta según el ancho deseado */
+        border: 1px solid #ccc;
+        padding: 10px;
+        background-color: #f9f9f9;
+    }
+
+    .vertical-text {
+        -webkit-transform: rotate(270deg);
+        -webkit-transform-origin: center bottom auto;
     }
 </style>

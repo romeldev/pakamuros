@@ -169,6 +169,9 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/condiciontrabajo','CondicionTrabajoController')
     ->parameters(['condiciontrabajo' => 'condiciontrabajo']);
 
+    Route::apiResource('/regimenlaboral','RegimenLaboralController')
+    ->parameters(['regimenlaboral' => 'regimenlaboral']);
+
     Route::apiResource('/tipodocumento','TipoDocumentoController')
     ->parameters(['tipodocumento' => 'tipodocumento']);
 

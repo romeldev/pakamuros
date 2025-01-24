@@ -8,7 +8,7 @@ use Modules\Enfermeria\Http\Resources\KardexIntervencionesEjecutadaResource;
 use Modules\Enfermeria\Http\Requests\KardexIntervencionEjecutadaRequest;
 use Modules\Enfermeria\Models\KardexIntervencionEjecutada;
 
-class KardexIntervencionEjecucionController extends Controller
+class KardexIntervencionEjecutadaController extends Controller
 {
     public function store(KardexIntervencionEjecutadaRequest $request)
     {
@@ -16,7 +16,7 @@ class KardexIntervencionEjecucionController extends Controller
         try {
             $kardexRegistro = (new KardexIntervencionEjecutada())->saveData($request);
             DB::connection()->commit();
-            $kardexRegistro = $kardexRegistro->fresh(['Turno', 'Estado']);
+            $kardexRegistro = $kardexRegistro->fresh(['Turno', 'Estado', 'Tipo', 'Frecuencia']);
             return new KardexIntervencionesEjecutadaResource($kardexRegistro);
         } catch (\Exception $e) {
             DB::connection()->rollBack();

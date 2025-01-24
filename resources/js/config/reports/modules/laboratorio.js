@@ -13,7 +13,7 @@ export default {
         },
         {
             icon: "mdi-file-document",
-            title: "Producion por Área",
+            title: "Producción por Área",
             to: { name: "lab.reporte.produccion_area" },
             clave: "ID_LabProduccion",
             color: "",

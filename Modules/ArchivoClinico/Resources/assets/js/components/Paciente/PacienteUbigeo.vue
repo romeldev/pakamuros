@@ -19,6 +19,8 @@
                         :error-messages="form.errors.get('IdDistritoDomicilio')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarDistrito('Domicilio')"
+                        :disabled="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- IdCentroPobladoDomicilio -->
@@ -31,27 +33,33 @@
                         :error-messages="form.errors.get('IdCentroPobladoDomicilio')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarCentroPoblado('Domicilio')"
+                        :disabled="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- IdPaisDomicilio -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="Pais"
+                        label="País"
                         v-model="form.IdPaisDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisDomicilio')"
                         :error-messages="form.errors.get('IdPaisDomicilio')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-autocomplete>
                 </v-col>
                 <!-- DireccionDomicilio -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense
-                        label="Direccion"
+                        label="Dirección"
                         v-model="form.DireccionDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('DireccionDomicilio')"
                         :error-messages="form.errors.get('DireccionDomicilio')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
             </v-row>
@@ -69,6 +77,8 @@
                         :error-messages="form.errors.get('IdDistritoProcedencia')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarDistrito('Procedencia')"
+                        :disabled="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- IdCentroPobladoProcedencia -->
@@ -81,22 +91,26 @@
                         :error-messages="form.errors.get('IdCentroPobladoProcedencia')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarCentroPoblado('Procedencia')"
+                        :disabled="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- IdPaisProcedencia -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="Pais"
+                        label="País"
                         v-model="form.IdPaisProcedencia"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisProcedencia')"
                         :error-messages="form.errors.get('IdPaisProcedencia')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-autocomplete>
                 </v-col>
                 <!-- procedenciaIgualQueDomicilio -->
                 <v-col cols="12" sm="6">
-                    <v-btn small @click="handleIgualDomicilio('Procedencia')">
+                    <v-btn small @click="handleIgualDomicilio('Procedencia')" :disabled="readonly">
                         Igual que el domicilio
                     </v-btn>
                 </v-col>
@@ -115,6 +129,8 @@
                         :error-messages="form.errors.get('IdDistritoNacimiento')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarDistrito('Nacimiento')"
+                        :disabled="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- IdCentroPobladoNacimiento -->
@@ -127,22 +143,26 @@
                         :error-messages="form.errors.get('IdCentroPobladoNacimiento')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarCentroPoblado('Nacimiento')"
+                        :disabled="readonly"
+                        :clearable="clearable"
                     ></v-text-field>
                 </v-col>
                 <!-- IdPaisNacimiento -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="Pais"
+                        label="País"
                         v-model="form.IdPaisNacimiento"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisNacimiento')"
                         :error-messages="form.errors.get('IdPaisNacimiento')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-autocomplete>
                 </v-col>
                 <!-- nacimientoIgualQueDomicilio -->
                 <v-col cols="12" sm="6">
-                    <v-btn small @click="handleIgualDomicilio('Nacimiento')">
+                    <v-btn small @click="handleIgualDomicilio('Nacimiento')" :disabled="readonly">
                         Igual que el domicilio
                     </v-btn>
                 </v-col>
@@ -166,6 +186,14 @@ export default {
     props: {
         form: { type: Object },
         paises: { type: Array, default: () => [] },
+        readonly: {
+            type: Boolean,
+            default: false
+        }, // Prop para manejar el estado
+        clearable: {
+            type: Boolean,
+            default: false
+        }, // Prop para manejar el estado
     },
 
     data() {

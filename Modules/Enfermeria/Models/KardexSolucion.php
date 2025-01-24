@@ -84,6 +84,11 @@ class KardexSolucion extends ModelBase
         return $this->hasMany(KardexSolucionAdministracion::class, 'IdSolucion');
     }
 
+    public function getFrecuenciaTextAttribute()
+    {
+        return $this->IdFrecuencia == 1 ? $this->FrecuenciaPersonalizada : $this->frecuencia->Descripcion;
+    }
+
     public function saveData($data)
     {
         $exits = isset($this->IdSolucion);

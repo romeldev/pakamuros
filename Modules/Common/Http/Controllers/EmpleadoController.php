@@ -163,7 +163,7 @@ class EmpleadoController extends Controller
     {
         if($request->IdTipoDocumento == DocIdentidad::DNI){
             $res = Reniec::search($request->NroDocumento);
-            
+
             if($res['status']==true){
                 $data = $res['data'];
                 $fechaNacimiento = $data['FechaNaci']? Carbon::createFromFormat('d/m/Y', $data['FechaNaci'])->format('Y-m-d') : null;

@@ -8,6 +8,14 @@
     <title>Module Enfermeria</title>
     {!! cssInLine('css/style_pdf_print.css') !!}
     {{-- <link href="{{ mix('css/style_pdf_print.css') }}" rel="stylesheet"> --}}
+    @php
+        $solicitudes = $kardex->Seguimientos
+            ->map(function ($seg) {
+                return $seg->SolicitudesEjecutadas;
+            })
+            ->flatten();
+        $solicitudesGrouped = $solicitudes->groupBy('PuntoCarga.Descripcion');
+    @endphp
 
 </head>
 
@@ -114,10 +122,11 @@
             <td colspan="8" class="border-box text-center" style="text-transform: uppercase;">
                 {{ $kardex->GradoDependencia->Descripcion }}</td>
         </tr>
-
+        @php($axis_x = [])
         <tr>
             <th colspan="8" class="border-box">FECHA INICIO Y SUSPENSION DE TEREAPEUTICA</th>
-            @foreach ($kardex->Seguimientos as $row)
+            @foreach ($kardex->Seguimientos as $key => $row)
+                @php($axis_x[$key] = $row)
                 <td colspan="3" class="border-box text-center">{{ $row->FechaApertura->format('d-m-Y') }}</td>
             @endforeach
         </tr>
@@ -137,32 +146,100 @@
             <tr>
                 <td colspan="5" class="border-box text-center">{{ $row->Solucion }}</td>
                 <td colspan="1" class="border-box text-center">{{ $row->Via->Descripcion }}</td>
-                <td colspan="2" class="border-box text-center">{{ $row->Frecuencia->Descripcion }}</td>
+                <td colspan="2" class="border-box text-center">{{ $row->FrecuenciaText }}</td>
+                @foreach ($axis_x as $seg)
+                    <td colspan="3" class="border-box text-center">
+                        <div class="admin-row">
+                            @foreach ($row->Administraciones->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
+                                <div class="admin-cell">
+                                    @include('enfermeria::reports.kardex.components.administracion', [
+                                        'text' => intToRoman($key + 1),
+                                        'tipo' =>
+                                            $admin->Solucion->IdTipoSolucion == 1 ? 'parenteral' : 'hemoderivado',
+                                        'textColor' => $admin->Turno->Color,
+                                        'admin' => $admin,
+                                    ])
+                                </div>
+                            @endforeach
+                        </div>
+                    </td>
+                @endforeach
+            </tr>
+        @endforeach
+        <tr>
+            <th colspan="4" class="border-box">MEDICAMENTOS</th>
+            <th colspan="1" class="border-box">DOSIS</th>
+            <th colspan="1" class="border-box">VIA</th>
+            <th colspan="2" class="border-box">FRECUENCIA</th>
+            <th colspan="12" class="border-box">HORARIO DE ADMINISTRACIÓN</th>
+        </tr>
+        @foreach ($kardex->Medicamentos as $row)
+            <tr>
+                <td colspan="4" class="border-box text-center">{{ $row->Insumo->CodigoNombre }}</td>
+                <td colspan="1" class="border-box text-center">{{ $row->DosisUnitaria }}</td>
+                <td colspan="1" class="border-box text-center">{{ $row->Via->Descripcion }}</td>
+                <td colspan="2" class="border-box text-center">{{ $row->FrecuenciaText }}</td>
+                @foreach ($axis_x as $seg)
+                    <td colspan="3" class="border-box text-center">
+                        <div class="admin-row">
+                            @foreach ($row->Administraciones->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
+                                <div class="admin-cell">
+                                    @include('enfermeria::reports.kardex.components.administracion', [
+                                        'text' => $admin->FechaHoraEjecucion->format('H'),
+                                        'textColor' => $admin->Turno->Color,
+                                        'admin' => $admin,
+                                    ])
+                                </div>
+                            @endforeach
+                        </div>
+                    </td>
+                @endforeach
+            </tr>
+        @endforeach
+        @foreach ($solicitudesGrouped as $key => $row)
+            <tr>
+                @if ($key == 0)
+                    <th colspan="5" class="border-box">EXAMENES DE AYUDA AL DIAGNOSTICO</th>
+                @endif
+                <th colspan="3" class="border-box">{{ $key }}</th>
+                @foreach ($axis_x as $seg)
+                    <td colspan="3" class="border-box text-center">
+                        <div class="admin-row">
+                            @foreach (collect($row)->where('IdSeguimiento', $seg->IdSeguimiento) as $key => $admin)
+                                <div class="admin-cell">
+                                    @include('enfermeria::reports.kardex.components.administracion', [
+                                        'text' => $admin->Item->Nombre,
+                                        'width' => (strlen($admin->Item->Nombre) * 10) + 40,
+                                        'textColor' => $admin->Turno->Color,
+                                        'admin' => $admin,
+                                    ])
+                                </div>
+                            @endforeach
+                        </div>
+                    </td>
+                @endforeach
             </tr>
         @endforeach
     </table>
-    {{-- <table width="100%">
-        @foreach ($kardex->Seguimientos as $key => $row)
-            <tr>
-                @if ($key == 0)
-                    <th class="border-box" colspan="2">FECHA INICIO Y SUSPENSION DE TEREAPEUTICA</th>
-                @endif
-                <td class="border-box">{{ $row->FechaApertura->format('d-m-Y') }}</td>
-            </tr>
-            <tr>
-                @if ($key == 0)
-                    <th class="border-box" colspan="2">DIETA</th>
-                @endif
-                <td class="border-box">{{ $row->Dieta }}</td>
-            </tr>
-        @endforeach
-    </table> --}}
 </body>
 
 </html>
 <style>
-    tr th {
-        font-size: 9px;
-        font-weight: bold;
+
+    .admin-row {
+        display: -webkit-inline-box;
+        display: flex;
+        -webkit-box-pack: center;
+        justify-content: center;
+    }
+
+    .admin-row>div {
+        -webkit-box-flex: 1;
+        -webkit-flex: 1;
+        flex: 1;
+    }
+
+    .admin-row>div:last-child {
+        margin-right: 0;
     }
 </style>

@@ -86,6 +86,12 @@ export default [
 
     },
     {
+        path: "/spa/common/regimenlaboral",
+        name: "common.regimenlaboral",
+        component: require('./views/regimenlaboral.vue').default,
+
+    },
+    {
         path: "/spa/common/tipodocumento",
         name: "common.tipodocumento",
         component: require('./views/tipodocumento.vue').default,

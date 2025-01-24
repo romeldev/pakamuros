@@ -4,6 +4,8 @@ namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\SIGH\Models\Maestra\RecetaFrecuencia;
+use Modules\Facturacion\Models\CatalogoServicio;
 
 class KardexIntervencionEjecutada extends ModelBase
 {
@@ -14,19 +16,30 @@ class KardexIntervencionEjecutada extends ModelBase
 
     protected $fillable = [
         'IdSeguimiento',
-        'IdIntervencion',
+        'IdTipoFinanciamiento',
+        'IdTipo',
+        'IdProducto',
+        'IdFrecuencia',
+        'FrecuenciaPersonalizada',
+        'IdEstado',
         'IdTurno',
         'IdEstado',
+        'IdEmpleado',
         'Valor',
         "FechaHoraEjecucion",
         "FechaHoraRegistro",
+        "Observaciones",
     ];
 
     protected $casts = [
         'IdSeguimiento'         => 'integer',
-        'IdIntervencion'        => 'integer',
-        'IdTurno'               => 'integer',
+        'IdTipoFinanciamiento'  => 'integer',
+        'IdTipo'                => 'integer',
+        'IdProducto'            => 'integer',
+        'IdFrecuencia'          => 'integer',
         'IdEstado'              => 'integer',
+        'IdTurno'               => 'integer',
+        'IdEmpleado'            => 'integer',
         "FechaHoraEjecucion"    => "datetime",
         "FechaHoraRegistro"     => "datetime",
     ];
@@ -36,9 +49,24 @@ class KardexIntervencionEjecutada extends ModelBase
         return $this->belongsTo(KardexSeguimiento::class, 'IdSeguimiento')->withDefault();
     }
 
+    public function tipo()
+    {
+        return $this->belongsTo(KardexTipoIntervencion::class, 'IdTipo')->withDefault();
+    }
+
     public function turno()
     {
         return $this->belongsTo(Turno::class, 'IdTurno')->withDefault();
+    }
+
+    public function frecuencia()
+    {
+        return $this->belongsTo(RecetaFrecuencia::class, 'IdFrecuencia', 'IdFrecuencia')->withDefault();
+    }
+
+    public function servicio()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto')->withDefault();
     }
 
     public function estado()
@@ -58,13 +86,18 @@ class KardexIntervencionEjecutada extends ModelBase
     public function saveData($data)
     {
         $exits = isset($this->IdIntervencionEjecutada);
-        $this->IdSeguimiento    = $data['IdSeguimiento'];
-        $this->IdIntervencion   = $data['IdIntervencion'];
-        $this->IdTurno          = $data['IdTurno'];
-        $this->IdEstado         = $data['IdEstado'];
-        $this->Valor            = $data['Valor'];
-        $this->FechaHoraEjecucion   = $data['FechaHoraEjecucion'] ?? now();
-        $this->FechaHoraRegistro    = $data['FechaHoraRegistro'] ?? now();
+        $this->IdSeguimiento            = $data['IdSeguimiento'];
+        $this->IdTipo                   = $data['IdTipo'];
+        $this->IdProducto               = $data['IdProducto'];
+        $this->IdFrecuencia             = $data['IdFrecuencia'];
+        $this->FrecuenciaPersonalizada  = $data['FrecuenciaPersonalizada'];
+        $this->IdTipoFinanciamiento     = $data['IdTipoFinanciamiento'];
+        $this->IdEmpleado               = $data['IdEmpleado'] ?? auth()->id();
+        $this->IdTurno                  = $data['IdTurno'];
+        $this->IdEstado                 = $data['IdEstado'];
+        $this->Valor                    = $data['Valor'];
+        $this->FechaHoraEjecucion       = $data['FechaHoraEjecucion'] ?? now();
+        $this->FechaHoraRegistro        = $data['FechaHoraRegistro'] ?? now();
         $this->save();
 
         $json = $exits ?  json_encode($this->getChanges()) : $this->toJson();

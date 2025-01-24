@@ -44,7 +44,7 @@
                 <v-col cols="12" sm="12"  md="6">
                     <Migraciones :data-form="form.Migraciones"  @update="updateMigraciones" />
                 </v-col>
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="12" md="6">
                     <HisMinsa :data-form="form.HisMinsa"  @update="updateHisMinsa" />
                 </v-col>
                 <v-col cols="12" sm="12" md="6">

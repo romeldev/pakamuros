@@ -51,6 +51,8 @@
                             label="Profesiones (HIS)"
                             v-model="form.TipoEmpleadoHis"
                             hide-details="auto"
+                            :clearable="clearable"
+                            :readonly="readonly"
                             :error="form.errors.has('TipoEmpleadoHis')"
                             :error-messages="form.errors.get('TipoEmpleadoHis')"
                         ></v-autocomplete>

@@ -20,14 +20,14 @@
                 <td><span class="text-bold">CONS. PROCEDE:</span> {{ $solicitud->Servicio }}</td>
                 <td><span class="text-bold">TIPO CIRUGÍA:</span> {{ $solicitud->TipoCirugia }}</td>
                 <!--td><span class="text-bold">SIS:</span> {{ $solicitud->SIS }}</td-->
-                <td><span class="text-bold">EDAD:</span> {{ $solicitud->EdadText }}</td>   
+                <td><span class="text-bold">EDAD:</span> {{ $solicitud->EdadText }}</td>
             </tr>
             <tr>
                 <td><span class="text-bold">PACIENTE:</span> {{ $solicitud->ApellidosNombres }}</td>
                 <td><span class="text-bold">SEXO:</span> {{ $solicitud->Sexo }}</td>
-                
+
             </tr>
-        </table>    
+        </table>
     </div>
     <br>
     <table width="100%">
@@ -116,15 +116,15 @@
                 <strong>HEMOGLOBINA:</strong>
             </td>
             <td>
-                {{ $solicitud->Hemoglobina->Resultado }}
+                {{ optional($solicitud->Hemoglobina)->Resultado }}
                 ({{isset($solicitud->Hemoglobina->FechaCreacion) ? \Carbon\Carbon::parse($solicitud->Hemoglobina->FechaCreacion)->format('d/m/Y H:i') : '' }})
             </td>
             <td>
                 <strong>GRUPO SANGUINEO:</strong>
             </td>
             <td>
-                {{ $solicitud->GrupoSanguineo->Resultado }}
-                {{ $solicitud->FactorRH->Resultado }}
+                {{ optional($solicitud->GrupoSanguineo)->Resultado }}
+                {{ optional($solicitud->FactorRH)->Resultado }}
                 ({{ isset($solicitud->FactorRH->FechaCreacion) ? \Carbon\Carbon::parse($solicitud->FactorRH->FechaCreacion)->format('d/m/Y H:i') : '' }})
             </td>
         </tr>
@@ -140,7 +140,7 @@
                 {{ $solicitud->TiempoOperatorio }} Horas
             </td>
         </tr>
-      
+
     </table>
 </body>
 

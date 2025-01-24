@@ -271,6 +271,8 @@ class CommonController extends Controller
     {
         $meta['tipos'] = KardexTipoIntervencion::DisplaySelect();
         $meta['frecuencias'] = RecetaFrecuencia::DisplaySelect();
+        $meta['turnos'] = \Modules\Enfermeria\Models\Turno::DisplaySelect();
+        $meta['estados'] = \Modules\Enfermeria\Models\EstadoEjecucion::DisplaySelect();
         return response()->json($meta);
     }
 

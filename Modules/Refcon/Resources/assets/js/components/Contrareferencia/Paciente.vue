@@ -229,8 +229,8 @@ export default {
         },
 
         handleBuscarDistrito(item) {
-            this.form.Paciente[`IdDistrito${this.contextBuscarDistrito}`] = item.IdDistrito
-            this.form.Paciente[`DescDistrito${this.contextBuscarDistrito}`] = [
+            this.form.Paciente[`Ubigeo${this.contextBuscarDistrito}`] = item.CodigoReniec
+            this.form.Paciente[`Ubigeo${this.contextBuscarDistrito}Descripcion`] = [
                 item.Nombre,
                 item.Provincia,
                 item.Departamento,

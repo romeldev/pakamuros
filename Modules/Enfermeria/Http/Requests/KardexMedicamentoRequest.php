@@ -41,9 +41,19 @@ class KardexMedicamentoRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+                $this->validateFrecuencia($validator);
                 $this->validateAdministraciones($validator);
             });
         }
+    }
+
+    private function validateFrecuencia($validator)
+    {
+        collect($this->input('Medicamentos'))->each(function ($medicamento, $key) use ($validator) {
+            if ($medicamento['IdFrecuencia'] == 1 && empty($medicamento['FrecuenciaPersonalizada'])) {
+                $validator->errors()->add("Medicamentos.{$key}.FrecuenciaPersonalizada", 'La frecuencia es requerida');
+            }
+        });
     }
 
     private function validateAdministraciones($validator)

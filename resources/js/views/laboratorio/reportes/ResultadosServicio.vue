@@ -1,85 +1,108 @@
 <template>
     <div>
         <v-card elevation="0">
-            <v-card-title>
-                <h3>REPORTE RESULTADOS DE LABORATORIO </h3>
-                <v-spacer></v-spacer>
-                <v-btn depressed class="btn btn-outline-secondary ml-2" color="secundary" :loading="form.busy"
-                    @click="limpiar()">
-                    <v-icon left>mdi-broom</v-icon>
-                    LIMPIAR
-                </v-btn>
-                <v-btn depressed class="ml-2" color="error" :loading="form.busy" @click="generarReporte()">
-                    <v-icon left>mdi-file-pdf-box</v-icon>
-                    GENERAR PDF CONSOLIDADO
-                </v-btn>
-            </v-card-title>
             <v-card-subtitle>
-                <v-row dense>
-                    <v-col cols="12" md="2">
+                <!-- class="pa-3 ml-2 mr-2 mt-1" -->
+                <fieldset>
+                    <legend class="full-width">
+                    <v-row dense no-gutters justify="space-between">
+                        <v-col cols="auto">
+                            <v-chip small label outlined>
+                                <v-icon small left>{{ icon }}</v-icon>
+                                {{ title }}
+                            </v-chip>
+                            <!-- <v-btn text class="font-weight-bold font-custom control-label"
+                                :color="isVisible ? 'error' : 'primary'"
+                                @click="toggleVisibility"
+                                dark>
+                                <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
+                            </v-btn> -->
+                            <!-- <v-spacer></v-spacer> -->
+
+                        </v-col>
+                        <v-col cols="auto" class="text-right">
+                            <v-btn depressed class="btn btn-outline-secondary ml-2" small color="secundary" :loading="form.busy"
+                                @click="limpiar()">
+                                <v-icon left>mdi-broom</v-icon>
+                                LIMPIAR
+                            </v-btn>
+                            <v-btn depressed small class="ml-2" color="error" :loading="form.busy" @click="generarReporte()">
+                                <v-icon left>mdi-file-pdf-box</v-icon>
+                                GENERAR PDF CONSOLIDADO
+                                <!-- PDF CONSOLIDADO -->
+                            </v-btn>
+                        </v-col>
+                    </v-row>
+                </legend>
+                <v-row dense v-if="isVisible">
+                    <v-col cols="6" sm="4" md="3">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="4" md="3">
                         <v-text-field label="Apellidos y Nombres" v-model="form.ApellidosNombres" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="N°DOC.IDENTIDAD" v-model="form.NroDocumento" hide-details dense outlined
+                    <v-col cols="6" sm="4" md="3">
+                        <v-text-field label="N° Documento" v-model="form.NroDocumento" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="4" md="3">
                         <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="4" md="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="4" md="3">
                         <v-text-field label="Fecha Final" type="date" v-model="form.fechaFin" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="N°Orden Med." v-model="form.IdReceta" hide-details dense outlined clearable
+                    <v-col cols="6" sm="4" md="3">
+                        <v-text-field label="N° Orden Médica" v-model="form.IdReceta" hide-details dense outlined clearable
                             v-mask="'################'" @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="N°Cuenta" v-model="form.Cuenta" hide-details dense outlined clearable
+                    <v-col cols="6" sm="4" md="3">
+                        <v-text-field label="N° Cuenta" v-model="form.Cuenta" hide-details dense outlined clearable
                             v-mask="'################'" @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="4" md="4">
                         <v-text-field label="Referencia" v-model="form.CodigoReferencia" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="4">
                         <v-select label="Área" :items="meta['areas']" v-model="form.IdArea" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete label="Servicio" :items="meta['servicios']" v-model="form.IdServicio"
+                    <v-col cols="12" sm="6" md="4">
+                        <v-autocomplete label="Consultorio" :items="meta['servicios']" v-model="form.IdServicio"
                             hide-details dense outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="10" sm="6" md="4">
                         <v-autocomplete label="Examen" :items="meta['examenes']" v-model="form.IdExamenPlantilla"
                             hide-details dense outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
+                    <v-col cols="2" sm="2" md="2" small class="text-left">
+                        <v-btn class="primary" small fab @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
                 </v-row>
+                </fieldset>
             </v-card-subtitle>
             <v-card-text>
-                <v-data-table :headers="headers" :items="items" :loading="form.busy"
-                    :items-per-page="pagination.per_page" class="elevation-1" @update:page="handlePageChange"
+                <v-data-table :headers="headers" :items="items" :loading="form.busy" dense disable-sort
+                    :items-per-page="pagination.per_page" class="elevation-2 rounded" @update:page="handlePageChange"
                     @update:items-per-page="handlePageSizeChange" :server-items-length="pagination.total"
                     :loading-text="'Consultando items...'">
                     <template slot="item.IdOrdenLaboratorio" slot-scope="{ item }">
@@ -129,7 +152,7 @@
                         </v-chip>
                     </template>
                     <template #item.actions="{ item }">
-                        <v-btn icon @click="verReporte(item)"><v-icon color="error" left> mdi-file-document
+                        <v-btn icon @click="verReporte(item)"><v-icon color="error"> mdi-file-pdf-box
                             </v-icon></v-btn>
                     </template>
                 </v-data-table>
@@ -145,7 +168,10 @@ import moment from 'moment';
 export default {
     name: "ReportTestGroup",
     data: () => ({
+        icon: 'mdi-file',
+        title: 'RESULTADOS DE LABORATORIO POR CONSULTORIO',
         api: "/lab/common",
+        isVisible: true,  //Controla la visibilidad
         meta: new Object(),
         estados: [
             { text: "Ingresado", value: "Ingresados" },
@@ -174,19 +200,19 @@ export default {
             total: 0,
         }),
         headers: [
-            { text: "N°Orden/ Codigo", value: "IdOrdenLaboratorio", width: "4rem" },
-            { text: "N°Orden Med.", value: "IdReceta", width: "4rem" },
-            { text: "Estados", value: "Estado", width: "5rem", sortable: false },
-            { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
-            { text: "N°HC", value: "NroDocumento", sortable: false },
-            { text: "N°Archivo", value: "NroHistoriaClinica", sortable: false },
-            { text: "Paciente", value: "ApellidosNombres", sortable: false },
-            { text: "Sexo/Edad", value: "Sexo", sortable: false },
-            { text: "Servicio", value: "DescripcionServicio", sortable: false },
-            { text: "Areas", value: "Areas", sortable: false },
+            { text: "N° Orden/Código", value: "IdOrdenLaboratorio", width: "4rem", align: 'center' },
+            { text: "N° Orden P. de la Salud", value: "IdReceta", width: "6rem", align: 'center' },
+            { text: "Estado", value: "Estado", width: "5rem", sortable: false, align: 'center' },
+            { text: "N° Cuenta", value: "IdCuenta", width: "4rem", align: 'center' },
+            { text: "N° Historia Clínica", value: "NroDocumento", sortable: false, align: 'center' },
+            { text: "N° Archivo", value: "NroHistoriaClinica", sortable: false, align: 'center' },
+            { text: "Paciente", value: "ApellidosNombres", sortable: false, align: 'center' },
+            { text: "Sexo/Edad", value: "Sexo", sortable: false, align: 'center' },
+            { text: "Servicio", value: "DescripcionServicio", sortable: false, align: 'center' },
+            { text: "Áreas", value: "Areas", sortable: false, align: 'center' },
             //{ text: "Medic. Tratan.", value: "DescripcionMedicoTratante", sortable: false },
-            { text: "Fecha", value: "FechaCreacion", sortable: false },
-            { text: "", value: "actions", sortable: false },
+            { text: "Fecha", value: "FechaCreacion", sortable: false, align: 'center' },
+            { text: "Acciones", value: "actions", sortable: false, align: 'center' },
         ],
     }),
     async mounted() {
@@ -197,6 +223,9 @@ export default {
             this.pagination.page = page;
             this.pagination.current_page = page;
             await this.getData(false);
+        },
+        toggleVisibility() {
+            this.isVisible = !this.isVisible; // Cambia la visibilidad
         },
         async handlePageSizeChange(size) {
             this.pagination.per_page = size;

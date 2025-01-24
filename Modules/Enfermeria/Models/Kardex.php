@@ -116,10 +116,6 @@ class Kardex extends ModelBase
         return $this->hasMany(KardexMedicamento::class, 'IdKardex');
     }
 
-    public function intervenciones(){
-        return $this->hasMany(KardexIntervencion::class, 'IdKardex');
-    }
-
     public function getDiagnosticosEnfAttribute($value)
     {
         if (is_null($value)) return [''];

@@ -109,7 +109,7 @@
                         </v-row>
                     </v-col>
 
-                    
+
 
                     <!-- Telefono -->
                     <v-col cols="12" sm="4">
@@ -169,11 +169,24 @@
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
+                    <!-- regimen -->
+                    <v-col cols="12" sm="4">
+                        <v-autocomplete dense outlined
+                            label="Regimen Laboral" clearable
+                            :items="meta.RegimenLaboral"
+                            v-model="form.IdRegimenLaboral"
+                            hide-details="auto"
+                            :error="form.errors.has('IdRegimenLaboral')"
+                            :error-messages="form.errors.get('IdRegimenLaboral')"
+                            :readonly="readonly"
+                            @change="onTipoRegimenChange"
+                        ></v-autocomplete>
+                    </v-col>
                     <!-- IdCondicionTrabajo -->
                     <v-col cols="12" sm="4">
-                        <v-select dense outlined
-                            :items="meta.condicionesTrabajo"
-                            label="Condicion trabajo"
+                        <v-select dense outlined clearbale
+                            :items="filteredCondiciones"
+                            label="Condición Laboral"
                             v-model="form.IdCondicionTrabajo"
                             hide-details="auto"
                             :error="form.errors.has('IdCondicionTrabajo')"
@@ -194,7 +207,7 @@
                         ></v-select>
                     </v-col>
                     <!-- Usuario -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             label="Usuario"
                             v-model="form.Usuario"
@@ -205,7 +218,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- Password -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             label="Contraseña"
                             v-model="form.Password"
@@ -344,6 +357,7 @@ export default {
                 Correo: null,
                 FechaNacimiento: null,
                 IdTipoEmpleado: null,
+                IdRegimenLaboral: null,
                 IdCondicionTrabajo: null,
                 IdTipoDestacado: null,
                 EsActivo: true,
@@ -381,7 +395,8 @@ export default {
 
             meta: {
                 tiposDocumentos: [],
-                condicionesTrabajo: [],
+                RegimenLaboral: [],
+                CondicionLaboral: [],
                 tiposEmpleados: [],
                 hisColegios: [],
                 tiposDestacados: [],
@@ -391,6 +406,7 @@ export default {
                 departamentos: [],
                 catalogoEspecialidades: [],
             },
+            filteredCondiciones: [],
             loadingMeta: false,
             loadedMeta: false,
 
@@ -487,6 +503,14 @@ export default {
             this.action = null
         },
 
+        onTipoRegimenChange() {
+            // Filtrar las áreas según el tipo de área seleccionado
+            if (this.form.IdRegimenLaboral) {
+                this.filteredCondiciones = this.meta.CondicionLaboral.filter(area => area.IdRegimenLaboral === this.form.IdRegimenLaboral);
+            } else {
+                this.filteredCondiciones = this.meta.CondicionLaboral;  // Si no hay tipo de área, mostrar todas
+            }
+        },
         async getMeta() {
             try {
                 this.loadingMeta = true
@@ -495,6 +519,7 @@ export default {
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.meta = data
+                this.filteredCondiciones = this.meta.CondicionLaboral
                 this.loadedMeta = true
             } catch (error) {
                 this.$toast('error', error.message)
@@ -509,7 +534,7 @@ export default {
                 const {data} = await this.form.get(`${this.apiResource}/${id}`)
                 let item = data.data
                 if( item.FechaNacimiento ) item.FechaNacimiento = this.$moment(item.FechaNacimiento).format('YYYY-MM-DD')
-                this.form.fill(item)     
+                this.form.fill(item)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -542,7 +567,13 @@ export default {
             } finally {
                 this.saving = false
             }
-        }
+        },
+    //     watch: {
+    //     // Este watch detecta cambios en el régimen y automáticamente filtra las condiciones
+    //     'form.IdRegimenLaboral'(newValue) {
+    //     this.onTipoRegimenChange();
+    //     },
+    // },
     }
 }
 </script>

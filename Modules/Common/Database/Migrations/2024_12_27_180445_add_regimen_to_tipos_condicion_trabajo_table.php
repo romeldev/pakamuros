@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-class AddEstadoToTiposCondicionTrabajoTable extends Migration
+class AddRegimenToTiposCondicionTrabajoTable extends Migration
 {
     /**
      * Run the migrations.
@@ -15,10 +15,8 @@ class AddEstadoToTiposCondicionTrabajoTable extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('TiposCondicionTrabajo', function (Blueprint $table) {
-            $table->boolean('Estado')->nullable();
+            $table->integer('IdRegimenLaboral')->nullable();
         });
-        // Establece un valor específico para los registros existentes
-        DB::connection('sigh')->table('TiposCondicionTrabajo')->update(['Estado' => true]);
     }
 
     /**
@@ -29,7 +27,7 @@ class AddEstadoToTiposCondicionTrabajoTable extends Migration
     public function down()
     {
         Schema::connection('sigh')->table('TiposCondicionTrabajo', function (Blueprint $table) {
-            $table->dropColumn('Estado');
+            $table->dropColumn('IdRegimenLaboral');
         });
     }
 }

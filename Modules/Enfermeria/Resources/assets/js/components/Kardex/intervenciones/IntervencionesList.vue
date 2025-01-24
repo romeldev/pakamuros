@@ -1,123 +1,159 @@
 <template>
-    <v-card outlined>
+    <v-card :loading="form.busy">
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
+            <VueSwitch class="mt-1 ml-2" labelTrue="SOLO EJECUTADOS EN EL SEGUIMIENTO" v-model="AdminEnSeguimiento" />
             <v-spacer></v-spacer>
-            <v-btn v-if="!readonly" rounded class="ml-3 info" x-small @click="$emit('click:crud')">
+            <v-btn v-if="!readonly" rounded class="ml-3 info" x-small
+                @click="$emit('click:crud', 'create', { IdIntervencion: IdIntervencion, IdSeguimiento: IdSeguimiento })">
                 <v-icon small left>mdi-plus</v-icon> NUEVO
             </v-btn>
-
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="px-0 py-0">
-            <v-data-table dense :headers="headers" :items="items" :item-style="setColorRow" disable-sort
-                disable-filtering disable-pagination hide-default-footer :loading="busy" :height="calHeight()"
-                @click:row="clickRow($event)">
-                <template v-slot:[`item.Tipo`]="{ item }">
-                    {{ item.Intervencion }}
-                </template>
-                <template v-slot:[`item.actions`]="{ item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hidde-edit="readonly"
-                        :hidde-delete="readonly" />
-                </template>
-            </v-data-table>
+        <v-card-text>
+            <v-row>
+                <v-col cols="12">
+                    <v-data-table dense :headers="headers" :items="administraciones" disable-sort disable-filtering
+                        disable-pagination hide-default-footer :loading="form.busy">
+                        <template v-slot:[`item.Estado`]="{ item }">
+                            <v-chip x-small rounded :color="item.EstadoColor">
+                                {{ item.Estado }}
+                            </v-chip>
+                        </template>
+                        <template v-slot:[`item.FechaHoraRegistro`]="{ item }">
+                            {{ item.FechaHoraRegistro | moment('DD/MM/YYYY HH:mm') }}
+                        </template>
+                        <template v-slot:[`item.FechaHoraInicio`]="{ item }">
+                            {{ item.FechaHoraInicio | moment('DD/MM/YYYY HH:mm') }}
+                        </template>
+                        <template v-slot:[`item.FechaHoraFin`]="{ item }">
+                            {{ item.FechaHoraFin | moment('DD/MM/YYYY HH:mm') }}
+                        </template>
+                        <template v-slot:[`item.actions`]="{ item }">
+                            <CDataActionsDial @click="$emit('click:crud', $event, item)" :disabled="disabledCrud(item)"
+                                :hidde-edit="readonly" :hidde-delete="readonly" />
+                        </template>
+                    </v-data-table>
+                </v-col>
+            </v-row>
         </v-card-text>
     </v-card>
 </template>
-
 <script>
 import { mapState } from 'vuex';
-import VSelectMedicamento from '../VSelectMedicamento.vue';
-import RecetasModal from '../RecetasFamModal.vue';
-import { Errors } from 'vform';
 export default {
     props: {
         readonly: { type: Boolean, default: false },
     },
-    components: {
-        VSelectMedicamento,
-        RecetasModal
-    },
     data: () => ({
-        icon: 'mdi-account-injury',
-        title: 'INTERVENCIONES DE  ENFERMERÍA',
+        icon: 'mdi-table',
+        title: "INTERVENCIONES",
+        apiUrl: '/enfermeria/kardex/seguimiento/solucion',
         IdSeguimiento: null,
+        AdminEnSeguimiento: true,
         IdIntervencion: null,
-        busy: false,
-        errors: new Errors(),
-        meta: new Object(),
-        dataOriginal: null,
+        form: new Form({
+            TipoSolucion: null,
+        }),
         headers: [
-            { text: 'Intervención', value: 'Tipo' },
-            { text: 'Frecuencia', value: 'Frecuencia', width: '13%' },
-            // { text: 'Valor', value: 'Resultado', width: '13%' },
-            { text: '', value: 'actions', align: 'center', width: '5%' },
-        ],
+            { text: 'ID', value: 'IdIntervencionEjecutada', align: 'start' },
+            { text: 'N°Seg.', value: 'IdSeguimiento', align: 'start' },
+            { text: 'Intervencion', value: 'TipoIntervencion', align: 'start' },
+            { text: 'Valor', value: 'Valor', align: 'start' },
+            { text: 'Estado', value: 'Estado', align: 'start' },
+            { text: 'Turno', value: 'Turno', align: 'start' },
+            { text: 'F.Ejecución', value: 'FechaHoraEjecucion', align: 'start' },
+            { text: 'F.Registro', value: 'FechaHoraRegistro', align: 'start' },
+            { text: '', value: 'actions', align: 'center' },
+        ]
     }),
     computed: {
         ...mapState({
             data: state => state.enfermeria.kardex.form,
-            atencion: (state) => state.enfermeria.kardex.form.Atencion,
             seguimientos: state => state.enfermeria.kardex.form.Seguimientos || [],
-            items: state => state.enfermeria.kardex.form.Intervenciones || [],
         }),
         seguimiento() {
             return this.seguimientos.find(x => x.IdSeguimiento == this.IdSeguimiento) || {};
         },
-        altered() {
-            return this.dataOriginal != JSON.stringify(this.items);
-        }
+        administraciones() {
+            let filters = this.seguimiento.IntervencionesEjecutadas;
+            if (!this.AdminEnSeguimiento) filters = this.seguimientos.map(x => x.IntervencionesEjecutadas).flat();
+            return filters;
+        },
+
     },
     watch: {
         '$route.params.IdSeguimiento': {
             immediate: true,
-            handler: function (val, oldVal) {
+            handler: function (val) {
                 this.IdSeguimiento = val
             },
         }
     },
-    mounted() {
-        this.dataOriginal = JSON.stringify(this.items);
-    },
     methods: {
-        clickCrud(action, item) {
-            this.$emit('clickCrud', action, item);
-        },
-        clickRow(row) {
-            this.IdIntervencion = row.IdIntervencion === this.IdIntervencion ? null : row.IdIntervencion;
-            this.$emit('click:row', this.IdIntervencion);
-        },
-        setColorRow(item) {
-            return (item.IdIntervencion === this.IdIntervencion) ? 'background-color: #fdf7ec!important;cursor: pointer;' : 'cursor: pointer';
-        },
-        calHeight() {
-            let height = (window.innerHeight / 2) - 200;
-            return height;
-        },
         update(event, data) {
-            let index = this.items.findIndex(x => x.IdIntervencion == data.IdIntervencion);
+            let index = this.seguimiento.IntervencionesEjecutadas.findIndex(x => x.IdIntervencionEjecutada == data.IdIntervencionEjecutada);
             if (event == 'create') {
-                this.items.unshift(data);
+                this.seguimiento.IntervencionesEjecutadas.unshift(data);
             } else if (event == 'edit') {
-                this.items[index] = data;
-                this.data.Intervenciones = JSON.parse(JSON.stringify(this.items));
+                this.seguimiento.IntervencionesEjecutadas[index] = data;
+                this.seguimiento.IntervencionesEjecutadas = JSON.parse(JSON.stringify(this.seguimiento.IntervencionesEjecutadas));
             } else if (event == 'delete') {
-                this.items.splice(index, 1);
+                this.seguimiento.IntervencionesEjecutadas.splice(index, 1);
             }
         },
+        disabledCrud(item) {
+            return item.IdSeguimiento != this.IdSeguimiento;
+        }
     }
-
 }
 </script>
 
 <style scoped>
-tr:hover {
-    cursor: pointer !important;
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    border: 1px solid #E6AF47;
+    padding: 2px;
+    text-align: center !important;
+}
+
+th {
+    background-color: #f2f2f2;
+    position: sticky;
+    top: 0;
+}
+
+/* tr:nth-child(even) {
+    background-color: #f2f2f2;
+} */
+
+tr:hover #selected {
     background-color: #fdf7ec;
 }
 
-.rm-inputline {
-    background-color: #fde9ef;
+.text-center {
+    text-align: center !important;
+}
+
+.matched {
+    background-color: #90CAF9 !important;
+}
+
+tr.matched>td {
+    background-color: #90CAF9 !important;
+}
+
+td {
+    text-align: center;
+}
+
+td:last-child {
+    text-align: left;
 }
 </style>

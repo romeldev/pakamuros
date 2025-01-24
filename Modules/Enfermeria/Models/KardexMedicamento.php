@@ -78,6 +78,11 @@ class KardexMedicamento extends ModelBase
         return $this->hasMany(KardexMedicamentoAdministracion::class, 'IdMedicamento');
     }
 
+    public function getFrecuenciaTextAttribute()
+    {
+        return $this->IdFrecuencia == 1 ? $this->FrecuenciaPersonalizada : $this->frecuencia->Descripcion;
+    }
+
 
     public function saveData($data)
     {
