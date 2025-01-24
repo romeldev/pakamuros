@@ -55,8 +55,14 @@
             <th width="5%" class="border-none"></th>
         </tr>
         <tr>
-            <th colspan="16" class="border-box text-center">
+            <th colspan="3" style="border-right: none;">
+                <img src="{{ imgInLine('img/logo/grc.png') }}" width="100" height="80" />
+            </th>
+            <th colspan="10" class="text-center" style="border-left: none; border-right: none;">
                 <div style="font-size: 3rem;">KARDEX DE ENFERMERÍA</div>
+            </th>
+            <th colspan="3" style="border-left: none;">
+                <img src="{{ imgInLine('img/hosp-svg.jpg') }}" alt="" style="width: 120px; height: 40px;">
             </th>
             <th colspan="4" class="border-box text-center">
                 ALERGIAS A MEDICAMENTOS <br>
