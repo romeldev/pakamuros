@@ -1055,7 +1055,7 @@ class Fua extends ModelSISPRO {
         $trama->setValue(47, null);
 
         // 48. RENAES de la IPRESS a la que se refiere/contrarefiere
-        $trama->setValue(48, $this->DestinoRefRenaes);
+        $trama->setValue(48,$this->DestinoRefRenaes? str_pad($this->DestinoRefRenaes, '10', '0', STR_PAD_LEFT): null  );
 
         // 49. Número de hoja de referencia/contrareferencia
         
@@ -1626,7 +1626,7 @@ class Fua extends ModelSISPRO {
         $trama->setValue(47, null);
 
         // 48. RENAES de la IPRESS a la que se refiere/contrarefiere
-        $trama->setValue(48, $this->DestinoRefRenaes);
+        $trama->setValue(48, $this->DestinoRefRenaes? str_pad($this->DestinoRefRenaes, '10', '0', STR_PAD_LEFT): null );
 
         // 49. Número de hoja de referencia/contrareferencia
         $trama->setValue(49, $this->DestinoRefNumero);
