@@ -221,7 +221,7 @@
         @foreach ($kardex->Medicamentos as $row)
             <tr>
                 <td colspan="4" class="border-box text-center">{{ $row->Insumo->CodigoNombre }}</td>
-                <td colspan="1" class="border-box text-center">{{ $row->DosisUnitaria }}</td>
+                <td colspan="1" class="border-box text-center">{{ $row->DosisText }}</td>
                 <td colspan="1" class="border-box text-center">{{ $row->Via->Descripcion }}</td>
                 <td colspan="2" class="border-box text-center">{{ $row->FrecuenciaText }}</td>
                 @foreach ($axis_x as $seg)

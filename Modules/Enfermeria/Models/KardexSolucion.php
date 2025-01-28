@@ -89,6 +89,11 @@ class KardexSolucion extends ModelBase
         return $this->IdFrecuencia == 1 ? $this->FrecuenciaPersonalizada : $this->frecuencia->Descripcion;
     }
 
+    public function getDosisTextAttribute()
+    {
+        return $this->DosisUnitaria . ' ' . $this->UnidadMedida;
+    }
+
     public function saveData($data)
     {
         $exits = isset($this->IdSolucion);
