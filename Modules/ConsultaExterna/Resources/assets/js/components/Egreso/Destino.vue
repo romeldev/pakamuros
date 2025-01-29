@@ -31,7 +31,8 @@
                             :readonly="readonly"
                         ></v-select>
                     </v-col>
-                    <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion === 60">
+                   
+                    <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion === 60 || form.IdDestinoAtencion === 91">  
                         <v-text-field dense outlined
                             type="date"
                             label="Proxima Cita"
@@ -176,7 +177,7 @@ export default {
                 Observaciones: null,
                 ProximaCita: null,
                 IdReferencia: null,
-                IdCondicionAlta: null,
+                IdCondicionAlta: null,               
             }),
 
             tiposReferencia: [

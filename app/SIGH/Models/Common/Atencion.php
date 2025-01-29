@@ -1137,6 +1137,11 @@ class Atencion extends ModelSIGH
         // }
         // $this->DatosAdicionales->save();
 
+        if (in_array($this->DestinoAtencion->Codigo, ['I'])) {            
+            $this->DatosAdicionales->ProximaCita=$request->ProximaCita; 
+            $this->DatosAdicionales->save();
+        }
+
         $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
         $this->AtencionCe->CitaObservaciones = $request->Observaciones;
         $this->AtencionCe->save();
