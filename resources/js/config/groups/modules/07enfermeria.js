@@ -18,6 +18,12 @@ export default {
             clave: "GestionCama",
         },
         {
+            icon: "mdi-ruler",
+            title: "Escalas",
+            to: { name: "enfermeria.escala" },
+            clave: "GestionCama",
+        },
+        {
             icon: "mdi-clipboard-account-outline",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",

@@ -26,7 +26,7 @@
         <h2>EPICRISIS</h2>
     </div>
 
-    <br>
+    {{-- <br> --}}
     {{-- SERVICIO Y PACIENTE --}}
     <table border="0" width="100%">
         <tr>
@@ -43,7 +43,7 @@
                     <tr>
                         <td class="text-bold">Servicio:</td>
                         <td>{{ $atencion->ServicioEgreso->Nombre }}</td>
-                        
+
                     </tr>
                     <tr>
                         <td class="text-bold">F.Alta:</td>

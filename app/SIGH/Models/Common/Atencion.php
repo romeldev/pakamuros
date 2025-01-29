@@ -55,6 +55,7 @@ use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Emergencia\Models\EvolucionActual;
+use Modules\Enfermeria\Models\EscalaCaidaCabecera;
 use Modules\Firma\Models\Doc;
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\OtraActividad;
@@ -307,6 +308,11 @@ class Atencion extends ModelSIGH
     // {
     //     $this->attributes['idFuenteFinanciamiento'] = $value;
     // }
+
+    public function escalas()
+    {
+        return $this->hasMany(EscalaCaidaCabecera::class, 'IdAtencion');
+    }
 
     public function getIdCuentaAttribute()
     {
@@ -596,7 +602,7 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA);
     }
-    
+
     public function atencionDiagnosticosEgreso(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA);
@@ -933,7 +939,7 @@ class Atencion extends ModelSIGH
     }
 
     public function emerHosp()
-    {   
+    {
         if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
             return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
         }
@@ -948,7 +954,7 @@ class Atencion extends ModelSIGH
             ->where('TipoReporte', Doc::HISTORIA_CE)
             ->withDefault(['TipoReporte' => Doc::HISTORIA_CE]);
     }
-    
+
     public function getTieneAltaAttribute()
     {
         return !!$this->FechaEgreso;

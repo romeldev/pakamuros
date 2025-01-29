@@ -2,6 +2,7 @@
 
 namespace Modules\Enfermeria\Http\Resources;
 
+use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class AtencionResource extends JsonResource
@@ -25,6 +26,8 @@ class AtencionResource extends JsonResource
             'NroHistoriaClinica' => $this->Paciente->NroHistoriaClinica,
             'NroDocumento' => $this->Paciente->NroDocumento,
             'FechaNacimiento' => $this->Paciente->FechaNacimiento,
+            'FechaNac' => Carbon::parse($this->Paciente->FechaNacimiento)->format('d/m/Y'),
+            'TipoPaciente' => now()->diffInYears($this->Paciente->FechaNacimiento) >= 18 ? 'Adulto' : 'Pediátrico',
             'FechaIngreso' => $this->FechaIngreso,
             'FechaEgreso' => $this->FechaEgreso,
 

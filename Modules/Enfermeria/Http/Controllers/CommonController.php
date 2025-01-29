@@ -22,6 +22,7 @@ use App\SIGH\Models\Maestra\CondicionOcupacion;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
+use Modules\Enfermeria\Models\EscalaCrud;
 use Modules\Enfermeria\Models\Turno;
 
 class CommonController extends Controller
@@ -198,6 +199,10 @@ class CommonController extends Controller
         $data['TipoCondicionRN'] = TipoCondicionRecienNacido::DisplaySelect();
         $data['TiposSexo'] = TipoSexo::DisplaySelect();
         $data['TiposDocIdentidad'] = DocIdentidad::whereIn('IdDocIdentidad',[5,7])->DisplaySelect();
+        return response()->json($data);
+    }
+    public function getMetaEscalas(){
+        $data['escalasList'] = EscalaCrud::DisplaySelect();
         return response()->json($data);
     }
 }

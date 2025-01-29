@@ -114,6 +114,11 @@ class PacienteShowResource extends JsonResource
             'Religion' => $this->Religion,
             'EsPediatrico' => $this->EsPediatrico,
             'EsAdulto' => $this->EsAdulto,
+            'EsPediatricoEscala' => $this->EsPediatricoEscala,
+            'EsAdultoEscala' => $this->EsAdultoEscala,
+            'edadEscalaHumpty' => $this->edadEscalaHumpty,
+            'edadEscalaHumptyTexto' => $this->edadEscalaHumptyTexto,
+            'sexoEscala' => $this->sexoEscala,
         ];
     }
 }

@@ -806,4 +806,44 @@ class Paciente extends ModelSIGH
         return $fechaActual->greaterThanOrEqualTo($fechaFin);
     }
 
+    public function getEsAdultoEscalaAttribute(){
+        # >= 18 años
+        $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
+        $fechaFin = $fechaNacimiento->copy()->addYears(18);
+        $fechaActual = Carbon::now();
+        return $fechaActual->greaterThanOrEqualTo($fechaFin);
+    }
+    public function getEsPediatricoEscalaAttribute(){
+        # Menor de 18 años (Pediátrico)
+        $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
+        $fechaFin = $fechaNacimiento->copy()->addYears(18); // Fecha exacta en que cumple 18 años
+        $fechaActual = Carbon::now(); // Fecha actual
+
+        return $fechaActual->lessThan($fechaFin); // True si es menor de 18
+    }
+    public function getEdadEscalaHumptyTextoAttribute()
+    {
+        $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
+        $edadEnDias = $fechaNacimiento->diffInDays(Carbon::now());
+
+        if ($edadEnDias < 30) {
+            return $edadEnDias . ' días';
+        } elseif ($edadEnDias < 365) {
+            $edadEnMeses = floor($edadEnDias / 30);
+            return $edadEnMeses . ' meses';
+        } else {
+            $edadEnAnios = floor($edadEnDias / 365);
+            return $edadEnAnios . ' años';
+        }
+    }
+    public function getEdadEscalaHumptyAttribute()
+    {
+        return Carbon::parse($this->FechaNacimiento)->diffInYears(Carbon::now());
+    }
+    public function getSexoEscalaAttribute() {
+        // Compara el valor de IdTipoSexo
+        return $this->IdTipoSexo == 1 ? 'Hombre' : 'Mujer';
+    }
+
+
 }
