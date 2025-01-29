@@ -573,7 +573,7 @@ export default {
     data() {
         return {
             icon: 'mdi-ruler',
-            title: 'Escalas',
+            title: 'ESCALAS',
             dialog: false,
             saving: false,
             loading: false,

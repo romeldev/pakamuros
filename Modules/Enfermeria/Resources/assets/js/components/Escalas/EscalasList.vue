@@ -112,7 +112,7 @@ export default {
     data() {
         return {
             icon: 'mdi-ruler',
-            title: 'Escalas',
+            title: 'ESCALAS',
             loading: false,
             apiResource: `/enfermeria/escalas`,
 
