@@ -165,9 +165,9 @@ export default {
             else return 'red';
         },
         getColorHumpty(puntaje) {
-            if (puntaje >= 12) return 'green';
+            if (puntaje >= 12) return 'red';
             else if (puntaje <=11 && puntaje >= 7 ) return 'orange';
-            else return 'red';
+            else return 'green';
         },
         getColorBraden(puntaje) {
             if (puntaje >= 15) return 'green';

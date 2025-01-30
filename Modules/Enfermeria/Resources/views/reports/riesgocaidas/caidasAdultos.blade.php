@@ -15,6 +15,11 @@
     @php
         $paciente = $escala->atencion->paciente;
         $filiacion = $escala->atencion->DatosAdicionales->SisFiliacion;
+        $fecha = $escala->FechaRegistro;
+        $fechaFormateada = (new DateTime($fecha))->format('d-m-Y');
+
+        $puntajeDownton = $escala->escalaCaidaDetalle->where('puntajeTotalDownton')->first()->puntajeTotalDownton ?? 0;
+        $puntajeNorton = $escala->escalaCaidaDetalle->where('puntajeTotalNorton')->first()->puntajeTotalNorton;
     @endphp
 
     {{-- TITULO --}}
@@ -64,7 +69,7 @@
                     <tr>
                         <td rowspan="2" colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;" height="70px">VARIABLES</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">Fecha: <br>
-                            <span style="font-size: 10px;"><b>{{ now()->format('d/m/Y') }}</b></span>
+                            <span style="font-size: 10px;"><b>{{$fechaFormateada}}</b></span>
                         </td>
                     </tr>
                     <tr>
@@ -75,13 +80,13 @@
                         <td rowspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;" width="120px">CAIDAS PREVIAS</td>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px" width="190px">SI</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('caidasPreviasDownton', 1)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('caidasPreviasDownton', 1)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">NO</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('caidasPreviasDownton', 0)->first() ? 0 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('caidasPreviasDownton', 0)->first() ? 0 : '---' }}
                         </td>
                     </tr>
                     {{-- USO DE MEDICAMENTOS --}}
@@ -89,43 +94,43 @@
                         <td rowspan="7" style="text-align: center; vertical-align: middle; border: 1px solid black;">USO DE MEDICAMENTOS</td>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Ninguno</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 0)->first() ? 0 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 0)->first() ? 0 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Tranquilizantes/Sedantes</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 1)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 1)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Diuréticos</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 2)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 2)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Hipotensores (No diuréticos)</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 3)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 3)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Antiparkinsorianos</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 4)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 4)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Antidepresivos</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 5)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 5)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Otros Medicamentos</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 6)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('usoMedicamentosDownton', 6)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     {{-- DÉFICIT SENSORIAL --}}
@@ -133,25 +138,25 @@
                         <td rowspan="4" style="text-align: center; vertical-align: middle; border: 1px solid black;">DÉFICIT SENSORIAL</td>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Ninguno</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('deficitSensorialDownton', 0)->first() ? 0 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('deficitSensorialDownton', 0)->first() ? 0 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Alteraciones Visuales</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('deficitSensorialDownton', 1)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('deficitSensorialDownton', 1)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Alteraciones Auditivas</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('deficitSensorialDownton', 2)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('deficitSensorialDownton', 2)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Extremidades (ICTUS)</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('deficitSensorialDownton', 3)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('deficitSensorialDownton', 3)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     {{-- ESTADO MENTAL --}}
@@ -159,13 +164,13 @@
                         <td rowspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;">ESTADO MENTAL</td>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Orientado</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('estadoMentalDownton', 0)->first() ? 0 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('estadoMentalDownton', 0)->first() ? 0 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Confuso</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('estadoMentalDownton', 1)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('estadoMentalDownton', 1)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     {{-- DEAMBULACIÓN --}}
@@ -173,32 +178,32 @@
                         <td rowspan="4" style="text-align: center; vertical-align: middle; border: 1px solid black;">DEAMBULACIÓN</td>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Normal</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('deambulacionDownton', 0)->first() ? 0 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('deambulacionDownton', 0)->first() ? 0 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Segura con Ayuda</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('deambulacionDownton', 1)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('deambulacionDownton', 1)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Insegura con Ayuda/Sin Ayuda</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('deambulacionDownton', 2)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('deambulacionDownton', 2)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="20px">No Deambula</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('deambulacionDownton', 3)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('deambulacionDownton', 3)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     {{-- PUNTAJE OBTENIDO --}}
                     <tr>
                         <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;" height="35px">PUNTAJE OBTENIDO</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('puntajeTotalDownton')->first()->puntajeTotalDownton }}
+                            <span style="font-size: 15px"><b>{{ $puntajeDownton }}</b></span>
                         </td>
                     </tr>
                 </table>
@@ -215,7 +220,7 @@
                     <tr>
                         <td rowspan="2" colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;" height="70px">VARIABLES</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">Fecha: <br>
-                            <span style="font-size: 10px;"><b>{{ now()->format('d/m/Y') }}</b></span>
+                            <span style="font-size: 10px;"><b>{{$fechaFormateada}}</b></span>
                         </td>
                     </tr>
                     <tr>
@@ -226,25 +231,25 @@
                         <td rowspan="4" style="text-align: center; vertical-align: middle; border: 1px solid black;" width="28%">CONDICIÓN FÍSICA</td>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px" width="40%">Buena</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;" width="16%">
-                            {{ $escala->escalaCaidaDetalle->where('condicionFisicaNorton', 4)->first() ? 4 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('condicionFisicaNorton', 4)->first() ? 4 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Regular</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('condicionFisicaNorton', 3)->first() ? 3 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('condicionFisicaNorton', 3)->first() ? 3 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Pobre</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('condicionFisicaNorton', 2)->first() ? 2 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('condicionFisicaNorton', 2)->first() ? 2 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Muy Mala</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('condicionFisicaNorton', 1)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('condicionFisicaNorton', 1)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     {{-- ESTADO MENTAL --}}
@@ -252,25 +257,25 @@
                         <td rowspan="4" style="text-align: center; vertical-align: middle; border: 1px solid black;">ESTADO MENTAL</td>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Orientado</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('estadoMentalNorton', 4)->first() ? 4 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('estadoMentalNorton', 4)->first() ? 4 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Apático</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('estadoMentalNorton', 3)->first() ? 3 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('estadoMentalNorton', 3)->first() ? 3 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Confuso</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('estadoMentalNorton', 2)->first() ? 2 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('estadoMentalNorton', 2)->first() ? 2 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Inconsciente</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('estadoMentalNorton', 1)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('estadoMentalNorton', 1)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     {{-- ACTIVIDAD --}}
@@ -278,25 +283,25 @@
                         <td rowspan="4" style="text-align: center; vertical-align: middle; border: 1px solid black;">ACTIVIDAD</td>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Deambula</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('actividadNorton', 4)->first() ? 4 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('actividadNorton', 4)->first() ? 4 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Deambula con Ayuda</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('actividadNorton', 3)->first() ? 3 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('actividadNorton', 3)->first() ? 3 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Cama/Silla</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('actividadNorton', 2)->first() ? 2 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('actividadNorton', 2)->first() ? 2 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Encamado</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('actividadNorton', 1)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('actividadNorton', 1)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     {{-- MOVILIDAD --}}
@@ -304,25 +309,25 @@
                         <td rowspan="4" style="text-align: center; vertical-align: middle; border: 1px solid black;">MOVILIDAD</td>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Total</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('movilidadNorton', 4)->first() ? 4 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('movilidadNorton', 4)->first() ? 4 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Disminuida</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('movilidadNorton', 3)->first() ? 3 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('movilidadNorton', 3)->first() ? 3 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Muy Limitada</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('movilidadNorton', 2)->first() ? 2 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('movilidadNorton', 2)->first() ? 2 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Inmóvil</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('movilidadNorton', 1)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('movilidadNorton', 1)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     {{-- INCONTINENCIA --}}
@@ -330,32 +335,32 @@
                         <td rowspan="4" style="text-align: center; vertical-align: middle; border: 1px solid black;">INCONTINENCIA</td>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Control</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('incontinenciaNorton', 4)->first() ? 4 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('incontinenciaNorton', 4)->first() ? 4 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Incontinencia Ocasional</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('incontinenciaNorton', 3)->first() ? 3 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('incontinenciaNorton', 3)->first() ? 3 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Urinaria</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('incontinenciaNorton', 2)->first() ? 2 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('incontinenciaNorton', 2)->first() ? 2 : '---' }}
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: left; vertical-align: middle; border: 1px solid black;" height="15px">Urinaria - Fecal</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('incontinenciaNorton', 1)->first() ? 1 : null }}
+                            {{ $escala->escalaCaidaDetalle->where('incontinenciaNorton', 1)->first() ? 1 : '---' }}
                         </td>
                     </tr>
                     {{-- PUNTAJE OBTENIDO --}}
                     <tr>
                         <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;" height="35px">PUNTAJE OBTENIDO</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            {{ $escala->escalaCaidaDetalle->where('puntajeTotalNorton')->first()->puntajeTotalNorton }}
+                            <span style="font-size: 15px"><b>{{ $puntajeNorton }}</b></span>
                         </td>
                     </tr>
                     {{-- FIRMA Y SELLO DE LA ENFERMERA RESPONSABLE
@@ -375,16 +380,22 @@
                         <td rowspan="4" width="50%" colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;"><b>Nota:</b> En pacientes con agitación psicomotriz de inmediato ser considerado puntaje alto</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;" height="20px">3 a Más</td>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;" height="20px">Alto Riesgo</td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeDownton >= 3) background-color: #FF0000;@endif" height="20px">3 a Más</td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeDownton >= 3) background-color: #FF0000;@endif" height="20px">Alto Riesgo</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;" height="20px">1 a 2</td>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;" height="20px">Mediano</td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeDownton == 2 || $puntajeDownton == 1) background-color: #FFA600;@endif" height="20px">1 a 2</td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeDownton == 2 || $puntajeDownton == 1) background-color: #FFA600;@endif" height="20px">Mediano</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;" height="20px">0</td>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;" height="20px">Bajo Riesgo</td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeDownton == 0) background-color: #1ac43f;@endif" height="20px">0</td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeDownton == 0) background-color: #1ac43f;@endif" height="20px">Bajo Riesgo</td>
                     </tr>
                 </table>
             </td>
@@ -395,16 +406,22 @@
                         <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black;" height="20px"><b>PUNTAJE</b></td>
                     </tr>
                     <tr>
-                        <td width="20%" style="text-align: center; vertical-align: middle; border: 1px solid black;" height="20px">5 a 11</td>
-                        <td width="80%" colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;">Alto Riesgo</td>
+                        <td width="20%" style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeNorton <=11) background-color: #FF0000;@endif" height="20px">5 a 11</td>
+                        <td width="80%" colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeNorton <=11) background-color: #FF0000;@endif">Alto Riesgo</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;" height="20px">12 a 14</td>
-                        <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;">Evidente Riesgo de Úlcera/Posible Formación</td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeNorton <= 14 && $puntajeNorton >=12) background-color: #FFA600;@endif" height="20px">12 a 14</td>
+                        <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeNorton <= 14 && $puntajeNorton >=12) background-color: #FFA600;@endif">Evidente Riesgo de Úlcera/Posible Formación</td>
                     </tr>
                     <tr>
-                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;" height="20px">0</td>
-                        <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;">Bajo Riesgo</td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeNorton >= 15) background-color: #1ac43f;@endif" height="20px">15 a más</td>
+                        <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;
+                        @if($puntajeNorton >= 15) background-color: #1ac43f;@endif">Bajo Riesgo</td>
                     </tr>
                 </table>
             </td>
