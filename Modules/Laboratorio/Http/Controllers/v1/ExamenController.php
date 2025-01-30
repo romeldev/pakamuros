@@ -76,13 +76,27 @@ class ExamenController extends Controller
 
         foreach ($resultados as $item) {
             foreach ($pruebas as $prueba) {
-                if($prueba->plantilla->ClaveInterfazado != "Gap-mmol/L")continue;
+                if($prueba->plantilla->ClaveInterfazado != $item->Codigo)continue;
                 $prueba->Resultado = trim($item->itemResultado);
                 $prueba->save();
                 $item->Consultado = true;
                 $item->save();
             }
         }
+
+        // $detalles->each(function ($item, $key) use ($pruebas) {
+        //     $prueba = $pruebas->where('Plantilla.Codigo', $item->Codigo)->first();
+        //     dd($item->Codigo, $prueba->toArray());
+        //     $pruebas->each(function ($prueba, $key) use ($item) {
+        //         $plantilla = $prueba->plantilla;
+        //         if ($plantilla->ClaveInterfazado == $item->Codigo && strlen($item->itemResultado) > 0) {
+        //             $prueba->Resultado = $item->itemResultado;
+        //             $prueba->save();
+        //             $item->Consultado = true;
+        //             $item->save();
+        //         }
+        //     });
+        // });
 
         $examen->fresh();
         return new ExamenResource($examen);
