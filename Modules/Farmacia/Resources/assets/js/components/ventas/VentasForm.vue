@@ -346,11 +346,11 @@ export default {
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
             factDocsIdent: state => state.farmacia.maestras.meta.factDocsIdent || [],
+            motivosAnulacion: state => state.farmacia.maestras.meta.motivosAnulacion || [],
             // prescriptores: state => state.farmacia.maestras.meta.prescriptores || [],
             prescriptores: state => state.repo.maestras.medicos,
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
             fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
-            motivosAnulacion: state => state.repo.maestras.motivosAnulacion || [],
         }),
         almacenes() {
             return this.almacenesCmp.filter(x => x.TipoSuministro == 1 && x.esFarmacia);
