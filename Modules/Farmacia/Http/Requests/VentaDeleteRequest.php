@@ -2,6 +2,7 @@
 
 namespace Modules\Farmacia\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Farmacia\Rules\PreventaFarmDespachoRule;
 use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
@@ -63,16 +64,6 @@ class VentaDeleteRequest extends FormRequest
         return $rules;
     }
 
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
-    public function authorize()
-    {
-        return true;
-    }
-
     public function attributes()
     {
         $attr = [
@@ -90,5 +81,22 @@ class VentaDeleteRequest extends FormRequest
             'FuaCodigoPrestacion.required' => 'No tiene FuaCodigoPrestacion',
             'FechaHoraPrescribe.before_or_equal' => 'La fecha de prescripción no puede ser mayor a la fecha actual',
         ];
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $this->validateFUA($validator);
+        });
+    }
+
+    public function validateFUA($validator)
+    {
+        if (isset($this->FuaCodigoPrestacion)) {
+            $atencion = Atencion::where('IdCuenta', $this->IdCuenta)->first();
+            if (optional(($atencion)->fua->IdEstado != 1)){
+                $validator->errors()->add('FuaCodigoPrestacion', 'La FUA no se encuentra APERTURADA');
+            }
+        }
     }
 }
