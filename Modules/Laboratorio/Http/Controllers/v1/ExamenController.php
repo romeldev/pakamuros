@@ -68,20 +68,21 @@ class ExamenController extends Controller
 
     public function interfaz(Examen $examen)
     {
-        $pruebas = $examen->pruebas;
+        $pruebas = $examen->pruebas->load('plantilla');
         $cab = InterLabCabecera::where('num_orden', $examen->IdOrdenLaboratorio)->with('detalles')->first();
         $detalles = $cab->detalles;
-        $detalles->each(function ($item, $key) use ($pruebas) {
-            $pruebas->each(function ($prueba, $key) use ($item) {
-                $plantilla = $prueba->plantilla;
-                if ($plantilla->ClaveInterfazado == ($item->item . '-'. $item->und) && strlen($item->itemResultado) > 0) {
-                    $prueba->Resultado = $item->itemResultado;
-                    $prueba->save();
-                    $item->Consultado = true;
-                    $item->save();
-                }
-            });
-        });
+        $codigosPruebas = $pruebas->whereNotNull('plantilla.ClaveInterfazado')->pluck('plantilla.ClaveInterfazado');
+        $resultados = $detalles->whereIn('Codigo', $codigosPruebas)->whereNotNull('itemResultado');
+
+        foreach ($resultados as $item) {
+            foreach ($pruebas as $prueba) {
+                if($prueba->plantilla->ClaveInterfazado != "Gap-mmol/L")continue;
+                $prueba->Resultado = trim($item->itemResultado);
+                $prueba->save();
+                $item->Consultado = true;
+                $item->save();
+            }
+        }
 
         $examen->fresh();
         return new ExamenResource($examen);
