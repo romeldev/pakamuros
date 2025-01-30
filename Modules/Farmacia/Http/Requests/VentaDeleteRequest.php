@@ -93,7 +93,7 @@ class VentaDeleteRequest extends FormRequest
     public function validateFUA($validator)
     {
         if (isset($this->FuaCodigoPrestacion)) {
-            $atencion = Atencion::where('IdCuenta', $this->IdCuenta)->first();
+            $atencion = Atencion::where('IdCuentaAtencion', $this->IdCuenta)->first();
             if (optional(($atencion)->fua->IdEstado != 1)){
                 $validator->errors()->add('FuaCodigoPrestacion', 'La FUA no se encuentra APERTURADA');
             }
