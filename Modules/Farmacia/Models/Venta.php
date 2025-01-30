@@ -305,6 +305,7 @@ class Venta extends ModelSIGH
         $mov->fechaAnulacion = $date->format('Y-m-d H:i:s');
         $mov->idUsuarioAnulacion = auth()->id();
         $mov->idEstadoMovimiento = 0;
+        $mov->IdMotivoAnulacion = $request->IdMotivoAnulacion;
         $mov->save();
         auditSIGH("FarmMovimiento/S/$request->MovNumero", 'E', 0);
 

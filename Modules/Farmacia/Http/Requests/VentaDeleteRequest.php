@@ -53,6 +53,7 @@ class VentaDeleteRequest extends FormRequest
             'FechaHoraPrescribe'      => 'required|date|before_or_equal:now',
             'IAFANoCubre'             => 'required',
             'Despachado'              => 'required',
+            'IdMotivoAnulacion'       => 'required',
             #P,D,N
             'IdAlmacen'               => 'required',
             'Detalles'                => 'required|array|min:1',

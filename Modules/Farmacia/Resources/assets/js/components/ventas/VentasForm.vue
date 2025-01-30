@@ -7,10 +7,9 @@
             </span>
             <div style="width: 20rem;">
                 <RecetaField ref="recetaFieldRef" clearable disabledSearched :onlyVigente="false"
-                    v-model="form.IdReceta" :background-color="form.IdAlmacen ? '#5DA4D6' : null"
-                    :readonly="readonly" :disabled="disabled.IdReceta" :loading="form.busy"
-                    :errorMessages="form.errors.get('IdReceta')" @handleItem="handleReceta"
-                    @keydown:enter="searchReceta('enter')" @click:clear="clearReceta()">
+                    v-model="form.IdReceta" :background-color="form.IdAlmacen ? '#5DA4D6' : null" :readonly="readonly"
+                    :disabled="disabled.IdReceta" :loading="form.busy" :errorMessages="form.errors.get('IdReceta')"
+                    @handleItem="handleReceta" @keydown:enter="searchReceta('enter')" @click:clear="clearReceta()">
                 </RecetaField>
             </div>
         </template>
@@ -22,7 +21,7 @@
                         :error-messages="form.errors.get('DocumentoNumero')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="2">
                     <v-select label="TIPO DOC" hide-details="auto" dense outlined readonly
                         v-model="form.DocumentoIdTipo" :items="tiposDocumento" :loading="form.busy"
                         :error-messages="form.errors.get('DocumentoIdTipo')">
@@ -33,7 +32,7 @@
                         v-model="form.IdPreVenta" :loading="form.busy" :error-messages="form.errors.get('IdPreVenta')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="2">
                     <v-text-field label="Fecha Registro" type="datetime-local" hide-details="auto" dense outlined
                         readonly v-model="form.FechaCreacion" :loading="form.busy"
                         :error-messages="form.errors.get('FechaCreacion')">
@@ -44,21 +43,27 @@
                         :loading="form.busy" :error-messages="form.errors.get('Estado')">
                     </v-text-field>
                 </v-col>
+                <v-col cols="2">
+                    <v-autocomplete label="Motivo Anulación" hide-details="auto" dense outlined
+                        v-model="form.IdMotivoAnulacion" :items="motivosAnulacion" :loading="form.busy"
+                        :error-messages="form.errors.get('IdMotivoAnulacion')">
+                    </v-autocomplete>
+                </v-col>
             </v-row>
             <v-row dense>
                 <v-col cols="12" md="9">
                     <v-row dense>
                         <v-col cols="4">
                             <v-autocomplete label="Farmacia" hide-details="auto" dense outlined
-                                :background-color="form.IdAlmacen ? '#5DA4D6 ' : 'error '"
-                                v-model="form.IdAlmacen" :items="almacenes" :loading="form.busy"
-                                :error-messages="form.errors.get('IdAlmacen')" @change="updateFarmDefault($event)">
+                                :background-color="form.IdAlmacen ? '#5DA4D6 ' : 'error '" v-model="form.IdAlmacen"
+                                :items="almacenes" :loading="form.busy" :error-messages="form.errors.get('IdAlmacen')"
+                                @change="updateFarmDefault($event)">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="4">
                             <v-select label="Tipo Venta" hide-details="auto" dense outlined v-model="form.TipoVenta"
-                                :background-color="form.TipoVenta === 'D' ? '#5DA4D6' : '#D67A5D '"
-                                :items="tiposVenta" :loading="form.busy" :error-messages="form.errors.get('TipoVenta')"
+                                :background-color="form.TipoVenta === 'D' ? '#5DA4D6' : '#D67A5D '" :items="tiposVenta"
+                                :loading="form.busy" :error-messages="form.errors.get('TipoVenta')"
                                 @change="changeTipoVenta">
                             </v-select>
                         </v-col>
@@ -227,7 +232,8 @@
                         <template #Cantidad="{ item, index }">
                             <v-text-field dense v-mask="'############'" :ref="`cantRef${index}`" hide-details="auto"
                                 class="rm-inputline" append-icon="" :background-color="detailsCantColor"
-                                v-model="item.Cantidad" @keydown.enter="() => { addCleanDetail(); changeCantidad(item); }"
+                                v-model="item.Cantidad"
+                                @keydown.enter="() => { addCleanDetail(); changeCantidad(item); }"
                                 @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles">
                             </v-text-field>
                         </template>
@@ -289,7 +295,6 @@ export default {
         action: "create",
         apiUrl: "/farmacia/venta",
         srv_id: null,
-        meta: [],
         form: new Form({
             Despachado: false,
             MovNumero: null,
@@ -325,6 +330,7 @@ export default {
             IdAlmacen: null,
             Estado: null,
             EsPreventa: null,
+            IdMotivoAnulacion: null,
             Observaciones: null,
             /*DETALLES*/
             Detalles: [],
@@ -344,6 +350,7 @@ export default {
             prescriptores: state => state.repo.maestras.medicos,
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
             fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
+            motivosAnulacion: state => state.repo.maestras.motivosAnulacion || [],
         }),
         almacenes() {
             return this.almacenesCmp.filter(x => x.TipoSuministro == 1 && x.esFarmacia);
@@ -531,10 +538,6 @@ export default {
             catch (error) {
                 this.$toast2('error', error);
             }
-        },
-        async getResources() {
-            let { data } = await this.fetchCommon('getCRUDArchivero');
-            this.meta = data;
         },
         async findVenta(movNumero, type) {
             this.form.busy = true;
