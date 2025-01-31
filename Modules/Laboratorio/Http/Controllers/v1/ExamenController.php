@@ -76,7 +76,7 @@ class ExamenController extends Controller
 
         foreach ($resultados as $item) {
             foreach ($pruebas as $prueba) {
-                if($prueba->plantilla->ClaveInterfazado != $item->Codigo)continue;
+                if(strtolower($prueba->plantilla->ClaveInterfazado) != strtolower($item->Codigo))continue;
                 $prueba->Resultado = trim($item->itemResultado);
                 $prueba->save();
                 $item->Consultado = true;
