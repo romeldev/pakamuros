@@ -298,8 +298,8 @@ export default {
             let headers = [
                 { text: 'Seleccionar', value: 'EsPreVenta', sortable: false, "width": "5rem"  },
               //  { text: '', value: 'select', width: 40 },
-                { text: "Código", value: "codigo", sortable: false, "width": "5rem" },
-                { text: "Nombre Producto", value: "nombreProducto", sortable: false },
+                { text: "Código", value: "codigo", "width": "5rem" },
+                { text: "Nombre Producto", value: "nombreProducto"},
                 { text: "Cantidad", value: "Cantidad", sortable: false, "width": "5rem" },
                 { text: "Precio", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
