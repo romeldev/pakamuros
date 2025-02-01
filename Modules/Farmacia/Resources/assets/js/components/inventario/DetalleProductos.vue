@@ -77,6 +77,7 @@ export default {
             headers: [
                // { text: "Lote.", value: "Lote", sortable: false, "width": "5rem" },
                 { text: "Nombre P.", value: "nombreProducto" },
+                { text: "Código", value: "codigo", "width": "5rem" },
                 { text: "Fecha Venc.", value: "FechaVencimiento", sortable: false, "width": "5rem" },
                 { text: "Tipo", value: "idTipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Cantidad", value: "Cantidad", sortable: false, "width": "5rem" },

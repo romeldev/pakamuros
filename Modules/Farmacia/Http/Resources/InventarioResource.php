@@ -66,6 +66,7 @@ class InventarioResource extends JsonResource
            $inventarioCabeceraDetalleArray[] = [
                'idInventario' => $this->idInventario,
                'idProducto' => $this->idProducto,
+                'codigo' => optional($inventarioDetalle->catalogoBienInsumo)->Codigo,
                'Lote' => $this->Lote,
                'FechaVencimiento' => $fechaVencimiento->format('Y-m-d'),
                'IdTipoSalidaBienInsumo' =>  $this->IdTipoSalidaBienInsumo,
