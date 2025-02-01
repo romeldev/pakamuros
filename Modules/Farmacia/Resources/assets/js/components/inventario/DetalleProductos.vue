@@ -9,9 +9,9 @@
             <v-data-table dense :headers="headers" :items="form" disable-filtering disable-pagination
                 hide-default-footer>
 
-                <template v-slot:[`item.nombreProducto`]="{ item, index }">
+                <!-- <template v-slot:[`item.nombreProducto`]="{ item, index }">
                     <input type="text" v-model="item.nombreProducto" :disabled="habilita" />
-                </template>
+                </template> -->
                 <template v-slot:[`item.FechaVencimiento`]="{ item, index }">
                     <input type="date" v-model="item.FechaVencimiento" :disabled="habilita" />
                 </template>
