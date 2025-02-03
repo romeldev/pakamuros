@@ -50,20 +50,20 @@ export default {
         },
     },
     computed: {
-        hiddeWatchComp(){
-            if(this.permissions){
+        hiddeWatchComp() {
+            if (this.permissions) {
                 return !this.$can(this.permissions, "Consultar") && this.hiddeWatch;
             }
             return this.hiddeWatch;
         },
-        hiddeEditComp(){
-            if(this.permissions){
+        hiddeEditComp() {
+            if (this.permissions) {
                 return !this.$can(this.permissions, "Modificar") && this.hiddeEdit;
             }
             return this.hiddeEdit;
         },
-        hiddeDeleteComp(){
-            if(this.permissions){
+        hiddeDeleteComp() {
+            if (this.permissions) {
                 return !this.$can(this.permissions, "Eliminar") && this.hiddeDelete;
             }
             return this.hiddeDelete;

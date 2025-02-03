@@ -12,5 +12,15 @@ export default [
             localStorage.removeItem('IdIterconsultaResponder')
             // next();
         }
-    }
+    },
+    {
+        condition: 'enfermeria.kardex.%',
+        callback: async (to, from, next) => {
+            await store.dispatch('enfermeria/kardex/getRegistro', to.params)
+            next();
+        },
+        fallback: async (to, from, next) => {
+            store.dispatch('enfermeria/kardex/resetState')
+        }
+    },
 ]

@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="50rem" persistent>
+    <v-dialog v-model="dialog" width="50rem" persistent scrollable>
         <v-card>
             <v-card-title>EJECUTAR REGENERACIÓN DE FARMACIA
                 <v-btn elevation="0" x-small @click="closeForm" :disabled="form.busy" color="error" title="Cerrar" fab
@@ -45,16 +45,16 @@
                             @click:append="$refs.seleccionfarmref.openModal()"
                             :error-messages="form.errors.get('codigo')" v-model="form.Codigo" label="Codigo Insumo">
                         </v-text-field>
-                    </v-col>
-                    <v-col cols="12">
-                        <v-btn block @click="initProcess" color="primary" :loading="form.busy">
-                            INICIAR REGENERACIÓN
-                        </v-btn>
+                        <CModalFarmInsumo ref="seleccionfarmref" @selected="selectedInsumo($event)" withMov>
+                        </CModalFarmInsumo>
                     </v-col>
                 </v-row>
             </v-card-text>
-            <CModalFarmInsumo ref="seleccionfarmref" @selected="selectedInsumo($event)" withMov>
-            </CModalFarmInsumo>
+            <v-card-actions>
+                <v-btn block @click="initProcess" color="primary" :loading="form.busy">
+                    INICIAR REGENERACIÓN
+                </v-btn>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>

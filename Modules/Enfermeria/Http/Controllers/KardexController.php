@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Modules\Enfermeria\Http\Requests\KardexMedicamentoRequest;
 use Modules\Enfermeria\Http\Resources\KardexResource;
 use Modules\Enfermeria\Http\Requests\KardexRequest;
 use Modules\Enfermeria\Http\Resources\KardexShowResource;
@@ -36,8 +37,6 @@ class KardexController extends Controller
         DB::connection()->beginTransaction();
         try {
             $kardex = (new Kardex())->saveData($request);
-            $kardex->load('Estancia');
-            // return new KardexResource($kardex);
             DB::connection()->commit();
             return new KardexResource($kardex);
         } catch (\Exception $e) {
@@ -48,18 +47,53 @@ class KardexController extends Controller
 
     public function show(Kardex $kardex)
     {
-        return new KardexShowResource($kardex);
+        $kardex->load([
+            'Servicio',
+            'Empleado',
+            'TipoEdad',
+            'FuenteFinanciamiento',
+            'TipoFinanciamiento',
+            'Diagnosticos',
+            'GradoDependencia',
+            'GradoDependencia',
+            'Seguimientos.SolucionAdministraciones.Turno',
+            'Seguimientos.MedicamentoAdministraciones.Turno',
+            'Seguimientos.SolicitudesEjecutadas.Estado',
+            'Seguimientos.SolicitudesEjecutadas.Item',
+            'Seguimientos.SolicitudesEjecutadas.PuntoCarga',
+            'Seguimientos.InterconsultasEjecutadas.Turno',
+            'Seguimientos.InterconsultasEjecutadas.Estado',
+            'Seguimientos.InterconsultasEjecutadas.EspecialidadSolicitada',
+            'Seguimientos.InterconsultasEjecutadas.ServicioSolicitado',
+            'Seguimientos.IntervencionesEjecutadas.Turno',
+            'Seguimientos.IntervencionesEjecutadas.Estado',
+            'Soluciones',
+            'Medicamentos',
+        ]);
+        return response()->json(KardexShowResource::make($kardex));
     }
 
     public function update(KardexRequest $request, Kardex $kardex)
     {
-        DB::connection()->beginTransaction();
+        // DB::connection()->beginTransaction();
         try {
             $kardex->saveData($request);
-            $kardex->load('Estancia');
-            // return new KardexResource($kardex);
+            // DB::connection()->commit();
+            return new KardexShowResource($kardex);
+        } catch (\Exception $e) {
+            // DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateMedicamentos(KardexMedicamentoRequest $request, Kardex $kardex)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            $records = $kardex->saveMedicamentos($request);
             DB::connection()->commit();
-            return new KardexResource($kardex);
+            $records->sortBy('Insumo.Nombre');
+            return \Modules\Enfermeria\Http\Resources\KardexMedicamentoResource::collection($records);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -110,5 +144,50 @@ class KardexController extends Controller
         ;
 
         return RecetaKardexResource::collection($data);
+    }
+
+    public function pdf(Kardex $kardex)
+    {
+        $kardex->load([
+            'Servicio',
+            'Empleado',
+            'TipoEdad',
+            'FuenteFinanciamiento',
+            'TipoFinanciamiento',
+            'Diagnosticos',
+            'GradoDependencia',
+            'GradoDependencia',
+            'Seguimientos.SolucionAdministraciones.Turno',
+            'Seguimientos.MedicamentoAdministraciones.Turno',
+            'Seguimientos.SolicitudesEjecutadas.Estado',
+            'Seguimientos.SolicitudesEjecutadas.Item',
+            'Seguimientos.SolicitudesEjecutadas.PuntoCarga',
+            'Seguimientos.InterconsultasEjecutadas.Turno',
+            'Seguimientos.InterconsultasEjecutadas.Estado',
+            'Seguimientos.InterconsultasEjecutadas.EspecialidadSolicitada',
+            'Seguimientos.InterconsultasEjecutadas.ServicioSolicitado',
+            'Seguimientos.IntervencionesEjecutadas.Turno',
+            'Seguimientos.IntervencionesEjecutadas.Estado',
+            'Seguimientos.IntervencionesEjecutadas.Servicio',
+            'Soluciones.Insumos',
+            'Medicamentos',
+        ]);
+        $html = view('enfermeria::reports.kardex.kardexPDF', compact('kardex'))->render();
+        // dd($html);
+        // return $html;
+        // $pdf_config = ["margin_top" => 25, "margin_bottom" => 15];
+        // $pdf = mpdfclass($pdf_config);
+        // $pdf->loadHTML($html);
+        // return $pdf->stream();
+        $pdf = snappy([
+            "title" => "KARDEX ENFERMERIA",
+            "page-size" => "A4",
+            "margin-top" => "7mm",
+            "margin-bottom" => "0mm",
+            "margin-right" => "5mm",
+            "margin-left" => "5mm",
+        ]);
+        return $pdf->loadHTMLRaw($html)->stream();
+        dd($kardex->toArray());
     }
 }

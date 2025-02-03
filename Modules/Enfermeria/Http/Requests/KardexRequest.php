@@ -29,6 +29,7 @@ class KardexRequest extends FormRequest
             'IdServicio' => 'required|integer',
             'Secuencia' => 'required|integer',
             'FechaApertura' => 'required|date',
+            'Piso' => 'required|string',
         ];
 
         return $rules;

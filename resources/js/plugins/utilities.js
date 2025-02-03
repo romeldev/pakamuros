@@ -1,3 +1,4 @@
+import global from '../config/global';
 export default {
     install(Vue, options) {
         Vue.prototype.isNull = function (value, strict = false) {
@@ -17,5 +18,6 @@ export default {
         Vue.prototype.extractErrors = function (errors) {
             return (new Form({})).extractErrors(errors)
         }
+        Vue.prototype.$global = global;
     }
 }

@@ -286,7 +286,7 @@ class Paciente extends ModelSIGH
 
         $model->FechaNacimiento = $data['fecha_naci'] ? Carbon::createFromFormat('d/m/Y', $data['fecha_naci']) : null;
         $model->IdTipoSexo = $data['sexo'];
-        $model->DireccionDomicilio = $data['direccion'].' '.$data['numero_direccion'];
+        $model->DireccionDomicilio = $data['direccion'] . ' ' . $data['numero_direccion'];
         $model->IdDistritoNacimiento = $distritoNacimiento ? $distritoNacimiento->IdDistrito : null;
         $model->IdDistritoDomicilio = $distritoDomicilio ? $distritoDomicilio->IdDistrito : null;
         $model->IdPaisDomicilio = Pais::PERU;
@@ -300,7 +300,8 @@ class Paciente extends ModelSIGH
         return $model;
     }
 
-    public static function fillFromMigrations($values){
+    public static function fillFromMigrations($values)
+    {
         //dd($values);
         $datosPersonales = $values;//$values['datosPersonales'];
 

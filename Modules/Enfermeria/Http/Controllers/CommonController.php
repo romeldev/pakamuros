@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\TipoCondicionRecienNacido;
 use App\Models\TipoSexo;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoCama;
 use App\SIGH\Models\Maestra\EstadoCama;
@@ -19,9 +20,19 @@ use Modules\Enfermeria\Models\NandaDominio;
 use Modules\Enfermeria\Models\NocResultado;
 use Modules\Enfermeria\Models\NicIntervencion;
 use App\SIGH\Models\Maestra\CondicionOcupacion;
-use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaFrecuencia;
+use App\SIGH\Models\Maestra\RecetaVia;
+use App\User;
+use Illuminate\Support\Facades\Validator;
+use Modules\Enfermeria\Http\Resources\CatalogoMedicamentoResource;
+use Modules\Enfermeria\Http\Resources\EstanciaResource;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
+use Modules\Enfermeria\Models\GradoDependencia;
+use Modules\Enfermeria\Models\TipoSolucion;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use Modules\Enfermeria\Models\KardexTipoIntervencion;
 use Modules\Enfermeria\Models\Turno;
 
 class CommonController extends Controller
@@ -64,7 +75,7 @@ class CommonController extends Controller
         return response()->json($data);
 
 
-        $data['NandaDominios'] = NandaDominio::all()->map(function($item) {
+        $data['NandaDominios'] = NandaDominio::all()->map(function ($item) {
             return [
                 $item->IdDominio,
                 $item->Nombre,
@@ -72,7 +83,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NandaClases'] = NandaClase::all()->map(function($item) {
+        $data['NandaClases'] = NandaClase::all()->map(function ($item) {
             return [
                 $item->IdClase,
                 $item->IdDominio,
@@ -81,7 +92,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NandaDiagnosticos'] = NandaDiagnostico::all()->map(function($item) {
+        $data['NandaDiagnosticos'] = NandaDiagnostico::all()->map(function ($item) {
             return [
                 $item->IdDiagnostico,
                 $item->IdClase,
@@ -90,7 +101,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NocDominios'] = NocDominio::all()->map(function($item) {
+        $data['NocDominios'] = NocDominio::all()->map(function ($item) {
             return [
                 $item->IdDominio,
                 $item->Nombre,
@@ -98,7 +109,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NocClases'] = NocClase::all()->map(function($item) {
+        $data['NocClases'] = NocClase::all()->map(function ($item) {
             return [
                 $item->IdClase,
                 $item->IdDominio,
@@ -108,7 +119,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NocResultados'] = NocResultado::all()->map(function($item) {
+        $data['NocResultados'] = NocResultado::all()->map(function ($item) {
             return [
                 $item->IdResultado,
                 $item->IdClase,
@@ -117,7 +128,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NicCampos'] = NicCampo::all()->map(function($item) {
+        $data['NicCampos'] = NicCampo::all()->map(function ($item) {
             return [
                 $item->IdCampo,
                 $item->Nombre,
@@ -125,7 +136,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NicClases'] = NicClase::all()->map(function($item) {
+        $data['NicClases'] = NicClase::all()->map(function ($item) {
             return [
                 $item->IdClase,
                 $item->IdCampo,
@@ -135,7 +146,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['NicIntervenciones'] = NicIntervencion::all()->map(function($item) {
+        $data['NicIntervenciones'] = NicIntervencion::all()->map(function ($item) {
             return [
                 $item->IdIntervencion,
                 $item->IdClase,
@@ -150,8 +161,8 @@ class CommonController extends Controller
     public function getMetaBalanceHidrico()
     {/*
         $data['ParametrosIngreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::INGRESO)
-                                                                    ->orderBy('Orden')
-                                                                    ->get();
+            ->orderBy('Orden')
+            ->get();
         $data['ParametrosEgreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)
                                                                     ->orderBy('Orden')
                                                                     ->get();*/
@@ -164,12 +175,12 @@ class CommonController extends Controller
     {
         $parametros = [];
         $bhParametros = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)->get();
-        $addParam = function($codigo, $editable=null) use ($bhParametros, &$parametros) {
+        $addParam = function ($codigo, $editable = null) use ($bhParametros, &$parametros) {
             $item = $bhParametros->where('Codigo', $codigo)->first();
             $parametros[] = [
                 'Codigo' => $item->Codigo,
                 'Descripcion' => $item->Nombre,
-                'Editable' => $editable===null? $item->Editable: $editable,
+                'Editable' => $editable === null ? $item->Editable : $editable,
             ];
         };
 
@@ -194,10 +205,225 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function getMetaRecienNacidosForm(){
-        $data['TipoCondicionRN'] = TipoCondicionRecienNacido::DisplaySelect();
-        $data['TiposSexo'] = TipoSexo::DisplaySelect();
-        $data['TiposDocIdentidad'] = DocIdentidad::whereIn('IdDocIdentidad',[5,7])->DisplaySelect();
-        return response()->json($data);
+    private function resposableKardex($request)
+    {
+        $itemsPerPage = $request->itemsPerPage ?? -1;
+        $query = User::query()
+            ->when($request->search, function ($query) use ($request) {
+                $search = trim($request->search);
+                return $query->where(function ($q) use ($search) {
+                    return $q->WhereFullName($search)
+                        ->orWhere('DNI', 'like', "{$search}%");
+                });
+            })->OrderBy('ApellidoPaterno')
+            ->OrderBy('ApellidoMaterno')
+            ->OrderBy('Nombres');
+
+        $data = $query->paginate($itemsPerPage);
+        return \Modules\Enfermeria\Http\Resources\ResponsableKardexResource::collection($data);
+    }
+
+    private function getDiagnosticosMedBySecuencia($request)
+    {
+        $validator = Validator::make($request->all(), [
+            'Secuencia' => 'required|integer',
+            'IdAtencion' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $rows = \App\SIGH\Models\Common\Estancia::where('IdAtencion', $request->IdAtencion)
+            ->where('Secuencia', '<=', $request->Secuencia)
+            ->with([
+                'MedicoRecibe',
+                'MedicoEnvia',
+                'Servicio',
+                'Diagnostico',
+                'Cama',
+            ])
+            ->get();
+        return response()->json(EstanciaResource::collection($rows));
+    }
+
+    private function crudKardexControl()
+    {
+        $meta['dependencias'] = GradoDependencia::DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function metaKardexSoluciones()
+    {
+        $meta['vias'] = RecetaVia::DisplaySelect();
+        $meta['dosis'] = RecetaDosis::DisplaySelect();
+        $meta['frecuencias'] = RecetaFrecuencia::DisplaySelect();
+        $meta['tipos'] = TipoSolucion::DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function metaKardexMedicamentos()
+    {
+        $meta['vias'] = RecetaVia::DisplaySelect();
+        $meta['dosis'] = RecetaDosis::DisplaySelect();
+        $meta['frecuencias'] = RecetaFrecuencia::DisplaySelect();
+        $meta['tipos'] = TipoSolucion::DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function metaKardexIntervenciones()
+    {
+        $meta['tipos'] = KardexTipoIntervencion::DisplaySelect();
+        $meta['frecuencias'] = RecetaFrecuencia::DisplaySelect();
+        $meta['turnos'] = \Modules\Enfermeria\Models\Turno::DisplaySelect();
+        $meta['estados'] = \Modules\Enfermeria\Models\EstadoEjecucion::DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function getMedicamento($request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdTipoFinanciamiento' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = CatalogoBienInsumo::query()
+            ->when($request->search, function ($query, $search) {
+                if (is_numeric($search)) {
+                    return $query->where('Codigo', $search);
+                } else {
+                    return $query->where('Nombre', 'like', "{$search}%");
+                }
+            })
+            ->with(['Precios' => function ($query) use ($request) {
+                return $query->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            }])
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return CatalogoMedicamentoResource::collection($data);
+    }
+
+    private function getMetaKardexPrescripciones($request)
+    {
+        $validator = Validator::make($request->all(), ['IdAtencion' => 'required|integer']);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $records = \App\SIGH\Models\Common\Evolucion::query()
+            ->with(['Atencion', 'Servicio'])
+            ->where('IdAtencion', $request->IdAtencion)
+            ->whereNotNull('Prescripcion')
+            ->orderBy('Fecha', 'desc')
+            ->get()->transform(function ($item) {
+                return [
+                    'IdEvolucion' => $item->IdEvolucion,
+                    'Fecha' => $item->Fecha->format('d-m-Y H:i:s'),
+                    'Prescripcion' => $item->PrescripcionItems,
+                    'IdCuenta' => $item->Atencion->IdCuentaAtencion,
+                    'Servicio' => $item->Servicio->Nombre,
+                ];
+            });
+        return response()->json($records);
+    }
+
+    private function getMetaKardexRecetasFarm($request)
+    {
+        $validator = Validator::make($request->all(), ['IdAtencion' => 'required|integer']);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $closure = function ($query) {
+            return $query->where('TipoProducto', 0);
+        };
+        // $records = \App\SIGH\Models\Common\RecetaFarm::query()
+        $records = \App\SIGH\Models\Common\Evolucion::query()
+            ->whereHas('RecetasFarm', function ($query) use ($closure) {
+                $query->whereHas('Detalles', function ($query) use ($closure) {
+                    $query->whereHas('Item', $closure);
+                });
+            })
+            ->with([
+                'Servicio',
+                'Medico',
+                'RecetasFarm' => function ($query) use ($closure) {
+                    $query->whereHas('Detalles', function ($query) use ($closure) {
+                        $query->whereHas('Item', $closure);
+                    })->with([
+                        'Detalles' => function ($query) use ($closure) {
+                            $query->whereHas('Item', $closure)
+                                ->with(['Item', 'Via', 'FrecuenciaModel']);
+                        }
+                    ]);
+                }
+            ])
+            ->where('IdAtencion', $request->IdAtencion)
+            ->orderBy('Fecha', 'desc')
+            ->get();
+
+        return response()->json(\Modules\Enfermeria\Http\Resources\KardexMetaRecetaFarmResource::collection($records));
+    }
+
+    private function getMetaKardexRecetasSrv($request)
+    {
+        $validator = Validator::make($request->all(), ['IdAtencion' => 'required|integer']);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $records = \App\SIGH\Models\Common\Evolucion::query()
+            ->whereHas('RecetasServ', function ($query) {
+                $query->whereHas('Detalles');
+            })
+            ->with([
+                'Servicio',
+                'Medico',
+                'RecetasServ' => function ($query) {
+                    $query->whereHas('Detalles')->with([
+                        'Detalles' => function ($query) {
+                            $query->with(['Item']);
+                        }
+                    ]);
+                }
+            ])
+            ->where('IdAtencion', $request->IdAtencion)
+            ->orderBy('Fecha', 'desc')
+            ->get();
+
+        return response()->json(\Modules\Enfermeria\Http\Resources\KardexMetaRecetaSrvResource::collection($records));
+    }
+
+    private function metaKardexSolucionAdministracion()
+    {
+        $meta['turnos'] = \Modules\Enfermeria\Models\Turno::DisplaySelect();
+        $meta['estados'] = \Modules\Enfermeria\Models\EstadoEjecucion::DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function metaKardexProcedimientoEjecucion()
+    {
+        $meta['turnos'] = \Modules\Enfermeria\Models\Turno::DisplaySelect();
+        $meta['estados'] = \Modules\Enfermeria\Models\EstadoEjecucion::DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function getMetaKardexInterconsultas($request)
+    {
+        $validator = Validator::make($request->all(), ['IdAtencion' => 'required|integer']);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $records = \App\SIGH\Models\Common\Evolucion::query()
+            ->whereHas('Interconsultas')
+            ->with([
+                'Servicio',
+                'Medico',
+                'Interconsultas'
+            ])
+            ->where('IdAtencion', $request->IdAtencion)
+            ->orderBy('Fecha', 'desc')
+            ->get();
+
+        return response()->json(\Modules\Enfermeria\Http\Resources\KardexMetaInterconsultaResource::collection($records));
+    }
+
+    private function closeKardexSeguimientos($request)
+    {
+        $validator = Validator::make($request->all(), ['IdKardex' => 'required|integer']);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $records = \Modules\Enfermeria\Models\KardexSeguimiento::closeAllOpen($request->IdKardex);
+        $records = \Modules\Enfermeria\Http\Resources\KardexSeguimientoResource::collection($records);
+        return response()->json($records);
     }
 }

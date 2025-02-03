@@ -139,11 +139,10 @@
             <td>
                 {{ optional($solicitud->GrupoSanguineo)->Resultado }}
                 {{ optional($solicitud->FactorRH)->Resultado }}
-                ({{ optional($solicitud->FactorRH)->FechaCreacion }})
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2" rowspan="2">
+           <td>
+                {{ $solicitud->GrupoSanguineo->Resultado }}
+                {{ $solicitud->FactorRH->Resultado }}
+" rowspan="2">
                 <strong>Observaciones:</strong>
                 {{ $solicitud->Observacion }}
             </td>

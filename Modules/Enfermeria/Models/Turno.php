@@ -17,9 +17,22 @@ class Turno extends ModelBase {
         'Descripcion',
         'Inicio',
         'Fin',
+        'Color',
     ];
 
     protected $casts = [];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => (int)$item->Id,
+                'text'  => $item->Descripcion . ' (' . $item->Inicio . ' - ' . $item->Fin . ')',
+                'inicio' => $item->Inicio,
+                'fin' => $item->Fin,
+            ];
+        });
+    }
 
     public function getHoraInicioAttribute()
     {
@@ -116,11 +129,11 @@ class Turno extends ModelBase {
         }
 
         if($fecha->gte($turnoT->Inicio) && $fecha->lte($turnoT->Fin)) {
-            return $turnoT;          
+            return $turnoT;
         }
 
         if($fecha->gte($turnoN->Inicio) && $fecha->lte($turnoN->Fin)) {
-            return $turnoN;   
+            return $turnoN;
         }
         if($fecha->lt($turnoM->Inicio)){ // si es menor es un dia anterior
             $turnoN->DiaAnterior = true;
@@ -129,7 +142,7 @@ class Turno extends ModelBase {
     }
 
     public function saveData($request){
-        
+
         $this->Codigo = $request->Codigo;
         $this->Descripcion = $request->Descripcion;
         $this->Inicio = $request->Inicio;

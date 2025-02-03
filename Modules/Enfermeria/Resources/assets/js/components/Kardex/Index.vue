@@ -4,6 +4,7 @@
 
         <ResourceList ref="ResourceList"
             @click:crud="$refs.ResourceForm.open($event)"
+            @click:registrar="$refs.ResourceForm.open($event)"
             :readMode="readMode"
             :IdAtencion="IdAtencion"
             :IdEmpleado="IdEmpleado"

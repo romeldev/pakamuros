@@ -9,7 +9,6 @@
             <v-btn x-small color="primary"
                 rounded
                 @click="clickCrud('create', null, null)"
-                v-if="!readMode"
             >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo

@@ -14,7 +14,7 @@ use Modules\Farmacia\Models\SaldoCalcView;
 
 class CatalogoBienInsumo extends ModelSIGH
 {
-    protected $table = 'FactCatalogoBienesInsumos';
+    protected $table = 'SIGH.dbo.FactCatalogoBienesInsumos';
 
     protected $primaryKey = 'IdProducto';
 

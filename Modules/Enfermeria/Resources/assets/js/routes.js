@@ -42,7 +42,7 @@ export default [
                 name: "enfermeria.atencion.gestioncamas",
                 component: require('@moduleEnfermeria/views/atencion/gestioncamas').default,
             },
-    
+
             {
                 path: "visitas",
                 name: "enfermeria.atencion.visitas",
@@ -61,17 +61,78 @@ export default [
             {
                 path: "kardex",
                 name: "enfermeria.atencion.kardex",
-                component: require('@moduleEnfermeria/views/atencion/kardex').default,
+                component: require('@moduleEnfermeria/views/atencion/kardex/kardex').default,
             },
-            {
-                path: "kardex-recetas",
-                name: "enfermeria.atencion.kardex-recetas",
-                component: require('@moduleEnfermeria/views/atencion/kardex-recetas').default,
-            },
+            // {
+            //     path: "kardex-recetas",
+            //     name: "enfermeria.atencion.kardex-recetas",
+            //     component: require('@moduleEnfermeria/views/atencion/kardex-recetas').default,
+            // },
             {
                 path: "balance-hidrico",
                 name: "enfermeria.atencion.balance-hidrico",
                 component: require('@moduleEnfermeria/views/atencion/balance-hidrico').default,
+            },
+        ]
+    },
+
+    //KARDEX
+
+    {
+        path: "/spa/enfermeria/kardex/:id",
+        component: require('@moduleEnfermeria/views/atencion/kardex/KardexPanelView').default,
+        children: [
+            {
+                path: "",
+                redirect: "resumen",
+                name: "enfermeria.kardex.index",
+            },
+            {
+                path: "resumen",
+                name: "enfermeria.kardex.resumen",
+                component: require('@moduleEnfermeria/views/atencion/kardex/KardexResumenView').default,
+            },
+            {
+                path: "control",
+                name: "enfermeria.kardex.control",
+                component: require('@moduleEnfermeria/views/atencion/kardex/KardexControlView').default,
+            },
+            {
+                path: "seguimiento/:IdSeguimiento",
+                name: "enfermeria.kardex.seguimiento",
+                component: require('@moduleEnfermeria/views/atencion/kardex/KardexSeguimientoView').default,
+                children: [
+                    {
+                        path: "",
+                        name: "enfermeria.kardex.seguimiento.blank",
+                        component: require('@moduleEnfermeria/views/atencion/kardex/blank').default,
+                    },
+                    {
+                        path: "soluciones",
+                        name: "enfermeria.kardex.seguimiento.soluciones",
+                        component: require('@moduleEnfermeria/views/atencion/kardex/KardexSolucionesView').default,
+                    },
+                    {
+                        path: "medicamentos",
+                        name: "enfermeria.kardex.seguimiento.medicamentos",
+                        component: require('@moduleEnfermeria/views/atencion/kardex/KardexMedicamentoView').default,
+                    },
+                    {
+                        path: "solicitudes",
+                        name: "enfermeria.kardex.seguimiento.solicitudes",
+                        component: require('@moduleEnfermeria/views/atencion/kardex/KardexSolicitudView').default,
+                    },
+                    {
+                        path: "interconsultas",
+                        name: "enfermeria.kardex.seguimiento.interconsultas",
+                        component: require('@moduleEnfermeria/views/atencion/kardex/KardexInterconsultaView').default,
+                    },
+                    {
+                        path: "intervenciones",
+                        name: "enfermeria.kardex.seguimiento.intervenciones",
+                        component: require('@moduleEnfermeria/views/atencion/kardex/KardexIntervencionView').default,
+                    },
+                ]
             },
         ]
     },

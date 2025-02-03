@@ -11,7 +11,7 @@ class RecetaDetalle extends ModelSIGH {
 
     use Compoships;
 
-    protected $table = 'RecetaDetalle';
+    protected $table = 'SIGH.dbo.RecetaDetalle';
 
     protected $primaryKey = null;
 

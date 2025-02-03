@@ -1,6 +1,8 @@
 <?php
 
-Route::prefix('enfermeria')->group(function() {
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('enfermeria')->group(function () {
 
     Route::get('common', 'CommonController@index');
 
@@ -13,8 +15,8 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
     ]);
-    
- 
+
+
     Route::apiResource('notas-enfermeria', 'NotaEnfermeriaController')->parameters([
         'notas-enfermeria' => 'notaEnfermeria'
     ]);
@@ -63,7 +65,7 @@ Route::prefix('enfermeria')->group(function() {
     Route::post('destroyPlan', 'NotaEnfermeriaController@destroyPlan');
     Route::post('destroyIntervencion', 'NotaEnfermeriaController@destroyIntervencion');
     Route::post('destroyEvalucion', 'NotaEnfermeriaController@destroyEvalucion');
-  
+
 
     Route::apiResource('evoluciones', 'EvolucionController')->parameters([
         'evoluciones' => 'evolucion'
@@ -76,13 +78,17 @@ Route::prefix('enfermeria')->group(function() {
 
     Route::get('kardex-recetas', 'KardexController@recetas');
 
-    Route::apiResource('kardex', 'KardexController')->parameters([
-        'kardex' => 'kardex'
-    ]);
-
-    Route::apiResource('kardex-registros', 'KardexRegistroController')->parameters([
-        'kardex-registros' => 'kardexRegistro'
-    ]);
+    Route::apiResource('kardex/seguimiento/solucion', 'KardexSolucionController')->parameters(['solucion' => 'solucion']);
+    Route::apiResource('kardex/seguimiento/solucion/administracion', 'KardexSolucionAdminController')->parameters(['administracion' => 'administracion']);
+    Route::apiResource('kardex/seguimiento/medicamento/administracion', 'KardexMedicamentoAdminController')->parameters(['administracion' => 'administracion']);
+    Route::apiResource('kardex/seguimiento/solicitud/ejecutada', 'KardexSolicitudEjecutadaController')->parameters(['ejecutada' => 'ejecutada']);
+    Route::apiResource('kardex/seguimiento/interconsulta/ejecutada', 'KardexInterconsultaEjecutadaController')->parameters(['ejecutada' => 'ejecutada']);
+    // Route::apiResource('kardex/seguimiento/intervencion', 'KardexIntervencionController')->parameters(['intervencion' => 'intervencion']);
+    Route::apiResource('kardex/seguimiento/intervencion/ejecutada', 'KardexIntervencionEjecutadaController')->parameters(['ejecutada' => 'ejecutada']);
+    Route::post('kardex/seguimiento/medicamento/{kardex}', 'KardexController@updateMedicamentos');
+    Route::apiResource('kardex/seguimiento', 'KardexSeguimientoController')->parameters(['seguimiento' => 'seguimiento']);
+    Route::get('kardex/{kardex}/pdf', 'KardexController@pdf');
+    Route::apiResource('kardex', 'KardexController')->parameters(['kardex' => 'kardex']);
 
 
     Route::get('grafica-sv', 'EnfermeriaController@graficaSv');
@@ -93,6 +99,18 @@ Route::prefix('enfermeria')->group(function() {
     ]);
 
     // Balance Hidrico
+    Route::prefix('balance-hidrico')->group(function () {
+        Route::get('/', 'BalanceHidricoController@index');
+        Route::post('/', 'BalanceHidricoController@save');
+        Route::post('cerrar', 'BalanceHidricoController@cerrarBalance');
+        Route::post('detalle', 'BalanceHidricoController@saveDetalle');
+        Route::get('detalle', 'BalanceHidricoController@detalle');
+        Route::get('detalle-delete', 'BalanceHidricoController@detalleDelete');
+        Route::get('historial', 'BalanceHidricoController@historial');
+        Route::delete('{balanceHidrico}', 'BalanceHidricoController@destroy');
+        Route::get('{balanceHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
+    });
+
     Route::apiResource('bHidrico', 'BalanceHidricoController')->parameters([
         'bHidrico' => 'bHidrico'
     ]);
@@ -107,7 +125,7 @@ Route::prefix('enfermeria')->group(function() {
     Route::get('parametroBh/historial-turno', 'BalanceHidricoDetalleController@historial');
     Route::get('parametroBh/delete', 'BalanceHidricoDetalleController@detalleParametroDelete');
     Route::get('parametroBh/save', 'BalanceHidricoDetalleController@detalleParametroSave');
-   
+
     //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
 
 

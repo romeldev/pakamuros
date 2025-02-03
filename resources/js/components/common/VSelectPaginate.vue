@@ -5,7 +5,7 @@
             <template v-slot:activator="{ attrs }">
                 <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
                     :placeholder="placeholder" :label="label" :outlined="outlined" :readonly="readonly || !search"
-                    :error-messages="errorMessages" :background-color="backgroundColor" v-bind="attrs">
+                    :error-messages="errors" :background-color="backgroundColor" v-bind="attrs">
                     <template #prepend>
                         <slot name="prepend"></slot>
                     </template>
@@ -17,7 +17,8 @@
                             tabindex="-1">
                             <v-icon>mdi-cloud-search-outline</v-icon>
                         </v-btn>
-                        <v-btn v-else icon dark color="error" @click="clickClear()" :disabled="readonly" tabindex="-1">
+                        <v-btn v-else icon small dark color="error" @click="clickClear()" :disabled="readonly"
+                            tabindex="-1">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </template>
@@ -42,6 +43,7 @@
                 <div v-if="form.page != form.last_page" v-observe-visibility="visibilityChanged"></div>
             </v-list>
         </v-menu>
+        <ErrorsMsg :errors="errors" />
     </div>
 </template>
 
@@ -55,6 +57,9 @@ export default {
         itemText: { type: String, default: 'text' },
         addParams: { type: Object },
         placeholder: { type: String },
+        itemText: { type: String, default: 'text' },
+        itemValue: { type: String, default: 'value' },
+        addParams: { type: Object },
         outlined: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
         value: { type: String, default: null },
@@ -63,7 +68,7 @@ export default {
         api: { type: String, required: true },
         service: { type: String },
         backgroundColor: { type: String },
-        errorMessages: { type: String / Array },
+        errors: { type: String / Array },
     },
 
     data: () => ({
@@ -99,6 +104,7 @@ export default {
     },
     watch: {
         value: {
+            immediate: true,
             handler(value) {
                 this.onSearch();
             }
@@ -149,6 +155,10 @@ export default {
                 this.clickItem(this.items[this.selectedItem], this.selectedItem);
                 event.preventDefault();
             }
+        },
+        hoverItem(idx) {
+            this.selectedItem = idx;
+            console.log('hoverItem', idx);
         },
         visibilityChanged(isVisible, entry) {
             if (isVisible) {

@@ -5,7 +5,8 @@ namespace Modules\Facturacion\Models;
 use App\Models\ModelSIGH;
 use Modules\His\Models\HisTipoActividad;
 
-class CatalogoServicio extends ModelSIGH {
+class CatalogoServicio extends ModelSIGH
+{
 
     protected $table = 'FactCatalogoServicios';
 
@@ -55,6 +56,7 @@ class CatalogoServicio extends ModelSIGH {
 
     public function getCodigoNombreAttribute()
     {
+        if (!$this->exists) return null;
         return $this->attributes['Codigo'] . ' - ' . $this->attributes['Nombre'];
     }
 
@@ -75,11 +77,13 @@ class CatalogoServicio extends ModelSIGH {
 
     public function getNombreAttribute()
     {
+        if (!$this->exists) return null;
         return trim($this->attributes['Nombre']);
     }
 
     public function getNombreMINSAAttribute()
     {
+        if (!$this->exists) return null;
         return trim($this->attributes['NombreMINSA']);
     }
 
@@ -91,126 +95,124 @@ class CatalogoServicio extends ModelSIGH {
     public function scopeCatalogo($query, $IdPuntoCarga, $IdFuenteFiananciamiento=0)
     {
         $query->where('idEstado', '<>', 0)
-        ->where('EsCPT', 1)
-        ->whereHas('puntos', function($query) use($IdPuntoCarga) {
-            return $query->where('idPuntoCarga', $IdPuntoCarga);
-        })
-        ->with(['puntos' => function($query) use($IdPuntoCarga) {
-            return $query->where('idPuntoCarga', $IdPuntoCarga);
-        }]);
+            ->where('EsCPT', 1)
+            ->whereHas('puntos', function ($query) use ($IdPuntoCarga) {
+                return $query->where('idPuntoCarga', $IdPuntoCarga);
+            })
+            ->with(['puntos' => function ($query) use ($IdPuntoCarga) {
+                return $query->where('idPuntoCarga', $IdPuntoCarga);
+            }]);
 
-        if($IdFuenteFiananciamiento==0){ // COMO SI FUERA SIS -  sis
-            $query->whereHas('precios', function($query){
+        if ($IdFuenteFiananciamiento == 0) { // COMO SI FUERA SIS -  sis
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
+                    ->where(function ($query) {
                         return $query->where('PrecioUnitario', '>', 0)
                             ->orWhere('SeUsaSinPrecio', '<>', 0);
                     });
             })
-            ->with(['precios' => function($query){
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 2)
+                        ->where(function ($query) {
+                            return $query->where('PrecioUnitario', '>', 0)
+                                ->orWhere('SeUsaSinPrecio', '<>', 0);
+                        });
+                }]);
+        } else if ($IdFuenteFiananciamiento == 3) {   // SIS - sis
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
-                        return $query->where('PrecioUnitario', '>', 0)
-                            ->orWhere('SeUsaSinPrecio', '<>', 0);
-                    });
-            }]);
-        }else if($IdFuenteFiananciamiento==3) {   // SIS - sis
-            $query->whereHas('precios', function($query){
-                return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
+                    ->where(function ($query) {
                         return $query->where('PrecioUnitario', '>', 0)
                             ->orWhere('SeUsaSinPrecio', '<>', 0);
                     });
             })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
-                        return $query->where('PrecioUnitario', '>', 0)
-                            ->orWhere('SeUsaSinPrecio', '<>', 0);
-                    });
-            }]);
-        }else if($IdFuenteFiananciamiento==4) { // SOAT - seguros la positiva
-            $query->whereHas('precios', function($query){
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 2)
+                        ->where(function ($query) {
+                            return $query->where('PrecioUnitario', '>', 0)
+                                ->orWhere('SeUsaSinPrecio', '<>', 0);
+                        });
+                }]);
+        } else if ($IdFuenteFiananciamiento == 4) { // SOAT - seguros la positiva
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 19);
             })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 19);
-            }]);
-        }else { // OTROS (particular, etc...) OTROS - particular
-            $query->whereHas('precios', function($query){
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 19);
+                }]);
+        } else { // OTROS (particular, etc...) OTROS - particular
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 1);
             })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 1);
-            }]);
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 1);
+                }]);
         }
 
         return $query;
-
-
     }
 
-    public static function buscarProcedimientos($IdPuntoCarga, $IdFuenteFiananciamiento=0, $IdProductos=null, $search=null)
+    public static function buscarProcedimientos($IdPuntoCarga, $IdFuenteFiananciamiento = 0, $IdProductos = null, $search = null)
     {
 
         $query = CatalogoServicio::where('idEstado', '<>', 0)
             ->where('EsCPT', 1)
-            ->when($search, function($query) use($search){
+            ->when($search, function ($query) use ($search) {
                 return $query->where('Nombre', 'like', "%$search%");
             })
-            ->whereHas('puntos', function($query) use($IdPuntoCarga) {
+            ->whereHas('puntos', function ($query) use ($IdPuntoCarga) {
                 return $query->where('idPuntoCarga', $IdPuntoCarga);
             })
-            ->with(['puntos' => function($query) use($IdPuntoCarga) {
+            ->with(['puntos' => function ($query) use ($IdPuntoCarga) {
                 return $query->where('idPuntoCarga', $IdPuntoCarga);
             }]);
 
-        if($IdProductos) $query->whereIn('IdProducto', $IdProductos);
+        if ($IdProductos) $query->whereIn('IdProducto', $IdProductos);
 
-        if($IdFuenteFiananciamiento==0){ // COMO SI FUERA SIS -  sis
-            $query->whereHas('precios', function($query){
+        if ($IdFuenteFiananciamiento == 0) { // COMO SI FUERA SIS -  sis
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
+                    ->where(function ($query) {
                         return $query->where('PrecioUnitario', '>', 0)
                             ->orWhere('SeUsaSinPrecio', '<>', 0);
                     });
             })
-            ->with(['precios' => function($query){
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 2)
+                        ->where(function ($query) {
+                            return $query->where('PrecioUnitario', '>', 0)
+                                ->orWhere('SeUsaSinPrecio', '<>', 0);
+                        });
+                }]);
+        } else if ($IdFuenteFiananciamiento == 3) {   // SIS - sis
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
-                        return $query->where('PrecioUnitario', '>', 0)
-                            ->orWhere('SeUsaSinPrecio', '<>', 0);
-                    });
-            }]);
-        }else if($IdFuenteFiananciamiento==3) {   // SIS - sis
-            $query->whereHas('precios', function($query){
-                return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
+                    ->where(function ($query) {
                         return $query->where('PrecioUnitario', '>', 0)
                             ->orWhere('SeUsaSinPrecio', '<>', 0);
                     });
             })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
-                        return $query->where('PrecioUnitario', '>', 0)
-                            ->orWhere('SeUsaSinPrecio', '<>', 0);
-                    });
-            }]);
-        }else if($IdFuenteFiananciamiento==4) { // SOAT - seguros la positiva
-            $query->whereHas('precios', function($query){
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 2)
+                        ->where(function ($query) {
+                            return $query->where('PrecioUnitario', '>', 0)
+                                ->orWhere('SeUsaSinPrecio', '<>', 0);
+                        });
+                }]);
+        } else if ($IdFuenteFiananciamiento == 4) { // SOAT - seguros la positiva
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 19);
             })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 19);
-            }]);
-        }else { // OTROS (particular, etc...) OTROS - particular
-            $query->whereHas('precios', function($query){
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 19);
+                }]);
+        } else { // OTROS (particular, etc...) OTROS - particular
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 1);
             })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 1);
-            }]);
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 1);
+                }]);
         }
 
         $data = $query->orderBy('Nombre')->get();
@@ -218,65 +220,66 @@ class CatalogoServicio extends ModelSIGH {
         return $data;
     }
 
-    public function catalogoServiciosHosp(){
+    public function catalogoServiciosHosp()
+    {
         return $this->hasMany(CatalogoServicioHosp::class, 'IdProducto', 'IdProducto');
     }
 
-    public static function buscarProcedimientosV2($IdPuntoCarga, $IdFuenteFiananciamiento=0, $search=null)
+    public static function buscarProcedimientosV2($IdPuntoCarga, $IdFuenteFiananciamiento = 0, $search = null)
     {
         $query = CatalogoServicio::where('idEstado', '<>', 0)
             ->where('EsCPT', 1)
-            ->whereHas('puntos', function($query) use($IdPuntoCarga) {
+            ->whereHas('puntos', function ($query) use ($IdPuntoCarga) {
                 return $query->where('idPuntoCarga', $IdPuntoCarga);
             })
-            ->with(['puntos' => function($query) use($IdPuntoCarga) {
+            ->with(['puntos' => function ($query) use ($IdPuntoCarga) {
                 return $query->where('idPuntoCarga', $IdPuntoCarga);
             }]);
 
-        if($IdFuenteFiananciamiento==0){ // COMO SI FUERA SIS -  sis
-            $query->whereHas('precios', function($query){
+        if ($IdFuenteFiananciamiento == 0) { // COMO SI FUERA SIS -  sis
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
+                    ->where(function ($query) {
                         return $query->where('PrecioUnitario', '>', 0)
                             ->orWhere('SeUsaSinPrecio', '<>', 0);
                     });
             })
-            ->with(['precios' => function($query){
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 2)
+                        ->where(function ($query) {
+                            return $query->where('PrecioUnitario', '>', 0)
+                                ->orWhere('SeUsaSinPrecio', '<>', 0);
+                        });
+                }]);
+        } else if ($IdFuenteFiananciamiento == 3) {   // SIS - sis
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
-                        return $query->where('PrecioUnitario', '>', 0)
-                            ->orWhere('SeUsaSinPrecio', '<>', 0);
-                    });
-            }]);
-        }else if($IdFuenteFiananciamiento==3) {   // SIS - sis
-            $query->whereHas('precios', function($query){
-                return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
+                    ->where(function ($query) {
                         return $query->where('PrecioUnitario', '>', 0)
                             ->orWhere('SeUsaSinPrecio', '<>', 0);
                     });
             })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
-                        return $query->where('PrecioUnitario', '>', 0)
-                            ->orWhere('SeUsaSinPrecio', '<>', 0);
-                    });
-            }]);
-        }else if($IdFuenteFiananciamiento==4) { // SOAT - seguros la positiva
-            $query->whereHas('precios', function($query){
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 2)
+                        ->where(function ($query) {
+                            return $query->where('PrecioUnitario', '>', 0)
+                                ->orWhere('SeUsaSinPrecio', '<>', 0);
+                        });
+                }]);
+        } else if ($IdFuenteFiananciamiento == 4) { // SOAT - seguros la positiva
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 19);
             })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 19);
-            }]);
-        }else { // OTROS (particular, etc...) OTROS - particular
-            $query->whereHas('precios', function($query){
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 19);
+                }]);
+        } else { // OTROS (particular, etc...) OTROS - particular
+            $query->whereHas('precios', function ($query) {
                 return $query->where('IdTipoFinanciamiento', 1);
             })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 1);
-            }]);
+                ->with(['precios' => function ($query) {
+                    return $query->where('IdTipoFinanciamiento', 1);
+                }]);
         }
 
         $data = $query->orderBy('Nombre')->get();

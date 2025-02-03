@@ -170,7 +170,6 @@ export default {
             this.form.errors.clear();
         },
         open(action = "create", data) {
-            this.form.IdAlmacen = this.idFarmVentaDefault;
             this.action = action;
             this.dialog = true;
             if (data) {

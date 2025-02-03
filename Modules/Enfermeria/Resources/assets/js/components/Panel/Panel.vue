@@ -4,38 +4,25 @@
             <v-row no-gutters>
                 <v-col cols="12" class="d-flex">
 
-                     <v-chip class="mr-3"
-                        color="white"
-                        label
-                        title="cuenta"
-                    >
+                    <v-chip class="mr-3" color="white" label title="cuenta">
                         <v-icon left>
                             mdi-file-account
                         </v-icon>
-                        {{atencion.IdCuenta}}
+                        {{ atencion.IdCuenta }}
                     </v-chip>
 
                     <span class="pt-1">
                         <b>{{ menu.text }}</b>
                     </span>
-                    <v-spacer/>
+                    <v-spacer />
 
-                    <v-btn icon dark
-                        v-for="(menu, key) in menus"
-                        :key="key"
-                        :to="{name: menu.path }"
-                        router
-                        :title="menu.text"
-                    >
-                        <v-icon>{{menu.icon}}</v-icon>
+                    <v-btn icon dark v-for="(menu, key) in menus" :key="key" :to="{ name: menu.path }" router
+                        :title="menu.text">
+                        <v-icon>{{ menu.icon }}</v-icon>
                     </v-btn>
                 </v-col>
                 <v-col cols="12" md="6">
-                    <InfoLine
-                        :atencion="atencion"
-                        :paciente="paciente"
-                        :estanciaActual="estanciaActual"
-                    />
+                    <InfoLine :atencion="atencion" :paciente="paciente" :estanciaActual="estanciaActual" />
                 </v-col>
                 <v-col cols="12" md="6">
                     <!-- <PanelEvolucion eager
@@ -97,7 +84,7 @@ export default {
         }),
     },
     watch: {
-        group () {
+        group() {
             this.drawer = false
         },
     },
@@ -105,12 +92,12 @@ export default {
 </script>
 
 <style>
-    .max-heigth {
-        height: calc(100vh - 80px);
-    }
+.max-heigth {
+    height: calc(100vh - 80px);
+}
 
-    .max-heigth-scroll {
-        height: calc(100vh - 80px - 64px - 50px);
-        overflow-y: scroll;
-    }
+.max-heigth-scroll {
+    height: calc(100vh - 80px - 64px - 50px);
+    overflow-y: scroll;
+}
 </style>
