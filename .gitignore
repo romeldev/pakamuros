@@ -23,6 +23,3 @@ docker-compose.yml
 
 /certs/*
 !/certs/.gitkeep
-
-/resources/js 
-/Modules/*/Resources/assets/js
