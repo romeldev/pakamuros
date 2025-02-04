@@ -1,7 +1,7 @@
 <template>
     <v-dialog
       v-model="dialog"
-      width="550"
+      width="650"
       scrollable
       persistent
       :fullscreen="$vuetify.breakpoint.xsOnly"
@@ -45,19 +45,32 @@
                   >
                   </v-text-field>
             </v-col>
-            <v-col cols="12" sm="12" md="12">
-                        <v-autocomplete dense outlined
-                            :items="meta.camposList"
-                            label="Selecciona Campo"
-                            v-model="form.IdCampo"
-                            hide-details="auto"
-                            :loading="form.busy"
-                            :error="form.errors.has('IdCampo')"
-                            :error-messages="form.errors.get('IdCampo')"
-                            :clearable="clearable"
-                            :readonly="readonly"
-                        ></v-autocomplete>
-                    </v-col>
+            <v-col cols="12" sm="6" md="6">
+                <v-autocomplete dense outlined
+                    :items="meta.subescalaList"
+                    label="Selecciona Escala"
+                    v-model="form.IdSubescala"
+                    hide-details="auto"
+                    :loading="form.busy"
+                    :error="form.errors.has('IdSubescala')"
+                    :error-messages="form.errors.get('IdSubescala')"
+                    :clearable="clearable"
+                    :readonly="readonly"
+                ></v-autocomplete>
+            </v-col>
+            <v-col cols="12" sm="6" md="6">
+                <v-autocomplete dense outlined
+                    :items="meta.camposList"
+                    label="Selecciona Campo"
+                    v-model="form.IdCampo"
+                    hide-details="auto"
+                    :loading="form.busy"
+                    :error="form.errors.has('IdCampo')"
+                    :error-messages="form.errors.get('IdCampo')"
+                    :clearable="clearable"
+                    :readonly="readonly"
+                ></v-autocomplete>
+            </v-col>
 
           </v-row>
 
@@ -114,6 +127,7 @@ export default {
         }),
         meta:{
             camposList: [],
+            subescalaList: [],
             },
         action: null,
         };

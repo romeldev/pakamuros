@@ -213,6 +213,7 @@ class CommonController extends Controller
         return response()->json($data);
     }
     public function getMetaCampos(){
+        $data['subescalaList'] = SubEscala::DisplaySelect();
         $data['camposList'] = CampoSubEscala::DisplaySelect();
         return response()->json($data);
     }
