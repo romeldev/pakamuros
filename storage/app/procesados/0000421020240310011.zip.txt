@@ -1,0 +1,5 @@
+00004210|24|00061316|existente : FUA cargado anteriormente,  este FUA fue cargado anteriormente por un modulo diferente a Tramas
+00004210|24|00061402|atencion:ate_numhojacontrarefiere:ate_numhojacontrarefiere (hoja que se refiere) debe de ser un campo alfanumerico de hasta 20 digitos., message:,  
+00004210|24|00061700|existente : FUA cargado anteriormente,  este FUA fue cargado anteriormente por un modulo diferente a Tramas
+00004210|24|00061759|atencion:ate_numhojacontrarefiere:ate_numhojacontrarefiere (hoja que se refiere) debe de ser un campo alfanumerico de hasta 20 digitos., message:,  
+00004210|24|00062348|existente : FUA cargado anteriormente,  este FUA fue cargado anteriormente por un modulo diferente a Tramas

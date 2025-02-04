@@ -79,6 +79,7 @@ class CommonController extends Controller
         $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
         $meta['factDocsIdent'] = FactIdenDoc::DisplaySelect();
         $meta['vendedores'] = User::whereHas('FarmMovimientos')->DisplaySelect();
+        $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['config'] = [
             '302' => Parametro::findKey('SIS.SIS_CONSULTA'),
         ];

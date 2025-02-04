@@ -35,7 +35,7 @@ class NotaIngresoStoreRequest extends FormRequest
             'DocumentoIdTipo'           => "required|numeric",
             'DocumentoOrigenId'         => "required|numeric",
             'IdTipoCompra'              => "nullable|numeric",
-            'Observaciones'             => "nullable|max:100",
+            'Observaciones'             => "nullable",
             //
             'DocumentoNumero'           => "nullable",
             'DocumentoOrigenNumero'     => "nullable",

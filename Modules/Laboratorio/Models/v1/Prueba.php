@@ -32,6 +32,7 @@ class Prueba extends ModelBase
         'CodigoInterno',
         'IdPlantilla',
         'FechaCreacion',
+        'Resultado',
     ];
 
     protected $casts = [
@@ -64,6 +65,11 @@ class Prueba extends ModelBase
     {
         if ($this->plantilla && count($this->plantilla->ValRefDet) > 0) return true;
         return false;
+    }
+
+    public function getResultadoAttribute($value)
+    {
+        return $value ? trim($value) : null;
     }
 
     public function validarResultado($paciente)

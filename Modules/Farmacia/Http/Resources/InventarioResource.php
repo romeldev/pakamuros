@@ -53,6 +53,7 @@ class InventarioResource extends JsonResource
        }
 
        $inventarioCabeceraDetalle = InventarioCabeceraDetalle::where('idInventario', $this->idInventario)->get();
+    //    $inventarioCabeceraDetalle = $inventarioCabeceraDetalle->sortBy('catalogoBienInsumo.Nombre');
        $inventarioCabeceraDetalleArray = [];
        foreach ($inventarioCabeceraDetalle as $inventarioDetalle) {
            $tipo = null;
@@ -65,6 +66,7 @@ class InventarioResource extends JsonResource
            $inventarioCabeceraDetalleArray[] = [
                'idInventario' => $this->idInventario,
                'idProducto' => $this->idProducto,
+                'codigo' => optional($inventarioDetalle->catalogoBienInsumo)->Codigo,
                'Lote' => $this->Lote,
                'FechaVencimiento' => $fechaVencimiento->format('Y-m-d'),
                'IdTipoSalidaBienInsumo' =>  $this->IdTipoSalidaBienInsumo,

@@ -53,6 +53,7 @@ class VentaDeleteRequest extends FormRequest
             'FechaHoraPrescribe'      => 'required|date|before_or_equal:now',
             'IAFANoCubre'             => 'required',
             'Despachado'              => 'required',
+            'IdMotivoAnulacion'       => 'required',
             #P,D,N
             'IdAlmacen'               => 'required',
             'Detalles'                => 'required|array|min:1',
@@ -93,8 +94,8 @@ class VentaDeleteRequest extends FormRequest
     public function validateFUA($validator)
     {
         if (isset($this->FuaCodigoPrestacion)) {
-            $atencion = Atencion::where('IdCuenta', $this->IdCuenta)->first();
-            if (optional(($atencion)->fua->IdEstado != 1)){
+            $atencion = Atencion::where('IdCuentaAtencion', $this->IdCuenta)->first();
+            if (isset($atencion->fua->IdEstado) && optional(($atencion)->fua->IdEstado != 1)) {
                 $validator->errors()->add('FuaCodigoPrestacion', 'La FUA no se encuentra APERTURADA');
             }
         }

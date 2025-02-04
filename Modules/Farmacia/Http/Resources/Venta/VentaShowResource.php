@@ -46,6 +46,7 @@ class VentaShowResource extends JsonResource
             'IdEstado'              => $this->Movimiento->idEstadoMovimiento,
             'Usuario'               => $this->Movimiento->Empleado->FullName,
             'Total'                 => $this->Movimiento->Total,
+            'IdMotivoAnulacion'     => $this->Movimiento->IdMotivoAnulacion,
             'IdAlmacen'             => $this->Movimiento->idAlmacenOrigen,
             'FarmaciaOrigen'        => $this->Movimiento->Origen->descripcion,
             'Detalles'              => VentaDetalleResource::collection($this->MovDetalles),
