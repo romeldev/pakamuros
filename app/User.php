@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Laravel\Sanctum\HasApiTokens;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
+use Modules\Common\Models\Rol as CommonRol;
+use Modules\Common\Models\TipoDocumento;
 use Modules\Farmacia\Models\FarmMovimiento;
 
 class User extends Authenticatable
@@ -23,7 +25,7 @@ class User extends Authenticatable
     protected $hidden = ['pivot'];
     protected $table = 'Empleados';
     protected $primaryKey = 'IdEmpleado';
-    protected $connection = 'sqlsrv_sigh';
+    protected $connection = 'sigh';
 
     /**
      * The attributes that should be cast to native types.
@@ -188,7 +190,12 @@ class User extends Authenticatable
 
     public function medico()
     {
-        return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado');
+        return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
+    }
+
+    public function tipoDocumento()
+    {
+        return $this->belongsTo(TipoDocumento::class, 'idTipoDocumento', 'IdDocIdentidad')->withDefault();
     }
 
     public function empleado()
@@ -219,6 +226,11 @@ class User extends Authenticatable
     public function roles()
     {
         return $this->belongsToMany(Rol::class, 'UsuariosRoles', 'IdEmpleado', 'IdRol');
+    }
+
+    public function roles2()
+    {
+        return $this->belongsToMany(CommonRol::class, 'UsuariosRoles', 'IdEmpleado', 'IdRol');
     }
 
     /**
