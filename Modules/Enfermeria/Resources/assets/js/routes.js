@@ -21,6 +21,21 @@ export default [
         name: "enfermeria.escala",
         component: require('@moduleEnfermeria/views/escala').default,
     },
+    {
+        path: "/spa/enfermeria/subescala",
+        name: "enfermeria.subescala",
+        component: require('@moduleEnfermeria/views/subescala').default,
+    },
+    {
+        path: "/spa/enfermeria/camposubescala",
+        name: "enfermeria.camposubescala",
+        component: require('@moduleEnfermeria/views/camposubescala').default,
+    },
+    {
+        path: "/spa/enfermeria/valorcampo",
+        name: "enfermeria.valorcampo",
+        component: require('@moduleEnfermeria/views/valorcampo').default,
+    },
 
     // ANTENCION
     {
@@ -79,9 +94,9 @@ export default [
                 component: require('@moduleEnfermeria/views/atencion/balance-hidrico').default,
             },
             {
-                path: "escalas",
-                name: "enfermeria.atencion.escalas",
-                component: require('@moduleEnfermeria/views/atencion/escalas').default,
+                path: "escaladetalle",
+                name: "enfermeria.atencion.escala-detalle",
+                component: require('@moduleEnfermeria/views/atencion/escala-detalle').default,
             },
         ]
     },

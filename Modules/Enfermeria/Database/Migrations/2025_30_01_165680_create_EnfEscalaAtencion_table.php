@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateEscalaCaidaCabeceraTable extends Migration
+class CreateEnfEscalaAtencionTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,16 +13,14 @@ class CreateEscalaCaidaCabeceraTable extends Migration
      */
     public function up()
     {
-        Schema::create('EscalaCaida', function (Blueprint $table) {
-            $table->bigIncrements('IdEscalaCaida');
+        Schema::create('EnfEscalaAtencion', function (Blueprint $table) {
+            $table->bigIncrements('IdEscalaAtencion');
             $table->unsignedBigInteger('IdAtencion');
             $table->unsignedBigInteger('IdEscala')->nullable();
             $table->integer('IdUsuario');
             $table->dateTime('FechaRegistro')->nullable();
-            $table->foreign('IdEscala')
-            ->references('Id') // Apunta al campo Id de EnfEscala
-            ->on('EnfEscala')
-            ->onDelete('set null');
+
+            $table->foreign('IdEscala')->references('Id')->on('EnfEscala')->onDelete('set null');
         });
     }
 
@@ -33,6 +31,6 @@ class CreateEscalaCaidaCabeceraTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('EscalaCaida');
+        Schema::dropIfExists('EnfEscalaAtencion');
     }
 }

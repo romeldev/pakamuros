@@ -1,14 +1,14 @@
 <template>
-    <Escalas :IdAtencion="atencion.IdAtencion" :Atencion="atencion" />
+    <EscalaAtencionDetalle :IdAtencion="atencion.IdAtencion" :Atencion="atencion" />
 </template>
 
 <script>
-import Escalas from './../../components/Escalas/Index.vue'
+import EscalaAtencionDetalle from './../../components/EscalaAtencionDetalle/Index.vue'
 import {mapState} from 'vuex'
 
 export default {
     components: {
-        Escalas,
+        EscalaAtencionDetalle,
     },
 
     computed: {

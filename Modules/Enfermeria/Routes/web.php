@@ -105,11 +105,14 @@ Route::prefix('enfermeria')->group(function() {
         'bHDetalle' => 'bHDetalle'
     ]);
 
-    Route::apiResource('/escalas', 'EscalaCaidaController')->parameters([
-        'escalacaida' => 'escalaCaida'
+    // ---NUEVO
+    Route::apiResource('/escaladetalle', 'EscalaAtencionController')->parameters([
+        'escaladetalle' => 'escaladetalle'
     ]);
-    Route::get('escalas/{escala}/caidasAdultos', 'EscalaCaidaController@caidasAdultos');
-    Route::get('escalas/{escala}/caidasPediatricos', 'EscalaCaidaController@caidasPediatricos');
+    Route::get('escaladetalle/{escaladetalle}/caidasAdultos', 'EscalaAtencionController@caidasAdultos');
+    Route::get('escaladetalle/{escaladetalle}/caidasPediatricos', 'EscalaAtencionController@caidasPediatricos');
+
+
 
     Route::get('parametroBh/historial-turno', 'BalanceHidricoDetalleController@historial');
     Route::get('parametroBh/delete', 'BalanceHidricoDetalleController@detalleParametroDelete');
@@ -128,6 +131,15 @@ Route::prefix('enfermeria')->group(function() {
     // CRUD
     Route::apiResource('escalaList', 'EscalaCrudController')->parameters([
         'escalaList' => 'escalaList'
+    ]);
+    Route::apiResource('subescala', 'SubEscalaController')->parameters([
+        'subescala' => 'subescala'
+    ]);
+    Route::apiResource('camposubescala', 'CampoSubEscalaController')->parameters([
+        'camposubescala' => 'camposubescala'
+    ]);
+    Route::apiResource('valorcampo', 'ValorCampoController')->parameters([
+        'valorcampo' => 'valorcampo'
     ]);
     // PARA DETALLE DE CADA ESCALA
     // Route::apiResource('escalas', 'EscalasController')->parameters([

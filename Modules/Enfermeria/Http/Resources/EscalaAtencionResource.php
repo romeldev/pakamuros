@@ -4,7 +4,7 @@ namespace Modules\Enfermeria\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class EscalaCaidaResource extends JsonResource
+class EscalaAtencionResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -15,17 +15,18 @@ class EscalaCaidaResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdEscalaCaida' => $this->IdEscalaCaida,
-            'IdAtencion' => $this->IdAtencion ?? 378282,
+
+            'IdEscalaAtencion' => $this->IdEscalaAtencion,
             'IdEscala' => $this->IdEscala,
-            'nombreEscala' => $this->escalaList->Descripcion ?? null,
-            'IdUsuario' => $this->IdEscala,
+            'nombreEscala' => $this->escala->Descripcion ?? null,
+            'IdAtencion' => $this->IdAtencion ?? 378282,
+
+            'IdUsuario' => $this->IdUsuario,
             'servicioIngreso' => $this->atencion->estanciaActual->servicio->Nombre,
             'FechaRegistro' => $this->FechaRegistro ? $this->FechaRegistro->format('Y-m-d H:i') : null,
             'nombreUsuario' => $this->usuario->Nombres . ' ' . $this->usuario->ApellidoPaterno. ' ' . $this->usuario->ApellidoMaterno,  // Nombres' en el modelo Empleado
 
-            'DetallesCaidas' => EscalaCaidaDetalleResource::collection($this->escalaCaidaDetalle),
-
+            'escalaDetalles' => EscalaAtencionDetalleResource::collection($this->escalaDetalles),
         ];
 
     }

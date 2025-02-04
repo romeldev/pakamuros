@@ -22,30 +22,29 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.nombreEspecifica`]="{ item }">
-                    <div v-for="detalle in item.DetallesCaidas.filter
-                        (d => d.nombreDownton || d.nombreNorton || d.nombreHumpty || d.nombreBraden)" :key="detalle.id">
-
-                        <v-chip x-small dark v-if="detalle.nombreDownton" :color="getColorDownton(detalle.puntajeTotalDownton)">{{detalle.nombreDownton}}</v-chip>
-                        <v-chip x-small dark v-if="detalle.nombreNorton" :color="getColorNorton(detalle.puntajeTotalNorton)">{{detalle.nombreNorton}}</v-chip>
-                        <v-chip x-small dark v-if="detalle.nombreHumpty" :color="getColorHumpty(detalle.puntajeTotalHumpty)">{{detalle.nombreHumpty}}</v-chip>
-                        <v-chip x-small dark v-if="detalle.nombreBraden" :color="getColorBraden(detalle.puntajeTotalBraden)">{{detalle.nombreBraden}}</v-chip>
+                <template v-slot:[`item.nombreSubescala`]="{ item }">
+                    <div v-for="detalle in item.escalaDetalles" :key="detalle.IdEscalaAtencionDetalle">
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 1" :color="getColorDownton(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 2" :color="getColorNorton(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 3" :color="getColorHumpty(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 4" :color="getColorBraden(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
                     </div>
 
                 </template>
 
-                <template v-slot:[`item.valorEspecifica`]="{ item }">
-                    <div v-for="valor in item.DetallesCaidas.filter
-                        (d => d.puntajeTotalDownton || d.puntajeTotalNorton || d.puntajeTotalHumpty || d.puntajeTotalBraden)" :key="valor.id">
-
-                        <v-chip x-small dark v-if="valor.puntajeTotalDownton" :color="getColorDownton(valor.puntajeTotalDownton)">{{valor.puntajeTotalDownton}}</v-chip>
-                        <v-chip x-small dark v-if="valor.puntajeTotalNorton" :color="getColorNorton(valor.puntajeTotalNorton)">{{valor.puntajeTotalNorton}}</v-chip>
-                        <v-chip x-small dark v-if="valor.puntajeTotalHumpty" :color="getColorHumpty(valor.puntajeTotalHumpty)">{{valor.puntajeTotalHumpty}}</v-chip>
-                        <v-chip x-small dark v-if="valor.puntajeTotalBraden" :color="getColorBraden(valor.puntajeTotalBraden)">{{valor.puntajeTotalBraden}}</v-chip>
+                <template v-slot:[`item.Puntaje`]="{ item }">
+                    <div v-for="detalle in item.escalaDetalles" :key="detalle.IdEscalaAtencionDetalle">
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 1" :color="getColorDownton(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 2" :color="getColorNorton(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 3" :color="getColorHumpty(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 4" :color="getColorBraden(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
                     </div>
-
                 </template>
-
+                <!-- <template v-slot:[`item.Comentario`]="{ item }">
+                    <div v-for="detalle in item.escalaDetalles" :key="detalle.IdEscalaAtencionDetalle">
+                        {{ detalle.Comentario }}
+                    </div>
+                </template> -->
                 <template v-slot:[`item.actions`]="{ item}" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -59,33 +58,33 @@
                         <v-list dense>
                             <v-list-item @click="clickCrud('show', item )">
                                 <v-list-item-title>
-                                                    <v-icon small left>mdi-eye</v-icon>
-                                                    Ver
-                                                </v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                        Ver
+                                    </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item )" v-if="!readMode && !item.FechaCierre">
                                 <v-list-item-title class="success--text">
-                                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                                    Editar
-                                                </v-list-item-title>
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                        Editar
+                                </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="paciente.EsAdultoEscala" @click="generateCaidasA(item)">
-                                        <v-list-item-title class="indigo--text">
-                                            <v-icon small class="indigo--text" left>mdi-human-wheelchair</v-icon>
-                                            Riesgos de caídas
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item v-else @click="generateCaidasP(item)">
-                                        <v-list-item-title class="indigo--text">
-                                            <v-icon small class="indigo--text" left>mdi-human-wheelchair</v-icon>
-                                            Riesgos de caídas
-                                        </v-list-item-title>
-                                    </v-list-item>
+                            <v-list-item v-if="paciente.EsAdultoEscala && item.IdEscala === 1" @click="generateCaidasA(item)">
+                                <v-list-item-title class="indigo--text">
+                                    <v-icon small class="indigo--text" left>mdi-human-wheelchair</v-icon>
+                                    Riesgos de caídas
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="paciente.EsPediatricoEscala && item.IdEscala === 1" @click="generateCaidasP(item)">
+                                <v-list-item-title class="cyan--text">
+                                    <v-icon small class="cyan--text" left>mdi-human-wheelchair</v-icon>
+                                    Riesgos de caídas
+                                </v-list-item-title>
+                            </v-list-item>
                             <v-list-item @click="clickCrud('delete', item )" v-if="!readMode && !item.FechaCierre">
                                 <v-list-item-title class="error--text">
-                                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                                    Eliminar
-                                                </v-list-item-title>
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
 
                         </v-list>
@@ -114,13 +113,15 @@ export default {
             icon: 'mdi-ruler',
             title: 'ESCALAS',
             loading: false,
-            apiResource: `/enfermeria/escalas`,
+            apiResource: `/enfermeria/escaladetalle`,
 
             headers: [
-                { text: 'ID', value: 'IdEscalaCaida', align: 'center' },
+                { text: 'ID', value: 'IdEscalaAtencion', align: 'center' },
+                // { text: 'ID Escala', value: 'IdEscala' },
                 { text: 'Escala', value: 'nombreEscala' },
-                { text: 'E. Específica', value: 'nombreEspecifica', align: 'center' },
-                { text: 'Valor', value: 'valorEspecifica', align: 'center', width: '80px' },
+                { text: 'Sub Escala', value: 'nombreSubescala', align: 'center' },
+                { text: 'Puntaje', value: 'Puntaje', align: 'center', width: '80px' },
+                // { text: 'Comentario', value: 'Comentario', align: 'center'},
                 { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center' },
                 { text: 'Servicio', value: 'servicioIngreso', align: 'center' }, //Consultorio
                 { text: 'Usuario', value: 'nombreUsuario' },
@@ -179,10 +180,14 @@ export default {
             try {
                 this.loading = true
                 const params = {
+                    ...this.form.data(),
+                    // itemsPerPage: this.itemsPerPage,
+                    // page: this.page,
                     IdAtencion: this.IdAtencion,
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
-                const {data} = await this.form.get("/enfermeria/escalas", {params})
+                const {data} = await axios.get(`${this.apiResource}`, {params})
+                // const {data} = await this.form.get("/enfermeria/escaladetalle", {params})
                 this.items = data.data
                 this.itemsLoaded = true
 
@@ -196,23 +201,24 @@ export default {
 
         updateItem({action, item}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdEscalaCaida==item.IdEscalaCaida)
-                this.items.splice(index, 1, item)
+                const index = this.items.findIndex(x => x.IdEscalaAtencion==item.IdEscalaAtencion)
+                // this.items.splice(index, 1, item)
+                this.getData()
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdEscalaCaida==item.IdEscalaCaida)
+                const index = this.items.findIndex(x => x.IdEscalaAtencion==item)
                 this.items.splice(index, 1)
             }else{
-                this.getData()
+                //this.items.unshift(item)
                 //this.items.push(item)
-                //this.getData()
+                this.getData()
             }
         },
         generateCaidasA(item) {
-            const url = `/enfermeria/escalas/${item.IdEscalaCaida}/caidasAdultos`
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/caidasAdultos`
             window.open(url, '_blank');
         },
         generateCaidasP(item) {
-            const url = `/enfermeria/escalas/${item.IdEscalaCaida}/caidasPediatricos`
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/caidasPediatricos`
             window.open(url, '_blank');
         },
 

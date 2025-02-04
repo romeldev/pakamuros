@@ -821,7 +821,7 @@ class Paciente extends ModelSIGH
 
         return $fechaActual->lessThan($fechaFin); // True si es menor de 18
     }
-    public function getEdadEscalaHumptyTextoAttribute()
+    public function getEdadEscalaTextoAttribute()
     {
         $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
         $edadEnDias = $fechaNacimiento->diffInDays(Carbon::now());
@@ -836,7 +836,7 @@ class Paciente extends ModelSIGH
             return $edadEnAnios . ' años';
         }
     }
-    public function getEdadEscalaHumptyAttribute()
+    public function getEdadEscalaAttribute()
     {
         return Carbon::parse($this->FechaNacimiento)->diffInYears(Carbon::now());
     }

@@ -5,19 +5,16 @@ namespace Modules\Enfermeria\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Enfermeria\Http\Requests\EscalaCaidaRequest;
-use Modules\Enfermeria\Http\Requests\EscalaCrudRequest;
-use Modules\Enfermeria\Http\Resources\EscalaCaidaResource;
-use Modules\Enfermeria\Http\Resources\EscalaCrudResource;
-use Modules\Enfermeria\Models\EscalaCaidaCabecera;
-use Modules\Enfermeria\Models\EscalaCaidaDetalle;
-use Modules\Enfermeria\Models\EscalaCrud;
+use Modules\Enfermeria\Http\Requests\EscalaAtencionDetalleRequest;
+use Modules\Enfermeria\Http\Resources\EscalaAtencionDetalleResource;
+use Modules\Enfermeria\Models\EscalaAtencionDetalle;
+use Modules\Enfermeria\Models\EscalaAtencionDetalleDetalle;
 
-class EscalaCaidaController extends Controller
+class EscalaAtencionDetalleController extends Controller
 {
     public function index(Request $request)
     {
-        $data = EscalaCaidaCabecera::query()
+        $data = EscalaAtencionDetalle::query()
             // ->when($request->Descripcion, function($q, $value){
             //     $q->where("Descripcion", "like", "%{$value}%");
             // })
@@ -29,24 +26,24 @@ class EscalaCaidaController extends Controller
             })
             ->paginate($request->itemsPerPage ?? 10);
 
-        return EscalaCaidaResource::collection($data);
+        return EscalaAtencionDetalleResource::collection($data);
     }
-    public function store(EscalaCaidaRequest $request)
+    public function store(EscalaAtencionDetalleRequest $request)
     {
         DB::beginTransaction();
         try {
             // Crear nueva cabecera y asignar manualmente FechaRegistro e IdUsuario
-            $caida = new EscalaCaidaCabecera();
-            $caida->IdAtencion = $request->IdAtencion;
-            $caida->IdEscala = $request->IdEscala;
-            $caida->FechaRegistro = now()->format('Y-m-d H:i');
-            $caida->IdUsuario = auth()->id();
+            $escaladetalle = new EscalaAtencionDetalle();
+            $escaladetalle->IdAtencion = $request->IdAtencion;
+            $escaladetalle->IdEscala = $request->IdEscala;
+            $escaladetalle->FechaRegistro = now()->format('Y-m-d H:i');
+            $escaladetalle->IdUsuario = auth()->id();
 
             // Llamar al método saveData sin asignar los campos FechaRegistro e IdUsuario
-            $caida->saveData($request);
+            $escaladetalle->saveData($request);
 
             DB::commit();
-            return new EscalaCaidaResource($caida);
+            return new EscalaAtencionDetalleResource($escaladetalle);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json(['error' => $e->getMessage()], 500);
@@ -54,35 +51,35 @@ class EscalaCaidaController extends Controller
     }
 
 
-    public function update(EscalaCaidaRequest $request, EscalaCaidaCabecera $escala)
+    public function update(EscalaAtencionDetalleRequest $request, EscalaAtencionDetalle $escaladetalle)
     {
         DB::beginTransaction();
         try {
-            $escala->saveData($request);
+            $escaladetalle->saveData($request);
             DB::commit();
-            return new EscalaCaidaResource($escala);
+            return new EscalaAtencionDetalleResource($escaladetalle);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function show(EscalaCaidaCabecera $escala)
+    public function show(EscalaAtencionDetalle $escaladetalle)
     {
-        return new EscalaCaidaResource($escala);
+        return new EscalaAtencionDetalleResource($escaladetalle);
     }
 
-    public function destroy($escala)
+    public function destroy($escaladetalle)
     {
         DB::beginTransaction();
         try {
-            // Encuentra el registro de EscalaCaidaCabecera
-            $caida = EscalaCaidaCabecera::findOrFail($escala);
+            // Encuentra el registro de EscalaAtencionDetalle
+            $caida = EscalaAtencionDetalle::findOrFail($escaladetalle);
 
-            // Elimina los detalles asociados en EscalaCaidaDetalle
-            EscalaCaidaDetalle::where('IdEscalaCaida', $caida->IdEscalaCaida)->delete();
+            // Elimina los detalles asociados en EscalaAtencionDetalleDetalle
+            EscalaAtencionDetalleDetalle::where('IdEscalaAtencionDetalle', $caida->IdEscalaAtencionDetalle)->delete();
 
-            // Elimina el registro de EscalaCaidaCabecera
+            // Elimina el registro de EscalaAtencionDetalle
             $caida->delete();
 
             // Confirma la transacción si todo sale bien
@@ -94,7 +91,7 @@ class EscalaCaidaController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
-    public function caidasAdultos(EscalaCaidaCabecera $escala, Request $request)
+    public function caidasAdultos(EscalaAtencionDetalle $escaladetalle, Request $request)
     {
         $view = view('enfermeria::reports.riesgocaidas.caidasAdultos', compact('escala'))->render();
         if($request->format=='html') return $view;
@@ -104,13 +101,13 @@ class EscalaCaidaController extends Controller
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
         $pdf->setOption('margin-bottom', '30mm');
-        $pdf->setOption('footer-left', $escala->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
 
-    public function caidasPediatricos(EscalaCaidaCabecera $escala, Request $request)
+    public function caidasPediatricos(EscalaAtencionDetalle $escaladetalle, Request $request)
     {
         $view = view('enfermeria::reports.riesgocaidas.caidasPediatricos', compact('escala'))->render();
         if($request->format=='html') return $view;
@@ -120,7 +117,7 @@ class EscalaCaidaController extends Controller
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
         $pdf->setOption('margin-bottom', '30mm');
-        $pdf->setOption('footer-left', $escala->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();

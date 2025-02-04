@@ -15,8 +15,8 @@
 
 <script>
 
-import ResourceForm from './EscalasForm.vue'
-import ResourceList from './EscalasList.vue'
+import ResourceForm from './EscalaAtencionDetalleForm.vue'
+import ResourceList from './EscalaAtencionDetalleList.vue'
 
 export default {
     props: {
