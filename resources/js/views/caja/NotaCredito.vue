@@ -135,6 +135,7 @@
 </template>
 
 <script>
+import { Errors } from 'vform';
 export default {
     components: {},
     data: () => ({
