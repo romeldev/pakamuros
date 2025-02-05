@@ -175246,13 +175246,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: 'EsProgramado',
         align: 'center'
       }, {
+        text: "Estado",
+        value: "Estado",
+        align: 'center'
+      }, {
         text: 'Acciones',
         value: 'actions',
         width: 80,
         align: 'center'
       }],
       form: new Form({
-        Descripcion: null
+        Descripcion: null,
+        Activo: '1'
       }),
       items: [],
       itemsPerPage: 10,
@@ -347898,6 +347903,36 @@ var render = function render() {
       expression: "form.Descripcion"
     }
   })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "10",
+      sm: "6",
+      md: "4"
+    }
+  }, [_c("v-switch", {
+    staticClass: "mt-1",
+    attrs: {
+      dense: "",
+      inset: "",
+      "true-value": "1",
+      "false-value": "0",
+      label: "ACTIVO",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Estado"),
+      "error-messages": _vm.form.errors.get("Estado")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.Estado,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Estado", $$v);
+      },
+      expression: "form.Estado"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     staticClass: "text-left",
     attrs: {
       cols: "2",
@@ -347964,19 +347999,35 @@ var render = function render() {
         }, [_vm._v("mdi-close")])];
       }
     }, {
-      key: "item.actions",
+      key: "item.Estado",
       fn: function fn(_ref3) {
-        var item = _ref3.item,
-          index = _ref3.index;
+        var item = _ref3.item;
+        return [item.Estado ? _c("v-icon", {
+          attrs: {
+            color: "green",
+            small: ""
+          }
+        }, [_vm._v("mdi-check-bold")]) : _vm._e(), _vm._v(" "), !item.Estado ? _c("v-icon", {
+          attrs: {
+            color: "red",
+            small: ""
+          }
+        }, [_vm._v("mdi-cancel")]) : _vm._e()];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref4) {
+        var item = _ref4.item,
+          index = _ref4.index;
         return [_c("v-menu", {
           attrs: {
             "offset-y": ""
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref4) {
-              var on = _ref4.on,
-                attrs = _ref4.attrs;
+            fn: function fn(_ref5) {
+              var on = _ref5.on,
+                attrs = _ref5.attrs;
               return [_vm.$canItem("TiposEmpleado", "Consultar") || _vm.$canItem("TiposEmpleado", "Modificar") || _vm.$canItem("TiposEmpleado", "Eliminar") ? _c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
