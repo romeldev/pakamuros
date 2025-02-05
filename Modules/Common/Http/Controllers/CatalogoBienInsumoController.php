@@ -52,7 +52,7 @@ class CatalogoBienInsumoController extends Controller
             // return new CatalogoBienInsumoResource($catalogoBienInsumo);
             DB::connection('sigh')->commit();
             return new CatalogoBienInsumoResource($catalogoBienInsumo);
-        } catch (\Exception $e) {
+        } catch (\Exception $e) { 
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
