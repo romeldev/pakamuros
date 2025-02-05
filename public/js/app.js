@@ -169270,6 +169270,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: 'Precio',
         align: 'right'
       }, {
+        text: 'Estado',
+        value: 'Estado',
+        align: 'right'
+      }, {
         text: 'Acciones',
         value: 'actions',
         width: 80,
@@ -169280,7 +169284,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         Codigo: null,
         CodigoSiga: null,
         IdTipoFinanciamiento: null,
-        TieneFinanciamiento: false
+        TieneFinanciamiento: false,
+        Activo: '1'
       }),
       items: [],
       itemsPerPage: 10,
@@ -213747,14 +213752,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
     fetchCommon: "farmacia/maestras/FETCH_TO_COMMON"
   })), {}, {
-    handleKeyDown: function handleKeyDown(event) {
-      //press F3
-      var can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
-      if (event.keyCode === 114 && can) {
-        this.open();
-        event.preventDefault();
-      }
-    },
+    // handleKeyDown(event) {
+    //     //press F3
+    //     let can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
+    //     if (event.keyCode === 114 && can) {
+    //         this.open();
+    //         event.preventDefault()
+    //     }
+    // },
     changeFarm: function changeFarm() {
       localStorage.setItem('Common.IdFarmacia', this.filtro.IdFarmacia);
       this.getData();
@@ -339285,6 +339290,36 @@ var render = function render() {
       expression: "form.TieneFinanciamiento"
     }
   })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "10",
+      sm: "6",
+      md: "2"
+    }
+  }, [_c("v-switch", {
+    staticClass: "mt-1",
+    attrs: {
+      dense: "",
+      inset: "",
+      "true-value": "1",
+      "false-value": "0",
+      label: "ACTIVO",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Estado"),
+      "error-messages": _vm.form.errors.get("Estado")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.Estado,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Estado", $$v);
+      },
+      expression: "form.Estado"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     staticClass: "text-left",
     attrs: {
       cols: "2",
@@ -339350,19 +339385,35 @@ var render = function render() {
         }, [_vm._v("mdi-check")])];
       }
     }, {
-      key: "item.actions",
+      key: "item.Estado",
       fn: function fn(_ref4) {
-        var item = _ref4.item,
-          index = _ref4.index;
+        var item = _ref4.item;
+        return [item.Estado ? _c("v-icon", {
+          attrs: {
+            color: "green",
+            small: ""
+          }
+        }, [_vm._v("mdi-check-bold")]) : _vm._e(), _vm._v(" "), !item.Estado ? _c("v-icon", {
+          attrs: {
+            color: "red",
+            small: ""
+          }
+        }, [_vm._v("mdi-cancel")]) : _vm._e()];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref5) {
+        var item = _ref5.item,
+          index = _ref5.index;
         return [_c("v-menu", {
           attrs: {
             "offset-y": ""
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref5) {
-              var on = _ref5.on,
-                attrs = _ref5.attrs;
+            fn: function fn(_ref6) {
+              var on = _ref6.on,
+                attrs = _ref6.attrs;
               return [_vm.$canItem("CatalogoBienes", "Consultar") || _vm.$canItem("CatalogoBienes", "Modificar") || _vm.$canItem("CatalogoBienes", "Eliminar") ? _c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",

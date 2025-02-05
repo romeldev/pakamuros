@@ -480,14 +480,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee, null, [[0, 7]]);
       }))();
     },
-    handleKeyDown: function handleKeyDown(event) {
-      //press F3
-      var can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
-      if (event.keyCode === 114 && can) {
-        this.$refs.MedicamentosStocks.open();
-        event.preventDefault();
-      }
-    },
+    // handleKeyDown(event) {
+    //     //press F3
+    //     let can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
+    //     if (event.keyCode === 114 && can) {
+    //         this.$refs.MedicamentosStocks.open();
+    //         event.preventDefault()
+    //     }
+    // },
     finishSocket: function finishSocket() {
       Echo.leave("auth");
     },

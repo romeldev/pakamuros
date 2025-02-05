@@ -74,6 +74,19 @@
                         @change="getData()"
                     ></v-switch>
                 </v-col>
+                <v-col cols="10" sm="6" md="2" >
+                    <v-switch dense inset
+                        class="mt-1"
+                        true-value="1"
+                        false-value="0"
+                        label="ACTIVO"
+                        v-model="form.Estado"
+                        hide-details="auto"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
+                        @change="getData()"
+                    ></v-switch>
+                </v-col>
                 <!-- <v-col cols="9" sm="5" md="3">
                     <v-checkbox dense
                         label="Financiamiento"
@@ -107,6 +120,10 @@
                         <template v-slot:[`item.EsActivo`]="{ item }" >
                             <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
                             <v-icon small color="error" v-else>mdi-check</v-icon>
+                        </template>
+                        <template v-slot:[`item.Estado`]="{ item }" >
+                            <v-icon v-if="item.Estado" color="green" small>mdi-check-bold</v-icon>
+                            <v-icon v-if="!item.Estado" color="red" small>mdi-cancel</v-icon>
                         </template>
 
                         <template v-slot:[`item.actions`]="{ item, index }" >
@@ -186,6 +203,7 @@ export default {
                 { text: 'Tipo Producto', value: 'TipoProductoDescripcion', align: 'center' },
                 { text: 'Financiamiento', value: 'Financiamiento', align: 'center' },
                 { text: 'Precio', value: 'Precio', align: 'right' },
+                { text: 'Estado', value: 'Estado', align: 'right' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
@@ -195,6 +213,7 @@ export default {
                 CodigoSiga: null,
                 IdTipoFinanciamiento: null,
                 TieneFinanciamiento: false,
+                Activo: '1'
             }),
 
             items: [],

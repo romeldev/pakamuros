@@ -385,14 +385,14 @@ export default {
                 console.error('Error al cargar las imágenes:', error);
             }
         },
-        handleKeyDown(event) {
-            //press F3
-            let can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
-            if (event.keyCode === 114 && can) {
-                this.$refs.MedicamentosStocks.open();
-                event.preventDefault()
-            }
-        },
+        // handleKeyDown(event) {
+        //     //press F3
+        //     let can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
+        //     if (event.keyCode === 114 && can) {
+        //         this.$refs.MedicamentosStocks.open();
+        //         event.preventDefault()
+        //     }
+        // },
 
         finishSocket() {
             Echo.leave("auth");

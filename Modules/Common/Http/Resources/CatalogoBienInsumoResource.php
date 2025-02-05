@@ -43,6 +43,7 @@ class CatalogoBienInsumoResource extends JsonResource
             'EsPaquete' => $this->esPaquete,
             'TipoProductoDescripcion' => $this->TipoProductoDescripcion,
             'CodigoSiga' => $this->CodigoSiga,
+            'Estado' => $this->Estado,
 
             'Precios' => $this->Precios,
         ];
