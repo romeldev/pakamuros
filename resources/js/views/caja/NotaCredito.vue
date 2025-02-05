@@ -28,7 +28,7 @@
 
         <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina > 0">
             <div class="col-5">
-                <v-text-field type="text" v-model="serie" label="Ingrese serie:" />
+                <v-text-field type="text" v-model="serie" label="Ingrese serie:" :error-messages="errors.get('IdComprobantePago')"/>
             </div>
             <div class="col-5">
                 <v-text-field type="number" v-model="correlativo" label="Ingrese correlativo:" />
@@ -147,7 +147,7 @@ export default {
         mostrarFragmentoPagina: 0,
         serie: null,
         correlativo: null,
-        errors: [],
+        errors: new Errors(),
         gestionCaja: {
             IdGestionCaja: '',
             IdCaja: '',
@@ -267,6 +267,9 @@ export default {
                     })
                     .catch((error) => {
                         this.$toast2('error', error);
+                        if (error.response && error.response.status === 422) {
+                            this.errors.set(this.extractErrors(error.response));
+                        }
                     })
                     .finally(() => {
                         this.loadingBuscarComprobante = false;
