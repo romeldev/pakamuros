@@ -108558,7 +108558,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         BuscarTexto: null,
         IdRegimenLaboral: null,
         // BuscarTexto: '44477551', // oliva
-        SoloMedicos: 0
+        SoloMedicos: 0,
+        esActivo: '1'
       }),
       filtros: [{
         text: 'N° Documento',
@@ -170840,7 +170841,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         Codigo: null,
         Nombre: null,
         IdTipoServicio: null,
-        Servicio: null
+        Servicio: null,
+        Activo: '1'
       }),
       items: [],
       itemsPerPage: 10,
@@ -268642,7 +268644,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "6"
+      sm: "3"
     }
   }, [_c("v-checkbox", {
     staticClass: "custom-checkbox",
@@ -268667,6 +268669,35 @@ var render = function render() {
         _vm.$set(_vm.form, "SoloMedicos", $$v);
       },
       expression: "form.SoloMedicos"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "3"
+    }
+  }, [_c("v-switch", {
+    staticClass: "mt-1",
+    attrs: {
+      dense: "",
+      inset: "",
+      "true-value": "1",
+      "false-value": "0",
+      label: "ACTIVO",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("esActivo"),
+      "error-messages": _vm.form.errors.get("esActivo")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.esActivo,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "esActivo", $$v);
+      },
+      expression: "form.esActivo"
     }
   })], 1)], 1), _vm._v(" "), _c("v-data-table", {
     attrs: {
@@ -342025,6 +342056,36 @@ var render = function render() {
       expression: "form.Codigo"
     }
   })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "10",
+      sm: "4",
+      md: "4"
+    }
+  }, [_c("v-switch", {
+    staticClass: "mt-1",
+    attrs: {
+      dense: "",
+      inset: "",
+      "true-value": "1",
+      "false-value": "0",
+      label: "ACTIVO",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Activo"),
+      "error-messages": _vm.form.errors.get("Activo")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.Activo,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Activo", $$v);
+      },
+      expression: "form.Activo"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     staticClass: "text-left",
     attrs: {
       cols: "2",
@@ -342067,7 +342128,12 @@ var render = function render() {
             color: "green",
             small: ""
           }
-        }, [_vm._v("mdi-check-bold")]) : _vm._e()];
+        }, [_vm._v("mdi-check-bold")]) : _c("v-icon", {
+          attrs: {
+            small: "",
+            color: "error"
+          }
+        }, [_vm._v("mdi-cancel")])];
       }
     }, {
       key: "item.EsPuntoCarga",
