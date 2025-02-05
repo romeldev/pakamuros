@@ -124,14 +124,14 @@ export default {
         ...mapActions({
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
-        // handleKeyDown(event) {
-        //     //press F3
-        //     let can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
-        //     if (event.keyCode === 114 && can) {
-        //         this.open();
-        //         event.preventDefault()
-        //     }
-        // },
+        handleKeyDown(event) {
+            //press F3
+            let can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
+            if (event.keyCode === 114 && can) {
+                this.open();
+                event.preventDefault()
+            }
+        },
         changeFarm() {
             localStorage.setItem('Common.IdFarmacia', this.filtro.IdFarmacia);
             this.getData();

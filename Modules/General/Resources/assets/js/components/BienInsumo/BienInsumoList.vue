@@ -213,7 +213,7 @@ export default {
                 CodigoSiga: null,
                 IdTipoFinanciamiento: null,
                 TieneFinanciamiento: false,
-                Activo: '1'
+                Estado: '1'
             }),
 
             items: [],

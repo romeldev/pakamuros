@@ -127,7 +127,7 @@ export default {
            form: new Form({
                 BuscarPor: 'Nombre',
                 BuscarTexto: null,
-                 Activo: '1'
+                Estado: '1'
             }),
 
 

@@ -101932,7 +101932,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }],
       form: new Form({
         Descripcion: null,
-        Activo: '1'
+        Estado: '1'
       }),
       items: [],
       itemsPerPage: 10,
@@ -109307,7 +109307,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       form: new Form({
         BuscarPor: 'Nombre',
         BuscarTexto: null,
-        Activo: '1'
+        Estado: '1'
       }),
       headers: [{
         text: 'ID',
@@ -169285,7 +169285,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         CodigoSiga: null,
         IdTipoFinanciamiento: null,
         TieneFinanciamiento: false,
-        Activo: '1'
+        Estado: '1'
       }),
       items: [],
       itemsPerPage: 10,
@@ -175267,7 +175267,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }],
       form: new Form({
         Descripcion: null,
-        Activo: '1'
+        Estado: '1'
       }),
       items: [],
       itemsPerPage: 10,
@@ -213752,14 +213752,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
     fetchCommon: "farmacia/maestras/FETCH_TO_COMMON"
   })), {}, {
-    // handleKeyDown(event) {
-    //     //press F3
-    //     let can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
-    //     if (event.keyCode === 114 && can) {
-    //         this.open();
-    //         event.preventDefault()
-    //     }
-    // },
+    handleKeyDown: function handleKeyDown(event) {
+      //press F3
+      var can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
+      if (event.keyCode === 114 && can) {
+        this.open();
+        event.preventDefault();
+      }
+    },
     changeFarm: function changeFarm() {
       localStorage.setItem('Common.IdFarmacia', this.filtro.IdFarmacia);
       this.getData();

@@ -480,14 +480,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee, null, [[0, 7]]);
       }))();
     },
-    // handleKeyDown(event) {
-    //     //press F3
-    //     let can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
-    //     if (event.keyCode === 114 && can) {
-    //         this.$refs.MedicamentosStocks.open();
-    //         event.preventDefault()
-    //     }
-    // },
+    handleKeyDown: function handleKeyDown(event) {
+      //press F3
+      var can = this.$canPermissions('Farmacia - Puede ver stock de medicamentos');
+      if (event.keyCode === 114 && can) {
+        this.$refs.MedicamentosStocks.open();
+        event.preventDefault();
+      }
+    },
     finishSocket: function finishSocket() {
       Echo.leave("auth");
     },
@@ -1520,9 +1520,7 @@ var render = function render() {
     attrs: {
       color: "white"
     }
-  }, [_vm._v("mdi-bed")])], 1)], 1) : _vm._e(), _vm._v(" "), _c("MedicamentosStocks", {
-    ref: "MedicamentosStocks"
-  }), _vm._v(" "), _c("ConsultaReniec", {
+  }, [_vm._v("mdi-bed")])], 1)], 1) : _vm._e(), _vm._v(" "), _c("ConsultaReniec", {
     ref: "ConsultaReniec",
     attrs: {
       "show-open-btn": false,

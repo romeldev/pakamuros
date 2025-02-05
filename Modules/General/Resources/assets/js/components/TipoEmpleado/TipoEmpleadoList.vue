@@ -143,7 +143,7 @@ export default {
 
             form: new Form({
                 Descripcion: null,
-                Activo: '1'
+                Estado: '1'
 
             }),
 
