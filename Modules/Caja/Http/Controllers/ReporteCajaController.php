@@ -234,54 +234,5 @@ class ReporteCajaController extends Controller
             $view = view('caja::pdf.reporte.DiarioXCajeroTicket', compact('gestion', 'detalles'))->render();
             return TicketGenerator::make($view, 80, 90);
         };
-        dd($detalles->toArray());
     }
-    // public function pdf_reporte_diario_cajero($idCajaGestion, $format_pdf)
-    // {
-
-    //     $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO_CAJERO ?", [$idCajaGestion]);
-    //     $cabecera = array(
-    //         "IdGestionCaja" => $resultado[0]->IdGestionCaja,
-    //         "FechaApertura" => $resultado[0]->FechaApertura,
-    //         "FechaCierre" => $resultado[0]->FechaCierre,
-    //         "DescripcionCaja" => $resultado[0]->DescripcionCaja,
-    //         "NombreCajero" => $resultado[0]->NombreCajero,
-    //         "Turno" => $resultado[0]->DescripcionTurno,
-    //     );
-
-    //     $productos = GestionCajaProductosView::where('IdGestionCaja', $idCajaGestion)
-    //         ->with('comprobante.datoAdicional')
-    //         ->where('IdEstadoComprobante', 4)
-    //         ->groupBy('Codigo', 'NombreProducto', 'Cantidad', 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
-    //         ->select('Codigo', 'NombreProducto', DB::raw('sum(cantidad) as Cantidad'), 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
-    //         ->orderBy('TipoOrigen', 'desc')->get();
-    //     // dd($productos->toArray());
-    //     $productosColeccion = $productos->groupBy('TipoOrigen');
-
-    //     //update razon social
-    //     $collection = collect($resultado);
-    //     $resultado = $collection->map(function ($item, $key) {
-    //         $tempCoprob = CajaComprobantePago::find($item->IdComprobantePago);
-    //         if ($tempCoprob) {
-    //             $item->RazonSocial = $tempCoprob->RazonSocialFinal;
-    //         }
-    //         return $item;
-    //     });
-    //     $collection = $collection->groupBy('tipo_origen')->transform(function ($item, $k) {
-    //         return $item->groupBy('DescripcionTipo');
-    //     });
-
-    //     if ($format_pdf === 'a4') {
-    //         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-    //         $mpdf = mpdfclass(["margin_top" => 22]);
-    //         $mpdf->loadHeaderView('pdf.common.header_landscape');
-    //         $mpdf->getMpdf()->SetFooter("| $usuarioGenera |");
-    //         $mpdf->loadView('caja.reporte.diario_caja.pdf_diario_caja_cajero', compact('cabecera', 'collection', 'productosColeccion'));
-    //         return $mpdf->stream();
-
-    //     }else {
-    //         $view = view('caja.reporte.diario_caja.pdf_diario_caja_cajero_ticket', compact('cabecera', 'collection'))->render();
-    //         return TicketGenerator::make($view, 80, 90);
-    //     }
-    // }
 }
