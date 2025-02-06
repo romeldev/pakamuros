@@ -2,6 +2,7 @@
 
 namespace Modules\Caja\Rules;
 
+use App\SIGH\Models\Common\Parametro;
 use Illuminate\Contracts\Validation\Rule;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Farmacia\Models\FarmMovimiento;
@@ -37,6 +38,9 @@ class NotaCreditoRule implements Rule
         $isPreventa = $comprobante->IdPreventa > 0;
 
         if ($isPreventa) {
+            //
+            $noValidar = Parametro::findKey('NOTA_CREDITO.ValidarDevolucionFarmacia') == '0';
+            if (!$noValidar) return true;
             $movIngreso = FarmMovimiento::where('idEstadoMovimiento', 1)
                 ->where('MovTipo', 'E')
                 ->whereHas('detalles', function ($query) use ($comprobante) {

@@ -101,7 +101,8 @@ export default {
     },
     methods: {
         print(type = 'pdf') {
-            window.open(`${this.apiUrl}/export/${type}`, "_blank");
+            let params = QueryString.stringify(this.form.data());
+            window.open(`${this.apiUrl}/export/${type}?${params}`, '_blank');
         },
         async getData() {
             this.$refs.dataTable.getRecords();
