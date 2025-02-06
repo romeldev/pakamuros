@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
+use Modules\Caja\Models\CajaGestion;
+use Modules\Caja\Models\ComprobanteDetalleView;
 use Modules\Caja\Models\GestionCajaProductosView;
 use Mpdf\HTMLParserMode;
 use Mpdf\Mpdf;
@@ -31,7 +33,7 @@ class ReporteCajaController extends Controller
         $query = "select IdEmpleado, ApellidoPaterno, ApellidoMaterno, Nombres from SIGH.dbo.Empleados
                   where IdEmpleado in (select distinct IdCajero from CajaGestion)";
         $cajeros = DB::connection("sqlsrv_sigh")->select($query);
-        $cajeros = collect($cajeros)->sortByDesc(['ApellidoPaterno','ApellidoMaterno','Nombres']);
+        $cajeros = collect($cajeros)->sortByDesc(['ApellidoPaterno', 'ApellidoMaterno', 'Nombres']);
         foreach ($cajeros as $cajero) {
             $cajero->id = $cajero->IdEmpleado;
             $cajero->value = strtoupper($cajero->ApellidoPaterno . " " . $cajero->ApellidoMaterno . ", " . $cajero->Nombres);
@@ -206,50 +208,80 @@ class ReporteCajaController extends Controller
     }
     public function pdf_reporte_diario_cajero($idCajaGestion, $format_pdf)
     {
-
-        $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO_CAJERO ?", [$idCajaGestion]);
-        $cabecera = array(
-            "IdGestionCaja" => $resultado[0]->IdGestionCaja,
-            "FechaApertura" => $resultado[0]->FechaApertura,
-            "FechaCierre" => $resultado[0]->FechaCierre,
-            "DescripcionCaja" => $resultado[0]->DescripcionCaja,
-            "NombreCajero" => $resultado[0]->NombreCajero,
-            "Turno" => $resultado[0]->DescripcionTurno,
-        );
-
-        $productos = GestionCajaProductosView::where('IdGestionCaja', $idCajaGestion)
-            ->with('comprobante.datoAdicional')
-            ->where('IdEstadoComprobante', 4)
-            ->groupBy('Codigo', 'NombreProducto', 'Cantidad', 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
-            ->select('Codigo', 'NombreProducto', DB::raw('sum(cantidad) as Cantidad'), 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
-            ->orderBy('TipoOrigen', 'desc')->get();
-        // dd($productos->toArray());
-        $productosColeccion = $productos->groupBy('TipoOrigen');
-
-        //update razon social
-        $collection = collect($resultado);
-        $resultado = $collection->map(function ($item, $key) {
-            $tempCoprob = CajaComprobantePago::find($item->IdComprobantePago);
-            if ($tempCoprob) {
-                $item->RazonSocial = $tempCoprob->RazonSocialFinal;
-            }
-            return $item;
-        });
-        $collection = $collection->groupBy('tipo_origen')->transform(function ($item, $k) {
-            return $item->groupBy('DescripcionTipo');
-        });
-
+        $gestion = CajaGestion::with(['Turno'])->find($idCajaGestion);
+        $detalles = ComprobanteDetalleView::query()
+            ->with([
+                'Comprobante.DatoAdicional',
+                'Comprobante.Turno',
+                'Comprobante.Cajero',
+                'Comprobante.Estado',
+                'Comprobante.TipoComprobante',
+                'Comprobante.FactIdenDoc',
+            ])
+            ->whereHas('Comprobante', function ($query) use ($idCajaGestion) {
+                $query->where('IdGestionCaja', $idCajaGestion);
+            })->get();
         if ($format_pdf === 'a4') {
             $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
             $mpdf = mpdfclass(["margin_top" => 22]);
             $mpdf->loadHeaderView('pdf.common.header_landscape');
             $mpdf->getMpdf()->SetFooter("| $usuarioGenera |");
-            $mpdf->loadView('caja.reporte.diario_caja.pdf_diario_caja_cajero', compact('cabecera', 'collection', 'productosColeccion'));
+            $html = view('caja::pdf.reporte.DiarioXCajeroA4', compact('gestion', 'detalles'))->render();
+            $mpdf->loadHTML($html);
             return $mpdf->stream();
-
-        }else {
-            $view = view('caja.reporte.diario_caja.pdf_diario_caja_cajero_ticket', compact('cabecera', 'collection'))->render();
+        } else {
+            //pdf_diario_caja_cajero_ticket
+            $view = view('caja::pdf.reporte.DiarioXCajeroTicket', compact('gestion', 'detalles'))->render();
             return TicketGenerator::make($view, 80, 90);
-        }
+        };
+        dd($detalles->toArray());
     }
+    // public function pdf_reporte_diario_cajero($idCajaGestion, $format_pdf)
+    // {
+
+    //     $resultado = DB::connection("sqlsrv_sigh")->select("EXEC HGJ_SP_CAJA_DIARIO_CAJERO ?", [$idCajaGestion]);
+    //     $cabecera = array(
+    //         "IdGestionCaja" => $resultado[0]->IdGestionCaja,
+    //         "FechaApertura" => $resultado[0]->FechaApertura,
+    //         "FechaCierre" => $resultado[0]->FechaCierre,
+    //         "DescripcionCaja" => $resultado[0]->DescripcionCaja,
+    //         "NombreCajero" => $resultado[0]->NombreCajero,
+    //         "Turno" => $resultado[0]->DescripcionTurno,
+    //     );
+
+    //     $productos = GestionCajaProductosView::where('IdGestionCaja', $idCajaGestion)
+    //         ->with('comprobante.datoAdicional')
+    //         ->where('IdEstadoComprobante', 4)
+    //         ->groupBy('Codigo', 'NombreProducto', 'Cantidad', 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
+    //         ->select('Codigo', 'NombreProducto', DB::raw('sum(cantidad) as Cantidad'), 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
+    //         ->orderBy('TipoOrigen', 'desc')->get();
+    //     // dd($productos->toArray());
+    //     $productosColeccion = $productos->groupBy('TipoOrigen');
+
+    //     //update razon social
+    //     $collection = collect($resultado);
+    //     $resultado = $collection->map(function ($item, $key) {
+    //         $tempCoprob = CajaComprobantePago::find($item->IdComprobantePago);
+    //         if ($tempCoprob) {
+    //             $item->RazonSocial = $tempCoprob->RazonSocialFinal;
+    //         }
+    //         return $item;
+    //     });
+    //     $collection = $collection->groupBy('tipo_origen')->transform(function ($item, $k) {
+    //         return $item->groupBy('DescripcionTipo');
+    //     });
+
+    //     if ($format_pdf === 'a4') {
+    //         $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+    //         $mpdf = mpdfclass(["margin_top" => 22]);
+    //         $mpdf->loadHeaderView('pdf.common.header_landscape');
+    //         $mpdf->getMpdf()->SetFooter("| $usuarioGenera |");
+    //         $mpdf->loadView('caja.reporte.diario_caja.pdf_diario_caja_cajero', compact('cabecera', 'collection', 'productosColeccion'));
+    //         return $mpdf->stream();
+
+    //     }else {
+    //         $view = view('caja.reporte.diario_caja.pdf_diario_caja_cajero_ticket', compact('cabecera', 'collection'))->render();
+    //         return TicketGenerator::make($view, 80, 90);
+    //     }
+    // }
 }
