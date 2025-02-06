@@ -14,7 +14,9 @@ class CreateEnfEscalaAtencionTable extends Migration
     public function up()
     {
         Schema::create('EnfEscalaAtencion', function (Blueprint $table) {
-            $table->bigIncrements('IdEscalaAtencion');
+
+            $table->bigIncrements('IdEscalaAtencion'); //PK
+
             $table->unsignedBigInteger('IdAtencion');
             $table->unsignedBigInteger('IdEscala')->nullable();
             $table->integer('IdUsuario');

@@ -14,7 +14,9 @@ class CreateEnfEscalaAtencionDetalleTable extends Migration
     public function up() //falta migrar este archivo
     {
         Schema::create('EnfEscalaAtencionDetalle', function (Blueprint $table) {
+
             $table->id('IdEscalaAtencionDetalle'); //PK
+
             $table->unsignedBigInteger('IdEscalaAtencion')->nullable(); //FK belognTo EnfEscalaAtencion
             $table->unsignedBigInteger('IdSubescala')->nullable(); //FK belognTo EnfSubEscala
             $table->string('Comentario')->nullable();

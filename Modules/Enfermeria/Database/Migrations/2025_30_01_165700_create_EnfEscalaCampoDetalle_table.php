@@ -14,7 +14,9 @@ class CreateEnfEscalaCampoDetalleTable extends Migration
     public function up()
     {
         Schema::create('EnfEscalaCampoDetalle', function (Blueprint $table) {
+
             $table->id('IdEscalaCampoDetalle'); //PK
+
             $table->unsignedBigInteger('IdEscalaAtencionDetalle')->nullable(); //FK belognTo EscalaAtencionDetalle
             $table->unsignedBigInteger('IdCampo')->nullable(); //FK belognTo EnfCampoSubEscala
             $table->unsignedBigInteger('IdValorCampo')->nullable(); //FK belognTo EnfValorCampo

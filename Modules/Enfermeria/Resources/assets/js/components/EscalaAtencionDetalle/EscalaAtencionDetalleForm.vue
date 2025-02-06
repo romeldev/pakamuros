@@ -6,7 +6,7 @@
                 {{ title }}
                 <v-chip v-if="paciente.EsPediatricoEscala || paciente.EsAdultoEscala"
                     class="ma-2" small color="cyan" text-color="white" >
-                    {{ paciente.EsPediatricoEscala ? 'Paciente Pediátrico' : 'Paciente Adulto' }}
+                    {{ paciente.EsPediatricoEscala ? 'Paciente Pediátrico' : 'Paciente Adulto' }} - {{ paciente.edadEscala }}
                 </v-chip>
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="closeForm()">
@@ -20,7 +20,7 @@
                     <v-col cols="12" sm="12" md="12">
                         <v-autocomplete
                             dense outlined
-                            :items="escalasList"
+                            :items="filteredEscalasList"
                             label="Tipo de Escala"
                             v-model="form.IdEscala"
                             hide-details="auto"
@@ -121,6 +121,14 @@ export default {
             'camposList', // Lista de campos desde Vuex
             'valoresCampoList', // Lista de valores desde Vuex
         ]),
+        filteredEscalasList() {
+            // Si la edad es mayor que 1, excluimos las escalas con IdEscala 6, 7 y 8
+            if (Number(this.paciente.edadEscala) > 1) {
+                return this.escalasList.filter(escala => ![6, 7, 8].includes(escala.Id));
+            }
+            // Si la edad es menor que 1, devolvemos toda la lista
+            return this.escalasList;
+        },
         // Filtrar subescalas por la escala seleccionada
         subescalasFiltradas() {
             if (!this.form.IdEscala) return [];
@@ -204,6 +212,11 @@ export default {
                 // Si la subescala es 3, sumamos los puntajes de género y edad
                 if (parseInt(subescala.IdSubescala) === 3) {
                     total += generoPuntaje + edadPuntaje;
+                }
+
+                // Si la subescala es 11, sumamos los puntajes de género y edad
+                if (parseInt(subescala.IdSubescala) === 11) {
+                    total = parseFloat(((total + 204) / 7).toFixed(0));
                 }
 
                 // Guardamos el puntaje de la subescala

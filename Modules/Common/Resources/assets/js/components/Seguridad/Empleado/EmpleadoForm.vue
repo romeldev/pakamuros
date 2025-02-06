@@ -504,6 +504,7 @@ export default {
         },
 
         onTipoRegimenChange() {
+            this.form.IdCondicionTrabajo = null;
             // Filtrar las áreas según el tipo de área seleccionado
             if (this.form.IdRegimenLaboral) {
                 this.filteredCondiciones = this.meta.CondicionLaboral.filter(area => area.IdRegimenLaboral === this.form.IdRegimenLaboral);
@@ -546,6 +547,13 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
+
+                // Validar que IdCondicionTrabajo no sea null o vacío
+                // if (!this.form.IdCondicionTrabajo) {
+                //     this.$toast('error', 'Debes seleccionar una Condición Laboral.');
+                //     this.saving = false;
+                //     return;
+                // }
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdEmpleado}`

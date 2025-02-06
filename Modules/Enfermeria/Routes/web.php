@@ -111,6 +111,13 @@ Route::prefix('enfermeria')->group(function() {
     ]);
     Route::get('escaladetalle/{escaladetalle}/caidasAdultos', 'EscalaAtencionController@caidasAdultos');
     Route::get('escaladetalle/{escaladetalle}/caidasPediatricos', 'EscalaAtencionController@caidasPediatricos');
+    Route::get('escaladetalle/{escaladetalle}/aldrete', 'EscalaAtencionController@aldrete');
+    Route::get('escaladetalle/{escaladetalle}/escalaBPS', 'EscalaAtencionController@escalaBPS');
+    Route::get('escaladetalle/{escaladetalle}/escalaGlasgow', 'EscalaAtencionController@escalaGlasgow');
+    Route::get('escaladetalle/{escaladetalle}/escalaSteward', 'EscalaAtencionController@escalaSteward');
+    Route::get('escaladetalle/{escaladetalle}/escalaApgar', 'EscalaAtencionController@escalaApgar');
+    Route::get('escaladetalle/{escaladetalle}/escalaSilverman', 'EscalaAtencionController@escalaSilverman');
+    Route::get('escaladetalle/{escaladetalle}/escalaCapurro', 'EscalaAtencionController@escalaCapurro');
 
 
 

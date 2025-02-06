@@ -16,6 +16,7 @@ class ValorCampoController extends Controller
         $data = ValorCampo::when($request->Descripcion, function($q, $value){
                             $q->where("Descripcion", "like", "%{$value}%");
                         })
+                        ->orderBy('IdValorCampo', 'desc')
                         ->paginate($request->itemsPerPage);
 
         return ValorCampoResource::collection($data);

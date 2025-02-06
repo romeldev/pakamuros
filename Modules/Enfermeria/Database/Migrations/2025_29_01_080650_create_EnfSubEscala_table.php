@@ -26,10 +26,24 @@ class CreateEnfSubEscalaTable extends Migration
 
         // Insertar datos directamente después de la creación de la tabla
         DB::table('EnfSubEscala')->insert([
-            ['Descripcion' => 'Escala de J. H. Downton', 'IdEscala' => 1],
-            ['Descripcion' => 'Escala de Norton', 'IdEscala' => 1],
-            ['Descripcion' => 'Escala de Humpty Dumpty', 'IdEscala' => 1],
-            ['Descripcion' => 'Escala de Braden Q', 'IdEscala' => 1],
+            ['Descripcion' => 'Escala de J. H. Downton', 'IdEscala' => 1], //1
+            ['Descripcion' => 'Escala de Norton', 'IdEscala' => 1], //2
+            ['Descripcion' => 'Escala de Humpty Dumpty', 'IdEscala' => 1], //3
+            ['Descripcion' => 'Escala de Braden Q', 'IdEscala' => 1], //4
+
+            ['Descripcion' => 'Escala de Aldrete', 'IdEscala' => 2], //5
+            ['Descripcion' => 'Escala de BPS (BEHAVIORAL PAIN SCORE)', 'IdEscala' => 3], //6
+            ['Descripcion' => 'Escala de Coma de Glasgow', 'IdEscala' => 4], //7
+
+            ['Descripcion' => 'Escala de Steward', 'IdEscala' => 5], //8
+            ['Descripcion' => 'Test de Apgar', 'IdEscala' => 6], //9
+            ['Descripcion' => 'Test de Silverman', 'IdEscala' => 7], //10
+
+            ['Descripcion' => 'Test de Capurro (Edad Gestacional)', 'IdEscala' => 8], //11
+
+            ['Descripcion' => 'Escala TISS-28', 'IdEscala' => 9], //12
+            ['Descripcion' => 'Escala de LPP en UCI', 'IdEscala' => 10], //13
+
         ]);
     }
 

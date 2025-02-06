@@ -25,7 +25,7 @@ class SubEscalaRequest extends FormRequest
 
         $rules = [
 
-            'Descripcion' => 'required|string|min:5|max:30',
+            'Descripcion' => 'required|string|min:5|max:50',
             'IdEscala' => 'required|integer',
             'Comentario' => 'nullable|string|min:5|max:100',
             'Puntaje' => 'nullable|integer',

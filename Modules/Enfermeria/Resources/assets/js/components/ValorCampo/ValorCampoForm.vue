@@ -49,18 +49,21 @@
                 <v-autocomplete dense outlined
                     :items="meta.subescalaList"
                     label="Selecciona Escala"
-                    v-model="form.IdSubescala"
+                    v-model="form.Idsubescala"
                     hide-details="auto"
                     :loading="form.busy"
-                    :error="form.errors.has('IdSubescala')"
-                    :error-messages="form.errors.get('IdSubescala')"
+                    :error="form.errors.has('Idsubescala')"
+                    :error-messages="form.errors.get('Idsubescala')"
                     :clearable="clearable"
                     :readonly="readonly"
+                    @change="subEscalaChange"
                 ></v-autocomplete>
             </v-col>
+            <!-- :items="meta.camposList" -->
             <v-col cols="12" sm="6" md="6">
                 <v-autocomplete dense outlined
-                    :items="meta.camposList"
+
+                    :items="filteredValorCampo"
                     label="Selecciona Campo"
                     v-model="form.IdCampo"
                     hide-details="auto"
@@ -124,11 +127,13 @@ export default {
             IdCampo: null,
             Descripcion: null,
             Valor: null,
+            Idsubescala: null,
         }),
         meta:{
             camposList: [],
             subescalaList: [],
-            },
+        },
+        filteredValorCampo: [],
         action: null,
         };
     },
@@ -211,6 +216,14 @@ export default {
         this.saving = false;
       }
     },
+    subEscalaChange() {
+            // Filtrar las áreas según el tipo de área seleccionado
+            if (this.form.Idsubescala) {
+                this.filteredValorCampo = this.meta.camposList.filter(sub => sub.Idsubescala === this.form.Idsubescala);
+            } else {
+                this.filteredValorCampo = this.meta.camposList;  // Si no hay tipo de área, mostrar todas
+            }
+        },
     async getMeta() {
             try {
                 this.loadingMeta = true;
@@ -219,6 +232,7 @@ export default {
                 }
                 const {data} = await this.form.get('/enfermeria/common', {params})
                 this.meta = data
+                this.filteredValorCampo = this.meta.camposList
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)

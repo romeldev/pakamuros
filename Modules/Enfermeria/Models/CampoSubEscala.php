@@ -29,8 +29,9 @@ class CampoSubEscala extends ModelBase {
             ->transform(function ($item) {
                 return [
                     'value' => $item->IdCampo,
-                    'text'  => $item->Descripcion . ' - ' . ($item->subescalaCampo->Descripcion ?? '')
-                    // 'text'  => $item->Descripcion . ' - ' . ($item->subescala->Descripcion ?? '')
+                    'text'  => $item->Descripcion,
+                    //  . ' - ' . ($item->subescalaCampo->Descripcion ?? ''),
+                    'Idsubescala' => $item->Idsubescala,
                 ];
             });
     }

@@ -16,6 +16,7 @@ class CampoSubEscalaController extends Controller
         $data = CampoSubEscala::when($request->Descripcion, function($q, $value){
                             $q->where("Descripcion", "like", "%{$value}%");
                         })
+                        ->orderBy('IdCampo', 'desc')
                         ->paginate($request->itemsPerPage);
 
         return CampoSubEscalaResource::collection($data);

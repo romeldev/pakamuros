@@ -214,7 +214,9 @@ class CommonController extends Controller
     }
     public function getMetaCampos(){
         $data['subescalaList'] = SubEscala::DisplaySelect();
-        $data['camposList'] = CampoSubEscala::DisplaySelect();
+        $subescalaSeleccionado = $this->form->Idsubescala ?? null;  // Asumimos que el tipo de área viene de la solicitud
+        $data['camposList'] = CampoSubEscala::displaySelect($subescalaSeleccionado);
+
         return response()->json($data);
     }
     public function getMetaValoresCampo(){
