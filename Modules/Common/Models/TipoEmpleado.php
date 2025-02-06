@@ -16,6 +16,7 @@ class TipoEmpleado extends ModelSIGH {
         'TipoEmpleadoHIS',
         'EsProgramado',
         'EsColegiatura',
+        'Estado'
     ];
 
     protected $casts = [
@@ -23,6 +24,7 @@ class TipoEmpleado extends ModelSIGH {
         'EsColegiatura' => 'boolean',
         'TipoEmpleadoHIS' => 'integer',
         'TipoEmpleadoSIS' => 'string',
+        'Estado' => 'boolean',
     ];
 
     public function profesionHis()

@@ -17,6 +17,13 @@ class TipoEmpleadoController extends Controller
             ->when($request->Descripcion, function ($query, $value) {
                 return $query->where('Descripcion', 'like', "%$value%");
             })
+            ->when($request->Estado === '1', function ($q) {
+                $q->where('Estado', true); // Filtrar registros activos
+            })
+            ->when($request->Estado === '0', function ($q) {
+                $q->where('Estado', false); // Filtrar registros inactivos
+            })
+
             ->orderBy('Descripcion')
             ->paginate($request->itemsPerPage?? 10);
 

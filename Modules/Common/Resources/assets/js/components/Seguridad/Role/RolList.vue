@@ -28,6 +28,19 @@
                         @search="getData()"
                     ></v-text-field>
                 </v-col>
+                <v-col cols="10" sm="6" md="4" >
+                    <v-switch dense inset
+                        class="mt-1"
+                        true-value="1"
+                        false-value="0"
+                        label="ACTIVO"
+                        v-model="form.Estado"
+                        hide-details="auto"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
+                        @change="getData()"
+                    ></v-switch>
+                </v-col>
                 <v-col cols="2" sm="2" md="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
@@ -114,6 +127,7 @@ export default {
            form: new Form({
                 BuscarPor: 'Nombre',
                 BuscarTexto: null,
+                Estado: '1'
             }),
 
 
