@@ -1,50 +1,22 @@
 <html>
 
 <body>
-
     <table class="full-width">
         <tr>
-            <td width="" class="pt-3">
-                <p class="desc">ID. CAJA:</p>
-            </td>
-            <td width="" class="pt-3">
-                <p class="desc">{{ $cabecera['IdGestionCaja'] }}</p>
-            </td>
-        </tr>
-
-        <tr>
-            <td>
-                <p class="desc">F. APERTURA:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $cabecera['FechaApertura'] }}</p>
-            </td>
-        </tr>
-
-        <tr>
-            <td>
-                <p class="desc">F. CIERRE:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $cabecera['FechaCierre'] }}</p>
-            </td>
-        </tr>
-
-        <tr>
-            <td class="align-top">
-                <p class="desc">CAJERO:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $cabecera['NombreCajero'] }}</p>
-            </td>
+            <td width="12%" class="text-label">ID. CAJA:</td>
+            <td width="38%">{{ $cabecera['IdGestionCaja'] }}</td>
+            <td width="12%" class="text-label">TURNO:</td>
+            <td width="38%">{{ $cabecera['Turno'] }}</td>
         </tr>
         <tr>
-            <td>
-                <p class="desc">TURNO:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $cabecera['Turno'] }}</p>
-            </td>
+            <td class="text-label">F. APERTURA:</td>
+            <td>{{ $cabecera['FechaApertura'] }}</td>
+            <td class="text-label">F. CIERRE:</td>
+            <td>{{ $cabecera['FechaCierre'] }}</td>
+        </tr>
+        <tr>
+            <td class="text-label">CAJERO:</td>
+            <td colspan="3">{{ $cabecera['NombreCajero'] }}</td>
         </tr>
     </table>
     <hr style="margin-bottom: 0px;">
@@ -186,7 +158,7 @@
                         @php
                             $subTotalFila = $contenidoFila->Cantidad * $contenidoFila->PrecioUnitario;
                             $exoneracionGrupal_a += $contenidoFila->Exoneraciones;
-                            if($contenidoFila->Exoneraciones > 0){
+                            if ($contenidoFila->Exoneraciones > 0) {
                                 $subTotalFila = 0;
                             }
                             $subTotalGrupal += $subTotalFila;
@@ -203,7 +175,7 @@
                                 {{ number_format( $contenidoFila->Exoneraciones, 2) }}
                             </th> --}}
                             <th class="desc-9 text-left font-none">
-                                {{ number_format( $subTotalFila, 2) }}</th>
+                                {{ number_format($subTotalFila, 2) }}</th>
                         </tr>
                     @endforeach
                     <tr class="bg bg-grey">
@@ -227,7 +199,6 @@
                 <h4>RESUMEN DE CAJA</h4>
             </td>
         </tr>
-        ¿
     </table>
     <table class="full-width mb-20">
         <tr>
@@ -313,3 +284,8 @@
 </body>
 
 </html>
+<style>
+    .text-label {
+        background-color: #f4f2f2;
+    }
+</style>
