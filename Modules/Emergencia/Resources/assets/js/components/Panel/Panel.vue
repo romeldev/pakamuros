@@ -40,6 +40,7 @@
                             <img src="/img/icon/enfermera.png">
                         </v-avatar>
                     </v-btn>
+                    <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
 
                     <template v-for="(menu, key) in menus">
                         <v-btn icon dark v-if="menu.path=='emer.atencion.evolucion'"
@@ -81,6 +82,7 @@
 import { mapState, mapGetters } from 'vuex'
 import InfoLine from './InfoLine.vue'
 import PanelEvolucion from './PanelEvolucion.vue'
+import Laboratorio from './LaboratorioList.vue'
 import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue'
 
 export default {
@@ -88,6 +90,7 @@ export default {
         InfoLine,
         PanelEvolucion,
         Historial,
+        Laboratorio
     },
     data() {
         return {
