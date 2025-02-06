@@ -7,7 +7,10 @@
         ->sortBy('TipoOrigen')
         ->groupBy('TipoOrigen')
         ->mapWithKeys(function ($group, $key) {
-            return [$key => $group->sortBy('TipoComprobante.Descripcion')->groupBy('TipoComprobante.Descripcion')];
+            return [$key => $group->sortBy('TipoComprobante.Descripcion')
+            ->sortBy('NroSerie')
+            ->sortBy('NroDocumento')
+            ->groupBy('TipoComprobante.Descripcion')];
         });
     $detalles = $detalles
         ->sortBy('TipoOrigen')
