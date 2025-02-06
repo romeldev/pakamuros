@@ -3,9 +3,22 @@
     $comprobantes = $gestion->Comprobantes;
     $devoluciones = $gestion->Devoluciones;
     $dev_grouped = $devoluciones->groupBy('comprobante.TipoOrigen');
-    $bills_origen = $comprobantes->groupBy('TipoOrigen')->mapWithKeys(function ($group, $key) {
-        return [$key => $group->groupBy('tipoComprobante.Descripcion')];
-    });
+    $bills_origen = $comprobantes
+        ->sortBy('TipoOrigen')
+        ->groupBy('TipoOrigen')
+        ->mapWithKeys(function ($group, $key) {
+            return [$key => $group->sortBy('TipoComprobante.Descripcion')->groupBy('TipoComprobante.Descripcion')];
+        });
+    $detalles = $detalles
+        ->sortBy('TipoOrigen')
+        ->groupBy('TipoOrigen')
+        ->mapWithKeys(function ($group, $key) {
+            return [$key => $group->sortBy('Nombre')];
+        });
+    $subtotal = 0;
+    $exoneraciones = 0;
+    $total = 0;
+    $devuelto = 0;
 @endphp
 
 <body>
@@ -27,16 +40,9 @@
             <td colspan="3">{{ $gestion->Cajero->ApellidosNombres }}</td>
         </tr>
     </table>
-    <hr style="margin-bottom: 0px;">
+    <hr style="margin-bottom: 0px;" />
     <h4 style="margin: 0px;"><strong>REPORTE DETALLADO POR COMPROBANTES</strong></h4>
-    <hr style="margin: 0px;">
-
-    @php
-        $subtotal = 0;
-        $exoneraciones = 0;
-        $total = 0;
-        $devuelto = 0;
-    @endphp
+    <hr style="margin: 0px;" />
     @foreach ($bills_origen as $keyO => $bills_tipo)
         @php
             // Subtotal grupal
@@ -47,7 +53,7 @@
         <div class="sub-title" style="text-align: left">{{ $keyO }}</div>
         @foreach ($bills_tipo as $keyT => $bills)
             <div class="sub-title" style="text-align: left">----------→ {{ strtoupper($keyT) }}</div>
-            <table class="full-width mt-10 mb-10 custom-table">
+            <table class="full-width mt-10 mb-10 custom-table table-unbreaker">
                 <thead>
                     <tr>
                         <th>#</th>
@@ -71,7 +77,7 @@
                             $exoneraciones += $comprobante->Exoneraciones;
                             $total += $comprobante->Total;
                         @endphp
-                        <tr>
+                        <tr style="{{ $comprobante->IdEstadoComprobante == 4 ? '' : 'background-color: #ffcccc ' }}">
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $comprobante->NroSerie }}</td>
                             <td>{{ $comprobante->NroDocumento }}</td>
@@ -79,7 +85,7 @@
                             <td>{{ number_format($comprobante->SubTotal, 2) }} </td>
                             <td>{{ number_format($comprobante->Exoneraciones, 2) }}</td>
                             <td>{{ number_format($comprobante->Total, 2) }}</td>
-                            <td>{{ $comprobante->Estado->Descripcion }}</td>
+                            <td>{{ strtoupper($comprobante->Estado->Descripcion) }}</td>
                         </tr>
                     @endforeach
                     <tr class="bg bg-grey">
@@ -126,25 +132,117 @@
                                 <td>{{ number_format($row->Comprobante->SubTotal, 2) }}</td>
                                 <td>{{ number_format($row->Comprobante->Exoneraciones, 2) }}</td>
                                 <td>{{ number_format($row->Comprobante->Total, 2) }}</td>
-                                <td>{{ $row->DescripcionEstado }}</td>
+                                <td>{{ $row->Estado->Descripcion }}</td>
                             </tr>
                         @endforeach
-                        <tr class="bg bg-grey">
-                            <th colspan="3" class="desc-9 text-right font-none">RESUMEN → &nbsp; &nbsp;</th>
-                            <th>{{ number_format($subTotalGrupal, 2) }}</th>
-                            <th>{{ number_format($exoneracionGrupal, 2) }} </th>
-                            <th>{{ number_format($totalGrupal, 2) }}</th>
-                            <th></th>
-                        </tr>
                     </tbody>
                 </table>
             @endif
         @endforeach
     @endforeach
+    {{-- DETALLLES --}}
+    @if ($detalles->count() > 0)
+        <hr style="margin-bottom: 0px;">
+        <h4 style="margin: 0px;"><strong>REPORTE DETALLADO POR PRODUCTOS</strong></h4>
+        <hr style="margin: 0px;">
+        @foreach ($detalles as $key => $contenido)
+            @php
+                // Subtotal grupal
+                $subTotalGrupal = 0;
+                $exoneracionGrupal_a = 0;
+            @endphp
+            <div class="sub-title" style="text-align: left">{{ $key }}</div>
+            <table class="full-width mt-10 mb-10 custom-table table-unbreaker">
+                <thead class="">
+                    <tr>
+                        <th width="10px">#</th>
+                        <th width="60px">CÓDIGO</th>
+                        <th width="480px">NOMBRE</th>
+                        <th width="80px">CANTIDAD</th>
+                        <th width="80px">P. UNIT.</th>
+                        <th width="80px">SUBTOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($contenido as $contenidoFila)
+                        @php
+                            $subTotalFila = $contenidoFila->Cantidad * $contenidoFila->PrecioUnitario;
+                            $exoneracionGrupal_a += $contenidoFila->Descuento;
+                            if ($contenidoFila->Descuento > 0) {
+                                $subTotalFila = 0;
+                            }
+                            $subTotalGrupal += $subTotalFila;
+                        @endphp
+                        <tr>
+                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $contenidoFila->Codigo }}</td>
+                            <td style="text-align: left">{{ $contenidoFila->Nombre }}</td>
+                            <td>{{ number_format($contenidoFila->Cantidad, 2) }}</td>
+                            <td>{{ number_format($contenidoFila->PrecioUnitario, 2) }}</td>
+                            <td>{{ number_format($subTotalFila, 2) }}</td>
+                        </tr>
+                    @endforeach
+                    <tr class="bg bg-grey">
+                        <th colspan="5" class="text-right font-none">RESUMEN → &nbsp; &nbsp;</th>
+                        <th>{{ number_format($subTotalGrupal, 2) }}</th>
+                    </tr>
+                </tbody>
+            </table>
+        @endforeach
+    @endif
+    {{-- RESUMEN --}}
+    <table class="full-width">
+        <tr>
+            <td class="text-left">
+                <h4>RESUMEN DE CAJA</h4>
+            </td>
+        </tr>
+    </table>
+    <table class="full-width mb-20">
+        <tr>
+            <td class="pt-3">SUBTOTAL:</td>
+            <td class="pt-3">S/ {{ $subtotal }}</td>
+        </tr>
+        <tr>
+            <td>EXONERACIONES:</td>
+            <td>S/ {{ $exoneraciones }}</td>
+        </tr>
+        <tr>
+            <td>DEVUELTO:</td>
+            <td>S/ {{ $devuelto }}</td>
+        </tr>
+        <tr>
+            <td>TOTAL RECAUDADO:</td>
+            <td>S/ {{ $total }}</td>
+        </tr>
+        <tr>
+            <td>Observaciones:
+                <br>
+                <br>
+                <br>
+                <br>
+            </td>
+            <td></td>
+        </tr>
+    </table>
+    <div class="mb-20 mt-20"></div>
+    <table class="full-width mt-20">
+        <tr>
+            <td width="" class="text-center pt-3">
+                <p class="desc">.......................................</p>
+                <p class="desc">Firma Cajero</p>
+            </td>
+            <td width="" class="text-center pt-3">
+                <p class="desc">.......................................</p>
+                <p class="desc">Firma Recepción</p>
+            </td>
+        </tr>
+    </table>
 </body>
 
 </html>
-<style>
+
+<style type="text/css">
     .text-label {
         background-color: #f4f2f2;
     }
@@ -159,7 +257,7 @@
         border: 1px solid #ddd;
         padding: 2px;
         text-align: center;
-        font-size: 10px;
+        font-size: 9px;
     }
 
     .custom-table tr:nth-child(even) {

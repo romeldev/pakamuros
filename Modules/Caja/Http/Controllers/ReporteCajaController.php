@@ -218,7 +218,6 @@ class ReporteCajaController extends Controller
                 'Comprobante.TipoComprobante',
                 'Comprobante.FactIdenDoc',
             ])
-            ->where('Tipo', 'S')
             ->whereHas('Comprobante', function ($query) use ($idCajaGestion) {
                 $query->where('IdGestionCaja', $idCajaGestion);
             })->get();
@@ -227,10 +226,13 @@ class ReporteCajaController extends Controller
             $mpdf = mpdfclass(["margin_top" => 22]);
             $mpdf->loadHeaderView('pdf.common.header_landscape');
             $mpdf->getMpdf()->SetFooter("| $usuarioGenera |");
-            $html = view('caja::pdf.reporte.DiarioXCajero', compact('gestion', 'detalles'))->render();
+            $html = view('caja::pdf.reporte.DiarioXCajeroA4', compact('gestion', 'detalles'))->render();
             $mpdf->loadHTML($html);
             return $mpdf->stream();
         } else {
+            //pdf_diario_caja_cajero_ticket
+            $view = view('caja::pdf.reporte.DiarioXCajeroTicket', compact('gestion', 'detalles'))->render();
+            return TicketGenerator::make($view, 80, 90);
         };
         dd($detalles->toArray());
     }
