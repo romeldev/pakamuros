@@ -41,8 +41,16 @@ class CreateEnfSubEscalaTable extends Migration
 
             ['Descripcion' => 'Test de Capurro (Edad Gestacional)', 'IdEscala' => 8], //11
 
-            ['Descripcion' => 'Escala TISS-28', 'IdEscala' => 9], //12
-            ['Descripcion' => 'Escala de LPP en UCI', 'IdEscala' => 10], //13
+            ['Descripcion' => 'Escala de ECOG', 'IdEscala' => 9], //12
+            ['Descripcion' => 'Escala de Bromage', 'IdEscala' => 10], //13
+            ['Descripcion' => 'Escala de Ramsay', 'IdEscala' => 11], //14
+            ['Descripcion' => 'Escala de Richmond', 'IdEscala' => 12], //15
+
+            ['Descripcion' => 'Escala Análoga Visual (EVA)', 'IdEscala' => 13], //16
+            ['Descripcion' => 'Escala de Maddox (Flebitis)', 'IdEscala' => 14], //17
+            ['Descripcion' => 'Escala de RLPP en UCI', 'IdEscala' => 15], //18
+
+            ['Descripcion' => 'Escala TISS-28', 'IdEscala' => 16], //19
 
         ]);
     }

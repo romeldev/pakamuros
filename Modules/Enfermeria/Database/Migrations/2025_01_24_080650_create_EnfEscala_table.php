@@ -33,8 +33,16 @@ class CreateEnfEscalaTable extends Migration
 
             ['Codigo' => 'ValES', 'Descripcion' => 'Valoración para Test de Capurro'],//8
 
-            ['Codigo' => 'EvaET', 'Descripcion' => 'Evaluación para Escala TISS-28'],//9
-            ['Codigo' => 'ValLPP', 'Descripcion' => 'Valoración para Riesgos de Lesiones Por Presión'],//10
+            ['Codigo' => 'ValEC', 'Descripcion' => 'Valoración para Escala de ECOG'],//9
+            ['Codigo' => 'ValEB', 'Descripcion' => 'Valoración para Escala de Bromage'],//10
+            ['Codigo' => 'ValER', 'Descripcion' => 'Valoración para Escala de Ramsay'],//11
+            ['Codigo' => 'EvaER', 'Descripcion' => 'Evaluación para Escala de RASS'],//12
+
+            ['Codigo' => 'EvaEAV', 'Descripcion' => 'Evaluación para Escala Análoga Visual'],//13
+            ['Codigo' => 'EvaFEM', 'Descripcion' => 'Evaluación para Flebitis'],//14
+            ['Codigo' => 'ValLPU', 'Descripcion' => 'Valoración para Riesgos de LPP en UCI'],//15
+
+            ['Codigo' => 'EvaETI', 'Descripcion' => 'Evaluación para Escala TISS-28'],//16
 
         ]);
     }

@@ -103,21 +103,44 @@ class CreateEnfCampoSubEscalaTable extends Migration
             ['Descripcion' => 'TEXTURA DE PIEL', 'Idsubescala' => 11], //50
             ['Descripcion' => 'PLIEGUES PLANTARES', 'Idsubescala' => 11], //51
 
-            // CAMPOS PARA TISS-28
-            ['Descripcion' => 'ACTIVIDADES BÁSICAS', 'Idsubescala' => 12], //52
-            ['Descripcion' => 'APOYO VENTILATORIO', 'Idsubescala' => 12], //53
-            ['Descripcion' => 'APOYO CARDIOVASCULAR', 'Idsubescala' => 12], //54
-            ['Descripcion' => 'APOYO RENAL', 'Idsubescala' => 12], //55
-            ['Descripcion' => 'APOYO NEUROLÓGICO', 'Idsubescala' => 12], //56
-            ['Descripcion' => 'APOYO METABÓLICO', 'Idsubescala' => 12], //57
-            ['Descripcion' => 'INTERVENCONES ESPECÍFICAS', 'Idsubescala' => 12], //58
+            // CAMPOS PARA ECOG
+            ['Descripcion' => 'CAPACIDAD DE CUIDADO', 'Idsubescala' => 12], //52
+
+            // CAMPOS PARA BROMAGE
+            ['Descripcion' => 'MOTRICIDAD', 'Idsubescala' => 13], //53
+
+            // CAMPOS PARA RAMSAY
+            ['Descripcion' => 'RESPUESTA A ESTÍMULOS', 'Idsubescala' => 14], //54
+
+            // CAMPOS PARA RICHMOND
+            ['Descripcion' => 'NIVEL DE SEDACIÓN Y AGITACIÓN', 'Idsubescala' => 15], //55
+
+            // CAMPOS PARA EVA
+            ['Descripcion' => 'NIVEL DE DOLOR', 'Idsubescala' => 16], //56
+
+            // CAMPOS PARA MADDOX
+            ['Descripcion' => 'ESTADO DE ZONA DE PUNSIÓN', 'Idsubescala' => 17], //57
 
             // CAMPOS PARA LPP EN UCI
-            ['Descripcion' => 'CONCIENCIA', 'Idsubescala' => 13], //59
-            ['Descripcion' => 'HEMODINÁMICA', 'Idsubescala' => 13], //60
-            ['Descripcion' => 'RESPIRATORIO', 'Idsubescala' => 13], //61
-            ['Descripcion' => 'MOVILIDAD', 'Idsubescala' => 13], //62
-            ['Descripcion' => 'OTROS', 'Idsubescala' => 13], //63
+            ['Descripcion' => 'CONCIENCIA', 'Idsubescala' => 18], //58
+            ['Descripcion' => 'HEMODINÁMICA', 'Idsubescala' => 18], //59
+            ['Descripcion' => 'RESPIRATORIO', 'Idsubescala' => 18], //60
+            ['Descripcion' => 'MOVILIDAD', 'Idsubescala' => 18], //61
+            ['Descripcion' => 'TEMPERATURA', 'Idsubescala' => 18], //62
+            ['Descripcion' => 'SATURACIÓN', 'Idsubescala' => 18], //63
+            ['Descripcion' => 'P.A. SISTÓLICA', 'Idsubescala' => 18], //64
+            ['Descripcion' => 'ESTADO DE PIEL', 'Idsubescala' => 18], //65
+            ['Descripcion' => 'PACIENTE PRONO', 'Idsubescala' => 18], //66
+            ['Descripcion' => 'TIEMPO DE PERMANENCIA EN UCI/UCIN', 'Idsubescala' => 18], //67
+
+            // // CAMPOS PARA TISS-28
+            // ['Descripcion' => 'ACTIVIDADES BÁSICAS', 'Idsubescala' => 19], //68
+            // ['Descripcion' => 'APOYO VENTILATORIO', 'Idsubescala' => 19], //69
+            // ['Descripcion' => 'APOYO CARDIOVASCULAR', 'Idsubescala' => 19], //70
+            // ['Descripcion' => 'APOYO RENAL', 'Idsubescala' => 19], //71
+            // ['Descripcion' => 'APOYO NEUROLÓGICO', 'Idsubescala' => 19], //72
+            // ['Descripcion' => 'APOYO METABÓLICO', 'Idsubescala' => 19], //73
+            // ['Descripcion' => 'INTERVENCONES ESPECÍFICAS', 'Idsubescala' => 19], //74
         ]);
     }
 

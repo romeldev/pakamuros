@@ -27,7 +27,7 @@ class ValorCampoRequest extends FormRequest
 
             'Descripcion' => 'required|string|min:2|max:150',
             'IdCampo' => 'required|integer',
-            'Valor' => 'required|integer|min:0|max:10',
+            'Valor' => 'required|integer|max:30',
         ];
 
         return $rules;

@@ -20,7 +20,7 @@ class CreateEnfEscalaAtencionDetalleTable extends Migration
             $table->unsignedBigInteger('IdEscalaAtencion')->nullable(); //FK belognTo EnfEscalaAtencion
             $table->unsignedBigInteger('IdSubescala')->nullable(); //FK belognTo EnfSubEscala
             $table->string('Comentario')->nullable();
-            $table->integer('Puntaje');
+            $table->decimal('Puntaje', 10, 2);
 
             $table->foreign('IdEscalaAtencion')->references('IdEscalaAtencion')->on('EnfEscalaAtencion')->onDelete('set null');
             $table->foreign('IdSubescala')->references('IdSubescala')->on('EnfSubEscala')->onDelete('set null');

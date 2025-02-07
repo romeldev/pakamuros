@@ -18,7 +18,7 @@ class CreateEnfValorCampoTable extends Migration
             $table->id('IdValorCampo');
             $table->string('Descripcion');
             $table->unsignedBigInteger('IdCampo')->nullable();
-            $table->integer('Valor');
+            $table->decimal('Valor', 10, 2);
 
             $table->foreign('IdCampo')
             ->references('IdCampo') // Apunta al campo Id de EnfsubEscala
@@ -327,6 +327,115 @@ class CreateEnfValorCampoTable extends Migration
             ['IdCampo' => 51, 'Descripcion' => 'SIN PLIEGUES', 'Valor' => 0],
 
 
+            // CAPACIDAD DE CUIDADO - ECOG
+            ['IdCampo' => 52, 'Descripcion' => 'ACTIVIDAD NORMAL, SIN RESTRICIÓN NI AYUDA', 'Valor' => 0],
+            ['IdCampo' => 52, 'Descripcion' => 'ACTIVIDAD RESTRINGUIDA, DEAMBULA', 'Valor' => 1],
+            ['IdCampo' => 52, 'Descripcion' => 'INCAPACIDAD PARA CUALQUIER ACTIVIDAD LABORAL. MENOS DEL 50% DEL TIEMPO ENCAMADO', 'Valor' => 2],
+            ['IdCampo' => 52, 'Descripcion' => 'CAPACIDAD RESTRINGIDA PARA LOS CUIDADOS Y EL ASEO PERSONAL. MAS DEL 50% DEL TIEMPO ENCAMADO', 'Valor' => 3],
+            ['IdCampo' => 52, 'Descripcion' => 'INCAPACIDAD TOTAL. NO PUEDE CUIDAR DE SI MISMO, EL 100% DEL TIEMPO ENCAMADO', 'Valor' => 4],
+            ['IdCampo' => 52, 'Descripcion' => 'DIFUNTO', 'Valor' => 5],
+
+            // MOTRICIDAD - BRAMAGE
+            ['IdCampo' => 53, 'Descripcion' => 'I. NO PARÁLISIS', 'Valor' => 1],
+            ['IdCampo' => 53, 'Descripcion' => 'II. INCAPACIDAD PARA LEVANTAR LOS MIEMBROS INFERIORES EN EXTENSIÓN', 'Valor' => 2],
+            ['IdCampo' => 53, 'Descripcion' => 'III. INCAPACIDAD PARA FLEXIONAR LA RODILLA', 'Valor' => 3],
+            ['IdCampo' => 53, 'Descripcion' => 'IV. INCAPACIDAD PARA FLEXIONAR EL TOBILLO', 'Valor' => 4],
+
+            // RESPUESTA A ESTÍMULOS - RAMSAY
+            ['IdCampo' => 54, 'Descripcion' => 'ANSIOSO Y/O AGITADO', 'Valor' => 1],
+            ['IdCampo' => 54, 'Descripcion' => 'COOPERADOR, ORIENTADOR Y TRANQUILO', 'Valor' => 2],
+            ['IdCampo' => 54, 'Descripcion' => 'RESPONDER A LLAMADA', 'Valor' => 3],
+            ['IdCampo' => 54, 'Descripcion' => 'DORMIDO, CON RÁPIDA RESPUESTA A LA LUZ O SONIDO', 'Valor' => 4],
+            ['IdCampo' => 54, 'Descripcion' => 'RESPUESTA LENTA A LA LUZ O SONIDO', 'Valor' => 5],
+            ['IdCampo' => 54, 'Descripcion' => 'NO HAY RESPUESTA', 'Valor' => 6],
+
+            // NIVEL DE SEDACIÓN Y AGITACIÓN - RICHMOND
+            ['IdCampo' => 55, 'Descripcion' => 'COMBATIVO: ANSIOSO VIOLENTO', 'Valor' => 4],
+            ['IdCampo' => 55, 'Descripcion' => 'MUY AGITADO: INTENTA RETIRARSE LOS CATÉTERES, TET, ETC', 'Valor' => 3],
+            ['IdCampo' => 55, 'Descripcion' => 'AGITADO: MOVIMIENTOS MUY FRECUENTES, LUCHA CON EL RESPIRADOR', 'Valor' => 2],
+            ['IdCampo' => 55, 'Descripcion' => 'ANSIOSO: INQUIETO, PERO SIN CONDUCTA VIOLENTA NI MOVIMIENTOS EXCESIVOS', 'Valor' => 1],
+            ['IdCampo' => 55, 'Descripcion' => 'ALERTA Y TRANQUILO', 'Valor' => 0],
+            ['IdCampo' => 55, 'Descripcion' => 'ADORMILADO: DESPIERTA CON LA VOZ, MANTIENE OJOS ABIERTOS MÁS DE 10 SEGUNDOS', 'Valor' => -1],
+            ['IdCampo' => 55, 'Descripcion' => 'SEDACIÓN LIGERA: DESPIERTA CON LA VOZ, NO MANTIENE OJOS ABIERTOS MÁS DE 10 SEGUNDOS', 'Valor' => -2],
+            ['IdCampo' => 55, 'Descripcion' => 'SEDACIÓN MODERADA: SE MUEVE Y ABRE LOS OJOS A LA ORDEN, NO DIRIGE LA MIRADA', 'Valor' => -3],
+            ['IdCampo' => 55, 'Descripcion' => 'SEDACIÓN PROFUNDA: NO RESPONDE, ABRE LOS OJOS A LA ESTIMULACIÓN FÍSICA', 'Valor' => -4],
+            ['IdCampo' => 55, 'Descripcion' => 'SEDACIÓN MUY PROFUNDA: NO HAY RESPUESTA A LA ESTIMULACIÓN FÍSICA', 'Valor' => -5],
+
+            // NIVEL DE DOLOR - EVA
+            ['IdCampo' => 56, 'Descripcion' => '[0] SIN DOLOR', 'Valor' => 0],
+            ['IdCampo' => 56, 'Descripcion' => '[1] SIN DOLOR', 'Valor' => 1],
+            ['IdCampo' => 56, 'Descripcion' => '[2] POCO DOLOR', 'Valor' => 2],
+            ['IdCampo' => 56, 'Descripcion' => '[3] POCO DOLOR', 'Valor' => 3],
+            ['IdCampo' => 56, 'Descripcion' => '[4] DOLOR MODERADO', 'Valor' => 4],
+            ['IdCampo' => 56, 'Descripcion' => '[5] DOLOR MODERADO', 'Valor' => 5],
+            ['IdCampo' => 56, 'Descripcion' => '[6] DOLOR FUERTE', 'Valor' => 6],
+            ['IdCampo' => 56, 'Descripcion' => '[7] DOLOR FUERTE', 'Valor' => 7],
+            ['IdCampo' => 56, 'Descripcion' => '[8] DOLOR MUY FUERTE', 'Valor' => 8],
+            ['IdCampo' => 56, 'Descripcion' => '[9] DOLOR MUY FUERTE', 'Valor' => 9],
+            ['IdCampo' => 56, 'Descripcion' => '[10] DOLOR EXTREMO', 'Valor' => 10],
+
+            // ESTADO DE ZONA DE PUNCIÓN - MADDOX
+            ['IdCampo' => 57, 'Descripcion' => 'SIN DOLOR, ERITEMA, HINCHAZON, NI CORDON PALPABLE', 'Valor' => 0],
+            ['IdCampo' => 57, 'Descripcion' => 'POCO DOLOR, SIN ERITEMA, HINCHAZÓN, NI CORDON PALPABLE', 'Valor' => 1],
+            ['IdCampo' => 57, 'Descripcion' => 'CON DOLOR, CON ERITEMA Y/O HINCHAZÓN, SIN CORDÓN', 'Valor' => 2],
+            ['IdCampo' => 57, 'Descripcion' => 'CON DOLOR, CON ERITEMA, HINCHAZON, ENDURECIMIENTO O CORDÓN VENOSO PALPABLE > 6cm POR ENCIMA DEL SITIO DE INSERCIÓN', 'Valor' => 3],
+            ['IdCampo' => 57, 'Descripcion' => 'SENSIBLE, CON ERITEMA, HINCHAZÓN, ENDURECIMIENTO, CORDÓN VENOSO PALPABLE > 6cm POR ENCIMA DEL SITIO DE INSERCION Y/O PURULENCIA', 'Valor' => 4],
+            ['IdCampo' => 57, 'Descripcion' => 'TROMBOSIS VENOSA FRANCA CON TODOS LOS SIGNOS ANTERIORES Y DIFICULTAD O DETENCIÓN DE LA PREFUSIÓN', 'Valor' => 5],
+
+
+            // CONCIENCIA - LPP
+            ['IdCampo' => 58, 'Descripcion' => 'CONSCIENTE', 'Valor' => 1],
+            ['IdCampo' => 58, 'Descripcion' => 'COLABORADOR', 'Valor' => 2],
+            ['IdCampo' => 58, 'Descripcion' => 'REACTIVO', 'Valor' => 3],
+            ['IdCampo' => 58, 'Descripcion' => 'AREACTIVO', 'Valor' => 4],
+
+            // HEMODINÁMICA - LPP
+            ['IdCampo' => 59, 'Descripcion' => 'SIN APORTE', 'Valor' => 1],
+            ['IdCampo' => 59, 'Descripcion' => 'CON EXPANSIÓN', 'Valor' => 2],
+            ['IdCampo' => 59, 'Descripcion' => 'CON DOPAMINA O DOBUTAMINA', 'Valor' => 3],
+            ['IdCampo' => 59, 'Descripcion' => 'CON ADRENALINA O NORADRENALINA', 'Valor' => 4],
+
+            // RESPIRATORIO - LPP
+            ['IdCampo' => 60, 'Descripcion' => 'CON BAJA NECESIDAD DE OXÍGENO', 'Valor' => 1],
+            ['IdCampo' => 60, 'Descripcion' => 'CON ALTA NECESIDAD DE OXÍGENO', 'Valor' => 2],
+            ['IdCampo' => 60, 'Descripcion' => 'CON SOPORTE RESPIRATORIO', 'Valor' => 3],
+            ['IdCampo' => 60, 'Descripcion' => 'CON VENTILACIÓN MECÁNICA', 'Valor' => 4],
+
+            // MOVILIDAD - LPP
+            ['IdCampo' => 61, 'Descripcion' => 'INDEPENDIENTE', 'Valor' => 1],
+            ['IdCampo' => 61, 'Descripcion' => 'DEPENDIENTE, PERO MÓVIL', 'Valor' => 2],
+            ['IdCampo' => 61, 'Descripcion' => 'ESCASA MOVILIDAD', 'Valor' => 3],
+            ['IdCampo' => 61, 'Descripcion' => 'INMÓVIL', 'Valor' => 4],
+
+            // TEMPERATURA - LPP
+            ['IdCampo' => 62, 'Descripcion' => '37° O MENOS', 'Valor' => 0],
+            ['IdCampo' => 62, 'Descripcion' => '38° O MÁS', 'Valor' => 1],
+
+            // SATURACIÓN - LPP
+            ['IdCampo' => 63, 'Descripcion' => 'O2 >= 90%', 'Valor' => 0],
+            ['IdCampo' => 63, 'Descripcion' => 'O2 < 90%', 'Valor' => 1],
+
+            // PA SISTÓLICA - LPP
+            ['IdCampo' => 64, 'Descripcion' => '>= 100mmHg', 'Valor' => 0],
+            ['IdCampo' => 64, 'Descripcion' => '< 100 mmHg', 'Valor' => 1],
+
+            // ESTADO DE PIEL - LPP
+            ['IdCampo' => 65, 'Descripcion' => 'BUENO - POR VER', 'Valor' => 0],
+            ['IdCampo' => 65, 'Descripcion' => 'MALO - POR VER', 'Valor' => 1],
+
+            // PACIENTE PRONO - LPP
+            ['IdCampo' => 66, 'Descripcion' => 'SI - POR VER', 'Valor' => 0],
+            ['IdCampo' => 66, 'Descripcion' => 'NO - POR VER', 'Valor' => 1],
+
+            // TIEMPO DE PERMANENCIA EN UCI/UCIN - LPP
+            ['IdCampo' => 67, 'Descripcion' => '1 SEMANA', 'Valor' => 0.5],
+            ['IdCampo' => 67, 'Descripcion' => '2 SEMANAS', 'Valor' => 1],
+            ['IdCampo' => 67, 'Descripcion' => '3 SEMANAS', 'Valor' => 1.5],
+            ['IdCampo' => 67, 'Descripcion' => '4 SEMANAS', 'Valor' => 2],
+            ['IdCampo' => 67, 'Descripcion' => '5 SEMANAS', 'Valor' => 2.5],
+            ['IdCampo' => 67, 'Descripcion' => '6 SEMANAS', 'Valor' => 3],
+            ['IdCampo' => 67, 'Descripcion' => '7 SEMANAS', 'Valor' => 3.5],
+            ['IdCampo' => 67, 'Descripcion' => '8 SEMANAS', 'Valor' => 4],
         ]);
     }
 
