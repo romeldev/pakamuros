@@ -34,6 +34,7 @@ class CamaResource extends JsonResource
             'IdEstancia' => $this->IdEstancia,
             'IdAtencion' => $this->IdAtencion,
             'IdCuenta' => $this->Atencion->IdCuenta,
+            'UltimaEstancia' => new CamaUltimaEstanciaResource($this->Atencion->UltimaEstancia),
         ];
     }
 }
