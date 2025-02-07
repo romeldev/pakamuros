@@ -40,7 +40,7 @@ class NotaCreditoRule implements Rule
         if ($isPreventa) {
             //
             $noValidar = Parametro::findKey('NOTA_CREDITO.ValidarDevolucionFarmacia') == '0';
-            if (!$noValidar) return true;
+            if ($noValidar) return true;
             $movIngreso = FarmMovimiento::where('idEstadoMovimiento', 1)
                 ->where('MovTipo', 'E')
                 ->whereHas('detalles', function ($query) use ($comprobante) {

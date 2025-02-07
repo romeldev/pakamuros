@@ -18,7 +18,6 @@ class NotaCreditoController extends Controller
 {
     public function store(NotaCreditoRequest $request)
     {
-
         $idCajero           = auth()->user()->IdEmpleado;
         $idGestionCaja      = $request->IdGestionCaja;
         $idComprobantePago  = $request->IdComprobantePago;
