@@ -759,6 +759,7 @@ export default {
                     ...x.Producto
                 });
             });
+            this.calcTotal();
 
         },
         changeCantidad(item) {
