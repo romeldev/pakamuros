@@ -28,9 +28,16 @@ class PeriodoResource extends JsonResource
             'Periodo' => $this->Periodo,
             'DescripcionMes' => $this->DescripcionMes,
 
-            'UsuarioApertura' => $this->UsuarioApertura->ApellidosNombres,
-            'UsuarioCierre' => $this->UsuarioCierre->ApellidosNombres,
+            'UsuarioApertura' => $this->nombreResponsable($this->UsuarioApertura),
+            'UsuarioCierre' => $this->nombreResponsable($this->UsuarioCierre),
             'Correlativo' => $this->Correlativo,
         ];
+    }
+
+    public function nombreResponsable($user)
+    {
+        $nombre = explode(' ', $user->Nombres)[0];
+        $apellido = $user->ApellidoPaterno;
+        return implode(' ', [$nombre, $apellido]);
     }
 }

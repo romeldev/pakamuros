@@ -32,7 +32,6 @@ Route::prefix('sis')->group(function() {
     Route::post('paquetes/{paquete}/consultar', 'PaqueteController@consultar');
     Route::post('paquetes/{paquete}/download-zip', 'PaqueteController@downloadZip');
     Route::post('paquetes/{paquete}/generate-zip', 'PaqueteController@generateZip');
-
     Route::get('paquetes/{paquete}/consultar-observaciones-oc', 'PaqueteController@consultarObservacionesOc');
     Route::get('paquetes/{paquete}/observaciones-trama', 'PaqueteController@observacionesTrama');
 

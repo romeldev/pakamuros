@@ -1,0 +1,80 @@
+<?php
+
+namespace Modules\Auth\Models;
+
+use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+
+class User extends Authenticatable
+{
+    use HasApiTokens, Notifiable;
+
+    protected $connection = 'sigh';
+
+    protected $table = 'Empleados';
+
+    protected $primaryKey = 'IdEmpleado';
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'IdEmpleado',
+        'ApellidoPaterno',
+        'ApellidoMaterno',
+        'Nombres',
+        'IdCondicionTrabajo',
+        'IdTipoEmpleado',
+        'DNI',
+        'CodigoPlanilla',
+        'FechaIngreso',
+        'FechaAlta',
+        'Usuario',
+        'Clave',
+        'loginEstado',
+        'loginPC',
+        'FechaNacimiento',
+        'idTipoDestacado',
+        'IdEstablecimientoExterno',
+        'HisCodigoDigitador',
+        'ReniecAutorizado',
+        'idTipoDocumento',
+        'idSupervisor',
+        'esActivo',
+        'AccedeVWeb',
+        'ClaveVWeb',
+        'Ris_estado',
+        'telefono',
+        'correo',
+        'Interconsultas',
+        'esAuditor',
+        'sexo',
+        'pais',
+        'AccesoCE',
+        'idArea',
+        'session_id',
+        'password',
+        'key_fact',
+        'Imagen',
+        'Firma',
+        'IdTipoSexo',
+        'NroDocumento',
+        'api_token',
+        'IdRegimenLaboral',
+    ];
+
+    protected $hidden = [
+        'Clave',
+        'ClaveVWeb',
+        'password',
+        'api_token',
+    ];
+
+    protected $casts = [
+        'FechaIngreso' => 'date',
+        'FechaAlta' => 'date',
+        'FechaNacimiento' => 'date',
+        'esActivo' => 'boolean',
+    ];
+
+}

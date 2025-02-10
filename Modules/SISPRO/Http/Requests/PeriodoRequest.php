@@ -24,23 +24,23 @@ class PeriodoRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'Periodo' => 'required|date:Y-m',
             'Correlativo' => 'required|digits:5',
+            'Periodo' => [
+                'required',
+                'date:Y-m',
+                function($attrubte, $value, $fail) {
+                    [$anio, $mes] = explode('-', $value);
+
+                    $exists = \DB::connection('sispro')->table('periodos')
+                        ->where('Anio', $anio)
+                        ->where('Mes', $mes)
+                        ->where('IdPeriodo', '<>', $this->IdPeriodo)
+                        ->first();
+
+                    if($exists) $fail("El campo $attrubte ya ha sido registrado");
+                }
+            ],
         ];
         return $rules;
-    }
-
-    public function withValidator($validator)
-    {
-        if( !$validator->fails() ) {
-            $validator->after(function ($validator) {
-
-                $parts = explode('-', $this->Periodo);
-                $exists = Periodo::where('Anio', $parts[0])->where('Mes', $parts[1])->where('IdPeriodo', '<>', $this->IdPeriodo)->first();
-                if($exists) {
-                    $validator->errors()->add('Periodo', 'El periodo ya existe');
-                }
-            });
-        }
     }
 }
