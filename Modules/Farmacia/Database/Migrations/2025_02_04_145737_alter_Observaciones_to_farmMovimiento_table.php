@@ -14,7 +14,7 @@ class AlterObservacionesToFarmMovimientoTable extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('farmMovimiento', function (Blueprint $table) {
-            $table->longText('Observaciones')->nullable()->change();
+            $table->string('Observaciones', 255)->nullable()->change();
         });
     }
 
