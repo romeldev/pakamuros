@@ -121279,6 +121279,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _TriajeCe_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./TriajeCe.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Panel/TriajeCe.vue");
 /* harmony import */ var _Consulta_Historial_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./../Consulta/Historial.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue");
 /* harmony import */ var _Emergencia_Resources_assets_js_store_atencion__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../Emergencia/Resources/assets/js/store/atencion */ "./Modules/Emergencia/Resources/assets/js/store/atencion.js");
+/* harmony import */ var _Emergencia_Resources_assets_js_components_Panel_LaboratorioList_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../Emergencia/Resources/assets/js/components/Panel/LaboratorioList.vue */ "./Modules/Emergencia/Resources/assets/js/components/Panel/LaboratorioList.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -121290,11 +121291,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 
 
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
     InfoLine: _InfoLine_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     TriajeCe: _TriajeCe_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
-    Historial: _Consulta_Historial_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+    Historial: _Consulta_Historial_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    Laboratorio: _Emergencia_Resources_assets_js_components_Panel_LaboratorioList_vue__WEBPACK_IMPORTED_MODULE_5__["default"]
   },
   data: function data() {
     return {
@@ -284099,6 +284102,11 @@ var render = function render() {
     staticClass: "mr-3"
   }, [_vm._v("(" + _vm._s(_vm.atencion.TipoFinanciamiento) + ")")]), _vm._v(" "), _c("span", [_vm._v("(" + _vm._s(_vm.atencion.ServicioIngreso) + ")")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("Historial", {
     ref: "Historial",
+    attrs: {
+      IdAtencion: _vm.atencion.IdAtencion
+    }
+  }), _vm._v(" "), _c("Laboratorio", {
+    ref: "Laboratorio",
     attrs: {
       IdAtencion: _vm.atencion.IdAtencion
     }
