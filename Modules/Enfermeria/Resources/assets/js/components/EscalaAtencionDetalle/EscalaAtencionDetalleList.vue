@@ -31,10 +31,21 @@
                         <v-chip x-small dark v-if="detalle.IdSubescala === 5" :color="getColorAldrete(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 6" :color="getColorBPS(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 7" :color="getColorGlasgow(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
-                        <v-chip x-small dark v-if="detalle.IdSubescala === 8" class="color-normal">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 8" class="primary">{{ detalle.nombreSubescala }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 9" :color="getColorApgar(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 10" :color="getColorSilverman(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 11" :color="getColorCapurro(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 12" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 13" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 14" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 15" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 16" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 17" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 18" :color="getColorLPP(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 19" :color="getColorPIPP(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 20" :color="getColorTISS(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
                     </div>
 
                 </template>
@@ -48,10 +59,22 @@
                         <v-chip x-small dark v-if="detalle.IdSubescala === 5" :color="getColorAldrete(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 6" :color="getColorBPS(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 7" :color="getColorGlasgow(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
-                        <v-chip x-small dark v-if="detalle.IdSubescala === 8" class="color-normal">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 8" class="primary">{{ detalle.Puntaje }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 9" :color="getColorApgar(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 10" :color="getColorSilverman(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 11" :color="getColorCapurro(detalle.Puntaje)">{{ detalle.Puntaje }} S.</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 12" class="primary">{{ detalle.Puntaje }}</v-chip>
+
+                        <v-chip small dark v-if="detalle.IdSubescala === 13" class="primary">{{ romanos(detalle.Puntaje) }}</v-chip>
+
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 14" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 15" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 16" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 17" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 18" :color="getColorLPP(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 19" :color="getColorPIPP(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
+
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 20" :color="getColorTISS(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
                     </div>
                 </template>
                 <!-- <template v-slot:[`item.Comentario`]="{ item }">
@@ -82,58 +105,124 @@
                                         Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="paciente.EsAdultoEscala && item.IdEscala === 1" @click="generateCaidasA(item)">
+                            <v-list-item v-if="paciente.EsAdultoEscala && item.IdEscala === 1" @click="generateDownton(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Riesgos de caídas
+                                    Escala de Downton
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="paciente.EsPediatricoEscala && item.IdEscala === 1" @click="generateCaidasP(item)">
+                            <v-list-item v-if="paciente.EsPediatricoEscala && item.IdEscala === 1" @click="generateHumpty(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Riesgos de caídas
+                                    Escala de Humpty Dumpty
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="item.IdEscala === 2" @click="generateAldrete(item)">
+                            <v-list-item v-if="paciente.EsAdultoEscala && item.IdEscala === 2" @click="generateNorton(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
+                                    Escala de Norton
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="paciente.EsPediatricoEscala && item.IdEscala === 2" @click="generateBraden(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
+                                    Escala de Braden Q
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="item.IdEscala === 3" @click="generateAldrete(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
                                     Escala de Aldrete
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="item.IdEscala === 3" @click="generateBPS(item)">
+                            <v-list-item v-if="item.IdEscala === 4" @click="generateBPS(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
                                     Escala de BPS
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="item.IdEscala === 4" @click="generateGlasgow(item)">
+                            <v-list-item v-if="item.IdEscala === 5" @click="generateGlasgow(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
                                     Escala de Glasgow
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="item.IdEscala === 5" @click="generateSteward(item)">
+                            <v-list-item v-if="item.IdEscala === 6" @click="generateSteward(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
                                     Escala de Steward
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="item.IdEscala === 6" @click="generateApgar(item)">
+                            <v-list-item v-if="item.IdEscala === 7" @click="generateApgar(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
                                     Escala de Apgar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="item.IdEscala === 7" @click="generateSilverman(item)">
+                            <v-list-item v-if="item.IdEscala === 8" @click="generateSilverman(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
                                     Escala de Silverman
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="item.IdEscala === 8" @click="generateCapurro(item)">
+                            <v-list-item v-if="item.IdEscala === 9" @click="generateCapurro(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
                                     Escala de Capurro
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="item.IdEscala === 10" @click="generateEcog(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
+                                    Escala de Ecog
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="item.IdEscala === 11" @click="generateBromage(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
+                                    Escala de Bromage
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="item.IdEscala === 12" @click="generateRamsay(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
+                                    Escala de Ramsay
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="item.IdEscala === 13" @click="generateRichmond(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
+                                    Escala de Richmond
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="item.IdEscala === 14" @click="generateEva(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
+                                    Escala Análoga Visual
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="item.IdEscala === 15" @click="generateMaddox(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
+                                    Escala de Maddox
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="item.IdEscala === 16" @click="generateLPP(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
+                                    Escala de LPP en UCI
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="item.IdEscala === 17" @click="generatePIPP(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
+                                    Escala PIPP
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="item.IdEscala === 18" @click="generateTiss(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
+                                    Escala TISS-28
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item )" v-if="!readMode && !item.FechaCierre">
@@ -212,7 +301,21 @@ export default {
         clickCrud(action='create', item=null){
             this.$emit('click:crud', {action, item})
         },
+        romanos(num) {
+            const romanNumerals = [
+                    { value: 4, symbol: 'IV' },
+                    { value: 3, symbol: 'III' },
+                    { value: 2, symbol: 'II' },
+                    { value: 1, symbol: 'I' },
+                ];
 
+                for (const { value, symbol } of romanNumerals) {
+                if (num >= value) {
+                    return symbol;
+                }
+            }
+            return ''; // Si el número no está en el rango, devuelve una cadena vacía
+        },
         getColorDownton(puntaje) {
             if (puntaje >= 3) return 'red';
             else if (puntaje == 1 || puntaje == 2 ) return 'orange';
@@ -265,6 +368,27 @@ export default {
             else return 'red';
         },
 
+
+        //para lpp PARA DEFINIR RANGO
+        getColorLPP(puntaje) {
+            if (puntaje <= 6) return 'green';
+            else if (puntaje >= 7 && puntaje <= 15 ) return 'orange';
+            else return 'red';
+        },
+
+        getColorPIPP(puntaje) {
+            if (puntaje <= 6) return 'green';
+            else if (puntaje >= 7 && puntaje <= 15 ) return 'orange';
+            else return 'red';
+        },
+
+        getColorTISS(puntaje) {
+            if (puntaje <= 9) return 'green';
+            else if (puntaje >= 10 && puntaje <= 19 ) return 'orange';
+            else if (puntaje >= 20 && puntaje <= 39 ) return 'brown';
+            else return 'red';
+        },
+
         async getData() {
             try {
                 this.loading = true
@@ -302,12 +426,20 @@ export default {
                 this.getData()
             }
         },
-        generateCaidasA(item) {
-            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/caidasAdultos`
+        generateDownton(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaDownton`
             window.open(url, '_blank');
         },
-        generateCaidasP(item) {
-            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/caidasPediatricos`
+        generateHumpty(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaHumpty`
+            window.open(url, '_blank');
+        },
+        generateNorton(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaNorton`
+            window.open(url, '_blank');
+        },
+        generateBraden(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaBraden`
             window.open(url, '_blank');
         },
         generateAldrete(item) {
@@ -338,6 +470,42 @@ export default {
             const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaCapurro`
             window.open(url, '_blank');
         },
+        generateEcog(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaEcog`
+            window.open(url, '_blank');
+        },
+        generateBromage(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaBromage`
+            window.open(url, '_blank');
+        },
+        generateRamsay(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaRamsay`
+            window.open(url, '_blank');
+        },
+        generateRichmond(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaRichmond`
+            window.open(url, '_blank');
+        },
+        generateEva(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaEva`
+            window.open(url, '_blank');
+        },
+        generateMaddox(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaMaddox`
+            window.open(url, '_blank');
+        },
+        generateLPP(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaLPP`
+            window.open(url, '_blank');
+        },
+        generatePIPP(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaPIPP`
+            window.open(url, '_blank');
+        },
+        generateTiss(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaTiss`
+            window.open(url, '_blank');
+        },
 
     }
 }
@@ -361,8 +529,5 @@ export default {
 
 .red {
   background-color: red;
-}
-.color-normal {
-  background-color: rgb(0, 0, 0);
 }
 </style>

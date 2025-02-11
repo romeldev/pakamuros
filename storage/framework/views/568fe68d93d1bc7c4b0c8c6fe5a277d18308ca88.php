@@ -900,9 +900,9 @@
                     </tr>
                     <tr>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;
-                        <?php if($puntajeDownton == 0): ?> background-color: #1ac43f;<?php endif; ?>" height="20px">0</td>
+                        <?php if($puntajeDownton == 0 && $puntajeDownton !=null): ?> background-color: #1ac43f;<?php endif; ?>" height="20px">0</td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;
-                        <?php if($puntajeDownton == 0): ?> background-color: #1ac43f;<?php endif; ?>" height="20px">Bajo Riesgo</td>
+                        <?php if($puntajeDownton == 0 && $puntajeDownton !=null): ?> background-color: #1ac43f;<?php endif; ?>" height="20px">Bajo Riesgo</td>
                     </tr>
                 </table>
             </td>
@@ -914,9 +914,9 @@
                     </tr>
                     <tr>
                         <td width="20%" style="text-align: center; vertical-align: middle; border: 1px solid black;
-                        <?php if($puntajeNorton <=11): ?> background-color: #FF0000;<?php endif; ?>" height="20px">5 a 11</td>
+                        <?php if($puntajeNorton >=1 && $puntajeNorton <=11): ?> background-color: #FF0000;<?php endif; ?>" height="20px">5 a 11</td>
                         <td width="80%" colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;
-                        <?php if($puntajeNorton <=11): ?> background-color: #FF0000;<?php endif; ?>">Alto Riesgo</td>
+                        <?php if($puntajeNorton >=1 && $puntajeNorton <=11): ?> background-color: #FF0000;<?php endif; ?>">Alto Riesgo</td>
                     </tr>
                     <tr>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black;

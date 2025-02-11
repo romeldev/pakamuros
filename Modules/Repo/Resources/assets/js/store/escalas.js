@@ -18,7 +18,8 @@ export default {
                 state.escalasList = escalas.map(item => ({
                     ...item,
                     value: item.Id,
-                    text: item.Descripcion,
+                    // text: item.Descripcion,
+                    text: `${item.Id} - ${item.Descripcion}`, // Concatena Id y Descripcion
                 }));
             } else {
                 console.error('SET_ESCALAS: escalas no es un array', escalas);

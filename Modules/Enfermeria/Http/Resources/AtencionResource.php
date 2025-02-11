@@ -27,7 +27,7 @@ class AtencionResource extends JsonResource
             'NroDocumento' => $this->Paciente->NroDocumento,
             'FechaNacimiento' => $this->Paciente->FechaNacimiento,
             'FechaNac' => Carbon::parse($this->Paciente->FechaNacimiento)->format('d/m/Y'),
-            'TipoPaciente' => now()->diffInYears($this->Paciente->FechaNacimiento) >= 18 ? 'Adulto' : 'Pediátrico',
+            'TipoPaciente' => now()->diffInYears($this->Paciente->FechaNacimiento) >= 15 ? 'Adulto' : 'Pediátrico',
             'FechaIngreso' => $this->FechaIngreso,
             'FechaEgreso' => $this->FechaEgreso,
 

@@ -117,6 +117,8 @@ class PacienteShowResource extends JsonResource
             'EsPediatricoEscala' => $this->EsPediatricoEscala,
             'EsAdultoEscala' => $this->EsAdultoEscala,
             'edadEscala' => $this->edadEscala,
+            'EdadEnDias' => $this->EdadEnDias,
+            'EdadEnSemanas' => $this->EdadEnSemanas,
             'edadEscalaTexto' => $this->edadEscalaTexto,
             'sexoEscala' => $this->sexoEscala,
         ];

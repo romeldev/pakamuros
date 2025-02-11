@@ -25,7 +25,7 @@ class EscalaAtencionDetalle extends ModelBase
     protected $casts = [
         'IdEscalaAtencion' => 'integer',
         'IdSubescala' => 'integer',
-        'Puntaje' => 'integer',
+        'Puntaje' => 'float',
     ];
     // protected $dates = ['FechaCreacion'];
 

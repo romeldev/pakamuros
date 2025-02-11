@@ -55,6 +55,7 @@ use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Emergencia\Models\EvolucionActual;
+use Modules\Enfermeria\Models\EscalaAtencion;
 use Modules\Enfermeria\Models\EscalaCaidaCabecera;
 use Modules\Firma\Models\Doc;
 use Modules\His\Models\HisAtencion;
@@ -311,7 +312,7 @@ class Atencion extends ModelSIGH
 
     public function escalas()
     {
-        return $this->hasMany(EscalaCaidaCabecera::class, 'IdAtencion');
+        return $this->hasMany(EscalaAtencion::class, 'IdAtencion');
     }
 
     public function getIdCuentaAttribute()
@@ -1137,8 +1138,8 @@ class Atencion extends ModelSIGH
         // }
         // $this->DatosAdicionales->save();
 
-        if (in_array($this->DestinoAtencion->Codigo, ['I'])) {            
-            $this->DatosAdicionales->ProximaCita=$request->ProximaCita; 
+        if (in_array($this->DestinoAtencion->Codigo, ['I'])) {
+            $this->DatosAdicionales->ProximaCita=$request->ProximaCita;
             $this->DatosAdicionales->save();
         }
 

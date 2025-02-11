@@ -20,7 +20,7 @@ class ValorCampo extends ModelBase {
 
     protected $casts = [
         'IdCampo' => 'integer',
-        'Valor' => 'integer',
+        'Valor' => 'float',
     ];
 
     public function scopeDisplaySelect($builder)

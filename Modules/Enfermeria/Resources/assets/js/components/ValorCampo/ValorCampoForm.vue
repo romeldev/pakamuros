@@ -35,6 +35,7 @@
             <v-col class="d-flex" cols="4" sm="4" md="4">
                   <v-text-field
                   v-model="form.Valor"
+                  step="0.5"
                   label="Valor" type="number"
                   :error="form.errors.has('Valor')"
                   :error-messages="form.errors.get('Valor')"

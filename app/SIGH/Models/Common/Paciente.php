@@ -809,14 +809,14 @@ class Paciente extends ModelSIGH
     public function getEsAdultoEscalaAttribute(){
         # >= 18 años
         $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
-        $fechaFin = $fechaNacimiento->copy()->addYears(18);
+        $fechaFin = $fechaNacimiento->copy()->addYears(15);
         $fechaActual = Carbon::now();
         return $fechaActual->greaterThanOrEqualTo($fechaFin);
     }
     public function getEsPediatricoEscalaAttribute(){
         # Menor de 18 años (Pediátrico)
         $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
-        $fechaFin = $fechaNacimiento->copy()->addYears(18); // Fecha exacta en que cumple 18 años
+        $fechaFin = $fechaNacimiento->copy()->addYears(15); // Fecha exacta en que cumple 18 años
         $fechaActual = Carbon::now(); // Fecha actual
 
         return $fechaActual->lessThan($fechaFin); // True si es menor de 18
@@ -840,6 +840,16 @@ class Paciente extends ModelSIGH
     {
         return Carbon::parse($this->FechaNacimiento)->diffInYears(Carbon::now());
     }
+
+    public function getEdadEnDiasAttribute()
+    {
+        return Carbon::parse($this->FechaNacimiento)->diffInDays(Carbon::now());
+    }
+    public function getEdadEnSemanasAttribute()
+    {
+        return Carbon::parse($this->FechaNacimiento)->diffInWeeks(Carbon::now());
+    }
+
     public function getSexoEscalaAttribute() {
         // Compara el valor de IdTipoSexo
         return $this->IdTipoSexo == 1 ? 'Hombre' : 'Mujer';

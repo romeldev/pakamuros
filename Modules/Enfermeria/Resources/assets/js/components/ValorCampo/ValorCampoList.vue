@@ -32,7 +32,9 @@
                 <v-col class="mt-2 mb-2" cols="12">
                     <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                         hide-default-footer :items-per-page="itemsPerPage" density="compact" class="elevation-2 rounded">
-
+                        <template v-slot:[`item.Valor`]="{ item }">
+                            {{ mostrarValor(item.Valor) }}
+                        </template>
                         <template v-slot:[`item.actions`]="{ item }">
                             <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
@@ -115,7 +117,12 @@ export default {
         clickCrud(action='create', item=null) {
             this.$emit('click:crud', {action, item})
         },
-
+        mostrarValor(valor) {
+            if (Number(valor) % 1 === 0) {
+                return valor; // Si es un entero, lo muestra sin decimales
+            }
+            return Number(valor).toFixed(1); // Si es decimal, lo muestra con 2 decimales
+        },
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
             try {

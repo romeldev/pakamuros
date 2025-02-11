@@ -176,9 +176,9 @@ class EscalaAtencionController extends Controller
         }
     }
 
-    public function caidasAdultos(EscalaAtencion $escaladetalle, Request $request)
+    public function escalaDownton(EscalaAtencion $escaladetalle, Request $request)
     {
-        $view = view('enfermeria::reports.escalas.riesgocaidas.caidasAdultos', compact('escaladetalle'))->render();
+        $view = view('enfermeria::reports.escalas.caidas.downton', compact('escaladetalle'))->render();
         if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
@@ -192,9 +192,40 @@ class EscalaAtencionController extends Controller
         return $pdf->inline();
     }
 
-    public function caidasPediatricos(EscalaAtencion $escaladetalle, Request $request)
+    public function escalaHumpty(EscalaAtencion $escaladetalle, Request $request)
     {
-        $view = view('enfermeria::reports.escalas.riesgocaidas.caidasPediatricos', compact('escaladetalle'))->render();
+        $view = view('enfermeria::reports.escalas.caidas.humpty', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function escalaNorton(EscalaAtencion $escaladetalle, Request $request)
+    {
+        $view = view('enfermeria::reports.escalas.ulcera.norton', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function escalaBraden(EscalaAtencion $escaladetalle, Request $request)
+    {
+        $view = view('enfermeria::reports.escalas.ulcera.braden', compact('escaladetalle'))->render();
         if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
@@ -302,6 +333,143 @@ class EscalaAtencionController extends Controller
     public function escalaCapurro(EscalaAtencion $escaladetalle, Request $request)
     {
         $view = view('enfermeria::reports.escalas.capurro.capurro', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function escalaEcog(EscalaAtencion $escaladetalle, Request $request)
+    {
+        $view = view('enfermeria::reports.escalas.ecog.ecog', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function escalaBromage(EscalaAtencion $escaladetalle, Request $request)
+    {
+        $view = view('enfermeria::reports.escalas.bromage.bromage', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function escalaRamsay(EscalaAtencion $escaladetalle, Request $request)
+    {
+        $view = view('enfermeria::reports.escalas.ramsay.ramsay', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function escalaRichmond(EscalaAtencion $escaladetalle, Request $request)
+    {
+        $view = view('enfermeria::reports.escalas.richmond.richmond', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function escalaEva(EscalaAtencion $escaladetalle, Request $request)
+    {
+        $view = view('enfermeria::reports.escalas.eva.eva', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function escalaMaddox(EscalaAtencion $escaladetalle, Request $request)
+    {
+        $view = view('enfermeria::reports.escalas.maddox.maddox', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function escalaLPP(EscalaAtencion $escaladetalle, Request $request)
+    {
+        $view = view('enfermeria::reports.escalas.lpp.lpp', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '25mm');
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function escalaPIPP(EscalaAtencion $escaladetalle, Request $request)
+    {
+        $view = view('enfermeria::reports.escalas.pipp.pipp', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function escalaTiss(EscalaAtencion $escaladetalle, Request $request)
+    {
+        $view = view('enfermeria::reports.escalas.tiss.tiss', compact('escaladetalle'))->render();
         if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');

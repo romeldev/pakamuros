@@ -131,16 +131,49 @@ class CreateEnfCampoSubEscalaTable extends Migration
             ['Descripcion' => 'P.A. SISTÓLICA', 'Idsubescala' => 18], //64
             ['Descripcion' => 'ESTADO DE PIEL', 'Idsubescala' => 18], //65
             ['Descripcion' => 'PACIENTE PRONO', 'Idsubescala' => 18], //66
-            ['Descripcion' => 'TIEMPO DE PERMANENCIA EN UCI/UCIN', 'Idsubescala' => 18], //67
+            ['Descripcion' => 'TIEMPO DE PERMANENCIA EN UCI/UCIN POR SEMANA', 'Idsubescala' => 18], //67
 
-            // // CAMPOS PARA TISS-28
-            // ['Descripcion' => 'ACTIVIDADES BÁSICAS', 'Idsubescala' => 19], //68
-            // ['Descripcion' => 'APOYO VENTILATORIO', 'Idsubescala' => 19], //69
-            // ['Descripcion' => 'APOYO CARDIOVASCULAR', 'Idsubescala' => 19], //70
-            // ['Descripcion' => 'APOYO RENAL', 'Idsubescala' => 19], //71
-            // ['Descripcion' => 'APOYO NEUROLÓGICO', 'Idsubescala' => 19], //72
-            // ['Descripcion' => 'APOYO METABÓLICO', 'Idsubescala' => 19], //73
-            // ['Descripcion' => 'INTERVENCONES ESPECÍFICAS', 'Idsubescala' => 19], //74
+            // CAMPOS PARA PIPP
+            ['Descripcion' => 'GESTACIÓN', 'Idsubescala' => 19], //68
+            ['Descripcion' => 'COMPORTAMIENTO (15s)', 'Idsubescala' => 19], //69
+            ['Descripcion' => 'AUMENTO DE FRECUENCIA CARDIACA (30s)', 'Idsubescala' => 19], //70
+            ['Descripcion' => 'DISMINUCIÓN DE SATURACION O2 (30s)', 'Idsubescala' => 19], //71
+            ['Descripcion' => 'ENTRECEJO FRUNCIDO (30s)', 'Idsubescala' => 19], //72
+            ['Descripcion' => 'OJO APRETADOS (30s)', 'Idsubescala' => 19], //73
+            ['Descripcion' => 'SURCO NASOLABIAL (30s)', 'Idsubescala' => 19], //74
+
+
+            // CAMPOS PARA TISS-28
+            ['Descripcion' => 'Vigilancia Estándar - ACTIVIDADES BÁSICAS', 'Idsubescala' => 20], //75
+            ['Descripcion' => 'Laboratorio - ACTIVIDADES BÁSICAS', 'Idsubescala' => 20], //76
+            ['Descripcion' => 'Medicación - ACTIVIDADES BÁSICAS', 'Idsubescala' => 20], //77
+            ['Descripcion' => 'Cambios Rutinarios de Ropa - ACTIVIDADES BÁSICAS', 'Idsubescala' => 20], //78
+            ['Descripcion' => 'Cambios Frecuentes de Ropa - ACTIVIDADES BÁSICAS', 'Idsubescala' => 20], //79
+            ['Descripcion' => 'Cuidado de Drenaje - ACTIVIDADES BÁSICAS', 'Idsubescala' => 20], //80
+
+            ['Descripcion' => 'Ventilación Mecánica - APOYO VENTILATORIO', 'Idsubescala' => 20], //81
+            ['Descripcion' => 'Cuidado de vía - APOYO VENTILATORIO', 'Idsubescala' => 20], //82
+            ['Descripcion' => 'Tratamiento - APOYO VENTILATORIO', 'Idsubescala' => 20], //83
+
+            ['Descripcion' => 'Vasoactivo - APOYO CARDIOVASCULAR', 'Idsubescala' => 20], //84
+            ['Descripcion' => 'Reemplazo Intravenoso - APOYO CARDIOVASCULAR', 'Idsubescala' => 20], //85
+            ['Descripcion' => 'Catéter Arterial - APOYO CARDIOVASCULAR', 'Idsubescala' => 20], //86
+            ['Descripcion' => 'Vigilancia de Aurícula Izquierda - APOYO CARDIOVASCULAR', 'Idsubescala' => 20], //87
+            ['Descripcion' => 'Catéter Venoso - APOYO CARDIOVASCULAR', 'Idsubescala' => 20], //88
+            ['Descripcion' => 'Reanimación Cardiopulmonar - APOYO CARDIOVASCULAR', 'Idsubescala' => 20], //89
+
+            ['Descripcion' => 'Técnicas - APOYO RENAL', 'Idsubescala' => 20], //90
+            ['Descripcion' => 'Medicación - APOYO RENAL', 'Idsubescala' => 20], //91
+            ['Descripcion' => 'Diuresis Activa - APOYO RENAL', 'Idsubescala' => 20], //92
+
+            ['Descripcion' => 'APOYO NEUROLÓGICO', 'Idsubescala' => 20], //93
+
+            ['Descripcion' => 'Tratamiento - APOYO METABÓLICO', 'Idsubescala' => 20], //94
+            ['Descripcion' => 'Nutrición Parenteral - APOYO METABÓLICO', 'Idsubescala' => 20], //95
+            ['Descripcion' => 'Nutrición Enteral - APOYO METABÓLICO', 'Idsubescala' => 20], //96
+
+            ['Descripcion' => 'En UCI - INTERVENCONES ESPECÍFICAS', 'Idsubescala' => 20], //97
+            ['Descripcion' => 'Fuera de UCI - INTERVENCONES ESPECÍFICAS', 'Idsubescala' => 20], //98
         ]);
     }
 

@@ -344,7 +344,7 @@ class CreateEnfValorCampoTable extends Migration
             // RESPUESTA A ESTÍMULOS - RAMSAY
             ['IdCampo' => 54, 'Descripcion' => 'ANSIOSO Y/O AGITADO', 'Valor' => 1],
             ['IdCampo' => 54, 'Descripcion' => 'COOPERADOR, ORIENTADOR Y TRANQUILO', 'Valor' => 2],
-            ['IdCampo' => 54, 'Descripcion' => 'RESPONDER A LLAMADA', 'Valor' => 3],
+            ['IdCampo' => 54, 'Descripcion' => 'RESPONDE A LLAMADA', 'Valor' => 3],
             ['IdCampo' => 54, 'Descripcion' => 'DORMIDO, CON RÁPIDA RESPUESTA A LA LUZ O SONIDO', 'Valor' => 4],
             ['IdCampo' => 54, 'Descripcion' => 'RESPUESTA LENTA A LA LUZ O SONIDO', 'Valor' => 5],
             ['IdCampo' => 54, 'Descripcion' => 'NO HAY RESPUESTA', 'Valor' => 6],
@@ -420,22 +420,171 @@ class CreateEnfValorCampoTable extends Migration
             ['IdCampo' => 64, 'Descripcion' => '< 100 mmHg', 'Valor' => 1],
 
             // ESTADO DE PIEL - LPP
-            ['IdCampo' => 65, 'Descripcion' => 'BUENO - POR VER', 'Valor' => 0],
-            ['IdCampo' => 65, 'Descripcion' => 'MALO - POR VER', 'Valor' => 1],
+            ['IdCampo' => 65, 'Descripcion' => 'BUENO', 'Valor' => 0],
+            ['IdCampo' => 65, 'Descripcion' => 'MALO', 'Valor' => 1],
 
             // PACIENTE PRONO - LPP
-            ['IdCampo' => 66, 'Descripcion' => 'SI - POR VER', 'Valor' => 0],
-            ['IdCampo' => 66, 'Descripcion' => 'NO - POR VER', 'Valor' => 1],
+            ['IdCampo' => 66, 'Descripcion' => 'NO', 'Valor' => 0],
+            ['IdCampo' => 66, 'Descripcion' => 'SI', 'Valor' => 1],
 
             // TIEMPO DE PERMANENCIA EN UCI/UCIN - LPP
-            ['IdCampo' => 67, 'Descripcion' => '1 SEMANA', 'Valor' => 0.5],
+            ['IdCampo' => 67, 'Descripcion' => '1 SEMANA', 'Valor' => 1],
             ['IdCampo' => 67, 'Descripcion' => '2 SEMANAS', 'Valor' => 1],
-            ['IdCampo' => 67, 'Descripcion' => '3 SEMANAS', 'Valor' => 1.5],
+            ['IdCampo' => 67, 'Descripcion' => '3 SEMANAS', 'Valor' => 2],
             ['IdCampo' => 67, 'Descripcion' => '4 SEMANAS', 'Valor' => 2],
-            ['IdCampo' => 67, 'Descripcion' => '5 SEMANAS', 'Valor' => 2.5],
+            ['IdCampo' => 67, 'Descripcion' => '5 SEMANAS', 'Valor' => 3],
             ['IdCampo' => 67, 'Descripcion' => '6 SEMANAS', 'Valor' => 3],
-            ['IdCampo' => 67, 'Descripcion' => '7 SEMANAS', 'Valor' => 3.5],
+            ['IdCampo' => 67, 'Descripcion' => '7 SEMANAS', 'Valor' => 4],
             ['IdCampo' => 67, 'Descripcion' => '8 SEMANAS', 'Valor' => 4],
+
+            // GESTACIÓN - PIPP
+            ['IdCampo' => 68, 'Descripcion' => '36 A MÁS SEMANAS', 'Valor' => 0],
+            ['IdCampo' => 68, 'Descripcion' => '32 - 35 SEMANAS', 'Valor' => 1],
+            ['IdCampo' => 68, 'Descripcion' => '28 - 31 SEMANAS', 'Valor' => 2],
+            ['IdCampo' => 68, 'Descripcion' => '27 A MENOS SEMANAS', 'Valor' => 3],
+
+            // COMPORTAMIENTO - PIPP
+            ['IdCampo' => 69, 'Descripcion' => 'DESPIERTOS Y ACTIVO, OJOS ABIERTOS CON MOVIMIENTOS FACIALES', 'Valor' => 0],
+            ['IdCampo' => 69, 'Descripcion' => 'DESPIERTOS Y INACTIVO, OJOS ABIERTOS SIN MOVIMIENTOS FACIALES', 'Valor' => 1],
+            ['IdCampo' => 69, 'Descripcion' => 'DORMIDO Y ACTIVO, OJOS ABIERTOS CON MOVIMIENTOS FACIALES', 'Valor' => 2],
+            ['IdCampo' => 69, 'Descripcion' => 'DORMIDO Y INACTIVO, OJOS CERRADOS SIN MOVIMIENTOS FACIALES', 'Valor' => 3],
+
+            // AUMENTO DE FRECUENCIA CARDIACA - PIPP
+            ['IdCampo' => 70, 'Descripcion' => '0-4 lpm', 'Valor' => 0],
+            ['IdCampo' => 70, 'Descripcion' => '5-14 lpm', 'Valor' => 1],
+            ['IdCampo' => 70, 'Descripcion' => '15-24 lpm', 'Valor' => 2],
+            ['IdCampo' => 70, 'Descripcion' => '≥ 25 lpm', 'Valor' => 3],
+
+            // DISMINUCIÓN DE SATURACION O2 - PIPP
+            ['IdCampo' => 71, 'Descripcion' => '0 - 2.4%', 'Valor' => 0],
+            ['IdCampo' => 71, 'Descripcion' => '2.5 - 4.9%', 'Valor' => 1],
+            ['IdCampo' => 71, 'Descripcion' => '7 - 7.4%', 'Valor' => 2],
+            ['IdCampo' => 71, 'Descripcion' => '≥ 7.5%', 'Valor' => 3],
+
+            // ENTRECEJO FRUNCIDO - PIPP
+            ['IdCampo' => 72, 'Descripcion' => '0-3 segundos', 'Valor' => 0],
+            ['IdCampo' => 72, 'Descripcion' => '4-12 segundos', 'Valor' => 1],
+            ['IdCampo' => 72, 'Descripcion' => '13 - 21 segundos ', 'Valor' => 2],
+            ['IdCampo' => 72, 'Descripcion' => '≥ 22 segundos', 'Valor' => 3],
+
+            // OJO APRETADOS - PIPP
+            ['IdCampo' => 73, 'Descripcion' => '0-3 segundos', 'Valor' => 0],
+            ['IdCampo' => 73, 'Descripcion' => '4-12 segundos', 'Valor' => 1],
+            ['IdCampo' => 73, 'Descripcion' => '13 - 21 segundos ', 'Valor' => 2],
+            ['IdCampo' => 73, 'Descripcion' => '≥ 22 segundos', 'Valor' => 3],
+
+            // SURCO NASOLABIAL - PIPP
+            ['IdCampo' => 74, 'Descripcion' => '0-3 segundos', 'Valor' => 0],
+            ['IdCampo' => 74, 'Descripcion' => '4-12 segundos', 'Valor' => 1],
+            ['IdCampo' => 74, 'Descripcion' => '13 - 21 segundos ', 'Valor' => 2],
+            ['IdCampo' => 74, 'Descripcion' => '≥ 22 segundos', 'Valor' => 3],
+
+            // Vigilancia Estándar - ACTIVIDADES BÁSICAS - TISS-28
+            ['IdCampo' => 75, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 75, 'Descripcion' => 'SIGNOS VITALES HORARIOS, REGISTRO REGULAR Y CÁLCULO DE BALANCE HÍDRICO', 'Valor' => 5],
+
+            // Laboratorio - ACTIVIDADES BÁSICAS - TISS-28
+            ['IdCampo' => 76, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 76, 'Descripcion' => 'INVESTIGACIONES BIOQUÍMICAS Y MICROBIOLÓGICAS', 'Valor' => 1],
+
+            // Medicación - ACTIVIDADES BÁSICAS - TISS-28
+            ['IdCampo' => 77, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 77, 'Descripcion' => 'MEDICACIÓN ÚNICA. INTRAVENOSA, INTRAMUSCULAR, SUBCUTÁNEA, Y/U ORAL (EJ. SNG)', 'Valor' => 2],
+            ['IdCampo' => 77, 'Descripcion' => 'MEDICACIÓN INTRAVENOSA MÚLTIPLE. MÁS DE UN MEDICAMENTO, DOSIS ÚNICAS O INFUSIONES', 'Valor' => 3],
+
+            // Cambios Rutinarios de Ropa - ACTIVIDADES BÁSICAS - TISS-28
+            ['IdCampo' => 78, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 78, 'Descripcion' => 'CUIDADO Y PREVENCIÓN DE ÚLCERAS DE DECÚBITO Y CAMBIOS DIARIOS DE ROPA', 'Valor' => 1],
+
+            // Cambios Frecuentes de Ropa - ACTIVIDADES BÁSICAS - TISS-28
+            ['IdCampo' => 79, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 79, 'Descripcion' => 'AL MENOS UNA VEZ POR TURNO Y/O CUIDADO EXTENSO DE HERIDA', 'Valor' => 1],
+
+            // Cuidado de Drenaje - ACTIVIDADES BÁSICAS - TISS-28
+            ['IdCampo' => 80, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 80, 'Descripcion' => 'TODOS, EXCEPTO SNG', 'Valor' => 3],
+
+
+            // Ventilación Mecánica - APOYO VENTILATORIO - TISS-28
+            ['IdCampo' => 81, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 81, 'Descripcion' => 'APOYO VENTILATORIO SUPLEMENTARIO. RESPIRACIÓN ESPONTÁNEA A TRAVÉS DE UNA CÁNULA ENDOTRAQUEAL SIN PEEP', 'Valor' => 2],
+            ['IdCampo' => 81, 'Descripcion' => 'CUALQUIER FORMA DE VENTILACIÓN MECÁNICA/ASISTIDA CON O SIN PEEP, CON O SIN RELAJANTE MUSCULAR', 'Valor' => 5],
+
+            // Cuidado de vía - APOYO VENTILATORIO - TISS-28
+            ['IdCampo' => 82, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 82, 'Descripcion' => 'CUIDADO DE VÍA AÉREA ARTIFICIAL. CÁNULA ENDOTRAQUEAL O TRAQUEOSTOMÍA', 'Valor' => 1],
+
+            // Tratamiento - APOYO VENTILATORIO - TISS-28
+            ['IdCampo' => 83, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 83, 'Descripcion' => 'FISIOTERAPIA TORÁCICA, INSPIROMETRÍA INCENTIVA, INHALO TERAPIA, SUCCIÓN INTRATRAQUEAL', 'Valor' => 1],
+
+
+            // Vasoactivo - APOYO CARDIOVASCULAR - TISS-28
+            ['IdCampo' => 84, 'Descripcion' => 'NINGUNO', 'Valor' => 0],
+            ['IdCampo' => 84, 'Descripcion' => 'UN SOLO VASOACTIVO. CUALQUIER DROGA VASOACTIVA', 'Valor' => 3],
+            ['IdCampo' => 84, 'Descripcion' => 'MÚLTIPLES VASOACTIVOS. MÁS DE UN VASOACTIVO, INDEPENDIENTEMENTE DEL TIPO Y DOSIS', 'Valor' => 4],
+
+            // Reemplazo Intravenoso - APOYO CARDIOVASCULAR - TISS-28
+            ['IdCampo' => 85, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 85, 'Descripcion' => 'GRANDES PÉRDIDAS HÍDRICAS. ADMINISTRACIÓN DE LÍQUIDOS > 3 L/m2 DÍA', 'Valor' => 4],
+
+            // Catéter Arterial - APOYO CARDIOVASCULAR - TISS-28
+            ['IdCampo' => 86, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 86, 'Descripcion' => 'CATÉTER ARTERIAL PERIFÉRICO', 'Valor' => 5],
+
+            // Vigilancia de Aurícula Izquierda - APOYO CARDIOVASCULAR - TISS-28
+            ['IdCampo' => 87, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 87, 'Descripcion' => 'CATÉTER ARTERIAL PULMONAR CON O SIN MEDICIÓN DE GASTO CARDIACO', 'Valor' => 8],
+
+            // Catéter Venoso - APOYO CARDIOVASCULAR - TISS-28
+            ['IdCampo' => 88, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 88, 'Descripcion' => 'CATÉTER VENOSO CENTRAL', 'Valor' => 2],
+
+            // Reanimación Cardiopulmonar - APOYO CARDIOVASCULAR - TISS-28
+            ['IdCampo' => 89, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 89, 'Descripcion' => 'DESPUÉS DE PARO EN LAS ÚLTIMAS 24 HORAS (NO INCLUYE EL GOLPE PRECORDIAL)', 'Valor' => 3],
+
+
+            // Técnicas - APOYO RENAL - TISS-28
+            ['IdCampo' => 90, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 90, 'Descripcion' => 'TÉCNICAS DE SUSTITUCIÓN DE LA FUNCIÓN RENAL', 'Valor' => 3],
+
+            // Medicación - APOYO RENAL - TISS-28
+            ['IdCampo' => 91, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 91, 'Descripcion' => 'MEDICIÓN DEL GASTO URINARIO (P. EJ. CON SONDA VESICAL)', 'Valor' => 2],
+
+            // Diuresis Activa - APOYO RENAL - TISS-28
+            ['IdCampo' => 92, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 92, 'Descripcion' => 'DIURESIS ACTIVA (P. EJ. FUROSEMIDA > 2.5m g/Kg DÍA PARA SOBRECARGA', 'Valor' => 3],
+
+
+            // APOYO NEUROLÓGICO - TISS-28
+            ['IdCampo' => 93, 'Descripcion' => 'NINGUNO', 'Valor' => 0],
+            ['IdCampo' => 93, 'Descripcion' => 'MEDICIÓN DE LA PRESIÓN INTRACRANEAL', 'Valor' => 4],
+
+
+            // Tratamiento - APOYO METABÓLICO - TISS-28
+            ['IdCampo' => 94, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 94, 'Descripcion' => 'TRATAMIENTO DE ACIDOSIS/ALCALOSIS METABÓLICA COMPLICADA', 'Valor' => 4],
+
+            // Nutrición Parenteral - APOYO METABÓLICO - TISS-28
+            ['IdCampo' => 95, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 95, 'Descripcion' => 'NUTRICIÓN PARENTERAL', 'Valor' => 3],
+
+            // Nutrición Enteral - APOYO METABÓLICO - TISS-28
+            ['IdCampo' => 96, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 96, 'Descripcion' => 'A TRAVÉS DE LA SNG U OTRA RUTA GASTROINTESTINAL (Ej. YEYUNOSTOMÍA)', 'Valor' => 2],
+
+
+            // En UCI - INTERVENCONES ESPECÍFICAS - TISS-28
+            ['IdCampo' => 97, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 97, 'Descripcion' => 'ÚNICA. INTUBACIÓN NASO/OROTRAQUEAL, INTRODUCCIÓN DE MARCAPASOS, CARDIOVERSIÓN, CIRUGÍA DE EMERGENCIA EN LAS ÚLTIMAS 24 HORAS.', 'Valor' => 3],
+            ['IdCampo' => 97, 'Descripcion' => 'MÚLTIPLES. MÁS DE UNA DE LAS DESCRITAS ARRIBA', 'Valor' => 5],
+
+            // Fuera de UCI - INTERVENCONES ESPECÍFICAS - TISS-28
+            ['IdCampo' => 98, 'Descripcion' => 'NINGUNA', 'Valor' => 0],
+            ['IdCampo' => 98, 'Descripcion' => 'INTERVENCIONES ESPECÍFICAS FUERA DE LA UCI', 'Valor' => 5],
+
         ]);
     }
 

@@ -109,8 +109,10 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('/escaladetalle', 'EscalaAtencionController')->parameters([
         'escaladetalle' => 'escaladetalle'
     ]);
-    Route::get('escaladetalle/{escaladetalle}/caidasAdultos', 'EscalaAtencionController@caidasAdultos');
-    Route::get('escaladetalle/{escaladetalle}/caidasPediatricos', 'EscalaAtencionController@caidasPediatricos');
+    Route::get('escaladetalle/{escaladetalle}/escalaDownton', 'EscalaAtencionController@escalaDownton');
+    Route::get('escaladetalle/{escaladetalle}/escalaHumpty', 'EscalaAtencionController@escalaHumpty');
+    Route::get('escaladetalle/{escaladetalle}/escalaNorton', 'EscalaAtencionController@escalaNorton');
+    Route::get('escaladetalle/{escaladetalle}/escalaBraden', 'EscalaAtencionController@escalaBraden');
     Route::get('escaladetalle/{escaladetalle}/aldrete', 'EscalaAtencionController@aldrete');
     Route::get('escaladetalle/{escaladetalle}/escalaBPS', 'EscalaAtencionController@escalaBPS');
     Route::get('escaladetalle/{escaladetalle}/escalaGlasgow', 'EscalaAtencionController@escalaGlasgow');
@@ -118,8 +120,15 @@ Route::prefix('enfermeria')->group(function() {
     Route::get('escaladetalle/{escaladetalle}/escalaApgar', 'EscalaAtencionController@escalaApgar');
     Route::get('escaladetalle/{escaladetalle}/escalaSilverman', 'EscalaAtencionController@escalaSilverman');
     Route::get('escaladetalle/{escaladetalle}/escalaCapurro', 'EscalaAtencionController@escalaCapurro');
-
-
+    Route::get('escaladetalle/{escaladetalle}/escalaEcog', 'EscalaAtencionController@escalaEcog');
+    Route::get('escaladetalle/{escaladetalle}/escalaBromage', 'EscalaAtencionController@escalaBromage');
+    Route::get('escaladetalle/{escaladetalle}/escalaRamsay', 'EscalaAtencionController@escalaRamsay');
+    Route::get('escaladetalle/{escaladetalle}/escalaRichmond', 'EscalaAtencionController@escalaRichmond');
+    Route::get('escaladetalle/{escaladetalle}/escalaEva', 'EscalaAtencionController@escalaEva');
+    Route::get('escaladetalle/{escaladetalle}/escalaMaddox', 'EscalaAtencionController@escalaMaddox');
+    Route::get('escaladetalle/{escaladetalle}/escalaLPP', 'EscalaAtencionController@escalaLPP');
+    Route::get('escaladetalle/{escaladetalle}/escalaPIPP', 'EscalaAtencionController@escalaPIPP');
+    Route::get('escaladetalle/{escaladetalle}/escalaTiss', 'EscalaAtencionController@escalaTiss');
 
     Route::get('parametroBh/historial-turno', 'BalanceHidricoDetalleController@historial');
     Route::get('parametroBh/delete', 'BalanceHidricoDetalleController@detalleParametroDelete');
