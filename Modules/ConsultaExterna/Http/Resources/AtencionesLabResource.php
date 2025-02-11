@@ -37,7 +37,8 @@ class AtencionesLabResource extends JsonResource
             'TipoServicio'          => $this->TipoServicio,
             'CustomViews'           => $this->CustomViews,
             'GeneraPago'            => $this->FuenteFinanciamiento->EsUsadoEnCaja,
-            'DescripcionMedicoTratante'   => $this->DescripcionMedicoTratante,
+           // 'DescripcionMedicoTratante'   => $this->DescripcionMedicoTratante,
+            'DescripcionMedicoTratante' => explode(' - ', $this->DescripcionMedicoTratante)[0],
             'DescripcionExamenes' => $this->Examenes->pluck('Descripcion')->unique()->sort()->implode(', '),
 
             'NombreAreas' => $this->Areas->pluck('Nombre')->unique()->sort()->implode(', '),
