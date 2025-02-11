@@ -134111,79 +134111,37 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       icon: 'mdi-history',
       title: 'HISTORIAL DE ATENCIONES',
-      apiResource: '/externa/atenciones',
-      //apiResource: "/lab/orden",
-
+      // apiResource: '/lab/orden',
+      apiResource: '/externa/atencioness',
       loading: false,
       dialog: false,
-      FechaIngreso: '',
-      // Declarar la propiedad como reactiva
       key: null,
       // Declarar "key" como reactiva
 
       headers: [{
-        text: "N°Orden/ Codigo",
-        value: "IdOrdenLaboratorio",
-        width: "4rem"
+        text: '',
+        value: 'actions',
+        width: 60,
+        align: 'center'
       }, {
-        text: "N°Orden Med.",
-        value: "IdReceta",
-        width: "4rem"
+        text: 'FechaCreacion',
+        value: 'FechaCreacion'
       }, {
-        text: "Estados",
-        value: "Estado",
-        width: "5rem",
-        sortable: false
+        text: 'DescripcionMedicoTratante',
+        value: 'DescripcionMedicoTratante'
       }, {
-        text: "N°Cuenta",
-        value: "IdCuenta",
-        width: "4rem"
+        text: 'NombreAreas',
+        value: 'NombreAreas'
       }, {
-        text: "N°HC",
-        value: "NroDocumento",
-        sortable: false
+        text: 'Descripcion',
+        value: 'Descripcion'
       }, {
-        text: "N°Archivo",
-        value: "NroHistoriaClinica",
-        sortable: false
+        text: 'Resultado',
+        value: 'Resultado'
       }, {
-        text: "Paciente",
-        value: "ApellidosNombres",
-        sortable: false
-      }, {
-        text: "Sexo/Edad",
-        value: "Sexo",
-        sortable: false
-      }, {
-        text: "Servicio",
-        value: "DescripcionServicio",
-        sortable: false
-      }, {
-        text: "Areas",
-        value: "Areas",
-        sortable: false
-      },
-      //{ text: "Medic. Tratan.", value: "DescripcionMedicoTratante", sortable: false },
-      {
-        text: "Fecha",
-        value: "FechaCreacion",
-        sortable: false
-      }, {
-        text: "Acciones",
-        value: "actions",
-        sortable: false
-      }
-
-      /*{ text: 'EDAD', value: 'Edad' }, 
-      { text: 'PRESION', value: 'Triaje.Presion' },
-      { text: 'TALLA', value: 'Triaje.Talla' },
-      { text: 'TEMP', value: 'Triaje.Temp' },
-      { text: 'PESO', value: 'Triaje.Peso' },
-      { text: 'PULSO', value: 'Triaje.Pulso' },
-      { text: 'FR', value: 'Triaje.Fr' },
-      { text: 'FC', value: 'Triaje.Fc' },
-      { text: 'OBS', value: 'Observacion' },*/],
-
+        text: 'DescripcionExamenes',
+        value: 'DescripcionExamenes'
+      }],
       emerHospi: [2, 3],
       ce: 1,
       items: [],
@@ -134207,25 +134165,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 0:
               _context.prev = 0;
               _this.loading = true;
-
-              // Asegúrate de que `this.id_paciente` tenga el valor correcto
-              //const { data } = await axios.get(
-              //  `${this.apiResource}/atenciones/${this.id_paciente}/historiall`
               _context.next = 4;
-              return axios.get("".concat((_this, _this.apiResource), "/").concat(_this.id_paciente, "/historiall"));
+              return axios.get("".concat((_this, _this.apiResource), "/").concat(_this.IdAtencion, "/historiall"));
             case 4:
               _yield$axios$get = _context.sent;
               data = _yield$axios$get.data;
-              //  );
-
               _this.items = data.data;
               _this.loadedData = true;
+
+              //await this.$store.dispatch('externa/atencion/getHistorial')
               _context.next = 13;
               break;
             case 10:
               _context.prev = 10;
               _context.t0 = _context["catch"](0);
-              _this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
+              _this.$toast('error', 'Ocurrio un error al consultar el historial de atenciones');
             case 13:
               _context.prev = 13;
               _this.loading = false;
@@ -134236,14 +134190,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee, null, [[0, 10, 13, 16]]);
       }))();
-    },
-    printHistoria: function printHistoria(IdAtencion) {
-      // window.open(`/externa/atenciones/${IdAtencion}/hoja-atencion`, '_blank')
-      window.open("/externa/reportes/".concat(IdAtencion, "/formato"), '_blank');
-    },
-    printEpicrisis: function printEpicrisis(IdAtencion) {
-      var url = "/emergencia/atenciones/".concat(IdAtencion, "/epicrisis");
-      window.open(url, '_blank');
     }
   }
 });
@@ -298441,7 +298387,7 @@ var render = function render() {
     }
   }, [_vm._v("mdi-flask")])], 1), _vm._v(" "), _c("v-dialog", {
     attrs: {
-      width: "700",
+      width: "800",
       scrollable: "",
       persistent: ""
     },
@@ -298462,7 +298408,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-timeline")]), _vm._v("\n            HISTORIAL LABORATORIO\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v("mdi-timeline")]), _vm._v("\n                HISTORIAL LABORATORIO\n                "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       icon: "",
       "x-small": ""
@@ -298499,38 +298445,40 @@ var render = function render() {
         cols: "12",
         sm: "9"
       }
-    }, [_c("span")])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("table", {
-      staticClass: "table table-sm",
-      staticStyle: {
-        "font-size": ".78rem"
-      }
-    }, [_c("tbody", [_c("tr", [_c("td", {
-      staticClass: "text-center",
-      staticStyle: {
-        border: "none"
-      },
+    }, [_vm._v("\n                                            " + _vm._s(item.DescripcionMedicoTratante) + "\n                                        ")])], 1)], 1), _vm._v(" "), _c("v-expansion-panel-content", [_c("v-expansion-panels", {
       attrs: {
-        colspan: "7"
+        multiple: ""
       }
-    })]), _vm._v(" "), _c("tr", {
-      staticClass: "text-center",
-      staticStyle: {
-        "background-color": "#f1f1f1"
-      }
-    }, [_c("th", [_vm._v("MEDICO")]), _vm._v(" "), _c("th", [_vm._v("FECHA")])]), _vm._v(" "), _c("tr", {
-      staticStyle: {
-        "font-size": ".83rem"
-      }
-    }), _vm._v(" "), _c("tr", {
-      staticClass: "text-center",
-      staticStyle: {
-        "background-color": "#f1f1f1"
-      }
-    }, [_c("th", [_vm._v("SERVICIO")])]), _vm._v(" "), _c("tr", {
-      staticStyle: {
-        "font-size": ".83rem"
-      }
-    })])])])], 1)], 1)], 1);
+    }, _vm._l(item.Areas || [], function (area, aIndex) {
+      return _c("v-expansion-panel", {
+        key: aIndex
+      }, [_c("v-expansion-panel-header", [_c("strong", [_vm._v(_vm._s(area.Nombre || "Área Desconocida"))])]), _vm._v(" "), _c("v-expansion-panel-content", _vm._l(area.Examenes || [], function (examen, eIndex) {
+        return _c("div", {
+          key: eIndex
+        }, [_c("em", [_vm._v(_vm._s(examen.Descripcion))]), _vm._v(" "), _c("table", {
+          staticClass: "table table-sm mt-2",
+          staticStyle: {
+            "font-size": ".78rem"
+          }
+        }, [_c("thead", [_c("tr", {
+          staticStyle: {
+            "background-color": "#f1f1f1"
+          }
+        }, [_c("th", [_vm._v("DESCRIPCIÓN")]), _vm._v(" "), _c("th", [_vm._v("RESULTADO")]), _vm._v(" "), _c("th", [_vm._v("MEDIDA")]), _vm._v(" "), _c("th", [_vm._v("VALOR REF.")])])]), _vm._v(" "), _c("tbody", _vm._l(examen.Pruebas || [], function (prueba, pIndex) {
+          return _c("tr", {
+            key: pIndex
+          }, [_c("td", {
+            "class": prueba.ColorResultado
+          }, [_vm._v(_vm._s(prueba.Descripcion))]), _vm._v(" "), _c("td", {
+            "class": prueba.ColorResultado
+          }, [_vm._v(_vm._s(prueba.Resultado))]), _vm._v(" "), _c("td", {
+            "class": prueba.ColorResultado
+          }, [_vm._v(_vm._s(prueba.Medida))]), _vm._v(" "), _c("td", {
+            "class": prueba.ColorResultado
+          }, [_vm._v(_vm._s(prueba.ValorReferencia))])]);
+        }), 0)])]);
+      }), 0)], 1);
+    }), 1)], 1)], 1)], 1)], 1);
   }), 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
@@ -298604,6 +298552,11 @@ var render = function render() {
     attrs: {
       IdAtencion: _vm.atencion.IdAtencion
     }
+  }), _vm._v(" "), _c("Laboratorio", {
+    ref: "Laboratorio",
+    attrs: {
+      IdAtencion: _vm.atencion.IdAtencion
+    }
   }), _vm._v(" "), _c("v-btn", {
     staticClass: "mr-2",
     attrs: {
@@ -298623,12 +298576,7 @@ var render = function render() {
     attrs: {
       src: "/img/icon/enfermera.png"
     }
-  })])], 1), _vm._v(" "), _c("Laboratorio", {
-    ref: "Laboratorio",
-    attrs: {
-      IdAtencion: _vm.atencion.IdAtencion
-    }
-  }), _vm._v(" "), _vm._l(_vm.menus, function (menu, key) {
+  })])], 1), _vm._v(" "), _vm._l(_vm.menus, function (menu, key) {
     return [menu.path == "emer.atencion.evolucion" ? _c("v-btn", {
       key: key,
       attrs: {
@@ -436524,7 +436472,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.data-table[data-v-3b27ae73] thead th {\r\n    background: #124A71 !important;\n}\r\n", ""]);
+exports.push([module.i, "\n.data-table[data-v-3b27ae73] thead th {\r\n    background: #124A71 !important;\n}\n.red--text[data-v-3b27ae73] {\r\n    color: red !important;\n}\n.indigo--text[data-v-3b27ae73] {\r\n    color: blue !important;\n}\n.black--text[data-v-3b27ae73] {\r\n    color: black !important;\n}\r\n", ""]);
 
 // exports
 

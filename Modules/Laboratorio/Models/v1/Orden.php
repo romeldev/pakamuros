@@ -114,6 +114,18 @@ class Orden extends ModelBase
             'IdAreaLaboratorio' // Local key on examenes table...
         );
     }
+    public function pruebas()
+    {
+        return $this->hasManyThrough(
+            Prueba::class,  // Modelo de destino (Pruebas)
+            Examen::class,  // Modelo intermedio (Examenes)
+            'IdOrdenLaboratorio', // Clave foránea en Examen (que lo relaciona con OrdenesLaboratorio)
+            'IdExamen', // Clave foránea en Pruebas (que lo relaciona con Examen)
+            'IdOrdenLaboratorio', // Clave primaria local en OrdenesLaboratorio
+            'IdExamen' // Clave primaria local en Examen
+        );
+    }
+
 
     public function fuenteFinanciamiento()
     {

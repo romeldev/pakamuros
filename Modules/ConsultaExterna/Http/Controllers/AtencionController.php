@@ -16,24 +16,30 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Parametro;
+use Modules\Laboratorio\Models\v1\Orden;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Laboratorio\Models\v1\Examen;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Modules\Facturacion\Models\OrdenServicioPago;
 use Modules\Common\Models\Parametro as ModelsParametro;
-use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
+use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
+use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
+
+use Modules\ConsultaExterna\Http\Resources\AtencionesLabResource;
 use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
+
 
 class AtencionController extends Controller
 {
@@ -242,7 +248,23 @@ class AtencionController extends Controller
 
         return AtencionHistorialResource::collection($atenciones);
     }
+    public function historialExamen(Atencion $atencion)
+    {
+        if (!$atencion->IdPaciente) {
+            return response()->json(['error' => 'ID de paciente no válido'], 400);
+        }
 
+        $ordenes = Orden::with(['pruebas'])->where('IdPaciente', $atencion->IdPaciente)
+            ->orderBy('FechaCreacion', 'desc')
+            ->get();
+
+        if ($ordenes->isEmpty()) {
+            return response()->json(['message' => 'No hay órdenes registradas para este paciente'], 200);
+        }
+
+        return AtencionesLabResource::collection($ordenes);
+    }
+    
     public function reporteHis(Request $request)
     {
         $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;

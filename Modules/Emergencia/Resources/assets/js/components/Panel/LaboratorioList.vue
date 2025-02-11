@@ -5,68 +5,79 @@
             <v-icon color="#f0f8ff" left>mdi-flask</v-icon>
             <!--v-icon left>mdi-history</v-icon-->
         </v-btn>
-        <v-dialog v-model="dialog" width="700" scrollable persistent>
-        <v-card outlined>
-            <v-card-subtitle class="d-flex py-2">
-                <v-icon left>mdi-timeline</v-icon>
-                HISTORIAL LABORATORIO
-                <v-spacer></v-spacer>
-                <v-btn icon x-small @click="dialog = false">
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-card-subtitle>
-            <v-divider class="ma-0"></v-divider>
-            <v-card-text class="pl-0">
-                <v-timeline align-top dense>
-                    <v-timeline-item 
-                    v-for="(item, index) in items" 
-                    :key="item.Id || index" 
-                        small
-                        >
-                        <v-expansion-panels>
-                            <v-expansion-panel>
-                                <v-expansion-panel-header>
-                                    <v-row class="pt-1">
-                                        <v-col cols="12" sm="3">
-                                            <strong>{{ item.FechaCreacion | moment("DD/MM/YYYY HH:mm") }}</strong>
-                                        </v-col>
-                                        <v-col cols="12" sm="9">
-                                            <span></span>
-                                            <!-- <v-chip small dark color="purple lighten-3"
-                                               >
-                                              
-                                                actual
-                                            </v-chip> -->
-                                        </v-col>
-                                    </v-row>
-                                </v-expansion-panel-header>
-                            <v-expansion-panel-content>
-                                <table class="table table-sm" style="font-size: .78rem">
-                                    <tbody>
-                                        <tr><td colspan="7" class="text-center" style="border: none;"></td></tr>
-                                        <tr class="text-center" style="background-color: #f1f1f1">
-                                            <th>MEDICO</th>
-                                            <th>FECHA</th>
-                                        </tr>
-                                        <tr style="font-size: .83rem">
-                                            <!-- <td class="text-center">{{ item.MedicoIngreso || 'No disponible' }}</td> -->
-                                        </tr>
-                                        <tr class="text-center" style="background-color: #f1f1f1">
-                                            <th>SERVICIO</th>
-                                        </tr>
-                                        <tr style="font-size: .83rem">
-                                            <!-- <td class="text-center">{{ item.ServicioIngreso || 'No disponible' }}</td> -->
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </v-expansion-panel-content>
-                            </v-expansion-panel>
-                        </v-expansion-panels>
-                    </v-timeline-item>
-                </v-timeline>
-            </v-card-text>
-        </v-card>
-    </v-dialog>
+        <v-dialog v-model="dialog" width="800" scrollable persistent>
+            <v-card outlined>
+                <v-card-subtitle class="d-flex py-2">
+                    <v-icon left>mdi-timeline</v-icon>
+                    HISTORIAL LABORATORIO
+                    <v-spacer></v-spacer>
+                    <v-btn icon x-small @click="dialog = false">
+                        <v-icon>mdi-close</v-icon>
+                    </v-btn>
+                </v-card-subtitle>
+                <v-divider class="ma-0"></v-divider>
+                <v-card-text class="pl-0">
+                    <v-timeline align-top dense>
+                        <v-timeline-item v-for="(item, index) in items" :key="item.Id || index" small>
+                            <v-expansion-panels>
+                                <v-expansion-panel>
+                                    <v-expansion-panel-header>
+                                        <v-row class="pt-1">
+                                            <v-col cols="12" sm="3">
+                                                <strong>{{ item.FechaCreacion | moment("DD/MM/YYYY HH:mm") }}</strong>
+                                            </v-col>
+                                            <v-col cols="12" sm="9">
+                                                {{ item.DescripcionMedicoTratante }}
+                                            </v-col>
+                                        </v-row>
+                                    </v-expansion-panel-header>
+                                    <v-expansion-panel-content>
+                                        <v-expansion-panels multiple>
+                                            <v-expansion-panel v-for="(area, aIndex) in item.Areas || []" :key="aIndex">
+                                                <v-expansion-panel-header>
+                                                    <strong>{{ area.Nombre || 'Área Desconocida' }}</strong>
+                                                </v-expansion-panel-header>
+                                                <v-expansion-panel-content>
+                                                    <!-- ITERAR SOBRE LOS EXÁMENES DENTRO DE CADA ÁREA -->
+                                                    <div v-for="(examen, eIndex) in area.Examenes || []" :key="eIndex">
+                                                        <!-- TÍTULO DEL EXAMEN -->
+                                                        <!-- <strong>{{ examen.Descripcion }}</strong> -->
+                                                        <em>{{ examen.Descripcion }}</em>
+                                                        <table class="table table-sm mt-2" style="font-size: .78rem">
+                                                            <thead>
+                                                                <tr style="background-color: #f1f1f1">
+                                                                    <th>DESCRIPCIÓN</th>
+                                                                    <th>RESULTADO</th>
+                                                                    <th>MEDIDA</th>
+                                                                    <th>VALOR REF.</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr v-for="(prueba, pIndex) in examen.Pruebas || []"
+                                                                    :key="pIndex">
+                                                                    <td :class="prueba.ColorResultado">{{
+                                                                        prueba.Descripcion }}</td>
+                                                                    <td :class="prueba.ColorResultado">{{
+                                                                        prueba.Resultado }}</td>
+                                                                    <td :class="prueba.ColorResultado">{{ prueba.Medida
+                                                                        }}</td>
+                                                                    <td :class="prueba.ColorResultado">{{
+                                                                        prueba.ValorReferencia }}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </v-expansion-panel-content>
+                                            </v-expansion-panel>
+                                        </v-expansion-panels>
+                                    </v-expansion-panel-content>
+                                </v-expansion-panel>
+                            </v-expansion-panels>
+                        </v-timeline-item>
+                    </v-timeline>
+                </v-card-text>
+            </v-card>
+        </v-dialog>
     </div>
 </template>
 
@@ -80,38 +91,24 @@ export default {
         return {
             icon: 'mdi-history',
             title: 'HISTORIAL DE ATENCIONES',
-            apiResource: '/externa/atenciones',
-           //apiResource: "/lab/orden",
+            // apiResource: '/lab/orden',
+            apiResource: '/externa/atencioness',
+
 
             loading: false,
             dialog: false,
-            FechaIngreso: '', // Declarar la propiedad como reactiva
             key: null, // Declarar "key" como reactiva
 
             headers: [
-            { text: "N°Orden/ Codigo", value: "IdOrdenLaboratorio", width: "4rem" },
-            { text: "N°Orden Med.", value: "IdReceta", width: "4rem" },
-            { text: "Estados", value: "Estado", width: "5rem", sortable: false },
-            { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
-            { text: "N°HC", value: "NroDocumento", sortable: false },
-            { text: "N°Archivo", value: "NroHistoriaClinica", sortable: false },
-            { text: "Paciente", value: "ApellidosNombres", sortable: false },
-            { text: "Sexo/Edad", value: "Sexo", sortable: false },
-            { text: "Servicio", value: "DescripcionServicio", sortable: false },
-            { text: "Areas", value: "Areas", sortable: false },
-            //{ text: "Medic. Tratan.", value: "DescripcionMedicoTratante", sortable: false },
-            { text: "Fecha", value: "FechaCreacion", sortable: false },
-            { text: "Acciones", value: "actions", sortable: false },
-
-                /*{ text: 'EDAD', value: 'Edad' }, 
-                { text: 'PRESION', value: 'Triaje.Presion' },
-                { text: 'TALLA', value: 'Triaje.Talla' },
-                { text: 'TEMP', value: 'Triaje.Temp' },
-                { text: 'PESO', value: 'Triaje.Peso' },
-                { text: 'PULSO', value: 'Triaje.Pulso' },
-                { text: 'FR', value: 'Triaje.Fr' },
-                { text: 'FC', value: 'Triaje.Fc' },
-                { text: 'OBS', value: 'Observacion' },*/
+            { text: '', value: 'actions', width: 60, align: 'center' },
+                { text: 'FechaCreacion', value: 'FechaCreacion' },
+                { text: 'DescripcionMedicoTratante', value: 'DescripcionMedicoTratante' },
+                { text: 'NombreAreas', value: 'NombreAreas' },
+                { text: 'Descripcion', value: 'Descripcion' },
+                { text: 'Resultado', value: 'Resultado' },
+                { text: 'DescripcionExamenes', value: 'DescripcionExamenes' },
+                
+          
             ],
 
             emerHospi: [2,3],
@@ -123,8 +120,9 @@ export default {
         }
     },
 
+   
     methods: {
-
+   
         open() {
             this.dialog = true
             if(!this.loadedData)this.getData()
@@ -133,37 +131,22 @@ export default {
         close() {
             this.dialog = false
         },
-        
+   
         async getData() {
-    try {
-        this.loading = true;
-
-        // Asegúrate de que `this.id_paciente` tenga el valor correcto
-        //const { data } = await axios.get(
-          //  `${this.apiResource}/atenciones/${this.id_paciente}/historiall`
-
-            const {data} = await axios.get(`${this,this.apiResource}/${this.id_paciente}/historiall`)
-
-      //  );
-
-        this.items = data.data;
-        this.loadedData = true;
-    } catch (error) {
-        this.$toast('error', 'Ocurrió un error al consultar el historial de atenciones');
-    } finally {
-        this.loading = false;
-    }
-},
-
-        printHistoria(IdAtencion) {
-            // window.open(`/externa/atenciones/${IdAtencion}/hoja-atencion`, '_blank')
-            window.open(`/externa/reportes/${IdAtencion}/formato`, '_blank')
+            try {
+                this.loading = true
+                const {data} = await axios.get(`${this,this.apiResource}/${this.IdAtencion}/historiall`)
+                this.items = data.data
+                this.loadedData = true
+                
+                //await this.$store.dispatch('externa/atencion/getHistorial')
+            } catch (error) {
+                this.$toast('error', 'Ocurrio un error al consultar el historial de atenciones')
+            } finally {
+                this.loading = false
+            }
         },
-
-        printEpicrisis(IdAtencion) {
-            const url = `/emergencia/atenciones/${IdAtencion}/epicrisis`
-            window.open(url,'_blank');
-        },
+ 
     }
 }
 </script>
@@ -171,5 +154,14 @@ export default {
 <style scoped>
 .data-table >>> thead th {
     background: #124A71 !important;
+}
+.red--text {
+    color: red !important;
+}
+.indigo--text {
+    color: blue !important;
+}
+.black--text {
+    color: black !important;
 }
 </style>

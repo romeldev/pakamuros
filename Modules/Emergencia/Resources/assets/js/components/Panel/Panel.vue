@@ -29,6 +29,8 @@
 
                     <v-spacer/>
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
+                    <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
+
 
                     <v-btn
                         icon
@@ -40,7 +42,6 @@
                             <img src="/img/icon/enfermera.png">
                         </v-avatar>
                     </v-btn>
-                    <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
 
                     <template v-for="(menu, key) in menus">
                         <v-btn icon dark v-if="menu.path=='emer.atencion.evolucion'"
