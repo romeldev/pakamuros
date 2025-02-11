@@ -53,7 +53,7 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="3">
                     <v-checkbox dense outlined class="custom-checkbox"
                         label="Solo médicos"
                         :true-value="1"
@@ -64,6 +64,19 @@
                         :error-messages="form.errors.get('SoloMedicos')"
                         @change="getData()"
                     ></v-checkbox>
+                </v-col>
+                <v-col cols="12" sm="3" >
+                    <v-switch dense inset
+                        class="mt-1"
+                        true-value="1"
+                        false-value="0"
+                        label="ACTIVO"
+                        v-model="form.esActivo"
+                        hide-details="auto"
+                        :error="form.errors.has('esActivo')"
+                        :error-messages="form.errors.get('esActivo')"
+                        @change="getData()"
+                    ></v-switch>
                 </v-col>
             </v-row>
 
@@ -155,6 +168,7 @@ export default {
                 IdRegimenLaboral: null,
                 // BuscarTexto: '44477551', // oliva
                 SoloMedicos: 0,
+                esActivo: '1'
             }),
 
             filtros: [
