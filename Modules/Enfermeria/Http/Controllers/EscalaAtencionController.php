@@ -474,9 +474,9 @@ class EscalaAtencionController extends Controller
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-left', '15mm');
-        $pdf->setOption('margin-right', '15mm');
-        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('margin-left', '10mm');
+        $pdf->setOption('margin-right', '10mm');
+        $pdf->setOption('margin-bottom', '20mm');
         $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);

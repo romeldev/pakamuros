@@ -630,7 +630,7 @@
             <td style="text-align: center; vertical-align: middle; border: 1px solid black;
             @if($puntajePIPP >= 12) background-color: #FF0000;@endif" height="20px">Dolor Intenso</td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black;
-            @if($puntajePIPP >= 12) background-color: #FF0000;@endif" height="20px">≤ 12 Puntos</td>
+            @if($puntajePIPP >= 12) background-color: #FF0000;@endif" height="20px">De 12 a más Puntos</td>
         </tr>
     </table>
     <br> <br> <br> <br>
