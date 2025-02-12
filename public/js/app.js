@@ -298543,7 +298543,7 @@ var render = function render() {
     }
   }, [_vm._v("mdi-flask")])], 1), _vm._v(" "), _c("v-dialog", {
     attrs: {
-      width: "800",
+      width: "900",
       scrollable: "",
       persistent: ""
     },
@@ -298600,10 +298600,35 @@ var render = function render() {
     }, [_c("strong", [_vm._v(_vm._s(_vm._f("moment")(item.FechaCreacion, "DD/MM/YYYY HH:mm")))])]), _vm._v(" "), _c("v-col", {
       attrs: {
         cols: "12",
-        sm: "10"
+        sm: "4"
       }
-    }, [_vm._v("\n                                            " + _vm._s(item.DescripcionMedicoTratante) + "\n                                            "), item.TipoServicio != null ? _c("v-chip", {
-      staticClass: "ma-2 py-0 my-0",
+    }, [_vm._v("\n                                            " + _vm._s(item.DescripcionMedicoTratante) + "\n                                        ")]), _vm._v(" "), _c("v-col", {
+      staticClass: "text-right align-self-center",
+      attrs: {
+        cols: "12",
+        sm: "3"
+      }
+    }, [_c("v-chip", {
+      staticStyle: {
+        "font-size": "9px"
+      },
+      attrs: {
+        cclass: "ma-2 px-4 text-body-2 d-flex justify-center align-center",
+        label: "",
+        outlined: "",
+        "x-small": ""
+      }
+    }, [_c("b", [_vm._v(_vm._s(item.DescripcionServicio))])])], 1), _vm._v(" "), _c("v-col", {
+      staticClass: "text-right align-self-center",
+      attrs: {
+        cols: "12",
+        sm: "3"
+      }
+    }, [item.TipoServicio != null ? _c("v-chip", {
+      staticClass: "ma-2 px-4 text-body-2 d-flex justify-center align-center",
+      staticStyle: {
+        "font-size": "11px !important"
+      },
       attrs: {
         label: "",
         "x-small": "",

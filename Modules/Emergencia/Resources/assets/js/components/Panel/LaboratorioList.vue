@@ -5,7 +5,7 @@
             <v-icon color="#f0f8ff" left>mdi-flask</v-icon>
             <!--v-icon left>mdi-history</v-icon-->
         </v-btn>
-        <v-dialog v-model="dialog" width="800" scrollable persistent>
+        <v-dialog v-model="dialog" width="900" scrollable persistent>
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-2">
                     <v-icon left>mdi-timeline</v-icon>
@@ -21,34 +21,31 @@
                         <v-timeline-item v-for="(item, index) in items" :key="item.Id || index" small>
                             <v-expansion-panels>
                                 <v-expansion-panel>
-                                    <!-- <v-expansion-panel-header>
-                                        <v-row class="pt-1">
-                                            <v-col cols="12" sm="3">
-                                                <strong>{{ item.FechaCreacion | moment("DD/MM/YYYY HH:mm") }}</strong>
-                                            </v-col>
-                                            <v-col cols="12" sm="9">
-                                                {{ item.DescripcionMedicoTratante }}
-                                            </v-col>
-                                          
-                                            <v-chip class="ma-2 py-0 my-0" v-if="item.TipoServicio != null" label
-                                                x-small :color="item.TipoServicio.Color">
-                                                <b>{{ item.TipoServicio?.Descripcion }}</b>
-                                            </v-chip>
-                                        </v-row>
-                                    </v-expansion-panel-header> -->
                                     <v-expansion-panel-header>
                                         <v-row class="pt-1">
+                                       
                                             <v-col cols="12" sm="2">
                                                 <strong>{{ item.FechaCreacion | moment('DD/MM/YYYY HH:mm') }}</strong>
                                             </v-col>
-                                            <v-col cols="12" sm="10">
+                                            <v-col cols="12" sm="4">
                                                 {{ item.DescripcionMedicoTratante }}
-                                                <v-chip class="ma-2 py-0 my-0" v-if="item.TipoServicio != null" label
-                                                    x-small :color="item.TipoServicio.Color">
+                                            </v-col>
+                                            <v-col cols="12" sm="3" class="text-right align-self-center">
+                                                <v-chip
+                                                    cclass="ma-2 px-4 text-body-2 d-flex justify-center align-center"
+                                                    label outlined x-small style="font-size: 9px;">
+                                                    <b>{{ item.DescripcionServicio }}</b>
+                                                </v-chip>
+                                            </v-col>
+                                            <v-col cols="12" sm="3" class="text-right align-self-center">
+                                                <v-chip class="ma-2 px-4 text-body-2 d-flex justify-center align-center"
+                                                    v-if="item.TipoServicio != null" label x-small
+                                                    :color="item.TipoServicio.Color" style="font-size: 11px !important;">
                                                     <b>{{ item.TipoServicio?.Descripcion }}</b>
                                                 </v-chip>
                                             </v-col>
                                         </v-row>
+
                                     </v-expansion-panel-header>
                                     <v-expansion-panel-content>
                                         <v-expansion-panels multiple>
@@ -112,8 +109,6 @@ export default {
             title: 'HISTORIAL DE ATENCIONES',
             // apiResource: '/lab/orden',
             apiResource: '/externa/atencioness',
-
-
             loading: false,
             dialog: false,
             key: null, // Declarar "key" como reactiva
@@ -127,18 +122,13 @@ export default {
                 { text: 'Resultado', value: 'Resultado' },
                 { text: 'DescripcionExamenes', value: 'DescripcionExamenes' },
                 
-          
             ],
-
             emerHospi: [2,3],
             ce: 1,
             items: [],
             loadedData: false,
-
-
         }
     },
-
    
     methods: {
    
