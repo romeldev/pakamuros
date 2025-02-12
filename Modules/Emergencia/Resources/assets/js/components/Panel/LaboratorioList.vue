@@ -66,6 +66,7 @@
                                                                     <th>RESULTADO</th>
                                                                     <th>MEDIDA</th>
                                                                     <th>VALOR REF.</th>
+                                                                    
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
