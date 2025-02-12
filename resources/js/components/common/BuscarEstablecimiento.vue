@@ -3,56 +3,23 @@
         v-model="dialog"
         persistent
         scrollable
-        width="900"
+        width="950"
     >
         <v-card>
             <v-card-title>
                 <v-icon v-if="icon" left>{{ icon }}</v-icon>
                 {{ title }} {{ form.NoMinsa? 'No Minsa': '' }}
                 <v-spacer></v-spacer>
-                <v-btn @click="closeForm()" icon>
+                <v-btn @click="closeForm()" dark fab x-small color="error">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
-                <v-row class="pt-3">
-                    <v-col cols="12">
-                        <v-row>
-                            <!-- Codigo -->
-                            <v-col cols="4">
-                                <v-text-field dense outlined
-                                    label="Codigo"
-                                    v-model="form.Codigo"
-                                    hide-details="auto"
-                                    :error="form.errors.has('Codigo')"
-                                    :error-message="form.errors.get('Codigo')"
-                                    @keyup.enter="getData()"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- Nombre -->
-                            <v-col cols="4">
-                                <v-text-field dense outlined
-                                    label="Nombre"
-                                    v-model="form.Nombre"
-                                    hide-details="auto"
-                                    :error="form.errors.has('Nombre')"
-                                    :error-message="form.errors.get('Nombre')"
-                                    @keyup.enter="getData()"
-                                    autofocus
-                                ></v-text-field>
-                            </v-col>
-                            <!-- actions -->
-                            <v-col cols="4">
-                                <v-btn-toggle dense>
-                                    <v-btn @click="getData()">
-                                        <v-icon>mdi-magnify</v-icon>
-                                    </v-btn>
 
-                                    <v-btn @click="clearForm()">
-                                        <v-icon>mdi-broom</v-icon>
-                                    </v-btn>
-                                </v-btn-toggle>
-                            </v-col>
-                            <!-- IdDepartamento -->
-                            <v-col cols="4">
+            </v-card-title>
+                <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row dense>
+                    <!-- IdDepartamento -->
+                            <v-col cols="12" sm="6" md="4">
                                 <v-autocomplete dense outlined clearable
                                     :items="meta.departamentos"
                                     label="Departamento"
@@ -66,7 +33,7 @@
                             </v-col>
 
                             <!-- IdProvincia -->
-                            <v-col cols="4">
+                            <v-col cols="12" sm="6" md="4">
                                 <v-autocomplete dense outlined clearable
                                     :items="_provincias"
                                     label="Provincia"
@@ -79,7 +46,7 @@
                             </v-col>
 
                             <!-- IdDistrito -->
-                            <v-col cols="4">
+                            <v-col cols="12" sm="6" md="4">
                                 <v-autocomplete dense outlined clearable
                                     :items="distritos"
                                     label="Distrito"
@@ -90,45 +57,78 @@
                                     :loading="loadingDistritos"
                                 ></v-autocomplete>
                             </v-col>
+                            <!-- Codigo -->
+                            <v-col cols="12" sm="6" md="4">
+                                <v-text-field dense outlined
+                                    label="Código" clearable
+                                    v-model="form.Codigo"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Codigo')"
+                                    :error-message="form.errors.get('Codigo')"
+                                    @keyup.enter="getData()"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- Nombre -->
+                            <v-col cols="8" sm="6" md="4">
+                                <v-text-field dense outlined
+                                    label="Nombre" clearable
+                                    v-model="form.Nombre"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Nombre')"
+                                    :error-message="form.errors.get('Nombre')"
+                                    @keyup.enter="getData()"
+                                    autofocus
+                                ></v-text-field>
+                            </v-col>
+                            <!-- actions -->
+                            <v-col cols="4" sm="6" md="2">
+                                <v-btn-toggle dense>
+                                    <v-btn @click="getData()" color="primary">
+                                        <v-icon color="white">mdi-magnify</v-icon>
+                                    </v-btn>
+
+                                    <v-btn @click="clearForm()" color="red">
+                                        <v-icon color="white">mdi-broom</v-icon>
+                                    </v-btn>
+                                </v-btn-toggle>
+                            </v-col>
+                            <v-col cols="12">
+                                <v-data-table dense
+                                    :headers="headers"
+                                    :items="items"
+                                    disable-sort
+                                    disable-filtering
+                                    disable-pagination
+                                    hide-default-footer
+                                    :loading="loading"
+                                    class="elevation-2 rounded mb-2 mt-2"
+                                >
+                                    <template v-slot:[`item.select`]="{ item }" >
+                                        <v-btn icon @click="selectItem(item)" title="Seleccionar">
+                                            <v-icon>mdi-cursor-pointer</v-icon>
+                                        </v-btn>
+                                    </template>
+                                </v-data-table>
+                            </v-col>
+                            <v-col cols="12" sm="2" md="2">
+                                <v-select dense outlined
+                                    v-model="itemsPerPage"
+                                    :items="[10, 25, 50, 100]"
+                                    label="Ítems por página"
+                                    hide-details="auto"
+                                    @change="getData()"
+                                ></v-select>
+                            </v-col>
+                            <v-col cols="12" sm="10" md="10">
+                                <v-pagination class="mx-auto"
+                                    v-model="page"
+                                    :length="pageCount"
+                                    total-visible="5"
+                                    @input="getData(false)"
+                                ></v-pagination>
+                            </v-col>
                         </v-row>
-                    </v-col>
-                </v-row>
-            </v-card-title>
-            <v-card-text class="pa-0">
-                <v-data-table
-                    :headers="headers"
-                    :items="items"
-                    disable-sort
-                    disable-filtering
-                    disable-pagination
-                    hide-default-footer
-                    :loading="loading"
-                    mobile-breakpoint="0"
-                >
-                    <template v-slot:[`item.select`]="{ item }" >
-                        <v-btn icon @click="selectItem(item)" title="Seleccionar">
-                            <v-icon>mdi-cursor-pointer</v-icon>
-                        </v-btn>
-                    </template>
-                </v-data-table>
             </v-card-text>
-            <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -160,8 +160,8 @@ export default {
             }),
 
             headers: [
-                { value: 'select', text: '', width: 40 },
-                { value: 'Codigo', text: 'Codigo', width: 120 },
+                { value: 'select', text: 'Seleccionar', width: 60, align: 'center' },
+                { value: 'Codigo', text: 'Código', width: 120, align: 'center' },
                 { value: 'Nombre', text: 'Nombre' },
                 { value: 'Distrito', text: 'Distrito' },
                 { value: 'Provincia', text: 'Provincia' },

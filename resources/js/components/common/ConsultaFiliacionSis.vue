@@ -5,6 +5,7 @@
             @click="openForm()"
             :loading="loading"
             v-if="ShowOpenBtn"
+            :disabled="readonly"
         >
             <v-icon small>mdi-magnify</v-icon>SIS
         </v-btn>
@@ -262,6 +263,7 @@ export default {
             type: Boolean,
             default: false
         },
+        readonly: { type: Boolean },
     },
 
     data() {
@@ -429,7 +431,7 @@ export default {
                 }
                 const {data} = await this.form.get('/buscar/filiacion-sis', {params})
                 console.log(JSON.stringify(data.filiacion));
-                
+
                 this.sisData.fill(data)
                 if(data.status) {
                     this.seguro = data.filiacion

@@ -1,5 +1,5 @@
 <template>
-  
+
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <b>DATOS DEL PACIENTE</b>
@@ -11,17 +11,18 @@
                 <v-col cols="12" sm="6">
                     <v-select dense outlined
                         :items="meta.documentos"
-                        label="Documento"
+                        label="Tipo Documento"
                         v-model="form.Paciente.CodigoDocumento"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.CodigoDocumento')"
                         :error-messages="form.errors.get('Paciente.CodigoDocumento')"
+                        :readonly="readonly"
                     ></v-select>
                 </v-col>
                 <!-- Paciente.NroDocumento -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Numero"
+                        label="N° Documento"
                         v-model="form.Paciente.NroDocumento"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.NroDocumento')"
@@ -30,6 +31,8 @@
                         @click:append="buscarPaciente()"
                         @keyup.enter="buscarPaciente()"
                         :loading="loadingPaciente"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.Nombres -->
@@ -40,6 +43,8 @@
                         hide-details="auto"
                         :error="form.errors.has('Paciente.Nombres')"
                         :error-messages="form.errors.get('Paciente.Nombres')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.Celular -->
@@ -51,6 +56,8 @@
                         hide-details="auto"
                         :error="form.errors.has('Paciente.Celular')"
                         :error-messages="form.errors.get('Paciente.Celular')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.ApellidoPaterno -->
@@ -61,6 +68,8 @@
                         hide-details="auto"
                         :error="form.errors.has('Paciente.ApellidoPaterno')"
                         :error-messages="form.errors.get('Paciente.ApellidoPaterno')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.ApellidoMaterno -->
@@ -71,6 +80,8 @@
                         hide-details="auto"
                         :error="form.errors.has('Paciente.ApellidoMaterno')"
                         :error-messages="form.errors.get('Paciente.ApellidoMaterno')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.NroHistoria -->
@@ -81,6 +92,8 @@
                         hide-details="auto"
                         :error="form.errors.has('Paciente.NroHistoria')"
                         :error-messages="form.errors.get('Paciente.NroHistoria')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.CodigoSexo -->
@@ -92,17 +105,21 @@
                         hide-details="auto"
                         :error="form.errors.has('Paciente.CodigoSexo')"
                         :error-messages="form.errors.get('Paciente.CodigoSexo')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-select>
                 </v-col>
                 <!-- Paciente.FechaNacimiento -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
                         type="date"
-                        label="FechaNacimiento"
+                        label="Fecha de Nacimiento"
                         v-model="form.Paciente.FechaNacimiento"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.FechaNacimiento')"
                         :error-messages="form.errors.get('Paciente.FechaNacimiento')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- Cita.CodigoFinanciador -->
@@ -114,15 +131,17 @@
                         hide-details="auto"
                         :error="form.errors.has('Cita.CodigoFinanciador')"
                         :error-messages="form.errors.get('Cita.CodigoFinanciador')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     >
                         <template #append-outer>
-                            <ConsultaFiliacionSis ref="ConsultaFiliacion" ShowOpenBtn @click:accept="handleConsultarFiliacion" />
+                            <ConsultaFiliacionSis ref="ConsultaFiliacion" ShowOpenBtn @click:accept="handleConsultarFiliacion" :readonly="readonly"/>
                         </template>
                     </v-select>
 
                 </v-col>
                 <!-- Cita.CodigoSeguro -->
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-select dense outlined
                         :items="_seguros"
                         label="Tipo seguro"
@@ -130,6 +149,8 @@
                         hide-details="auto"
                         :error="form.errors.has('Cita.CodigoSeguro')"
                         :error-messages="form.errors.get('Cita.CodigoSeguro')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-select>
                 </v-col>
                 <!-- Cita.NroSeguro -->
@@ -140,27 +161,33 @@
                         hide-details="auto"
                         :error="form.errors.has('Cita.NroSeguro')"
                         :error-messages="form.errors.get('Cita.NroSeguro')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- Cita.FechaVenceSeguro -->
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         type="date"
-                        label="Fecha Vencimiento"
+                        label="Fecha de Vencimiento"
                         v-model="form.Paciente.FechaVenceSeguro"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.FechaVenceSeguro')"
                         :error-messages="form.errors.get('Paciente.FechaVenceSeguro')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.Direccion -->
-                <v-col cols="12">
+                <v-col cols="12" sm="8">
                     <v-text-field dense outlined
                         label="Dirección"
                         v-model="form.Paciente.Direccion"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.Direccion')"
                         :error-messages="form.errors.get('Paciente.Direccion')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.UbigeoActual -->
@@ -173,7 +200,8 @@
                         :error-messages="form.errors.get('Paciente.UbigeoActual')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarDistrito('Actual')"
-                        readonly
+                        :clearable="clearable"
+                        :disabled="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.UbigeoReniec -->
@@ -186,7 +214,8 @@
                         :error-messages="form.errors.get('Paciente.UbigeoReniec')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarDistrito('Reniec')"
-                        readonly
+                        :clearable="clearable"
+                        :disabled="readonly"
                     ></v-text-field>
                 </v-col>
             </v-row>
@@ -207,6 +236,8 @@ export default {
     props: {
         meta: { type: Object },
         form: { type: Object },
+        readonly: { type: Boolean },
+        clearable: { type: Boolean },
     },
 
     data() {
@@ -236,7 +267,7 @@ export default {
                 item.Departamento,
             ].join(' - ')
         },
-        
+
         async buscarPaciente() {
             try {
                 this.loadingPaciente = true
@@ -277,7 +308,7 @@ export default {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al buscar el paciente')
             } finally {
-                this.loadingPaciente = false   
+                this.loadingPaciente = false
             }
         },
 

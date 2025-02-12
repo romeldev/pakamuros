@@ -165,7 +165,7 @@
                         hide-details="auto" @change="getData()"></v-select>
                 </v-col>
                 <v-col cols="12" sm="10" md="10">
-                    <v-pagination v-model="form.page" :length="pageCount" total-visible="10"
+                    <v-pagination v-model="form.page" :length="pageCount" total-visible="7"
                         @input="getData(false)"></v-pagination>
                 </v-col>
             </v-row>

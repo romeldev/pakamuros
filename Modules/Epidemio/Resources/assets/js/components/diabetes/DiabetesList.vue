@@ -4,12 +4,25 @@
             <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" clearable :crud="$can(permissions, 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="6">
+                        <v-text-field dense outlined type="search" clearable label="Buscar filtro"
+                            v-model="form.BuscarTexto" hide-details="auto" :error="form.errors.has('BuscarTexto')"
+                            :error-messages="form.errors.get('BuscarTexto')" @search="getData()" class="input-prepend">
+                            <template #prepend>
+                                <div style="width: 170px;">
+                                    <v-select dense outlined :items="filtros" label="Filtro" v-model="form.BuscarPor"
+                                        hide-details="auto" :error="form.errors.has('BuscarPor')"
+                                        :error-messages="form.errors.get('BuscarPor')"></v-select>
+                                </div>
+                            </template>
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
@@ -25,25 +38,13 @@
                             @keydown.enter="getData()"
                         ></v-text-field>
                     </v-col> -->
-                    <v-col cols="12" sm="12" md="4">
-                        <v-text-field dense outlined type="search" clearable label="Buscar filtro"
-                            v-model="form.BuscarTexto" hide-details="auto" :error="form.errors.has('BuscarTexto')"
-                            :error-messages="form.errors.get('BuscarTexto')" @search="getData()" class="input-prepend">
-                            <template #prepend>
-                                <div style="width: 170px;">
-                                    <v-select dense outlined :items="filtros" label="Filtro" v-model="form.BuscarPor"
-                                        hide-details="auto" :error="form.errors.has('BuscarPor')"
-                                        :error-messages="form.errors.get('BuscarPor')"></v-select>
-                                </div>
-                            </template>
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="4">
+
+                    <v-col cols="12" sm="6" md="4">
                         <v-autocomplete dense outlined v-model="form.Medico" :items="meta.medicoregistra" label="Médico"
                             clearable hide-details="auto" @change="getData()"></v-autocomplete>
                     </v-col>
 
-                    <v-col cols="10" md="3">
+                    <v-col cols="10" sm="6" md="3">
                         <v-select dense outlined label="Tipo" :items="['CAPTACIÓN', 'CONTROL']" v-model="form.EsControl"
                             hide-details="auto" clearable :error="form.errors.has('EsControl')"
                             :error-messages="form.errors.get('EsControl')" @change="getData()"></v-select>
@@ -104,7 +105,7 @@
                     <CDataActionsDial :hiddeDelete="item.Enviado" @click="dispatchEvent($event, item)"
                         :permissions="permissions">
                         <template #body.prepend>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="OFICIO"
+                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
                                 @click="formato(item, 'oficio')">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
@@ -112,7 +113,7 @@
                     </CDataActionsDial>
                     <v-btn fab x-small icon color="purple" @click="openRegistro(item)" :loading="form.busy"
                         :disabled="!($can(permissions, 'C') || $can(permissions, 'M'))">
-                        <v-icon>mdi-play </v-icon>
+                        <v-icon>mdi-arrow-right-bold-circle </v-icon>
                     </v-btn>
                 </template>
             </CDataTable>
@@ -132,8 +133,8 @@ export default {
     },
     data: () => ({
         apiUrl: "/epidemio/diabetes",
-        title: "EPIDEMIOLOGÍA-DIABETES",
-        icon: "mdi-clipboard-arrow-up-outline",
+        title: "DIABETES",
+        icon: "mdi-diabetes",
         permissions: "Diabetes",
         form: new Form({
             almacenId: null,
@@ -156,20 +157,20 @@ export default {
         headers: [
             { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
             { text: 'Tipo', value: 'EsControl', align: 'center' },
-            { text: 'Fecha Creación', value: 'FechaCreacion' },
+            { text: 'Fecha Creación', value: 'FechaCreacion', align: 'center' },
             { text: 'Paciente', value: 'Paciente' },
-            { text: 'N° Archivo', value: 'NroHistoriaClinica' },
-            { text: 'N° Historia Clínica', value: 'NroDocumento' },
+            { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
+            { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
             // { text: 'EESS', value: 'EESS' }, MedicoRegistra
 
 
-            { text: 'Edad', value: 'Edad' },
-            { text: 'Medico Registra', value: 'MedicoRegistra' },
-            { text: 'Progreso', value: 'Progreso' },
-            { text: 'Envio', value: 'Envio' },
+            { text: 'Edad', value: 'Edad', align: 'center' },
+            { text: 'Médico Registra', value: 'MedicoRegistra' },
+            { text: 'Progreso', value: 'Progreso', align: 'center' },
+            { text: 'Envío', value: 'Envio', align: 'center' },
 
-            { text: 'Ultima actualización', value: 'UltimaActualizacion' },
-            { text: '', value: 'actions', sortable: false, "width": "1rem" },
+            { text: 'Última actualización', value: 'UltimaActualizacion', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "1rem", align: 'center' },
         ],
         filtros: [
             { text: 'N° Cuenta', value: 'NroCuenta' },
