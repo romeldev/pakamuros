@@ -14,9 +14,19 @@ class AddEstadoToTiposCondicionTrabajoTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->table('TiposCondicionTrabajo', function (Blueprint $table) {
+        /*Schema::connection('sigh')->table('TiposCondicionTrabajo', function (Blueprint $table) {
             $table->boolean('Estado')->nullable();
-        });
+        });*/
+
+        if (Schema::connection('sigh')->hasTable('TiposCondicionTrabajo')) {
+            if (!Schema::connection('sigh')->hasColumn('TiposCondicionTrabajo', 'Estado')) {
+                Schema::connection('sigh')->table('TiposCondicionTrabajo', function (Blueprint $table) {
+                    $table->boolean('Estado')->nullable();
+                });
+            }
+        } 
+
+
         // Establece un valor específico para los registros existentes
         DB::connection('sigh')->table('TiposCondicionTrabajo')->update(['Estado' => true]);
     }

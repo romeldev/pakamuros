@@ -30,6 +30,12 @@ class ConsultorioController extends Controller
                     $query->where('IdServicio', $value);  // Filtra por el IdServicio
                 });
             })
+            ->when($request->Activo === '1', function ($q) {
+                $q->where('Activo', true); // Filtrar registros activos
+            })
+            ->when($request->Activo === '0', function ($q) {
+                $q->where('Activo', false); // Filtrar registros inactivos
+            }) 
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage?? 10);
 

@@ -10,11 +10,17 @@ class AddColumIdCondicionHisInTiposCondicionTrabajo extends Migration
 
     public function up()
     {
-        Schema::connection('sigh')->table('TiposCondicionTrabajo', function (Blueprint $table) {
+        /*Schema::connection('sigh')->table('TiposCondicionTrabajo', function (Blueprint $table) {
             $table->unsignedInteger('IdCondicionHis')->nullable();
-        });
+        });*/
 
-        
+        if (Schema::connection('sigh')->hasTable('TiposCondicionTrabajo')) {
+            if (!Schema::connection('sigh')->hasColumn('TiposCondicionTrabajo', 'IdCondicionHis')) {
+                Schema::connection('sigh')->table('TiposCondicionTrabajo', function (Blueprint $table) {
+                    $table->unsignedInteger('IdCondicionHis')->nullable();
+                });
+            }
+        }        
 
         DB::connection('sigh')->table('TiposCondicionTrabajo')->where('Descripcion','Nombrados')->update(['IdCondicionHis'=>1]);
         DB::connection('sigh')->table('TiposCondicionTrabajo')->where('Descripcion','Contratado')->update(['IdCondicionHis'=>2]);

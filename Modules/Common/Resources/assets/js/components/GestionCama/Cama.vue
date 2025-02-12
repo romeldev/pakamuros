@@ -84,7 +84,7 @@
                     class="mr-2"
                     title="Ir a la atención médica" 
                     v-if="cama.Paciente.NumeroHistoria && cama.IdCuenta"
-                    @click="goAtencionEmerHospi(cama.IdAtencion)"
+                    @click="goAtencionEmerHospi(cama)"
                     >
                     <v-avatar size="32">
                         <img src="/img/icon/medico.png">
@@ -119,8 +119,12 @@ export default {
             window.open(`/spa/enfermeria/atencion/${IdAtencion}`, '_blank')
         },
 
-        goAtencionEmerHospi(IdAtencion) {
-            window.open(`/spa/emergencia/atencion/${IdAtencion}`, '_blank')
+        goAtencionEmerHospi(cama) {                       
+            if(cama.UltimaEstancia?.LlegoAlServicio){
+                window.open(`/spa/emergencia/atencion/${cama.IdAtencion}`, '_blank')
+            }else this.$toast("info", "El Paciente todavía no ha sido recibido en el servicio");
+            
+           
         },
     }
 }

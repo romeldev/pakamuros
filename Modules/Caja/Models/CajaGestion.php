@@ -2,17 +2,13 @@
 
 namespace Modules\Caja\Models;
 
+use App\Models\ModelSIGH;
 use App\User;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
 
-class CajaGestion extends Model
+class CajaGestion extends ModelSIGH
 {
-    protected $connection   = "sqlsrv_sigh";
     protected $table        = "CajaGestion";
-    protected $dateFormat   = 'd-m-Y H:i:s';
-    //public $incrementing    = false;
-    public $timestamps      = false;
+    // protected $dateFormat   = 'd-m-Y H:i:s';
     protected $primaryKey   = "IdGestionCaja";
     protected $dates        = ["FechaApertura", "FechaCierre"];
     protected $fillable = [
@@ -54,6 +50,11 @@ class CajaGestion extends Model
     public function comprobantes ()
     {
         return $this->hasMany(CajaComprobantePago::class, 'IdGestionCaja');
+    }
+
+    public function devoluciones ()
+    {
+        return $this->hasMany(CajaDevoluciones::class, 'IdGestionCaja');
     }
 
     public function comprobantesVigentes ()

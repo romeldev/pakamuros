@@ -29,8 +29,8 @@ class ComprobanteDetalleController extends Controller
     {
         //fix pcre.backtrack_limit 1000000
         ini_set('pcre.backtrack_limit', 10000000);
+        ini_set('memory_limit', '-1');
         $query = $this->getData($request);
-        dd($query->get());
         $data = ComprobanteDetalleResource::collection($query->get())->resolve();
         $data = collect($data)->groupBy('CodigoUnificado')->toArray();
         //short by value of sum cantidad in each group
