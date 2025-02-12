@@ -6,55 +6,37 @@
             </span>
 
             <v-spacer></v-spacer>
-            <div style="width: 200px">
-                <v-select dense outlined rounded
-                    :items="tiposDrenaje"
-                    placeholder="Buscar..."
-                    hide-details="auto"
-                    append-icon="mdi-magnify"
-                    @change="handleBuscarServicio"
-                    ref="selectTipoDrenaje"
-                    return-object
-                ></v-select>
-            </div>
+            <v-row align="center" class="d-flex">
+                <v-col cols="6">
+                    <div style="width: 200px; margin-left: 200px;">
+                        <v-switch dense class="v-custom-switch" label="Si/No" hide-details="auto"></v-switch>
+                    </div>
+                </v-col>
+                <v-col cols="6" class="d-flex align-center">
+                    <div style="width: 200px; ">
+                        <v-select dense outlined rounded :items="tiposDrenaje" placeholder="Buscar..."
+                            hide-details="auto" append-icon="mdi-magnify" @change="handleBuscarServicio"
+                            ref="selectTipoDrenaje" return-object></v-select>
+                    </div>
+                </v-col>
+            </v-row>
         </v-card-subtitle>
         <v-card-text class="pa-0">
-            <v-data-table
-                dense
-                :headers="headers"
-                :items="items"
-
-                disable-filtering
-                disable-sort
-                disable-pagination
-                hide-default-footer
-            >
-                <template v-slot:[`item.Cantidad`]="{ item, index }" >
-                    <input
-                        type="number"
-                        v-model="item.Cantidad"
-                        placeholder="cantidad"
-                        :class="{
+            <v-data-table dense :headers="headers" :items="items" disable-filtering disable-sort disable-pagination
+                hide-default-footer>
+                <template v-slot:[`item.Cantidad`]="{ item, index }">
+                    <input type="number" v-model="item.Cantidad" placeholder="cantidad" :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Cantidad`)
-                        }"
-                        :title="form.errors.get(`${formKey}.${index}.Cantidad`)"
-                        :disabled="readonly"
-                    >
+                        }" :title="form.errors.get(`${formKey}.${index}.Cantidad`)" :disabled="readonly">
                 </template>
-                <template v-slot:[`item.Observacion`]="{ item, index }" >
-                    <textarea rows="1"
-                        v-model="item.Observacion"
-                        placeholder="observación"
-                        :class="{
+                <template v-slot:[`item.Observacion`]="{ item, index }">
+                    <textarea rows="1" v-model="item.Observacion" placeholder="observación" :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Observacion`)
-                        }"
-                        :title="form.errors.get(`${formKey}.${index}.Observacion`)"
-                        :disabled="readonly"
-                    ></textarea>
+                        }" :title="form.errors.get(`${formKey}.${index}.Observacion`)" :disabled="readonly"></textarea>
                 </template>
-                <template v-slot:[`item.actions`]="{ item }" >
+                <template v-slot:[`item.actions`]="{ item }">
                     <v-btn icon small @click="removeItem(item)" v-if="!readonly">
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
