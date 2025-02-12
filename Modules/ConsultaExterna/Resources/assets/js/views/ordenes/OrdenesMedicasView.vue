@@ -98,7 +98,7 @@
                 </v-col>
 
 
-                <v-col cols="7" sm="4" md="3">
+                <v-col cols="6" sm="4" md="2">
                     <!-- <v-checkbox dense clearable outlined
                         true-value="1" class="custom-checkbox"
                         false-value="0"
@@ -109,17 +109,17 @@
                         :error-messages="form.errors.get('SoloConOrdenes')"
                         @change="getData()"
                     ></v-checkbox> -->
-                    <v-switch inset dense
+                    <v-checkbox inset dense
                         true-value="1"
                         false-value="0"
-                        class="custom-checkbox ml-1 mt-1"
+                        class="custom-checkbox"
                         label="Solo Con Orden"
                         v-model="form.SoloConOrdenes"
                         hide-details="auto"
                         :error="form.errors.has('SoloConOrdenes')"
                         :error-messages="form.errors.get('SoloConOrdenes')"
                         @change="getData()"
-                    ></v-switch>
+                    ></v-checkbox>
                 </v-col>
                 <v-col cols="2" sm="2" md="2">
                     <v-btn fab small @click="getData()" :loading="loading" class="primary">
@@ -337,8 +337,10 @@ export default {
         margin-top: 0px !important;
     }
 
-    /* work with scoped */
-    /* /deep/ .v-input__prepend-outer {
+    .v-input__prepend-outer {
         margin-top: 0px !important;
-    } */
+    }
+  .custom-checkbox >>> .v-label {
+      margin-bottom: 0 !important;
+  }
 </style>
