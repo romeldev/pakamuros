@@ -1,16 +1,16 @@
 <template>
-    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="750" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-chip v-if="paciente.EsPediatricoEscala || paciente.EsAdultoEscala"
                     class="ma-2" small color="cyan" text-color="white" >
-                    {{ paciente.EsPediatricoEscala ? 'Paciente Pediátrico' : 'Paciente Adulto' }}
+                    {{ paciente.EsPediatricoEscala ? 'Paciente Pediátrico' : 'Paciente Adulto' }} ({{ paciente.edadEscalaTexto }}) - {{ paciente.ApellidosNombres }}
                     <!-- - {{ paciente.edadEscala }} -->
                 </v-chip>
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="closeForm()">
+                <v-btn dark fab x-small absolute right color="error" style="right: 20px;top: 16px;" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
@@ -44,7 +44,7 @@
                                 <!-- Campos de la subescala -->
                                 <v-row v-for="campo in camposList[subescala.IdSubescala]" :key="campo.IdCampo">
                                     <v-col cols="12">
-                                        <v-select
+                                        <v-autocomplete
                                             dense outlined
                                             :label="campo.Descripcion"
                                             :items="valoresCampoList[campo.IdCampo] || []"
@@ -52,13 +52,15 @@
                                             :readonly="readonly"
                                             v-model="form.Subescalas[subescala.IdSubescala]?.Campos[campo.IdCampo]"
                                             hide-details="auto"
-                                            :error="form.errors.has(`Subescalas.${subescala.IdSubescala}.Campos`)"
-                                            :error-messages="form.errors.get(`Subescalas.${subescala.IdSubescala}.Campos`)"
-                                        ></v-select>
+                                            :error="invalidFields[subescala.IdSubescala] && invalidFields[subescala.IdSubescala][campo.IdCampo]"
+                                            :error-messages="invalidFields[subescala.IdSubescala] && invalidFields[subescala.IdSubescala][campo.IdCampo] ? 'Este campo es obligatorio' : ''"
+                                        ></v-autocomplete>
                                     </v-col>
                                 </v-row>
 
-                                <!-- Comentario para la subescala -->
+                                <!-- Comentario para la subescala
+                                            :error="form.errors.has(`Subescalas.${subescala.IdSubescala}.Campos`)"
+                                            :error-messages="form.errors.get(`Subescalas.${subescala.IdSubescala}.Campos`)"-->
                                 <v-row>
                                     <v-col>
                                         <v-text-field
@@ -78,7 +80,7 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <label><strong>Paciente:</strong> {{ paciente.ApellidosNombres }} - {{ paciente.edadEscalaTexto }}</label>
+                <!-- <label> - {{ paciente.edadEscalaTexto }}</label> -->
                 <v-spacer></v-spacer>
                 <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving" :disabled="loadingForm">Crear</v-btn>
                 <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving" :disabled="loadingForm">Actualizar</v-btn>
@@ -101,6 +103,7 @@ export default {
             icon: 'mdi-ruler',
             title: 'ESCALAS',
             dialog: false,
+            invalidFields: {},
             saving: false,
             loading: false,
             apiResource: '/enfermeria/escaladetalle',
@@ -269,6 +272,32 @@ export default {
         ...mapActions('repo/escalas', [
             'getEscalas', // Acción para cargar las escalas
         ]),
+        validateAllFields() {
+            this.invalidFields = {}; // Reiniciar el estado de campos inválidos
+            const missingFields = [];
+
+            for (const subescala of this.subescalasFiltradas) {
+                const subescalaId = subescala.IdSubescala;
+                this.invalidFields[subescalaId] = {}; // Inicializar el objeto para la subescala
+
+                for (const campo of this.camposList[subescalaId]) {
+                    const campoId = campo.IdCampo;
+                    if (!this.form.Subescalas[subescalaId]?.Campos[campoId]) {
+                        // Marcar el campo como inválido
+                        this.invalidFields[subescalaId][campoId] = true;
+
+                        // Obtener el nombre del campo para el mensaje de error
+                        const campoName = campo.Descripcion || `Campo ${campoId}`;
+                        missingFields.push(`Subescala ${subescalaId}, ${campoName}`);
+                    } else {
+                        // Marcar el campo como válido
+                        this.invalidFields[subescalaId][campoId] = false;
+                    }
+                }
+            }
+
+            return missingFields.length === 0 ? true : missingFields;
+        },
         inicializarSubescalas() {
 
             this.form.Subescalas = {};
@@ -346,6 +375,12 @@ export default {
             try {
                 this.saving = true;
 
+                // Validar que todos los campos dinámicos estén seleccionados
+                const allFieldsSelected = this.validateAllFields();
+                if (Array.isArray(allFieldsSelected)) {
+                    this.$toast("error", `Faltan los siguientes campos: ${allFieldsSelected.join(", ")}`);
+                    return; // Detener el envío si falta algún campo
+                }
                 // Enviar los datos al backend
                 const method = this.action === 'edit' ? 'PUT' : (this.action === 'delete' ? 'DELETE' : 'POST');
                 const url = method === 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdEscalaAtencion}`;

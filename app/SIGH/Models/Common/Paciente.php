@@ -290,6 +290,7 @@ class Paciente extends ModelSIGH
         $model->IdDistritoNacimiento = $distritoNacimiento ? $distritoNacimiento->IdDistrito : null;
         $model->IdDistritoDomicilio = $distritoDomicilio ? $distritoDomicilio->IdDistrito : null;
         $model->IdPaisDomicilio = Pais::PERU;
+        $model->IdPaisNacimiento = Pais::PERU;
         $model->Imagen = $data['imagen'];
         $model->Firma = $data['firma'];
 

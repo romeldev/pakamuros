@@ -33,8 +33,8 @@ class EscalaAtencionRequest extends FormRequest
             'Subescalas' => 'required|array',
             'Subescalas.*.Comentario' => 'nullable|string',
             'Subescalas.*.Puntaje' => 'required',
-            'Subescalas.*.Campos' => 'nullable|array',
-            'Subescalas.*.Campos.*' => 'nullable',
+            'Subescalas.*.Campos' => 'required|array',
+            'Subescalas.*.Campos.*' => 'required',
         ];
 
         return $rules;

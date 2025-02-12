@@ -57,7 +57,7 @@
                 </v-col>
 
 
-                <v-col cols="8" sm="6" md="2">
+                <v-col cols="6" sm="6" md="2">
                     <v-checkbox dense
                         class="custom-checkbox"
                         true-value="1"
@@ -215,8 +215,8 @@ export default {
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
-                // { text: 'Fecha Nacimiento', value: 'FechaNac' },
-                // { text: 'Tipo Paciente', value: 'TipoPaciente' },
+                { text: 'Fecha Nacimiento', value: 'FechaNac' },
+                { text: 'Tipo Paciente', value: 'TipoPaciente' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 { text: 'Consultorio Actual', value: 'ServicioActual' },

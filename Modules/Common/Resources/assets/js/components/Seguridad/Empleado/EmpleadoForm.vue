@@ -116,22 +116,20 @@
                         </v-row>
                     </v-col>
 
-
-
-                    <!-- Telefono -->
-                    <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense outlined
-                            label="Telefono"
-                            v-model="form.Telefono"
+                    <v-col cols="12" sm="6" md="3">
+                        <v-autocomplete dense outlined
+                            label="Pais"
+                            :items="meta.paises"
+                            v-model="form.pais"
                             hide-details="auto"
-                            :error="form.errors.has('Telefono')"
-                            :error-messages="form.errors.get('Telefono')"
+                            :error="form.errors.has('pais')"
+                            :error-messages="form.errors.get('pais')"
                             :readonly="readonly"
                             :clearable="clearable"
-                        ></v-text-field>
+                        ></v-autocomplete>
                     </v-col>
                     <!-- Correo -->
-                    <v-col cols="12" sm="6" md="4">
+                    <v-col cols="12" sm="6" md="5">
                         <v-text-field dense outlined
                             label="Correo"
                             v-model="form.Correo"
@@ -142,15 +140,15 @@
                             :clearable="clearable"
                         ></v-text-field>
                     </v-col>
-                    <!-- FechaNacimiento -->
+
+                    <!-- Telefono -->
                     <v-col cols="12" sm="6" md="4">
                         <v-text-field dense outlined
-                            type="date"
-                            label="F.Nacimiento"
-                            v-model="form.FechaNacimiento"
+                            label="Teléfono"
+                            v-model="form.Telefono"
                             hide-details="auto"
-                            :error="form.errors.has('FechaNacimiento')"
-                            :error-messages="form.errors.get('FechaNacimiento')"
+                            :error="form.errors.has('Telefono')"
+                            :error-messages="form.errors.get('Telefono')"
                             :readonly="readonly"
                             :clearable="clearable"
                         ></v-text-field>
@@ -167,6 +165,19 @@
                             :readonly="readonly"
                             :clearable="clearable"
                         ></v-autocomplete>
+                    </v-col>
+                    <!-- FechaNacimiento -->
+                    <v-col cols="12" sm="6" md="4">
+                        <v-text-field dense outlined
+                            type="date"
+                            label="F. Nacimiento"
+                            v-model="form.FechaNacimiento"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaNacimiento')"
+                            :error-messages="form.errors.get('FechaNacimiento')"
+                            :readonly="readonly"
+                            :clearable="clearable"
+                        ></v-text-field>
                     </v-col>
                     <!-- IdTipoEmpleado -->
                     <v-col cols="12" sm="6" md="4">
@@ -195,7 +206,7 @@
                         ></v-select>
                     </v-col>
                     <!-- regimen -->
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12" sm="6" md="4">
                         <v-autocomplete dense outlined
                             label="Regimen Laboral" clearable
                             :items="meta.RegimenLaboral"
@@ -209,7 +220,7 @@
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdCondicionTrabajo -->
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12" sm="6" md="4">
                         <v-select dense outlined clearbale
                             :items="filteredCondiciones"
                             label="Condición Laboral"
@@ -379,6 +390,7 @@ export default {
                 IdCondicionTrabajo: null,
                 IdTipoDestacado: null,
                 EsActivo: true,
+                pais: null,
 
                 //Usuario:
                 Usuario: null,
@@ -390,6 +402,7 @@ export default {
                 Roles: [],
                 Cargos: [],
                 LugaresTrabajo: [],
+                paises: [],
 
 
                 EsMedico: false,
@@ -471,6 +484,7 @@ export default {
                     this.form.ApellidoPaterno = data.data.ApellidoPaterno
                     this.form.ApellidoMaterno = data.data.ApellidoMaterno
                     this.form.FechaNacimiento = data.data.FechaNacimiento
+                    this.form.pais = data.data.IdPaisNacimiento
 
                     this.form.Firma = data.data.Firma
                     this.form.Imagen = data.data.Imagen
