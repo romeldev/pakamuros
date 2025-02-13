@@ -1,105 +1,107 @@
 <template>
-    <v-card width="500" class="mx-auto mt-5" outlined>
-      <v-card-title>
-        Imprime Formato HIS
+        <div class="pa-4">
+            <v-card outlined class="mx-auto elevation-2 justify-center" width="550">
+                <v-card-title>
+        <v-icon left>mdi-file</v-icon>
+        IMPRIME FORMATO HIS
         <v-spacer></v-spacer>
       </v-card-title>
-
-      <v-card-text>
-        <v-row class="mt-1">
-          <!-- IdMedico -->
-          <v-col cols="12">
-            <v-autocomplete
-              outlined
-              dense
-              :items="meta.medicos"
-              v-model="form.IdMedico"
-              label="Médico"
-              hide-details="auto"
-              :error="form.errors.has('IdMedico')"
-              :error-messages="form.errors.get('IdMedico')"
-              :loading="loadingMeta"
-            ></v-autocomplete>
-          </v-col>
-          <!-- IdServicio -->
-          <v-col cols="12">
-            <v-autocomplete
-              outlined
-              dense
-              :items="meta.servicios"
-              v-model="form.IdServicio"
-              label="Servicio CE"
-              hide-details="auto"
-              :error="form.errors.has('IdServicio')"
-              :error-messages="form.errors.get('IdServicio')"
-              :loading="loadingMeta"
-            ></v-autocomplete>
-          </v-col>
-          <!-- Turno -->
-          <v-col cols="12">
-            <v-select
-              outlined
-              dense
-              :items="turnos"
-              v-model="form.Turno"
-              label="Turno"
-              hide-details="auto"
-              :error="form.errors.has('Turno')"
-              :error-messages="form.errors.get('Turno')"
-              @change="changeTurno()"
-            ></v-select>
-          </v-col>
-          <!-- Fecha -->
-          <v-col cols="12" md="6">
-            <v-text-field
-              outlined
-              dense
-              type="datetime-local"
-              v-model="form.FechaInicio"
-              label="Fecha"
-              hide-details="auto"
-              :error="form.errors.has('FechaInicio')"
-              :error-messages="form.errors.get('FechaInicio')"
-            ></v-text-field>
-          </v-col>
-          <v-col cols="12" md="6">
-            <v-text-field
-              outlined
-              dense
-              type="datetime-local"
-              v-model="form.FechaFin"
-              label="Inicio"
-              hide-details="auto"
-              :error="form.errors.has('FechaFin')"
-              :error-messages="form.errors.get('FechaFin')"
-            ></v-text-field>
-          </v-col>
-          <!--v-col cols="12" md="6" class="py-0">
-            <v-checkbox label="Agregar Procedimientos"
-                      hide-details="auto"
-                      v-model="form.procedimientos">
-            </v-checkbox>
-          </v-col>
-          <v-col cols="12" md="6" class="py-0">
-            <v-checkbox label="Agregar Órdenes Médicas"
+      <v-divider class="ma-0"></v-divider>
+                <v-card-text>
+                    <v-row dense>
+                    <!-- IdMedico -->
+                    <v-col cols="12">
+                        <v-autocomplete
+                        outlined
+                        dense
+                        :items="meta.medicos"
+                        v-model="form.IdMedico"
+                        label="Médico"
                         hide-details="auto"
-                        v-model="form.ordenes">
-            </v-checkbox>
-          </v-col-->
-          <v-col cols="12" md="6" class="py-0">
-            <v-checkbox label="Agregar Triaje"
-                    hide-details="auto"
-                    v-model="form.triaje">
-            </v-checkbox>
-          </v-col>
-        </v-row>
-      </v-card-text>
-    
-      <v-card-actions>
-        <v-spacer></v-spacer>
-        <v-btn class="primary" @click="generateReport()">GENERAR</v-btn>
-      </v-card-actions>
-    </v-card>
+                        :error="form.errors.has('IdMedico')"
+                        :error-messages="form.errors.get('IdMedico')"
+                        :loading="loadingMeta"
+                        ></v-autocomplete>
+                    </v-col>
+                    <!-- IdServicio -->
+                    <v-col cols="12">
+                        <v-autocomplete
+                        outlined
+                        dense
+                        :items="meta.servicios"
+                        v-model="form.IdServicio"
+                        label="Consultorio CE"
+                        hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
+                        :loading="loadingMeta"
+                        ></v-autocomplete>
+                    </v-col>
+                    <!-- Turno -->
+                    <v-col cols="12">
+                        <v-select
+                        outlined
+                        dense
+                        :items="turnos"
+                        v-model="form.Turno"
+                        label="Turno"
+                        hide-details="auto"
+                        :error="form.errors.has('Turno')"
+                        :error-messages="form.errors.get('Turno')"
+                        @change="changeTurno()"
+                        ></v-select>
+                    </v-col>
+                    <!-- Fecha -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field
+                        outlined
+                        dense
+                        type="datetime-local"
+                        v-model="form.FechaInicio"
+                        label="Fecha"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaInicio')"
+                        :error-messages="form.errors.get('FechaInicio')"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field
+                        outlined
+                        dense
+                        type="datetime-local"
+                        v-model="form.FechaFin"
+                        label="Inicio"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaFin')"
+                        :error-messages="form.errors.get('FechaFin')"
+                        ></v-text-field>
+                    </v-col>
+                    <!--v-col cols="12" md="6" class="py-0">
+                        <v-checkbox label="Agregar Procedimientos"
+                                hide-details="auto"
+                                v-model="form.procedimientos">
+                        </v-checkbox>
+                    </v-col>
+                    <v-col cols="12" md="6" class="py-0">
+                        <v-checkbox label="Agregar Órdenes Médicas"
+                                    hide-details="auto"
+                                    v-model="form.ordenes">
+                        </v-checkbox>
+                    </v-col-->
+                    <v-col cols="12" sm="12" md="12" class="d-flex justify-start">
+                        <v-checkbox label="Agregar Triaje"
+                                hide-details="auto" class="custom-checkbox"
+                                v-model="form.triaje">
+                        </v-checkbox>
+                    </v-col>
+                    <v-col cols="12" sm="12" md="12" class="d-flex justify-end">
+                        <v-spacer></v-spacer>
+                        <v-btn class="primary" :block="$vuetify.breakpoint.smAndDown" @click="generateReport()"><v-icon left>mdi-file</v-icon>GENERAR</v-btn>
+                    </v-col>
+                    </v-row>
+                </v-card-text>
+            </v-card>
+        </div>
 </template>
 
 <script>
@@ -254,5 +256,8 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
 </style>

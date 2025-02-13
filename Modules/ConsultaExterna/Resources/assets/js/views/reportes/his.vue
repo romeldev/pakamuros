@@ -1,5 +1,6 @@
 <template>
-    <v-card outlined class="mx-auto mt-5 elevation-2 justify-center" width="550">
+    <div class="pa-4">
+        <v-card outlined class="mx-auto elevation-2 justify-center" width="550">
       <v-card-title>
         <v-icon left>mdi-file</v-icon>
         IMPRIME FORMATO HIS - CE
@@ -100,6 +101,7 @@
         </v-row>
       </v-card-text>
     </v-card>
+    </div>
 </template>
 
 <script>
