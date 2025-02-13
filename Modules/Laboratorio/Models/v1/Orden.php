@@ -114,6 +114,18 @@ class Orden extends ModelBase
             'IdAreaLaboratorio' // Local key on examenes table...
         );
     }
+    public function pruebas()
+    {
+        return $this->hasManyThrough(
+            Prueba::class,  // Modelo de destino (Pruebas)
+            Examen::class,  // Modelo intermedio (Examenes)
+            'IdOrdenLaboratorio', // Clave foránea en Examen (que lo relaciona con OrdenesLaboratorio)
+            'IdExamen', // Clave foránea en Pruebas (que lo relaciona con Examen)
+            'IdOrdenLaboratorio', // Clave primaria local en OrdenesLaboratorio
+            'IdExamen' // Clave primaria local en Examen
+        );
+    }
+
 
     public function fuenteFinanciamiento()
     {
@@ -468,7 +480,7 @@ class Orden extends ModelBase
         // $orden = new Orden();
         $orden = [];
         $esExterna = $cuenta->OrdenExterna;
-        $servicio = $esExterna && $ordenMed ? $ordenMed->servicio : $cuenta->servicioIngreso;
+        $servicio = $esExterna ? $cuenta->servicioIngreso : $ordenMed->servicio;
         $generaPago = $cuenta->tipoFinanciamiento->GeneraReciboPago;
         $estado = $generaPago ? 'Pendiente Pago' : 'Ingresado';
         $orden['TipoReferencia'] = $generaPago ? 'N° Boleta' : 'N° Orden';
@@ -480,8 +492,8 @@ class Orden extends ModelBase
         $orden['DireccionDomicilio'] = $paciente->DireccionDomicilio;
         $orden['Sexo'] = $paciente->Sexo->Descripcion;
         $orden['Edad'] = $paciente->EdadText;
-        $orden['IdMedicoTratante'] = $esExterna && $ordenMed ? $ordenMed->idMedicoReceta : null;
-        $orden['DescripcionMedicoTratante'] = $esExterna && $ordenMed ? $ordenMed->medico->empleado->ApellidosNombres : null;
+        $orden['IdMedicoTratante'] = $esExterna ? null : $ordenMed->idMedicoReceta;
+        $orden['DescripcionMedicoTratante'] = $esExterna ? null : $ordenMed->medico->empleado->ApellidosNombres;
         $orden['IdTomaMuestra'] = $IdTomaMuestra;
         $orden['IdTipoSeguro'] = $cuenta->idFuenteFinanciamiento;
         $orden['TipoSeguro'] = $cuenta->fuenteFinanciamiento->Descripcion;
@@ -495,7 +507,7 @@ class Orden extends ModelBase
         $orden['id_atencion'] = $IdCuenta;
         $orden['empleado_id'] = auth()->id();
         $orden['IdUsuarioReg'] = auth()->id();
-        $orden['IdReceta'] = !$esExterna && $ordenMed ? $IdOrden : null;
+        $orden['IdReceta'] = $esExterna ? null : $IdOrden;
         $orden['EstadoImpresion'] = 'No Impreso';
         $orden['EsExterna'] = $esExterna;
         $orden['examenes'] = [];
