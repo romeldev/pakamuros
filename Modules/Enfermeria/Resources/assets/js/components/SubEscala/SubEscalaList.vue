@@ -47,13 +47,13 @@
                                                     Ver
                                                 </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)">
+                                    <v-list-item @click="clickCrud('edit', item)" v-if="item.IdSubescala > 20">
                                         <v-list-item-title class="success--text">
                                                     <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                                     Editar
                                                 </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item)">
+                                    <v-list-item @click="clickCrud('delete', item)" v-if="item.IdSubescala > 20">
                                         <v-list-item-title class="error--text">
                                                     <v-icon small class="error--text" left>mdi-delete</v-icon>
                                                     Eliminar

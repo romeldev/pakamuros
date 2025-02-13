@@ -107,122 +107,122 @@
                             </v-list-item>
                             <v-list-item v-if="paciente.EsAdultoEscala && item.IdEscala === 1" @click="generateDownton(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Downton
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Downton
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="paciente.EsPediatricoEscala && item.IdEscala === 1" @click="generateHumpty(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Humpty Dumpty
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Humpty Dumpty
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="paciente.EsAdultoEscala && item.IdEscala === 2" @click="generateNorton(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Norton
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Norton
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="paciente.EsPediatricoEscala && item.IdEscala === 2" @click="generateBraden(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Braden Q
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Braden Q
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 3" @click="generateAldrete(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Aldrete
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Aldrete
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 4" @click="generateBPS(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de BPS
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - BPS
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 5" @click="generateGlasgow(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Glasgow
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Glasgow
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 6" @click="generateSteward(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Steward
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Steward
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 7" @click="generateApgar(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Apgar
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Apgar
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 8" @click="generateSilverman(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Silverman
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Silverman
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 9" @click="generateCapurro(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Capurro
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Capurro
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 10" @click="generateEcog(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Ecog
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Ecog
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 11" @click="generateBromage(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Bromage
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Bromage
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 12" @click="generateRamsay(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Ramsay
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Ramsay
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 13" @click="generateRichmond(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Richmond
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Richmond
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 14" @click="generateEva(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala Análoga Visual
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - EVA
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 15" @click="generateMaddox(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de Maddox
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - Maddox
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 16" @click="generateLPP(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala de LPP en UCI
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - LPP en UCI
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 17" @click="generatePIPP(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala PIPP
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - PIPP
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="item.IdEscala === 18" @click="generateTiss(item)">
                                 <v-list-item-title class="primary--text">
-                                    <v-icon small class="primary--text" left>mdi-file-chart-check</v-icon>
-                                    Escala TISS-28
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - TISS-28
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item )" v-if="!readMode && !item.FechaCierre">

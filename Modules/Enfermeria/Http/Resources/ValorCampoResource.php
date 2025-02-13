@@ -17,6 +17,8 @@ class ValorCampoResource extends JsonResource
         return [
             'IdValorCampo' => $this->IdValorCampo,
             'IdCampo' => $this->IdCampo,
+            'Idsubescala' => $this->relaConCampo->Idsubescala,
+            'nombreSubescala' => $this->relaConCampo->nombreSubescala,
             // 'nombreCampo' => $this->campo->Descripcion ?? null,
             'nombreCampo' => $this->relaConCampo->Descripcion ?? null,
             'nombreEscala' => $this->relaConCampo->subescalaCampo->Descripcion ?? null,

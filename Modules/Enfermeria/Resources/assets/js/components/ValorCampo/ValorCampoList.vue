@@ -49,13 +49,13 @@
                                                     Ver
                                                 </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)">
+                                    <v-list-item @click="clickCrud('edit', item)" v-if="[257, 259, 261, 263].includes(item.IdValorCampo) || item.IdValorCampo > 344">
                                         <v-list-item-title class="success--text">
                                                     <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                                     Editar
                                                 </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item)">
+                                    <v-list-item @click="clickCrud('delete', item)" v-if="item.IdValorCampo > 344">
                                         <v-list-item-title class="error--text">
                                                     <v-icon small class="error--text" left>mdi-delete</v-icon>
                                                     Eliminar
@@ -106,7 +106,7 @@ export default {
             items: [],
             page: 1,
             pageCount: 0,
-            itemsPerPage: 25,
+            itemsPerPage: 100,
             pageOptions: [10, 25, 50, 100],
         };
     },

@@ -47,13 +47,13 @@
                                                     Ver
                                                 </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)">
+                                    <v-list-item @click="clickCrud('edit', item)" v-if="item.Id > 18">
                                         <v-list-item-title class="success--text">
                                                     <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                                     Editar
                                                 </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item)">
+                                    <v-list-item @click="clickCrud('delete', item)" v-if="item.Id > 18">
                                         <v-list-item-title class="error--text">
                                                     <v-icon small class="error--text" left>mdi-delete</v-icon>
                                                     Eliminar
@@ -93,6 +93,7 @@ export default {
 
 
             headers: [
+                { text: "ID", value: "Id", width: 40, align: "center" },
                 { text: "Código", value: "Codigo", width: 100, align: "center" },
                 { text: "Descripción", value: "Descripcion", align: "center" },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
