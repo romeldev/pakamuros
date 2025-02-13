@@ -5,63 +5,67 @@ namespace App\SIGH\Models\Common;
 use Carbon\Carbon;
 use NumberFormatter;
 use App\Models\ModelSIGH;
+use Modules\Firma\Models\Doc;
 use Modules\SISPRO\Models\Fua;
 use App\SIGH\Models\Maestra\Edad;
+use Modules\His\Models\HisAtencion;
 use App\SIGH\Negocios\ReglasComunes;
 use App\SIGH\Models\Maestra\Gravedad;
 use App\SIGH\Models\Maestra\TipoAlta;
+use Modules\Emergencia\Models\Triaje;
+use Modules\His\Models\OtraActividad;
 use App\SIGH\Models\Enfermeria\Visita;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\SISPRO\Models\FuaAtencion;
 use App\SIGH\Models\SIS\SISFuaAtencion;
 use Modules\Common\Models\AtencionFile;
+use Modules\Laboratorio\Models\v1\Area;
 use Modules\Common\Models\Interconsulta;
-use Modules\Common\Models\SolicitudProcedimiento;
-use Modules\ConsultaExterna\Models\AdmisionDiagnostico;
-use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
-use Modules\Emergencia\Models\HistoriaEmergencia;
-use Modules\Emergencia\Models\Triaje;
 use Modules\Epidemio\Models\EpiPaciente;
+use Modules\Laboratorio\Models\v1\Orden;
+use App\SIGH\Models\Maestra\EstadoCuenta;
+use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Enfermeria\Models\SignoVital;
 use Modules\Farmacia\Models\FarmPreVenta;
+use Modules\Laboratorio\Models\v1\Examen;
+use Modules\Laboratorio\Models\v1\Prueba;
 use App\SIGH\Models\Maestra\CondicionAlta;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\TipoReferencia;
+use Modules\Refcon\Models\Contrareferencia;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\DestinoAtencion;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Facturacion\ServicioPago;
 use Modules\Enfermeria\Models\NotaEnfermeria;
+use Modules\Reporte\Traits\ReporteHistoriaCe;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Maestra\EstadoFacturacion;
+use Modules\Emergencia\Models\EvolucionActual;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use Modules\Common\Models\SolicitudProcedimiento;
+use Modules\Emergencia\Models\HistoriaEmergencia;
+use Modules\Laboratorio\Models\v1\ExamenPlantilla;
 use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
-use App\SIGH\Models\Maestra\EstadoCuenta;
+use Modules\ConsultaExterna\Models\AdmisionDiagnostico;
 use Modules\Refcon\Models\Solicitud as SolicitudRefcon;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
+use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
-use Modules\Enfermeria\Models\SignoVital;
-use App\SIGH\Models\Maestra\TipoServicio;
-use Modules\Emergencia\Models\EvolucionActual;
 use Modules\Enfermeria\Models\EscalaAtencion;
-use Modules\Enfermeria\Models\EscalaCaidaCabecera;
-use Modules\Firma\Models\Doc;
-use Modules\His\Models\HisAtencion;
-use Modules\His\Models\OtraActividad;
-use Modules\Refcon\Models\Contrareferencia;
-use Modules\Reporte\Traits\ReporteHistoriaCe;
 
 class Atencion extends ModelSIGH
 {
@@ -234,6 +238,17 @@ class Atencion extends ModelSIGH
             (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
         ]);
     }
+
+    //    public function examen()
+    //     {
+    //         return $this->belongsTo(Examen::class, 'IdAtencion', 'id_atencion');
+    //     }
+    public function Orden()
+    {
+        return $this->belongsTo(Orden::class, 'id_atencion', 'IdAtencion');
+    }
+
+
 
     public function contrareferencia()
     {
