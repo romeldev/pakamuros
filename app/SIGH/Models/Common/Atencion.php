@@ -184,6 +184,11 @@ class Atencion extends ModelSIGH
         'IdCuenta',
     ];
 
+    public static function findByIdCuenta($value)
+    {
+        return self::where('IdCuentaAtencion', $value)->first();
+    }
+
     public function getIdCondicionMaternaSisAttribute()
     {
         switch ($this->idCondicionMaterna) {

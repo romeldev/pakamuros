@@ -177,6 +177,18 @@ class Fua extends ModelSISPRO {
         'IdResponsableFinal' => 'integer',
     ];
 
+    public static function findByLoteCorrelativo($value)
+    {
+        $parts = explode('-', $value);
+        if(count($parts)==2) {
+            $lote = (int) $parts[0];
+            $correlativo = (int) $parts[1];
+
+            return Fua::where('Lote', $lote)->where('Correlativo', $correlativo)->first();
+        }
+        return null;
+    }
+
     public function getTituloAttribute()
     {
         return "FUA {$this->Numero}";

@@ -1,18 +1,13 @@
 <?php
 
-use Illuminate\Http\Request;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| is assigned the "api" middleware group. Enjoy building your API!
-|
-*/
+Route::prefix('facturacion')->middleware('auth:sanctum')->group(function() {
 
-Route::middleware('auth:api')->get('/facturacion', function (Request $request) {
-    return $request->user();
+    Route::get('common', 'CommonController@index');
+
+    Route::apiResource('valorizaciones', 'ValorizacionController')
+        ->parameters(['valorizaciones' => 'valorizacion']);
+
+    Route::get('valorizaciones/buscar/productos', 'ValorizacionController@buscarProductos');
+    Route::post('valorizaciones/calculate/recurso', 'ValorizacionController@calculateRecurso');
 });

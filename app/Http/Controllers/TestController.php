@@ -3,7 +3,6 @@ namespace App\Http\Controllers;
 
 use App\Core\DBase;
 use App\Core\JPKTool;
-use App\Models\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
@@ -13,7 +12,7 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\OrigenAtencion;
-use App\SIGH\Models\Maestra\TipoServicio as MaestraTipoServicio;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\AuditoriaReniec;
@@ -32,6 +31,9 @@ use Modules\Refcon\Models\Estab;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
 use Faker\Factory as Faker;
+use Modules\Facturacion\Models\Valorizacion;
+use Modules\Facturacion\Services\ValorizacionAtencionService;
+use Modules\Facturacion\Services\ValorizacionFuaService;
 use Modules\Firma\Models\Firma;
 use Modules\Reporte\Models\ReporteRecetaFarmacia;
 
@@ -61,34 +63,37 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        $mpdf = new \Mpdf\Mpdf();
-        $fonts = $mpdf->getFontFamilies();
-        dd($fonts);
+        // $atencion = Atencion::query()
+        //     ->has('RecetasFarm')
+        //     ->has('RecetasServ')
+        //     ->has('Procedimientos')
+        //     ->orderBy('FechaIngreso', 'desc')
+        //     ->first();
+        $atencion = Atencion::query()
+            ->where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+            ->whereYear('FechaIngreso', '2024')
+            ->whereMonth('FechaIngreso', '11')
+            ->has('RecetasFarm')
+            ->has('RecetasServ')
+            ->has('Procedimientos')
+            ->orderBy('FechaIngreso', 'desc')
+            ->first();
+        dd($atencion->toArray());
 
-        // dd(EstadoSolicitud::all()->toArray());
-        // dd(TipoDocumento::all()->toArray());
-        // dd(Especialidad::all()->toArray());
-        // dd(MotivoReferencia::all()->toArray());
-        // dd(CondicionPaciente::all()->toArray());
-        // dd(CalificacionReferencia::all()->toArray());
-        // dd(TipoTransporte::all()->toArray());
-        // dd(Colegio::all()->toArray());
-        // dd(Profesion::with('Colegio')->get()->toArray());
-        // dd(TipoSexo::get()->toArray());
-        // dd(TipoSeguro::get()->toArray());
-        // dd(Financiador::with('tiposSeguro')->get()->toArray());
-        // dd(UnidadTiempo::get()->toArray());
-        // dd(TipoAtencioTipoEnvion::get()->toArray());
-        // dd(TipoEnvio::get()->toArray());
-        // dd(TipoRegistro::get()->toArray());
-        // dd(TipoDx::get()->toArray());
-        // dd(CatalogoDiagnostico::limit(10)->get()->toArray());
-        // dd(CatalogoMedicamento::limit(10)->get()->toArray());
-        // dd(CatalogoServicio::limit(10)->get()->toArray());
+        $valorizacion = ValorizacionAtencionService::calculate($atencion->IdAtencion);
+        dd($valorizacion);
 
-        // $this->devAtencionCeFull();
-        $this->atencionesParaContrareferencias();
-        // $this->recetaUnicaMedicamentos();
+
+        $fua = Fua::query()
+            ->has('FuaInsumos')
+            ->has('FuaMedicamentos')
+            ->has('FuaProcedimientos')
+            ->orderBy('FechaRegistro', 'desc')
+            ->first();
+
+        $valorizacion = ValorizacionFuaService::calculate($fua->IdFua);
+
+        dd($valorizacion);
     }
 
     public function atencionesParaContrareferencias()

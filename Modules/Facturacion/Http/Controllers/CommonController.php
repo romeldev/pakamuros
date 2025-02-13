@@ -5,7 +5,10 @@ namespace Modules\Facturacion\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\Facturacion\Models\EstadoValorizacion;
 use Modules\Facturacion\Models\FuenteFinanciamiento;
+use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Facturacion\Models\Valorizacion;
 
 class CommonController extends Controller
 {
@@ -30,6 +33,16 @@ class CommonController extends Controller
     public function getMetaEstadoCuenta(){
         $data['fuenteFinanciamiento'] = FuenteFinanciamiento::where('esActivo',1)
                                                         ->displaySelectEstadoCuenta();
+        return response()->json($data);
+    }
+
+
+    public function getMetaValorizacionForm($request)
+    {
+        // $data['financiamientos'] = TipoFinanciamiento::where('activo', true)->displaySelect();
+        $data['tiposRecursos'] = Valorizacion::tiposRecursos();
+        $data['estados'] = EstadoValorizacion::displaySelect();
+
         return response()->json($data);
     }
 }

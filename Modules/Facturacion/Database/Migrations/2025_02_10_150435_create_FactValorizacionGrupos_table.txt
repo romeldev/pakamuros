@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateFactValorizacionGruposTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::connection('sigh')->create('FactValorizacionGrupos', function (Blueprint $table) {
+            $table->id('IdGrupo');
+            $table->foreignId('IdValorizacion')->constrained('FactValorizaciones', 'IdValorizacion');
+            $table->string('Descripcion');
+            $table->integer('Orden')->nullable();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::connection('sigh')->dropIfExists('FactValorizacionGrupos');
+    }
+}

@@ -1,0 +1,2 @@
+"use strict";(self["webpackChunkpakamuros_app"]=self["webpackChunkpakamuros_app"]||[]).push([[579],{7579:function(u,n,a){a.r(n),a.d(n,{default:function(){return c}});var r=function(){var u=this,n=u._self._c;return n("div",[u._v("unauthorized")])},e=[],t={},l=t,p=a(1656),s=(0,p.A)(l,r,e,!1,null,null,null),c=s.exports}}]);
+//# sourceMappingURL=579.66e0dbe6.js.map
