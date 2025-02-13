@@ -72,6 +72,20 @@ class Prueba extends ModelBase
         return $value ? trim($value) : null;
     }
 
+    protected $appends = ['valor_referencia', 'color_resultado'];
+
+    public function getValorReferenciaAttribute()
+    {
+        return $this->valorReferencialFormateado();
+    }
+
+    public function getColorResultadoAttribute()
+    {
+        return $this->validarResultado($this->paciente ?? null);
+    }
+
+
+
     public function validarResultado($paciente)
     {
 
@@ -117,7 +131,7 @@ class Prueba extends ModelBase
         return $clss;
     }
 
-    private function switchValidarRes($tipValRef, $result, $min, $max)
+    public function switchValidarRes($tipValRef, $result, $min, $max) // cambie private por public 
     {
         $clss = "black--text";
         switch ($tipValRef) {
