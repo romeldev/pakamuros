@@ -7,6 +7,8 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\GradoInstruccion;
+//use Composer\Cache;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Parametro;
 use Modules\Epidemio\Events\SaveDiabetesEvent;
@@ -160,16 +162,33 @@ class Seguimiento extends ModelBase
 
     public function getToken()
     {
-        $body = [
-            "client_id" => Parametro::findKey('CDC_DIABETES.ClientId'),
-            "client_secret" => Parametro::findKey('CDC_DIABETES.ClientSecret'),
-            "grant_type" => Parametro::findKey('CDC_DIABETES.GrantType'),
-        ];
-        $url = Parametro::findKey('CDC_DIABETES.UrlAuth');
-        $resp = Http::post($url, $body);
-        if ($resp->failed()) throw new \Exception((string) $resp->json());
-        if (!$resp['token_type'] || !$resp['access_token']) throw new \Exception((string) $resp->json());
-        return $resp->json();
+              
+        return Cache::remember('cdc_diabetes_token', now()->addSeconds(Cache::get('cdc_diabetes_token_ttl', 0) - 60), function (){
+
+            $body = [
+                "client_id" => Parametro::findKey('CDC_DIABETES.ClientId'),
+                "client_secret" => Parametro::findKey('CDC_DIABETES.ClientSecret'),
+                "grant_type" => Parametro::findKey('CDC_DIABETES.GrantType'),
+            ];
+            $url = Parametro::findKey('CDC_DIABETES.UrlAuth');
+            $resp = Http::post($url, $body);
+            
+            if ($resp->failed()) {
+                throw new \Exception((string) $resp->json());
+            }
+
+            /*if (!$resp['token_type'] || !$resp['access_token']) {
+                throw new \Exception((string) $resp->json());
+            }*/
+            if (!isset($resp['token_type'], $resp['access_token'], $resp['expires_in'])) {
+                throw new \Exception("Respuesta de la API inválida: " . json_encode($resp->json()));
+            }
+            //Guardar el tiempo de expiración en caché -- expresado en segundos
+            Cache::put('cdc_diabetes_token_ttl', $resp['expires_in'], now()->addSeconds($resp['expires_in']));
+
+            return $resp->json();
+
+        }); 
     }
 
     public function sendCaptacionEvent($event = 'registrar')
@@ -276,13 +295,15 @@ class Seguimiento extends ModelBase
             $body['hash'] = $this->HashResponse;
             $event = 'actualizar';
         }
-        $auth = $this->getToken();
+        $auth = $this->getToken();   
+        
         $url = Parametro::findKey('CDC_DIABETES.UrlService') . "/$event";
         $data = ["data" => [$body]];
+      
         $resp = Http::withHeaders([
             'Authorization' => $auth['token_type'] . ' ' . $auth['access_token'],
         ])->post($url, $data);
-
+        
         $dataResp = $resp->json();
         if (!isset($dataResp)) {
             $this->ApiResponse = json_encode("Error en la respuesta del servidor CDC");
