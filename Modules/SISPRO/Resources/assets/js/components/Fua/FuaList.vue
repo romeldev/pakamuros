@@ -266,12 +266,12 @@ export default {
                 { text: 'Correlativo', value: 'Correlativo', align: 'center' },
                 { text: 'Servicio', value: 'CodigoPrestacion', align: 'center' },
                 { text: 'Periodo', value: 'Periodo', align: 'center' },
+                { text: 'Cuenta', value: 'Cuentas', align: 'center' },
                 { text: 'Mes', value: 'Mes', align: 'center' },
                 { text: 'Asegurado', value: 'Asegurado' },
                 { text: 'Fecha Creación', value: 'FechaRegistro', align: 'center' },
                 { text: 'Digitador', value: 'Digitador' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Cuenta', value: 'Cuentas', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 

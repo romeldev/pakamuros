@@ -82,6 +82,7 @@
                         :error="form.errors.has('Responsable.IdEspecialidad')"
                         :error-messages="form.errors.get('Responsable.IdEspecialidad')"
                         :readonly="readonly"
+                        :clearable="clearable"
                     ></v-autocomplete>
                 </v-col>
 
@@ -93,6 +94,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Responsable.Rne')"
                         :error-messages="form.errors.get('Responsable.Rne')"
+                        :clearable="clearable"
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
@@ -100,7 +102,7 @@
                 <!-- EsEgresado -->
                 <v-col cols="12" sm="6" md="4">
                     <v-checkbox dense outlined
-                        clearable
+                        class="custom-checkbox"
                         label="Es egresado"
                         :true-value="0"
                         :false-value="1"
@@ -122,10 +124,14 @@ export default {
         form: { type: Object },
         meta: { type: Object },
         readonly: { type: Boolean, default: false },
+        clearable: { type: Boolean, default: false },
     },
 }
 </script>
 
-<style>
+<style scoped>
+  .custom-checkbox >>> .v-label {
+      margin-bottom: 0 !important;
+  }
 
 </style>

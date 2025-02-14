@@ -26,8 +26,8 @@
                 </template>
 
                 <template v-slot:[`item.Actions`]="{ item, index }">
-                    <v-btn small icon v-if="!readonly">
-                        <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
+                    <v-btn small icon :disabled="readonly">
+                        <v-icon color="error" @click="removeItem(item, index)" small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -54,12 +54,12 @@ export default {
 
             headers: [
                 { text: 'Ordenar', value: 'Sort', width: 100, align: 'center' },
-                { text: 'Numero', value: 'NumeroDx', width: 100, align: 'center' },
-                { text: 'Codigo', value: 'CodigoDx', width: 100, align: 'center' },
-                { text: 'Descripcion', value: 'Descripcion' },
+                { text: 'Número', value: 'NumeroDx', width: 100, align: 'center' },
+                { text: 'Código', value: 'CodigoDx', width: 100, align: 'center' },
+                { text: 'Descripción', value: 'Descripcion' },
                 { text: 'Tipo', value: 'TipoDPR', width: 100, align: 'center' },
                 { text: 'I/E', value: 'TipoIE', width: 100, align: 'center' },
-                { text: '', value: 'Actions', width: 60, align: 'center' },
+                { text: 'Acciones', value: 'Actions', width: 60, align: 'center' },
             ],
         }
     },

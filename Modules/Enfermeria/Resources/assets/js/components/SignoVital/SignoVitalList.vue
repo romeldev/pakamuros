@@ -14,7 +14,7 @@
                 v-if="!readMode && !tieneAlta"
                 :disabled="!itemsLoaded"
             >
-                <v-icon small left>mdi-plus</v-icon> Nuevo
+                <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
