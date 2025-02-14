@@ -7,16 +7,15 @@
 
             <v-spacer></v-spacer>
             <v-row align="center" class="d-flex">
-                <v-col cols="6">
-                    <div style="width: 200px; margin-left: 200px;">
-                        <v-switch dense class="v-custom-switch" label="Si/No" hide-details="auto"></v-switch>
-                    </div>
+                <v-col cols="6" sm="7" class="d-flex justify-end align-center">
+                    <v-switch dense class="v-custom-switch" label="SI/NO" hide-details="auto"
+                     v-model="switchActivo" style="max-width: 200px;"></v-switch>
                 </v-col>
-                <v-col cols="6" class="d-flex align-center">
-                    <div style="width: 200px; ">
+                <v-col cols="6" sm="5">
+                    <div style="width: 200px;">
                         <v-select dense outlined rounded :items="tiposDrenaje" placeholder="Buscar..."
                             hide-details="auto" append-icon="mdi-magnify" @change="handleBuscarServicio"
-                            ref="selectTipoDrenaje" return-object></v-select>
+                            ref="selectTipoDrenaje" return-object  :disabled="!switchActivo"></v-select>
                     </div>
                 </v-col>
             </v-row>
@@ -77,6 +76,7 @@ export default {
 
     data() {
         return {
+            switchActivo: false,  // Por defecto, el buscador estará desactivado
             headers: [
                 { text: 'Drenaje', value: 'Descripcion' },
                 { text: 'Cantidad', value: 'Cantidad', width: 100 },

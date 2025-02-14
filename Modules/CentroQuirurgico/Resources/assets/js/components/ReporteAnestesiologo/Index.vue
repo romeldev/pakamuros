@@ -112,7 +112,7 @@
                         </v-col>
 
                         <!-- Grafica -->
-                        <v-col cols="12" sm="6">
+                        <!-- <v-col cols="12" sm="6">
                             <v-btn-toggle dense>
                                 <v-btn :class="{ 'primary': !!form.Grafica }">
                                     GRAFICA
@@ -129,7 +129,7 @@
                                 v-if="form.errors.has('Grafica')"
                                 v-html="form.errors.get('Grafica')"
                             ></div>
-                        </v-col>
+                        </v-col> -->
 
                         <!-- Balance -->
                         <v-col cols="12" sm="6">

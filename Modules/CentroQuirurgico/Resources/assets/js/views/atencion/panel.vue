@@ -7,11 +7,7 @@
                         <v-icon>mdi-arrow-left-bold</v-icon>
                     </v-btn>
 
-                     <v-chip class="mr-3" small
-                        color="white"
-                        label
-                        title="cuenta"
-                    >
+                    <v-chip class="mr-3" small color="white" label title="cuenta">
                         <v-icon left>
                             mdi-cash
                         </v-icon>
@@ -25,29 +21,27 @@
                     <span>({{atencion.ServicioIngreso }})</span>
 
                     <v-spacer></v-spacer>
+                    <SignoVital :IdAtencion="atencion.IdAtencion" ref="SignoVital" />
+                    <v-btn v-if="_estancias.length < 2" large depressed class="ml-5"
+                        @click="goGraficaSV(_estancias[0])">
+                        <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
+                        <span class="hidden-sm-and-down">Gráfica</span>
+                    </v-btn>
+
                 </v-col>
             </v-row>
         </v-card-subtitle>
 
-        <v-bottom-navigation dense
-            v-model="btnNav"
-            color="cqx"
-        >
+        <v-bottom-navigation dense v-model="btnNav" color="cqx">
             <template v-for="(menu, key ) in menus">
-                <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
-                    @click="navigateTo(menu.path)"
-                >
+                <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`" @click="navigateTo(menu.path)">
                     <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
                 </v-btn>
 
                 <v-tooltip :key="`tooltop-${key}`" bottom v-else>
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn
-                            v-bind="attrs"
-                            v-on="on"
-                            @click="navigateTo(menu.path)"
-                        >
+                        <v-btn v-bind="attrs" v-on="on" @click="navigateTo(menu.path)">
                             <v-icon>{{ menu.icon }}</v-icon>
                         </v-btn>
                     </template>
@@ -65,12 +59,22 @@
 
 <script>
 import { mapState } from 'vuex'
+//import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue';
+import SignoVital from '../../components/ReporteAnestesiologo/SignoVitalForm.vue'
+
+
+
 export default {
+    components: {
+       
+        SignoVital,
+    },
     data() {
         return {
             btnNav: null,
             drawer: false,
             group: null,
+            estanciasX : [],
 
             menus: [
                 { text: 'Filiación', path: 'cqx.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
@@ -85,6 +89,7 @@ export default {
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
+        this.estanciasX = structuredClone(this.estancias)
     },
 
     methods: {
@@ -97,17 +102,30 @@ export default {
                 this.$router.replace({ name: path })
             }
         },
+        goGraficaSV(estancia) {
+            let IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion
+            const path = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}`
+            window.open(path, '_blank')
+        },
     },
 
     computed: {
         ...mapState({
             atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
+            emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
         }),
 
         tieneAlta() {
             return false
         },
+        _estancias() {
+            if (this.emerHosp) {
+                this.estanciasX = this.estanciasX || []; // Si es undefined, lo inicializa como un array vacío
+                this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia);
+            }
+            return (this.estanciasX || []).filter(estancia => estancia.TieneSignos > 0);
+        }
     },
     
     watch: {

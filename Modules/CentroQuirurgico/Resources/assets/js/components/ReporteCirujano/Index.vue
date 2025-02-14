@@ -11,27 +11,27 @@
                         <v-col cols="12">
                             <v-row align="center">
                                 <!-- Título -->
-                                <v-col cols="4" class="d-flex align-center gap-2 ma-0 pa-0  ">
-                                    <span class="black--text text-caption ml-5" style="white-space: nowrap;">DIAGNÓSTICO
+                                <v-col cols="4"  sm="4" class="d-flex align-center   pa-4   ">
+                                    <span class="black--text text-caption ml-5" >DIAGNÓSTICO
                                         PRE SOP:</span>
-                                    <v-sheet class="pa-1 rounded-lg text-center mt-0 ml-4" color="grey lighten-3"
-                                        elevation="1" style="width: auto; min-width: 80px; height: 30px;">
-                                        {{ resultado }}
+                                    <v-sheet class=" rounded-lg text-center mt-0 ml-4" color="grey lighten-3"
+                                        elevation="1" style="width: auto; min-width: 100px; height: 30px;">
+                                        {{ }}
                                     </v-sheet>
                                 </v-col>
-                                <v-col cols="4" class="d-flex align-center gap-2 ma-0 pa-0">
+                                <v-col cols="4"  sm="4" class="d-flex align-center   pa-4">
                                     <span class="black--text text-caption ml-5">CIRUGIA PROPUESTA:</span>
-                                    <v-sheet class="pa-1 rounded-lg text-center mt-0 ml-4" color="grey lighten-3"
-                                        elevation="1" style="width: auto; min-width: 80px; height: 30px;">
+                                    <v-sheet class=" rounded-lg text-center mt-0 ml-4" color="grey lighten-3"
+                                        elevation="1" style="width: auto; min-width: 100px; height: 30px;">
                                         {{ resultado }}
                                     </v-sheet>
                                 </v-col>
-                                <v-col cols="4" class="d-flex align-center gap-2 ma-0 pa-0" style="flex-wrap: wrap;">
+                                <v-col cols="4"  sm="4" class="d-flex align-center   pa-4" >
                                     <span class="black--text text-caption ml-5">
                                         DIAGNÓSTICO POST SOP:
                                     </span>
-                                    <v-sheet class="pa-1 rounded-lg text-center mt-0 ml-4" color="grey lighten-3"
-                                        elevation="1" style="width: auto; min-width: 80px; height: 30px;">
+                                    <v-sheet class=" rounded-lg text-center mt-0 ml-4" color="grey lighten-3"
+                                        elevation="1" style="width: auto; min-width: 100px; height: 30px;">
                                         {{ resultado }}
                                     </v-sheet>
                                 </v-col>
@@ -51,7 +51,7 @@
                                 <v-col cols="4" class="d-flex align-center gap-2 ma-0 pa-0  ">
                                     <span class="black--text text-caption ml-5" style="white-space: nowrap;">CIRUJIA REALIZADA:</span>
                                     <v-sheet class="pa-1 rounded-lg text-center mt-0 ml-4" color="grey lighten-3"
-                                        elevation="1" style="width: auto; min-width: 80px; height: 30px;">
+                                        elevation="1" style="width: auto; min-width: 100px; height: 30px;">
                                         {{ resultado }}
                                     </v-sheet>
                                 </v-col>
@@ -132,7 +132,7 @@
                 Firmar
             </v-btn>
 
-            <v-btn color="info" @click="generateDoc()" v-if="!form.IdDocumento" :loading="generating">
+            <v-btn color="info" @click="generateDoc()" v-if="!form.IdDocumento" :loading="generating" :disabled="!form.TieneMuestraQuirurgica">
                 Generar
             </v-btn>
             <v-btn color="info" @click="showDoc()" v-if="form.IdDocumento" :loading="generating">

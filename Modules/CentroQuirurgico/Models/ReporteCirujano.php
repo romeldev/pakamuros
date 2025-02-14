@@ -7,7 +7,7 @@ use Modules\Firma\Traits\Documentable;
 
 class ReporteCirujano extends ModelBase
 {
-    use Documentable;
+   //use Documentable;
 
     protected $table = 'cqx_reportes_cirujano';
 

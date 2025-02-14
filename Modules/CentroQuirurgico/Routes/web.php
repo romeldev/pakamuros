@@ -48,7 +48,11 @@ Route::prefix('cqx')->group(function () {
     Route::get('/programaciones/buscar/cuentas', [ProgramacionController::class, 'buscarCuentas']);
     Route::get('/programaciones/buscar/solicitudes-sop', [ProgramacionController::class, 'buscarSolicitudesSop']);
     Route::get('/programaciones/generar/reporte', [ProgramacionController::class, 'generarReporte']);
-
+    
+    Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
+        'signos-vitales' => 'signoVital'
+    ]); 
+    Route::get('grafica-sv', 'ReporteAnestesiologoController@graficaSv');
 
     Route::apiResource('programaciones', 'ProgramacionController')->parameters([
         'programaciones' => 'programacion'
