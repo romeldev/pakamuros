@@ -1,25 +1,36 @@
 <template>
     <v-dialog v-model="showModal" width="50rem" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
-            <v-fab-transition>
-                <v-btn color="error" fab small dark top right absolute @click="close()">
+            <v-card-title>
+                <v-icon left>mdi-printer-pos-cog</v-icon>
+                <template v-if="$vuetify.breakpoint.xsOnly">
+                    RECONECCIÓN DE IMPRESORA
+                </template>
+                <template v-else>
+                    FORMULARIO DE RECONECCIÓN DE IMPRESORA
+                </template>
+                <v-spacer></v-spacer>
+                <!-- <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn> -->
+                <v-btn dark x-small fab absolute right @click="close()" color="error" style="right: 20px;top: 16px;" title="Cerrar">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
-            </v-fab-transition>
-            <v-card-title>FORMULARIO DE RECONECCIÓN DE IMPRESORA</v-card-title>
-            <v-card-text>
-                <v-row dense>
+            </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row dense justify="center">
                     <v-col cols="12">
                         <v-text-field dense outlined hide-details="auto" label="NOMBRE DE EQUIPO EN RED"
                             v-model="form.hostname" placeholder="HGJ0563" :error-messages="form.errors.get('hostname')"
                             clearable />
                     </v-col>
-                    <v-col cols="12">
+                    <v-col cols="12" sm="6">
                         <v-text-field dense outlined hide-details="auto" label="USUARIO DE ACCESO EN RED"
                             v-model="form.user" placeholder="HJAEN\Test" :error-messages="form.errors.get('user')"
                             clearable />
                     </v-col>
-                    <v-col cols="12">
+                    <v-col cols="12" sm="6">
                         <v-text-field dense outlined hide-details="auto" label="CONTRASEÑA DE ACCESO EN RED"
                             v-model="form.password" placeholder="PEPAPIG1411"
                             :append-icon="form.showPassword ? 'mdi-eye' : 'mdi-eye-off'"
@@ -27,12 +38,17 @@
                             @click:append="form.showPassword = !form.showPassword"
                             :error-messages="form.errors.get('password')" clearable />
                     </v-col>
+                    <v-col cols="12" sm="8" md="6" class="d-flex justify-center">
+                        <v-btn color="success" @click="fetchShared" dense :loading="form.busy" block>
+                            <v-icon>mdi-magnify</v-icon> LISTAR IMPRESORAS COMPARTIDAS</v-btn>
+
+                    </v-col>
                     <v-col cols="12">
-                        <v-btn color="success" @click="fetchShared" :loading="form.busy" block>LISTAR IMPRESORAS
-                            COMPARTIDAS</v-btn>
-                        <v-data-table dense show-select item-key="name" :headers="headers" :items-per-page="-1"
-                            :loading="form.busy" :items="shared" v-model="form.printers"
-                            :footer-props="{ 'items-per-page-options': [-1], }">
+                        <v-data-table dense show-select item-key="name" :headers="headers"
+                            :items-per-page="-1" :loading="form.busy" :items="shared"
+                            v-model="form.printers"  disable-sort hide-default-footer
+                            :footer-props="{ 'items-per-page-options': [-1], }"
+                            class="elevation-2 rounded mt-2">
                         </v-data-table>
                     </v-col>
                 </v-row>
