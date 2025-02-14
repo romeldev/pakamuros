@@ -210,9 +210,9 @@ export default {
         }
     },
 
-    beforeDestroy() {
-        this.finishSocket()
-    },
+    // beforeDestroy() {
+    //     this.finishSocket()
+    // },
 
     methods: {
 
