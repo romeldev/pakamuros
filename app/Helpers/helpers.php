@@ -410,9 +410,10 @@ function Asc($string)
     return ord($string);
 }
 
-function param($key)
+function param($key, $default=null)
 {
-    return Modules\Common\Models\Parametro::findKey($key);
+    $value = Modules\Common\Models\Parametro::findKey($key);
+    return trim($value) === '' ? $default : $value;
 }
 
 function logoApp()
