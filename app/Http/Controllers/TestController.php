@@ -35,6 +35,7 @@ use Modules\Facturacion\Models\Valorizacion;
 use Modules\Facturacion\Services\ValorizacionAtencionService;
 use Modules\Facturacion\Services\ValorizacionFuaService;
 use Modules\Firma\Models\Firma;
+use Modules\Firma\Services\FirmaPeruService;
 use Modules\Reporte\Models\ReporteRecetaFarmacia;
 
 use Modules\Refcon\Models\Maestro\CalificacionReferencia;

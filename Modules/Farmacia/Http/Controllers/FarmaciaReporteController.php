@@ -387,6 +387,8 @@ class FarmaciaReporteController extends Controller
             ->download('SALDO ALMACEN' . Carbon::now() . '.xlsx');
     }
     public function getSaldoDetallado($request){
+        $queryAlm = isset($request->almacenId) ? " AND farmMovimiento.idAlmacenDestino = $request->almacenId " : "";
+        $queryAlmJoin = isset($request->almacenId) ? " INNER JOIN farmMovimiento ON farmMovimientoDetalle.MovNumero = farmMovimiento.MovNumero AND farmMovimientoDetalle.MovTipo = farmMovimiento.MovTipo " : "";
         $data = DB::connection("sqlsrv_sigh")->table('farmSaldoDetallado as sd')
                             ->join('FactCatalogoBienesInsumos as cbi', 'cbi.IdProducto','=','sd.idproducto')
                             ->join('farmAlmacen as fa','fa.idAlmacen','=','sd.idAlmacen')
@@ -397,15 +399,17 @@ class FarmaciaReporteController extends Controller
                                     DB::raw("STUFF(
                                         (
                                             SELECT DISTINCT '; ' + REPLACE(RegistroSanitario, ' ', '')
-                                            FROM farmMovimientoDetalle 
-                                            WHERE idProducto = sd.idProducto 
+                                            FROM farmMovimientoDetalle ".
+                                            $queryAlmJoin.
+                                            "WHERE idProducto = sd.idProducto
                                                 AND Lote = sd.Lote
                                                 AND FechaVencimiento = sd.FechaVencimiento
                                                 AND IdTipoSalidaBienInsumo = sd.IdTipoSalidaBienInsumo
-                                                AND MovTipo = 'E'
-                                                AND RegistroSanitario IS NOT NULL 
-                                                AND RegistroSanitario <> 'null'
-                                            FOR XML PATH(''), TYPE
+                                                AND farmMovimientoDetalle.MovTipo = 'E'
+                                                AND RegistroSanitario IS NOT NULL
+                                                AND RegistroSanitario <> 'null'".
+                                                $queryAlm .
+                                            "FOR XML PATH(''), TYPE
                                         ).value('.', 'NVARCHAR(MAX)'), 1, 2, '') as RegistroSanitario"),
                                     'fa.descripcion',
                                     DB::raw('CAST(sd.Cantidad AS decimal(10, 2)) as Cantidad'),
@@ -432,7 +436,7 @@ class FarmaciaReporteController extends Controller
 
     public function reporteSaldoDetallado(Request $request){
         return $this->getSaldoDetallado($request)->paginate($request->itemsPerPage);
-                        
+
     }
 
     public function reporteSaldoDetalladoExcel(Request $request){
