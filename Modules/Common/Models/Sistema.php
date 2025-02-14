@@ -186,6 +186,13 @@ class Sistema extends ModelSIGH {
         $this->updateValue('HISMINSA.ACTUALIZARPAQUETE', $request->ActualizarPaquete);
         $this->updateValue('HISMINSA.ELIMINARDX', $request->EliminarDx);
     }
+    
+    public function saveFirma($request)
+    {
+        $this->updateValue('FIRMA.CLIENT_ID', $request->ClientId);
+        $this->updateValue('FIRMA.CLIENT_SECRET', $request->ClientSecret);
+        $this->updateValue('FIRMA.TOKEN_URL', $request->TokenUrl);
+    }
 
     public function getLogosAttribute()
     {
@@ -313,6 +320,16 @@ class Sistema extends ModelSIGH {
             'ConsultarPeriodo' => $this->getValue('HISMINSA.CONSULTARPERIODO'),
             'ActualizarPaquete' => $this->getValue('HISMINSA.ACTUALIZARPAQUETE'),
             'EliminarDx' => $this->getValue('HISMINSA.ELIMINARDX'),
+        ];
+    }
+
+
+    public function getFirmaAttribute()
+    {
+        return (object)[
+            'ClientId' => $this->getValue('FIRMA.CLIENT_ID'),
+            'ClientSecret' => $this->getValue('FIRMA.CLIENT_SECRET'),
+            'TokenUrl' => $this->getValue('FIRMA.TOKEN_URL'),
         ];
     }
 
