@@ -1,153 +1,166 @@
 <template>
-    <v-card outlined elevation="0" class="m-2">
-      <v-card-title class="pb-1">
-        <v-row>
-            <v-col cols="12" class="d-flex">
-                
-                <v-icon left>{{ icon }}</v-icon>{{ title }}
-                <v-spacer></v-spacer>
-                <v-btn color="success" class="mr-2" small rounded @click="exportExcel()">
-                    <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
-                </v-btn>
-                <v-btn color="primary" small rounded @click="getData()">
-                    <v-icon left>mdi-magnify</v-icon>
-                    Buscar
-                </v-btn>
-            </v-col>
-        </v-row>
-        </v-card-title>
-        <v-card-text class="py-1 px-0">
-        <v-row class="px-3">
+    <v-card elevation="0">
+        <v-card-subtitle>
+            <fieldset>
+                <legend>
+                <v-row dense>
+                    <v-col cols="auto">
+                        <v-chip small label outlined>
+                            <v-icon left small>{{ icon }}</v-icon>
+                                {{ title }}
+                        </v-chip>
+                        <!-- <v-btn text small class="font-weight-bold font-custom control-label"
+                            :color="isVisible ? 'error' : 'primary'"
+                            @click="toggleVisibility"
+                            dark>
 
-            <v-col cols="12" md="4">
-                <v-text-field dense outlined clearable 
-                    type="search" placeholder="Buscar filtro"
-                    v-model="form.BuscarTexto" 
-                    hide-details="auto" 
-                    :error="form.errors.has('BuscarTexto')"
-                    :error-messages="form.errors.get('BuscarTexto')" 
-                    @keyup.enter="getData()">
+                            <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
+                        </v-btn> -->
+                    </v-col>
+                    <v-spacer></v-spacer>
+                        <v-col cols="auto" class="d-flex flex-column flex-sm-row">
+                            <v-spacer></v-spacer>
+                            <v-btn :block="$vuetify.breakpoint.smAndDown" dark color="#107D42" small @click="exportExcel()">
+                                <v-icon left> mdi-microsoft-excel </v-icon>Exportar
+                            </v-btn>
+                        </v-col>
+                </v-row>
+            </legend>
+            <v-row dense v-if="isVisible">
 
-                    <template #prepend>
-                        <v-select dense outlined
-                            style="min-width: 200px; transform: translateY(-6px);"
-                            :items="filtros" 
-                            placeholder="Filtro" 
-                            v-model="form.BuscarPor" 
-                            hide-details="auto"
-                            :error="form.errors.has('BuscarPor')" 
-                            :error-messages="form.errors.get('BuscarPor')"
-                            @search="getData()">
-                        </v-select>
+                <v-col cols="12" sm="6" md="4" class="mb-n2">
+                    <v-text-field dense outlined clearable
+                        type="search" label="Buscar filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
+                        @keyup.enter="getData()">
 
-                    </template>
-                </v-text-field>
-            </v-col>
+                        <template #prepend>
+                            <v-select dense outlined
+                                style="min-width: 140px; transform: translateY(-8px);"
+                                :items="filtros"
+                                label="Filtro"
+                                v-model="form.BuscarPor"
+                                hide-details="auto"
+                                :error="form.errors.has('BuscarPor')"
+                                :error-messages="form.errors.get('BuscarPor')"
+                                @search="getData()">
+                            </v-select>
 
-            <v-col class="col-md-4 col-lg-3">
-                <v-autocomplete dense outlined clearable
-                    :items="meta.serviciosTriaje"
-                    label="Servicio Ingreso"
-                    placeholder="Servicio Ingreso"
-                    v-model="form.IdServicio"
-                    hide-details="auto"
-                    class="input-prepend"
-                    @change="getData()"
+                        </template>
+                    </v-text-field>
+                </v-col>
+                <v-col cols="12" sm="6" md="3">
+                    <v-select
+                        v-model="form.IdTipoAtencion"
+                        :items="meta.tiposAtencion"
+                        hide-details="auto"
+                        label="Tipo Atención"
+                        outlined dense clearable
+                        @change="getData()"
                     >
-                </v-autocomplete>
-            </v-col>
-            <v-col md="1">
-                <v-text-field
-                    v-model="form.Sistolica"
-                    hide-details="auto"
-                    label="Sistólica"
-                    placeholder="Sistólica"
-                    outlined
-                    dense
-                    @keyup.enter="getData()"
+                    </v-select>
+                </v-col>
+                <v-col cols="5" sm="3" md="2">
+                    <v-text-field
+                        v-model="form.Sistolica"
+                        hide-details="auto"
+                        label="Sistólica"
+                        outlined dense
+                        @keyup.enter="getData()"
+                        >
+                    </v-text-field>
+                </v-col>
+                <v-col cols="2" sm="1" md="1" class="d-flex align-center justify-center">
+                    <span style="font-size: 1.6rem; font-weight: bold;">/</span>
+                </v-col>
+                <v-col cols="5" sm="3" md="2">
+                    <v-text-field
+                        v-model="form.Diasistolica"
+                        hide-details="auto"
+                        label="Diastólica"
+                        outlined dense
+                        @keyup.enter="getData()"
                     >
-                </v-text-field>
-            </v-col>
-            <v-col cols="1" class="d-flex align-center justify-center p-0" style="max-width: 30px;">
-                <span style="font-size: 1.2rem; font-weight: bold;">/</span>
-            </v-col>
-            <v-col md="1">
-                <v-text-field
-                    v-model="form.Diasistolica"
-                    hide-details="auto"
-                    label="Diastólica"
-                    placeholder="Diastólica"
-                    outlined
-                    dense
-                    @keyup.enter="getData()"
-                >
-                </v-text-field>
-            </v-col>
-            <v-col md="2">
-                <v-select
-                    v-model="form.IdTipoAtencion"
-                    :items="meta.tiposAtencion"
-                    hide-details="auto"
-                    label="Tipo Atención"
-                    outlined
-                    dense
-                    clearable
-                    @change="getData()"
-                >
-                </v-select>
-            </v-col>
-
-            <v-col class="col-md-6 col-lg-2">
-                <v-text-field clearable
-                    v-model="form.FechaDesde" 
-                    type="date" 
-                    value-format="yyyy-MM-dd" 
-                    format="dd/MM/yyyy" 
-                    label="Fecha Inicio" 
-                    hide-details dense
-                    outlined
-                    @keyup.enter="getData()"
+                    </v-text-field>
+                </v-col>
+                <v-col cols="6" sm="5" md="3">
+                    <v-autocomplete dense outlined clearable
+                        :items="meta.serviciosTriaje"
+                        label="Servicio Ingreso"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        class="input-prepend"
+                        @change="getData()"
+                        >
+                    </v-autocomplete>
+                </v-col>
+                <v-col cols="6" sm="5" md="3">
+                    <v-text-field clearable
+                        v-model="form.FechaDesde"
+                        type="date"
+                        value-format="yyyy-MM-dd"
+                        format="dd/MM/yyyy"
+                        label="Fecha Inicio"
+                        hide-details dense
+                        outlined
+                        @keyup.enter="getData()"
                     ></v-text-field>
-            </v-col>
-            <v-col class="col-md-2 col-lg-2">
-                <v-text-field clearable 
-                    v-model="form.FechaHasta" 
-                    type="date" 
-                    value-format="yyyy-MM-dd" 
-                    format="dd/MM/yyyy" 
-                    label="Fecha Fin" 
-                    hide-details 
-                    dense
-                    @keyup.enter="getData()"
-                    outlined></v-text-field>
-            </v-col>
-        </v-row>
-        <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-            hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">
+                </v-col>
+                <v-col cols="10" sm="5" md="3">
+                    <v-text-field clearable
+                        v-model="form.FechaHasta"
+                        type="date"
+                        value-format="yyyy-MM-dd"
+                        format="dd/MM/yyyy"
+                        label="Fecha Fin"
+                        hide-details dense
+                        @keyup.enter="getData()"
+                        outlined>
+                    </v-text-field>
+                </v-col>
+                <v-col cols="2" sm="2" md="2">
+                    <v-btn color="primary" small fab @click="getData()">
+                        <v-icon>mdi-magnify</v-icon>
+                    </v-btn>
+                </v-col>
+            </v-row>
+            </fieldset>
+        </v-card-subtitle>
+        <v-card-text>
+            <v-row>
+                <v-col cols="12">
+                    <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+                        hide-default-footer :items-per-page="itemsPerPage" density="compact" class="elevation-2 rounded">
 
-            <template v-slot:[`item.ApellidosNombre`]="{ item }">
-                {{ item.ApellidosNombre | capitalize }}
-            </template>
+                        <template v-slot:[`item.ApellidosNombre`]="{ item }">
+                            {{ item.ApellidosNombre | capitalize }}
+                        </template>
 
-            <!--template v-slot:[`item.Fecha`]="{ item }">
-                {{ $moment(item.FechaIngreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
-            </template-->
-        </v-data-table>
+                        <!--template v-slot:[`item.Fecha`]="{ item }">
+                            {{ $moment(item.FechaIngreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+                        </template-->
+                    </v-data-table>
+                </v-col>
+
+                <v-col cols="12" sm="2" md="2">
+                        <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="ítems por pagina"
+                        hide-details="auto" @change="getData()">
+                        </v-select>
+                    </v-col>
+                    <v-col cols="12" sm="10" md="10">
+                        <v-pagination v-model="page" :length="pageCount" total-visible="6"
+                            @input="getData(false)">
+                        </v-pagination>
+                    </v-col>
+            </v-row>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 180px">
-                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
-                hide-details="auto" @change="getData()">
-                </v-select>
-            </div>
-            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
-                @input="getData(false)">
-            </v-pagination>
-        </v-card-actions>
     </v-card>
-  </template>
-  
-  <script>
+</template>
+
+<script>
 import { mapState } from 'vuex'
 export default {
     props: {
@@ -155,8 +168,9 @@ export default {
     },
     data: () => ({
         icon: "mdi-clipboard-account",
-        title: "Ingresos Diagnósticos no Trasmisibles",
+        title: "INGRESOS DIAGNÓSTICOS NO TRASMISIBLES",
         loading: false,
+        isVisible: true,  //Controla la visibilidad
         apiReport: "/emergencia/reporte/ingreso-diagnostico-no-trasmisible",
         form : new Form({
             BuscarPor: 'NroCuenta',
@@ -200,7 +214,7 @@ export default {
             serviciosTriaje: [],
             tiposAtencion: []
         }
-            
+
     }),
     mounted() {
         this.getMeta()
@@ -225,7 +239,7 @@ export default {
             this.form.especialidadId = null
             this.form.servicioId = null
             this.especialidades = this.meta.especialidades.filter(x => x.IdDepartamento == this.form.departamentoId)
-            
+
         },
         especialidadChange(){
             this.getData()
@@ -254,7 +268,7 @@ export default {
                      }
                 })
                 this.items = data.data
-                this.totalItems = data.meta.total;        
+                this.totalItems = data.meta.total;
                 this.pageCount = data.meta.last_page;
             } catch (error) {
                 this.$toast('error', error.message)
@@ -269,7 +283,7 @@ export default {
                 const params = {service:"getMetaDxNoTrasmisibles"}
                 const {data} = await this.form.get('/emergencia/common',{params})
                 this.meta = data;
-                
+
             } catch (error) {
                 this.$toast("error", error.message);
             }finally {
@@ -280,7 +294,6 @@ export default {
     },
   };
   </script>
-  
+
   <style scoped>
   </style>
-  

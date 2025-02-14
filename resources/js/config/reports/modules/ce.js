@@ -6,7 +6,7 @@ export default {
     items: [
         {
             icon: "mdi-file-document",
-            title: "Ordenes Medicas",
+            title: "Órdenes Médicas",
             to: {
                 name: "ce.ordenes",
             },
