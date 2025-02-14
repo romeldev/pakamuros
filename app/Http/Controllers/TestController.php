@@ -33,6 +33,7 @@ use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
 use Faker\Factory as Faker;
 use Modules\Firma\Models\Firma;
+use Modules\Firma\Services\FirmaPeruService;
 use Modules\Reporte\Models\ReporteRecetaFarmacia;
 
 use Modules\Refcon\Models\Maestro\CalificacionReferencia;
@@ -61,34 +62,7 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        $mpdf = new \Mpdf\Mpdf();
-        $fonts = $mpdf->getFontFamilies();
-        dd($fonts);
-
-        // dd(EstadoSolicitud::all()->toArray());
-        // dd(TipoDocumento::all()->toArray());
-        // dd(Especialidad::all()->toArray());
-        // dd(MotivoReferencia::all()->toArray());
-        // dd(CondicionPaciente::all()->toArray());
-        // dd(CalificacionReferencia::all()->toArray());
-        // dd(TipoTransporte::all()->toArray());
-        // dd(Colegio::all()->toArray());
-        // dd(Profesion::with('Colegio')->get()->toArray());
-        // dd(TipoSexo::get()->toArray());
-        // dd(TipoSeguro::get()->toArray());
-        // dd(Financiador::with('tiposSeguro')->get()->toArray());
-        // dd(UnidadTiempo::get()->toArray());
-        // dd(TipoAtencioTipoEnvion::get()->toArray());
-        // dd(TipoEnvio::get()->toArray());
-        // dd(TipoRegistro::get()->toArray());
-        // dd(TipoDx::get()->toArray());
-        // dd(CatalogoDiagnostico::limit(10)->get()->toArray());
-        // dd(CatalogoMedicamento::limit(10)->get()->toArray());
-        // dd(CatalogoServicio::limit(10)->get()->toArray());
-
-        // $this->devAtencionCeFull();
-        $this->atencionesParaContrareferencias();
-        // $this->recetaUnicaMedicamentos();
+        dd(FirmaPeruService::port());
     }
 
     public function atencionesParaContrareferencias()

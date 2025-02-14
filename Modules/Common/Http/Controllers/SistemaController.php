@@ -239,4 +239,19 @@ class SistemaController extends Controller
         }
 
     }
+
+    public function updateFirma(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveFirma($request);
+            // return response()->json(['data' => $sistema->Firma]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Firma]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
 }

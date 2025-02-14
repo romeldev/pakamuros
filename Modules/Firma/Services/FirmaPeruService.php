@@ -3,26 +3,27 @@
 namespace Modules\Firma\Services;
 
 use Carbon\Carbon;
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 use Illuminate\Support\Facades\Http;
 
 class FirmaPeruService
 {
-    const PORT = "48596";
+    public static function port()
+    {
+        return param('FIRMA.PORT', '48596');
+    }
 
-    public function getCredentials()
+    public static function credentials()
     {
         return [
-            "client_id" => "TsYYQi5QlzIwMjMwMDg5NjMwz7iEr9j1mw",
-            "client_secret" => "ZDrOBBNJ_jPe-dmv5oWhqa7zjsYhB05X0iA",
-            "token_url" => "https://apps.firmaperu.gob.pe/admin/api/security/generate-token"
+            'client_id' => param('FIRMA.CLIENT_ID'),
+            'client_secret' => param('FIRMA.CLIENT_SECRET'),
+            'token_url' => param('FIRMA.TOKEN_URL'),
         ];
     }
 
     public function fetchToken()
     {
-        $credentials = $this->getCredentials();
+        $credentials = self::credentials();
         $res = Http::asForm()->post($credentials['token_url'], [
             'client_id' => $credentials['client_id'],
             'client_secret' => $credentials['client_secret']
