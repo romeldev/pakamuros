@@ -23,7 +23,7 @@
 
     {{-- TITULO --}}
     <div class="text-center">
-        <h2>HOJA DE VALORACIÓN DE RIESGOS DE PACIENTES ADULTOS</h2>
+        <h2>HOJA DE VALORACIÓN DE RIESGOS DE UPP EN PACIENTES ADULTOS</h2>
     </div>
 
     {{-- <br> --}}
@@ -435,7 +435,7 @@
         </tr>--}}
     </table>
     <br>
-    <table style="border: 1px solid black; border-collapse: collapse; margin-left: 0;">
+    <table width="100%" style="border: 1px solid black; border-collapse: collapse; margin-left: 0;">
         {{-- PUNTAJE --}}
         <tr>
             <td colspan="2" width="50%" height="20px" style="text-align: center; vertical-align: middle; border: 1px solid black;"><b>PUNTAJE</b></td>

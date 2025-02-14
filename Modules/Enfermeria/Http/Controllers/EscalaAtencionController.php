@@ -209,7 +209,7 @@ class EscalaAtencionController extends Controller
     }
     public function escalaNorton(EscalaAtencion $escaladetalle, Request $request)
     {
-        $view = view('enfermeria::reports.escalas.ulcera.norton', compact('escaladetalle'))->render();
+        $view = view('enfermeria::reports.escalas.ulceras.norton', compact('escaladetalle'))->render();
         if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
@@ -225,7 +225,7 @@ class EscalaAtencionController extends Controller
 
     public function escalaBraden(EscalaAtencion $escaladetalle, Request $request)
     {
-        $view = view('enfermeria::reports.escalas.ulcera.braden', compact('escaladetalle'))->render();
+        $view = view('enfermeria::reports.escalas.ulceras.braden', compact('escaladetalle'))->render();
         if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');

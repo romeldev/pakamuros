@@ -33,7 +33,7 @@
 
     {{-- TITULO --}}
     <div class="text-center">
-        <h2>HOJA DE VALORACIÓN DE RIESGOS DE PACIENTES PEDIÁTRICOS</h2>
+        <h2>HOJA DE VALORACIÓN DE RIESGOS DE UPP EN PACIENTES PEDIÁTRICOS</h2>
     </div>
 
     {{-- <br> --}}

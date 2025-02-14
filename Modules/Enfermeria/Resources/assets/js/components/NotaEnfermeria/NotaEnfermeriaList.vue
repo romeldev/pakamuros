@@ -8,14 +8,14 @@
                 <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')"
                 v-if="!readMode && !tieneAlta"
                     :disabled="!itemsLoaded">
-                    <v-icon small left>mdi-plus</v-icon> Nuevo
+                    <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
                 </v-btn>
             </template>
         </v-card-subtitle>
 
         <v-card-text class="pa-0">
             <v-data-table :headers="headers" dense :items="items" density="compact" item-key="name"
-                hide-default-footer disable-filtering disable-sort disable-pagination :loading="loading" class="elevation-1">
+                hide-default-footer disable-filtering disable-sort disable-pagination :loading="loading">
                 <template v-slot:[`item.FechaApertura`]="{ item }">
 
                     {{ formatFecha(item.FechaApertura) }}
