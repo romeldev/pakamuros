@@ -216,7 +216,7 @@ export default {
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Fecha Nacimiento', value: 'FechaNac' },
-                { text: 'Tipo Paciente', value: 'TipoPaciente' },
+                // { text: 'Tipo Paciente', value: 'TipoPaciente' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 { text: 'Consultorio Actual', value: 'ServicioActual' },

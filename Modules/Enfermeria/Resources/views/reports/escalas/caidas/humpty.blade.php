@@ -474,7 +474,7 @@
         </tr>
     </table>
 
-    <br> <br>
+    <br>
     <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: -12px;" >
         <tr>
             <td style="text-align: center; vertical-align: bottom; border: 1px solid black;" height="180px">FIRMA Y SELLO DE LA ENFERMERA RESPONSABLE</td>

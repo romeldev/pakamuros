@@ -16,7 +16,7 @@
         <v-card-text>
 
             <v-row dense>
-                <v-col cols="10" sm="6" md="6">
+                <v-col cols="6" sm="6" md="5">
                     <v-text-field dense outlined
                         label="Descripción" clearable
                         v-model="form.Descripcion"
@@ -24,7 +24,7 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="10" sm="6" md="4" >
+                <v-col cols="4" sm="3" md="2" >
                     <v-switch dense inset
                         class="mt-1"
                         true-value="1"

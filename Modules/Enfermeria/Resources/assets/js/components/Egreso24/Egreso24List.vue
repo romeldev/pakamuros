@@ -21,7 +21,6 @@
                 disable-sort
                 disable-pagination
                 :loading="loading"
-                hide-default-footer
             >
                 <template v-slot:[`item.FechaRegistro`]="{ item }" >
                     {{ item.FechaRegistro? $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm'): '' }}

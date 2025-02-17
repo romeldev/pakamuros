@@ -28,6 +28,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdDocIdentidad')"
                                             :error-messages="form.errors.get('IdDocIdentidad')"
+                                            :readonly="readonly"
                                         ></v-select>
                                     </v-col>
                                     <!-- NroDocumento -->
@@ -43,7 +44,7 @@
                                             @keyup.enter="searchPaciente()"
                                             @keypress="onlyNumber($event)"
                                             :loading="searching"
-                                            :disabled="searching"
+                                            :disabled="searching || readonly"
                                         ></v-text-field>
                                     </v-col>
 
@@ -362,6 +363,8 @@
                             ref="PacienteTutor"
                             :form="form"
                             :documentos="meta.documentos"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         />
                     </v-col>
                     <!-- DATOS UBIGEO -->
@@ -370,6 +373,8 @@
                             ref="PacienteUbigeo"
                             :paises="meta.paises"
                             :form="form"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         />
                     </v-col>
                 </v-row>

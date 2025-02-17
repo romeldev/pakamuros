@@ -58,7 +58,7 @@
                     ></v-select>
                 </v-col>
                 <!-- Estado -->
-                <v-col cols="12" sm="6" md="6">
+                <v-col cols="12" sm="6" md="3">
                     <v-select dense outlined multiple
                         :items="meta.fuaEstados"
                         label="Estado" clearable
@@ -107,7 +107,7 @@
                     ></v-checkbox>
                 </v-col>
 
-                <v-col cols="2" md="2" sm="2" class="text-left">
+                <v-col cols="2" md="1" sm="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mb-2 mt-2">

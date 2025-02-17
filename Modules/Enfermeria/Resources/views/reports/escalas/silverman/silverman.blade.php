@@ -409,7 +409,7 @@
             @if($puntajeSilverman >= 7) background-color: #FF0000;@endif" height="20px">Dificultad respiratoria severa</td>
         </tr>
     </table>
-    <br> <br> <br> <br> <br> <br> <br> <br>
+    <br> <br> <br> <br> <br> <br> <br>
     <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: -4px;" >
         <tr>
             <td style="text-align: center; vertical-align: bottom; border: 1px solid black;" height="180px">FIRMA Y SELLO DE LA ENFERMERA RESPONSABLE</td>

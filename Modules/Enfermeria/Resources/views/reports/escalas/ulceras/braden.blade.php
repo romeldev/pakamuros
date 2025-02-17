@@ -617,7 +617,7 @@
             @if($puntajeBraden >= 2 && $puntajeBraden <= 12) background-color: #FF0000;@endif" height="20px">≤ 12 Puntos</td>
         </tr>
     </table>
-    <br> <br>
+    <br>
     <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: 18px;">
         <tr>
             <td style="text-align: center; vertical-align: bottom; border: 1px solid black;" height="180px">FIRMA Y SELLO DE LA ENFERMERA RESPONSABLE</td>
