@@ -63,8 +63,8 @@ class ReporteAnestesiologoController extends Controller
     public function report(Request $request, ReporteAnestesiologo $reporteAnestesiologo)
     {
         $config = [
-            'output' => request()->format?? 'inline',
-            'title' => 'ReporteAnestesiologo-'. time(),
+            'output' => request()->format ?? 'inline',
+            'title' => 'ReporteAnestesiologo-' . time(),
             'options' => [
                 'margin-top' => '30mm',
             ]
@@ -72,6 +72,32 @@ class ReporteAnestesiologoController extends Controller
 
         return $reporteAnestesiologo->makeDocumento($config);
     }
+
+
+
+
+    public function obtenerSignosVitales(Request $request)
+    {
+
+        $atencion = Atencion::find($request->IdAtencion);
+        $estancia = Estancia::find($request->IdEstancia); // agregado
+ 
+
+
+        $signos_vitales=DB::table('cqx_signos_vitales')
+        ->where('IdAtencion',$request->IdAtencion)
+        ->orderBy('FechaCreacion','Desc')
+        ->first();
+
+    
+
+        return response()->json([
+            'atencion' => $atencion,
+            'estancia' => $estancia,
+            'signos_vitales' => $signos_vitales
+        ]);
+    }
+
     public function graficaSv(Request $request)
     {
         $tipoServicio = TipoServicio::find(TipoServicio::EMERGENCIA);
@@ -116,5 +142,4 @@ class ReporteAnestesiologoController extends Controller
         $pdf->setOption('footer-line', false);
         return $pdf->inline();
     }
-    
 }

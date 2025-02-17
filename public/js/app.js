@@ -94469,6 +94469,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       saving: false,
       loading: false,
       apiResource: '/cqx/signos-vitales',
+      estanciasX: [],
+      pdfUrl: null,
       //  apiResource: '/enfermeria/signos-vitales',
 
       form: new Form({
@@ -94504,11 +94506,35 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       SAT: 10
     };
   },
+  mounted: function mounted() {
+    this.mostrarGraficaSV();
+    this.obtenerSignosVitales();
+  },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     triajeValoresNormales: function triajeValoresNormales(state) {
       return state.repo.maestras.triajeValoresNormales;
+    },
+    atencion: function atencion(state) {
+      return state.cqx.atencion.data;
+    },
+    paciente: function paciente(state) {
+      return state.cqx.atencion.data.Paciente || {};
+    },
+    emerHosp: function emerHosp(state) {
+      return state.enfermeria.atencion.atencion.EmerHosp;
     }
   })), {}, {
+    _estancias: function _estancias() {
+      if (this.emerHosp) {
+        this.estanciasX = this.estanciasX || []; // Si es undefined, lo inicializa como un array vacío
+        this.estanciasX.sort(function (a, b) {
+          return b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia;
+        });
+      }
+      return (this.estanciasX || []).filter(function (estancia) {
+        return estancia.TieneSignos > 0;
+      });
+    },
     edadDias: function edadDias() {
       var tipoEdad = this.ingreso.IdTipoEdad;
       var edad = this.isNull(this.ingreso.Edad) ? 0 : parseInt(this.ingreso.Edad);
@@ -94566,6 +94592,57 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }),
   methods: {
+    mostrarGraficaSV: function mostrarGraficaSV(estancia) {
+      var _estancia$IdEstancia;
+      var IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion;
+      var timestamp = new Date().getTime(); // Genera un valor único
+
+      this.pdfUrl = "/cqx/grafica-sv?IdAtencion=".concat(IdAtencion, "&IdEstancia=").concat((_estancia$IdEstancia = estancia === null || estancia === void 0 ? void 0 : estancia.IdEstancia) !== null && _estancia$IdEstancia !== void 0 ? _estancia$IdEstancia : 0, "&_=").concat(timestamp);
+
+      // const path = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}`
+      // window.open(path, '_blank')
+    },
+    obtenerSignosVitales: function obtenerSignosVitales() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var IdAtencion, IdEstancia, _yield$_this2$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              // api get ruta backend
+              _this2.loadingMeta = true;
+              IdAtencion = _this2.atencion.IdAtencion;
+              IdEstancia = 0; // Puedes personalizarlo si es otro valor
+              _context.next = 5;
+              return _this2.form.get("/cqx/datos-signos", {
+                params: {
+                  IdAtencion: IdAtencion,
+                  IdEstancia: IdEstancia
+                }
+              });
+            case 5:
+              _yield$_this2$form$ge = _context.sent;
+              data = _yield$_this2$form$ge.data;
+              console.log("datos", data);
+              if (data.signos_vitales) {
+                _this2.form.IdSignoVital = data.signos_vitales.IdSignoVital;
+                _this2.form.IdAtencion = data.signos_vitales.IdAtencion;
+                _this2.form.Peso = data.signos_vitales.Peso;
+                _this2.form.Talla = data.signos_vitales.Talla;
+                _this2.form.Pulso = data.signos_vitales.Pulso;
+                _this2.form.Sato2 = data.signos_vitales.Sato2;
+                _this2.form.Fc = data.signos_vitales.Fc;
+                _this2.form.Fr = data.signos_vitales.Fr;
+                _this2.form.Temp = data.signos_vitales.Temp;
+                _this2.form.Pab = data.signos_vitales.Pab;
+              }
+            case 9:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
+    },
     rangeStr: function rangeStr(vn) {
       var range = this.rangeArr(vn);
       if (range.length > 0) {
@@ -94612,12 +94689,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         _params$item = params.item,
         item = _params$item === void 0 ? null : _params$item,
         _params$index = params.index,
-        index = _params$index === void 0 ? null : _params$index; //Falta colocar la variable ingreso
+        index = _params$index === void 0 ? null : _params$index,
+        ingreso = params.ingreso; //Falta colocar la variable ingreso
       this.form.clear();
       this.form.reset();
       this.dialog = true;
       this.action = action;
       this.ingreso = ingreso;
+      this.obtenerSignosVitales();
       if (action === 'create') {
         this.form.IdAtencion = item.IdAtencion;
         this.form.Peso = item.Peso;
@@ -94640,64 +94719,78 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.ingreso = {};
     },
     onSubmit: function onSubmit() {
-      var _this2 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var method, url, _yield$_this2$form$su, data;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var method, url, _yield$_this3$form$su, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              _context.prev = 0;
-              _this2.saving = true;
-              _this2.form.clear();
-              method = _this2.action == 'edit' ? 'PUT' : _this2.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this2.apiResource) : "".concat(_this2.apiResource, "/").concat(_this2.form.IdSignoVital);
-              _context.next = 7;
-              return _this2.form.submit(method, url);
+              _context2.prev = 0;
+              _this3.saving = true;
+              _this3.form.clear();
+              method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdSignoVital);
+              _context2.next = 7;
+              return _this3.form.submit(method, url);
             case 7:
-              _yield$_this2$form$su = _context.sent;
-              data = _yield$_this2$form$su.data;
+              _yield$_this3$form$su = _context2.sent;
+              data = _yield$_this3$form$su.data;
               // return
-              if (_this2.action == 'create') {
-                _this2.$toast('success', 'Signos Vitales Registrados!');
-                _this2.$emit('submited', {
-                  action: _this2.action,
+              if (_this3.action == 'create') {
+                console.log("hola1");
+                _this3.mostrarGraficaSV();
+                _this3.obtenerSignosVitales();
+                _this3.$toast('success', 'Signos Vitales Registrados!');
+                _this3.$emit('submited', {
+                  action: _this3.action,
                   item: data.data,
-                  index: _this2.index
+                  index: _this3.index
                 });
-              } else if (_this2.action == 'edit') {
-                _this2.$toast('success', 'Signos Vitales Actualizados!');
-                _this2.$emit('submited', {
-                  action: _this2.action,
+                _this3.$emit('submited', {
+                  item: data.data
+                });
+
+                // this.close()
+              } else if (_this3.action == 'edit') {
+                console.log("hola2");
+                _this3.$toast('success', 'Signos Vitales Actualizados!');
+                _this3.$emit('submited', {
+                  action: _this3.action,
                   item: data.data,
-                  index: _this2.index
+                  index: _this3.index
                 });
-              } else if (_this2.action == 'delete') {
-                _this2.$toast('info', 'Signos Vitales Eliminados!');
-                _this2.$emit('submited', {
-                  action: _this2.action,
-                  item: _this2.form.data(),
-                  index: _this2.index
+                _this3.$emit('submited', {
+                  item: data.data
                 });
+                _this3.close();
+              } else if (_this3.action == 'delete') {
+                _this3.$toast('info', 'Signos Vitales Eliminados!');
+                console.log("hola3");
+                _this3.$emit('submited', {
+                  action: _this3.action,
+                  item: _this3.form.data(),
+                  index: _this3.index
+                });
+                _this3.$emit('submited', {
+                  item: data.data
+                });
+                _this3.close();
               }
-              _this2.$emit('submited', {
-                item: data.data
-              });
-              _this2.close();
-              _context.next = 17;
+              _context2.next = 15;
               break;
-            case 14:
-              _context.prev = 14;
-              _context.t0 = _context["catch"](0);
-              _this2.$toast('error', _context.t0.message);
-            case 17:
-              _context.prev = 17;
-              _this2.saving = false;
-              return _context.finish(17);
-            case 20:
+            case 12:
+              _context2.prev = 12;
+              _context2.t0 = _context2["catch"](0);
+              _this3.$toast('error', _context2.t0.message);
+            case 15:
+              _context2.prev = 15;
+              _this3.saving = false;
+              return _context2.finish(15);
+            case 18:
             case "end":
-              return _context.stop();
+              return _context2.stop();
           }
-        }, _callee, null, [[0, 14, 17, 20]]);
+        }, _callee2, null, [[0, 12, 15, 18]]);
       }))();
     }
   }
@@ -250221,10 +250314,9 @@ var render = function render() {
     }
   }, [_vm._v("mdi-heart-pulse")])], 1), _vm._v(" "), _c("v-dialog", {
     attrs: {
-      width: "600",
-      scrollable: "",
-      persistent: "",
-      fullscreen: _vm.$vuetify.breakpoint.xsOnly
+      "max-width": "60vw",
+      "max-height": "60vh",
+      persistent: ""
     },
     model: {
       value: _vm.dialog,
@@ -250233,11 +250325,7 @@ var render = function render() {
       },
       expression: "dialog"
     }
-  }, [_c("v-card", {
-    attrs: {
-      loading: _vm.loading
-    }
-  }, [_c("v-card-title", [_vm.icon ? _c("v-icon", {
+  }, [_c("v-card", [_c("v-card-title", [_vm.icon ? _c("v-icon", {
     attrs: {
       left: ""
     }
@@ -250250,171 +250338,23 @@ var render = function render() {
         return _vm.close();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pt-3"
-  }, [_c("v-row", [_c("v-col", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-container", [_c("v-row", {
     attrs: {
-      cols: "6",
-      sm: "6"
+      dense: ""
     }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "tel",
-      label: "P.Sist ".concat(_vm.rangeStr(_vm.vnPS)),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("PresionSistolica"),
-      "error-messages": _vm.form.errors.get("PresionSistolica")
-    },
-    model: {
-      value: _vm.form.PresionSistolica,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "PresionSistolica", $$v);
-      },
-      expression: "form.PresionSistolica"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "6",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "tel",
-      label: "P.Diast ".concat(_vm.rangeStr(_vm.vnPD)),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("PresionDiastolica"),
-      "error-messages": _vm.form.errors.get("PresionDiastolica")
-    },
-    model: {
-      value: _vm.form.PresionDiastolica,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "PresionDiastolica", $$v);
-      },
-      expression: "form.PresionDiastolica"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
+  }, [_c("v-col", {
     attrs: {
       cols: "12",
-      sm: "6"
+      md: "5"
     }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "tel",
-      label: "Temp ".concat(_vm.rangeStr(_vm.vnTemp)),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Temp"),
-      "error-messages": _vm.form.errors.get("Temp"),
-      suffix: "°C"
+  }, [_c("v-sheet", {
+    staticClass: "pa-4",
+    staticStyle: {
+      "border-radius": "8px",
+      "background-color": "#f9f9f9"
     },
-    model: {
-      value: _vm.form.Temp,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "Temp", $$v);
-      },
-      expression: "form.Temp"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "tel",
-      label: "Pulso ".concat(_vm.rangeStr(_vm.vnPulso)),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Pulso"),
-      "error-messages": _vm.form.errors.get("Pulso"),
-      suffix: "lpm"
-    },
-    model: {
-      value: _vm.form.Pulso,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "Pulso", $$v);
-      },
-      expression: "form.Pulso"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "tel",
-      label: "F.Cardiaca ".concat(_vm.rangeStr(_vm.vnFC)),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Fc"),
-      "error-messages": _vm.form.errors.get("Fc"),
-      suffix: "lpm"
-    },
-    model: {
-      value: _vm.form.Fc,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "Fc", $$v);
-      },
-      expression: "form.Fc"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "tel",
-      label: "F.Respiratoria ".concat(_vm.rangeStr(_vm.vnFR)),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Fr"),
-      "error-messages": _vm.form.errors.get("Fr"),
-      suffix: "rpm"
-    },
-    model: {
-      value: _vm.form.Fr,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "Fr", $$v);
-      },
-      expression: "form.Fr"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "tel",
-      label: "SATO2 ".concat(_vm.rangeStr(_vm.vnSAT)),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Sato2"),
-      "error-messages": _vm.form.errors.get("Sato2"),
-      suffix: "%"
-    },
-    model: {
-      value: _vm.form.Sato2,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "Sato2", $$v);
-      },
-      expression: "form.Sato2"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
+      outlined: ""
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -250422,9 +250362,6 @@ var render = function render() {
       outlined: "",
       type: "tel",
       label: "Peso",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Peso"),
-      "error-messages": _vm.form.errors.get("Peso"),
       suffix: "Kg"
     },
     model: {
@@ -250434,20 +250371,12 @@ var render = function render() {
       },
       expression: "form.Peso"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
+  }), _vm._v(" "), _c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       type: "tel",
       label: "Talla",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Talla"),
-      "error-messages": _vm.form.errors.get("Talla"),
       suffix: "cm"
     },
     model: {
@@ -250457,42 +250386,115 @@ var render = function render() {
       },
       expression: "form.Talla"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
+  }), _vm._v(" "), _c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
-      type: "datetime-local",
-      label: "Fecha",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Fecha"),
-      "error-messages": _vm.form.errors.get("Fecha")
+      type: "tel",
+      label: "P.Sistólica"
     },
     model: {
-      value: _vm.form.Fecha,
+      value: _vm.form.PresionSistolica,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Fecha", $$v);
+        _vm.$set(_vm.form, "PresionSistolica", $$v);
       },
-      expression: "form.Fecha"
+      expression: "form.PresionSistolica"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  }), _vm._v(" "), _c("v-text-field", {
     attrs: {
-      cols: "12",
-      sm: "6"
+      dense: "",
+      outlined: "",
+      type: "tel",
+      label: "P.Diastólica"
+    },
+    model: {
+      value: _vm.form.PresionDiastolica,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "PresionDiastolica", $$v);
+      },
+      expression: "form.PresionDiastolica"
     }
-  }, [_c("v-text-field", {
+  }), _vm._v(" "), _c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "tel",
+      label: "Temp",
+      suffix: "°C"
+    },
+    model: {
+      value: _vm.form.Temp,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Temp", $$v);
+      },
+      expression: "form.Temp"
+    }
+  }), _vm._v(" "), _c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "tel",
+      label: "Pulso",
+      suffix: "lpm"
+    },
+    model: {
+      value: _vm.form.Pulso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Pulso", $$v);
+      },
+      expression: "form.Pulso"
+    }
+  }), _vm._v(" "), _c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "tel",
+      label: "F.Cardiaca",
+      suffix: "lpm"
+    },
+    model: {
+      value: _vm.form.Fc,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Fc", $$v);
+      },
+      expression: "form.Fc"
+    }
+  }), _vm._v(" "), _c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "tel",
+      label: "F.Respiratoria",
+      suffix: "rpm"
+    },
+    model: {
+      value: _vm.form.Fr,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Fr", $$v);
+      },
+      expression: "form.Fr"
+    }
+  }), _vm._v(" "), _c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "tel",
+      label: "SATO2",
+      suffix: "%"
+    },
+    model: {
+      value: _vm.form.Sato2,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Sato2", $$v);
+      },
+      expression: "form.Sato2"
+    }
+  }), _vm._v(" "), _c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       type: "tel",
       label: "PAB",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Pab"),
-      "error-messages": _vm.form.errors.get("Pab"),
       suffix: "cm"
     },
     model: {
@@ -250502,40 +250504,59 @@ var render = function render() {
       },
       expression: "form.Pab"
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+  }), _vm._v(" "), _c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "datetime-local",
+      label: "Fecha"
+    },
+    model: {
+      value: _vm.form.Fecha,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Fecha", $$v);
+      },
+      expression: "form.Fecha"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "7"
+    }
+  }, [_c("v-sheet", {
+    staticClass: "pa-4",
+    staticStyle: {
+      "border-radius": "8px",
+      "background-color": "#f9f9f9"
+    },
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("div", {
+    staticStyle: {
+      height: "76vh",
+      border: "1px solid #ddd"
+    }
+  }, [_vm.pdfUrl ? _c("iframe", {
+    staticStyle: {
+      border: "none"
+    },
+    attrs: {
+      src: "".concat(_vm.pdfUrl, "#toolbar=0&view=fitH"),
+      width: "100%",
+      height: "100%"
+    }
+  }) : _vm._e()])])], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       color: "primary",
-      loading: _vm.saving,
-      disabled: _vm.loadingForm
+      loading: _vm.saving
     },
     on: {
       click: function click($event) {
         return _vm.onSubmit();
       }
     }
-  }, [_vm._v("Guardar")]) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
-    attrs: {
-      color: "success",
-      loading: _vm.saving,
-      disabled: _vm.loadingForm
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onSubmit();
-      }
-    }
-  }, [_vm._v("Actualizar")]) : _vm._e(), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
-    attrs: {
-      color: "error",
-      loading: _vm.saving,
-      disabled: _vm.loadingForm
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onSubmit();
-      }
-    }
-  }, [_vm._v("Eliminar")]) : _vm._e()], 1)], 1)], 1)], 1);
+  }, [_vm._v("Guardar")])], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

@@ -52,6 +52,9 @@ Route::prefix('cqx')->group(function () {
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
     ]); 
+
+    Route::get('datos-signos', 'ReporteAnestesiologoController@obtenerSignosVitales');
+
     Route::get('grafica-sv', 'ReporteAnestesiologoController@graficaSv');
 
     Route::apiResource('programaciones', 'ProgramacionController')->parameters([

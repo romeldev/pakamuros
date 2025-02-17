@@ -90,8 +90,8 @@ class SignoVital extends ModelBase {
     public function saveData($request)
     {
         if(!$this->IdSignoVital){
-            $this->IdAtencion = $request->IdAtencion;
-          // $this->IdAtencion = 959025;
+           // $this->IdAtencion = $request->IdAtencion;
+           $this->IdAtencion = 956807;
             $this->IdUsuario = auth()->id();
             $this->FechaCreacion = now();
            // $this->IdEstanciaHospitalaria = $this->UltimaEstancia->IdEstanciaHospitalaria;
