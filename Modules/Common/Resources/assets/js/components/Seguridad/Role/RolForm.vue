@@ -1,35 +1,40 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
-                <v-row class="mt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
                     <!-- Nombre -->
-                    <v-col cols="12" md="10">
+                    <v-col cols="8" sm="9" md="10">
                         <v-text-field dense outlined
-                            label="Nombre"
+                            label="Nombre" clearable
                             v-model="form.Nombre"
                             hide-details="auto"
                             :error="form.errors.has('Nombre')"
                             :error-messages="form.errors.get('Nombre')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="12" md="2">
-                        <v-switch
-                            class="mt-0 custom-checkbox"
+                    <v-col cols="4" sm="3" md="2">
+                        <v-switch inset dense
+                            class="mt-1 custom-checkbox"
                             label="Activo"
                             v-model="form.Estado"
                             hide-details="auto"
                             color="indigo"
+                            :error="form.errors.has('Estado')"
+                            :error-messages="form.errors.get('Estado')"
+                            :readonly="action !='edit'"
                         ></v-switch>
                     </v-col>
 
@@ -38,7 +43,7 @@
                         <v-card flat>
                             <v-tabs v-model="tab"
                                 fixed-tabs
-                                background-color="grey darken-1"
+                                background-color="#0c3d5b"
                                 dark
                             >
                                 <v-tab>Módulos</v-tab>
@@ -83,14 +88,14 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='create'"
-                >Agregar</v-btn>
+                >Crear</v-btn>
 
                 <v-btn color="success"
                     @click="onSubmit()"
                     :loading="saving"
                     :disabled="loading"
                     v-if="action=='edit'"
-                >Modificar</v-btn>
+                >Actualizar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -148,6 +153,9 @@ export default {
     computed: {
         readonly() {
             return !['create', 'edit'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
         },
     },
 

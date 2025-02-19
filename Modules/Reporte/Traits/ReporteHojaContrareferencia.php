@@ -7,9 +7,9 @@ trait ReporteHojaContrareferencia
 {
     public function reporteHojaContrareferencia()
     {
-        return $this->hasOne(Doc::class, 'IdReporte', 'idReceta')
-            ->where('TipoReporte', Doc::RECETA_MEDICAMENTOS)
-            ->withDefault(['TipoReporte' => Doc::RECETA_MEDICAMENTOS]);
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdSolicitud')
+            ->where('TipoReporte', Doc::CONTRAREFERENCIA)
+            ->withDefault(['TipoReporte' => Doc::CONTRAREFERENCIA]);
     }
 
     public function saveReporteHojaContrareferencia()
@@ -27,7 +27,7 @@ trait ReporteHojaContrareferencia
         }
     }
 
-    public function reporteHojaContrareferenciaPdf()
+    public function reporteHojaContrareferenciaPdf($output = false)
     {
         if($this->reporteHojaContrareferencia->IdDoc) {
             return $this->reporteHojaContrareferencia->inline();
@@ -37,10 +37,10 @@ trait ReporteHojaContrareferencia
         $contrareferencia->load([
             'SolicitudCita',
             'SolicitudPaciente',
-            'SolicitudResponsable',
             'SolicitudDiagnosticos',
             'SolicitudTratamientos',
             'solicitudTransportes',
+            'ResponsableSolicitud',
         ]);
 
         $pdf = \App::make('snappy.pdf.wrapper');
@@ -60,9 +60,18 @@ trait ReporteHojaContrareferencia
         $pdf->setOption('margin-top', '20mm');
         $pdf->setOption('margin-left', '10mm');
         $pdf->setOption('margin-right', '10mm');
-        $pdf->setOption('footer-line', false);
         $pdf->setOption('margin-bottom', '10mm');
+
+        $pdf->setOption('header-line', false);
+        $pdf->setOption('footer-line', false);
+        $pdf->setOption('footer-left', '');
+
         $pdf->loadHTML($html);
-        return $pdf->inline("RECETA - MEDICAMENTOS.pdf");
+
+        if(!$output) {
+            return $pdf->inline("HISTORIA - CE.pdf");
+        }else {
+            return $pdf->output();
+        }
     }
 }

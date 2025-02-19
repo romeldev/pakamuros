@@ -24,6 +24,8 @@ class CamaController extends Controller
             'Paciente',
             'EstadoCama',
             'TIpoCama',
+            'Atencion',
+            'Atencion.UltimaEstancia',
         ])
         ->when($request->IdTipoServicio, function($q, $value) {
             $q->whereHas('ServicioPropietario', function($q) use ($value) {

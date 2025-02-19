@@ -33,7 +33,7 @@ import { mapState } from 'vuex'
 
 import FiliacionIngreso from './../../components/Filiacion/FiliacionIngreso.vue'
 import FiliacionPaciente from './../../components/Filiacion/FiliacionPaciente.vue'
-import BtnFormatoCe from './../../components/DestinoAtencion/BtnFormatoCe.vue'
+import BtnFormatoCe from '../../components/Egreso/BtnFormatoCe.vue'
 
 export default {
     components: {

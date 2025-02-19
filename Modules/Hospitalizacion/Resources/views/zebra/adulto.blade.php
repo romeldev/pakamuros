@@ -9,8 +9,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Ticket</title>
-    <!-- Styles -->
-    {{-- <link rel="stylesheet" href="{{ asset('css/style_pdf_print.css') }}"> --}}
     {!! cssInLine('css/style_pdf_print.css') !!}
 
 </head>
@@ -24,7 +22,6 @@
                 @if ($logoHospital)
                     <img src="{{ $logoHospital }}" alt="Logo" style="width: 90px; height:90px;">
                 @endif
-                <!--img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 200px; height: 80px;"-->
             </td>
             <td colspan="2" class="pl-2 f-15">
                 {{ strtoupper($data['servicio']) }}
@@ -51,14 +48,14 @@
             </td>
         </tr>
         <tr>
-            <td class="pl-2 f-13">F. NAC:
+            <td class="pl-2 f-13">F.NAC:
                 {{ $data['fechaNacimiento'] }}
             </td>
             <td class="f-13">
                 EDAD: {{ $data['edad_text'] }}
             </td>
             <td class="f-14" colspan="2">
-                HC. {{ $data['hc'] }}
+                {{-- HC. {{ $data['hc'] }} --}}
             </td>
             <td class="pl-3">
                 <input type="checkbox" name="alto" id="alto"> MEDIO
@@ -69,7 +66,7 @@
                 {{ $data['doc_text'] }}
             </td>
             <td class="f-13" colspan="3">
-                F. / H. INGRESO: {{ $data['fechaHoraIngreso'] }}
+                F.INGRESO: {{ $data['fechaHoraIngreso'] }}
             </td>
             <td class="pl-3">
                 <input type="checkbox" name="alto" id="alto"> BAJO

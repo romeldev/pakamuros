@@ -9,6 +9,13 @@ class RefconService implements RefconServiceInterface
 {
     protected $real;
 
+    private $ipcliente = '190.119.93.164';
+    private $username = 'USR_00004210';
+    private $password = 'demo@2025@';
+
+    private $urlContra = 'https://pidesalud.minsa.gob.pe/mcs-sihce-refcon/refcon/integracion/v1.0/contrareferencia/saveContrareferencia';   // PROD
+    // private $urlContra =                     'https://dservicios.minsa.gob.pe/mcs-servicios-refcon/servicio/v1.0.0/saveContrareferencia'; // DEMO
+
     public function __construct($real=true)
     {
         $this->real = $real;
@@ -19,37 +26,107 @@ class RefconService implements RefconServiceInterface
 
 	public function saveContrareferencia($data): array
 	{
-
-        $response = Http::withHeaders([
-            'ipclient' => '190.119.93.164',
-            'username' => 'USR_00004210',
-            'password' => 'demo@2025@',
-        ])
-        ->post('https://dservicios.minsa.gob.pe/mcs-servicios-refcon/servicio/v1.0.0/saveContrareferencia', $data);
-
-        dd($response->status(), $response->json());
-
+        $res = $this->http('post', $this->urlContra, $data);
+      
+        return $res;
 	}
+
+    public function http($method, $url, $payload)
+    {
+        $response =  Http::withHeaders([
+            'ipclient' => $this->ipcliente,
+            'username' => $this->username,
+            'password' => $this->password,
+        ])->$method($url, $payload);
+
+        $code = $response->status();
+        $data = $response->json();
+
+        \Log::info("send_contra_code", [$code]);
+        \Log::info("send_contra_data", $data);
+        
+        if($code === 200) {
+            return $data;
+        }else {
+            throw new \Exception('Error http con codigo '.$code);
+        }
+    }
+
+    public function http2($method, $url, $payload)
+    {
+        $success = false;
+        $message = null;
+        $data = null;
+        try {
+            $response =  Http::withHeaders([
+                'ipclient' => '190.119.93.164',
+                'username' => 'USR_00004210',
+                'password' => 'demo@2025@',
+            ])->$method($url, $payload);
+
+            $code = $response->status();
+            $data = $response->json();
+            
+            if($code === 200) {
+                $codigo = $data['codigo']?? null;
+                if($codigo == '0000') {
+                    $message = 'Operación exitosa';
+                    $success = true;
+                }else {
+                    $message = $data['mensaje'];
+                }
+            }else {
+                $message = 'Error http con codigo '.$code;
+            }
+        } catch (\Exception $e) {
+            $message = $e->getMessage();
+        }
+
+        return compact('success', 'message', 'data');
+    }
+
+
 
     public function  configFakeServices()
     {
         Http::fake([
-            '*/mcs-servicios-refcon/servicio/v1.0.0/saveContrareferencia' => function ($request) {
+            // '*/mcs-servicios-refcon/servicio/v1.0.0/saveContrareferencia' => function ($request) {
+            '*/saveContrareferencia' => function ($request) {
+                // dd('envio fake');
+
+                sleep(2);
                 $payload = $request->data();
                 
-                // Simulación de datos dinámicos basados en la solicitud
-                $idReferencia = rand(100000, 999999);
-                $nroContrareferencia = sprintf('%04d-%05d', rand(1000, 9999), rand(1, 99999));
+                $codigoIpress = param('DATOS_GENERALES.CODIGO');
+                $idReferencia = rand(10000000, 99999999);
+                $nroContrareferencia = $codigoIpress.'-'.\Str::padLeft(rand(0, 999999), 6, '0');
                 
+                // return Http::response([
+                //     "codigo" => "0000",
+                //     "mensaje" => null,
+                //     "datos" => [
+                //         "idReferencia" => $idReferencia,
+                //         "nroContrareferencia" => $nroContrareferencia,
+                //         "mensajeRespuesta" => null,
+                //     ]
+                // ], 200);
+
                 return Http::response([
-                    "codigo" => "0000",
-                    "mensaje" => null,
-                    "datos" => [
-                        "idReferencia" => $idReferencia,
-                        "nroContrareferencia" => $nroContrareferencia,
-                        "parametrosRecibidos" => $datosEnviados, // Incluir los datos enviados en la respuesta para referencia
-                    ]
+                    "respuesta" => [
+                        "codRespuesta" => "0000",
+                        "messageRespuesta" => "Registro satisfactorio"
+                    ],
+                    "idreferencia" => $idReferencia,
+                    "nro_contrareferencia" => $nroContrareferencia
                 ], 200);
+
+
+                // CODIGO: 200, PERO FALLA LA OPERACION
+                // {
+                //     "codigo": "6000",
+                //     "mensaje": "Error de validacion de campos requeridos, formatos y valores",
+                //     "datos": "El usuario, password y codigoUnicoDestino no tiene autorización para el consumo del servicio"
+                // }
             }
         ]);
     }

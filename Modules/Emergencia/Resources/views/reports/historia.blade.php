@@ -35,7 +35,7 @@
 
     {{-- TITULO --}}
     <div class="text-center">
-        <h2>HISTORIA CLÍNICA DE EMERGENCIA</h2>
+        <div style="font-size: 22px;" class="text-bold">HISTORIA CLÍNICA DE EMERGENCIA</div>
     </div>
 
 
@@ -317,7 +317,7 @@
         <span class="text-bold">FECHA ALTA: </span> {{ $atencion->FechaEgreso? $atencion->FechaHoraEgreso->format('d/m/Y H:i') : '' }}
     </div>
     @endif
-    
+
     <br>
 
     <!-- RESPONSABLE -->

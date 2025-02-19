@@ -5,16 +5,17 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-card outlined v-if="trama">
                     <v-card-subtitle class="d-flex py-2">
                         <b>PAQUETE - {{ trama.nombre }}</b>
                         <v-spacer></v-spacer>
-                        <v-chip small label outlined :color="trama.estado=='completado'? 'success': 'info'">{{  trama.estado }}</v-chip>
+                        <v-chip small label dense :color="trama.estado=='completado'? 'success': 'info'">{{  trama.estado }}</v-chip>
                     </v-card-subtitle>
                     <v-divider class="ma-0"></v-divider>
                     <v-card-text>
@@ -23,48 +24,46 @@
                             <v-col cols="12" sm="4">
                                 <v-row no-gutters>
                                     <v-col cols="12">
-                                        Registros: {{ trama.cantidad_ate }}
+                                        <b>Registros:</b> {{ trama.cantidad_ate }}
                                     </v-col>
                                     <v-col cols="12">
-                                        
-                                        Observados: {{ trama.cantidad_observado }}
+                                        <b>Observados:</b> {{ trama.cantidad_observado }}
                                         <v-icon small color="error" v-if="trama.cantidad_observado>0">mdi-close</v-icon>
                                     </v-col>
                                     <v-col cols="12">
-                                        
-                                        Consolidados: {{ trama.cantidad_exito }}
+                                        <b>Consolidados:</b> {{ trama.cantidad_exito }}
                                         <v-icon small color="success" v-if="trama.cantidad_exito>0">mdi-check</v-icon>
                                     </v-col>
                                     <v-col cols="12">
-                                        progreso: {{ trama.progreso }}%
+                                        <b>Progreso:</b> {{ trama.progreso }}%
                                     </v-col>
                                 </v-row>
                             </v-col>
                             <v-col cols="12" sm="8">
                                 <v-row no-gutters>
                                     <v-col cols="12" sm="6">
-                                        Atenciones: {{ trama.cantidad_ate }}
+                                        <b>Atenciones:</b> {{ trama.cantidad_ate }}
                                     </v-col>
                                     <v-col cols="12" sm="6">
-                                        Diagnósticos: {{ trama.cantidad_dia }}
+                                        <b>Diagnósticos:</b> {{ trama.cantidad_dia }}
                                     </v-col>
                                     <v-col cols="12" sm="6">
-                                        Insumos: {{ trama.cantidad_ins }}
+                                        <b>Insumos:</b> {{ trama.cantidad_ins }}
                                     </v-col>
                                     <v-col cols="12" sm="6">
-                                        Medicamentos: {{ trama.cantidad_med }}
+                                        <b>Medicamentos:</b> {{ trama.cantidad_med }}
                                     </v-col>
                                     <v-col cols="12" sm="6">
-                                        Procedimientos: {{ trama.cantidad_pro }}
+                                        <b>Procedimientos:</b> {{ trama.cantidad_pro }}
                                     </v-col>
                                     <v-col cols="12" sm="6">
-                                        Materno infantil: {{ trama.cantidad_smi }}
+                                        <b>Materno infantil:</b> {{ trama.cantidad_smi }}
                                     </v-col>
                                     <v-col cols="12" sm="6">
-                                        Recién nacido: {{ trama.cantidad_rn }}
+                                        <b>Recién nacido:</b> {{ trama.cantidad_rn }}
                                     </v-col>
                                     <v-col cols="12" sm="6">
-                                        Otros servicios: {{ trama.cantidad_ser }}
+                                        <b>Otros servicios:</b> {{ trama.cantidad_ser }}
                                     </v-col>
                                 </v-row>
                             </v-col>
@@ -74,7 +73,7 @@
                 </v-card>
 
                 <v-card outlined v-if="trama" class="mt-3">
-                    <v-card-subtitle class="d-flex py-2">
+                    <v-card-subtitle class="d-flex py-1" style="padding-top: 3px;">
                         <b>OBSERVACIONES</b>
                     </v-card-subtitle>
                     <v-divider class="ma-0"></v-divider>
@@ -119,13 +118,13 @@ export default {
     data() {
         return {
             icon: 'mdi-package',
-            title: 'INFORMACION DE LA TRAMA',
+            title: 'INFORMACIÓN DE LA TRAMA',
             dialog: false,
             loading: false,
             apiResource: '/sis/paquetes',
 
             headers: [
-                { text: 'FUA', value: 'correlativo', width: 120 },
+                { text: 'FUA', value: 'correlativo', width: 120, align: 'center' },
                 { text: 'OBSERVACIÓN', value: 'observacion' },
             ],
 

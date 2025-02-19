@@ -119,6 +119,11 @@ class CajaComprobantePago extends ModelSIGH
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$serie', @NroDocumento='$correlativo';");
     }
 
+    public function getTipoOrigenAttribute()
+    {
+        return $this->EsFArmacia ? 'FARMACIA' : 'SERVICIO';
+    }
+
     public function getEsValidoAttribute()
     {
         return $this->IdEstadoComprobante == 4;
@@ -280,6 +285,11 @@ class CajaComprobantePago extends ModelSIGH
         return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante')->withDefault();
     }
 
+    public function estado()
+    {
+        return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante')->withDefault();
+    }
+
     public function tipoComprobante()
     {
         return $this->belongsTo(TipoComprobante::class, 'IdTipoComprobante', 'IdTipoComprobante');
@@ -337,6 +347,10 @@ class CajaComprobantePago extends ModelSIGH
 
     public function detallesView(){
         return $this->hasMany(ComprobanteDetalleView::class, 'IdComprobantePago', 'IdComprobantePago');
+    }
+
+    public function gestion(){
+        return $this->belongsTo(CajaGestion::class, 'IdGestionCaja', 'IdGestionCaja');
     }
 
     public function getTicket($format = 80, $height = null)

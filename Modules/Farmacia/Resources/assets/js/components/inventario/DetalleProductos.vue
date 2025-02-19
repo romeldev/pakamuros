@@ -7,11 +7,11 @@
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense :headers="headers" :items="form" disable-filtering disable-pagination
-                disable-sort hide-default-footer>
+                hide-default-footer>
 
-                <template v-slot:[`item.nombreProducto`]="{ item, index }">
+                <!-- <template v-slot:[`item.nombreProducto`]="{ item, index }">
                     <input type="text" v-model="item.nombreProducto" :disabled="habilita" />
-                </template>
+                </template> -->
                 <template v-slot:[`item.FechaVencimiento`]="{ item, index }">
                     <input type="date" v-model="item.FechaVencimiento" :disabled="habilita" />
                 </template>
@@ -76,7 +76,8 @@ export default {
             habilita: true, //disabled
             headers: [
                // { text: "Lote.", value: "Lote", sortable: false, "width": "5rem" },
-                { text: "Nombre P.", value: "nombreProducto", sortable: false, "width": "5rem" },
+                { text: "Nombre P.", value: "nombreProducto" },
+                { text: "Código", value: "codigo", "width": "5rem" },
                 { text: "Fecha Venc.", value: "FechaVencimiento", sortable: false, "width": "5rem" },
                 { text: "Tipo", value: "idTipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Cantidad", value: "Cantidad", sortable: false, "width": "5rem" },

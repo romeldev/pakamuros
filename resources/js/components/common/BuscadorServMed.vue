@@ -1,10 +1,11 @@
 <template>
     <div class="text-center">
-        <v-menu v-model="menu" :close-on-content-click="false" :close-on-press-espace="true" :nudge-width="200" offset-y
-            max-width="420">
+        <v-menu v-model="menu" :close-on-content-click="false" :close-on-press-escape="true" :nudge-width="300" offset-y
+            max-width="390">
+            <!-- min-width="300" -->
             <template v-slot:activator="{ on, attrs }">
-                <v-btn color="info" dark v-bind="attrs" v-on="on" rounded small>
-                    <v-icon left>mdi-magnify</v-icon>
+                <v-btn color="info" dark v-bind="attrs" v-on="on" rounded x-small>
+                    <v-icon small>mdi-magnify</v-icon>&nbsp;
                     {{ title }}
                     <!-- Examen P({{IdPuntoCarga}}) -->
                 </v-btn>
@@ -13,7 +14,7 @@
             <v-card>
                 <v-card-title>
                     <v-text-field dense solo class="select-prepend" type="search" autofocus ref="search"
-                        placeholder="Buscar" v-model="form.search" @keydown.stop="onKeyDown" @keyup.enter="getData()"
+                        label="Buscar" v-model="form.search" @keydown.stop="onKeyDown" @keyup.enter="getData()"
                         hide-details="auto" :error="form.errors.has('search')"
                         :error-messages="form.errors.get('search')">
                         <template #prepend>
@@ -33,72 +34,77 @@
                 </v-card-title>
 
                 <v-card-text class="pa-0">
-                    <div class="pr-2 d-flex justify-end" v-if="searchBy == 'Producto'">
-                        <v-checkbox class="m-0 custom-checkbox"
-                            v-model="form.stockGeneral"
-                            label="Con Stock General"
-                            hide-details="auto"
-                            @change="getData()"
-                            >
-                        </v-checkbox>
-                    </div>
-                    
-                    <v-data-table dense v-if="searchBy == 'Producto'" :headers="productoHeaders" :items="items"
-                        :loading="loading" item-key="Codigo" @click:row="clickRow" disable-sort disable-filter
-                        disable-pagination hide-default-footer mobile-breakpoint="0" fixed-header height="300px" class="data-table">
-                        <template v-slot:[`item.SaldoCantidad`]="{ item }">
-                            {{ item.SaldoCantidad | decimal(0) }}
-                        </template>
-                        <template v-slot:[`item.SaldoFarm`]="{ item }">
-                            {{ item.SaldoFarm | decimal(0) }}
-                        </template>
-                        <template v-slot:[`item.StockGeneral`]="{ item }">
-                            {{ item.StockGeneral | decimal(0) }}
-                        </template>
-                        <template v-slot:[`item.Precio`]="{ item }">
-                            {{ item.Precio | decimal(2) }}
-                        </template>
-                    </v-data-table>
+                    <!-- <v-row dense> -->
+                        <div class="pr-3 d-flex justify-end mb-n1 mt-n2" v-if="searchBy == 'Producto'">
+                            <v-checkbox class="m-0 custom-checkbox"
+                                v-model="form.stockGeneral"
+                                label="Con Stock General"
+                                hide-details="auto"
+                                @change="getData()"
+                                >
+                            </v-checkbox>
+                        </div>
 
-                    <v-data-table dense v-if="searchBy == 'Paquete'" :headers="paqueteHeaders" :items="items"
-                        :loading="loading" item-key="Codigo" @click:row="clickRow" disable-sort disable-filter
-                        disable-pagination hide-default-footer mobile-breakpoint="0" show-expand single-expand
-                        :expanded.sync="expanded">
-                        <template v-slot:[`item.Precio`]="{ item }">
-                            {{ item.Detalles.length > 0 ? item.Detalles.reduce((a, b) => a +
-            parseFloat(b.Producto.Precio), 0) : 0 | decimal(2) }}
-                        </template>
+                        <v-col cols="12" class="mb-n4">
+                            <v-data-table dense v-if="searchBy == 'Producto'" :headers="productoHeaders" :items="items"
+                                :loading="loading" item-key="Codigo" @click:row="clickRow" disable-sort disable-filter
+                                disable-pagination hide-default-footer fixed-header height="300px" class="data-table elevation-2 rounded">
+                                <template v-slot:[`item.SaldoCantidad`]="{ item }">
+                                    {{ item.SaldoCantidad | decimal(0) }}
+                                </template>
+                                <template v-slot:[`item.SaldoFarm`]="{ item }">
+                                    {{ item.SaldoFarm | decimal(0) }}
+                                </template>
+                                <template v-slot:[`item.StockGeneral`]="{ item }">
+                                    {{ item.StockGeneral | decimal(0) }}
+                                </template>
+                                <template v-slot:[`item.Precio`]="{ item }">
+                                    {{ item.Precio | decimal(2) }}
+                                </template>
+                            </v-data-table>
+                        </v-col>
 
-                        <template v-slot:expanded-item="{ headers, item }">
-                            <td :colspan="headers.length" class="table-detail">
-                                <v-data-table dense :headers="productoHeaders" :items="item.Detalles" :loading="loading"
-                                    item-key="Codigo" disable-sort disable-filter disable-pagination hide-default-footer
-                                    mobile-breakpoint="0">
-                                    <template v-slot:[`item.Codigo`]="{ item }">
-                                        {{ item.Producto.Codigo }}
-                                    </template>
-                                    <template v-slot:[`item.Nombre`]="{ item }">
-                                        {{ item.Producto.Nombre }}
-                                    </template>
-                                    <template v-slot:[`item.SaldoFarm`]="{ item }">
-                                        {{ item.Producto.SaldoFarm | decimal(0) }}
-                                    </template>
-                                    <template v-slot:[`item.StockGeneral`]="{ item }">
-                                        {{ item.Producto.StockGeneral | decimal(0) }}
-                                    </template>
-                                    <template v-slot:[`item.Precio`]="{ item }">
-                                        {{ item.Producto.Precio | decimal(2) }}
-                                    </template>
-                                </v-data-table>
-                            </td>
-                        </template>
-                    </v-data-table>
+                        <v-col cols="12" class="mb-n4">
+                            <v-data-table dense v-if="searchBy == 'Paquete'" :headers="paqueteHeaders" :items="items"
+                            :loading="loading" item-key="Codigo" @click:row="clickRow" disable-sort disable-filter
+                            disable-pagination hide-default-footer  show-expand single-expand class=" elevation-2 rounded"
+                            :expanded.sync="expanded">
+                            <template v-slot:[`item.Precio`]="{ item }">
+                                {{ item.Detalles.length > 0 ? item.Detalles.reduce((a, b) => a +
+                                parseFloat(b.Producto.Precio), 0) : 0 | decimal(2) }}
+                            </template>
 
+                            <template v-slot:expanded-item="{ headers, item }">
+                                <td :colspan="headers.length" class="table-detail">
+                                    <v-data-table dense :headers="productoHeaders" :items="item.Detalles" :loading="loading"
+                                        item-key="Codigo" disable-sort disable-filter disable-pagination hide-default-footer
+                                        >
+                                        <template v-slot:[`item.Codigo`]="{ item }">
+                                            {{ item.Producto.Codigo }}
+                                        </template>
+                                        <template v-slot:[`item.Nombre`]="{ item }">
+                                            {{ item.Producto.Nombre }}
+                                        </template>
+                                        <template v-slot:[`item.SaldoFarm`]="{ item }">
+                                            {{ item.Producto.SaldoFarm | decimal(0) }}
+                                        </template>
+                                        <template v-slot:[`item.StockGeneral`]="{ item }">
+                                            {{ item.Producto.StockGeneral | decimal(0) }}
+                                        </template>
+                                        <template v-slot:[`item.Precio`]="{ item }">
+                                            {{ item.Producto.Precio | decimal(2) }}
+                                        </template>
+                                    </v-data-table>
+                                </td>
+                            </template>
+                        </v-data-table>
+                        </v-col>
+                        <v-col cols="12">
+                            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="6"
+                            @input="getData(false)"></v-pagination>
+                        </v-col>
+                    <!-- </v-row> -->
                 </v-card-text>
-                <v-card-actions>
-                    <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="7"
-                        @input="getData(false)"></v-pagination>
-                </v-card-actions>
             </v-card>
         </v-menu>
     </div>
@@ -163,26 +169,26 @@ export default {
         productoHeaders() {
             if (this.IdPuntoCarga == 5) {
                 return [
-                    { value: 'Codigo', text: 'Codigo' },
-                    { value: 'Nombre', text: 'Descripcion' },
+                    { value: 'Codigo', text: 'Código', align: 'center' },
+                    { value: 'Nombre', text: 'Descripción' },
                     { value: 'SaldoFarm', text: 'Stock Farm', align: 'right' },
                     { value: 'StockGeneral', text: 'Stock General', align: 'right' },
-                    { value: 'Precio', text: 'Precio', align: 'right' },
+                    { value: 'Precio', text: 'Precio', align: 'center' },
                 ]
             } else {
                 return [
-                    { value: 'Codigo', text: 'Codigo' },
-                    { value: 'Nombre', text: 'Descripcion' },
-                    { value: 'Precio', text: 'Precio', align: 'right' },
+                    { value: 'Codigo', text: 'Código', align: 'center' },
+                    { value: 'Nombre', text: 'Descripción' },
+                    { value: 'Precio', text: 'Precio', align: 'center' },
                 ]
             }
         },
 
         paqueteHeaders() {
             return [
-                { value: 'Codigo', text: 'Codigo' },
-                { value: 'Descripcion', text: 'Descripcion' },
-                { value: 'Precio', text: 'PrecioTotal', align: 'right' },
+                { value: 'Codigo', text: 'Código', align: 'center' },
+                { value: 'Descripcion', text: 'Descripción' },
+                { value: 'Precio', text: 'Precio Total', align: 'center' },
             ]
         },
     },
@@ -246,7 +252,7 @@ export default {
             if (this.canFetch == false) return this.canFetch = true
 
             if (resetPage) this.page = 1
- 
+
             try {
                 this.loading = true
                 this.form.clear()

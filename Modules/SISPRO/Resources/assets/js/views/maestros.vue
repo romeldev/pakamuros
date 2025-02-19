@@ -19,7 +19,7 @@ export default {
             maestros: [
                 {
                     routeName: 'sis.maestros.preventivos',
-                    title: 'Preventivos',
+                    title: 'PREVENTIVOS',
                     color: '#00609A',
                 }
             ],

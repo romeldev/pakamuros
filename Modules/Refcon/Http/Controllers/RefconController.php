@@ -52,23 +52,11 @@ class RefconController extends Controller
     public function buscarResponsable(Request $request)
     {
         $data = Empleado::query()
-            ->where('idTipoDocumento', $request->CodigoDocumento)
+            // ->where('idTipoDocumento', $request->CodigoDocumento)
             ->where('NroDocumento', $request->NroDocumento)
             ->firstOrFail();
 
         return new BuscarResponsableResource($data);
-
-        // if($data) {
-        //     return [
-        //         'success' => true,
-        //         'data' => new BuscarResponsableResource($data),
-        //     ];
-        // }else {
-        //     return response()->json([
-        //         'success' => false,
-        //         'message' => 'No se encontró el responsable',
-        //     ]);
-        // }
     }
 
     public function buscarDiagnosticoCiex($ciex)

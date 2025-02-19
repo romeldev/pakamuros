@@ -30,11 +30,13 @@ class FactCatalogoPaquete extends ModelSIGH
         'idEstado',
         'TipoPaquete',
         'IdPuntoCarga',
+        'Estado',
 
     ];
     protected $casts = [
         'IdPuntoCarga' => 'integer', //nECESARIO PARA CARAGAR METADATOS
         'FechaCreacion' => 'datetime',
+        'Estado' => 'Estado'
     ];
     // protected $dates = ['FechaCreacion'];
 

@@ -2,15 +2,12 @@
 
 namespace Modules\Caja\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 use Illuminate\Support\Facades\DB;
 
-class Caja extends Model
+class Caja extends ModelSIGH
 {
-    protected $connection   = "sqlsrv_sigh";
     protected $table        = "CajaCaja";
-    public $incrementing    = false;
-    public $timestamps      = false;
     protected $primaryKey   = "IdCaja";
 
     protected $fillable     = [

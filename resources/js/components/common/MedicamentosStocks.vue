@@ -5,74 +5,86 @@
                 <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn @click="close()" fab color="error" x-small>
+                <v-btn @click="close()" dark fab x-small color="error">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
-
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row dense>
-                    <v-col cols="12">
-                        <v-text-field dense outlined placeholder="Código|Descripción" v-model="filtro.Search"
-                            hide-details="auto" :error-messages="filtro.errors.get('Search')"
-                            @keyup.enter="getData()"></v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="3">
-                        <v-autocomplete dense outlined label="Farmacia" :items="meta.Farmacias"
+
+                    <v-col cols="12" sm="6" md="4">
+                        <v-autocomplete dense outlined label="Farmacia" :items="meta.Farmacias" clearable
                             v-model="filtro.IdFarmacia" hide-details="auto" @change="changeFarm()"
                             :error-messages="filtro.errors.get('IdFarmacia')">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="3">
-                        <v-autocomplete dense outlined label="T.Financimiento" :items="meta.TiposFinanciamientos"
-                            v-model="filtro.IdTipoFinanciamiento" hide-details="auto"
+                    <v-col cols="12" sm="6" md="4">
+                        <v-autocomplete dense outlined label="T. Financimiento" :items="meta.TiposFinanciamientos"
+                            v-model="filtro.IdTipoFinanciamiento" hide-details="auto" clearable
                             :error-messages="filtro.errors.get('TiposFinanciamientos')" @change="getData()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="3">
-                        <v-autocomplete dense outlined label="T.Salida" :items="meta.TiposSalidas"
-                            v-model="filtro.IdTipoSalidaBienInsumo" hide-details="auto"
+                    <v-col cols="12" sm="6" md="4">
+                        <v-autocomplete dense outlined label="T. Salida" :items="meta.TiposSalidas"
+                            v-model="filtro.IdTipoSalidaBienInsumo" hide-details="auto" clearable
                             :error-messages="filtro.errors.get('IdTipoSalidaBienInsumo')" @change="getData()">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="3">
+                    <v-col cols="12" sm="6" md="6">
+                        <v-text-field dense outlined label="Código | Descripción" v-model="filtro.Search"
+                            hide-details="auto" :error-messages="filtro.errors.get('Search')" clearable
+                            @keyup.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="4" sm="4" md="3">
                         <v-checkbox v-model="filtro.HideStockZero" :false-value="0" :true-value="1" hide-details="auto"
-                            label="Ocultar Stock 0" class="fix-check-lbl" @change="getData()"></v-checkbox>
+                            label="Ocultar Stock 0" class="custom-checkbox mt-1" @change="getData()"></v-checkbox>
+                    </v-col>
+                    <v-col cols="2" sm="2" md="2" class="text-left">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-data-table dense :headers="headers" :items="items" :loading="filtro.busy" disable-sort class="elevation-2 rounded mb-2 mt-2"
+                            hide-default-footer>
+                            <template v-slot:[`item.SaldoFarm`]="{ item }">
+                                <v-chip label :color="item.SaldoFarm > 0 ? 'success' : 'error'" small>
+                                    {{ item.SaldoFarm }}
+                                </v-chip>
+                            </template>
+                            <template v-slot:[`item.StockGeneral`]="{ item }">
+                                <v-menu top>
+                                    <template v-slot:activator="{ on, attrs }">
+                                        <v-btn :color="item.StockGeneral > 0 ? 'success' : 'error'" v-bind="attrs" v-on="on"
+                                            small label>
+                                            {{ item.StockGeneral }}
+                                        </v-btn>
+                                    </template>
+
+                                    <v-list dense>
+                                        <v-list-item v-for="(row, idx) in item._Saldos" :key="idx">
+                                            <v-list-item-title>{{ row.Text }}</v-list-item-title>
+                                        </v-list-item>
+                                    </v-list>
+                                </v-menu>
+                            </template>
+                        </v-data-table>
+                    </v-col>
+                    <v-col cols="12" sm="2" md="2">
+                        <v-select dense outlined
+                            v-model="itemsPerPage"
+                            :items="[10, 25, 50, 100]"
+                            label="Ítems por página"
+                            hide-details="auto"
+                            @change="getData()"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="10" md="10">
+                        <v-pagination class="mx-auto" v-model="filtro.page" :length="filtro.pageCount" total-visible="7"
+                            @input="getData(false)">
+                        </v-pagination>
                     </v-col>
                 </v-row>
-                <v-data-table dense :headers="headers" :items="items" :loading="filtro.busy" mobile-breakpoint="0"
-                    hide-default-footer>
-                    <template v-slot:[`item.SaldoFarm`]="{ item }">
-                        <v-chip label class="mr-1" :color="item.SaldoFarm > 0 ? 'success' : 'error'" small>
-                            {{ item.SaldoFarm }}
-                        </v-chip>
-                    </template>
-                    <template v-slot:[`item.StockGeneral`]="{ item }">
-                        <v-menu top>
-                            <template v-slot:activator="{ on, attrs }">
-                                <v-btn :color="item.StockGeneral > 0 ? 'success' : 'error'" v-bind="attrs" v-on="on"
-                                    small label>
-                                    {{ item.StockGeneral }}
-                                </v-btn>
-                            </template>
-
-                            <v-list dense>
-                                <v-list-item v-for="(row, idx) in item._Saldos" :key="idx">
-                                    <v-list-item-title>{{ row.Text }}</v-list-item-title>
-                                </v-list-item>
-                            </v-list>
-                        </v-menu>
-                    </template>
-                </v-data-table>
             </v-card-text>
-            <v-card-actions>
-                <v-pagination class="mx-auto" v-model="filtro.page" :length="filtro.pageCount" total-visible="7"
-                    @input="getData(false)">
-                </v-pagination>
-            </v-card-actions>
-            <v-card-actions>
-                <small class="error--text">(F3)ABRIR</small>
-            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -83,7 +95,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-magnify',
+            icon: 'mdi-pill',
             title: 'STOCK DE MEDICAMENTOS',
             loading: false,
             dialog: false,
@@ -91,11 +103,11 @@ export default {
             meta: [],
 
             headers: [
-                { text: 'Codigo', value: 'Codigo', width: 100, align: 'center' },
-                { text: 'Descripcion', value: 'Nombre' },
-                { text: 'Precio', value: 'Precio' },
-                { text: 'SaldoFarm', value: 'SaldoFarm' },
-                { text: 'StockGeneral', value: 'StockGeneral' },
+                { text: 'Código', value: 'Codigo', width: 100, align: 'center' },
+                { text: 'Descripción', value: 'Nombre' },
+                { text: 'Precio', value: 'Precio', align: 'center' },
+                { text: 'Saldo Farm', value: 'SaldoFarm', align: 'center' },
+                { text: 'Stock General', value: 'StockGeneral', align: 'center' },
             ],
 
             filtro: new Form({
@@ -104,12 +116,14 @@ export default {
                 IdTipoSalidaBienInsumo: 1,
                 Search: null,
                 HideStockZero: 1,
-                itemsPerPage: 10,
-                pageCount: 0,
-                page: 1,
+
             }),
 
             items: [],
+
+            itemsPerPage: 10,
+            pageCount: 0,
+            page: 1,
         }
     },
 
@@ -194,11 +208,13 @@ export default {
 </script>
 
 <style scoped>
-.fix-check-lbl>>>label {
-    margin-bottom: 0px !important;
-}
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 
-.fix-check-lbl {
-    margin-top: 0px !important;
-}
+    .custom-checkbox >>> .v-label {
+        /* padding-bottom: 0 !important; */
+
+        margin-bottom: 0px !important;
+    }
 </style>

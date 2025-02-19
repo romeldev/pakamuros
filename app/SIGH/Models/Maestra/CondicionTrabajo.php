@@ -3,7 +3,9 @@
 namespace App\SIGH\Models\Maestra;
 
 use App\Models\ModelSIGH;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\RegimenLaboral;
 
 class CondicionTrabajo extends ModelSIGH {
 
@@ -31,5 +33,10 @@ class CondicionTrabajo extends ModelSIGH {
     {
         return $this->hasMany(Empleado::class, 'IdCondicionTrabajo', 'IdCondicionTrabajo');
     }
+    public function tipoRegimen(): BelongsTo
+    {
+        return $this->belongsTo(RegimenLaboral::class, 'IdTipoRegimen', 'IdTipoRegimen');
+    }
+
 
 }

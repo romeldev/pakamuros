@@ -26,7 +26,7 @@ class FirmaController extends Controller
     {
         $payload = JWTAuth::setToken($token)->getPayload();
 
-        $port = FirmaPeruService::PORT;
+        $port = FirmaPeruService::port();
 
         $baseUrl = $payload['meta']? $payload['meta']->origin: 'http://example.com';
 
@@ -292,7 +292,6 @@ class FirmaController extends Controller
         foreach($customParam as $key => $value) {
             $param[$key] = $value;
         }
-
 
         // dd($param);
 

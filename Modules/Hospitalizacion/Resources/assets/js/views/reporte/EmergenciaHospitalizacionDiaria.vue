@@ -9,9 +9,9 @@
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
-        <template v-slot:title> INGRESOS </template>
+        <template v-slot:title> INGRESOS DIARIOS DETALLADO</template>
         <template slot="filters" slot-scope="{ meta }">
-          <div class="col-md-4 col-lg-2">
+            <v-col cols="12" sm="4" md="3">
             <v-autocomplete
               label="Admisionista"
               v-model="filters.admisionista_id"
@@ -21,8 +21,8 @@
               outlined
               clearable
             ></v-autocomplete>
-          </div>
-          <div class="col-md-4 col-lg-2">
+          </v-col>
+          <v-col cols="12" sm="4" md="3">
             <v-autocomplete
               label="Tipo Financiamiento"
               v-model="filters.fuente_finan_id"
@@ -32,8 +32,8 @@
               outlined
               clearable
             ></v-autocomplete>
-          </div>
-          <div class="col-md-4 col-lg-2">
+          </v-col>
+          <v-col cols="12" sm="4" md="3">
             <v-autocomplete
               label="Tipo Servicio"
               v-model="filters.tipo_servicio_id"
@@ -43,8 +43,8 @@
               outlined
               clearable
             ></v-autocomplete>
-          </div>
-          <div class="col-md-4 col-lg-2">
+          </v-col>
+          <v-col cols="12" sm="6" md="3">
             <v-autocomplete
               label="Tipo Alta"
               v-model="filters.tipo_alta_id"
@@ -54,8 +54,8 @@
               outlined
               clearable
             ></v-autocomplete>
-          </div>
-          <div class="col-md-4 col-lg-4">
+          </v-col>
+          <v-col cols="12" sm="6" md="3">
             <v-text-field
               label="Paciente"
               v-model="paciente.ApellidosNombres"
@@ -70,30 +70,30 @@
               @click:clear="clearPaciente"
               v-on:keyup.enter="$refs.don_mdl_don.openModal()"
             ></v-text-field>
-          </div>
+          </v-col>
         </template>
         <template v-slot:datefilters>
-          <div class="col-md-2 col-lg-2">
+            <v-col cols="6" sm="4" md="3">
             <v-select
               hide-details
-              dense
+              dense clearable
               outlined
               :items="tipos_periodos"
               v-model="filters.tipo_periodo"
               label="Buscar en Periodo por"
             ></v-select>
-          </div>
-          <div class="col-md-2 col-lg-2">
+          </v-col>
+          <v-col cols="6" sm="4" md="3">
             <v-text-field
               hide-details
-              dense
+              dense clearable
               outlined
               type="date"
               v-model="filters.date_start"
               label="Fecha Inicio"
             ></v-text-field>
-          </div>
-          <div class="col-md-2 col-lg-2">
+          </v-col>
+          <v-col cols="6" sm="4" md="3">
             <v-text-field
               hide-details
               dense
@@ -103,18 +103,18 @@
               clearable
               label="Hora inicio"
             ></v-text-field>
-          </div>
-          <div class="col-md-2 col-lg-2">
+          </v-col>
+          <v-col cols="6" sm="4" md="3">
             <v-text-field
               hide-details
-              dense
+              dense clearable
               outlined
               type="date"
               v-model="filters.date_end"
               label="Fecha Fin"
             ></v-text-field>
-          </div>
-          <div class="col-md-2 col-lg-2">
+          </v-col>
+          <v-col cols="6" sm="4" md="3">
             <v-text-field
               hide-details
               dense
@@ -124,11 +124,11 @@
               v-model="filters.time_end"
               label="Hora fin"
             ></v-text-field>
-          </div>
+          </v-col>
         </template>
       </c-basic-filters>
     </v-card-title>
-    <v-card-text class="py-1">
+    <v-card-text>
       <c-simple-data-table
         :apiResource="apiResource"
         :headers="headers"
@@ -225,82 +225,82 @@ export default {
     this.headers = [
       {
         text: "N° Cuenta",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "IdAtencion",
       },
       {
         text: "Paciente",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "PacienteFullName",
       },
       {
-        text: "H.C.",
-        align: "start",
+        text: "N° H. Clínica",
+        align: "center",
         sortable: false,
         value: "hc",
       },
       {
-        text: "Origen",
-        align: "start",
+        text: "Lugar Origen",
+        align: "center",
         sortable: false,
         value: "origenText",
       },
       {
-        text: "F. Ingreso",
-        align: "start",
+        text: "Fecha Ingreso",
+        align: "center",
         sortable: false,
         value: "FechaIngreso",
       },
       {
-        text: "S. Ingreso",
-        align: "start",
+        text: "Consultorio Ingreso",
+        align: "center",
         sortable: false,
         value: "ServicioIngreso",
       },
       {
-        text: "MedicoIngreso",
-        align: "start",
+        text: "P. de la Salud Ingreso",
+        align: "center",
         sortable: false,
         value: "MedicoIngresoText",
       },
       {
-        text: "F. Egreso",
-        align: "start",
+        text: "Fecha Egreso",
+        align: "center",
         sortable: false,
         value: "FechaEgreso",
       },
       {
         text: "Alta",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "tipoAlta",
       },
       {
         text: "Plan",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "FuenteFinanciamiento",
       },
       {
         text: "Estado Cuenta",
-        align: "start",
+        align: "center",
         sortable: false,
         value: "Estado",
       },
       {
-        text: "Adm.Reg.",
-        align: "start",
+        text: "Admisionista",
+        align: "center",
         sortable: false,
         value: "empleado_text",
       },
-      {
-        text: "Reg.",
-        align: "start",
-        sortable: false,
-        value: "FechaCreacion",
-      },
+    //   {
+    //     text: "Reg.",
+    //     align: "center",
+    //     sortable: false,
+    //     value: "FechaCreacion",
+    //   },
     ];
   },
   methods: {

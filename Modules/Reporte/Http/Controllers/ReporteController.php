@@ -9,6 +9,9 @@ use Illuminate\Routing\Controller;
 use Modules\Refcon\Models\Contrareferencia;
 use Modules\Reporte\Models\CatpreGenerator;
 
+use Modules\CentroQuirurgico\Models\SOPSolicitud;
+use Modules\Hospitalizacion\Entities\HospSolicitud;
+
 class ReporteController extends Controller
 {
     public function catpre(Request $request)
@@ -36,5 +39,15 @@ class ReporteController extends Controller
     public function hojaContrareferencia(Contrareferencia $contrareferencia)
     {
         return $contrareferencia->reporteHojaContrareferenciaPdf();
+    }
+    
+    public function solicitudSop(SOPSolicitud $solicitud)
+    {
+        return $solicitud->reporteSolicitudSopPdf();
+    }
+
+    public function solicitudHosp(HospSolicitud $solicitud)
+    {
+        return $solicitud->reporteSolicitudHospPdf();
     }
 }

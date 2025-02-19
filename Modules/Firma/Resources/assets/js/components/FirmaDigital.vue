@@ -83,6 +83,12 @@
 
 <script>
 export default {
+    props: {
+        closeAfterSignature: {
+            type: Boolean,
+            default: false
+        }
+    },
     data() {
         return {
             icon: 'mdi-seal-variant',

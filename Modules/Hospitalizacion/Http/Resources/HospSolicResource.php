@@ -3,6 +3,7 @@
 namespace Modules\Hospitalizacion\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\CentroQuirurgico\Http\Resources\FirmaResource;
 
 class HospSolicResource extends JsonResource
 {
@@ -56,6 +57,11 @@ class HospSolicResource extends JsonResource
             'SolSalaOpeCount'       => $this->solicitudes_sala_operacion_count,
             'CreatedAt'             => dateFormat($this->created_at, 'Y-m-d H:i:s'),
             'UpdatedAt'             => $this->updated_at,
+
+            'FuenteFinanciamiento'  => optional($this->atencion->fuenteFinanciamiento_sgh)->Descripcion,
+            'Sexo'                  => $paciente->tipoSexo->Descripcion,
+            'Firma'                 => FirmaResource::make($this->firma),
+            'IdUsuario'             => $this->especialista_id,
         ];
     }
 }

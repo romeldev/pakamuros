@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\ConsultaExterna\Http\Resources\AtencionContrareferenciaResource;
 use Modules\Refcon\Core\ContrareferenciaBuilder;
 use Modules\Refcon\Http\Requests\ContrareferenciaBuscarCuentaRequest;
 use Modules\Refcon\Http\Requests\ContrareferenciaRequest;
@@ -24,7 +25,7 @@ class ContrareferenciaController extends Controller
                 'Atencion.Cuenta',
                 'IpressDestino',
                 'SolicitudPaciente',
-                'SolicitudResponsable',
+                'ResponsableSolicitud',
                 'Condicion',
                 'Calificacion',
                 'Estado',
@@ -107,13 +108,14 @@ class ContrareferenciaController extends Controller
     {
         DB::beginTransaction();
         try {
-            $data = $contrareferencia->enviar();
-            if($data['success']) {
-                $data['solicitud'] = new ContrareferenciaShowResource($contrareferencia);
-            }   
-            // return response()->json(['data' => $data]);
+            $send = $contrareferencia->enviar();
+            $data = [
+                'send' => $send,
+                'contrareferencia' => new AtencionContrareferenciaResource($contrareferencia),
+            ];
+            // return response()->json($data);
             DB::commit();
-            return response()->json(['data' => $data]);
+            return response()->json($data);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);

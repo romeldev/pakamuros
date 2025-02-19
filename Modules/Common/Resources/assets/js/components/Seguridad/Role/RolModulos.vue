@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
         <v-card-text>
-            <v-row>
+            <v-row dense>
                 <v-col cols="12" sm="6" v-show="!readonly">
-                    <v-autocomplete dense outlined
+                    <v-autocomplete dense outlined clearable
                         class="custom-autocomplete"
                         ref="autocomplete"
                         :items="items"
@@ -15,8 +15,8 @@
                         return-object
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="6" class="d-flex" v-if="!readonly">
-                    <div class="pt-1">
+                <v-col cols="12" sm="6" class="d-flex mt-2" v-if="!readonly">
+                    <div>
                         <label class="mr-2">
                             <input type="checkbox" v-model="formItem.Agregar"> Agregar
                         </label>
@@ -31,12 +31,12 @@
                         </label>
                     </div>
 
-                    <v-btn small icon color="info" @click="addItem()">
+                    <v-btn style="width: 24px; height: 24px;" fab dark color="primary" class="ml-1" @click="addItem()">
                         <v-icon small>mdi-plus</v-icon>
                     </v-btn>
-                    <v-btn small icon color="red" @click="resetItemForm()">
+                    <!-- <v-btn small icon color="red" @click="resetItemForm()">
                         <v-icon small>mdi-close</v-icon>
-                    </v-btn>
+                    </v-btn> -->
                 </v-col>
                 <v-col cols="12">
                     <v-data-table dense
@@ -46,40 +46,40 @@
                         disable-filtering
                         disable-pagination
                         disable-sort
-                        fixed-header
+                        class="rounded"
                         height="300"
                     >
                         <template v-slot:[`item.Agregar`]="{ item }" >
-                            <v-checkbox dense class="mx-auto"
+                            <v-checkbox dense class="mt-0 text-canter"
                                 v-model="item.Agregar"
                                 hide-details="auto"
                                 :readonly="readonly"
                             ></v-checkbox>
                         </template>
                         <template v-slot:[`item.Modificar`]="{ item }" >
-                            <v-checkbox dense
+                            <v-checkbox dense class="mt-0 text-canter"
                                 v-model="item.Modificar"
                                 hide-details="auto"
                                 :readonly="readonly"
                             ></v-checkbox>
                         </template>
                         <template v-slot:[`item.Consultar`]="{ item }" >
-                            <v-checkbox dense
+                            <v-checkbox dense class="mt-0 text-canter"
                                 v-model="item.Consultar"
                                 hide-details="auto"
                                 :readonly="readonly"
                             ></v-checkbox>
                         </template>
                         <template v-slot:[`item.Eliminar`]="{ item }" >
-                            <v-checkbox dense
+                            <v-checkbox dense class="mt-0 text-canter"
                                 v-model="item.Eliminar"
                                 hide-details="auto"
                                 :readonly="readonly"
                             ></v-checkbox>
                         </template>
                         <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn icon small @click="removeItem(item)" v-if="!readonly">
-                                <v-icon small>mdi-close</v-icon>
+                            <v-btn icon small color="error" @click="removeItem(item)" v-if="!readonly">
+                                <v-icon small>mdi-delete</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>
@@ -114,7 +114,7 @@ export default {
                 { text: 'Modificar', value: 'Modificar', align: 'center' },
                 { text: 'Consultar', value: 'Consultar', align: 'center' },
                 { text: 'Eliminar', value: 'Eliminar', align: 'center' },
-                { text: 'Acciones', value: 'actions', sortable: false}
+                { text: 'Acciones', value: 'actions', sortable: false, align: 'center'}
             ]
         }
     },
@@ -161,7 +161,7 @@ export default {
         validateFormItem(){
             this.formItem.clear()
             if(this.formItem.Item==null) {
-                this.formItem.errors.set('Item', 'Seleccion un rol')
+                this.formItem.errors.set('Item', 'Seleccione un rol')
             }
 
             return !this.formItem.errors.any()
@@ -181,7 +181,7 @@ export default {
             const found = this.form.Modulos.find(x => x.IdListItem == item.Item.IdListItem)
 
             if(found) {
-                this.$toast('warning', 'El permiso ya esta agregado.')
+                this.$toast('warning', 'El permiso ya está agregado.')
                 return
             }
 

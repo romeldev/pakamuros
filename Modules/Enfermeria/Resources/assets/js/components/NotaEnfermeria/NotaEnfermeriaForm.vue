@@ -5,19 +5,20 @@
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row dense>
                     <v-col cols="6">
-                        <v-text-field label="Fecha" type="date" v-model="form.FechaApertura"
+                        <v-text-field label="Fecha" type="date" v-model="form.FechaApertura" outlined dense
                             style="background-color: white; margin-right: 20px;">
                         </v-text-field>
                     </v-col>
                     <v-col cols="6">
-                        <v-text-field label="Hora" type="time" v-model="form.HoraApertura"
+                        <v-text-field label="Hora" type="time" v-model="form.HoraApertura" outlined dense
                             style="background-color: white;">
                         </v-text-field>
                     </v-col>
@@ -43,7 +44,6 @@
                     <v-card-title class="text-h6" style="background-color: #19c3d5; color: #ffffff; padding: 10px;">
                         ¿Confirma el cierre de esta nota de enfermería?
                     </v-card-title>
-                    <v-divider></v-divider>
                     <v-card-text>
                         <v-container>
                             <v-row dense>
@@ -55,8 +55,8 @@
                                     <strong class="mr-2">Enfermero(a) de turno:</strong>
                                     <span class="patient-text">{{ this.form.IdResponsablee }}</span>
                                 </v-col>
-                                <v-col cols="12">
-                                    <v-checkbox v-model="form.CierreFinal" label="Es nota de enfermería final"
+                                <v-col cols="12" class="mt-n4 mb-2">
+                                    <v-checkbox v-model="form.CierreFinal" label="Es nota de enfermería final" class="custom-checkbox" hide-details
                                         :true-value="true" :false-value="false" @change="onCierreFinalChange" />
                                 </v-col>
                                 <v-col cols="12">
@@ -108,7 +108,7 @@ export default {
 
     data() {
         return {
-            icon: 'notranslate mdi mdi-clipboard-edit-outline theme--lighte',
+            icon: 'mdi-clipboard-edit-outline theme--lighte',
             // idnota: '',
             paciente: '',
             servicio: '',
@@ -455,7 +455,7 @@ export default {
                         this.$toast('error', 'La fecha y hora apertura debe ser mayor o posterior a la última fecha de cierre registrada y no mayor a la fecha actual.');
                         return;
                     }
-                    // Acciones para el caso 'create' 
+                    // Acciones para el caso 'create'
 
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
@@ -683,10 +683,10 @@ export default {
     /* Angle of the tip */
 }
 
-.v-btn .v-icon {
+/* .v-btn .v-icon {
     margin-right: 10px;
-    /* Adjust spacing as needed */
-}
+    /* Adjust spacing as needed
+} */
 
 .message-content {
     color: #4B4B4B;
@@ -702,5 +702,14 @@ export default {
     color: #4B4B4B;
     /* Gris plomo */
     font-weight: bold;
+}
+.input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
+
+.custom-checkbox >>> .v-label {
+        /* padding-bottom: 0 !important; */
+
+        margin-bottom: 0px !important;
 }
 </style>

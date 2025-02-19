@@ -13,6 +13,8 @@ class CondicionAlta extends ModelSIGH {
     protected $fillable = [
         'Descripcion',
         'codigoCondicionAltaSEM',
+        'CodigoContrareferencia',
+        'CodigoReferencia',
     ];
 
     public function scopeDisplaySelect($builder)

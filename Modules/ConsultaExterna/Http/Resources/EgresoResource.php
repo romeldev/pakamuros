@@ -29,6 +29,9 @@ class EgresoResource extends JsonResource
 
             'Observaciones' => $this->AtencionCe->CitaObservaciones,
 
+            'DestinoAtencionCodigo' => $this->DestinoAtencion->Codigo,
+
+            'IdCondicionAlta' => $this->IdCondicionAlta,
             // 'IdReferencia' => $this->Referencia->IdReferencia, //no existe en prod
         ];
     }

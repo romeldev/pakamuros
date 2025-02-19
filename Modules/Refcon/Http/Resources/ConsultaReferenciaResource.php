@@ -21,7 +21,7 @@ class ConsultaReferenciaResource extends JsonResource
             'NumeroReferencia' => $this->NumeroReferencia,
             'UpssOrigen' => $this->UpssOrigen->only(['Codigo', 'Descripcion']),
             'UpssDestino' => $this->UpssDestino->only(['Codigo', 'Descripcion']),
-            'IpressOrigen' => $this->IpressOrigen->only(['IdEstablecimiento', 'Codigo', 'Nombre']),
+            'IpressOrigen' => $this->IpressOrigen->only(['IdEstablecimiento', 'Codigo', 'Nombre', 'CodigoSusalud']),
             'Documento' => $this->Documento->only(['Codigo', 'Descripcion']),
             'NumeroDocumento' => $this->NumeroDocumento,
             'Especialidad' => $this->Especialidad,

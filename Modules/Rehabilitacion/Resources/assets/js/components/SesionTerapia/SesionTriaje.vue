@@ -1,26 +1,28 @@
 <template>
-    <v-dialog v-model="dialog" width="480" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="520" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading || loadingTriajeCE">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- FechaEjecucion -->
                     <v-col cols="12">
                         <v-text-field dense outlined
                             type="datetime-local"
-                            label="Fecha Ejecucion"
+                            label="Fecha Ejecución"
                             v-model="form.FechaEjecucion"
                             hide-details="auto"
                             :error="form.errors.has('FechaEjecucion')"
                             :error-messages="form.errors.get('FechaEjecucion')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
 
@@ -34,6 +36,7 @@
                             :error="form.errors.has('Presion')"
                             :error-messages="form.errors.get('Presion')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- Temp -->
@@ -47,6 +50,7 @@
                             :error-messages="form.errors.get('Temp')"
                             suffix="°C"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- Pulso -->
@@ -59,30 +63,33 @@
                             :error="form.errors.has('Pulso')"
                             :error-messages="form.errors.get('Pulso')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- Fr -->
                     <v-col cols="6" sm="6">
                         <v-text-field dense outlined
                             type="tel"
-                            :label="`F.Respiratoria ${rangeStr(vnFR)}`"
+                            :label="`F. Respiratoria ${rangeStr(vnFR)}`"
                             v-model="form.Fr"
                             hide-details="auto"
                             :error="form.errors.has('Fr')"
                             :error-messages="form.errors.get('Fr')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- Fc -->
                     <v-col cols="6" sm="6">
                         <v-text-field dense outlined
                             type="tel"
-                            :label="`F.Cardiaca ${rangeStr(vnFC)}`"
+                            :label="`F. Cardiaca ${rangeStr(vnFC)}`"
                             v-model="form.Fc"
                             hide-details="auto"
                             :error="form.errors.has('Fc')"
                             :error-messages="form.errors.get('Fc')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- Sato2 -->
@@ -96,10 +103,11 @@
                             :error-messages="form.errors.get('Sato2')"
                             suffix="%"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                      <!-- Peso -->
-                    <v-col cols="6" sm="6">
+                     <v-col cols="6" sm="6">
                         <v-text-field dense outlined
                             type="tel"
                             label="Peso"
@@ -109,6 +117,7 @@
                             :error-messages="form.errors.get('Peso')"
                             suffix="Kg"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- Talla -->
@@ -122,25 +131,27 @@
                             :error-messages="form.errors.get('Talla')"
                             suffix="cm"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- Ausente -->
                     <v-col cols="12" v-if="form.Cancelado">
                         <v-textarea dense outlined
                             rows="2"
-                            label="MotivoAusencia"
+                            label="Motivo de Ausencia"
                             v-model="form.MotivoAusencia"
                             hide-details="auto"
                             :error="form.errors.has('MotivoAusencia')"
                             :error-messages="form.errors.get('MotivoAusencia')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-textarea>
                     </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
                 <v-checkbox dense
-                    color="red"
+                    color="red" class="custom-checkbox"
                     label="Cancelado"
                     v-model="form.Cancelado"
                     hide-details="auto"
@@ -162,7 +173,7 @@
                     v-if="action=='edit' && item?.Estado!=2 && readonly==false"
                     :loading="saving"
                     :disabled="loadingForm"
-                >Guardar</v-btn>
+                >Actualizar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
                     v-if="action=='delete' && item?.Estado!=2 && readonly==false"
@@ -229,7 +240,10 @@ export default {
 
     computed: {
         readonly() {
-            return this.action==='show'
+            return ['show', 'delete'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
         },
 
         ...mapState({
@@ -402,6 +416,14 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 
+    .custom-checkbox >>> .v-label {
+        /* padding-bottom: 0 !important; */
+
+        margin-bottom: 0px !important;
+    }
 </style>

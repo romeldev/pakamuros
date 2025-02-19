@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>HISTORIA - CE</title>
+    <title>CONTRAREFERENCIA</title>
 
     <link rel="stylesheet" href="{{ asset('build/css/refcon.css') }}">
 </head>
@@ -14,7 +14,7 @@
     @php
         $paciente = $contrareferencia->SolicitudPaciente;
         $cita = $contrareferencia->SolicitudCita;
-        $responsable = $contrareferencia->SolicitudResponsable;
+        $responsable = $contrareferencia->ResponsableSolicitud;
 
         $diagnosticosOrigen = $contrareferencia->SolicitudDiagnosticos->where('Tipo', 'O');
         $diagnosticosIngreso = $contrareferencia->SolicitudDiagnosticos->where('Tipo', 'I');
@@ -22,7 +22,7 @@
     @endphp
     <table class="table table-border">
         <tr>
-            <td width="6.6%" style="border: 0; padding: 0;">
+            <td width="7.6%" style="border: 0; padding: 0;">
                 {{-- 1 --}}
             </td>
             <td width="6.6%" style="border: 0; padding: 0;">
@@ -43,7 +43,7 @@
             <td width="6.6%" style="border: 0; padding: 0;">
                 {{-- 7 --}}
             </td>
-            <td width="6.6%" style="border: 0; padding: 0;">
+            <td width="5.6%" style="border: 0; padding: 0;">
                 {{-- 8 --}}
             </td>
             <td width="6.6%" style="border: 0; padding: 0;">
@@ -119,7 +119,10 @@
         </tr>
         {{-- TIPO DOC. --}}
         <tr>
-            <td class="bg-yellow text-bold" style="font-size: 8px;">TIPO DOC.</td>
+            {{-- <td class="bg-yellow text-bold" style="font-size: 8px;"> --}}
+            <td class="bg-yellow text-bold">
+                <div>TIPO DOC.</div>
+            </td>
             <td colspan="2" class="text-center">{{ $paciente->Documento->Descripcion }}</td>
             <td class="bg-yellow text-bold">N° DOC</td>
             <td class="text-center">{{ $paciente->NroDocumento }}</td>
@@ -131,16 +134,24 @@
             </td>
             <td colspan="2" class="bg-yellow text-bold">FINANCIADOR</td>
             <td colspan="2" class="text-center">{{ $cita->Financiador->Descripcion }}</td>
-            <td class="bg-yellow text-bold" style="font-size: 8px;">N°AFILIACIÓN</td>
+            <td class="bg-yellow text-bold text-center">
+                <div>N°AFILIACIÓN</div>
+            </td>
             <td colspan="2" class="text-center">{{ $cita->NroSeguro }}</td>
-            <td class="bg-yellow text-bold">N° HCL</td>
+            <td class="bg-yellow text-bold text-center">
+                <div style="width: 50px !important; background: none;">N° HCL</div>
+            </td>
             <td class="text-center">{{ $paciente->NroHistoria }}</td>
         </tr>
         {{-- APELLIDO... --}}
         <tr>
-            <td colspan="2" class="bg-yellow text-bold" style="font-size: 8px;">APELLIDO PATERNO</td>
+            <td colspan="2" class="bg-yellow text-bold">
+                <div style="width: 120px !important; background: none;">APELLIDO PATERNO</div>
+            </td>
             <td colspan="2">{{ $paciente->ApellidoPaterno }}</td>
-            <td colspan="2" class="bg-yellow text-bold" style="font-size: 8px;">APELLIDO MATERNO</td>
+            <td colspan="2" class="bg-yellow text-bold">
+                <div>APELLIDO MATERNO</div>
+            </td>
             <td colspan="2">{{ $paciente->ApellidoMaterno }}</td>
             <td colspan="2" class="bg-yellow text-bold">NOMBRE(S)</td>
             <td colspan="5">{{ $paciente->Nombres }}</td>
@@ -149,7 +160,9 @@
         <tr>
             <td class="bg-yellow text-bold">SEXO</td>
             <td colspan="2" class="text-center">{{ $paciente->Sexo->Descripcion }}</td>
-            <td colspan="2" class="bg-yellow text-bold" style="font-size: 8px;">FECHA NACIMIENTO</td>
+            <td colspan="2" class="bg-yellow text-bold">
+                <div style="width: 120px !important; background: none;">FECHA NACIMIENTO</div>    
+            </td>
             <td colspan="2" class="text-center">{{ $paciente->FechaNacimiento->format('d/m/Y') }}</td>
             <td class="bg-yellow text-bold">EDAD</td>
             <td colspan="7" class="text-center">{{ $paciente->EdadTextDetail }}</td>
@@ -185,7 +198,7 @@
                         @endforeach
                     </table>
                 @else
-                    <img src="{{ imgInline('build/img/refcon-no-content.png') }}" height="100%" width="100%" alt="no-dx">
+                    <img src="{{ imgInline('build/img/refcon-no-content2.png') }}" height="100%" width="100%" alt="no-dx">
                 @endif
             </td>
         </tr>
@@ -203,7 +216,7 @@
                         @endforeach
                     </table>
                 @else
-                    <img src="{{ imgInline('build/img/refcon-no-content.png') }}" height="100%" width="100%" alt="no-dx">
+                    <img src="{{ imgInline('build/img/refcon-no-content2.png') }}" height="100%" width="100%" alt="no-dx">
                 @endif
             </td>
         </tr>
@@ -221,7 +234,7 @@
                         @endforeach
                     </table>
                 @else
-                    <img src="{{ imgInline('build/img/refcon-no-content.png') }}" height="100%" width="100%" alt="no-dx">
+                    <img src="{{ imgInline('build/img/refcon-no-content2.png') }}" height="100%" width="100%" alt="no-dx">
                 @endif
             </td>
         </tr>
@@ -259,9 +272,9 @@
                 @if ($contrareferencia->Recomendaciones)
                     <div>{{ $contrareferencia->Recomendaciones }}</div>
                 @endif
-                @if ($contrareferencia->NotasObs)
+                {{-- @if ($contrareferencia->NotasObs)
                     <div>{{ $contrareferencia->NotasObs }}</div>
-                @endif
+                @endif --}}
             </td>
         </tr>
         {{-- CONDICION... --}}

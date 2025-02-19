@@ -26,12 +26,15 @@ class EmpleadoResource extends JsonResource
             'IdCondicionTrabajo' => $this->CondicionEmpleado->Estado === true
                                   ? $this->IdCondicionTrabajo : null, // O '' si prefieres un valor vacío
             'Activo' => $this->esActivo,
+            'pais' => $this->pais,
 
             //relaciones
             'TipoDocumento' => $this->TipoDocumento->Descripcion,
             'CondicionTrabajo' => $this->CondicionEmpleado->Estado === true
                                 ? $this->CondicionEmpleado->Descripcion : null,
             'TipoEmpleado' => $this->TipoEmpleado->Descripcion,
+            'IdRegimenLaboral' => $this->tipoRegimen->IdRegimenLaboral ?? null,
+            'RegimenLaboral' => $this->tipoRegimen->Descripcion ?? null,
         ];
     }
 }

@@ -207,18 +207,8 @@
                 EVOLUCIÓN
             </v-btn>
 
-            <!--v-btn
-                v-if="form.GeneraNuevoIngreso"
-                @click="printEvolucion('ingreso')"
-                title="Formato nuevo ingreso"
-                class="info"
-            >
-                <v-icon left>mdi-file-eye-outline</v-icon>
-                NUEVO INGRESO
-            </v-btn-->
-
             <v-btn
-                v-if="form.GeneraNuevoIngreso"
+                v-if="form.GeneraEnfermedadActual && (evolucion.SeHospitaliza=='NO' || evolucion.IdAtencion != estanciaActual.IdAtencion)" 
                 @click="printEnfermedadActual()"
                 title="Formato enfermedad actual"
                 class="warning"
@@ -320,7 +310,6 @@ export default {
 
                 Rams: {},
                 Transfusiones: {},
-                GeneraNuevoIngreso: false,
                 GeneraEnfermedadActual: false,
                 SeHospitaliza: 'NO', // add  
             }),
@@ -341,7 +330,8 @@ export default {
         },
 
         message(){ //add
-            return `La Hoja de ${this.esEvolucionCero ? (this.esHospi ? 'Evolución' :'Historia Clínica ') : 'Evolución '} se imprimirá en la opción Egreso`
+            return `La Hoja de ${this.esEvolucionCero ? (this.esHospi ? 'Evolución' :'Historia Clínica ') : 'Evolución '} 
+                    ${(this.evolucion.GeneraEnfermedadActual ? ' y Enfermedad Actual ' :'')}  se imprimirá en la opción Egreso`
         },
 
         evolucionCeroAtencion() {

@@ -8,7 +8,7 @@ export default {
             icon: "mdi-file",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Ordenes Terapia",
+            title: "Órdenes Terapia",
             to: { name: "rehabilitacion.ordenes-terapias" },
             clave: "OrdenTerapia",
         },
