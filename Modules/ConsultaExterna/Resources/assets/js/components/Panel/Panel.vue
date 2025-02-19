@@ -45,6 +45,7 @@
                     <v-spacer></v-spacer>
 
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
+                    <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
                 </v-col>
             </v-row>
         </v-card-subtitle>
@@ -94,12 +95,14 @@ import InfoLine from './InfoLine.vue'
 import TriajeCe from './TriajeCe.vue'
 import Historial from './../Consulta/Historial.vue'
 import atencion from '../../../../../../Emergencia/Resources/assets/js/store/atencion';
+import Laboratorio from '../../../../../../Emergencia/Resources/assets/js/components/Panel/LaboratorioList.vue';
 
 export default {
     components: {
         InfoLine,
         TriajeCe,
         Historial,
+        Laboratorio
     },
     data() {
         return {

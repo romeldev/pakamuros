@@ -34,7 +34,7 @@
         <h2>PAPELETA DE ALTA</h2>
     </div>
 
-    <br>
+    {{-- <br> --}}
     {{-- SERVICIO Y PACIENTE --}}
     <table border="0" width="100%">
         <tr>

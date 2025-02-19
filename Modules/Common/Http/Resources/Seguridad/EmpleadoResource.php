@@ -26,6 +26,7 @@ class EmpleadoResource extends JsonResource
             'IdCondicionTrabajo' => $this->CondicionEmpleado->Estado === true
                                   ? $this->IdCondicionTrabajo : null, // O '' si prefieres un valor vacío
             'Activo' => $this->esActivo,
+            'pais' => $this->pais,
 
             //relaciones
             'TipoDocumento' => $this->TipoDocumento->Descripcion,

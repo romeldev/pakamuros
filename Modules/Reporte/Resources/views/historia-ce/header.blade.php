@@ -18,7 +18,7 @@
         $logoHospital = logoHospital('base64');
         $logoRegion = logoRegion('base64');
     @endphp
-    
+
     <table width="100%">
         <tr>
             <td width="100px" class="text-center">

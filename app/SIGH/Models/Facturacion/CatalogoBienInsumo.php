@@ -52,7 +52,8 @@ class CatalogoBienInsumo extends ModelSIGH
         'IdPaisOrigen',
         'Petitorio',
         'TipoProductoSismed',
-        'CodigoSiga'
+        'CodigoSiga',
+        'Estado'
         // 'esPaquete',
     ];
 
@@ -69,6 +70,7 @@ class CatalogoBienInsumo extends ModelSIGH
         'PrecioDonacion'            => 'float',
         'PrecioUltCompra'           => 'float',
         'Petitorio'           => 'boolean',
+        'Estado'           => 'boolean',
     ];
 
     public $appends = [

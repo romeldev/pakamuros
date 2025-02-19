@@ -119,7 +119,7 @@
                                         </v-list>
 
                                     </v-menu>
-                                    <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Generar Reporte">
+                                    <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Generar HOJA DE FILIACIÓN">
                                         <v-icon color="red">mdi-file-pdf-box</v-icon>
                                     </v-btn>
                                 </template>

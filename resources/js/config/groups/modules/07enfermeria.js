@@ -18,6 +18,31 @@ export default {
             clave: "GestionCama",
         },
         {
+            icon: "mdi-ruler",
+            title: "Escalas",
+            to: { name: "enfermeria.escala" },
+            clave: "GestionCama",
+        },
+        {
+            icon: "mdi-pencil-ruler",
+            title: "Sub Escalas",
+            to: { name: "enfermeria.subescala" },
+            clave: "GestionCama",
+        },
+
+        {
+            icon: "mdi-table-row",
+            title: "Campos Sub Escalas",
+            to: { name: "enfermeria.camposubescala" },
+            clave: "GestionCama",
+        },
+        {
+            icon: "mdi-numeric",
+            title: "Valores de Campos",
+            to: { name: "enfermeria.valorcampo" },
+            clave: "GestionCama",
+        },
+        {
             icon: "mdi-clipboard-account-outline",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",

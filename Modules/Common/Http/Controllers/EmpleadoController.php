@@ -39,6 +39,12 @@ class EmpleadoController extends Controller
                 $search = str_replace(' ', '', $request->BuscarTexto);
                 $q->where("Nombres", "like", "%$search%");
             })
+            ->when($request->esActivo === '1', function ($q) {
+                $q->where('esActivo', true); // Filtrar registros activos
+            })
+            ->when($request->esActivo === '0', function ($q) {
+                $q->where('esActivo', false); // Filtrar registros inactivos
+            })
             ->where('IdEmpleado','<>',738)
             ->orderBy('ApellidoPaterno')
             ->orderBy('ApellidoMaterno')

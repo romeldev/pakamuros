@@ -27,6 +27,7 @@ class SistemaResource extends JsonResource
             'Diabetes' => $this->Diabetes,
             'Migraciones' => $this->Migraciones,
             'HisMinsa' => $this->HisMinsa,
+            'Firma' => $this->Firma,
         ];
     }
 }

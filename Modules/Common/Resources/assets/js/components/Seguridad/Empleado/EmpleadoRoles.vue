@@ -9,7 +9,7 @@
                         :items="items"
                         label="Buscar"
                         v-model="formItem.Rol"
-                        hide-details="auto"
+                        hide-details="auto" clearable
                         :error="formItem.errors.has('Rol')"
                         :error-messages="formItem.errors.get('Rol')"
                         return-object
@@ -24,12 +24,11 @@
                         disable-filtering
                         disable-pagination
                         disable-sort
-                        fixed-header
                         height="150"
                     >
                         <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn small icon @click="removeItem(item)" v-if="!readonly">
-                                <v-icon small>mdi-close</v-icon>
+                            <v-btn fab x-small text @click="removeItem(item)" v-if="!readonly">
+                                <v-icon color="error">mdi-delete</v-icon>
                             </v-btn>
                         </template>
                     </v-data-table>

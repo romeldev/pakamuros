@@ -3,7 +3,7 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small color="primary" class="ml-3"
+            <v-btn small color="primary" class="ml-1"
                 icon
                 @click="clickCrud('create', null, null)"
                 v-if="!readMode"
@@ -40,34 +40,34 @@
                         </template>
                         <v-list dense>
                             <v-list-item @click="clickCrud('show', item, index )">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-eye</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                    Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-pencil</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon color="error">mdi-delete</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="printHojaMedico(item)">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-printer</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Hoja Médico</v-list-item-title>
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Hoja Médico
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="printTicketMedico(item)">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-printer</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Ticket</v-list-item-title>
+                                <v-list-item-title class="cyan--text">
+                                    <v-icon small class="cyan--text" left>mdi-file</v-icon>
+                                    Ticket
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -91,16 +91,16 @@ export default {
     data() {
         return {
             icon: 'mdi-gymnastics',
-            title: 'ORDENES DE TERAPIA',
+            title: 'ÓRDENES DE TERAPIA',
             // loading: false,
             apiResource:  '/rehabilitacion/ordenes-terapias',
 
             headers: [
-                { text: 'Orden', value: 'IdOrdenTerapia' },
-                { text: 'Fecha', value: 'Fecha' },
-                { text: 'Terapia', value: 'Terapia' },
-                { text: 'Estado', value: 'EstadoText' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: 'Orden', value: 'IdOrdenTerapia', align: 'center' },
+                { text: 'Fecha', value: 'Fecha', align: 'center' },
+                { text: 'Terapia', value: 'Terapia', align: 'center' },
+                { text: 'Estado', value: 'EstadoText', align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({

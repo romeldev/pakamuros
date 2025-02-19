@@ -36,6 +36,19 @@
                                 @keyup.enter="getData()"
                             ></v-text-field>
                         </v-col>
+                        <v-col cols="10" sm="6" md="3" >
+                    <v-switch dense inset
+                        class="mt-1"
+                        true-value="1"
+                        false-value="0"
+                        label="ACTIVO"
+                        v-model="form.Estado"
+                        hide-details="auto"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
+                        @change="getData()"
+                    ></v-switch>
+                </v-col>
 
                         <v-col cols="2" sm="2" md="2" class="text-left">
                             <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
@@ -51,6 +64,10 @@
                                 :loading="loading"
                                 class="elevation-2 rounded"
                             >
+                                <template v-slot:[`item.Estado`]="{ item }" >
+                                    <v-icon v-if="item.Estado" color="green" small>mdi-check-bold</v-icon>
+                                    <v-icon v-if="!item.Estado" color="red" small>mdi-cancel</v-icon>
+                                </template>
                                 <template v-slot:[`item.actions`]="{ item, index }" >
                                     <v-menu offset-y>
                                         <template v-slot:activator="{ on, attrs }">
@@ -126,12 +143,14 @@ export default {
                 // { text: 'Usuario', value: 'idUsuario', align: 'center' },
                 { text: 'Nombre Usuario', value: 'nombreUsuario' },
                 { text: 'Punto de Carga', value: 'nombrePuntoCarga', align: 'center' },
+                { text: "Estado", value: "Estado", align: 'center' },
 
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
                 Descripcion: null,
+                Estado: '1'
             }),
 
             items: [],

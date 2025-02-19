@@ -32,6 +32,12 @@ class CatalogoBienInsumoController extends Controller
             ->when($request->TieneFinanciamiento==='1', function($q){
                 $q->has('Precios');
             })
+            ->when($request->Estado === '1', function ($q) {
+                $q->where('Estado', true); // Filtrar registros activos
+            })
+            ->when($request->Estado === '0', function ($q) {
+                $q->where('Estado', false); // Filtrar registros inactivos
+            })   
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage?? 10);
 
@@ -46,7 +52,7 @@ class CatalogoBienInsumoController extends Controller
             // return new CatalogoBienInsumoResource($catalogoBienInsumo);
             DB::connection('sigh')->commit();
             return new CatalogoBienInsumoResource($catalogoBienInsumo);
-        } catch (\Exception $e) {
+        } catch (\Exception $e) { 
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }

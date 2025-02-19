@@ -21,6 +21,5 @@ yarn-error.log
 /docker/scheduling/logs/*.log.*
 docker-compose.yml
 
-
 /certs/*
 !/certs/.gitkeep

@@ -18,7 +18,7 @@
             display: table;
             clear: both;
         }
-        
+
         .numero-receta {
             display: block;
             text-align: center;

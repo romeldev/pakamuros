@@ -8,11 +8,13 @@
                 <v-col cols="12">
                     <v-textarea dense outlined
                         rows="3"
-                        placeholder="Descripcion"
+                        placeholder="Descripción"
                         v-model="form.NotasObs"
                         hide-details="auto"
                         :error="form.errors.has('NotasObs')"
                         :error-messages="form.errors.get('NotasObs')"
+                        :readonly="readonly"
+                        :clearable="clearable"
                     ></v-textarea>
                 </v-col>
             </v-row>
@@ -24,6 +26,8 @@
 export default {
     props: {
         form: { type: Object },
+        readonly: { type: Boolean },
+        clearable: { type: Boolean },
     }
 }
 </script>

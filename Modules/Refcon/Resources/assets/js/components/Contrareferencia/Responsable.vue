@@ -1,21 +1,22 @@
 <template>
     <v-row>
-        <v-card-subtitle style="width: 100%" class=" font-weight-bold py-2">{{ title }}</v-card-subtitle>
+        <v-card-subtitle style="width: 100%; margin-top: 26px;" class="font-weight-bold py-2">{{ title }}</v-card-subtitle>
         <!-- CodigoDocumento -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <v-select dense outlined
                 :items="meta.documentos"
-                label="Tipo"
+                label="Tipo Documento"
                 v-model="form[formKey].CodigoDocumento"
                 hide-details="auto"
                 :error="form.errors.has(`${formKey}.CodigoDocumento`)"
                 :error-messages="form.errors.get(`${formKey}.CodigoDocumento`)"
+                :readonly="readonly"
             ></v-select>
         </v-col>
         <!-- NroDocumento -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <v-text-field dense outlined
-                label="Numero"
+                label="N° Documento"
                 v-model="form[formKey].NroDocumento"
                 hide-details="auto"
                 :error="form.errors.has(`${formKey}.NroDocumento`)"
@@ -23,7 +24,8 @@
                 append-icon="mdi-magnify"
                 @click:append="buscarResponsable()"
                 :loading="searching"
-                :disabled="searching"
+                :disabled="readonly"
+                :clearable="clearable"
             ></v-text-field>
         </v-col>
         <!-- _fullname -->
@@ -47,6 +49,8 @@
                 :error="form.errors.has(`${formKey}.CodigoProfesion`)"
                 :error-messages="form.errors.get(`${formKey}.CodigoProfesion`)"
                 @change="changeProfesion"
+                :readonly="readonly"
+                :clearable="clearable"
             ></v-autocomplete>
         </v-col>
         <!-- CodigoColegio -->
@@ -58,10 +62,12 @@
                 hide-details="auto"
                 :error="form.errors.has(`${formKey}.CodigoColegio`)"
                 :error-messages="form.errors.get(`${formKey}.CodigoColegio`)"
+                :readonly="readonly"
+                :clearable="clearable"
             ></v-select>
         </v-col>
         <!-- CodigoSexo -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <v-select dense outlined
                 :items="meta.sexos"
                 label="Sexo"
@@ -69,17 +75,21 @@
                 hide-details="auto"
                 :error="form.errors.has(`${formKey}.CodigoSexo`)"
                 :error-messages="form.errors.get(`${formKey}.CodigoSexo`)"
+                :readonly="readonly"
+                :clearable="clearable"
             ></v-select>
         </v-col>
         <!-- FechaNacimiento -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <v-text-field dense outlined
                 type="date"
-                label="F.Nacimiento"
+                label="F. Nacimiento"
                 v-model="form[formKey].FechaNacimiento"
                 hide-details="auto"
                 :error="form.errors.has(`${formKey}.FechaNacimiento`)"
                 :error-messages="form.errors.get(`${formKey}.FechaNacimiento`)"
+                :readonly="readonly"
+                :clearable="clearable"
             ></v-text-field>
         </v-col>
     </v-row>
@@ -94,6 +104,8 @@ export default {
         form: { type: Object },
         formKey: { type: String },
         title: { type: String },
+        readonly: { type: Boolean },
+        clearable: { type: Boolean },
     },
 
     data() {

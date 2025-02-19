@@ -10,7 +10,7 @@
                 v-if="!readMode && !tieneAlta"
                 :disabled="!itemsLoaded"
             >
-                <v-icon small left>mdi-plus</v-icon> Nuevo
+            <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -19,6 +19,7 @@
                 :items="_sortedItems"
                 disable-filtering
                 disable-sort
+                disable-pagination
                 :loading="loading"
             >
                 <template v-slot:[`item.FechaRegistro`]="{ item }" >
@@ -58,22 +59,22 @@
                         </template>
                         <v-list dense>
                             <v-list-item @click="clickCrud('show', item)">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-eye</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                        Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item)" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-pencil</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                        Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item)" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon color="error">mdi-delete</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -100,18 +101,18 @@ export default {
             apiResource: `/enfermeria/egresos24`,
 
             headers: [
-                { text: 'ID', value: 'IdEgreso' },
-                { text: 'Fecha', value: 'FechaRegistro' },
-                { text: 'Diuresis', value: 'DIUR' },
-                { text: 'Deposición', value: 'DEP' },
-                { text: 'Vómito', value: 'VOM' },
-                { text: 'Aspiración', value: 'ASP' },
-                { text: 'Drenaje', value: 'DRE01' },
-                { text: 'Otros #1', value: 'OE01' },
-                { text: 'Otros #2', value: 'OE02' },
-                { text: 'Servicio', value: 'Servicio' },
-                { text: 'Responsable', value: 'Responsable' },
-                { text: '', value: 'actions' },
+                { text: 'ID', value: 'IdEgreso', align: 'center' },
+                { text: 'Fecha', value: 'FechaRegistro', align: 'center' },
+                { text: 'Diuresis', value: 'DIUR', align: 'center' },
+                { text: 'Deposición', value: 'DEP', align: 'center' },
+                { text: 'Vómito', value: 'VOM', align: 'center' },
+                { text: 'Aspiración', value: 'ASP', align: 'center' },
+                { text: 'Drenaje', value: 'DRE01', align: 'center' },
+                { text: 'Otros #1', value: 'OE01', align: 'center' },
+                { text: 'Otros #2', value: 'OE02', align: 'center' },
+                { text: 'Consultorio', value: 'Servicio', align: 'center' },
+                { text: 'Responsable', value: 'Responsable', align: 'center' },
+                { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
             items: [],
@@ -127,7 +128,7 @@ export default {
         _sortedItems() {
             return this.items.slice().sort((a, b) => new Date(b.FechaRegistro) - new Date(a.FechaRegistro));
         },
-        
+
         tieneAlta(){
             return this.Atencion.TieneAlta
         }

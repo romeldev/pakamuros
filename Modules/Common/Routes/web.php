@@ -129,6 +129,7 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/diabetes','SistemaController@updateDiabetes');
     Route::put('/sistema/migraciones','SistemaController@updateMigraciones');
     Route::put('/sistema/HISMINSA','SistemaController@updateHisMinsa');
+    Route::put('/sistema/firma','SistemaController@updateFirma');
 
     Route::get('/sistema/check-updates','SistemaController@checkUpdates');
     Route::post('/sistema/make-updates','SistemaController@makeUpdates');
@@ -171,6 +172,9 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('/regimenlaboral','RegimenLaboralController')
     ->parameters(['regimenlaboral' => 'regimenlaboral']);
+
+    Route::apiResource('/tipocargo','TipoCargoController')
+    ->parameters(['tipocargo' => 'tipocargo']);
 
     Route::apiResource('/tipodocumento','TipoDocumentoController')
     ->parameters(['tipodocumento' => 'tipodocumento']);

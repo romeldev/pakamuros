@@ -1,65 +1,26 @@
 <template>
-    <v-card outlined>
-        <v-card-title class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            {{ title }}
-            <v-btn icon color="error" @click="showTutoFarmacia()" class="ml-3">
-                <v-icon>mdi-youtube</v-icon>
-            </v-btn>
-
-            <v-spacer></v-spacer>
-            <v-btn small color="primary" rounded class="ml-3"
+    <v-card class="elevation-0">
+        <v-card-title>
+            <v-icon left>{{ icon }}</v-icon>
+            <b>{{ title }}</b>
+            <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('Fuas', 'Agregar')"
             >
-                <v-icon left>mdi-plus</v-icon>
-                Nuevo
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
+            <v-spacer></v-spacer>
+            <v-btn icon color="error" @click="showTutoFarmacia()">
+                <v-icon x-large>mdi-youtube</v-icon>
             </v-btn>
         </v-card-title>
-        <v-card-text class="px-0 py-0">
-            <v-row class="px-3">
-                <!-- Desde -->
-                <v-col cols="12" sm="6" md="2">
-                    <v-text-field dense outlined clearable
-                        type="date"
-                        label="Desde"
-                        v-model="form.FechaInicio"
-                        hide-details="auto"
-                        :error="form.errors.has('FechaInicio')"
-                        :error-messages="form.errors.get('FechaInicio')"
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <!-- IdServicio -->
-                <v-col cols="12" sm="6" md="2">
-                    <v-text-field dense outlined clearable
-                        type="date"
-                        label="Hasta"
-                        v-model="form.FechaFin"
-                        hide-details="auto"
-                        :error="form.errors.has('FechaFin')"
-                        :error-messages="form.errors.get('FechaFin')"
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-
-                <!-- Estado -->
-                <v-col cols="12" sm="6" md="2">
-                    <v-select dense outlined multiple
-                        :items="meta.fuaEstados"
-                        label="Estado"
-                        v-model="form.Estado"
-                        hide-details="auto"
-                        :error="form.errors.has('Estado')"
-                        :error-messages="form.errors.get('Estado')"
-                        @keyup.enter="getData()"
-                    ></v-select>
-                </v-col>
-
-                <v-col cols="12" sm="6" md="4">
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text >
+            <v-row dense>
+                <v-col cols="12" sm="6" md="5">
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Buscar filtro"
+                        label="Buscar filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -71,7 +32,7 @@
                             <div style="width: 150px;">
                                 <v-select dense outlined
                                     :items="filtros"
-                                    placeholder="Filtro"
+                                    label="Filtro"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
@@ -82,20 +43,10 @@
                         </template>
                     </v-text-field>
                 </v-col>
-
-                <!-- FormatoManual -->
-                <v-col cols="12" sm="6" md="2">
-                    <v-checkbox dense outlined
-                        true-value="1"
-                        false-value="0"
-                        label="Formato Manual"
-                        v-model="form.FormatoManual"
-                        hide-details="auto"
-                        @change="getData()"
-                    ></v-checkbox>
+                <v-col cols="12" sm="6" md="4">
+                    <CBuscadorEmpleado @selected="selected" :label="'Digitador'" />
                 </v-col>
-
-                <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
+                <v-col cols="12" sm="6" md="3">
                     <v-select dense outlined clearable
                         :items="meta.mServicios"
                         label="Servicio"
@@ -106,121 +57,175 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>
-
-                <v-col cols="12" sm="6" md="4" class="pt-0 mb-1">
-                    <CBuscadorEmpleado @selected="selected" :label="'Digitador'" />
+                <!-- Estado -->
+                <v-col cols="12" sm="6" md="3">
+                    <v-select dense outlined multiple
+                        :items="meta.fuaEstados"
+                        label="Estado" clearable
+                        v-model="form.Estado"
+                        hide-details="auto"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
+                        @keyup.enter="getData()"
+                    ></v-select>
+                </v-col>
+                <!-- Desde -->
+                <v-col cols="6" sm="6" md="3">
+                    <v-text-field dense outlined clearable
+                        type="date"
+                        label="Desde"
+                        v-model="form.FechaInicio"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaInicio')"
+                        :error-messages="form.errors.get('FechaInicio')"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <!-- Hasta -->
+                <v-col cols="6" sm="6" md="3">
+                    <v-text-field dense outlined clearable
+                        type="date"
+                        label="Hasta"
+                        v-model="form.FechaFin"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaFin')"
+                        :error-messages="form.errors.get('FechaFin')"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
                 </v-col>
 
+                <!-- FormatoManual -->
+                <v-col cols="6" sm="4" md="2">
+                    <v-checkbox dense outlined
+                        true-value="1"
+                        false-value="0"
+                        class="custom-checkbox"
+                        label="Formato Manual"
+                        v-model="form.FormatoManual"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-checkbox>
+                </v-col>
+
+                <v-col cols="2" md="1" sm="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+                <v-col cols="12" class="mb-2 mt-2">
+                    <v-data-table
+                        :headers="headers"
+                        :items="items"
+                        disable-sort
+                        disable-filtering
+                        disable-pagination
+                        hide-default-footer
+                        :loading="loading"
+                        class="elevation-2 rounded"
+                    >
+                        <template v-slot:[`item.FechaAtencion`]="{ item }" >
+                            {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
+                        </template>
+                        <template v-slot:[`item.FechaRegistro`]="{ item }" >
+                            {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm') }}
+                        </template>
+
+                        <template v-slot:[`item.Estado`]="{ item }" >
+                            <v-chip x-small dark
+                                :color="item.Estado.Color"
+                            >{{item.Estado.Descripcion}}</v-chip>
+                        </template>
+
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                        :loading="synchronizing.includes(item.IdFua)"
+                                    >
+                                    <v-icon color="primary" title="Actualizar">mdi-update</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list dense>
+                                    <v-list-item @click="onSyncFua(item.IdFua, 'farmacia')">
+                                        <v-list-item-title class="pink--text">
+                                            <v-icon small class="pink--text" left>mdi-alpha-f-circle</v-icon>
+                                            Farmacia
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="onSyncFua(item.IdFua, 'diagnosticos')">
+                                        <v-list-item-title class="purple--text">
+                                            <v-icon small class="purple--text" left>mdi-loupe</v-icon>
+                                            Diagnósticos
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="onSyncFua(item.IdFua, 'procedimientos')">
+                                        <v-list-item-title class="info--text">
+                                            <v-icon small class="info--text" left>mdi-hammer-screwdriver</v-icon>
+                                            Procedimientos
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+
+                            <v-menu offset-y v-if="$canItem('Fuas', 'Consultar') || $canItem('Fuas', 'Modificar') || $canItem('Fuas', 'Eliminar')">
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                    >
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list dense>
+                                    <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
+                                        <v-list-item-title class="primary--text">
+                                                    <v-icon small class="primary--text" left>mdi-file</v-icon>
+                                                    Reporte
+                                                </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Fuas', 'Consultar')">
+                                        <v-list-item-title>
+                                                    <v-icon small left>mdi-eye</v-icon>
+                                                    Ver
+                                                </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Fuas', 'Modificar')">
+                                        <v-list-item-title class="success--text">
+                                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                                    Editar
+                                                </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Fuas', 'Eliminar')">
+                                        <v-list-item-title class="error--text">
+                                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                                    Eliminar
+                                                </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="5"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
             </v-row>
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                :loading="loading"
-            >
-                <template v-slot:[`item.FechaAtencion`]="{ item }" >
-                    {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
-                </template>
-                <template v-slot:[`item.FechaRegistro`]="{ item }" >
-                    {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm') }}
-                </template>
-
-                <template v-slot:[`item.Estado`]="{ item }" >
-                    <v-chip x-small dark
-                        :color="item.Estado.Color"
-                    >{{item.Estado.Descripcion}}</v-chip>
-                </template>
-
-                <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                                :loading="synchronizing.includes(item.IdFua)"
-                            >
-                                 <v-icon>mdi-update</v-icon>
-                            </v-btn>
-                        </template>
-                        <v-list dense class="py-0">
-                            <v-list-item @click="onSyncFua(item.IdFua, 'diagnosticos')">
-                                <v-list-item-title>
-                                    Diágnosticos
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="onSyncFua(item.IdFua, 'farmacia')">
-                                <v-list-item-title>
-                                    Farmacia
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="onSyncFua(item.IdFua, 'procedimientos')">
-                                <v-list-item-title>
-                                    Procedimientos
-                                </v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
-
-                    <v-menu offset-y v-if="$canItem('Fuas', 'Consultar') || $canItem('Fuas', 'Modificar') || $canItem('Fuas', 'Eliminar')">
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                            >
-                                <v-icon>mdi-cog</v-icon>
-                            </v-btn>
-                        </template>
-                        <v-list dense class="py-0">
-                            <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-file</v-icon>
-                                    Reporte
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Fuas', 'Consultar')">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Fuas', 'Modificar')">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Fuas', 'Eliminar')">
-                                <v-list-item-title class="error--text">
-                                    <v-icon left color="error">mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
-
-                </template>
-            </v-data-table>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
         <IframeVideo ref="IframeVideo" />
     </v-card>
 </template>
@@ -255,19 +260,19 @@ export default {
             }),
 
             headers: [
-                { text: 'ID', value: 'IdFua' },
-                { text: 'Fecha', value: 'FechaAtencion' },
-                { text: 'Lote', value: 'Lote' },
-                { text: 'Correlativo', value: 'Correlativo' },
-                { text: 'Servicio', value: 'CodigoPrestacion' },
-                { text: 'Periodo', value: 'Periodo' },
-                { text: 'Mes', value: 'Mes' },
+                { text: 'ID', value: 'IdFua', align: 'center' },
+                { text: 'Fecha', value: 'FechaAtencion', align: 'center' },
+                { text: 'Lote', value: 'Lote', align: 'center' },
+                { text: 'Correlativo', value: 'Correlativo', align: 'center' },
+                { text: 'Servicio', value: 'CodigoPrestacion', align: 'center' },
+                { text: 'Periodo', value: 'Periodo', align: 'center' },
+                { text: 'Cuenta', value: 'Cuentas', align: 'center' },
+                { text: 'Mes', value: 'Mes', align: 'center' },
                 { text: 'Asegurado', value: 'Asegurado' },
-                { text: 'F.Creacion', value: 'FechaRegistro' },
+                { text: 'Fecha Creación', value: 'FechaRegistro', align: 'center' },
                 { text: 'Digitador', value: 'Digitador' },
-                { text: 'Estado', value: 'Estado' },
-                { text: 'Cuenta', value: 'Cuentas' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Estado', value: 'Estado', align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],
@@ -279,12 +284,12 @@ export default {
             page: 1,
 
             filtros: [
-                { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'Documento', value: 'NroDocumento' },
-                { text: 'Historia', value: 'NroHistoria' },
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Documento', value: 'NroDocumento' },
+                { text: 'N° Historia', value: 'NroHistoria' },
                 { text: 'Asegurado', value: 'Asegurado' },
                 { text: 'Correlativo', value: 'Correlativo' },
-                { text: 'ID', value: 'IdFua' },
+                { text: 'ID FUA', value: 'IdFua' },
             ],
 
             /*fuaEstados: [
@@ -429,5 +434,8 @@ export default {
 <style scoped>
     .input-prepend >>> .v-input__prepend-outer {
         margin-top: 0px !important;
+    }
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
     }
 </style>

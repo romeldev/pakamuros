@@ -714,7 +714,7 @@ export default {
             }
             return state;
         },
-        handleReceta(item) {
+        async handleReceta(item) {
             this.clearReceta();
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', `La receta tiene estado ${item.Estado}`)
@@ -730,6 +730,10 @@ export default {
                 this.form.IdReceta = item.IdReceta;
             }
             this.form.IdCuenta = item.IdCuenta;
+            // ATENCION
+            await this.$nextTick();
+            await this.$refs.atencionFieldRef.search()
+            await this.$nextTick();
             this.form.IdPaciente = item.Atencion?.IdPaciente;
             this.form.IdServicioPaciente = item.IdServicio;
             this.form.FechaHoraPrescribe = this.$moment(item.Fecha, "YYYY-MM-DD HH:mm").format("YYYY-MM-DDTHH:mm");
@@ -755,9 +759,8 @@ export default {
                     ...x.Producto
                 });
             });
-            // ATENCION
+            this.calcTotal();
 
-            this.$nextTick(() => this.$refs.atencionFieldRef.search());
         },
         changeCantidad(item) {
             item.Total = (item.Cantidad * item.Precio).toFixed(2);
