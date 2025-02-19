@@ -5,11 +5,12 @@
             <v-icon left>mdi-table</v-icon>
                 Detalle
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
         </v-card-title>
-        <v-card-text>
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3">
             <v-data-table dense
                 :headers="headers"
                 :items="historial"
@@ -18,6 +19,7 @@
                 disable-sort
                 hide-default-footer
                 :loading="loading"
+                class="elevation-2 rounded"
             >
 
                 <template v-slot:[`item.Usuario`]="{ item }" >
@@ -49,11 +51,11 @@ export default {
             loading: false,
             historial: [],
             headers: [
-                { text: 'Turno', value: 'Turno' },
-                { text: 'Valor', value: 'Valor' },
-                { text: 'Fecha', value: 'Fecha' },
+                { text: 'Turno', value: 'Turno', align: 'center' },
+                { text: 'Valor', value: 'Valor', align: 'center' },
+                { text: 'Fecha', value: 'Fecha', align: 'center' },
                 { text: 'Usuario', value: 'Usuario' },
-                { text: '', value: 'Delete' },
+                { text: 'Acciones', value: 'Delete', align: 'center' },
             ],
         }
     },
@@ -76,7 +78,7 @@ export default {
                 this.$emit('update:detalle', data.data, item.Tipo)
                 this.dialog = false
                 this.$toast('success', 'Registro eliminado')
-                
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al eliminar registro')
@@ -86,5 +88,5 @@ export default {
 
 }
 </script>
-<style scoped>  
+<style scoped>
 </style>

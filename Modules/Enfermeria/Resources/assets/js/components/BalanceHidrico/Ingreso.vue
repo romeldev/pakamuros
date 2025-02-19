@@ -28,7 +28,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.DIET[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -38,7 +38,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.DIET) }}</td>  
+                    <td>{{ totalParametro(form.DIET) }}</td>
                 </tr>
 
                 <tr class="text-center">
@@ -55,7 +55,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.HIDR[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -65,7 +65,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.HIDR) }}</td>  
+                    <td>{{ totalParametro(form.HIDR) }}</td>
                 </tr>
 
                 <tr class="text-center">
@@ -82,7 +82,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.TRATVOE[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -92,7 +92,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.TRATVOE) }}</td>  
+                    <td>{{ totalParametro(form.TRATVOE) }}</td>
                 </tr>
 
                 <tr>
@@ -111,7 +111,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.NACL[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -121,7 +121,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td class="text-center">{{ totalParametro(form.NACL) }}</td> 
+                    <td class="text-center">{{ totalParametro(form.NACL) }}</td>
                 </tr>
 
                 <tr>
@@ -138,7 +138,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.DEXT[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -173,7 +173,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.SOL01[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -208,7 +208,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.SOL02[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -242,7 +242,7 @@
                                     <v-text-field
                                         v-model="form.SOL03[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -270,7 +270,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.PG[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -280,7 +280,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td class="text-center">{{ totalParametro(form.PG) }}</td> 
+                    <td class="text-center">{{ totalParametro(form.PG) }}</td>
                 </tr>
 
                 <tr>
@@ -297,7 +297,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.PFC[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -307,7 +307,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td class="text-center">{{ totalParametro(form.PFC) }}</td> 
+                    <td class="text-center">{{ totalParametro(form.PFC) }}</td>
                 </tr>
 
                 <tr>
@@ -332,7 +332,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.HEM01[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -342,7 +342,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td class="text-center">{{ totalParametro(form.HEM01) }}</td> 
+                    <td class="text-center">{{ totalParametro(form.HEM01) }}</td>
                 </tr>
 
                 <tr>
@@ -367,7 +367,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.HEM02[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -377,7 +377,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td class="text-center">{{ totalParametro(form.HEM02) }}</td> 
+                    <td class="text-center">{{ totalParametro(form.HEM02) }}</td>
                 </tr>
 
                 <tr>
@@ -401,7 +401,7 @@
                                     <v-text-field
                                     v-model="form.HEM03[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -411,7 +411,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td class="text-center">{{ totalParametro(form.HEM03) }}</td> 
+                    <td class="text-center">{{ totalParametro(form.HEM03) }}</td>
                 </tr>
 
                 <tr class="text-center">
@@ -428,7 +428,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.TRATVPA[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -438,7 +438,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.TRATVPA) }}</td> 
+                    <td>{{ totalParametro(form.TRATVPA) }}</td>
                 </tr>
 
                 <tr class="text-center">
@@ -455,7 +455,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.NUTR[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -465,23 +465,23 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.NUTR) }}</td> 
+                    <td>{{ totalParametro(form.NUTR) }}</td>
                 </tr>
 
                 <tr class="text-center">
-                    <td colspan="3">AGUA DE OXIDACIÓN 
-                        <v-switch v-for="(item, index) in turno" :key="index" 
+                    <td colspan="3">AGUA DE OXIDACIÓN
+                        <v-switch v-for="(item, index) in turno" :key="index"
                             v-model="oxidacion[item]"
                             :label="item"
                             :disabled="action !='edit'"
-                            v-if="paciente.EsAdulto"  
-                            hide-details="auto" 
-                            class="inline-switch" 
+                            v-if="paciente.EsAdulto"
+                            hide-details="auto"
+                            class="inline-switch"
                             @change="handleOxidacion(16, item)">
                         </v-switch>
                         <!--v-checkbox v-for="(item, index) in turno" :key="index"
-                            class="inline-switch ml-2" 
-                            hide-details="auto" 
+                            class="inline-switch ml-2"
+                            hide-details="auto"
                             :label="item" >
                         </v-checkbox-->
                     </td>
@@ -498,7 +498,7 @@
                                         v-if="action=='edit'"
                                         v-model="form.H2OX[index]"
                                         single-line
-                                        counter
+                                        counter outlined dense
                                         type="Number"
                                     ></v-text-field>
                                 </template>
@@ -508,19 +508,19 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.H2OX) }}</td> 
+                    <td>{{ totalParametro(form.H2OX) }}</td>
                 </tr>
 
                 <tr class="text-center">
                     <td colspan="3"><strong>TOTAL DE INGRESOS</strong></td>
                     <td :style="{ color: colorTurno('M') }">{{ totalesTurno[0]?.toFixed(2) }}</td>
                     <td :style="{ color: colorTurno('T') }">{{ totalesTurno[1]?.toFixed(2) }}</td>
-                    <td :style="{ color: colorTurno('N') }">{{ totalesTurno[2]?.toFixed(2) }}</td> 
-                    <td>{{ totalIngreso?.toFixed(2) }}</td> 
+                    <td :style="{ color: colorTurno('N') }">{{ totalesTurno[2]?.toFixed(2) }}</td>
+                    <td>{{ totalIngreso?.toFixed(2) }}</td>
                 </tr>
 
             </tbody>
-            
+
         </table>
 
     </div>
@@ -541,7 +541,7 @@ export default {
     },
     data() {
         return {
-            
+
             form:  new Form({
                 DIET: [],
                 HIDR: [],
@@ -561,7 +561,7 @@ export default {
                 H2OX: [],
 
             }),
-            
+
             form2: new Form({
                 SOL01: null,
                 SOL02: null,
@@ -572,8 +572,8 @@ export default {
                 HEM03: null,
 
             }),
-            
-            turno: ['M','T','N'], 
+
+            turno: ['M','T','N'],
             historial: [],
             style: 'd-inline-flex align-center',
             oxidacion: []
@@ -586,8 +586,8 @@ export default {
         if(this.existeIdParametro(16)){
             this.turno.forEach((value,index) => {
                 this.oxidacion[value] = this.form.H2OX[index]
-            })           
-        }       
+            })
+        }
     },
 
     watch: {
@@ -646,7 +646,7 @@ export default {
         },
 
         async saveValor(valor,index,IdParametro){
-            
+
             try {
                 this.saving = true
                 const { data } = await axios.post("/enfermeria/bHDetalle", {
@@ -681,7 +681,7 @@ export default {
 
         async getHistorial(IdParametro,Turno){
             try {
-                
+
                 this.historial = []
                 const params = {
                     IdParametro: IdParametro,
@@ -690,7 +690,7 @@ export default {
                 }
                 const {data} = await axios.get("/enfermeria/parametroBh/historial-turno",{params})
                 this.$emit('historial', data.data)
-                
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al obtener historial')
@@ -706,12 +706,12 @@ export default {
         },
 
         async handleOxidacion(IdParametro, turno=null){
-            
+
             if(this.oxidacion[turno]){
                 await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'I', turno)
 
             }else await this.detalleParametroAction(IdParametro, this.balance.IdBalanceHidrico, 'I', turno, 'delete')
-            
+
         },
 
         async detalleParametroAction(IdParametro, IdBalanceHidrico, tipo, turno, action='create'){
@@ -728,13 +728,13 @@ export default {
                 this.$emit('update:detalle', data.data, tipo)
                 this.dialog = false
                 this.$toast('success', action == 'create' ? 'Valor registrado' : 'Registro eliminado')
-                
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al eliminar registro')
             }
         }
-       
+
     }
 
 
@@ -767,7 +767,7 @@ export default {
     }
     .inline-switch {
         display: inline-flex;
-        align-items: center; 
+        align-items: center;
         margin: 0px;
         margin-left: 2px;
         padding: 0px;

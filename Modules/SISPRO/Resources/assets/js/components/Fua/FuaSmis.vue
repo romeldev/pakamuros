@@ -1,10 +1,10 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon left small>{{icon}}</v-icon>
             {{ title }}
             <v-btn x-small rounded class="primary ml-3" depressed @click="openBuscarSmi" v-if="!readonly">
-                Nueva
+                <v-icon small>mdi-plus</v-icon>&nbsp;Nueva
             </v-btn>
         </v-card-subtitle>
 
@@ -22,6 +22,7 @@
                 <template v-slot:[`item.Resultado`]="{ item, index }" >
                     <select v-if="item.Codigo=='407'"
                         v-model="item.Resultado"
+                        :disabled="readonly"
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
@@ -34,16 +35,18 @@
                     <!-- Consejeria nutricional -->
                     <select v-else-if="item.Codigo=='307'"
                         v-model="item.Resultado"
+                        :disabled="readonly"
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
                         }"
                     >
                         <option value="1">SI</option>
-                    </select> 
+                    </select>
                     <!--Consejeria integral-->
                     <select v-else-if="item.Codigo=='013'"
                         v-model="item.Resultado"
+                        :disabled="readonly"
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
@@ -64,8 +67,8 @@
 
                 </template>
                 <template v-slot:[`item.Actions`]="{ item }" >
-                    <v-btn small icon v-if="!readonly">
-                        <v-icon @click="removeItem(item)" small>mdi-delete-outline</v-icon>
+                    <v-btn small icon :disabled="readonly">
+                        <v-icon color="error" @click="removeItem(item)" small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -93,14 +96,14 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-table',
+            icon: 'mdi-tools',
             title: 'ACTIVIDADES PREVENTIVAS',
 
             headers: [
-                { text: 'CODIGO', value: 'Codigo', align: 'center', width: 100 },
-                { text: 'DESCRIPCION', value: 'Descripcion' },
-                { text: 'RESULTADO', value: 'Resultado', width: 200, align: 'center' },
-                { text: '', value: 'Actions', width: 60, align: 'center' },
+                { text: 'Código', value: 'Codigo', align: 'center', width: 100 },
+                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Resultado', value: 'Resultado', width: 200, align: 'center' },
+                { text: 'Acciones', value: 'Actions', width: 60, align: 'center' },
             ],
         }
     },

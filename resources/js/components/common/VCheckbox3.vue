@@ -1,6 +1,6 @@
 <template>
-    <div style="height: 28px; display: flex; align-items: center;" >
-        <label style="margin: 0; cursor: pointer;" @click="hangeStatus">
+    <div class="mt-1" style="height: 40px; display: flex; align-items: center;" >
+        <label style="cursor: pointer;" @click="hangeStatus">
             <v-icon v-if="status==this.valueTrue" color="success">mdi-checkbox-outline</v-icon>
             <v-icon v-if="status==this.valueFalse" color="error">mdi-close-box-outline N</v-icon>
             <v-icon v-if="status==this.valueNull">mdi-checkbox-blank-outline</v-icon>

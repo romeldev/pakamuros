@@ -2,14 +2,11 @@
 
 namespace Modules\Caja\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class CajaTurno extends Model
+class CajaTurno extends ModelSIGH
 {
-    protected $connection   = "sqlsrv_sigh";
     protected $table        = "CajaTurno";
-    public $incrementing    = false;
-    public $timestamps      = false;
     protected $primaryKey   = "IdTurno";
 
     protected $casts = [

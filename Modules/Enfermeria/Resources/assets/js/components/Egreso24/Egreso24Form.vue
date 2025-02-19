@@ -5,11 +5,12 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12">
                         <v-text-field dense outlined
@@ -18,6 +19,8 @@
                             hide-details="auto"
                             :error="form.errors.has('FechaRegistro')"
                             :error-messages="form.errors.get('FechaRegistro')"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12">
@@ -36,7 +39,7 @@
                                         <th class="center" width="150">VALOR</th>
                                     </tr>
                                 </thead>
-    
+
                                 <tbody>
                                     <tr v-for="(detalle, key) in form.Detalles" :key="key">
                                         <td>
@@ -61,19 +64,20 @@
                                                     'input-cell': true,
                                                     'input-invalid': form.errors.has(`Detalles.${key}.Valor`)
                                                 }"
+                                                :readonly="readonly"
                                                 :title="form.errors.get(`Detalles.${key}.Valor`)"
                                             >
                                         </td>
                                     </tr>
                                 </tbody>
-    
+
                                 <tfoot>
                                     <tr>
                                         <th>TOTAL</th>
                                         <th>{{_total}}</th>
                                     </tr>
                                 </tfoot>
-            
+
                             </table>
                         </v-card>
 
@@ -138,7 +142,14 @@ export default {
             }, 0)
 
             return total
-        }
+        },
+
+        readonly() {
+            return ['delete', 'show'].includes(this.action);
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action);
+        },
     },
 
     methods: {

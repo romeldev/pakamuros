@@ -1,7 +1,7 @@
 <template>
     <v-card outlined class="ma-3">
         <v-card-subtitle class="d-flex py-1">
-            <span style="padding-top: 8px;">
+            <span style="padding-top: 5px;">
                 {{ title }}
             </span>
             <v-spacer></v-spacer>
@@ -22,7 +22,7 @@
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
-            <v-data-table
+            <v-data-table dense
                 :headers="headers"
                 :items="items"
                 :loading="loading"
@@ -30,8 +30,8 @@
                 disable-filtering
                 disable-pagination
                 hide-default-footer
-                mobile-breakpoint="0"
                 v-model="atenciones"
+                class="elevation-2 rounded"
                 item-key="IdAtencion"
                 :show-select="modo=='massive'"
             >
@@ -59,7 +59,7 @@
                         <v-icon>mdi-message-alert</v-icon>
                     </v-btn>
                 </template>
-        
+
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon
                         @click="clickCrud('preview', item.IdAtencion)"
@@ -124,16 +124,16 @@ export default {
         return {
             title: 'PENDIENTES',
             headers: [
-                { text: 'Cuenta', value: 'IdCuenta' },
-                { text: 'Fecha', value: 'Fecha' },
+                { text: 'Cuenta', value: 'IdCuenta', align: 'center' },
+                { text: 'Fecha', value: 'Fecha', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'Archivo', value: 'NroArchivo' },
-                { text: 'Historia', value: 'NroHistoria' },
+                { text: 'Archivo', value: 'NroArchivo', align: 'center' },
+                { text: 'Historia', value: 'NroHistoria', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Servicio', value: 'Servicio' },
                 { text: 'Atiende', value: 'Medico' },
-                { text: 'FUA', value: 'IdFua' },
-                { text: '', value: 'actions', align: 'center', width: '120px'},
+                { text: 'FUA', value: 'IdFua', align: 'center' },
+                { text: 'Acciones', value: 'actions', align: 'center', width: '120px'},
             ],
 
             atenciones: [],
@@ -167,7 +167,7 @@ export default {
                 const item = {
                     IdAtenciones: [id],
                 }
-                
+
                 const payload = {
                     IdResponsableFinal: this.$user().IdEmpleado,
                     AutoGenerate,

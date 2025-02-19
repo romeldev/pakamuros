@@ -5,16 +5,17 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="12" md="6">
                         <v-row>
                             <!-- Fecha -->
-                            <v-col cols="12">
+                            <v-col cols="12" sm="6" md="12">
                                 <v-text-field dense outlined
                                     type="datetime-local"
                                     label="Fecha"
@@ -26,7 +27,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- IdTerapia -->
-                            <v-col cols="12">
+                            <v-col cols="12" sm="6" md="12">
                                 <v-select dense outlined
                                     :items="meta.terapias"
                                     item-value="IdTerapia"
@@ -38,41 +39,48 @@
                                     :error-messages="form.errors.get('IdTerapia')"
                                     :readonly="form.Procedimientos.length>0"
                                     :loading="loadingMeta"
+                                    :clearable="action =='create'"
                                 ></v-select>
                             </v-col>
                             <!-- Frecuencia -->
-                            <v-col cols="12">
+                            <v-col cols="6" md="12">
                                 <v-text-field dense outlined
                                     label="Frecuencia"
                                     v-model="form.Frecuencia"
                                     hide-details="auto"
                                     :error="form.errors.has('Frecuencia')"
                                     :error-messages="form.errors.get('Frecuencia')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
                                 ></v-text-field>
                             </v-col>
                             <!-- Cantidad -->
-                            <v-col cols="12">
+                            <v-col cols="6" md="12">
                                 <v-text-field dense outlined
                                     label="Número de sesiones"
                                     v-model="form.Cantidad"
                                     hide-details="auto"
                                     :error="form.errors.has('Cantidad')"
                                     :error-messages="form.errors.get('Cantidad')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
                                 ></v-text-field>
                             </v-col>
                             <!-- Indicaciones -->
-                            <v-col cols="12">
+                            <v-col cols="12" md="12">
                                 <v-textarea dense outlined rows="3"
                                     label="Indicaciones"
                                     v-model="form.Indicaciones"
                                     hide-details="auto"
                                     :error="form.errors.has('Indicaciones')"
                                     :error-messages="form.errors.get('Indicaciones')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
                                 ></v-textarea>
                             </v-col>
                         </v-row>
                     </v-col>
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="12" md="6">
                         <v-row>
                             <!-- Procedimientos -->
                             <v-col cols="12">
@@ -91,30 +99,34 @@
                                 >
                                     <template v-slot:top>
                                         <v-toolbar flat>
-                                            <v-autocomplete dense outlined rounded 
+                                            <v-autocomplete dense outlined rounded
                                                 :items="meta.procedimientos.filter(x => x.IdTerapia==form.IdTerapia)"
                                                 item-value="IdProcedimiento"
                                                 item-text="Descripcion"
-                                                placeholder="Buscar procedimientos"
+                                                label="Buscar procedimientos"
                                                 hide-details="auto"
                                                 return-object
                                                 @change="onAddProcedimiento"
                                                 ref="BuscarProcedimiento"
+                                                :readonly="readonly"
+                                                :clearable="clearable"
                                             ></v-autocomplete>
                                         </v-toolbar>
                                     </template>
                                     <template v-slot:expanded-item="{ headers, item }">
                                         <td :colspan="headers.length" class="px-1">
                                             <v-textarea dense rows="2"
-                                                placeholder="Indicaciones"
+                                                label="Indicaciones"
                                                 v-model="item.Indicaciones"
                                                 hide-details="auto"
+                                                :readonly="readonly"
+                                                :clearable="clearable"
                                             ></v-textarea>
                                         </td>
                                     </template>
                                     <template v-slot:[`item.action`]="{ item, index }" >
-                                        <v-btn small icon @click="onRemoveProcedimiento(item, index)">
-                                            <v-icon color="error">mdi-close</v-icon>
+                                        <v-btn small icon @click="onRemoveProcedimiento(item, index)" :disabled="readonly">
+                                            <v-icon small color="error">mdi-delete</v-icon>
                                         </v-btn>
                                     </template>
                                 </v-data-table>
@@ -122,7 +134,7 @@
                         </v-row>
                     </v-col>
                 </v-row>
-                
+
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
@@ -130,7 +142,7 @@
                     @click="onSubmit()"
                     v-if="action=='create'"
                     :loading="saving"
-                >Guardar</v-btn>
+                >Crear</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
@@ -189,9 +201,9 @@ export default {
             loadedMeda: false,
 
             procHeaders: [
-                { text: 'Codigo', value: 'Codigo' },
+                { text: 'Código', value: 'Codigo', align: 'center' },
                 { text: 'Procedimiento', value: 'Descripcion' },
-                { text: '', value: 'action' },
+                { text: 'Acciones', value: 'action', align: 'center' },
             ],
             expanded: [],
             singleExpand: false,
@@ -208,6 +220,14 @@ export default {
         //     },
         //     index: 0,
         // })
+    },
+    computed: {
+        readonly() {
+            return ['show', 'delete'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
     methods: {

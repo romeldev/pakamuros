@@ -2,6 +2,7 @@
 
 namespace Modules\Farmacia\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Farmacia\Rules\PreventaFarmDespachoRule;
 use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
@@ -52,6 +53,7 @@ class VentaDeleteRequest extends FormRequest
             'FechaHoraPrescribe'      => 'required|date|before_or_equal:now',
             'IAFANoCubre'             => 'required',
             'Despachado'              => 'required',
+            'IdMotivoAnulacion'       => 'required',
             #P,D,N
             'IdAlmacen'               => 'required',
             'Detalles'                => 'required|array|min:1',
@@ -61,16 +63,6 @@ class VentaDeleteRequest extends FormRequest
         ];
 
         return $rules;
-    }
-
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
-    public function authorize()
-    {
-        return true;
     }
 
     public function attributes()
@@ -90,5 +82,22 @@ class VentaDeleteRequest extends FormRequest
             'FuaCodigoPrestacion.required' => 'No tiene FuaCodigoPrestacion',
             'FechaHoraPrescribe.before_or_equal' => 'La fecha de prescripción no puede ser mayor a la fecha actual',
         ];
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $this->validateFUA($validator);
+        });
+    }
+
+    public function validateFUA($validator)
+    {
+        if (isset($this->FuaCodigoPrestacion)) {
+            $atencion = Atencion::where('IdCuentaAtencion', $this->IdCuenta)->first();
+            if (isset($atencion->fua->IdEstado) && $atencion->fua->IdEstado != 1) {
+                $validator->errors()->add('FuaCodigoPrestacion', 'La FUA no se encuentra APERTURADA');
+            }
+        }
     }
 }

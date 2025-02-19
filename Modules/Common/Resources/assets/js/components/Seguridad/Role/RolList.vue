@@ -17,7 +17,7 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="10" sm="6" md="4">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Buscar Rol"
@@ -27,6 +27,19 @@
                         :error-messages="form.errors.get('BuscarTexto')"
                         @search="getData()"
                     ></v-text-field>
+                </v-col>
+                <v-col cols="6" sm="3" md="2" class="mt-n3">
+                    <v-switch dense inset
+                        class="custom-checkbox"
+                        true-value="1"
+                        false-value="0"
+                        label="ACTIVO"
+                        v-model="form.Estado"
+                        hide-details="auto"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
+                        @change="getData()"
+                    ></v-switch>
                 </v-col>
                 <v-col cols="2" sm="2" md="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
@@ -114,6 +127,7 @@ export default {
            form: new Form({
                 BuscarPor: 'Nombre',
                 BuscarTexto: null,
+                Estado: '1'
             }),
 
 
@@ -176,6 +190,13 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+.input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
+.custom-checkbox >>> .v-label {
+        /* padding-bottom: 0 !important; */
 
+        margin-bottom: 0px !important;
+    }
 </style>

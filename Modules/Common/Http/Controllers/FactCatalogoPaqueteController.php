@@ -29,6 +29,12 @@ class FactCatalogoPaqueteController extends Controller
             ->when($request->Codigo, function($q, $value){
                 $q->where("Codigo", "like", "%{$value}%");
             })
+            ->when($request->Estado === '1', function ($q) {
+                $q->where('Estado', true); // Filtrar registros activos
+            })
+            ->when($request->Estado === '0', function ($q) {
+                $q->where('Estado', false); // Filtrar registros inactivos
+            })     
             ->orderBy('idFactPaquete', 'desc')
             ->paginate($request->itemsPerPage ?? 10);
 

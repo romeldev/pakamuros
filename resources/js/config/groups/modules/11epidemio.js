@@ -4,7 +4,7 @@ export default {
     title: "Epidemiología",
     items: [
         {
-            icon: "img-nivel-de-azucar",
+            icon: "mdi-diabetes",
             title: "Diabetes",
             to: { name: "epi.diabetes" },
             clave: "Diabetes",

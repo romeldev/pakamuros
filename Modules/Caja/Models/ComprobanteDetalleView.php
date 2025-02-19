@@ -28,4 +28,14 @@ class ComprobanteDetalleView extends ModelSIGH
     {
         return $this->Nombre . ' (' . $this->Codigo . ')';
     }
+
+    public function getTipoOrigenAttribute()
+    {
+        return $this->Tipo == 'B' ? 'FARMACIA' : 'SERVICIO';
+    }
+
+    public function comprobante()
+    {
+        return $this->belongsTo(CajaComprobantePago::class, 'IdComprobantePago', 'IdComprobantePago');
+    }
 }

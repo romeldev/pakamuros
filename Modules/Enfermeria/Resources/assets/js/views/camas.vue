@@ -39,7 +39,7 @@ export default {
         return {
             camas: [],
             icon: 'mdi-bed',
-            title: 'Gestión de Camas',
+            title: 'GESTIÓN DE CAMAS',
         }
     },
 

@@ -65,7 +65,7 @@
                 }
 
                 td.cell {
-                    height: {$hCell}px; 
+                    height: {$hCell}px;
                 }
 
 
@@ -89,7 +89,7 @@
                     border-left: 1px solid black !important;
                 }
             </style>
-        ";   
+        ";
     @endphp
 
     <div class="container">
@@ -163,7 +163,7 @@
                 <td class="td-cell td-size"></td>
                 <td class="td-cell td-size"></td>
             </tr>
-    
+
             <!-- CABECERA -->
             <tr>
                 <td class="cell nb" colspan="3">
@@ -181,7 +181,7 @@
                                 <span>SI</span>
                                 <div class="cuadrado"></div>
                             </label>
-        
+
                             <label>
                                 <span>NO</span>
                                 <div class="cuadrado"></div>
@@ -194,7 +194,7 @@
                     </div>
                 </td>
             </tr>
-     
+
 
 
             @php
@@ -219,7 +219,7 @@
                 <td class="cell" colspan="3">{{ $atencion->Paciente->Sexo->Descripcion }}</td>
                 <td class="cell" colspan="6">{{ $atencion->Paciente->NumeroHistoria }}</td>
             </tr>
-            
+
             <!-- break -->
             <tr><td colspan="30" class="cell-break"></td></tr>
             <!-- UPS -->
@@ -240,7 +240,7 @@
                 <td class="cell" colspan="6">{{ $filiacion->CodigoAsegurado }}</td>
             </tr>
 
-           
+
 
             <!-- break -->
             <tr><td colspan="30" class="cell-break"></td></tr>
@@ -2532,7 +2532,7 @@
                 <td></td>
                 <td></td>
             </tr>
-    
+
             <!-- SATURACION -->
             <tr>
                 <td class="cell" colspan="9">Sat O2 (%)</td>
@@ -2547,7 +2547,7 @@
                     <td class="cell">{{ $sato[$index]['Sato2']}}</td>
                 @endforeach
 
-                
+
             </tr>
             <!-- break -->
             <tr><td colspan="30" class="cell-break bg-grey"></td></tr>

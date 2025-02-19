@@ -5,10 +5,11 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0"></v-divider>
             <v-card-text>
                 <v-row class="mt-1">
 
@@ -45,6 +46,7 @@
                                             :error="form.errors.has('NroDocumento')"
                                             :error-messages="form.errors.get('NroDocumento')"
                                             :readonly="readonly"
+                                            :clearable="clearable"
                                             @keyup.enter="consultaIdentidad()"
                                             :loading="loadingIdentidad"
                                             :append-icon="action=='create' || action=='edit'? 'mdi-magnify': null"
@@ -58,6 +60,8 @@
                                             hide-details="auto"
                                             :error="form.errors.has('Dni')"
                                             :error-messages="form.errors.get('Dni')"
+                                            :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
                                     <!-- CodigoPlanilla -->
@@ -80,6 +84,7 @@
                                             :error="form.errors.has('Nombres')"
                                             :error-messages="form.errors.get('Nombres')"
                                             :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
                                     <!-- ApellidoPaterno -->
@@ -91,6 +96,7 @@
                                             :error="form.errors.has('ApellidoPaterno')"
                                             :error-messages="form.errors.get('ApellidoPaterno')"
                                             :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
                                     <!-- ApellidoMaterno -->
@@ -102,6 +108,7 @@
                                             :error="form.errors.has('ApellidoMaterno')"
                                             :error-messages="form.errors.get('ApellidoMaterno')"
                                             :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
                                 </v-row>
@@ -109,21 +116,20 @@
                         </v-row>
                     </v-col>
 
-
-
-                    <!-- Telefono -->
-                    <v-col cols="12" sm="4">
-                        <v-text-field dense outlined
-                            label="Telefono"
-                            v-model="form.Telefono"
+                    <v-col cols="12" sm="6" md="3">
+                        <v-autocomplete dense outlined
+                            label="Pais"
+                            :items="meta.paises"
+                            v-model="form.pais"
                             hide-details="auto"
-                            :error="form.errors.has('Telefono')"
-                            :error-messages="form.errors.get('Telefono')"
+                            :error="form.errors.has('pais')"
+                            :error-messages="form.errors.get('pais')"
                             :readonly="readonly"
-                        ></v-text-field>
+                            :clearable="clearable"
+                        ></v-autocomplete>
                     </v-col>
                     <!-- Correo -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6" md="5">
                         <v-text-field dense outlined
                             label="Correo"
                             v-model="form.Correo"
@@ -131,22 +137,24 @@
                             :error="form.errors.has('Correo')"
                             :error-messages="form.errors.get('Correo')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
-                    <!-- FechaNacimiento -->
-                    <v-col cols="12" sm="4">
+
+                    <!-- Telefono -->
+                    <v-col cols="12" sm="6" md="4">
                         <v-text-field dense outlined
-                            type="date"
-                            label="F.Nacimiento"
-                            v-model="form.FechaNacimiento"
+                            label="Teléfono"
+                            v-model="form.Telefono"
                             hide-details="auto"
-                            :error="form.errors.has('FechaNacimiento')"
-                            :error-messages="form.errors.get('FechaNacimiento')"
+                            :error="form.errors.has('Telefono')"
+                            :error-messages="form.errors.get('Telefono')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- IdTipoSexo -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6" md="4">
                         <v-autocomplete dense outlined
                             :items="meta.tiposSexo"
                             label="Sexo"
@@ -155,10 +163,24 @@
                             :error="form.errors.has('IdTipoSexo')"
                             :error-messages="form.errors.get('IdTipoSexo')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
+                    <!-- FechaNacimiento -->
+                    <v-col cols="12" sm="6" md="4">
+                        <v-text-field dense outlined
+                            type="date"
+                            label="F. Nacimiento"
+                            v-model="form.FechaNacimiento"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaNacimiento')"
+                            :error-messages="form.errors.get('FechaNacimiento')"
+                            :readonly="readonly"
+                            :clearable="clearable"
+                        ></v-text-field>
+                    </v-col>
                     <!-- IdTipoEmpleado -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6" md="4">
                         <v-autocomplete dense outlined
                             :items="meta.tiposEmpleados"
                             label="Tipo empleado"
@@ -167,35 +189,11 @@
                             :error="form.errors.has('IdTipoEmpleado')"
                             :error-messages="form.errors.get('IdTipoEmpleado')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
-                    </v-col>
-                    <!-- regimen -->
-                    <v-col cols="12" sm="4">
-                        <v-autocomplete dense outlined
-                            label="Regimen Laboral" clearable
-                            :items="meta.RegimenLaboral"
-                            v-model="form.IdRegimenLaboral"
-                            hide-details="auto"
-                            :error="form.errors.has('IdRegimenLaboral')"
-                            :error-messages="form.errors.get('IdRegimenLaboral')"
-                            :readonly="readonly"
-                            @change="onTipoRegimenChange"
-                        ></v-autocomplete>
-                    </v-col>
-                    <!-- IdCondicionTrabajo -->
-                    <v-col cols="12" sm="4">
-                        <v-select dense outlined clearbale
-                            :items="filteredCondiciones"
-                            label="Condición Laboral"
-                            v-model="form.IdCondicionTrabajo"
-                            hide-details="auto"
-                            :error="form.errors.has('IdCondicionTrabajo')"
-                            :error-messages="form.errors.get('IdCondicionTrabajo')"
-                            :readonly="readonly"
-                        ></v-select>
                     </v-col>
                     <!-- IdTipoDestacado -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6" md="4">
                         <v-select dense outlined
                             :items="meta.tiposDestacados"
                             label="Tipo destacado"
@@ -204,6 +202,34 @@
                             :error="form.errors.has('IdTipoDestacado')"
                             :error-messages="form.errors.get('IdTipoDestacado')"
                             :readonly="readonly"
+                            :clearable="clearable"
+                        ></v-select>
+                    </v-col>
+                    <!-- regimen -->
+                    <v-col cols="12" sm="6" md="4">
+                        <v-autocomplete dense outlined
+                            label="Regimen Laboral" clearable
+                            :items="meta.RegimenLaboral"
+                            v-model="form.IdRegimenLaboral"
+                            hide-details="auto"
+                            :error="form.errors.has('IdRegimenLaboral')"
+                            :error-messages="form.errors.get('IdRegimenLaboral')"
+                            :readonly="readonly"
+                            :clearable="clearable"
+                            @change="onTipoRegimenChange"
+                        ></v-autocomplete>
+                    </v-col>
+                    <!-- IdCondicionTrabajo -->
+                    <v-col cols="12" sm="6" md="4">
+                        <v-select dense outlined clearbale
+                            :items="filteredCondiciones"
+                            label="Condición Laboral"
+                            v-model="form.IdCondicionTrabajo"
+                            hide-details="auto"
+                            :error="form.errors.has('IdCondicionTrabajo')"
+                            :error-messages="form.errors.get('IdCondicionTrabajo')"
+                            :readonly="readonly"
+                            :clearable="clearable"
                         ></v-select>
                     </v-col>
                     <!-- Usuario -->
@@ -215,6 +241,7 @@
                             :error="form.errors.has('Usuario')"
                             :error-messages="form.errors.get('Usuario')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- Password -->
@@ -226,6 +253,7 @@
                             :error="form.errors.has('Password')"
                             :error-messages="form.errors.get('Password')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
 
@@ -233,13 +261,13 @@
                         <v-card flat>
                             <v-tabs v-model="tab"
                                 fixed-tabs
-                                background-color="grey darken-1"
+                                background-color="#0c3d5b"
                                 dark
                             >
                                 <v-tab>Roles</v-tab>
                                 <v-tab>Cargos</v-tab>
-                                <v-tab>Lugares.T</v-tab>
-                                <v-tab>Prof.Salud</v-tab>
+                                <v-tab>Lugares. T</v-tab>
+                                <v-tab>Prof. de la Salud</v-tab>
                             </v-tabs>
 
                             <v-tabs-items v-model="tab">
@@ -272,6 +300,7 @@
                                         :form="form"
                                         ref="EmpleadoMedico"
                                         :readonly="readonly"
+                                        :clearable="clearable"
                                         :colegios="meta.hisColegios"
                                         :departamentos="meta.departamentos"
                                         :especialidades="meta.catalogoEspecialidades"
@@ -289,7 +318,7 @@
                     color="success"
                     class="ml-3"
                     v-model="form.EsActivo"
-                    inset
+                    inset :readonly="action !='edit'"
                     label="Habilitado"
                 ></v-switch>
 
@@ -298,21 +327,21 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='create'"
-                >Agregar</v-btn>
+                >Crear</v-btn>
 
                 <v-btn color="success"
                     @click="onSubmit()"
                     :loading="saving"
                     :disabled="loading"
                     v-if="action=='edit'"
-                >Modificar</v-btn>
+                >Actualizar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"
                     :loading="saving"
                     :disabled="loading"
                     v-if="action=='delete'"
-                >Anular</v-btn>
+                >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -361,6 +390,7 @@ export default {
                 IdCondicionTrabajo: null,
                 IdTipoDestacado: null,
                 EsActivo: true,
+                pais: null,
 
                 //Usuario:
                 Usuario: null,
@@ -372,6 +402,7 @@ export default {
                 Roles: [],
                 Cargos: [],
                 LugaresTrabajo: [],
+                paises: [],
 
 
                 EsMedico: false,
@@ -422,6 +453,9 @@ export default {
         readonly() {
             return !['create', 'edit'].includes(this.action)
         },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
     methods: {
@@ -450,6 +484,7 @@ export default {
                     this.form.ApellidoPaterno = data.data.ApellidoPaterno
                     this.form.ApellidoMaterno = data.data.ApellidoMaterno
                     this.form.FechaNacimiento = data.data.FechaNacimiento
+                    this.form.pais = data.data.IdPaisNacimiento
 
                     this.form.Firma = data.data.Firma
                     this.form.Imagen = data.data.Imagen
@@ -504,6 +539,7 @@ export default {
         },
 
         onTipoRegimenChange() {
+            this.form.IdCondicionTrabajo = null;
             // Filtrar las áreas según el tipo de área seleccionado
             if (this.form.IdRegimenLaboral) {
                 this.filteredCondiciones = this.meta.CondicionLaboral.filter(area => area.IdRegimenLaboral === this.form.IdRegimenLaboral);
@@ -546,6 +582,13 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
+
+                // Validar que IdCondicionTrabajo no sea null o vacío
+                // if (!this.form.IdCondicionTrabajo) {
+                //     this.$toast('error', 'Debes seleccionar una Condición Laboral.');
+                //     this.saving = false;
+                //     return;
+                // }
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdEmpleado}`

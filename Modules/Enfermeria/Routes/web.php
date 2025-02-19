@@ -13,8 +13,8 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
     ]);
-    
- 
+
+
     Route::apiResource('notas-enfermeria', 'NotaEnfermeriaController')->parameters([
         'notas-enfermeria' => 'notaEnfermeria'
     ]);
@@ -63,7 +63,7 @@ Route::prefix('enfermeria')->group(function() {
     Route::post('destroyPlan', 'NotaEnfermeriaController@destroyPlan');
     Route::post('destroyIntervencion', 'NotaEnfermeriaController@destroyIntervencion');
     Route::post('destroyEvalucion', 'NotaEnfermeriaController@destroyEvalucion');
-  
+
 
     Route::apiResource('evoluciones', 'EvolucionController')->parameters([
         'evoluciones' => 'evolucion'
@@ -104,10 +104,36 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('bHDetalle', 'BalanceHidricoDetalleController')->parameters([
         'bHDetalle' => 'bHDetalle'
     ]);
+
+    // ---NUEVO
+    Route::apiResource('/escaladetalle', 'EscalaAtencionController')->parameters([
+        'escaladetalle' => 'escaladetalle'
+    ]);
+    Route::get('escaladetalle/{escaladetalle}/escalaDownton', 'EscalaAtencionController@escalaDownton');
+    Route::get('escaladetalle/{escaladetalle}/escalaHumpty', 'EscalaAtencionController@escalaHumpty');
+    Route::get('escaladetalle/{escaladetalle}/escalaNorton', 'EscalaAtencionController@escalaNorton');
+    Route::get('escaladetalle/{escaladetalle}/escalaBraden', 'EscalaAtencionController@escalaBraden');
+    Route::get('escaladetalle/{escaladetalle}/aldrete', 'EscalaAtencionController@aldrete');
+    Route::get('escaladetalle/{escaladetalle}/escalaBPS', 'EscalaAtencionController@escalaBPS');
+    Route::get('escaladetalle/{escaladetalle}/escalaGlasgow', 'EscalaAtencionController@escalaGlasgow');
+    Route::get('escaladetalle/{escaladetalle}/escalaSteward', 'EscalaAtencionController@escalaSteward');
+    Route::get('escaladetalle/{escaladetalle}/escalaApgar', 'EscalaAtencionController@escalaApgar');
+    Route::get('escaladetalle/{escaladetalle}/escalaSilverman', 'EscalaAtencionController@escalaSilverman');
+    Route::get('escaladetalle/{escaladetalle}/escalaCapurro', 'EscalaAtencionController@escalaCapurro');
+    Route::get('escaladetalle/{escaladetalle}/escalaEcog', 'EscalaAtencionController@escalaEcog');
+    Route::get('escaladetalle/{escaladetalle}/escalaBromage', 'EscalaAtencionController@escalaBromage');
+    Route::get('escaladetalle/{escaladetalle}/escalaRamsay', 'EscalaAtencionController@escalaRamsay');
+    Route::get('escaladetalle/{escaladetalle}/escalaRichmond', 'EscalaAtencionController@escalaRichmond');
+    Route::get('escaladetalle/{escaladetalle}/escalaEva', 'EscalaAtencionController@escalaEva');
+    Route::get('escaladetalle/{escaladetalle}/escalaMaddox', 'EscalaAtencionController@escalaMaddox');
+    Route::get('escaladetalle/{escaladetalle}/escalaLPP', 'EscalaAtencionController@escalaLPP');
+    Route::get('escaladetalle/{escaladetalle}/escalaPIPP', 'EscalaAtencionController@escalaPIPP');
+    Route::get('escaladetalle/{escaladetalle}/escalaTiss', 'EscalaAtencionController@escalaTiss');
+
     Route::get('parametroBh/historial-turno', 'BalanceHidricoDetalleController@historial');
     Route::get('parametroBh/delete', 'BalanceHidricoDetalleController@detalleParametroDelete');
     Route::get('parametroBh/save', 'BalanceHidricoDetalleController@detalleParametroSave');
-   
+
     //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
 
 
@@ -118,5 +144,22 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('turno', 'TurnoController')->parameters([
         'turno' => 'turno'
     ]);
+    // CRUD
+    Route::apiResource('escalaList', 'EscalaCrudController')->parameters([
+        'escalaList' => 'escalaList'
+    ]);
+    Route::apiResource('subescala', 'SubEscalaController')->parameters([
+        'subescala' => 'subescala'
+    ]);
+    Route::apiResource('camposubescala', 'CampoSubEscalaController')->parameters([
+        'camposubescala' => 'camposubescala'
+    ]);
+    Route::apiResource('valorcampo', 'ValorCampoController')->parameters([
+        'valorcampo' => 'valorcampo'
+    ]);
+    // PARA DETALLE DE CADA ESCALA
+    // Route::apiResource('escalas', 'EscalasController')->parameters([
+    //     'escalas' => 'escalas'
+    // ]);
 
 });

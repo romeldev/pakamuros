@@ -129,7 +129,7 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12" sm="12" md="12">
-                    <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering dense
+                    <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                         hide-default-footer :items-per-page="itemsPerPage" class="elevation-2 rounded">
 
                         <template v-slot:[`item.ApellidosNombre`]="{ item }">
@@ -158,7 +158,7 @@
                     </v-select>
                 </v-col>
                 <v-col cols="12" sm="10" md="10">
-                    <v-pagination v-model="page" :length="pageCount" total-visible="7"
+                    <v-pagination v-model="page" :length="pageCount" total-visible="6"
                         @input="getData(false)">
                     </v-pagination>
                 </v-col>

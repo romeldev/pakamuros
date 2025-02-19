@@ -23,7 +23,8 @@ class EmpleadoReniecResource extends JsonResource
             'IdTipoSexo' => $this->IdTipoSexo,
             'FechaNacimiento' => $this->FechaNacimiento ? dateFormat($this->FechaNacimiento,'Y-m-d') : null,
             'Imagen' => $this->Imagen,
-           
+            'IdPaisNacimiento' => $this->IdPaisNacimiento,
+
         ];
     }
 }
