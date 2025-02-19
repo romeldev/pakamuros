@@ -9,6 +9,7 @@ use App\SIGH\Models\Common\FacturacionServicioFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 use CreateFacturacionBienesPagosView;
+use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -27,23 +28,34 @@ use Modules\Farmacia\Models\Venta;
 
 class CambioFuenteFinanciamientoController extends Controller
 {
-    
+    use ValidatesRequests;
 
     public function cambiarFinanciamiento(Request $request){
+        $this->validate($request, [
+            'fuenteFinanciamientoId' => 'required',
+            'productoPlanId' => 'required',
+        ]);
+        DB::connection('sigh')->beginTransaction();
+        try {
+            //dd($request->fuenteFinanciamientoId);
+            //$financiamientoNuevo = TipoFinanciamiento::find($request->fuenteFinanciamientoId);
+            $financiamientoNuevo = TipoFinanciamiento::find($request->productoPlanId);
 
-        //dd($request->all());
-        $financiamientoNuevo = TipoFinanciamiento::find($request->fuenteFinanciamientoId);
-
-        $atencion       = $atencion = Atencion::with(['tipoFinanciamiento'])->where('IdCuentaAtencion',$request->cuenta)->first();
-        $financiamiento = $atencion->tipoFinanciamiento;
-        dd($financiamiento);
-        $this->recalculoServicio($atencion, $financiamientoNuevo, $request->productoPlanId);
-        $this->recalculoFarmacia($atencion, $financiamientoNuevo, $request->productoPlanId);
-
-        $atencion->IdFormaPago = $financiamientoNuevo->IdTipoFinanciamiento;
-        $atencion->idFuenteFinanciamiento = $request->productoPlanId;
-        $atencion->save();
-
+            $atencion       = $atencion = Atencion::with(['tipoFinanciamiento'])->where('IdCuentaAtencion',$request->cuenta)->first();
+            //$financiamiento = $atencion->tipoFinanciamiento;
+            //dd($financiamiento);
+            $this->recalculoServicio($atencion, $financiamientoNuevo, $request->fuenteFinanciamientoId /*$request->productoPlanId*/);
+            $this->recalculoFarmacia($atencion, $financiamientoNuevo, $request->fuenteFinanciamientoId /*$request->productoPlanId*/);
+            $atencion->IdFormaPago = $financiamientoNuevo->IdTipoFinanciamiento;
+            $atencion->idFuenteFinanciamiento = $request->fuenteFinanciamientoId; //$request->productoPlanId;
+            //dd($financiamientoNuevo);
+            $atencion->save();
+            DB::connection('sigh')->commit();
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e, 500);
+        }
+        
 
     }
 
@@ -54,8 +66,8 @@ class CambioFuenteFinanciamientoController extends Controller
         $nuevoPlanConPreciosAntPlan = false;
 
         
-        $master = collect(DB::connection('sigh')->select('EXEC FactOrdenServicioPagosPorIdCuentaAtencion ?', array($atencion->IdCuentaAtencion)));
-
+        $master = collect(Procedure::FactOrdenServicioPagosPorIdCuentaAtencion($atencion->IdCuentaAtencion));// collect(DB::connection('sigh')->select('EXEC FactOrdenServicioPagosPorIdCuentaAtencion ?', array($atencion->IdCuentaAtencion)));
+        //dd($master);
         $ordenesPago= $master->filter(function ($item) {
             return $item->IdEstadoFacturacion <> "1";
         })->values();
@@ -75,22 +87,25 @@ class CambioFuenteFinanciamientoController extends Controller
 
         // Elimina datos de FINANCIAMIENTOS - servicios
 
-        $dataOrigen = collect(DB::connection('sigh')->select('EXEC FactOrdenServicioFiltraPorIdCuenta ?', array($atencion->IdCuentaAtencion)));
+        $dataOrigen = Procedure::FactOrdenServicioFiltraPorIdCuenta($atencion->IdCuentaAtencion);// collect(DB::connection('sigh')->select('EXEC FactOrdenServicioFiltraPorIdCuenta ?', array($atencion->IdCuentaAtencion)));
+        //dd($dataOrigen);
         $data = $dataOrigen->filter(function ($item) {
             return $item->IdEstadoFacturacion == "1"; //atendido
         })->values();
-
+        //dd($data);
         $idOrdexAux = null;
         foreach ($data as $orden) {
             $idOrden = $orden->IdOrden;
             if($idOrdexAux != $idOrden){
-                $factServFinan = FacturacionServicioFinanciamiento::where('idOrden',$idOrden)->get(); // agregar auditoria
-                Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $idOrden, $factServFinan->getTable(), deviceName(), $factServFinan->toArray());
+                $factServFinan = FacturacionServicioFinanciamiento::where('idOrden',$idOrden);//->get(); // agregar auditoria
+                Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $idOrden, 'FacturacionServicioFinanciamientos'/*$factServFinan->getTable()*/, deviceName(), $factServFinan->get()->toArray());
+                //dd('elimina');
                 $factServFinan->delete();
             }
 
             if (!$generaReciboPago) {
-                $result = DB::connection('sigh')->select('EXEC FactCatalogoServiciosSeleccionarPorIdYtipoFinanciamiento ?', array($orden->IdProducto, $financiamientoNuevo->IdTipoFinanciamiento));
+                //dd($financiamientoNuevo->IdTipoFinanciamiento);
+                $result = Procedure::FactCatalogoServiciosSeleccionarPorIdYtipoFinanciamiento($orden->IdProducto, $financiamientoNuevo->IdTipoFinanciamiento);// DB::connection('sigh')->select('EXEC FactCatalogoServiciosSeleccionarPorIdYtipoFinanciamiento ?', array($orden->IdProducto, $financiamientoNuevo->IdTipoFinanciamiento));
                 if(count($result)==0) $lbCreaCabeceraPagosParaSegurosQueNoCubre = true;
             }
 
@@ -103,13 +118,15 @@ class CambioFuenteFinanciamientoController extends Controller
                                             ->where('IdCuentaAtencion',$atencion->IdCuentaAtencion)
                                             ->where('IdEstadoFacturacion',1)
                                             ->get();
-        
+        //dd($factOrdenServicio);
         foreach ($factOrdenServicio as $key => $orden) {
             $idOrden = $orden->IdOrden;
             $lbNuevo = false;
-            if(!$ordenesPago->contains('IdOrden',$idOrden)) $lbNuevo = true;
+            //dd($ordenesPago->contains('IdOrden',$idOrden));
+            if($ordenesPago->contains('IdOrden',$idOrden)) $lbNuevo = true; // se quito el !
 
             if($lbNuevo){ // esa orden de pago ya fue pagada o anulada
+                //dd('ingresa');
                 continue;
             }else{
                 if($lbCreaCabeceraPagosParaSegurosQueNoCubre){
@@ -125,6 +142,7 @@ class CambioFuenteFinanciamientoController extends Controller
             }
 
             $detallePago = 0;
+            //dd($orden->serviciosDespacho);
             foreach ($orden->serviciosDespacho as $key => $despacho) {
 
                 $creaDetallePagos = false;
@@ -255,7 +273,7 @@ class CambioFuenteFinanciamientoController extends Controller
 
         foreach ($farMovVentas as $key => $venta) {
             $lbNuevo = false;
-            if(!in_array($venta->MovNumero,$ordenPagoMov)) $lbNuevo = true;
+            if(in_array($venta->MovNumero,$ordenPagoMov)) $lbNuevo = true; // se quito el !
 
             if($lbNuevo){ // esa orden de pago ya fue pagada o anulada
                 continue;

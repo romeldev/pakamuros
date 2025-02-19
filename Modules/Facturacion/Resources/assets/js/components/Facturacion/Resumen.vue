@@ -126,6 +126,8 @@
                         hide-details="auto" 
                         clearable
                         v-model="form.fuenteFinanciamientoId"
+                        :error="form.errors.has('fuenteFinanciamientoId')"
+                        :error-messages="form.errors.get('fuenteFinanciamientoId')"
                         dense outlined>
                     </v-autocomplete>
                 </v-col>
@@ -137,6 +139,8 @@
                     outlined
                     :items="productoPlan"
                     v-model="form.productoPlanId"
+                    :error="form.errors.has('productoPlanId')"
+                    :error-messages="form.errors.get('productoPlanId')"
                   >
                   </v-autocomplete>
                 </v-col>
@@ -266,7 +270,8 @@ export default {
                 };
                 const {data} = await this.form.post('/facturacion/cambio-financiamiento', { params})
                 console.log(JSON.stringify(data));
-                //this.$toast("success", 'Registro con  éxito!!');
+                this.$toast("success", 'Se realizó el cambio de fuente de financiamiento');
+                this.$emit('closeModal')
                 } catch (error) {
                     this.$toast("error", error.message);
                 }
