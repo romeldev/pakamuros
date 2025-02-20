@@ -12,7 +12,7 @@ class HisSend extends HisAtencion
 
     public function __construct(){
 
-        $this->codigoEstablecimiento = "99990001";
+        $this->codigoEstablecimiento = (String) param('DATOS_GENERALES.CODIGO_ESTABL_HIS'); //"99990001";
     }
 
     public function sendHis(){

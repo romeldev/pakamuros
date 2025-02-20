@@ -31,14 +31,11 @@ class ServicioHisMinsa
 					'idCita' => $data['data'][0]['idCita'],
 				];
 			}else {
-
-				/*return [
+				return [
 					'codigo' => $data['codigo'],
-					//'estado' => $data['estado'],
-					//'descripcion' => $data['descripcion'],
 					'code' => $res->status(),
-					'message' => $data['descripcion'] ?? 'Error ['.$res->status().']: \n'.$res->body(),
-				];*/
+					'mensaje' => $data['data'] ?? 'Error ['.$res->status().']: \n'.$res->body(),
+				];
 			}
 		} catch (\Exception $e) {
 			return [
@@ -61,6 +58,12 @@ class ServicioHisMinsa
 					'estado' => $data['data'][0]['estado'],
 					'mensaje' => $data['data'][0]['mensaje'],
 					'idCita' => $data['data'][0]['idCita'],
+				];
+			}else {
+				return [
+					'codigo' => $data['codigo'],
+					'code' => $res->status(),
+					'mensaje' => $data['data'] ?? 'Error ['.$res->status().']: \n'.$res->body(),
 				];
 			}
 		} catch (\Exception $e) {
