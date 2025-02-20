@@ -35,12 +35,12 @@ class CondicionTrabajoRequest extends FormRequest
                         $condicionTrabajo = \App\SIGH\Models\Maestra\CondicionTrabajo::find($id);
 
                         if ($condicionTrabajo && $condicionTrabajo->empleados()->exists()) {
-                            $fail('La condición de trabajo ya tiene empleados asignados.');
+                            $fail('La condición laboral ya tiene empleados asignados.');
                         }
                     }
                 },
             ],
-            // 'IdCondicionHis' => 'nullable|integer',
+            'IdRegimenLaboral' => 'nullable|integer',
 
         ];
 

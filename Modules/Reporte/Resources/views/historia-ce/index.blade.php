@@ -92,7 +92,7 @@
                             </table>
                         </td>
                     </tr>
-            
+
                     @if ($atencion->Origen->Codigo==='R')
                         <tr>
                             <td colspan="2">
@@ -248,7 +248,7 @@
                             </span>
                         </li>
                     @endif
-        
+
                     @if (count($examenRegional) > 0)
                         <li>
                             <div class="text-bold">Regional:</div>

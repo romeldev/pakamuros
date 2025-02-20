@@ -18,6 +18,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoTipoRegistro')"
                                 :error-messages="form.errors.get('CodigoTipoRegistro')"
+                                :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <!-- FechaRegistro -->
@@ -29,19 +30,22 @@
                                 hide-details="auto"
                                 :error="form.errors.has('FechaRegistro')"
                                 :error-messages="form.errors.get('FechaRegistro')"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             ></v-text-field>
                         </v-col>
                         <!-- CodigoUpssOrigen -->
                         <v-col cols="12">
                             <v-text-field dense outlined
-                                label="Servicio de origen"
+                                :label="`Servicio de origen ${form.CodigoUpssOrigen? `(${form.CodigoUpssOrigen})`: ''}`"
                                 v-model="form.UpssOrigenDescripcion"
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoUpssOrigen')"
                                 :error-messages="form.errors.get('CodigoUpssOrigen')"
-                                :append-icon="form.IdEstabOrigen? 'mdi-magnify': null"
+                                :append-icon="!!form.CodigoIpressOrigen? 'mdi-magnify': null"
                                 @click:append="openBuscarServicios('Origen')"
-                                readonly
+                                :disabled="readonly"
+                                :clearable="clearable"
                             ></v-text-field>
                         </v-col>
 
@@ -53,7 +57,8 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoIpressDestino')"
                                 :error-messages="form.errors.get('CodigoIpressDestino')"
-                                readonly
+                                :disabled="readonly"
+                                :clearable="clearable"
                                 append-icon="mdi-magnify"
                                 @click:append="openBuscarEstab('Destino')"
                             ></v-text-field>
@@ -69,7 +74,8 @@
                                 :error-messages="form.errors.get('CodigoUpssDestino')"
                                 :append-icon="form.CodigoIpressDestino? 'mdi-magnify': null"
                                 @click:append="openBuscarServicios('Destino')"
-                                readonly
+                                :disabled="readonly"
+                                :clearable="clearable"
                             ></v-text-field>
                         </v-col>
                         <!-- CodigoEspecialidad -->
@@ -81,9 +87,11 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoEspecialidad')"
                                 :error-messages="form.errors.get('CodigoEspecialidad')"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             ></v-autocomplete>
                         </v-col>
-           
+
                         <!-- CodigoCondicion -->
                         <v-col cols="12">
                             <v-select dense outlined
@@ -93,6 +101,8 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoCondicion')"
                                 :error-messages="form.errors.get('CodigoCondicion')"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             ></v-select>
                         </v-col>
                         <!-- Transportes -->
@@ -104,6 +114,8 @@
                                 hide-details="auto"
                                 :error="form.errors.has('Transportes')"
                                 :error-messages="form.errors.get('Transportes')"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             ></v-select>
                         </v-col>
                     </v-row>
@@ -120,12 +132,12 @@
                                 hide-details="auto"
                                 :error="form.errors.has('NroReferenciaOrigen')"
                                 :error-messages="form.errors.get('NroReferenciaOrigen')"
-                                readonly
+                                :readonly="readonly"
                                 :loading="searchingReferencia"
                             >
-                                <template #append>
+                                <template #append v-if="!readonly">
                                     <v-icon v-if="!form.IdReferenciaOrigen" @click="openBuscarReferencia()">mdi-magnify</v-icon>
-                                    <v-icon v-else @click="removeReferencia()">mdi-close</v-icon>
+                                    <v-icon v-else @click="removeReferencia()" color="error">mdi-close</v-icon>
                                 </template>
                             </v-text-field>
                         </v-col>
@@ -138,6 +150,8 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoCalificacion')"
                                 :error-messages="form.errors.get('CodigoCalificacion')"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             ></v-select>
                         </v-col>
                         <!-- CalificacionDescripcion -->
@@ -149,6 +163,8 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CalificacionDescripcion')"
                                 :error-messages="form.errors.get('CalificacionDescripcion')"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             ></v-textarea>
                         </v-col>
                         <!-- Responsable -->
@@ -158,6 +174,8 @@
                                 :meta="meta"
                                 formKey="Responsable"
                                 title="RESPONSABLE"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             />
                         </v-col>
                     </v-row>
@@ -167,7 +185,11 @@
         <BuscarServicios ref="BuscarServicios" @click:select="handleBuscarServicios" />
         <BuscarEstablecimiento ref="BuscarEstablecimiento" @click:select="handleBuscarEstab" />
 
-        <ConsultaReferencia ref="ConsultaReferencia" can-select @click:select="handleConsultaReferencia" />
+        <ConsultaReferencia
+            ref="ConsultaReferencia"
+            can-select
+            @click:select="handleConsultaReferencia"
+        />
     </v-card>
 </template>
 
@@ -184,6 +206,8 @@ export default {
         meta: { type: Object },
         form: { type: Object },
         searchingReferencia: { type: Boolean },
+        readonly: { type: Boolean },
+        clearable: { type: Boolean },
     },
 
     data() {
@@ -218,17 +242,17 @@ export default {
 
         handleConsultaReferencia(data)
         {
-            // console.log('handleConsultaReferencia', data)
-            this.form.IdReferenciaOrigen = data.IdReferenciaOrigen
+            // datos generales
+            this.form.IdReferenciaOrigen = data.IdReferencia
             this.form.NroReferenciaOrigen = data.NumeroReferencia
-        },
 
-        changeMotivo() {
-            const motivo = this.meta.motivosReferencia.find(x => x.value === this.form.IdMotivoReferencia)
+            // establecer la ipress de destino
+            this.form.CodigoIpressDestino = data.IpressOrigen.CodigoSusalud
+            this.form.IpressDestinoDescripcion = data.IpressOrigen.Nombre
 
-            if(motivo) {
-                this.form.DetalleMotivo = motivo.text
-            }
+            // establecer la ipress de origen
+            this.form.CodigoUpssDestino = data.UpssOrigen.Codigo
+            this.form.UpssDestinoDescripcion = data.UpssOrigen.Descripcion
         },
 
         openBuscarEstab(context){
@@ -237,20 +261,28 @@ export default {
         },
 
         handleBuscarEstab({item}) {
-            this.form[`IdEstab${this.contextBuscarEstab}`] = item.IdEstablecimiento
-            this.form[`DescEstab${this.contextBuscarEstab}`] = item.Nombre
-            this.form[`IdServicio${this.contextBuscarEstab}`] = null
-            this.form[`DescServicio${this.contextBuscarEstab}`] = null
+
+            // console.log(handleBuscarEstab)
+
+            this.form[`CodigoIpress${this.contextBuscarEstab}`] = item.CodigoSusalud
+            this.form[`Ipress${this.contextBuscarEstab}Descripcion`] = item.Nombre
+            this.form[`CodigoUpss${this.contextBuscarEstab}`] = null
+            this.form[`Upss${this.contextBuscarEstab}Descripcion`] = null
         },
 
         openBuscarServicios(context) {
             this.contextBuscarServicio = context
-            this.$refs.BuscarServicios.open(this.form[`IdEstab${context}`])
+            this.$refs.BuscarServicios.open(this.form[`CodigoIpress${context}`])
         },
 
         handleBuscarServicios(item) {
-            this.form[`IdServicio${this.contextBuscarServicio}`] = item.codUps
-            this.form[`DescServicio${this.contextBuscarServicio}`] = item.descripcion
+            console.log({
+                'contextBuscarServicio': this.contextBuscarServicio,
+                'item': item,
+            })
+
+            this.form[`CodigoUpss${this.contextBuscarServicio}`] = item.codUps
+            this.form[`Upss${this.contextBuscarServicio}Descripcion`] = item.descripcion
         },
     }
 }

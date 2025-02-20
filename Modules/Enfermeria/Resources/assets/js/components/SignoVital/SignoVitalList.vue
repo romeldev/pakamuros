@@ -14,7 +14,7 @@
                 v-if="!readMode && !tieneAlta"
                 :disabled="!itemsLoaded"
             >
-                <v-icon small left>mdi-plus</v-icon> Nuevo
+                <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -23,6 +23,7 @@
                 :items="_sortedItems"
                 disable-filtering
                 disable-sort
+                disable-pagination
                 :loading="loading"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
@@ -41,22 +42,22 @@
                         </template>
                         <v-list dense>
                             <v-list-item @click="clickCrud('show', item, index )">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-eye</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                        Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdUsuario != $user().IdEmpleado">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-pencil</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                        Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdUsuario != $user().IdEmpleado">
-                                <v-list-item-icon>
-                                    <v-icon color="error">mdi-delete</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -90,21 +91,21 @@ export default {
             apiResource: `/enfermeria/signos-vitales`,
 
             headers: [
-                { text: 'ID', value: 'IdSignoVital' },
-                { text: 'F.Registro', value: 'Fecha' },
-                { text: 'Temp', value: 'Temp' },
-                { text: 'Presion', value: 'Presion' },
-                { text: 'Pulso', value: 'Pulso' },
-                { text: 'Fc', value: 'Fc' },
-                { text: 'Fr', value: 'Fr' },
-                { text: 'Sato2', value: 'Sato2' },
-                { text: 'Peso', value: 'Peso' },
-                { text: 'Talla', value: 'Talla' },
-                { text: 'Pab', value: 'Pab' },
-                { text: 'Servicio', value: 'Servicio' },
-                { text: 'Usuario', value: 'Usuario' },
+                { text: 'ID', value: 'IdSignoVital', align: 'center' },
+                { text: 'F. Registro', value: 'Fecha', align: 'center' },
+                { text: 'Temp', value: 'Temp', align: 'center' },
+                { text: 'Presión', value: 'Presion', align: 'center' },
+                { text: 'Pulso', value: 'Pulso', align: 'center' },
+                { text: 'Fc', value: 'Fc', align: 'center' },
+                { text: 'Fr', value: 'Fr', align: 'center' },
+                { text: 'Sat. O2', value: 'Sato2', align: 'center' },
+                { text: 'Peso', value: 'Peso', align: 'center' },
+                { text: 'Talla', value: 'Talla', align: 'center' },
+                { text: 'Pab', value: 'Pab', align: 'center' },
+                { text: 'Consultorio', value: 'Servicio', align: 'center' },
+                { text: 'Usuario', value: 'Usuario', align: 'center' },
                 // { text: 'Evolucion', value: 'IdEvolucion' },
-                { text: '', value: 'actions' },
+                { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
             items: [],
@@ -164,7 +165,7 @@ export default {
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
-                this.itemsLoaded = true     
+                this.itemsLoaded = true
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)

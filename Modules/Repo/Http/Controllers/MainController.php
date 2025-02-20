@@ -42,6 +42,12 @@ class MainController extends Controller
         $data = Repo::maestras();
         return response()->json($data);
     }
+    public function escalas(Request $request)
+    {
+        ini_set('memory_limit', '-1');
+        $data = Repo::escalas();
+        return response()->json($data);
+    }
 
     public function paciente(Request $request)
     {

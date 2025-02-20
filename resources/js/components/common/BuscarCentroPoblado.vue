@@ -8,21 +8,22 @@
     >
         <v-card>
             <v-card-title>
-                <v-row>
-                    <v-col cols="12" class="pb-0 d-flex">
+
                         <v-icon v-if="icon" left>{{ icon }}</v-icon>
                         {{ title }}
 
                         <v-chip small class="ml-5 mt-1">IDD: {{ form.IdDistrito }}</v-chip>
                         <v-spacer></v-spacer>
 
-                        <v-btn icon @click="close()">
-                            <v-icon>mdi-close</v-icon>
+                        <v-btn dark fab x-small color="error" @click="close()">
+                            <v-icon >mdi-close</v-icon>
                         </v-btn>
-                    </v-col>
-
-                    <v-col cols="12" sm="3" md="2">
-                        <v-text-field outlined dense
+                </v-card-title>
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-3">
+                    <v-row dense>
+                    <v-col cols="12" sm="4" md="4">
+                        <v-text-field outlined dense clearable
                             type="search"
                             label="Código"
                             v-model="form.Codigo"
@@ -30,8 +31,8 @@
                             @search="getData()"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="9" md="10">
-                        <v-text-field outlined dense
+                    <v-col cols="10" sm="6" md="6">
+                        <v-text-field outlined dense clearable
                             type="search"
                             label="Nombre"
                             v-model="form.Nombre"
@@ -40,48 +41,52 @@
                             autofocus
                         ></v-text-field>
                     </v-col>
+                    <v-col cols="2" md="2" sm="2" class="text-left">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
+                    <v-col cols="12" class="mb-2">
+                        <v-data-table  dense
+                            :headers="headers"
+                            :items="items"
+                            :loading="loading"
+                            :search="search"
+                            disable-filtering
+                            disable-pagination
+                            disable-sort
+                            hide-default-footer
+                            class="elevation-2 rounded"
+                        >
+                            <template v-slot:[`item.actions`]="{ item }" >
+                                <v-btn icon title="Seleccionar"
+                                    @click="onSelect(item)"
+                                >
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
+
+                        </v-data-table>
+                    </v-col>
+                    <v-col cols="12" sm="2" md="2">
+                        <v-select dense outlined
+                            v-model="itemsPerPage"
+                            :items="[10, 25, 50, 100]"
+                            label="Ítems por página"
+                            hide-details="auto"
+                            @change="getData()"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="10" md="10">
+                        <v-pagination
+                            v-model="page"
+                            :length="pageCount"
+                            total-visible="7"
+                            @input="getData(false)"
+                        ></v-pagination>
+                    </v-col>
                 </v-row>
-            </v-card-title>
 
-            <v-card-text class="px-0 pb-0">
-                    <v-data-table  dense
-                        :headers="headers"
-                        :items="items"
-                        :loading="loading"
-                        :search="search"
-                        disable-filtering
-                        disable-pagination
-                        disable-sort
-                        hide-default-footer
-                        mobile-breakpoint="0"
-                    >
-                        <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn icon title="Seleccionar"
-                                @click="onSelect(item)"
-                            >
-                                <v-icon>mdi-cursor-pointer</v-icon>
-                            </v-btn>
-                        </template>
 
-                    </v-data-table>
             </v-card-text>
-            <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -91,7 +96,7 @@ export default {
     data() {
         return {
             icon: 'mdi-magnify',
-            title: 'CENTRO POBLADOS',
+            title: 'CENTROS POBLADOS',
             apiResource: '/common/search/centrosPoblados',
             loading: false,
             dialog: false,
@@ -102,8 +107,8 @@ export default {
             }),
 
             headers: [
-                { text: '', value: 'actions', align: 'center', width: 60 },
-                { text: 'Codigo', value: 'IdCentroPoblado', width: 80 },
+                { text: 'Seleccionar', value: 'actions', align: 'center', width: 60 },
+                { text: 'Código', value: 'IdCentroPoblado', align: 'center', width: 80 },
                 { text: 'Nombre', value: 'Nombre',  },
                 { text: 'Distrito', value: 'Distrito',  },
             ],

@@ -37,6 +37,7 @@ class EmpleadoRequest extends FormRequest
             'FechaNacimiento' => "required|date",
             'IdTipoEmpleado' => "required|integer",
             'IdCondicionTrabajo' => "required|integer",
+            'IdRegimenLaboral' => "required|integer",
             'Usuario' => "required",
             'IdProfesion' => "nullable|integer",
             'IdTipoSexo' => 'required|integer',

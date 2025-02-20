@@ -16,9 +16,18 @@ class RolController extends Controller
     {
         $data = Rol::query()
             ->withCount(['BarItems', 'Permisos', 'Reportes'])
+            
             ->when($request->BuscarPor=='Nombre' && $request->BuscarTexto, function($q) use($request){
                 $q->where('Nombre', 'like', '%'.$request->BuscarTexto.'%');
             })
+            ->when($request->Estado === '1', function ($q) {
+                $q->where('Estado', true); // Filtrar registros activos
+            })
+            ->when($request->Estado === '0', function ($q) {
+                $q->where('Estado', false); // Filtrar registros inactivos
+            })     
+            
+            ->orderBy('Estado', 'desc')
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage?? 10);
 

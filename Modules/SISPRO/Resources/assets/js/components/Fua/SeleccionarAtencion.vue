@@ -6,80 +6,88 @@
                 {{ title }}
 
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
-                <v-row class="mt-1">
-                    <v-col cols="12" sm="3">
-                        <v-text-field dense outlined clearable
-                            type="date"
-                            label="Fecha Atencion"
-                            v-model="form.FechaAtencion"
-                            hide-details="auto"
-                        ></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row dense>
+                    <v-col cols="12" sm="7" md="5">
                         <v-autocomplete dense outlined clearable
                             :items="serviciosPorTipo"
-                            label="Servicio"
+                            label="Consultorio"
                             v-model="form.IdServicio"
                             hide-details="auto"
                         ></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" sm="3">
+                    <v-col cols="12" sm="5" md="3">
+                        <v-text-field dense outlined clearable
+                            type="date"
+                            label="Fecha Atención"
+                            v-model="form.FechaAtencion"
+                            hide-details="auto"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="10" sm="6" md="3">
                         <v-text-field dense outlined
-                            label="Cuenta"
+                            label="Cuenta" clearable
                             v-model="form.IdCuenta"
                             hide-details="auto"
                             class="custom-text-field"
-                            append-outer-icon="mdi-magnify"
-                            @click:append-outer="getData()"
                             @keyup.enter="getData()"
                         ></v-text-field>
                     </v-col>
-                </v-row>
-                <v-data-table dense
-                    :headers="headers"
-                    :items="items"
-                    disable-sort
-                    disable-filtering
-                    disable-pagination
-                    hide-default-footer
-                    :loading="loading"
-                >
-                    <template v-slot:[`item.FechaAtencion`]="{ item }" >
-                        {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
-                    </template>
-
-                    <template v-slot:[`item.actions`]="{ item }" >
-                        <v-btn icon @click="onSelect(item)"
-                            :loading="selecting===item.IdAtencion"
-                            :disabled="selecting!==-1"
+                    <!-- append-outer-icon="mdi-magnify"
+                            @click:append-outer="getData()" -->
+                    <v-col cols="2" md="1" sm="1" class="text-left">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
+                    <v-col cols="12" class="mb-2 mt-2">
+                        <v-data-table dense
+                            :headers="headers"
+                            :items="items"
+                            disable-sort
+                            disable-filtering
+                            disable-pagination
+                            hide-default-footer
+                            :loading="loading"
+                            class="elevation-2 rounded"
                         >
-                            <v-icon>mdi-cursor-pointer</v-icon>
-                        </v-btn>
-                    </template>
-                </v-data-table>
+                            <template v-slot:[`item.FechaAtencion`]="{ item }" >
+                                {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
+                            </template>
+
+                            <template v-slot:[`item.actions`]="{ item }" >
+                                <v-btn icon @click="onSelect(item)"
+                                    :loading="selecting===item.IdAtencion"
+                                    :disabled="selecting!==-1"
+                                >
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
+                        </v-data-table>
+                    </v-col>
+
+                    <v-col cols="12" sm="2" md="2">
+                        <v-select dense outlined
+                            v-model="itemsPerPage"
+                            :items="[10, 25, 50, 100]"
+                            label="Ítems por página"
+                            hide-details="auto"
+                            @change="getData()"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="10" md="10">
+                        <v-pagination
+                            v-model="page"
+                            :length="pageCount"
+                            total-visible="5"
+                            @input="getData(false)"
+                        ></v-pagination>
+                    </v-col>
+                </v-row>
             </v-card-text>
-            <v-card-actions>
-                <div style="width: 120px;">
-                    <v-select dense outlined
-                        v-model="itemsPerPage"
-                        :items="[10, 25, 50, 100]"
-                        label="Item por pagina"
-                        hide-details="auto"
-                        @change="getData()"
-                    ></v-select>
-                </div>
-                <v-pagination class="mx-auto"
-                    v-model="page"
-                    :length="pageCount"
-                    total-visible="7"
-                    @input="getData(false)"
-                ></v-pagination>
-            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -92,7 +100,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-search-outline',
-            title: 'SELECCIONAR ATENCION',
+            title: 'SELECCIONAR ATENCIÓN',
             apiResource: '/sis/fuas/buscar/atenciones',
             dialog: false,
             loading: false,
@@ -108,14 +116,14 @@ export default {
 
             items: [],
 
-            
+
 
             headers: [
-                { text: '', value: 'actions', width: '50', align: 'center'  },
-                { text: 'F.Atencion', value: 'FechaAtencion', width: '100' },
-                { text: 'Servicio', value: 'ServicioIngreso' },
+                { text: 'Seleccionar', value: 'actions', width: '50', align: 'center'  },
+                { text: 'F. Atención', value: 'FechaAtencion', width: '100', align: 'center' },
+                { text: 'Consultorio', value: 'ServicioIngreso' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'ID FUA', value: 'IdFua' },
+                { text: 'ID FUA', value: 'IdFua', align: 'center', width: '60' },
             ],
 
             page: 1,

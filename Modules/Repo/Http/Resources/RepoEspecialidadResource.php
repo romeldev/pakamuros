@@ -18,6 +18,8 @@ class RepoEspecialidadResource extends JsonResource
             'IdEspecialidad' => $this->IdEspecialidad,
             'Nombre' => $this->Nombre,
             'MedicoNoMedico' => $this->MedicoNoMedico,
+            'IdDepartamento' => $this->IdDepartamento,//add
+            'IdTipoServicio' => $this->IdTipoServicio2,//add
         ];
     }
 }

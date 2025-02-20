@@ -29,6 +29,8 @@
 
                     <v-spacer/>
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
+                    <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
+
 
                     <v-btn
                         icon
@@ -81,6 +83,7 @@
 import { mapState, mapGetters } from 'vuex'
 import InfoLine from './InfoLine.vue'
 import PanelEvolucion from './PanelEvolucion.vue'
+import Laboratorio from './LaboratorioList.vue'
 import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue'
 
 export default {
@@ -88,6 +91,7 @@ export default {
         InfoLine,
         PanelEvolucion,
         Historial,
+        Laboratorio
     },
     data() {
         return {

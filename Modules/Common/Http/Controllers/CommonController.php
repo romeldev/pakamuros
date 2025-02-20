@@ -117,6 +117,7 @@ use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
+use Modules\Common\Models\RegimenLaboral;
 use Modules\Common\Models\RptIndicador;
 use Modules\Common\Models\TiposDocHIS;
 use Modules\Common\Models\TiposDocSIS;
@@ -125,6 +126,10 @@ use Modules\His\Models\HisDiagnostico;
 use Modules\Refcon\Models\CondicionPacienteCon;
 use Modules\Refcon\Models\Maestro\Profesion AS ProfesionRefcon;
 use Modules\Refcon\Models\TipoDocumento as ModelsTipoDocumento;
+
+use Modules\Common\Models\UpsHis;
+use Modules\His\Models\HisFinanciador;
+use Modules\His\Models\HisTipoActividad;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -151,6 +156,7 @@ class CommonController extends Controller
     private function getMetaTipoEmpleadoForm(Request $request)
     {
         $data['tiposPersonalSis'] = TipoPersonalSis::orderBy('Descripcion')->displaySelect();
+        $data['profesionesHis'] = HisProfesion::displaySelect();
         return response()->json(['data' => $data]);
     }
 
@@ -171,6 +177,15 @@ class CommonController extends Controller
     {
         // Obtener y formatear los tipos de comprobante, ordenados por descripción
         $data['TipoComprobante'] = ModelsTipoComprobante::displaySelect();
+
+        // Devolver los datos en formato JSON
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaTipoRegimenForm(Request $request)
+    {
+        // Obtener y formatear los tipos de comprobante, ordenados por descripción
+        $data['TipoRegimen'] = RegimenLaboral::displaySelect();
 
         // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);
@@ -289,6 +304,7 @@ class CommonController extends Controller
         $data['centrosCosto'] = CentroCosto::orderBy('Descripcion')->displaySelect();
         $data['partidas'] = PartidaPresupuestal::orderBy('Descripcion')->displaySelect();
         $data['tiposFinanciamiento'] = TipoFinanciamiento::where('activo', 1)->where('esFuenteFinanciamiento', 1)->orderBy('Descripcion')->displaySelect();
+        $data['tiposActividad'] = HisTipoActividad::displaySelect();
         return response()->json(['data' => $data]);
     }
 
@@ -325,6 +341,7 @@ class CommonController extends Controller
         $meta['tipoServicioOptions'] = TipoServicio::displaySelect();
         $meta['servicioMedicoOptions'] = [['value' => 0, 'text' => 'No Medico'], ['value' => 1, 'text' => 'Medico']];
         $meta['catalogoServicioOptions'] = CatalogoServicio::displaySelect();
+        $meta['UpsHis'] = UpsHis::displaySelect(); // para cargar IdUpsHis de la nueva tabla
 
         return response()->json($meta);
     }
@@ -371,7 +388,8 @@ class CommonController extends Controller
     {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento', 1)->displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento',1)->displaySelect();
+        $meta['financiadoresHis'] = HisFinanciador::displaySelect();
 
         return response()->json($meta);
     }
@@ -405,13 +423,19 @@ class CommonController extends Controller
     private function getMetaEmpleadoForm(Request $request)
     {
         $meta['tiposDocumentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->displaySelect();
-        $meta['condicionesTrabajo'] = CondicionTrabajo::orderBy('Descripcion')->displaySelect();
+        // $meta['condicionesTrabajo'] = CondicionTrabajo::orderBy('Descripcion')->displaySelect();
+        $meta['RegimenLaboral'] = RegimenLaboral::where('Estado', true)->orderBy('Descripcion')->displaySelect();
+        // Filtrar las áreas de acuerdo con el tipo seleccionado, si se pasa el tipo de área
+        $tipoRegimenSeleccionado = $this->form->IdRegimenLaboral ?? null;  // Asumimos que el tipo de área viene de la solicitud
+        $meta['CondicionLaboral'] = CondicionTrabajo::orderBy('Descripcion')->displaySelect($tipoRegimenSeleccionado);
+
         $meta['tiposEmpleados'] = TipoEmpleado::displaySelect();
         $meta['hisColegios'] = HisColegio::displaySelect();
         $meta['tiposDestacados'] = TipoDestacado::displaySelect();
         $meta['tiposSexo'] = TipoSexoMaestro::displaySelect();
 
         $meta['areas'] = EmpleadoLugarTrabajo::areas();
+        $meta['paises'] = Pais::orderBy('Nombre')->displaySelect();
         $meta['roles'] = Rol::where('Estado', true)->orderBy('Nombre')->displaySelect();
         $meta['cargos'] = TipoCargo::orderBy('Cargo')->displaySelect();
         $meta['departamentos'] = DepartamentoHospital::query()

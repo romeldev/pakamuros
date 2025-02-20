@@ -30,29 +30,58 @@ class SOPSolicitudController extends Controller
             'diagnosticos',
             'comorbilidades',
             'intervencionesPivot.producto',
-            'intervencionesPivot.diagnostico'
+            'intervencionesPivot.diagnostico',
+            'atencion.fuenteFinanciamiento_sgh',
         ])->findOrFail($id);
         return response()->json(new SOPSolicitudShowResource($solic));
     }
 
     private function getData($request)
-    {
+    { 
         $query = SOPSolicitud::with([
             'paciente.TipoDocIdentidad',
             'servicio',
             'especialista',
-            'atencion'
+            'atencion',
+            'firma',
         ]);
         isset($request->user_id) && $query->where('especialista_id', $request->user_id);
         isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
         isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
         isset($request->fechaInicio) && $query->whereDate('fecha_estimada_qx', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('fecha_estimada_qx', '<=', $request->fechaFin);
+
+
+
+        $query->when($request->BuscarPor == 'NroCuenta' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('atencion', function($query){
+                $query->where('IdCuentaAtencion', request()->BuscarTexto);
+            });
+        });
+        $query->when($request->BuscarPor == 'NumeroHistoria' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('paciente', function($query){
+                $query->where('NroDocumento', request()->BuscarTexto);
+            });
+        });
+
+        $query->when($request->BuscarPor == 'NumeroArchivo' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('paciente', function($query){
+                $query->where('NroHistoriaClinica', request()->BuscarTexto);
+            });
+        });
+        $query->when($request->BuscarPor == 'ApellidosNombres' && !empty($request->BuscarTexto), function($query) {
+            $query->whereHas('paciente', function($query){
+                $name = str_replace(' ', '', trim(request()->BuscarTexto));
+                $query->whereRaw("RTRIM(CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre)) like '%$name%'");
+            });
+
+        });
         //orderby
         ($request->OrderBy == 'FechaEstimadaQxAsc') && $query->orderBy('fecha_estimada_qx', 'ASC');
         ($request->OrderBy == 'FechaEstimadaQxDesc') && $query->orderBy('fecha_estimada_qx', 'DESC');
         ($request->OrderBy == 'FechaCreacionAsc') && $query->orderBy('created_at', 'ASC');
         ($request->OrderBy == 'FechaCreacionDesc') && $query->orderBy('created_at', 'DESC');
+
         return $query;
     }
 
@@ -69,7 +98,7 @@ class SOPSolicitudController extends Controller
         return response()->json(SOPSolicitudShowResource::make($record));
     }
 
-    public function print(SOPSolicitud $solicitud, Request $request)
+    public function print(SOPSolicitud $solicitud, Request $request) // deprecated
     {
         $raw = $solicitud;
         $solicitud = (new SOPSolicitudShowResource($solicitud))->resolve();

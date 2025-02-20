@@ -179,6 +179,21 @@ class Sistema extends ModelSIGH {
         $this->updateValue('MIGRACIONES.NIVELACCESO', $request->NivelAcceso);
     }
 
+    public function saveHisMinsa($request)
+    {
+        $this->updateValue('HISMINSA.LISTARPERIODOS', $request->ListarPeriodos);
+        $this->updateValue('HISMINSA.CONSULTARPERIODO', $request->ConsultarPeriodo);
+        $this->updateValue('HISMINSA.ACTUALIZARPAQUETE', $request->ActualizarPaquete);
+        $this->updateValue('HISMINSA.ELIMINARDX', $request->EliminarDx);
+    }
+    
+    public function saveFirma($request)
+    {
+        $this->updateValue('FIRMA.CLIENT_ID', $request->ClientId);
+        $this->updateValue('FIRMA.CLIENT_SECRET', $request->ClientSecret);
+        $this->updateValue('FIRMA.TOKEN_URL', $request->TokenUrl);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
@@ -295,6 +310,26 @@ class Sistema extends ModelSIGH {
             'Password' => $this->getValue('MIGRACIONES.PASSWORD'),
             'Ip' => $this->getValue('MIGRACIONES.IP'),
             'NivelAcceso' => $this->getValue('MIGRACIONES.NIVELACCESO'),
+        ];
+    }
+
+    public function getHisMinsaAttribute()
+    {
+        return (object)[
+            'ListarPeriodos' => $this->getValue('HISMINSA.LISTARPERIODOS'),
+            'ConsultarPeriodo' => $this->getValue('HISMINSA.CONSULTARPERIODO'),
+            'ActualizarPaquete' => $this->getValue('HISMINSA.ACTUALIZARPAQUETE'),
+            'EliminarDx' => $this->getValue('HISMINSA.ELIMINARDX'),
+        ];
+    }
+
+
+    public function getFirmaAttribute()
+    {
+        return (object)[
+            'ClientId' => $this->getValue('FIRMA.CLIENT_ID'),
+            'ClientSecret' => $this->getValue('FIRMA.CLIENT_SECRET'),
+            'TokenUrl' => $this->getValue('FIRMA.TOKEN_URL'),
         ];
     }
 

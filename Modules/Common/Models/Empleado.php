@@ -5,10 +5,12 @@ namespace Modules\Common\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Modules\Common\Models\CondicionTrabajo as ModelsCondicionTrabajo;
 use Modules\Maestro\Models\TipoSexo;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
@@ -23,6 +25,7 @@ class Empleado extends ModelSIGH implements JWTSubject
         'ApellidoMaterno',
         'Nombres',
         'IdCondicionTrabajo',
+        'IdRegimenLaboral',
         'IdTipoEmpleado',
         'DNI',
         'CodigoPlanilla',
@@ -65,6 +68,7 @@ class Empleado extends ModelSIGH implements JWTSubject
 
     protected $casts = [
         'IdCondicionTrabajo' => 'integer',
+        'IdRegimenLaboral' => 'integer',
         'IdTipoEmpleado' => 'integer',
         'loginEstado' => 'integer',
         'idTipoDestacado' => 'integer',
@@ -86,6 +90,7 @@ class Empleado extends ModelSIGH implements JWTSubject
         'idArea' => 'integer',
 
         'IdTipoSexo' => 'integer',
+        'pais' => 'integer',
     ];
 
     public function getJWTIdentifier()
@@ -109,6 +114,27 @@ class Empleado extends ModelSIGH implements JWTSubject
             return [
                 'value' => $item->IdEmpleado,
                 'text'  => $item->ApellidosNombres,
+            ];
+        });
+    }
+
+    public function scopeDisplaySelectHis($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEmpleado,
+                'text'  => $item->ApellidosNombres,
+                'Empleado'  => [
+                    'IdEmpleado' => $item->IdEmpleado,
+                    'Empleado' => $item->ApellidosNombres,
+                    'IdSexo' => $item->IdTipoSexo,
+                    'NumeroDocumento' => $item->NroDocumento,
+                    'IdTipoDocumento' => $item->idTipoDocumento,
+                    'IdPais' => $item->pais,
+                    'IdTipoEmpleado' => $item->IdTipoEmpleado,
+                    'IdCondicion' => $item->IdCondicionTrabajo,
+                    'FechaNacimiento' => $item->FechaNacimiento,
+                ]
             ];
         });
     }
@@ -139,9 +165,12 @@ class Empleado extends ModelSIGH implements JWTSubject
 
     public function condicionEmpleado()
     {
-        return $this->belongsTo(CondicionTrabajo::class, 'IdCondicionTrabajo', 'IdCondicionTrabajo')->withDefault();
+        return $this->belongsTo(CondicionTrabajo::class, 'IdCondicionTrabajo', 'IdCondicionTrabajo');
     }
-
+    public function tipoRegimen()
+    {
+        return $this->belongsTo(RegimenLaboral::class, 'IdRegimenLaboral', 'IdRegimenLaboral');
+    }
     public function tipoDocumento()
     {
         return $this->belongsTo(DocIdentidad::class, 'idTipoDocumento', 'IdDocIdentidad')->withDefault();
@@ -175,6 +204,20 @@ class Empleado extends ModelSIGH implements JWTSubject
     public function tipoSexo()
     {
         return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+    }
+
+    public function docIdentidad()
+    {
+        return $this->belongsTo(DocIdentidad::class, 'idTipoDocumento', 'IdDocIdentidad')->withDefault();
+    }
+
+    public function paiss()
+    {
+        return $this->belongsTo(Pais::class, 'pais', 'IdPais');
+    }
+    public function paisProcedencia()
+    {
+        return $this->belongsTo(Pais::class, 'pais', 'IdPais')->withDefault();
     }
 
     public function syncImage()
@@ -214,6 +257,7 @@ class Empleado extends ModelSIGH implements JWTSubject
         $this->idTipoDocumento = $request->IdTipoDocumento;
         $this->IdTipoEmpleado = $request->IdTipoEmpleado;
         $this->IdCondicionTrabajo = $request->IdCondicionTrabajo;
+        $this->IdRegimenLaboral = $request->IdRegimenLaboral;
         $this->idTipoDestacado = $request->IdTipoDestacado;
         $this->FechaNacimiento = $request->FechaNacimiento;
         $this->correo = $request->Correo;
@@ -223,6 +267,8 @@ class Empleado extends ModelSIGH implements JWTSubject
         $this->Firma = $request->Firma;
         $this->Imagen = $request->Imagen;
         $this->IdTipoSexo = $request->IdTipoSexo;
+
+        $this->pais = $request->pais;
 
         // Configurar password
         if($isNew){

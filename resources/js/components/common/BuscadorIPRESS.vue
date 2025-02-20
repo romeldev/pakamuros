@@ -4,10 +4,9 @@
             v-model="menu"
             :close-on-content-click="false"
             :close-on-press-espace="true"
-            :nudge-width="400"
+            :nudge-width="300"
             offset-y
-
-            max-width="420"
+            max-width="390"
         >
             <template v-slot:activator="{ on, attrs }">
                 <v-btn
@@ -56,7 +55,7 @@
                                 type="search"
                                 autofocus
                                 ref="search"
-                                placeholder="Buscar"
+                                label="Buscar"
                                 v-model="form.SearchText"
                                 @keydown.stop="onKeyDown"
                                 @keyup.enter="getData()"
@@ -69,7 +68,8 @@
                 </v-card-title>
 
                 <v-card-text class="pa-0">
-                    <v-data-table dense
+                    <v-col cols="12" class="mt-n4 mb-n4">
+                        <v-data-table dense
                         :headers="headers"
                         :items="items"
                         :loading="loading"
@@ -80,12 +80,11 @@
                         disable-filter
                         disable-pagination
                         hide-default-footer
-                        mobile-breakpoint="0"
 
-                        fixed-header
+
                         height="300px"
 
-                        class="custom-table"
+                        class="custom-table elevation-2 rounded"
                     >
                         <template v-slot:[`item.SaldoCantidad`]="{ item }" >
                             {{ item.SaldoCantidad | decimal(0) }}
@@ -100,15 +99,16 @@
                             {{ item.Precio | decimal(2) }}
                         </template>
                     </v-data-table>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-pagination class="mx-auto"
+                            v-model="page"
+                            :length="pageCount"
+                            total-visible="6"
+                            @input="getData(false)"
+                        ></v-pagination>
+                    </v-col>
                 </v-card-text>
-                <v-card-actions>
-                    <v-pagination class="mx-auto"
-                        v-model="page"
-                        :length="pageCount"
-                        total-visible="7"
-                        @input="getData(false)"
-                    ></v-pagination>
-                </v-card-actions>
             </v-card>
         </v-menu>
     </div>
@@ -143,7 +143,7 @@ export default {
         ],
 
         filters: [
-            { value: 'Codigo', text: 'Codigo' },
+            { value: 'Codigo', text: 'Código' },
             { value: 'Nombre', text: 'Nombre' },
         ],
 
@@ -161,10 +161,10 @@ export default {
 
 
         headers: [
-            { value: 'Codigo', text: 'Codigo' },
+            { value: 'Codigo', text: 'Código' },
             { value: 'Nombre', text: 'Nombre' },
             { value: 'Ubigeo', text: 'Ubigeo' },
-            { value: 'Direccion', text: 'Direccion' },
+            { value: 'Direccion', text: 'Dirección' },
         ],
     }),
 

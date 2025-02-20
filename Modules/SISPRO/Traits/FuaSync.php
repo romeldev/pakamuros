@@ -189,6 +189,7 @@ trait FuaSync
         $detalles = DB::connection('sigh')->select("
             select
             rtrim(Productos.Codigo) as Codigo,
+            rtrim(Productos.CodigoCpt) as CodigoCpt,
             Detalles.Precio,
             rtrim(Diagnosticos.CodigoSis) as CodigoDx,
             Productos.Nombre,
@@ -203,7 +204,7 @@ trait FuaSync
             where Recetas.IdPuntoCarga <> ?
             and Recetas.IdEstado = ?
             and Atenciones.IdAtencion in (?)
-            group by Productos.Codigo, Productos.Nombre, Detalles.Precio, Diagnosticos.CodigoSis, Recetas.IdMedicoReceta
+            group by Productos.Codigo, Productos.CodigoCpt,Productos.Nombre, Detalles.Precio, Diagnosticos.CodigoSis, Recetas.IdMedicoReceta
         ", [PuntoCarga::FARMACIA, RecetaEstado::REGISTRADO, $this->Atenciones->pluck('IdAtencion')->implode(',')]);
         $detalles = collect($detalles);
 
@@ -220,7 +221,7 @@ trait FuaSync
             $dx = $this->FuaDiagnosticos->where('CodigoDx', $detalle->CodigoDx)->first();
 
             $fuaProcedimiento = new FuaProcedimiento([
-                'Codigo' => $detalle->Codigo,
+                'Codigo' => $detalle->CodigoCpt,
                 'CantidadPrescrita' => $detalle->CantidadPrescrita,
                 'CantidadEjecutada' => $detalle->CantidadEntregada?? 0,
                 'PrecioUnitario' => $detalle->Precio,

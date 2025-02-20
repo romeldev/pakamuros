@@ -12,7 +12,7 @@
                             <svg viewBox="0 0 220 65">
                                 <text>
                                     <tspan x="10" y="10" font-size="10">{{ $data['paciente_text'] }}</tspan>
-                                    <tspan x="10" y="20" font-size="10">{{ $data['doc_text'] }}</tspan>
+                                    <tspan x="10" y="20" font-size="10">HC: {{ $data['nroDoc'] }}</tspan>
                                     <tspan x="10" y="30" font-size="10">SEXO : {{ $data['sexo'] }}</tspan>
                                     <tspan x="10" y="40" font-size="10">F.NAC: {{ $data['fechaNacimiento'] }}
                                     </tspan>
@@ -23,10 +23,10 @@
                                         {{ trim(strtoupper($data['servicio'])) }}
                                     </tspan>
                                 </text>
-                                <text>
-                                    <tspan x="100" y="30" font-size="10">{{ $data['edad_text'] }}</tspan>
-                                    {{-- <tspan x="100" y="40" font-size="10">HC {{ $data['hc'] }}</tspan> --}}
-                                </text>
+                                {{-- <text>
+                                    <tspan x="100" y="30" font-size="10">HC: {{ $data['nroDoc'] }}</tspan>
+                                    <tspan x="100" y="40" font-size="10">HC {{ $data['hc'] }}</tspan>
+                                </text> --}}
                             </svg>
                         </div>
                     </td>

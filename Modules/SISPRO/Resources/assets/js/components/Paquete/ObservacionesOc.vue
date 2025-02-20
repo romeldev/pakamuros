@@ -5,17 +5,19 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ _title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-data-table dense v-if="!error"
                     :headers="headers"
                     :items="items"
                     disable-sort
                     disable-filtering
                     disable-pagination
+                    class="elevation-2 rounded"
                 >
                     <template v-slot:[`item.Correlativo`]="{ item }" >
                         {{ `${item.Renaes}-${item.Lote}-${item.Correlativo}` }}
@@ -51,7 +53,7 @@ export default {
             items: [],
 
             headers: [
-                { text: 'FUA', value: 'Correlativo' },
+                { text: 'FUA', value: 'Correlativo', align: 'center' },
                 { text: 'OBSERVACIÓN', value: 'Descripcion' },
             ],
 

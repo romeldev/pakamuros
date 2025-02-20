@@ -6,7 +6,7 @@
                 @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="6">
-                        <v-autocomplete dense v-model="form.EtiquetasIds" :items="meta.etiquetas" hide-details="auto"
+                        <v-autocomplete dense clearable v-model="form.EtiquetasIds" :items="meta.etiquetas" hide-details="auto"
                             label="Etiquetas" outlined :error-messages="form.errors.get('EtiquetasIds')" multiple
                             @change="getData()" @keydown.enter="getData()">
                             <template v-slot:selection="{ item, index }">

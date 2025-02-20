@@ -31,6 +31,7 @@ class NotaIngresoAlmController extends Controller
     {
         $ingreso = MovIngreso::where('MovNumero', $ingreso)->first();
         $idAlmacen = $ingreso->idAlmacenDestino;
+        request()->merge(['idAlmacen' => $idAlmacen]);
         $ingreso->load([
             'notaIngreso.atencion.cuenta',
             'notaIngreso.comprobante',
@@ -39,10 +40,10 @@ class NotaIngresoAlmController extends Controller
             'tipoDocumento',
             'origen',
             'destino',
-            'detalles.bien',
-            "detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
-                $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
-            },
+            // 'detalles.bien',
+            // "detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
+            //     $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+            // },
         ]);
         return response()->json(NotaIngresoShowResource::make($ingreso));
     }
@@ -89,7 +90,7 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             return TicketGenerator::make($html, 80, 90);
         } else {
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
-            $mpdf = new MPDFClass(['margin_top' => 22]);
+            $mpdf = new MPDFClass(['margin_top' => 28]);
             $mpdf->loadHeaderView('pdf.common.header_landscape'); // farmacia::layouts.oficio.header
             $mpdf->loadView('farmacia::reports.notaIngreso.oficio', compact('ingreso'));
             if ($usuarioImprime) {

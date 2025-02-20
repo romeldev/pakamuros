@@ -7,7 +7,7 @@ use App\Models\ModelSIGH;
 
 class ServicioCatalogo extends ModelSIGH
 {
-    protected $table = 'ServicioCatalogo'; 
+    protected $table = 'ServicioCatalogo';
     protected $primaryKey = 'IdServicioCatalogo';
     protected $fillable = [
         'Denominacion',
@@ -19,10 +19,11 @@ class ServicioCatalogo extends ModelSIGH
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdServicioCatalogo,
-                'text'  => $item->Denominacion,
+                // 'text'  => $item->Denominacion,
+                'text'  => $item->CodigoSuSalud . ' - ' . $item->Denominacion,
                 'CodigoSuSalud'=> $item->CodigoSuSalud,
 
             ];
         });
-    }   
+    }
 }

@@ -410,9 +410,10 @@ function Asc($string)
     return ord($string);
 }
 
-function param($key)
+function param($key, $default=null)
 {
-    return Modules\Common\Models\Parametro::findKey($key);
+    $value = Modules\Common\Models\Parametro::findKey($key);
+    return trim($value) === '' ? $default : $value;
 }
 
 function logoApp()
@@ -635,7 +636,8 @@ function imgInline($file, $isPublicPath=true)
     if(file_exists($path)){
         $type = pathinfo($path, PATHINFO_EXTENSION);
         $data = file_get_contents($path);
-        $base64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
+        $ext = $type == 'jpg' ? 'png' : $type;
+        $base64 = 'data:image/' . $ext . ';base64,' . base64_encode($data);
         return $base64;
     }else {
         return "";

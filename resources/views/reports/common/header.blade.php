@@ -1,4 +1,14 @@
-@extends('emergencia::layouts.bootstrap')
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>REPORT - HEADER</title>
+    {!! cssInline('css/oficio.css') !!}
+</head>
+<body>
+    @extends('emergencia::layouts.bootstrap')
 
 @section('content')
 @php
@@ -14,17 +24,20 @@
     <table width="100%">
         <tr>
             <td width="100px" class="text-center">
-                <img src="{{ $logoHospital }}" alt="logo" height="100px">
+                <img src="{{ $logoHospital }}" alt="logo" height="80px">
             </td>
             <td class="text-center">
-                <span>{{$nombre}}</span> <br>
-                <span>{{$direccion}}</span> <br>
-                <span>TEL: {{$telefono}}</span> <br>
-                <span>RUC: {{ $ruc }}</span> <br>
+                <div style="font-size: 18px; font-family: 'Verdana', sans-serif; font-weight: bold;"><strong>{{$nombre}}</strong></div>
+                <div style="font-size: 12px; font-family: 'Verdana', sans-serif;">{{$direccion}}</div>
+                <div style="font-size: 12px; font-family: 'Verdana', sans-serif;">TEL: {{$telefono}}</div>
+                <div style="font-size: 12px; font-family: 'Verdana', sans-serif;">RUC: {{ $ruc }}</div>
             </td>
             <td width="100px" class="text-center">
-                <img src="{{ $logoRegion }}" alt="logo" height="100px">
+                <img src="{{ $logoRegion }}" alt="logo" height="80px">
             </td>
         </tr>
     </table>
+    <div class="line" style="margin-top: 5px;"></div>
 @endsection
+</body>
+</html>

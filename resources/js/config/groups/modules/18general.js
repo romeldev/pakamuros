@@ -40,6 +40,48 @@ export default {
 
         // General
         {
+            // icon: "img-farmacia",
+            icon: "mdi-hospital-building",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Establecimientos",
+            to: { name: "general.establecimientos" },
+            clave: "Especialidades", //???
+        },
+        {
+            // icon: "img-farmacia",
+            icon: "mdi-domain",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Departamentos",
+            to: { name: "general.departamentos" },
+            clave: "Especialidades", //???
+        },
+        {
+            icon: "mdi-store-cog-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Servicios Hospital",
+            to: { name: "common.servicio" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-store-cog-outline",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Consultorios",
+            to: { name: "general.consultorios" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-sitemap",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Catálogo de Especialidades",
+            to: { name: "general.catalogo-especialidades" },
+            clave:"CatalogoEspecialidades",
+        },
+        {
             icon: "mdi-format-paragraph",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
@@ -53,14 +95,6 @@ export default {
             // icon: "mdi-check-bold",
             title: "UPS Hospital",
             to: { name: "common.ups" },
-            clave: "Especialidades",
-        },
-        {
-            icon: "mdi-store-cog-outline",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Servicios Hospital",
-            to: { name: "common.servicio" },
             clave: "Especialidades",
         },
         {
@@ -88,30 +122,12 @@ export default {
             clave: "Especialidades",
         },
         {
-            icon: "mdi-store-cog-outline",
+            icon: "mdi-folder-lock",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
-            title: "Consultorios",
-            to: { name: "general.consultorios" },
+            title: "Cupos Ocupados",
+            to: { name: "externa.cupos.ocupados" },
             clave: "Especialidades",
-        },
-        {
-            // icon: "img-farmacia",
-            icon: "mdi-hospital-building",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Establecimientos",
-            to: { name: "general.establecimientos" },
-            clave: "Especialidades", //???
-        },
-        {
-            // icon: "img-farmacia",
-            icon: "mdi-domain",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Departamentos",
-            to: { name: "general.departamentos" },
-            clave: "Especialidades", //???
         },
         {
             icon: "mdi-monitor",
@@ -130,22 +146,22 @@ export default {
             to: { name: "general.tareas-programadas" },
             clave:"Sistema",
         },
+        {
+            icon: "mdi-database-arrow-right",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Transacciones DB",
+            to: { name: "general.transacciones" },
+            clave:"Sistema",
+        },
 
         {
-            icon: "mdi-table",
+            icon: "mdi-account-school",
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             title: "Catálogo de Profesiones",
             to: { name: "general.catalogo-profesiones" },
             clave:"CatalogoProfesiones",
-        },
-        {
-            icon: "mdi-sitemap",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Catálogo de Especialidades",
-            to: { name: "general.catalogo-especialidades" },
-            clave:"CatalogoEspecialidades",
         },
         {
             icon: "mdi-account-group",
@@ -156,24 +172,20 @@ export default {
             clave:"TiposEmpleado",
         },
         {
-            icon: "mdi-database-arrow-right",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Transacciones DB",
-            to: { name: "general.transacciones" },
-            clave:"Sistema",
+            icon: "mdi-account-switch",
+            title: "Tipo de Cargo",
+            to: { name: "common.tipocargo" }, //debe coincidir con el name de mi routes.js de mi component
+            clave: "Especialidades",
         },
         {
-            icon: "mdi-folder-lock",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Cupos Ocupados",
-            to: { name: "externa.cupos.ocupados" },
+            icon: "mdi-account-hard-hat",
+            title: "Régimen Laboral",
+            to: { name: "common.regimenlaboral" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },
         {
             icon: "mdi-account-tie",
-            title: "Condición de Trabajo",
+            title: "Condición Laboral",
             to: { name: "common.condiciontrabajo" }, //debe coincidir con el name de mi routes.js de mi component
             clave: "Especialidades",
         },

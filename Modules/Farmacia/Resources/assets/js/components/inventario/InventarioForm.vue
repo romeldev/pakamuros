@@ -298,8 +298,8 @@ export default {
             let headers = [
                 { text: 'Seleccionar', value: 'EsPreVenta', sortable: false, "width": "5rem"  },
               //  { text: '', value: 'select', width: 40 },
-                { text: "Código", value: "codigo", sortable: false, "width": "5rem" },
-                { text: "Nombre Producto", value: "nombreProducto", sortable: false },
+                { text: "Código", value: "codigo", "width": "5rem" },
+                { text: "Nombre Producto", value: "nombreProducto"},
                 { text: "Cantidad", value: "Cantidad", sortable: false, "width": "5rem" },
                 { text: "Precio", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
@@ -444,8 +444,6 @@ export default {
                 let almaceno = this.form.DetallesProductos;
                 let totalcantidad = 0;
                 let seleccionado = this.selectedItem.idProducto;
-                console.log('this.form.FechaVencimiento--->',this.form.DetallesProductos)
-                console.log('selectedItem--->',this.selectedItem)
                 almaceno.forEach(cant => {
 
                     if(cant.idProducto == seleccionado){
@@ -508,7 +506,6 @@ export default {
                 let id_inventario = this.form.idInventario;
                 const params = { service: "getCierreInventario", fecha_cierre, fecha_modificacion,id_inventario };
                 const { data } = await this.form.get("/common", { params });
-                console.log(data);
                 this.$toast('success', "Operación realizada con éxito");
                 this.closeForm();
             }
@@ -524,13 +521,11 @@ export default {
         async openForm(action = 'create', data) {
            // this.form.IdAlmacenDestino = this.idFarmNIFDefault;
             this.form.idAlmacen = this.idFarmNIFDefault;
-            console.log('->',this.idFarmNIFDefault);
             this.form.idTipoInventario = this.idTipoInventario;
            // this.form.idEstadoInventario = this.idEstadoInventario;
 
             this.action = action;
             this.dialog = true;
-            console.log('-----data------->',data);
             if (data) {
                 this.form.fillMatch(data);
                 //this.form.fill(itemTemp);
@@ -564,7 +559,6 @@ export default {
 
                         let cabeceradetalle = data.inventarioCabeceraDetalle;
                         cabeceradetalle.forEach(det => {
-                         console.log('det--->',det);
 
                         this.form.DetallesProductos.push({
 
@@ -574,6 +568,7 @@ export default {
                         idTipoSalidaBienInsumo: det.IdTipoSalidaBienInsumo,
                         Cantidad: det.Cantidad,
                         Precio: det.Precio,
+                        codigo: det.catalogo_bien_insumo.Codigo,
                         Lote: det.Lote,
                         total: det.Cantidad * det.Precio,
                         idCabeceraDetalle: det.idCabeceraDetalle,
@@ -591,7 +586,6 @@ export default {
                   try{
                      // this.loading=true;
                       const itemTemp=  JSON.parse(JSON.stringify(item));
-                       console.log(itemTemp);
                       this.form.fillMatch(data);
                   }catch(error){
                       this.toast('error', 'No se pudo recuperar la informacion de turnos.')
@@ -624,11 +618,8 @@ export default {
                 Total: 0,
             });
             // let tt = await this.select(item.PrecioDistribucion);
-                console.log('---->',item);
         },
         selectItem(itemIndex) {
-            console.log('itemIndex--->',itemIndex)
-            console.log('this.selectedItem--->',this.selectedItem)
             if (itemIndex === this.selectedItem) {
                 // Deseleccionar el ítem
                 this.selectedItem = null;
@@ -641,7 +632,6 @@ export default {
             } else {
                 // Seleccionar el ítem
                 this.selectedItem = itemIndex;
-                console.log("Datos del ítem seleccionado:", itemIndex);
 
                 this.form.idTipoSalidaBienInsumo = itemIndex.tipoSalida;
                 this.form.Precio = itemIndex.Precio;
@@ -684,7 +674,6 @@ export default {
             this.tab = 'tab-1';
         },
         async submit() {
-            console.log('envio--->',this.form);
            // return;
             try {
                 this.saving = true
@@ -700,7 +689,6 @@ export default {
                     // let id_inventario = this.form.idInventario;
                         let { data } = await this.form.post(this.apiUrl);
                         this.$emit("event:success", data);
-                        console.log('holamundo'+data)
                     }else{
                          this.$toast('info', "Debes agregar almenos un detalle producto");
                         return;
@@ -710,7 +698,6 @@ export default {
                     if (this.action === 'edit') {
                         let { data } = await this.form.put(this.apiUrl + '/' + this.form.idInventario) ;
                         this.$emit("event:success", data);
-                        console.log('holaworld'+data)
 
                     }
                     if (this.action === 'delete') {
@@ -952,15 +939,12 @@ export default {
          removeDetail(index) {
                 let idCabecera = index.idCabecera;
              //  let idCabecera = this.form.idCabecera;
-                console.log('---->',index.Cantidad)
 
                 // Realizar la solicitud para eliminar el detalle al backend
                   axios.get(`/farmacia/detalle_del/${idCabecera}`)
                         .then(response => {
                             // Manejar la respuesta del servidor, si es necesario
                             let rpta = response.data;
-                            console.log(rpta); // Puedes imprimir la respuesta del servidor en la consola
-                            console.log(rpta.response); // Puedes imprimir la respuesta del servidor en la consola
 
 
                 if(idCabecera != undefined){
@@ -969,7 +953,6 @@ export default {
                                 this.form.Detalles.splice(index.idx_xyz, 1);
                                 this.form.Detalles
                             }else{
-                                console.log('elimino2'); // Puedes imprimir la respuesta del servidor en la consola
 
                                 this.$toast('error',rpta.message);
                             }

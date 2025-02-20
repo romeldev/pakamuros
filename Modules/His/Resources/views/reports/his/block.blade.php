@@ -1,6 +1,7 @@
 
 
 @php
+//dd($_detalles);
     $_ApellidosNombres = $_ApellidosNombres?? '';
     $_FechaNacimiento = $_FechaNacimiento?? '';
     $_NroDocumento = $_NroDocumento?? '';
@@ -91,12 +92,12 @@
     </td>
     {{-- <td>20</td> --}}
     {{-- <td>21</td> --}}
-    <td>{{ $detalle? $detalle->TipoP: '' }}</td>
-    <td>{{ $detalle? $detalle->TipoD: '' }}</td>
-    <td>{{ $detalle? $detalle->TipoR: '' }}</td>
-    <td>{{ $detalle? $detalle->Lab1: '' }}</td>
-    <td>{{ $detalle? $detalle->Lab2: '' }}</td>
-    <td>{{ $detalle? $detalle->Lab3: '' }}</td>
+    <td>{{ Optional($detalle)->TipoDx == 'P' ? 'X' : '' }}</td>
+    <td>{{ Optional($detalle)->TipoDx == 'D' ? 'X' : '' }}</td>
+    <td>{{ Optional($detalle)->TipoDx == 'R' ? 'X' : '' }}</td>
+    <td>{{ $detalle->Lab1->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab2->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab3->Valor ?? '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
     
 </tr>
@@ -135,12 +136,12 @@
     </td>
     {{-- <td>20</td> --}}
     {{-- <td>21</td> --}}
-    <td>{{ $detalle? $detalle->TipoP: '' }}</td>
-    <td>{{ $detalle? $detalle->TipoD: '' }}</td>
-    <td>{{ $detalle? $detalle->TipoR: '' }}</td>
-    <td>{{ $detalle? $detalle->Lab1: '' }}</td>
-    <td>{{ $detalle? $detalle->Lab2: '' }}</td>
-    <td>{{ $detalle? $detalle->Lab3: '' }}</td>
+    <td>{{ Optional($detalle)->TipoDx == 'P' ? 'X' : '' }}</td>
+    <td>{{ Optional($detalle) == 'D' ? 'X' : '' }}</td>
+    <td>{{ Optional($detalle) == 'R' ? 'X' : '' }}</td>
+    <td>{{ $detalle->Lab1->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab2->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab3->Valor ?? '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 <tr>
@@ -174,12 +175,12 @@
     </td>
     {{-- <td>20</td> --}}
     {{-- <td>21</td> --}}
-    <td>{{ $detalle? $detalle->TipoP: '' }}</td>
-    <td>{{ $detalle? $detalle->TipoD: '' }}</td>
-    <td>{{ $detalle? $detalle->TipoR: '' }}</td>
-    <td>{{ $detalle? $detalle->Lab1: '' }}</td>
-    <td>{{ $detalle? $detalle->Lab2: '' }}</td>
-    <td>{{ $detalle? $detalle->Lab3: '' }}</td>
+    <td>{{ Optional($detalle)->TipoDx == 'P' ? 'X' : '' }}</td>
+    <td>{{ Optional($detalle)->TipoDx == 'D' ? 'X' : '' }}</td>
+    <td>{{ Optional($detalle)->TipoDx == 'R' ? 'X' : '' }}</td>
+    <td>{{ $detalle->Lab1->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab2->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab3->Valor ?? '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 

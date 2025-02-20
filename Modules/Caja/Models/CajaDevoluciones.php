@@ -58,6 +58,11 @@ class CajaDevoluciones extends ModelSIGH
         return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdDevolucion')->withDefault();
     }
 
+    public function estado()
+    {
+        return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante')->withDefault();
+    }
+
     public function getIdTipoNotaFactAttribute()
     {
         return $this->IdEstadoComprobante == 9 ? '01' : '06';

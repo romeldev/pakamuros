@@ -38,10 +38,8 @@ class CommonController extends Controller
 
     public function getServiciosPorEstab($request)
     {
-        $estab = Establecimiento::find($request->IdEstab);
-
-        $codigoEstab = $estab? $estab->Codigo: null;
-
+        // $estab = Establecimiento::find($request->IdEstab);
+        $codigoEstab = $request->CodigoIpress;
         $data = [];
         if($codigoEstab){
             $data = (new ServicioRefcon())->fetchUpsByEstab($codigoEstab);

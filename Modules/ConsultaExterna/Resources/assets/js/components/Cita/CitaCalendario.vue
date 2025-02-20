@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
-        <v-card-text>
-            <table width="100%" border="1">
+        <v-card-text style="overflow-x: auto;">
+            <table width="100%" border="1" style="min-width: 400px;">
                 <thead>
                     <tr class="text-center">
                         <th width="14.2%">Lunes</th>

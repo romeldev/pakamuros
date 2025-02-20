@@ -1,25 +1,25 @@
 <template>
-    <v-dialog v-model="dialog" width="800" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" width="850" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
-
-
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
-                <BuscarCuenta
-                    ref="BuscarCuenta"
-                    @searched="handleBuscarCuenta"
-                    @onClear="handleClearBuscarCuenta"
-                    v-if="action=='create' && !atencion.IdAtencion"
-                />
-
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
+                    <v-col v-if="action=='create' && !atencion.IdAtencion">
+                        <BuscarCuenta
+                            ref="BuscarCuenta"
+                            @searched="handleBuscarCuenta"
+                            @onClear="handleClearBuscarCuenta"
+                            v-if="action=='create' && !atencion.IdAtencion"
+                        />
+                    </v-col>
                     <v-col cols="12">
                         <InfoAtencion :action="action" :paciente="paciente" :atencion="atencion" @click:clear="clearForm()" />
 
@@ -35,7 +35,7 @@
                         <InfoFiliacion class="mt-3"
                             ref="InfoFiliacion"
                             v-if="esAtencionSis"
-                            :loading="loadingFiliacion"   
+                            :loading="loadingFiliacion"
                         />
                         <span class="text-caption red--text pl-3"
                             v-if="form.errors.has('Filiacion.IdSiaSis')"
@@ -45,9 +45,9 @@
                             v-if="form.errors.has('Filiacion.FechaCaducidad')"
                             v-html="form.errors.get('Filiacion.FechaCaducidad')"
                         ></span>
-                  
-                        <br>
-                    <div v-if="paciente.Sexo !== 'Masculino' ">
+
+                        <!-- <br> -->
+                    <div v-if="paciente.Sexo !== 'Masculino' " class="mt-n3">
 
                         <div v-if="paciente.IdCondicionMaterna !== 2">
                             <label class="grey--text">¿Es gestante? </label>
@@ -65,29 +65,28 @@
                               </div>
 
                         </div>
-                               
+
                     </div>
-                               
-                                
-                            
 
                     </v-col>
 
                     <v-col cols="12" sm="7">
                         <v-row>
                             <!-- Presion -->
-                            <v-col cols="6" sm="6">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
-                                    :label="`P.A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`"
+                                    :label="`P. A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`"
                                     v-model="form.Presion"
                                     hide-details="auto"
                                     :error="form.errors.has('Presion')"
                                     :error-messages="form.errors.get('Presion')"
+                                    :clearable="clearable"
+                                    :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
                             <!-- Temperatura -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
                                     :label="`Temp ${rangeStr(vnTemp)}`"
@@ -96,11 +95,13 @@
                                     :error="form.errors.has('Temperatura')"
                                     :error-messages="form.errors.get('Temperatura')"
                                     suffix="°C"
+                                    :clearable="clearable"
+                                    :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
 
                             <!-- Pulso -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
                                     :label="`Pulso ${rangeStr(vnPulso)}`"
@@ -108,10 +109,12 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Pulso')"
                                     :error-messages="form.errors.get('Pulso')"
+                                    :clearable="clearable"
+                                    :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
                             <!-- FrecRespiratoria -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
                                     :label="`F.R ${rangeStr(vnFR)}`"
@@ -119,10 +122,12 @@
                                     hide-details="auto"
                                     :error="form.errors.has('FrecRespiratoria')"
                                     :error-messages="form.errors.get('FrecRespiratoria')"
+                                    :clearable="clearable"
+                                    :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
                             <!-- FrecCardiaca -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
                                     :label="`F.C ${rangeStr(vnFC)}`"
@@ -130,10 +135,12 @@
                                     hide-details="auto"
                                     :error="form.errors.has('FrecCardiaca')"
                                     :error-messages="form.errors.get('FrecCardiaca')"
+                                    :clearable="clearable"
+                                    :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
                             <!-- SatO2 -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
                                     :label="`SATO2 ${rangeStr(vnSAT)}`"
@@ -141,11 +148,13 @@
                                     hide-details="auto"
                                     :error="form.errors.has('SatO2')"
                                     :error-messages="form.errors.get('SatO2')"
+                                    :clearable="clearable"
+                                    :readonly="readonly"
                                     suffix="%"
                                 ></v-text-field>
                             </v-col>
                             <!-- Peso -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
                                     label="Peso"
@@ -154,10 +163,12 @@
                                     :error="form.errors.has('Peso')"
                                     :error-messages="form.errors.get('Peso')"
                                     suffix="Kg"
+                                    :clearable="clearable"
+                                    :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
                             <!-- Talla -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined
                                     type="tel"
                                     label="Talla"
@@ -166,10 +177,12 @@
                                     :error="form.errors.has('Talla')"
                                     :error-messages="form.errors.get('Talla')"
                                     suffix="cm"
+                                    :clearable="clearable"
+                                    :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
                             <!-- Pab -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense outlined
                                     label="PAB"
                                     v-model="form.Pab"
@@ -177,6 +190,8 @@
                                     :error="form.errors.has('Pab')"
                                     :error-messages="form.errors.get('Pab')"
                                     suffix="cm"
+                                    :clearable="clearable"
+                                    :readonly="readonly"
                                 ></v-text-field>
                             </v-col>
                             <!-- Fecha -->
@@ -209,7 +224,7 @@
                     v-if="action=='create'"
                     :loading="saving"
                     :disabled="loadingForm && loadingFiliacion"
-                >Guardar</v-btn>
+                >Crear</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
@@ -269,8 +284,8 @@ export default {
                 IdCondicionMaterna: null,
                 EsGestante: null,
                 Pab: null,
-             
-                
+
+
 
                 Fecha: '01/05/2024',
             }),
@@ -293,7 +308,7 @@ export default {
             FR: 8,
             PULSO: 9,
             SAT: 10,
-           
+
 
             // paciente: {},
             paciente: {},
@@ -306,7 +321,12 @@ export default {
     },
 
     computed: {
-
+        readonly() {
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     // esmasculino() {
     //   return this.paciente.Sexo === 'Masculino';
     // },
@@ -324,8 +344,8 @@ export default {
             this.form.CondicionMaterna = value;
         }
     },
-    
-  
+
+
         ...mapState({
             valoresNormales: state => state.repo.maestras.triajeValoresNormales,
         }),
@@ -396,7 +416,7 @@ export default {
   },
 
     methods: {
-        
+
         clearForm() {
             this.form.clear()
             this.form.reset()
@@ -448,7 +468,7 @@ export default {
 
             let esmasculino = paciente.Sexo === 'Masculino';
             this.filtrar_elementos_sexo(esmasculino)
-           
+
             if(this.esAtencionSis){
                 this.buscarFiliacion(paciente.NroDocumento, paciente.CodigoSIS)
             }
@@ -479,8 +499,8 @@ export default {
                     this.form.IdAtencion = item.IdAtencion,
                     this.form.Pulso = item.TriajePulso
                     this.form.Temperatura = item.TriajeTemperatura
-             
-             
+
+
 
                     this.form.FrecCardiaca = item.TriajeFrecCardiaca
                     this.form.FrecRespiratoria = item.TriajeFrecRespiratoria
@@ -493,14 +513,14 @@ export default {
 
                     //console.log('obtengodatosform------>',this.form);
                     //console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
- 
-                 
+
+
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
 
                     let esmasculino = this.paciente.Sexo === 'Masculino';
-               
+
 
                     this.filtrar_elementos_sexo(esmasculino)
 
@@ -525,7 +545,7 @@ export default {
     },
 
     filtrar_elementos_sexo(esmasculino) {
-        
+
         if (esmasculino) {
                         this.isdisabled = true; // deshabilita
                         this.form.CondicionMaterna = null; // No es gestante por defecto para masculinos
@@ -545,8 +565,8 @@ export default {
                             this.isdisabled = false; // habilita6
                             this.form.CondicionMaterna  = null; // Condición materna no definida
                         }
-                 
-                    }   
+
+                    }
     },
 
         closeForm(){
@@ -570,7 +590,7 @@ export default {
             try {
 
                 // this.form.IdCondicionMaterna = this.paciente.IdCondicionMaterna;
-                
+
                 this.saving = true
                 this.form.clear()
 
@@ -651,7 +671,7 @@ export default {
                 }
             } catch (error) {
                 console.error(error.message)
-                this.$toast('error', 'Error al obtener datos de filiacion')                
+                this.$toast('error', 'Error al obtener datos de filiacion')
             } finally {
                 this.loadingFiliacion = false
             }

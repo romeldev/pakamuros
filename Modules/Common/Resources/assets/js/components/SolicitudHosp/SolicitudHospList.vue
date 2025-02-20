@@ -52,6 +52,21 @@
         <v-card-text class="py-1">
             <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="filters">
+
+                <template slot="AtencionId" slot-scope="{ item }">
+                    <div class="d-flex">
+                    {{ item.AtencionId}}
+                        <v-icon color="firma" v-if="item.Firma.EstaFirmado" >mdi-seal-variant</v-icon>
+                        <BtnFormato 
+                            title="Firmar Solicitud"
+                            :item="item"
+                            tipoReporte="SOLICITUD_HOSP"
+                            pageSize="A5"
+                            url="solicitud-hosp"
+                            @submited="submited"
+                        />
+                    </div>
+                </template>
                 <template slot="Paciente" slot-scope="{ item }">
                     {{ item.Paciente | capitalize }}
                 </template>
@@ -87,14 +102,14 @@
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
-                                ACCIONES
+                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" small icon>
+                                
                                 <v-icon right>
                                     mdi-arrow-down-drop-circle-outline
                                 </v-icon></v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item v-if="barItem('KH.OH', 'Modificar')"
+                            <v-list-item v-if="barItem('KH.OH', 'Modificar') && !item.Firma?.IdDoc"
                                 @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary"> mdi-pencil </v-icon>
@@ -112,10 +127,13 @@
                             <v-list-item @click="print(item)">
                                 <v-list-item-title class="success--text">
                                     <v-icon left x-small color="success"> mdi-printer </v-icon>
-                                    GENERAR SOLICITUD
+                                    IMPRIMIR SOLICITUD
                                 </v-list-item-title>
+                                <v-list-item-action>
+                                    
+                                </v-list-item-action>
                             </v-list-item>
-                            <v-list-item v-if="barItem('KH.OH', 'Eliminar')"
+                            <v-list-item v-if="barItem('KH.OH', 'Eliminar') && !item.Firma?.IdDoc"
                                 @click="$refs.frmRef.openForm({ action: 'delete', item: item })">
                                 <v-list-item-title class="error--text">
                                     <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>
@@ -137,10 +155,15 @@
 <script>
 import SolicitudHospForm from "./SolicitudHospForm.vue";
 import SSOPForm from "@moduleCQX/components/SSOP/SSOPForm.vue"
+import BtnFormato from "@moduleCQX/components/BtnFormato.vue";
 import { mapState, mapGetters } from "vuex";
 import moment from 'moment';
 export default {
-    components: { SolicitudHospForm, SSOPForm },
+    components: { 
+        SolicitudHospForm, 
+        SSOPForm,
+        BtnFormato
+     },
     data: () => ({
         icon: "gif-cita",
         title: "SOLICITUD DE HOSPITALIZACIÓN",
@@ -154,7 +177,7 @@ export default {
             user_id: null,
             srv_origen_id: null,
             srv_destino_id: null,
-            BuscarPor: 'ApellidosNombres',
+            BuscarPor: 'NroCuenta',
             BuscarTexto: null,
             SeeMore: true,
         }),
@@ -172,9 +195,9 @@ export default {
             { text: "Especialista", value: "Especialista", },
             { text: "Fecha Hospitalización", value: "HospDate", },
             { text: "Fecha Cirugía", value: "FechaEstimadaQx", },
-            { text: "N° Solicitud Sala Operación", value: "SolSalaOpeCount", },
-            { text: "Apoderado", value: "Apoderado", },
-            { text: "Teléfono Apoderado", value: "TelefonoApoderado", },
+            //{ text: "N° Solicitud Sala Operación", value: "SolSalaOpeCount", },
+            //{ text: "Apoderado", value: "Apoderado", },
+            //{ text: "Teléfono Apoderado", value: "TelefonoApoderado", },
             { text: "Fecha Registro", value: "CreatedAt", },
             { text: "", value: "actions", width: "5", },
         ],
@@ -195,8 +218,11 @@ export default {
         }
     },
     methods: {
-        print(solicitud) {
+        /*print(solicitud) {
             window.open(`${this.apiResource}/print/${solicitud.id}`, "_blank");
+        },*/
+        print(solicitud, type) {
+            window.open(`/reporte/solicitud-hosp/${solicitud.id}`, '_blank')
         },
         openSalaOpeForm(item) {
             let tmp = Object.assign({}, item);
@@ -212,6 +238,15 @@ export default {
         getData() {
             this.$refs.dataTable.getRecords();
         },
+        submited(item){
+            const data = this.$refs.dataTable.records
+            const index = data.findIndex(x => x.id==item.id)
+            if(index >=0 ){
+                let updatedItem = { ...item };
+                this.$set(this.$refs.dataTable.records, index, updatedItem);
+            }
+            else this.$toast('error', 'No se encontró registro') 
+        }
     },
 };
 </script>

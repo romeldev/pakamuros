@@ -1,3 +1,5 @@
+import { filter } from "lodash";
+
 export default {
     namespaced: true,
 
@@ -71,6 +73,11 @@ export default {
         GET_EVOLUCION_CERO_ATENCION: (state) => (IdAtencion) => {
             const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === IdAtencion);
             return evoluciones.at(-1) || {};
+        },
+
+        GET_EVOLUCION_ENFERMEDAD_ACTUAL: (state) =>{
+            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion && evo.GeneraEnfermedadActual);                                      
+            return evoluciones.at(0) || {};
         },
     },
 

@@ -2,63 +2,91 @@
 
 namespace Modules\His\Http\Resources;
 
+use App\SIGH\Models\Maestra\Establecimiento;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class DetalleHisResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return array
-     */
+
     public function toArray($request)
     {   
-        $detalles = collect([]);
-        foreach ($this->Diagnosticos as $dx) {
-            $item = (object) [
-                'Orden' => $dx->Orden,
-                'Descripcion' => $dx->Diagnostico->Descripcion,
-                'TipoP'     =>  $dx->TipoDx=='P'? 'X': '',
-                'TipoD'     =>  $dx->TipoDx=='D'? 'X': '',
-                'TipoR'     =>  $dx->TipoDx=='R'? 'X': '',
-                'Lab1'      =>  $dx->HisLab->Valor ?? '',
-                'Lab2'      =>  $dx->HisLab2->Valor ?? '',
-                'Lab3'      =>  $dx->HisLab3->Valor ?? '',
-                'Codigo'    =>  $dx->Diagnostico->codigoCIEsinPto ,//$dx->Diagnostico->Codigo,
-            ];
-            $detalles->push($item);
-        }
-
-        foreach ($this->Procedimientos as $procedimiento) {
-
-            $tipoDx = $procedimiento->TipoDx;
-
-            $item = (object) [
-                'Orden' => $procedimiento->Orden,
-                'Descripcion'   => $procedimiento->Producto->Nombre,
-                'TipoP'         => $tipoDx =='P'? 'X' : '',
-                'TipoD'         => $tipoDx =='D'? 'X': '',
-                'TipoR'         => $tipoDx =='R'? 'X': '',
-                'Lab1'          => $procedimiento->HisLab->Valor ?? '',
-                'Lab2'          => $procedimiento->HisLab2->Valor ?? '',
-                'Lab3'          => $procedimiento->HisLab3->Valor ?? '',
-                'Codigo'        => $procedimiento->Producto->Codigo,
-            ];
-            $detalles->push($item);
-        }
-
-        $detalles = $detalles->sortBy('Orden')->values();
-
+        $establecimiento = Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO'));
         return [
             'Id'            => $this->Id,
             'IdAtencion'    => $this->IdAtencion,
+            'Cuenta'        => $this->Atencion->Cuenta->IdCuentaAtencion,
+            'IdTipoServicio' => $this->IdTipoServicio,
             'IdServicio'    => $this->IdServicio,
             'IdMedico'      => $this->IdMedico,
             'IdPaciente'    => $this->IdPaciente,
-            'Detalles'      => $detalles,
+            'Actividades'   => $this->Actividades,
+            'ApellidoPaterno' => $this->ApellidoPaterno,
+            'ApellidoMaterno' => $this->ApellidoMaterno,
+            'PrimerNombre'    => $this->PrimerNombre,
+            'SegundoNombre' => $this->SegundoNombre,  
             'Paciente'      => $this->ApellidosNombres,
+            'IdTipoDoc'     => $this->IdTipoDoc,
+            'NroDocumento'  => $this->NroDocumento,
+            'NroArchivo'    => $this->NroArchivo,
+
             'FechaNacimiento'   => $this->FechaNacimiento,
+            'IdFinanciamiento' => $this->IdFinanciamiento,
+            'IdEtnia'       => $this->IdEtnia,
+            'Edad'          => $this->Edad,
+            'IdEdad'        => $this->IdEdad,
+            'IdSexo'        => $this->IdSexo,
+            'IdPais'        => $this->Paciente->IdPaisNacimiento,
+            'Pc'            => $this->Pc,
+            'Pab'           => $this->Pab,
+            'Peso'          => $this->Peso,
+            'Talla'         => $this->Talla,
+            'Hb'            => $this->Hb,
+            'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio,
+            'IdTipoCondicionALEstab' => $this->IdTipoCondicionALEstab,
+            'PersonalAtiende'    => [
+                                        'IdEmpleado' => $this->PersonalAtiendeRegistra->IdEmpleadoAt ?? $this->Medico->Empleado->IdEmpleado,
+                                        'Empleado'  => $this->PersonalAtiendeRegistra->empleadoAtiende->ApellidosNombres ?? $this->Medico->Empleado->ApellidosNombres,
+                                        'IdSexo'    => $this->PersonalAtiendeRegistra->empleadoAtiende->IdTipoSexo ?? $this->Medico->Empleado->IdTipoSexo,
+                                        'FechaNacimiento'    => $this->PersonalAtiendeRegistra->empleadoAtiende->FechaNacimiento ?? $this->Medico->Empleado->FechaNacimiento,
+                                        'NumeroDocumento' => $this->PersonalAtiendeRegistra->NroDocumentoAt ?? $this->Medico->Empleado->NroDocumento,
+                                        'IdTipoDocumento' => $this->PersonalAtiendeRegistra->IdTipoDocumentoAt ?? $this->Medico->Empleado->TipoDocumento->CodigoHIS,
+                                        'IdPais'            => $this->PersonalAtiendeRegistra->IdPaisAt ?? $this->Medico->Empleado->pais,
+                                        'IdProfesion'    => $this->PersonalAtiendeRegistra->IdProfesionAt ?? intval($this->Medico->Empleado->TipoEmpleado->TipoEmpleadoHIS), //1,
+                                        'IdCondicion'       => $this->PersonalAtiendeRegistra->IdCondicionAt ?? $this->Medico->Empleado->CondicionEmpleado->IdCondicionHis,
+                                    ],
+                                    
+            'PersonalRegistra'   =>  [
+                                        'IdEmpleado' => $this->PersonalAtiendeRegistra->IdEmpleadoReg ?? $this->Medico->Empleado->IdEmpleado,
+                                        'Empleado'  => $this->PersonalAtiendeRegistra->empleadoRegistra->ApellidosNombres ?? $this->Medico->Empleado->ApellidosNombres,
+                                        'IdSexo'    => $this->PersonalAtiendeRegistra->empleadoRegistra->IdTipoSexo ?? $this->Medico->Empleado->IdTipoSexo,
+                                        'FechaNacimiento'    => $this->PersonalAtiendeRegistra->empleadoRegistra->FechaNacimiento ?? $this->Medico->Empleado->FechaNacimiento,
+                                        'NumeroDocumento' => $this->PersonalAtiendeRegistra->NroDocumentoReg ?? $this->Medico->Empleado->NroDocumento,
+                                        'IdTipoDocumento' => $this->PersonalAtiendeRegistra->IdTipoDocumentoReg ?? $this->Medico->Empleado->TipoDocumento->CodigoHIS,
+                                        'IdPais'            => $this->PersonalAtiendeRegistra->IdPaisReg ?? $this->Medico->Empleado->pais,
+                                        'IdProfesion'    => $this->PersonalAtiendeRegistra->IdProfesionReg ?? intval($this->Medico->Empleado->TipoEmpleado->TipoEmpleadoHIS),
+                                        'IdCondicion'       => $this->PersonalAtiendeRegistra->IdCondicionReg ?? $this->Medico->Empleado->CondicionEmpleado->IdCondicionHis,
+                                    ],
+
+                                    
+            'NumeroAfiliacion' => $this->NumeroAfiliacion ?? optional($this->Atencion->DatosAdicionales->sisFiliacion)->NroAfiliacion,
+            'FechaIngreso' => $this->FechaIngreso,
+            'HoraIngreso'  => $this->HoraIngreso,
+            'EstadoRegistro' => $this->EstadoRegistro,
+            'IdUps'         => $this->IdUps, //$this->Servicio->Especialidad->IdUps,
+            'IdEstablecimiento' => $this->IdEstablecimiento,
+            'IdEstablecimientoPaciente' => $this->IdEstablecimientoPaciente,
+            'Establecimiento' => $establecimiento->Nombre,
+            'Fgdiag' => $this->Fgdiag,
+            'Componente' => $this->Componente,
+            'FechaUltimaRegla' => $this->FechaUltimaRegla,
+            'IdCondicionGestante' => $this->IdCondicionGestante,
+            'IdPais' => $this->IdPais ?? $this->Paciente->IdPaisDomicilio,
+            'IdFlag' => $this->IdFlag,
+            'IdEstado' => $this->IdEstado,
+            'IdCitaMinsa' => $this->IdCitaMinsa,
+            'ItemsDelete' => [],
+ 
         ];
     }
+
 }

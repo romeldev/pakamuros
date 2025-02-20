@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon left small>{{icon}}</v-icon>
             {{ title }}
             <!-- <v-btn x-small rounded class="primary ml-3" depressed @click="openBuscarProcedimientos" v-if="readonly==false">
                 Nuevo
@@ -13,6 +13,7 @@
                 :IdTipoFinanciamiento="2"
                 @click:row="handleBuscarProcedimientos"
                 v-if="readonly==false"
+                style="height: 15PX; min-height: 15PX;"
             />
 
         </v-card-subtitle>
@@ -54,7 +55,7 @@
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.CodigoDx`)
                         }"
-                        :readonly="readonly"
+                        :disabled="readonly"
                     >
                         <option v-for="(item, key) in diagnosticos"
                             :key="key"
@@ -95,8 +96,8 @@
                     />
                 </template>
                 <template v-slot:[`item.Actions`]="{ item, index }" >
-                    <v-btn small icon v-if="!readonly">
-                        <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
+                    <v-btn small icon :disabled="readonly">
+                        <v-icon color="error" @click="removeItem(item, index)" small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -121,22 +122,22 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-table',
+            icon: 'mdi-needle',
             title: 'PROCEDIMIENTOS',
 
             headers: [
                 // { text: 'TIPO', value: 'Tipo' },
-                { text: 'CODIGO', value: 'Codigo', align: 'center', width: 100 },
+                { text: 'Código', value: 'Codigo', align: 'center', width: 100 },
                 { text: 'CPMS', value: 'CodigoCPMS', align: 'center', width: 100 },
-                { text: 'DESCRIPCION', value: 'Descripcion' },
+                { text: 'Descripción', value: 'Descripcion' },
                 { text: 'IND', value: 'CantidadPrescrita', align: 'center', width: 80 },
                 { text: 'EJE', value: 'CantidadEjecutada', align: 'center', width: 80 },
                 { text: 'RES', value: 'Resultado', align: 'center', width: 120 },
-                { text: 'CodigoDx', value: 'CodigoDx', align: 'center' },
+                { text: 'Codigo Dx', value: 'CodigoDx', align: 'center' },
                 { text: 'TP', value: 'IdTipoPersonal', align: 'center' },
                 { text: 'E', value: 'IdEspecialidad', align: 'center' },
                 // { text: 'NumeroDx', value: 'NumeroDx', align: 'center', width: 100 },
-                { text: '', value: 'Actions', width: 60, align: 'center' },
+                { text: 'Acciones', value: 'Actions', width: 60, align: 'center' },
             ],
         }
     },

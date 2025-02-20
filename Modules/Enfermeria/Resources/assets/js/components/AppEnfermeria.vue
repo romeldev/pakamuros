@@ -1,6 +1,6 @@
 
 <template>
-    <v-card outlined flat class="mx-auto overflow-hidden" style="height: calc(100vh - 76px)" tile>
+    <v-card flat class="elevation-0 overflow-hidden" style="height: calc(100vh - 76px)" tile>
     <!-- <v-card outlined flat class="mx-auto"> -->
         <!-- <v-system-bar color="deep-purple darken-3"></v-system-bar> -->
         <v-app-bar
@@ -58,7 +58,7 @@
         </v-list>
         </v-navigation-drawer>
 
-        <v-card-text class="pa-0">
+        <v-card-text>
             <router-view />
         </v-card-text>
     </v-card>
@@ -75,7 +75,9 @@ export default {
             { text: 'SIGNOS VITALES', path: 'enfermeria.atencion.signos', icon: 'mdi-heart-pulse' },
             { text: 'NOTAS ENFERMERIA', path: 'enfermeria.atencion.notas', icon: 'mdi-clipboard-edit-outline' },
             { text: 'BALANCE HIDRICO', path: 'enfermeria.atencion.balance-hidrico', icon: 'mdi-scale-balance' },
-            // { text: 'GESTIÓN CAMAS', path: 'enfermeria.atencion.gestioncamas', icon: 'notranslate mdi mdi-bed theme--light' }, 
+
+            { text: 'ESCALAS', path: 'enfermeria.atencion.escala-detalle', icon: 'mdi-ruler' },
+            // { text: 'GESTIÓN CAMAS', path: 'enfermeria.atencion.gestioncamas', icon: 'notranslate mdi mdi-bed theme--light' },
             // { text: 'KARDEX', path: 'externa.atencion.kardex', icon: 'mdi-table' },
             // { text: 'INSUMOS', path: 'enfermeria.atencion.insumos', icon: 'mdi-file-document-arrow-right-outline' },
             // { text: 'OTROS1', path: 'externa.atencion.interconsultas', icon: 'mdi-cube' },

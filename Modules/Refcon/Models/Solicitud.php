@@ -5,6 +5,7 @@ namespace Modules\Refcon\Models;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Establecimiento;
+use Modules\Common\Models\Empleado;
 use Modules\Refcon\Models\Maestro\Calificacion;
 use Modules\Refcon\Models\Maestro\Condicion;
 use Modules\Refcon\Models\Maestro\Diagnostico;
@@ -161,33 +162,6 @@ class Solicitud extends ModelBase {
         return $this->belongsToMany(Transporte::class, SolicitudTransporte::class, 'IdSolicitud', 'CodigoTransporte', 'IdSolicitud', 'CodigoTransporte');
     }
 
-    public function responsableSolicitud()
-    {
-        return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
-            ->where('Tipo', SolicitudResponsable::TIPO_REFERENCIA)
-            ->withDefault([
-                'Tipo' => SolicitudResponsable::TIPO_REFERENCIA,
-            ]);
-    }
-
-    public function responsableEstab()
-    {
-        return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
-            ->where('Tipo', SolicitudResponsable::TIPO_ESTABL)
-            ->withDefault([
-                'Tipo' => SolicitudResponsable::TIPO_ESTABL,
-            ]);
-    }
-
-    public function responsableAcompania()
-    {
-        return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
-            ->where('Tipo', SolicitudResponsable::TIPO_ACOMPANIA)
-            ->withDefault([
-                'Tipo' => SolicitudResponsable::TIPO_ACOMPANIA,
-            ]);
-    }
-
     public function ipressOrigen()
     {
         return $this->belongsTo(Establecimiento::class, 'CodigoIpressOrigen', 'CodigoSusalud')->withDefault();
@@ -246,6 +220,15 @@ class Solicitud extends ModelBase {
     public function calificacion()
     {
         return $this->belongsTo(Calificacion::class, 'CodigoCalificacion', 'Codigo')->withDefault();
+    }
+
+    public function responsableRegistro()
+    {
+        return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
+            ->where('Tipo', SolicitudResponsable::TIPO_REGISTRO)
+            ->withDefault([
+                'Tipo' => SolicitudResponsable::TIPO_REGISTRO,
+            ]);
     }
 
     public function getEdadDetailAttribute()
@@ -310,6 +293,25 @@ class Solicitud extends ModelBase {
         $this->SolicitudPaciente->UbigeoReniec = $data['UbigeoReniec']?? null;
         $this->SolicitudPaciente->Celular = $data['Celular']?? null;
         $this->SolicitudPaciente->save();
+    }
+
+    public function saveResponsableRegistro()
+    {
+        $empleado = Empleado::find(auth()->id());
+        $profesion = $empleado->Medico->Especialidad->ProfesionRefcon;
+
+        $this->ResponsableRegistro->IdEmpleado = $empleado->IdEmpleado;
+        $this->ResponsableRegistro->CodigoDocumento = $empleado->TipoDocumento->CodigoRefcon;
+        $this->ResponsableRegistro->NroDocumento = $empleado->NroDocumento;
+        $this->ResponsableRegistro->ApellidoPaterno = $empleado->ApellidoPaterno;
+        $this->ResponsableRegistro->ApellidoMaterno = $empleado->ApellidoMaterno;
+        $this->ResponsableRegistro->Nombres = $empleado->Nombres;
+        $this->ResponsableRegistro->CodigoProfesion = $profesion->Codigo;
+        $this->ResponsableRegistro->CodigoColegio = $profesion->CodigoColegio;
+        $this->ResponsableRegistro->CodigoSexo = $empleado->IdTipoSexo==1? 'M': ($empleado->IdTipoSexo==2? 'F': null);
+        $this->ResponsableRegistro->FechaNacimiento = $empleado->FechaNacimiento;
+        $this->ResponsableRegistro->save();
+        // dd('ResponsableRegistro', $this->ResponsableRegistro->toArray());
     }
 
     public function saveDiagnosticos($data)

@@ -30,6 +30,7 @@ class Especialidad extends ModelSIGH {
     protected $casts = [
         'IdEspecialidad' => 'integer',
         'IdDepartamento' => 'integer',
+        'IdTipoServicio2' => 'integer',
         'IdServicioCatalogo' => 'integer',
         'IdUps' => 'integer',
     ];

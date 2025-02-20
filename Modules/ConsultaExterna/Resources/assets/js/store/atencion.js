@@ -56,6 +56,12 @@ export default {
 
         contrareferencia: {},
         contrareferenciaLoaded: false,
+
+        fua: {},
+        fuaLoaded: false,
+
+        historiaCe: {},
+        historiaCeLoaded: false,
     },
 
     getters: {
@@ -169,6 +175,16 @@ export default {
             state.contrareferenciaLoaded = true
         },
 
+        SET_FUA: (state, value={}) => {
+            state.fua = value
+            state.fuaLoaded = true
+        },
+
+        SET_HISTORIA_CE: (state, value={}) => {
+            state.historiaCe = value
+            state.historiaCeLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -211,6 +227,15 @@ export default {
 
             state.otrasActividades = [], //His
             state.otrasActividadesLoaded = false //His
+
+            state.contrareferencia = {}
+            state.contrareferenciaLoaded = false
+
+            state.fua = {}
+            state.fuaLoaded = false
+            
+            state.historiaCe = {}
+            state.historiaCeLoaded = false
         },
     },
 
@@ -255,6 +280,12 @@ export default {
 
                 commit('SET_CONTRAREFERENCIA', data.Contrareferencia)
                 delete data.Contrareferencia
+
+                commit('SET_FUA', data.Fua)
+                delete data.Fua
+
+                commit('SET_HISTORIA_CE', data.HistoriaCe)
+                delete data.HistoriaCe
 
                 commit('SET_ATENCION', data)
 

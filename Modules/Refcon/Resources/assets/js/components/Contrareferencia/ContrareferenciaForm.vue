@@ -14,7 +14,7 @@
                         {{  title  }}
                         <div style="width: 180px" class="ml-3">
                             <v-text-field outlined dense rounded
-                                placeholder="N° Cuenta"
+                                label="N° Cuenta"
                                 v-model="form.IdCuenta"
                                 hide-details="auto"
                                 :error="form.errors.has(`IdCuenta`)"
@@ -23,6 +23,8 @@
                                 :loading="searching"
                                 :disabled="searching || form.IdAtencion!=null"
                                 @keyup.enter="form.IdSolicitud? null: buscarCuenta()"
+                                :clearable="clearable"
+                                :readonly="readonly"
                             >
                                 <template #append>
                                     <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
@@ -36,7 +38,7 @@
                         </v-chip>
 
                         <v-spacer></v-spacer>
-                        <v-btn @click="close()" icon>
+                        <v-btn @click="close()" dark fab x-small color="error">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </v-card-title>
@@ -69,15 +71,21 @@
             <v-card-text class="pa-0">
                 <v-tabs-items v-model="tab">
                     <v-tab-item value="paciente">
-                        <Paciente :meta="meta" :form="form" class="ma-5"/>
+                        <Paciente :meta="meta" :form="form" :clearable="clearable" :readonly="readonly" class="ma-5"/>
                     </v-tab-item>
                     <v-tab-item value="datos">
-                        <Datos :meta="meta" :form="form" class="ma-5" :searchingReferencia="searchingReferencia"/>
+                        <Datos
+                            :meta="meta"
+                            :form="form"
+                            class="ma-5"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        />
                     </v-tab-item>
                     <v-tab-item value="diagnostico-tratamiento">
                         <v-row class="ma-2">
                             <v-col cols="12">
-                                <Diagnosticos :form="form" :meta="meta" />
+                                <Diagnosticos :form="form" :meta="meta" :clearable="clearable" :readonly="readonly" />
 
                                 <span class="text-caption ml-2 red--text"
                                     v-if="form.errors.has('Diagnosticos')"
@@ -85,7 +93,7 @@
                                 ></span>
                             </v-col>
                             <v-col cols="12">
-                                <Tratamientos :form="form" :unidadesTiempo="meta.unidadesTiempo" />
+                                <Tratamientos :form="form" :unidadesTiempo="meta.unidadesTiempo" :clearable="clearable" :readonly="readonly" />
                             </v-col>
                         </v-row>
                     </v-tab-item>
@@ -93,10 +101,10 @@
                         anexos...
                     </v-tab-item>
                     <v-tab-item value="recomendaciones">
-                        <Recomendaciones :form="form" class="ma-5" />
+                        <Recomendaciones :form="form" class="ma-5" :clearable="clearable" :readonly="readonly"/>
                     </v-tab-item>
                     <v-tab-item value="notas-obs">
-                        <NotasObs :form="form" class="ma-5" />
+                        <NotasObs :form="form" class="ma-5" :clearable="clearable" :readonly="readonly"/>
                     </v-tab-item>
                 </v-tabs-items>
             </v-card-text>
@@ -140,7 +148,7 @@
                     :loading="saving"
                     :disabled="(saving || sending) || !!form.Enviado"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
                 <v-btn color="error"
                     v-if="action=='delete' && form.IdSolicitud"
@@ -151,6 +159,8 @@
                 </v-btn>
             </v-card-actions>
         </v-card>
+
+
     </v-dialog>
 </template>
 
@@ -259,7 +269,7 @@ export default {
                 Diagnosticos: [],
 
                 Tratamientos: [],
-            
+
                 Estado: null,
                 Enviado: null,
                 IdDocumento: null,
@@ -308,39 +318,31 @@ export default {
 
     mounted() {
         // this.open({action: 'create'})
+
+        console.warn(this._miCodigoIpresSusalud)
     },
 
     computed: {
         ...mapState({
             CodigoEstablecimiento: state => state.system.config.CodigoEstablecimiento,
             IdEstablecimiento: state => state.system.config.IdEstablecimiento,
-        })
+        }),
+
+        _miCodigoIpresSusalud() {
+            return this.CodigoEstablecimiento? this.CodigoEstablecimiento.padStart(8, '0'): null
+        },
+        readonly() {
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
     methods: {
-        async enviar(IdSolicitud) {
-            try {
-                this.sending = true
-                const {data} = await axios.put(`${this.apiResource}/${IdSolicitud}/enviar`)
-                const envio = data.data
-                if(envio.success) {
-                    this.$toast('success', 'Contrareferencia enviada!')
-                    this.fillForm(envio.solicitud)
-                }else {
-                    this.$toast('error', envio.message)
-                }
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al enviar la contrareferencia')
-            } finally {
-                this.sending = false
-            }
-        },
-
-
         hasErrors(tab) {
-            
-            
+
+
             if(tab=='paciente') {
                 const errors = this.form.errors
                 let props = Object.keys(this.form.Paciente).map( prop => `Paciente.${prop}`)
@@ -455,7 +457,7 @@ export default {
                 this.searchingReferencia = false
             }
         },
-        
+
         async open({action, item=null}) {
             this.dialog = true
             this.action = action
@@ -464,9 +466,8 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
 
             if(action==='create'){
-                this.form.IdEstabOrigen = this.IdEstablecimiento
                 this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD HH:mm')
-
+                this.form.CodigoIpressOrigen = this._miCodigoIpresSusalud
                 if(item?.IdCuenta) {
                     this.form.IdAtencion = item.IdAtencion
                     this.form.IdCuenta = item.IdCuenta
@@ -552,22 +553,56 @@ export default {
         },
 
         async onSend(id) {
-            var sending = false;
             try {
-                this.deleting = true
+                this.sending = true
                 this.form.clear()
                 const {data} = await axios.post(`${this.apiResource}/${id}/send`)
-                this.$toast('info', 'Contrareferencia enviada!')
-                this.$emit('submited', { action: 'delete', item: { IdSolicitud:  id } })
+
+                if(data.contrareferencia.IsSent) {
+                    this.$toast('success', 'Contrareferencia enviada!')
+                }else {
+                    this.$toast('warning', 'Ocurrio en el envio de la contrareferencia!')
+                }
+
+                this.$emit('submited', { action: 'send', item: data.contrareferencia })
                 this.close();
-                deleted = true;
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.deleting = false
-                return sending;
             }
-        }
-    }
+        },
+
+        async onSign(id) {
+            const originUrl = window.location.origin
+            const config = {
+                onSignature: true, // Abre el formulario y se ejecuta la firma directamente
+                token: {
+                    meta: {
+                        docs: [
+                            { TipoReporte: 'CONTRAREFERENCIA', IdReporte: id, Source: `${originUrl}/reporte/hoja-contrareferencia/${id}` },
+                        ]
+                    },
+                    param: {
+                        // oneByOne: true, // true: Firmar un documento a la vez (cuando hay varios documentos)
+                        certificationSignature: true, // Unico firmante
+                        // para especificar la posicion de la firma visiblePosition debe ser false
+                        visiblePosition : true,
+                        positionx: 20,
+                        positiony: 800,
+                        // stampWordWrap: 60,
+                        signatureStyle: 2,
+                    }
+                }
+            }
+
+            this.$refs.FirmaDigital.open(config)
+        },
+
+
+    },
+
 }
 </script>
+
+

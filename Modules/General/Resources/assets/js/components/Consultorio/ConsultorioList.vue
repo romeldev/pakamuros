@@ -47,6 +47,19 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
+                <v-col cols="10" sm="4" md="4">
+                    <v-switch dense inset
+                        class="mt-1"
+                        true-value="1"
+                        false-value="0"
+                        label="ACTIVO"
+                        v-model="form.Activo"
+                        hide-details="auto"
+                        :error="form.errors.has('Activo')"
+                        :error-messages="form.errors.get('Activo')"
+                        @change="getData()"
+                    ></v-switch>
+                </v-col>
                 <v-col cols="2" sm="2" md="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
@@ -63,6 +76,7 @@
                     >
                         <template v-slot:[`item.Activo`]="{ item }" >
                             <v-icon v-if="item.Activo" color="green" small>mdi-check-bold</v-icon>
+                            <v-icon small v-else color="error">mdi-cancel</v-icon>
                         </template>
                         <template v-slot:[`item.EsPuntoCarga`]="{ item }" >
                             <v-icon v-if="item.EsPuntoCarga" color="green" small>mdi-check-bold</v-icon>
@@ -150,6 +164,7 @@ export default {
                 Nombre: null,
                 IdTipoServicio: null,
                 Servicio: null,
+                Activo: '1'
             }),
 
             items: [],

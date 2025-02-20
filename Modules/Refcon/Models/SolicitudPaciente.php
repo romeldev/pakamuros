@@ -46,12 +46,12 @@ class SolicitudPaciente extends ModelBase {
 
     public function distritoActual()
     {
-        return $this->belongsTo(Distrito::class, 'UbigeoActual', 'IdDistrito')->withDefault();
+        return $this->belongsTo(Distrito::class, 'UbigeoActual', 'IdReniec')->withDefault();
     }
 
     public function distritoReniec()
     {
-        return $this->belongsTo(Distrito::class, 'UbigeoReniec', 'IdDistrito')->withDefault();
+        return $this->belongsTo(Distrito::class, 'UbigeoReniec', 'IdReniec')->withDefault();
     }
     
     public function documento()

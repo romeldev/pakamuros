@@ -1,7 +1,7 @@
 body {
     background-color: white;
     color: black;
-    font-size: 12px;
+    font-size: 10px;
     font-family: "Verdana";
 }
 
@@ -29,5 +29,8 @@ body {
 
 
 .table-border td, .table-border th {
-    border: 1px solid #b7b7b7;
+    border: 1px solid #000000;
 }
+
+.bg-gray { background-color: #E2E2E2; }
+.bg-yellow { background-color: #FAFCE2; }

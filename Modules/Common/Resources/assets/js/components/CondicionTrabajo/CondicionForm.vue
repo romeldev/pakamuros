@@ -58,6 +58,19 @@
                         :readonly="action !='edit'"
                     ></v-switch>
                 </v-col>
+                <!-- IdRegimenLaboral -->
+                <v-col cols="12" sm="12" md="12">
+                        <v-autocomplete dense outlined
+                            :items="meta.TipoRegimen"
+                            label="Tipo de Régimen Laboral"
+                            v-model="form.IdRegimenLaboral"
+                            hide-details="auto"
+                            :error="form.errors.has('IdRegimenLaboral')"
+                            :error-messages="form.errors.get('IdRegimenLaboral')"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        ></v-autocomplete>
+                    </v-col>
             </v-row>
         </v-card-text>
 
@@ -96,30 +109,34 @@
 <script>
 
 export default {
-  data() {
-    return {
-        icon: 'mdi-account-tie',
-      title: 'CONDICIÓN DE TRABAJO',
-      apiResource: '/common/condiciontrabajo',
-      dialog: false,
-      saving: false,
-      loading: false,
+    data() {
+        return {
+            icon: 'mdi-account-tie',
+        title: 'CONDICIÓN LABORAL',
+        apiResource: '/common/condiciontrabajo',
+        dialog: false,
+        saving: false,
+        loading: false,
 
-      form: new Form({
-        IdCondicionTrabajo: null,
-        Descripcion: null,
-        // IdCondicionHis: null,
-        Estado: true,
-      }),
-      action: null,
-      loadingMeta: false,
-      loadedMeta: false,
+        form: new Form({
+            IdCondicionTrabajo: null,
+            Descripcion: null,
+            // IdCondicionHis: null,
+            Estado: true,
+            IdRegimenLaboral: null,
+        }),
+        action: null,
+        meta: {
+                TipoRegimen: [],
+                },
+        loadingMeta: false,
+        loadedMeta: false,
 
-    };
-  },
+        };
+    },
 
 
-  computed: {
+    computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
         },
@@ -128,80 +145,98 @@ export default {
         },
     },
 
-  methods: {
-    async open({ action, item = null }) {
-      this.form.clear()
-      this.form.reset()
-      this.dialog = true
-      this.action = action
+    methods: {
+        async open({ action, item = null }) {
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
+            this.action = action
 
-    //   if (!this.loadedMeta) this.getMeta()
+            if (!this.loadedMeta) this.getMeta()
 
-        if (action !== 'create') {
+            if (action !== 'create') {
 
-            const itemTemp = JSON.parse(JSON.stringify(item))
-            this.form.fill(itemTemp)
-            }
+                const itemTemp = JSON.parse(JSON.stringify(item))
+                this.form.fill(itemTemp)
+                }
 
+            },
+
+        close() { //puede ser closeForm
+            this.form.clear()
+            this.form.reset()
+            this.dialog = false
         },
 
-    close() { //puede ser closeForm
-      this.form.clear()
-      this.form.reset()
-      this.dialog = false
-    },
-    async onSubmit() {
-      try {
-        this.saving = true
-        this.form.clear()
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaTipoRegimenForm',
+                }
+                const {data} = await this.form.get('/common', {params})
+                this.meta = data.data
+                this.loadedMeta = true
 
-        const method =
-          this.action == 'edit'
-            ? 'PUT'
-            :  this.action == 'delete'
-            ? 'DELETE'
-            : 'POST';
-          const url =
-            method=='POST'
-              ? `${this.apiResource}`:
-              `${this.apiResource}/${this.form.IdCondicionTrabajo}`
+                console.log(this.meta)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los meta datos')
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+        async onSubmit() {
+            try {
+                this.saving = true
+                this.form.clear()
+
+                const method =
+                this.action == 'edit'
+                    ? 'PUT'
+                    :  this.action == 'delete'
+                    ? 'DELETE'
+                    : 'POST';
+                const url =
+                    method=='POST'
+                    ? `${this.apiResource}`:
+                    `${this.apiResource}/${this.form.IdCondicionTrabajo}`
 
 
-        const { data } = await this.form.submit(method, url)
+                const { data } = await this.form.submit(method, url)
 
-        if (this.action == 'create') {
+                if (this.action == 'create') {
 
-          this.$toast('success', 'Condición de Trabajo Registrado!')
-          this.$emit('submited', {
-            action: this.action,
-            item: data.data,
-            index: this.itemIndex,
-          })
-        } else if (this.action == 'edit') {
-          this.$toast('success', 'Condición de Trabajo Actualizado!')
-          this.$emit('submited', {
-            action: this.action,
-            item: data.data,
-            index: this.itemIndex,
-          })
-        } else if (this.action == 'delete') {
-          this.$toast('info', 'Condición de Trabajo Eliminado!');
-          this.$emit('submited', {
-            action: this.action,
-            item: this.form.data(),
-            index: this.itemIndex
-          })
-        }
-
-        this.close() // Asegúrate de cerrar el formulario después de la operación exitosa
-        } catch (error) {
+                    this.$toast('success', 'Condición de Trabajo Registrado!')
+                    this.$emit('submited', {
+                        action: this.action,
+                        item: data.data,
+                        index: this.itemIndex,
+                })
+                } else if (this.action == 'edit') {
+                    this.$toast('success', 'Condición de Trabajo Actualizado!')
+                    this.$emit('submited', {
+                        action: this.action,
+                        item: data.data,
+                        index: this.itemIndex,
+                })
+                } else if (this.action == 'delete') {
+                    this.$toast('info', 'Condición de Trabajo Eliminado!');
+                    this.$emit('submited', {
+                        action: this.action,
+                        item: this.form.data(),
+                        index: this.itemIndex
+                    })
+                }
+                this.close() // Asegúrate de cerrar el formulario después de la operación exitosa
+            } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
             }
-    },
+        },
 
-}
+    }
 }
 </script>
 

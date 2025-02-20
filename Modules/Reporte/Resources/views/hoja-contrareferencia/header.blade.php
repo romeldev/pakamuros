@@ -16,7 +16,7 @@
             font-size: 14px;
             font-weight: bold;
             border: 1px solid black;
-            width: 120px;
+            width: 130px;
             padding: 8px;
             text-align: center;
             display: inline-block;
@@ -53,7 +53,7 @@
             </td>
             <td width="200px" style="text-align: right;">
                 <div class="numero">
-                    N° {{ $contrareferencia->IdRefcon }}
+                    N° {{ $contrareferencia->Numero?? 'S/N' }}
                 </div>
             </td>
         </tr>
