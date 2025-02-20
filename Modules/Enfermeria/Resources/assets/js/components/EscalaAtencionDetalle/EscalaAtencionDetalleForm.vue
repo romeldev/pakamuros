@@ -158,7 +158,7 @@ export default {
             }
             // Si la edad es mas de 2 años, solo se muestra caidas & upp, aldrete, steward, bromage, ramsay, eva y flebitis (maddox)
             if (Number(this.paciente.edadEscala) >= 15) {
-                return this.escalasList.filter(escala => [1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 18].includes(escala.Id));
+                return this.escalasList.filter(escala => [1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23].includes(escala.Id));
             }12
             // Si la edad es menor que 3 DIAS, devolvemos toda la lista
             // return this.escalasList;
