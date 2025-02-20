@@ -8,7 +8,7 @@
 <head>
     <title>PKM Visor</title>
 
-    
+
 <script type="module">
 import init, * as bindings from '/ris/pkm_visor-d1349127b37c1688.js';
 const wasm = await init({ module_or_path: '/ris/pkm_visor-d1349127b37c1688_bg.wasm' });
@@ -25,12 +25,12 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     <link rel="icon" href="/ris/favicon-6a8c9300a57abd.ico" integrity="sha384&#x2D;ha8ZUPvMinznM51Tau9AEsa6hvTfYCQhLoQNHZcvWghDWxEKr19lGpOoHH7Y&#x2B;8&#x2B;j"/>
 
 
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
 
 
     <link rel="manifest" href="manifest.json">
