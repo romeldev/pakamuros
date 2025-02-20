@@ -45,6 +45,11 @@
                         <v-chip x-small dark v-if="detalle.IdSubescala === 18" :color="getColorLPP(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 19" :color="getColorPIPP(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 20" :color="getColorTISS(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 21" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 22" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 23" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 24" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 25" class="primary">{{ detalle.nombreSubescala }}</v-chip>
                     </div>
 
                 </template>
@@ -74,6 +79,11 @@
                         <v-chip x-small dark v-if="detalle.IdSubescala === 19" :color="getColorPIPP(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
 
                         <v-chip x-small dark v-if="detalle.IdSubescala === 20" :color="getColorTISS(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 21" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 22" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 23" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 24" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 25" class="primary">{{ detalle.Puntaje }}</v-chip>
                     </div>
                 </template>
                 <!-- <template v-slot:[`item.Comentario`]="{ item }">
