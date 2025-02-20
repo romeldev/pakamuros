@@ -183,13 +183,6 @@
                     v-if="action === 'update-send'"
                     :disabled="loading"
                 >Modificar envío a HISMINSA</v-btn-->
-    
-                <!--v-chip label dark
-                    color="#00609A"
-                    v-if="action === 'preview'"
-                >
-                    Solo vista previa
-                </v-chip-->
             </v-card-actions>
         </v-card>
 

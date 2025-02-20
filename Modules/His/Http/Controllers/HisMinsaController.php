@@ -15,7 +15,7 @@ class HisMinsaController extends Controller
         try {
             //$periodo = ServicioHisMinsa::consultarPeriodo($his->FechaIngreso->format('Ymd'));
             //if($periodo['message'] == '1'){
-                $trama = $his->sendHis();
+                $trama = $his->trama();
                 $resp = ServicioHisMinsa::registrarAtencion($trama);
                 $response = $his->saveResponse($resp, $trama, 'R');  
                 return response()->json($response);
@@ -33,7 +33,6 @@ class HisMinsaController extends Controller
         try {
             $his = HisSend::find($request->Id);
             $trama = $his->tramaDelete();
-            //dd($trama);
             $resp = ServicioHisMinsa::eliminarAtencion($trama);
             $response = $his->saveResponse($resp, $trama, "E");  
             return response()->json($response);
@@ -66,6 +65,15 @@ class HisMinsaController extends Controller
             return response()->json($e->getMessage(),500);
         }
 
+    }
+
+    public function viewTrama(HisSend $his){
+        try {
+            $trama = $his->trama();
+            return response()->json($trama);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(),500);
+        }
     }
     
 }

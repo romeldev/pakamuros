@@ -29,6 +29,7 @@ Route::prefix('his')->group(function() {
 
     Route::get('buscar/atenciones', 'HisController@buscarAtenciones');
 
+
     Route::apiResource('/otra-actividad', 'OtraActividadController')->parameters([
         'otra-actividad' => 'otraActividad'
     ]);
@@ -47,6 +48,7 @@ Route::prefix('his')->group(function() {
         Route::get('listar-periodos', 'HisMinsaController@listarPeriodos');
         Route::get('consultar-periodo', 'HisMinsaController@consultarPeriodo');
         Route::post('delete', 'HisMinsaController@delete');
+        Route::get('view-trama/{his}', 'HisMinsaController@viewTrama');
     });
     
 

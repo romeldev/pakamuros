@@ -158,6 +158,12 @@
                     <v-chip x-small dark
                         :color="item.Estado.Color"
                     >{{item.Estado.Descripcion}}</v-chip>
+
+                    <v-btn icon small @click="$refs.ViewTrama.open(item.Id)" v-if="item.Estado.Id == '2'">
+                        <span class="mdi mdi-code-json"></span>
+                    </v-btn>
+                    
+
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -239,6 +245,7 @@
         <ListarPeriodosHis ref="ListarPeriodos" />
         <ConsultarPeriodoHis ref="ConsultarPeriodo" />
         <SeleccionarAtencion ref="SeleccionarAtencion" @selected="clickCrud('create', $event, null, meta )" />
+        <ViewTrama ref="ViewTrama" />
         <v-overlay :value="isSending" relative>
             <div>
                 <v-progress-circular indeterminate size="40" color="primary"></v-progress-circular>
@@ -253,13 +260,14 @@ import { mapState } from 'vuex'
 import ConsultarPeriodoHis from '../Common/ConsultarPeriodoHis.vue';
 import ListarPeriodosHis from '../Common/ListarPeriodosHis.vue';
 import SeleccionarAtencion from './SeleccionarAtencion.vue';
-
+import ViewTrama from './ViewTrama.vue';
 
 export default {
     components: {
         ListarPeriodosHis,
         ConsultarPeriodoHis,
         SeleccionarAtencion,
+        ViewTrama
     },
 
     data() {
@@ -471,7 +479,10 @@ export default {
                 if(data.codigo == '0000' && data.mensaje==''){
                     this.$toast("success", 'Envío exitoso, cita generada:'+data.idCita);
                     this.updateItem({action: 'edit', item: data.His})
-                }else this.$toast("info", data.mensaje);
+                }else{
+                    this.$toast("info", data.mensaje)
+                    console.log(JSON.stringify(data))
+                } 
 
             } catch (error) {
                 if(error.response && error.response.status == 422){

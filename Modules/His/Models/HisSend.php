@@ -12,15 +12,7 @@ class HisSend extends HisAtencion
 
     public function __construct(){
 
-        $this->codigoEstablecimiento = (String) param('DATOS_GENERALES.CODIGO_ESTABL_HIS'); //"99990001";
-    }
-
-    public function sendHis(){
-        //$this->codigoEstablecimiento = (String) ltrim(Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO'))->Codigo, '0');
-         //(String) param('DATOS_GENERALES.CODIGO_ESTABL_HIS');
-        $trama = $this->trama();
-
-        return $trama;
+        $this->codigoEstablecimiento = (String) /*param('DATOS_GENERALES.CODIGO_ESTABL_HIS'); //*/"99990001";
     }
 
     public function trama(){
@@ -71,8 +63,8 @@ class HisSend extends HisAtencion
         
         return[
             'fecAtencion' => (string) $this->FechaIngreso->format('Ymd'),
-            'idUPS' => (string) "303101", //FALTA
-            "codRenipress" => "4210", // BUSCAR ESTE DATO
+            'idUPS' => (string) /*optional($this->Servicio->Especialidad->UpsHis)->Codigo,*/ "303101", //FALTA
+            "codRenipress" => param('DATOS_GENERALES.COD RENAES'), //"4210", // BUSCAR ESTE DATO
             'idTurno' => (string) $this->Turno->Codigo,
             'idFinanciador' => (string )$this->IdFinanciamiento,
             'idTipCondEstab' => (string) $this->TipoCondicionALEstab->abrev, // NO OBLIGATORIO
@@ -252,6 +244,8 @@ class HisSend extends HisAtencion
             }
             $this->save();
             $response['His'] = new HisResource($this);
+        }else{
+            $response['trama'] = $trama;
         }
         
         return $response;
