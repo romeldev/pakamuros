@@ -19,7 +19,7 @@ Route::prefix('his')->group(function() {
         'atenciones-his' => 'his'
     ]);
 
-    Route::post('atenciones-his/{his}/send', 'HisController@send');
+    Route::post('atenciones-his/{his}/send', 'HisMinsaController@send');
     
     Route::post('registrar', 'HisController@registrar');
     Route::get('config', 'HisController@hisearAtencion');
@@ -44,8 +44,9 @@ Route::prefix('his')->group(function() {
 
     //Integracion minsa
     Route::prefix('HISMINSA')->group(function(){
-        Route::get('listar-periodos', 'HisController@listarPeriodos');
-        Route::get('consultar-periodo', 'HisController@consultarPeriodo');
+        Route::get('listar-periodos', 'HisMinsaController@listarPeriodos');
+        Route::get('consultar-periodo', 'HisMinsaController@consultarPeriodo');
+        Route::post('delete', 'HisMinsaController@delete');
     });
     
 

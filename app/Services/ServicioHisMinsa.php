@@ -12,29 +12,55 @@ class ServicioHisMinsa
 	{	
 		return Http::withHeaders([
 			'Content-Type' => 'application/json',
+			'username' => Parametro::findKey('HISMINSA.USERNAME'),//'usr_00004210',
+			'ipclient' => Parametro::findKey('HISMINSA.IPCLIENT'), //'190.119.93.164'
 		])->{$method}($URL, $trama);
 	}
 
-	public static function actualizarPaquete($trama)
+	public static function registrarAtencion($trama)
 	{
 		try {
-			$URL  = Parametro::findKey('HISMINSA.ACTUALIZARPAQUETE');
+			$URL  = Parametro::findKey('HISMINSA.REGISTRARATENCION');
 			$res = self::http($URL, 'POST', $trama);
 			$data = $res->json();
 			if($res->status()==200){
 				return [
-					'estado' => $data['estado'],
-					//'estado' => $data['estado'],
-					'descripcion' => $data['descripcion'],
-					'idCita' => $data['idCita'],
+					'codigo' => $data['codigo'],
+					'estado' => $data['data'][0]['estado'],
+					'mensaje' => $data['data'][0]['mensaje'],
+					'idCita' => $data['data'][0]['idCita'],
 				];
 			}else {
-				return [
-					'estado' => $data['estado'],
+
+				/*return [
+					'codigo' => $data['codigo'],
 					//'estado' => $data['estado'],
 					//'descripcion' => $data['descripcion'],
 					'code' => $res->status(),
 					'message' => $data['descripcion'] ?? 'Error ['.$res->status().']: \n'.$res->body(),
+				];*/
+			}
+		} catch (\Exception $e) {
+			return [
+				'estado' => 'ERROR',
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+		}
+	}
+
+	public static function eliminarAtencion($trama)
+	{
+		try {
+			$URL  = Parametro::findKey('HISMINSA.ELIMINARATENCION');
+			$res = self::http($URL, 'POST', $trama);
+			$data = $res->json();
+			if($res->status()==200){
+				return [
+					'codigo' => $data['codigo'],
+					'estado' => $data['data'][0]['estado'],
+					'mensaje' => $data['data'][0]['mensaje'],
+					'idCita' => $data['data'][0]['idCita'],
 				];
 			}
 		} catch (\Exception $e) {
