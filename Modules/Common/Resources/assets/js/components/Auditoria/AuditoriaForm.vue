@@ -1,27 +1,28 @@
 <template>
 
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="850" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="12" md="4">
                         <v-card outlined color="blue lighten-4">
                             <v-card-text>
                                 <v-icon left small>mdi-calendar</v-icon> {{ form.Fecha? $moment(form.Fecha).format('DD/MM/YYYY HH:mm'): '' }} <br>
                                 <v-icon left small>mdi-account</v-icon> {{ form.Empleado }} <br>
                                 <v-icon left small>mdi-monitor</v-icon> {{ form.NombrePc }} <br>
 
-                                Acción: {{ form.Accion }} <br>
-                                Tabla: {{ form.Tabla }} <br>
-                                Registro: {{ form.IdRegistro }} <br>
+                                <v-icon left small>mdi-gesture-tap-button</v-icon> Acción: {{ form.Accion }} <br>
+                                <v-icon left small>mdi-table</v-icon> Tabla: {{ form.Tabla }} <br>
+                                <v-icon left small>mdi-numeric</v-icon> Registro: {{ form.IdRegistro }} <br>
 
                                 <span v-if="form.Observaciones">
                                     Observaciones: {{ form.Observaciones }} <br>
@@ -29,7 +30,7 @@
                             </v-card-text>
                         </v-card>
                     </v-col>
-                    <v-col cols="12" sm="8">
+                    <v-col cols="12" sm="12" md="8">
                         <v-card outlined color="#2F2F2F" >
                             <v-card-text >
                                 <pre class="white--text" >{{ form.Payload }}</pre>

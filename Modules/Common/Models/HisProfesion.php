@@ -21,6 +21,7 @@ class HisProfesion  extends ModelBase
 
     protected $casts = [
         'IdColegio' => 'integer',
+        'IdProfesion' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)

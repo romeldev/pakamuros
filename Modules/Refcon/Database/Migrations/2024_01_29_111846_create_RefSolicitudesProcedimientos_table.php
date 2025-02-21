@@ -16,8 +16,7 @@ class CreateRefSolicitudesProcedimientosTable extends Migration
         Schema::create('RefSolicitudesProcedimientos', function (Blueprint $table) {
             $table->id('IdSolicitudProcedimientos');
             $table->foreignId('IdSolicitud')->constrained('RefSolicitudes', 'IdSolicitud')->onDelete('cascade');
-
-            $table->string('Codigo');
+            $table->string('Codigo', 8);
             $table->string('Grupo');
         });
     }

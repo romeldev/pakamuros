@@ -21,7 +21,7 @@ class CajaCajaRequest extends FormRequest
      */
     public function rules()
     {
-        $id = ($model = $this->route('cajaCaja'))? $model->IdCaja: 'NULL';
+        $id = ($model = $this->route('cajacaja'))? $model->IdCaja: 'NULL';
 
         $rules = [
             'Codigo' => 'required|string|unique:sigh.CajaCaja,Codigo,'.$id.',IdCaja',

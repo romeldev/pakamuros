@@ -20,7 +20,7 @@ class SolicitudTratamientoResource extends JsonResource
             'Cantidad' => $this->Cantidad,
             'Frecuencia' => $this->Frecuencia,
             'Periodo' => $this->Periodo,
-            'IdUnidadTiempo' => $this->IdUnidadTiempo,
+            'CodigoUnidad' => $this->CodigoUnidad,
             'CodigoDx' => $this->CodigoDx,
         ];
     }

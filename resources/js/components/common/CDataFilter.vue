@@ -8,13 +8,13 @@
                         {{ textTag }}
                     </v-chip>
 
-                    <template v-if="filter">
+                    <!-- <template v-if="filter">
                         <v-btn class="font-weight-bold font-custom control-label"
                             :color="seeMoreCmp ? 'error' : 'primary'" small text @click="clickSeeMore">
-                            <strong> {{ seeMoreCmp ? "- Ocultar" : "+ Ver filtros" }}
+                            <strong> {{ seeMoreCmp ? "- Filtros" : "+ Filtros" }}
                             </strong>
                         </v-btn>
-                    </template>
+                    </template> -->
                      <template>
                            <!-- <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
                             :loading="loading">
@@ -36,10 +36,17 @@
                     <slot name="crud">
                         <v-col cols="auto">
                             <!-- <v-spacer></v-spacer> -->
-                            <v-btn color="primary" small outlined @click="$emit('click:create')">
-                                <v-icon left>mdi-plus</v-icon>
-                                Nuevo
-                            </v-btn>
+                            <template v-if="$vuetify.breakpoint.xsOnly">
+                                <v-btn color="primary" dark fab style="width: 24px; height: 24px;" @click="$emit('click:create')">
+                                    <v-icon small>mdi-plus</v-icon>
+                                </v-btn>
+                            </template>
+                            <template v-else>
+                                <v-btn color="primary" small @click="$emit('click:create')">
+                                    <v-icon left>mdi-plus</v-icon>
+                                    Nuevo
+                                </v-btn>
+                            </template>
                         </v-col>
                     </slot>
                 </template>
@@ -48,7 +55,7 @@
         </legend>
 
         <template v-if="seeMoreCmp">
-            <v-row class="mt-2" dense>
+            <v-row dense>
                 <!-- <slot name="body.prepend">
                 </slot> -->
                 <!-- <slot name="date-filter">
@@ -60,9 +67,9 @@
                 <slot name="body.append">
                 </slot>
                 <template>
-                    <v-col cols="12"  md="1">
+                    <v-col cols="2" sm="2" md="1">
 
-                        <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR"
+                        <v-btn color="primary" @click="$emit('click:search')" fab small title="BUSCAR"
                             :loading="loading" >
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
@@ -97,7 +104,8 @@ export default {
     computed: {
         seeMoreCmp: {
             get() {
-                return this.isNotNull(this.value) ? this.value : this.seeMore;
+                // return this.isNotNull(this.value) ? this.value : this.seeMore;
+                return true;
             },
             set(value) {
                 this.seeMore = value;

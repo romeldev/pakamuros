@@ -1,6 +1,6 @@
 @extends('hospitalizacion::zebra.brazalete')
     @php
-        $logoHospital = logoHospital('base64'); 
+        $logoHospital = logoHospital('base64');
     @endphp
 @section('content')
     <div class="pl-67 pt-2">
@@ -9,24 +9,24 @@
                 <tr>
                     <td>
                         <div class="content-size">
-                            <svg viewBox="0 0 220 50">
+                            <svg viewBox="0 0 220 65">
                                 <text>
                                     <tspan x="10" y="10" font-size="10">{{ $data['paciente_text'] }}</tspan>
-                                    <tspan x="10" y="20" font-size="10">{{ $data['doc_text'] }}</tspan>
-                                    <tspan x="10" y="30" font-size="10">SEXO: {{ $data['sexo'] }}</tspan>
-                                    <tspan x="10" y="40" font-size="10">F.NAC {{ $data['fechaNacimiento'] }}
+                                    <tspan x="10" y="20" font-size="10">HC: {{ $data['nroDoc'] }}</tspan>
+                                    <tspan x="10" y="30" font-size="10">SEXO : {{ $data['sexo'] }}</tspan>
+                                    <tspan x="10" y="40" font-size="10">F.NAC: {{ $data['fechaNacimiento'] }}
                                     </tspan>
-                                    <tspan x="10" y="50" font-size="10">F.ING
+                                    <tspan x="10" y="50" font-size="10">F.ING :
                                         {{ $data['fechaHoraIngreso'] }}
                                     </tspan>
-                                    <tspan x="10" y="60" font-size="10">
+                                    <tspan x="7" y="60" font-size="10">
                                         {{ trim(strtoupper($data['servicio'])) }}
                                     </tspan>
                                 </text>
-                                <text>
-                                    <tspan x="100" y="30" font-size="10">{{ $data['edad_text'] }}</tspan>
+                                {{-- <text>
+                                    <tspan x="100" y="30" font-size="10">HC: {{ $data['nroDoc'] }}</tspan>
                                     <tspan x="100" y="40" font-size="10">HC {{ $data['hc'] }}</tspan>
-                                </text>
+                                </text> --}}
                             </svg>
                         </div>
                     </td>

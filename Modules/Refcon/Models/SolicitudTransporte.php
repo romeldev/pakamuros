@@ -14,12 +14,15 @@ class SolicitudTransporte extends ModelBase {
 
     protected $fillable = [
         'IdSolicitud',
-        'IdTipoTransporte',
+        'CodigoTipoTransporte',
     ];
 
     protected $casts = [
         'IdSolicitud' => 'integer',
-        'IdTipoTransporte' => 'integer',
     ];
-}
 
+    public function tipoTransporte()
+    {
+        return $this->belongsTo(TipoTransporte::class, 'CodigoTipoTransporte', 'Codigo')->withDefault();
+    }
+}

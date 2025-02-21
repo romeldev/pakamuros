@@ -18,6 +18,16 @@ class IntegracionFacturacionFarmaciaController extends Controller
     {
         //        $idCajaComprobantePago              = 1109;
         $objComprobante = CajaComprobantePago::find($idCajaComprobantePago);
+        $datosAdicales = $objComprobante->datoAdicional;
+        if ($datosAdicales){
+            $factDocIdReceptor = $datosAdicales->fact_doc_id_receptor;
+            $nroDocReceptor = $datosAdicales->nro_doc_receptor;
+            $razonSocialReceptor = $datosAdicales->razon_social_receptor;
+        }else{
+            $factDocIdReceptor = !empty($objComprobante->RUC) ? "6" : (!empty($objComprobante->IdPaciente) ? "1" : "0");
+            $nroDocReceptor = $objComprobante->numDocRaw;
+            $razonSocialReceptor = $objComprobante->RazonSocial;
+        }
 
         if (empty($objComprobante)) {
             throw new \Exception("No se ha encontrado el comprobante con el ID $idCajaComprobantePago");
@@ -40,9 +50,9 @@ class IntegracionFacturacionFarmaciaController extends Controller
         // DATOS DEL PACIENTE
         $cliente = array();
         $datosAdicales = $objComprobante->datoAdicional;
-        $cliente["codigo_tipo_documento_identidad"] = $datosAdicales->fact_doc_id_receptor;
-        $cliente["numero_documento"] = $datosAdicales->nro_doc_receptor;
-        $cliente["apellidos_y_nombres_o_razon_social"] =  $datosAdicales->razon_social_receptor;
+        $cliente["codigo_tipo_documento_identidad"] =  $factDocIdReceptor;
+        $cliente["numero_documento"] = $nroDocReceptor;
+        $cliente["apellidos_y_nombres_o_razon_social"] =  $razonSocialReceptor;
         $cliente["codigo_pais"] = "PE";
         $cliente["ugibeo"] = "60801";
         $cliente["telefono"] = null;
@@ -50,8 +60,8 @@ class IntegracionFacturacionFarmaciaController extends Controller
         $cliente["correo_electronico"] = null;
 
         //RUC
-        if ($datosAdicales->fact_doc_id_receptor === '6') {
-            $objProveedor = needle(Proveedor::where('Ruc', $datosAdicales->nro_doc_receptor)->first());
+        if ($factDocIdReceptor === '6') {
+            $objProveedor = needle(Proveedor::where('Ruc', $nroDocReceptor)->first());
             $cliente["direccion"] = $objProveedor->direccion;
             $cliente["correo_electronico"] = $objProveedor->email;
         }

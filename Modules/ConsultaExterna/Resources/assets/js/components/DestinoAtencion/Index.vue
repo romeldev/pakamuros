@@ -1,162 +1,155 @@
 <template>
-    <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-        </v-card-subtitle>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text>
-            <!-- Editable {{  !readonly  }} -->
-            <v-row>
-                <v-col cols="12" sm="6">
-                    <v-text-field dense outlined type="datetime-local" label="Fecha" v-model="form.FechaHoraEgreso"
-                        hide-details="auto" :error="form.errors.has('FechaHoraEgreso')"
-                        :error-messages="form.errors.get('FechaHoraEgreso')" :readonly="readonly"></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-select dense outlined :items="destinosAtencionPorTipoServicio" label="Destino"
-                        v-model="form.IdDestinoAtencion" hide-details="auto"
-                        :error="form.errors.has('IdDestinoAtencion')"
-                        :error-messages="form.errors.get('IdDestinoAtencion')" @change="changeDestino"
-                        :readonly="readonly"></v-select>
-                </v-col>
-                <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion === 60">
-                    <v-text-field dense outlined type="date" label="Proxima Cita" v-model="form.ProximaCita"
-                        hide-details="auto" :error="form.errors.has('ProximaCita')"
-                        :error-messages="form.errors.get('ProximaCita')" :readonly="readonly"></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-select dense outlined :clearable="!form.IdReferencia" :items="tiposReferencia"
-                        label="Tipo de referencia" v-model="form.IdTipoReferencia" hide-details="auto"
-                        :error="form.errors.has('IdTipoReferencia')"
-                        :error-messages="form.errors.get('IdTipoReferencia')" @change="changeTipoReferencia"
-                        :disabled="!enableReferencia" :readonly="readonly"></v-select>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-text-field dense outlined label="N° Referencia" v-model="form.NroReferencia" hide-details="auto"
-                        :error="form.errors.has('NroReferencia')" :error-messages="form.errors.get('NroReferencia')"
-                        :disabled="!enableReferencia" :readonly="readonly"></v-text-field>
-                </v-col>
-                <v-col cols="12">
-                    <select-establecimiento dense outlined ref="SelectEstablecimiento"
-                        :label="`Estab. Referencia ${form.IdEstablecimiento || ''}`" v-model="form.IdEstablecimiento"
-                        hide-details="auto" :error="form.errors.has('IdEstablecimiento')"
-                        :error-messages="form.errors.get('IdEstablecimiento')" :IdTipoReferencia="form.IdTipoReferencia"
-                        :disabled="!enableReferencia" :readonly="readonly"></select-establecimiento>
-                </v-col>
-                <v-col cols="12">
-                    <v-textarea dense outlined rows="2" label="Observaciones" v-model="form.Observaciones"
-                        hide-details="auto" :error="form.errors.has('Observaciones')"
-                        :error-messages="form.errors.get('Observaciones')" :readonly="readonly"></v-textarea>
-                </v-col>
-            </v-row>
-        </v-card-text>
-        <v-card-actions>
-
-            <BtnFormatoCe />
-            <!-- <div>
-                <v-btn small title="Firmar historia">
-                    <v-icon left color="red">mdi-draw</v-icon>
-                    FIRMAR HISTORIA
+    <div>
+        <v-card outlined>
+            <v-card-subtitle class="d-flex py-2">
+                <v-icon left>{{ icon }}</v-icon>
+                <b class="mt-1">{{ title }}</b>
+            </v-card-subtitle>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text>
+                <v-row>
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Fecha"
+                            v-model="form.FechaHoraEgreso"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaHoraEgreso')"
+                            :error-messages="form.errors.get('FechaHoraEgreso')"
+                            :readonly="readonly"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-select dense outlined
+                            :items="_destinos"
+                            label="Destino"
+                            v-model="form.IdDestinoAtencion"
+                            hide-details="auto"
+                            :error="form.errors.has('IdDestinoAtencion')"
+                            :error-messages="form.errors.get('IdDestinoAtencion')"
+                            @change="changeDestino"
+                            :readonly="readonly"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion === 60">
+                        <v-text-field dense outlined
+                            type="date"
+                            label="Proxima Cita"
+                            v-model="form.ProximaCita"
+                            hide-details="auto"
+                            :error="form.errors.has('ProximaCita')"
+                            :error-messages="form.errors.get('ProximaCita')"
+                            :readonly="readonly"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-select dense outlined
+                            :clearable="!form.IdReferencia"
+                            :items="tiposReferencia"
+                            label="Tipo de referencia"
+                            v-model="form.IdTipoReferencia"
+                            hide-details="auto"
+                            :error="form.errors.has('IdTipoReferencia')"
+                            :error-messages="form.errors.get('IdTipoReferencia')"
+                            readonly
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            label="N° Referencia"
+                            v-model="form.NroReferencia"
+                            hide-details="auto"
+                            :error="form.errors.has('NroReferencia')"
+                            :error-messages="form.errors.get('NroReferencia')"
+                            readonly
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12">
+                        <select-establecimiento dense outlined
+                            ref="SelectEstablecimiento"
+                            :label="`Estab. Referencia ${form.IdEstablecimiento || ''}`" v-model="form.IdEstablecimiento"
+                            hide-details="auto"
+                            :error="form.errors.has('IdEstablecimiento')"
+                            :error-messages="form.errors.get('IdEstablecimiento')"
+                            :IdTipoReferencia="form.IdTipoReferencia"
+                            readonly
+                        ></select-establecimiento>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-select dense outlined
+                            :items="_condicionesAlta"
+                            label="Condición del paciente"
+                            v-model="form.IdCondicionAlta"
+                            hide-details="auto"
+                            :error="form.errors.has('IdCondicionAlta')"
+                            :error-messages="form.errors.get('IdCondicionAlta')"
+                            :readonly="readonly"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-textarea
+                            dense outlined
+                            rows="2"
+                            label="Observaciones"
+                            v-model="form.Observaciones"
+                            hide-details="auto"
+                            :error="form.errors.has('Observaciones')"
+                            :error-messages="form.errors.get('Observaciones')"
+                            :readonly="readonly"
+                        ></v-textarea>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+            <v-card-actions>
+                <BtnFormatoCe />
+                
+                <v-spacer></v-spacer>
+                <v-btn
+                    @click="onDelete()"
+                    :loading="deleting"
+                    v-if="form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
+                    color="error">
+                    Anular
                 </v-btn>
-                <v-btn small>
-                    <v-icon left color="orange">mdi-file-lock-open</v-icon>
-                    VER HISTORIA
+    
+                <v-btn
+                    @click="onSave()"
+                    :loading="saving"
+                    v-if="!form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
+                    color="primary">
+                    Guardar
                 </v-btn>
-            </div> -->
-
-            <!-- Genera Referencia -->
-            <!-- <div v-if="form.TieneEgreso && esSis && enableReferencia">
-                <v-btn small color="#339DBF" dark
-                    @click="openReferenciaForm()"
-                    v-if="!form.IdReferencia"
-                    title="Generar Referencia"
-                >
-                    <v-icon left>mdi-auto-fix</v-icon>
-                    1. Referencia
+            </v-card-actions>
+    
+            <v-card-actions v-if="form.IdDestinoAtencion == 11">
+                <v-btn text outlined color="primary" @click="openHospForm()" :loading="saving" >
+                    HOSPITALIZAR
                 </v-btn>
-                <v-btn small color="#339DBF" dark @click="openReferenciaForm('show', { IdReferencia: form.IdReferencia })"
-                    v-else title="Ver Referencia">
-                    <v-icon left>mdi-eye</v-icon>
-                    1. Referencia
-                </v-btn>
-            </div> -->
-
-            <!-- Genera Fua -->
-            <!-- <div v-if="form.TieneEgreso && esSis && enableReferencia" class="ml-3">
-                <v-btn small color="#005B8C" dark
-                    @click="openFuaForm({ action: 'create', item: { IdAtencion: Atencion.IdAtencion } })"
-                    v-if="!Atencion.IdFua" title="Generar FUA">
-                    <v-icon left>mdi-auto-fix</v-icon>
-                    2. FUA
-                </v-btn>
-                <v-btn small color="#005B8C" dark @click="openFuaForm({ action: 'edit', item: { IdFua: Atencion.IdFua } })"
-                    v-else title="Ver FUA">
-                    <v-icon left>mdi-eye</v-icon>
-                    2. FUA
-                </v-btn>
-            </div> -->
-
-            <v-spacer></v-spacer>
-            <v-btn
-                @click="onDelete()"
-                :loading="deleting"
-                v-if="form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
-                color="error">
-                Anular
-            </v-btn>
-
-            <v-btn
-                @click="onSave()" 
-                :loading="saving"
-                v-if="!form.TieneEgreso && $user().IdMedico === Atencion.IdMedicoIngreso"
-                color="primary">
-                Guardar
-            </v-btn>
-
-            <!-- <v-btn text small @click="onSave()" :loading="saving" :disabled="readonly"
-                :color="form.TieneEgreso ? 'success' : 'primary'">
-                {{ form.TieneEgreso ? 'Actualizar' : 'Guardar' }}
-            </v-btn> -->
-        </v-card-actions>
-
-        <v-card-actions v-if="form.IdDestinoAtencion == 11">
-            <!-- <v-spacer /> -->
-            <v-btn text color="primary" @click="openHospForm()" :loading="saving" >
-                HOSPITALIZAR
-            </v-btn>
-        </v-card-actions>
-
-        <span v-if="form.errors.has('Diagnosticos')" class="text-caption red--text ml-3 font-weight-bold">{{
-                form.errors.get('Diagnosticos') }}</span>
-
-        <FuaForm ref="FuaForm" @submited="handleFuaForm" />
-
-
-        <ReferenciaForm ref="ReferenciaForm" @submited="handleReferenciaForm" />
-        <SolicitudHospForm apiResource="hospitalizacion/solicitud" ref="frmRef"></SolicitudHospForm>
-    </v-card>
+            </v-card-actions>
+    
+            <span v-if="form.errors.has('Diagnosticos')" class="text-caption red--text ml-3 font-weight-bold">{{
+                    form.errors.get('Diagnosticos') }}</span>
+    
+            <SolicitudHospForm ref="frmRef"></SolicitudHospForm>
+        </v-card>
+    </div>
 </template>
 
 <script>
 import { mapState } from 'vuex'
 import SelectEstablecimiento from '@moduleCommon/components/Select/SelectEstablecimiento.vue'
 
-import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
 
 // ReferenciaForm
-import ReferenciaForm from '@moduleRefcon/components/Referencia/ReferenciaForm'
 import SolicitudHospForm from "@moduleCommon/components/SolicitudHosp/SolicitudHospForm.vue";
 
-import BtnFormatoCe from './BtnFormatoCe.vue';
+import BtnFormatoCe from '../Egreso/BtnFormatoCe.vue';
 
 export default {
     components: {
         SelectEstablecimiento,
-        FuaForm,
-        ReferenciaForm,
         SolicitudHospForm,
-        BtnFormatoCe
+        BtnFormatoCe,
     },
 
     props: {
@@ -182,6 +175,7 @@ export default {
                 Observaciones: null,
                 ProximaCita: null,
                 IdReferencia: null,
+                IdCondicionAlta: null,
             }),
 
             tiposReferencia: [
@@ -234,63 +228,31 @@ export default {
         ...mapState({
             destinosAtencion: (state) => state.repo.maestras.destinosAtencion,
             servicios: (state) => state.repo.maestras.servicios,
+            condicionesAlta: (state) => state.repo.maestras.condicionesAlta,
         }),
 
-        destinosAtencionPorTipoServicio() {
+        _destinos() {
             return this.destinosAtencion.filter((item) => item.IdTipoServicio == 1)
         },
 
-        enableReferencia() {
-            const destino = this.destinosAtencionPorTipoServicio.find(x => x.IdDestinoAtencion == this.form.IdDestinoAtencion) || {}
-            return destino.Codigo == 'R' || destino.Codigo == 'C'
+        _destinosAtencion() {
+            return this.destinosAtencion.find(x => x.IdDestinoAtencion == this.form.IdDestinoAtencion) || {}
         },
 
-        esSis() {
-            return this.Atencion.IdFuenteFinanciamiento == 3
-        }
+        _condicionesAlta() {
+            if(this._destinosAtencion.Codigo === 'C') {
+                return this.condicionesAlta.filter(x => x.CodigoContrareferencia)
+            }else if (this._destinosAtencion.Codigo === 'R') {
+                return this.condicionesAlta.filter(x => x.CodigoReferencia)
+            }else {
+                return this.condicionesAlta
+            }
+        },
     },
 
     methods: {
-        openReferenciaForm(action = 'create', item = null) {
-            this.$refs.ReferenciaForm.open({ action, item })
-
-            if (action === 'create') {
-                this.$refs.ReferenciaForm.formSearch.NumeroCuenta = this.Atencion.IdCuenta
-                this.$refs.ReferenciaForm.buscarCuenta()
-            }
-        },
-
-        handleReferenciaForm({ action, item }) {
-            // console.log('handleReferenciaForm', data)
-            if (action === 'create') {
-                this.form.IdReferencia = item.IdReferencia
-                this.form.IdTipoReferencia = 1 // minsa
-                this.form.IdEstablecimiento = item.IdEstabDestino
-                this.form.NroReferencia = item.Numero
-
-                this.$refs.SelectEstablecimiento.findAndSelect(this.form.IdEstablecimiento, this.form.IdTipoReferencia)
-            }
-        },
-
-        openFuaForm({ action, item }) {
-            this.$refs.FuaForm.open({ action, item })
-        },
-
-        handleFuaForm({ action, item }) {
-            this.$store.commit('externa/atencion/SET_ID_FUA', item.IdFua)
-        },
-
-        changeTipoReferencia() {
-            this.form.IdEstablecimiento = null
-            this.form.NroReferencia = null
-        },
-
         changeDestino() {
-            if (this.enableReferencia == false) {
-                this.form.IdTipoReferencia = null
-                this.form.IdEstablecimiento = null
-                this.form.NroReferencia = null
-            }
+            this.form.IdCondicionAlta = null
         },
 
         async onSave() {
@@ -299,11 +261,7 @@ export default {
                 const { data } = await this.form.put(`/externa/atenciones/${this.Atencion.IdAtencion}/egreso`)
                 this.$store.commit('externa/atencion/SET_EGRESO', data.data)
                 this.$toast('success', 'Datos del egreso guardados!')
-
-
-                //servicio genera fua en el buzon
-                this.sugerirGenerarFua()
-
+                this.$emit('submited', {action: 'create' })
             } catch (error) {
                 if (error.response?.status != 422) {
                     console.error(error.message)
@@ -311,20 +269,6 @@ export default {
                 }
             } finally {
                 this.saving = false
-            }
-        },
-
-        sugerirGenerarFua() {
-            const servicioActual = this.servicios.find(x => x.IdServicio == this.Atencion.IdServicioIngreso)
-            const esSis = this.Atencion.IdFuenteFinanciamiento == 3
-            const generaFuaEnBuzon = servicioActual?.GeneraFuaEnBuzon==true
-
-            if(esSis && !generaFuaEnBuzon) {
-                if(this.Atencion.IdFua==null) {
-                    this.$refs.FuaForm.open({action: 'create', item: {IdAtenciones: [this.Atencion.IdAtencion]}})
-                }else {
-                    this.$refs.FuaForm.open({action: 'edit', item: {IdFua: this.Atencion.IdFua}})
-                }
             }
         },
 
@@ -342,9 +286,25 @@ export default {
                     value: null
                 })
 
+
+                this.$emit('submited', {action: 'delete' })
             } catch (error) {
-                if (error.response?.status != 422) {
-                    console.error(error.message)
+                if (error.response?.status === 422) {
+                    const errors = error.response.data.errors
+
+                    var html = '';
+                    Object.keys(errors).forEach(key => {
+                        var ul = `<ul><b>${key}:</b>`;
+
+                        errors[key].forEach(value => {
+                            ul += `<li>${value}</li>`;
+                        });
+
+                        html += ul + '</ul>';
+                    })
+
+                    this.$toast('error', html)
+                }else {
                     this.$toast('error', 'Ocurrió un error al revertir el egreso')
                 }
             } finally {
@@ -353,7 +313,9 @@ export default {
         },
         async openHospForm(){
             await this.$refs.frmRef.openForm({action: 'create'})
-            this.$refs.frmRef.setCuentaAndSearch(this.Atencion.IdCuenta)
+            this.$refs.frmRef.form.IdCuenta = this.Atencion.IdCuenta;
+            await this.$nextTick();
+            this.$refs.frmRef.searchCuenta();
         }
     }
 }

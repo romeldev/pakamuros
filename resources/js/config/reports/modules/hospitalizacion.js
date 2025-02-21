@@ -13,7 +13,7 @@ export default {
         },
         {
             icon: "mdi-file-document",
-            title: "Cuentas sin Cod. Prestación",
+            title: "Cuentas sin Código de Prestación",
             to: {
                 name: "hospitalizacion.reporte.cuentas_sin_codigo_prestacion",
             },

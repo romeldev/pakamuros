@@ -32,6 +32,7 @@ class Prueba extends ModelBase
         'CodigoInterno',
         'IdPlantilla',
         'FechaCreacion',
+        'Resultado',
     ];
 
     protected $casts = [
@@ -65,6 +66,25 @@ class Prueba extends ModelBase
         if ($this->plantilla && count($this->plantilla->ValRefDet) > 0) return true;
         return false;
     }
+
+    public function getResultadoAttribute($value)
+    {
+        return $value ? trim($value) : null;
+    }
+
+    protected $appends = ['valor_referencia', 'color_resultado'];
+
+    public function getValorReferenciaAttribute()
+    {
+        return $this->valorReferencialFormateado();
+    }
+
+    public function getColorResultadoAttribute()
+    {
+        return $this->validarResultado($this->paciente ?? null);
+    }
+
+
 
     public function validarResultado($paciente)
     {
@@ -111,7 +131,7 @@ class Prueba extends ModelBase
         return $clss;
     }
 
-    private function switchValidarRes($tipValRef, $result, $min, $max)
+    public function switchValidarRes($tipValRef, $result, $min, $max) // cambie private por public 
     {
         $clss = "black--text";
         switch ($tipValRef) {

@@ -5,6 +5,10 @@ namespace Modules\Refcon\Models;
 use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Carbon\Carbon;
+use Modules\Refcon\Models\Maestro\Documento;
+use Modules\Refcon\Models\Maestro\Especialidad;
+use Modules\Refcon\Models\Maestro\Estado;
+use Modules\Refcon\Models\Maestro\Upss;
 
 class ConsultaRefcon extends ModelBase
 {
@@ -21,22 +25,18 @@ class ConsultaRefcon extends ModelBase
         'IdReferencia',
         'NumeroReferencia',
         'FechaEnvio',
-        'CodigoUpsOrigen',
-        // 'DescUpsOrigen',
-        'CodigoUpsDestino',
-        // 'DescUpsDestino',
-        'CodigoEstablecimientoOrigen',
-        // 'EstablecimientoOrigen',
-        'IdTipoDocumento',
+        'CodigoUpssOrigen',
+        'CodigoUpssDestino',
+        'CodigoIpressOrigen',
+        'CodigoDocumento',
         'NumeroDocumento',
         'CodigoEspecialidad',
-        // 'Especialidad',
     ];
 
     protected $casts = [
         'IdEstado' => 'integer',
         'fechaEnvio' => 'datetime',
-        'IdTipoDocumento' => 'integer',
+        'CodigoDocumento' => 'integer',
     ];
 
 
@@ -45,43 +45,62 @@ class ConsultaRefcon extends ModelBase
         $model = new self();
         $model->apiData = $data;
 
-        $model->IdEstado = (int) $data['codigoEstado'];
-        // $model->estado = $data['estado'];
-        $model->IdReferencia = (int) $data['idReferencia'];
+        // "codigoEstado" => "8"                            // OK
+        // "estado" => "CONTRAREFERIDO"                     // AUTO
+        // "idReferencia" => "5436140"                      // OK
+        // "numeroReferencia" => "4212-01160"               // OK
+        // "fechaEnvio" => "12-07-2021"                     // OK
+        // "upsOrigen" => "220000"                          // OK
+        // "descUpsOrigen" => "CONSULTA EXTERNA"            // AUTO
+        // "upsDestino" => "220000"                         // OK
+        // "descUpsDestino" => "CONSULTA EXTERNA"           // AUTO
+        // "codigoEstablecimientoOrigen" => "4212"          // OK
+        // "establecimientoOrigen" => "MAGLLANAL"           // AUTO
+        // "tipoDocumento" => "1"                           // OK
+        // "numeroDocumento" => "43758643"                  // OK
+        // "codigoEspecialidad" => "1-0070"                 // OK
+        // "especialidad" => "TRAUMATOLOGÍA Y ORTOPEDIA"    // AUTO
+
+        $model->IdEstado = $data['codigoEstado'];
+        $model->IdReferencia = $data['idReferencia'];
         $model->NumeroReferencia = $data['numeroReferencia'];
         $model->FechaEnvio = Carbon::createFromFormat('d-m-Y', $data['fechaEnvio']);
-        $model->CodigoUpsOrigen = $data['upsOrigen'];
-        // $model->descUpsOrigen = $data['descUpsOrigen'];
-        $model->CodigoUpsDestino = $data['upsDestino'];
-        // $model->descUpsDestino = $data['descUpsDestino'];
-        $model->CodigoEstabOrigen = fill($data['codigoEstablecimientoOrigen'], '0', 5);
-        // $model->establecimientoOrigen = $data['establecimientoOrigen'];
-        $model->IdTipoDocumento = (int) $data['tipoDocumento'];
+        $model->CodigoUpssOrigen = $data['upsOrigen'];
+        $model->CodigoUpssDestino = $data['upsDestino'];
+        $model->CodigoIpressOrigen = fill($data['codigoEstablecimientoOrigen'], '0', 8);
+        $model->CodigoDocumento = $data['tipoDocumento'];
         $model->NumeroDocumento = $data['numeroDocumento'];
         $model->CodigoEspecialidad = $data['codigoEspecialidad'];
-        // $model->especialidad = $data['especialidad'];
+
+        // dd([
+        //     'UpssOrigen' => $model->UpssOrigen->Descripcion,
+        //     'UpssDestino' => $model->UpssDestino->Descripcion,
+        //     'IpressOrigen' => $model->IpressOrigen->Nombre,
+        //     'Documento' => $model->Documento->Descripcion,
+        //     'Especialidad' => $model->Especialidad->Descripcion,
+        // ]);
 
         return $model;
     }
 
     public function estado()
     {
-        return $this->belongsTo(EstadoSolicitud::class, 'IdEstado', 'IdEstado')->withDefault();
+        return $this->belongsTo(Estado::class, 'IdEstado', 'IdEstado')->withDefault();
     }
 
-    public function upsOrigen()
+    public function upssOrigen()
     {
-        return $this->belongsTo(Ups::class, 'CodigoUpsOrigen', 'Codigo')->withDefault();
+        return $this->belongsTo(Upss::class, 'CodigoUpssOrigen', 'Codigo')->withDefault();
     }
 
-    public function upsDestino()
+    public function upssDestino()
     {
-        return $this->belongsTo(Ups::class, 'CodigoUpsDestino', 'Codigo')->withDefault();
+        return $this->belongsTo(Upss::class, 'CodigoUpssDestino', 'Codigo')->withDefault();
     }
 
-    public function estabOrigen()
+    public function ipressOrigen()
     {
-        return $this->belongsTo(Establecimiento::class, 'CodigoEstabOrigen', 'Codigo')->withDefault();
+        return $this->belongsTo(Establecimiento::class, 'CodigoIpressOrigen', 'CodigoSusalud')->withDefault();
     }
 
     public function especialidad()
@@ -89,8 +108,8 @@ class ConsultaRefcon extends ModelBase
         return $this->belongsTo(Especialidad::class, 'CodigoEspecialidad', 'Codigo')->withDefault();
     }
 
-    public function tipoDocumento()
+    public function documento()
     {
-        return $this->belongsTo(TipoDocumento::class, 'IdTipoDocumento', 'IdTipoDocumento')->withDefault();
+        return $this->belongsTo(Documento::class, 'CodigoDocumento', 'Codigo')->withDefault();
     }
 }

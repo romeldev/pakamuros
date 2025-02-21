@@ -249,7 +249,7 @@ export default {
             var baseUrl = window.location.origin;
             let url = `${baseUrl}/emergencia/triajes/${IdTriaje}/ficha?format=${format}`
             let printName = null
-            
+
             // TRIAJE ADULTO
             if( this.ingreso.IdServicioTriaje === 1359 ) {
                 printName = `emergencia.triaje2`

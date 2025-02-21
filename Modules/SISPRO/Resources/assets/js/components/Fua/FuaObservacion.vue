@@ -14,9 +14,9 @@
                         hide-details="auto"
                         :error="form.errors.has('Observacion')"
                         :error-messages="form.errors.get('Observacion')"
-                        maxlength="250"
-                        counter
+                        maxlength="250" counter
                         :readonly="readonly"
+                        :clearable="clearable"
                     ></v-textarea>
                 </v-col>
             </v-row>
@@ -29,8 +29,9 @@ export default {
     props: {
         form: { type: Object },
         readonly: { type: Boolean, default: false },
+        clearable: { type: Boolean, default: false },
     },
-    
+
     data() {
         return {
             icon: 'mdi-eye',

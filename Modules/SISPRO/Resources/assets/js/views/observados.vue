@@ -1,6 +1,6 @@
 <template>
     <div>
-        <ObservadosFua class="ma-3" />
+        <ObservadosFua/>
     </div>
 </template>
 

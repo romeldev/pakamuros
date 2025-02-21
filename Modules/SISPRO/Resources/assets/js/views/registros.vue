@@ -1,6 +1,6 @@
 <template>
     <div>
-        <RegistrosFua class="ma-3" />
+        <RegistrosFua/>
     </div>
 </template>
 

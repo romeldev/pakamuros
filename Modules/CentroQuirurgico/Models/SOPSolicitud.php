@@ -13,17 +13,19 @@ use App\Models\SisFiliacion;
 use App\SIGH\Models\Common\Atencion as AtencionMaster;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Firma\Models\Doc;
+use Modules\Reporte\Traits\ReporteSop;
 
 class SOPSolicitud extends Model
 {
-
+    use ReporteSop;
     protected $dateFormat = "d-m-Y H:i:s";
     protected $table = 'cqx_solicitud_sala_operaciones';
 
     protected $fillable = [
         'usuario_id',
         'especialista_id',
-        'asistente_id',
+        // 'asistente_id',
         'paciente_id',
         'servicio_id',
         'atencion_id',
@@ -60,35 +62,22 @@ class SOPSolicitud extends Model
         'tipo_edad_id'    => 'integer',
         'orden_hosp_id'   => 'integer',
         'fecha_estimada_qx' => 'datetime',
+        'hemoglobina'       => 'object',
+        'grupo_sanguineo'   => 'object',
+        'factor_rh'         => 'object',
     ];
-
-    // public function setTiempoOperatorioAttribute($value)
-    // {
-    //     //convert time to integer
-    //     $parts = explode(':', $value);
-    //     $value = (int) $parts[0] * 60 + (int) $parts[1];
-    //     $this->attributes['tiempo_operatorio'] = $value;
-    // }
-
-    // public function getTiempoOperatorioAttribute($value)
-    // {
-    //     //convert integer to time
-    //     $hours = floor($value / 60);
-    //     $minutes = ($value % 60);
-    //     return sprintf("%02d:%02d", $hours, $minutes);
-    // }
 
     public function getTipoCirugiaAttribute()
     {
-        if($this->es_emergencia===true){
+        if ($this->es_emergencia === true) {
             return 'EMER';
         }
 
-        if($this->es_emergencia===false){
+        if ($this->es_emergencia === false) {
             return 'ELECT';
         }
 
-        if($this->es_emergencia===null){
+        if ($this->es_emergencia === null) {
             return 'DIAP';
         }
     }
@@ -115,6 +104,21 @@ class SOPSolicitud extends Model
     {
         //confer hours to minutes
         $this->attributes['tiempo_operatorio'] = (float) $value * 60;
+    }
+
+    public function setHemoglobinaAttribute($value)
+    {
+        $this->attributes['hemoglobina'] = is_null($value) ? null : json_encode($value);
+    }
+
+    public function setGrupoSanguineoAttribute($value)
+    {
+        $this->attributes['grupo_sanguineo'] = is_null($value) ? null : json_encode($value);
+    }
+
+    public function setFactorRHAttribute($value)
+    {
+        $this->attributes['factor_rh'] = is_null($value) ? null : json_encode($value);
     }
 
     public function getTiempoOperatorioAttribute($value)
@@ -186,11 +190,6 @@ class SOPSolicitud extends Model
         return $this->belongsTo(User::class, 'especialista_id');
     }
 
-    // public function asistente()
-    // {
-    //     return $this->belongsTo(User::class, 'asistente_id');
-    // }
-
     public function asistentes()
     {
         $database = $this->getConnection()->getDatabaseName();
@@ -212,12 +211,86 @@ class SOPSolicitud extends Model
         return $this->belongsTo(SisFiliacion::class, 'IdSiaSis', 'idSiaSis');
     }
 
-    public function estado(){
+    public function estado()
+    {
         return $this->belongsTo(SOPSEstado::class, 'estado_id');
     }
 
     public function usuario()
     {
         return $this->belongsTo(User::class, 'usuario_id');
+    }
+
+    public function firma()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'id')
+            ->where('TipoReporte', Doc::SOLICITUD_SOP)
+            ->withDefault(['TipoReporte' => Doc::SOLICITUD_SOP]);
+    }
+
+    public function saveData($data): Self
+    {
+        $this->usuario_id = $data['UsuarioId'] ?? auth()->id();
+        $this->especialista_id = $data['EspecialistaId'];
+        $this->paciente_id = $data['PacienteId'];
+        $this->servicio_id = $data['ServicioId'];
+        $this->atencion_id = $data['AtencionId'];
+        $this->solicitud_hosp_id = $data['SolicitudHospId'];
+        $this->tipo_edad_id = $data['TipoEdadId'];
+        $this->edad = $data['Edad'];
+        $this->IdSiaSis = $data['IdSiaSis'];
+        $this->es_emergencia = $data['EsEmergencia'];
+        $this->tiempo_operatorio = $data['TiempoOperatorio'];
+        $this->fecha_estimada_qx = $data['FechaEstimadaQx'];
+        $this->Hemoglobina = $data['Hemoglobina'];
+        $this->GrupoSanguineo = $data['GrupoSanguineo'];
+        $this->FactorRH = $data['FactorRH'];
+        $this->observacion = $data['Observacion'];
+        $this->consecuencias_no_trat = $data['ConsecuenciasNoTrat'];
+        $this->estado_id = $data['EstadoId'] ?? 1;
+        $this->save();
+        //
+        $callDiag = function ($item) {
+            return $item['IdDiagnostico'];
+        };
+        $diagnosticos = collect($data['Diagnosticos'])->map($callDiag);
+        $this->diagnosticos()->sync($diagnosticos->toArray());
+
+        $comorbilidades = collect($data['Comorbilidades'])->map($callDiag);
+        $this->comorbilidades()->sync($comorbilidades->toArray());
+
+        $complicaciones_ids = $data['ComplicacionesIds'];
+        $this->complicacionesMany()->sync($complicaciones_ids);
+
+        $consecuencias_ids = $data['ConsecuenciasIds'];
+        $this->consecuenciasNotratamiento()->sync($consecuencias_ids);
+
+        $asistentes_ids = $data['AsistentesIds'];
+        $this->asistentes()->sync($asistentes_ids);
+
+        $tratamientos_alt = collect($data['TratamientosAlt'])->mapWithKeys(function ($item) {
+            return [
+                $item['IdProducto'] => [
+                    'producto_id' => $item['IdProducto'],
+                    'CodigoCIE10' => trim($item['CodigoCIE10']),
+                    'tipo' => $item['tipo'],
+                ]
+            ];
+        });
+        $this->tratamientos_alt()->sync($tratamientos_alt);
+
+        $intervenciones = collect($data['Intervenciones'])->map(function ($item) {
+            return new IntervencionSSOP([
+                'producto_id' => $item['IdProducto'],
+                'CodigoCIE10' => trim($item['CodigoCIE10']),
+                'tipo' => $item['tipo'],
+            ]);
+        });
+        $this->intervencionesPivot()->delete();
+        $this->intervencionesPivot()->saveMany($intervenciones);
+
+        \App\Models\Auditoria::Registrar(auth()->id(), 'cqx_solicitud_sala_operaciones', 'Registrar', $this->id);
+
+        return $this;
     }
 }

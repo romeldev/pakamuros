@@ -17,7 +17,7 @@
                     </template>
                 </v-text-field>
             </template>
-            <v-list ref="scrollContainer" class="scrollable-list">
+            <v-list ref="scrollContainer" class="scrollable-list mt-8">
                 <v-list-item disabled>
                     <!-- <v-btn text block disabled> -->
                     <v-row no-gutters align="center" dense>

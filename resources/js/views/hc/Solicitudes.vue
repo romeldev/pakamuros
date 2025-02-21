@@ -1,18 +1,18 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <CDataFilter iconTag="gif-cita" textTag="CITAS SOLICITADAS" @click:search="getData()" filter enableDownload>
+            <CDataFilter iconTag="gif-cita" textTag="CITAS SOLICITADAS" @click:search="getData()" enableDownload>
                 <template #body.append>
-                    <v-col cols="12" md="4">
-                        <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
+                    <v-col cols="12" sm="7" md="4" class="mb-n3">
+                        <v-text-field dense outlined clearable type="search" label="Buscar filtro"
                             v-model="form.BuscarTexto" hide-details="auto" :error="form.errors.has('BuscarTexto')"
                             :error-messages="form.errors.get('BuscarTexto')" @keyup.enter="getData()">
                             <!--  @search="getData()" -->
                             <template #prepend>
 
                                 <v-select dense outlined
-                                    style="min-width: 200px; height: 40px; margin-bottom: 16px; transform: translateY(-8px);"
-                                    :items="filtros" placeholder="Filtro" v-model="form.BuscarPor" hide-details="auto"
+                                    style="min-width: 150px; transform: translateY(-8px);"
+                                    :items="filtros" label="Filtro" v-model="form.BuscarPor" hide-details="auto"
                                     :error="form.errors.has('BuscarPor')" :error-messages="form.errors.get('BuscarPor')"
                                     @search="getData()"></v-select>
 
@@ -20,59 +20,57 @@
                         </v-text-field>
                     </v-col>
                     <!-- </div> -->
-                    <v-col cols="12" md="2" >
+                    <v-col cols="12" sm="5" md="4" >
                         <v-autocomplete outlined dense :items="especialidades" label="Servicios"
                             v-model="form.especialidadId" hide-details="auto" clearable
                             :error="form.errors.has('IdEspecialidad')" @change="changeEspecialidad()"   @keydown.enter="getData()"
                             :error-message="form.errors.get('IdEspecialidad')"  @keypress="onlyLetters"></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="4">
                         <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico"
                             item-text="ApellidosNombres" label="Profesional de la salud" v-model="form.medicoId"
                             hide-details="auto" clearable :error="form.errors.has('IdMedico')" @keydown.enter="getData()"
                             :error-message="form.errors.get('IdMedico')" @change="changeMedico()" @keypress="onlyLetters">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="4">
+                    <v-col cols="12" sm="6" md="4">
                         <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio"
                             item-text="Nombre" label="Consultorios" v-model="form.serviciosId" hide-details="auto"
                             :error="form.errors.has('IdServicio')" clearable  @keydown.enter="getData()"
                             :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="4">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_start"
                             label="Fecha Inicio" @change="getData()" @keydown.enter="getData()"
                             clearable></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="6" md="4">
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_start"
                             label="Hora inicio" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="5" md="4">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_end" label="Fecha Fin"
                             @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="10" sm="5" md="4">
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_end" label="Hora fin"
                             @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
                     <!-- <v-spacer></v-spacer> -->
                 </template>
                 <template #footer.append>
-                    <div class="d-flex">
-                        <v-btn color="error" @click.prevent="clickDownload('pdf')"  dark small  :loading="loading_submit"
-                            class="mr-2">
-                            <v-icon left>
-                                mdi-file-document </v-icon>Exportar PDF</v-btn>
-                                <v-btn color="#107D42" dark small  @click.prevent="clickDownload('excel')"
-                    :loading="loading_submit"   class="mr-2">
-                    <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
-                  </v-btn>
+                    <div class="text-right">
+                        <v-btn color="error" class="mr-2" :block="$vuetify.breakpoint.xsOnly" @click.prevent="clickDownload('pdf')"  dark small  :loading="loading_submit">
+                                <v-icon left>mdi-file-pdf-box </v-icon>Exportar
+                        </v-btn>
+                        <v-btn color="#107D42" class="mr-2" :block="$vuetify.breakpoint.xsOnly" dark small  @click.prevent="clickDownload('excel')"
+                                :loading="loading_submit">
+                                <v-icon left> mdi-microsoft-excel </v-icon>Exportar
+                        </v-btn>
 
-                        <v-btn color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')"
-                            :loading="loading_submit" dark small ><v-icon left> mdi-microsoft-excel
-                            </v-icon left>Exportar Excel (TEC.
-                            ENFERMERIA)
+                        <!-- Botón en la misma fila para pantallas medianas y grandes -->
+                        <v-btn color="warning" class="mr-2" :block="$vuetify.breakpoint.xsOnly" @click.prevent="clickDownload('excel-tec-enfermeria')" :loading="loading_submit" dark small>
+                            <v-icon left>mdi-microsoft-excel</v-icon>Exportar (TEC. ENFERMERIA)
                         </v-btn>
                     </div>
 
@@ -80,24 +78,30 @@
 
             </CDataFilter>
         </v-card-title>
-        <v-card-text class="py-1">
-            <v-data-table :headers="headers" :items="records" :loading="loading" disable-sort disable-filtering
-                hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
+        <v-card-text>
+            <v-row>
+                <v-col cols="12">
+                    <v-data-table :headers="headers" :items="records" :loading="loading" disable-sort disable-filtering dense
+                        hide-default-footer :items-per-page="itemsPerPage" density="compact" class="elevation-2 rounded" >
 
-                <template v-slot:[`item.ApellidoPaterno`]="{ item }">
-                    {{ item.ApellidoPaterno + ' ' + item.ApellidoMaterno + ' ' + item.PrimerNombre }}
-                </template>
-            
-            </v-data-table>
+                        <template v-slot:[`item.ApellidoPaterno`]="{ item }">
+                            {{ item.ApellidoPaterno + ' ' + item.ApellidoMaterno + ' ' + item.PrimerNombre }}
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Ítems por página"
+                        hide-details="auto" @change="getData()">
+                    </v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination v-model="page" :length="pageCount" total-visible="5"
+                        @input="getData(false)">
+                    </v-pagination>
+                </v-col>
+            </v-row>
+
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 180px">
-                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
-                    hide-details="auto" @change="getData()"></v-select>
-            </div>
-            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
-                @input="getData(false)"></v-pagination>
-        </v-card-actions>
         <v-dialog v-model="dialogInformationCallCenter" max-width="500">
             <v-card>
                 <v-card-title class="text-h5">
@@ -210,13 +214,13 @@ export default {
         this.headers = [
             {
                 text: "Fecha",
-                // align: "center",
+                align: "center",
                 sortable: false,
                 value: "Fecha",
             },
             {
                 text: "Hora Inicio",
-                // align: "center",
+                align: "center",
                 sortable: false,
                 value: "HoraInicio",
             },
@@ -246,37 +250,37 @@ export default {
             },
             {
                 text: "N° Historia Clínica",
-                // align: "center",
+                align: "center",
                 sortable: false,
                 value: "NroDocumento",
             },
             {
                 text: "N° Cuenta",
-                // align: "center",
+                align: "center",
                 sortable: false,
                 value: "IdCuentaAtencion",
             },
             {
                 text: "N° Archivo",
-                // align: "center",
+                align: "center",
                 sortable: false,
                 value: "NroHistoriaClinica",
             },
             {
                 text: "Teléfono",
-                // align: "center",
+                align: "center",
                 sortable: false,
                 value: "Telefono",
             },
             {
                 text: "N° Referencia",
-                // align: "center",
+                align: "center",
                 sortable: false,
                 value: "NroReferencia",
             },
             {
                 text: "Referencia",
-                // align: "center",
+                align: "center",
                 sortable: false,
                 value: "Referencia",
             },
@@ -421,7 +425,7 @@ export default {
             event.preventDefault(); // Evita que se ingrese cualquier otro carácter
             }
         },
-        
+
 
         loadFiltro() {
             this.itemsPerPage = this.$route.query.ItemsPerPage ? parseInt(this.$route.query.ItemsPerPage) : 25

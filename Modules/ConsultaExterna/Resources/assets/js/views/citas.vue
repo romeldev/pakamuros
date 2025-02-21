@@ -1,6 +1,6 @@
 <template>
-    <v-row class="ma-3">
-        <v-col cols="12" sm="3">
+    <v-row class="ma-1">
+        <v-col cols="12" sm="6" md="3">
             <v-row>
                 <v-col cols="12">
                     <v-text-field outlined dense type="month" label="Periodo" v-model="form.Periodo" hide-details="auto"
@@ -63,11 +63,11 @@
                 </v-col>
             </v-row>
         </v-col>
-        <v-col cols="12" sm="3">
+        <v-col cols="12" sm="6" md="3">
             <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas"
                 @updateCupo="updateCupo" />
         </v-col>
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <CitaCalendario ref="CitaCalendario" :periodo="form.Periodo" :programacion="programacion"
                 :programaciones="programacionesFiltradasWithoutFecha" :fechasProgramadas="fechasProgramadas"
                 v-model="form.Fecha" />
@@ -188,7 +188,7 @@ export default {
                     idsFecha = [...new Set(idsFecha)];
                     medicos =  medicos.filter(medico => idsFecha.includes(medico.IdMedico));
                 }
-                
+
             }
 
             return medicos

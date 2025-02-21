@@ -3,19 +3,39 @@
 namespace Modules\His\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Sexo;
+use Carbon\Carbon;
 use Modules\Common\Models\Empleado;
+use Modules\His\Traits\HisBuilder;
 
 class HisAtencion extends ModelBase
 {
+    use HisBuilder;
     protected $table = 'HisAtenciones';
     protected $primaryKey   = "Id";
     public $timestamps      = false;
+
+    const TURNOS = [
+            'Mañana' => ['Inicio' => '07:30', 'Fin' => '13:59', 'Codigo' => 'M'],
+            'Tarde'  => ['Inicio' => '14:00', 'Fin' => '23:59', 'Codigo' => 'T'],
+            //'Noche'  => ['inicio' => '22:00', 'fin' => '05:59'],
+    ];
+
+    const TC_NUEVO = 1;
+
+    const TC_REINGRESANTE = 2;
+
+    const TC_CONTINUADOR = 3;
 
     protected $fillable = [
         "IdAtencion",
@@ -47,13 +67,25 @@ class HisAtencion extends ModelBase
         "Hb",
         "IdTipoCondicionAlServicio",
         "IdTipoCondicionALEstab",
-        
+
+        "NumeroAfiliacion",
+        "EstadoRegistro",
+        "IdUps",
+        "IdEstablecimiento",
+        "Fgdiag",
+        "Componente",
+        "FechaUltimaRegla",
+        "IdCondicionGestante",
+        "IdPais",
+        "IdEstablecimientoPaciente",
+        "IdFlag",
         
         "IdUsuarioCrea",
         //"IdUsuarioModifica",
         "FechaCrea",
         //"FechaModifica",
-        "Estado"
+        "IdEstado",
+        "IdCitaMinsa",
     ];
 
     public $casts = [
@@ -67,7 +99,7 @@ class HisAtencion extends ModelBase
         'IdDistritoProcedencia' => 'integer',
         'IdCentroPobladoProcedencia' => 'integer',
         'IdFinanciamiento'  => 'integer',
-        'IdEtnia'           => 'integer',
+        'IdEtnia'           => 'string',
         'IdEdad'            => 'integer',
         'IdSexo'            => 'integer',
         'IdTipoCondicionAlServicio' => 'integer',
@@ -77,7 +109,40 @@ class HisAtencion extends ModelBase
         //'IdUsuarioModifica' => 'integer',
         'FechaCrea'         => 'datetime',
         //'FechaModifica'     => 'datetime',
+        'IdEstado' => 'integer',
+        'IdCondicionGestante' => 'integer',
+        'IdPais' => 'integer',
     ];
+
+    public static function tiposCondicion()
+    {
+        return collect([
+            (object)['value' => self::TC_NUEVO, 'text' => 'Nuevo', 'abrev' => 'N'],
+            (object)['value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R'],
+            (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
+        ]);
+    }
+
+    public function getTipoCondicionALEstabAttribute()
+    {
+        $condicion = self::tiposCondicion()->firstWhere('value', $this->IdTipoCondicionALEstab);
+        return $condicion;
+    }
+
+    public function getTipoCondicionAlServicioAttribute()
+    {
+        $condicion = self::tiposCondicion()->firstWhere('value', $this->IdTipoCondicionAlServicio);
+        return $condicion;
+    }
+
+    public function getNombresAttribute()
+    {
+        return trim(implode(" ", [
+            $this->PrimerNombre,
+            $this->SegundoNombre,
+            //$this->TercerNombre,
+        ]));
+    }
 
     public function getApellidosNombresAttribute()
     {
@@ -96,7 +161,12 @@ class HisAtencion extends ModelBase
 
     public function etnia()
     {
-        return $this->belongsTo(Etnia::class, 'IdEtnia', 'codetni')->withDefault();
+        return $this->belongsTo(Etnia::class, 'IdEtnia', 'IdEtniaSis')->withDefault();
+    }
+
+    public function estado()
+    {
+        return $this->belongsTo(HisEstado::class, 'IdEstado', 'Id');
     }
 
     public function distritoProcedencia()
@@ -119,6 +189,16 @@ class HisAtencion extends ModelBase
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
     }
 
+    public function medico()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico');
+    }
+
+    public function personalAtiendeRegistra()
+    {
+        return $this->hasOne(HisPersonalAtiendeRegistra::class, 'IdHis','Id')->withDefault();
+    }
+
     public function usuarioCrea()
     {
         return $this->belongsTo(Empleado::class, 'IdUsuarioCrea','IdEmpleado');
@@ -126,79 +206,358 @@ class HisAtencion extends ModelBase
 
     public function atencionCe()
     {
-        return $this->hasOne(AtencionCe::class, 'idAtencion','IdAtencion');// revisar relacion; 
+        return $this->hasOne(AtencionCe::class, 'idAtencion','IdAtencion');
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion','IdAtencion'); 
+    }
+
+    public function servicio()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicio','IdServicio'); 
+    }
+
+    public function pais()
+    {
+        return $this->belongsTo(Pais::class, 'IdPais', 'IdPais');
+    }
+
+    public function fiananciador()
+    {
+        return $this->belongsTo(HisFinanciador::class,'IdFinanciamiento','IdCodigoFinancHis');
+    }
+
+    public function tipoDocumento()
+    {
+        return $this->belongsTo(HisTipoDocumento::class,'IdTipoDoc','IdDocHis');
+    }
+
+    public function respuesta(){
+        return $this->hasOne(HisRespuesta::class, 'Id', 'Id')->withDefault();
+    }
+
+    public function getActividadesAttribute()
+    {   
+        return $this->Diagnosticos->map(function($dx){
+            return (Object)[
+                'Orden'         => $dx->Orden,
+                'Descripcion'   => $dx->Diagnostico->Descripcion,
+                'TipoDx'        => $dx->TipoDx,
+                'IdHisLab'      => $dx->IdHisLab,
+                'IdHisLab2'     => $dx->IdHisLab2,
+                'IdHisLab3'     => $dx->IdHisLab3,
+                'Lab1'          => $dx->HisLab,
+                'Lab2'          => $dx->HisLab2,
+                'Lab3'          => $dx->HisLab3,
+                'Codigo'        => $dx->Codigo,
+                'TipoItem'      => $dx->TipoItem,
+                'CodigoLote'    => $dx->CodigoLote,
+            ];
+        })->concat($this->Procedimientos->map(function($procedimiento){
+            return (Object)[
+                'Orden' => $procedimiento->Orden,
+                'Descripcion'   => $procedimiento->Producto->Nombre,
+                'TipoDx'        => $procedimiento->TipoDx,
+                'IdHisLab'      => $procedimiento->IdHisLab,
+                'IdHisLab2'     => $procedimiento->IdHisLab2,
+                'IdHisLab3'     => $procedimiento->IdHisLab3,
+                'Lab1'          => $procedimiento->HisLab,
+                'Lab2'          => $procedimiento->HisLab2,
+                'Lab3'          => $procedimiento->HisLab3,
+                'Codigo'        => $procedimiento->Codigo,
+                'TipoItem'      => $procedimiento->TipoItem,
+                'CodigoLote'    => $procedimiento->CodigoLote,
+            ];
+        }))
+        ->sortBy('Orden')
+        ->values();
+    }
+
+    public function getEdadTextAttribute()
+    {
+        $IdTipoEdad = $this->IdTipoEdad;
+        $Edad = $this->Edad;
+
+        if ($IdTipoEdad == Edad::YEARS) {
+            return "$Edad años";
+        } else if ($IdTipoEdad == Edad::MONTHS) {
+            return "$Edad meses";
+        } else if ($IdTipoEdad == Edad::DAYS) {
+            return "$Edad dias";
+        } else if ($IdTipoEdad == Edad::HOURS) {
+            return "$Edad horas";
+        }
+        return null;
+    }
+
+    public function getEdadDescripcionAttribute()
+    {
+        $edad = Edad::find($this->IdTipoEdad);
+        return $edad->Codigo . '-' . $edad->Descripcion;
     }
 
 
-    public function saveHis($request){
+    public function getIdTipoEdadAttribute()
+    {
+        if (!$this->FechaNacimiento) return null;
+        $years = $this->FechaNacimiento->diff(now())->format('%y');
+        if ($years > 0) {
+            return Edad::YEARS;
+        } else {
+            $months = $this->FechaNacimiento->diff(now())->format('%m');
+            if ($months > 0) {
+                return Edad::MONTHS;
+            } else {
+                $days = $this->FechaNacimiento->diff(now())->format('%d');
+                if ($days > 0) {
+                    return Edad::DAYS;
+                } else {
+                    return Edad::HOURS;
+                }
+            }
+        }
+    }
 
-        if(HisAtencion::where('IdAtencion',$request['IdAtencion'])->first()) return;
+    public function getEdadAttribute()
+    {
+        if (!$this->FechaNacimiento) return null;
 
-        $this->IdAtencion       = $request['IdAtencion'];
-        $this->IdPaciente       = $request['IdPaciente'];
-        $this->IdServicio       = $request['IdServicioIngreso'];
-        $this->IdMedico         = $request['IdMedicoIngreso'];
-        $this->IdTipoServicio   = $request['IdTipoServicio'];
-        $this->ApellidoPaterno  = $request['Paciente']['ApellidoPaterno'];
-        $this->ApellidoMaterno  = $request['Paciente']['ApellidoMaterno'];
-        $this->PrimerNombre     = $request['Paciente']['PrimerNombre'];
-        $this->SegundoNombre    = $request['Paciente']['SegundoNombre'];
-        $this->FechaNacimiento  = $request['Paciente']['FechaNacimiento'];
-        $this->IdTipoDoc        = $request['Paciente']['IdDocIdentidad'];
-        $this->NroDocumento     = $request['Paciente']['NroDocumento'];
-        $this->NroArchivo       = $request['Paciente']['NroHistoriaClinica'];
-        $this->IdDistritoProcedencia = $request['Paciente']['IdDistritoProcedencia'];
-        $this->IdCentroPobladoProcedencia = $request['Paciente']['IdCentroPobladoProcedencia'];
-        $this->IdFinanciamiento = $request['IdFinanciamiento'];
-        $this->IdEtnia          = $request['Paciente']['IdEtnia'];//
-        $this->Edad             = $request['Edad'];
-        $this->IdEdad           = $request['IdEdad'];
-        $this->IdSexo           = $request['Paciente']['IdTipoSexo'];
-        $this->Pc               = $request['Pc'] ?? null;
-        $this->Pab              = $request['Pab'] ?? null;
-        $this->Peso             = $request['Peso'] ?? null;
-        $this->Talla            = $request['Talla'] ?? null;
-        $this->Hb               = $request['Hb'] ?? null;
-        $this->IdTipoCondicionAlServicio= $request['IdTipoCondicionAlServicio'];
-        $this->IdTipoCondicionALEstab   = $request['IdTipoCondicionALEstab'];
-        $this->FechaIngreso     = $request['FechaIngreso'];
-        $this->HoraIngreso      = $request['HoraIngreso'];
+        $IdTipoEdad = $this->IdTipoEdad;
+
+        if ($IdTipoEdad == Edad::YEARS) {
+            return $this->FechaNacimiento->diff(now())->format('%y');
+        } else if ($IdTipoEdad == Edad::MONTHS) {
+            return $this->FechaNacimiento->diff(now())->format('%m');
+        } else if ($IdTipoEdad == Edad::DAYS) {
+            return $this->FechaNacimiento->diff(now())->format('%d');
+        } else if ($IdTipoEdad == Edad::HOURS) {
+            return $this->FechaNacimiento->diff(now())->format('%h');
+        }
+
+        return null;
+    }
+
+    public function getEdadPorTipo($tipoEad){
+        if (!$this->FechaNacimiento) return null;
+
+        $IdTipoEdad = $tipoEad;
+
+        if ($IdTipoEdad == Edad::YEARS) {
+            return $this->FechaNacimiento->diff(now())->format('%y');
+        } else if ($IdTipoEdad == Edad::MONTHS) {
+            return $this->FechaNacimiento->diffInMonths(now());
+        } else if ($IdTipoEdad == Edad::DAYS) {
+            return $this->FechaNacimiento->diffInDays(now());
+        } else if ($IdTipoEdad == Edad::HOURS) {
+            return $this->FechaNacimiento->diffInHours(now());;
+        }
+
+        return null;
+
+    }
+
+    public function getTurnoAttribute(){
+
+        $hora = Carbon::createFromFormat('H:i', $this->HoraIngreso);
+        foreach ( HisAtencion::TURNOS as $nombreTurno => $turno) {
+            $inicio =  Carbon::createFromFormat('H:i', $turno['Inicio']);
+            $fin =  Carbon::createFromFormat('H:i', $turno['Fin']);
+
+            if($hora->between($inicio, $fin)){
+                return (Object)[
+                    'Nombre' => $nombreTurno,
+                    'Codigo' => $turno['Codigo']    
+                ];
+            }
+        }
+    }
+
+    public function getEstablecimientoAttribute(){
+        return Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO'));
+    }
+
+
+    public function saveHis($request, $fill=false){
+
+        if($fill) $request = $this->fillRequest($request);
+
+        $this->IdAtencion       = $request->IdAtencion;
+        $this->IdPaciente       = $request->IdPaciente;
+        $this->NumeroAfiliacion = $request->NumeroAfiliacion;
+        $this->IdServicio       = $request->IdServicio;
+        $this->IdMedico         = $request->IdMedico;
+        $this->IdTipoServicio   = $request->IdTipoServicio;
+        $this->ApellidoPaterno  = $request->ApellidoPaterno;
+        $this->ApellidoMaterno  = $request->ApellidoMaterno;
+        $this->PrimerNombre     = $request->PrimerNombre;
+        $this->SegundoNombre    = $request->SegundoNombre;
+        $this->FechaNacimiento  = $request->FechaNacimiento;
+        $this->IdTipoDoc        = $request->IdTipoDoc;
+        $this->NroDocumento     = $request->NroDocumento;
+        $this->NroArchivo       = $request->NroArchivo;
+        $this->IdDistritoProcedencia = $request->IdDistritoProcedencia;
+        $this->IdCentroPobladoProcedencia = $request->IdCentroPobladoProcedencia;
+        $this->IdFinanciamiento = $request->IdFinanciamiento;
+        $this->IdEtnia          = $request->IdEtnia;
+        $this->Edad             = $request->Edad;
+        $this->IdEdad           = $request->IdEdad;
+        $this->IdSexo           = $request->IdSexo;
+        $this->Pc               = $request->Pc;
+        $this->Pab              = $request->Pab;
+        $this->Peso             = $request->Peso;
+        $this->Talla            = $request->Talla;
+        $this->Hb               = $request->Hb;
+        $this->IdTipoCondicionAlServicio= $request->IdTipoCondicionAlServicio;
+        $this->IdTipoCondicionALEstab   = $request->IdTipoCondicionALEstab;
+        $this->FechaIngreso     = $request->FechaIngreso;
+        $this->HoraIngreso      = $request->HoraIngreso;
+        $this->IdPais           = $request->IdPais;
+
+        if(!$this->Id){
+            $this->IdUsuarioCrea    = auth()->id();
+            $this->FechaCrea        = now();
+        }
         
+        $this->IdEstado         = $request->IdEstado == HisEstado::ENVIADO ? $this->IdEstado : $request->IdEstado;
 
-        $this->IdUsuarioCrea    = auth()->id();
-        $this->FechaCrea        = now();
+        $this->IdFlag = $request->IdPaciente; // identificador de aplicatico
+        $this->FgDiag = $this->Id; //flag del sistema
+        $this->EstadoRegistro = "A";
+        $this->IdEstablecimiento = $this->Establecimiento->IdEstablecimiento;
+        $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
+
         $this->save();
 
-        foreach ($request['Detalles'] as $key => $detalle) {
-            $tipoDx = $detalle['TipoP'] == 'X' ? 'P' : ($detalle['TipoD'] == 'X' ? 'D' : 'R');
-            if ($detalle['TipoAct'] == 'DX') {
-                HisDiagnostico::create([
-                    'IdHis'     => $this->Id,
-                    'Codigo'    => $detalle['Codigo'],
-                    'IdSubclasificacionDx' => $detalle['IdSubclasificacionDx'],
-                    'TipoDx'    => trim($tipoDx),
-                    'Orden'     => $key+1,
-                    'IdHisLab'  => $detalle['IdLab1'],
-                    'IdHisLab2' => $detalle['IdLab2'],
-                    'IdHisLab3' => $detalle['IdLab3'],
-                ]);
+        $this->saveActividades($request->Actividades);
+        $this->savePersonalAtiendeRegistra($request->PersonalAtiende, $request->PersonalRegistra);
+        
+        if(!$this->FgDiag){
+            $this->FgDiag = $this->Id;
+            $this->save();
+        }
 
+
+        return $this;
+        
+    }
+
+    public function savePersonalAtiendeRegistra($personalAtiende, $personalRegistra){
+
+        $this->PersonalAtiendeRegistra->IdHis = $this->Id;
+        
+        $this->PersonalAtiendeRegistra->IdEmpleadoAt = $personalAtiende['IdEmpleado'];
+        $this->PersonalAtiendeRegistra->IdTipoDocumentoAt = $personalAtiende['IdTipoDocumento'];
+        $this->PersonalAtiendeRegistra->NroDocumentoAt = $personalAtiende['NumeroDocumento'];
+        $this->PersonalAtiendeRegistra->IdPaisAt = $personalAtiende['IdPais'];
+        $this->PersonalAtiendeRegistra->IdProfesionAt = $personalAtiende['IdProfesion'];
+        $this->PersonalAtiendeRegistra->IdCondicionAt = $personalAtiende['IdCondicion'];
+
+        $this->PersonalAtiendeRegistra->IdEmpleadoReg = $personalRegistra['IdEmpleado'];
+        $this->PersonalAtiendeRegistra->IdTipoDocumentoReg = $personalRegistra['IdTipoDocumento'];
+        $this->PersonalAtiendeRegistra->NroDocumentoReg = $personalRegistra['NumeroDocumento'];
+        $this->PersonalAtiendeRegistra->IdPaisReg = $personalRegistra['IdPais'];
+        $this->PersonalAtiendeRegistra->IdProfesionReg = $personalRegistra['IdProfesion'];
+        $this->PersonalAtiendeRegistra->IdCondicionReg = $personalRegistra['IdCondicion'];
+
+        $this->PersonalAtiendeRegistra->save();
+    }
+
+    public function saveActividades($data){
+
+        $arCx = [];
+        $arCp = [];
+        foreach ($data as $key => $actividad) {
+            $tipo = $actividad['TipoAct'] ?? 'X';
+            if( in_array($actividad['TipoItem'], ['CX','EX']) || $tipo =='DX'){
+                $cx['IdHis'] = $this->Id;
+                $cx['Codigo'] = $actividad['Codigo'];
+                //$cx['CodigoLote'] = $actividad['CodigoLote'];
+                $cx['TipoDx'] = $actividad['TipoDx'];
+                $cx['Orden'] = $key + 1;
+                $cx['IdHisLab'] = $actividad['IdHisLab'];
+                $cx['IdHisLab2'] = $actividad['IdHisLab2'];
+                $cx['IdHisLab3'] = $actividad['IdHisLab3'];
+                $cx['TipoItem'] = $actividad['TipoItem'];
+                array_push($arCx, new HisDiagnostico($cx));
             }
-            if ($detalle['TipoAct'] == 'PRO') {
-                HisProcedimiento::create([
-                    'IdHis'     => $this->Id,
-                    'Codigo'    => $detalle['Codigo'],
-                    'IdSubclasificacionDx' => $detalle['IdSubclasificacionDx'],
-                    'TipoDx'    => trim($tipoDx),
-                    'Orden'     => $key+1,
-                    'IdHisLab'  => $detalle['IdLab1'],
-                    'IdHisLab2' => $detalle['IdLab2'],
-                    'IdHisLab3' => $detalle['IdLab3'],
-
-                ]);
+            if(in_array($actividad['TipoItem'], ['CP','PL']) || $tipo == 'PRO'){
+                $cp['IdHis'] = $this->Id;
+                $cp['Codigo'] = $actividad['Codigo'];
+                //$cp['CodigoLote'] = $actividad['CodigoLote'];
+                $cp['TipoDx'] = $actividad['TipoDx'];
+                $cp['Orden'] = $key + 1;
+                $cp['IdHisLab'] = $actividad['IdHisLab'];
+                $cp['IdHisLab2'] = $actividad['IdHisLab2'];
+                $cp['IdHisLab3'] = $actividad['IdHisLab3'];
+                $cp['TipoItem'] = $actividad['TipoItem'];
+                array_push($arCp, new HisProcedimiento($cp));
 
             }
         }
+        
+        $this->Diagnosticos()->delete();
+        $this->Diagnosticos()->saveMany($arCx);
+
+        $this->Procedimientos()->delete();
+        $this->Procedimientos()->saveMany($arCp);
+    }
+
+    public function fillRequest($request){
+
+        return (Object)[
+            'IdAtencion'       => $request['IdAtencion'],
+            'IdPaciente'       => $request['IdPaciente'],
+            'NumeroAfiliacion' => $request['NumeroAfiliacion'],
+            'IdServicio'       => $request['IdServicioIngreso'],
+            'IdMedico'         => $request['IdMedicoIngreso'],
+            'IdTipoServicio'   => $request['IdTipoServicio'],
+            'ApellidoPaterno'  => $request['Paciente']['ApellidoPaterno'],
+            'ApellidoMaterno'  => $request['Paciente']['ApellidoMaterno'],
+            'PrimerNombre'     => $request['Paciente']['PrimerNombre'],
+            'SegundoNombre'    => $request['Paciente']['SegundoNombre'],
+            'FechaNacimiento'  => $request['Paciente']['FechaNacimiento'],
+            'IdTipoDoc'        => $request['Paciente']['IdDocIdentidad'],
+            'NroDocumento'     => $request['Paciente']['NroDocumento'],
+            'NroArchivo'       => $request['Paciente']['NroHistoriaClinica'],
+            'IdDistritoProcedencia' => $request['Paciente']['IdDistritoProcedencia'],
+            'IdCentroPobladoProcedencia' => $request['Paciente']['IdCentroPobladoProcedencia'],
+            'IdFinanciamiento' => $request['IdFinanciamiento'],
+            'IdEtnia'         => $request['Paciente']['IdEtnia'],
+            'Edad'             => $request['Edad'],
+            'IdEdad'           => $request['IdEdad'],
+            'IdSexo'           => $request['Paciente']['IdTipoSexo'],
+            'Pc'               => $request['Pc'] ?? null,
+            'Pab'              => $request['Pab'] ?? null,
+            'Peso'             => $request['Peso'] ?? null,
+            'Talla'            => $request['Talla'] ?? null,
+            'Hb'               => $request['Hb'] ?? null,
+            'IdTipoCondicionAlServicio'=> $request['IdTipoCondicionAlServicio'],
+            'IdTipoCondicionALEstab'   => $request['IdTipoCondicionALEstab'],
+            'FechaIngreso'     => $request['FechaIngreso'],
+            'HoraIngreso'      => $request['HoraIngreso'],
+            'IdPais'           => $request['Paciente']['IdPaisDomicilio'],
+            'IdEstado'         => HisEstado::ABIERTO,
+            'IdFlag'           => $request['Paciente']['IdPaciente'],
+            'Actividades'      => $request['Actividades'],
+            'PersonalAtiende'  => $request['PersonalAtiende'] ?? $this->getPersonalAtiende($request['IdMedicoIngreso']),
+            'PersonalRegistra' => $request['PersonalRegistra'] ?? $this->getPersonalAtiende($request['IdMedicoIngreso']), 
+        ];
+
+    }
+
+    public function getPersonalAtiende($IdMedico){
+        $this->IdMedico = $IdMedico;
+        $empleado = $this->Medico->Empleado;
+        return [
+            'IdEmpleado' => $empleado->IdEmpleado,
+            'NumeroDocumento' => $empleado->NroDocumento,
+            'IdTipoDocumento' => $empleado->TipoDocumento->CodigoHIS,
+            'IdPais' => $empleado->pais,
+            'IdProfesion' => $empleado->TipoEmpleado->TipoEmpleadoHIS,
+            'IdCondicion' => $empleado->CondicionEmpleado->IdCondicionHis,
+        ];
     }
 
 }

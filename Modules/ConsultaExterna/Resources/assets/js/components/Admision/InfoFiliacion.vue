@@ -1,12 +1,12 @@
 <template>
     <v-card  :color="esDeNuestroEstab?'blue lighten-5': 'red lighten-5'" outlined>
-        {{ info.CodigoEstab +' '+ config.CodigoEstablecimiento}}
+        <!-- {{ info.CodigoEstab +' '+ config.CodigoEstablecimiento}} -->
 
         <v-card-text v-if="info.IdSiaSis">
             <!--ID: {{ info.IdSiaSis }}<br> -->
-            Codigo: {{ info.CodigoAsegurado }}<br>
+            Código: {{ info.CodigoAsegurado }}<br>
             Estab: {{ `${info.CodigoEstab} - ${info.DescripcionEstab}` }}<br>
-            Ubicacion: {{ info.UbicacionEstab }}
+            Ubicación: {{ info.UbicacionEstab }}
 
             <span v-if="info.FechaCaducidad">
                 <br>

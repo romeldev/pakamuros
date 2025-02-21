@@ -3,6 +3,11 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Empleado;
+use Modules\Refcon\Models\Maestro\Colegio;
+use Modules\Refcon\Models\Maestro\Profesion;
+use Modules\Refcon\Models\Maestro\Documento;
+use Modules\Refcon\Models\Maestro\Sexo;
 
 class SolicitudResponsable extends ModelBase {
 
@@ -12,51 +17,57 @@ class SolicitudResponsable extends ModelBase {
 
     public $timestamps = false;
 
-    const TIPO_REFERENCIA = 1;
-    CONST TIPO_ESTABL = 2;
-    CONST TIPO_ACOMPANIA = 3;
-
-    CONST TIPO_CONTRAREFERENCIA = 4;
+    const TIPO_REFERENCIA = 'R';
+    const TIPO_CONTRAREFERENCIA = 'C';
+    const TIPO_ACOMPANIA = 'A';
+    const TIPO_ESTABLECIMIENTO = 'E';
+    const TIPO_REGISTRO = 'U';
 
     protected $fillable = [
-        'Tipo',
         'IdSolicitud',
+        'Tipo',
         'IdEmpleado',
-        'IdTipoDocumento',
+        'CodigoDocumento',
         'NroDocumento',
         'ApellidoPaterno',
         'ApellidoMaterno',
         'Nombres',
-        'IdProfesion',
-        'IdColegio',
-        'IdTipoSexo',
+        'CodigoProfesion',
+        'CodigoColegio',
+        'CodigoSexo',
         'FechaNacimiento',
     ];
 
     protected $casts = [
-        'Tipo' => 'integer',
         'IdSolicitud' => 'integer',
+        'Tipo' => 'string',
         'IdEmpleado' => 'integer',
-        'IdTipoDocumento' => 'integer',
-        'IdProfesion' => 'integer',
-        'IdColegio' => 'integer',
-        'IdTipoSexo' => 'integer',
         'FechaNacimiento' => 'datetime',
     ];
 
-    public function tipoSexo()
+    public function empleado()
     {
-        return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+        return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
+    }
+
+    public function documento()
+    {
+        return $this->belongsTo(Documento::class, 'CodigoDocumento', 'Codigo')->withDefault();
+    }
+
+    public function sexo()
+    {
+        return $this->belongsTo(Sexo::class, 'CodigoSexo', 'Codigo')->withDefault();
     }
 
     public function profesion()
     {
-        return $this->belongsTo(Profesion::class, 'IdProfesion', 'IdProfesion')->withDefault();
+        return $this->belongsTo(Profesion::class, 'CodigoProfesion', 'Codigo')->withDefault();
     }
 
     public function colegio()
     {
-        return $this->belongsTo(Colegio::class, 'IdColegio', 'IdColegio')->withDefault();
+        return $this->belongsTo(Colegio::class, 'CodigoColegio', 'Codigo')->withDefault();
     }
 
     public function getApellidosNombresAttribute()
@@ -68,7 +79,6 @@ class SolicitudResponsable extends ModelBase {
         ]));
     }
 
-
     public function getEdadAttribute()
     {
         $fechaNacimiento = $this->FechaNacimiento;
@@ -78,4 +88,3 @@ class SolicitudResponsable extends ModelBase {
         return $value;
     }
 }
-

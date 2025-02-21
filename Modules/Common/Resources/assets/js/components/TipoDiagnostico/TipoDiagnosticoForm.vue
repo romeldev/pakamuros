@@ -17,7 +17,7 @@
                     <v-col cols="12" sm="4" md="4">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Tipo"
                             v-model="form.Tipo"
                             hide-details="auto"
@@ -25,12 +25,13 @@
                             :error-messages="form.errors.get('Tipo')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="8" md="8">
                         <v-text-field
                             dense outlined
-                            type="text" clearable
+                            type="text"
                             label="Descripción"
                             v-model="form.Descripcion"
                             hide-details="auto"
@@ -38,6 +39,7 @@
                             :error-messages="form.errors.get('Descripcion')"
                             :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -87,7 +89,10 @@ export default {
         computed: {
             readonly() {
                 return ['delete', 'show'].includes(this.action)
-            }
+            },
+            clearable() {
+                return ['create', 'edit'].includes(this.action)
+            },
         },
 
         methods: {

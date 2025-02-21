@@ -287,7 +287,8 @@ export default {
           page: this.page,
           itemsPerPage: this.itemsPerPage,
         };
-        const { data } = await this.form.get("/his/atenciones",{ params });
+        //const { data } = await this.form.get("/his/atenciones",{ params });
+        const { data } = await this.form.get("/his/atenciones-his",{ params });
         this.items = data.data
         this.totalItems = data.meta.total;        
         this.pageCount = data.meta.last_page;

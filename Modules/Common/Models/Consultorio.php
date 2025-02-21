@@ -130,7 +130,8 @@ class Consultorio  extends ModelSIGH
     public function saveData($request)
     {
         $this->IdServicio = $request->IdServicio;
-        $this->IdTipoServicio = $this->Servicio->IdTipoServicio;
+        $this->IdTipoServicio = $this->servicio->IdTipoServicio;
+                       //SE CAMBIO DE 'Servicio' a 'servicio' en la relación pues no dejaba guardar
         $this->Nombre = $request->Nombre;
         $this->Codigo = $request->Codigo;
         $this->GeneraFua = $request->GeneraFua;

@@ -43,7 +43,8 @@ class CatalogoServicioResource extends JsonResource
                     'IdProducto' => $item->idProducto,
                     'EsPreVenta' => $item->EsPreVenta,
                 ];
-            })
+            }),
+            'IdTipoActividad' => $this->IdTipoActividad,
         ];
     }
 }

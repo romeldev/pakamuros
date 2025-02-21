@@ -1,6 +1,6 @@
 <template>
 
-    <v-dialog v-model="dialog" persistent scrollable width="540">
+    <v-dialog v-model="dialog" persistent scrollable width="540" :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card>
             <v-card-title style="background: #842b5f;">
                 <!-- <v-icon v-if="icon" left>{{ icon }}</v-icon> -->
@@ -16,13 +16,13 @@
                 <v-row>
                     <!-- TipoDocumento -->
                     <v-col cols="12" sm="6">
-                        <v-select dense outlined :items="meta.documentos" label="Doc.Identidad"
+                        <v-select dense outlined :items="meta.documentos" label="Tipo Documento"
                             v-model="form.TipoDocumento" hide-details="auto" :error="form.errors.has('TipoDocumento')"
                             :error-messages="form.errors.get('TipoDocumento')"></v-select>
                     </v-col>
                     <!-- NroDocumento -->
                     <v-col cols="12" sm="6">
-                        <v-text-field dense outlined label="NroDocumento" v-model="form.NroDocumento"
+                        <v-text-field dense clearable outlined label="N° Documento" v-model="form.NroDocumento"
                             hide-details="auto" :error="form.errors.has('NroDocumento')"
                             :error-messages="form.errors.get('NroDocumento')" autofocus
                             @keyup.enter="getData()"></v-text-field>
@@ -109,12 +109,12 @@
                             </v-col>
 
                             <v-card-actions>
-                                <v-btn color="info" text @click="exportPdf(form.NroDocumento)">
+                                <v-btn color="info" @click="exportPdf(form.NroDocumento)">
                                     <v-icon left>mdi-printer</v-icon>
                                     IMPRIMIR
                                 </v-btn>
                                 <v-spacer></v-spacer>
-                                <v-btn color="success" v-if="showSaveBtn && success" text @click="save()">
+                                <v-btn color="success" v-if="showSaveBtn && success" @click="save()">
                                     <v-icon left>mdi-content-save-outline</v-icon>
                                     GUARDAR
                                 </v-btn>

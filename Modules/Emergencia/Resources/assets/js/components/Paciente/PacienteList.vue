@@ -1,10 +1,14 @@
 <template>
-    <v-card outlined class="mt-2">
+    <v-card class="elevation-0">
         <v-card-title>
-            <v-row>
-                <v-col cols="12" class="d-flex">
                     <v-icon left>{{icon}}</v-icon>
                     {{ title }}
+                    <v-btn small icon color="primary" class="ml-1"
+                        @click="clickCrud('create', null, null)"
+                        v-if="!selector && $canItem('PacienteEmerg', 'Agregar')"
+                    >
+                        <v-icon>mdi-plus</v-icon>
+                    </v-btn>
                     <v-spacer></v-spacer>
                     <!-- <v-text-field dense outlined
                         type="search"
@@ -30,26 +34,20 @@
                             </div>
                         </template>
                     </v-text-field> -->
-                    <v-btn color="primary" rounded small
-                        @click="clickCrud('create', null, null)"
-                        v-if="!selector && $canItem('PacienteEmerg', 'Agregar')"
-                    >
-                        <v-icon left>mdi-plus</v-icon>
-                        Nuevo
-                    </v-btn>
+
 
                     <!--v-btn @click="$emit('click:close')" icon v-else>
                         <v-icon>mdi-close</v-icon>
                     </v-btn-->
-                </v-col>
 
-                <!-- fitro -->
-                <v-col cols="12">
-                    <v-row>
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text>
+            <v-row dense>
                         <!-- NroDocumento -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
-                                type="search"
+                                type="search" clearable
                                 label="N° Historia Clínica"
                                 v-model="form.NroDocumento"
                                 hide-details="auto"
@@ -64,7 +62,7 @@
                         <!-- NroHistoriaClinica -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
-                                type="search"
+                                type="search" clearable
                                 label="N° Archivo"
                                 v-model="form.NroHistoriaClinica"
                                 hide-details="auto"
@@ -77,7 +75,7 @@
                         <!-- AppelidosNombres -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
-                                type="search"
+                                type="search" clearable
                                 label="Apellidos"
                                 v-model="form.AppelidosNombres"
                                 hide-details="auto"
@@ -86,62 +84,91 @@
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
+                        <v-col cols="12" class="mb-2 mt-2">
+                            <v-data-table
+                                :headers="_headers"
+                                :items="items"
+                                disable-sort
+                                disable-filtering
+                                disable-pagination
+                                hide-default-footer
+                                :loading="loading"
+                                class="elevation-2 rounded"
+                            >
+                                <template v-slot:[`item.FechaNacimiento`]="{ item }" >
+                                    {{ item.FechaNacimiento | moment('DD/MM/YYYY') }}
+                                </template>
+
+                                <template v-slot:[`item.ApellidosNombres`]="{ item }" >
+                                    {{ item.ApellidosNombres | capitalize }}
+                                </template>
+
+                                <template v-slot:[`item.actions`]="{ item, index }" >
+                                    <!-- <v-btn v-if="$canItem('PacienteEmerg', 'Modificar')" @click="clickCrud('edit', item, index )" icon small>
+                                        <v-icon small>mdi-pencil</v-icon>
+                                    </v-btn>
+                                    <v-btn v-if="$canItem('PacienteEmerg', 'Eliminar')" @click="clickCrud('delete', item, index )" icon small>
+                                        <v-icon small>mdi-delete</v-icon>
+                                    </v-btn> -->
+                                    <v-menu offset-y>
+                                        <template v-slot:activator="{ on, attrs }">
+                                            <v-btn icon small
+                                                v-bind="attrs"
+                                                v-on="on"
+                                                v-if="$canItem('PacienteEmerg', 'Modificar')"
+                                            >
+                                                <v-icon small>mdi-cog</v-icon>
+                                            </v-btn>
+                                        </template>
+
+                                        <v-list dense>
+                                            <v-list-item @click="clickCrud('show', item, index)" v-if="$canItem('PacienteEmerg', 'Consultar')">
+                                                <v-list-item-title>
+                                                    <v-icon  @click="clickCrud('show', item, index )" small left>mdi-eye</v-icon>
+                                                    Ver
+                                                </v-list-item-title>
+                                            </v-list-item>
+                                            <v-list-item @click="clickCrud('edit', item, index)" v-if="$canItem('PacienteEmerg', 'Modificar')">
+                                                <v-list-item-title class="success--text">
+                                                    <v-icon  @click="clickCrud('edit', item, index )" small class="success--text" left>mdi-pencil</v-icon>
+                                                    Editar
+                                                </v-list-item-title>
+                                            </v-list-item>
+                                            <v-list-item @click="clickCrud('delete', item, index)" v-if="$canItem('PacienteEmerg', 'Eliminar')">
+                                                <v-list-item-title class="error--text">
+                                                    <v-icon  @click="clickCrud('delete', item, index )" small class="error--text" left>mdi-delete</v-icon>
+                                                    Eliminar
+                                                </v-list-item-title>
+                                            </v-list-item>
+                                        </v-list>
+                                    </v-menu>
+                                </template>
+                                <template v-slot:[`item.selector`]="{ item }" >
+                                    <v-btn @click="$emit('click:select', {item} )" icon small>
+                                        <v-icon small>mdi-cursor-pointer</v-icon>
+                                    </v-btn>
+                                </template>
+                            </v-data-table>
+                        </v-col>
+                        <v-col cols="12" sm="2" md="2">
+                            <v-select dense outlined
+                                v-model="itemsPerPage"
+                                :items="[10, 25, 50, 100]"
+                                label="Ítems por página"
+                                hide-details="auto"
+                                @change="getData()"
+                            ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="10" md="10">
+                            <v-pagination
+                                v-model="page"
+                                :length="pageCount"
+                                total-visible="5"
+                                @input="getData(false)"
+                            ></v-pagination>
+                        </v-col>
                     </v-row>
-                </v-col>
-            </v-row>
-        </v-card-title>
-
-        <v-card-text class="pa-0">
-            <v-data-table
-                :headers="_headers"
-                :items="items"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                :loading="loading"
-                mobile-breakpoint="0"
-            >
-                <template v-slot:[`item.FechaNacimiento`]="{ item }" >
-                    {{ item.FechaNacimiento | moment('DD/MM/YYYY') }}
-                </template>
-
-                <template v-slot:[`item.ApellidosNombres`]="{ item }" >
-                    {{ item.ApellidosNombres | capitalize }}
-                </template>
-
-                <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn v-if="$canItem('PacienteEmerg', 'Modificar')" @click="clickCrud('edit', item, index )" icon small>
-                        <v-icon small>mdi-pencil</v-icon>
-                    </v-btn>
-                    <v-btn v-if="$canItem('PacienteEmerg', 'Eliminar')" @click="clickCrud('delete', item, index )" icon small>
-                        <v-icon small>mdi-delete</v-icon>
-                    </v-btn>
-                </template>
-                <template v-slot:[`item.selector`]="{ item }" >
-                    <v-btn @click="$emit('click:select', {item} )" icon small>
-                        <v-icon small>mdi-cursor-pointer</v-icon>
-                    </v-btn>
-                </template>
-            </v-data-table>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
     </v-card>
 </template>
 
@@ -165,19 +192,19 @@ export default {
             }),
 
             filters: [
-                {value: 'NroDocumento', text: 'Documento' },
-                {value: 'NroHistoria', text: 'Historia' },
+                {value: 'NroDocumento', text: 'N° Documento' },
+                {value: 'NroHistoria', text: 'N° Historia' },
                 {value: 'Apellidos', text: 'Apellidos' },
                 {value: 'Nombres', text: 'Nombres' },
             ],
 
             headers: [
-                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+                { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Doc.ID', value: 'DocIdentidad' },
-                { text: 'N° Historia Clínica', value: 'NroDocumento' },
+                { text: 'N° Documento', value: 'DocIdentidad', align: 'center' },
+                { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 // { text: 'Ficha Familiar', value: 'FichaFamiliar' },
-                { text: 'Fecha Nacimiento', value: 'FechaNacimiento' },
+                { text: 'Fecha Nacimiento', value: 'FechaNacimiento', align: 'center' },
                 // { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
             ],
 
@@ -193,16 +220,16 @@ export default {
 
 
     mounted() {
-        // this.getData()
+        this.getData()
     },
 
     computed: {
         _headers() {
             let newHeaders = this.headers
             if( this.selector ){
-                newHeaders.unshift({ text: '', value: 'selector' })
+                newHeaders.unshift({ text: 'Seleccionar', value: 'selector', align: 'center' })
             }else{
-                newHeaders.push({ text: '', value: 'actions' })
+                newHeaders.push({ text: 'Acciones', value: 'actions', align: 'center' })
             }
             return newHeaders
         }

@@ -284,9 +284,10 @@ class CommonController extends Controller
             ->whereHas('producto', function ($q) {
                 $q->where('idEstado', 1);
             })
-            ->whereHas('tipoFinanciamiento', function ($q) {
-                $q->where('GeneraPago', 1);
-            });
+            // ->whereHas('tipoFinanciamiento', function ($q) {
+            //     $q->where('GeneraPago', 1);
+            // })
+            ->where('IdTipoFinanciamiento', 1);
         isset($request->Codigo) && $query->whereHas('producto', function ($q) use ($request) {
             $q->where('Codigo', $request->codigo);
         });

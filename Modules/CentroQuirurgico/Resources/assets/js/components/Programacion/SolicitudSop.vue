@@ -20,6 +20,9 @@
                     ID Solicitud: {{ this.form.SolicitudSop.IdSolicitudSop }}
                 </v-col>
                 <v-col cols="12">
+                    Fecha Cirugía: {{ this.form.SolicitudSop.fecha_estimada_qx ? $moment(this.form.SolicitudSop.fecha_estimada_qx).format('DD/MM/YYYY') : '' }}
+                </v-col>
+                <v-col cols="12">
                     Paciente: {{ this.form.SolicitudSop.Paciente }}
                 </v-col>
                 <v-col cols="12">

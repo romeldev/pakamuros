@@ -5,15 +5,22 @@
                 clearable crud @click:create="$emit('click:crud')">
                 <template #crud>
                     <v-col cols="auto">
-                        <v-btn color="primary" small outlined @click="$emit('click:crud')">
-                            <v-icon left>mdi-plus</v-icon>
-                            Nuevo
-                        </v-btn>
+                        <template v-if="$vuetify.breakpoint.xsOnly">
+                                <v-btn color="primary" style="width: 24px; height: 24px;" dark fab @click="$emit('click:crud')">
+                                    <v-icon small>mdi-plus</v-icon>
+                                </v-btn>
+                            </template>
+                            <template v-else>
+                                <v-btn color="primary" small @click="$emit('click:crud')">
+                                    <v-icon left>mdi-plus</v-icon>
+                                    Nuevo
+                                </v-btn>
+                        </template>
                         <v-tooltip bottom>
                             <template v-slot:activator="{ on, attrs }">
-                                <v-btn color="warning" v-bind="attrs" v-on="on" small fab dark @click="$refs.printerFixForm.openForm()"
+                                <v-btn color="warning" v-bind="attrs" v-on="on" x-small fab dark @click="$refs.printerFixForm.openForm()"
                                     :loading="form.busy">
-                                    <v-icon>mdi-printer-pos-wrench</v-icon>
+                                    <v-icon small>mdi-printer-pos-wrench</v-icon>
                                 </v-btn>
                             </template>
                             <span>RECONECTAR IMPRESORA</span>
@@ -22,29 +29,29 @@
                     </v-col>
                 </template>
                 <template #body.append>
-                    <v-col md="2">
-                        <VCheckbox3 v-model="form.status" valueTrue="1" valueFalse="0" label="DISPONIBLES"
-                            @keydown.enter="getData()"></VCheckbox3>
-                    </v-col>
-                    <v-col cols="12" md="3">
+                    <v-col cols="6" sm="4" md="4">
                         <v-text-field label="Nombre" v-model="form.nombre" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="4" md="4">
                         <v-text-field label="CONEXIÓN" v-model="form.conexion" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="4" md="4">
                         <v-text-field label="Shared" v-model="form.shared" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="6" sm="3" md="3">
                         <v-text-field label="Driver" v-model="form.driver" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="5" sm="3" md="3">
                         <v-text-field label="Port" v-model="form.port" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="5" sm="3" md="2">
+                        <VCheckbox3 v-model="form.status" valueTrue="1" valueFalse="0" label="DISPONIBLES"
+                            @keydown.enter="getData()"></VCheckbox3>
                     </v-col>
                 </template>
             </CDataFilter>
@@ -63,7 +70,7 @@
                 <template #actions="{ item }">
                     <CDataActionsDial hiddeWatch @click="triggerEvent($event, item)">
                         <template #body.prepend>
-                            <v-btn @click="test(item.IdImpresora)" :disabled="hiddeWatch && can('C')" fab x-small
+                            <v-btn @click="test(item.IdImpresora)" fab x-small
                                 color="primary" title="IMPRESIÓN DE PRUEBA">
                                 <v-icon>mdi-printer-pos-play-outline</v-icon>
                             </v-btn>
@@ -101,15 +108,15 @@ export default {
     }),
     created() {
         this.headers = [
-            { text: "N°", value: "index" },
-            { text: "Id", value: "IdImpresora" },
-            { text: "Nombre", value: "Nombre", sortable: true },
-            { text: "Conexion", value: "Conexion", sortable: true },
-            { text: "Shared", value: "shared", sortable: true },
-            { text: "Driver", value: "driver", sortable: true },
-            { text: "Port", value: "port", sortable: true },
-            { text: "Estado", value: "online_status", sortable: true },
-            { text: "", value: "actions", width: "8rem" },
+            { text: "N°", value: "index", align: 'center' },
+            { text: "ID", value: "IdImpresora", align: 'center' },
+            { text: "Nombre", value: "Nombre", },
+            { text: "Conexión", value: "Conexion", },
+            { text: "Shared", value: "shared", align: 'center'},
+            { text: "Driver", value: "driver", align: 'center'},
+            { text: "Port", value: "port", align: 'center'},
+            { text: "Estado", value: "online_status", align: 'center'},
+            { text: "Acciones", value: "actions", width: "4rem", align: 'center' },
         ];
     },
     methods: {

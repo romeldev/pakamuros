@@ -10,6 +10,7 @@ use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Maestra\CondicionAlta;
 use App\SIGH\Models\Maestra\DestinoAtencion;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
@@ -21,6 +22,10 @@ use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Emergencia\Models\TriajeValorNormal;
+use Modules\Enfermeria\Models\CampoSubEscala;
+use Modules\Enfermeria\Models\EscalaCrud;
+use Modules\Enfermeria\Models\SubEscala;
+use Modules\Enfermeria\Models\ValorCampo;
 use Modules\Repo\Http\Resources\RepoDiagnosticoResource;
 use Modules\Repo\Http\Resources\RepoEspecialidadResource;
 use Modules\Repo\Http\Resources\RepoMedicoResource;
@@ -93,7 +98,58 @@ class Repo extends ModelBase {
 
 
         $data['tiposCondicionPaciente'] = CondicionPaciente::all();
+        $data['condicionesAlta'] = CondicionAlta::all();
 
+        return $data;
+    }
+
+    public static function escalas()
+    {
+        // Obtener todas las escalas
+        $data['escalasList'] = EscalaCrud::all()->map(function ($item) {
+            return [
+                'Id' => $item->Id,
+                'Descripcion' => $item->Descripcion,
+            ];
+        });
+
+        // Obtener todas las subescalas
+        $data['subescalasList'] = SubEscala::all()->map(function ($item) {
+            return [
+                'IdSubescala' => $item->IdSubescala,
+                'Descripcion' => $item->Descripcion,
+                'IdEscala' => $item->IdEscala,
+            ];
+        });
+
+        $data['camposList'] = CampoSubEscala::all()
+        ->groupBy('Idsubescala')
+        ->map(function ($campos) {
+            return $campos->map(function ($item) {
+                return [
+                    'IdCampo' => $item->IdCampo,
+                    'Descripcion' => $item->Descripcion,
+                    'Idsubescala' => $item->Idsubescala,
+                ];
+            })->values(); // 🔹 Asegura que sea un array
+        })
+        ->toArray(); // 🔹 Convierte todo a un array
+
+
+        // Obtener todos los valores de ValorCampo
+        $data['valoresCampoList'] = ValorCampo::all()
+        ->groupBy('IdCampo')
+        ->map(function ($valores) {
+            return $valores->map(function ($item) {
+                return [
+                    'IdValorCampo' => $item->IdValorCampo,
+                    'Descripcion' => $item->Descripcion,
+                    'Valor' => $item->Valor,
+                    'IdCampo' => $item->IdCampo,
+                ];
+            })->values(); // Convierte cada grupo a un array
+        })
+        ->toArray(); // Convierte todo a un array para evitar errores en Vuex
 
         return $data;
     }

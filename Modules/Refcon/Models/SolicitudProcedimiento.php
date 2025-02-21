@@ -3,6 +3,7 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
+use Modules\Refcon\Models\Maestro\CatalogoServicio;
 
 class SolicitudProcedimiento extends ModelBase {
 

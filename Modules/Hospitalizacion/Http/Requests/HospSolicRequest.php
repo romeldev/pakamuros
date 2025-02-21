@@ -14,41 +14,41 @@ class HospSolicRequest extends FormRequest
     public function rules()
     {
         return [
-            "atencion_id" => "required|unique:hosp_solicitudes,atencion_id,".$this->request->get('id').',id',
-            "paciente_id" => "required",
-            "especialista_id" => "nullable",
-            "servicio_id" => "required",
-            "tipo_edad_id" => "required",
-            "edad" => "required",
-            "fecha_hospitalizacion" => "required",
-            "hora_hospitalizacion" => "required",
-            "fecha_estimada_qx" => "nullable",
-            "apoderado" => "required",
-            "telefono_apoderado" => "required",
-            "diagnosticos" => "required",
-            "serv_dest_id" => "required",
-            "observacion" => "nullable",
-
+            "AtencionId" => "required|unique:hosp_solicitudes,atencion_id,".$this->request->get('id').',id',
+            "PacienteId" => "required",
+            "EspecialistaId" => "nullable",
+            "ServicioId" => "required",
+            "TipoEdadId" => "required",
+            "Edad" => "required",
+            "FechaHospitalizacion" => "required",
+            "HoraHospitalizacion" => "required",
+            "FechaEstimadaQx" => "nullable",
+            "Apoderado" => "required",
+            "TelefonoApoderado" => "required",
+            "ServDestId" => "required",
+            "Observacion" => "nullable",
+            "Diagnosticos" => "required|array",
+            "Diagnosticos.*.IdDiagnostico" => "required",
         ];
     }
 
     public function attributes()
     {
         return [
-            "atencion_id" => "Atención",
-            "paciente_id" => "Paciente",
-            "especialista_id" => "Especialista",
-            "servicio_id" => "Servicio Origen",
-            "tipo_edad_id" => "Tipo de edad",
-            "edad" => "Edad",
-            "fecha_hospitalizacion" => "Fecha de hospitalización",
-            "hora_hospitalizacion" => "Hora de hospitalización",
-            "fecha_estimada_qx" => "Fecha estimada de cirugía",
-            "apoderado" => "Apoderado",
-            "telefono_apoderado" => "Teléfono del apoderado",
-            "diagnosticos" => "Diagnósticos",
-            "serv_dest_id" => "Servicio Destino",
-            "observacion" => "Observación",
+            "AtencionId" => "Atención",
+            "PacienteId" => "Paciente",
+            "EspecialistaId" => "Especialista",
+            "ServicioId" => "Servicio Origen",
+            "TipoEdadId" => "Tipo de edad",
+            "Edad" => "Edad",
+            "FechaHospitalizacion" => "Fecha de hospitalización",
+            "HoraHospitalizacion" => "Hora de hospitalización",
+            "FechaEstimadaQx" => "Fecha estimada de cirugía",
+            "Apoderado" => "Apoderado",
+            "TelefonoApoderado" => "Teléfono del apoderado",
+            "ServDestId" => "Servicio Destino",
+            "Observacion" => "Observación",
+            "Diagnosticos" => "Diagnósticos",
         ];
     }
 

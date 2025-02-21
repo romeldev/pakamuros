@@ -85,6 +85,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdOrigenAtencion')"
                                                     :error-messages="form.errors.get('IdOrigenAtencion')"
+                                                    disabled
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdEspecialidad -->
@@ -168,8 +169,12 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdProductoCita')"
                                                     :error-messages="form.errors.get('IdProductoCita')"
+                                                    disabled
                                                 ></v-select>
                                             </v-col>
+                                            <v-col cols="12">
+                               
+                                      </v-col>
                                             
                                             <!-- Edad -->
                                             <!--v-col cols="12" sm="6">
@@ -194,6 +199,54 @@
                                             </v-col-->
                                         </v-row>
                                     </v-card-text>
+                              
+                                </v-card>
+                                
+                            </v-col>
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        <b>TIPO ATENCIÓN</b>
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text class="pt-0">
+                                        <v-row class="align-center">
+                                            <v-col md="6">
+                                                <v-radio-group class="mt-2 custom-label"
+                                                    outlined
+                                                    hide-details="auto"
+                                                    v-model="form.IntraExtraMural"
+                                                    column
+                                                    :error="form.errors.has('IntraExtraMural')"
+                                                    :error-messages="form.errors.get('IntraExtraMural')"
+                                                    >
+                                                    <v-radio
+                                                        label="Intra mural"
+                                                        value="I"
+                                                        :disabled="action !='create'"
+                                                    ></v-radio>
+                                                    <v-radio
+                                                        label="Extra mural"
+                                                        value="E"
+                                                        :disabled="action !='create'"
+                                                    ></v-radio>
+                                                </v-radio-group>
+
+                                            </v-col>
+                                            <v-col md="4">
+                                                <v-checkbox dense
+                                                    v-if="form.IntraExtraMural == 'I'"
+                                                    class="custom-label"
+                                                    outlined
+                                                    hide-details="auto"
+                                                    v-model="form.Interconsulta"
+                                                    label="Interconsulta"
+                                                    :disabled="action !='create'"
+                                                    color="indigo"
+                                                ></v-checkbox>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
                                 </v-card>
                             </v-col>
 
@@ -204,18 +257,23 @@
                     <!-- FINANCIAMIENTO y REFERENCIA -->
                     <v-col cols="12" sm="6">
                         <v-row>
-                            <!-- FINANCIAMIENTO -->
+                            <!-- FINANCIAMIENTO   @click:accept="handleConsultaFiliacion"-->
                             <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>FINANCIAMIENTO</b>
 
                                         <v-spacer></v-spacer>
+                                        <div 
+                                        :style="{ pointerEvents: action !== 'create' ? 'none' : 'auto', opacity: action !== 'create' ? 0.5 : 1 }">
                                         <ConsultaFiliacionSis class="font-weight-bold" style="border-color: rgb(51, 157, 191); color: rgb(51, 157, 191); font-size: 12px"
                                             ref="ConsultaFiliacion"
                                             @click:accept="handleConsultaFiliacion"
                                             show-open-btn
+                                            :disabled="action !='create'"
+                                           
                                         />
+                                    </div>
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
@@ -234,6 +292,7 @@
                                                         form.Filiacion.IdSiaSis = null
                                                         form.Filiacion.CodigoAsegurado = null
                                                     }"
+                                                     :disabled="action !='create'"
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdTipoFinanciamiento -->
@@ -245,6 +304,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdTipoFinanciamiento')"
                                                     :error-messages="form.errors.get('IdTipoFinanciamiento')"
+                                                     :disabled="action !='create'"
                                                 ></v-select>
                                             </v-col>
                                             <v-col cols="12" v-if="form.IdFuenteFinanciamiento===3">
@@ -359,6 +419,7 @@
                                                     }"
                                                     :readonly="tieneIdReferencia"
                                                     :clearable="!tieneIdReferencia"
+                                                    :disabled="action !='create'"
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdEstablecimientoOrigen -->
@@ -372,7 +433,7 @@
                                                     :append-icon="form.IdTipoReferenciaOrigen? ( !tieneIdReferencia? 'mdi-magnify': null): null"
                                                     @click:append="openSearchEstablecimiento()"
                                                     readonly
-                                                    :disabled="!form.IdTipoReferenciaOrigen"
+                                                     :disabled="!form.IdTipoReferenciaOrigen || action != 'create'"
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- NroReferenciaOrigen -->
@@ -384,7 +445,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroReferenciaOrigen')"
                                                     :error-messages="form.errors.get('NroReferenciaOrigen')"
-                                                    :disabled="!form.IdTipoReferenciaOrigen"
+                                                    :disabled="!form.IdTipoReferenciaOrigen || action != 'create'"
                                                     :readonly="tieneIdReferencia"
                                                 ></v-text-field>
                                             </v-col>
@@ -397,7 +458,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('FechaReferencia')"
                                                     :error-messages="form.errors.get('FechaReferencia')"
-                                                    :disabled="!form.IdTipoReferenciaOrigen "
+                                                    :disabled="!form.IdTipoReferenciaOrigen || action != 'create' "
                                                     :readonly="tieneIdReferencia"
                                                 ></v-text-field>
                                             </v-col>
@@ -412,7 +473,7 @@
                             </v-col>
 
                             <!-- Tipo atencion -->
-                            <v-col cols="12">
+                            <!-- <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>TIPO ATENCIÓN</b>
@@ -432,10 +493,12 @@
                                                     <v-radio
                                                         label="Intra mural"
                                                         value="I"
+                                                        :disabled="action !='create'"
                                                     ></v-radio>
                                                     <v-radio
                                                         label="Extra mural"
                                                         value="E"
+                                                        :disabled="action !='create'"
                                                     ></v-radio>
                                                 </v-radio-group>
 
@@ -448,13 +511,14 @@
                                                     hide-details="auto"
                                                     v-model="form.Interconsulta"
                                                     label="Interconsulta"
+                                                    :disabled="action !='create'"
                                                     color="indigo"
                                                 ></v-checkbox>
                                             </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
-                            </v-col>
+                            </v-col> -->
                              <!-- DATOS SOLICITANTE -->
                              <v-col cols="12">
                                 <v-card outlined>
@@ -473,6 +537,7 @@
                                                     :error="form.errors.has('NombreSolicitante')"
                                                     :error-messages="form.errors.get('NombreSolicitante')"
                                                     @input="cleanNumbers"
+                                                    :disabled="action !='create'"
                                                 ></v-text-field>
                                             </v-col>
                                             <v-col cols="12"  >
@@ -485,6 +550,7 @@
                                                     :error-messages="form.errors.get('Telefono')"
                                                      maxlength="9"
                                                      @input="validatePhone"
+                                                    :disabled="action !='create'"
                                                 ></v-text-field>
                                              
                                             </v-col>
@@ -1090,12 +1156,10 @@ export default {
         },
 
         handleConsultaReferencia(data) {
-            // console.log('handleConsultaReferencia', data)
-
-            this.form.IdEstablecimientoOrigen = data.EstabOrigen.IdEstablecimiento;
+            this.form.IdEstablecimientoOrigen = data.IpressOrigen.IdEstablecimiento;
             this.form.NroReferenciaOrigen = data.NumeroReferencia;
             this.form.FechaReferencia = data.FechaEnvio? this.$moment(data.FechaEnvio).format('YYYY-MM-DD'): null;
-            this.form.EstablecimientoOrigen = `${data.EstabOrigen.Codigo} - ${data.EstabOrigen.Nombre}`
+            this.form.EstablecimientoOrigen = `${data.IpressOrigen.Codigo} - ${data.IpressOrigen.Nombre}`
             this.form.IdReferenciaOrigen = data.IdReferencia
         },
 
@@ -1196,13 +1260,13 @@ export default {
         },
 
         async open({action, item=null}) {
+            console.warn('AdmisionForm.vue > open', action, item)
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
             this.itemAux = item
             this.estadoCupo = true
-
 
             if(action=='create') {
                 this.$nextTick(() => {
