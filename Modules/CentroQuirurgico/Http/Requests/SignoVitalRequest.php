@@ -25,7 +25,7 @@ class SignoVitalRequest extends FormRequest
     {
         $rules = [
             // SIGNOS VITALES
-           // 'IdAtencion' => ['required'],
+            'IdAtencion' => ['required'],
             'Temp' => ['required', 'numeric' ],
             'Peso' => ['required', 'numeric' ],
             'Talla' => ['required', 'numeric','gt:3' ],

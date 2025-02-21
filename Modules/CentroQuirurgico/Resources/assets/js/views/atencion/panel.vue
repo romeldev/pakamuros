@@ -1,13 +1,13 @@
 <template>
     <v-card flat>
-        <v-card-subtitle class="cqx white--text" dark>
+        <v-card-subtitle class=" white--text" dark style="background-color: #54956f;">
             <v-row no-gutters>
                 <v-col cols="12" class="d-flex">
                     <v-btn icon small class="mr-2" dark title="Volver" @click="$router.go(-1)">
                         <v-icon>mdi-arrow-left-bold</v-icon>
                     </v-btn>
 
-                    <v-chip class="mr-3" small color="white" label title="cuenta">
+                    <v-chip class="custom-chip mr-3" small  label title="cuenta" elevation="15">
                         <v-icon left>
                             mdi-cash
                         </v-icon>
@@ -21,12 +21,13 @@
                     <span>({{atencion.ServicioIngreso }})</span>
 
                     <v-spacer></v-spacer>
-                    <SignoVital :IdAtencion="atencion.IdAtencion" ref="SignoVital" />
+                   
+                    <!-- <SignoVital :IdAtencion="atencion.IdAtencion" ref="SignoVital" />
                     <v-btn v-if="_estancias.length < 2" large depressed class="ml-5"
                         @click="goGraficaSV(_estancias[0])">
                         <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
                         <span class="hidden-sm-and-down">Gráfica</span>
-                    </v-btn>
+                    </v-btn> -->
 
                 </v-col>
             </v-row>
@@ -51,7 +52,7 @@
         </v-bottom-navigation>
 
         <v-card-text class="pt-3 px-3">
-            <router-view />
+            <router-view  />
         </v-card-text>
 
     </v-card>
@@ -61,6 +62,8 @@
 import { mapState } from 'vuex'
 //import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue';
 import SignoVital from '../../components/ReporteAnestesiologo/SignoVitalForm.vue'
+import Recetas from '../../../../../../ConsultaExterna/Resources/assets/js/components/Receta/RecetaForm.vue';
+
 
 
 
@@ -144,5 +147,28 @@ export default {
     .max-heigth-scroll {
         height: calc(100vh - 80px - 64px - 50px);
         overflow-y: scroll;
+    }
+    .custom-chip {
+        /* Color más oscuro con degradado */
+        color: #12502b;
+        /* Texto en blanco */
+        box-shadow:
+            0px 4px 8px rgba(0, 0, 0, 0.4),
+            /* Sombra fuerte */
+            inset 0px 2px 4px rgba(255, 255, 255, 0.2);
+        /* Luz interna */
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        /* Borde con brillo */
+        border-radius: 10px;
+        /* Bordes redondeados */
+        transition: all 0.3s ease-in-out;
+    }
+
+    /* Efecto flotante al pasar el mouse */
+    .custom-chip:hover {
+        transform: translateY(-3px);
+        box-shadow:
+            0px 6px 12px rgba(187, 11, 11, 0.5),
+            inset 0px 2px 5px rgba(233, 71, 71, 0.3);
     }
 </style>

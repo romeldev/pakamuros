@@ -3,6 +3,7 @@
 namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Evolucion;
@@ -90,12 +91,12 @@ class SignoVital extends ModelBase {
     public function saveData($request)
     {
         if(!$this->IdSignoVital){
-           // $this->IdAtencion = $request->IdAtencion;
+            $this->IdAtencion = $request->IdAtencion;
            $this->IdAtencion = 956807;
             $this->IdUsuario = auth()->id();
             $this->FechaCreacion = now();
-           // $this->IdEstanciaHospitalaria = $this->UltimaEstancia->IdEstanciaHospitalaria;
-           $this->IdEstanciaHospitalaria = 262136; // Asigna un valor específico
+            $this->IdEstanciaHospitalaria = $this->UltimaEstancia->IdEstanciaHospitalaria;
+          // $this->IdEstanciaHospitalaria = 262136; // Asigna un valor específico
 
         }
         $this->Fecha = $request->Fecha;

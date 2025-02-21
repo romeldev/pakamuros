@@ -51,9 +51,25 @@ Route::prefix('cqx')->group(function () {
     
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
-    ]); 
+    ]);
+    // Balance Hidrico
+    Route::apiResource('bHidrico', 'BalanceHidricoController')->parameters([
+        'bHidrico' => 'bHidrico'
+    ]);
+    Route::get('bHidrico/{bHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
+    Route::post('bHidrico/{bHidrico}/cerrar', 'BalanceHidricoController@cerrarBalance');
+    Route::post('bHidrico/{bHidrico}/abrir', 'BalanceHidricoController@abrirBalance');
+
+       // Balance Hidrico Detalle
+       Route::apiResource('bHDetalle', 'BalanceHidricoDetalleController')->parameters([
+        'bHDetalle' => 'bHDetalle'
+    ]);
+    Route::get('parametroBh/historial-turno', 'BalanceHidricoDetalleController@historial');
+    Route::get('parametroBh/delete', 'BalanceHidricoDetalleController@detalleParametroDelete');
+    Route::get('parametroBh/save', 'BalanceHidricoDetalleController@detalleParametroSave');
 
     Route::get('datos-signos', 'ReporteAnestesiologoController@obtenerSignosVitales');
+    
 
     Route::get('grafica-sv', 'ReporteAnestesiologoController@graficaSv');
 

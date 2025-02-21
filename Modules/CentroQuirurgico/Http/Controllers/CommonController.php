@@ -374,4 +374,16 @@ class CommonController extends Controller
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
         return \Modules\CentroQuirurgico\Http\Resources\AtencionSSOPShowResource::collection($meta);
     }
+    public function getMetaBalanceHidrico()
+    {/*
+        $data['ParametrosIngreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::INGRESO)
+                                                                    ->orderBy('Orden')
+                                                                    ->get();
+        $data['ParametrosEgreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)
+                                                                    ->orderBy('Orden')
+                                                                    ->get();*/
+        $data['Turnos'] = Turno::all();
+        return response()->json($data);
+    }
+
 }

@@ -7,7 +7,7 @@ use Modules\Firma\Traits\Documentable;
 
 class ReporteAnestesiologo extends ModelBase
 {
-    use Documentable;
+   // use Documentable;
     
     protected $table = 'cqx_reportes_anestesiologo';
 
@@ -19,24 +19,25 @@ class ReporteAnestesiologo extends ModelBase
 
     protected $fillable = [
         'IdProgramacion',
-        'InicioAnestesia',
-        'FinAnestesia',
-        'InicioCirugia',
-        'FinCirugia',
-        'UltimoAnestEnSala',
-        'IdUltimoAnestesiologo',
-        'IdTipoAnestesiaAplicada',
-        'OtraAnestesiaAplicada',
-        'Induccion',
-        'Mantenimiento',
-        'RecuperacionPostAnestesica',
-        'CondicionAbandonarSop',
-        'Indicaciones',
-        'IdDestinoPaciente',
+        'InicioAnestesia', //1
+        'FinAnestesia',//2
+        'InicioCirugia', //3
+        'FinCirugia', //4
+        'UltimoAnestEnSala', //5
+        'IdUltimoAnestesiologo', //6
+        'IdTipoAnestesiaAplicada', //7
+        'OtraAnestesiaAplicada', //8
+        'Induccion', //13
+        'Mantenimiento', //14
+        'RecuperacionPostAnestesica', //15
+        'CondicionAbandonarSop', //16
+        'Indicaciones', //17
+        'IdDestinoPaciente', //18
+         //'NotaAnestesioloho',
         'IdServicioDestino',
         'OtroDestinoPaciente',
         'Grafica',
-        'Balance',
+        'Balance', //9
     ];
 
     protected $casts = [
