@@ -5,6 +5,7 @@ namespace App\SIGH\Models\Common;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\RecetaEstado;
+use Modules\Common\Models\TipoRecetaAtencion;
 use Modules\Laboratorio\Models\v1\Orden;
 
 class Receta extends ModelSIGH {
@@ -17,6 +18,10 @@ class Receta extends ModelSIGH {
     const ESTADO_REGISTRO = 1;
     const ESTADO_DESPACHO = 2;
     const ESTADO_BOLETA = 3;
+
+    const RECETA_DOSIS_UNITARIA = 1;
+    const RECETA_ALTA = 2;
+    const RECETA_INTERNA = 3;
 
     protected $fillable = [
         'IdPuntoCarga',
@@ -32,7 +37,8 @@ class Receta extends ModelSIGH {
         'IdEvolucion',
         'SecuenciaEstancia',
         'IdAtencion', // no necesario
-        'RecetaInterna',
+        //'RecetaInterna',
+        'IdTipoRecetaAtencion'
     ];
 
     protected $casts = [
@@ -49,7 +55,8 @@ class Receta extends ModelSIGH {
         'IdEvolucion' => 'integer',
         'SecuenciaEstancia' => 'integer',
         'IdAtencion' => 'integer',
-        'RecetaInterna' => 'boolean',
+        //'RecetaInterna' => 'boolean',
+        'IdTipoRecetaAtencion' => 'integer',
     ];
 
     public static function puntos(): array
@@ -116,6 +123,11 @@ class Receta extends ModelSIGH {
     public function ordenLab()
     {
         return $this->hasOne(Orden::class, 'IdReceta', 'idReceta')->withDefault();
+    }
+
+    public function tipoRecetaAtencion()
+    {
+        return $this->belongsTo(TipoRecetaAtencion::class, 'IdTipoRecetaAtencion', 'Id');
     }
 
 }

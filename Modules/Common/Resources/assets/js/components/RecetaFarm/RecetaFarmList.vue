@@ -6,14 +6,19 @@
             <v-spacer></v-spacer>
             <!-- Evo: {{IdEvolucion}} -->
 
-            <v-btn x-small color="primary"
+            <!--v-btn x-small color="primary"
                 rounded
                 @click="clickCrud('create', null, null)"
                 v-if="!readMode"
             >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
-            </v-btn>
+            </v-btn-->
+            <BtnNew :byTypeReceta="byTypeReceta"
+                    :tiposReceta="tiposReceta"
+                    :readMode="readMode" 
+                    @click:crud="clickCrud($event)" />
+
             <v-btn rounded class="ml-3 info" x-small
                 @click="$refs.recetaHistory.open()"
                 v-if="existeHistorial"
@@ -32,18 +37,18 @@
                 hide-default-footer
                 :loading="loading"
             >   
-                <template v-slot:[`item.IdReceta`]="{ item}">
+                <!--template v-slot:[`item.IdReceta`]="{ item}">
                     {{ item.IdReceta }}
                     <v-chip
-                        v-if="item.RecetaInterna"
+                        v-if="item.IdTipoRecetaAtencion"
                         x-small
                         class="m-0 ml-3"
                         color="orange"
                         outlined
                         >
-                        Rápida
+                        {{ item.TipoRecetaAtencion }}
                     </v-chip>
-                </template>
+                </template-->
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
@@ -65,14 +70,14 @@
                             </v-btn>
                         </template>
                         <v-list>
-                            <v-list-item @click="clickCrud('show', item, index )">
+                            <v-list-item @click="clickCrud({action:'show', item, index })">
                                 <v-list-item-title>
                                     <v-icon left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
                             <!-- Solo se puede modificar si el estado esta en Registrado = 1 -->
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
+                            <v-list-item @click="clickCrud({action:'edit', item, index })" v-if="!readMode" :disabled="item.IdEstado!=1">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
@@ -90,7 +95,7 @@
                                     Prescripción
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
+                            <v-list-item @click="clickCrud({action:'delete', item, index })" v-if="!readMode" :disabled="item.IdEstado!=1">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
@@ -108,6 +113,7 @@
 
 <script>
 import RecetaHistory from './RecetaHistory.vue'
+import BtnNew from './BtnNew.vue';
 
 export default {
     props: {
@@ -125,10 +131,14 @@ export default {
         loading: { type: Boolean, default: false },
 
         evoluciones: { type: Array, default: () => [] },
+        tiposReceta: { type: Array, default: () => [] },
+        byTypeReceta: { type: Boolean, default: false },
+        
     },
 
     components:{
-        RecetaHistory
+        RecetaHistory,
+        BtnNew,
     },
 
     data() {
@@ -144,6 +154,7 @@ export default {
 
             headers: [
                 { text: 'Codigo', value: 'IdReceta' },
+                { text: 'Tipo', value: 'TipoRecetaAtencion' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Punto', value: 'PuntoCarga' },
@@ -166,7 +177,7 @@ export default {
     },
 
     methods: {
-        clickCrud(action='create', item=null, index=null) {
+        clickCrud({action='create', item=null, index=null, idTipoRecetaAtencion=null}) {
             if(action=='create'){
                 item = {
                     IdReceta: null,
@@ -181,11 +192,11 @@ export default {
                     SecuenciaEstancia: this.SecuenciaEstancia,
                     IdEvolucion: this.IdEvolucion,
                     Detalles: [],
+                    IdTipoRecetaAtencion: idTipoRecetaAtencion,
                 }
             }else {
                 item = JSON.parse(JSON.stringify(item))
-            }
-
+            }            
             this.$emit('click:crud', { action, item, index })
         },
 

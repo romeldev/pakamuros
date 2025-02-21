@@ -104,12 +104,13 @@ class RecetaFarm extends Receta
             $this->IdAtencion = $request->IdAtencion;
             $this->SecuenciaEstancia = $request->SecuenciaEstancia;
             $this->IdEvolucion = $request->IdEvolucion;
-            $this->RecetaInterna = $request->RecetaInterna ?? false;
+            //$this->RecetaInterna = $request->RecetaInterna ?? false;
             
         } else {
-            $this->RecetaInterna = $request->RecetaInterna ?? false;   
+            //$this->RecetaInterna = $request->RecetaInterna ?? false;   
             // $this->detalles()->delete();
         }
+        $this->IdTipoRecetaAtencion = $request->IdTipoRecetaAtencion;
         $this->save();
         // $this->saveDetalles($request->Detalles);
 

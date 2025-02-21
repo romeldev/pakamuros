@@ -27,13 +27,13 @@
                     @click:select="handleSelectPack"
                     v-if="readonly==false"
                 />
-                <v-switch
+                <!--v-switch
                     dense hide-details="auto"
                     class="mt-2 ml-4"
                     v-model="form.RecetaInterna"
                     label="Receta Rápida"
                     :disabled="readonly"
-                ></v-switch>
+                ></v-switch-->
                 
                 <v-spacer></v-spacer>
                 
@@ -149,7 +149,7 @@
                                         ></option>
                                     </select>
 
-                                    <input v-if="item.IdFrecuencia==1 && !form.RecetaInterna"
+                                    <input v-if="item.IdFrecuencia==1 && form.IdTipoRecetaAtencion == INTERNA /*!form.RecetaInterna*/"
                                         v-model="item.Observaciones"
                                         :class="{
                                             'input-cell': true,
@@ -174,6 +174,7 @@
                             <td>
                                 <input type="number"
                                     v-model="item.Cantidad"
+                                    :readonly="form.IdTipoRecetaAtencion == DOSISUNITARIA"
                                     :class="{
                                         'input-cell': true,
                                         'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Cantidad`)
@@ -236,6 +237,7 @@
                             <td>
                                 <input type="number"
                                     v-model="item.Cantidad"
+                                    :readonly="form.IdTipoRecetaAtencion == DOSISUNITARIA"
                                     :class="{
                                         'input-cell': true,
                                         'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Cantidad`)
@@ -319,6 +321,7 @@
 <script>
 import { mapState } from 'vuex'
 import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
+import { readonly } from 'vue';
 
 export default {
     components: {
@@ -330,12 +333,13 @@ export default {
         diagnosticos: { type: Array, default: () => [] },
         IdFarmacia: { type: Number },
         IdServicio: { type: Number },
+        tiposReceta: { type: Array, default: () => [] },
     },
 
     data() {
         return {
             icon: 'mdi-pill',
-            title: 'RECETA - DETALLE',
+            //title: 'RECETA - DETALLE',
             apiResource: '/common/receta-farms',
             dialog: false,
             saving: false,
@@ -355,7 +359,8 @@ export default {
                 IdEvolucion: null,
                 PuntoCarga: null,
                 Detalles: [],
-                RecetaInterna:false,
+                //RecetaInterna:false,
+                IdTipoRecetaAtencion: null,
             }),
 
             index: null,
@@ -382,6 +387,11 @@ export default {
                 frecuencias: [],
             },
             metaLoaded: false,
+
+            DOSISUNITARIA: 1,
+            ALTA: 2,
+            INTERNA: 1,
+            
         }
     },
 
@@ -402,6 +412,11 @@ export default {
         _itemsSinStock() {
             return this.form.Detalles.filter(x => !x.Hay)
         },
+
+        title(){
+            let tipo = this.tiposReceta?.find(item => item.value === this.form.IdTipoRecetaAtencion);
+            return `RECETA ${tipo ? tipo.text.toUpperCase() : ''} - DETALLE `
+        }
     },
 
     methods: {
@@ -440,7 +455,7 @@ export default {
                         item.IdProducto,
                         item.Codigo+' - '+item.Nombre,
                         item.Precio,
-                        1,
+                        this.form.IdTipoRecetaAtencion == this.DOSISUNITARIA ? 0 : 1, //1,
                         IdDiagnostico,
                         item.StockGeneral > 0,
                         esInsumo? 1: null, // cada 24 horas
@@ -526,10 +541,10 @@ export default {
                         item.IdProducto,
                         item.Codigo+' - '+item.Nombre,
                         item.Precio,
-                        1,
+                        this.form.IdTipoRecetaAtencion == this.DOSISUNITARIA ? 0 : 1, //1,
                         IdDiagnostico,
                         item.StockGeneral > 0,
-                        this.form.RecetaInterna ? 8 : 7, // cada 24 horas
+                        this.form.IdTipoRecetaAtencion == this.INTERNA /*this.form.RecetaInterna*/ ? 8 : 7, // cada 24 horas
                         item.TipoProducto
                     )
                     this.$toast('info', `Item ${item.Nombre} agregado!`)
@@ -587,7 +602,7 @@ export default {
             this.index = index
 
             this.form.fill(item)
-
+      
             if(!this.loadedMeta){
                 this.getMeta()
             }

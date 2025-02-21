@@ -119,6 +119,7 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RegimenLaboral;
 use Modules\Common\Models\RptIndicador;
+use Modules\Common\Models\TipoRecetaAtencion;
 use Modules\Common\Models\TiposDocHIS;
 use Modules\Common\Models\TiposDocSIS;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
@@ -1235,5 +1236,9 @@ class CommonController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
 
         return \Modules\Common\Http\Resources\Search\VSelectDiagnosticoResource::collection($records);
+    }
+
+    public function getMetaTipoRecetaAtencion(){
+        return response()->json(TipoRecetaAtencion::where('Activo', true)->DisplaySelect());
     }
 }

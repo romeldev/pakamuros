@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Requests;
 
+use App\SIGH\Models\Common\Receta;
 use Illuminate\Foundation\Http\FormRequest;
 
 class RecetaFarmRequest extends FormRequest
@@ -55,7 +56,7 @@ class RecetaFarmRequest extends FormRequest
             $rules['Detalles.'.$key.'.Cantidad'] = 'required|integer|gt:0';
             $rules['Detalles.'.$key.'.IdDiagnostico'] = 'required';
 
-            if(!$this->RecetaInterna){
+            if($this->IdTipoRecetaAtencion != Receta::RECETA_INTERNA){
                 
                 $rules['Detalles.'.$key.'.IdFrecuencia'] = 'required|integer';
                 // $rules['Detalles.'.$key.'.IdDosis'] = 'required|integer';
