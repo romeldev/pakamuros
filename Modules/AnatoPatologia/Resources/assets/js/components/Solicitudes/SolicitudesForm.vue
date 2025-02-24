@@ -1,0 +1,623 @@
+<template>
+    <v-dialog
+        v-model="dialog"
+        scrollable
+        width="750"
+        persistent
+        :fullscreen="$vuetify.breakpoint.smAndDown"
+    >
+        <v-card outlined>
+            <v-card-title>
+                <v-icon left>{{icon}}</v-icon>
+                {{ title }} - {{ Atencion.Paciente.sexoEscala }}
+                <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
+
+                    <!-- IdTipoSolicitud -->
+                    <v-col cols="12" sm="6" md="6">
+                        <v-autocomplete dense outlined
+                            :items="filteredTipoSolicitudes"
+                            label="Tipo de Solicitud"
+                            v-model="form.IdTipoSolicitud"
+                            hide-details="auto"
+                            :loading="loadingMeta"
+                            :error="form.errors.has('IdTipoSolicitud')"
+                            :error-messages="form.errors.get('IdTipoSolicitud')"
+                            :clearable="action =='create'"
+                            :readonly="action !='create'"
+                            @change="cambiarSoli"
+                        ></v-autocomplete>
+                    </v-col>
+
+                    <!-- CodigoMuestra -->
+                    <v-col cols="12" sm="6" md="6">
+                        <v-text-field dense outlined
+                            label="Código de Muestra"
+                            v-model="form.CodigoMuestra"
+                            hide-details="auto"
+                            :error="form.errors.has('CodigoMuestra')"
+                            :error-messages="form.errors.get('CodigoMuestra')"
+                            readonly
+                        ></v-text-field>
+                    </v-col>
+
+<!-- ----------------------------------------------------------------------------- -->
+                    <template v-if="[1, 2, 6].includes(this.form.IdTipoSolicitud)">
+                        <v-col cols="12">
+                            <Diagnosticos
+                                :form="form.detalles"
+                                formKey="Diagnosticos"
+                                :readonly="readonly"
+                            />
+                            <div class="red--text text-caption ml-3"
+                                v-if="form.errors.has('detalles.Diagnosticos')"
+                                v-html="form.errors.get('detalles.Diagnosticos')"
+                            ></div>
+                        </v-col>
+                        <v-col cols="12">
+                                <v-textarea dense outlined rows="2" label="Motivo de Estudio"
+                                    v-model="form.detalles.MotivoEstudio" hide-details="auto"
+                                    :error="form.errors.has('detalles.MotivoEstudio')" auto-grow
+                                    :error-messages="form.errors.get('detalles.MotivoEstudio')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                ></v-textarea>
+                        </v-col>
+                        <v-col cols="12">
+                                <v-textarea dense outlined rows="2" label="Datos Clínicos"
+                                    v-model="form.detalles.DatosClinicos" hide-details="auto"
+                                    :error="form.errors.has('detalles.DatosClinicos')" auto-grow
+                                    :error-messages="form.errors.get('detalles.DatosClinicos')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                ></v-textarea>
+                        </v-col>
+                        <v-col cols="12">
+                                <v-textarea dense outlined rows="2" label="Datos de Muestra"
+                                    v-model="form.detalles.DatosMuestra" hide-details="auto"
+                                    :error="form.errors.has('detalles.DatosMuestra')" auto-grow
+                                    :error-messages="form.errors.get('detalles.DatosMuestra')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                ></v-textarea>
+                        </v-col>
+                    </template>
+
+<!-- ----------------------------------------------------------------------------- -->
+                    <template v-if="[4, 5].includes(this.form.IdTipoSolicitud)">
+                        <v-col cols="12" sm="4">
+                            <v-text-field dense outlined
+                                label="Tiempo de Enfermedad"
+                                v-model="form.detalles.TiempoEnf"
+                                hide-details="auto"
+                                :error="form.errors.has('detalles.TiempoEnf')"
+                                :error-messages="form.errors.get('detalles.TiempoEnf')"
+                                :loading="loadingMeta"
+                                :readonly="readonly"
+                                :clearable="clearable"
+                            ></v-text-field>
+                        </v-col>
+                        <v-col cols="12" sm="8">
+                            <v-text-field dense outlined
+                                label="Síntomas Principales"
+                                v-model="form.detalles.SintPrincipal"
+                                hide-details="auto"
+                                :error="form.errors.has('detalles.SintPrincipal')"
+                                :error-messages="form.errors.get('detalles.SintPrincipal')"
+                                :loading="loadingMeta"
+                                :readonly="readonly"
+                                :clearable="clearable"
+                            ></v-text-field>
+                        </v-col>
+                        <v-col cols="12">
+                                <v-textarea dense outlined rows="2" label="Relato de la Enfermedad"
+                                    v-model="form.detalles.RelatoEnf" hide-details="auto"
+                                    :error="form.errors.has('detalles.RelatoEnf')" auto-grow
+                                    :error-messages="form.errors.get('detalles.RelatoEnf')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                ></v-textarea>
+                        </v-col>
+                        <!-- IdTipoExamen -->
+                        <v-col cols="12" sm="6" md="6" class="mb-0">
+                            <div class="alert alert-info text-center">
+                                <h6 class="mb-0">DATOS IMAGENOLÓGICOS DE IMPORTANCIA</h6>
+                            </div>
+                        </v-col>
+                        <v-col cols="12" sm="6" md="6" class="mb-0">
+                            <v-autocomplete dense outlined
+                                :items="meta.tipoExamenes"
+                                label="Tipo de Examen"
+                                item-text="text"
+                                item-value="value"
+                                v-model="form.IdTipoExamen"
+                                hide-details="auto"
+                                :error="form.errors.has('detalles.Examenes')"
+                                :error-messages="form.errors.get('detalles.Examenes')"
+                                :clearable="clearable"
+                                :readonly="readonly"
+                                @change="addItem">
+                            </v-autocomplete>
+                        </v-col>
+                        <v-col cols="12" class="mt-n4">
+                            <v-data-table
+                                    :items="form.detalles.Examenes"
+                                    :headers="headers"
+                                    disable-sort
+                                    disable-pagination
+                                    hide-default-footer
+                                    class="elevation-2 rounded"
+                                >
+                                <template v-slot:[`item.Comentario`]="{ item, index }">
+                                    <template class="d-flex justify-center">
+                                        <v-textarea class="mt-2 mb-n4" outlined rows="1" dense
+                                            v-model="item.Comentario" auto-grow
+                                            :readonly="readonly"
+                                            :clearable="clearable"
+                                            :error="form.errors.has(`detalles.Examenes.${index}.Comentario`)"
+                                            :error-messages="form.errors.get(`detalles.Examenes.${index}.Comentario`)"
+                                        ></v-textarea>
+                                    </template>
+                                </template>
+                                <template v-slot:[`item.Acciones`]="{ item }" >
+                                        <v-btn class="mt-n2" icon rounded small @click="removeDetalle(item)" :disabled="readonly">
+                                            <v-icon small color="error">mdi-delete</v-icon>
+                                        </v-btn>
+                                </template>
+                            </v-data-table>
+                        </v-col>
+                    </template>
+
+<!-- ----------------------------------------------------------------------------- -->
+                    <template v-if="[3].includes(this.form.IdTipoSolicitud)">
+                        <v-col cols="12">
+                            <v-card>
+                                <v-card-subtitle class="d-flex py-2">
+                                    <v-icon left :size="20">mdi-medical-cotton-swab</v-icon>
+                                    HISTORIA GINECOLÓGICA
+                                </v-card-subtitle>
+                                <v-divider class="ma-0"></v-divider>
+                                <v-card-text>
+                                    <v-row>
+                                        <v-col cols="12" sm="6" md="6">
+                                            <v-text-field dense outlined
+                                                label="Fecha Última Regla"
+                                                v-model="form.detalles.UltimaRegla"
+                                                hide-details="auto"
+                                                type="date"
+                                                :error="form.errors.has('detalles.UltimaRegla')"
+                                                :error-messages="form.errors.get('detalles.UltimaRegla')"
+                                                :loading="loadingMeta"
+                                                :readonly="readonly"
+                                                :clearable="clearable"
+                                            ></v-text-field>
+                                        </v-col>
+                                        <v-col cols="12" sm="12" md="12" class="mt-0 d-flex align-center">
+                                            <span class="mr-2 ml-1">¿Está Embarazada?</span>
+                                            <v-radio-group class="mt-n2" dense hide-details
+                                                v-model="form.detalles.Embarazada" row :readonly="readonly"
+                                                :error="form.errors.has('detalles.Embarazada')"
+                                                :error-messages="form.errors.get('detalles.Embarazada')"
+                                            >
+                                                <v-radio class="custom-checkbox" label="SI" hide-details dense :value="1"></v-radio>
+                                                <v-radio class="custom-checkbox" label="NO" hide-details dense :value="0"></v-radio>
+                                            </v-radio-group>
+                                        </v-col>
+                                        <v-col cols="12" sm="12" md="12" class="mt-0 d-flex align-center">
+                                            <span class="mr-2 ml-1">¿Usa Anticonceptivos?</span>
+                                            <v-radio-group class="mt-n2" dense hide-details
+                                                v-model="form.detalles.UsaAnti" row :readonly="readonly"
+                                                @change="onChangeUsaAnti"
+                                                :error="form.errors.has('detalles.UsaAnti')"
+                                                :error-messages="form.errors.get('detalles.UsaAnti')"
+                                            >
+                                                <v-radio class="custom-checkbox" label="SI" hide-details dense :value="1"></v-radio>
+                                                <v-radio class="custom-checkbox" label="NO" hide-details dense :value="0"></v-radio>
+                                            </v-radio-group>
+                                        </v-col>
+                                        <v-col cols="12" sm="12" md="12" v-if="form.detalles.UsaAnti == 1" class="mt-n2">
+                                            <v-text-field dense outlined
+                                                label="Nombre del Anticonceptivo"
+                                                v-model="form.detalles.NombreAnti"
+                                                hide-details="auto"
+                                                :error="form.errors.has('detalles.NombreAnti')"
+                                                :error-messages="form.errors.get('detalles.NombreAnti')"
+                                                :loading="loadingMeta"
+                                                :readonly="readonly"
+                                                :clearable="clearable"
+                                            ></v-text-field>
+                                        </v-col>
+                                        <v-col cols="12">
+                                                <v-textarea dense outlined rows="2" label="Síntomas Actuales"
+                                                    v-model="form.detalles.Sintomas" hide-details="auto"
+                                                    :error="form.errors.has('detalles.Sintomas')" auto-grow
+                                                    :error-messages="form.errors.get('detalles.Sintomas')"
+                                                    :readonly="readonly"
+                                                    :clearable="clearable"
+                                                ></v-textarea>
+                                        </v-col>
+                                    </v-row>
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
+                        <v-col cols="12">
+                            <v-card>
+                                <v-card-subtitle class="d-flex py-2">
+                                    <v-icon left :size="20">mdi-microscope</v-icon>
+                                    COLPOSCOPÍA
+                                </v-card-subtitle>
+                                <v-divider class="ma-0"></v-divider>
+                                <v-card-text>
+                                    <v-row>
+                                        <v-col cols="12" sm="12" md="12" class="mt-0 d-flex align-center">
+                                            <span class="mr-2 ml-1">¿Se realizó Colposcopía?</span>
+                                            <v-radio-group class="mt-n2" dense hide-details
+                                                v-model="form.detalles.Colposcopia" row :readonly="readonly"
+                                                @change="limpiarColposcopia"
+                                                :error="form.errors.has('detalles.Colposcopia')"
+                                                :error-messages="form.errors.get('detalles.Colposcopia')"
+                                            >
+                                                <v-radio class="custom-checkbox" label="SI" hide-details dense :value="1"></v-radio>
+                                                <v-radio class="custom-checkbox" label="NO" hide-details dense :value="0"></v-radio>
+                                            </v-radio-group>
+                                        </v-col>
+                                        <template v-if="form.detalles.Colposcopia == 1">
+                                            <v-col cols="12" sm="6" md="6">
+                                                <v-text-field dense outlined
+                                                    label="Fecha de Colposcopía"
+                                                    v-model="form.detalles.FechaColposcopia"
+                                                    hide-details="auto"
+                                                    type="date"
+                                                    :error="form.errors.has('detalles.FechaColposcopia')"
+                                                    :error-messages="form.errors.get('detalles.FechaColposcopia')"
+                                                    :loading="loadingMeta"
+                                                    :readonly="readonly"
+                                                    :clearable="clearable"
+                                                ></v-text-field>
+                                            </v-col>
+
+                                            <v-col cols="12" sm="12" md="12" class="mt-0 d-flex align-center">
+                                                <span class="mr-2 ml-1">Resultado</span>
+                                                <v-radio-group class="mt-n2" dense hide-details
+                                                    v-model="form.detalles.ResulColposcopia" row :readonly="readonly"
+                                                    @change="limpiarHallazgos"
+                                                    :error="form.errors.has('detalles.ResulColposcopia')"
+                                                    :error-messages="form.errors.get('detalles.ResulColposcopia')"
+                                                >
+                                                    <v-radio class="custom-checkbox" label="Normal" hide-details dense :value="1"></v-radio>
+                                                    <v-radio class="custom-checkbox" label="Anormal" hide-details dense :value="0"></v-radio>
+                                                </v-radio-group>
+                                            </v-col>
+                                            <v-col cols="12" v-if="form.detalles.ResulColposcopia==0" class="mt-n2">
+                                                    <v-textarea dense outlined rows="2" label="Hallazgos"
+                                                        v-model="form.detalles.Hallazgos" hide-details="auto"
+                                                        :error="form.errors.has('detalles.Hallazgos')" auto-grow
+                                                        :error-messages="form.errors.get('detalles.Hallazgos')"
+                                                        :readonly="readonly"
+                                                        :clearable="clearable"
+                                                    ></v-textarea>
+                                            </v-col>
+                                        </template>
+                                    </v-row>
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
+                    </template>
+                </v-row>
+            </v-card-text>
+
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
+                    Crear
+                </v-btn>
+                <v-btn color="success" v-if="action == 'edit'" @click="onSubmit()" :loading="saving">
+                    Actualizar
+                </v-btn>
+                <v-btn color="error" v-if="action == 'delete'" @click="onSubmit()" :loading="saving">
+                    Eliminar
+                </v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+</template>
+
+<script>
+import Diagnosticos from './Diagnosticos.vue';
+
+export default {
+    props: {
+        IdAtencion: { type: Number },
+        Atencion: { type: Object },
+    },
+    components: {
+        Diagnosticos,
+    },
+    data() {
+        return {
+            icon: 'mdi-file-document-arrow-right',
+            title: 'SOLICITUDES - ÓRDENES',
+            apiResource: '/anatopatologia/solicitudes',
+            dialog: false,
+            saving: false,
+            loading: false,
+
+            form: new Form({
+                IdSolicitud: null,
+                IdAtencion: this.IdAtencion || null,
+                IdUsuario: null,
+                CodigoMuestra: null,
+                IdTipoSolicitud: null,
+                IdTipoExamen: null,
+
+                detalles: {
+                    Examenes: [], // Aquí se guardarán los exámenes seleccionados
+                    Diagnosticos: [],
+                },
+            }),
+
+            headers: [
+                { text: "ID", value: "IdTipoExamen", width: '30px', align: 'center' },
+                { text: "Examen", value: "Descripcion", width: '100px'},
+                { text: "Comentario", value: "Comentario", width: '400px', align: 'center' },
+                { text: "Acciones", value: "Acciones", width: '30px', align: 'center' }
+            ],
+
+            action: null,
+
+            meta: {
+                tipoSolicitudes: [],
+                tipoExamenes: [],
+            },
+
+            paciente: {},
+            atencion: {},
+
+            loadingMeta: false,
+            loadedMeta: false,
+        }
+    },
+
+    computed: {
+        readonly() {
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
+        filteredTipoSolicitudes() {
+            if (this.Atencion.Paciente.IdTipoSexo == 1) {
+                return this.meta.tipoSolicitudes.filter(item => item.value !== 3);
+            }
+            return this.meta.tipoSolicitudes;
+        },
+    },
+
+    methods: {
+
+        async open({ action, item = null }) {
+            // Limpiar el formulario y restablecerlo
+            this.form.clear();
+            this.form.reset();
+            this.dialog = true;
+            this.action = action;
+
+            // Cargar metadatos si no se han cargado
+            if (!this.loadedMeta) await this.getMeta();
+
+            // Si no es una acción de creación, llenar el formulario con los datos del item
+            if (this.action !== 'create' && item) {
+                const itemTmp = JSON.parse(JSON.stringify(item));
+                this.form.fill(itemTmp);
+            } else {
+                // Si es una acción de creación, asegúrate de que el formulario tenga valores por defecto
+                this.form.IdAtencion = this.IdAtencion || null;
+                this.form.IdSolicitud = null; // Asegúrate de que IdSolicitud esté definido
+            }
+        },
+
+        close() {
+            this.form.clear()
+            this.form.reset()
+            this.dialog = false
+        },
+        addItem() {
+            if (!this.form.IdTipoExamen) return;
+
+            // Buscar el examen en meta.tipoExamenes usando value
+            const selectedExamen = this.meta.tipoExamenes.find(e => e.value === this.form.IdTipoExamen);
+            if (!selectedExamen) return;
+
+            // Evitar duplicados
+            const exists = this.form.detalles.Examenes.some(e => e.IdTipoExamen === selectedExamen.value);
+            if (!exists) {
+                this.form.detalles.Examenes.push({
+                    IdTipoExamen: selectedExamen.value,  // Usamos el ID correcto
+                    Descripcion: selectedExamen.text,   // Usamos la descripción correcta
+                    Comentario: "", // Inicializar el campo de comentario
+                });
+                this.$toast('success', 'Examen agregado')
+            }
+            else{
+                this.$toast('warning', 'El Examen ya está agregado')
+            }
+
+            // Limpiar selección
+            // 🔹 Limpiar el v-model correctamente
+            this.$nextTick(() => {
+                this.form.IdTipoExamen = null;
+            });
+        },
+
+        removeDetalle(item) {
+            this.form.detalles.Examenes = this.form.detalles.Examenes.filter(e => e.IdTipoExamen !== item.IdTipoExamen);
+            this.$toast('warning', 'Examen eliminado')
+        },
+        cambiarSoli() {
+            // Verifica si el campo detalles existe antes de modificarlo
+            if (!this.form.hasOwnProperty('detalles')) {
+                this.$set(this.form, 'detalles', {}); // Evita errores si 'detalles' no existe
+            }
+
+            // Limpia detalles según el tipo de solicitud
+            if ([1, 2, 6].includes(this.form.IdTipoSolicitud)) {
+                this.form.detalles = { Diagnosticos: [] };
+            } else if ([4, 5].includes(this.form.IdTipoSolicitud)) {
+                this.form.detalles = { Examenes: [] };
+                // 🔹 Limpiar el v-model correctamente
+                this.$nextTick(() => {
+                    this.form.IdTipoExamen = null;
+                }); // 🔹 Limpia el campo IdTipoExamen
+            } else {
+                this.form.detalles = {};
+            }
+
+            // Generar el código de muestra basado en el IdTipoSolicitud
+            const prefijos = {
+                1: 'PQ',
+                2: 'CG',
+                3: 'C',
+                4: 'E',
+                5: 'B',
+                6: 'RL'
+            };
+
+            // Obtener el prefijo basado en el IdTipoSolicitud seleccionado
+            const prefijo = prefijos[this.form.IdTipoSolicitud];
+
+            if (prefijo) {
+                // Capturar la fecha y hora actual del sistema
+                const fechaHora = new Date();
+
+                // Obtener los dos últimos dígitos del año
+                const año = String(fechaHora.getFullYear()).slice(-2); // Año (YY)
+
+                // Formatear mes, día, hora, minutos y segundos
+                const mes = String(fechaHora.getMonth() + 1).padStart(2, '0'); // Mes (MM)
+                const dia = String(fechaHora.getDate()).padStart(2, '0'); // Día (DD)
+                const horas = String(fechaHora.getHours()).padStart(2, '0'); // Horas (HH)
+                const minutos = String(fechaHora.getMinutes()).padStart(2, '0'); // Minutos (mm)
+                const segundos = String(fechaHora.getSeconds()).padStart(2, '0'); // Segundos (ss)
+
+                // Crear la cadena de fecha y hora formateada
+                const fechaHoraFormateada = `${mes}${dia}${horas}${minutos}${segundos}`;
+
+                // Generar el código de muestra con el nuevo formato
+                this.form.CodigoMuestra = `${año}${prefijo}-${fechaHoraFormateada}`;
+                // this.form.CodigoMuestra = `${año}${prefijo}-${this.Atencion.IdCuenta}-${fechaHoraFormateada}`;
+            } else {
+                // Si no hay un prefijo válido, limpiar el campo
+                this.form.CodigoMuestra = '';
+            }
+        },
+        onChangeUsaAnti(value) {
+            if (value == 0) {
+                this.form.detalles.NombreAnti = null;
+                this.$nextTick(() => {
+                    this.form.detalles = { ...this.form.detalles };
+                });
+            }
+        },
+
+        limpiarColposcopia(value) {
+            if (value == 0) {
+                this.form.detalles.FechaColposcopia = null;
+                this.form.detalles.ResulColposcopia = null;
+                this.form.detalles.Hallazgos = null;
+
+                this.$nextTick(() => {
+                    this.form.detalles = { ...this.form.detalles };
+                });
+            }
+        },
+
+        limpiarHallazgos(value) {
+            if (value == 1) {
+                this.form.detalles.Hallazgos = null;
+
+                this.$nextTick(() => {
+                    this.form.detalles = { ...this.form.detalles };
+                });
+            }
+        },
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaTipoSolicitudForm',
+                }
+                const {data} = await this.form.get('/anatopatologia/common', {params})
+                this.meta = data
+                this.loadedMeta = true
+
+                console.log(this.meta)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los meta datos')
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+
+        async onSubmit() {
+            try {
+                this.saving = true;
+                this.form.clear();
+
+                if ([1, 2, 6].includes(this.form.IdTipoSolicitud)) {
+                    const tiposValidos = ['Presuntivo', 'Definitivo', 'Repetido'];
+                    const diagnosticosInvalidos = this.form.detalles.Diagnosticos.some(d => !tiposValidos.includes(d.Tipo));
+                    if (diagnosticosInvalidos) {
+                        this.$toast('warning', 'El Tipo de diagnóstico debe ser agregado');
+                        return;
+                    }
+                }
+
+                const method = this.action === 'edit' ? 'PUT' : (this.action === 'delete' ? 'DELETE' : 'POST');
+                const url = method === 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdSolicitud}`;
+
+                // Verifica que form.IdSolicitud esté definido antes de usarlo
+                if (method !== 'POST' && !this.form.IdSolicitud) {
+                    this.$toast('info', 'Solicitud eliminada!');
+                }
+
+                const { data } = await this.form.submit(method, url);
+
+                if (this.action === 'create') {
+                    this.$toast('success', 'Solicitud registrada!');
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex });
+                } else if (this.action === 'edit') {
+                    this.$toast('success', 'Solicitud actualizada!');
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex });
+                } else if (this.action === 'delete') {
+                    this.$toast('error', 'Solicitud eliminada!');
+                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex });
+                }
+
+                this.close();
+            } catch (error) {
+                this.$toast('error', error.message);
+            } finally {
+                this.saving = false;
+            }
+        },
+        mounted() {
+        // Si `IdAtencion` cambia en el futuro, puedes actualizar el formulario
+            if (this.IdAtencion) {
+                this.form.IdAtencion = this.IdAtencion;
+            }
+        },
+    }
+}
+</script>
+<style scoped>
+  .custom-checkbox >>> .v-label {
+      margin-bottom: 0 !important;
+  }
+</style>

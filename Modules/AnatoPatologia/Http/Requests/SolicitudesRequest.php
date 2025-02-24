@@ -1,0 +1,96 @@
+<?php
+
+namespace Modules\AnatoPatologia\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class SolicitudesRequest extends FormRequest
+{
+    /**
+     * Determina si el usuario tiene autorización
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     *  Reglas de validación que se aplicaran al request
+     * @return array
+     */
+    public function rules()
+    {
+        $solicitud = ($model = $this->route('solicitude'))? $model->IdSolicitud: 'NULL';
+
+        $rules = [
+
+            'IdTipoSolicitud' => 'required|integer',
+            'CodigoMuestra' => 'required|string|unique:sigh.AnatoSolicitudes,CodigoMuestra,'.$solicitud.',IdSolicitud',
+            'FechaRegistro' => 'nullable|string',
+            'IdUsuario' => 'nullable|integer',
+            'detalles' => 'required|array', // Los detalles deben ser un array
+        ];
+
+        // Reglas condicionales según el tipo de solicitud
+        $tipoSolicitud = $this->input('IdTipoSolicitud');
+
+        if ($tipoSolicitud == 3) {
+            // Reglas para DetalleCervical
+            $rules['detalles.UltimaRegla'] = 'required|date';
+            $rules['detalles.Embarazada'] = 'required|boolean';
+            $rules['detalles.UsaAnti'] = 'required|boolean';
+            $rules['detalles.NombreAnti'] = 'required_if:detalles.UsaAnti,1|string|max:255|nullable';
+            $rules['detalles.Sintomas'] = 'required|string|max:255';
+            $rules['detalles.Colposcopia'] = 'required|boolean';
+            $rules['detalles.FechaColposcopia'] = 'required_if:detalles.Colposcopia,1|date|nullable';
+            $rules['detalles.ResulColposcopia'] = 'required_if:detalles.Colposcopia,1|boolean|nullable';
+            $rules['detalles.Hallazgos'] = 'string|max:255|nullable';
+        }
+
+        if (in_array($tipoSolicitud, [4, 5])) {
+            // Reglas para DetalleCitologia
+            $rules['detalles.TiempoEnf'] = 'required|string|max:255';
+            $rules['detalles.SintPrincipal'] = 'required|string|max:255';
+            $rules['detalles.RelatoEnf'] = 'required|string|max:255';
+
+            // Reglas para los exámenes de citología
+            $rules['detalles.Examenes'] = 'min:1|required|array';
+            $rules['detalles.Examenes.*.IdTipoExamen'] = 'nullable|integer';
+            // |exists:sigh.AnatoTipoExamen,IdTipoExamen';
+            $rules['detalles.Examenes.*.Descripcion'] = 'required|string|max:255';
+            $rules['detalles.Examenes.*.Comentario'] = 'required|string|max:255';
+        }
+
+        if (in_array($tipoSolicitud, [1, 2, 6])) {
+            // Reglas para DetalleBiopsia
+            $rules['detalles.MotivoEstudio'] = 'required|string|max:255';
+            $rules['detalles.DatosClinicos'] = 'required|string|max:255';
+            $rules['detalles.DatosMuestra'] = 'required|string|max:255';
+
+            // Reglas para los diagnósticos de biopsia
+            $rules['detalles.Diagnosticos'] = 'min:1|required|array';
+            $rules['detalles.Diagnosticos.*.IdDiagnostico'] = 'required|integer';
+            // |exists:sigh.AnatoDetalleDiagnostico,IdDiagnostico';
+            $rules['detalles.Diagnosticos.*.Descripcion'] = 'required|string|max:255';
+            $rules['detalles.Diagnosticos.*.Codigo'] = 'required|string|max:50';
+            $rules['detalles.Diagnosticos.*.Tipo'] = 'nullable|string|max:50';
+        }
+
+        return $rules;
+    }
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $data = $this->input('detalles');
+
+            // Validar que Hallazgos sea requerido si Colposcopia es 1 y ResulColposcopia es 0
+            if (!empty($data['Colposcopia']) && $data['Colposcopia'] == 1 && isset($data['ResulColposcopia']) && $data['ResulColposcopia'] == 0) {
+                if (empty($data['Hallazgos'])) {
+                    $validator->errors()->add('detalles.Hallazgos', 'El campo Hallazgos es obligatorio');
+                }
+            }
+        });
+    }
+}

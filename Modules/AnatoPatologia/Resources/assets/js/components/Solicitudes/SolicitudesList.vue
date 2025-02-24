@@ -1,0 +1,281 @@
+<template>
+    <v-card outlined>
+        <v-card-subtitle class="d-flex py-2">
+            <v-icon left :size="20">{{icon}}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+            <v-btn rounded class="ml-3" x-small color="primary"
+                @click="clickCrud('create')"
+                v-if="!readMode"
+                :disabled="!itemsLoaded">
+            <!--  && !tieneAlta -->
+                <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
+            </v-btn>
+        </v-card-subtitle>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text class="pa-0">
+            <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        disable-filtering
+                        disable-pagination
+                        disable-sort
+                        :loading="loading"
+                    >
+                        <template v-slot:[`item.CodigoMuestra`]="{ item }">
+                            <v-chip small dark class="success" @click="abrirModal(item)">{{ item.CodigoMuestra }}</v-chip>
+                        </template>
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on">
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list class="py-0" dense>
+                                    <v-list-item @click="clickCrud('show', item, index )">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item, index )">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="[1, 2, 6].includes(item.IdTipoSolicitud)" @click="generateBiopsia(item)">
+                                        <v-list-item-title class="primary--text">
+                                            <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                            Imprimir
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="[4, 5].includes(item.IdTipoSolicitud)" @click="generateCitologia(item)">
+                                        <v-list-item-title class="warning--text">
+                                            <v-icon small class="warning--text" left>mdi-printer</v-icon>
+                                            Imprimir
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="[3].includes(item.IdTipoSolicitud)" @click="generateCervico(item)">
+                                        <v-list-item-title class="cyan--text">
+                                            <v-icon small class="cyan--text" left>mdi-printer</v-icon>
+                                            Imprimir
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item, index )">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+                        </template>
+                    </v-data-table>
+                    <!-- Modal para mostrar detalles -->
+                    <v-dialog v-model="modalActivo" max-width="600">
+                        <v-card>
+                            <v-card-title>
+                                <v-icon left>mdi-barcode</v-icon>
+                                CÓDIGO DE BARRAS
+                                <v-spacer></v-spacer>
+                                <v-btn dark fab x-small color="error" @click="cerrarModal">
+                                    <v-icon >mdi-close</v-icon>
+                                </v-btn>
+                            </v-card-title>
+                            <v-divider class="ma-0 mb-2"></v-divider>
+                            <v-card-text class="pt-3">
+                                <v-row>
+                                    <v-col cols="12" sm="12" md="12" class="mb-0 justify-center">
+                                        <div class="alert alert-info text-center">
+                                            <h5 class="mb-0">{{ itemSeleccionado.CodigoMuestra }}</h5>
+                                        </div>
+                                    </v-col>
+                                    <v-col cols="12">
+                                        <!-- Aquí se renderiza el código de barras -->
+                                        <div class="text-center">
+                                            <svg ref="barcode"></svg>
+                                        </div>
+                                    </v-col>
+                                </v-row>
+                                <v-card-actions class="mt-2 mb-n2">
+                                    <v-spacer></v-spacer>
+                                    <v-btn @click="imprimirCodigo" class="primary">
+                                        <v-icon>mdi-printer</v-icon>Imprimir
+                                    </v-btn>
+                                </v-card-actions>
+                            </v-card-text>
+                        </v-card>
+                    </v-dialog>
+            </v-card-text>
+    </v-card>
+</template>
+
+<script>
+import { size } from 'lodash';
+import JsBarcode from "jsbarcode"; // Importa JsBarcode
+
+export default {
+    props: {
+        readonly: { type: Boolean },
+        IdAtencion: { type: Number },
+        Atencion: { type: Object },
+        readMode: { type: Boolean, default: false },
+    },
+    data() {
+        return {
+            icon: 'mdi-file-document-arrow-right',
+            title: 'SOLICITUDES - ÓRDENES',
+            apiResource: '/anatopatologia/solicitudes',
+            loading: false,
+
+            headers: [
+                { text: 'ID', value: 'IdSolicitud', align: 'center' },
+                { text: 'Tipo Solicitud', value: 'nombreSolicitud' },
+                { text: 'Código', value: 'CodigoMuestra', align: 'center' },
+                // { text: 'N° Cuenta', value: 'IdAtencion', align: 'center' },
+                { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center' },
+                { text: 'Usuario', value: 'nombreUsuario' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
+            ],
+
+            form: new Form({
+            }),
+
+            items: [],
+            itemsLoaded: false,
+
+            // Controla si el modal está activo
+            modalActivo: false,
+            // Almacena el item seleccionado para mostrar en el modal
+            itemSeleccionado: {},
+        }
+    },
+    mounted() {
+        this.getData()
+    },
+    computed:{
+        paciente(){
+            return this.Atencion.Paciente
+        },
+        tieneAlta(){
+            return this.Atencion.TieneAlta
+        },
+    },
+    methods: {
+        abrirModal(item) {
+            this.itemSeleccionado = item; // Asigna el item seleccionado
+            this.modalActivo = true; // Abre el modal
+
+            this.$nextTick(() => {
+                this.generarCodigoDeBarras();
+            });
+        },
+        // Método para cerrar el modal
+        cerrarModal() {
+            this.modalActivo = false; // Cierra el modal
+            this.itemSeleccionado = {}; // Limpia el item seleccionado
+        },
+        imprimirCodigo() {
+            // Obtén el contenido del modal
+            const printContent = this.$refs.barcode.outerHTML;
+
+            // Crea una nueva ventana
+            const printWindow = window.open('', '_blank');
+
+            // Escribe el contenido en la nueva ventana
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Imprimir Código de Barras</title>
+                        <style>
+                            body { text-align: left; }
+                            svg { max-width 25%; width: 25%; height: auto; }
+                        </style>
+                    </head>
+                    <body>
+                        ${printContent}
+                    </body>
+                </html>
+            `);
+
+            // Cierra el documento para finalizar la carga
+            printWindow.document.close();
+
+            // Envía a imprimir
+            printWindow.print();
+        },
+        // Método para generar el código de barras
+        generarCodigoDeBarras() {
+        // Usa JsBarcode para generar el código de barras en el elemento SVG
+            JsBarcode(this.$refs.barcode, this.itemSeleccionado.CodigoMuestra, {
+                format: "CODE128", // Formato del código de barras
+                displayValue: false, // Oculta el texto debajo del código de barras
+                width: 2, // Ancho de las barras
+                height: 60, // Altura de las barras
+            });
+        },
+        clickCrud(action='create', item=null){
+            this.$emit('click:crud',{action, item})
+        },
+
+        async getData() {
+            try {
+                this.loading = true
+                const params = {
+                    ...this.form.data(),
+                    // itemsPerPage: this.itemsPerPage,
+                    // page: this.page,
+                    IdAtencion: this.IdAtencion,
+                    // IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
+                }
+                const {data} = await axios.get(`${this.apiResource}`, {params})
+                this.items = data.data
+                this.itemsLoaded = true
+
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        },
+
+        updateItem({action, item}){
+            if(action=='edit'){
+                const index = this.items.findIndex(x => x.IdSolicitud==item.IdSolicitud)
+                // this.items.splice(index, 1, item)
+                this.getData()
+            } else if(action=='delete'){
+                const index = this.items.findIndex(x => x.IdSolicitud==item.IdSolicitud)
+                // this.items.splice(index, 1)
+                this.getData()
+            }else{
+                //this.items.unshift(item)
+                //this.items.push(item)
+                this.getData()
+            }
+        },
+        generateBiopsia(item) {
+            const url = `/anatopatologia/solicitudes/${item.IdSolicitud}/solicitudBiopsia`
+            window.open(url, '_blank');
+        },
+        generateCitologia(item) {
+            const url = `/anatopatologia/solicitudes/${item.IdSolicitud}/solicitudCitologia`
+            window.open(url, '_blank');
+        },
+        generateCervico(item) {
+            const url = `/anatopatologia/solicitudes/${item.IdSolicitud}/solicitudCervico`
+            window.open(url, '_blank');
+        },
+
+    }
+}
+</script>
+
+<style scoped>
+
+</style>

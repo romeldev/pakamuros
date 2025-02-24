@@ -9,16 +9,14 @@
 
         >
             <template v-slot:activator="{ on, attrs }">
-                <v-btn
+                <v-btn style="margin-top: -4px;"
                     color="info"
-                    dark
+                    dark hide-details
                     v-bind="attrs"
                     v-on="on"
-                    rounded
-                    small
-                    icon
+                    rounded small icon
                 >
-                    <v-icon>mdi-magnify</v-icon>
+                    <v-icon small>mdi-magnify</v-icon>
                 </v-btn>
             </template>
 
@@ -40,7 +38,8 @@
                 </v-card-title>
 
                 <v-card-text class="pa-0">
-                    <v-data-table dense
+                    <v-col cols="12">
+                        <v-data-table dense
                         :headers="headers"
                         :items="items"
                         :loading="loading"
@@ -51,9 +50,6 @@
                         disable-filter
                         disable-pagination
                         hide-default-footer
-                        mobile-breakpoint="0"
-
-                        fixed-header
                         height="300px"
                     >
                         <template v-slot:[`item.SaldoCantidad`]="{ item }" >
@@ -69,15 +65,16 @@
                             {{ item.Precio | decimal(2) }}
                         </template>
                     </v-data-table>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-pagination class="mx-auto"
+                            v-model="page"
+                            :length="pageCount"
+                            total-visible="6"
+                            @input="getData(false)"
+                        ></v-pagination>
+                    </v-col>
                 </v-card-text>
-                <v-card-actions>
-                    <v-pagination class="mx-auto"
-                        v-model="page"
-                        :length="pageCount"
-                        total-visible="7"
-                        @input="getData(false)"
-                    ></v-pagination>
-                </v-card-actions>
             </v-card>
         </v-menu>
     </div>

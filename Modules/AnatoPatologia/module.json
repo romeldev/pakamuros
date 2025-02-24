@@ -1,0 +1,13 @@
+{
+    "name": "AnatoPatologia",
+    "alias": "anatopatologia",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\AnatoPatologia\\Providers\\AnatoPatologiaServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
