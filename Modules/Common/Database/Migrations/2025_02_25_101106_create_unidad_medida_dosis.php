@@ -24,8 +24,8 @@ class CreateUnidadMedidaDosis extends Migration
             ['Descripcion'=>'Miligramo', 'Abreviatura'=>'MG', 'Activo'=>true],
             ['Descripcion'=>'Litro', 'Abreviatura'=>'LIT', 'Activo'=>true],
             ['Descripcion'=>'Mililitro', 'Abreviatura'=>'ML', 'Activo'=>true],
-            ['Descripcion'=>'Gota', 'Abreviatura'=>'GOT', 'Activo'=>true],
-            ['Descripcion'=>'Microgota', 'Abreviatura'=>'MCGOTA', 'Activo'=>true],
+            ['Descripcion'=>'Gota', 'Abreviatura'=>'GOTA', 'Activo'=>true],
+            ['Descripcion'=>'Microgota', 'Abreviatura'=>'MICROGOTA', 'Activo'=>true],
 
         ]);
     }

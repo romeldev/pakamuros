@@ -90,7 +90,7 @@ class RecetaFarm extends Receta
     }
 
     public function saveData($request)
-    {//dd($this->RecetaInterna); 
+    { 
         if (!$this->idReceta) {
             $diasVigencia = parametro(356) ?? 0;
             $this->FechaReceta = now();
@@ -104,6 +104,7 @@ class RecetaFarm extends Receta
             $this->IdAtencion = $request->IdAtencion;
             $this->SecuenciaEstancia = $request->SecuenciaEstancia;
             $this->IdEvolucion = $request->IdEvolucion;
+            $this->IdUsuarioCrea = userId();
             //$this->RecetaInterna = $request->RecetaInterna ?? false;
             
         } else {

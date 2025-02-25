@@ -39,7 +39,8 @@ class Receta extends ModelSIGH {
         'SecuenciaEstancia',
         'IdAtencion', // no necesario
         //'RecetaInterna',
-        'IdTipoRecetaAtencion'
+        'IdTipoRecetaAtencion',
+        'IdUsuarioCrea',
     ];
 
     protected $casts = [
@@ -58,6 +59,7 @@ class Receta extends ModelSIGH {
         'IdAtencion' => 'integer',
         //'RecetaInterna' => 'boolean',
         'IdTipoRecetaAtencion' => 'integer',
+        'IdUsuarioCrea' => 'integer',
     ];
 
     public static function puntos(): array
@@ -129,6 +131,11 @@ class Receta extends ModelSIGH {
     public function tipoRecetaAtencion()
     {
         return $this->belongsTo(TipoRecetaAtencion::class, 'IdTipoRecetaAtencion', 'Id');
+    }
+
+    public function usuarioCrea()
+    {
+        return $this->belongsTo(Empleado::class, 'IdUsuarioCrea', 'IdEmpleado');
     }
 
 }
