@@ -30,10 +30,10 @@ class AuthResource extends JsonResource
             'IdMedico' => $this->Medico->IdMedico,
             'TieneImagen' => $this->Imagen ? true : false,
 
-            'Roles' => $this->getUserRoles(),
-            'Permisos' => $this->getUserPermisos(),
-            'Reportes' => $this->getUserReportes(),
-            'Acciones' => $this->getUserMenus(),
+            // 'Roles' => $this->getUserRoles(),
+            // 'Permisos' => $this->getUserPermisos(),
+            'Reportes' => $this->getUserReports(),
+            // 'Acciones' => $this->getUserMenus(),
         ];
     }
 
@@ -49,11 +49,11 @@ class AuthResource extends JsonResource
         return UserPermisoResource::collection($permisos);
     }
 
-    public function getUserReportes()
+    public function getUserReports()
     {
         $reportes = $this->Roles2->flatMap->Reportes;
         $reportes = $reportes->unique('idReporte')->sortBy('idReporte');
-        return UserReporteResource::collection($reportes);
+        return UserReportResource::collection($reportes);
     }
 
     public function getUserMenus()

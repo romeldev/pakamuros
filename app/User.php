@@ -21,10 +21,13 @@ class User extends Authenticatable
     use HasApiTokens, Notifiable;
 
     public $timestamps = false;
-    protected $remember_token = 'claveVWeb';
-    protected $hidden = ['pivot'];
+
+    // protected $remember_token = 'claveVWeb';
+
     protected $table = 'Empleados';
+
     protected $primaryKey = 'IdEmpleado';
+
     protected $connection = 'sigh';
 
     /**
@@ -33,6 +36,10 @@ class User extends Authenticatable
      * @var array
      */
     protected $casts = [
+        'email_verified_at' => 'datetime',
+
+        'idTipoDocumento' => 'integer',
+
         'esActivo' => 'boolean',
         'Agregar' => 'boolean',
         'Modificar' => 'boolean',
@@ -40,13 +47,55 @@ class User extends Authenticatable
         'Consultar' => 'boolean',
     ];
 
-    // public $appends = [
-    //     'ApellidosNombres'
-    // ];
+    protected $hidden = [
+        'pivot',
+        'password',
+        'remember_token',
+    ];
+
+    public function getUsernameAttribute()
+    {
+        return $this->Usuario;
+    }
+
+    public function getEmailAttribute()
+    {
+        return $this->correo;
+    }
+
+    public function getPhoneAttribute()
+    {
+        return $this->telefono;
+    }
+
+    public function getFirstnameAttribute()
+    {
+        return $this->Nombres;
+    }
+
+    public function getLastnameAttribute()
+    {
+        return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno]));
+    }
+
+    public function getDocIdAttribute()
+    {
+        return $this->idTipoDocumento;
+    }
+
+    public function getDocNumberAttribute()
+    {
+        return $this->NroDocumento;
+    }
 
     public function getApellidosNombresAttribute()
     {
         return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]));
+    }
+
+    public function getInitialsAttribute()
+    {
+        return substr($this->Nombres, 0, 1) . substr($this->ApellidoPaterno, 0, 1);
     }
 
     public function getIdAttribute()

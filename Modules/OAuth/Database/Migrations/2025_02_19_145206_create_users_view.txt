@@ -1,0 +1,49 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
+
+class CreateUsersView extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        DB::connection('sigh')->statement("CREATE VIEW users AS
+            SELECT 
+                IdEmpleado as id,
+                Usuario as name,
+                correo as email,
+                telefono as phone,
+                password as password,
+                Nombres as firstname,
+                CONCAT(ApellidoPaterno, ' ', ApellidoMaterno) as lastname,
+                idTipoDocumento as doc_id,
+                NroDocumento as doc_number,
+                esActivo as active,
+                remember_token,
+                email_verified_at
+            FROM Empleados;
+        ");
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        DB::connection('sigh')->statement("
+            IF OBJECT_ID('users', 'V') IS NOT NULL
+            BEGIN
+                DROP VIEW users;
+            END
+        ");
+    }
+}

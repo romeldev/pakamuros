@@ -7,6 +7,8 @@
                 <v-icon>mdi-youtube</v-icon>
             </v-btn>
 
+            <v-btn small class="error ml-3" href="/oauth/logout">logout</v-btn>
+
             <v-spacer></v-spacer>
             <v-btn small color="primary" rounded class="ml-3"
                 @click="clickCrud()"

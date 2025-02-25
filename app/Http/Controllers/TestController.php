@@ -36,6 +36,7 @@ use Modules\Facturacion\Services\ValorizacionAtencionService;
 use Modules\Facturacion\Services\ValorizacionFuaService;
 use Modules\Firma\Models\Firma;
 use Modules\Firma\Services\FirmaPeruService;
+use Modules\OAuth\Models\User;
 use Modules\Reporte\Models\ReporteRecetaFarmacia;
 
 use Modules\Refcon\Models\Maestro\CalificacionReferencia;
@@ -63,38 +64,8 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-
-        // $atencion = Atencion::query()
-        //     ->has('RecetasFarm')
-        //     ->has('RecetasServ')
-        //     ->has('Procedimientos')
-        //     ->orderBy('FechaIngreso', 'desc')
-        //     ->first();
-        $atencion = Atencion::query()
-            ->where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
-            ->whereYear('FechaIngreso', '2024')
-            ->whereMonth('FechaIngreso', '11')
-            ->has('RecetasFarm')
-            ->has('RecetasServ')
-            ->has('Procedimientos')
-            ->orderBy('FechaIngreso', 'desc')
-            ->first();
-        dd($atencion->toArray());
-
-        $valorizacion = ValorizacionAtencionService::calculate($atencion->IdAtencion);
-        dd($valorizacion);
-
-
-        $fua = Fua::query()
-            ->has('FuaInsumos')
-            ->has('FuaMedicamentos')
-            ->has('FuaProcedimientos')
-            ->orderBy('FechaRegistro', 'desc')
-            ->first();
-
-        $valorizacion = ValorizacionFuaService::calculate($fua->IdFua);
-
-        dd($valorizacion);
+        $user = User::whereId(4792)->first();
+        dd($user->toArray());
     }
 
     public function atencionesParaContrareferencias()

@@ -35,5 +35,6 @@
     "Pkcenter": true,
     "Libreria": true,
     "Firma": true,
-    "Auth": true
+    "Auth": true,
+    "OAuth": true
 }

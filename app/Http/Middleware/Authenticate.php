@@ -15,6 +15,12 @@ class Authenticate extends Middleware
     protected function redirectTo($request)
     {
         if (! $request->expectsJson()) {
+
+            // ver si la solicitud viene de rutas tipo /oauth/*
+            if (strpos($request->path(), 'oauth') !== false) {
+                return route('oauth.login');
+            }
+
             return route('login');
         }
     }

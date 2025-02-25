@@ -70,5 +70,9 @@ class Kernel extends HttpKernel
         'pk.permissions' => \App\Http\Middleware\PkPermissions::class,
         'auth.firma' => \Modules\Firma\Http\Middleware\AuthFirma::class,
         'multi_auth' => \App\Http\Middleware\MultiAuth::class,
+
+        'client' => \Laravel\Passport\Http\Middleware\CheckClientCredentials::class,
+
+        'passport.login.redirect' => \Modules\OAuth\Http\Middleware\PassportLoginRedirect::class,
     ];
 }
