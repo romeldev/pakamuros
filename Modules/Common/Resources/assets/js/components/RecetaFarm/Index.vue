@@ -16,8 +16,11 @@
             :loading="loading"
 
             :evoluciones="evoluciones"
+
             :tiposReceta="TiposReceta"
             :byTypeReceta="byTypeReceta"
+            :IdTipoRecetaAtencion="IdTipoRecetaAtencion"
+            :title="title"
         />
 
         <ResourceForm ref="ResourceForm"
@@ -28,7 +31,8 @@
             @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)"
             :IdServicio="IdServicio"
             :IdFarmacia="IdFarmacia"
-            :tiposReceta="TiposReceta" 
+
+            :tiposReceta="TiposReceta"
         />
     </div>
 </template>
@@ -56,7 +60,10 @@ export default {
 
         evoluciones: { type: Array, default: () => [] },
 
-        byTypeReceta: { type: Boolean, default: false }
+        byTypeReceta: { type: Boolean, default: false },
+        IdTipoRecetaAtencion: { type: Number},
+        title: { type:String }
+
     },
 
     components: {
@@ -72,7 +79,7 @@ export default {
     },
     
     async created(){
-        if (this.byTypeReceta) await this.getMeta()
+        if (this.byTypeReceta || this.IdTipoRecetaAtencion) await this.getMeta()
         
     },
 

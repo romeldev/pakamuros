@@ -122,6 +122,7 @@ use Modules\Common\Models\RptIndicador;
 use Modules\Common\Models\TipoRecetaAtencion;
 use Modules\Common\Models\TiposDocHIS;
 use Modules\Common\Models\TiposDocSIS;
+use Modules\Common\Models\UnidadMedidaDosis;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 use Modules\His\Models\HisDiagnostico;
 use Modules\Refcon\Models\CondicionPacienteCon;
@@ -878,6 +879,7 @@ class CommonController extends Controller
             ->where('idEstado', 1)
             ->where('descripcion', 'like', 'FARMACIA%')
             ->displaySelect();
+        $data['unidadMedidas'] = UnidadMedidaDosis::where('Activo', true)->displaySelect();
 
         return response()->json($data);
     }

@@ -2,7 +2,7 @@
     <div>
         <v-btn x-small color="primary"
                 rounded
-                @click="clickCrud('create', null, null)"
+                @click="clickCrud('create', null, null, IdTipoRecetaAtencion)"
                 v-if="!readMode && !byTypeReceta"
             >
             <v-icon left>mdi-plus</v-icon>
@@ -41,6 +41,7 @@ export default {
         byTypeReceta: { type: Boolean, default: false },
         tiposReceta: { type: Array, default: () => [] },
         readMode: { type: Boolean, default: false },
+        IdTipoRecetaAtencion: { type: Number},
     },
 
     components: {
@@ -54,7 +55,7 @@ export default {
 
     methods: {
 
-        clickCrud(action='create', item=null, index=null, idTipoRecetaAtencion=null) {            
+        clickCrud(action='create', item=null, index=null, idTipoRecetaAtencion=null) {   
             this.$emit('click:crud', { action, item, index, idTipoRecetaAtencion })
         }
 

@@ -12,7 +12,7 @@ class CreateTableTipoReceteAtencion extends Migration
     {
         Schema::connection('sigh')->create('TipoRecetaAtencion', function (Blueprint $table) {
             $table->increments('Id');
-            $table->string('Tipo');
+            $table->string('Tipo', 80);
             $table->boolean('Activo')->default(true);
         });
 
@@ -20,6 +20,7 @@ class CreateTableTipoReceteAtencion extends Migration
             ['Tipo'=>'Dosis Unitaria','Activo'=>true],
             ['Tipo'=>'Alta','Activo'=>true],
             ['Tipo'=>'Interna','Activo'=>true],
+            ['Tipo'=>'Dispositivos Médicos','Activo'=>true],
         ]);
     }
 

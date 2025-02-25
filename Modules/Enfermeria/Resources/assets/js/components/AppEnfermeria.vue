@@ -77,6 +77,7 @@ export default {
             { text: 'BALANCE HIDRICO', path: 'enfermeria.atencion.balance-hidrico', icon: 'mdi-scale-balance' },
 
             { text: 'ESCALAS', path: 'enfermeria.atencion.escala-detalle', icon: 'mdi-ruler' },
+            { text: 'DISP. MÉDICOS', path: 'enfermeria.atencion.dispositivos-medicos', icon: 'mdi-medical-bag' },
             // { text: 'GESTIÓN CAMAS', path: 'enfermeria.atencion.gestioncamas', icon: 'notranslate mdi mdi-bed theme--light' },
             // { text: 'KARDEX', path: 'externa.atencion.kardex', icon: 'mdi-table' },
             // { text: 'INSUMOS', path: 'enfermeria.atencion.insumos', icon: 'mdi-file-document-arrow-right-outline' },

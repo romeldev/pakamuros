@@ -335,6 +335,8 @@ export default {
             /*DETALLES*/
             Detalles: [],
             Total: 0,
+
+            esRecetaDosisUnitaria: false, //add
         }),
     }),
     computed: {
@@ -390,7 +392,7 @@ export default {
                 // Detalles: this.form.TipoVenta == 'P' ? !(this.form.TipoVenta == 'P' && this.action == 'edit') : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
                 Detalles: this.form.TipoVenta == 'P' ?
                     !(this.action == 'edit' || this.isCreate)
-                    : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
+                    : (!this.form.esRecetaDosisUnitaria && (!this.isCreate || this.isNotNull(this.form.IdReceta))), // add esRecetaDosisUnitaria
             }
         },
         atencionErrorMessages() {
@@ -739,6 +741,7 @@ export default {
             this.form.FechaHoraPrescribe = this.$moment(item.Fecha, "YYYY-MM-DD HH:mm").format("YYYY-MM-DDTHH:mm");
             this.form.IdTipoReceta = 1;
             this.form.IdPrescriptor = item.IdMedico;
+            this.form.esRecetaDosisUnitaria = item.esRecetaDosisUnitaria // add
             this.form.Detalles = [];
             item.Detalles.forEach(x => {
                 let saldo = x.SaldosFarm.find(x => x.idAlmacen == this.form.IdAlmacen)?.cantidad || 0;

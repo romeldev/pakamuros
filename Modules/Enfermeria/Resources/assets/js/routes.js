@@ -68,11 +68,11 @@ export default [
                 name: "enfermeria.atencion.visitas",
                 component: require('@moduleEnfermeria/views/atencion/visitas').default,
             },
-            {
+            /*{
                 path: "evoluciones",
                 name: "enfermeria.atencion.evoluciones",
                 component: require('@moduleEnfermeria/views/atencion/evoluciones').default,
-            },
+            },*/
             {
                 path: "insumos",
                 name: "enfermeria.atencion.insumos",
@@ -98,6 +98,28 @@ export default [
                 name: "enfermeria.atencion.escala-detalle",
                 component: require('@moduleEnfermeria/views/atencion/escala-detalle').default,
             },
+            {
+                path: "dispositivos-medicos",
+                name: "enfermeria.atencion.dispositivos-medicos",
+                component: require('@moduleEnfermeria/views/atencion/dispositivos-medicos').default,
+            },
+            /*{
+                path: "evoluciones/:IdEvolucion",
+                component: require('./views/evolucion/index.vue').default,
+                children: [
+                    {
+                        path: "",
+                        name: "enf.atencion.evolucion.blank",
+                        component: require('./views/evolucion/blank.vue').default,
+                    },
+                    {
+                        path: "receta",
+                        name: "enf.atencion.evolucion.receta",
+                        component: require('./views/evolucion/recetas.vue').default,
+                    },
+                    
+                ]
+            },*/
         ]
     },
 ];

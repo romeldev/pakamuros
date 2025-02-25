@@ -16,7 +16,8 @@
             </v-btn-->
             <BtnNew :byTypeReceta="byTypeReceta"
                     :tiposReceta="tiposReceta"
-                    :readMode="readMode" 
+                    :readMode="readMode"
+                    :IdTipoRecetaAtencion="IdTipoRecetaAtencion"
                     @click:crud="clickCrud($event)" />
 
             <v-btn rounded class="ml-3 info" x-small
@@ -30,7 +31,7 @@
         <v-card-text class="px-0 py-0">
             <v-data-table dense
                 :headers="headers"
-                :items="items"
+                :items="_items"
                 disable-sort
                 disable-filtering
                 disable-pagination
@@ -131,8 +132,11 @@ export default {
         loading: { type: Boolean, default: false },
 
         evoluciones: { type: Array, default: () => [] },
+
         tiposReceta: { type: Array, default: () => [] },
         byTypeReceta: { type: Boolean, default: false },
+        title: { type:String, default: 'RECETAS - MEDICAMENTOS' },
+        IdTipoRecetaAtencion: { type: Number},
         
     },
 
@@ -144,7 +148,7 @@ export default {
     data() {
         return {
             icon: 'mdi-pill',
-            title: 'RECETAS - MEDICAMENTOS',
+            //title: 'RECETAS - MEDICAMENTOS',
             // loading: false,
             apiResource: '/common/receta-farms',
 
@@ -161,18 +165,31 @@ export default {
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
+            DISPOSITIVOSMEDICOS : 4,
+
             // items: [],
         }
     },
 
-    mounted() {
-     
+    mounted() {        
     },
 
     computed:{
 
         existeHistorial(){
             return this.evoluciones.some(item => item.RecetasFarm.length > 0);
+        },
+
+        _items(){
+            if(this.IdTipoRecetaAtencion == this.DISPOSITIVOSMEDICOS)
+                return this.items.filter( item => item.IdTipoRecetaAtencion == this.DISPOSITIVOSMEDICOS)
+            else
+                return this.items.filter( item => item.IdTipoRecetaAtencion != this.DISPOSITIVOSMEDICOS)
+        },
+
+        _tiposReceta(){
+            //if(this.IdTipoRecetaAtencion == this.DISPOSITIVOSMEDICOS)
+
         }
     },
 
@@ -192,7 +209,7 @@ export default {
                     SecuenciaEstancia: this.SecuenciaEstancia,
                     IdEvolucion: this.IdEvolucion,
                     Detalles: [],
-                    IdTipoRecetaAtencion: idTipoRecetaAtencion,
+                    IdTipoRecetaAtencion: !this.byTypeReceta ? this.IdTipoRecetaAtencion : idTipoRecetaAtencion,
                 }
             }else {
                 item = JSON.parse(JSON.stringify(item))

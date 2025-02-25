@@ -53,7 +53,10 @@ class RecetaFarmRequest extends FormRequest
 
             $rules['Detalles.'.$key.'.TipoProducto'] = 'required';
             $rules['Detalles.'.$key.'.IdItem'] = 'required';
-            $rules['Detalles.'.$key.'.Cantidad'] = 'required|integer|gt:0';
+            if($this->IdTipoRecetaAtencion != Receta::RECETA_DOSIS_UNITARIA){
+                $rules['Detalles.'.$key.'.Cantidad'] = 'required|integer|gt:0';
+            }
+            
             $rules['Detalles.'.$key.'.IdDiagnostico'] = 'required';
 
             if($this->IdTipoRecetaAtencion != Receta::RECETA_INTERNA){
