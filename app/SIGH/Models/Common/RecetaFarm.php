@@ -139,7 +139,7 @@ class RecetaFarm extends Receta
                     'IdFrecuencia' => !$request->RecetaInterna ? $row['IdFrecuencia'] : 8,
                     'DosisUnitaria' => $tipoProducto == 0 ? $row['DosisUnitaria'] : null,
                     'UnidadMedida' => $tipoProducto == 0 ? $row['UnidadMedida'] : null,
-                    'IdUnidadMedidaDosis' => $tipoProducto == 0 ? $row['IdUnidadMedidaDosis'] : null,
+                    'IdUnidadMedidaDosis' => ($tipoProducto == 0 && $this->IdTipoRecetaAtencion <> Receta::RECETA_INTERNA) ? $row['IdUnidadMedidaDosis'] : null,
                     'DuracionTratamiento' => $tipoProducto == 0 ? $row['DuracionTratamiento'] : null,
                 ]
             ];

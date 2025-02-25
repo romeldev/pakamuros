@@ -15,7 +15,7 @@
                 Nuevo
             </v-btn-->
             <BtnNew :byTypeReceta="byTypeReceta"
-                    :tiposReceta="tiposReceta"
+                    :tiposReceta="_tiposReceta"
                     :readMode="readMode"
                     :IdTipoRecetaAtencion="IdTipoRecetaAtencion"
                     @click:crud="clickCrud($event)" />
@@ -188,8 +188,7 @@ export default {
         },
 
         _tiposReceta(){
-            //if(this.IdTipoRecetaAtencion == this.DISPOSITIVOSMEDICOS)
-
+            return this.tiposReceta?.filter( item => item.value != this.DISPOSITIVOSMEDICOS )
         }
     },
 

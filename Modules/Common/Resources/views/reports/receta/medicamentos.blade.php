@@ -212,10 +212,10 @@
                             <b>Paciente:</b> {{$paciente->ApellidosNombres }}
                         </div>
                     </div>
-                    @if ($receta->RecetaInterna)
+                    @if ($receta->IdTipoRecetaAtencion == App\SIGH\Models\Common\Receta::RECETA_INTERNA)
                         <br><br>
                         <div class="col-xs-12 text-bold text-center">
-                            RECETA RÁPIDA
+                            RECETA INTERNA
                         </div>
                     @else
                         <div class="row mt-20">

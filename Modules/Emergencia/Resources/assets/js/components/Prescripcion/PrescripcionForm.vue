@@ -41,13 +41,13 @@
                                 <v-icon> mdi-medical-bag</v-icon>
                             </v-badge>
                             <v-chip
-                                v-if="item.RecetaInterna"
+                                v-if="item.IdTipoRecetaAtencion == INTERNA"
                                 x-small
                                 class="m-0"
                                 color="orange"
                                 outlined
                                 >
-                                Rápida
+                                Interna
                             </v-chip>
                         </v-list-item-title>
                     </v-list-item>
@@ -136,6 +136,7 @@ export default {
                 Prescripcion: null,
             }),
             isTextareaActive: false,
+            INTERNA: 3
         }
     },
 
@@ -154,7 +155,7 @@ export default {
                         .map(receta =>({
                             Codigo: receta.IdReceta,
                             Fecha: this.$moment(receta.Fecha).format('DD/MM/YYYY HH:mm'),
-                            RecetaInterna: receta.RecetaInterna,
+                            IdTipoRecetaAtencion: receta.IdTipoRecetaAtencion,
                             Detalles: receta.Detalles,
                             //CountMed: receta.Detalles.filter(det => det.TipoProducto=='0').length,
                             Count: receta.Detalles.reduce((count,det)=>{
