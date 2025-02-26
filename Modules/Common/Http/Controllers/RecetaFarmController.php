@@ -4,6 +4,7 @@ namespace Modules\Common\Http\Controllers;
 
 use App\Services\Jasper;
 use App\Services\TicketGenerator;
+use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
 use App\SIGH\Models\Common\RecetaDetalleItem;
@@ -84,6 +85,7 @@ class RecetaFarmController extends Controller
         try {
             $recetaFarm->removeData();
             // return response()->json(['deleted' => true]);
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $recetaFarm->idReceta, 'RecetaCabecera', deviceName(), $recetaFarm->toArray() );
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => true]);
         } catch (\Exception $e) {
