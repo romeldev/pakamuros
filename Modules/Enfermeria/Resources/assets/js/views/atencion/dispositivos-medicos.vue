@@ -134,9 +134,8 @@ export default {
         },
 
         readMode(){
-            if( this.atencion.TieneAlta){
-                return false
-            }
+            if( this.atencion.TieneAlta)return false
+            if(this.evoluciones.length == 0) return false
             return this.IdEvolucion == this.evolucionActual.IdEvolucion
         }
     },

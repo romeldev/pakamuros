@@ -93,7 +93,6 @@
                             <b>Atencion:</b> {{ $atencion->TipoServicio->Descripcion }} <br>
                             <b>Consultorio:</b> {{ $servicio->Nombre }} <br>
                             <b>Código del SIS:</b> {{$codigoAsegurado}} <br>
-                            <b>N° FUA Atención:</b>
                         </div>
                     </div>
 
