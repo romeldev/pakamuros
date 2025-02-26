@@ -217,11 +217,6 @@
                         <div class="col-xs-12 text-bold text-center">
                             RECETA INTERNA
                         </div>
-                    @elseif($receta->IdTipoRecetaAtencion == App\SIGH\Models\Common\Receta::RECETA_SOLICITUD_DISPOSITIVOS)
-                        <br><br>
-                        <div class="col-xs-12 text-bold text-center">
-                            RECETA DE SOLICITUD DE INSUMOS
-                        </div>
                     @else
                         <div class="row mt-20">
                             <div class="col-xs-12">

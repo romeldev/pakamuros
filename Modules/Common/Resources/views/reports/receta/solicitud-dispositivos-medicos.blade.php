@@ -56,22 +56,18 @@
                                 <img src="{{ $logoHospital }}" alt="Logo" height="60px" style="margin-top: -10px;">
                             @endif
                         </div>
-                        {{-- <div class="col-xs-4 margin-left: 60px;; text-center "> --}}
+
                             <div  class="col-xs-8 d-flex flex-column justify-content-center" style="font-size: 12px; text-align: right;">
                             <strong class="title">{{ $headerPage->nombre_establecimiento }}</strong> <br>
                             <span class="">RUC: {{ $headerPage->ruc }}</span> <br>
-                            {{-- <span class="">{{ $headerPage->direccion }}</span> <br> --}}
                             <span class="single-line;" style="white-space: nowrap;  margin-left: -55px;">{{ $headerPage->direccion }}</span> <br>
                         </div>
-                        {{-- </td> --}}
-                        {{-- <div class="col-xs-4 text-right">
-                            <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
-                        </div> --}}
+
                     </div><br>
 
                     <div class="row">
                         <div class="col-xs-12 text-bold text-center">
-                            SOLICITUD DISPOSITIVOS MÉDICOS
+                            SOLICITUD DE DISPOSITIVOS MÉDICOS
                         </div>
                         <div class="col-xs-12 text-bold text-center">
                             <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
@@ -105,8 +101,6 @@
                                         <td class="th-center">DX</td>
                                         <td class="th-center">CÓDIGO</td>
                                         <td class="th-center">DESCRIPCIÓN</td>
-                                        {{-- <td class="th-center">MEDICAMENTO O DISPOSITIVO MEDICO</td> --}}
-                                        <td class="th-center">CONCENTRACIÓN</td>
                                         <td class="th-center">FF</td>
                                         <td class="th-center">CANT</td>
                                     </tr>
@@ -118,7 +112,6 @@
                                             <td>{{$detalle->Diagnostico->Codigo }}</td>
                                             <td>{{ $detalle->Item->Codigo }}</td>
                                             <td class="text-left">{{ $detalle->Item->Denominacion }}</td>
-                                            <td>{{ $detalle->Item->Concentracion }}</td>
                                             <td>{{ $detalle->Item->FormaFarmaceutica }}</td>
                                             <td>{{ $detalle->CantidadPedida }}</td>
                                         </tr>
@@ -147,9 +140,6 @@
                         <div class="col-xs-4 text-bold text-center">
                             <hr class="sign-line">
                             Responsable de Farmacia
-                            {{-- <span class="firma">
-                                Responsable de Farmacia
-                            </span> --}}
                         </div>
                     </div>
 
