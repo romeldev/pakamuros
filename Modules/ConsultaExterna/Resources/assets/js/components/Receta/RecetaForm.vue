@@ -44,7 +44,7 @@
                                     <th>MEDICAMENTOS</th>
                                     <th width="100">VIA</th>
                                     <th>DOSIS</th>
-                                    <th>UM</th>
+                                    <th width="80">UM</th>
                                     <th>FRECUENCIA</th>
                                     <th>DURACION</th>
                                     <th width="50">CANT</th>
@@ -115,7 +115,23 @@
                                     </td>
                                     <!-- UNIDAD MEDIDA -->
                                     <td>
-                                        <input
+                                        <select
+                                                v-model="item.UnidadMedida"
+                                                :class="{
+                                                    'input-cell': true,
+                                                    'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.UnidadMedida`)
+                                                }"
+                                                @change="changeUnidadMedida($event, item)"
+                                                :disabled="readonly"
+                                            >
+                                                <option
+                                                    v-for="(x, key) in meta.unidadMedidas"
+                                                    :key="key"
+                                                    :value="x.abrev"
+                                                    v-html="x.text"
+                                                ></option>
+                                        </select>
+                                        <!--input
                                             v-model="item.UnidadMedida"
                                             :class="{
                                                 'input-cell': true,
@@ -123,7 +139,7 @@
                                             }"
                                             :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.UnidadMedida`) || '' "
                                             :disabled="readonly"
-                                        >
+                                        -->
                                     </td>
                                     <!-- FRECUENCIA -->
                                     <td>
@@ -398,6 +414,7 @@ export default {
                 dosis: [],
                 farmacias: [],
                 frecuencias: [],
+                unidadMedidas: [],
             },
             metaLoaded: false,
         }
@@ -466,6 +483,11 @@ export default {
             const frecuencia = this.meta.frecuencias.find(x => x.IdFrecuencia == item.IdFrecuencia)
             item.Observaciones = frecuencia.IdFrecuencia==1? null: frecuencia.Descripcion
             // this.calcularCantidad(item)
+        },
+
+        changeUnidadMedida(event, item) {
+            const unidaMedida = this.meta.unidadMedidas.find(x => x.abrev == event.target.value)
+            item.IdUnidadMedidaDosis = unidaMedida.value
         },
 
         calcularCantidad(item) {
@@ -637,6 +659,8 @@ export default {
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.meta = data
+                //console.log('meta::'+JSON.stringify(this.meta))
+                
                 this.loadedMeta = true
             } catch (error) {
                 this.$toast('error', error.message)
