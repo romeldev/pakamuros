@@ -64,7 +64,7 @@ class RecetaDetalleFarm extends RecetaDetalle {
         $indicacion = null;
         if($this->TipoProducto == 0){
             $item = $this->Item;
-            $plural = $this->DosisUnitaria > 0 ? 'S' : 'S';
+            $plural = $this->DosisUnitaria > 1 ? 'S' : '';
             $frecuencia = $this->observaciones;
             $indicacion = $item->Denominacion;
             $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}{$plural}";
@@ -87,7 +87,7 @@ class RecetaDetalleFarm extends RecetaDetalle {
         $indicacion = null;
         if($this->TipoProducto == 0){
             $item = $this->Item;
-            $plural = $this->DosisUnitaria > 0 ? 'S' : 'S';
+            $plural = $this->DosisUnitaria > 1 ? 'S' : '';
             $frecuencia = $this->observaciones;
             // $indicacion = $item->Denominacion;
             $indicacion = trim($item->Nombre).', ';
@@ -115,7 +115,7 @@ class RecetaDetalleFarm extends RecetaDetalle {
             $item = $this->Item;
             if ($receta->IdTipoRecetaAtencion <> Receta::RECETA_INTERNA) {
                 $frecuencia = $this->observaciones;
-                $plural = $this->DosisUnitaria > 0 ? 'S' : 'S';
+                $plural = $this->DosisUnitaria > 1 ? 'S' : '';
                 $indicacion = $item->Nombre;
                 $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}{$plural}";
                 $indicacion .= " {$frecuencia}";
