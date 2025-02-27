@@ -22,6 +22,7 @@ class Solicitudes extends ModelSIGH
         'CodigoMuestra',
         'IdTipoSolicitud',
         'IdAtencion',
+        'Estado',
         'FechaRegistro',
         'IdUsuario',
     ];
@@ -30,6 +31,7 @@ class Solicitudes extends ModelSIGH
         'IdTipoSolicitud' => 'integer',
         'IdAtencion' => 'integer',
         'FechaRegistro' => 'datetime',
+        // 'Estado' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -45,7 +47,7 @@ class Solicitudes extends ModelSIGH
     public function saveData($request)
     {
         $this->CodigoMuestra = $request->CodigoMuestra;
-
+        $this->Estado = $request->Estado;
         $this->IdTipoSolicitud = $request->IdTipoSolicitud;
         $this->IdAtencion = $request->IdAtencion;
         $this->FechaRegistro = $request->FechaRegistro;
@@ -88,6 +90,11 @@ class Solicitudes extends ModelSIGH
     public function detallesBiospia()
     {
         return $this->hasOne(DetalleBiopsia::class, 'IdSolicitud', 'IdSolicitud');
+    }
+
+    public function informe()
+    {
+        return $this->hasOne(Informes::class, 'IdSolicitud', 'IdSolicitud');
     }
 
 

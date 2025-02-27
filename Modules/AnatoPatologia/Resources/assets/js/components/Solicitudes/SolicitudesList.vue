@@ -6,10 +6,21 @@
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickCrud('create')"
-                v-if="!readMode"
+                v-if="!readMode && !$route.query.IdSolicitud"
                 :disabled="!itemsLoaded">
             <!--  && !tieneAlta -->
                 <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
+            </v-btn>
+            <v-btn
+                rounded
+                class="ml-3"
+                x-small
+                color="success"
+                :disabled="!itemsLoaded"
+                v-if="$route.query.IdSolicitud && !formularioAbierto"
+                @click="resetFiltro"
+            >
+                <v-icon small>mdi-filter-remove</v-icon>&nbsp;VER TODO
             </v-btn>
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
@@ -24,6 +35,11 @@
                     >
                         <template v-slot:[`item.CodigoMuestra`]="{ item }">
                             <v-chip small dark class="success" @click="abrirModal(item)">{{ item.CodigoMuestra }}</v-chip>
+                        </template>
+                        <template v-slot:[`item.Estado`]="{ item }">
+                            <v-chip small dark :color="chipColor(item.Estado)">
+                                {{ chipLabel(item.Estado) }}
+                            </v-chip>
                         </template>
                         <template v-slot:[`item.actions`]="{ item, index }" >
                             <v-menu offset-y>
@@ -47,6 +63,12 @@
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
+                                    <v-list-item v-if="item.Estado == 0" @click="procesarSolicitud(item.IdSolicitud)">
+                                        <v-list-item-title class="warning--text">
+                                            <v-icon small class="warning--text" left>mdi-arrow-right-top-bold</v-icon>
+                                            Procesar
+                                        </v-list-item-title>
+                                    </v-list-item>
                                     <v-list-item v-if="[1, 2, 6].includes(item.IdTipoSolicitud)" @click="generateBiopsia(item)">
                                         <v-list-item-title class="primary--text">
                                             <v-icon small class="primary--text" left>mdi-printer</v-icon>
@@ -54,14 +76,14 @@
                                         </v-list-item-title>
                                     </v-list-item>
                                     <v-list-item v-if="[4, 5].includes(item.IdTipoSolicitud)" @click="generateCitologia(item)">
-                                        <v-list-item-title class="warning--text">
-                                            <v-icon small class="warning--text" left>mdi-printer</v-icon>
+                                        <v-list-item-title class="primary--text">
+                                            <v-icon small class="primary--text" left>mdi-printer</v-icon>
                                             Imprimir
                                         </v-list-item-title>
                                     </v-list-item>
                                     <v-list-item v-if="[3].includes(item.IdTipoSolicitud)" @click="generateCervico(item)">
-                                        <v-list-item-title class="cyan--text">
-                                            <v-icon small class="cyan--text" left>mdi-printer</v-icon>
+                                        <v-list-item-title class="primary--text">
+                                            <v-icon small class="primary--text" left>mdi-printer</v-icon>
                                             Imprimir
                                         </v-list-item-title>
                                     </v-list-item>
@@ -111,14 +133,19 @@
                         </v-card>
                     </v-dialog>
             </v-card-text>
+            <!-- <ProcesamientosList ref="procesamientosList" /> -->
     </v-card>
 </template>
 
 <script>
 import { size } from 'lodash';
+import { mapActions, mapState } from 'vuex';
 import JsBarcode from "jsbarcode"; // Importa JsBarcode
 
 export default {
+    // components: {
+    //     ProcesamientosList,
+    // },
     props: {
         readonly: { type: Boolean },
         IdAtencion: { type: Number },
@@ -131,13 +158,15 @@ export default {
             title: 'SOLICITUDES - ÓRDENES',
             apiResource: '/anatopatologia/solicitudes',
             loading: false,
+            formularioAbierto: false,
 
             headers: [
                 { text: 'ID', value: 'IdSolicitud', align: 'center' },
                 { text: 'Tipo Solicitud', value: 'nombreSolicitud' },
-                { text: 'Código', value: 'CodigoMuestra', align: 'center' },
+                { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
                 // { text: 'N° Cuenta', value: 'IdAtencion', align: 'center' },
                 { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center' },
+                { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Usuario', value: 'nombreUsuario' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
@@ -156,6 +185,7 @@ export default {
     },
     mounted() {
         this.getData()
+        this.fetchSolicitudes(); // Cargar las solicitudes al montar el componente
     },
     computed:{
         paciente(){
@@ -164,8 +194,11 @@ export default {
         tieneAlta(){
             return this.Atencion.TieneAlta
         },
+        ...mapState('solicitudes', ['solicitudes']), // Mapear el estado de solicitudes
     },
     methods: {
+        ...mapActions('solicitudes', ['fetchSolicitudes', 'procesarSolicitud']), // Mapear las acciones
+
         abrirModal(item) {
             this.itemSeleccionado = item; // Asigna el item seleccionado
             this.modalActivo = true; // Abre el modal
@@ -179,10 +212,26 @@ export default {
             this.modalActivo = false; // Cierra el modal
             this.itemSeleccionado = {}; // Limpia el item seleccionado
         },
+        chipColor(estado) {
+            const colores = {
+                0: "primary",  // Pendiente → Azul
+                1: "orange",   // En Proceso → Naranja
+                2: "green"     // Finalizado → Verde
+            };
+            return colores[estado] ?? "cyan"; // Si es null u otro valor, color warning
+        },
+        chipLabel(estado) {
+            const etiquetas = {
+                0: "Pendiente",
+                1: "En Proceso",
+                2: "Finalizado"
+            };
+            return etiquetas[estado] ?? "Sin estado"; // Si es null, mostrar "Sin estado"
+        },
         imprimirCodigo() {
             // Obtén el contenido del modal
             const printContent = this.$refs.barcode.outerHTML;
-
+            const CodigoMuestra = this.itemSeleccionado.CodigoMuestra;
             // Crea una nueva ventana
             const printWindow = window.open('', '_blank');
 
@@ -192,17 +241,18 @@ export default {
                     <head>
                         <title>Imprimir Código de Barras</title>
                         <style>
-                            body { text-align: left; }
-                            svg { max-width 25%; width: 25%; height: auto; }
+                            body { text-align: center; }
+                            svg { max-width 100%; width: 100%; height: auto; }
                         </style>
                     </head>
                     <body>
+                        ${CodigoMuestra}<br>
                         ${printContent}
                     </body>
                 </html>
             `);
 
-            // Cierra el documento para finalizar la carga
+            // Cierra el documento para finalizar la carga &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
             printWindow.document.close();
 
             // Envía a imprimir
@@ -230,7 +280,7 @@ export default {
                     // itemsPerPage: this.itemsPerPage,
                     // page: this.page,
                     IdAtencion: this.IdAtencion,
-                    // IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
+                    IdSolicitud: this.$route.query.IdSolicitud ?? null,
                 }
                 const {data} = await axios.get(`${this.apiResource}`, {params})
                 this.items = data.data
@@ -243,7 +293,32 @@ export default {
                 this.loading = false
             }
         },
+        async procesarSolicitud(id) {
+            try {
+                this.loading = true; // Activar el estado de carga
 
+                // Usar this.apiResource para construir la URL
+                const response = await axios.post(`${this.apiResource}/${id}/procesar`);
+
+                if (response.data.message) {
+                    // Mostrar mensaje de éxito
+                    this.$toast('warning', response.data.message);
+
+                    // Actualizar la lista de solicitudes
+                    // await this.getData(); // Recargar los datos
+                }
+                this.getData()
+                // if (this.$refs.procesamientosList) {
+                //         this.$refs.procesamientosList.getData();
+                //     }
+            } catch (error) {
+                // Mostrar mensaje de error
+                console.error(error.message);
+                this.$toast('error', error.response?.data?.message || 'Error al procesar la solicitud');
+            } finally {
+                this.loading = false; // Desactivar el estado de carga
+            }
+        },
         updateItem({action, item}){
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdSolicitud==item.IdSolicitud)
@@ -258,6 +333,15 @@ export default {
                 //this.items.push(item)
                 this.getData()
             }
+        },
+        resetFiltro() {
+            this.$router.push({
+                name: this.$route.name, // Mantiene la misma ruta sin los query params
+                params: this.$route.params, // Mantiene los mismos parámetros
+                query: {} // Limpia los query params
+            }, () => {
+                this.getData(); // Vuelve a cargar los datos sin filtro
+            });
         },
         generateBiopsia(item) {
             const url = `/anatopatologia/solicitudes/${item.IdSolicitud}/solicitudBiopsia`

@@ -16,10 +16,20 @@ Route::prefix('anatopatologia')->group(function() {
     Route::get('common', 'CommonController@index');
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
-
+    Route::get('solicitudes/buscar', 'SolicitudesController@buscarPorCodigo');
     Route::apiResource('solicitudes', 'SolicitudesController')->parameters([
         'solicitudes' => 'solicitude'
     ]);
+    Route::post('/solicitudes/{id}/procesar', 'SolicitudesController@procesar');
+    Route::apiResource('informes', 'InformesController')->only(['index', 'update', 'show'])->parameters([
+        'informes' => 'informe'
+    ]);
+    Route::post('/informes/{id}/finalizar', 'InformesController@finalizar');
+
+    Route::apiResource('resultados', 'ResultadosController')->parameters([
+        'resultados' => 'resultado'
+    ]);
+
     Route::get('solicitudes/{solicitude}/solicitudBiopsia', 'SolicitudesController@solicitudBiopsia');
     Route::get('solicitudes/{solicitude}/solicitudCitologia', 'SolicitudesController@solicitudCitologia');
     Route::get('solicitudes/{solicitude}/solicitudCervico', 'SolicitudesController@solicitudCervico');

@@ -15,11 +15,11 @@ export default [
                 name: "anatopatologia.atencion.index",
             },
 
-            {
-                path: "filiacion",
-                name: "anatopatologia.atencion.filiacion",
-                component: require('@moduleAnatoPato/views/atencion/filiacion').default,
-            },
+            // {
+            //     path: "filiacion",
+            //     name: "anatopatologia.atencion.filiacion",
+            //     component: require('@moduleAnatoPato/views/atencion/filiacion').default,
+            // },
             {
                 path: "solicitudes",
                 name: "anatopatologia.atencion.solicitudes",

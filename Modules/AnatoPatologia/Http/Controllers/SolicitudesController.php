@@ -6,12 +6,14 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\AnatoPatologia\Http\Requests\SolicitudesRequest;
+use Modules\AnatoPatologia\Http\Resources\InformesResource;
 use Modules\AnatoPatologia\Http\Resources\SolicitudesResource;
 use Modules\AnatoPatologia\Models\DetalleBiopsia;
 use Modules\AnatoPatologia\Models\DetalleCervical;
 use Modules\AnatoPatologia\Models\DetalleCitologia;
 use Modules\AnatoPatologia\Models\DetalleDiagnostico;
 use Modules\AnatoPatologia\Models\ExamenCitologia;
+use Modules\AnatoPatologia\Models\Informes;
 use Modules\AnatoPatologia\Models\Solicitudes;
 
 class SolicitudesController extends Controller
@@ -19,13 +21,17 @@ class SolicitudesController extends Controller
     public function index(Request $request)
     {
         $data = Solicitudes::query()
-            ->when($request->IdAtencion, function ($query) use ($request) {
+            ->when($request->IdSolicitud, function ($query) use ($request) {
+                return $query->where('IdSolicitud', $request->IdSolicitud);
+            })
+            ->when(!$request->IdSolicitud && $request->IdAtencion, function ($query) use ($request) {
                 return $query->where('IdAtencion', $request->IdAtencion);
             })
             ->paginate($request->itemsPerPage ?? 10);
 
         return SolicitudesResource::collection($data);
     }
+
 
     public function store(SolicitudesRequest $request)
     {
@@ -36,6 +42,7 @@ class SolicitudesController extends Controller
             $solicitud->IdAtencion = $request->IdAtencion;
             $solicitud->CodigoMuestra = $request->CodigoMuestra;
             $solicitud->IdTipoSolicitud = $request->IdTipoSolicitud;
+            $solicitud->Estado = $request->Estado;
             $solicitud->FechaRegistro = now()->format('Y-m-d H:i');
             $solicitud->IdUsuario = auth()->id();
             $solicitud->save();
@@ -120,6 +127,7 @@ class SolicitudesController extends Controller
             // Actualizar solo los campos permitidos
             $solicitude->IdAtencion = $request->IdAtencion;
             $solicitude->CodigoMuestra = $request->CodigoMuestra;
+            $solicitude->Estado = $request->Estado;
             $solicitude->save();
 
             // Si la solicitude es de tipo 3, actualizar los detalles en DetalleCervical
@@ -337,6 +345,69 @@ class SolicitudesController extends Controller
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
+    }
+    public function buscarPorCodigo(Request $request)
+    {
+        // Obtén el código de barras desde la solicitud
+        $codigo = $request->query('codigo');
+
+        \Log::info('Código recibido:', ['codigo' => $codigo]); // Para depuración
+
+        if (empty($codigo)) {
+            return response()->json(['error' => 'El código no puede estar vacío'], 400);
+        }
+
+        $solicitud = DB::table('sigh.dbo.AnatoSolicitudes')
+            ->where('CodigoMuestra', $codigo)
+            ->first();
+
+        if ($solicitud) {
+            return response()->json($solicitud);
+        } else {
+            return response()->json(['error' => 'Solicitud no encontrada'], 404);
+        }
+    }
+
+    public function procesar($id)
+    {
+        try {
+            // Buscar la solicitud por su ID
+            $solicitud = Solicitudes::on('sigh')->find($id);
+
+            if (!$solicitud) {
+                return response()->json(['message' => 'Solicitud no encontrada'], 404);
+            }
+
+            // Validar que la solicitud esté en estado "Solicitado" (0)
+            if ($solicitud->Estado != 0) {
+                return response()->json(['message' => 'La solicitud no está en estado "Solicitado"'], 400);
+            }
+
+            // Cambiar el estado de la solicitud a "En Proceso" (1)
+            // $solicitud->Estado = 1; // "En Proceso"
+            $solicitud->update(['Estado' => 1]);
+
+            // Crear un informe asociado a la solicitud
+            $informe = Informes::create([
+                'IdSolicitud' => $solicitud->IdSolicitud,
+                'EstadoPro' => '1', // Estado del informe (En Proceso)
+                'FechaRecepcion' => now(), // Fecha actual
+                'IdUsuario' => auth()->id(), // ID del usuario autenticado
+            ]);
+
+            return response()->json([
+                'message' => 'Solicitud procesada correctamente',
+                'solicitud' => new SolicitudesResource($solicitud),
+                'informe' => new InformesResource($informe),
+            ]);
+
+        } catch (\Exception $e) {
+            // Manejar cualquier error inesperado
+            return response()->json([
+                'message' => 'Error al procesar la solicitud',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
     }
 
 }

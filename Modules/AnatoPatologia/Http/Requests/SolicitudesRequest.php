@@ -29,6 +29,7 @@ class SolicitudesRequest extends FormRequest
             'IdTipoSolicitud' => 'required|integer',
             'CodigoMuestra' => 'required|string|unique:sigh.AnatoSolicitudes,CodigoMuestra,'.$solicitud.',IdSolicitud',
             'FechaRegistro' => 'nullable|string',
+            'Estado' => 'required|integer',
             'IdUsuario' => 'nullable|integer',
             'detalles' => 'required|array', // Los detalles deben ser un array
         ];

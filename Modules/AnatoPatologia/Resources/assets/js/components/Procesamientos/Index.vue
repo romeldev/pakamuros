@@ -16,8 +16,8 @@
 
 <script>
 
-import ResourceForm from './SolicitudesForm.vue'
-import ResourceList from './SolicitudesList.vue'
+import ResourceForm from './ProcesamientosForm.vue'
+import ResourceList from './ProcesamientosList.vue'
 
 export default {
     props: {

@@ -1,0 +1,48 @@
+<?php
+
+namespace Modules\AnatoPatologia\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class InformesResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        $tipoSolicitud = $this->solicitudes->solicitudAnato->IdTipoSolicitud ?? null;
+
+        return [
+            'IdInforme' => $this->IdInforme,
+            'IdSolicitud' => $this->solicitudes->IdSolicitud,
+            'IdTipoSolicitud' => $tipoSolicitud,
+            'EstadoPro' => $this->EstadoPro,
+            'nombreSolicitud' => $this->solicitudes->solicitudAnato->Descripcion ?? null,
+            'IdAtencion' => $this->solicitudes->IdAtencion ?? null,
+            'CodigoMuestra' => $this->solicitudes->CodigoMuestra,
+            'IdUsuario' => $this->IdUsuario,
+            // 'servicioIngreso' => $this->atencion->estanciaActual->servicio->Nombre,
+            'FechaRecepcion' => $this->FechaRecepcion ? $this->FechaRecepcion->format('Y-m-d H:i') : null,
+            'nombreUsuario' => $this->usuario->Nombres . ' ' . $this->usuario->ApellidoPaterno. ' ' . $this->usuario->ApellidoMaterno,  // Nombres' en el modelo Empleado
+
+            // Si la solicitud es de tipo 3, incluir detalles de DetalleCervical
+            'detallesInf' => $tipoSolicitud == 3 ? [
+                'MetodoEva' => $this->detalleCervicalInf->MetodoEva ?? null,
+                'OrigenMuestra' => $this->detalleCervicalInf->OrigenMuestra ?? null,
+                'CalidadMuestra' => $this->detalleCervicalInf->CalidadMuestra ?? null,
+                'Interpretacion' => $this->detalleCervicalInf->Interpretacion ?? null,
+                'OtrosHallazgos' => $this->detalleCervicalInf->OtrosHallazgos ?? null,
+            ] : (in_array($tipoSolicitud, [1, 2, 6, 4, 5]) ? [
+                'DiagnosticoInf' => $this->detalleCitologiaInf->DiagnosticoInf ?? null,
+                'DescripcionMicro' => $this->detalleCitologiaInf->DescripcionMicro ?? null,
+                'DescripcionMacro' => $this->detalleCitologiaInf->DescripcionMacro ?? null,
+            ] : null),
+        ];
+
+    }
+
+}

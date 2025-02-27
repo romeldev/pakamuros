@@ -19,6 +19,7 @@ class SolicitudesResource extends JsonResource
             'IdSolicitud' => $this->IdSolicitud,
             'IdTipoSolicitud' => $this->IdTipoSolicitud,
             'CodigoMuestra' => $this->CodigoMuestra,
+            'Estado' => $this->Estado,
             'nombreSolicitud' => $this->solicitudAnato->Descripcion ?? null,
             'IdAtencion' => $this->IdAtencion ?? null,
 

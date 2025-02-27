@@ -10,11 +10,6 @@
     {{-- {{ !! cssInLine('css/oficio.css') !! }} --}}
     <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
     {{-- {!! cssInLine('css/oficio.css') !!} --}}
-    <style>
-        .td-sintoma{
-            width: 350px;
-        }
-    </style>
 </head>
 <body>
     @php

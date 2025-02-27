@@ -9,7 +9,9 @@
         <v-card outlined>
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
-                {{ title }} - {{ Atencion.Paciente.sexoEscala }}
+                {{ title }}
+                <!-- - {{ Atencion.Paciente.sexoEscala }} -->
+                <template v-if="action !='create'">{{ this.form.IdTipoSolicitud }}</template>
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon >mdi-close</v-icon>
@@ -18,7 +20,15 @@
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
-
+                    <v-col cols="12" class="mb-n5">
+                        <v-text-field
+                            ref="barcodeInput"
+                            v-model="codigoBarras"
+                            label="Código de barras"
+                            @keyup.enter="buscarPorCodigoBarras"
+                            style="display: none;"
+                        ></v-text-field>
+                    </v-col>
                     <!-- IdTipoSolicitud -->
                     <v-col cols="12" sm="6" md="6">
                         <v-autocomplete dense outlined
@@ -313,6 +323,21 @@
             </v-card-text>
 
             <v-card-actions>
+                <div style="width: 150px;" class="mr-1">
+                    <v-select
+                        v-model="form.Estado"
+                        :items="estados"
+                        label="Estado"
+                        :readonly="action !== 'edit'"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
+                        outlined  dense hide-details
+                    ></v-select>
+                </div>
+
+                <!-- item-text="text" -->
+                        <!-- item-value="value" -->
+                <span><v-icon :color="iconColor">mdi-circle</v-icon></span>
                 <v-spacer></v-spacer>
                 <v-btn color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
                     Crear
@@ -347,7 +372,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-
+            codigoBarras: '', // Almacena el código escaneado
             form: new Form({
                 IdSolicitud: null,
                 IdAtencion: this.IdAtencion || null,
@@ -355,13 +380,18 @@ export default {
                 CodigoMuestra: null,
                 IdTipoSolicitud: null,
                 IdTipoExamen: null,
+                Estado: 0,
 
                 detalles: {
                     Examenes: [], // Aquí se guardarán los exámenes seleccionados
                     Diagnosticos: [],
                 },
             }),
-
+            estados: [
+                { text: "Solicitado", value: "0" },
+                { text: "En Proceso", value: "1" },
+                { text: "Finalizado", value: "2" },
+            ],
             headers: [
                 { text: "ID", value: "IdTipoExamen", width: '30px', align: 'center' },
                 { text: "Examen", value: "Descripcion", width: '100px'},
@@ -397,28 +427,73 @@ export default {
             }
             return this.meta.tipoSolicitudes;
         },
+        iconColor() {
+            const colores = {
+                0: "primary", // Estado 0 → Azul
+                1: "orange",  // Estado 1 → Naranja
+                2: "green"    // Estado 2 → Verde
+                };
+            return colores[this.form.Estado] ?? "black"; // Default a primary si es un valor inesperado
+        }
     },
 
     methods: {
+        async buscarPorCodigoBarras() {
+            if (!this.codigoBarras) return;
 
+            console.log('Función buscarPorCodigoBarras ejecutada'); // Verifica que la función se esté llamando
+
+            try {
+                this.loading = true;
+                const { data } = await axios.get(`${this.apiResource}/buscar`, {
+                    params: { CodigoMuestra: this.codigoBarras }
+                });
+
+                console.log('Datos recibidos desde la API:', data); // Verifica los datos recibidos
+
+                if (!data || !data.data) {
+                    this.$toast('warning', 'No se encontró la solicitud');
+                    return;
+                }
+
+                // Llamar a la función open para cargar los datos y abrir el formulario
+                this.open({ action: 'show', item: data.data });
+
+            } catch (error) {
+                this.$toast('error', 'Error al buscar la solicitud');
+                console.error('Error en buscarPorCodigoBarras:', error); // Muestra el error en la consola
+            } finally {
+                this.loading = false;
+            }
+        },
         async open({ action, item = null }) {
+            console.log('Función open ejecutada', { action, item });
             // Limpiar el formulario y restablecerlo
             this.form.clear();
             this.form.reset();
             this.dialog = true;
             this.action = action;
 
-            // Cargar metadatos si no se han cargado
-            if (!this.loadedMeta) await this.getMeta();
-
-            // Si no es una acción de creación, llenar el formulario con los datos del item
+            // Forzar la carga de metadatos antes de continuar
+            if (!this.loadedMeta) {
+                try {
+                    await this.getMeta();
+                    console.log('meta cargados');
+                } catch (error) {
+                    this.$toast('error', 'No se pudieron cargar los metadatos.');
+                    this.dialog = false; // Cierra el modal si no hay metadatos
+                    return;
+                }
+            }
+            console.log('Verificando item antes del if:', item);
             if (this.action !== 'create' && item) {
                 const itemTmp = JSON.parse(JSON.stringify(item));
+                console.log('Datos del item antes de llenar el formulario:', itemTmp);
                 this.form.fill(itemTmp);
+                console.log('Formulario después de cargar los datos en open:', this.form);
             } else {
-                // Si es una acción de creación, asegúrate de que el formulario tenga valores por defecto
                 this.form.IdAtencion = this.IdAtencion || null;
-                this.form.IdSolicitud = null; // Asegúrate de que IdSolicitud esté definido
+                this.form.IdSolicitud = null;
             }
         },
 
@@ -426,6 +501,7 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+            this.$emit('cerrado');
         },
         addItem() {
             if (!this.form.IdTipoExamen) return;
@@ -609,9 +685,11 @@ export default {
         },
         mounted() {
         // Si `IdAtencion` cambia en el futuro, puedes actualizar el formulario
+        console.log('Componente montado');
             if (this.IdAtencion) {
                 this.form.IdAtencion = this.IdAtencion;
             }
+            this.$refs.barcodeInput.focus();
         },
     }
 }

@@ -1,13 +1,13 @@
 <template>
-    <Solicitudes/>
+    <Procesamientos/>
 </template>
 
 <script>
-import Solicitudes from '@moduleAnatoPato/components/Solicitudes/Index.vue'
+import Procesamientos from '@moduleAnatoPato/components/Procesamientos/Index.vue'
 
 export default {
     components: {
-        Solicitudes,
+        Procesamientos,
     },
 }
 </script>

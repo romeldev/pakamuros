@@ -6,16 +6,16 @@
                 borderless
                 v-model="tab"
             >
-                <v-btn value="solicitudes">
-                    <v-icon>mdi-file-document-arrow-right</v-icon>
+                <v-btn value="solicitudes" :color="tab === 'solicitudes' ? 'primary' : ''" :style="{ color: tab === 'solicitudes' ? 'white' : 'black' }">
+                    <v-icon :style="{ color: tab === 'solicitudes' ? 'white' : 'black' }">mdi-file-document-arrow-right</v-icon>
                     <span class="hidden-xs-only">SOLICITUDES</span>
                 </v-btn>
-                <v-btn value="procesamientos">
-                    <v-icon>mdi-tools</v-icon>
+                <v-btn value="procesamientos" :color="tab === 'procesamientos' ? 'warning' : ''" :style="{ color: tab === 'procesamientos' ? 'white' : 'black' }">
+                    <v-icon :style="{ color: tab === 'procesamientos' ? 'white' : 'black' }">mdi-tools</v-icon>
                     <span class="hidden-xs-only">PROCESAMIENTOS</span>
                 </v-btn>
-                <v-btn value="resultados">
-                    <v-icon>mdi-file-sign</v-icon>
+                <v-btn value="resultados" :color="tab === 'resultados' ? 'success' : ''" :style="{ color: tab === 'resultados' ? 'white' : 'black' }">
+                    <v-icon :style="{ color: tab === 'resultados' ? 'white' : 'black' }">mdi-file-sign</v-icon>
                     <span class="hidden-xs-only">RESULTADOS</span>
                 </v-btn>
 

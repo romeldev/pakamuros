@@ -4,13 +4,13 @@
             <v-icon left small>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3" x-small color="primary"
+            <!-- <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickCrud('create')"
-                v-if="!readMode"
+                v-if="tieneAlta"
                 :disabled="!itemsLoaded">
-            <!--  && !tieneAlta -->
+             && !tieneAlta
                 <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
-            </v-btn>
+            </v-btn>-->
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
@@ -21,8 +21,14 @@
                         disable-pagination
                         disable-sort
                         :loading="loading"
-                    >
-
+                    >   <template v-slot:[`item.CodigoMuestra`]="{ item }">
+                            <v-chip small color="#a4f5ff">{{ item.CodigoMuestra }}</v-chip>
+                        </template>
+                        <template v-slot:[`item.EstadoPro`]="{ item }">
+                            <v-chip small dark :color="chipColor(item.EstadoPro)">
+                                {{ chipLabel(item.EstadoPro) }}
+                            </v-chip>
+                        </template>
                         <template v-slot:[`item.actions`]="{ item, index }" >
                             <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
@@ -60,6 +66,8 @@
 </template>
 
 <script>
+// import { mapState, mapActions } from 'vuex';
+
 export default {
     props: {
         readonly: { type: Boolean },
@@ -69,17 +77,17 @@ export default {
     },
     data() {
         return {
-            icon: 'mdi-file-document-arrow-right',
-            title: 'SOLICITUDES - ÓRDENES',
-            apiResource: '/anatopatologia/solicitudes',
+            icon: 'mdi-file-sign',
+            title: 'RESULTADOS - SOLICITUDES',
+            apiResource: '/anatopatologia/resultados',
             loading: false,
 
             headers: [
-                { text: 'ID', value: 'IdSolicitud', align: 'center' },
-                { text: 'Tipo Solicictud', value: 'IdTipoSolicitud', align: 'center' },
-                { text: 'Código', value: 'CodigoMuestra', align: 'center' },
-                { text: 'N° Cuenta', value: 'IdAtencion' },
-                { text: 'Fecha Registro', value: 'FechaRegistro' },
+                { text: 'ID', value: 'IdInforme', align: 'center' },
+                { text: 'Nombre Solicitud', value: 'nombreSolicitud', align: 'center' },
+                { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
+                { text: 'Fecha Recepción', value: 'FechaRecepcion', align: 'center' },
+                { text: 'Estado', value: 'EstadoPro', align: 'center' },
                 { text: 'Usuario', value: 'nombreUsuario' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
@@ -93,6 +101,7 @@ export default {
     },
     mounted() {
         this.getData()
+        // this.fetchInformes(); // Cargar los informes al montar el componente
     },
     computed:{
         paciente(){
@@ -103,19 +112,32 @@ export default {
         },
     },
     methods: {
+
         clickCrud(action='create', item=null){
             this.$emit('click:crud',{action, item})
         },
-
+        chipColor(estado) {
+            const colores = {
+                0: "primary",  // Pendiente → Azul
+                1: "orange",   // En Proceso → Naranja
+                2: "green"     // Finalizado → Verde
+            };
+            return colores[estado] ?? "cyan"; // Si es null u otro valor, color warning
+        },
+        chipLabel(estado) {
+            const etiquetas = {
+                0: "Pendiente",
+                1: "En Proceso",
+                2: "Finalizado"
+            };
+            return etiquetas[estado] ?? "Sin estado"; // Si es null, mostrar "Sin estado"
+        },
         async getData() {
             try {
                 this.loading = true
                 const params = {
                     ...this.form.data(),
-                    // itemsPerPage: this.itemsPerPage,
-                    // page: this.page,
                     IdAtencion: this.IdAtencion,
-                    // IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
                 const {data} = await axios.get(`${this.apiResource}`, {params})
                 this.items = data.data
@@ -131,11 +153,11 @@ export default {
 
         updateItem({action, item}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdSolicitud==item.IdSolicitud)
+                const index = this.items.findIndex(x => x.IdInforme==item.IdInforme)
                 // this.items.splice(index, 1, item)
                 this.getData()
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdSolicitud==item)
+                const index = this.items.findIndex(x => x.IdInforme==item)
                 this.items.splice(index, 1)
             }else{
                 //this.items.unshift(item)

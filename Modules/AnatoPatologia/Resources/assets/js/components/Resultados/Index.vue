@@ -1,10 +1,10 @@
 <template>
     <div>
-        <ResourceForm ref="ResourceForm"
+        <!-- <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
             :IdAtencion="IdAtencion"
             :Atencion="Atencion"
-        />
+        /> -->
 
         <ResourceList ref="ResourceList"
             @click:crud="$refs.ResourceForm.open($event)"
@@ -16,8 +16,8 @@
 
 <script>
 
-import ResourceForm from './SolicitudesForm.vue'
-import ResourceList from './SolicitudesList.vue'
+// import ResourceForm from './ResultadosForm.vue'
+import ResourceList from './ResultadosList.vue'
 
 export default {
     props: {
@@ -26,7 +26,7 @@ export default {
         readMode: { type: Boolean, default: false },
     },
     components: {
-        ResourceForm,
+        // ResourceForm,
         ResourceList,
     },
 }

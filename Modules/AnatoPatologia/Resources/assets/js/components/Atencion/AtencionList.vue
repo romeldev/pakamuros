@@ -8,6 +8,7 @@
                 <v-icon>mdi-magnify</v-icon>
             </v-btn>
             <v-spacer></v-spacer> -->
+            <!-- style="display: none;" -->
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
@@ -70,9 +71,27 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col>
-                <v-col cols="2" sm="1" md="2">
+                <v-col cols="2" sm="1" md="1">
                     <v-btn class="primary right" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
+                <v-spacer></v-spacer>
+                <v-col cols="4" sm="5" md="3">
+                    <v-text-field dense outlined hide-details
+                        ref="barcodeInput" clearable
+                        v-model="codigoBarras"
+                        label="Código de barras"
+                        @keyup.enter="buscarSolicitud"
+                    ></v-text-field><!-- style="display: none;" -->
+                </v-col>
+                <!-- <v-col>
+                <v-img
+                    src="/img/BARRAS.png"
+                    alt="Imagen de ejemplo"
+                    contain
+                    height="100"
+                ></v-img>
+
+                </v-col> -->
                 <v-col cols="12" sm="12" md="12" class="mt-2 mb-2">
                     <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                         disable-pagination hide-default-footer class="elevation-2 rounded">
@@ -136,6 +155,7 @@ export default {
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
+            codigoBarras: null,
             apiResource: '/anatopatologia/atenciones',
 
             form: new Form({
@@ -209,7 +229,9 @@ export default {
     },
 
     mounted() {
-        this.getData()
+        this.getData(),
+        // Enfoca el campo de entrada cuando el componente se monta
+        this.$refs.barcodeInput.focus();
     },
 
     methods: {
@@ -255,28 +277,42 @@ export default {
             }
         },
 
-        // generateHistoria(item) {
-        //     const url = `/emergencia/atenciones/${item.IdAtencion}/historia`
-        //     window.open(url, '_blank');
-        // },
+        async buscarSolicitud() {
+            if (this.codigoBarras) {
+                try {
+                    // Realiza una solicitud al backend para buscar la solicitud por CodigoMuestra
+                    const response = await axios.get(`/anatopatologia/solicitudes/buscar`, {
+                        params: {
+                            codigo: this.codigoBarras, // Envía el código escaneado como parámetro
+                        },
+                    });
 
-        // generatePapeleta(item) {
-        //     const url = `/emergencia/atenciones/${item.IdAtencion}/papeleta`
-        //     window.open(url, '_blank');
-        // },
+                    const solicitud = response.data;
 
-        // generateEpicrisis(item) {
-        //     const url = `/emergencia/atenciones/${item.IdAtencion}/epicrisis`
-        //     window.open(url, '_blank');
-        // },
-
-        // generateBrazalete(item, idEstancia = null) {
-        //     this.$refs.don_mdl_rep_vw.openModal(
-        //         `/hospitalizacion/admision/print/${item.IdAtencion}${idEstancia ? "?idEstancia=" + idEstancia : ""
-        //         }`
-        //     );
-        //     //window.open(`/${this.apiResource}/print/${idAtencion}`, "_blank");
-        // },
+                    if (solicitud) {
+                        // Redirige a la vista de detalle de la solicitud
+                        this.$router.push({
+                            name: 'anatopatologia.atencion.solicitudes',
+                            params: {
+                                id: solicitud.IdAtencion, // IdAtencion relacionado
+                                solicitude: solicitud.IdSolicitud, // IdSolicitud
+                            },
+                            query: {
+                                IdSolicitud: solicitud.IdSolicitud // Agregar ID de solicitud en query param
+                            }
+                        });
+                    } else {
+                        this.$toast('error', 'No se encontró la solicitud');
+                    }
+                } catch (error) {
+                    console.error('Error al buscar la solicitud:', error);
+                    this.$toast('error', 'Error al buscar la solicitud');
+                } finally {
+                    // Limpia el campo para la próxima lectura
+                    this.codigoBarras = '';
+                }
+            }
+        },
     }
 }
 </script>

@@ -23,6 +23,8 @@
         use Carbon\Carbon;
 
         $paciente = $solicitude->atencionAnato->paciente;
+        $codSeguro = $solicitude->atencionAnato->DatosAdicionales->SisFiliacion->CodigoAsegurado;
+        $tipoSeguro = $solicitude->atencionAnato->fuenteFinanciamiento->Descripcion;
         $nombreCompleto = $paciente->nombre_completo;
         $filiacion = $solicitude->atencionAnato->DatosAdicionales->SisFiliacion;
         $fecha = $solicitude->FechaRegistro;
@@ -51,7 +53,7 @@
             <td colspan="1" height="20px" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>EDAD:</b>&nbsp;{{ $paciente->EdadText }}</td>
             <td colspan="1" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>SEXO:</b>&nbsp;{{ $paciente->sexo->Descripcion }}</td>
             <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>N° HISTORIA CLÍNICA:</b>&nbsp;{{ $paciente->NumeroHistoria }}</td>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>TIPO DE SEGURO:</b>&nbsp;{{ $paciente->NumeroHistoria }}</td>
+            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>{{ strtoupper($tipoSeguro) }}:</b>&nbsp;{{ $codSeguro ?: 'S/N' }}</td>
         </tr>
         <tr>
             <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>DOMICILIO:</b>&nbsp;{{ $paciente->DireccionDomicilio }}</td>
