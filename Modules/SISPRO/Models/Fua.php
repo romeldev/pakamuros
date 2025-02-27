@@ -329,6 +329,11 @@ class Fua extends ModelSISPRO {
         return $this->hasMany(FuaSmi::class, 'IdFua', 'IdFua');
     }
 
+    public function fuaServiciosAdicionales()
+    {
+        return $this->hasMany(FuaServicioAdicional::class, 'IdFua', 'IdFua');
+    }
+
     public function sisFiliacion()
     {
         return $this->belongsTo(SisFiliacion::class, 'IdSiasis', 'idSiasis');
@@ -721,6 +726,7 @@ class Fua extends ModelSISPRO {
         $this->saveFuaInsumos($request->Insumos);
         $this->saveFuaProcedimientos($request->Procedimientos);
         $this->saveFuaSmis($request->Smis);
+        $this->saveFuaServiciosAdicionales($request->ServiciosAdicionales);
 
         $this->load([
             'FuaDiagnosticos.Diagnostico',
@@ -891,6 +897,14 @@ class Fua extends ModelSISPRO {
         $this->fuaProcedimientos()->saveMany($detalles);
         // dd('procedimientos', $detalles->toArray());
         return $detalles;
+    }
+    public function saveFuaServiciosAdicionales($data)
+    {
+        $detalles = collect($data)->map(function($row){
+            return new FuaServicioAdicional(['Codigo'=>$row]);
+        });
+        $this->FuaServiciosAdicionales()->delete();
+        $this->FuaServiciosAdicionales()->saveMany($detalles);
     }
 
     public function getTrama($periodoProd, $mesProd)

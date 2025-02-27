@@ -348,6 +348,7 @@ class Paquete extends ModelSISPRO {
             'FuaMedicamentos',
             'FuaInsumos',
             'FuaSmis',
+            'FuaServiciosAdicionales',
         ]);
 
 
@@ -385,6 +386,10 @@ class Paquete extends ModelSISPRO {
 
             foreach($fua->FuaSmis as $fuaSmi){
                 $tramas['Smis'][] = $fuaSmi->trama;
+            }
+
+            foreach($fua->FuaServiciosAdicionales as $servicios){
+                $tramas['Servicios'][] = $servicios->trama;
             }
         }
 
