@@ -484,6 +484,11 @@ export default {
         fillForm(data) {
             const itemTmp = data
             itemTmp.FechaRegistro = itemTmp.FechaRegistro? this.$moment(itemTmp.FechaRegistro).format('YYYY-MM-DD\THH:mm'): null
+
+
+            itemTmp.Cita.FechaVenceSeguro = itemTmp.Cita.FechaVenceSeguro? this.$moment(itemTmp.Cita.FechaVenceSeguro).format('YYYY-MM-DD'): null
+
+
             this.form.fill(itemTmp)
         },
 
