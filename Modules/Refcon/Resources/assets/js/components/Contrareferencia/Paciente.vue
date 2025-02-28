@@ -170,10 +170,10 @@
                     <v-text-field dense outlined
                         type="date"
                         label="Fecha de Vencimiento"
-                        v-model="form.Paciente.FechaVenceSeguro"
+                        v-model="form.Cita.FechaVenceSeguro"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.FechaVenceSeguro')"
-                        :error-messages="form.errors.get('Paciente.FechaVenceSeguro')"
+                        :error="form.errors.has('Cita.FechaVenceSeguro')"
+                        :error-messages="form.errors.get('Cita.FechaVenceSeguro')"
                         :clearable="clearable"
                         :readonly="readonly"
                     ></v-text-field>

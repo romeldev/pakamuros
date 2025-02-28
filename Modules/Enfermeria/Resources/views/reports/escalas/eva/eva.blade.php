@@ -18,6 +18,30 @@
         $fecha = $escaladetalle->FechaRegistro;
         $fechaFormateada = (new DateTime($fecha))->format('d-m-Y');
 
+        use Carbon\Carbon;
+
+        $fechaNacimiento = $escaladetalle->atencion->paciente->FechaNacimiento; // Fecha de nacimiento del paciente
+        $edad = Carbon::parse($fechaNacimiento)->age; // Calcular la edad
+
+        $edadAnios = $fechaNacimiento->diffInYears($fecha);
+        $edadMeses = $fechaNacimiento->diffInMonths($fecha) % 12; // Meses restantes después de los años
+        $edadDias = $fechaNacimiento->diffInDays($fecha->copy()->subMonths($fechaNacimiento->diffInMonths($fecha))); // Días restantes después de los meses
+
+        // Construir la salida según la edad
+        if ($edadAnios > 0) {
+            $edadTexto = "{$edadAnios} años";
+            if ($edadMeses > 0) {
+                $edadTexto .= " y {$edadMeses} meses";
+            }
+        } elseif ($edadMeses > 0) {
+            $edadTexto = "{$edadMeses} meses";
+            if ($edadDias > 0) {
+                $edadTexto .= " y {$edadDias} días";
+            }
+        } else {
+            $edadTexto = "{$edadDias} días";
+        }
+
         $puntajeEva = optional($escaladetalle->escalaDetalles->where('IdSubescala', 16)->first())->Puntaje;
     @endphp
 
@@ -48,7 +72,7 @@
             <td style="vertical-align: middle; border: 1px solid black;">{{ $escaladetalle->atencion->paciente->PrimerNombre }}
                 {{ $escaladetalle->atencion->paciente->SegundoNombre }} {{ $escaladetalle->atencion->paciente->TercerNombre }}
             </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black;">{{ $paciente->EdadText }}</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black;">{{ $edadTexto }}</td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black;">{{ $escaladetalle->atencion->CamaEgreso->Codigo  }}</td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black;">{{ $paciente->NumeroHistoria }}</td>
         </tr>
