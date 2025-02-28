@@ -113,7 +113,7 @@ class RecetaDetalleFarm extends RecetaDetalle {
         $receta = $this->Receta;
         if($receta->TipoProducto == 0){
             $item = $this->Item;
-            if ($receta->IdTipoRecetaAtencion <> Receta::RECETA_INTERNA) {
+            if ($receta->IdTipoRecetaAtencion <> Receta::RECETA_RAPIDA) {
                 $frecuencia = $this->observaciones;
                 $plural = $this->DosisUnitaria > 1 ? 'S' : '';
                 $indicacion = $item->Nombre;

@@ -137,10 +137,10 @@ class RecetaFarm extends Receta
                     'observaciones' => $row['Observaciones'],
 
                     // new
-                    'IdFrecuencia' => $this->IdTipoRecetaAtencion <> Receta::RECETA_INTERNA ? $row['IdFrecuencia'] : 8,
+                    'IdFrecuencia' => $this->IdTipoRecetaAtencion <> Receta::RECETA_RAPIDA ? $row['IdFrecuencia'] : 8,
                     'DosisUnitaria' => $tipoProducto == 0 ? $row['DosisUnitaria'] : null,
                     'UnidadMedida' => $tipoProducto == 0 ? $row['UnidadMedida'] : null,
-                    'IdUnidadMedidaDosis' => ($tipoProducto == 0 && $this->IdTipoRecetaAtencion <> Receta::RECETA_INTERNA) ? $row['IdUnidadMedidaDosis'] : null,
+                    'IdUnidadMedidaDosis' => ($tipoProducto == 0 && $this->IdTipoRecetaAtencion <> Receta::RECETA_RAPIDA) ? $row['IdUnidadMedidaDosis'] : null,
                     'DuracionTratamiento' => $tipoProducto == 0 ? $row['DuracionTratamiento'] : null,
                 ]
             ];
@@ -195,12 +195,20 @@ class RecetaFarm extends Receta
         foreach ($detalles as $detalle) {
             $farmDetalle = $farmDetalles->where('idItem', $detalle['IdProducto'])->first();
             if ($farmDetalle) {
+                $data = [
+                    'idEstadoDetalle' => 1,
+                    'CantidadDespachada' => $detalle['Cantidad']
+                ];
+                if ($this->IdTipoRecetaAtencion == Receta::RECETA_DOSIS_UNITARIA) {
+                    $data['CantidadPedida'] = $detalle['Cantidad'];
+                }
                 RecetaDetalle::where('idReceta', $farmDetalle->idReceta)
                     ->where('idItem', $farmDetalle->idItem)
-                    ->update([
+                    ->update($data);
+                    /*->update([
                         'idEstadoDetalle' => 1,
                         'CantidadDespachada' => $detalle['Cantidad'],
-                    ]);
+                    ]);*/
                 $many[] = new RecetaDetalleItem([
                     'idItem' => $detalle['IdProducto'],
                     'CantidadDespachada' => $detalle['Cantidad'],
@@ -220,7 +228,12 @@ class RecetaFarm extends Receta
         $receta->idEstado = Receta::ESTADO_REGISTRO;
         $receta->save();
         $receta->detallesItem()->delete();
-        $receta->detalles()->update(['CantidadDespachada' => 0]);
+        $data = ['CantidadDespachada' => 0];
+        if ($receta->IdTipoRecetaAtencion == Receta::RECETA_DOSIS_UNITARIA) {
+            $data['CantidadPedida'] = 0;
+        }
+        $receta->detalles()->update($data);
+        //$receta->detalles()->update(['CantidadDespachada' => 0]);
         return $receta;
     }
 }

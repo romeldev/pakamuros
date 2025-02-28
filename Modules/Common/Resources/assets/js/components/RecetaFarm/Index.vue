@@ -91,7 +91,10 @@ export default {
         async getMeta() {
             try {
                 this.loadingMeta = true;
-                const params = {service: "getMetaTipoRecetaAtencion"};
+                const params = {
+                    service: "getMetaTipoRecetaAtencion",
+                    IdServicio: this.IdServicio
+                };
                 const { data } = await axios.get("/common", { params });
                 this.TiposReceta = data;
                 this.loadedMeta = true;

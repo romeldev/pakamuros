@@ -41,19 +41,20 @@
                                 <v-icon> mdi-medical-bag</v-icon>
                             </v-badge>
                             <v-chip
-                                v-if="item.IdTipoRecetaAtencion == INTERNA"
+                                v-if="item.IdTipoRecetaAtencion == RAPIDA"
                                 x-small
                                 class="m-0"
                                 color="orange"
                                 outlined
                                 >
-                                Interna
+                                Rápida
                             </v-chip>
                         </v-list-item-title>
                     </v-list-item>
                 </v-list>
             </v-menu>
-            <v-btn
+            <BtnViewPrescripcion v-if="IdEvolucion" :IdEvolucion="IdEvolucion" />
+            <!--v-btn
                 v-if="IdEvolucion"
                 @click="printPrescripcion()"
                 title="Imprimir prescripcion"
@@ -62,7 +63,7 @@
             >
                 <v-icon left>mdi-file-eye-outline</v-icon>
                 Prescripción
-            </v-btn>
+            </v-btn-->
         </v-card-subtitle>
         <v-card-text>
             <v-row>
@@ -117,13 +118,16 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import BtnViewPrescripcion from './BtnViewPrescripcion.vue';
 
 export default {
     props: {
         readonly: { type: Boolean, default: false },
         IdEvolucion: { type: Number },
         evoluciones: { type: Array, default: () => [] },
+    },
+    components:{
+        BtnViewPrescripcion,
     },
 
     data() {
@@ -136,7 +140,7 @@ export default {
                 Prescripcion: null,
             }),
             isTextareaActive: false,
-            INTERNA: 3
+            RAPIDA: 3
         }
     },
 
@@ -221,9 +225,9 @@ export default {
             this.isTextareaActive = false
         },
 
-        printPrescripcion(tipo='evolucion') {
+        /*printPrescripcion(tipo='evolucion') {
             window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/reporte-prescripcion`, '_blank')
-        },
+        },*/
     }
 }
 </script>

@@ -163,6 +163,10 @@
                                 </template>
                             </v-text-field>
                         </v-col>
+                        <v-col cols="2">
+                            <BtnViewPrescripcion v-if="IdEvolucion" :IdEvolucion="IdEvolucion"/>
+                        </v-col>
+                        
                         <v-col cols="12" class="text-left">
                             <BuscadorServMed :TienePaquetes="true" :IdFarmacia="form.IdAlmacen" :IdPuntoCarga="5"
                                 :IdTipoFinanciamiento="form.IdTipoFinanciamiento" @click:row="handleBuscar"
@@ -286,8 +290,9 @@ import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
 import VSelectMed from "./VSelectMed.vue";
 import StockWarning from "./StockWarning.vue"
+import BtnViewPrescripcion from "../../../../../../Emergencia/Resources/assets/js/components/Prescripcion/BtnViewPrescripcion.vue";
 export default {
-    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed, StockWarning },
+    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed, StockWarning, BtnViewPrescripcion },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO VENTAS",
@@ -338,6 +343,7 @@ export default {
 
             esRecetaDosisUnitaria: false, //add
         }),
+        IdEvolucion: null, //add
     }),
     computed: {
         ...mapState({
@@ -490,6 +496,7 @@ export default {
             this.form.IdAlmacen = value;
         },
         openForm(action = 'create', data) {
+            this.IdEvolucion = null; //add
             this.form.IdAlmacen = this.idFarmVentaDefault;
             this.action = action;
             this.dialog = true;
@@ -717,6 +724,7 @@ export default {
             return state;
         },
         async handleReceta(item) {
+            this.IdEvolucion = item.IdEvolucion //add
             this.clearReceta();
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', `La receta tiene estado ${item.Estado}`)

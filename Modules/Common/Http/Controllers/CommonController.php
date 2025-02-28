@@ -89,6 +89,7 @@ use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\FinanciamientoCatalogoServicio;
 use App\SIGH\Models\Common\Paciente as CommonPaciente;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\Servicio as CommonServicio;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Farmacia\Almacen;
@@ -112,6 +113,7 @@ use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
 use Modules\Almacen\Models\Producto;
 use Modules\Common\Models\CajaCaja;
+use Modules\Common\Models\Consultorio as VConsultorio;
 use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
 
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
@@ -1240,7 +1242,13 @@ class CommonController extends Controller
         return \Modules\Common\Http\Resources\Search\VSelectDiagnosticoResource::collection($records);
     }
 
-    public function getMetaTipoRecetaAtencion(){
-        return response()->json(TipoRecetaAtencion::where('Activo', true)->DisplaySelect());
+    public function getMetaTipoRecetaAtencion($request){
+        $generaRecetaDu = VConsultorio::find($request->IdServicio)->GeneraRecetaDU;
+        $data = TipoRecetaAtencion::where('Activo', true)
+                                    ->when(!$generaRecetaDu, function($query){
+                                        $query->whereNotIn('Id',[Receta::RECETA_DOSIS_UNITARIA]);
+                                    })
+                                    ->DisplaySelect();
+        return response()->json($data);
     }
 }

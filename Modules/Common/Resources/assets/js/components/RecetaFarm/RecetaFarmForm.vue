@@ -166,7 +166,7 @@
                                         ></option>
                                     </select>
 
-                                    <input v-if="item.IdFrecuencia==1 && form.IdTipoRecetaAtencion == INTERNA /*!form.RecetaInterna*/"
+                                    <input v-if="item.IdFrecuencia==1 && form.IdTipoRecetaAtencion == RAPIDA /*!form.RecetaInterna*/"
                                         v-model="item.Observaciones"
                                         :class="{
                                             'input-cell': true,
@@ -410,7 +410,7 @@ export default {
 
             DOSISUNITARIA: 1,
             ALTA: 2,
-            INTERNA: 1,
+            RAPIDA: 3,
             SOLICITUDDISPOSITIVOS: 4,
             
         }
@@ -574,7 +574,7 @@ export default {
                         this.form.IdTipoRecetaAtencion == this.DOSISUNITARIA ? 0 : 1, //1,
                         IdDiagnostico,
                         item.StockGeneral > 0,
-                        this.form.IdTipoRecetaAtencion == this.INTERNA /*this.form.RecetaInterna*/ ? 8 : 7, // cada 24 horas
+                        this.form.IdTipoRecetaAtencion == this.RAPIDA /*this.form.RecetaInterna*/ ? 8 : 7, // cada 24 horas
                         item.TipoProducto
                     )
                     this.$toast('info', `Item ${item.Nombre} agregado!`)

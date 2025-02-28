@@ -59,7 +59,7 @@ class RecetaFarmRequest extends FormRequest
             
             $rules['Detalles.'.$key.'.IdDiagnostico'] = 'required';
 
-            if($this->IdTipoRecetaAtencion != Receta::RECETA_INTERNA){
+            if($this->IdTipoRecetaAtencion != Receta::RECETA_RAPIDA){
                 
                 $rules['Detalles.'.$key.'.IdFrecuencia'] = 'required|integer';
                 // $rules['Detalles.'.$key.'.IdDosis'] = 'required|integer';

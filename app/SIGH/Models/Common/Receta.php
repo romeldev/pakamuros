@@ -20,8 +20,8 @@ class Receta extends ModelSIGH {
     const ESTADO_BOLETA = 3;
 
     const RECETA_DOSIS_UNITARIA = 1;
-    const RECETA_ALTA = 2;
-    const RECETA_INTERNA = 3;
+    const RECETA_UNICA_ESTANDARIZADA = 2;
+    const RECETA_RAPIDA = 3;
     const RECETA_SOLICITUD_DISPOSITIVOS= 4;
 
     protected $fillable = [

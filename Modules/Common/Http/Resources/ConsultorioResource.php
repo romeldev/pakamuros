@@ -68,6 +68,8 @@ class ConsultorioResource extends JsonResource
                     'Descripcion' => $farm->descripcion,
                 ];
             }),
+
+            'GeneraRecetaDU' => $this->GeneraRecetaDU,
         ];
     }
 

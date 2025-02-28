@@ -18,8 +18,8 @@ class CreateTableTipoReceteAtencion extends Migration
 
         DB::connection('sigh')->table('TipoRecetaAtencion')->insert([
             ['Tipo'=>'Dosis Unitaria','Activo'=>true],
-            ['Tipo'=>'Alta','Activo'=>true],
-            ['Tipo'=>'Interna','Activo'=>true],
+            ['Tipo'=>'Única Estandarizada','Activo'=>true],
+            ['Tipo'=>'Rápida','Activo'=>true],
             ['Tipo'=>'Dispositivos Médicos','Activo'=>true],
         ]);
     }
