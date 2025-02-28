@@ -42,7 +42,9 @@
     $logoHospital = logoHospital('base64');
 
     $diagnosticos = $receta->Detalles->pluck('Diagnostico')->unique('Codigo')->values();
-    ($headerPage = \App\Helpers\PDFHelper::getDatosEncabezadoPdf())
+    ($headerPage = \App\Helpers\PDFHelper::getDatosEncabezadoPdf());
+
+    $esDosisUnitaria = $receta->IdTipoRecetaAtencion == App\SIGH\Models\Common\Receta::RECETA_DOSIS_UNITARIA;
 
 
 @endphp
@@ -73,6 +75,11 @@
                         <div class="col-xs-12 text-bold text-center">
                             RECETA ÚNICA ESTANDARIZADA
                         </div>
+                        @if ($esDosisUnitaria)
+                            <div class="col-xs-12 text-bold text-center">
+                                DOSIS UNITARIA
+                            </div>
+                        @endif
                         <div class="col-xs-12 text-bold text-center">
                             <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
                         </div>
@@ -109,7 +116,10 @@
                                         {{-- <td class="th-center">MEDICAMENTO O DISPOSITIVO MEDICO</td> --}}
                                         <td class="th-center">CONCENTRACIÓN</td>
                                         <td class="th-center">FF</td>
-                                        <td class="th-center">CANT</td>
+                                        @if (!$esDosisUnitaria)
+                                            <td class="th-center">CANT</td>
+                                        @endif
+                                        
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -121,7 +131,10 @@
                                             <td class="text-left">{{ $detalle->Item->Denominacion }}</td>
                                             <td>{{ $detalle->Item->Concentracion }}</td>
                                             <td>{{ $detalle->Item->FormaFarmaceutica }}</td>
-                                            <td>{{ $detalle->CantidadPedida }}</td>
+                                            @if (!$esDosisUnitaria)
+                                                <td>{{ $detalle->CantidadPedida }}</td>
+                                            @endif
+                                            
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -199,6 +212,11 @@
                         <div class="col-xs-12 text-bold text-center">
                             RECETA ÚNICA ESTANDARIZADA
                         </div>
+                        @if ($esDosisUnitaria)
+                            <div class="col-xs-12 text-bold text-center">
+                                DOSIS UNITARIA
+                            </div>
+                        @endif
                         <div class="col-xs-12 text-bold text-center" >
                             <span class="receta-codigo" >N° {{ $receta->idReceta }}</span>
                         </div>
