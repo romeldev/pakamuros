@@ -40,5 +40,8 @@ class DetalleCitologiaInforme extends ModelSIGH
     {
         return $this->belongsTo(Informes::class, 'IdInforme', 'IdInforme');
     }
-
+    public function diagnosticosInf()
+    {
+        return $this->hasMany(DetalleDiagnosticoInf::class, 'IdCitologiaInforme', 'IdCitologiaInforme');
+    }
 }

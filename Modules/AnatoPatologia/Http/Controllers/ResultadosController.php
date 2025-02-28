@@ -14,7 +14,9 @@ class ResultadosController extends Controller
         $data = Informes::with([
                 'solicitudes.solicitudAnato', // Cargar Solicitud y TipoSolicitud
                 'detalleCervicalInf', // Cargar DetalleCervicalInforme si existe
+                'detalleCitologiaInf.diagnosticosInf',
             ])
+            ->where('EstadoPro', 2)
             ->when($request->IdInforme, function ($query) use ($request) {
                 return $query->where('IdInforme', $request->IdInforme); // Corregido
             })
@@ -37,6 +39,35 @@ class ResultadosController extends Controller
     {
         return new InformesResource($informe);
     }
+    public function informeCervico(Informes $informe, Request $request)
+    {
+        $view = view('anatopatologia::reports.resultados.cervico', compact('informe'))->render();
+        if($request->format=='html') return $view;
 
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $informe->solicitudes->atencionAnato->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function informeCitologia(Informes $informe, Request $request)
+    {
+        $view = view('anatopatologia::reports.resultados.citologia', compact('informe'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $informe->solicitudes->atencionAnato->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
 
 }

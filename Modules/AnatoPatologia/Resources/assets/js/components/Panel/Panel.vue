@@ -21,11 +21,11 @@
 
             <!-- size tab app: {{  _heightCard  }} -->
 
-            <v-btn icon title="Ir a la atención médica"  @click="goAtencionMed()">
+            <!-- <v-btn icon title="Ir a la atención médica"  @click="goAtencionMed()">
                 <v-avatar size="32">
                     <img src="/img/icon/doctor.png">
                 </v-avatar>
-            </v-btn>
+            </v-btn> -->
 
         </v-app-bar>
         <v-card-text>
@@ -100,9 +100,9 @@ export default {
             return edad + ' años';
         },
 
-        goAtencionMed() {
-            window.open(`/spa/emergencia/atencion/${this.atencion.IdAtencion}`, '_blank')
-        },
+        // goAtencionMed() {
+        //     window.open(`/spa/emergencia/atencion/${this.atencion.IdAtencion}`, '_blank')
+        // },
     },
 }
 </script>

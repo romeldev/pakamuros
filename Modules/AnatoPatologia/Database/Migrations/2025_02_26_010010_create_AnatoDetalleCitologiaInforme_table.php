@@ -17,7 +17,7 @@ class CreateAnatoDetalleCitologiaInformeTable extends Migration
         Schema::connection('sigh')->create('AnatoDetalleCitologiaInforme', function (Blueprint $table) {
             $table->id('IdCitologiaInforme');
             $table->unsignedBigInteger('IdInforme')->nullable();
-            $table->string('DiagnosticoInf')->nullable();
+            // $table->string('DiagnosticoInf')->nullable();
             $table->string('DescripcionMicro')->nullable();
             $table->string('DescripcionMacro')->nullable();
 

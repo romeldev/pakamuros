@@ -23,6 +23,8 @@ class SolicitudesResource extends JsonResource
             'nombreSolicitud' => $this->solicitudAnato->Descripcion ?? null,
             'IdAtencion' => $this->IdAtencion ?? null,
 
+            'IdInforme' => $this->informe->IdInforme ?? null,
+
             'IdUsuario' => $this->IdUsuario,
             // 'servicioIngreso' => $this->atencion->estanciaActual->servicio->Nombre,
             'FechaRegistro' => $this->FechaRegistro ? $this->FechaRegistro->format('Y-m-d H:i') : null,

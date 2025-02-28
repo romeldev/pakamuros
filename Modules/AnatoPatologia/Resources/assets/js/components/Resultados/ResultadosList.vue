@@ -45,13 +45,31 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="item.EstadoPro == 2" @click="revertirResultado(item.IdInforme)">
+                                        <v-list-item-title class="warning--text">
+                                            <v-icon small class="warning--text" left>mdi-file-undo</v-icon>
+                                            Revertir
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="[1, 2, 4, 5, 6].includes(item.IdTipoSolicitud) && item.EstadoPro == 2" @click="generateCitologia(item)">
+                                        <v-list-item-title class="primary--text">
+                                            <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                            Imprimir
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="[3].includes(item.IdTipoSolicitud) && item.EstadoPro == 2" @click="generateCervico(item)">
+                                        <v-list-item-title class="primary--text">
+                                            <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                            Imprimir
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item, index )">
+                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
@@ -66,7 +84,7 @@
 </template>
 
 <script>
-// import { mapState, mapActions } from 'vuex';
+import { EventBus } from '../../Eventos/eventBus.js';
 
 export default {
     props: {
@@ -84,7 +102,7 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdInforme', align: 'center' },
-                { text: 'Nombre Solicitud', value: 'nombreSolicitud', align: 'center' },
+                { text: 'Nombre Solicitud', value: 'nombreSolicitud'},
                 { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
                 { text: 'Fecha Recepción', value: 'FechaRecepcion', align: 'center' },
                 { text: 'Estado', value: 'EstadoPro', align: 'center' },
@@ -101,7 +119,17 @@ export default {
     },
     mounted() {
         this.getData()
-        // this.fetchInformes(); // Cargar los informes al montar el componente
+        // this.fetchInformes(); // Cargar los resultados al montar el componente
+    },
+    created() {
+        // Escuchar el evento 'solicitud-procesada' de Solicitudes a Procesamientos
+        EventBus.$on('solicitud-procesada', this.actualizarVista);
+        // Escuchar el evento 'informe-revertido' de Procesamientos a Solicitudes
+        EventBus.$on('informe-revertido', this.actualizarVista);
+        // Escuchar el evento 'informe-revertido' de Procesamientos a Resultados
+        EventBus.$on('informe-finalizado', this.actualizarVista);
+        // Escuchar el evento 'informe-eliminado' de Resultados a Procesamientos
+        EventBus.$on('informe-eliminado', this.actualizarVista);
     },
     computed:{
         paciente(){
@@ -123,6 +151,9 @@ export default {
                 2: "green"     // Finalizado → Verde
             };
             return colores[estado] ?? "cyan"; // Si es null u otro valor, color warning
+        },
+        actualizarVista() {
+            this.getData(); // Actualizar la vista
         },
         chipLabel(estado) {
             const etiquetas = {
@@ -165,6 +196,51 @@ export default {
                 this.getData()
             }
         },
+        async revertirResultado(id) {
+            try {
+                this.loading = true; // Activar el estado de carga
+
+                // Usar this.apiResource para construir la URL
+                const response = await axios.post(`${this.apiResource}/${id}/revertirResultado`);
+
+                if (response.data.message) {
+                    // Mostrar mensaje de éxito
+                    this.$toast('warning', response.data.message);
+
+                    // Actualizar la lista de solicitudes
+                    // await this.getData(); // Recargar los datos
+                }
+                this.getData()
+
+                EventBus.$emit('revertir-resultado'); // Emitir el evento
+
+            } catch (error) {
+                // Mostrar mensaje de error
+                console.error(error.message);
+                this.$toast('error', error.response?.data?.message || 'Error al revertir el resultado');
+            } finally {
+                this.loading = false; // Desactivar el estado de carga
+            }
+        },
+        generateCervico(item) {
+            const url = `/anatopatologia/resultados/${item.IdInforme}/informeCervico`
+            window.open(url, '_blank');
+        },
+        generateCitologia(item) {
+            const url = `/anatopatologia/resultados/${item.IdInforme}/informeCitologia`
+            window.open(url, '_blank');
+        },
+
+    },
+    beforeDestroy() {
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('solicitud-procesada', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('informe-revertido', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('informe-finalizado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('informe-eliminado', this.actualizarVista);
 
     }
 }

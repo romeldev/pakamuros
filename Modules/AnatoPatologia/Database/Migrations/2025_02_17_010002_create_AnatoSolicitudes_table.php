@@ -20,6 +20,7 @@ class CreateAnatoSolicitudesTable extends Migration
             $table->unsignedBigInteger('IdAtencion');
             $table->unsignedBigInteger('IdTipoSolicitud')->nullable();
             $table->integer('IdUsuario');
+            $table->string('Estado')->nullable();
             $table->dateTime('FechaRegistro')->nullable();
 
             $table->foreign('IdTipoSolicitud')->references('IdTipoSolicitud')->on('AnatoTipoSolicitud')->onDelete('set null');

@@ -46,13 +46,17 @@ class InformesRequest extends FormRequest
 
         if (in_array($tipoSolicitud, [1, 2, 4, 5])) {
             // Reglas para DetalleCitologia
-            $rules['detallesInf.DiagnosticoInf'] = 'required|string|max:255';
+            $rules['detallesInf.Diagnosticos'] = 'min:1|required|array';
+
+
             $rules['detallesInf.DescripcionMicro'] = 'required|string|max:255';
             $rules['detallesInf.DescripcionMacro'] = 'required|string|max:255';
         }
         if (($tipoSolicitud == 6)) {
             // Reglas para DetalleCitologia
-            $rules['detallesInf.DiagnosticoInf'] = 'required|string|max:255';
+            $rules['detallesInf.Diagnosticos'] = 'min:1|required|array';
+
+
             $rules['detallesInf.DescripcionMicro'] = 'nullable|string|max:255';
             $rules['detallesInf.DescripcionMacro'] = 'nullable|string|max:255';
         }

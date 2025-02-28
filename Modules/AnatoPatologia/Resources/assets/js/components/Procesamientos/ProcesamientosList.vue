@@ -45,19 +45,27 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.Estado == 1" @click="finalizarSolicitud(item.IdInforme)">
+                                    <v-list-item v-if="(item.EstadoPro == 1 && item.detallesInf &&
+                                        (
+                                        Object.entries(item.detallesInf)
+                                            .filter(([key]) => key !== 'DiagnosticosSoli') // Excluir DiagnosticosSoli
+                                            .some(([_, value]) => value !== null && value !== undefined &&
+                                            (Array.isArray(value) ? value.length > 0 : true)
+                                            )
+                                        )
+                                    )" @click="revertirInforme(item.IdInforme)">
                                         <v-list-item-title class="warning--text">
-                                            <v-icon small class="warning--text" left>mdi-check-circle</v-icon>
-                                            Finalizar
+                                            <v-icon small class="warning--text" left>mdi-arrow-left-top-bold</v-icon>
+                                            Revertir
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item, index )">
+                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
@@ -65,16 +73,29 @@
                                     </v-list-item>
                                 </v-list>
                             </v-menu>
-                                <v-tooltip bottom>
-                                    <template v-slot:activator="{ on, attrs }">
-                                        <!-- ACA FLATA EVALUAR QUE CUANDO LOS CAMPOS SEAN NULL NO SE MUESTRE EKL FINALIZAR -->
-                                        <v-btn v-bind="attrs" v-on="on" small icon
-                                            v-if="item.EstadoPro == 1 && item.detallesInf && Object.keys(item.detallesInf).length > 0" @click="finalizarSolicitud(item.IdInforme)">
-                                            <v-icon color="primary" size="25">mdi-send-circle</v-icon>
-                                        </v-btn>
-                                    </template>
-                                    <span>FINALIZAR</span>
-                                </v-tooltip>
+                            <v-tooltip bottom>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn
+                                    v-bind="attrs"
+                                    v-on="on"
+                                    small
+                                    icon
+                                    :disabled="!(item.EstadoPro == 1 && item.detallesInf &&
+                                        (
+                                        Object.entries(item.detallesInf)
+                                            .filter(([key]) => key !== 'DiagnosticosSoli') // Excluir DiagnosticosSoli
+                                            .some(([_, value]) => value !== null && value !== undefined &&
+                                            (Array.isArray(value) ? value.length > 0 : true)
+                                            )
+                                        )
+                                    )"
+                                    @click="finalizarSolicitud(item.IdInforme)"
+                                    >
+                                    <v-icon color="primary" size="25">mdi-send-circle</v-icon>
+                                    </v-btn>
+                                </template>
+                                <span>FINALIZAR</span>
+                            </v-tooltip>
                         </template>
                     </v-data-table>
             </v-card-text>
@@ -82,8 +103,7 @@
 </template>
 
 <script>
-import { mapState, mapActions } from 'vuex';
-
+import { EventBus } from '../../Eventos/eventBus.js';
 export default {
     props: {
         readonly: { type: Boolean },
@@ -100,7 +120,7 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdInforme', align: 'center' },
-                { text: 'Nombre Solicitud', value: 'nombreSolicitud', align: 'center' },
+                { text: 'Nombre Solicitud', value: 'nombreSolicitud' },
                 { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
                 { text: 'Fecha Recepción', value: 'FechaRecepcion', align: 'center' },
                 { text: 'Estado', value: 'EstadoPro', align: 'center' },
@@ -117,7 +137,12 @@ export default {
     },
     mounted() {
         this.getData()
-        this.fetchInformes(); // Cargar los informes al montar el componente
+    },
+    created() {
+        // Escuchar el evento 'solicitud-procesada' de Solicitudes a Procesamientos
+        EventBus.$on('solicitud-procesada', this.actualizarVista);
+        // Escuchar el evento 'revertir-resultado' de Resultados a Procesamientos
+        EventBus.$on('revertir-resultado', this.actualizarVista);
     },
     computed:{
         paciente(){
@@ -126,13 +151,14 @@ export default {
         tieneAlta(){
             return this.Atencion.TieneAlta
         },
-        ...mapState('solicitudes', ['informes']), // Mapear el estado de informes
     },
     methods: {
-        ...mapActions('solicitudes', ['fetchInformes']), // Mapear la acción para cargar informes
 
         clickCrud(action='create', item=null){
             this.$emit('click:crud',{action, item})
+        },
+        actualizarVista() {
+            this.getData(); // Actualizar la vista
         },
         chipColor(estado) {
             const colores = {
@@ -168,7 +194,58 @@ export default {
                 this.loading = false
             }
         },
+        async finalizarSolicitud(id) {
+            try {
+                this.loading = true; // Activar el estado de carga
 
+                // Usar this.apiResource para construir la URL
+                const response = await axios.post(`${this.apiResource}/${id}/finalizar`);
+
+                if (response.data.message) {
+                    // Mostrar mensaje de éxito
+                    this.$toast('success', response.data.message);
+
+                    // Actualizar la lista de solicitudes
+                    // await this.getData(); // Recargar los datos
+                }
+                this.getData()
+
+                EventBus.$emit('informe-finalizado'); // Emitir el evento
+
+            } catch (error) {
+                // Mostrar mensaje de error
+                console.error(error.message);
+                this.$toast('error', error.response?.data?.message || 'Error al finalizar la solicitud');
+            } finally {
+                this.loading = false; // Desactivar el estado de carga
+            }
+        },
+        async revertirInforme(id) {
+            try {
+                this.loading = true; // Activar el estado de carga
+
+                // Usar this.apiResource para construir la URL
+                const response = await axios.post(`${this.apiResource}/${id}/revertirInforme`);
+
+                if (response.data.message) {
+                    // Mostrar mensaje de éxito
+                    this.$toast('warning', response.data.message);
+
+                    // Actualizar la lista de solicitudes
+                    // await this.getData(); // Recargar los datos
+                }
+                this.getData()
+
+                EventBus.$emit('informe-revertido');
+
+            } catch (error) {
+                // Mostrar mensaje de error
+                console.error(error.message);
+                this.$toast('error', error.response?.data?.message || 'Error al revertir el Procesamiento');
+            } finally {
+                this.loading = false; // Desactivar el estado de carga
+            }
+        },
         updateItem({action, item}){
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdInforme==item.IdInforme)
@@ -177,6 +254,9 @@ export default {
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdInforme==item)
                 this.items.splice(index, 1)
+                this.getData()
+                //agregar evento para cambiar de estado en Solicitudes
+                EventBus.$emit('informe-eliminado');
             }else{
                 //this.items.unshift(item)
                 //this.items.push(item)
@@ -184,6 +264,12 @@ export default {
             }
         },
 
+    },
+    beforeDestroy() {
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('solicitud-procesada', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('revertir-resultado', this.actualizarVista);
     }
 }
 </script>

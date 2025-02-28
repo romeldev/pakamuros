@@ -17,6 +17,7 @@ class InformesResource extends JsonResource
         $tipoSolicitud = $this->solicitudes->solicitudAnato->IdTipoSolicitud ?? null;
 
         return [
+
             'IdInforme' => $this->IdInforme,
             'IdSolicitud' => $this->solicitudes->IdSolicitud,
             'IdTipoSolicitud' => $tipoSolicitud,
@@ -36,11 +37,29 @@ class InformesResource extends JsonResource
                 'CalidadMuestra' => $this->detalleCervicalInf->CalidadMuestra ?? null,
                 'Interpretacion' => $this->detalleCervicalInf->Interpretacion ?? null,
                 'OtrosHallazgos' => $this->detalleCervicalInf->OtrosHallazgos ?? null,
-            ] : (in_array($tipoSolicitud, [1, 2, 6, 4, 5]) ? [
-                'DiagnosticoInf' => $this->detalleCitologiaInf->DiagnosticoInf ?? null,
+            ] : (in_array($tipoSolicitud, [1, 2, 6, 4, 5]) ? array_merge([
+                // 'DiagnosticoInf' => $this->detalleCitologiaInf->DiagnosticoInf ?? null,
                 'DescripcionMicro' => $this->detalleCitologiaInf->DescripcionMicro ?? null,
                 'DescripcionMacro' => $this->detalleCitologiaInf->DescripcionMacro ?? null,
-            ] : null),
+                'Diagnosticos' => $this->detalleCitologiaInf ? $this->detalleCitologiaInf->diagnosticosInf->map(function ($diagnostico) {
+                    return [
+                        'IdDiagnostico' => $diagnostico->IdDiagnostico ?? null,
+                        'Codigo' => $diagnostico->Codigo ?? null,
+                        'Descripcion' => $diagnostico->Descripcion ?? null,
+                        'Tipo' => $diagnostico->Tipo ?? null,
+                    ];
+                })->toArray() : [],
+            ], in_array($tipoSolicitud, [1, 2, 6]) ? [
+                'DiagnosticosSoli' => $this->solicitudes ? $this->solicitudes->detallesBiospia->diagnosticos->map(function ($diagnostico) {
+                    return [
+                        'IdDiagnostico' => $diagnostico->IdDiagnostico ?? null,
+                        'Codigo' => $diagnostico->Codigo ?? null,
+                        'Descripcion' => $diagnostico->Descripcion ?? null,
+                        'Tipo' => $diagnostico->Tipo ?? null,
+                    ];
+                })->toArray() : [],
+            ] : []
+            ):null),
         ];
 
     }

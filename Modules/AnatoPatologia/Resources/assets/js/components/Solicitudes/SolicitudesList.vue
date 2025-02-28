@@ -57,7 +57,7 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="item.Estado == 0" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
@@ -87,7 +87,7 @@
                                             Imprimir
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item, index )">
+                                    <v-list-item v-if="item.Estado == 0 && item.IdInforme == null" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
@@ -138,9 +138,8 @@
 </template>
 
 <script>
-import { size } from 'lodash';
-import { mapActions, mapState } from 'vuex';
 import JsBarcode from "jsbarcode"; // Importa JsBarcode
+import { EventBus } from '../../Eventos/eventBus.js';
 
 export default {
     // components: {
@@ -185,7 +184,16 @@ export default {
     },
     mounted() {
         this.getData()
-        this.fetchSolicitudes(); // Cargar las solicitudes al montar el componente
+    },
+    created() {
+        // Escuchar el evento 'informe-revertido' de Procesamientos a Solicitudes
+        EventBus.$on('informe-revertido', this.actualizarVista);
+        // Escuchar el evento 'informe-finalizado' de Procesamientos a Resultados
+        EventBus.$on('informe-finalizado', this.actualizarVista);
+        // Escuchar el evento 'revertir-resultado' de Resultados a Procesamientos
+        EventBus.$on('revertir-resultado', this.actualizarVista);
+        // Escuchar el evento 'informe-eliminado' de Resultados a Procesamientos
+        EventBus.$on('informe-eliminado', this.actualizarVista);
     },
     computed:{
         paciente(){
@@ -194,10 +202,8 @@ export default {
         tieneAlta(){
             return this.Atencion.TieneAlta
         },
-        ...mapState('solicitudes', ['solicitudes']), // Mapear el estado de solicitudes
     },
     methods: {
-        ...mapActions('solicitudes', ['fetchSolicitudes', 'procesarSolicitud']), // Mapear las acciones
 
         abrirModal(item) {
             this.itemSeleccionado = item; // Asigna el item seleccionado
@@ -211,6 +217,10 @@ export default {
         cerrarModal() {
             this.modalActivo = false; // Cierra el modal
             this.itemSeleccionado = {}; // Limpia el item seleccionado
+        },
+        actualizarVista() {
+            // Lógica para actualizar la vista
+            this.getData(); // O cualquier otra función que necesites para actualizar la lista
         },
         chipColor(estado) {
             const colores = {
@@ -305,7 +315,7 @@ export default {
                     this.$toast('warning', response.data.message);
 
                     // Actualizar la lista de solicitudes
-                    // await this.getData(); // Recargar los datos
+                    EventBus.$emit('solicitud-procesada'); // Emitir el evento
                 }
                 this.getData()
                 // if (this.$refs.procesamientosList) {
@@ -356,6 +366,16 @@ export default {
             window.open(url, '_blank');
         },
 
+    },
+    beforeDestroy() {
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('informe-revertido', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('informe-finalizado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('revertir-resultado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('informe-eliminado', this.actualizarVista);
     }
 }
 </script>

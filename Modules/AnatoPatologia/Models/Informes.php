@@ -14,7 +14,7 @@ class Informes extends ModelSIGH
     protected $primaryKey = 'IdInforme';
 
     // Desactivar las marcas de tiempo si no existen en la tabla
-    public $timestamps = false;
+    public $timestamps = true;
 
     // Especificar los campos que se pueden asignar en masa
     protected $fillable = [

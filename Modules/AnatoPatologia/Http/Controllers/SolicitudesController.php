@@ -21,6 +21,7 @@ class SolicitudesController extends Controller
     public function index(Request $request)
     {
         $data = Solicitudes::query()
+            ->where('Estado', 0)
             ->when($request->IdSolicitud, function ($query) use ($request) {
                 return $query->where('IdSolicitud', $request->IdSolicitud);
             })
@@ -380,25 +381,37 @@ class SolicitudesController extends Controller
 
             // Validar que la solicitud esté en estado "Solicitado" (0)
             if ($solicitud->Estado != 0) {
-                return response()->json(['message' => 'La solicitud no está en estado "Solicitado"'], 400);
+                return response()->json(['message' => 'La solicitud no está en estado "Pendiente"'], 400);
             }
 
             // Cambiar el estado de la solicitud a "En Proceso" (1)
-            // $solicitud->Estado = 1; // "En Proceso"
             $solicitud->update(['Estado' => 1]);
 
-            // Crear un informe asociado a la solicitud
-            $informe = Informes::create([
-                'IdSolicitud' => $solicitud->IdSolicitud,
-                'EstadoPro' => '1', // Estado del informe (En Proceso)
-                'FechaRecepcion' => now(), // Fecha actual
-                'IdUsuario' => auth()->id(), // ID del usuario autenticado
-            ]);
+            // Verificar si ya existe un informe para esta solicitud
+            $informeExistente = $solicitud->informe;
+
+            if ($informeExistente) {
+                // Si ya existe un informe, actualizar su estado y limpiar detalles
+                $informeExistente->update(['EstadoPro' => 1]);
+
+                // Limpiar detallesInf si ya existe un registro
+                if ($informeExistente->detalleCitologiaInf) {
+                    $informeExistente->detalleCitologiaInf->diagnosticosInf()->delete(); // Eliminar diagnósticos existentes
+                }
+            } else {
+                // Si no existe un informe, crear uno nuevo
+                $informe = Informes::create([
+                    'IdSolicitud' => $solicitud->IdSolicitud,
+                    'EstadoPro' => '1', // Estado del informe (En Proceso)
+                    'FechaRecepcion' => now(), // Fecha actual
+                    'IdUsuario' => auth()->id(), // ID del usuario autenticado
+                ]);
+            }
 
             return response()->json([
                 'message' => 'Solicitud procesada correctamente',
                 'solicitud' => new SolicitudesResource($solicitud),
-                'informe' => new InformesResource($informe),
+                'informe' => new InformesResource($informeExistente ?? $informe),
             ]);
 
         } catch (\Exception $e) {

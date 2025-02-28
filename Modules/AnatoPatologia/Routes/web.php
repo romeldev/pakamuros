@@ -21,18 +21,24 @@ Route::prefix('anatopatologia')->group(function() {
         'solicitudes' => 'solicitude'
     ]);
     Route::post('/solicitudes/{id}/procesar', 'SolicitudesController@procesar');
-    Route::apiResource('informes', 'InformesController')->only(['index', 'update', 'show'])->parameters([
+
+    Route::apiResource('informes', 'InformesController')->only(['index', 'update', 'show', 'destroy'])->parameters([
         'informes' => 'informe'
     ]);
+    Route::post('/informes/{id}/revertirInforme', 'InformesController@revertirInforme');
     Route::post('/informes/{id}/finalizar', 'InformesController@finalizar');
 
     Route::apiResource('resultados', 'ResultadosController')->parameters([
         'resultados' => 'resultado'
     ]);
+    Route::post('/resultados/{id}/revertirResultado', 'InformesController@revertirResultado');
+
 
     Route::get('solicitudes/{solicitude}/solicitudBiopsia', 'SolicitudesController@solicitudBiopsia');
     Route::get('solicitudes/{solicitude}/solicitudCitologia', 'SolicitudesController@solicitudCitologia');
     Route::get('solicitudes/{solicitude}/solicitudCervico', 'SolicitudesController@solicitudCervico');
     // Route::apiResource('atenciones/{atencion}/solicitudes', 'SolicitudesController')->parameters([
     //     'solicitudes' => 'solicitudes']);
+    Route::get('resultados/{informe}/informeCitologia', 'ResultadosController@informeCitologia');
+    Route::get('resultados/{informe}/informeCervico', 'ResultadosController@informeCervico');
 });

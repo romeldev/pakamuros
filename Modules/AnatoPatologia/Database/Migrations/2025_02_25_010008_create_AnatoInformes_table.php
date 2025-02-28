@@ -20,7 +20,7 @@ class CreateAnatoInformesTable extends Migration
             $table->string('EstadoPro');
             $table->integer('IdUsuario')->nullable();
             $table->dateTime('FechaRecepcion')->nullable();
-
+            $table->timestamps();
             $table->foreign('IdSolicitud')->references('IdSolicitud')->on('AnatoSolicitudes')->onDelete('set null');
         });
     }

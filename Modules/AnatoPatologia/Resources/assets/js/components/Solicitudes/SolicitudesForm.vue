@@ -585,7 +585,7 @@ export default {
                 const fechaHoraFormateada = `${mes}${dia}${horas}${minutos}${segundos}`;
 
                 // Generar el código de muestra con el nuevo formato
-                this.form.CodigoMuestra = `${año}${prefijo}-${fechaHoraFormateada}`;
+                this.form.CodigoMuestra = `${año}${prefijo}${fechaHoraFormateada}`;
                 // this.form.CodigoMuestra = `${año}${prefijo}-${this.Atencion.IdCuenta}-${fechaHoraFormateada}`;
             } else {
                 // Si no hay un prefijo válido, limpiar el campo
