@@ -24,7 +24,7 @@ class Rc77 extends ModelSISPRO {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->CodigoPreventivo,
-                'text'  => $item->CodigoPrestacional->Descripcion,
+                'text'  => $item->CodigoPreventivo .' - '.$item->CodigoPrestacional->Descripcion,
                 'codigoRc77' => $item->Codigo,
             ];
         });
