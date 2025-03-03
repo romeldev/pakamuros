@@ -60,10 +60,9 @@ class DatosServiciosResource extends JsonResource
             $precioConv     =  $servicioFinanciado->PrecioFinanciado ?? number_format($catalagoServicio->PrecioUnitario ?? 0 ,2,'.','');
             $importeConv    = $servicioFinanciado->TotalFinanciado ?? '0.00';
         }
-
         $cantidadDevolver   = $this->servicioDevoluciones->CantidadAdevolver ?? 0;
         $cantidad           = $this->Cantidad -$cantidadDevolver;
-        $precio             = $generaPago == 1 ? $this->Precio : $catalagoParticular->PrecioUnitario ?? $this->Precio;
+        $precio             = $generaPago == 1 ? $this->Precio : $catalagoParticular->PrecioUnitario;
         
         if ($generaPago != 1 && $this->ordenServicio->puntoCarga->IdPuntoCarga == PuntoCarga::ADMISION_HOSP) {
             $precio = $precio / 24;

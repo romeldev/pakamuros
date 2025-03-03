@@ -37,20 +37,22 @@ class CambioFuenteFinanciamientoController extends Controller
         ]);
         DB::connection('sigh')->beginTransaction();
         try {
-            //dd($request->fuenteFinanciamientoId);
             //$financiamientoNuevo = TipoFinanciamiento::find($request->fuenteFinanciamientoId);
             $financiamientoNuevo = TipoFinanciamiento::find($request->productoPlanId);
 
             $atencion       = $atencion = Atencion::with(['tipoFinanciamiento'])->where('IdCuentaAtencion',$request->cuenta)->first();
+            
+            if($atencion->IdFormaPago == $request->productoPlanId && $atencion->idFuenteFinanciamiento == $request->fuenteFinanciamientoId){
+                return response()->json(['status' => 'ERROR', "message" => 'La nueva Fuente de Financiamiento debe ser diferente a la actual']);
+            }
             //$financiamiento = $atencion->tipoFinanciamiento;
-            //dd($financiamiento);
             $this->recalculoServicio($atencion, $financiamientoNuevo, $request->fuenteFinanciamientoId /*$request->productoPlanId*/);
             $this->recalculoFarmacia($atencion, $financiamientoNuevo, $request->fuenteFinanciamientoId /*$request->productoPlanId*/);
             $atencion->IdFormaPago = $financiamientoNuevo->IdTipoFinanciamiento;
             $atencion->idFuenteFinanciamiento = $request->fuenteFinanciamientoId; //$request->productoPlanId;
-            //dd($financiamientoNuevo);
             $atencion->save();
             DB::connection('sigh')->commit();
+            return response()->json(['status' => 'OK']);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e, 500);
@@ -170,6 +172,9 @@ class CambioFuenteFinanciamientoController extends Controller
                             'idOrden' => $idOrden
         
                         ]);
+                        $despacho->Precio = $precioUnitarioServicio;
+                        $despacho->Total = $despacho->Cantidad * $precioUnitarioServicio;
+                        $despacho->save();
                         //exec AuditoriaAgregar @IdUsuarioAuditoria ,'A',@idOrden,'FacturacionServicioFinanciamientos'
                     }else $creaDetallePagos = true;
     
@@ -177,34 +182,38 @@ class CambioFuenteFinanciamientoController extends Controller
                 }
 
                 if($generaReciboPago || $creaDetallePagos){
-                
                     if($atencion->IdTipoFinanciamiento == 3 && $financiamientoNuevo->IdTipoFinanciamiento == 1 && $nuevoPlanConPreciosAntPlan){
                         // solo cuando es SOAT y pasa hacia PARTICULAR, -->solo si tiene el Check de "Pasa de Soat hacia PARTICULAR con Precios SOAT"
                         // '******toma precios SOAT
-                        $catSerHosp = self::catalogoServicioHosp($orden->IdProducto, $atencion->IdTipoFinanciamiento);
+                        $catSerHosp = self::catalogoServicioHosp($despacho->IdProducto /*$orden->IdProducto*/, $atencion->IdTipoFinanciamiento);
                     }else{
-                        $catSerHosp = self::catalogoServicioHosp($orden->IdProducto, $financiamientoNuevo->IdTipoFinanciamiento);
+                        $catSerHosp = self::catalogoServicioHosp($despacho->IdProducto /*$orden->IdProducto*/, $financiamientoNuevo->IdTipoFinanciamiento);
                     }
-    
+                    
                     if($catSerHosp){
     
                         $precioUnitario = $catSerHosp->PrecioUnitario;
                         if($precioUnitario > 0 && $orden->IdPuntoCarga == PuntoCarga::ADMISION_HOSP){
                             $precioUnitario = round($precioUnitario / 24, 4);
                         }
-    
+                        //dd($ordenServicioPago->idOrdenPago);
                         ServicioPago::create([
-                            'Cantidad' => $orden->Cantidad,
-                            'idProducto' => $orden->IdProducto,
+                            'Cantidad' => $despacho->Cantidad, // $orden->Cantidad,
+                            'idProducto' => $despacho->IdProducto, //$orden->IdProducto,
                             'Precio' => $precioUnitario,
-                            'Total' => round($precioUnitario * $orden->Cantidad, 2),
+                            'Total' => round($precioUnitario * /*$orden->Cantidad*/ $despacho->Cantidad, 2),
                             'idOrdenPago' => $ordenServicioPago->idOrdenPago
     
                         ]); // no guarda auditoria
+
+                        $despacho->Precio = $precioUnitario;
+                        $despacho->Total = $despacho->Cantidad * $precioUnitario;
+                        $despacho->save();
     
                         $detallePago = $detallePago + 1;
     
                     }
+                    //dd('vvv');
                 }
 
             }
@@ -288,7 +297,8 @@ class CambioFuenteFinanciamientoController extends Controller
                         'idPuntoCarga'          => 5,
                         'idUsuario'             => userId(),
                         'MovNumero'             => $venta->movNumero,
-                        'MovTipo'               => $venta->movTipo
+                        'MovTipo'               => $venta->movTipo,
+                        'ImporteExonerado'      => 0,
 
                     ]);
                 } // no guarda auditoria

@@ -269,11 +269,14 @@ export default {
                     ...this.form.data(),
                 };
                 const {data} = await this.form.post('/facturacion/cambio-financiamiento', { params})
-                console.log(JSON.stringify(data));
-                this.$toast("success", 'Se realizó el cambio de fuente de financiamiento');
+                if(data.status == 'ERROR'){
+                    this.$toast("info", data.message)
+                    return
+                }
+                this.$toast("success", 'Se realizó el cambio de fuente de financiamiento')
                 this.$emit('closeModal')
                 } catch (error) {
-                    this.$toast("error", error.message);
+                    this.$toast("error", error.message)
                 }
                 
         },
