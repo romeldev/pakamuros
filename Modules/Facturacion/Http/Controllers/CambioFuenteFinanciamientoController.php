@@ -247,22 +247,22 @@ class CambioFuenteFinanciamientoController extends Controller
             $factOrdenBien = FactOrdenBien::where('MovNumero', $venta->movNumero)
                                                 ->where('MovTipo', $venta->movTipo)
                                                 ->first(); 
-            if(!$factOrdenBien){
+            /*if(!$factOrdenBien){
                 $factOrdenBien =  new FactOrdenBien();
                 $factOrdenBien->idComprobantePago = 0;
                 $factOrdenBien->idOrden = 0;
-            }
+            }*/
 
             if($factOrdenBien->idComprobantePago > 0){
                 //$nuevo = true;
                 $ordenPagoMov[] =  $factOrdenBien->MovNumero;
-            }else{
+            }/*else{
 
                 $factOrdenBien->update([
                     'MovNumero' => "",
                     'idEstadoFacturacion' => 9 //anulado
                 ]);
-            }
+            }*/
 
             FacturacionBienFinanciamiento::where('MovNumero',$venta->movNumero)
                                             ->where('MovTipo',$venta->movTipo)
