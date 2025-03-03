@@ -53,7 +53,7 @@ class CambioFuenteFinanciamientoController extends Controller
             $atencion->idFuenteFinanciamiento = $request->fuenteFinanciamientoId; //$request->productoPlanId;
             $atencion->save();
             $message = "Cta: ".$atencion->IdCuentaAtencion."  Nuev: ".$financiamientoNuevo->Descripcion." Ant: ".$tipoFinanciamientoAnterior->Descripcion;                                 
-            Auditoria::AgregarV( auth()->id(), Auditoria::ELIMINAR, $atencion->IdCuentaAtencion, 'Recalculó Cta', 613, deviceName(), $message);
+            Auditoria::AgregarV( auth()->id(), Auditoria::AGREGAR, $atencion->IdCuentaAtencion, 'Recalculó Cta', 613, deviceName(), $message);
             DB::connection('sigh')->commit();
             return response()->json(['status' => 'OK']);
         } catch (\Exception $e) {
