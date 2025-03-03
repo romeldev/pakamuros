@@ -78,7 +78,7 @@ class Evaluacion extends ModelBase
 
     public function atencion()
     {
-        return $this->belongsTo(Atencion::class, 'cuenta_id');
+        return $this->belongsTo(Atencion::class, 'cuenta_id', 'IdCuentaAtencion');
     }
 
     public function oclusion()
