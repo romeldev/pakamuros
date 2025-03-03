@@ -41,6 +41,7 @@ class CambioFuenteFinanciamientoController extends Controller
             $financiamientoNuevo = TipoFinanciamiento::find($request->productoPlanId);
 
             $atencion       = $atencion = Atencion::with(['tipoFinanciamiento'])->where('IdCuentaAtencion',$request->cuenta)->first();
+            $tipoFinanciamientoAnterior = $atencion->TipoFinanciamiento;
             
             if($atencion->IdFormaPago == $request->productoPlanId && $atencion->idFuenteFinanciamiento == $request->fuenteFinanciamientoId){
                 return response()->json(['status' => 'ERROR', "message" => 'La nueva Fuente de Financiamiento debe ser diferente a la actual']);
@@ -51,6 +52,8 @@ class CambioFuenteFinanciamientoController extends Controller
             $atencion->IdFormaPago = $financiamientoNuevo->IdTipoFinanciamiento;
             $atencion->idFuenteFinanciamiento = $request->fuenteFinanciamientoId; //$request->productoPlanId;
             $atencion->save();
+            $message = "Cta: ".$atencion->IdCuentaAtencion."  Nuev: ".$financiamientoNuevo->Descripcion." Ant: ".$tipoFinanciamientoAnterior->Descripcion;                                 
+            Auditoria::AgregarV( auth()->id(), Auditoria::ELIMINAR, $atencion->IdCuentaAtencion, 'Recalculó Cta', 613, deviceName(), $message);
             DB::connection('sigh')->commit();
             return response()->json(['status' => 'OK']);
         } catch (\Exception $e) {
