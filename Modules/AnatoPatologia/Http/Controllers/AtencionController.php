@@ -28,6 +28,9 @@ class AtencionController extends Controller
             });
         })
 
+        ->whereHas('recetas', function ($query) {
+            $query->where('IdPuntoCarga', 3); // Filtra solo las Atenciones con IdPuntoCarga = 3
+        })
         ->when($request->IdTipoServicio, function($query) use($request) {
             $query->where('IdTipoServicio', $request->IdTipoServicio);
         }, function($query){

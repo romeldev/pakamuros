@@ -19,6 +19,14 @@ class AtencionResource extends JsonResource
 
         return [
             'IdAtencion' => $this->IdAtencion,
+
+            'RecetasPuntosCarga' => $this->recetas->map(function ($receta) {
+                return [
+                    'IdPuntoCarga' => $receta->IdPuntoCarga,
+                    'DescripcionPuntoCarga' => $receta->puntoCarga->Descripcion ?? null,
+                ];
+            }),
+            
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdPaciente' => $this->IdPaciente,

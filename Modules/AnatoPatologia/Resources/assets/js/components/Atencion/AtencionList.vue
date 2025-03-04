@@ -162,10 +162,10 @@ export default {
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
                 Fecha: null,
                 BuscarPor: 'NroCuenta',
-                SoloSinEgreso: '1',
+                SoloSinEgreso: '0',
                 BuscarTexto: null,
                 IdServicio: null,
-                SoloSinEgreso: '1',
+                // SoloSinEgreso: '1',
                 page: 1,
             }),
 
@@ -220,7 +220,7 @@ export default {
         },
 
         _tiposServicios() {
-            return this.tiposServicios.filter( x => [1, 2, 3].includes(x.IdTipoServicio))
+            return this.tiposServicios.filter( x => [1, 2, 3, 4].includes(x.IdTipoServicio))
         },
 
         _servicios() {

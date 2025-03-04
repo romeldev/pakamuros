@@ -82,35 +82,56 @@
                         </v-col>
                     </template>
                     <template v-if="[1, 2, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
-                        <v-col cols="12">
-                            <v-card outlined>
-                                <v-card-subtitle class="d-flex py-2 mb-n2">
-                                    DIAGNÓSTICOS DE LA SOLICITUD
-                                </v-card-subtitle>
-                                <v-card-text class="pa-0">
-                                    <v-data-table
-                                        dense
-                                        :headers="headersSoli"
-                                        :items="itemsSoli"
-                                        disable-filtering
-                                        disable-sort
-                                        disable-pagination
-                                        hide-default-footer
-                                    ></v-data-table>
-                                </v-card-text>
-                            </v-card>
-                        </v-col>
-                        <v-col cols="12">
-                            <Diagnosticos
-                                :form="form.detallesInf"
-                                formKey="Diagnosticos"
-                                :readonly="readonly"
-                            />
-                            <div class="red--text text-caption ml-3"
-                                v-if="form.errors.has('detallesInf.Diagnosticos')"
-                                v-html="form.errors.get('detallesInf.Diagnosticos')"
-                            ></div>
-                        </v-col>
+                        <template v-if="[1, 2, 6].includes(this.form.IdTipoSolicitud)">
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2 mb-n2">
+                                        DIAGNÓSTICOS DE LA SOLICITUD
+                                    </v-card-subtitle>
+                                    <v-card-text class="pa-0">
+                                        <v-data-table
+                                            dense
+                                            :headers="headersSoli"
+                                            :items="itemsSoli"
+                                            disable-filtering
+                                            disable-sort
+                                            disable-pagination
+                                            hide-default-footer
+                                        ></v-data-table>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col>
+                        </template>
+                        <template v-if="[4, 5].includes(this.form.IdTipoSolicitud)">
+                            <v-col cols="12" sm="6">
+                                <v-textarea dense outlined rows="1" label="Síntoma Principal de Solicitud"
+                                    v-model="form.detallesInf.SintPrincipal" hide-details="auto"
+                                    :error="form.errors.has('detallesInf.SintPrincipal')" auto-grow
+                                    :error-messages="form.errors.get('detallesInf.SintPrincipal')"
+                                    readonly
+                                ></v-textarea>
+                            </v-col>
+                            <v-col cols="12" sm="6">
+                                <v-textarea dense outlined rows="1" label="Relato de Enfermedad de Solicitud"
+                                    v-model="form.detallesInf.RelatoEnf" hide-details="auto"
+                                    :error="form.errors.has('detallesInf.RelatoEnf')" auto-grow
+                                    :error-messages="form.errors.get('detallesInf.RelatoEnf')"
+                                    readonly
+                                ></v-textarea>
+                            </v-col>
+                                                      
+                        </template>
+                            <v-col cols="12">
+                                <Diagnosticos
+                                    :form="form.detallesInf"
+                                    formKey="Diagnosticos"
+                                    :readonly="readonly"
+                                />
+                                <div class="red--text text-caption ml-3"
+                                    v-if="form.errors.has('detallesInf.Diagnosticos')"
+                                    v-html="form.errors.get('detallesInf.Diagnosticos')"
+                                ></div>
+                            </v-col>  
                         <!-- <v-col cols="2" sm="1">
                             <v-avatar size="36" tile class="elevation-4 rounded">
                                 <img src="/img/icon/dx.png">

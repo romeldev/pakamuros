@@ -41,7 +41,13 @@
 
         $usuarioSolicitante = $informe->solicitudes->usuario->ApellidosNombres;
         $usuarioInforme = $informe->usuario->ApellidosNombres;
-        $servicio = $informe->solicitudes->atencionAnato->ServicioIngreso->Nombre;
+        $serv = $informe->solicitudes->atencionAnato->IdTipoServicio;
+        
+        if ($serv != 1) {
+            $servActual = $informe->solicitudes->atencionAnato->estanciaActual->servicio->Nombre;
+        } else {
+            $servActual = $informe->solicitudes->atencionAnato->ServicioIngreso->Nombre;
+        }
 
     @endphp
 
@@ -86,7 +92,7 @@
                 &nbsp;<b>EMITE INFORME:</b>&nbsp;{{ $usuarioInforme }}
             </td>
             <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
-                &nbsp;<b>PROCEDENCIA:</b>&nbsp;{{ $servicio }}
+                &nbsp;<b>PROCEDENCIA:</b>&nbsp;{{ $servActual }}
             </td>
         </tr>
     </table>
