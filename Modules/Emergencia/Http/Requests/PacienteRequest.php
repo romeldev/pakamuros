@@ -5,6 +5,7 @@ namespace Modules\Emergencia\Http\Requests;
 use App\SIGH\Models\Common\Autogenerado;
 use App\SIGH\Models\Common\GeneradorNroHistoriaClinica;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\PacienteParentesco;
 use App\SIGH\Models\Common\Parametro;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
@@ -251,7 +252,7 @@ class PacienteRequest extends FormRequest
         $edad = $this->FechaNacimiento? Carbon::parse($this->FechaNacimiento)->age: 0;
         if( ($edad < 18 && $this->IdDocIdentidad != "10") || ($this->IdDocIdentidad == "8" || $this->IdDocIdentidad == "9")) {
             $existe = collect($this->Vinculos)->filter(function ($item) {
-                return $item['IdParentesco'] == 2;
+                return $item['IdParentesco'] == PacienteParentesco::ID_MADRE;
             })->filter(function($item){
                 if((isset($item['Action']) && $item['Action'] != 'delete') || !isset($item['Action'])) return $item;
             })->first();

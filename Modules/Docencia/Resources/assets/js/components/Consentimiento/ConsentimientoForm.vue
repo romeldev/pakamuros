@@ -27,6 +27,16 @@
         <v-tabs-items  v-model="tab">
           <v-tab-item>
             <v-row class="mt-3">
+              <div class="col-12">
+                <v-autocomplete dense outlined hide-details="auto" 
+                  label="Tipo Consentimiento"
+                  v-model="form.IdTipoConsentimiento"
+                  :readonly="disabled" 
+                  :items="meta.tiposConsentimiento"
+                  :error="form.errors.has('IdTipoConsentimiento')"
+                  :error-messages="form.errors.get('IdTipoConsentimiento')">
+                </v-autocomplete>
+              </div>
               <div class="col-sm-3">
                 <search-nro-cuenta 
                   :error="form.errors.has('Cuenta')" 
@@ -248,7 +258,7 @@ export default {
   data() {
     return {
       icon: "mdi-clipboard-check",
-      title: "CONSENTIMIENTO",
+      //title: "CONSENTIMIENTO",
       apiResource: "/docencia/consentimiento",
       dialog: false,
       saving: false,
@@ -279,6 +289,7 @@ export default {
         Audio: false,
         Foto: false,
         FechaNacimiento: null,
+        IdTipoConsentimiento: 1,
 
         //revocar
         TipoRepresentanteRev: 1,
@@ -291,6 +302,7 @@ export default {
       meta: {
         tiposRepresentante: [],
         tiposDoc: [],
+        tiposConsentimiento: []
       },
 
       representantes:{
@@ -309,6 +321,7 @@ export default {
   },
 
   computed: {
+
     ...mapState({
           servicios: state => state.repo.maestras.servicios,
     }),
@@ -325,7 +338,7 @@ export default {
       const mes = hoy.getMonth() - nacimiento.getMonth();
       const dia = hoy.getDate() - nacimiento.getDate();
 
-      // Ajustar si no ha llegado al cumpleaños de este año
+      // Si no ha llegado al cumpleaños de este año
       if (mes < 0 || (mes === 0 && dia < 0)) {
           edad--;
       }
@@ -336,11 +349,15 @@ export default {
     _tiposRepresentante(){
       if(!this.esMayorDeEdad) return this.meta.tiposRepresentante.filter(rep => rep.value !== 1)
       else return this.meta.tiposRepresentante
+    },
+
+    title(){
+      return this.meta.tiposConsentimiento.find(item => item.value == this.form.IdTipoConsentimiento)?.abreviatura
     }
 
   },
   methods: {
-    async open({ action = "create", item = null, Cuenta=null }) {
+    async open({ action = "create", item = null, Cuenta=null, Type=null }) {
       this.form.clear()
       this.form.reset()
       this.dialog = true
@@ -351,6 +368,7 @@ export default {
       });
       this.form.Fecha = this.$moment().format('YYYY-MM-DD')
       this.form.Hora =  this.$moment().format('HH:mm')
+      this.form.Type = Type
       
       if(action!='create'){
         try{

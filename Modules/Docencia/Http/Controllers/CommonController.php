@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use Illuminate\Http\Request;
 use Modules\Docencia\Models\Consentimiento;
+use Modules\Docencia\Models\TipoConsentimiento;
 
 class CommonController extends Controller
 {
@@ -22,6 +23,7 @@ class CommonController extends Controller
     public function getMetaConsentimientoForm(){
         $meta['tiposDoc']       = DocIdentidad::displaySelect();
         $meta['tiposRepresentante'] = Consentimiento::tipoRepresentante();
+        $meta['tiposConsentimiento'] = TipoConsentimiento::where('Activo', true)->displaySelect();
         return response()->json($meta);
     }
 }

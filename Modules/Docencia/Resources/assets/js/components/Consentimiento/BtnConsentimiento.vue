@@ -1,12 +1,16 @@
 <template>
     <div><!-- :disabled="!$canItem('ConsentimientoDC', 'Agregar')" -->
-        <v-btn v-if="items.length == 0"
+        <div v-if="items.length == 0">
+            <v-btn 
                 :title="Title"
                 icon small
                 :color="Color" 
-                @click="$refs.Consentimiento.open({ Cuenta})">
+                @click="$refs.Consentimiento.open({ Cuenta, Type})">
                 <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
             </v-btn>
+            Docencia
+        </div>
+        
         <v-menu bottom offset-y v-else>
             <template v-slot:activator="{ on, attrs }">
                 <v-btn icon small
@@ -16,7 +20,7 @@
                     v-on="on">
                         <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
                 </v-btn>
-
+                Docencia
             </template>
             <v-list dense class="p-0">
                 <v-list-item
@@ -30,7 +34,7 @@
                 </v-list-item>
                 <v-list-item
                     :disabled="!$canItem('ConsentimientoDC', 'Agregar')"
-                    @click="$refs.Consentimiento.open({ Cuenta})"
+                    @click="$refs.Consentimiento.open({ Cuenta, Type})"
                 >
                     <v-list-item-title>
                         <v-icon>mdi-content-save-plus-outline</v-icon> Registrar
@@ -50,6 +54,7 @@ export default {
         Cuenta: { type: Number },
         Color: { type: String, default: '#f0f8ff'},
         Title: { type: String, default:'' },
+        Type: { type:Number},
     },
 
     components:{
