@@ -1243,7 +1243,7 @@ class CommonController extends Controller
     }
 
     public function getMetaTipoRecetaAtencion($request){
-        $generaRecetaDu = VConsultorio::find($request->IdServicio)->GeneraRecetaDU;
+        $generaRecetaDu = isset($request->IdServicio) ? VConsultorio::find($request->IdServicio)->GeneraRecetaDU : false;
         $data = TipoRecetaAtencion::where('Activo', true)
                                     ->when(!$generaRecetaDu, function($query){
                                         $query->whereNotIn('Id',[Receta::RECETA_DOSIS_UNITARIA]);
