@@ -125,6 +125,7 @@ Route::group(['prefix' => 'buscar'], function () {
     Route::get('diagnosticos', 'BuscarController@searchDiagnosticos');
     Route::get('pacientes', 'BuscarController@buscarPacientes');
     Route::get('medicos', 'BuscarController@buscarMedicos');
+    Route::get('enfermeros', 'BuscarController@buscarEnfermeros');//Se agrego
     Route::get('paciente', 'BuscarController@searchPaciente');
     Route::get('ubigeo', 'BuscarController@searchUbigeo');
     Route::get('medicamentos', 'BuscarController@searchMedicamentos');
@@ -155,6 +156,9 @@ Route::group(['prefix' => 'buscar'], function () {
 });
 
 Route::group(['prefix' => 'buscarV2'], function () {
+
+    Route::get('enfermeros', 'BuscarController@buscarEnfermeros');//Se agrego
+
     Route::get('diagnosticos', 'BuscarV2Controller@diagnosticos');
 
     Route::get('catalogo/medicamentos', 'BuscarV2Controller@catalogoMedicamentos');

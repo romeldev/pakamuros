@@ -50,6 +50,11 @@ class RecetaDetalleFarm extends RecetaDetalle {
     {
         return $this->belongsTo(RecetaFrecuencia::class, 'IdFrecuencia', 'IdFrecuencia')->withDefault();
     }
+    //se agrego
+    public function dosisDetalle()
+{
+    return $this->hasMany(DetalleDosis::class, 'idItem', 'idItem');
+}
 
     public function kardexRegistros()
     {

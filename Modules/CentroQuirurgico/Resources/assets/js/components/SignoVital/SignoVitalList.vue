@@ -8,35 +8,36 @@
                 <v-icon left>mdi-chart-line</v-icon> Grafica
             </v-btn> -->
 
+
             <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3" x-small color="primary"
-                @click="clickCrud('create')"
-              
-               
-            >
+            
+            <v-btn small icon color="success" class="ml-1" @click="iniciarDuplicacion" v-if="!duplicacionActiva">
+                <v-icon>mdi-play</v-icon>
+            </v-btn>
+            <v-btn small icon color="error" class="ml-1" @click="finalizarDuplicacion" v-else>
+                <v-icon>mdi-stop</v-icon>
+            </v-btn>
+            <!-- Cronómetro -->
+            <v-chip v-if="duplicacionActiva" class="ml-2" color="primary">
+                <v-icon left>mdi-timer</v-icon>
+                {{ tiempoTranscurrido }}
+            </v-chip>
+            <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')">
                 <v-icon small left>mdi-plus</v-icon> Nuevo
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
-            <v-data-table dense
-                :headers="headers"
-                :items="_sortedItems"
-                disable-filtering
-                disable-sort
-                :loading="loading"
-            >
-                <template v-slot:[`item.Fecha`]="{ item }" >
+            <v-data-table dense :headers="headers" :items="_sortedItems" disable-filtering disable-sort
+                :loading="loading">
+                <template v-slot:[`item.Fecha`]="{ item }">
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
                 </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
+                <template v-slot:[`item.actions`]="{ item, index }">
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                            >
-                                 <v-icon small>mdi-cog</v-icon>
+                            <v-btn icon small v-bind="attrs" v-on="on">
+                                <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list dense>
@@ -46,13 +47,15 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdUsuario != $user().IdEmpleado">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode"
+                                :disabled="item.IdUsuario != $user().IdEmpleado">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdUsuario != $user().IdEmpleado">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode"
+                                :disabled="item.IdUsuario != $user().IdEmpleado">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
@@ -74,6 +77,7 @@ import SignosVitalesGrafica from './SignosVitalesGrafica.vue'
 import {mapState} from 'vuex'
 export default {
     props: {
+        atencion: { type: Object, default: () => { } },
         IdAtencion: { type: Number },
         Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
@@ -90,6 +94,8 @@ export default {
             loading: false,
             apiResource: '/cqx/signos-vitales',
             estanciasX: [],
+            horaInicio: null,
+            horaEjecucion: null,
 
 
             headers: [
@@ -106,12 +112,12 @@ export default {
                 //{ text: 'Pab', value: 'Pab' },
                 { text: 'Servicio', value: 'Servicio' },
                 { text: 'Usuario', value: 'Usuario' },
-                { text: 'EKG', value: 'Usuario' },
-                { text: 'T. Respiración', value: 'Usuario' }, //ESPONT, ASIST, CONTR
-                { text: 'PAM', value: 'Usuario' },//(PRESIOON SISTOLICA + 2(P.D)/3)
-                { text: 'CO2', value: 'Usuario' },
-                { text: 'PVC', value: 'Usuario' },
-                { text: 'BISS', value: 'Usuario' },
+                { text: 'EKG', value: 'Ekg' },
+                { text: 'T. Respiración', value: 'IdTipoRespiracion' }, //ESPONT, ASIST, CONTR
+                { text: 'PAM', value: 'Pam' },//(PRESIOON SISTOLICA + 2(P.D)/3)
+                { text: 'CO2', value: 'Co2' },
+                { text: 'PVC', value: 'Pvc' },
+                { text: 'BISS', value: 'Biss' },
 
                 // { text: 'Evolucion', value: 'IdEvolucion' },
                 { text: '', value: 'actions' },
@@ -119,6 +125,11 @@ export default {
 
             items: [],
             itemsLoaded: false,
+            duplicacionActiva: false, // Controlar si la duplicación está activa
+            intervalo: null, // Almacenar el intervalo de duplicación
+            tiempoInicio: null, // Almacenar el tiempo de inicio
+            tiempoTranscurrido: '00:00:00', // Mostrar el tiempo transcurrido
+            intervaloReloj: null, // Almacenar el intervalo del cronómetro
 
             form: new Form({
               
@@ -137,7 +148,9 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.cqx.atencion.atencion,
+            atencion: (state) => state.cqx.atencion.data,
+
+          //  atencion: (state) => state.cqx.atencion.atencion,
             estancia: (state) => state.cqx.atencion.atencion?.EstanciaActual || {},
             estancias: (state) => state.cqx.atencion.atencion.Estancias,
             emerHosp: (state) => state.cqx.atencion.atencion.EmerHosp,
@@ -164,6 +177,82 @@ export default {
     },
 
     methods: {
+
+        // async detenerDuplicacion() {
+        //     try {
+        //         this.saving = true;
+        //         const ultimoSignoVital = this.items
+        //             .filter(sv => sv.IdAtencion == this.IdAtencion)
+        //             .sort((a, b) => b.IdSignoVital - a.IdSignoVital)[0]; // Obtener el más reciente
+
+        //         if (!ultimoSignoVital) {
+        //             this.$toast("error", "No hay signos vitales registrados.");
+        //             return;
+        //         }
+
+        //         const { data } = await axios.post(`/cqx/detener-duplicacion/${ultimoSignoVital.IdSignoVital}`);
+        //         this.$toast("success", data.message);
+        //     } catch (error) {
+        //         this.$toast("error", error.response?.data?.message || "Error al iniciar duplicación");
+        //     } finally {
+        //         this.saving = false;
+        //     }
+        // },
+        async iniciarDuplicacion() {
+            try {
+                // Supongamos que quieres pasar un ID, por ejemplo, `ultimoSignoVital.IdSignoVital`
+                const { data } = await axios.post(`/cqx/iniciar-duplicacion`);
+                this.duplicacionActiva = true;
+                this.tiempoInicio = new Date(); // Guardar el tiempo de inicio
+                this.iniciarContador();
+                this.iniciarCronometro();
+                this.$toast('success', data.message);  // Aquí asumo que `data.message` es el mensaje de éxito
+                this.getData();
+            } catch (error) {
+                this.$toast('error', error.response?.data?.message || "Error al iniciar duplicación");
+            }
+        },
+        async finalizarDuplicacion() {
+            try {
+                const { data } = await axios.post(`/cqx/detener-duplicacion`);
+                this.duplicacionActiva = false;
+                clearInterval(this.intervalo); // Detener el intervalo de duplicación
+                clearInterval(this.intervaloReloj); // Detener el cronómetro
+                this.tiempoTranscurrido = '00:00:00'; // Reiniciar el cronómetro
+                this.$toast('success', data.message);  // Aquí asumo que `data.message` es el mensaje de éxito
+                this.getData();
+            } catch (error) {
+                this.$toast('error', error.response?.data?.message || "Error al iniciar duplicación");
+            }
+        },
+        iniciarContador() {
+            this.intervalo = setInterval(async () => {
+                try {
+                    const { data } = await axios.post(`/cqx/ejecutar-duplicacion`);
+                    if (data) {
+                        this.items.unshift(data); // Agregar el nuevo registro al inicio de la lista
+                    }
+                } catch (error) {
+                    this.$toast('error', error.message);
+                }
+            }, 30000); // 120000 ms = 2 minutos
+        },
+        iniciarCronometro() {
+            this.intervaloReloj = setInterval(() => {
+                const ahora = new Date();
+                const diferencia = ahora - this.tiempoInicio; // Diferencia en milisegundos
+                const horas = Math.floor(diferencia / 3600000); // 1 hora = 3600000 ms
+                const minutos = Math.floor((diferencia % 3600000) / 60000); // 1 minuto = 60000 ms
+                const segundos = Math.floor((diferencia % 60000) / 1000); // 1 segundo = 1000 ms
+                this.tiempoTranscurrido = `${this.pad(horas)}:${this.pad(minutos)}:${this.pad(segundos)}`;
+            }, 1000); // Actualizar cada segundo
+        },
+        pad(num) {
+            return num.toString().padStart(2, '0'); // Formatear a dos dígitos
+        },
+
+
+
         clickCrud(action='create', item=null, index=null){
             if(action=='create') {
                 item = [...this.items].filter(sv => sv.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
@@ -189,7 +278,10 @@ export default {
                 const params = {
                     IdAtencion: this.IdAtencion,
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
+                    
                 }
+                console.log('IdAtencion:', this.IdAtencion);
+                console.log('IdEmerHosp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
                 this.itemsLoaded = true     

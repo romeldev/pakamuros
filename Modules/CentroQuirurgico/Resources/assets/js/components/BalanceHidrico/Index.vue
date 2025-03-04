@@ -29,6 +29,7 @@ export default {
         ResourceForm,
         ResourceList,
     },
+    
 
 }
 </script>

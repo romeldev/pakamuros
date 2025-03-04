@@ -13,7 +13,7 @@
             </thead>
             <tbody>
 
-                <tr class="text-center">
+             <!-- <tr class="text-center">
                     <td class="vertical-text bg-grey" rowspan="3"> Vía Oral / <br> Enteral</td>
                     <td colspan="2">DIETA</td>
                     <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
@@ -39,9 +39,9 @@
                         </div>
                     </td>
                     <td>{{ totalParametro(form.DIET) }}</td>  
-                </tr>
+                </tr>  -->
 
-                <tr class="text-center">
+               <!-- <tr class="text-center">
                     <td colspan="2">HIDRATACIÓN</td>
                     <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.HIDR[index] ?  style : '' ">
@@ -66,9 +66,9 @@
                         </div>
                     </td>
                     <td>{{ totalParametro(form.HIDR) }}</td>  
-                </tr>
+                </tr>  -->
 
-                <tr class="text-center">
+                <!-- <tr class="text-center">
                     <td colspan="2">TRATAMIENTO</td>
                     <td v-for="(item, index) in turno" :key="index" :style="{ color: colorTurno(item) }">
                         <div :class="form.TRATVOE[index] ?  style : '' ">
@@ -93,8 +93,7 @@
                         </div>
                     </td>
                     <td>{{ totalParametro(form.TRATVOE) }}</td>  
-                </tr>
-
+                </tr>  -->
                 <tr>
                     <td rowspan="12" class="vertical-text text-center bg-grey">Vía Parenteral</td>
                     <td rowspan="5" class="vertical-text text-center bg-grey">Soluciones</td>

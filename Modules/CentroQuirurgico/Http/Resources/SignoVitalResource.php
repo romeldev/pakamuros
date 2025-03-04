@@ -30,6 +30,12 @@ class SignoVitalResource extends JsonResource
             'PresionSistolica' => $this->PresionSistolica,
             'PresionDiastolica' => $this->PresionDiastolica,
             'Pab' => $this->Pab,
+            'Ekg'=> $this->Ekg, //se agrego
+            'IdTipoRespiracion'=> $this->TipoRespiracion->Nombre, //se agrego
+            'Pam'=> $this->Pam, //se agrego
+            'Co2'=> $this->Co2, //se agrego
+            'Pvc'=> $this->Pvc, //se agrego
+            'Biss'=> $this->Biss, //se agrego
 
             // Relations
             'Usuario' => $this->Responsable->UserAbrev,

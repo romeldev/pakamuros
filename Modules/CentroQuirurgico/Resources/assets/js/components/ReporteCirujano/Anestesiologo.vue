@@ -2,6 +2,12 @@
     <v-card outlined>
       <v-card-subtitle class="d-flex py-2">
         <span class="font-weight-bold mr-3">{{ title }}</span>
+        <BuscarServicioDialog
+                ref="BuscarServicioDialog"
+                @select="handleBuscarServicio"
+                :close-after-select="false"
+                v-if="!readonly"
+            />
       </v-card-subtitle>
   
       <v-card-text class="pa-0">
@@ -64,7 +70,7 @@
       },
       title: {
         type: String,
-        default: 'CIRUGÍAS',
+        default: 'ANESTESIOLOGOS',
       },
     },
   

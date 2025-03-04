@@ -32,16 +32,23 @@ class ProgramacionResource extends JsonResource
             'Observaciones' => $this->Observaciones,
             'TiempoHoras' => $this->TiempoText,
             'TipoCirugia' => $this->SolicitudSop->TipoCirugia,
+            'IdPuntoCarga' => optional($this->Atencion->Recetas->first())->IdPuntoCarga,
+           // 'IdDiagnostico' => $this->ProgramacionDiagnosticos->pluck('IdDiagnostico')->toArray(),
+          
 
-            'Diagnosticos' => $this->ProgramacionDiagnosticos->map(function($item) {
+
+           
+
+            'Diagnosticos' => $this->ProgramacionDiagnosticos->map(function ($item) {
                 return [
                     'IdDiagnostico' => $item->IdDiagnostico,
                     'Codigo' => $item->Diagnostico->Codigo,
                     'Descripcion' => $item->Diagnostico->Descripcion,
                 ];
             }),
-
-            'Procedimientos' => $this->ProgramacionProcedimientos->map(function($item) {
+            
+     
+            'Procedimientos' => $this->ProgramacionProcedimientos->map(function ($item) {
                 return [
                     'IdProducto' => $item->IdProducto,
                     'Codigo' => $item->Procedimiento->Codigo,

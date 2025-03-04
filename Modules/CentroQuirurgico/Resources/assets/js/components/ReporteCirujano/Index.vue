@@ -352,8 +352,8 @@ import Drenajes from '../ReporteCirujano/Drenajes.vue'
 import PreOperatoerio from '../ReporteCirujano/PreOperatoerio.vue'
 import Cirujanos from '../ReporteCirujano/Cirujano.vue'
 import Anestesiologos from '../ReporteCirujano/Anestesiologo.vue'
-import Enfermeras from '../ReporteCirujano/Enfermeros.vue'
-import Tecn from '../ReporteCirujano/TecEnfermeros.vue'
+import Enfermeras from '../ReporteAnestesiologo/Enfermeros.vue'
+import Tecn from  '../ReporteAnestesiologo/TecEnfermeros.vue'
 
 
 import { mapState } from 'vuex'

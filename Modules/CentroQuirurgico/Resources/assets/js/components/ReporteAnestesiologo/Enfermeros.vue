@@ -5,64 +5,38 @@
                 {{ title }}
             </span>
 
-       
+            <BuscarEnfermeroDialog 
+               ref="BuscarEnfermeroDialog" 
+               @select="handleBuscarEnfermero"
+               :close-after-select="false" 
+               v-if="!readonly" />
         </v-card-subtitle>
         <v-card-text class="pa-0">
-            <v-data-table
-                dense
-                :headers="headers"
-                :items="items"
-
-                disable-filtering
-                disable-sort
-                disable-pagination
-                hide-default-footer
-            >
-                <template v-slot:[`item.Diagnostico`]="{ item, index }" >
-                    <select v-model="item.IdDiagnostico"
-                        :class="{
-                            'input-cell': true,
-                            'input-invalid': form.errors.has(`${formKey}.${index}.IdDiagnostico`)
-                        }"
-                        :readonly="readonly"
-                    >
-                        <option v-for="(dx, key) in diagnosticos"
-                            :key="key"
-                            :value="dx.IdDiagnostico"
-                            :title="dx.Descripcion"
-                        >
-                            {{ dx.Codigo }}
-                        </option>
-                    </select>
-                </template>
-                <template v-slot:[`item.Tipo`]="{ item, index }" >
-                    <select v-model="item.Tipo"
-                        :class="{
-                            'input-cell': true,
-                            'input-invalid': form.errors.has(`${formKey}.${index}.Tipo`)
-                        }"
-                        :readonly="readonly"
-                    >
-                        <option v-for="(item, key) in tiposDx"
-                            :key="key"
-                            :value="item.value"
-                        >
-                            {{ item.text }}
-                        </option>
-                    </select>
-                </template>
-
-                <template v-slot:[`item.actions`]="{ item }" >
+            <v-data-table 
+               dense 
+               :headers="headers" 
+               :items="items" 
+               disable-filtering 
+               disable-sort 
+               disable-pagination
+               hide-default-footer>
+                <template v-slot:[`item.actions`]="{ item }">
                     <v-btn icon small @click="removeItem(item)" v-if="!readonly">
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
+                <!-- Cirujanos -->
+                <!-- <template v-slot:[`item.ApellidoPaterno`]="{ item }">
+                    {{ item.ApellidoPaterno }}
+                </template> -->
             </v-data-table>
         </v-card-text>
     </v-card>
 </template>
 
 <script>
+import BuscarEnfermeroDialog from '../../../../../../../resources/js/components/common/BuscarEnfermeroDialog.vue';
+
 export default {
     props: {
         title: {
@@ -90,17 +64,11 @@ export default {
         return {
 
             headers: [
-                { text: 'Nombre', value: 'Nombre', width: 100 },
-                { text: 'Rol', value: 'Nombre', width: 100 },
+                { text: 'Apellido Paterno', value: 'ApellidoPaterno', width: 100 },
                 { text: '', value: 'actions', width: 50 }
             ],
 
-            tiposDx: [
-                { text: 'A', value: 'A' },
-                { text: 'B', value: 'B' },
-                { text: 'C', value: 'C' },
-                { text: 'D', value: 'D' },
-            ]
+           
         }
     },
 
@@ -109,38 +77,35 @@ export default {
             return this.form[this.formKey]
         },
 
-        diagnosticos() {
-            return this.form.Diagnosticos
-        },
     },
 
     methods: {
-        handleBuscarServicio(data) {
+        handleBuscarEnfermero(data) {
             this.addItem(data)
         },
-
         addItem(item) {
-            const foundItem = this.items.find(i => i.IdProducto === item.IdProducto)
+            const foundItem = this.items.find(i => i.IdEmpleado === item.IdEmpleado)
 
             if(foundItem) {
-                this.$toast('warning', `La cirugía ${item.Codigo} ya ha sido agregada`)
+                this.$toast('warning', `El diagnóstico ${item.ApellidoPaterno} ya ha sido agregado`)
                 return
             }
 
             this.items.push({
-                IdProducto: item.IdProducto,
-                Codigo: item.Codigo,
-                Nombre: item.Nombre,
-
-                IdDiagnostico: null,
-                Tipo: null,
+                IdEmpleado: item.IdEmpleado,
+                ApellidoPaterno: item.ApellidoPaterno,
+                
             })
         },
-
         removeItem(item) {
-            const index = this.items.findIndex(x => x.IdDiagnostico === item.IdDiagnostico)
+            // valida que el diagnostico no se este usando en las cirugias
+          
+            const index = this.items.findIndex(x => x.IdEmpleado === item.IdEmpleado)
             this.items.splice(index, 1)
         },
+
+
+  
     }
 }
 </script>

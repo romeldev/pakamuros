@@ -1,59 +1,11 @@
 <template>
 
     <v-card flat>
-        <v-card-title>
-            <v-btn-toggle
-                borderless
-                v-model="tab"
-            >
-                <!-- <v-btn value="sv">
-                    <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-heart-pulse</v-icon>
-                    <span class="hidden-sm-and-down">SIGNOS VITALES</span>
-                </v-btn> -->
-
-                <!-- <v-btn value="egresos24">
-                    <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-water-minus</v-icon>
-                    <span class="hidden-sm-and-down">EGRESOS 24H</span>
-
-                </v-btn> -->
-
-            </v-btn-toggle>
-           
-            <!-- <v-btn v-if="_estancias.length < 2"
-                
-                large depressed class="ml-5" 
-                @click="goGraficaSV(_estancias[0])">
-                <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
-                <span class="hidden-sm-and-down">Gráfica</span>
-            </v-btn> -->
-
-            <!-- <v-menu bottom offset-y v-else>
-                <template v-slot:activator="{ on, attrs }">
-                    <v-btn large depressed class="ml-5" v-bind="attrs"
-                    v-on="on">
-                        <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
-                        <span class="hidden-sm-and-down">Grafica</span>
-                    </v-btn>
-
-                </template>
-                <v-list dense>
-                <v-list-item
-                    v-for="(estancia, index) in _estancias"
-                    :key="index"
-                    @click="goGraficaSV(estancia)"
-                >
-                    <v-list-item-title>
-                        {{ estancia.Servicio }}
-                    </v-list-item-title>
-                </v-list-item>
-                </v-list>
-            </v-menu> -->
-
-        </v-card-title>
+  
         <v-card-text>
             <SingosVitales 
                 :IdAtencion="atencion.IdAtencion"
-                :Atencion="atencion"
+                :atencion="atencion"
                 @submited="submited"
             />
 
@@ -90,9 +42,11 @@ export default {
 
     computed: {
         ...mapState({
+           // atencion: state => state.cqx.atencion.data,
             atencion: (state) => state.cqx.atencion.data,
+
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
-            emerHosp: (state) => state.cqx.atencion.atencion.EmerHosp,
+            emerHosp: (state) => state.cqx.atencion.data.EmerHosp,
         }),
 
         _estancias(){

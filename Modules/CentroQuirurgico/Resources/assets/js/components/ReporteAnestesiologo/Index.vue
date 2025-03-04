@@ -7,7 +7,7 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12">
-                    <v-sheet class="pa-4 rounded-lg" elevation="2" style="background-color: #ebbb1c;">
+                    <v-sheet class="pa-4 rounded-lg" elevation="2" style="background-color: #e2cf26;">
                         <v-row align="center">
                             <!-- Título centrado -->
                             <v-col cols="11" class="text-center">
@@ -17,11 +17,7 @@
                             <v-col cols="1" class="d-flex justify-end">
                                 <Recetas ref="Recetas" />
                                 <SignoVital ref="SignoVital" />
-                              
-                             
-                               
                             </v-col>
-                            
                         </v-row>
                     </v-sheet>
                 </v-col>
@@ -34,11 +30,32 @@
                                 <span class="text-h6 font-family: Roboto, sans-serif">PRE OPERATORIO</span>
                                 <v-divider class="mt-2"></v-divider> <!-- Línea separadora -->
                             </v-col>
-                      
+
                             <v-col cols="12 " class="pt-0">
-                                <PreOperatoerio :form="form" :IdCuenta="atencion.IdCuenta" formKey="Diagnosticos" />
-                                <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
-                                    v-html="form.errors.get('Diagnosticos')"></div>
+                                <PreOperatoerio :form="form" :IdCuenta="atencion.IdCuenta" formKey="PreOperatoerio" />
+                                <div class="red--text text-caption ml-3" v-if="form.errors.has('PreOperatoerio')"
+                                    v-html="form.errors.get('PreOperatoerio')"></div>
+                            </v-col>
+                            <v-col cols="12" class="pt-0">
+                                <TriajeEvolucion :triaje="signosVitales" />
+                                <!-- <v-bottom-navigation dense v-model="btnNav" color="primary">
+                                    <template v-for="(menu, key) in menus">
+                                        <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
+                                            @click="navigateTo(menu.name)">
+                                            <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.title }}</span>
+                                            <v-icon>{{ menu.icon }}</v-icon>
+                                        </v-btn>
+
+                                        <v-tooltip :key="`tooltop-${key}`" bottom v-else>
+                                            <template v-slot:activator="{ on, attrs }">
+                                                <v-btn v-bind="attrs" v-on="on" @click="navigateTo(menu.name)">
+                                                    <v-icon>{{ menu.icon }}</v-icon>
+                                                </v-btn>
+                                            </template>
+                                            <span>{{ menu.title }}</span>
+                                        </v-tooltip>
+                                    </template>
+                                </v-bottom-navigation> -->
                             </v-col>
 
 
@@ -111,35 +128,33 @@
                                     <v-sheet class="pa-4  " elevation="2"
                                         style="background-color: white; max-width: 750px; margin: auto; padding: 16px; height: 430px;">
                                         <v-row align="center">
-                                            <!-- Diagnosticos -->
-                                            <v-col cols="12 "  sm="6" class="pt-0">
+                                            <!-- Cirujanos -->
+                                            <v-col cols="12 " sm="6" class="pt-0">
                                                 <Cirujanos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                    formKey="Diagnosticos" />
+                                                    formKey="Cirujanos" />
                                                 <div class="red--text text-caption ml-3"
-                                                    v-if="form.errors.has('Diagnosticos')"
-                                                    v-html="form.errors.get('Diagnosticos')"></div>
+                                                    v-if="form.errors.has('Cirujanos')"
+                                                    v-html="form.errors.get('Cirujanos')"></div>
                                             </v-col>
-
-                                            <v-col cols="12 "  sm="6" class="pt-0">
+                                            <!-- Anestesiologos -->
+                                            <v-col cols="12 " sm="6" class="pt-0">
                                                 <Anestesiologos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                    formKey="Diagnosticos" />
+                                                    formKey="Anestesiologos" />
                                                 <div class="red--text text-caption ml-3"
-                                                    v-if="form.errors.has('Diagnosticos')"
-                                                    v-html="form.errors.get('Diagnosticos')"></div>
+                                                    v-if="form.errors.has('Anestesiologos')"
+                                                    v-html="form.errors.get('Anestesiologos')"></div>
                                             </v-col>
-                                            <v-col cols="12 "  class="pt-0">
-                                                <Enfermeras :form="form" :IdCuenta="atencion.IdCuenta"
-                                                    formKey="Diagnosticos" />
+                                            <v-col cols="12 " class="pt-0">
+                                                <Enfermeras :form="form" 
+                                                    formKey="Enfermeras" />
                                                 <div class="red--text text-caption ml-3"
-                                                    v-if="form.errors.has('Diagnosticos')"
-                                                    v-html="form.errors.get('Diagnosticos')"></div>
+                                                    v-if="form.errors.has('Enfermeras')"
+                                                    v-html="form.errors.get('Enfermeras')"></div>
                                             </v-col>
-                                            <v-col cols="12 "  class="pt-0">
-                                                <Tecn :form="form" :IdCuenta="atencion.IdCuenta"
-                                                    formKey="Diagnosticos" />
-                                                <div class="red--text text-caption ml-3"
-                                                    v-if="form.errors.has('Diagnosticos')"
-                                                    v-html="form.errors.get('Diagnosticos')"></div>
+                                            <v-col cols="12 " class="pt-0">
+                                                <Tecnicos :form="form"  formKey="Tecnicos" />
+                                                <div class="red--text text-caption ml-3" v-if="form.errors.has('Tecnicos')"
+                                                    v-html="form.errors.get('Tecnicos')"></div>
                                             </v-col>
 
                                         </v-row>
@@ -343,16 +358,18 @@ import Diagnosticos from './Diagnosticos.vue'
 import Procedimientos from './Procedimientos.vue'
 import Drenajes from './Drenajes.vue'
 import PreOperatoerio from '../ReporteAnestesiologo/PreOperatorio.vue'
-import NotaIngreso from '../ReporteAnestesiologo/NotaIngreso.vue'
-import Cirujanos from '../ReporteCirujano/Cirujano.vue'
-import Anestesiologos from '../ReporteCirujano/Anestesiologo.vue'
-import Enfermeras from '../ReporteCirujano/Enfermeros.vue'
-import Tecn from '../ReporteCirujano/TecEnfermeros.vue'
+import NotaIngreso from  '../../views/atencion/notas.vue'
+import Cirujanos from  '../ReporteAnestesiologo/Cirujano.vue'
+import Anestesiologos from '../ReporteAnestesiologo/Anestesiologo.vue'
+ import Enfermeras from  '../ReporteAnestesiologo/Enfermeros.vue'
+ import Tecnicos from   '../ReporteAnestesiologo//TecEnfermeros.vue'
 import SignoVital from '../../components/ReporteAnestesiologo/SignoVitalForm.vue'
-import Recetas from '../../components/ReporteAnestesiologo/Recetas.vue'
+import Recetas from  '../../components/ReporteAnestesiologo/RecetasMed.vue'
+import TriajeEvolucion from  '../../../../../../Emergencia/Resources/assets/js/components/Evolucion/TriajeEvolucion.vue'
 
 
-import { mapState } from 'vuex'
+
+import { mapState,mapGetters } from 'vuex'
 export default {
     components: {
         Diagnosticos,
@@ -360,13 +377,13 @@ export default {
         PreOperatoerio,
         NotaIngreso,
         Drenajes,
-        Diagnosticos,
         Cirujanos,
         Anestesiologos,
         Enfermeras,
         SignoVital,
         Recetas,
-        Tecn
+        Tecnicos,
+        TriajeEvolucion
 
     },
 
@@ -405,6 +422,10 @@ export default {
 
                 Grafica: null,
                 Balance: null,
+                Procedimientos: [],
+                Diagnosticos: [],
+                Enfermeras: [],
+                Tecnicos: [],
             }),
         }
     },
@@ -421,13 +442,20 @@ export default {
             destinosPaciente: state => state.cqx.meta.destinosPaciente,
             servicios: state => state.repo.maestras.servicios,
 
+            evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
+
+
             
             atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+            readonly() {
+            return ['delete', 'show'].includes(this.action)
+        }
 
 
         }),
+     
 
         serviciosHos() {
             return this.servicios.filter(x => x.IdTipoServicio==3)
@@ -438,6 +466,11 @@ export default {
                 this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia);
             }
             return (this.estanciasX || []).filter(estancia => estancia.TieneSignos > 0);
+        },
+        signosVitales() {
+            console.log("Evoluciones en Centro Quirúrgico:", this.evoluciones); // <- Ver si hay datos
+            const evolucion = this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {};
+            return evolucion.SignoVital;
         }
     },
 
@@ -463,6 +496,7 @@ export default {
             immediate: true
         }
     },
+    
 
     methods: {
         goReport() {
@@ -489,6 +523,17 @@ export default {
             let IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion
             const path = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}`
             window.open(path, '_blank')
+        },
+        
+        navigateTo(name) {
+            const routeName = `emer.atencion.evolucion.${name}`
+
+            const currentRoute = this.$router.currentRoute
+            // Comprueba si la ruta a la que intentas navegar es diferente de la ruta actual
+            if (currentRoute.name !== routeName) {
+                // Utiliza router.replace en lugar de router.push
+                this.$router.replace({ name: routeName })
+            }
         },
 
         deleteUploadGrafica() {

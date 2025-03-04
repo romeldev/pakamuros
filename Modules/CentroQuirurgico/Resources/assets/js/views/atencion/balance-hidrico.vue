@@ -4,7 +4,7 @@
 
 <script>
 import BalanceHidrico from  '../../components/BalanceHidrico/Index.vue'
-import {mapState} from 'vuex'
+import {mapState} from  'vuex'
 
 export default {
     components: {
@@ -15,14 +15,10 @@ export default {
         ...mapState({
             atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
-            emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+            emerHosp: (state) => state.cqx.atencion.data.EmerHosp,
         }),
     },
-    methods: {
-       
 
-       
-    }
 }
 </script>
 

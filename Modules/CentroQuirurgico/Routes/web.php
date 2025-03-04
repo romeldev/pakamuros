@@ -48,7 +48,17 @@ Route::prefix('cqx')->group(function () {
     Route::get('/programaciones/buscar/cuentas', [ProgramacionController::class, 'buscarCuentas']);
     Route::get('/programaciones/buscar/solicitudes-sop', [ProgramacionController::class, 'buscarSolicitudesSop']);
     Route::get('/programaciones/generar/reporte', [ProgramacionController::class, 'generarReporte']);
-    
+
+
+    // Route::post('detener-duplicacion/{id}', 'SignoVitalController@detenerDuplicacion');
+    // Route::post('iniciar-duplicacion/{id}', 'SignoVitalController@iniciarDuplicacion');
+    // Route::post('ejecutar-duplicacion/{id}', 'SignoVitalController@ejecutarDuplicacion');
+    Route::post('iniciar-duplicacion', 'SignoVitalController@iniciarDuplicacion');
+    Route::post('ejecutar-duplicacion', 'SignoVitalController@duplicarUltimoRegistro');
+    Route::post('detener-duplicacion', 'SignoVitalController@finalizarDuplicacion');
+
+
+
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
     ]);

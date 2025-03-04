@@ -29,6 +29,9 @@ Route::prefix('common')->group(function() {
     Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
     Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@formatoIndicaciones');
     Route::get('/receta-farms/{recetaFarm}/receta', 'RecetaFarmController@receta');
+    //Route::post('/receta-farms/medicamentos', 'RecetaFarmController@registrarMedicamentos');
+    Route::apiResource('/receta-quirurgico', 'RecetaQuirurgicoController');
+
 
     Route::get('/receta-psico/{codigo}', 'RecetaFarmController@reporteRecetaPsico');
 
@@ -61,11 +64,15 @@ Route::prefix('common')->group(function() {
     Route::get('/select/departamentos', 'SelectController@departamentos');
     Route::get('/select/procedimientos', 'SelectController@procedimientos');
     Route::get('/search/{func}', 'SearchController@index');
+
     Route::post('/search/consultaSis', 'SearchController@consultaSis');
     Route::post('/search/consultaReniec', 'SearchController@consultaReniec');
     Route::post('/search/colegio-medico', 'SearchController@colegioMedico');
 
     Route::get('/search/diagnosticos', 'SearchController@diagnosticos');
+    Route::get('/search/recetas', 'SearchController@recetas');//se agrego
+    Route::get('/search/enfermeros', 'SearchController@enfermeros');//se agrego
+
 
 
 

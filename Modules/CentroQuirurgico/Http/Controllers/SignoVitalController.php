@@ -2,14 +2,17 @@
 
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
-use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use App\Jobs\DuplicarSignoVitalJob;
 use Illuminate\Support\Facades\Validator;
-use Modules\CentroQuirurgico\Http\Resources\SignoVitalResource;
-use Modules\CentroQuirurgico\Http\Requests\SignoVitalRequest;
 use Modules\CentroQuirurgico\Models\SignoVital;
+use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use Modules\CentroQuirurgico\Http\Requests\SignoVitalRequest;
+use Modules\CentroQuirurgico\Http\Resources\SignoVitalResource;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Bus;
 
 class SignoVitalController extends Controller
 {
@@ -19,7 +22,7 @@ class SignoVitalController extends Controller
             'IdAtencion' => 'required|integer',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
-        $data = SignoVital::whereIn('IdAtencion', [$request->IdAtencion,$request->IdEmerHosp])
+        $data = SignoVital::whereIn('IdAtencion', [$request->IdAtencion, $request->IdEmerHosp])
             ->with(['Responsable'])
             ->orderBy('Fecha', 'desc')
             ->get();
@@ -67,9 +70,75 @@ class SignoVitalController extends Controller
             $deleted = $signoVital->deleteData();
             // return response()->json([ 'deleted' => $deleted ]);
             DB::connection()->commit();
-            return response()->json([ 'deleted' => $deleted ]);
+            return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+    public function iniciarDuplicacion()
+    {
+        DB::connection('sigh')->beginTransaction();
+
+        try {
+            // Obtener el último registro
+            $ultimoRegistro = SignoVital::latest('IdSignoVital')->first();
+
+            if ($ultimoRegistro) {
+                // Actualizar la fecha de registro (opcional, si es necesario)
+                $ultimoRegistro->FechaCreacion = now();
+                $ultimoRegistro->save();
+            }
+
+            DB::connection('sigh')->commit();
+            return response()->json(['message' => 'Duplicación iniciada']);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function finalizarDuplicacion()
+    {
+        DB::connection('sigh')->beginTransaction();
+
+        try {
+            // Obtener el último registro
+            $ultimoRegistro = SignoVital::latest('IdSignoVital')->first();
+
+            if ($ultimoRegistro) {
+                // Detener la duplicación (opcional, si es necesario)
+                $ultimoRegistro->FechaCreacion = now();
+                $ultimoRegistro->save();
+            }
+
+            DB::connection('sigh')->commit();
+            return response()->json(['message' => 'Duplicación detenida']);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function duplicarUltimoRegistro()
+    {
+        DB::connection('sigh')->beginTransaction();
+
+        try {
+            // Obtener el último registro (el de IdPrueba más alto)
+            $ultimoRegistro = SignoVital::latest('IdSignoVital')->first();
+
+            if ($ultimoRegistro) {
+                // Duplicar el registro
+                $nuevoRegistro = $ultimoRegistro->replicate();
+                $nuevoRegistro->FechaCreacion = now(); // Actualizar la fecha de registro
+                $nuevoRegistro->save();
+            }
+
+            DB::connection('sigh')->commit();
+            return response()->json($nuevoRegistro);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }

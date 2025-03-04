@@ -4,6 +4,8 @@
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
+                <!-- {{ Atencion.IdAtencion }} -->
+           
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -121,22 +123,79 @@
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             type="datetime-local"
-                            label="Fecha"
+                            label="Fecha" 
                             v-model="form.Fecha"
                             hide-details="auto"
                             :error="form.errors.has('Fecha')"
                             :error-messages="form.errors.get('Fecha')"
                         ></v-text-field>
                     </v-col>
+          
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             type="tel"
-                            label="PAB"
-                            v-model="form.Pab"
+                            label="EKG"
+                            v-model="form.Ekg"
                             hide-details="auto"
-                            :error="form.errors.has('Pab')"
-                            :error-messages="form.errors.get('Pab')"
-                            suffix="cm"
+                            :error="form.errors.has('Ekg')"
+                            :error-messages="form.errors.get('Ekg')"
+                            suffix="mV"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="4">
+                        <v-autocomplete 
+                            dense outlined
+                            :items="meta.tiposRespiracion"
+                            label="T. Respiración"
+                            v-model="form.IdTipoRespiracion"
+                            hide-details="auto"
+                            :error="form.errors.has('IdTipoRespiracion')"
+                            :error-messages="form.errors.get('IdTipoRespiracion')"
+                            :readonly="readonly"
+                        ></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="tel"
+                            label="PAM"
+                            v-model="form.Pam"
+                            hide-details="auto"
+                            :error="form.errors.has('Pam')"
+                            :error-messages="form.errors.get('Pam')"
+                            suffix=""
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="tel"
+                            label="CO2"
+                            v-model="form.Co2"
+                            hide-details="auto"
+                            :error="form.errors.has('Co2')"
+                            :error-messages="form.errors.get('Co2')"
+                            suffix=""
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="tel"
+                            label="PVC"
+                            v-model="form.Pvc"
+                            hide-details="auto"
+                            :error="form.errors.has('Pvc')"
+                            :error-messages="form.errors.get('Pvc')"
+                            suffix=""
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="tel"
+                            label="BISS"
+                            v-model="form.Biss"
+                            hide-details="auto"
+                            :error="form.errors.has('Biss')"
+                            :error-messages="form.errors.get('Biss')"
+                            suffix=""
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -171,10 +230,16 @@
 import {mapState} from 'vuex'
 
 export default {
+    props: {
+        atencion: { type: Object, default: () => { } },
+        IdAtencion: { type: Number },
+        Atencion: { type: Object },
+        readMode: { type: Boolean, default: false },
+    },
     data() {
         return {
             icon: 'mdi-heart-pulse',
-            title: 'SIGNOS VITALES',
+            title: 'DATOS MONITOREO',
             dialog: false,
             saving: false,
             loading: false,
@@ -194,8 +259,19 @@ export default {
                 PresionDiastolica: null,
                 Fecha: null,
                 IdEstancia:null,
-                Pab:null,
+                Ekg: null, // se agrego
+                IdTipoRespiracion: null, // se agrego
+                Pam: null,// se agrego
+                Co2: null,// se agrego
+                Pvc: null,// se agrego
+                Biss: null, //se agrego
             }),
+            meta: {
+               
+                tiposRespiracion: [],
+            },
+            loadingMeta: false,
+            loadedMeta: false,
 
             index: null,
             action: null,
@@ -215,8 +291,14 @@ export default {
     },
 
     computed: {
+        
         ...mapState({
             triajeValoresNormales: state => state.repo.maestras.triajeValoresNormales,
+            atencion: (state) => state.cqx.atencion.data,
+
+            estancia: (state) => state.cqx.atencion.atencion?.EstanciaActual || {},
+            estancias: (state) => state.cqx.atencion.atencion.Estancias,
+            emerHosp: (state) => state.cqx.atencion.atencion.EmerHosp,
         }),
 
         edadDias() {
@@ -267,6 +349,8 @@ export default {
     },
 
     methods: {
+
+  
         rangeStr(vn) {
             let range = this.rangeArr(vn)
 
@@ -299,6 +383,7 @@ export default {
             this.dialog = true
             this.action = action
             this.ingreso = ingreso
+            if(!this.loadedMeta) this.getMeta()
             if(action==='create'){
                 this.form.IdAtencion = item.IdAtencion
                 this.form.Peso = item.Peso
@@ -351,6 +436,26 @@ export default {
                 this.saving = false
             }
         },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaTiposRespiracionForm',
+                }
+                const { data } = await this.form.get('/cqx/common', { params });
+                this.meta = data
+                //  this.filteredCondiciones = this.meta.CondicionLaboral
+                this.loadedMeta = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
+            }
+        }
+
+
+
     }
 }
 </script>

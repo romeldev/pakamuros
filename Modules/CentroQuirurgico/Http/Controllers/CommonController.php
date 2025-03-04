@@ -2,35 +2,40 @@
 
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
-use App\Models\Admision\TipoEdad;
-use App\Models\Configuracion\FactCatalogoServicios;
+use App\User;
 use App\Models\Paciente;
 use App\Models\Servicio;
-use App\SIGH\Models\Common\Diagnostico;
-use App\User;
 use Illuminate\Http\Request;
+use App\Models\Admision\TipoEdad;
 use Illuminate\Routing\Controller;
+use App\SIGH\Models\Maestra\RecetaVia;
+use Modules\CentroQuirurgico\Models\TiposRespiracion;
+use Modules\Common\Models\Consultorio;
+use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\FarmAlmacen;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use Modules\Maestro\Models\TipoServicio;
 use Illuminate\Support\Facades\Validator;
-use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
-use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
-use Modules\CentroQuirurgico\Models\Complicacion;
-use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
-use Modules\CentroQuirurgico\Models\DestinoPaciente;
-use Modules\CentroQuirurgico\Models\Programacion;
-use Modules\CentroQuirurgico\Models\RQCargaLab;
-use Modules\CentroQuirurgico\Models\RQPlanAnestesico;
 use Modules\CentroQuirurgico\Models\Sala;
+use Modules\CentroQuirurgico\Models\Turno;
+use App\SIGH\Models\Maestra\RecetaFrecuencia;
+use Modules\CentroQuirurgico\Models\RQCargaLab;
 use Modules\CentroQuirurgico\Models\SOPPEstado;
+use Modules\Common\Models\CatalogoEspecialidad;
+use Modules\CentroQuirurgico\Models\TipoDrenaje;
+use Modules\CentroQuirurgico\Models\Complicacion;
+use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
 use Modules\CentroQuirurgico\Models\TipoAnestesia;
-use Modules\CentroQuirurgico\Models\TipoComplicacion;
-use Modules\CentroQuirurgico\Models\TipoDrenaje;
-use Modules\CentroQuirurgico\Models\TipoRecuentoGasa;
-use Modules\CentroQuirurgico\Models\Turno;
-use Modules\Common\Models\CatalogoEspecialidad;
-use Modules\Common\Models\Consultorio;
 use Modules\Laboratorio\Models\v1\ExamenPlantilla;
-use Modules\Maestro\Models\TipoServicio;
+use App\Models\Configuracion\FactCatalogoServicios;
+use Modules\CentroQuirurgico\Models\DestinoPaciente;
+use Modules\CentroQuirurgico\Models\RQPlanAnestesico;
+use Modules\CentroQuirurgico\Models\TipoComplicacion;
+use Modules\CentroQuirurgico\Models\TipoRecuentoGasa;
+use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
+use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
+use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
 
 class CommonController extends Controller
 {
@@ -386,4 +391,22 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+    public function getMetaFormRecetas($request)
+    {
+        $data['vias'] = RecetaVia::displaySelect();
+        $data['dosis'] = RecetaDosis::displaySelect();
+        $data['frecuencias'] = RecetaFrecuencia::all();
+        $data['farmacias'] = FarmAlmacen::where('idTipoLocales', 'F')
+            ->where('idEstado', 1)
+            ->where('descripcion', 'like', 'FARMACIA%')
+            ->displaySelect();
+
+        return response()->json($data);
+    }
+
+    private function getMetaTiposRespiracionForm(Request $request)
+    {
+        $meta['tiposRespiracion'] = TiposRespiracion::displaySelect();
+        return response()->json($meta);
+    }
 }

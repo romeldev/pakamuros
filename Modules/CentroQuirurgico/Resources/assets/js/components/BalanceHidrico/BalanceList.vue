@@ -85,6 +85,7 @@
 
 <script>
 
+
 export default {
     props: {
         IdAtencion: { type: Number },
@@ -98,9 +99,10 @@ export default {
     data() {
         return {
             icon: 'mdi-scale-balance',
-            title: 'Balance Hídrico',
+            title: 'Balance Hídricoo',
             loading: false,
             apiResource: `/cqx/bHidrico`,
+            
 
             headers: [
                 { text: 'ID', value: 'IdBalanceHidrico' },
@@ -149,7 +151,7 @@ export default {
                 this.loading = true
                 const params = {
                     IdAtencion: this.IdAtencion,
-                  //  IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
+                    IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data

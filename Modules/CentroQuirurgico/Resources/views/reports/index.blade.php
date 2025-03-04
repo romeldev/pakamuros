@@ -246,6 +246,16 @@
             <tr><td colspan="30" class="cell-break"></td></tr>
             <!-- FECHA -->
             <tr>
+                <td class="cell" colspan="9">Medicamentos</td>
+                <td class="cell" colspan="3">Dosis</td>
+                <td class="cell" colspan="3">Dosis</td>
+                <td class="cell" colspan="3">Dosis</td>
+                <td class="cell" colspan="3">Dosis</td>
+                <td class="cell" colspan="3">Dosis</td>
+                <td class="cell" colspan="3">Dosis</td>
+                <td class="cell" colspan="3">Dosis</td>
+            </tr>
+            <tr>
                 <td class="cell" colspan="9">FECHA</td>
                 <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(0)->format('d/m/Y') }}</td>
                 <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(1)->format('d/m/Y') }}</td>

@@ -4,7 +4,10 @@ namespace Modules\CentroQuirurgico\Http\Resources;
 
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Common\Http\Resources\RecetaFarmResource;
+use Modules\ArchivoClinico\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
+
 
 class AtencionPCQXResource extends JsonResource
 {
@@ -39,6 +42,8 @@ class AtencionPCQXResource extends JsonResource
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
 
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
+            'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm), //se agrego
+            
 
 
             // PACIENTE

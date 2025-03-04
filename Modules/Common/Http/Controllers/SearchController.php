@@ -2,34 +2,39 @@
 
 namespace Modules\Common\Http\Controllers;
 
-use App\Services\ConsultaReniec;
-use App\Services\ConsultaSis;
 use App\Services\PkCenter;
-use App\SIGH\Models\Common\Diagnostico;
-use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
-use App\SIGH\Models\Maestra\CentroPoblado;
-use App\SIGH\Models\Maestra\Distrito;
-use App\SIGH\Models\Maestra\Establecimiento;
-use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
+use App\Services\ConsultaSis;
+use App\Services\ConsultaReniec;
 use Illuminate\Routing\Controller;
-use Modules\Common\Http\Requests\Search\ColegioMedicoRequest;
-use Modules\Common\Http\Requests\Search\ConsultaReniecRequest;
-use Modules\Common\Http\Requests\Search\ConsultaSisRequest;
-use Modules\Common\Http\Resources\Search\CentroPobladoResource;
-use Modules\Common\Http\Resources\Search\ConsultaPacienteReniecResource;
-use Modules\Common\Http\Resources\Search\CpmsResource;
-use Modules\Common\Http\Resources\Search\DiagnosticoResource;
-use Modules\Common\Http\Resources\Search\DistritoResource;
-use Modules\Common\Http\Resources\Search\EstablecimientoNoMinsaResource;
-use Modules\Common\Http\Resources\Search\EstablecimientoResource;
-use Modules\Common\Http\Resources\Search\PacienteResource;
-use Modules\Common\Http\Resources\Search\PreventivoResource;
-use Modules\Common\Http\Resources\Search\ServicioResource;
-use Modules\Facturacion\Models\CatalogoServicio;
+use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\Diagnostico;
 use Modules\SISPRO\Models\Maestra\Cpms;
+use App\SIGH\Models\Maestra\CentroPoblado;
+use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\SISPRO\Models\Maestra\Preventivo;
+use Modules\Facturacion\Models\CatalogoServicio;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
+use Modules\Common\Http\Resources\RecetaFarmResource;
+use Modules\Common\Http\Resources\Search\CpmsResource;
+use Modules\Common\Http\Resources\Search\DistritoResource;
+use Modules\Common\Http\Resources\Search\EmpleadoResource;
+use Modules\Common\Http\Resources\Search\PacienteResource;
+use Modules\Common\Http\Resources\Search\ServicioResource;
+use Modules\Common\Http\Requests\Search\ConsultaSisRequest;
+use Modules\Common\Http\Resources\Search\PreventivoResource;
+use Modules\Common\Http\Requests\Search\ColegioMedicoRequest;
+use Modules\Common\Http\Resources\Search\DiagnosticoResource;
+use Modules\Common\Http\Requests\Search\ConsultaReniecRequest;
+use Modules\Common\Http\Resources\Search\CentroPobladoResource;
+use Modules\Common\Http\Resources\Search\EstablecimientoResource;
+use Modules\Common\Http\Resources\Search\ConsultaPacienteReniecResource;
+use Modules\Common\Http\Resources\Search\EstablecimientoNoMinsaResource;
+
 
 class SearchController extends Controller
 {
@@ -244,6 +249,18 @@ class SearchController extends Controller
 
         return DiagnosticoResource::collection($data);
     }
+    //se agrego
+    public function recetas(Request $request)
+    {
+        $data = RecetaFarm::query()
+            ->when($request->search, function($q, $value){
+                $q->where('idReceta', 'like', "%{$value}%")
+                    ->orWhere('idCuentaAtencion', 'like', "%{$value}%");
+            })
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return RecetaFarmResource::collection($data);
+    }
 
     public function servicios(Request $request)
     {
@@ -282,5 +299,21 @@ class SearchController extends Controller
 
         return ServicioResource::collection($data);
     }
-    //-----------------------------------------------------------------------------------------
+
+
+    //Se agrego
+    public function enfermeros(Request $request)
+    {
+        $data = Empleado::query()
+            ->where('IdTipoEmpleado', 19) // Filtrar solo enfermeros
+            ->when($request->search, function ($q, $value) {
+                $q->where('Nombres', 'like', "%{$value}%")
+                ->orWhere('ApellidoPaterno', 'like', "%{$value}%");
+            })
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return EmpleadoResource::collection($data);
+    }
+    
+    
 }

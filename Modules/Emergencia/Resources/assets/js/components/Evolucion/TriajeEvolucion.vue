@@ -44,7 +44,8 @@
 <script>
 export default {
     props: {
-        triaje: { type: Object, default: () => {} }
+        triaje: { type: Object, default: () => {} },
+        evoluciones: Array
     },
 
     data() {

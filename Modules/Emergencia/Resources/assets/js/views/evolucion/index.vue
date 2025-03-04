@@ -75,7 +75,7 @@
             <v-row>
                 <!-- Menu Evolucion -->
                 <v-col cols="12" class="pt-0">
-                    <TriajeEvolucion :triaje="signosVitales"/>
+                    <TriajeEvolucion  :evoluciones="evoluciones"  :triaje="signosVitales"/>
                     <v-bottom-navigation dense
                         v-model="btnNav"
                         color="primary"

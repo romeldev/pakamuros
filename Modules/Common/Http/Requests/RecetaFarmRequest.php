@@ -45,33 +45,33 @@ class RecetaFarmRequest extends FormRequest
         ];
 
 
-        foreach($this->Detalles as $key => $detalle)
-        {
-            $id = $detalle['IdItem'];
-            $tipoProducto = $detalle['TipoProducto'];
+        // foreach($this->Detalles as $key => $detalle)
+        // {
+        //     $id = $detalle['IdItem'];
+        //     $tipoProducto = $detalle['TipoProducto'];
 
-            $rules['Detalles.'.$key.'.TipoProducto'] = 'required';
-            $rules['Detalles.'.$key.'.IdItem'] = 'required';
-            $rules['Detalles.'.$key.'.Cantidad'] = 'required|integer|gt:0';
-            $rules['Detalles.'.$key.'.IdDiagnostico'] = 'required';
+        //     $rules['Detalles.'.$key.'.TipoProducto'] = 'required';
+        //     $rules['Detalles.'.$key.'.IdItem'] = 'required';
+        //     $rules['Detalles.'.$key.'.Cantidad'] = 'required|integer|gt:0';
+        //     $rules['Detalles.'.$key.'.IdDiagnostico'] = 'required';
 
-            if(!$this->RecetaInterna){
+        //     if(!$this->RecetaInterna){
                 
-                $rules['Detalles.'.$key.'.IdFrecuencia'] = 'required|integer';
-                // $rules['Detalles.'.$key.'.IdDosis'] = 'required|integer';
-                // $rules['Detalles.'.$key.'.Observaciones'] = 'required';
-                $rules['Detalles.'.$key.'.IdEstadoDetalle'] = 'required|integer';
+        //         $rules['Detalles.'.$key.'.IdFrecuencia'] = 'required|integer';
+        //         // $rules['Detalles.'.$key.'.IdDosis'] = 'required|integer';
+        //         // $rules['Detalles.'.$key.'.Observaciones'] = 'required';
+        //         $rules['Detalles.'.$key.'.IdEstadoDetalle'] = 'required|integer';
 
-                if($tipoProducto==0) { //medicamento
-                    $rules['Detalles.'.$key.'.IdVia'] = 'required|integer';
-                    $rules['Detalles.'.$key.'.DosisUnitaria'] = 'required|numeric|gt:0';
-                    $rules['Detalles.'.$key.'.UnidadMedida'] = 'required';
-                    // $rules['Detalles.'.$key.'.DuracionTratamiento'] = 'required';
-                }else if($tipoProducto==1){ // insumo
+        //         if($tipoProducto==0) { //medicamento
+        //             $rules['Detalles.'.$key.'.IdVia'] = 'required|integer';
+        //             $rules['Detalles.'.$key.'.DosisUnitaria'] = 'required|numeric|gt:0';
+        //             $rules['Detalles.'.$key.'.UnidadMedida'] = 'required';
+        //             // $rules['Detalles.'.$key.'.DuracionTratamiento'] = 'required';
+        //         }else if($tipoProducto==1){ // insumo
 
-                }
-            }
-        }
+        //         }
+        //     }
+        // }
 
         return $rules;
     }
