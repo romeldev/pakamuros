@@ -36,7 +36,7 @@
                 </v-card-text>
             </v-card>
         </v-col>
-        <PacienteVinculoForm ref="PacienteVinculoForm" :form="form" :documentos="documentos" />
+        <PacienteVinculoForm ref="PacienteVinculoForm" :form="form" :documentos="documentos" :vinculos="items" />
     </v-row>
 </template>
 

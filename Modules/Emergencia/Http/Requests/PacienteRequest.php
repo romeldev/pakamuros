@@ -8,8 +8,6 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Parametro;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
-use item;
 
 class PacienteRequest extends FormRequest
 {
@@ -85,7 +83,7 @@ class PacienteRequest extends FormRequest
             $rules['IdIdioma'] = 'required';
             if($this->email) $rules['Email'] = 'required|email';
 
-            $edad = $this->FechaNacimiento? Carbon::parse($this->FechaNacimiento)->age: 0;
+            //$edad = $this->FechaNacimiento? Carbon::parse($this->FechaNacimiento)->age: 0;
 
             /*if( ($edad < 18 && $this->IdDocIdentidad != "10") || ($this->IdDocIdentidad == "8" || $this->IdDocIdentidad == "9")) {
                 $rules['madreTipoDocumento'] = ['required'];
@@ -152,16 +150,6 @@ class PacienteRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
 
-                /*if ($this->has('Vinculos')) {
-                    $edad = $this->FechaNacimiento? Carbon::parse($this->FechaNacimiento)->age: 0;
-                    $existe = collect($this->Vinculos)->filter(function ($item) {
-                        return $item['IdParentesco'] == 2;
-                    })->filter(function($item){
-                        if((isset($item['Action']) && $item['Action'] != 'delete') || !isset($item['Action'])) return $item;
-                    })->first();
-                    if(!$existe && $edad < 18 )  $validator->errors()->add("Vinculos", 'Registrar datos de la Madre');
-                    
-                }*/
                 $this->validarVinculo($validator);
 
                 if( $errors = $this->autogeneradoUnico() ){

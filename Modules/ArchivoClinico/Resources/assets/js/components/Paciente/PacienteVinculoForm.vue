@@ -18,6 +18,18 @@
         </v-card-title>
         <v-card-text ref="form">
               <v-row class="mt-3">
+
+                <v-col cols="12" sm="6" md="4">
+                    <v-autocomplete dense
+                        :items="meta.parentescos"
+                        :label="`Parentesco`"
+                        v-model="formCrud.IdParentesco"
+                        hide-details="auto"
+                        @change="searchParentesco()"
+                        :error="formCrud.errors.has('IdParentesco')"
+                        :error-messages="formCrud.errors.get('IdParentesco')"
+                    ></v-autocomplete>
+                </v-col>
                 
                 <v-col cols="12" sm="6" md="4">
                     <v-select dense
@@ -25,6 +37,7 @@
                         :label="`Doc.Tipo`"
                         v-model="formCrud.IdTipoDoc"
                         hide-details="auto"
+                        :disabled="disabled"
                         :error="formCrud.errors.has('IdTipoDoc')"
                         :error-messages="formCrud.errors.get('IdTipoDoc')"
                     ></v-select>
@@ -37,6 +50,7 @@
                         v-model="formCrud.NroDocumento"
                         hide-details="auto"
                         append-icon="mdi-magnify"
+                        :disabled="disabled"
                         @click:append="buscarPersona()"
                         @keyup.enter="buscarPersona()"
                         :error="formCrud.errors.has('NroDocumento')"
@@ -51,6 +65,7 @@
                         label="Ap. Paterno"
                         v-model="formCrud.ApellidoPaterno"
                         hide-details="auto"
+                        :disabled="disabled"
                         :error="formCrud.errors.has('ApellidoPaterno')"
                         :error-messages="formCrud.errors.get('ApellidoPaterno')"
                     ></v-text-field>
@@ -61,30 +76,21 @@
                         label="Ap. Materno"
                         v-model="formCrud.ApellidoMaterno"
                         hide-details="auto"
+                        :disabled="disabled"
                         :error="formCrud.errors.has('ApellidoMaterno')"
                         :error-messages="formCrud.errors.get('ApellidoMaterno')"
                     ></v-text-field>
                 </v-col>
                 <!-- madrePrimerNombre -->
-                <v-col cols="12" sm="6" md="8">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense
                         label="Nombres"
                         v-model="formCrud.Nombres"
                         hide-details="auto"
+                        :disabled="disabled"
                         :error="formCrud.errors.has('Nombres')"
                         :error-messages="formCrud.errors.get('Nombres')"
                     ></v-text-field>
-                </v-col>
-
-                <v-col cols="12" sm="6" md="4">
-                    <v-autocomplete dense
-                        :items="meta.parentescos"
-                        :label="`Parentesco`"
-                        v-model="formCrud.IdParentesco"
-                        hide-details="auto"
-                        :error="formCrud.errors.has('IdParentesco')"
-                        :error-messages="formCrud.errors.get('IdParentesco')"
-                    ></v-autocomplete>
                 </v-col>
 
                 <v-col cols="12" sm="6" md="4">
@@ -93,6 +99,7 @@
                         :label="`Rol`"
                         v-model="formCrud.IdVinculoRol"
                         hide-details="auto"
+                        :disabled="disabled"
                         :error="formCrud.errors.has('IdVinculoRol')"
                         :error-messages="formCrud.errors.get('IdVinculoRol')"
                     ></v-select>
@@ -103,26 +110,29 @@
                         label="Teléfono"
                         v-model="formCrud.Telefono"
                         hide-details="auto"
+                        :disabled="disabled"
                         :error="formCrud.errors.has('Telefono')"
                         :error-messages="formCrud.errors.get('Telefono')"
                     ></v-text-field>
                 </v-col>
 
-                <v-col cols="12" sm="6" md="5">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense
                         label="Correo"
                         v-model="formCrud.Correo"
                         hide-details="auto"
+                        :disabled="disabled"
                         :error="formCrud.errors.has('Correo')"
                         :error-messages="formCrud.errors.get('Correo')"
                     ></v-text-field>
                 </v-col>
 
-                <v-col cols="12" sm="6" md="7">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense readonly
                         label="Distrito"
                         v-model="formCrud.Distrito"
                         hide-details="auto"
+                        :disabled="disabled"
                         :error="formCrud.errors.has('IdDistrito')"
                         :error-messages="formCrud.errors.get('IdDistrito')"
                         append-icon="mdi-magnify"
@@ -130,17 +140,18 @@
                     ></v-text-field>
                 </v-col>
 
-                <v-col cols="12" sm="12">
+                <v-col cols="12" sm="8">
                     <v-text-field dense
                         label="Direccion"
                         v-model="formCrud.Direccion"
                         hide-details="auto"
+                        :disabled="disabled"
                         :error="formCrud.errors.has('Direccion')"
                         :error-messages="formCrud.errors.get('Direccion')"
                     ></v-text-field>
                 </v-col>
   
-                <div class="col-sm-3">
+                <div class="col-sm-3 pt-0">
                   <v-switch dense
                     hide-details
                     color="success"
@@ -177,6 +188,7 @@ export default {
     props: {
         form: { type: Object },
         documentos: { type: Array, default: () => [] },
+        vinculos: { type: Array, default: () => [] },
     },
     components:{
        
@@ -226,13 +238,16 @@ export default {
                 parentescos: [],
             },
             loading: false,
+
+            ID_MADRE: 2,
+            ID_PADRE: 1,
         }
     },
 
     computed: {
 
         disabled(){
-            return true
+            return this.formCrud.IdParentesco == null 
         },
 
         parentesco(){
@@ -399,6 +414,20 @@ export default {
                 this.loading = false
             }
         },
+
+        searchParentesco(){
+            if ([this.ID_PADRE, this.ID_MADRE].includes(this.formCrud.IdParentesco)) {
+                const data = this.vinculos.sort((a, b) => a.IdParentesco - b.IdParentesco)
+                                            .find(item => item.IdParentesco == this.formCrud.IdParentesco)
+                if (data) {
+                    this.formCrud.fill(data)
+                }
+            }else{
+                const IdParentesco = this.formCrud.IdParentesco
+                this.formCrud.reset()
+                this.formCrud.IdParentesco = IdParentesco
+            } 
+        }
     }
 }
 </script>

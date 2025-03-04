@@ -283,7 +283,7 @@ class PacienteAdmin extends Paciente {
                         if($vinculo['Action'] == 'edit'){
                             $pacienteVinculo = PacienteVinculo::find($vinculo['IdPacienteVinculo']);
                             $pacienteVinculo->saveData($this->getObjetPcienteVinculo($vinculo));
-                        }else{
+                        }else if($vinculo['Action'] == 'create'){
                             $pacienteVinculo = new PacienteVinculo();
                             $pacienteVinculo->saveData($this->getObjetPcienteVinculo($vinculo));
                         }

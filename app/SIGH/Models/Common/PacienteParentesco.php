@@ -24,6 +24,7 @@ class PacienteParentesco extends ModelBase {
     const MADRE = 'Madre';
 
     const ID_MADRE = 2;
+    const ID_PADRE = 1;
 
     public function scopeDisplaySelect($builder)
     {
