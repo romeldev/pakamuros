@@ -45,6 +45,8 @@
 
     $controlPuerperio=$resultadoActividad('209');    
     $consejeriaIntegral=trim($resultadoActividad('013'))!==''?'X':'';
+
+    $controlPreNatal=$resultadoActividad('207');
    
 
     // dd($peso, $talla, $presion, $edadGestacional, $alturaUterina, $imc);
@@ -89,7 +91,7 @@
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark" style='font-weight: bold !important; padding: 1px;'>CPN (N°)</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">{{$controlPreNatal}}</td>
         <td colspan="4" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>EDAD GEST RN (SEM)</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="2" class="bbr bold dark" style='font-weight: bold !important; padding: 1px;'>CRED N°</td>

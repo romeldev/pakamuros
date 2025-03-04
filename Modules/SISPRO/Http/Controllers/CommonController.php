@@ -24,6 +24,7 @@ use Modules\SISPRO\Models\Maestra\TipoDocumento;
 use Modules\SISPRO\Models\Maestra\TipoPersonal;
 use Modules\SISPRO\Models\Maestra\TurnoIE;
 use Modules\SISPRO\Models\Periodo;
+use Modules\SISPRO\Models\Rc\Rc77;
 
 class CommonController extends Controller
 {
@@ -108,12 +109,20 @@ class CommonController extends Controller
                 $codigos = array_merge($codigos, $atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray());
             }
 
-            $data = Servicio::whereIn('IdServicio', $codigos)->get()->transform(function($item) {
+            $data['codigosPrestacionales'] = Servicio::whereIn('IdServicio', $codigos)->get()->transform(function($item) {
                 return [
                     'value' => $item->IdServicio,
                     'text' => $item->Descripcion,
                 ];
             });
+            $data['codigosPrestacionalesPreventivos'] = Rc77::whereIn('Codigo',$codigos)->displaySelect();
+
+            /*$data['codigosPrestacionalesPreventivos'] = Servicio::whereIn('IdServicio', $codigosPreventivos)->get()->transform(function($item) {
+                return [
+                    'value' => $item->IdServicio,
+                    'text' => $item->IdServicio.' - '.$item->Descripcion,
+                ];
+            });*/
         }
 
         return response()->json($data);
