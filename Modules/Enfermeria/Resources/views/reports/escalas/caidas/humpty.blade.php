@@ -24,27 +24,40 @@
         $fechaNacimiento = $escaladetalle->atencion->paciente->FechaNacimiento; // Fecha de nacimiento del paciente
         $edad = Carbon::parse($fechaNacimiento)->age; // Calcular la edad
 
+        $edadAnios = $fechaNacimiento->diffInYears($fecha);
+        $edadMeses = $fechaNacimiento->diffInMonths($fecha) % 12; // Meses restantes después de los años
+        $edadDias = $fechaNacimiento->diffInDays($fecha->copy()->subMonths($fechaNacimiento->diffInMonths($fecha))); // Días restantes después de los meses
+
+        // Construir la salida según la edad
+        if ($edadAnios > 0) {
+            $edadTexto = "{$edadAnios} años";
+            if ($edadMeses > 0) {
+                $edadTexto .= " y {$edadMeses} meses";
+            }
+        } elseif ($edadMeses > 0) {
+            $edadTexto = "{$edadMeses} meses";
+            if ($edadDias > 0) {
+                $edadTexto .= " y {$edadDias} días";
+            }
+        } else {
+            $edadTexto = "{$edadDias} días";
+        }
+
         $genero = $escaladetalle->atencion->paciente->IdTipoSexo;
 
         $puntajeEdad = 0;
         $puntajeGenero = 0;
 
-        switch ($edad) {
-            case ($edad < 3):
-                $puntajeEdad = 4;
-                break;
-            case ($edad >= 3 && $edad < 7):
-                $puntajeEdad = 3;
-                break;
-            case ($edad >= 7 && $edad < 13):
-                $puntajeEdad = 2;
-                break;
-            case ($edad >= 13):
-                $puntajeEdad = 1;
-                break;
-            default:
-                $puntajeEdad = 0; // Por si la edad no es válida
-                break;
+        if ($edad < 3 && $edad >= 0) {
+            $puntajeEdad = 4;
+        } elseif ($edad >= 3 && $edad < 7) {
+            $puntajeEdad = 3;
+        } elseif ($edad >= 7 && $edad < 13) {
+            $puntajeEdad = 2;
+        } elseif ($edad >= 13) {
+            $puntajeEdad = 1;
+        } else {
+            $puntajeEdad = 0; // Si la edad es inválida
         }
         // $puntajeHumpty = $escaladetalle->escalaDetalles->where('Puntaje')->first()->Puntaje;
 
@@ -82,7 +95,7 @@
             <td style="vertical-align: middle; border: 1px solid black;">{{ $escaladetalle->atencion->paciente->PrimerNombre }}
                 {{ $escaladetalle->atencion->paciente->SegundoNombre }} {{ $escaladetalle->atencion->paciente->TercerNombre }}
             </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black;">{{ $paciente->EdadText }}</td>
+            <td style="text-align: center; vertical-align: middle; border: 1px solid black;">{{ $edadTexto }}</td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black;">{{ $escaladetalle->atencion->CamaEgreso->Codigo  }}</td>
             <td style="text-align: center; vertical-align: middle; border: 1px solid black;">{{ $paciente->NumeroHistoria }}</td>
         </tr>
