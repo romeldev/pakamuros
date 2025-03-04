@@ -13,8 +13,6 @@ use Modules\Docencia\Http\Resources\ConsentimientoResource;
 use Modules\Docencia\Http\Resources\RepresentantePacienteResource;
 use Modules\Docencia\Models\Consentimiento;
 use App\SIGH\Models\Common\Auditoria;
-use App\SIGH\Models\Common\PacienteVinculo;
-use Modules\Emergencia\Http\Resources\PacienteVinculoResource;
 
 class ConsentimientoController extends Controller
 {

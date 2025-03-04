@@ -49,6 +49,7 @@ class Consentimiento extends ModelBase {
         'IdUsuarioModifica',
         'FechaRegistro',
         'FechaModifica',
+        'IdTipoConsentimiento',
 
         //revoca
         'TipoRepresentanteRev',
@@ -79,6 +80,7 @@ class Consentimiento extends ModelBase {
         'IdUsuarioModifica' => 'integer',
         'FechaRegistro' => 'date',
         'FechaModifica' => 'date',
+        'IdTipoConsentimiento' => 'integer',
 
         // revoca
         'TipoRepresentanteRev' => 'integer',
@@ -154,7 +156,8 @@ class Consentimiento extends ModelBase {
     }
 
     public function saveData($request)
-    {
+    {   
+        $this->IdTipoConsentimiento = $request->IdTipoConsentimiento;
         $this->IdAtencion = $request->IdAtencion;
         $this->IdServicio = $request->IdServicio;
         $this->IdPaciente = $request->IdPaciente;

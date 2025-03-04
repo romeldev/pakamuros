@@ -174,7 +174,7 @@
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('revocar', item, index)"  v-if="$user().IdMedico && !item.FechaRev">
+                            <v-list-item @click="clickCrud('revocar', item, index)"  ><!-- v-if="$user().IdMedico && !item.FechaRev" -->
                                 <v-list-item-title class="amber--text">
                                     <v-icon left color="amber">mdi-text-box-remove-outline</v-icon>
                                     Revocar

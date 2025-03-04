@@ -10,6 +10,7 @@ class ConsentimientoResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'IdTipoConsentimiento' => $this->IdTipoConsentimiento,
             'IdConsentimiento'  => $this->IdConsentimiento,
             'IdAtencion'   => $this->IdAtencion,
             'Cuenta'       => $this->Atencion->IdCuentaAtencion,

@@ -258,7 +258,7 @@ export default {
   data() {
     return {
       icon: "mdi-clipboard-check",
-      //title: "CONSENTIMIENTO",
+      title: "REGISTRAR CONSENTIMIENTO",
       apiResource: "/docencia/consentimiento",
       dialog: false,
       saving: false,
@@ -351,13 +351,9 @@ export default {
       else return this.meta.tiposRepresentante
     },
 
-    title(){
-      return this.meta.tiposConsentimiento.find(item => item.value == this.form.IdTipoConsentimiento)?.abreviatura
-    }
-
   },
   methods: {
-    async open({ action = "create", item = null, Cuenta=null, Type=null }) {
+    async open({ action = "create", item = null, Cuenta=null, IdTipoConsentimiento=null }) {
       this.form.clear()
       this.form.reset()
       this.dialog = true
@@ -368,7 +364,7 @@ export default {
       });
       this.form.Fecha = this.$moment().format('YYYY-MM-DD')
       this.form.Hora =  this.$moment().format('HH:mm')
-      this.form.Type = Type
+      this.form.IdTipoConsentimiento = IdTipoConsentimiento
       
       if(action!='create'){
         try{

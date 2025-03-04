@@ -25,6 +25,7 @@ class ConsentimientoRequest extends FormRequest
             'NroDocRepresentante' => 'required',
             'ApellidosNombreRepresentante' => 'required',
             'Autorizado' => 'required',
+            'IdTipoConsentimiento' => 'required',
 
         ];
         return $rules;

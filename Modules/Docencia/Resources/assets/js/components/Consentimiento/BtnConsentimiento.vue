@@ -5,7 +5,7 @@
                 :title="Title"
                 icon small
                 :color="Color" 
-                @click="$refs.Consentimiento.open({ Cuenta, Type})">
+                @click="$refs.Consentimiento.open({ Cuenta, IdTipoConsentimiento})">
                 <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
             </v-btn>
             Docencia
@@ -34,7 +34,7 @@
                 </v-list-item>
                 <v-list-item
                     :disabled="!$canItem('ConsentimientoDC', 'Agregar')"
-                    @click="$refs.Consentimiento.open({ Cuenta, Type})"
+                    @click="$refs.Consentimiento.open({ Cuenta, IdTipoConsentimiento})"
                 >
                     <v-list-item-title>
                         <v-icon>mdi-content-save-plus-outline</v-icon> Registrar
@@ -54,7 +54,7 @@ export default {
         Cuenta: { type: Number },
         Color: { type: String, default: '#f0f8ff'},
         Title: { type: String, default:'' },
-        Type: { type:Number},
+        IdTipoConsentimiento: { type:Number},
     },
 
     components:{
