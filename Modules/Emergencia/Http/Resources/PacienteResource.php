@@ -36,25 +36,7 @@ class PacienteResource extends JsonResource
             'NumeroArchivo' => $this->NumeroArchivo,
             'Imagen' => $this->Imagen,
             'Telefono' => $this->Telefono,
-            'Vinculos' => PacienteVinculoResource::collection($this->Vinculos),/*$this->Vinculos->map(function($item){
-                return [
-                    'IdVinculoRol' => $item->IdVinculoRol,
-                    "IdParentesco" => $item->IdParentesco,
-                    "IdTipoDoc" => $item->IdTipoDoc,
-                    "NroDocumento" => $item->NroDocumento,
-                    "ApellidoPaterno" => $item->ApellidoPaterno,
-                    "ApellidoMaterno" => $item->ApellidoMaterno,
-                    "Nombres" => $item->Nombre,
-                    "Telefono" => $item->Telefono,
-                    "Email" => $item->Email,
-                    "IdDistrito" => $item->IdDistrito,
-                    "Direccion" => $item->Direccion,
-                    "Distrito" => $item->Distrito,
-                    "Parentesco" => $item->parentesco->Descripcion,
-                    "Rol" => $item->rol->Descripcion,
-                    "ApellidosNombres" => $item->ApellidosNombres,
-                ];
-            }),*/
+            'Vinculos' => PacienteVinculoResource::collection($this->Vinculos),
         ];
     }
 }
