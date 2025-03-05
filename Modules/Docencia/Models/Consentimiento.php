@@ -155,6 +155,11 @@ class Consentimiento extends ModelBase {
         return $this->belongsTo(Empleado::class, 'IdUsuarioModifica', 'IdEmpleado');
     }
 
+    public function tipoConsentimiento()
+    {
+        return $this->belongsTo(TipoConsentimiento::class, 'IdTipoConsentimiento', 'Id');
+    }
+
     public function saveData($request)
     {   
         $this->IdTipoConsentimiento = $request->IdTipoConsentimiento;
@@ -171,10 +176,13 @@ class Consentimiento extends ModelBase {
         $this->IdTipoDocRepresentante = $request->IdTipoDocRepresentante;
         $this->NroDocRepresentante = $request->NroDocRepresentante;
         $this->ApellidosNombreRepresentante = $request->ApellidosNombreRepresentante;
-        $this->Autorizado = $request->Autorizado;
-        $this->Video = $request->Video;
-        $this->Audio = $request->Audio;
-        $this->Foto = $request->Foto;
+        if($this->IdTipoConsentimiento == TipoConsentimiento::DOCENCIA){
+            $this->Autorizado = $request->Autorizado;
+            $this->Video = $request->Video;
+            $this->Audio = $request->Audio;
+            $this->Foto = $request->Foto;
+        }else $this->Autorizado = true;
+        
         if($this->IdConsentimiento){
             $this->IdUsuarioModifica = userId();
             $this->FechaModifica = now();
@@ -196,6 +204,7 @@ class Consentimiento extends ModelBase {
         $this->IdUsuarioRev = userId();
         $this->FechaRev = now();
         $this->HoraRev = now()->format('H:i');
+        $this->Autorizado = false;
         $this->save();
 
         return $this;

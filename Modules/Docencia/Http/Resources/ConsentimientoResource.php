@@ -36,6 +36,7 @@ class ConsentimientoResource extends JsonResource
             'UserAbrev' => $this->UsuarioRegistra->UserAbrev,
             'UsuarioModifica' => $this->UsuarioModifica->ApellidosNombres ?? null,
             'FechaNacimiento' => $this->Paciente->FechaNacimiento,
+            'TipoConsentimiento' => $this->TipoConsentimiento->Abreviatura,
 
             //revoca
             'TipoRepresentanteRev' => $this->TipoRepresentanteRev,

@@ -18,6 +18,7 @@ class ConsentimientoAtencionResource  extends JsonResource
             'IdUsuario' => $this->IdUsuario,
             'UsuarioRegistra' => $this->UsuarioRegistra->ApellidosNombres ?? null,
             'UserAbrev' => $this->UsuarioRegistra->UserAbrev,
+            'TipoConsentimiento' => $this->TipoConsentimiento,
             //'UsuarioModifica' => $this->UsuarioModifica->ApellidosNombres ?? null,
 
         ];

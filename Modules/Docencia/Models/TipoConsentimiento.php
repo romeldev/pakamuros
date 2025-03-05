@@ -24,6 +24,9 @@ class TipoConsentimiento extends ModelBase {
 
     ];
 
+    CONST DOCENCIA = 1;
+    CONST INFORMACION_GENERAL = 2;
+
 
     public function scopeDisplaySelect($builder){
         return $builder->get()->transform(function ($item) {

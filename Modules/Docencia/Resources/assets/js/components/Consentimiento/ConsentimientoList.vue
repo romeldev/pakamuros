@@ -174,7 +174,7 @@
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('revocar', item, index)"  ><!-- v-if="$user().IdMedico && !item.FechaRev" -->
+                            <v-list-item @click="clickCrud('revocar', item, index)" v-if="!item.FechaRev && item.IdConsentimiento == ID_DOCENCIA"  ><!-- v-if="$user().IdMedico && !item.FechaRev" -->
                                 <v-list-item-title class="amber--text">
                                     <v-icon left color="amber">mdi-text-box-remove-outline</v-icon>
                                     Revocar
@@ -224,7 +224,7 @@ export default {
   data() {
       return {
           icon: 'mdi-text-box-check-outline',
-          title: 'CONSENTIMIENTOS - DOCENCIA',
+          title: 'CONSENTIMIENTOS',
           loading: false,
           apiResource: '/docencia/consentimiento',
 
@@ -253,11 +253,12 @@ export default {
           headers: [
               { text: 'Cuenta', value: 'Cuenta' },
               { text: 'Fecha', value: 'Fecha' },
+              { text: 'Tipo', value: 'TipoConsentimiento' },
               { text: 'Consultorio', value: 'Servicio' },
               { text: 'Paciente', value: 'Paciente' },
               { text: 'Autorizado', value: 'Autorizado' },
               { text: 'Personal que Registra', value: 'UsuarioRegistra' },
-              { text: 'Personal que Revoca', value: 'UsuarioRevoca' },
+              //{ text: 'Personal que Revoca', value: 'UsuarioRevoca' },
             
               { text: '', value: 'actions', width: 100, align: 'center' },
           ],
@@ -286,6 +287,7 @@ export default {
               especialidades: [],
           },
           isSending: false,
+          ID_DOCENCIA: 1,
 
       }
   },

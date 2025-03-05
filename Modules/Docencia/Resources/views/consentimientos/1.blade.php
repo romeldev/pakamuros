@@ -26,7 +26,7 @@
 <body>
     {{-- TITULO --}}
     <div class="text-center">
-        <h3>{{ $title }}</h3>
+        <h3>{{ $consentimiento->TipoConsentimiento->Descripcion }}</h3>
     </div>
     <div class="text-justify text-size">
         Señor (a) {{ $consentimiento->Paciente->ApellidosNombres}} Buenos días (tardes-noches); usted viene a este Establecimiento de Salud para recibir atenciones sanitarias, las mismas que serán brindadas por un

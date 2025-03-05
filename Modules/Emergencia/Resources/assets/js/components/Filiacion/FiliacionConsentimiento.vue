@@ -6,26 +6,51 @@
                     <tr>
                         <th class="text-center" colspan="2">
                             {{ title }}
+                            <v-btn :disabled="!$canItem('ConsentimientoDC', 'Agregar')" icon small color="primary" rounded
+                                @click="$refs.Consentimiento.open({ Cuenta:atencion.IdCuenta })"
+                                >
+                                <v-icon left>mdi-plus</v-icon>
+                            </v-btn>
                         </th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>
+                        <td style="display: flex; gap: 8px;">
+                            <template v-for="(item, index) in items" :key="index" >
+                                <v-btn 
+                                    :title="item.TipoConsentimiento.Abreviatura"
+                                    icon small
+                                    @click="$refs.Consentimiento.open({ Cuenta, IdTipoConsentimiento})">
+                                    <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
+                                </v-btn>
+                                {{ item.TipoConsentimiento.Abreviatura }}
+                            </template>
+                            
+                            <!--BtnConsentimiento class="mr-2" 
+                                :Cuenta="atencion.IdCuenta"
+                                Title="Docencia"
+                                Color="#000000"
+                                :IdTipoConsentimiento="1" 
+                                />
                             <BtnConsentimiento class="mr-2" 
                                 :Cuenta="atencion.IdCuenta"
-                                Title="Consentimiento Docencia"
-                                Color="#000000" />
+                                Title="Información General"
+                                Color="#000000"
+                                :IdTipoConsentimiento="2" 
+                            /-->
                         </td>
                     </tr>
                 </tbody>
             </template>
         </v-simple-table>
+        <ConsentimientoForm ref="Consentimiento" @submited="submited" />
     </v-card>
 </template>
 
 <script>
 import BtnConsentimiento from '@moduleDocencia/components/Consentimiento/BtnConsentimiento.vue'
+import ConsentimientoForm from '@moduleDocencia/components/Consentimiento/ConsentimientoForm.vue'
 export default {
     props: {
         atencion: { type: Object },
@@ -33,17 +58,54 @@ export default {
     },
 
     components:{
-        BtnConsentimiento
+        BtnConsentimiento,
+        ConsentimientoForm
     },
 
     data() {
         return {
             title: 'CONSENTIMIENTOS',
+            apiResource: '/docencia/consentimiento-atencion',
+
+            items: [],
         }
+    },
+
+    async created(){
+       await this.getData();
     },
 
     computed:{
 
+    },
+
+    methods: {
+        async getData() {
+            try {
+                this.loading = true
+                const params = {
+                    Cuenta: this.Cuenta 
+                }
+                const {data} = await axios.get(`${this.apiResource}`, {params})
+                this.items = data.data
+                
+            } catch (error) {
+                console.log(error)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        },
+
+        submited(data){
+            const item = {
+                IdConsentimiento : data.item.IdConsentimiento,
+                Servicio: data.item.Servicio,
+                UsuarioRegistra: data.item.UsuarioRegistra,
+                UserAbrev: data.item.UserAbrev
+            }
+            this.items.push(item)
+        }
     }
 }
 </script>

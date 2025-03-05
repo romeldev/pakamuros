@@ -22,7 +22,7 @@
             align-tabs="center"
             >
             <v-tab>REGISTRO</v-tab>
-            <v-tab v-if="action=='show' || action=='revocar'">REVOCATORIA</v-tab>
+            <v-tab v-if="(action=='show' || action=='revocar') && form.IdTipoConsentimiento == ID_DOCENCIA">REVOCATORIA</v-tab>
         </v-tabs>
         <v-tabs-items  v-model="tab">
           <v-tab-item>
@@ -143,46 +143,50 @@
                   :error-messages="form.errors.get('ApellidosNombreRepresentante')">
                 </v-text-field>
               </div>
+              <template v-if="form.IdTipoConsentimiento == ID_DOCENCIA">
 
-              <div class="col-sm-3">
-                <v-switch dense
-                  hide-details
-                  color="success"
-                  class="ml-3"
-                  v-model="form.Autorizado"
-                  :readonly="disabled"
-                  inset
-                  label="Autoriza"
-                  @change="changeAutorizado()"
-                ></v-switch>
-              </div>
-              <v-col class="col-sm-3 d-flex flex-row justify-space-between align-center"
-              >
-                <v-checkbox
-                  class="custom-checkbox"
-                  v-model="form.Video"
-                  label="Audio"
-                  color="indigo"
-                  hide-details
-                  :readonly="!form.Autorizado || disabled"
-                ></v-checkbox>
-                <v-checkbox
-                  class="custom-checkbox"
-                  v-model="form.Audio"
-                  label="Vídeo"
-                  color="indigo"
-                  hide-details
-                  :readonly="!form.Autorizado || disabled"
-                ></v-checkbox>
-                <v-checkbox
-                  class="custom-checkbox"
-                  v-model="form.Foto"
-                  label="Foto"
-                  color="indigo"
-                  hide-details
-                  :readonly="!form.Autorizado || disabled"
-                ></v-checkbox>
-              </v-col>
+                <div class="col-sm-3">
+                  <v-switch dense
+                    hide-details
+                    color="success"
+                    class="ml-3"
+                    v-model="form.Autorizado"
+                    :readonly="disabled"
+                    inset
+                    label="Autoriza"
+                    @change="changeAutorizado()"
+                  ></v-switch>
+                </div>
+                <v-col class="col-sm-3 d-flex flex-row justify-space-between align-center"
+                >
+                  <v-checkbox
+                    class="custom-checkbox"
+                    v-model="form.Video"
+                    label="Audio"
+                    color="indigo"
+                    hide-details
+                    :readonly="!form.Autorizado || disabled"
+                  ></v-checkbox>
+                  <v-checkbox
+                    class="custom-checkbox"
+                    v-model="form.Audio"
+                    label="Vídeo"
+                    color="indigo"
+                    hide-details
+                    :readonly="!form.Autorizado || disabled"
+                  ></v-checkbox>
+                  <v-checkbox
+                    class="custom-checkbox"
+                    v-model="form.Foto"
+                    label="Foto"
+                    color="indigo"
+                    hide-details
+                    :readonly="!form.Autorizado || disabled"
+                  ></v-checkbox>
+                </v-col>
+
+              </template>
+              
 
             </v-row>
           </v-tab-item>
@@ -289,7 +293,7 @@ export default {
         Audio: false,
         Foto: false,
         FechaNacimiento: null,
-        IdTipoConsentimiento: 1,
+        IdTipoConsentimiento: null,
 
         //revocar
         TipoRepresentanteRev: 1,
@@ -317,6 +321,8 @@ export default {
       loadedMeta: false,
       loadedRepresentante: false,
       action: null,
+
+      ID_DOCENCIA: 1,
     };
   },
 
@@ -364,7 +370,7 @@ export default {
       });
       this.form.Fecha = this.$moment().format('YYYY-MM-DD')
       this.form.Hora =  this.$moment().format('HH:mm')
-      this.form.IdTipoConsentimiento = IdTipoConsentimiento
+      this.form.IdTipoConsentimiento = IdTipoConsentimiento ?? this.ID_DOCENCIA
       
       if(action!='create'){
         try{

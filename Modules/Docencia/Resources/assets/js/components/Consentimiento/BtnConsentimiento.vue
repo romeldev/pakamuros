@@ -8,7 +8,7 @@
                 @click="$refs.Consentimiento.open({ Cuenta, IdTipoConsentimiento})">
                 <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
             </v-btn>
-            Docencia
+            {{ Title }}
         </div>
         
         <v-menu bottom offset-y v-else>
@@ -20,7 +20,7 @@
                     v-on="on">
                         <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
                 </v-btn>
-                Docencia
+                {{ Title }}
             </template>
             <v-list dense class="p-0">
                 <v-list-item

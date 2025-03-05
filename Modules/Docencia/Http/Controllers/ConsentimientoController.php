@@ -13,6 +13,8 @@ use Modules\Docencia\Http\Resources\ConsentimientoResource;
 use Modules\Docencia\Http\Resources\RepresentantePacienteResource;
 use Modules\Docencia\Models\Consentimiento;
 use App\SIGH\Models\Common\Auditoria;
+use App\SIGH\Models\Common\Parametro;
+use Modules\Common\Models\Distritos;
 
 class ConsentimientoController extends Controller
 {
@@ -20,6 +22,7 @@ class ConsentimientoController extends Controller
     public function index(Request $request)
     {   
         $data = Consentimiento::with([
+            'TipoConsentimiento',
             'Servicio:IdServicio,Nombre',
             'Paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,TercerNombre,IdDocIdentidad,NroDocumento,NroHistoriaClinica,FechaNacimiento',
             'Paciente.DocIdentidad',
@@ -141,33 +144,38 @@ class ConsentimientoController extends Controller
             'Paciente',
             'TipoDocumento',
             'UsuarioRegistra',
-            'UsuarioRevoca'
+            'UsuarioRevoca',
+            'TipoConsentimiento'
         ]);
-        $title = "CONSENTIMIENTO INFORMADO PARA LAS ACTIVIDADES DE DOCENCIA DURANTE LA ATENCIÓN DE SALUD";
 
-        $mpdf = mpdfclass(["margin_top" => 28], false);
-        $mpdf->loadHeaderView('pdf.common.header_landscape_v2');
-        $mpdf->loadView('docencia::formatos.consentimiento', compact('title','consentimiento'));
-        return $mpdf->stream("consentimiento.pdf");
-
-        /*$view = view('docencia::formatos.consentimiento', compact('title', 'consentimiento'))->render();
-        
         $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->setOption('page-size', 'A4');
+        
+        $distrito = Distritos::find(Parametro::findKey('DATOS_GENERALES.UBIGEO_HOSP'));
+        
+        $html = view('docencia::consentimientos.'.$consentimiento->TipoConsentimiento->Id, compact('consentimiento','distrito'))->render();
+
+        $htmlHeader = view('reporte::historia-ce.header')->render();
+
+        if(request()->format=='html') return $html;
+        if(request()->format=='html-header') return $htmlHeader;
+
+        $htmlHeader && $pdf->setOption('header-html', $htmlHeader);
+
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-left', '15mm');
-        $pdf->setOption('margin-right', '15mm');
-        $pdf->setOption('margin-bottom', '30mm');
-        $pdf->setOption('footer-left', $consentimiento->UsuarioRegistra->ApellidosNombres);
-        $pdf->setOption('header-html', view('reports.common.header')->render());
-        // $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
-        $pdf->loadHTML($view);
-        return $pdf->inline();*/
+        $pdf->setOption('margin-left', '10mm');
+        $pdf->setOption('margin-right', '10mm');
+        $pdf->setOption('header-line', true);
+        $pdf->setOption('footer-line', true);
+        $pdf->setOption('margin-bottom', '20mm');
+        $pdf->setOption('footer-left', '');
+        $pdf->loadHTML($html);
+        return $pdf->inline($consentimiento->TipoConsentimiento->Abreviatura.".pdf");
+
     }
 
     public function buscarPorAtencion(Request $request){
 
-        $data = Consentimiento::with(['Atencion'])
+        $data = Consentimiento::with(['Atencion','TipoConsentimiento'])
                             ->whereHas('Atencion', function($query){
                                 $query->where('IdCuentaAtencion', request()->Cuenta);
                             })
