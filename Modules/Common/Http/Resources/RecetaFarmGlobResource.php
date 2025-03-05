@@ -83,6 +83,7 @@ class RecetaFarmGlobResource extends JsonResource
                     'DuracionTratamiento' => $detalle->DuracionTratamiento,
                 ];
             }),
+            'Prescripcion' => $this->Evolucion->PrescripcionItems,
 
         ];
     }

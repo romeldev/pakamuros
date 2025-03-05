@@ -941,6 +941,7 @@ class CommonController extends Controller
             'PuntoCarga',
             'Servicio',
             'Detalles.Item.SaldosFarm',
+            'Evolucion',
             'Atencion' => function ($query) {
                 $query->with([
                     'paciente',

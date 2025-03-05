@@ -164,7 +164,7 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="2">
-                            <BtnViewPrescripcion v-if="IdEvolucion" :IdEvolucion="IdEvolucion"/>
+                            <ShowFloating ref="Prescripcion" title="PRESCRIPCIÓN" v-if="IdEvolucion" :items="Prescripcion" />
                         </v-col>
                         
                         <v-col cols="12" class="text-left">
@@ -290,9 +290,10 @@ import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
 import VSelectMed from "./VSelectMed.vue";
 import StockWarning from "./StockWarning.vue"
-import BtnViewPrescripcion from "../../../../../../Emergencia/Resources/assets/js/components/Prescripcion/BtnViewPrescripcion.vue";
+import ShowFloating from "../../../../../../Emergencia/Resources/assets/js/components/Prescripcion/ShowFloating.vue";
+
 export default {
-    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed, StockWarning, BtnViewPrescripcion },
+    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed, StockWarning,ShowFloating },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO VENTAS",
@@ -344,6 +345,7 @@ export default {
             esRecetaDosisUnitaria: false, //add
         }),
         IdEvolucion: null, //add
+        Prescripcion: [],
     }),
     computed: {
         ...mapState({
@@ -514,6 +516,7 @@ export default {
             this.clearForm();
             this.dialog = false;
             this.tab = 'tab-1';
+            this.$refs.Prescripcion ? this.$refs.Prescripcion.showFloating = false : null
         },
         async submit() {
             try {
@@ -553,6 +556,8 @@ export default {
             let { data } = await this.form.get(`${this.apiUrl}/${movNumero}`);
             this.form.busy = false;
             this.form.fillMatch(data);
+            this.IdEvolucion = data.IdEvolucion
+            this.Prescripcion = data. Prescripcion            
         },
         async findPreventa(idPreventa) {
             this.form.busy = true;
@@ -725,6 +730,7 @@ export default {
         },
         async handleReceta(item) {
             this.IdEvolucion = item.IdEvolucion //add
+            this.Prescripcion = item.Prescripcion
             this.clearReceta();
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', `La receta tiene estado ${item.Estado}`)
