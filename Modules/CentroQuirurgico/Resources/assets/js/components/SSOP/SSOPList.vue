@@ -12,7 +12,7 @@
                             v-on:keyup.enter="$refs.mdlPacienteRef.openModal()">
                         </v-text-field>
                     </v-col-->
-                    <v-col cols="12" md="4">
+                    <v-col cols="12" md="4" class="mb-n6">
                         <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
                             v-model="filters.BuscarTexto" hide-details="auto" 
                             @keyup.enter="getData()">
@@ -51,7 +51,6 @@
                             @change="getData()" label="Ordenar por">
                         </v-select>
                     </v-col>
-                    <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-title>

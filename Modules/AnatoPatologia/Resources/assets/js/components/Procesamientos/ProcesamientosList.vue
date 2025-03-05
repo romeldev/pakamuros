@@ -73,30 +73,32 @@
                                     </v-list-item>
                                 </v-list>
                             </v-menu>
-                            <v-tooltip bottom>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn
-                                        v-bind="attrs"
-                                        v-on="on"
-                                        small
-                                        icon
-                                        :disabled="!(item.EstadoPro == 1 && item.detallesInf &&
-                                            (
-                                            Object.entries(item.detallesInf)
-                                                .filter(([key]) => !['DiagnosticosSoli', 'RelatoEnf', 'SintPrincipal'].includes(key)) // Excluir los tres campos
-                                                .some(([_, value]) => value !== null && value !== undefined &&
-                                                    (Array.isArray(value) ? value.length > 0 : true)
-                                                )
-                                            )
-                                        )"
-                                        @click="finalizarSolicitud(item.IdInforme)"
-                                    >
-                                        <v-icon color="primary" size="25">mdi-send-circle</v-icon>
-                                    </v-btn>
-
-                                </template>
-                                <span>FINALIZAR</span>
-                            </v-tooltip>
+                                <v-tooltip bottom>
+                                    <template v-slot:activator="{ on, attrs }">
+                                        <v-btn
+                                            v-bind="attrs"
+                                            v-on="on"
+                                            small
+                                            icon
+                                            :disabled="!(item.EstadoPro == 1 && item.detallesInf &&
+                                                (
+                                                Object.entries(item.detallesInf)
+                                                    .filter(([key]) => !['DiagnosticosSoli', 'RelatoEnf', 'SintPrincipal'].includes(key)) // Excluir los tres campos
+                                                    .some(([_, value]) => value !== null && value !== undefined &&
+                                                        (Array.isArray(value) ? value.length > 0 : true)
+                                                    )
+                                                ) &&
+                                                (item.IdTipoSolicitud == 3 || (item.detallesInf.Diagnosticos != null && item.detallesInf.Diagnosticos !== undefined &&
+                                                    (Array.isArray(item.detallesInf.Diagnosticos) ? item.detallesInf.Diagnosticos.length > 0 : true)
+                                                ))
+                                            )"
+                                            @click="finalizarSolicitud(item.IdInforme)"
+                                        >
+                                            <v-icon color="primary" size="25">mdi-send-circle</v-icon>
+                                        </v-btn>
+                                    </template>
+                                    <span>FINALIZAR</span>
+                                </v-tooltip>
                         </template>
                     </v-data-table>
             </v-card-text>

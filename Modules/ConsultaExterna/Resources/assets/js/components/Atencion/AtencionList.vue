@@ -15,7 +15,7 @@
                 <!-- BuscarTexto / BuscarPor -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
-                        type="search"
+                        type="search" clearable
                         label="Buscar Filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"

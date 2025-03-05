@@ -4,11 +4,11 @@
             <v-icon left>{{ icon }}</v-icon>
             <b>{{ title }}</b>
 
-            <!-- <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
-                <v-icon>mdi-magnify</v-icon>
+            <v-btn small icon color="primary" class="ml-1"
+                @click="clickCrud('create', null, null)"
+            >
+                <v-icon>mdi-plus</v-icon>
             </v-btn>
-            <v-spacer></v-spacer> -->
-            <!-- style="display: none;" -->
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
@@ -162,7 +162,7 @@ export default {
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
                 Fecha: null,
                 BuscarPor: 'NroCuenta',
-                SoloSinEgreso: '0',
+                SoloSinEgreso: '1',
                 BuscarTexto: null,
                 IdServicio: null,
                 // SoloSinEgreso: '1',

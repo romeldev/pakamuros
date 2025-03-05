@@ -24,6 +24,17 @@
                     >   <template v-slot:[`item.CodigoMuestra`]="{ item }">
                             <v-chip small color="#a4f5ff">{{ item.CodigoMuestra }}</v-chip>
                         </template>
+                        <template v-slot:[`item.Firma`]="{ item }">
+                            <v-icon color="firma" v-if="item.Estado == 2 && item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
+                            <BtnFormato 
+                                title="Firmar Solicitud"
+                                :item="item"
+                                tipoReporte="SOLICITUD_ANATO"
+                                pageSize="A4"
+                                url="#"
+                                
+                            />   <!-- @submited="submited"   -->
+                        </template>
                         <template v-slot:[`item.EstadoPro`]="{ item }">
                             <v-chip small dark :color="chipColor(item.EstadoPro)">
                                 {{ chipLabel(item.EstadoPro) }}
@@ -85,6 +96,7 @@
 
 <script>
 import { EventBus } from '../../Eventos/eventBus.js';
+import BtnFormato from '../Atencion/BtnFormato.vue';
 
 export default {
     props: {
@@ -92,6 +104,10 @@ export default {
         IdAtencion: { type: Number },
         Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
+    },
+    components: {
+        BtnFormato
+    //     ProcesamientosList,
     },
     data() {
         return {
@@ -104,6 +120,7 @@ export default {
                 { text: 'ID', value: 'IdInforme', align: 'center' },
                 { text: 'Nombre Solicitud', value: 'nombreSolicitud'},
                 { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
+                { text: 'Firma', value: 'Firma', align: 'center' },
                 { text: 'Fecha Recepción', value: 'FechaRecepcion', align: 'center' },
                 { text: 'Estado', value: 'EstadoPro', align: 'center' },
                 { text: 'Usuario', value: 'nombreUsuario' },

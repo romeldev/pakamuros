@@ -21,7 +21,7 @@ class SolicitudesController extends Controller
     public function index(Request $request)
     {
         $data = Solicitudes::query()
-            ->where('Estado', 0)
+            // ->where('Estado', 0)
             ->when($request->IdSolicitud, function ($query) use ($request) {
                 return $query->where('IdSolicitud', $request->IdSolicitud);
             })

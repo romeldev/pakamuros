@@ -5,6 +5,7 @@ namespace Modules\AnatoPatologia\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
+use Modules\Firma\Models\Doc;
 
 class Solicitudes extends ModelSIGH
 {
@@ -78,6 +79,12 @@ class Solicitudes extends ModelSIGH
         return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado');  // Relación con el modelo Empleado
     }
 
+    public function firma()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdSolicitud')
+            ->where('TipoReporte', Doc::SOLICITUD_ANATO)
+            ->withDefault(['TipoReporte' => Doc::SOLICITUD_ANATO]);
+    }
 
     public function detalleCervical()
     {

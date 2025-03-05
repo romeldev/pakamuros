@@ -22,15 +22,25 @@ class AtencionController extends Controller
             // 'Cuenta.UsuarioCrea',
 
         ])
+        // ->whereHas('FuenteFinanciamiento', function ($query) {
+        //     $query->where('IdFuenteFinanciamiento', 1); // Filtra las atenciones con FuenteFinanciamiento = 1
+        // })
         ->whereHas('cuenta', function ($query) {
             $query->whereHas('estado', function ($query) {
                 $query->where('IdEstado', '<>', 9);
             });
         })
-
-        ->whereHas('recetas', function ($query) {
-            $query->where('IdPuntoCarga', 3); // Filtra solo las Atenciones con IdPuntoCarga = 3
+        ->where(function ($query) {
+            $query->whereHas('recetas', function ($query) {
+                $query->where('IdPuntoCarga', 3); // Filtra recetas con IdPuntoCarga = 3
+            })
+            ->orWhereHas('servicioIngreso', function ($query) {
+                $query->where('IdServicio', 324); // Filtra atenciones con IdServicioIngreso = 324
+            });
         })
+        // ->whereHas('recetas', function ($query) {
+        //     $query->where('IdPuntoCarga', 3); // Filtra solo las Atenciones con IdPuntoCarga = 3
+        // })
         ->when($request->IdTipoServicio, function($query) use($request) {
             $query->where('IdTipoServicio', $request->IdTipoServicio);
         }, function($query){

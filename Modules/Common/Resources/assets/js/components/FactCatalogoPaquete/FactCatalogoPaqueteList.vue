@@ -27,7 +27,7 @@
                             ></v-text-field>
                         </v-col>
 
-                        <v-col cols="10" md="4" sm="6">
+                        <v-col cols="12" md="4" sm="8">
                             <v-text-field dense outlined
                                 type="search" clearable
                                 label="Nombre del Paquete"
@@ -36,7 +36,7 @@
                                 @keyup.enter="getData()"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="10" sm="6" md="3" >
+                        <v-col cols="5" sm="4" md="3" >
                     <v-switch dense inset
                         class="mt-1"
                         true-value="1"

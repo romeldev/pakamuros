@@ -4,6 +4,7 @@ namespace Modules\AnatoPatologia\Models;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Empleado;
+use Modules\Firma\Models\Doc;
 
 class Informes extends ModelSIGH
 {
@@ -57,7 +58,12 @@ class Informes extends ModelSIGH
         return $this->delete();
         return true;
     }
-
+    public function firma()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdInforme')
+            ->where('TipoReporte', Doc::INFORME_ANATO)
+            ->withDefault(['TipoReporte' => Doc::INFORME_ANATO]);
+    }
     public function solicitudes()
     {                                                   //actual            pk de la otra tabla
         return $this->belongsTo(Solicitudes::class, 'IdSolicitud', 'IdSolicitud');

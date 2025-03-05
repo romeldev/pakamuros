@@ -18,6 +18,7 @@ class InformesResource extends JsonResource
 
         return [
             'IdInforme' => $this->IdInforme,
+            'Firma' => FirmaResource::make($this->firma),
             'IdSolicitud' => $this->solicitudes->IdSolicitud,
             'IdTipoSolicitud' => $tipoSolicitud,
             'EstadoPro' => $this->EstadoPro,

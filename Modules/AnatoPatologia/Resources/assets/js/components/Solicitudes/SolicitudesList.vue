@@ -35,6 +35,20 @@
                     >
                         <template v-slot:[`item.CodigoMuestra`]="{ item }">
                             <v-chip small dark class="success" @click="abrirModal(item)">{{ item.CodigoMuestra }}</v-chip>
+
+                            <!-- <v-icon color="firma" v-if="item.Firma.EstaFirmado" >mdi-seal-variant</v-icon> -->
+                                       
+                        </template>
+                        <template v-slot:[`item.Firma`]="{ item }">
+                            <v-icon color="firma" v-if="item.Estado == 2 && item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
+                            <BtnFormato 
+                                title="Firmar Solicitud"
+                                :item="item"
+                                tipoReporte="SOLICITUD_ANATO"
+                                pageSize="A4"
+                                url="#"
+                                
+                            />   <!-- @submited="submited"   -->
                         </template>
                         <template v-slot:[`item.Estado`]="{ item }">
                             <v-chip small dark :color="chipColor(item.Estado)">
@@ -140,11 +154,13 @@
 <script>
 import JsBarcode from "jsbarcode"; // Importa JsBarcode
 import { EventBus } from '../../Eventos/eventBus.js';
+import BtnFormato from '../Atencion/BtnFormato.vue';
 
 export default {
-    // components: {
+    components: {
+        BtnFormato
     //     ProcesamientosList,
-    // },
+    },
     props: {
         readonly: { type: Boolean },
         IdAtencion: { type: Number },
@@ -163,6 +179,7 @@ export default {
                 { text: 'ID', value: 'IdSolicitud', align: 'center' },
                 { text: 'Tipo Solicitud', value: 'nombreSolicitud' },
                 { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
+                { text: 'Firma', value: 'Firma', align: 'center' },
                 // { text: 'N° Cuenta', value: 'IdAtencion', align: 'center' },
                 { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
@@ -252,12 +269,19 @@ export default {
                         <title>Imprimir Código de Barras</title>
                         <style>
                             body { text-align: center; }
-                            svg { max-width 100%; width: 100%; height: auto; }
+                            svg { max-width 30%; width: 30%; height: auto; }
+                            .footer-text {
+                                font-size: 18px; /* Tamaño de letra */
+                                font-family: 'Courier New', Courier, monospace; /* Tipo de letra */
+                                color: #333; /* Color de texto */
+                                font-weight: bold; /* Negrita */
+                            }
                         </style>
                     </head>
                     <body>
-                        ${CodigoMuestra}<br>
-                        ${printContent}
+                        <div class="footer-text">${CodigoMuestra}</div><br>
+                        ${printContent}<br>
+                        <div class="footer-text">Pakamuros Soft</div>
                     </body>
                 </html>
             `);
