@@ -3267,6 +3267,8 @@ PERFORMANCE OF THIS SOFTWARE.
   !*** external {"commonjs":"vue","commonjs2":"vue","amd":"vue","root":"Vue"} ***!
   \******************************************************************************/
 
+/*!form.RecetaInterna*/
+
 /**
   * vue-class-component v7.2.5
   * (c) 2015-present Evan You
