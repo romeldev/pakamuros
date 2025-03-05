@@ -46,7 +46,7 @@
     $controlPuerperio=$resultadoActividad('209');    
     $consejeriaIntegral=trim($resultadoActividad('013'))!==''?'X':'';
 
-    $controlPreNatal=$resultadoActividad('207');
+    $controlPreNatal=$resultadoActividad('300');
    
 
     // dd($peso, $talla, $presion, $edadGestacional, $alturaUterina, $imc);
