@@ -84,7 +84,7 @@ class  ComprobanteStoreRequest extends FormRequest
                 if (!$receta) {
                     $validator->errors()->add('IdReceta', 'La receta no existe en el sistema');
                 }
-                if ($receta->idEstado != 1) {
+                if ($receta->idEstado != 1 && $receta->idEstado != 2) { // se agregó != 2
                     $validator->errors()->add('IdReceta', 'La receta tiene estado distinto a registrado');
                 }
                 if ($receta->IdPuntoCarga != 5) {

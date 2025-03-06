@@ -557,13 +557,15 @@ export default {
             this.form.busy = false;
             this.form.fillMatch(data);
             this.IdEvolucion = data.IdEvolucion
-            this.Prescripcion = data. Prescripcion            
+            this.Prescripcion = data.Prescripcion            
         },
         async findPreventa(idPreventa) {
             this.form.busy = true;
             let { data } = await this.form.get(`/farmacia/preventa/${idPreventa}`);
             this.form.busy = false;
             this.form.fillMatch(data);
+            this.IdEvolucion = data.IdEvolucion
+            this.Prescripcion = data.Prescripcion 
             //load Saldos
             this.form.Detalles.map(element => {
                 let saldo = element._Saldos.find(x => x.IdAlmacen == this.form.IdAlmacen)?.Cantidad || 0;
