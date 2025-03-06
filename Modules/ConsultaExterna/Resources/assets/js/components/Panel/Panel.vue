@@ -46,6 +46,7 @@
 
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
+                    <ImagenesPaciente :DocPaciente="paciente.NroDocumento" ref="imagenes" />
                 </v-col>
             </v-row>
         </v-card-subtitle>
@@ -96,13 +97,15 @@ import TriajeCe from './TriajeCe.vue'
 import Historial from './../Consulta/Historial.vue'
 import atencion from '../../../../../../Emergencia/Resources/assets/js/store/atencion';
 import Laboratorio from '../../../../../../Emergencia/Resources/assets/js/components/Panel/LaboratorioList.vue';
+import ImagenesPaciente from '@moduleImagenologia/components/ImagenesPaciente.vue'
 
 export default {
     components: {
         InfoLine,
         TriajeCe,
         Historial,
-        Laboratorio
+        Laboratorio,
+        ImagenesPaciente
     },
     data() {
         return {
