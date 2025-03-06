@@ -27,7 +27,6 @@ class DatosServiciosResource extends JsonResource
         $esConvenio     = 'No';
 
         $ordenServicioPago  = $this->ordenServicio->ordenServicioPago;
-
         // precio de producto por su financiamineto
         $catalagoServicio   = $this->catalogoServicioHosp->filter(function ($item) {
                                                             return $item->IdTipoFinanciamiento == $this->tipoFinanciamiento->IdTipoFinanciamiento;
@@ -62,7 +61,12 @@ class DatosServiciosResource extends JsonResource
         }
         $cantidadDevolver   = $this->servicioDevoluciones->CantidadAdevolver ?? 0;
         $cantidad           = $this->Cantidad -$cantidadDevolver;
-        $precio             = $generaPago == 1 ? $this->Precio : $catalagoParticular->PrecioUnitario;
+
+        if($generaPago == 1){
+            $pago = $ordenServicioPago->servicioPagos->firstWhere('idProducto', $this->IdProducto);
+            $totalPag = $pago->Precio;
+        }
+        $precio             = $generaPago == 1 ? $totalPag : $catalagoParticular->PrecioUnitario;
         
         if ($generaPago != 1 && $this->ordenServicio->puntoCarga->IdPuntoCarga == PuntoCarga::ADMISION_HOSP) {
             $precio = $precio / 24;
@@ -98,7 +102,7 @@ class DatosServiciosResource extends JsonResource
             'CatalogoPrecio'    => number_format($catalagoServicio->PrecioUnitario ?? 0 ,2,'.',''),
 
             'CantPag'           => $this->Cantidad,
-            'TotalPag'          => isset($ordenServicioPago->idOrdenPago) ? ($ordenServicioPago->idComprobantePago ? '0.00' : $this->Total ) : '0.00',
+            'TotalPag'          =>  $generaPago == 1 ? $total : '0.00',
             'tipofinanciamiento'    => $this->tipoFinanciamiento,
             //'Devoluciones'      => $this->servicioDevoluciones,
             'EsConvenio'    => $esConvenio,
