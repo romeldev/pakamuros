@@ -23,6 +23,9 @@ class Servicio extends ModelSIGH {
     const ESTADO_HABILITADO = 1;
     const ESTADO_DESACTIVADO = 0;
 
+    const RUPTURA_ACTIVA = 0;
+    const RUPTURA_INACTIVA = 1;
+
     protected $fillable = [
         'Nombre',
         'IdEspecialidad',
@@ -57,6 +60,8 @@ class Servicio extends ModelSIGH {
         'MaxCuposAdicionales',
         'emergenciaCorrelativo',
         'NoUsaMensajeTexto',
+
+        'RupturaAdscripcion',
 
         // (new)
         'EsTriaje',
