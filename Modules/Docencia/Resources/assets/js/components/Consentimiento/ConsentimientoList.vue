@@ -253,7 +253,7 @@ export default {
           headers: [
               { text: 'Cuenta', value: 'Cuenta' },
               { text: 'Fecha', value: 'Fecha' },
-              { text: 'Tipo', value: 'TipoConsentimiento' },
+              { text: 'Tipo', value: 'TipoConsentimiento.Abreviatura' },
               { text: 'Consultorio', value: 'Servicio' },
               { text: 'Paciente', value: 'Paciente' },
               { text: 'Autorizado', value: 'Autorizado' },

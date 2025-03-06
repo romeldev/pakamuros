@@ -9,22 +9,24 @@
                             <v-btn :disabled="!$canItem('ConsentimientoDC', 'Agregar')" icon small color="primary" rounded
                                 @click="$refs.Consentimiento.open({ Cuenta:atencion.IdCuenta })"
                                 >
-                                <v-icon left>mdi-plus</v-icon>
+                                <v-icon left>mdi-file-document-plus-outline</v-icon>
                             </v-btn>
                         </th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td style="display: flex; gap: 8px;">
-                            <template v-for="(item, index) in items" :key="index" >
-                                <v-btn 
-                                    :title="item.TipoConsentimiento.Abreviatura"
-                                    icon small
-                                    @click="$refs.Consentimiento.open({ Cuenta, IdTipoConsentimiento})">
-                                    <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
-                                </v-btn>
-                                {{ item.TipoConsentimiento.Abreviatura }}
+                        <td style="display: flex; gap: 10px;">
+                            <template v-for="(item, index) in items">
+                                <div class="btn-container">
+                                    <v-btn 
+                                        :title="item.TipoConsentimiento.Abreviatura"
+                                        icon small
+                                        @click="printConsentimiento(item.IdConsentimiento)">
+                                        <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-text-box-check-outline</v-icon>
+                                    </v-btn>
+                                    <span class="abbreviation">{{ item.TipoConsentimiento.Abreviatura }}</span>
+                                </div>
                             </template>
                             
                             <!--BtnConsentimiento class="mr-2" 
@@ -32,13 +34,7 @@
                                 Title="Docencia"
                                 Color="#000000"
                                 :IdTipoConsentimiento="1" 
-                                />
-                            <BtnConsentimiento class="mr-2" 
-                                :Cuenta="atencion.IdCuenta"
-                                Title="Información General"
-                                Color="#000000"
-                                :IdTipoConsentimiento="2" 
-                            /-->
+                                /--->
                         </td>
                     </tr>
                 </tbody>
@@ -71,7 +67,7 @@ export default {
         }
     },
 
-    async created(){
+    async created(){  
        await this.getData();
     },
 
@@ -84,7 +80,7 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    Cuenta: this.Cuenta 
+                    Cuenta: this.atencion.IdCuenta 
                 }
                 const {data} = await axios.get(`${this.apiResource}`, {params})
                 this.items = data.data
@@ -102,10 +98,15 @@ export default {
                 IdConsentimiento : data.item.IdConsentimiento,
                 Servicio: data.item.Servicio,
                 UsuarioRegistra: data.item.UsuarioRegistra,
-                UserAbrev: data.item.UserAbrev
+                UserAbrev: data.item.UserAbrev,
+                TipoConsentimiento: data.item.TipoConsentimiento,
             }
             this.items.push(item)
-        }
+        },
+
+        printConsentimiento(IdConsentimiento) {
+            window.open(`/docencia/consentimiento/print/${IdConsentimiento}`, "_blank");
+        },
     }
 }
 </script>
@@ -129,5 +130,15 @@ export default {
 
 .custom-table tbody tr:nth-child(odd) {
     background: #ffffff; /* Fondo alternativo para las filas impares */
+}
+
+.btn-container {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* Espacio entre el botón y el texto */
+}
+
+.abbreviation {
+  font-size: 12px; /* Ajusta el tamaño si es necesario */
 }
 </style>
