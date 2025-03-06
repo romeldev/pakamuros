@@ -3,7 +3,8 @@
         <!--       <v-card-title  class="cqx white--text align-center " dark>
             {{ title }}
         </v-card-title> -->
-        <v-card-title class="pa-4 rounded-lg custom-sheet" elevation="15"  style="background: linear-gradient(145deg, #4a8a62, #6fc18d); box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.4), inset 0px 2px 4px rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3);">
+        <v-card-title class="pa-4 rounded-lg custom-sheet" elevation="15"
+            style="background: linear-gradient(145deg, #4a8a62, #6fc18d); box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.4), inset 0px 2px 4px rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3);">
             <v-row align="center">
                 <v-col cols="12" sm="12">
                     <div class="d-flex justify-center">
@@ -27,220 +28,225 @@
                     </v-sheet>
                 </v-col> -->
                 <v-col cols="12">
-                    <v-sheet class="custom-sheet pa-4 rounded-lg" elevation="2" style="background-color: #E0E0E0;">
+                    <v-sheet class="custom-sheet pa-4 rounded-lg" elevation="2"
+                        style="border: 15px solid #E0E0E0; background-color: white;">
                         <v-row align="center">
-                            <!-- Diagnóstico Pre SOP -->
+                            <!-- Diagnóstico Pre SOP E0E0E0 -->
                             <v-col cols="12" sm="12">
-                                <span class="text-h6 font-family: Roboto, sans-serif ">PRE OPERATORIO</span>
-                                <v-divider class="mt-2"  style="border-width: 2px; border-color: #4a8a62; opacity: 0.8; box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);"></v-divider> <!-- Línea separadora -->
+                                <v-sheet class="pa-2 rounded-md text-h6" elevation="2"
+                                    style="background-color: #E0E0E0; font-family: Roboto, sans-serif;">
+                                    PRE OPERATORIO
+                                </v-sheet>
+                                <v-divider class="mt-2"></v-divider> <!-- Línea separadora -->
                             </v-col>
                             <v-col cols="12 " class="pt-0">
                                 <PreOperatoerio :form="form" :IdCuenta="atencion.IdCuenta" formKey="Diagnosticos" />
                                 <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
                                     v-html="form.errors.get('Diagnosticos')"></div>
                             </v-col>
+                            <v-col cols="12" class="pt-0">
+                                <TriajeEvolucion :triaje="signosVitales" />
+                            </v-col>
 
                         </v-row>
                     </v-sheet>
                 </v-col>
                 <v-col cols="12">
-                    <v-sheet class="custom-sheet pa-4 rounded-lg" elevation="2" style="background-color: #BFE3CE; ">
+                    <v-sheet class="custom-sheet pa-4 rounded-lg" elevation="2"
+                        style="border: 15px solid #e3f4ea; background-color: white;">
                         <v-row align="center">
-                            <!-- Diagnóstico Pre SOP -->
+                            <!-- Diagnóstico Pre SOP BFE3CE -->
                             <v-col cols="12" sm="12">
-                                <span class="text-h6 font-family: Roboto, sans-serif">POST OPERATORIO</span>
-                                <v-divider class="mt-2"  style="border-width: 2px; border-color: #4a8a62; opacity: 0.8; box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);"></v-divider> <!-- Línea separadora -->
-
-
+                                <v-sheet class="pa-2 rounded-md text-h6" elevation="2"
+                                    style="background-color: #BFE3CE; font-family: Roboto, sans-serif;">
+                                    POST OPERATORIO
+                                </v-sheet>
+                                <v-divider class="mt-2"></v-divider> <!-- Línea separadora -->
                             </v-col>
+
                             <v-col cols="12" md="6" class="pt-0">
                                 <v-row>
-                                    <v-sheet class="fixed-overlay-sheet pa-4 rounded-lg" elevation="2"
-                                        style=" max-width: 750px; margin: auto; padding: 16px; height: 675px;">
-                                        <v-row align="center">
-                                            <!-- InicioAnestesia -->
-                                            <v-col cols="12" sm="6">
-                                                <v-text-field dense outlined type="datetime-local"
-                                                    label="Anestesia - Inicio" v-model="form.InicioAnestesia"
-                                                    hide-details="auto" :error="form.errors.has('InicioAnestesia')"
-                                                    :error-messages="form.errors.get('InicioAnestesia')"></v-text-field>
-                                            </v-col>
+                                    <!-- <v-sheet class="fixed-overlay-sheet pa-4 rounded-lg" elevation="2"
+                                        style=" max-width: 750px; margin: auto; padding: 16px; height: 675px;"> -->
+                                    <v-row align="center" class="pa-4 " elevation="2">
+                                        <!-- InicioAnestesia -->
+                                        <v-col cols="12" sm="6">
+                                            <v-text-field dense outlined type="datetime-local"
+                                                label="Anestesia - Inicio" v-model="form.InicioAnestesia"
+                                                hide-details="auto" :error="form.errors.has('InicioAnestesia')"
+                                                :error-messages="form.errors.get('InicioAnestesia')"></v-text-field>
+                                        </v-col>
 
-                                            <!-- FinAnestesia -->
-                                            <v-col cols="12" sm="6">
-                                                <v-text-field dense outlined type="datetime-local"
-                                                    label="Anestesia - Fin" v-model="form.FinAnestesia"
-                                                    hide-details="auto" :error="form.errors.has('FinAnestesia')"
-                                                    :error-messages="form.errors.get('FinAnestesia')"></v-text-field>
-                                            </v-col>
+                                        <!-- FinAnestesia -->
+                                        <v-col cols="12" sm="6">
+                                            <v-text-field dense outlined type="datetime-local" label="Anestesia - Fin"
+                                                v-model="form.FinAnestesia" hide-details="auto"
+                                                :error="form.errors.has('FinAnestesia')"
+                                                :error-messages="form.errors.get('FinAnestesia')"></v-text-field>
+                                        </v-col>
 
-                                            <!-- InicioCirugia -->
-                                            <v-col cols="12" sm="6">
-                                                <v-text-field dense outlined type="datetime-local"
-                                                    label="Cirugía - Inicio" v-model="form.InicioCirugia"
-                                                    hide-details="auto" :error="form.errors.has('InicioCirugia')"
-                                                    :error-messages="form.errors.get('InicioCirugia')"></v-text-field>
-                                            </v-col>
+                                        <!-- InicioCirugia -->
+                                        <v-col cols="12" sm="6">
+                                            <v-text-field dense outlined type="datetime-local" label="Cirugía - Inicio"
+                                                v-model="form.InicioCirugia" hide-details="auto"
+                                                :error="form.errors.has('InicioCirugia')"
+                                                :error-messages="form.errors.get('InicioCirugia')"></v-text-field>
+                                        </v-col>
 
-                                            <!-- FinCirugia -->
-                                            <v-col cols="12" sm="6">
-                                                <v-text-field dense outlined type="datetime-local" label="Cirugía - Fin"
-                                                    v-model="form.FinCirugia" hide-details="auto"
-                                                    :error="form.errors.has('FinCirugia')"
-                                                    :error-messages="form.errors.get('FinCirugia')"></v-text-field>
-                                            </v-col>
+                                        <!-- FinCirugia -->
+                                        <v-col cols="12" sm="6">
+                                            <v-text-field dense outlined type="datetime-local" label="Cirugía - Fin"
+                                                v-model="form.FinCirugia" hide-details="auto"
+                                                :error="form.errors.has('FinCirugia')"
+                                                :error-messages="form.errors.get('FinCirugia')"></v-text-field>
+                                        </v-col>
 
 
 
-                                            <!-- Diagnosticos -->
-                                            <v-col cols="12">
-                                                <Diagnosticos :form="form" formKey="Diagnosticos" />
-                                                <div class="red--text text-caption ml-3"
-                                                    v-if="form.errors.has('Diagnosticos')"
-                                                    v-html="form.errors.get('Diagnosticos')"></div>
-                                            </v-col>
+                                        <!-- Diagnosticos -->
+                                        <v-col cols="12">
+                                            <Diagnosticos :form="form" formKey="Diagnosticos" />
+                                            <div class="red--text text-caption ml-3"
+                                                v-if="form.errors.has('Diagnosticos')"
+                                                v-html="form.errors.get('Diagnosticos')"></div>
+                                        </v-col>
 
-                                            <!-- Procedimientos -->
-                                            <v-col cols="12">
-                                                <Procedimientos :form="form" formKey="Procedimientos" />
-                                                <div class="red--text text-caption ml-3"
-                                                    v-if="form.errors.has('Procedimientos')"
-                                                    v-html="form.errors.get('Procedimientos')"></div>
-                                            </v-col>
+                                        <!-- Procedimientos -->
+                                        <v-col cols="12">
+                                            <Procedimientos :form="form" formKey="Procedimientos" />
+                                            <div class="red--text text-caption ml-3"
+                                                v-if="form.errors.has('Procedimientos')"
+                                                v-html="form.errors.get('Procedimientos')"></div>
+                                        </v-col>
 
-                                            <!-- Drenajes -->
-                                            <v-col cols="12">
-                                                <Drenajes :form="form" formKey="Drenajes"
-                                                    :tiposDrenaje="tiposDrenaje" />
-                                                <div class="red--text text-caption ml-3"
-                                                    v-if="form.errors.has('Drenajes')"
-                                                    v-html="form.errors.get('Drenajes')"></div>
-                                            </v-col>
-                                        </v-row>
-                                    </v-sheet>
+                                        <!-- Drenajes -->
+                                        <v-col cols="12">
+                                            <Drenajes :form="form" formKey="Drenajes" :tiposDrenaje="tiposDrenaje" />
+                                            <div class="red--text text-caption ml-3" v-if="form.errors.has('Drenajes')"
+                                                v-html="form.errors.get('Drenajes')"></div>
+                                        </v-col>
+                                        <v-col cols="12">
+
+                                        </v-col>
+                                    </v-row>
+                                    <!-- </v-sheet> -->
                                 </v-row>
                             </v-col>
                             <v-col cols="12" md="6" class="pt-0">
                                 <v-row>
-                                    <v-sheet class="fixed-overlay-sheet pa-4 rounded-lg"  elevation="2"
-                                        style=" max-width: 750px; margin: auto; padding: 16px; height: 675px;">
-                                        <v-row align="center">
-                                            <!-- Diagnosticos -->
+                                    <!-- <v-sheet class="fixed-overlay-sheet pa-4 rounded-lg"  elevation="2"
+                                        style=" max-width: 750px; margin: auto; padding: 16px; height: 675px;"> -->
+                                    <v-row align="center" class="pa-4 rounded-lg" elevation="2">
+                                        <!-- Diagnosticos -->
 
-                                            <v-col cols="12 " sm="6" class="pt-0">
-                                                <Cirujanos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                    formKey="Diagnosticos" />
-                                                <div class="red--text text-caption ml-3"
-                                                    v-if="form.errors.has('Diagnosticos')"
-                                                    v-html="form.errors.get('Diagnosticos')"></div>
-                                            </v-col>
-                                            <v-col cols="12 " sm="6" class="pt-0">
-                                                <Anestesiologos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                    formKey="Diagnosticos" />
-                                                <div class="red--text text-caption ml-3"
-                                                    v-if="form.errors.has('Diagnosticos')"
-                                                    v-html="form.errors.get('Diagnosticos')"></div>
-                                            </v-col>
-                                            <v-col cols="12 " sm="6" class="pt-0">
-                                                <Enfermeras :form="form" :IdCuenta="atencion.IdCuenta"
-                                                    formKey="Diagnosticos" />
-                                                <div class="red--text text-caption ml-3"
-                                                    v-if="form.errors.has('Diagnosticos')"
-                                                    v-html="form.errors.get('Diagnosticos')"></div>
-                                            </v-col>
-                                            <v-col cols="12 " sm="6" class="pt-0">
-                                                <Tecn :form="form" :IdCuenta="atencion.IdCuenta"
-                                                    formKey="Diagnosticos" />
-                                                <div class="red--text text-caption ml-3"
-                                                    v-if="form.errors.has('Diagnosticos')"
-                                                    v-html="form.errors.get('Diagnosticos')"></div>
-                                            </v-col>
+                                        <v-col cols="12 " sm="6" class="pt-0">
+                                            <Cirujanos :form="form" :IdCuenta="atencion.IdCuenta"
+                                                formKey="Diagnosticos" />
+                                            <div class="red--text text-caption ml-3"
+                                                v-if="form.errors.has('Diagnosticos')"
+                                                v-html="form.errors.get('Diagnosticos')"></div>
+                                        </v-col>
+                                        <v-col cols="12 " sm="6" class="pt-0">
+                                            <Anestesiologos :form="form" :IdCuenta="atencion.IdCuenta"
+                                                formKey="Diagnosticos" />
+                                            <div class="red--text text-caption ml-3"
+                                                v-if="form.errors.has('Diagnosticos')"
+                                                v-html="form.errors.get('Diagnosticos')"></div>
+                                        </v-col>
+                                        <v-col cols="12 " sm="6" class="pt-0">
+                                            <Enfermeras :form="form" formKey="Enfermeras" />
+                                            <div class="red--text text-caption ml-3"
+                                                v-if="form.errors.has('Enfermeras')"
+                                                v-html="form.errors.get('Enfermeras')"></div>
+                                        </v-col>
+                                        <v-col cols="12 " sm="6" class="pt-0">
+                                            <Tecnicos :form="form" formKey="Tecnicos" />
+                                            <div class="red--text text-caption ml-3" v-if="form.errors.has('Tecnicos')"
+                                                v-html="form.errors.get('Tecnicos')"></div>
+                                        </v-col>
 
-                                            <v-col cols="12">
+                                        <v-col cols="12">
 
-                                                <v-sheet class="header-box header-azul d-flex py-2 ">
-                                                    <span class=" font-weight-bold mr-3 ">HALLAZGOS QUIRÚRGICOS</span>
-                                                </v-sheet>
+                                            <v-sheet class="header-box header-azul d-flex py-2 ">
+                                                <span class=" font-weight-bold mr-3 ">HALLAZGOS QUIRÚRGICOS</span>
+                                            </v-sheet>
 
-                                                <v-sheet class="header-box">
-                                                    <span class="header-text"> </span>
-                                                </v-sheet>
+                                            <v-sheet class="header-box">
+                                                <span class="header-text"> </span>
+                                            </v-sheet>
 
-                                                <v-textarea dense outlined rows="1" v-model="form.HallazgosQuirurgicos"
-                                                    hide-details="auto" :error="form.errors.has('HallazgosQuirurgicos')"
-                                                    :error-messages="form.errors.get('HallazgosQuirurgicos')"
-                                                    class="custom-textarea"></v-textarea>
-                                            </v-col>
-                                            <v-col cols="12">
+                                            <v-textarea dense outlined rows="1" v-model="form.HallazgosQuirurgicos"
+                                                hide-details="auto" :error="form.errors.has('HallazgosQuirurgicos')"
+                                                :error-messages="form.errors.get('HallazgosQuirurgicos')"
+                                                class="custom-textarea"></v-textarea>
+                                        </v-col>
+                                        <v-col cols="12">
 
-                                                <v-sheet class="header-box header-azul d-flex py-2 ">
-                                                    <span class=" font-weight-bold mr-3 ">TÉCNICA QUIRÚRGICA</span>
-                                                </v-sheet>
+                                            <v-sheet class="header-box header-azul d-flex py-2 ">
+                                                <span class=" font-weight-bold mr-3 ">TÉCNICA QUIRÚRGICA</span>
+                                            </v-sheet>
 
-                                                <v-sheet class="header-box">
-                                                    <span class="header-text"> </span>
-                                                </v-sheet>
+                                            <v-sheet class="header-box">
+                                                <span class="header-text"> </span>
+                                            </v-sheet>
 
-                                                <v-textarea dense outlined rows="1"
-                                                    v-model="form.ProcedimientoQuirurgico" hide-details="auto"
-                                                    :error="form.errors.has('ProcedimientoQuirurgico')"
-                                                    :error-messages="form.errors.get('ProcedimientoQuirurgico')"></v-textarea>
-                                            </v-col>
-                                            <!-- <v-col cols="12">
-                                                <v-select dense outlined :items="tiposRecuentoGasas"
-                                                    label="Recuento de gasas" v-model="form.IdTipoRecuentoGasa"
-                                                    hide-details="auto" :error="form.errors.has('IdTipoRecuentoGasa')"
-                                                    :error-messages="form.errors.get('IdTipoRecuentoGasa')" @change="() => {
-                                                        form.RecuentoGasasObservacion = null
-                                                    }"></v-select>
-                                            </v-col>
-                                            <v-col cols="12" v-if="form.IdTipoRecuentoGasa == 2">
-                                                <v-textarea dense outlined rows="1"
-                                                    label="Observación de recuento de gasas"
-                                                    v-model="form.RecuentoGasasObservacion" hide-details="auto"
-                                                    :error="form.errors.has('RecuentoGasasObservacion')"
-                                                    :error-messages="form.errors.get('RecuentoGasasObservacion')"></v-textarea>
-                                            </v-col> -->
+                                            <v-textarea dense outlined rows="1" v-model="form.ProcedimientoQuirurgico"
+                                                hide-details="auto" :error="form.errors.has('ProcedimientoQuirurgico')"
+                                                :error-messages="form.errors.get('ProcedimientoQuirurgico')"></v-textarea>
+                                        </v-col>
+                                        <!-- <v-col cols="12">
+                                                        <v-select dense outlined :items="tiposRecuentoGasas"
+                                                            label="Recuento de gasas" v-model="form.IdTipoRecuentoGasa"
+                                                            hide-details="auto" :error="form.errors.has('IdTipoRecuentoGasa')"
+                                                            :error-messages="form.errors.get('IdTipoRecuentoGasa')" @change="() => {
+                                                                form.RecuentoGasasObservacion = null
+                                                            }"></v-select>
+                                                    </v-col>
+                                                    <v-col cols="12" v-if="form.IdTipoRecuentoGasa == 2">
+                                                        <v-textarea dense outlined rows="1"
+                                                            label="Observación de recuento de gasas"
+                                                            v-model="form.RecuentoGasasObservacion" hide-details="auto"
+                                                            :error="form.errors.has('RecuentoGasasObservacion')"
+                                                            :error-messages="form.errors.get('RecuentoGasasObservacion')"></v-textarea>
+                                                    </v-col> -->
 
-                                            <v-col cols="12">
-                                                <v-sheet class="pa-4 rounded-lg" elevation="2">
-                                                    <span class="header-box header-azul d-flex py-2 ">RECUENTO DE
-                                                        GASAS</span>
-                                                    <v-table dense>
-                                                        <thead>
-                                                            <tr style="background-color: #124a71; color: white;">
-                                                                <th class="header-box  pa-2">Estado</th>
-                                                                <th class="header-box  pa-2">Observaciones</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            <tr>
-                                                                <td style="width: 30%;">
-                                                                    <v-select dense outlined :items="tiposRecuentoGasas"
-                                                                        v-model="form.IdTipoRecuentoGasa"
-                                                                        hide-details="auto"
-                                                                        :error="form.errors.has('IdTipoRecuentoGasa')"
-                                                                        :error-messages="form.errors.get('IdTipoRecuentoGasa')"
-                                                                        @change="form.RecuentoGasasObservacion = form.IdTipoRecuentoGasa == 2 ? form.RecuentoGasasObservacion : null">
-                                                                    </v-select>
-                                                                </td>
-                                                                <td style="width: 70%;">
-                                                                    <v-textarea dense outlined rows="1"
-                                                                        label="Observación"
-                                                                        v-model="form.RecuentoGasasObservacion"
-                                                                        hide-details="auto"
-                                                                        :error="form.errors.has('RecuentoGasasObservacion')"
-                                                                        :error-messages="form.errors.get('RecuentoGasasObservacion')"
-                                                                        :disabled="form.IdTipoRecuentoGasa != 2">
-                                                                    </v-textarea>
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </v-table>
-                                                </v-sheet>
-                                            </v-col>
+                                        <v-col cols="12">
+                                            <!-- <v-sheet class="pa-4 rounded-lg" elevation="2"> -->
+                                            <span class="header-box header-azul d-flex py-2 ">RECUENTO DE
+                                                GASAS</span>
+                                            <v-table dense>
+                                                <thead>
+                                                    <tr style="background-color: #124a71; color: white;">
+                                                        <th class="header-box  pa-2">Estado</th>
+                                                        <th class="header-box  pa-2">Observaciones</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td style="width: 30%;">
+                                                            <v-select dense outlined :items="tiposRecuentoGasas"
+                                                                v-model="form.IdTipoRecuentoGasa" hide-details="auto"
+                                                                :error="form.errors.has('IdTipoRecuentoGasa')"
+                                                                :error-messages="form.errors.get('IdTipoRecuentoGasa')"
+                                                                @change="form.RecuentoGasasObservacion = form.IdTipoRecuentoGasa == 2 ? form.RecuentoGasasObservacion : null">
+                                                            </v-select>
+                                                        </td>
+                                                        <td style="width: 70%;">
+                                                            <v-textarea dense outlined rows="1" label="Observación"
+                                                                v-model="form.RecuentoGasasObservacion"
+                                                                hide-details="auto"
+                                                                :error="form.errors.has('RecuentoGasasObservacion')"
+                                                                :error-messages="form.errors.get('RecuentoGasasObservacion')"
+                                                                :disabled="form.IdTipoRecuentoGasa != 2">
+                                                            </v-textarea>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </v-table>
+                                            <!-- </v-sheet> -->
+                                        </v-col>
 
-                                            <!--    <v-col cols="12">
+                                        <!--    <v-col cols="12">
                                                 <Procedimientos :form="form" formKey="Procedimientos" />
                                                 <div class="red--text text-caption ml-3"
                                                     v-if="form.errors.has('Procedimientos')"
@@ -248,7 +254,7 @@
                                             </v-col>-->
 
 
-                                            <!-- <v-col cols="12">
+                                        <!-- <v-col cols="12">
                                         <v-textarea dense outlined rows="3" label="Hallazgos quirúrgico"
                                             v-model="form.HallazgosQuirurgicos" hide-details="auto"
                                             :error="form.errors.has('HallazgosQuirurgicos')"
@@ -268,8 +274,8 @@
                                                 form.RecuentoGasasObservacion = null
                                             }"></v-select>
                                     </v-col> -->
-                                        </v-row>
-                                    </v-sheet>
+                                    </v-row>
+                                    <!-- </v-sheet> -->
 
                                 </v-row>
                             </v-col>
@@ -280,8 +286,7 @@
 
                             <v-col cols="12">
 
-                                <v-sheet class="pa-4  " elevation="2"
-                                    style=" max-width: 1540px; margin: auto; ">
+                                <v-sheet class="pa-4  " elevation="2" style=" max-width: 1540px; margin: auto; ">
                                     <v-row align="center">
                                         <!-- HallazgosQuirurgicos -->
 
@@ -329,8 +334,8 @@
                 Firmar
             </v-btn>
 
-            <v-btn color="info" @click="generateDoc()" v-if="!form.IdDocumento" :loading="generating"
-                :disabled="!form.TieneMuestraQuirurgica">
+            <v-btn style="background-color: #54956f; color: white;" @click="generateDoc()" v-if="!form.IdDocumento"
+                :loading="generating" :disabled="!form.TieneMuestraQuirurgica">
                 Generar
             </v-btn>
             <v-btn color="info" @click="showDoc()" v-if="form.IdDocumento" :loading="generating">
@@ -340,7 +345,8 @@
             <v-btn color="success" @click="onUpdate()" :loading="saving"
                 v-if="form.IdReporteCirujano && !form.IdDocumento">Actualizar</v-btn>
 
-            <v-btn color="cqx" @click="onSave()" :loading="saving" v-if="!form.IdReporteCirujano">Guardar</v-btn>
+            <v-btn color="green" dark @click="onSave()" :loading="saving"
+                v-if="!form.IdReporteCirujano">Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -352,8 +358,11 @@ import Drenajes from '../ReporteCirujano/Drenajes.vue'
 import PreOperatoerio from '../ReporteCirujano/PreOperatoerio.vue'
 import Cirujanos from '../ReporteCirujano/Cirujano.vue'
 import Anestesiologos from '../ReporteCirujano/Anestesiologo.vue'
-import Enfermeras from '../ReporteAnestesiologo/Enfermeros.vue'
-import Tecn from  '../ReporteAnestesiologo/TecEnfermeros.vue'
+import Enfermeras from  '../ReporteAnestesiologo/Enfermeros.vue'
+import Tecnicos from  '../ReporteAnestesiologo/Enfermeros.vue'
+import TriajeEvolucion from  '../../../../../../Emergencia/Resources/assets/js/components/Evolucion/TriajeEvolucion.vue'
+
+
 
 
 import { mapState } from 'vuex'
@@ -366,7 +375,8 @@ export default {
         Drenajes,
         Anestesiologos,
         Enfermeras,
-        Tecn
+        Tecnicos,
+        TriajeEvolucion
     },
 
 
@@ -389,6 +399,8 @@ export default {
                 Diagnosticos: [],
                 Procedimientos: [],
                 Drenajes: [],
+                Enfermeras: [],
+                Tecnicos: [],
                 BuscarPor: 'NroCuenta',
 
 

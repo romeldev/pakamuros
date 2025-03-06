@@ -58,6 +58,18 @@ Route::prefix('cqx')->group(function () {
     Route::post('detener-duplicacion', 'SignoVitalController@finalizarDuplicacion');
 
 
+     //reporte pdf
+    Route::get('escaladetalle/escalaDownton', 'ReporteAnestesiologoController@escalaDownton');
+
+
+    Route::apiResource('notas-quirurgico', 'NotaQuirurgicoController')->parameters([
+        'notas-quirurgico' => 'NotaQuirurgico'
+    ]);
+    Route::post('actualizar_notas_null/{id}', 'NotaQuirurgicoController@updatenotasnull');
+    Route::post('actualizar_notasdatossubjetivos_null/{id}', 'NotaQuirurgicoController@updatenotadatossubjetivossnull');
+    Route::post('actualizar_apreciacion_null/{id}', 'NotaQuirurgicoController@updateapreciacionnull');
+    Route::post('actualizar_plan_null/{id}', 'NotaQuirurgicoController@updateplannnull');
+    Route::get('eliminar-nota/{id}', 'NotaQuirurgicoController@eliminarnota');
 
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'

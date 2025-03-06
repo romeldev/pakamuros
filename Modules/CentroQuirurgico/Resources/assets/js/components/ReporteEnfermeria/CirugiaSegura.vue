@@ -17,7 +17,7 @@
             <v-card-text>
                 <v-row>
                     <!-- Paciente -->
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
                                 <b>DATOS DEL PACIENTE</b>
@@ -42,9 +42,9 @@
                                 </v-row>
                             </v-card-text>
                         </v-card>
-                    </v-col>
+                    </v-col> -->
                     <!-- FechaRegistro -->
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <v-text-field dense outlined
                             type="datetime-local"
                             label="Fecha de Registro"
@@ -54,9 +54,9 @@
                             :error-messages="form.errors.get('FechaRegistro')"
                             :readonly="readonly"
                         ></v-text-field>
-                    </v-col>
+                    </v-col> -->
                     <!-- DiagnosticosPreSop -->
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
                                 <b>DIAGNÓSTICO PRE SOP</b>
@@ -69,9 +69,9 @@
                                 </ul>
                             </v-card-text>
                         </v-card>
-                    </v-col>
+                    </v-col> -->
                     <!-- CirugiasPropuestas -->
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
                                 <b>CIRUGÍA PROPUESTA</b>
@@ -84,7 +84,7 @@
                                 </ul>
                             </v-card-text>
                         </v-card>
-                    </v-col>
+                    </v-col> -->
 
                     <v-col cols="12">
                         <v-tabs

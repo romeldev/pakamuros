@@ -41,26 +41,7 @@
                         </v-avatar>
                     </v-btn>
 
-                    <template v-for="(menu, key) in menus">
-                        <v-btn icon dark v-if="menu.path=='emer.atencion.evolucion'"
-                            :key="key"
-                            :to="defaultRouteEvolucion"
-                            router
-                            :title="menu.text"
-                            :loading="navigationLoading"
-                        >
-                            <v-icon>{{menu.icon}}</v-icon>
-                        </v-btn>
-
-                        <v-btn icon dark v-else
-                            :key="key"
-                            :to="{name: menu.path}"
-                            router
-                            :title="menu.text"
-                        >
-                            <v-icon>{{menu.icon}}</v-icon>
-                        </v-btn>
-                    </template>
+             
                 </v-col>
                 <v-col cols="12" md="6">
                     <InfoLine

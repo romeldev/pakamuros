@@ -6,11 +6,10 @@
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
-            <template v-if="controlestadoabierto === 0">
-                <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')" 
-                v-if="!readMode && !tieneAlta"
-                    :disabled="!itemsLoaded">
-                    <v-icon small left>mdi-plus</v-icon> Nuevo
+            <template >
+                <v-btn rounded class="ml-3" x-small color="green" dark @click="clickCrud('create')" 
+             >
+                    <v-icon  left>mdi-plus</v-icon> Nuevo
                 </v-btn>
             </template>
         </v-card-subtitle>
@@ -35,8 +34,8 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <template v-if="item.Estado === 'Abierto'">
-                                <v-list-item @click="generaVistaPrevia(item)">
+                            <template >
+                                <v-list-item >
                                     <v-list-item-title>
                                         <v-icon left color="success">mdi-eye theme--light</v-icon>
                                         Vista Previa
@@ -61,7 +60,7 @@
                                 </v-list-item>
 
                             </template>
-                            <template v-else>
+                            <!-- <template v-else>
                                 <v-list-item @click="clickCrud('show', item, index)">
                                     <v-list-item-icon>
                                         <v-icon>mdi-eye</v-icon>
@@ -75,14 +74,13 @@
                                     </v-list-item-title>
                                 </v-list-item>
 
-                                <v-list-item v-if="controlestadoabierto === 0 && !readMode" @click="reabrirItem(item)"
-                                    :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
+                                <v-list-item >
                                     <v-list-item-icon>
                                         <v-icon color="primary">mdi-reload</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-title>Reabrir</v-list-item-title>
                                 </v-list-item>
-                            </template>
+                            </template> -->
                         </v-list>
                     </v-menu>
                 </template>
@@ -92,9 +90,11 @@
 </template>
 <script>
 import moment from "moment";
+import {mapState} from 'vuex'
 
 export default {
     props: {
+        atencion: { type: Object, default: () => { } },
         IdAtencion: { type: Number },
         Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
@@ -108,16 +108,17 @@ export default {
             icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
             title: 'NOTAS DE INGRESO',
             loading: false,
-            apiResource: `/enfermeria/notas-enfermeria`,
-            controlestadoabierto: null,
-            controlestadocerrado: null,
+            apiResource: `/cqx/notas-quirurgico`,
+            estanciasX: [],
+          //  controlestadoabierto: null,
+           // controlestadocerrado: null,
             headers: [
                 { text: 'ID', value: 'IdNota' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
-                { text: 'Responsable', value: 'IdResponsablee' },
-                { text: 'Estado', value: 'Estado' },
-                { text: 'Fecha Cierre', value: 'FechaCierre' },
-                { text: 'Servicio', value: 'NombreServicio' },
+                { text: 'Responsable', value: 'Usuario' },
+               // { text: 'Estado', value: 'Estado' },
+              //  { text: 'Fecha Cierre', value: 'FechaCierre' },
+              //  { text: 'Servicio', value: 'NombreServicio' },
                 { text: 'Acciones', value: 'actions' },
                 
             ],
@@ -133,11 +134,27 @@ export default {
         console.log('66666--->')
     },
     computed:{
+        ...mapState({
+            atencion: (state) => state.cqx.atencion.data,
+
+          //  atencion: (state) => state.cqx.atencion.atencion,
+            estancia: (state) => state.cqx.atencion.atencion?.EstanciaActual || {},
+            estancias: (state) => state.cqx.atencion.atencion.Estancias,
+            emerHosp: (state) => state.cqx.atencion.atencion.EmerHosp,
+        }),
+
       
 
         tieneAlta(){
             return this.Atencion.TieneAlta
-        }
+        },
+        _estancias() {
+            if (this.emerHosp) {
+                this.estanciasX = this.estanciasX || []; // Si es undefined, lo inicializa como un array vacío
+                this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia);
+            }
+            return (this.estanciasX || []).filter(estancia => estancia.TieneSignos > 0);
+        },
     },
     methods: {
         // formatFecha(fecha) {
@@ -165,23 +182,23 @@ export default {
 
             this.$emit('click:crud', {action, item, index, ingreso})
         },
-        async reabrirItem(item) {
-            const response = await axios.post('/enfermeria/actualizar_notasdatossubjetivos_null/' + item.IdNota, {
-                campo: 'Estado',
-                DatosObjetivos: '0',
-            });
+        // async reabrirItem(item) {
+        //     const response = await axios.post('/enfermeria/actualizar_notasdatossubjetivos_null/' + item.IdNota, {
+        //         campo: 'Estado',
+        //         DatosObjetivos: '0',
+        //     });
 
-            console.log('Respuesta del servidor:', response);
-            await this.getData();
-            // Actualizar el contador de estados
-            this.controlestadoabierto++;
-            this.controlestadocerrado--;
-            if (this.controlestadocerrado === 0) {
-                this.mostrarBotonCrear = false;
-            }
-            this.$emit('itemReabierto', item);
-            console.log('Evento recibido:', item);
-        },
+        //     console.log('Respuesta del servidor:', response);
+        //     await this.getData();
+        //     // Actualizar el contador de estados
+        //     this.controlestadoabierto++;
+        //     this.controlestadocerrado--;
+        //     if (this.controlestadocerrado === 0) {
+        //         this.mostrarBotonCrear = false;
+        //     }
+        //     this.$emit('itemReabierto', item);
+        //     console.log('Evento recibido:', item);
+        // },
      
         formatFecha(fecha) {
             if (!fecha) {
@@ -204,17 +221,17 @@ export default {
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
                 this.itemsLoaded = true
-                let countAbierto = 0;
-                let countCerrado = 0;
-                this.items.forEach(item => {
-                    if (item.Estado.toLowerCase() === "abierto") {
-                        countAbierto++;
-                    } else if (item.Estado.toLowerCase() === "cerrado") {
-                        countCerrado++;
-                    }
-                });
-                this.controlestadoabierto = countAbierto
-                this.controlestadocerrado = countCerrado
+                // let countAbierto = 0;
+                // let countCerrado = 0;
+                // this.items.forEach(item => {
+                //     if (item.Estado.toLowerCase() === "abierto") {
+                //         countAbierto++;
+                //     } else if (item.Estado.toLowerCase() === "cerrado") {
+                //         countCerrado++;
+                //     }
+                // });
+                // this.controlestadoabierto = countAbierto
+                // this.controlestadocerrado = countCerrado
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -231,14 +248,14 @@ export default {
             }
             this.$emit('click:crud', { action, item, index })
         },
-        generaReporte(item) {
-            console.log('pdf-->', item)
-            window.open(`/enfermeria/nota/pdf/${item.IdNota}`);
-        },
-        generaVistaPrevia(item) {
-            console.log('pdf-->', item)
-            window.open(`/enfermeria/notaVista/pdfVistaPrevia/${item.IdNota}`);
-        },
+        // generaReporte(item) {
+        //     console.log('pdf-->', item)
+        //     window.open(`/enfermeria/nota/pdf/${item.IdNota}`);
+        // },
+        // generaVistaPrevia(item) {
+        //     console.log('pdf-->', item)
+        //     window.open(`/enfermeria/notaVista/pdfVistaPrevia/${item.IdNota}`);
+        // },
         updateItem({ action, item, index }) {
             if (action == 'create') {
                 //this.items.unshift(item)

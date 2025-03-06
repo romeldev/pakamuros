@@ -81,9 +81,9 @@ export default {
 
             menus: [
                 { text: 'Filiación', path: 'cqx.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
-                { text: 'Anestesiologo', path: 'cqx.atencion.anestesiologo', icon: 'mdi-clipboard-outline' },
-                { text: 'Cirujano', path: 'cqx.atencion.cirujano', icon: 'mdi-clipboard-outline' },
-                { text: 'Enfermeria', path: 'cqx.atencion.enfermeria', icon: 'mdi-clipboard-outline' },
+                { text: 'Anestesiologo', path: 'cqx.atencion.anestesiologo', icon: 'mdi-medical-bag' },
+                { text: 'Cirujano', path: 'cqx.atencion.cirujano', icon: 'mdi-hand-water' },
+                { text: 'Enfermeria', path: 'cqx.atencion.enfermeria', icon: 'mdi-face-mask' },
                 // { text: 'URPA', path: 'cqx.atencion.urpa', icon: 'mdi-bed-clock' },
             ],
         }

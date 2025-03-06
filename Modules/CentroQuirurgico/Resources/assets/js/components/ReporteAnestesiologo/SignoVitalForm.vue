@@ -17,11 +17,11 @@
                 </v-card-title>
 
                 <v-card-text class="pt-3 pa-0">
-                    <v-tabs v-model="tab" background-color="#ebbb1c" dark class="pa-0">
+                    <v-tabs v-model="tab" background-color="#f0e47a" dark class="pa-0">
                         <!-- Tab 1: Resumen -->
                         <v-tab>
-                            <div class="d-flex align-center">
-                                <span>Monitoreo</span>
+                            <div class="d-flex align-center"  >
+                                <span >Monitoreo</span>
                               
                             </div>
                         </v-tab>

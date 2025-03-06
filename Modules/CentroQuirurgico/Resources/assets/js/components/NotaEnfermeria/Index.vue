@@ -1,7 +1,8 @@
 <template>
   <div>
-    <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)" />
-    <ResourceEdit ref="ResourceEdit" @click:crud="handleCrud" @submited="$refs.ResourceList.updateItem($event)" />
+    <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)" :IdAtencion="IdAtencion"
+      :Atencion="Atencion" />
+     <ResourceEdit ref="ResourceEdit" @click:crud="handleCrud" @submited="$refs.ResourceList.updateItem($event)" /> 
     <ResourceList ref="ResourceList" @click:crud="handleCrud" :IdAtencion="IdAtencion" :Atencion="Atencion"
       :readMode="readMode" />
   </div>
@@ -26,6 +27,7 @@ export default {
     ResourceEdit,
   },
   methods: {
+
     handleCrud(event) {
       if (event.action === 'edit' || event.action === 'show') {
         this.$refs.ResourceEdit.open2(event);
@@ -35,6 +37,7 @@ export default {
         this.$refs.ResourceForm.open(event);
       }
     },
+        
 
     closeEditForm() {
       this.isEditing = false;

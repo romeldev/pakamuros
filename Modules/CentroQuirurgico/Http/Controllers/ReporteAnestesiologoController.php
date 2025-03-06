@@ -60,17 +60,47 @@ class ReporteAnestesiologoController extends Controller
         }
     }
 
+    // public function report(Request $request, ReporteAnestesiologo $reporteAnestesiologo)
+    // {
+    //     $config = [
+    //         'output' => request()->format ?? 'inline',
+    //         'title' => 'ReporteAnestesiologo-' . time(),
+    //         'options' => [
+    //             'margin-top' => '30mm',
+    //         ]
+    //     ];
+
+    //     return $reporteAnestesiologo->makeDocumento($config);
+    // }
     public function report(Request $request, ReporteAnestesiologo $reporteAnestesiologo)
     {
-        $config = [
-            'output' => request()->format ?? 'inline',
-            'title' => 'ReporteAnestesiologo-' . time(),
-            'options' => [
-                'margin-top' => '30mm',
-            ]
-        ];
+        $view = view('centroquirurgico::reports.reporte-anestesiologo', compact('reporteAnestesiologo'))->render();
+        if($request->format=='html') return $view;
 
-        return $reporteAnestesiologo->makeDocumento($config);
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $reporteAnestesiologo->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function escalaDownton(ReporteAnestesiologo $escaladetalle, Request $request)
+    {
+        $view = view('centroquirurgico::reports.reporte-anestesiologo', compact('escaladetalle'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escaladetalle->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
     }
 
 

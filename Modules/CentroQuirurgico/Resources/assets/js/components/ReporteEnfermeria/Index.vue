@@ -1,7 +1,7 @@
 <template>
     <v-row>
         <v-col cols="12">
-            <v-sheet class="pa-4 rounded-lg enfermeria" elevation="2">
+            <v-sheet class="pa-4 rounded-lg cqx" elevation="2">
                 <v-row align="center">
                     <!-- Título centrado   style="background-color: #19c3d5;"-->
                     <v-col cols="11" class="text-center">
@@ -16,7 +16,7 @@
                     <!-- Diagnóstico Pre SOP -->
                     <v-col cols="12" sm="12">
                         <span class="text-h6 font-family: Roboto, sans-serif">PRE OPERATORIO</span>
-                        <v-divider class="mt-2"></v-divider> <!-- Línea separadora -->
+                        <v-divider class="mt-2"></v-divider> <!-- Línea separadora  19c3d52e -->
                     </v-col>
 
                     <v-col cols="12 " class="pt-0">
@@ -28,12 +28,11 @@
             </v-sheet>
         </v-col>
         <v-col cols="12">
-            <v-sheet class="pa-4 rounded-lg" elevation="2" style="background-color: #19c3d52e;">
+            <v-sheet class="pa-4 rounded-lg" elevation="2" style="background-color: #d4f2ef;">
                 <v-row align="center">
                     <v-col cols="12" md="4" class="d-flex justify-center">
                         <v-card-title class="text-center">
-                            <v-btn    :class="{ enfermeria: btnActivo }" 
-                            class="btn-fixed"  @click="openChequeoPreSop()" v-if="!IdReporte">
+                            <v-btn   class="cqx btn-fixed" @click="openChequeoPreSop()" v-if="!IdReporte">
                                 CHEQUEO PRE OPERATORIO
                             </v-btn>
                             <v-btn-toggle v-else dense>
@@ -53,14 +52,14 @@
                     </v-col>
                     <v-col cols="12" md="4" class="d-flex justify-center">
                         <v-card-title class="text-center">
-                            <v-btn class="enfermeria btn-fixed" @click="openCirugiaSegura()" v-if="true">
+                            <v-btn class="cqx btn-fixed" @click="openMaterialQuirurgico()" v-if="true">
                                 REGISTRO DE MATERIAL QUIRÚRGICO
                             </v-btn>
                             <v-btn-toggle v-else dense>
-                                <v-btn @click="openCirugiaSegura('delete')">
+                                <v-btn @click="openMaterialQuirurgico('delete')">
                                     <v-icon>mdi-delete-empty-outline</v-icon>
                                 </v-btn>
-                                <v-btn @click="openCirugiaSegura('edit')">
+                                <v-btn @click="openMaterialQuirurgico('edit')">
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-btn>
                             </v-btn-toggle>
@@ -69,12 +68,12 @@
                             <iframe :src="`/cqx/reportes-chequeos-pre-sop/${IdReporte}/reporte`" width="100%"
                                 height="500px" frameborder="0"></iframe>
                         </v-card-text>
-                        <CirugiaSegura ref="CirugiaSegura" />
+                        <MaterialQuirurgico ref="MaterialQuirurgico" />
                     </v-col>
                     <v-col cols="12" md="4" class="d-flex justify-center">
                         <v-card-title class="text-center">
 
-                            <v-btn class="enfermeria btn-fixed" @click="openCirugiaSegura()" v-if="true">
+                            <v-btn class="cqx btn-fixed" @click="openCirugiaSegura()" v-if="true">
                                 LVCS
                             </v-btn>
                             <v-btn-toggle v-else dense>
@@ -104,6 +103,7 @@
 import ChequeoPreSop from '../../components/ReporteEnfermeria/ChequeoPreSop.vue';
 import CirugiaSegura from '../../components/ReporteEnfermeria/CirugiaSegura.vue';
 import PreOperatoerio from  '../ReporteAnestesiologo/PreOperatorio.vue'
+import MaterialQuirurgico from  '../../components/ReporteEnfermeria/MaterialQuirurgico.vue';
 
 
 import { mapState } from 'vuex';
@@ -112,7 +112,9 @@ export default {
     components: {
         ChequeoPreSop,
         CirugiaSegura,
-        PreOperatoerio
+        PreOperatoerio,
+        MaterialQuirurgico
+
     },
     data() {
         return {
@@ -144,14 +146,21 @@ export default {
     },
 
     methods: {
-        openChequeoPreSop() {
-            this.btnActivo = !this.btnActivo; // Alterna el color del botón
-        },
+        // openChequeoPreSop() {
+        //     this.btnActivo = !this.btnActivo; // Alterna el color del botón
+        // },
         openChequeoPreSop(action) {
             if(action == 'create') {
                 this.$refs.ChequeoPreSop.open({action: 'create', id: null, atencion: this.atencion })
             }else {
                 this.$refs.ChequeoPreSop.open({action: action, id: this.IdReporte, atencion: this.atencion })
+            }
+        },
+        openMaterialQuirurgico(action) {
+            if(action == 'create') {
+                this.$refs.MaterialQuirurgico.open({action: 'create', id: null, atencion: this.atencion })
+            }else {
+                this.$refs.MaterialQuirurgico.open({action: action, id: this.IdReporte, atencion: this.atencion })
             }
         },
         openCirugiaSegura(action) {
@@ -173,20 +182,28 @@ export default {
 
 <style scoped>
 .btn-fixed {
-  width: 210px !important;  /* Asegura el tamaño fijo */
-  height: 60px !important;  /* Tamaño uniforme */
-  white-space: normal;
-  text-wrap: wrap !important; /* Fuerza el ajuste del texto */
-  word-break: break-word !important; /* Rompe palabras si es necesario */
-  display: block; /* Hace que el botón se expanda correctamente */
-  text-align: center; /* Asegura que el texto esté centrado */
-  /* height: 50px; */
-  /* text-transform: uppercase;  */
-}
-.enfermeria {
-  background-color: #ff5722 !important; /* Color cuando está activo */
-  color: white !important;
-  transition: background-color 0.3s ease; /* Suaviza la transición */
+    width: 210px !important;
+    /* Asegura el tamaño fijo */
+    height: 60px !important;
+    /* Tamaño uniforme */
+    white-space: normal;
+    text-wrap: wrap !important;
+    /* Fuerza el ajuste del texto */
+    word-break: break-word !important;
+    /* Rompe palabras si es necesario */
+    display: block;
+    /* Hace que el botón se expanda correctamente */
+    text-align: center;
+    /* Asegura que el texto esté centrado */
+    /* height: 50px; */
+    /* text-transform: uppercase;  */
 }
 
+.enfermeria {
+    background-color: #ff5722 !important;
+    /* Color cuando está activo */
+    color: white !important;
+    transition: background-color 0.3s ease;
+    /* Suaviza la transición */
+}
 </style>

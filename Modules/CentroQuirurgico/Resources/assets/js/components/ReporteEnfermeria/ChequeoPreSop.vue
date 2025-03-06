@@ -1,14 +1,8 @@
 <template>
-    <v-dialog
-        v-model="dialog"
-        scrollable
-        width="700"
-        persistent
-        :fullscreen="$vuetify.breakpoint.smAndDown"
-    >
+    <v-dialog v-model="dialog" scrollable width="700" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card outlined :loading="loading">
             <v-card-title>
-                {{  title }}
+                {{ title }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -17,7 +11,7 @@
             <v-card-text>
                 <v-row>
                     <!-- Paciente -->
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
                                 <b>DATOS DEL PACIENTE</b>
@@ -42,9 +36,9 @@
                                 </v-row>
                             </v-card-text>
                         </v-card>
-                    </v-col>
+                    </v-col> -->
                     <!-- FechaRegistro -->
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <v-text-field dense outlined
                             type="datetime-local"
                             label="Fecha de Registro"
@@ -54,9 +48,9 @@
                             :error-messages="form.errors.get('FechaRegistro')"
                             :readonly="readonly"
                         ></v-text-field>
-                    </v-col>
+                    </v-col> -->
                     <!-- DiagnosticosPreSop -->
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
                                 <b>DIAGNÓSTICO PRE SOP</b>
@@ -69,9 +63,9 @@
                                 </ul>
                             </v-card-text>
                         </v-card>
-                    </v-col>
+                    </v-col> -->
                     <!-- CirugiasPropuestas -->
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
                                 <b>CIRUGÍA PROPUESTA</b>
@@ -84,33 +78,22 @@
                                 </ul>
                             </v-card-text>
                         </v-card>
-                    </v-col>
+                    </v-col> -->
                     <!-- Items -->
                     <v-col cols="12">
                         <v-card outlined>
                             <v-card-text class="pa-0">
-                                <v-data-table dense
-                                    :headers="headers"
-                                    :items="form.Items"
-                                    hide-default-footer
-                                    disable-filtering
-                                    disable-sort
-                                    disable-pagination
-                                    mobile-breakpoint="0"
-                                >
-                                    <template v-slot:[`item.Descripcion`]="{ item, index }" >
-                                        <input
-                                            v-model="item.Descripcion"
-                                            :class="{
+                                <v-data-table dense :headers="headers" :items="form.Items" hide-default-footer
+                                    disable-filtering disable-sort disable-pagination mobile-breakpoint="0">
+                                    <template v-slot:[`item.Descripcion`]="{ item, index }">
+                                        <input v-model="item.Descripcion" :class="{
                                                 'input-cell': true,
                                                 'input-invalid': form.errors.has(`Items.${index}.Descripcion`)
-                                            }"
-                                            :title="form.errors.get(`Items.${index}.Descripcion`)"
-                                            :disabled="item.Original==1"
-                                        >
-                                        
+                                            }" :title="form.errors.get(`Items.${index}.Descripcion`)"
+                                            :disabled="item.Original==1">
+
                                     </template>
-                                    <template v-slot:[`item.Respuesta`]="{ item }" >
+                                    <!-- <template v-slot:[`item.Respuesta`]="{ item }" >
                                         <v-switch dense inset
                                             true-value="SI"
                                             false-value="NO"
@@ -118,8 +101,27 @@
                                             hide-details="auto"
                                             style="margin-top: 0"
                                         ></v-switch>
+                                    </template> -->
+                                    <template v-slot:[`item.si`]="{ item }">
+                                        <v-checkbox dense :value="item.Respuesta === 'SI'"
+                                            @change="item.Respuesta = 'SI'" hide-details="auto"
+                                            style="margin-top: 0"></v-checkbox>
                                     </template>
-                                    <template v-slot:[`item.Delete`]="{ item, index }" >
+                                    <template v-slot:[`item.no`]="{ item }">
+                                        <v-checkbox dense :value="item.Respuesta === 'NO'"
+                                            @change="item.Respuesta = 'NO'" hide-details="auto"
+                                            style="margin-top: 0"></v-checkbox>
+                                    </template>
+                                    <template v-slot:[`item.Observacion`]="{ item, index }">
+                                        <input v-model="item.Observacion" :class="{
+                                                'input-cell': true,
+                                                'input-invalid': form.errors.has(`Items.${index}.Observacion`)
+                                            }" :title="form.errors.get(`Items.${index}.Observacion`)"
+                                            :disabled="item.Original==1">
+
+                                    </template>
+
+                                    <template v-slot:[`item.Delete`]="{ item, index }">
                                         <v-icon v-if="item.Original==1">mdi-apps</v-icon>
                                         <v-btn icon small @click="removeItem(index)" color="error" v-else tabindex="-1">
                                             <v-icon>mdi-close</v-icon>
@@ -136,25 +138,13 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer />
-                <v-btn text class="cqx"
-                    v-if="action=='create'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
+                <v-btn text class="cqx" v-if="action=='create'" @click="onSubmit()" :loading="saving">
                     Generar
                 </v-btn>
-                <v-btn text class="success"
-                    v-if="action=='edit'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
+                <v-btn text class="success" v-if="action=='edit'" @click="onSubmit()" :loading="saving">
                     Modificar
                 </v-btn>
-                <v-btn text class="error"
-                    v-if="action=='delete'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
+                <v-btn text class="error" v-if="action=='delete'" @click="onSubmit()" :loading="saving">
                     Eliminar
                 </v-btn>
             </v-card-actions>
@@ -186,7 +176,9 @@ export default {
             headers: [
                 { text: '', value: 'Delete', width: '50'},
                 { text: 'ITEMS', value: 'Descripcion' },
-                { text: 'SI/NO', value: 'Respuesta', width: '80' },
+                { text: 'SI', value: 'si', width: '80' },
+                { text: 'NO', value: 'no', width: '80' },
+                { text: 'OBSERVACIONES', value: 'Observacion', width: '80' },
             ],
 
             items: [
@@ -220,13 +212,29 @@ export default {
     },
 
     methods: {
+        toggleRespuesta(item) {
+        item.Respuesta = item.Respuesta === 'SI' ? 'NO' : 'SI';
+    },
+        // addItem() {
+        //     this.form.Items.push({
+        //         IdItem: null,
+        //         Descripcion: null,
+        //         Observacion: null,
+        //         Respuesta: 'NO',
+        //         Original: 0,
+        //     })
+        // },
         addItem() {
-            this.form.Items.push({
-                IdItem: null,
-                Descripcion: null,
-                Respuesta: 'NO',
-                Original: 0,
-            })
+            const nextIndex = this.form.Items.length; // Obtener la posición siguiente
+            if (nextIndex < this.items.length) { // Evitar sobrepasar la lista
+                this.form.Items.push({
+                    IdItem: this.items[nextIndex].value,
+                    Descripcion: this.items[nextIndex].text,
+                    Observacion: null,
+                    Respuesta: 'NO',
+                    Original: 0,
+                });
+            }
         },
 
         removeItem(index){
