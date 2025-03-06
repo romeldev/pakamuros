@@ -5,32 +5,50 @@ namespace Modules\CentroQuirurgico\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Firma\Models\Documento;
+use Modules\CentroQuirurgico\Models\Programacion;
+use Modules\CentroQuirurgico\Models\ReporteCirujano;
 use Modules\CentroQuirurgico\Http\Requests\ReporteCirujanoRequest;
 use Modules\CentroQuirurgico\Http\Resources\ReporteCirujanoResource;
-use Modules\CentroQuirurgico\Models\ReporteCirujano;
-use Modules\Firma\Models\Documento;
 
 class ReporteCirujanoController extends Controller
 {
+    // public function index(Request $request)
+    // {
+    //     $data = ReporteCirujano::query()
+    //         ->with([
+    //             'Atencion.Paciente',
+    //             'Sala',
+    //             'Especialidad',
+    //             'TipoAnestesia',
+    //             'Diagnosticos',
+    //             'Procedimientos',
+    //             'Cirujanos',
+    //             'Anestesiologos',
+    //         ])
+    //         ->orderBy('IdSala')
+    //         ->orderBy('IdReporteCirujano')
+    //         ->paginate($request->itemsPerPage?? 10);
+
+    //     return ReporteCirujanoResource::collection($data);
+    // }
     public function index(Request $request)
     {
-        $data = ReporteCirujano::query()
-            ->with([
-                'Atencion.Paciente',
-                'Sala',
-                'Especialidad',
-                'TipoAnestesia',
-                'Diagnosticos',
-                'Procedimientos',
-                'Cirujanos',
-                'Anestesiologos',
-            ])
-            ->orderBy('IdSala')
-            ->orderBy('IdReporteCirujano')
-            ->paginate($request->itemsPerPage?? 10);
+        if (!$request->has('BuscarTexto')) {
+            return response()->json(['error' => 'El número de atención es requerido'], 400);
+        }
 
-        return ReporteCirujanoResource::collection($data);
+        $data = Programacion::where('IdAtencion', $request->BuscarTexto)
+            ->with('Especialidad', 'Diagnosticos', 'Procedimientos', 'Atencion.Estancias.Servicio')
+            ->get();
+
+        if ($data->isEmpty()) {
+            return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
+        }
+
+        return response()->json($data);
     }
+
 
     public function store(ReporteCirujanoRequest $request)
     {

@@ -101517,11 +101517,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         width: '250px'
       },
       //    { text: 'T. Anestsia', value: 'TipoAnestesia', width: '250px' },
+      //  { text: 'Estancia Hosp.', value: 'Servicio', width: '250px' },
       {
-        text: 'Estancia Hosp.',
-        value: 'Servicio',
-        width: '250px'
-      }, {
         text: 'Tratamiento para SOP',
         value: 'TratamientoPreSop',
         width: '250px'
@@ -103124,7 +103121,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   data: function data() {
     return {
-      apiResource: '/cqx/programaciones',
+      apiResource: '/cqx/reporte-cirujano',
       loading: false,
       items: [],
       headers: [{

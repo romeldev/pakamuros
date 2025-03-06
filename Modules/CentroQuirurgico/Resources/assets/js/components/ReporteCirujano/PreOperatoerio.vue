@@ -68,7 +68,7 @@
   
     data() {
       return {
-        apiResource: '/cqx/programaciones',
+        apiResource: '/cqx/reporte-cirujano',
         loading: false,
         items: [],
         headers: [
