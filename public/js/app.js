@@ -108902,6 +108902,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Enfermeria',
         path: 'cqx.atencion.enfermeria',
         icon: 'mdi-face-mask'
+      }, {
+        text: 'DERIVACION',
+        path: 'cqx.atencion.derivacion',
+        icon: 'mdi-swap-horizontal'
       }
       // { text: 'URPA', path: 'cqx.atencion.urpa', icon: 'mdi-bed-clock' },
       ]
@@ -275120,7 +275124,30 @@ var render = function render() {
     staticClass: "mr-3"
   }, [_vm._v(_vm._s(_vm.paciente.ApellidosNombres))]), _vm._v(" "), _c("span", {
     staticClass: "mr-3"
-  }, [_vm._v("(" + _vm._s(_vm.atencion.FuenteFinanciamiento) + ")")]), _vm._v(" "), _c("span", [_vm._v("(" + _vm._s(_vm.atencion.ServicioIngreso) + ")")]), _vm._v(" "), _c("v-spacer")], 1)], 1)], 1), _vm._v(" "), _c("v-bottom-navigation", {
+  }, [_vm._v("(" + _vm._s(_vm.atencion.FuenteFinanciamiento) + ")")]), _vm._v(" "), _c("span", [_vm._v("(" + _vm._s(_vm.atencion.ServicioIngreso) + ")")]), _vm._v(" "), _vm._l(_vm.menus, function (menu, key) {
+    return [menu.path == "cqx.atencion.derivacion" ? _c("v-btn", {
+      key: key,
+      attrs: {
+        icon: "",
+        dark: "",
+        to: _vm.defaultRouteEvolucion,
+        router: "",
+        title: menu.text,
+        loading: _vm.navigationLoading
+      }
+    }, [_c("v-icon", [_vm._v(_vm._s(menu.icon))])], 1) : _c("v-btn", {
+      key: key,
+      attrs: {
+        icon: "",
+        dark: "",
+        to: {
+          name: menu.path
+        },
+        router: "",
+        title: menu.text
+      }
+    }, [_c("v-icon", [_vm._v(_vm._s(menu.icon))])], 1)];
+  }), _vm._v(" "), _c("v-spacer")], 2)], 1)], 1), _vm._v(" "), _c("v-bottom-navigation", {
     attrs: {
       dense: "",
       color: "cqx"

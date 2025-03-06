@@ -19,6 +19,26 @@
                     <span class="mr-3">({{ atencion.FuenteFinanciamiento }})</span>
 
                     <span>({{atencion.ServicioIngreso }})</span>
+                    <template v-for="(menu, key) in menus">
+                        <v-btn icon dark v-if="menu.path=='cqx.atencion.derivacion'"
+                            :key="key"
+                            :to="defaultRouteEvolucion"
+                            router
+                            :title="menu.text"
+                            :loading="navigationLoading"
+                        >
+                            <v-icon>{{menu.icon}}</v-icon>
+                        </v-btn>
+
+                        <v-btn icon dark v-else
+                            :key="key"
+                            :to="{name: menu.path}"
+                            router
+                            :title="menu.text"
+                        >
+                            <v-icon>{{menu.icon}}</v-icon>
+                        </v-btn>
+                    </template>
 
                     <v-spacer></v-spacer>
                    
@@ -84,6 +104,7 @@ export default {
                 { text: 'Anestesiologo', path: 'cqx.atencion.anestesiologo', icon: 'mdi-medical-bag' },
                 { text: 'Cirujano', path: 'cqx.atencion.cirujano', icon: 'mdi-hand-water' },
                 { text: 'Enfermeria', path: 'cqx.atencion.enfermeria', icon: 'mdi-face-mask' },
+                { text: 'DERIVACION', path: 'cqx.atencion.derivacion', icon: 'mdi-swap-horizontal' },
                 // { text: 'URPA', path: 'cqx.atencion.urpa', icon: 'mdi-bed-clock' },
             ],
         }
