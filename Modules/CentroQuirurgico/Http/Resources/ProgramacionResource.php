@@ -33,11 +33,12 @@ class ProgramacionResource extends JsonResource
             'TiempoHoras' => $this->TiempoText,
             'TipoCirugia' => $this->SolicitudSop->TipoCirugia,
             'IdPuntoCarga' => optional($this->Atencion->Recetas->first())->IdPuntoCarga,
+             'Estancias' => $this->Atencion->Estancias->pluck('Servicio.Nombre'),
            // 'IdDiagnostico' => $this->ProgramacionDiagnosticos->pluck('IdDiagnostico')->toArray(),
           
 
 
-           
+     
 
             'Diagnosticos' => $this->ProgramacionDiagnosticos->map(function ($item) {
                 return [

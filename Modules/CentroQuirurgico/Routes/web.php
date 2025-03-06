@@ -110,7 +110,12 @@ Route::prefix('cqx')->group(function () {
     Route::get('reporte-cirujano/{reporteCirujano}/generate', 'ReporteCirujanoController@generate');
     Route::get('reporte-cirujano/{reporteCirujano}/documento', 'ReporteCirujanoController@documento');
 
+    Route::apiResource('reporte-anestesiologo', 'ReporteAnestesiologoController')->parameters([
+        'reporte-anestesiologo' => 'reporteAnestesiologo'
+    ]);
+
     Route::post('reporte-anestesiologo', 'ReporteAnestesiologoController@store');
+
     Route::put('reporte-anestesiologo/{reporteAnestesiologo}', 'ReporteAnestesiologoController@update');
     Route::get('reporte-anestesiologo/{reporteAnestesiologo}/report', 'ReporteAnestesiologoController@report');
 

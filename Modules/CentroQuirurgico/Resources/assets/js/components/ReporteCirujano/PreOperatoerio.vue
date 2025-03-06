@@ -76,7 +76,7 @@
           { text: 'Procedimientos', value: 'Procedimientos', width: '350px' },
           { text: 'Especialidad', value: 'Especialidad', width: '250px' },
           { text: 'T. Anestsia', value: 'TipoAnestesia', width: '250px' },
-          { text: 'Estancia Hosp.', value: '', width: '250px' },
+          { text: 'Estancia Hosp.', value: 'Estancias', width: '250px' },
           { text: 'Tratamiento para SOP', value: 'TratamientoPreSop', width: '250px' },
           { text: 'Complicacion para SOP', value: 'ComplicacionPreSop', width: '250px' },
         

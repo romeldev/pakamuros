@@ -5,19 +5,42 @@ namespace Modules\CentroQuirurgico\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\CentroQuirurgico\Http\Requests\ReporteAnestesiologoRequest;
-use Modules\CentroQuirurgico\Http\Resources\ReporteAnestesiologoResource;
-use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
-
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Estancia;
-use App\SIGH\Models\Maestra\TipoServicio;
-
 use Barryvdh\Snappy\Facades\SnappyPdf;
+
+use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\CentroQuirurgico\Models\HojaGrafica;
+use Modules\CentroQuirurgico\Models\Programacion;
+
+use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
+use Modules\CentroQuirurgico\Http\Requests\ReporteAnestesiologoRequest;
+use Modules\CentroQuirurgico\Http\Resources\ReporteAnestesiologoResource;
 
 class ReporteAnestesiologoController extends Controller
 {
+    
+    public function index(Request $request)
+    {
+        // 🔍 Verifica que el número de atención llega en la petición
+        if (!$request->has('BuscarTexto')) {
+            return response()->json(['error' => 'El número de atención es requerido'], 400);
+        }
+    
+        // 🔍 Busca la programación que tiene ese número de atención
+        $data = Programacion::where('IdAtencion', $request->BuscarTexto)
+        ->with('Especialidad', 'Diagnosticos', 'Procedimientos', 'Atencion.Estancias.Servicio') // Carga la relación Especialidad
+        ->get();
+    
+        // 🔍 Verifica qué datos está devolviendo antes de enviar la respuesta
+        if ($data->isEmpty()) {
+            return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
+        }
+    
+        return response()->json($data);
+    }
+
+
     public function store(ReporteAnestesiologoRequest $request)
     {
         DB::beginTransaction();

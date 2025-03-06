@@ -14,6 +14,7 @@ class ReporteAnestesiologoResource extends JsonResource
      */
     public function toArray($request)
     {
+
         return [
             'IdReporteAnestesiologo' => $this->IdReporteAnestesiologo,
             'IdProgramacion' => $this->IdProgramacion,
@@ -35,6 +36,15 @@ class ReporteAnestesiologoResource extends JsonResource
             'OtroDestinoPaciente' => $this->OtroDestinoPaciente,
             'Grafica' => $this->Grafica,
             'Balance' => $this->Balance,
+     
+
+           // 'especialidad' => $this->Programacion->Especialidad->Nombre ?? 'Sin Especialidad', // 👈 Aquí agregamos la Especialidad
+           // 'Programacion' => new ProgramacionResource($this->Programacion),
+
+
+     
+    
+          //  'Especialidad' => $this->Programacion->Especialidad->Descripcion,
 
          //   'IdDocumento' => $this->Documento->IdDocumento,
            // 'TieneFirmas' => $this->Documento->TieneFirmas,

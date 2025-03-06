@@ -17,35 +17,32 @@
                     <span class="mr-3">{{ paciente.ApellidosNombres }}</span>
 
                     <span class="mr-3">({{ atencion.FuenteFinanciamiento }})</span>
-                   // <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
-
-
+                    
                     <span>({{atencion.ServicioIngreso }})</span>
-                    <template v-for="(menu, key) in menus">
-                        <v-btn icon dark v-if="menu.path=='cqx.atencion.derivacion'"
-                            :key="key"
-                            :to="defaultRouteEvolucion"
-                            router
-                            :title="menu.text"
-                            :loading="navigationLoading"
-                        >
-                            <v-icon>{{menu.icon}}</v-icon>
-                        </v-btn>
-
-                        <v-btn icon dark v-else
-                            :key="key"
-                            :to="{name: menu.path}"
-                            router
-                            :title="menu.text"
-                        >
-                            <v-icon>{{menu.icon}}</v-icon>
-                        </v-btn>
-                    </template>
+            
 
                     <v-spacer></v-spacer>
+                    <v-btn 
+                        icon 
+                        small 
+                        class="white--text" 
+                        dark 
+                        @click="navigateTo('emer.atencion.derivacion')"
+                    >
+                        <v-icon>mdi-swap-horizontal</v-icon>
+                    </v-btn>
+                    <v-btn 
+                        icon 
+                        small 
+                        class="white--text" 
+                        dark 
+                        @click="navigateTo('emer.atencion.egreso')"
+                    >
+                        <v-icon>mdi-door-open</v-icon>
+                    </v-btn>
                    
-                    <!-- <SignoVital :IdAtencion="atencion.IdAtencion" ref="SignoVital" />
-                    <v-btn v-if="_estancias.length < 2" large depressed class="ml-5"
+                    <!-- <SignoVital :IdAtencion="atencion.IdAtencion" ref="SignoVital" /> -->
+                    <!-- <v-btn v-if="_estancias.length < 2" large depressed class="ml-5"
                         @click="goGraficaSV(_estancias[0])">
                         <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
                         <span class="hidden-sm-and-down">Gráfica</span>
@@ -85,7 +82,9 @@ import { mapState } from 'vuex'
 //import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue';
 import SignoVital from '../../components/ReporteAnestesiologo/SignoVitalForm.vue'
 import Recetas from '../../../../../../ConsultaExterna/Resources/assets/js/components/Receta/RecetaForm.vue';
-//import Laboratorio from  '../../../../'
+//import Estancia from  '../atencion/derivacion.vue'
+//import Laboratorio from  '../../components/Laboratorio/LaboratorioList.vue'
+//import Laboratorio from  '../../../../../../Emergencia/Resources/assets/js/components/Panel/'
 
 
 
@@ -95,7 +94,8 @@ export default {
     components: {
        
         SignoVital,
-       // Laboratorio
+      //  Estancia
+        // Laboratorio
     },
     data() {
         return {
@@ -107,9 +107,10 @@ export default {
             menus: [
                 { text: 'Filiación', path: 'cqx.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
                 { text: 'Anestesiologo', path: 'cqx.atencion.anestesiologo', icon: 'mdi-medical-bag' },
-                { text: 'Cirujano', path: 'cqx.atencion.cirujano', icon: 'mdi-hand-water' },
+                { text: 'Cirujano', path: 'cqx.atencion.cirujano', icon: 'mdi-knife' },
                 { text: 'Enfermeria', path: 'cqx.atencion.enfermeria', icon: 'mdi-face-mask' },
-                { text: 'DERIVACION', path: 'cqx.atencion.derivacion', icon: 'mdi-swap-horizontal' },
+              //  { text: 'DERIVACION', path: 'cqx.atencion.derivacion', icon: 'mdi-swap-horizontal' },
+              //  { text: 'EGRESO', path: 'emer.atencion.egreso', icon: 'mdi-door-open' },
                 // { text: 'URPA', path: 'cqx.atencion.urpa', icon: 'mdi-bed-clock' },
             ],
         }
