@@ -1,12 +1,12 @@
 <template>
-  
+
     <fieldset class="border-none">
       <legend class="full-width">
-      
+
         <v-row dense no-gutters justify="space-between">
-         
+
           <v-col cols="auto">
-          
+
               <v-chip small label outlined>
                 <VueIcon :icon="iconTag" :color="iconColor" />
                 {{ textTag }}
@@ -14,16 +14,16 @@
                 <!-- <label class="control-label font-custom"> -->
                   <!-- <strong>Filtros de búsqueda</strong> -->
                   <template >
-                  <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'primary' : 'error'" small text
+                  <!-- <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'primary' : 'error'" small text
                     @click="clickSeeMore">
-                    <strong> {{ see_more ? "+ Ver filtros" : "- Ocultar" }}
+                    <strong> {{ see_more ? "+ Filtros" : "- Filtros" }}
                     </strong>
-                  </v-btn>
+                  </v-btn> -->
                 </template>
                 <!-- </label> -->
-           
+
               </v-col>
-          
+
             <!-- Botones de Exportar PDF y Excel alineados a la derecha -->
             <!-- <div class="col-md-4 py-1 text-right"> -->
               <!-- <template v-if="pdf || excel ? donwload : false"> -->
@@ -31,51 +31,51 @@
                 <slot name="downloads">
                   <template>
                     <v-btn color="error" v-if="pdf" @click.prevent="clickDownload('pdf')" :loading="loading_submit">
-                      <v-icon left> mdi-file-document </v-icon>Exportar PDF
+                      <v-icon left> mdi-file-pdf-box </v-icon>Exportar
                     </v-btn>
                     <v-btn color="#107D42" dark small v-if="excel" @click.prevent="clickDownload('excel')"
                       :loading="loading_submit">
-                      <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
+                      <v-icon left> mdi-microsoft-excel </v-icon>Exportar
                     </v-btn>
                   </template>
                 </slot>
               </template>
             <!-- </div> -->
-       
+
           </v-row>
         </legend>
-    
-            <div class="row " v-if="!see_more">
+
+            <v-row dense v-if="!see_more">
               <slot name="filters" :meta="meta"></slot>
               <template v-if="dateFilters">
                 <slot name="datefilters">
-  
-                  <div class="col-md-3 col-lg-2">
+
+                  <v-col cols="12" sm="5" md="4">
                     <v-select v-model="form.period" :items="periods" @change="changePeriod" label="Periodo" hide-details
                       dense outlined ></v-select>
-                  </div>
+                  </v-col>
                   <template v-if="form.period === 'month' || form.period === 'between_months'">
-                    <v-col cols="12" md="4" lg="2">
+                    <v-col cols="10" md="4" sm="5">
                       <v-text-field v-model="form.month_start" type="month" @change="changeDisabledMonths"
                         @keydown.enter="$emit('clicked')" value-format="yyyy-MM" format="MM/yyyy" label="Mes de"
                         hide-details dense outlined></v-text-field>
                     </v-col>
                   </template>
                   <template v-if="form.period === 'between_months'">
-                    <v-col cols="12" md="4" lg="2">
+                    <v-col cols="10" md="4" sm="6">
                       <v-text-field v-model="form.month_end" type="month" value-format="yyyy-MM" format="MM/yyyy"
                         label="Mes al" hide-details dense outlined></v-text-field>
                     </v-col>
                   </template>
                   <template v-if="form.period === 'date' || form.period === 'between_dates'">
-                    <v-col cols="12" md="4" lg="2">
+                    <v-col cols="10" md="4" sm="5">
                       <v-text-field v-model="form.date_start" type="date" @change="changeDisabledDates"
                         @keydown.enter="$emit('clicked')" value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio"
                         hide-details dense outlined></v-text-field>
                     </v-col>
                   </template>
                   <template v-if="form.period === 'between_dates'">
-                    <v-col cols="12" md="4" lg="2">
+                    <v-col cols="10" md="4" sm="6">
                       <v-text-field v-model="form.date_end" type="date" :picker-options="pickerOptionsDates"
                         value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense
                         outlined></v-text-field>
@@ -83,28 +83,28 @@
                   </template>
                 </slot>
               </template>
-       
-        
-              <v-col cols="12" md="4" lg="2">
-                <v-btn 
-                  color="primary" 
-                  @click.prevent="$emit('clicked')" 
-                  fab 
-                  x-small 
+
+
+              <v-col cols="2" md="2" sm="2">
+                <v-btn
+                  color="primary"
+                  @click.prevent="$emit('clicked')"
+                  fab
+                    small
                   title="BUSCAR"
                   :loading="loading_submit">
                   <v-icon>mdi-magnify</v-icon>
                 </v-btn>
               </v-col>
-              
-            </div>
-     
-  
+
+            </v-row>
+
+
     </fieldset>
-  
+
   </template>
-  
-  
+
+
   <script>
   export default {
     props: {
@@ -121,7 +121,7 @@
       loading: { type: Boolean, default: false },
       create: { type: Boolean, default: false },
       resource: { type: String, required: true },
-     
+
     },
     data: () => ({
       see_more: false,
@@ -156,8 +156,8 @@
       }
     },
     methods: {
-  
-  
+
+
       clickSeeMore() {
         this.seeMoreCmp = !this.seeMoreCmp;
       },
@@ -216,7 +216,7 @@
     },
   };
   </script>
-  
+
   <style scoped>
   /* Puedes agregar estilos personalizados aquí si es necesario */
   </style>

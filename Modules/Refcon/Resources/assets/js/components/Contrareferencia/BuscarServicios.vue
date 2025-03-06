@@ -10,37 +10,40 @@
                 <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn @click="close()" icon>
+                <v-btn @click="close()" dark fab x-small color="error">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pa-0">
-
-                <v-row no-gutters class="pa-3">
-                    <v-col cols="12">
-                        <div style="width: 250px">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row dense>
+                    <v-col cols="10" sm="8" md="6">
                             <v-text-field dense outlined
-                                placeholder="Buscar"
+                                label="Buscar" clearable
                                 v-model="search"
                                 hide-details="auto"
                             ></v-text-field>
-                        </div>
+                    </v-col>
+                    <v-col cols="2" md="2" sm="2" class="text-left">
+                        <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-data-table dense
+                            :headers="headers"
+                            :items="items"
+                            disable-sort
+                            :loading="loading"
+                            :search.sync="search"
+                            class="elevation-2 rounded"
+                        >
+                            <template v-slot:[`item.select`]="{ item }" >
+                                <v-btn icon @click="selectItem(item)" title="Seleccionar">
+                                    <v-icon>mdi-cursor-pointer</v-icon>
+                                </v-btn>
+                            </template>
+                        </v-data-table>
                     </v-col>
                 </v-row>
-
-                <v-data-table
-                    :headers="headers"
-                    :items="items"
-                    :loading="loading"
-                    :search.sync="search"
-                    mobile-breakpoint="0"
-                >
-                    <template v-slot:[`item.select`]="{ item }" >
-                        <v-btn icon @click="selectItem(item)" title="Seleccionar">
-                            <v-icon>mdi-cursor-pointer</v-icon>
-                        </v-btn>
-                    </template>
-                </v-data-table>
             </v-card-text>
         </v-card>
     </v-dialog>
@@ -64,9 +67,9 @@ export default {
             dialog: false,
 
             headers: [
-                { text: '', value: 'select', width: 40 },
-                { text: 'Codigo', value: 'codUps', width: 100, align: 'center' },
-                { text: 'Descripcion', value: 'descripcion' },
+                { text: 'Seleccionar', value: 'select', width: 60, align: 'center' },
+                { text: 'Código', value: 'codUps', width: 100, align: 'center' },
+                { text: 'Descripción', value: 'descripcion' },
             ],
 
             CodigoIpress: null,

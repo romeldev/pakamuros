@@ -290,6 +290,7 @@ class Paciente extends ModelSIGH
         $model->IdDistritoNacimiento = $distritoNacimiento ? $distritoNacimiento->IdDistrito : null;
         $model->IdDistritoDomicilio = $distritoDomicilio ? $distritoDomicilio->IdDistrito : null;
         $model->IdPaisDomicilio = Pais::PERU;
+        $model->IdPaisNacimiento = Pais::PERU;
         $model->Imagen = $data['imagen'];
         $model->Firma = $data['firma'];
 
@@ -805,5 +806,55 @@ class Paciente extends ModelSIGH
         $fechaActual = Carbon::now();
         return $fechaActual->greaterThanOrEqualTo($fechaFin);
     }
+
+    public function getEsAdultoEscalaAttribute(){
+        # >= 18 años
+        $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
+        $fechaFin = $fechaNacimiento->copy()->addYears(15);
+        $fechaActual = Carbon::now();
+        return $fechaActual->greaterThanOrEqualTo($fechaFin);
+    }
+    public function getEsPediatricoEscalaAttribute(){
+        # Menor de 18 años (Pediátrico)
+        $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
+        $fechaFin = $fechaNacimiento->copy()->addYears(15); // Fecha exacta en que cumple 18 años
+        $fechaActual = Carbon::now(); // Fecha actual
+
+        return $fechaActual->lessThan($fechaFin); // True si es menor de 18
+    }
+    public function getEdadEscalaTextoAttribute()
+    {
+        $fechaNacimiento = Carbon::parse($this->FechaNacimiento);
+        $edadEnDias = $fechaNacimiento->diffInDays(Carbon::now());
+
+        if ($edadEnDias < 30) {
+            return $edadEnDias . ' días';
+        } elseif ($edadEnDias < 365) {
+            $edadEnMeses = floor($edadEnDias / 30);
+            return $edadEnMeses . ' meses';
+        } else {
+            $edadEnAnios = floor($edadEnDias / 365);
+            return $edadEnAnios . ' años';
+        }
+    }
+    public function getEdadEscalaAttribute()
+    {
+        return Carbon::parse($this->FechaNacimiento)->diffInYears(Carbon::now());
+    }
+
+    public function getEdadEnDiasAttribute()
+    {
+        return Carbon::parse($this->FechaNacimiento)->diffInDays(Carbon::now());
+    }
+    public function getEdadEnSemanasAttribute()
+    {
+        return Carbon::parse($this->FechaNacimiento)->diffInWeeks(Carbon::now());
+    }
+
+    public function getSexoEscalaAttribute() {
+        // Compara el valor de IdTipoSexo
+        return $this->IdTipoSexo == 1 ? 'Hombre' : 'Mujer';
+    }
+
 
 }

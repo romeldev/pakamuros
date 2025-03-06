@@ -119,7 +119,7 @@ class NotaIngresoController extends Controller
             return TicketGenerator::make($html, 80, 90);
         } else {
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
-            $mpdf = new MPDFClass(['margin_top' => 22]);
+            $mpdf = new MPDFClass(['margin_top' => 28]);
             $mpdf->loadHeaderView('pdf.common.header_landscape'); //farmacia::layouts.oficio.header
             $mpdf->loadView('farmacia::reports.notaIngreso.oficio', compact('ingreso'));
             if ($usuarioImprime) {

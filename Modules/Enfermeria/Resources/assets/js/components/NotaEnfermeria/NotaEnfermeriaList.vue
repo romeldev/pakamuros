@@ -1,23 +1,21 @@
 <template>
-
-
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
             <template v-if="controlestadoabierto === 0">
-                <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')" 
+                <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')"
                 v-if="!readMode && !tieneAlta"
                     :disabled="!itemsLoaded">
-                    <v-icon small left>mdi-plus</v-icon> Nuevo
+                    <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
                 </v-btn>
             </template>
         </v-card-subtitle>
 
         <v-card-text class="pa-0">
-            <v-data-table :headers="headers" dense :items="items" :items-per-page="5" density="compact" item-key="name"
-                class="elevation-1">
+            <v-data-table :headers="headers" dense :items="items" density="compact" item-key="name"
+                disable-filtering disable-sort disable-pagination :loading="loading">
                 <template v-slot:[`item.FechaApertura`]="{ item }">
 
                     {{ formatFecha(item.FechaApertura) }}
@@ -37,50 +35,50 @@
                         <v-list dense>
                             <template v-if="item.Estado === 'Abierto'">
                                 <v-list-item @click="generaVistaPrevia(item)">
-                                    <v-list-item-title>
-                                        <v-icon left color="success">mdi-eye theme--light</v-icon>
+                                    <v-list-item-title class="primary--text">
+                                        <v-icon small class="primary--text" left>mdi-file-eye</v-icon>
                                         Vista Previa
                                     </v-list-item-title>
                                 </v-list-item>
 
                                 <v-list-item @click="clickCrud('edit', item, index)" v-if="!readMode"
                                     :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
-                                    <v-list-item-icon>
-                                        <v-icon>mdi-pencil</v-icon>
-                                    </v-list-item-icon>
-                                    <v-list-item-title>Editar</v-list-item-title>
+                                    <v-list-item-title class="success--text">
+                                        <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                    </v-list-item-title>
                                 </v-list-item>
 
 
                                 <v-list-item @click="clickCrud('delete', item, index)" v-if="!readMode"
                                     :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
-                                    <v-list-item-icon>
-                                        <v-icon color="error">mdi-delete</v-icon>
-                                    </v-list-item-icon>
-                                    <v-list-item-title>Eliminar</v-list-item-title>
+                                    <v-list-item-title class="error--text">
+                                        <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                        Eliminar
+                                    </v-list-item-title>
                                 </v-list-item>
 
                             </template>
                             <template v-else>
                                 <v-list-item @click="clickCrud('show', item, index)">
-                                    <v-list-item-icon>
-                                        <v-icon>mdi-eye</v-icon>
-                                    </v-list-item-icon>
-                                    <v-list-item-title>Ver</v-list-item-title>
+                                    <v-list-item-title>
+                                        <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                    </v-list-item-title>
                                 </v-list-item>
                                 <v-list-item @click="generaReporte(item)">
-                                    <v-list-item-title>
-                                        <v-icon left color="blue">mdi mdi-printer theme--light</v-icon>
+                                    <v-list-item-title class="primary--text">
+                                        <v-icon small class="primary--text" left>mdi-printer-check</v-icon>
                                         Imprimir
                                     </v-list-item-title>
                                 </v-list-item>
 
                                 <v-list-item v-if="controlestadoabierto === 0 && !readMode" @click="reabrirItem(item)"
                                     :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
-                                    <v-list-item-icon>
-                                        <v-icon color="primary">mdi-reload</v-icon>
-                                    </v-list-item-icon>
-                                    <v-list-item-title>Reabrir</v-list-item-title>
+                                    <v-list-item-title class="cyan--text">
+                                        <v-icon small class="cyan--text" left>mdi-reload</v-icon>
+                                        Reabrir
+                                    </v-list-item-title>
                                 </v-list-item>
                             </template>
                         </v-list>
@@ -112,14 +110,14 @@ export default {
             controlestadoabierto: null,
             controlestadocerrado: null,
             headers: [
-                { text: 'ID', value: 'IdNota' },
-                { text: 'Fecha Apertura', value: 'FechaApertura' },
+                { text: 'ID', value: 'IdNota', align: 'center' },
+                { text: 'Fecha Apertura', value: 'FechaApertura', align: 'center' },
                 { text: 'Responsable', value: 'IdResponsablee' },
-                { text: 'Estado', value: 'Estado' },
-                { text: 'Fecha Cierre', value: 'FechaCierre' },
-                { text: 'Servicio', value: 'NombreServicio' },
-                { text: 'Acciones', value: 'actions' },
-                
+                { text: 'Estado', value: 'Estado', align: 'center' },
+                { text: 'Fecha Cierre', value: 'FechaCierre', align: 'center' },
+                { text: 'Servicio', value: 'NombreServicio', align: 'center' },
+                { text: 'Acciones', value: 'actions', align: 'center' },
+
             ],
             items: [],
             itemsLoaded: false,
@@ -133,7 +131,7 @@ export default {
         console.log('66666--->')
     },
     computed:{
-      
+
 
         tieneAlta(){
             return this.Atencion.TieneAlta
@@ -147,7 +145,7 @@ export default {
         clickCrud(action='create', item=null, index=null){
             if(action=='create') {
                 console.log('aaa',item)
-                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion , 
+                item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion ,
                     IdServicio: this.ServicioIngreso
                 }
                 // item = {
@@ -182,7 +180,7 @@ export default {
             this.$emit('itemReabierto', item);
             console.log('Evento recibido:', item);
         },
-     
+
         formatFecha(fecha) {
             if (!fecha) {
                 return '';

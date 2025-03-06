@@ -5,10 +5,11 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="6">
@@ -41,7 +42,7 @@
                             <v-col cols="12">
                                 <v-text-field dense outlined
                                     type="datetime-local"
-                                    label="Fecha Ejecucion"
+                                    label="Fecha Ejecución"
                                     v-model="form.FechaEjecucion"
                                     hide-details="auto"
                                     :error="form.errors.has('FechaEjecucion')"
@@ -53,7 +54,7 @@
                             <!-- Comentario -->
                             <v-col cols="12">
                                 <v-textarea dense outlined rows="3"
-                                    label="Comentario"
+                                    label="Comentario" :clearable="clearable"
                                     v-model="form.Comentario"
                                     hide-details="auto"
                                     :error="form.errors.has('Comentario')"
@@ -66,19 +67,18 @@
                 </v-row>
             </v-card-text>
             <v-card-actions v-if="!readonly">
-                <v-spacer></v-spacer>
-                <v-btn color="error" text
+                <v-btn color="error"
                     @click="onDelete()"
                     :loading="deleting"
                     :disabled="saving"
                 >Descartar</v-btn>
-                <v-btn color="success" text
+                <v-spacer></v-spacer>
+                <v-btn color="success"
                     @click="onSubmit()"
                     :loading="saving"
                     :disabled="deleting"
                 >Guardar</v-btn>
             </v-card-actions>
-
         </v-card>
     </v-dialog>
 </template>
@@ -92,7 +92,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-edit-outline',
-            title: 'SESION',
+            title: 'SESIÓN',
             dialog: false,
             saving: false,
             deleting: false,
@@ -118,8 +118,11 @@ export default {
 
     computed: {
         readonly() {
-            return this.action==='show'
-        }
+            return ['show', 'delete'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
     methods: {

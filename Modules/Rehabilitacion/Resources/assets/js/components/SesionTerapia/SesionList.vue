@@ -6,11 +6,11 @@
 
             <v-spacer></v-spacer>
 
-            <v-btn rounded class="ml-3" x-small color="primary"
+            <v-btn rounded class="ml-1" x-small color="primary"
                 @click="clickTriajeCrud('create')"
                 v-if="!readMode && loadedOrder"
             >
-                <v-icon small left>mdi-plus</v-icon> Triaje
+                <v-icon small>mdi-plus</v-icon>Triaje
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -49,13 +49,22 @@
                         </template>
                         <v-list dense>
                             <v-list-item @click="clickCrud( esHoy(item.Fecha)?'edit':'show', item)" v-if="item.Estado!=0">
-                                <v-list-item-title>Atencion</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon small left>mdi-eye</v-icon>
+                                    Atención
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickTriajeCrud(esHoy(item.Fecha)?'edit':'show', item)">
-                                <v-list-item-title>Triaje</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                    <v-icon small class="success--text" left>mdi-stethoscope</v-icon>
+                                    Triaje
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="onDelete(item)" v-if="esHoy(item.Fecha)">
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -83,12 +92,12 @@ export default {
 
             headers: [
                 // { text: 'N°', value: 'index' },
-                { text: 'ID', value: 'IdSesion' },
+                { text: 'ID', value: 'IdSesion', align: 'center' },
                 // { text: 'F.Registro', value: 'Fecha' },
-                { text: 'Fecha', value: 'FechaEjecucion' },
+                { text: 'Fecha', value: 'FechaEjecucion', align: 'center' },
                 { text: 'Responable', value: 'Empleado' },
-                { text: 'Estado', value: 'EstadoItem' },
-                { text: '', value: 'actions', align: 'center', width: 80 },
+                { text: 'Estado', value: 'EstadoItem', align: 'center' },
+                { text: 'Acciones', value: 'actions', align: 'center', width: 80 },
             ],
 
             // items: [],

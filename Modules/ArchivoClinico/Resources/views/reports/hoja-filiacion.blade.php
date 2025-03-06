@@ -128,6 +128,7 @@
         $direccion =  $getValue('DIRECCION');
         $telefono =  $getValue('TELEFONO');
         $logoHospital = logoHospital('base64');
+        $logoRegion = logoRegion('base64');
 
         $now = now();
 
@@ -150,24 +151,26 @@
 
         <tr>
             <td colspan="1">
-                <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 100px;">
+                <img src="{{ $logoHospital }}" alt="Logo" style="height: 80px;">
                 {{-- <img src="{{imgInLine('img/logo/logo-ticket-exact.png')}}" alt="Logo" style="width: 200px;"> --}}
             </td>
             <td colspan="5" class="text-center">
                 <div class="text-center">
-                    <div class="text-bold">{{ $nombre }}</div>
-                    <div style="font-size: 12px;">RUC: {{ $ruc }}</div>
-                    <div style="font-size: 12px;">{{ $direccion }}</div>
-                    <div style="font-size: 12px;">TEL: {{ $telefono }}</div>
+                    <div style="font-size: 18px; font-family: 'Verdana', sans-serif; font-weight: bold;">{{ $nombre }}</div>
+                    <div style="font-size: 12px; font-family: 'Verdana', sans-serif;">{{ $direccion }}</div>
+                    <div style="font-size: 12px; font-family: 'Verdana', sans-serif;">TEL: {{ $telefono }}</div>
+                    <div style="font-size: 12px; font-family: 'Verdana', sans-serif;">RUC: {{ $ruc }}</div>
+                    <div style="font-size: 12px; font-family: 'Verdana', sans-serif;"><b>{{ $now->format('d/m/Y') }} - {{ $now->format('H:i A') }}</b></div>
                 </div>
 
             </td>
             <td colspan="1" class="text-right">
-                {{ $now->format('d/m/Y') }} <br>
-                {{ $now->format('H:i A') }}
+                <img src="{{ $logoRegion }}" alt="logo" height="80px">
             </td>
         </tr>
-
+        <tr>
+            <td colspan="7"><hr style="margin-top: -8px; border-color: black; "></td>
+        </tr>
         <tr>
             <td colspan="1">
                 <div class="card-border" style="position: absolute">
@@ -257,7 +260,7 @@
             <td colspan="1">Domicilio Actual:</td>
             <td colspan="2">{{ $paciente->DistritoDomicilio->Nombre }}</td>
             <td colspan="2">{{ $paciente->DistritoDomicilio->Provincia->Nombre }}</td>
-            <td colspan="2">{{ $paciente->DistritoDomicilio->Provincia->Departamento->Nombre }}</td>
+            <td colspan="1">{{ $paciente->DistritoDomicilio->Provincia->Departamento->Nombre }}</td>
             <td colspan="1">{{ $paciente->paisDomicilio->Nombre }}</td>
         </tr>
         <tr>
@@ -268,14 +271,14 @@
             <td colspan="1">Lugar de Nacimiento:</td>
             <td colspan="2">{{ $paciente->DistritoNacimiento->Nombre }}</td>
             <td colspan="2">{{ $paciente->DistritoNacimiento->Provincia->Nombre }}</td>
-            <td colspan="2">{{ $paciente->DistritoNacimiento->Provincia->Departamento->Nombre }}</td>
+            <td colspan="1">{{ $paciente->DistritoNacimiento->Provincia->Departamento->Nombre }}</td>
             <td colspan="1">{{$paciente->paisNacimiento->Nombre }}</td>
         </tr>
         <tr>
             <td colspan="1">Lugar de Procedencia:</td>
             <td colspan="2">{{ $paciente->DistritoProcedencia->Nombre }}</td>
             <td colspan="2">{{ $paciente->DistritoProcedencia->Provincia->Nombre }}</td>
-            <td colspan="2">{{ $paciente->DistritoProcedencia->Provincia->Departamento->Nombre }}</td>
+            <td colspan="1">{{ $paciente->DistritoProcedencia->Provincia->Departamento->Nombre }}</td>
             <td colspan="1">{{$paciente->paisProcedencia->Nombre }}</td>
         </tr>
 

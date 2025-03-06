@@ -318,7 +318,7 @@ class AtencionController extends Controller
             'Interconsultas.TipoInterconsulta',
             'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
 
-           
+
         ]);
 
         // return $atencion;
@@ -599,7 +599,7 @@ class AtencionController extends Controller
     }
 
     public function informeMedico(Request $request, Atencion $atencion)
-    {   
+    {
         $title = 'INFORME MÉDICO';
         $view = view('emergencia::reports.informe-medico', compact('atencion','title'))->render();
         //if($request->format=='html') return $view;

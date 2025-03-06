@@ -83,13 +83,13 @@ class OpenClinic {
             return [
                 'success' => false,
                 // 'message' => "El archivo {$nombrePaquete}.txt no existe",
-                'message' => "No se encontro el archivo de observaciones del paquete {$nombrePaquete}",
+                'message' => "No se encontró el archivo de observaciones del paquete {$nombrePaquete}",
                 'data' => null,
             ];
         }
 
         $contents = file_get_contents($path);
-        
+
         $lines = explode("\n", $contents);
 
         // dd($lines);
@@ -98,7 +98,7 @@ class OpenClinic {
         foreach ($lines as $line) {
 
             if(trim($line)=='') continue;
-            
+
             $parts = explode('|', $line);
             $renaes = $parts[0]?? null;
             $lote = $parts[1]?? null;

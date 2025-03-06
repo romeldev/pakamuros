@@ -2,8 +2,8 @@
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <b>DIAGNÓSTICOS</b>
-            <v-btn x-small rounded class="primary ml-3" @click="openBuscarDiagnostico()">
-                Buscar
+            <v-btn x-small rounded class="primary ml-3" v-if="!readonly" @click="openBuscarDiagnostico()">
+                <v-icon left x-small>mdi-magnify</v-icon><span class="ml-n2">Buscar</span>
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -17,6 +17,7 @@
             >
                 <template v-slot:[`item.CodigoTipoDx`]="{ item, index }" >
                     <select
+                        :disabled="readonly"
                         v-model="item.CodigoTipoDx"
                         :class="{
                             'input-cell': true,
@@ -24,7 +25,7 @@
                         }"
                         :title="form.errors.get(`Diagnosticos.${index}.CodigoTipoDx`) || '' "
                     >
-                        <option :value="null">Select</option>
+                        <option :value="null">Seleccionar</option>
                         <option
                             v-for="(x, key) in meta.tiposDx"
                             :key="key"
@@ -34,8 +35,8 @@
                     </select>
                 </template>
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn @click="removeItem(item)" icon small>
-                        <v-icon>mdi-delete-empty-outline</v-icon>
+                    <v-btn @click="removeItem(item)" icon x-small :disabled="readonly">
+                        <v-icon color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -65,16 +66,18 @@ export default {
         meta: {
             type: Object,
             required: true
-        }
+        },
+        readonly: { type: Boolean },
+        clearable: { type: Boolean },
     },
 
     data() {
         return {
             headers: [
-                { text: 'CIEX', value: 'Codigo' },
-                { text: 'Descripcion', value: 'Descripcion' },
+                { text: 'CIEX', value: 'Codigo', align: 'center' },
+                { text: 'Descripción', value: 'Descripcion' },
                 { text: 'Tipo', value: 'CodigoTipoDx', width: 120, align: 'center' },
-                { text: 'Acciones', value: 'actions', width: 100, align: 'right' }
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' }
             ],
         }
     },
@@ -97,7 +100,7 @@ export default {
                 Descripcion: item.Descripcion,
                 IdTipoDx: null,
             })
-        
+
         },
 
         removeItem(item) {

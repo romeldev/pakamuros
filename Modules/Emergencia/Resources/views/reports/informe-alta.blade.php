@@ -29,7 +29,7 @@
 
     {{-- TITULO --}}
     <div class="text-center">
-        <h2>INFORME DE ALTA</h2>
+        <h3>INFORME DE ALTA</h3>
     </div>
 
     {{-- NOMBRES Y APELLIDOS --}}

@@ -1,7 +1,7 @@
 <template>
     <div>
         <v-btn icon small @click="open()" title="Historial">
-            <v-icon color="#f0f8ff" left>mdi mdi-file-table</v-icon>
+            <v-icon color="#f0f8ff">mdi mdi-file-table</v-icon>
             <!--v-icon left>mdi-history</v-icon-->
         </v-btn>
         <v-dialog
@@ -99,14 +99,14 @@ export default {
         close() {
             this.dialog = false
         },
-        
+
         async getData() {
             try {
                 this.loading = true
                 const {data} = await axios.get(`${this,this.apiResource}/${this.IdAtencion}/historial`)
                 this.items = data.data
                 this.loadedData = true
-                
+
                 //await this.$store.dispatch('externa/atencion/getHistorial')
             } catch (error) {
                 this.$toast('error', 'Ocurrio un error al consultar el historial de atenciones')

@@ -65,6 +65,7 @@ use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
+use Modules\Enfermeria\Models\EscalaAtencion;
 
 class Atencion extends ModelSIGH
 {
@@ -328,6 +329,11 @@ class Atencion extends ModelSIGH
     // {
     //     $this->attributes['idFuenteFinanciamiento'] = $value;
     // }
+
+    public function escalas()
+    {
+        return $this->hasMany(EscalaAtencion::class, 'IdAtencion');
+    }
 
     public function getIdCuentaAttribute()
     {
@@ -617,7 +623,7 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA);
     }
-    
+
     public function atencionDiagnosticosEgreso(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA);
@@ -954,7 +960,7 @@ class Atencion extends ModelSIGH
     }
 
     public function emerHosp()
-    {   
+    {
         if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
             return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
         }
@@ -969,7 +975,7 @@ class Atencion extends ModelSIGH
             ->where('TipoReporte', Doc::HISTORIA_CE)
             ->withDefault(['TipoReporte' => Doc::HISTORIA_CE]);
     }
-    
+
     public function getTieneAltaAttribute()
     {
         return !!$this->FechaEgreso;
@@ -1152,8 +1158,8 @@ class Atencion extends ModelSIGH
         // }
         // $this->DatosAdicionales->save();
 
-        if (in_array($this->DestinoAtencion->Codigo, ['I'])) {            
-            $this->DatosAdicionales->ProximaCita=$request->ProximaCita; 
+        if (in_array($this->DestinoAtencion->Codigo, ['I'])) {
+            $this->DatosAdicionales->ProximaCita=$request->ProximaCita;
             $this->DatosAdicionales->save();
         }
 

@@ -16,6 +16,7 @@ use Modules\Common\Http\Controllers\CommonController;
 
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
+    Route::get('/imagenes', 'ImagenesController@index');
 
     Route::post('/terminal', 'TerminalController@index');
 
@@ -172,6 +173,9 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('/regimenlaboral','RegimenLaboralController')
     ->parameters(['regimenlaboral' => 'regimenlaboral']);
+
+    Route::apiResource('/tipocargo','TipoCargoController')
+    ->parameters(['tipocargo' => 'tipocargo']);
 
     Route::apiResource('/tipodocumento','TipoDocumentoController')
     ->parameters(['tipodocumento' => 'tipodocumento']);

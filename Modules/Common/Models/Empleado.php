@@ -90,6 +90,7 @@ class Empleado extends ModelSIGH implements JWTSubject
         'idArea' => 'integer',
 
         'IdTipoSexo' => 'integer',
+        'pais' => 'integer',
     ];
 
     public function getJWTIdentifier()
@@ -214,6 +215,10 @@ class Empleado extends ModelSIGH implements JWTSubject
     {
         return $this->belongsTo(Pais::class, 'pais', 'IdPais');
     }
+    public function paisProcedencia()
+    {
+        return $this->belongsTo(Pais::class, 'pais', 'IdPais')->withDefault();
+    }
 
     public function syncImage()
     {
@@ -262,6 +267,8 @@ class Empleado extends ModelSIGH implements JWTSubject
         $this->Firma = $request->Firma;
         $this->Imagen = $request->Imagen;
         $this->IdTipoSexo = $request->IdTipoSexo;
+
+        $this->pais = $request->pais;
 
         // Configurar password
         if($isNew){

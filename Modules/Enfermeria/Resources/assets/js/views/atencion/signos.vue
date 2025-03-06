@@ -1,7 +1,7 @@
 <template>
 
     <v-card flat>
-        <v-card-title>
+        <div>
             <v-btn-toggle
                 borderless
                 v-model="tab"
@@ -18,10 +18,10 @@
                 </v-btn>
 
             </v-btn-toggle>
-           
+
             <v-btn v-if="_estancias.length < 2"
-                
-                large depressed class="ml-5" 
+
+                large depressed class="ml-5 mt-n2"
                 @click="goGraficaSV(_estancias[0])">
                 <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
                 <span class="hidden-sm-and-down">Gráfica</span>
@@ -29,7 +29,7 @@
 
             <v-menu bottom offset-y v-else>
                 <template v-slot:activator="{ on, attrs }">
-                    <v-btn large depressed class="ml-5" v-bind="attrs"
+                    <v-btn large depressed class="ml-5 mt-n2" v-bind="attrs"
                     v-on="on">
                         <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
                         <span class="hidden-sm-and-down">Grafica</span>
@@ -49,8 +49,8 @@
                 </v-list>
             </v-menu>
 
-        </v-card-title>
-        <v-card-text>
+        </div>
+        <div class="mt-3">
             <SingosVitales v-show="tab === 'sv'"
                 :IdAtencion="atencion.IdAtencion"
                 :Atencion="atencion"
@@ -62,7 +62,7 @@
                 :IdEstancia="estancia.IdEstancia"
                 :Atencion="atencion"
             />
-        </v-card-text>
+        </div>
     </v-card>
 </template>
 
@@ -101,7 +101,7 @@ export default {
             if(this.emerHosp){
                 //this.estanciasCopy.push(...this.emerHosp.Estancias.filter( item => !estancias.includes(item)))
                 this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
-            } 
+            }
             return this.estanciasX.filter(estancia => estancia.TieneSignos > 0)
         }
     },
@@ -118,10 +118,10 @@ export default {
             if(event.action == 'create'){
                 estancia.TieneSignos = estancia.TieneSignos + 1
             }else  estancia.TieneSignos = estancia.TieneSignos - 1
-            
+
             const index = this.estanciasX.findIndex(x => x.IdEstancia == estancia.IdEstancia)
             if(index >= 0) this.estanciasX.splice(index, 1, estancia)
-            
+
         }
     }
 }

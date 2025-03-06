@@ -1,7 +1,7 @@
 <template>
     <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card
-            :loading="loading" 
+            :loading="loading"
             color="#000000"
             dark
         >
@@ -9,10 +9,11 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ form.title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <iframe
                     width="100%"

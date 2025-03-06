@@ -2,19 +2,19 @@
 <template>
     <div>
         <v-btn icon small @click="open()" title="LABORATORIO">
-            <v-icon color="#f0f8ff" left>mdi-flask</v-icon>
+            <v-icon color="#f0f8ff">mdi-flask</v-icon>
             <!--v-icon left>mdi-history</v-icon-->
         </v-btn>
-        <v-dialog v-model="dialog" width="900" scrollable persistent>
+        <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
             <v-card outlined>
-                <v-card-subtitle class="d-flex py-2">
+                <v-card-title>
                     <v-icon left>mdi-timeline</v-icon>
                     HISTORIAL LABORATORIO
                     <v-spacer></v-spacer>
-                    <v-btn icon x-small @click="dialog = false">
+                    <v-btn dark fab x-small color="error" @click="dialog = false">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
-                </v-card-subtitle>
+                </v-card-title>
                 <v-divider class="ma-0"></v-divider>
                 <v-card-text class="pl-0">
                     <v-timeline align-top dense>
@@ -23,22 +23,22 @@
                                 <v-expansion-panel>
                                     <v-expansion-panel-header>
                                         <v-row class="pt-1">
-                                       
-                                            <v-col cols="12" sm="2">
+
+                                            <v-col cols="12" sm="6" md="2">
                                                 <strong>{{ item.FechaCreacion | moment('DD/MM/YYYY HH:mm') }}</strong>
                                             </v-col>
-                                            <v-col cols="12" sm="4">
+                                            <v-col cols="12" sm="6" md="4">
                                                 {{ item.DescripcionMedicoTratante }}
                                             </v-col>
-                                            <v-col cols="12" sm="3" class="text-right align-self-center">
+                                            <v-col cols="12" sm="6" md="3" class="text-right align-self-center">
                                                 <v-chip
-                                                    cclass="ma-2 px-4 text-body-2 d-flex justify-center align-center"
+                                                    class="d-flex justify-center align-center"
                                                     label outlined x-small style="font-size: 9px;">
                                                     <b>{{ item.DescripcionServicio }}</b>
                                                 </v-chip>
                                             </v-col>
-                                            <v-col cols="12" sm="3" class="text-right align-self-center">
-                                                <v-chip class="ma-2 px-4 text-body-2 d-flex justify-center align-center"
+                                            <v-col cols="12" sm="6" md="3" class="text-right align-self-center">
+                                                <v-chip class="d-flex justify-center align-center"
                                                     v-if="item.TipoServicio != null" label x-small
                                                     :color="item.TipoServicio.Color" style="font-size: 11px !important;">
                                                     <b>{{ item.TipoServicio?.Descripcion }}</b>
@@ -59,14 +59,15 @@
                                                         <!-- TÍTULO DEL EXAMEN -->
                                                         <!-- <strong>{{ examen.Descripcion }}</strong> -->
                                                         <em>{{ examen.Descripcion }}</em>
-                                                        <table class="table table-sm mt-2" style="font-size: .78rem">
+                                                        <div style="overflow-x: auto;">
+                                                        <table width="100%" class="table table-sm mt-2" style="font-size: .78rem; min-width: 200px;">
                                                             <thead>
                                                                 <tr style="background-color: #f1f1f1">
                                                                     <th>DESCRIPCIÓN</th>
                                                                     <th>RESULTADO</th>
                                                                     <th>MEDIDA</th>
                                                                     <th>VALOR REF.</th>
-                                                                    
+
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -83,6 +84,8 @@
                                                                 </tr>
                                                             </tbody>
                                                         </table>
+
+                                                        </div>
                                                     </div>
                                                 </v-expansion-panel-content>
                                             </v-expansion-panel>
@@ -122,7 +125,7 @@ export default {
                 { text: 'Descripcion', value: 'Descripcion' },
                 { text: 'Resultado', value: 'Resultado' },
                 { text: 'DescripcionExamenes', value: 'DescripcionExamenes' },
-                
+
             ],
             emerHospi: [2,3],
             ce: 1,
@@ -130,9 +133,9 @@ export default {
             loadedData: false,
         }
     },
-   
+
     methods: {
-   
+
         open() {
             this.dialog = true
             if(!this.loadedData)this.getData()
@@ -141,14 +144,14 @@ export default {
         close() {
             this.dialog = false
         },
-   
+
         async getData() {
             try {
                 this.loading = true
                 const {data} = await axios.get(`${this,this.apiResource}/${this.IdAtencion}/historiall`)
                 this.items = data.data
                 this.loadedData = true
-                
+
                 //await this.$store.dispatch('externa/atencion/getHistorial')
             } catch (error) {
                 this.$toast('error', 'Ocurrio un error al consultar el historial de atenciones')
@@ -156,7 +159,7 @@ export default {
                 this.loading = false
             }
         },
- 
+
     }
 }
 </script>
