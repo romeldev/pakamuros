@@ -30,6 +30,7 @@
                     <v-spacer/>
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
+                    <ImagenesPaciente :DocPaciente="paciente.NroDocumento" ref="imagenes" />
 
 
                     <v-btn
@@ -85,13 +86,15 @@ import InfoLine from './InfoLine.vue'
 import PanelEvolucion from './PanelEvolucion.vue'
 import Laboratorio from './LaboratorioList.vue'
 import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue'
+import ImagenesPaciente from '@moduleImagenologia/components/ImagenesPaciente.vue'
 
 export default {
     components: {
         InfoLine,
         PanelEvolucion,
         Historial,
-        Laboratorio
+        Laboratorio,
+        ImagenesPaciente
     },
     data() {
         return {
