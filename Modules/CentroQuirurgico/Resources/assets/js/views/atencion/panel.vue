@@ -17,6 +17,8 @@
                     <span class="mr-3">{{ paciente.ApellidosNombres }}</span>
 
                     <span class="mr-3">({{ atencion.FuenteFinanciamiento }})</span>
+                   // <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
+
 
                     <span>({{atencion.ServicioIngreso }})</span>
                     <template v-for="(menu, key) in menus">
@@ -83,6 +85,8 @@ import { mapState } from 'vuex'
 //import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue';
 import SignoVital from '../../components/ReporteAnestesiologo/SignoVitalForm.vue'
 import Recetas from '../../../../../../ConsultaExterna/Resources/assets/js/components/Receta/RecetaForm.vue';
+//import Laboratorio from  '../../../../'
+
 
 
 
@@ -91,6 +95,7 @@ export default {
     components: {
        
         SignoVital,
+       // Laboratorio
     },
     data() {
         return {

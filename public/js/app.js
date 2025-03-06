@@ -108876,9 +108876,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 //import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue';
 
 
+//import Laboratorio from  '../../../../'
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
     SignoVital: _components_ReporteAnestesiologo_SignoVitalForm_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+    // Laboratorio
   },
   data: function data() {
     return {
@@ -275124,7 +275127,12 @@ var render = function render() {
     staticClass: "mr-3"
   }, [_vm._v(_vm._s(_vm.paciente.ApellidosNombres))]), _vm._v(" "), _c("span", {
     staticClass: "mr-3"
-  }, [_vm._v("(" + _vm._s(_vm.atencion.FuenteFinanciamiento) + ")")]), _vm._v(" "), _c("span", [_vm._v("(" + _vm._s(_vm.atencion.ServicioIngreso) + ")")]), _vm._v(" "), _vm._l(_vm.menus, function (menu, key) {
+  }, [_vm._v("(" + _vm._s(_vm.atencion.FuenteFinanciamiento) + ")")]), _vm._v("\n               // "), _c("Laboratorio", {
+    ref: "Laboratorio",
+    attrs: {
+      IdAtencion: _vm.atencion.IdAtencion
+    }
+  }), _vm._v(" "), _c("span", [_vm._v("(" + _vm._s(_vm.atencion.ServicioIngreso) + ")")]), _vm._v(" "), _vm._l(_vm.menus, function (menu, key) {
     return [menu.path == "cqx.atencion.derivacion" ? _c("v-btn", {
       key: key,
       attrs: {
@@ -318617,7 +318625,30 @@ var render = function render() {
     attrs: {
       src: "/img/icon/enfermera.png"
     }
-  })])], 1)], 1), _vm._v(" "), _c("v-col", {
+  })])], 1), _vm._v(" "), _vm._l(_vm.menus, function (menu, key) {
+    return [menu.path == "emer.atencion.evolucion" ? _c("v-btn", {
+      key: key,
+      attrs: {
+        icon: "",
+        dark: "",
+        to: _vm.defaultRouteEvolucion,
+        router: "",
+        title: menu.text,
+        loading: _vm.navigationLoading
+      }
+    }, [_c("v-icon", [_vm._v(_vm._s(menu.icon))])], 1) : _c("v-btn", {
+      key: key,
+      attrs: {
+        icon: "",
+        dark: "",
+        to: {
+          name: menu.path
+        },
+        router: "",
+        title: menu.text
+      }
+    }, [_c("v-icon", [_vm._v(_vm._s(menu.icon))])], 1)];
+  })], 2), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       md: "6"
