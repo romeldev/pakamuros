@@ -1,7 +1,7 @@
 <template>
-    <v-speed-dial v-model="fab" :transition="transition" :direction="direction">
+    <v-speed-dial class="fix-dial" v-model="fab" :transition="transition" :direction="direction">
         <template v-slot:activator>
-            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="ACCIONES">
+            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="Acciones" :loading="loading">
                 <v-icon v-if="fab">
                     mdi-close
                 </v-icon>
@@ -13,20 +13,32 @@
         <slot name="body">
             <slot name="body.append"></slot>
             <slot name="opt.watch">
-                <v-btn @click="$emit('click', 'read')" v-if="!(hiddeWatch || !can('C'))" fab x-small color="primary"
-                    title="VISUALIZAR">
-                    <v-icon>mdi-eye</v-icon>
-                </v-btn>
+                <v-tooltip bottom v-if="!(hiddeWatch || !can('C'))">
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn @click="$emit('click', 'read')" v-bind="attrs" v-on="on" fab x-small color="primary">
+                            <v-icon>mdi-eye</v-icon>
+                        </v-btn>
+                    </template>
+                    <span>VISUALIZAR</span>
+                </v-tooltip>
             </slot>
-            <v-btn @click="$emit('click', 'edit')" v-if="!(hiddeEdit || !can('M'))" fab x-small color="warning"
-                title="EDITAR">
-                <v-icon>mdi-pencil</v-icon>
-            </v-btn>
+            <v-tooltip bottom v-if="!(hiddeEdit || !can('M'))">
+                <template v-slot:activator="{ on, attrs }">
+                    <v-btn @click="$emit('click', 'edit')" v-bind="attrs" v-on="on" fab x-small color="success">
+                        <v-icon>mdi-pencil</v-icon>
+                    </v-btn>
+                </template>
+                <span>EDITAR</span>
+            </v-tooltip>
             <slot name="opt.delete">
-                <v-btn @click="$emit('click', 'delete')" v-if="!(hiddeDelete || !can('E'))" fab x-small color="error"
-                    title="ELIMINAR">
-                    <v-icon>mdi-delete</v-icon>
-                </v-btn>
+                <v-tooltip bottom v-if="!(hiddeDelete || !can('E'))">
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn @click="$emit('click', 'delete')" v-bind="attrs" v-on="on" fab x-small color="error">
+                            <v-icon>mdi-delete</v-icon>
+                        </v-btn>
+                    </template>
+                    <span>ELIMINAR</span>
+                </v-tooltip>
             </slot>
             <slot name="body.prepend"></slot>
         </slot>
@@ -36,57 +48,18 @@
 <script>
 export default {
     props: {
-        hiddeWatch: {
-            type: Boolean,
-            default: false,
-        },
-        hiddeEdit: {
-            type: Boolean,
-            default: false,
-        },
-        hiddeDelete: {
-            type: Boolean,
-            default: false,
-        },
-        permissions: {
-            type: String,
-        },
-        direction: {
-            type: String,
-            default: "left",
-        },
-        disabled: {
-            type: Boolean,
-            default: false,
-        },
-        transition: {
-            type: String,
-            default: "slide-x-transition",
-        },
+        hiddeWatch: { type: Boolean, default: false, },
+        hiddeEdit: { type: Boolean, default: false, },
+        hiddeDelete: { type: Boolean, default: false, },
+        permissions: { type: String, },
+        direction: { type: String, default: "left", },
+        disabled: { type: Boolean, default: false, },
+        transition: { type: String, default: "slide-x-transition", },
+        loading: { type: Boolean, default: false, },
     },
     data: () => ({
         fab: false,
     }),
-    computed: {
-        // hiddeWatchComp() {
-        //     if (this.permissions) {
-        //         return !this.$can(this.permissions, "Consultar") && this.hiddeWatch;
-        //     }
-        //     return this.hiddeWatch;
-        // },
-        // hiddeEditComp() {
-        //     if (this.permissions) {
-        //         return !this.$can(this.permissions, "Modificar") && this.hiddeEdit;
-        //     }
-        //     return this.hiddeEdit;
-        // },
-        // hiddeDeleteComp() {
-        //     if (this.permissions) {
-        //         return !this.$can(this.permissions, "Eliminar") && this.hiddeDelete;
-        //     }
-        //     return this.hiddeDelete;
-        // },
-    },
     methods: {
         can(action) {
             return this.permissions ? this.$can(this.permissions, action) : true;
@@ -94,5 +67,10 @@ export default {
     },
 }
 </script>
-
-<style></style>
+<style scoped>
+.fix-dial {
+    display: inline !important;
+    width: 24px !important;
+    height: 24px !important;
+}
+</style>

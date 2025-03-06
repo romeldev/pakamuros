@@ -329,6 +329,11 @@ class Fua extends ModelSISPRO {
         return $this->hasMany(FuaSmi::class, 'IdFua', 'IdFua');
     }
 
+    public function fuaServiciosAdicionales()
+    {
+        return $this->hasMany(FuaServicioAdicional::class, 'IdFua', 'IdFua');
+    }
+
     public function sisFiliacion()
     {
         return $this->belongsTo(SisFiliacion::class, 'IdSiasis', 'idSiasis');
@@ -336,7 +341,17 @@ class Fua extends ModelSISPRO {
 
     public function estado()
     {
-        return $this->belongsTo(EstadoFua::class, 'IdEstado', 'IdEstado');
+        return $this->belongsTo(EstadoFua::class, 'IdEstado', 'IdEstado')->withDefault();
+    }
+
+    public function getIsSentAttribute()
+    {
+        return $this->IdEstado == EstadoFua::ENVIADO;
+    }
+
+    public function getIsSignedAttribute()
+    {
+        return false;
     }
 
     public function getOrigenRefNumeroFormatAttribute()
@@ -711,6 +726,7 @@ class Fua extends ModelSISPRO {
         $this->saveFuaInsumos($request->Insumos);
         $this->saveFuaProcedimientos($request->Procedimientos);
         $this->saveFuaSmis($request->Smis);
+        $this->saveFuaServiciosAdicionales($request->ServiciosAdicionales);
 
         $this->load([
             'FuaDiagnosticos.Diagnostico',
@@ -882,6 +898,14 @@ class Fua extends ModelSISPRO {
         // dd('procedimientos', $detalles->toArray());
         return $detalles;
     }
+    public function saveFuaServiciosAdicionales($data)
+    {
+        $detalles = collect($data)->map(function($row){
+            return new FuaServicioAdicional(['Codigo'=>$row]);
+        });
+        $this->FuaServiciosAdicionales()->delete();
+        $this->FuaServiciosAdicionales()->saveMany($detalles);
+    }
 
     public function getTrama($periodoProd, $mesProd)
     {
@@ -1045,7 +1069,7 @@ class Fua extends ModelSISPRO {
         $trama->setValue(47, null);
 
         // 48. RENAES de la IPRESS a la que se refiere/contrarefiere
-        $trama->setValue(48, $this->DestinoRefRenaes);
+        $trama->setValue(48,$this->DestinoRefRenaes? str_pad($this->DestinoRefRenaes, '10', '0', STR_PAD_LEFT): null  );
 
         // 49. Número de hoja de referencia/contrareferencia
         
@@ -1616,7 +1640,7 @@ class Fua extends ModelSISPRO {
         $trama->setValue(47, null);
 
         // 48. RENAES de la IPRESS a la que se refiere/contrarefiere
-        $trama->setValue(48, $this->DestinoRefRenaes);
+        $trama->setValue(48, $this->DestinoRefRenaes? str_pad($this->DestinoRefRenaes, '10', '0', STR_PAD_LEFT): null );
 
         // 49. Número de hoja de referencia/contrareferencia
         $trama->setValue(49, $this->DestinoRefNumero);

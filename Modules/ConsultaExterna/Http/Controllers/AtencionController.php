@@ -16,7 +16,9 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Parametro;
+use Modules\Laboratorio\Models\v1\Orden;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Laboratorio\Models\v1\Examen;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Modules\Facturacion\Models\OrdenServicioPago;
 use Modules\Common\Models\Parametro as ModelsParametro;
@@ -24,9 +26,13 @@ use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
+use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
+use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
+
+use Modules\ConsultaExterna\Http\Resources\AtencionesLabResource;
 use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 
@@ -34,12 +40,11 @@ use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
 
+
 class AtencionController extends Controller
 {
     public function index(Request $request)
     {
-
-
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
 
@@ -53,6 +58,7 @@ class AtencionController extends Controller
             'Estado',
             'AtencionCe',
             'MedicoIngreso.Empleado',
+            'Firma',
         ])
             ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
             ->where('EsPacienteExterno', '<>', 1);
@@ -197,7 +203,7 @@ class AtencionController extends Controller
         }
     }
 
-    public function deleteEgreso(Atencion $atencion)
+    public function deleteEgreso(AnularEgresoRequest $request, Atencion $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
@@ -227,21 +233,38 @@ class AtencionController extends Controller
     public function historial(Atencion $atencion)
     {
         $atenciones = Atencion::where('IdPaciente', $atencion->IdPaciente)
-            ->where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+            ->whereIn('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA, TipoServicio::EMERGENCIA, TipoServicio::HOSPITALIZACION])
             ->where('IdCuentaAtencion', '<>', $atencion->IdCuentaAtencion)
-            ->whereDate('FechaIngreso', '<', $atencion->FechaIngreso->format('Y-m-d'))
+            ->where('idEstadoAtencion','<>', EstadoAtencion::ANULADO)
+            //->whereDate('FechaIngreso', '<', $atencion->FechaIngreso->format('Y-m-d'))
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc')
             ->with([
                 'ServicioIngreso',
                 'MedicoIngreso.Empleado',
-                'AtencionCe',
+                //'AtencionCe',
             ])
             ->get();
 
         return AtencionHistorialResource::collection($atenciones);
     }
+    public function historialExamen(Atencion $atencion)
+    {
+        if (!$atencion->IdPaciente) {
+            return response()->json(['error' => 'ID de paciente no válido'], 400);
+        }
 
+        $ordenes = Orden::with(['pruebas'])->where('IdPaciente', $atencion->IdPaciente)
+            ->orderBy('FechaCreacion', 'desc')
+            ->get();
+
+        if ($ordenes->isEmpty()) {
+            return response()->json(['message' => 'No hay órdenes registradas para este paciente'], 200);
+        }
+
+        return AtencionesLabResource::collection($ordenes);
+    }
+    
     public function reporteHis(Request $request)
     {
         $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;

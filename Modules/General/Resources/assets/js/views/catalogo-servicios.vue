@@ -1,5 +1,5 @@
 <template>
-    <CatalogoServicios class="pa-3" />
+    <CatalogoServicios />
 </template>
 
 <script>

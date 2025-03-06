@@ -73,6 +73,7 @@ Route::get('/authenticate/me', 'AuthenticateController@me');
 Route::get('/home', 'HomeController@index')->name('home');
 
 Route::get('/spa', 'SpaController@index')->name('spa.index');
+Route::get('/common/sistema/logos', 'SpaController@getLogos')->name('logos');
 
 Route::get('/spa/{any}', 'SpaController@index')->name('spa')->where('any', '.*');
 
@@ -89,7 +90,7 @@ Route::group(['prefix' => 'comprobantes', 'namespace' => 'Facturacion'], functio
     Route::get('procesar/anulaciones', 'IntegracionFacturacionController@procesarAnulacionComprobantes');
 });
 
-Route::get('items/{idEmpleado}', 'Laboratorio\AutorizacionController@permisos');
+// Route::get('items/{idEmpleado}', 'Laboratorio\AutorizacionController@permisos');
 
 //Laboratorio
 Route::group(['prefix' => 'reports', 'namespace' => 'Report'], function () {

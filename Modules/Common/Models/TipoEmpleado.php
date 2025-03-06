@@ -16,14 +16,21 @@ class TipoEmpleado extends ModelSIGH {
         'TipoEmpleadoHIS',
         'EsProgramado',
         'EsColegiatura',
+        'Estado'
     ];
 
     protected $casts = [
         'EsProgramado' => 'boolean',
         'EsColegiatura' => 'boolean',
-        'TipoEmpleadoHIS' => 'string',
+        'TipoEmpleadoHIS' => 'integer',
         'TipoEmpleadoSIS' => 'string',
+        'Estado' => 'boolean',
     ];
+
+    public function profesionHis()
+    {
+        return $this->belongsTo(HisProfesion::class, 'TipoEmpleadoHIS', 'IdProfesion');
+    }
 
     public function scopeDisplaySelect($builder)
     {
@@ -54,5 +61,9 @@ class TipoEmpleado extends ModelSIGH {
         $this->save();
         // dd('TipoEmpleado', $this->toArray());
         return $this;
+    }
+
+    public function deleteData(){
+        return $this->delete();
     }
 }

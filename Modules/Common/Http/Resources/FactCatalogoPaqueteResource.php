@@ -26,6 +26,7 @@ class FactCatalogoPaqueteResource extends JsonResource
             'TipoPaquete' => $this->TipoPaquete ?? 2,
             'nombrePuntoCarga' => $this->puntoCarga->Descripcion,
             'IdPuntoCarga' => $this->IdPuntoCarga,
+            'Estado'  => $this->Estado,
 
             'Detalles' => FacturacionCatalogoPaquetesResource::collection($this->facturacionCatalogoPaquetes),
         ];

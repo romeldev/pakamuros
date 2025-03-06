@@ -5,6 +5,7 @@
             @click="openForm()"
             :loading="loading"
             v-if="ShowOpenBtn"
+            :disabled="readonly"
         >
             <v-icon small>mdi-magnify</v-icon>SIS
         </v-btn>
@@ -13,7 +14,7 @@
             persistent
             scrollable
             width="500"
-            :fullscreen="$vuetify.breakpoint.smAndDown"
+            :fullscreen="$vuetify.breakpoint.xsOnly"
         >
             <v-card class="overflow-hidden">
                 <v-app-bar
@@ -66,7 +67,7 @@
                                     :error-messages="form.errors.get('PorDocumento')"
                                 ></v-radio>
                                 <v-radio
-                                    label="Por Filiacion"
+                                    label="Por Filiación"
                                     value="PorFiliacion"
                                     :error="form.errors.has('PorFiliacion')"
                                     :error-messages="form.errors.get('PorFiliacion')"
@@ -80,7 +81,7 @@
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
                                 :items="meta.documentos"
-                                label="Doc.Identidad"
+                                label="Tipo Documento"
                                 v-model="form.TipoDocumento"
                                 hide-details="auto"
                                 :error="form.errors.has('TipoDocumento')"
@@ -89,8 +90,8 @@
                         </v-col>
                         <!-- NroDocumento -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense outlined
-                                label="NroDocumento"
+                            <v-text-field dense outlined clearable
+                                label="N° Documento"
                                 v-model="form.NroDocumento"
                                 hide-details="auto"
                                 :error="form.errors.has('NroDocumento')"
@@ -117,7 +118,7 @@
                         <!-- TipoFormato -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
-                                type="search"
+                                type="search" clearable
                                 label="Tipo Formato*"
                                 v-model="form.TipoFormato"
                                 hide-details="auto"
@@ -130,7 +131,7 @@
                         <!-- NroContrato -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
-                                label="Nro Contrato*"
+                                label="N° Contrato*" clearable
                                 v-model="form.NroContrato"
                                 hide-details="auto"
                                 :error="form.errors.has('NroContrato')"
@@ -141,7 +142,7 @@
                         <!-- Correlativo -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
-                                label="Correlativo"
+                                label="Correlativo" clearable
                                 v-model="form.Correlativo"
                                 hide-details="auto"
                                 :error="form.errors.has('Correlativo')"
@@ -152,7 +153,7 @@
                         <!-- Disa -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
-                                type="search"
+                                type="search" clearable
                                 label="Disa"
                                 v-model="form.Disa"
                                 hide-details="auto"
@@ -241,7 +242,7 @@
 
                 <v-card-actions v-if="hasFiliacion">
                     <v-spacer></v-spacer>
-                    <v-btn text color="success" @click="clickAccept()" v-if="HideButtonAccept==false">
+                    <v-btn color="success" @click="clickAccept()" v-if="HideButtonAccept==false">
                         <v-icon left color="success">mdi-check</v-icon>
                         Aceptar
                     </v-btn>
@@ -262,6 +263,7 @@ export default {
             type: Boolean,
             default: false
         },
+        readonly: { type: Boolean },
     },
 
     data() {
@@ -428,6 +430,8 @@ export default {
                     ...this.form.data(),
                 }
                 const {data} = await this.form.get('/buscar/filiacion-sis', {params})
+                console.log(JSON.stringify(data.filiacion));
+
                 this.sisData.fill(data)
                 if(data.status) {
                     this.seguro = data.filiacion

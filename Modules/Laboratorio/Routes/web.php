@@ -69,5 +69,7 @@ Route::group(['prefix' => 'lab', 'middleware' => 'auth'], function () {
     Route::group(['prefix' => 'reporte', 'namespace' => 'Reports'], function () {
         Route::get('resultados', 'ResultadosController@export');
         Route::get('produccion_area', 'ProduccionPorAreaController@produccionPorAreaExcel');
+        Route::get('consolidado', 'ResultadosController@data');
+
     });
 });

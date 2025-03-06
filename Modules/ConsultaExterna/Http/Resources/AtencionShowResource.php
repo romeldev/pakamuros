@@ -153,6 +153,15 @@ class AtencionShowResource extends JsonResource
             //OTRAS ACTIVIDADES HIS
             'OtrasActividades' => OtraActividadResource::collection($this->OtrasActividades),
             'HisProgramas'=> $this->ServicioIngreso->HisProgramas,
+
+            'IdReporteHistoriaCe' => $this->ReporteHistoriaCe->Firmado? $this->ReporteHistoriaCe->IdDoc: null,
+
+            'Contrareferencia' => new AtencionContrareferenciaResource($this->Contrareferencia),
+            'Fua' => new AtencionFuaResource($this->Fua),
+            'HistoriaCe' => new AtencionHistoriaCeResource($this),
+
+            'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
         ];
     }
+
 }

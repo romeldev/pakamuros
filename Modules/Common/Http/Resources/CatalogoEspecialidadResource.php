@@ -18,7 +18,7 @@ class CatalogoEspecialidadResource extends JsonResource
             'IdEspecialidad' => $this->IdEspecialidad,
             'Descripcion' => $this->Descripcion,
             'IdEspecialidadSis' => $this->IdEspecialidadSis,
-            'IdEspecialidadRefcon' => $this->IdEspecialidadRefcon,
+            'CodigoProfesionRefcon' => $this->CodigoProfesionRefcon,
         ];
     }
 }

@@ -57,14 +57,13 @@
                             <svg viewBox="0 0 200 50">
                                 <text x="10" y="10" font-size="10">{{ $data['paciente_text'] }}</text>
                                 <text>
-                                    <tspan x="10" y="20" font-size="10">{{ $data['doc_text'] }}</tspan>
-                                    <tspan x="100" y="20" font-size="10">{{ $data['edad_text'] }}</tspan>
+                                    <tspan x="10" y="20" font-size="10">HC: {{ $data['nroDoc'] }}</tspan>
+                                    {{-- <tspan x="100" y="20" font-size="10">{{ $data['edad_text'] }}</tspan> --}}
                                 </text>
                                 <text>
                                     <tspan x="10" y="30" font-size="10">F.NAC
                                         {{ $data['fechaNacimiento'] }}
                                     </tspan>
-                                    <tspan x="100" y="30" font-size="10">HC {{ $data['hc'] }}</tspan>
                                 </text>
                                 <text>
                                     <tspan x="10" y="40" font-size="10">F.ING
@@ -79,10 +78,10 @@
                                     <rect x="155" y="40" width="10" height="10" stroke="black" fill="white" />
                                 </g>
                                 <text>
-                                    <tspan x="155" y="18" font-size="10">RIESGO</tspan>
-                                    <tspan x="167" y="28" font-size="10">ALTO</tspan>
-                                    <tspan x="167" y="38" font-size="10">MEDIO</tspan>
-                                    <tspan x="167" y="48" font-size="10">BAJO</tspan>
+                                    <tspan x="155" y="19" font-size="10">RIESGO</tspan>
+                                    <tspan x="167" y="30" font-size="10">ALTO</tspan>
+                                    <tspan x="167" y="40" font-size="10">MEDIO</tspan>
+                                    <tspan x="167" y="50" font-size="10">BAJO</tspan>
                                 </text>
                             </svg>
                         </div>
@@ -91,13 +90,10 @@
                         @if ($logoHospital)
                             <img src="{{ $logoHospital }}" alt="Logo" style="width: 45px; height: 45px;">
                         @endif
-                        <!--img src="{{ public_path('img/hosp-svg.jpg') }}" alt=""
-                            style="width: 100px; height: 35px;"-->
                     </td>
                     <td class="pl-10">
                         <img src={{ 'data:image/png;base64,' . DNS1D::getBarcodePNG($data['nroDoc'], 'C128') }}
-                            alt="barcode" width="50" height="20" />
-                        <span>{{ $data['hc'] }}</span>
+                            alt="barcode" width="60" height="20" />
                     </td>
                 </tr>
             </tbody>

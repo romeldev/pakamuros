@@ -33,6 +33,17 @@ class PacienteDatosAdd extends ModelSIGH {
         'idPaciente' => 'integer',
     ];
 
+    public function getAntecedentesArrayAttribute()
+    {
+        $data = [];
+        if($value = trim($this->antecedentes)) $data['otros'] = $value;
+        if($value = trim($this->antecedAlergico)) $data['alergicos'] = $value;
+        if($value = trim($this->antecedObstetrico)) $data['obstetricos'] = $value;
+        if($value = trim($this->antecedQuirurgico)) $data['quirurgicos'] = $value;
+        if($value = trim($this->antecedFamiliar)) $data['familiares'] = $value;
+        if($value = trim($this->antecedPatologico)) $data['patologicos'] = $value;
+        return $data;
+    }
 
     public function getAntecedentesTextAttribute()
     {

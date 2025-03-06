@@ -1,9 +1,9 @@
 <template>
-    <v-card outlined>
-        <v-card-title class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-3"
+    <v-card class="elevation-0">
+        <v-card-title>
+            <v-icon left color="refcon">{{icon}}</v-icon>
+            <b>{{ title }}</b>
+            <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('Contrareferencias', 'Agregar')"
             >
@@ -13,13 +13,12 @@
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-
-            <v-row class="pa-3">
-                <v-col cols="12" sm="6" md="4">
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="12" sm="6" md="5">
                     <v-text-field dense outlined
-                        type="search"
-                        placeholder="Buscar filtro"
+                        type="search" clearable
+                        label="Buscar"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -31,7 +30,7 @@
                             <div style="width: 150px;">
                                 <v-select dense outlined
                                     :items="filtros"
-                                    placeholder="Filtro"
+                                    label="Filtro"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
@@ -42,12 +41,12 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="10" sm="4" md="3">
                     <v-select dense outlined clearable
                         :items="meta.estados"
                         item-value="IdEstado"
                         item-text="Descripcion"
-                        placeholder="Estado"
+                        label="Estado"
                         v-model="form.IdEstado"
                         hide-details="auto"
                         :error="form.errors.has('IdEstado')"
@@ -71,80 +70,100 @@
                         </template>
                     </v-select>
                 </v-col>
-            </v-row>
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-filtering
-                disable-pagination
-                disable-sort
-                hide-default-footer
-                :loading="loading"
-            >
-                <template v-slot:[`item.Estado`]="{ item }" >
-                    <v-chip x-small :color="item.Estado.Color" dark>{{ item.Estado.Descripcion }}</v-chip>
-                </template>
-
-                <template v-slot:[`item.actions`]="{ item, index }" >
-
-                    <v-btn @click="enviar(item.IdSolicitud)" color="orange" dark icon small
-                        :loading="sending.includes(item.IdSolicitud)"
-                        v-if="item.Estado.IdEstado==1"
-                        title="Enviar"
+                <v-col cols="2" md="2" sm="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+                <v-col cols="12">
+                    <v-data-table
+                        :headers="headers"
+                        :items="items"
+                        disable-filtering
+                        disable-pagination
+                        disable-sort
+                        hide-default-footer
+                        :loading="loading"
+                        class="elevation-2 rounded mb-2 mt-2"
                     >
-                        <v-icon small>mdi-send</v-icon>
-                    </v-btn>
-
-                    <v-btn @click="$showDoc(item.IdDocumento)" color="#B51308" dark icon small
-                        v-if="item.IdDocumento"
-                        title="Hoja de contrareferencia"
-                    >
-                        <v-icon>mdi-file-pdf-box</v-icon>
-                    </v-btn>
-
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small
-                                v-bind="attrs"
-                                v-on="on"
-                                v-if="$canItem('Contrareferencias', 'Consultar') || $canItem('Contrareferencias', 'Modificar') || $canItem('Contrareferencias', 'Eliminar')"
-                            >
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
+                        <template v-slot:[`item.Estado`]="{ item }" >
+                            <v-chip x-small :color="item.Estado.Color" dark>{{ item.Estado.Descripcion }}</v-chip>
                         </template>
-                        <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Contrareferencias', 'Consultar')">
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Contrareferencias', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar') && item.Estado.IdEstado==1">
-                            <!-- <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar')"> -->
-                                <v-list-item-title>Eliminar</v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
-                </template>
-            </v-data-table>
+
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+
+                            <v-btn @click="enviar(item.IdSolicitud)" color="orange" dark icon small
+                                :loading="sending.includes(item.IdSolicitud)"
+                                v-if="item.Estado.IdEstado==1"
+                                title="Enviar"
+                            >
+                                <v-icon small>mdi-send</v-icon>
+                            </v-btn>
+
+                            <v-btn @click="$showDoc(item.IdDocumento)" color="#B51308" dark icon small
+                                v-if="item.IdDocumento"
+                                title="Hoja de contrareferencia"
+                            >
+                                <v-icon>mdi-file-pdf-box</v-icon>
+                            </v-btn>
+
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                        v-if="$canItem('Contrareferencias', 'Consultar') || $canItem('Contrareferencias', 'Modificar') || $canItem('Contrareferencias', 'Eliminar')"
+                                    >
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list dense>
+                                    <v-list-item @click="onReport(item.IdSolicitud)" v-if="$canItem('Contrareferencias', 'Consultar')">
+                                        <v-list-item-title class="primary--text">
+                                                    <v-icon small class="primary--text" left>mdi-file</v-icon>
+                                                    Reporte
+                                                </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Contrareferencias', 'Consultar')">
+                                        <v-list-item-title>
+                                                    <v-icon small left>mdi-eye</v-icon>
+                                                    Ver
+                                                </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Contrareferencias', 'Modificar')">
+                                        <v-list-item-title class="success--text">
+                                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                                    Editar
+                                                </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar') && item.Estado.IdEstado==1">
+                                        <v-list-item-title class="error--text">
+                                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                                    Eliminar
+                                                </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination class="mx-auto"
+                        v-model="page"
+                        :length="pageCount"
+                        total-visible="7"
+                        @input="getData(false)"
+                    ></v-pagination>
+                </v-col>
+            </v-row>
         </v-card-text>
-        <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
     </v-card>
 </template>
 
@@ -152,25 +171,26 @@
 export default {
     data() {
         return {
-            icon: 'mdi-table',
+            icon: 'mdi-file-document-multiple',
             title: 'CONTRAREFERENCIAS',
             apiResource: '/refcon/contrareferencias',
             loading: false,
 
             headers: [
-                { text: 'ID', value: 'IdSolicitud' },
-                { text: 'N°', value: 'NroContrareferencia' },
-                { text: 'Registro', value: 'Registro' },
-                { text: 'Enviado', value: 'Enviado' },
-                { text: 'Estab. Destino', value: 'EstabDestino' },
-                { text: 'Servicio Destino', value: 'ServicioDestino' },
+                { text: 'ID', value: 'IdSolicitud', align: 'center' },
+                { text: 'N°', value: 'NroContrareferencia', align: 'center' },
+                { text: 'N° Cuenta', value: 'IdCuenta', align: 'center' },
+                { text: 'F. Registro', value: 'Registro', align: 'center' },
+                // { text: 'Enviado', value: 'Enviado' },
+                { text: 'IPRESS Destino', value: 'IpressDestino' },
+                { text: 'UPSS Destino', value: 'UpssDestino' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'Edad', value: 'Edad' },
+                { text: 'Edad', value: 'Edad', width: 100, align: 'center' },
                 { text: 'Responsable', value: 'Responsable' },
                 { text: 'Condición', value: 'Condicion' },
-                { text: 'Calificación', value: 'Calificacion' },
-                { text: 'Estado', value: 'Estado' },
-                { text: '', value: 'actions', width: 160, align: 'right' },
+                { text: 'Calificación', value: 'Calificacion', align: 'center' },
+                { text: 'Estado', value: 'Estado', align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
@@ -186,8 +206,8 @@ export default {
             page: 1,
 
             filtros: [
-                { text: 'Numero', value: 'Numero' },
-                { text: 'Cuenta', value: 'NroCuenta' },
+                { text: 'Número', value: 'Numero' },
+                { text: 'N° Cuenta', value: 'NroCuenta' },
                 { text: 'N° Historia', value: 'NumeroHistoria' },
                 // { text: 'N° Archivo', value: 'NumeroArchivo' },
             ],
@@ -234,10 +254,10 @@ export default {
 
         updateItem({action, item}){
             if(action=='create'){
-                this.items.unshift(item)
+                // this.items.unshift(item)
+                this.getData()
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
-                this.items.splice(foundIndex, 1)
+                this.getData()
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
                 this.items.splice(foundIndex, 1, item)
@@ -247,7 +267,7 @@ export default {
         async enviar(IdSolicitud) {
             try {
                 this.sending.push(IdSolicitud)
-                const {data} = await axios.put(`${this.apiResource}/${IdSolicitud}/enviar`)
+                const {data} = await axios.post(`${this.apiResource}/${IdSolicitud}/send`)
                 const envio = data.data
                 if(envio.success) {
                     this.$toast('success', envio.message)
@@ -282,6 +302,10 @@ export default {
             } finally {
                 this.loadingMeta = false
             }
+        },
+
+        onReport(id) {
+            window.open(`/reporte/hoja-contrareferencia/${id}`, '_blank')
         },
     }
 }

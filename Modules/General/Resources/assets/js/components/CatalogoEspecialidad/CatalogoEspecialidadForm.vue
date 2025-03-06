@@ -4,18 +4,19 @@
         scrollable
         width="700"
         persistent
-        :fullscreen="$vuetify.breakpoint.smAndDown"
+        :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card outlined>
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
-                    <v-icon>mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- Descripcion -->
                     <v-col cols="12">
@@ -25,30 +26,36 @@
                             hide-details="auto"
                             :error="form.errors.has('Descripcion')"
                             :error-messages="form.errors.get('Descripcion')"
-                            :loading="loadingMeta"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
                     <!-- IdEspecialidadSis -->
                     <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined
                             :items="meta.especialidadesSis"
-                            label="Codigo (SIS)"
+                            label="Código (SIS)"
                             v-model="form.IdEspecialidadSis"
                             hide-details="auto"
+                            :loading="loadingMeta"
                             :error="form.errors.has('IdEspecialidadSis')"
                             :error-messages="form.errors.get('IdEspecialidadSis')"
+                            :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
-                    <!-- IdEspecialidadRefcon -->
+                    <!-- CodigoProfesionRefcon -->
                     <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
-                            :items="meta.especialidadesRefcon"
+                        <v-autocomplete dense outlined
+                            :items="meta.profesionesRefcon"
                             label="Codigo (REFCON)"
-                            v-model="form.IdEspecialidadRefcon"
+                            v-model="form.CodigoProfesionRefcon"
                             hide-details="auto"
-                            :error="form.errors.has('IdEspecialidadRefcon')"
-                            :error-messages="form.errors.get('IdEspecialidadRefcon')"
+                            :loading="loadingMeta"
+                            :error="form.errors.has('CodigoProfesionRefcon')"
+                            :error-messages="form.errors.get('CodigoProfesionRefcon')"
+                            :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
                 </v-row>
@@ -56,21 +63,21 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -86,8 +93,8 @@
 export default {
     data() {
         return {
-            icon: 'mdi-table',
-            title: 'CATALOGO - ESPECIALIDAD',
+            icon: 'mdi-sitemap',
+            title: 'CATÁLOGO - ESPECIALIDAD',
             apiResource: '/common/catalogo-especialidades',
             dialog: false,
             saving: false,
@@ -97,14 +104,14 @@ export default {
                 IdEspecialidad: null,
                 Descripcion: null,
                 IdEspecialidadSis: null,
-                IdEspecialidadRefcon: null,
+                CodigoProfesionRefcon: null,
             }),
 
             action: null,
 
             meta: {
                 especialidadesSis: [],
-                especialidadesRefcon: [],
+                profesionesRefcon: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -113,8 +120,12 @@ export default {
 
     computed: {
         readonly() {
-            return ['delelte', 'show'].includes(this.action)
-        }
+            return ['delete', 'show'].includes(this.action)
+        },
+
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
     methods: {

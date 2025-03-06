@@ -1,5 +1,5 @@
 <template>
-    <Periodos class="ma-3" />
+    <Periodos/>
 </template>
 
 <script>

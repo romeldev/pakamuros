@@ -2,20 +2,53 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
-                @click:create="$emit('click:crud')">
+                @click:clean="clearForm()" clearable :crud="$can(permissions, 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="6">
+                        <v-text-field dense outlined type="search" clearable label="Buscar filtro"
+                            v-model="form.BuscarTexto" hide-details="auto" :error="form.errors.has('BuscarTexto')"
+                            :error-messages="form.errors.get('BuscarTexto')" @search="getData()" class="input-prepend">
+                            <template #prepend>
+                                <div style="width: 170px;">
+                                    <v-select dense outlined :items="filtros" label="Filtro" v-model="form.BuscarPor"
+                                        hide-details="auto" :error="form.errors.has('BuscarPor')"
+                                        :error-messages="form.errors.get('BuscarPor')"></v-select>
+                                </div>
+                            </template>
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <!-- <v-col cols="12" md="3">
+                        <v-text-field dense outlined
+                            v-model="form.Paciente"
+                            label="Paciente" clearable
+                            hide-details="auto"
+                            :error="form.errors.has('Paciente')"
+                            :error-messages="form.errors.get('Paciente')"
+                            @search="getData()"
+                            @keydown.enter="getData()"
+                        ></v-text-field>
+                    </v-col> -->
+
+                    <v-col cols="12" sm="6" md="4">
+                        <v-autocomplete dense outlined v-model="form.Medico" :items="meta.medicoregistra" label="Médico"
+                            clearable hide-details="auto" @change="getData()"></v-autocomplete>
+                    </v-col>
+
+                    <v-col cols="10" sm="6" md="3">
+                        <v-select dense outlined label="Tipo" :items="['CAPTACIÓN', 'CONTROL']" v-model="form.EsControl"
+                            hide-details="auto" clearable :error="form.errors.has('EsControl')"
+                            :error-messages="form.errors.get('EsControl')" @change="getData()"></v-select>
+                    </v-col>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -39,32 +72,48 @@
                 </template>
                 <template #Envio="{ item }">
                     <v-btn-toggle dense>
-                        <v-btn @click="send(item)" small title="Enviar" :loading="form.busy"
-                            :disabled="!(item.PuedeEnviar && $canPermissions('CDC-Enviar Diabetes'))">
-                            <v-icon>mdi-send</v-icon>
-                        </v-btn>
-                        <v-btn small color="error" title="MENSAJES" v-if="isNull(item.HashResponse) && item.ApiResponse"
+                        <v-tooltip bottom>
+                            <template v-slot:activator="{ on, attrs }">
+                                <v-btn @click="send(item)" small :loading="form.busy" v-bind="attrs" v-on="on"
+                                    :disabled="!(item.PuedeEnviar && $canPermissions('CDC-Enviar Diabetes'))">
+                                    <v-icon>mdi-send</v-icon>
+                                </v-btn>
+                            </template>
+                            <span>ENVIAR A CDC</span>
+                        </v-tooltip>
+                        <v-tooltip bottom v-if="isNull(item.HashResponse) && item.ApiResponse"
                             @click="showMessage(item)">
-                            <v-icon>mdi-alert-decagram-outline </v-icon>
-                        </v-btn>
-                        <v-btn small color="success" title="ENVIADO" v-if="item.Enviado">
-                            <v-icon>mdi-check-decagram-outline </v-icon>
-                        </v-btn>
+                            <template v-slot:activator="{ on, attrs }">
+                                <v-btn small color="error" v-bind="attrs" v-on="on">
+                                    <v-icon>mdi-alert-decagram-outline </v-icon>
+                                </v-btn>
+                            </template>
+                            <span>ERROR EN EL ENVIO, RESPUESTA DE CDC</span>
+                        </v-tooltip>
+                        <v-tooltip bottom v-if="item.Enviado">
+                            <template v-slot:activator="{ on, attrs }">
+                                <v-btn small :color="item.Alterado ? 'warning' : 'success'" v-bind="attrs" v-on="on">
+                                    <v-icon>mdi-check-decagram-outline </v-icon>
+                                </v-btn>
+                            </template>
+                            <span>{{ item.Alterado ? 'SE ALTERO DESPUES DE HABER SIDO ENVIADO' : 'ENVIADO EXITOSAMENTE'
+                                }}</span>
+                        </v-tooltip>
                     </v-btn-toggle>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial :hiddeDelete="item.Enviado" @click="dispatchEvent($event, item)"
                         :permissions="permissions">
                         <template #body.prepend>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="OFICIO"
+                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
                                 @click="formato(item, 'oficio')">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
                         </template>
                     </CDataActionsDial>
-                    <v-btn fab x-small icon color="purple" @click="openRegistro(item)"
+                    <v-btn fab x-small icon color="purple" @click="openRegistro(item)" :loading="form.busy"
                         :disabled="!($can(permissions, 'C') || $can(permissions, 'M'))">
-                        <v-icon>mdi-play </v-icon>
+                        <v-icon>mdi-arrow-right-bold-circle </v-icon>
                     </v-btn>
                 </template>
             </CDataTable>
@@ -84,8 +133,8 @@ export default {
     },
     data: () => ({
         apiUrl: "/epidemio/diabetes",
-        title: "EPIDEMIOLOGÍA-DIABETES",
-        icon: "mdi-clipboard-arrow-up-outline",
+        title: "DIABETES",
+        icon: "mdi-diabetes",
         permissions: "Diabetes",
         form: new Form({
             almacenId: null,
@@ -93,23 +142,41 @@ export default {
             comprobante: null,
             movNumero: null,
             documentoNumero: null,
-            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
+            fechaInicio: null,
+            // moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
+            Medico: null,
+            // Paciente: null,
+            BuscarPor: 'NroCuenta',
+            BuscarTexto: null,
+            EsControl: null,
         }),
-        meta: [],
+        meta: {
+            medicoregistra: [],
+        },
         headers: [
-            { text: 'N°Cuenta', value: 'IdCuentaAtencion' },
-            { text: 'Tipo', value: 'EsControl' },
-            { text: 'EESS', value: 'EESS' },
-            { text: 'N°HC', value: 'NroDocumento' },
-            { text: 'N°Archivo', value: 'NroHistoriaClinica' },
+            { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
+            { text: 'Tipo', value: 'EsControl', align: 'center' },
+            { text: 'Fecha Creación', value: 'FechaCreacion', align: 'center' },
             { text: 'Paciente', value: 'Paciente' },
-            { text: 'Edad', value: 'Edad' },
-            { text: 'Progreso', value: 'Progreso' },
-            { text: 'Envio', value: 'Envio' },
-            { text: 'Fecha Creación', value: 'FechaCreacion' },
-            { text: 'Ultima actualización', value: 'UltimaActualizacion' },
-            { text: '', value: 'actions', sortable: false, "width": "1rem" },
+            { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
+            { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
+            // { text: 'EESS', value: 'EESS' }, MedicoRegistra
+
+
+            { text: 'Edad', value: 'Edad', align: 'center' },
+            { text: 'Médico Registra', value: 'MedicoRegistra' },
+            { text: 'Progreso', value: 'Progreso', align: 'center' },
+            { text: 'Envío', value: 'Envio', align: 'center' },
+
+            { text: 'Última actualización', value: 'UltimaActualizacion', align: 'center' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "1rem", align: 'center' },
+        ],
+        filtros: [
+            { text: 'N° Cuenta', value: 'NroCuenta' },
+            { text: 'N° Archivo', value: 'NumeroHistoria' },
+            { text: 'N° Historia Clínica', value: 'NumeroArchivo' },
+            { text: 'Apellidos y Nombres', value: 'Paciente' },
         ],
     }),
     created() {
@@ -119,6 +186,9 @@ export default {
     },
     beforeDestroy() {
         Echo.leave("epidemio");
+    },
+    mounted() {
+        if (!this.loadedMeta) this.getMeta();
     },
     methods: {
         ...mapActions({
@@ -198,7 +268,26 @@ export default {
             }
         },
         openRegistro(item) {
+            this.form.busy = true
             this.$router.push({ name: 'epi.diabetes.resumen', params: { id: item.IdSeguimiento } })
+        },
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMedicoRegistraForm',
+                }
+                const { data } = await this.form.get('/epidemio/common', { params })
+                this.meta = data.data
+                this.loadedMeta = true
+
+                console.log(this.meta)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los meta datos')
+            } finally {
+                this.loadingMeta = false
+            }
         },
     },
 };
@@ -206,5 +295,9 @@ export default {
 <style scoped>
 .fix-check-lbl>>>label {
     margin-bottom: 0px !important;
+}
+
+.input-prepend>>>.v-input__prepend-outer {
+    margin-top: 0px !important;
 }
 </style>

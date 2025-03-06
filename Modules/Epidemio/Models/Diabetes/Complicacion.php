@@ -59,6 +59,7 @@ class Complicacion extends ModelBase
         $this->EnfCerebroVascular = $request->EnfCerebroVascular;
         $this->EnfArterial = $request->EnfArterial;
         $this->save();
+        $this->seguimiento->alterado();
         return $this;
     }
 }

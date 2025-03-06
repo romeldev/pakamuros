@@ -19,15 +19,16 @@
                 </v-btn>
                 <!-- <v-btn small @click="getMeta()" :loading="loadingMeta" class="info ml-3">Meta</v-btn> -->
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="6">
                         <v-select
-                            dense
+                            dense clearable
                             outlined
                             :items="meta.tiposServicios"
                             item-value="IdTipoServicio"
@@ -57,8 +58,8 @@
                     </v-col>
 
                     <!-- BuscarPor -->
-                    <v-col cols="12" sm="6" md="3">
-                        <v-select dense outlined
+                    <v-col cols="12" sm="6" md="6">
+                        <v-select dense outlined clearable
                             :items="opcionesBuscar"
                             label="Buscar por"
                             v-model="form.BuscarPor"
@@ -66,7 +67,7 @@
                         ></v-select>
                     </v-col>
                     <!-- BuscarTexto -->
-                    <v-col cols="12" sm="6" md="3">
+                    <v-col cols="12" sm="6" md="6">
                         <v-text-field clearable dense outlined
                             type="search"
                             label="Buscar texto"
@@ -241,7 +242,7 @@ export default {
         },
 
         openDesocuparCama(data) {
-            this.$refs.DesocuparCama.open(data) 
+            this.$refs.DesocuparCama.open(data)
         },
 
         handleDesocuparCama(data) {
@@ -249,7 +250,7 @@ export default {
         },
 
         openSeleccionarPaciente(cama) {
-            this.$refs.SeleccionarPaciente.open(cama) 
+            this.$refs.SeleccionarPaciente.open(cama)
         },
 
         handleSeleccionarPaciente(data) {
@@ -278,7 +279,7 @@ export default {
                 this.loading = true
                 const params = {
                     ...this.form.data()
-                }                
+                }
                 const { data } = await this.form.get('/common/camas', {params})
                 this.items = data.data
             } catch (error) {

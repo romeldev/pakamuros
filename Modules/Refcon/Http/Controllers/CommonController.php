@@ -4,25 +4,25 @@ namespace Modules\Refcon\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Modules\Refcon\Models\Especialidad;
-use Modules\Refcon\Models\MotivoReferencia;
-use Modules\Refcon\Models\Profesion;
-use Modules\Refcon\Models\TipoDocumento;
-use Modules\Refcon\Models\TipoTransporte;
+use Modules\Refcon\Models\Maestro\Especialidad;
+use Modules\Refcon\Models\Maestro\Motivo;
+use Modules\Refcon\Models\Maestro\Profesion;
+use Modules\Refcon\Models\Maestro\Documento;
+use Modules\Refcon\Models\Maestro\Transporte;
 use App\Services\ServicioRefcon;
 use App\SIGH\Models\Maestra\Establecimiento;
-use Modules\Refcon\Models\CalificacionReferencia;
-use Modules\Refcon\Models\Colegio;
-use Modules\Refcon\Models\CondicionPacienteCon;
-use Modules\Refcon\Models\CondicionPacienteRef;
-use Modules\Refcon\Models\EstadoReferencia;
-use Modules\Refcon\Models\EstadoSolicitud;
-use Modules\Refcon\Models\Financiador;
-use Modules\Refcon\Models\TipoDx;
-use Modules\Refcon\Models\TipoRegistro;
-use Modules\Refcon\Models\TipoSeguro;
-use Modules\Refcon\Models\TipoSexo;
-use Modules\Refcon\Models\UnidadTiempo;
+use Modules\Refcon\Models\Maestro\Calificacion;
+use Modules\Refcon\Models\Maestro\Colegio;
+use Modules\Refcon\Models\Maestro\CondicionPacienteCon;
+use Modules\Refcon\Models\Maestro\Condicion;
+use Modules\Refcon\Models\Maestro\EstadoReferencia;
+use Modules\Refcon\Models\Maestro\Estado;
+use Modules\Refcon\Models\Maestro\Financiador;
+use Modules\Refcon\Models\Maestro\TipoDx;
+use Modules\Refcon\Models\Maestro\TipoRegistro;
+use Modules\Refcon\Models\Maestro\Seguro;
+use Modules\Refcon\Models\Maestro\Sexo;
+use Modules\Refcon\Models\Maestro\Unidad;
 
 class CommonController extends Controller
 {
@@ -38,10 +38,8 @@ class CommonController extends Controller
 
     public function getServiciosPorEstab($request)
     {
-        $estab = Establecimiento::find($request->IdEstab);
-
-        $codigoEstab = $estab? $estab->Codigo: null;
-
+        // $estab = Establecimiento::find($request->IdEstab);
+        $codigoEstab = $request->CodigoIpress;
         $data = [];
         if($codigoEstab){
             $data = (new ServicioRefcon())->fetchUpsByEstab($codigoEstab);
@@ -58,42 +56,39 @@ class CommonController extends Controller
 
     public function getMetaReferenciaList()
     {
-        $data['estados'] = EstadoSolicitud::get();
+        $data['estados'] = Estado::get();
         return response()->json(['data' => $data]);
     }
 
     public function getMetaContrareferenciaList()
     {
-        $data['estados'] = EstadoSolicitud::where('con', true)->get();
+        $data['estados'] = Estado::where('Tipo', 'like', '%C%')->get();
         return response()->json(['data' => $data]);
     }
 
     public function getMetaReferenciaForm()
     {
         $data['financiadores'] = Financiador::displaySelect();
-        $data['tiposSeguro'] = TipoSeguro::displaySelect();
-        $data['tiposDocumento'] = TipoDocumento::displaySelect();
+        $data['seguros'] = Seguro::displaySelect();
+        $data['documentos'] = Documento::displaySelect();
         $data['especialidades'] = Especialidad::displaySelect();
-        $data['motivosReferencia'] = MotivoReferencia::displaySelect();
-        $data['calificacionesReferencia'] = CalificacionReferencia::displaySelect();
-        $data['condicionesPacienteRef'] = CondicionPacienteRef::displaySelect();
-        $data['condicionesPacienteCon'] = CondicionPacienteCon::displaySelect();
-        $data['tiposTransporte'] = TipoTransporte::displaySelect();
+        $data['motivos'] = Motivo::displaySelect();
+        $data['calificaciones'] = Calificacion::displaySelect();
+        $data['condiciones'] = Condicion::displaySelect();
+        $data['transportes'] = Transporte::displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        $data['tiposRegistro'] = TipoRegistro::displaySelect();
+        $data['unidades'] = Unidad::displaySelect();
+        $data['tiposDx'] = TipoDx::displaySelect();
+        $data['colegios'] = Colegio::displaySelect();
         $data['profesiones'] = Profesion::with('Colegio')->get()->map(function($item){
             return [
-                'value'  => $item->IdProfesion,
+                'value'  => $item->Codigo,
                 'text'  => $item->Descripcion,
-                'IdColegio'  => $item->IdColegio,
-                'DescColegio' => $item->Colegio->Descripcion,
             ];
         });
 
-        $data['tiposSexo'] = TipoSexo::displaySelect();
-
-        $data['tiposRegistro'] = TipoRegistro::displaySelect();
-        $data['unidadesTiempo'] = UnidadTiempo::displaySelect();
-        $data['tiposDx'] = TipoDx::displaySelect();
-        $data['colegios'] = Colegio::displaySelect();
+        
 
         return response()->json(['data' => $data]);
     }
@@ -105,7 +100,12 @@ class CommonController extends Controller
             [ 'value' => 'consultaReferenciaPaciente', 'text' => 'Consulta Referencia Paciente' ],
             // [ 'value' => 'estadoReferencia', 'text' => 'Estado Referencia' ],
         ];
-        $data['tiposDocumento'] = TipoDocumento::displaySelect();
+        $data['tiposDocumento'] = Documento::get()->transform(function($item){
+            return [
+                'value' => (int) $item->Codigo,
+                'text' => $item->Descripcion,
+            ];
+        });
         return response()->json(['data' => $data]);
     }
 }

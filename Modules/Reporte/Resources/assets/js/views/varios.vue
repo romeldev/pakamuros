@@ -31,7 +31,7 @@ export default {
 
             items: [
                 {
-                    title: 'CATALOGO DE PRECIOS',
+                    title: 'CATÁLOGO DE PRECIOS',
                     image: '/build/img/sismed.png',
                     action: 'openFormCatPre'
                 },

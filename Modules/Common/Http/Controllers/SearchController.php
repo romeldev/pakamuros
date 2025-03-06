@@ -134,7 +134,6 @@ class SearchController extends Controller
 
     public function establecimientos(Request $request)
     {
-
         $esMinsa = $request->NoMinsa==='false' || $request->NoMinsa=='0';
 
         if ($esMinsa) {

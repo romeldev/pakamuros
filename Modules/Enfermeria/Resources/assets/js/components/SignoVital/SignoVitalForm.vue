@@ -5,32 +5,37 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <v-row>
+                <v-row justify="center">
                     <!-- PresionSistolica -->
                     <v-col cols="6" sm="6">
                         <v-text-field dense outlined
                             type="tel"
-                            :label="`P.Sist ${rangeStr(vnPS)}`"
+                            :label="`P. Sist ${rangeStr(vnPS)}`"
                             v-model="form.PresionSistolica"
                             hide-details="auto"
                             :error="form.errors.has('PresionSistolica')"
                             :error-messages="form.errors.get('PresionSistolica')"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- PresionDiastolica-->
                     <v-col cols="6" sm="6">
                         <v-text-field dense outlined
                             type="tel"
-                            :label="`P.Diast ${rangeStr(vnPD)}`"
+                            :label="`P. Diast ${rangeStr(vnPD)}`"
                             v-model="form.PresionDiastolica"
                             hide-details="auto"
                             :error="form.errors.has('PresionDiastolica')"
                             :error-messages="form.errors.get('PresionDiastolica')"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Temp -->
@@ -43,6 +48,8 @@
                             :error="form.errors.has('Temp')"
                             :error-messages="form.errors.get('Temp')"
                             suffix="°C"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Pulso -->
@@ -55,42 +62,50 @@
                             :error="form.errors.has('Pulso')"
                             :error-messages="form.errors.get('Pulso')"
                             suffix="lpm"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Fc -->
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             type="tel"
-                            :label="`F.Cardiaca ${rangeStr(vnFC)}`"
+                            :label="`F. Cardiaca ${rangeStr(vnFC)}`"
                             v-model="form.Fc"
                             hide-details="auto"
                             :error="form.errors.has('Fc')"
                             :error-messages="form.errors.get('Fc')"
                             suffix="lpm"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Fr -->
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             type="tel"
-                            :label="`F.Respiratoria ${rangeStr(vnFR)}`"
+                            :label="`F. Respiratoria ${rangeStr(vnFR)}`"
                             v-model="form.Fr"
                             hide-details="auto"
                             :error="form.errors.has('Fr')"
                             :error-messages="form.errors.get('Fr')"
                             suffix="rpm"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Sato2 -->
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             type="tel"
-                            :label="`SATO2 ${rangeStr(vnSAT)}`"
+                            :label="`SAT O2 ${rangeStr(vnSAT)}`"
                             v-model="form.Sato2"
                             hide-details="auto"
                             :error="form.errors.has('Sato2')"
                             :error-messages="form.errors.get('Sato2')"
                             suffix="%"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                      <!-- Peso -->
@@ -103,6 +118,8 @@
                             :error="form.errors.has('Peso')"
                             :error-messages="form.errors.get('Peso')"
                             suffix="Kg"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Talla -->
@@ -115,17 +132,8 @@
                             :error="form.errors.has('Talla')"
                             :error-messages="form.errors.get('Talla')"
                             suffix="cm"
-                        ></v-text-field>
-                    </v-col>
-                    <!-- Fecha -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense outlined
-                            type="datetime-local"
-                            label="Fecha"
-                            v-model="form.Fecha"
-                            hide-details="auto"
-                            :error="form.errors.has('Fecha')"
-                            :error-messages="form.errors.get('Fecha')"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
@@ -137,6 +145,21 @@
                             :error="form.errors.has('Pab')"
                             :error-messages="form.errors.get('Pab')"
                             suffix="cm"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        ></v-text-field>
+                    </v-col>
+                    <!-- Fecha -->
+                    <v-col cols="12" sm="6" class="d-flex justify-center">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Fecha"
+                            v-model="form.Fecha"
+                            hide-details="auto"
+                            :error="form.errors.has('Fecha')"
+                            :error-messages="form.errors.get('Fecha')"
+                            :clearable="clearable"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -237,6 +260,12 @@ export default {
             }
             return 0
         },
+        readonly() {
+            return ['delete', 'show'].includes(this.action);
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action);
+        },
 
         _valoresNormales() {
             const IdTipoSexo = parseInt(this.ingreso.IdTipoSexo)
@@ -293,7 +322,7 @@ export default {
             return item
         },
 
-        async open({action='create', item=null, index=null, ingreso}){ 
+        async open({action='create', item=null, index=null, ingreso}){
             this.form.clear()
             this.form.reset()
             this.dialog = true

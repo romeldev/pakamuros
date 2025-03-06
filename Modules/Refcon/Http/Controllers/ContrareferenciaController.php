@@ -4,18 +4,17 @@ namespace Modules\Refcon\Http\Controllers;
 
 use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Maestra\TipoReferencia;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Common\Models\Establecimiento;
-use Modules\Firma\Models\Documento;
+use Modules\ConsultaExterna\Http\Resources\AtencionContrareferenciaResource;
+use Modules\Refcon\Core\ContrareferenciaBuilder;
 use Modules\Refcon\Http\Requests\ContrareferenciaBuscarCuentaRequest;
 use Modules\Refcon\Http\Requests\ContrareferenciaRequest;
+use Modules\Refcon\Http\Resources\ConsultaReferenciaResource;
 use Modules\Refcon\Http\Resources\ContrareferenciaResource;
 use Modules\Refcon\Http\Resources\ContrareferenciaShowResource;
 use Modules\Refcon\Models\Contrareferencia;
-use Modules\Refcon\Models\SolicitudPaciente;
 
 class ContrareferenciaController extends Controller
 {
@@ -24,13 +23,12 @@ class ContrareferenciaController extends Controller
         $data = Contrareferencia::query()
             ->with([
                 'Atencion.Cuenta',
-                'EstabDestino',
+                'IpressDestino',
                 'SolicitudPaciente',
-                'SolicitudResponsable',
-                'CondicionPacienteCon',
-                'CalificacionReferencia',
+                'ResponsableSolicitud',
+                'Condicion',
+                'Calificacion',
                 'Estado',
-                'Documento',
             ])
             ->when($request->BuscarPor=='Numero' && $request->BuscarTexto, function($query) use ($request){
                 $query->where('Numero', $request->BuscarTexto);
@@ -89,7 +87,7 @@ class ContrareferenciaController extends Controller
 
     public function trama(Contrareferencia $contrareferencia)
     {
-        return response()->json($contrareferencia->trama);
+        return $contrareferencia->buildTramaJson();
     }
 
     public function destroy(Request $request, Contrareferencia $contrareferencia)
@@ -106,26 +104,18 @@ class ContrareferenciaController extends Controller
         }
     }
 
-    public function hoja(Request $request, Contrareferencia $contrareferencia)
-    {
-        $doc = $contrareferencia->saveDocumento(
-            $contrareferencia->makeDocumento('b64'),
-            ['title' => 'CONTRAREF-'.$contrareferencia->NroContrareferencia]
-        );
-        return $doc->content('inline');
-    }
-
-    public function enviar(Request $request, Contrareferencia $contrareferencia)
+    public function send(Request $request, Contrareferencia $contrareferencia)
     {
         DB::beginTransaction();
         try {
-            $data = $contrareferencia->enviar();
-            if($data['success']) {
-                $data['solicitud'] = new ContrareferenciaShowResource($contrareferencia);
-            }   
-            // return response()->json(['data' => $data]);
+            $send = $contrareferencia->enviar();
+            $data = [
+                'send' => $send,
+                'contrareferencia' => new AtencionContrareferenciaResource($contrareferencia),
+            ];
+            // return response()->json($data);
             DB::commit();
-            return response()->json(['data' => $data]);
+            return response()->json($data);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
@@ -136,7 +126,7 @@ class ContrareferenciaController extends Controller
     {
         $atencion = Atencion::where('IdCuentaAtencion', $request->NroCuenta)->first();
 
-        $contrareferencia = Contrareferencia::generateData($atencion->IdAtencion);
+        $contrareferencia = ContrareferenciaBuilder::build($atencion->IdAtencion);
 
         return new ContrareferenciaShowResource($contrareferencia);
     }
@@ -149,26 +139,34 @@ class ContrareferenciaController extends Controller
         $NroDocumento = $atencion->Paciente->NroDocumento;
         $IdTipoDocumento = $atencion->Paciente->DocIdentidad->CodigoRefcon;
 
-        $dataRef = (new ServicioRefcon())->consultaReferenciaPaciente($CodigoEstab, $IdTipoDocumento, $NroDocumento);
-        $items = $dataRef['data']?? [];
+        $consultaReferencias = (new ServicioRefcon())->consultaReferenciaPaciente($CodigoEstab, $IdTipoDocumento, $NroDocumento);
+        $referenciasOrigen = collect($consultaReferencias['data']?? []);
 
-        $items = collect($items)->map(function($item){
-            $estabOrigen = Establecimiento::where('Codigo', fill($item['codigoEstablecimientoOrigen'], '0', 5))->first();
-            $codigoReferenciaFormat = Contrareferencia::formatNroReferencia($item['numeroReferencia']);
-            $item['codigoReferenciaFormat'] = $codigoReferenciaFormat;
-            $item['descEstablecimientoOrigen'] = $estabOrigen? $estabOrigen->Nombre: '';
-            return $item;
+        $referenciaOrigen = $referenciasOrigen->filter(function($item) use($atencion) {
+
+            $_ipress = (int) $item->CodigoEstabOrigen;
+            $_numero = $item->NumeroReferencia;
+            $_parts = explode('-', $_numero);
+            $_correlativo = (int) end($_parts);
+
+            $ipress = (int) $atencion->DatosAdicionales->EstablecimientoOrigen->Codigo;
+            $numero = $atencion->DatosAdicionales->NroReferenciaOrigen;
+            $parts = explode('-', $numero);
+            $correlativo = (int) end($parts);
+
+            // dd([
+            //     '_ipress' => $_ipress,
+            //     '_numero' => $_numero,
+            //     '_correlativo' => $_correlativo,
+            //     'ipress' => $ipress,
+            //     'numero' => $numero,
+            //     'correlativo' => $correlativo,
+            // ]);
+            return $_ipress===$ipress && $_correlativo===$correlativo;
         });
 
-        $nroReferenciaFormat = Contrareferencia::formatNroReferencia(
-            $atencion->DatosAdicionales->NroReferenciaOrigen,
-            $atencion->DatosAdicionales->EstablecimientoOrigen->Codigo
-        );
+        return ConsultaReferenciaResource::collection($referenciaOrigen);
 
-        $data = $items->where('codigoReferenciaFormat', $nroReferenciaFormat);
-
-        $data = $data->values()->toArray();
-
-        return response()->json(['data' => $data]);
+        return response()->json(['data' => $referenciaOrigen]);
     }
 }

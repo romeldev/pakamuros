@@ -14,18 +14,40 @@
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('his')->group(function() {
-    Route::get('/', 'HisController@index');
+    Route::get('common', 'CommonController@index');
+    Route::apiResource('/atenciones-his', 'HisController')->parameters([
+        'atenciones-his' => 'his'
+    ]);
+
+    Route::post('atenciones-his/{his}/send', 'HisController@send');
+    
     Route::post('registrar', 'HisController@registrar');
     Route::get('config', 'HisController@hisearAtencion');
     Route::get('atencion', 'HisController@atencion');
-    Route::get('his-atencion', 'HisController@hisAtencion');
-    Route::get('delete', 'HisController@delete');
-    Route::get('atenciones', 'HisController@index');
     Route::get('reporte/pdf', 'HisController@reporteHis');
     Route::get('select-actividad', 'HisController@actividades');
+
+    Route::get('buscar/atenciones', 'HisController@buscarAtenciones');
 
     Route::apiResource('/otra-actividad', 'OtraActividadController')->parameters([
         'otra-actividad' => 'otraActividad'
     ]);
+
+    Route::prefix('buscar')->group(function() {
+        Route::post('medico', 'BuscarController@buscarMedico');
+        Route::post('empleado', 'BuscarController@buscarEmpleado');
+        Route::get('actividad', 'BuscarController@buscarActividad');
+    });
+
+    Route::get('actividad', 'BuscarController@buscarActividad');
+    Route::get('build/data', 'HisController@buildData');
+
+    //Integracion minsa
+    Route::prefix('HISMINSA')->group(function(){
+        Route::get('listar-periodos', 'HisController@listarPeriodos');
+        Route::get('consultar-periodo', 'HisController@consultarPeriodo');
+    });
+    
+
 
 });

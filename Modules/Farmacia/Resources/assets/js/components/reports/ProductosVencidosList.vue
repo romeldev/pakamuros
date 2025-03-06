@@ -55,8 +55,7 @@
 </template>
 
 <script>
-import moment from 'moment';
-import { mapState, mapActions } from "vuex";
+import { mapActions } from "vuex";
 export default {
     data: () => ({
         apiUrl: "/farmacia/reportes/producto-vencido",
@@ -69,7 +68,7 @@ export default {
             lote: null,
             codigo: null,
             Insumo: null,
-            TiempoVigencia: 15,
+            TiempoVigencia: 45,
         }),
         meta: [],
         headers: [

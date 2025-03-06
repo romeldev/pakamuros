@@ -13,7 +13,7 @@ use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 
 class Servicio extends ModelSIGH {
 
-    protected $table = 'Servicios';
+    protected $table = 'SIGH.dbo.Servicios';
 
     protected $primaryKey = 'IdServicio';
 

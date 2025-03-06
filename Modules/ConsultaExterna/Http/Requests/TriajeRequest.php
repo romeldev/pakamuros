@@ -27,13 +27,12 @@ class TriajeRequest extends FormRequest
         return true;
     }
 
-    /**
-     *  Reglas de validación que se aplicaran al request
-     * @return array
-     */
+    public $atencion = null;
+
     public function rules()
     {
         $now = now()->format('Y-m-d');
+        $this->atencion = Atencion::find($this->IdAtencion);
 
         $rules = [
             'IdAtencion' => [
@@ -44,7 +43,7 @@ class TriajeRequest extends FormRequest
             'NroHistoria' => ['required'],
             'Temperatura' => ['required', 'numeric' ],
             'Peso' => ['required', 'numeric' ],
-            'Talla' => ['required', 'numeric' ],
+            'Talla' => ['required', 'numeric','gt:3'],
             'Pulso' => ['required', 'numeric' ],
             'SatO2' => ['required', 'numeric' ],
             'FrecCardiaca' => [ 'nullable', 'numeric' ],
@@ -63,16 +62,16 @@ class TriajeRequest extends FormRequest
         $rules = $this->validarValoresNormales($rules);
 
 
-        $atencion = Atencion::find($this->IdAtencion);
+        //$atencion = Atencion::find($this->IdAtencion);
         $triaje = TriajeCe::find($this->IdAtencion);
         $esNuevo = !($triaje && $triaje->TriajeFecha);
 
-        if($esNuevo && $atencion && $atencion->idFuenteFinanciamiento== FuenteFinanciamiento::SIS){
+        if($esNuevo && $this->atencion && $this->atencion->idFuenteFinanciamiento== FuenteFinanciamiento::SIS){
             $rules['Filiacion.IdSiaSis'] = 'required';
             $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:'.$now;
         }
 
-        if($atencion->Edad >= 12) {
+        if($this->atencion->Edad >= 12) {
             $rules['Pab'] = 'nullable|integer|gte:30';
         }else {
             $rules['Pab'] = 'nullable|integer|gte:30';
@@ -99,6 +98,7 @@ class TriajeRequest extends FormRequest
                 // $this->validarSisActivo();
 
                 $this->validarPagosPendientes();
+                $this->validarAtencion();
             });
         }
     }
@@ -198,6 +198,14 @@ class TriajeRequest extends FormRequest
             }
         }
         return $rules;
+    }
+
+    public function validarAtencion(){
+        if($this->atencion->FechaEgreso){
+            $this->validator->errors()->add('message', 'El Paciente ya fue atendido');
+            return;
+        }
+        
     }
 
 

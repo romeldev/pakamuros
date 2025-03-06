@@ -195,4 +195,14 @@ class PrinterController extends Controller
         $resp = Impresora::reconnect($request->all());
         return response()->json($resp);
     }
+
+    public function fetchSharedByHost(PrinterReconnectRequest $request)
+    {
+        $data = $request->all();
+        unset($data['password']);
+        unset($data['printers']);
+        auditStore('Impresoras', 'SharedByHost',0, json_encode($data));
+        $resp = Impresora::sharedByHost($request->all());
+        return response()->json($resp);
+    }
 }

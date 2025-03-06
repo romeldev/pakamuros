@@ -49,12 +49,13 @@ class ConsultorioResource extends JsonResource
             'RegistraCondicionMaterna' => $this->RegistraCondicionMaterna,
             'UsaModuloOdontologico' => $this->UsaModuloOdontologico,
 
+            'tipoServicio' => $this->TipoServicios->Descripcion,
             'Servicio' => $this->Servicio->Nombre,
             'SincronizaLab'=>$this->SincronizaLab,
             'GeneraFuaEnBuzon'=>$this->GeneraFuaEnBuzon,
             'GeneraOrden' => $this->GeneraOrden,
             'HisProgramas' => $this->HisProgramas,
-         
+
             'ServiciosSis' => $this->ServiciosSis->map(function($row){
                 return [
                     'Codigo' => $row->IdServicio,

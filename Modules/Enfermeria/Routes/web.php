@@ -13,8 +13,8 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
     ]);
-    
- 
+
+
     Route::apiResource('notas-enfermeria', 'NotaEnfermeriaController')->parameters([
         'notas-enfermeria' => 'notaEnfermeria'
     ]);
@@ -33,26 +33,37 @@ Route::prefix('enfermeria')->group(function() {
 
     // Route::get('notas-enfermeria/cerrar-nota/{id}/{fecha}/{hora}/{idmedico}', 'NotaEnfermeriaController@cerrarestadonota');
     Route::post('notas-enfermeria/cerrar-nota/', 'NotaEnfermeriaController@cerrarestadonota');
+    Route::get('fechaapertura/{idAtencion}', 'NotaEnfermeriaController@obtenerNotaEnfermeria');
     // Route::get('obtenerultimafecha_apertura', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
     Route::get('obtenerultimafecha_apertura/{idAtencion}', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
+
+
+
+
     Route::get('notas-enfermeria/eliminar-nota/{id}', 'NotaEnfermeriaController@eliminarnota');
     Route::get('notas-enfermeria/getMetaEnfermeroForm/', 'NotaEnfermeriaController@getMetaEnfermeroForm');
     Route::get('get_nombre_paciente/{id}', 'NotaEnfermeriaController@get_nombre_paciente');
+    Route::get('get_nombre_servicio/{id}', 'NotaEnfermeriaController@get_nombre_servicio');
+    Route::get('get_nombre_usuario', 'NotaEnfermeriaController@get_nombre_usuario');
     Route::post('actualizar_notas_null/{id}', 'NotaEnfermeriaController@updatenotasnull');
     Route::post('actualizar_notasdatossubjetivos_null/{id}', 'NotaEnfermeriaController@updatenotadatossubjetivossnull');
     Route::post('saveupdateEnfNotasDiagnosticos', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');
     Route::post('saveupdateEnfNotasPlan', 'NotaEnfermeriaController@saveupdateEnfNotasPlan');
     Route::post('saveupdateEnfNotasIntervencion', 'NotaEnfermeriaController@saveupdateEnfNotasIntervencion');
+
+    Route::get('obtenerfechaintervencion/{idAtencion}', 'NotaEnfermeriaController@obtenerfechainter');
+    Route::get('obtenerfechaevaluacion/{idAtencion}', 'NotaEnfermeriaController@obtenerfechaEvol');
+
     Route::post('saveupdateEnfNotasEvaluacion', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
     Route::post('saveupdateEnfNotasEvaluaciones', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluaciones');
-    Route::post('saveupdateEnfNotasIntervenciones', 'NotaEnfermeriaController@saveupdateEnfNotasIntervenciones');
+    Route::post('k', 'NotaEnfermeriaController@k');
     Route::post('saveupdateEnfNotasPlanes', 'NotaEnfermeriaController@saveupdateEnfNotasPlanes');
     Route::post('saveupdateEnfNotasDiagnosti', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosti');
     Route::post('destroyAnalisis', 'NotaEnfermeriaController@destroyAnalisis');
     Route::post('destroyPlan', 'NotaEnfermeriaController@destroyPlan');
     Route::post('destroyIntervencion', 'NotaEnfermeriaController@destroyIntervencion');
     Route::post('destroyEvalucion', 'NotaEnfermeriaController@destroyEvalucion');
-  
+
 
     Route::apiResource('evoluciones', 'EvolucionController')->parameters([
         'evoluciones' => 'evolucion'
@@ -87,15 +98,42 @@ Route::prefix('enfermeria')->group(function() {
     ]);
     Route::get('bHidrico/{bHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
     Route::post('bHidrico/{bHidrico}/cerrar', 'BalanceHidricoController@cerrarBalance');
+    Route::post('bHidrico/{bHidrico}/abrir', 'BalanceHidricoController@abrirBalance');
 
     // Balance Hidrico Detalle
     Route::apiResource('bHDetalle', 'BalanceHidricoDetalleController')->parameters([
         'bHDetalle' => 'bHDetalle'
     ]);
+
+    // ---NUEVO
+    Route::apiResource('/escaladetalle', 'EscalaAtencionController')->parameters([
+        'escaladetalle' => 'escaladetalle'
+    ]);
+    Route::get('escaladetalle/{escaladetalle}/escalaDownton', 'EscalaAtencionController@escalaDownton');
+    Route::get('escaladetalle/{escaladetalle}/escalaHumpty', 'EscalaAtencionController@escalaHumpty');
+    Route::get('escaladetalle/{escaladetalle}/escalaNorton', 'EscalaAtencionController@escalaNorton');
+    Route::get('escaladetalle/{escaladetalle}/escalaBraden', 'EscalaAtencionController@escalaBraden');
+    Route::get('escaladetalle/{escaladetalle}/aldrete', 'EscalaAtencionController@aldrete');
+    Route::get('escaladetalle/{escaladetalle}/escalaBPS', 'EscalaAtencionController@escalaBPS');
+    Route::get('escaladetalle/{escaladetalle}/escalaGlasgow', 'EscalaAtencionController@escalaGlasgow');
+    Route::get('escaladetalle/{escaladetalle}/escalaSteward', 'EscalaAtencionController@escalaSteward');
+    Route::get('escaladetalle/{escaladetalle}/escalaApgar', 'EscalaAtencionController@escalaApgar');
+    Route::get('escaladetalle/{escaladetalle}/escalaSilverman', 'EscalaAtencionController@escalaSilverman');
+    Route::get('escaladetalle/{escaladetalle}/escalaCapurro', 'EscalaAtencionController@escalaCapurro');
+    Route::get('escaladetalle/{escaladetalle}/escalaEcog', 'EscalaAtencionController@escalaEcog');
+    Route::get('escaladetalle/{escaladetalle}/escalaBromage', 'EscalaAtencionController@escalaBromage');
+    Route::get('escaladetalle/{escaladetalle}/escalaRamsay', 'EscalaAtencionController@escalaRamsay');
+    Route::get('escaladetalle/{escaladetalle}/escalaRichmond', 'EscalaAtencionController@escalaRichmond');
+    Route::get('escaladetalle/{escaladetalle}/escalaEva', 'EscalaAtencionController@escalaEva');
+    Route::get('escaladetalle/{escaladetalle}/escalaMaddox', 'EscalaAtencionController@escalaMaddox');
+    Route::get('escaladetalle/{escaladetalle}/escalaLPP', 'EscalaAtencionController@escalaLPP');
+    Route::get('escaladetalle/{escaladetalle}/escalaPIPP', 'EscalaAtencionController@escalaPIPP');
+    Route::get('escaladetalle/{escaladetalle}/escalaTiss', 'EscalaAtencionController@escalaTiss');
+
     Route::get('parametroBh/historial-turno', 'BalanceHidricoDetalleController@historial');
     Route::get('parametroBh/delete', 'BalanceHidricoDetalleController@detalleParametroDelete');
     Route::get('parametroBh/save', 'BalanceHidricoDetalleController@detalleParametroSave');
-   
+
     //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
 
 
@@ -106,5 +144,22 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('turno', 'TurnoController')->parameters([
         'turno' => 'turno'
     ]);
+    // CRUD
+    Route::apiResource('escalaList', 'EscalaCrudController')->parameters([
+        'escalaList' => 'escalaList'
+    ]);
+    Route::apiResource('subescala', 'SubEscalaController')->parameters([
+        'subescala' => 'subescala'
+    ]);
+    Route::apiResource('camposubescala', 'CampoSubEscalaController')->parameters([
+        'camposubescala' => 'camposubescala'
+    ]);
+    Route::apiResource('valorcampo', 'ValorCampoController')->parameters([
+        'valorcampo' => 'valorcampo'
+    ]);
+    // PARA DETALLE DE CADA ESCALA
+    // Route::apiResource('escalas', 'EscalasController')->parameters([
+    //     'escalas' => 'escalas'
+    // ]);
 
 });

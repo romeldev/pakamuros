@@ -25,9 +25,20 @@ class ConsultorioController extends Controller
             ->when($request->IdTipoServicio, function($q, $value){
                 $q->where("IdTipoServicio", $value);
             })
+            ->when($request->Servicio, function($q, $value) {
+                $q->whereHas('servicio', function($query) use ($value) {
+                    $query->where('IdServicio', $value);  // Filtra por el IdServicio
+                });
+            })
+            ->when($request->Activo === '1', function ($q) {
+                $q->where('Activo', true); // Filtrar registros activos
+            })
+            ->when($request->Activo === '0', function ($q) {
+                $q->where('Activo', false); // Filtrar registros inactivos
+            }) 
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage?? 10);
-     
+
         //dd($data->toSql());
         return ConsultorioResource::collection($data);
     }

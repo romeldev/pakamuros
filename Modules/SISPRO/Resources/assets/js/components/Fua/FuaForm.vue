@@ -3,10 +3,10 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }}
+                {{ title }} -
 
-                <span class="ml-3">
-                    CUENTA: {{ form.IdCuentas }}
+                <span>
+                    &nbsp;CUENTA: {{ form.IdCuentas }}
                 </span>
 
                 <span class="ml-3 orange--text" v-if="form.Manual">
@@ -21,16 +21,17 @@
                 </span>
 
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- <v-col cols="12" md="4"> -->
                     <v-col cols="12">
                         <v-row>
-                            <v-col cols="12" sm="3" md="2">
+                            <v-col cols="12" sm="3" md="3">
                                 <v-text-field dense outlined
                                     label="Número"
                                     :value="_nroFormatoDisa"
@@ -40,29 +41,30 @@
                                     readonly
                                 ></v-text-field>
                             </v-col>
-                            <v-col cols="12" sm="6" md="7">
+                            <v-col cols="12" sm="5" md="6">
                                 <v-select dense outlined
                                     :items="_codigosPrestacionales"
-                                    :item-text="item => `${item.value} - ${item.text}`"
-                                    label="Cod. Prestacion"
+                                    label="Cod. Prestación"
                                     v-model="form.CodigoPrestacion"
                                     hide-details="auto"
                                     :error="form.errors.has('CodigoPrestacion')"
                                     :error-messages="form.errors.get('CodigoPrestacion')"
                                     :loading="loadingCodigosPrestacionales"
                                     :readonly="readonly"
+                                    @change="form.ServiciosAdicionales = []"
                                 ></v-select>
                             </v-col>
 
-                            <v-col cols="12" sm="3" md="3">
+                            <v-col cols="12" sm="4" md="3">
                                 <v-select dense outlined
                                     :items="meta.estadosFua"
-                                    label="ESTADO"
+                                    label="Estado"
                                     v-model="form.IdEstado"
                                     hide-details="auto"
                                     :error="form.errors.has('IdEstado')"
                                     :error-messages="form.errors.get('IdEstado')"
                                     :readonly="readonly"
+                                    :clearable="clearable"
                                 >
                                     <template #prepend v-if="form.IdFua && form.IdEstado==5">
                                         <v-icon @click="openFuaObservaciones()" :color="form.Observaciones.length? 'warning': null">mdi-alert</v-icon>
@@ -74,6 +76,26 @@
                                         </v-chip>
                                     </template>
                                 </v-select>
+                            </v-col>
+                            <v-col cols="12" sm="5" md="6" v-if="_codigosPrestacionalesPreventivos.length > 0">
+                                <v-select dense outlined multiple
+                                    item-text="text"
+                                    item-value="value"
+                                    :items="_codigosPrestacionalesPreventivos"
+                                    label="Cod. Prestación Preventivo"
+                                    v-model="form.ServiciosAdicionales"
+                                    hide-details="auto"
+                                    :error="form.errors.has('ServiciosAdicionales')"
+                                    :error-messages="form.errors.get('ServiciosAdicionales')"
+                                    :readonly="readonly"
+                                >
+                                <template v-slot:selection="{ item, index }">
+                                    <span>{{ item.value }}<span v-if="index !== form.ServiciosAdicionales.length - 1">, </span></span>
+                                    <!--span v-if="index === 0">{{ item.value }}</span>
+                                    <span v-if="index === 1">, {{ item.value }}</span>
+                                    <span v-if="index === 2">, ...</span-->
+                                </template>
+                            </v-select>
                             </v-col>
                         </v-row>
                     </v-col>
@@ -122,6 +144,7 @@
                                     :form="form"
                                     :meta="meta"
                                     :readonly="readonly"
+                                    :clearable="clearable"
                                 />
                             </v-tab-item>
                             <!-- <v-tab-item>
@@ -180,6 +203,7 @@
                                 <FuaObservacion
                                     :form="form"
                                     :readonly="readonly"
+                                    :clearable="clearable"
                                 />
                             </v-tab-item>
                         </v-tabs-items>
@@ -188,7 +212,7 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-btn color="grey" dark
+                <v-btn color="primary" dark
                     @click="onPrint()"
                     v-if="form.IdFua"
                     title="Imprimir"
@@ -203,7 +227,10 @@
                     <v-icon>mdi-file-pdf-box</v-icon>
                     HISTORIA
                 </v-btn>
-                RF: {{ form.IdResponsableFinal }}
+
+                <v-span title="Responsable final" v-if="form.IdResponsableFinal">
+                    &nbsp;RF: {{ form.IdResponsableFinal }}
+                </v-span>
 
                 <v-spacer></v-spacer>
                 <v-btn color="error"
@@ -224,7 +251,7 @@
                     v-if="action === 'create'"
                     :disabled="loading"
                 >Guardar</v-btn>
-    
+
                 <v-chip label dark
                     color="#00609A"
                     v-if="action === 'preview'"
@@ -271,7 +298,7 @@ export default {
     data() {
         return {
             tab: 0,
-            icon: 'mdi-table',
+            icon: 'mdi-file-multiple-outline',
             title: 'FUA',
             dialog: false,
             saving: false,
@@ -392,6 +419,7 @@ export default {
                 CodigoAutorizacion: null,
                 FuaVinculado: null,
                 IdResponsableFinal: null,
+                ServiciosAdicionales: [],
             }),
 
             meta: {
@@ -422,12 +450,16 @@ export default {
 
             loadingCodigosPrestacionales: false,
             codigosPrestacionales: [],
+            codigosPrestacionalesPreventivos: []
         }
     },
 
     computed: {
         readonly() {
             return ['show', 'delete'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
         },
 
         _nroFormatoDisa() {
@@ -449,6 +481,12 @@ export default {
             }else {
                 return this.meta.mServicios
             }
+        },
+
+        _codigosPrestacionalesPreventivos() {
+            let codigos =  this.codigosPrestacionalesPreventivos.filter( item => item.codigoRc77 == this.form.CodigoPrestacion)
+            if(codigos.length == 0) this.form.codigosPrestacionales = []
+            return codigos
         },
 
         readonly() {
@@ -502,6 +540,12 @@ export default {
             this.action=action
             this.tab = 0
 
+            console.warn({
+                action,
+                item,
+                payload
+            })
+
             if(!this.loadedMeta) this.getMeta()
 
             if(action=='create' || action=='preview'){
@@ -510,7 +554,7 @@ export default {
             }else {
                 await this.getItem(item.IdFua)
             }
-
+            
             this.getCodigosPrestacionalesPorAtencion()
         },
 
@@ -625,8 +669,10 @@ export default {
                     service: 'getCodigosPrestacionalesPorAtencion',
                     IdAtenciones: this.form.IdAtenciones
                 }
-                const {data} = await axios.get(`/sis/common`, {params})
-                this.codigosPrestacionales = data
+                const {data} = await axios.get(`/sis/common`, {params})                
+                this.codigosPrestacionales = data.codigosPrestacionales
+                this.codigosPrestacionalesPreventivos = data.codigosPrestacionalesPreventivos
+                
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos meta')
@@ -638,6 +684,10 @@ export default {
 
         onPrint() {
             window.open(`/sis/fuas/${this.form.IdFua}/pdf`, '_blank')
+        },
+
+        customSelection (selectedValues) {
+            return selectedValues.join(', '); // Muestra solo los valores seleccionados separados por coma
         }
     }
 }

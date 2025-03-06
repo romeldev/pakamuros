@@ -86,6 +86,7 @@ class Tratamiento extends ModelBase
         $this->Educacion = $request->Educacion;
         $this->IdIndicador = $request->IdIndicador;
         $this->save();
+        $this->seguimiento->alterado();
         return $this;
     }
 }

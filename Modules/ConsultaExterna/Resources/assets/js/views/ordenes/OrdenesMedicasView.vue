@@ -1,59 +1,32 @@
 <template>
-    <v-card outlined class="ma-3">
-        <v-card-title>
-            <v-icon left>{{icon}}</v-icon>
-            {{ title }}
+    <v-card class="elevation-0">
+        <v-card-subtitle>
+            <fieldset>
+                <legend class="full-width">
+                <v-row>
+                    <v-col cols="auto">
+                        <v-chip small label outlined>
+                            <v-icon left small>{{ icon }}</v-icon>
+                            {{ title }}
+                        </v-chip>
+                        <!-- <v-btn small text class="font-weight-bold font-custom control-label"
+                            :color="isVisible ? 'error' : 'primary'"
+                            @click="toggleVisibility"
+                            dark>
+                            <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
+                        </v-btn> -->
 
-            <!-- <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
-                <v-icon >mdi-magnify</v-icon>
-            </v-btn> -->
-            <v-spacer></v-spacer>
-        </v-card-title>
-
-        <v-card-text class="pa-0">
-            <v-row class="pa-3 mb-3">
-                <!-- DesdeFecha -->
-                <v-col cols="12" sm="3">
-                    <v-text-field dense clearable outlined
-                        type="date"
-                        label="Desde"
-                        v-model="form.DesdeFecha"
-                        hide-details="auto"
-                        :error="form.errors.has('DesdeFecha')"
-                        :error-messages="form.errors.get('DesdeFecha')"
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <!-- HastaFecha -->
-                <v-col cols="12" sm="3">
-                    <v-text-field dense clearable outlined
-                        type="date"
-                        label="Hasta"
-                        v-model="form.HastaFecha"
-                        hide-details="auto"
-                        :error="form.errors.has('HastaFecha')"
-                        :error-messages="form.errors.get('HastaFecha')"
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <!-- IdMedico -->
-                <v-col cols="12" sm="6">
-                    <v-autocomplete dense outlined clearable
-                        :items="medicos"
-                        label="Médico"
-                        v-model="form.IdMedico"
-                        hide-details="auto"
-                        :error="form.errors.has('IdMedico')"
-                        :error-messages="form.errors.get('IdMedico')"
-                        @change="getData()"
-                    ></v-autocomplete>
-                </v-col>
+                    </v-col>
+                    <v-spacer></v-spacer>
+                </v-row>
+            </legend>
+            <v-row v-if="isVisible" dense>
 
                 <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="12" md="5">
                     <v-text-field dense outlined
-                        type="search"
-                        placeholder="Buscar Filtro"
+                        type="search" clearable
+                        label="Buscar"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -65,7 +38,7 @@
                             <div style="width: 150px;">
                                 <v-select dense outlined
                                     :items="filtros"
-                                    placeholder="Filtro"
+                                    label="Filtro"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
@@ -76,20 +49,19 @@
                         </template>
                     </v-text-field>
                 </v-col>
-
-                <v-col cols="12" sm="3">
-                    <v-checkbox dense clearable outlined
-                        true-value="1"
-                        false-value="0"
-                        label="Solo con ordenes"
-                        v-model="form.SoloConOrdenes"
+                <!-- IdMedico -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-autocomplete dense outlined clearable
+                        :items="medicos"
+                        label="Profesional de la Salud"
+                        v-model="form.IdMedico"
                         hide-details="auto"
-                        :error="form.errors.has('SoloConOrdenes')"
-                        :error-messages="form.errors.get('SoloConOrdenes')"
+                        :error="form.errors.has('IdMedico')"
+                        :error-messages="form.errors.get('IdMedico')"
                         @change="getData()"
-                    ></v-checkbox>
+                    ></v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="3">
+                <v-col cols="12" sm="6" md="3">
                     <v-autocomplete dense outlined clearable
                         :items="ordenOpt"
                         label="Ordenar por"
@@ -100,61 +72,116 @@
                         @change="getData()"
                     ></v-autocomplete>
                 </v-col>
-                <v-col cols="12" sm="3">
-                    <v-btn @click="getData()" :loading="loading" class="info">
-                        <v-icon left>mdi-magnify</v-icon>
-                        Buscar
+                <!-- DesdeFecha -->
+                <v-col cols="6" sm="6" md="3">
+                    <v-text-field dense clearable outlined
+                        type="date"
+                        label="Desde"
+                        v-model="form.DesdeFecha"
+                        hide-details="auto"
+                        :error="form.errors.has('DesdeFecha')"
+                        :error-messages="form.errors.get('DesdeFecha')"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <!-- HastaFecha -->
+                <v-col cols="6" sm="6" md="3">
+                    <v-text-field dense clearable outlined
+                        type="date"
+                        label="Hasta"
+                        v-model="form.HastaFecha"
+                        hide-details="auto"
+                        :error="form.errors.has('HastaFecha')"
+                        :error-messages="form.errors.get('HastaFecha')"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+
+
+                <v-col cols="6" sm="4" md="2">
+                    <!-- <v-checkbox dense clearable outlined
+                        true-value="1" class="custom-checkbox"
+                        false-value="0"
+                        label="Solo Con Orden"
+                        v-model="form.SoloConOrdenes"
+                        hide-details="auto"
+                        :error="form.errors.has('SoloConOrdenes')"
+                        :error-messages="form.errors.get('SoloConOrdenes')"
+                        @change="getData()"
+                    ></v-checkbox> -->
+                    <v-checkbox inset dense
+                        true-value="1"
+                        false-value="0"
+                        class="custom-checkbox"
+                        label="Solo Con Orden"
+                        v-model="form.SoloConOrdenes"
+                        hide-details="auto"
+                        :error="form.errors.has('SoloConOrdenes')"
+                        :error-messages="form.errors.get('SoloConOrdenes')"
+                        @change="getData()"
+                    ></v-checkbox>
+                </v-col>
+                <v-col cols="2" sm="2" md="2">
+                    <v-btn fab small @click="getData()" :loading="loading" class="primary">
+                        <v-icon>mdi-magnify</v-icon>
                     </v-btn>
                 </v-col>
             </v-row>
+            </fieldset>
+        </v-card-subtitle>
 
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                :loading="loading"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                mobile-breakpoint="0"
-            >
-                <template v-slot:[`item.Interconsultas`]="{ item }" >
-                    <v-chip v-for="(interconsulta, key) in item.Interconsultas"
-                        :key="key"
-                        label
-                        color="info"
-                        outlined
-                        small
-                        class="mt-1"
+        <v-card-text>
+            <v-row>
+                <v-col cols="12">
+                    <v-data-table
+                        :headers="headers"
+                        :items="items"
+                        :loading="loading"
+                        disable-sort
+                        disable-filtering
+                        disable-pagination
+                        hide-default-footer
+                        class="elevation-2 rounded"
                     >
-                        {{ interconsulta }}
-                    </v-chip>
-                </template>
-                <template  v-slot:[`item.actions`]="{ item }" >
-                    <v-btn icon small color="primary" @click="openCuenta(item)">
-                        <v-icon> mdi-arrow-right-drop-circle </v-icon>
-                    </v-btn>
-                </template>
-            </v-data-table>
-        </v-card-text>
+                        <template v-slot:[`item.Interconsultas`]="{ item }" >
+                            <v-chip v-for="(interconsulta, key) in item.Interconsultas"
+                                :key="key"
+                                label
+                                color="info"
+                                outlined
+                                small
+                                class="mt-1"
+                            >
+                                {{ interconsulta }}
+                            </v-chip>
+                        </template>
+                        <template  v-slot:[`item.actions`]="{ item }" >
+                            <v-btn icon small color="primary" @click="openCuenta(item)">
+                                <v-icon> mdi-arrow-right-bold-circle </v-icon>
+                            </v-btn>
+                        </template>
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Ítems por página"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination
+                    v-model="page"
+                    :length="pageCount"
+                    total-visible="5"
+                    @input="getData(false)"
+                ></v-pagination>
+                </v-col>
+            </v-row>
 
-        <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
+        </v-card-text>
     </v-card>
 </template>
 
@@ -167,8 +194,9 @@ export default {
         return {
             loading: false,
             icon: "mdi-file-document",
-            title: "ORDENES MÉDICAS - CE",
+            title: "ÓRDENES MÉDICAS - CE",
             apiResource: "/ce/atencion/ordenes-medicas/records",
+            isVisible: true,  //Controla la visibilidad
 
             form: new Form({
                 IdMedico: null,
@@ -181,18 +209,18 @@ export default {
             }),
 
             headers: [
-                { text: "N° Cuenta", value: "IdCuentaAtencion" },
-                { text: "N° Archivo", value: "NumeroArchivo" },
-                { text: "N° Historia", value: "NumeroHistoria" },
-                { text: "Paciente", value: "Paciente" },
-                { text: "ServicioIngreso", value: "ServicioIngreso" },
-                { text: "MedicoIngreso", value: "MedicoIngreso" },
-                { text: "FechaConsulta", value: "FechaIngreso" },
-                { text: "Interconsultas", value: "Interconsultas" },
-                { text: "Solicitudes", value: "Recetas" },
-                { text: "Destino", value: "DestinoAtencion" },
-                { text: "Observacion", value: "Observaciones" },
-                { text: "", align: "end", value: "actions", with: "50px" },
+                { text: "N° Cuenta", value: "IdCuentaAtencion", align: "center", width: "80" },
+                { text: "N° Archivo", value: "NumeroArchivo", align: "center", width: "80" },
+                { text: "N° Historia", value: "NumeroHistoria", align: "center", width: "80" },
+                { text: "Paciente", value: "Paciente", align: "center" },
+                { text: "Consultorio Ingreso", value: "ServicioIngreso", align: "center" },
+                { text: "Médico Ingreso", value: "MedicoIngreso", align: "center" },
+                { text: "Fecha Consulta", value: "FechaIngreso", align: "center", width: "120" },
+                { text: "Interconsultas", value: "Interconsultas", align: "center", width: "120" },
+                { text: "Solicitudes", value: "Recetas", align: "center" },
+                { text: "Destino", value: "DestinoAtencion", align: "center", width: "150" },
+                { text: "Observacion", value: "Observaciones", align: "center" },
+                { text: "Acciones", align: "center", value: "actions", with: "50" },
             ],
 
             filtros: [
@@ -207,7 +235,7 @@ export default {
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
                 { text: 'FechaConsulta', value: 'FechaIngreso' },
             ],
-            itemsPerPage: 25,
+            itemsPerPage: 10,
             pageCount: 0,
             page: 1,
         }
@@ -225,6 +253,9 @@ export default {
     },
 
     methods: {
+        toggleVisibility() {
+            this.isVisible = !this.isVisible; // Cambia la visibilidad
+        },
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
             this.saveFiltro()
@@ -306,8 +337,10 @@ export default {
         margin-top: 0px !important;
     }
 
-    /* work with scoped */
-    /* /deep/ .v-input__prepend-outer {
+    .v-input__prepend-outer {
         margin-top: 0px !important;
-    } */
+    }
+  .custom-checkbox >>> .v-label {
+      margin-bottom: 0 !important;
+  }
 </style>

@@ -17,7 +17,7 @@
             <use xlink:href="#check" transform="translate(630 0)" />
             <text>
                 <tspan y="30" font-size="30" font-weight="bold">FECHA CQX:</tspan>
-                <tspan x="700" y="30" font-size="30" font-weight="bold">HC:</tspan>
+                <tspan x="600" y="30" font-size="30" font-weight="bold">N°ARCHIVO:</tspan>
                 <tspan x="1300" y="30" font-size="30" font-weight="bold">SIS:</tspan>
                 <tspan x="0" y="80" font-size="30" font-weight="bold">SERV.PROCEDE:</tspan>
                 <tspan x="900" y="80" font-size="30" font-weight="bold">EMERGENCIA:</tspan>
@@ -27,22 +27,22 @@
                 <tspan x="1300" y="130" font-size="30" font-weight="bold">EDAD:</tspan>
             </text>
             <text>
-                <tspan x="250" y="30" font-size="30">{{ $solicitud->fecha_estimada_qx }}</tspan>
+                <tspan x="250" y="30" font-size="30">{{ $solicitud->FechaEstimadaQxFmt }}</tspan>
                 <tspan x="800" y="30" font-size="30">{{ $solicitud->NroHistoriaClinica }}</tspan>
-                <tspan x="1400" y="30" font-size="30">{{ optional($solicitud->seguroSis)->SisText }}
+                <tspan x="1400" y="30" font-size="30">{{ $solicitud->SIS }}
                 </tspan>
-                <tspan x="250" y="80" font-size="30">{{ $solicitud->servicio_text }}</tspan>
-                @if ($solicitud->es_emergencia)
+                <tspan x="250" y="80" font-size="30">{{ $solicitud->Servicio }}</tspan>
+                @if ($solicitud->EsEmergencia)
                     <tspan x="1140" y="80" font-size="30" font-weight="bold">X</tspan>
                 @endif
-                @if ($solicitud->es_emergencia !== null && !$solicitud->es_emergencia)
+                @if ($solicitud->EsEmergencia !== null && !$solicitud->EsEmergencia)
                     <tspan x="1395" y="80" font-size="30" font-weight="bold">X</tspan>
                 @endif
-                @if ($solicitud->es_emergencia === null)
+                @if ($solicitud->EsEmergencia === null)
                     <tspan x="1775" y="80" font-size="30" font-weight="bold">X</tspan>
                 @endif
-                <tspan x="250" y="130" font-size="30">{{ $solicitud->paciente_text }}</tspan>
-                <tspan x="1400" y="130" font-size="30">{{ $solicitud->edad_text }}</tspan>
+                <tspan x="250" y="130" font-size="30">{{ $solicitud->ApellidosNombres }}</tspan>
+                <tspan x="1400" y="130" font-size="30">{{ $solicitud->EdadText }}</tspan>
             </text>
         </svg>
     </div>
@@ -55,7 +55,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($solicitud->diagnosticos as $detalle)
+            @foreach ($solicitud->Diagnosticos as $detalle)
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
                     <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
@@ -78,7 +78,7 @@
             @php
                 // dd($solicitud->intervenciones[0]);
             @endphp
-            @foreach ($solicitud->intervenciones as $detalle)
+            @foreach ($solicitud->Intervenciones as $detalle)
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
                     <td class="text-center">{{ $detalle->Codigo }}</td>
@@ -89,7 +89,7 @@
             @endforeach
         </tbody>
     </table>
-    @if (count($solicitud->comorbilidades) > 0)
+    @if (count($solicitud->Comorbilidades) > 0)
         <table width="100%" class="mt-2">
             <thead>
                 <tr>
@@ -99,7 +99,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($solicitud->comorbilidades as $detalle)
+                @foreach ($solicitud->Comorbilidades as $detalle)
                     <tr>
                         <td class="text-center">{{ $loop->iteration }}</td>
                         <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
@@ -116,13 +116,13 @@
                 <strong>CIRUJANO:</strong>
             </td>
             <td width="30%">
-                {{ $solicitud->especialista_text }}
+                {{ $solicitud->Especialista }}
             </td>
             <td width="20%">
                 <strong>ASISTENTE:</strong>
             </td>
             <td width="30%">
-                {{ $solicitud->asistentes_text }}
+                {{ $solicitud->AsistentesText }}
             </td>
         </tr>
         <tr>
@@ -130,26 +130,28 @@
                 <strong>HEMOGLOBINA:</strong>
             </td>
             <td>
-                {{ $solicitud->hemoglobina }}
+                {{ optional($solicitud->Hemoglobina)->Resultado }}
+                ({{optional($solicitud->Hemoglobina)->FechaCreacion }})
             </td>
             <td>
                 <strong>GRUPO SANGUINEO:</strong>
             </td>
             <td>
-                {{ $solicitud->grupo_sanguineo }}
-                {{ $solicitud->factor_rh }}
+                {{ optional($solicitud->GrupoSanguineo)->Resultado }}
+                {{ optional($solicitud->FactorRH)->Resultado }}
+                ({{ optional($solicitud->FactorRH)->FechaCreacion }})
             </td>
         </tr>
         <tr>
             <td colspan="2" rowspan="2">
                 <strong>Observaciones:</strong>
-                {{ $solicitud->observacion }}
+                {{ $solicitud->Observacion }}
             </td>
             <td>
                 <strong>TIEMPO OPER:</strong>
             </td>
             <td>
-                {{ $solicitud->tiempo_operatorio }}
+                {{ $solicitud->TiempoOperatorio }}
             </td>
         </tr>
         <tr>
@@ -157,7 +159,7 @@
                 <svg viewBox="0 0 240 80">
                     <line x1="0" y1="47" x2="230" y2="47" stroke="black"
                         stroke-width="1px" stroke-dasharray="5,5" />
-                    <text x="10" y="60">{{ $solicitud->usuario_text }}</text>
+                    <text x="10" y="60">{{ $solicitud->Usuario }}</text>
                     <text x="10" y="75">FIRMA Y SELLO</text>
                 </svg>
             </td>

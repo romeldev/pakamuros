@@ -14,12 +14,16 @@ class DetalleShowResource extends JsonResource
      */
     public function toArray($request)
     {
+        if (!isset($request->idAlmacen)) throw new \Exception('idAlmacen is required');
+        $saldosLoteViewCant = $this->SaldosLoteView()->where('Cantidad', '>', 0)
+            ->where('idAlmacen', $request->idAlmacen)->sum('Cantidad');
         return [
             'Item'          => $this->Item,
             'IdProducto'    => $this->idProducto,
             'Codigo'        => $this->Bien->Codigo,
             'Nombre'        => $this->Bien->Nombre,
-            'SaldoFarm'     => $this->SaldosLoteView->sum('Cantidad'),
+            // 'SaldoFarm'     => $this->SaldosLoteView->sum('Cantidad'),
+            'SaldoFarm'     => (int)$saldosLoteViewCant,
             'Cantidad'      => $this->Cantidad,
             'Precio'        => $this->Precio,
             'Total'         => $this->Total,

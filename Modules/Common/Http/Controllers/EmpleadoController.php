@@ -39,6 +39,12 @@ class EmpleadoController extends Controller
                 $search = str_replace(' ', '', $request->BuscarTexto);
                 $q->where("Nombres", "like", "%$search%");
             })
+            ->when($request->esActivo === '1', function ($q) {
+                $q->where('esActivo', true); // Filtrar registros activos
+            })
+            ->when($request->esActivo === '0', function ($q) {
+                $q->where('esActivo', false); // Filtrar registros inactivos
+            })
             ->where('IdEmpleado','<>',738)
             ->orderBy('ApellidoPaterno')
             ->orderBy('ApellidoMaterno')
@@ -163,7 +169,7 @@ class EmpleadoController extends Controller
     {
         if($request->IdTipoDocumento == DocIdentidad::DNI){
             $res = Reniec::search($request->NroDocumento);
-            
+
             if($res['status']==true){
                 $data = $res['data'];
                 $fechaNacimiento = $data['FechaNaci']? Carbon::createFromFormat('d/m/Y', $data['FechaNaci'])->format('Y-m-d') : null;

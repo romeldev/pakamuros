@@ -1,7 +1,7 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="900"
+        scrollable width="1000"
         persistent
         :fullscreen="$vuetify.breakpoint.xsOnly"
     >
@@ -16,17 +16,15 @@
                 </v-chip>
 
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- Filtro -->
-                    <v-col cols="12" sm="12">
-                        <v-row>
-                            <!-- IdTipoServicio -->
-                            <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="6">
                                 <v-autocomplete dense outlined
                                     :items="tiposServicios"
                                     item-text="Descripcion"
@@ -51,7 +49,7 @@
                                 ></v-autocomplete>
                             </v-col>
                             <!-- BuscarPor -->
-                            <v-col cols="12" sm="6" md="3">
+                            <v-col cols="5" sm="6" md="3">
                                 <v-select dense outlined
                                     :items="opcionesBuscar"
                                     label="Buscar por"
@@ -60,7 +58,7 @@
                                 ></v-select>
                             </v-col>
                             <!-- BuscarTexto -->
-                            <v-col cols="12" sm="6" md="3">
+                            <v-col cols="7" sm="6" md="3">
                                 <v-text-field clearable dense outlined
                                     label="Buscar texto"
                                     v-model="form.BuscarTexto"
@@ -68,7 +66,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- CambiarCama -->
-                            <v-col cols="12" sm="6" md="3">
+                            <v-col cols="7" sm="6" md="3">
                                 <v-switch clearable dense outlined
                                     inset
                                     true-value="1"
@@ -76,22 +74,18 @@
                                     label="Cambiar cama"
                                     v-model="form.CambiarCama"
                                     hide-details="auto"
-                                    class="mt-0"
+                                    class="mt-1"
                                     @change="getData()"
                                 ></v-switch>
                             </v-col>
 
                             <!-- Actions -->
-                            <v-col cols="12" sm="6" md="3">
-                                <v-btn @click="getData()" text class="info" block>BUSCAR</v-btn>
+                            <v-col cols="2" sm="2" md="2">
+                                <v-btn @click="getData()" fab small dark class="primary" title="BUSCAR"><v-icon>mdi-magnify</v-icon></v-btn>
                             </v-col>
-                        </v-row>
-                    </v-col>
 
                     <!-- Atenciones -->
                     <v-col cols="12" sm="12">
-                        <v-card outlined>
-                            <v-card-text class="pa-0">
                                 <v-data-table dense
                                     :headers="headers"
                                     :items="items"
@@ -99,6 +93,7 @@
                                     disable-filtering
                                     disable-pagination
                                     disable-sort
+                                    class="elevation-2 rounded"
                                     hide-default-footer
                                 >
                                     <template v-slot:[`item.ApellidosNombres`]="{ item }" >
@@ -108,7 +103,7 @@
                                         {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm') }}
                                     </template>
                                     <template v-slot:[`item.actions`]="{ item }" >
-                                        <v-btn icon small @click="onSubmit(item)" color="info"
+                                        <v-btn icon small @click="onSubmit(item)" title="Seleccionar"
                                             :loading="saving.includes(item.IdEstancia)"
                                             :disabled="saving.length > 0"
                                         >
@@ -116,17 +111,15 @@
                                         </v-btn>
                                     </template>
                                 </v-data-table>
-                            </v-card-text>
-                            <v-card-actions>
+                            </v-col>
+                            <v-col cols="12">
                                 <v-pagination class="mx-auto"
                                     v-model="page"
                                     :length="pageCount"
                                     total-visible="7"
                                     @input="getData(false)"
                                 ></v-pagination>
-                            </v-card-actions>
-                        </v-card>
-                    </v-col>
+                            </v-col>
                 </v-row>
             </v-card-text>
         </v-card>
@@ -181,11 +174,11 @@ export default {
             loadingMeta: false,
 
             headers: [
-                { text: 'F.REGISTRO', value: 'FechaRegistro', width: '150', align: 'center' },
-                { text: 'CUENTA', value: 'IdCuenta', width: '80', align: 'center' },
-                { text: 'PACIENTE', value: 'ApellidosNombres' },
-                { text: 'CAMA', value: 'Cama' },
-                { text: '', value: 'actions', width: '60' },
+                { text: 'Seleccionar', value: 'actions', width: '60', align: 'center' },
+                { text: 'F. Registro', value: 'FechaRegistro', width: '150', align: 'center' },
+                { text: 'N° Cuenta', value: 'IdCuenta', width: '100', align: 'center' },
+                { text: 'Paciente', value: 'ApellidosNombres' },
+                { text: 'Cama', value: 'Cama', align: 'center' },
             ],
 
             cama: null,
@@ -204,7 +197,7 @@ export default {
 
     methods: {
         onSelect(item) {
-            
+
         },
 
         async open(cama) {

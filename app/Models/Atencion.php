@@ -19,7 +19,7 @@ use App\SIGH\Models\Facturacion\OrdenServicio;
 class Atencion extends Model
 {
     public $timestamps = false;
-    protected $table = 'Atenciones';
+    protected $table = 'SIGH.dbo.Atenciones';
     protected $primaryKey = 'IdAtencion';
     protected $connection = 'sqlsrv_sigh';
 
@@ -183,5 +183,10 @@ class Atencion extends Model
     public function estanciaActual()
     {
         return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+    }
+
+    public function getIdTipoFinanciamientoAttribute()
+    {
+        return $this->IdFormaPago;
     }
 }

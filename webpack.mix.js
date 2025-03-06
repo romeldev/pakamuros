@@ -33,7 +33,6 @@ mix.webpackConfig({
             '@moduleEnfermeria': path.resolve(__dirname, 'Modules/Enfermeria/Resources/assets/js'),
             '@moduleCommon': path.resolve(__dirname, 'Modules/Common/Resources/assets/js'),
             '@moduleSIS': path.resolve(__dirname, 'Modules/SISPRO/Resources/assets/js'),
-            // '@moduleSIS': path.resolve(__dirname, 'Modules/SIS/Resources/assets/js'),
             '@moduleReh': path.resolve(__dirname, 'Modules/Rehabilitacion/Resources/assets/js'),
             '@moduleArchivo': path.resolve(__dirname, 'Modules/ArchivoClinico/Resources/assets/js'),
             '@moduleFact': path.resolve(__dirname, 'Modules/Facturacion/Resources/assets/js'),
@@ -45,6 +44,7 @@ mix.webpackConfig({
             '@moduleHL7':path.resolve(__dirname, 'Modules/HL7/Resources/assets/js'),
             '@moduleReporte':path.resolve(__dirname, 'Modules/Reporte/Resources/assets/js'),
             '@moduleLib':path.resolve(__dirname, 'Modules/Libreria/Resources/assets/js'),
+            '@moduleFirma':path.resolve(__dirname, 'Modules/Firma/Resources/assets/js'),
             '@': path.resolve(__dirname, 'resources/js'),
         }
     }

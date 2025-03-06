@@ -50,7 +50,7 @@ class Evolucion extends ModelBase {
 
         'Prescripcion',
         'Extras',
-        'GeneraNuevoIngreso',
+        'GeneraEnfermedadActual',
         'SeHospitaliza',
     ];
 
@@ -63,7 +63,7 @@ class Evolucion extends ModelBase {
         'Secuencia' => 'integer',
         'IdSignoVital' => 'integer',
         'Extras' => 'array',
-        'GeneraNuevoIngreso' => 'boolean',
+        'GeneraEnfermedadActual' => 'boolean',
         'SeHospitaliza' => 'boolean',
     ];
 
@@ -241,28 +241,7 @@ class Evolucion extends ModelBase {
         $horasTranscurridas = $fechaIngreo->diffInHours($this->Fecha);
 
         if($horasTranscurridas >= 24) {
-            // verificar si aun no hay una evolucion que ya haya generado "nuevo ingreso"
-            $nuevoIngresoExiste = $this->Atencion->Evoluciones()
-                ->where('GeneraNuevoIngreso', true)
-                ->where('IdEvolucion', '<>', $this->IdEvolucion)
-                ->exists();
-
-            if($nuevoIngresoExiste===false) {
-                $this->GeneraNuevoIngreso = true;
-            }else {
-                $this->GeneraNuevoIngreso = false;
-            }
-        }else {
-            $this->GeneraNuevoIngreso = false;
-        }
-        $this->save();
-    }
-
-    /*public function generaEnfermedadActual(){
-        $fechaIngreo = $this->Atencion->FechaHoraIngreso;
-        $horasTranscurridas = $fechaIngreo->diffInHours($this->Fecha);
-
-        if($horasTranscurridas >= 24) {
+            // verificar si aun no hay una evolucion que ya haya generado "enfermedad actual"
             $existe = $this->Atencion->Evoluciones()
                 ->where('GeneraEnfermedadActual', true)
                 ->where('IdEvolucion', '<>', $this->IdEvolucion)
@@ -277,7 +256,7 @@ class Evolucion extends ModelBase {
             $this->GeneraEnfermedadActual = false;
         }
         $this->save();
-    }*/
+    }
 
     public function updateData($request)
     {

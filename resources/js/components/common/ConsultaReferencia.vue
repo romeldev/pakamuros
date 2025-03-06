@@ -3,12 +3,12 @@
         v-model="dialog"
         persistent
         scrollable
-        width="500"
+        width="650" :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card >
-            <v-card-title style="background: #339DBF;">
+            <v-card-title style="background: #339DBF;" class="mb-1">
                 <!-- <v-icon v-if="icon" left>{{ icon }}</v-icon> -->
-                
+
                 <span class="white--text">{{ title }}</span>
                 <v-spacer></v-spacer>
                 <v-btn @click="close()" icon class="white--text">
@@ -19,7 +19,7 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- TipoConsulta -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="8" md="8">
                         <v-select dense outlined
                             :items="meta.tiposConsulta"
                             label="Tipo Consulta"
@@ -30,10 +30,10 @@
                         ></v-select>
                     </v-col>
                     <!-- CodigoEstab -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="6" sm="4" md="4">
                         <v-text-field dense outlined
                             :items="meta.CodigoEstab"
-                            label="Codigo EESS"
+                            label="Codigo EESS" clearable
                             v-model="form.CodigoEstab"
                             hide-details="auto"
                             :error="form.errors.has('CodigoEstab')"
@@ -41,10 +41,10 @@
                         ></v-text-field>
                     </v-col>
                     <!-- IdTipoDocumento -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="6" sm="6" md="6">
                         <v-select dense outlined
                             :items="meta.tiposDocumento"
-                            label="Tipo.Doc."
+                            label="Tipo Documento"
                             v-model="form.IdTipoDocumento"
                             hide-details="auto"
                             :error="form.errors.has('IdTipoDocumento')"
@@ -52,10 +52,10 @@
                         ></v-select>
                     </v-col>
                     <!-- NumeroDocumento -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6" md="6">
                         <v-text-field dense outlined
                             :items="meta.tiposConsulta"
-                            label="N° Documento"
+                            label="N° Documento" clearable
                             v-model="form.NumeroDocumento"
                             hide-details="auto"
                             :error="form.errors.has('NumeroDocumento')"
@@ -75,7 +75,7 @@
                     <v-col cols="12">
                         <v-card outlined v-for="(referencia, key) in referencias" :key="key" class="mt-2">
                             <v-card-subtitle class="d-flex py-2">
-                                <v-icon left>mdi-pound-box</v-icon>
+                                <v-icon left small>mdi-pound-box</v-icon>
                                 <span class="font-weight-bold">{{ referencia.NumeroReferencia }}</span>
                                 <v-chip x-small class="ml-3 mt-1" :color="referencia.Estado?.Color || ''" dark>
                                     {{ referencia.Estado?.Descripcion || referencia.DescEstado }}
@@ -88,14 +88,14 @@
                                 </span>
                             </v-card-subtitle>
                             <v-card-text>
-                                <div>Estab. Origen: {{ `${referencia.EstabOrigen.Nombre} (${referencia.EstabOrigen.Codigo})` }}</div>
-                                <div>Servicio Origen: {{ `${referencia.UpsOrigen.Descripcion} (${referencia.UpsOrigen.Codigo})` }}</div>
-                                <div>Servicio Destino: {{ `${referencia.UpsDestino.Descripcion} (${referencia.UpsDestino.Codigo})` }}</div>
+                                <div><b>Establecimiento Origen:</b> {{ `${referencia.IpressOrigen.Nombre} (${referencia.IpressOrigen.Codigo})` }}</div>
+                                <div><b>Servicio Origen:</b> {{ `${referencia.UpssOrigen.Descripcion} (${referencia.UpssOrigen.Codigo})` }}</div>
+                                <div><b>Servicio Destino:</b> {{ `${referencia.UpssDestino.Descripcion} (${referencia.UpssDestino.Codigo})` }}</div>
                                 <div v-if="referencia.Especialidad">
-                                    Especialidad: {{ `${referencia.Especialidad.Descripcion} (${referencia.Especialidad.Codigo})` }}
+                                    <b>Especialidad:</b> {{ `${referencia.Especialidad.Descripcion} (${referencia.Especialidad.Codigo})` }}
                                 </div>
                                 <div class="d-flex">
-                                    Documento: {{ `${referencia.TipoDocumento.Descripcion} - ${referencia.NumeroDocumento}` }}
+                                    <b>Documento:</b> {{ `${referencia.Documento.Descripcion} - ${referencia.NumeroDocumento}` }}
                                     <v-spacer></v-spacer>
 
                                     <v-btn x-small class="success" @click="onSelect(referencia)" v-if="canSelect"
@@ -142,7 +142,7 @@ export default {
                 TipoConsulta: 'consultaReferenciaPaciente',
                 IdTipoDocumento: 1,
                 NumeroDocumento: null,
-                CodigoEstab: null, //demo
+                CodigoEstab: null,      //demo
             }),
 
             meta: {
@@ -153,7 +153,7 @@ export default {
             loadedMeta: false,
 
             referencias: [],
-            
+
             blockNumeroDocumento: false,
         }
     },

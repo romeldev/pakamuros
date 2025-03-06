@@ -17,7 +17,9 @@ class DiagnosticoResource extends JsonResource
         return [
             'IdDiagnostico' => $this->IdDiagnostico,
             'Codigo' => $this->Codigo,
+            'CodigoCIE10' => $this->CodigoCIE10,
             'Descripcion' => $this->Descripcion,
+            'text' => $this->Text,
         ];
     }
 }

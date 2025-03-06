@@ -28,7 +28,7 @@ class AtencionController extends Controller
             });
         })
 
-   
+
 
 
 
@@ -50,7 +50,7 @@ class AtencionController extends Controller
         // }
 
         $query->when($request->Fecha, function($query) use($request){
-            return $query->where('FechaIngreso', $request->Fecha);
+            return $query->whereDate('FechaIngreso', $request->Fecha);
         });
         // $query->when($request->SoloSinEgreso==='1', function($q) {
         //     $q->where('FechaEgreso');
@@ -95,7 +95,11 @@ class AtencionController extends Controller
             });
         });
 
-        $data = $query->orderBy('FechaIngreso', 'desc')
+        $data = $query
+        ->join('Pacientes', 'Atenciones.IdPaciente', '=', 'Pacientes.IdPaciente') // Únete a la tabla Pacientes
+        ->select('Atenciones.*', 'Pacientes.FechaNacimiento') // Selecciona las columnas necesarias
+        ->orderBy('Pacientes.FechaNacimiento', 'desc')
+        ->orderBy('FechaIngreso', 'desc')
         ->orderBy('HoraIngreso', 'desc')
         ->paginate($request->itemsPerPage?? 10);
 

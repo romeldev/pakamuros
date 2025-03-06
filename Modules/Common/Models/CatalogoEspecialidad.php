@@ -3,6 +3,7 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelBase;
+use Modules\Refcon\Models\Maestro\Profesion as ProfesionRefcon;
 
 class CatalogoEspecialidad extends ModelBase {
 
@@ -15,12 +16,12 @@ class CatalogoEspecialidad extends ModelBase {
     protected $fillable = [
         'Descripcion',
         'IdEspecialidadSis',
-        'IdEspecialidadRefcon',
+        'CodigoProfesionRefcon',
     ];
 
     protected $casts = [
         'IdEspecialidadSis' => 'string',
-        'IdEspecialidadRefcon' => 'integer',
+        'CodigoProfesionRefcon' => 'string',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -33,11 +34,16 @@ class CatalogoEspecialidad extends ModelBase {
         });
     }
 
+    public function profesionRefcon()
+    {
+        return $this->belongsTo(ProfesionRefcon::class, 'CodigoProfesionRefcon', 'Codigo')->withDefault();
+    }
+
     public function saveData($request)
     {
         $this->Descripcion = $request->Descripcion;
         $this->IdEspecialidadSis = $request->IdEspecialidadSis;
-        $this->IdEspecialidadRefcon = $request->IdEspecialidadRefcon;
+        $this->CodigoProfesionRefcon = $request->CodigoProfesionRefcon;
         $this->save();
         // dd('CatalogoEspecialidad', $this->toArray());
         return $this;

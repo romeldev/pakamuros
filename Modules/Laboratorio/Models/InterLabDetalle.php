@@ -29,4 +29,14 @@ class InterLabDetalle extends Model
         'identificador' => 'integer',
         'Consultado' => 'boolean',
     ];
+
+    public function getCodigoAttribute()
+    {
+        return implode('-', [trim($this->item), trim($this->und)]);
+    }
+
+    public function getItemResultadoAttribute($value)
+    {
+        return $value ? trim($value) : null;
+    }
 }

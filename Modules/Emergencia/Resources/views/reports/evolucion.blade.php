@@ -250,7 +250,7 @@
         <span class="text-bold">FECHA ALTA: </span> {{ $atencion->FechaEgreso? $atencion->FechaHoraEgreso->format('d/m/Y H:i') : '' }}
     </div>
     @endif
-    
+
     <br>
     {{-- <div class="page-break"></div> --}}
     <!-- RESPONSABLE -->
