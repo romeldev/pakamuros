@@ -1,8 +1,14 @@
 <template>
     <div>
-        <v-btn icon small @click="open()" title="Imagenes">
-            <v-icon color="#f0f8ff">mdi-radiology-box-outline</v-icon>
+        <v-btn icon class="mr-2" title="Historial Imagenologia" @click="open()" small>
+            <v-avatar size="28">
+                <img src="/img/icon/radiografia.svg">
+            </v-avatar>
         </v-btn>
+
+        <!-- <v-btn icon small @click="open()" title="Imagenes">
+            <v-icon color="#f0f8ff">mdi-radiology-box-outline</v-icon>
+        </v-btn> -->
         <v-dialog v-model="dialog" width="60rem" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
             <v-card :loading="form.busy">
                 <v-card-title>
