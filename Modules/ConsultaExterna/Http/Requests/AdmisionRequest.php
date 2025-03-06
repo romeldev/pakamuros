@@ -105,6 +105,7 @@ class AdmisionRequest extends FormRequest
         if($this->IdTipoFinanciamiento== TipoFinanciamiento::SIS) {
             $rules['Filiacion.IdSiaSis'] = 'required';
             $rules['Filiacion.CodigoAsegurado'] = 'required';
+            
         }
 
         if($this->IdTipoReferenciaOrigen) {
