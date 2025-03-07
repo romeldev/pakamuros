@@ -216,12 +216,6 @@ Route::prefix('common')->group(function() {
 
      Route::apiResource('/nuevonuevo','NuevoNuevoController')
      ->parameters(['nuevonuevo' => 'nuevonuevo']);
-    Route::apiResource('/prueba','PruebaController')
-     ->parameters(['prueba' => 'prueba']);
-     Route::post('/prueba/iniciar-duplicacion', 'PruebaController@iniciarDuplicacion');
-     Route::post('/prueba/finalizar-duplicacion', 'PruebaController@finalizarDuplicacion');
-     Route::post('/prueba/duplicar-ultimo-registro', 'PruebaController@duplicarUltimoRegistro');
-
 
     Route::post('ws/chat', 'ChatController@store')->middleware('auth');
 

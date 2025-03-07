@@ -159,10 +159,5 @@ export default [
         //component: require('./views/paquetes-medicamentos.vue').default,
        component: require('./views/nuevonuevo.vue').default,
     },
-    {
-        path: "/spa/common/prueba",
-        name: "common.prueba",
-        component: require('./views/prueba.vue').default,
-    },
 
 ];
