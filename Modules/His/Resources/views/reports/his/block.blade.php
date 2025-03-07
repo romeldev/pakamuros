@@ -137,8 +137,8 @@
     {{-- <td>20</td> --}}
     {{-- <td>21</td> --}}
     <td>{{ Optional($detalle)->TipoDx == 'P' ? 'X' : '' }}</td>
-    <td>{{ Optional($detalle) == 'D' ? 'X' : '' }}</td>
-    <td>{{ Optional($detalle) == 'R' ? 'X' : '' }}</td>
+    <td>{{ Optional($detalle)->TipoDx == 'D' ? 'X' : '' }}</td>
+    <td>{{ Optional($detalle)->TipoDx == 'R' ? 'X' : '' }}</td>
     <td>{{ $detalle->Lab1->Valor ?? '' }}</td>
     <td>{{ $detalle->Lab2->Valor ?? '' }}</td>
     <td>{{ $detalle->Lab3->Valor ?? '' }}</td>

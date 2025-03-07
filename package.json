@@ -35,7 +35,11 @@
         "datatables.net-dt": "^1.13.4",
         "datatables.net-responsive-dt": "^2.4.1",
         "hashids": "^2.3.0",
+<<<<<<< HEAD
         "jsbarcode": "^3.11.6",
+=======
+        "jwt-simple": "^0.5.6",
+>>>>>>> f68a24dd5547663b3b98c211faf6a16bd29234f3
         "moment": "^2.29.1",
         "npm": "^10.2.4",
         "path": "^0.12.7",

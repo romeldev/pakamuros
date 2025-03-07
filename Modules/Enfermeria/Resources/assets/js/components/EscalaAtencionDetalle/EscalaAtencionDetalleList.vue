@@ -11,6 +11,7 @@
             >
                 <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
             </v-btn>
+            <EscalaHistorial :IdAtencion="IdAtencion" :Atencion="Atencion" ref="EscalaHistorial" />
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense
@@ -114,6 +115,12 @@
                                         Editar
                                 </v-list-item-title>
                             </v-list-item>
+                            <!-- <v-list-item @click="generatePdf(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - DINAMICO
+                                </v-list-item-title>
+                            </v-list-item> -->
                             <v-list-item v-if="paciente.EsAdultoEscala && item.IdEscala === 1" @click="generateDownton(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-printer</v-icon>
@@ -252,7 +259,7 @@
 
 <script>
 import { success } from 'toastr';
-
+import EscalaHistorial from './EscalaHistorial.vue'
 
 export default {
     props: {
@@ -262,6 +269,7 @@ export default {
     },
 
     components: {
+        EscalaHistorial
     },
 
     data() {
@@ -434,6 +442,10 @@ export default {
                 //this.items.push(item)
                 this.getData()
             }
+        },
+        generatePdf(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/generar-pdf`;
+            window.open(url, '_blank');
         },
         generateDownton(item) {
             const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaDownton`
