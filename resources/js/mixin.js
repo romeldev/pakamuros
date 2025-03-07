@@ -1,7 +1,6 @@
 import { map, template } from "lodash"
 import Vue, { computed } from "vue"
 import { mapState } from "vuex"
-var jwt = require('jwt-simple');
 const mixin = {
 
     computed: {
@@ -234,10 +233,6 @@ const mixin = {
                     });
             });
         },
-
-        $generateJWT(payload, secret = 'mysecret_pepapig') {
-            return jwt.encode(payload, secret, 'HS256');
-        }
 
 
     }
