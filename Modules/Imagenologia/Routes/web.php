@@ -12,5 +12,7 @@
 */
 
 Route::prefix('imagenologia')->group(function() {
+    Route::get('/common', 'CommonController@index');
     Route::get('/resultado', 'MovimientoResultadoController@resultado');
+    Route::get('/imagenes', 'ImagenesController@index');
 });

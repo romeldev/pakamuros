@@ -51,6 +51,7 @@
                                     :error-messages="form.errors.get('CodigoPrestacion')"
                                     :loading="loadingCodigosPrestacionales"
                                     :readonly="readonly"
+                                    @change="form.ServiciosAdicionales = []"
                                 ></v-select>
                             </v-col>
 
@@ -75,6 +76,26 @@
                                         </v-chip>
                                     </template>
                                 </v-select>
+                            </v-col>
+                            <v-col cols="12" sm="5" md="6" v-if="_codigosPrestacionalesPreventivos.length > 0">
+                                <v-select dense outlined multiple
+                                    item-text="text"
+                                    item-value="value"
+                                    :items="_codigosPrestacionalesPreventivos"
+                                    label="Cod. Prestación Preventivo"
+                                    v-model="form.ServiciosAdicionales"
+                                    hide-details="auto"
+                                    :error="form.errors.has('ServiciosAdicionales')"
+                                    :error-messages="form.errors.get('ServiciosAdicionales')"
+                                    :readonly="readonly"
+                                >
+                                <template v-slot:selection="{ item, index }">
+                                    <span>{{ item.value }}<span v-if="index !== form.ServiciosAdicionales.length - 1">, </span></span>
+                                    <!--span v-if="index === 0">{{ item.value }}</span>
+                                    <span v-if="index === 1">, {{ item.value }}</span>
+                                    <span v-if="index === 2">, ...</span-->
+                                </template>
+                            </v-select>
                             </v-col>
                         </v-row>
                     </v-col>
@@ -398,6 +419,7 @@ export default {
                 CodigoAutorizacion: null,
                 FuaVinculado: null,
                 IdResponsableFinal: null,
+                ServiciosAdicionales: [],
             }),
 
             meta: {
@@ -428,6 +450,7 @@ export default {
 
             loadingCodigosPrestacionales: false,
             codigosPrestacionales: [],
+            codigosPrestacionalesPreventivos: []
         }
     },
 
@@ -458,6 +481,12 @@ export default {
             }else {
                 return this.meta.mServicios
             }
+        },
+
+        _codigosPrestacionalesPreventivos() {
+            let codigos =  this.codigosPrestacionalesPreventivos.filter( item => item.codigoRc77 == this.form.CodigoPrestacion)
+            if(codigos.length == 0) this.form.codigosPrestacionales = []
+            return codigos
         },
 
         readonly() {
@@ -525,7 +554,7 @@ export default {
             }else {
                 await this.getItem(item.IdFua)
             }
-
+            
             this.getCodigosPrestacionalesPorAtencion()
         },
 
@@ -640,8 +669,10 @@ export default {
                     service: 'getCodigosPrestacionalesPorAtencion',
                     IdAtenciones: this.form.IdAtenciones
                 }
-                const {data} = await axios.get(`/sis/common`, {params})
-                this.codigosPrestacionales = data
+                const {data} = await axios.get(`/sis/common`, {params})                
+                this.codigosPrestacionales = data.codigosPrestacionales
+                this.codigosPrestacionalesPreventivos = data.codigosPrestacionalesPreventivos
+                
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos meta')
@@ -653,6 +684,10 @@ export default {
 
         onPrint() {
             window.open(`/sis/fuas/${this.form.IdFua}/pdf`, '_blank')
+        },
+
+        customSelection (selectedValues) {
+            return selectedValues.join(', '); // Muestra solo los valores seleccionados separados por coma
         }
     }
 }

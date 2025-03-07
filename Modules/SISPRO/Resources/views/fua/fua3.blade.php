@@ -26,6 +26,8 @@
         // fin add
     }
 
+    $serviciosAdicionales = implode(',', $fua->FuaServiciosAdicionales->pluck('Codigo')->toArray());
+
 @endphp
 <table>
     <tr>
@@ -56,7 +58,7 @@
                 {{ $CodPresServicio}}
             </span>
         </td>
-        <td colspan="2" class="bbr" rowspan="2">{{--*--}}</td>
+        <td colspan="2" class="bbr" rowspan="2">{{ $serviciosAdicionales }}</td>
         <td colspan="2" class="bbr bold dark" style='font-weight: bold !important;'>DE INGRESO</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
