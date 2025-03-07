@@ -32,7 +32,7 @@
                                     <v-list-item-action>
                                         <div>
                                             <v-chip outlined x-small> DX: {{ diagnostico(detalle.IdDiagnostico).Codigo
-                                            }}</v-chip>
+                                                }}</v-chip>
 
 
                                         </div>
@@ -124,11 +124,11 @@ export default {
             items: [],
 
             form: new Form({
-            IdRecetaGeneral: null,
-            IdAtencion: null,
-            FechaRegistro: null,
-            Detalles: [] // La tabla necesita este campo para mostrar los datos
-        }),
+                IdRecetaGeneral: null,
+                IdAtencion: null,
+                FechaRegistro: null,
+                Detalles: [] // La tabla necesita este campo para mostrar los datos
+            }),
             headers: [
                 { text: 'IdRecetaGeneral', value: 'IdRecetaGeneral' },
                 { text: 'Atencion', value: 'IdAtencion' },
@@ -227,33 +227,57 @@ export default {
                 }
             }
             else if (action === 'show') {
-    try {
-        if (!item || !item.IdRecetaGeneral) {
-            console.error("❌ Error: No se ha proporcionado una receta válida.");
-            return;
-        }
+                try {
+                    if (!item || !item.IdRecetaGeneral) {
+                        console.error("❌ Error: No se ha proporcionado una receta válida.");
+                        return;
+                    }
 
-        const response = await axios.get(`/common/receta-quirurgico/${item.IdRecetaGeneral}`);
+                    const response = await axios.get(`/common/receta-quirurgico/${item.IdRecetaGeneral}`);
 
-        console.log("🔍 Respuesta completa de la API:", response);
-        console.log("🔹 response.data.data:", response.data.data);
+                    console.log("🔍 Respuesta completa de la API:", response);
+                    console.log("🔹 response.data.data:", response.data.data);
 
-        if (!response.data || !response.data.data) {
-            console.error("⚠️ Error: La API no devolvió datos válidos.");
-            return;
-        }
+                    if (!response.data || !response.data.data) {
+                        console.error("⚠️ Error: La API no devolvió datos válidos.");
+                        return;
+                    } 
+                    
+                    const recetaData = response.data.data;
 
-        const recetaData = response.data.data;
+                    console.log("✅ Datos a asignar:", recetaData);
 
-        console.log("✅ Datos a asignar:", recetaData);
+                    // 🔥 Asignar correctamente los datos a `this.form`
+                     item = recetaData
 
-        // 🔥 Asignar correctamente los datos a `this.form`
-        this.form = {
-            IdAtencion: recetaData.IdAtencion ?? null,
-       
-        };
+       // Obtener todas las recetas de la API enviando IdAtencion como parámetro
+    //    const response = await axios.get('/common/receta-farms', {
+    //                     params: { IdAtencion: this.atencion.IdAtencion }
+    //                 });
 
-        console.log("🆕 Form después de la asignación:", this.form);
+                    // item = {
+                    //     ...response.data, // Mantiene los datos de la API
+                    //     IdReceta: null,
+                    //     Fecha: null,
+                    //     IdPuntoCarga: 5,
+                    //     PuntoCarga: 'Farmacia',
+                    //     IdServicio: this.IdServicio,
+                    //     IdMedico: this.IdMedico,
+                    //     IdEstado: 1,
+                    //     IdCuenta: this.atencion.IdCuenta,
+                    //     IdAtencion: this.atencion.IdAtencion,
+                    //     SecuenciaEstancia: this.SecuenciaEstancia,
+                    //     IdEvolucion: this.IdEvolucion,
+                    //     Detalles: [],
+                    // };
+
+
+
+
+
+
+
+                    console.log("🆕 Form después de la asignación:", this.form);
                 } catch (error) {
                     console.error("Error obteniendo la receta:", error.response?.data || error);
                     return; // Detener la ejecución si hay error

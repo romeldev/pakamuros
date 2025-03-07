@@ -216,12 +216,7 @@ export default {
                 { text: 'DX', value: 'IdDiagnostico', width: '100', align: 'center' },
                 { text: 'HAY', value: 'Hay', width: '30', align: 'center' }, //Hay haySaldo
                 { text: 'VIA', value: 'IdVia', width: '130', align: 'center' },
-                // { value: 'IdDosis', text: 'DOSIS', width: '80', align: 'center'  },
                 { text: 'DOSIS(U)', value: 'DosisUnitaria', width: '80', align: 'center' },
-                { text: 'UM', value: 'UnidadMedida', width: '80', align: 'center' },
-                { text: 'FRECUENCIA', value: 'IdFrecuencia', width: '200', align: 'center' },
-                { text: 'CANT', value: 'Cantidad', width: '80', align: 'center' },
-                { text: 'DURACION', value: 'DuracionTratamiento', width: '80', align: 'center' },
                 { text: '', value: 'actions', width: '50', align: 'center' }
             ],
 
@@ -481,11 +476,21 @@ export default {
             this.action = action;
             this.index = index;
 
-            // Si item tiene un array `data`, asignamos todas las recetas a Detalles
-            this.form.fill({
-                ...item,
-                Detalles: Array.isArray(item.data) ? item.data : [], // Asignamos todas las recetas
-            });
+
+            if(action=="create"){
+                // Si item tiene un array `data`, asignamos todas las recetas a Detalles
+                this.form.fill({
+                    ...item,
+                    Detalles: Array.isArray(item.data) ? item.data : [], // Asignamos todas las recetas
+                });
+            }else{
+                this.form.fill({
+                    ...item,
+                    Detalles: Array.isArray(item.CabecerasReceta) ? item.CabecerasReceta : [], // Asignamos todas las recetas
+                });  
+            }
+
+
 
             console.log(" Datos después de asignar a this.form:", this.form);
 

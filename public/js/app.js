@@ -94645,31 +94645,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: 'IdVia',
         width: '130',
         align: 'center'
-      },
-      // { value: 'IdDosis', text: 'DOSIS', width: '80', align: 'center'  },
-      {
+      }, {
         text: 'DOSIS(U)',
         value: 'DosisUnitaria',
-        width: '80',
-        align: 'center'
-      }, {
-        text: 'UM',
-        value: 'UnidadMedida',
-        width: '80',
-        align: 'center'
-      }, {
-        text: 'FRECUENCIA',
-        value: 'IdFrecuencia',
-        width: '200',
-        align: 'center'
-      }, {
-        text: 'CANT',
-        value: 'Cantidad',
-        width: '80',
-        align: 'center'
-      }, {
-        text: 'DURACION',
-        value: 'DuracionTratamiento',
         width: '80',
         align: 'center'
       }, {
@@ -94947,11 +94925,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.dialog = true;
       this.action = action;
       this.index = index;
-
-      // Si item tiene un array `data`, asignamos todas las recetas a Detalles
-      this.form.fill(_objectSpread(_objectSpread({}, item), {}, {
-        Detalles: Array.isArray(item.data) ? item.data : [] // Asignamos todas las recetas
-      }));
+      if (action == "create") {
+        // Si item tiene un array `data`, asignamos todas las recetas a Detalles
+        this.form.fill(_objectSpread(_objectSpread({}, item), {}, {
+          Detalles: Array.isArray(item.data) ? item.data : [] // Asignamos todas las recetas
+        }));
+      } else {
+        this.form.fill(_objectSpread(_objectSpread({}, item), {}, {
+          Detalles: Array.isArray(item.CabecerasReceta) ? item.CabecerasReceta : [] // Asignamos todas las recetas
+        }));
+      }
 
       console.log(" Datos después de asignar a this.form:", this.form);
       if (!this.loadedMeta) {
@@ -95215,7 +95198,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var _arguments = arguments,
         _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var action, item, index, response, _error$response, _recetaData$IdAtencio, _response, recetaData, _error$response2;
+        var action, item, index, response, _error$response, _response, recetaData, _error$response2;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -95297,9 +95280,29 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               console.log("✅ Datos a asignar:", recetaData);
 
               // 🔥 Asignar correctamente los datos a `this.form`
-              _this.form = {
-                IdAtencion: (_recetaData$IdAtencio = recetaData.IdAtencion) !== null && _recetaData$IdAtencio !== void 0 ? _recetaData$IdAtencio : null
-              };
+              item = recetaData;
+
+              // Obtener todas las recetas de la API enviando IdAtencion como parámetro
+              //    const response = await axios.get('/common/receta-farms', {
+              //                     params: { IdAtencion: this.atencion.IdAtencion }
+              //                 });
+
+              // item = {
+              //     ...response.data, // Mantiene los datos de la API
+              //     IdReceta: null,
+              //     Fecha: null,
+              //     IdPuntoCarga: 5,
+              //     PuntoCarga: 'Farmacia',
+              //     IdServicio: this.IdServicio,
+              //     IdMedico: this.IdMedico,
+              //     IdEstado: 1,
+              //     IdCuenta: this.atencion.IdCuenta,
+              //     IdAtencion: this.atencion.IdAtencion,
+              //     SecuenciaEstancia: this.SecuenciaEstancia,
+              //     IdEvolucion: this.IdEvolucion,
+              //     Detalles: [],
+              // };
+
               console.log("🆕 Form después de la asignación:", _this.form);
               _context.next = 43;
               break;
