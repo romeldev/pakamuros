@@ -37,7 +37,9 @@
         $nombreCompleto = $paciente->nombre_completo;
         $filiacion = $informe->solicitudes->atencionAnato->DatosAdicionales->SisFiliacion;
         $fecha = $informe->FechaRecepcion;
-        $fechaFormateada = (new DateTime($fecha))->format('d-m-Y');
+        $fechaFormateada = (new DateTime($fecha))->format('d-m-Y H:i');
+        $fechaInf= $informe->updated_at;
+        $fechaFormateadaInf = (new DateTime($fechaInf))->format('d-m-Y H:i');
 
         $usuarioSolicitante = $informe->solicitudes->usuario->ApellidosNombres;
         $usuarioInforme = $informe->usuario->ApellidosNombres;
@@ -103,7 +105,7 @@
                 <h2>{{$informe->solicitudes->solicitudAnato->Descripcion}}</h2>
             </td>
             <td width="20%" style="text-align: center; vertical-align: middle; border: 1px solid black;">Fecha Informe: <br>
-                <span style="font-size: 14px;"><b>{{$fechaFormateada}}</b></span>
+                <span style="font-size: 14px;"><b>{{$fechaFormateadaInf}}</b></span>
             </td>
         </tr>
     </table>
@@ -146,6 +148,16 @@
     </table> <br><br>
     <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
         @if ($tipoSoli != 6)
+        <tr>
+            <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="30px">
+                &nbsp;<b>DESCRIPCIÓN MICROSCÓPICA:</b>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="vertical-align: middle; border: 1px solid black;" height="40px">
+                &nbsp;{{ $informe->detalleCitologiaInf->DescripcionMicro }}
+            </td>
+        </tr>
             <tr>
                 <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="30px">
                     &nbsp;<b>DESCRIPCIÓN MACROSCÓPICA:</b>
@@ -154,17 +166,6 @@
             <tr>
                 <td colspan="3" style="vertical-align: middle; border: 1px solid black;" height="40px">
                     &nbsp;{{ $informe->detalleCitologiaInf->DescripcionMacro }}
-                </td>
-            </tr>
-
-            <tr>
-                <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="30px">
-                    &nbsp;<b>DESCRIPCIÓN MICROSCÓPICA:</b>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="3" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                    &nbsp;{{ $informe->detalleCitologiaInf->DescripcionMicro }}
                 </td>
             </tr>
         @endif

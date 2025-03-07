@@ -42,7 +42,7 @@
 
 <script>
 import Solicitudes from '../../components/Solicitudes/Index.vue'
-import Procesamientos from '../../components/Procesamientos/Index.vue'
+import Procesamientos from './procesamientos.vue'
 import Resultados from '../../components/Resultados/Index.vue'
 
 import {mapState} from 'vuex'

@@ -22,9 +22,9 @@ class CreateAnatoTipoSolicitudTable extends Migration
         // Insertar datos directamente después de la creación de la tabla
         DB::connection('sigh')->table('AnatoTipoSolicitud')->insert([
             ['Descripcion' => 'BIOPSIAS Y PIEZAS QUIRÚRGICAS'],//1
-            ['Descripcion' => 'ESTUDIO TRANSOPERATORIO'],//2
+            ['Descripcion' => 'ESTUDIO TRANSOPERATORIO - CONGELACIÓN'],//2
             ['Descripcion' => 'CITOLOGÍA CÉRVICO VAGINAL'],//3
-            ['Descripcion' => 'CITOLOGÍA ESPECIAL'],//4
+            ['Descripcion' => 'CITOLOGÍA ESPECIAL - LÍQUIDOS'],//4
             ['Descripcion' => 'CITOLOGÍA ESPECIAL - BAAF'],//5
             ['Descripcion' => 'REVISIÓN DE LÁMINAS'],//6
         ]);

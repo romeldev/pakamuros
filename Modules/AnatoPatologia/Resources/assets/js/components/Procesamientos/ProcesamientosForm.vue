@@ -138,22 +138,22 @@
                             </v-avatar>
                         </v-col> -->
                         <template v-if="this.form.IdTipoSolicitud != 6">
-                            <!-- Descripción Microscópica -->
-                            <v-col cols="12" sm="6">
-                                <v-textarea dense outlined rows="3" label="Descripción Microscópica"
-                                    v-model="form.detallesInf.DescripcionMicro" hide-details="auto"
-                                    :error="form.errors.has('detallesInf.DescripcionMicro')" auto-grow
-                                    :error-messages="form.errors.get('detallesInf.DescripcionMicro')"
-                                    :readonly="readonly"
-                                    :clearable="clearable"
-                                ></v-textarea>
-                            </v-col>
                             <!-- Descripción Macroscópica -->
                             <v-col cols="12" sm="6">
                                 <v-textarea dense outlined rows="3" label="Descripción Macroscópica"
                                     v-model="form.detallesInf.DescripcionMacro" hide-details="auto"
                                     :error="form.errors.has('detallesInf.DescripcionMacro')" auto-grow
                                     :error-messages="form.errors.get('detallesInf.DescripcionMacro')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                ></v-textarea>
+                            </v-col>
+                            <!-- Descripción Microscópica -->
+                            <v-col cols="12" sm="6">
+                                <v-textarea dense outlined rows="3" label="Descripción Microscópica"
+                                    v-model="form.detallesInf.DescripcionMicro" hide-details="auto"
+                                    :error="form.errors.has('detallesInf.DescripcionMicro')" auto-grow
+                                    :error-messages="form.errors.get('detallesInf.DescripcionMicro')"
                                     :readonly="readonly"
                                     :clearable="clearable"
                                 ></v-textarea>

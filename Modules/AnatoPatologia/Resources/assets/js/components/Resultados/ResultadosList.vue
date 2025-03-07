@@ -58,7 +58,7 @@
                                     </v-list-item>
                                     <v-list-item v-if="item.EstadoPro == 2" @click="revertirResultado(item.IdInforme)">
                                         <v-list-item-title class="warning--text">
-                                            <v-icon small class="warning--text" left>mdi-file-undo</v-icon>
+                                            <v-icon small class="warning--text" left>mdi-arrow-left-top-bold</v-icon>
                                             Revertir
                                         </v-list-item-title>
                                     </v-list-item>

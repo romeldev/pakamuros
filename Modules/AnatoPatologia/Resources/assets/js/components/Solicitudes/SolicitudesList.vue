@@ -183,7 +183,7 @@ export default {
                 // { text: 'N° Cuenta', value: 'IdAtencion', align: 'center' },
                 { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Usuario', value: 'nombreUsuario' },
+                { text: 'Usuario Solicitud', value: 'nombreUsuario' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 

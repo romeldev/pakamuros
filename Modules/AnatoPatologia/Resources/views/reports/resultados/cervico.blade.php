@@ -21,9 +21,9 @@
         $nombreCompleto = $paciente->nombre_completo;
         $filiacion = $informe->solicitudes->atencionAnato->DatosAdicionales->SisFiliacion;
         $fecha = $informe->FechaRecepcion;
-        $fechaFormateada = (new DateTime($fecha))->format('d-m-Y');
+        $fechaFormateada = (new DateTime($fecha))->format('d-m-Y H:i');
         $fechaInf= $informe->updated_at;
-        $fechaFormateadaInf = (new DateTime($fechaInf))->format('d-m-Y');
+        $fechaFormateadaInf = (new DateTime($fechaInf))->format('d-m-Y H:i');
 
         $usuarioSolicitante = $informe->solicitudes->usuario->ApellidosNombres;
         $usuarioInforme = $informe->usuario->ApellidosNombres;
