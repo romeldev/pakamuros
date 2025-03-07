@@ -134,15 +134,6 @@ class AdmisionRequest extends FormRequest
        
       //  if ($servicio) {
             // Verificar el valor de RupturaAdscripcion
-            // if ($servicio->RupturaAdscripcion == Servicio::RUPTURA_ACTIVA) {
-            //     // Reglas cuando la ruptura es activa
-            //     $rules['IdEstablecimientoOrigen'] = 'required';
-            //     $rules['NroReferenciaOrigen'] = 'required';
-            // } elseif ($servicio->RupturaAdscripcion == Servicio::RUPTURA_INACTIVA) {
-            //     // Reglas cuando la ruptura es inactiva
-            //     unset($rules['IdEstablecimientoOrigen']);
-            //     unset($rules['NroReferenciaOrigen']);
-            // }
             if ($servicio && $codigoEstabPaciente !== $codigoEstabGeneral) {
                 // Verificar el valor de RupturaAdscripcion
                 if ($servicio->RupturaAdscripcion == Servicio::RUPTURA_ACTIVA) {
