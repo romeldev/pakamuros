@@ -4,7 +4,6 @@
         <span class="font-weight-bold mr-3">{{ title }}</span>
         <BuscarServicioDialog
                 ref="BuscarServicioDialog"
-                @select="handleBuscarServicio"
                 :close-after-select="false"
                 v-if="!readonly"
             />
@@ -79,6 +78,7 @@
         apiResource: '/cqx/programaciones',
         loading: false,
         items: [],
+        readonly: false,
         headers: [
           
           { text: 'Anestesiólogos', value: 'Anestesiologos', width: '200px' },

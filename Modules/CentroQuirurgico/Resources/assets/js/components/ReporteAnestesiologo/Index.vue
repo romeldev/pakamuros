@@ -11,7 +11,8 @@
                 </v-col>
                 <v-col cols="1" class="d-flex justify-end">
                     <Recetas ref="Recetas" />
-                    <SignoVital ref="SignoVital" />
+                    <!-- <SignoVital ref="SignoVital" /> -->
+                    <Monitoreo ref="Monitoreo" />
                 </v-col>
             </v-row>
         </v-card-title>
@@ -381,7 +382,7 @@ import Cirujanos from  '../ReporteAnestesiologo/Cirujano.vue'
 import Anestesiologos from '../ReporteAnestesiologo/Anestesiologo.vue'
  import Enfermeras from  '../ReporteAnestesiologo/Enfermeros.vue'
  import Tecnicos from   '../ReporteAnestesiologo//TecEnfermeros.vue'
-import SignoVital from '../../components/ReporteAnestesiologo/SignoVitalForm.vue'
+import Monitoreo from  './Monitoreo.vue'
 import Recetas from  '../../components/ReporteAnestesiologo/RecetasMed.vue'
 import TriajeEvolucion from  '../../../../../../Emergencia/Resources/assets/js/components/Evolucion/TriajeEvolucion.vue'
 import Derivacion from  '../../views/atencion/derivacion.vue'
@@ -391,6 +392,14 @@ import Derivacion from  '../../views/atencion/derivacion.vue'
 
 import { mapState,mapGetters } from 'vuex'
 export default {
+    props: {
+  
+      programacion: {
+            type: Object,
+            required: true,
+        },
+     
+    },
     components: {
         Diagnosticos,
         Procedimientos,
@@ -400,10 +409,11 @@ export default {
         Cirujanos,
         Anestesiologos,
         Enfermeras,
-        SignoVital,
+       // SignoVital,
         Recetas,
         Tecnicos,
-        TriajeEvolucion
+        TriajeEvolucion,
+        Monitoreo
 
     },
 
@@ -454,7 +464,7 @@ export default {
         ...mapState({
             reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
 
-            programacion: state => state.cqx.atencion.programacion,
+          //  programacion: state => state.cqx.atencion.programacion,
             reporteCirujano: state => state.cqx.atencion.reporteCirujano,
             medicos: state => state.repo.maestras.medicos,
 

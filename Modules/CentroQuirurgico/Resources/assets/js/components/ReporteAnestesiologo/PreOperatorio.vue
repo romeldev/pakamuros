@@ -66,10 +66,10 @@
         type: [String, Number],
         required: true,
       },
-      programacion: {
-            type: Object,
-            required: true,
-        },
+      // programacion: {
+      //       type: Object,
+      //       required: true,
+      //   },
       title: {
         type: String,
         default: 'CIRUGÍAS',
@@ -96,7 +96,7 @@
     computed: {
         ...mapState({
             reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
-            programacion: state => state.cqx.atencion.programacion,
+         //   programacion: state => state.cqx.atencion.programacion,
             reporteCirujano: state => state.cqx.atencion.reporteCirujano,
             medicos: state => state.repo.maestras.medicos,
             tiposAnestesia: state => state.cqx.meta.tiposAnestesia,

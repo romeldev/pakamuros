@@ -80,7 +80,7 @@
 <script>
 import { mapState } from 'vuex'
 //import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue';
-import SignoVital from '../../components/ReporteAnestesiologo/SignoVitalForm.vue'
+//import SignoVital from '../../components/ReporteAnestesiologo/SignoVitalForm.vue'
 import Recetas from '../../../../../../ConsultaExterna/Resources/assets/js/components/Receta/RecetaForm.vue';
 //import Estancia from  '../atencion/derivacion.vue'
 //import Laboratorio from  '../../components/Laboratorio/LaboratorioList.vue'
@@ -93,7 +93,7 @@ import Recetas from '../../../../../../ConsultaExterna/Resources/assets/js/compo
 export default {
     components: {
        
-        SignoVital,
+     //   SignoVital,
       //  Estancia
         // Laboratorio
     },

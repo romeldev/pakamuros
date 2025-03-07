@@ -18,6 +18,7 @@ class RecetaGeneralResource extends JsonResource
             'IdRecetaGeneral' => $this->IdRecetaGeneral,
             'IdAtencion' => $this->IdAtencion,
             'FechaRegistro' => $this->FechaRegistro,
+          //  'IdReceta' => $this->CabecerasReceta->IdReceta
           //  'atencion' => new AtencionResource($this->whenLoaded('atencion')), // Relación con Atencion
            // 'detalles' => RecetaDetalleUltimaResource::collection($this->whenLoaded('detalles')) // Relación con Detalles
         ];

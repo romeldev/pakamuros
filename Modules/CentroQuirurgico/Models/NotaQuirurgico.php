@@ -74,7 +74,7 @@ class NotaQuirurgico extends ModelBase
             $this->IdAtencion = $request->IdAtencion;
             //    $this->IdServicio = $request->IdServicio;
             //  $this->IdEstanciaHospitalaria = $request->IdEstanciaHospitalaria;
-            $this->IdEstanciaHospitalaria = 262136; // Asigna un valor específico
+            //$this->IdEstanciaHospitalaria = 262136; // Asigna un valor específico
 
 
             $this->IdResponsable = auth()->id();

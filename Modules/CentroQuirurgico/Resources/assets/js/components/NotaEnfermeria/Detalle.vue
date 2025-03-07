@@ -148,7 +148,7 @@ export default {
     computed: {
         ...mapState({
             triajeValoresNormales: state => state.repo.maestras.triajeValoresNormales,
-            atencion: (state) => state.cqx.atencion.data,
+          //  atencion: (state) => state.cqx.atencion.data,
 
             estancia: (state) => state.cqx.atencion.atencion?.EstanciaActual || {},
             estancias: (state) => state.cqx.atencion.atencion.Estancias,

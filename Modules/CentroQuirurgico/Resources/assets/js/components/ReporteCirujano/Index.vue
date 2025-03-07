@@ -214,7 +214,7 @@
                                             <!-- <v-sheet class="pa-4 rounded-lg" elevation="2"> -->
                                             <span class="header-box header-azul d-flex py-2 ">RECUENTO DE
                                                 GASAS</span>
-                                            <v-table dense>
+                                            <!-- <v-table dense> -->
                                                 <thead>
                                                     <tr style="background-color: #124a71; color: white;">
                                                         <th class="header-box  pa-2">Estado</th>
@@ -242,7 +242,7 @@
                                                         </td>
                                                     </tr>
                                                 </tbody>
-                                            </v-table>
+                                            <!-- </v-table> -->
                                             <!-- </v-sheet> -->
                                         </v-col>
 
@@ -365,7 +365,7 @@ import TriajeEvolucion from  '../../../../../../Emergencia/Resources/assets/js/c
 
 
 
-import { mapState } from 'vuex'
+import { mapState,mapGetters } from 'vuex'
 export default {
     components: {
         Diagnosticos,
@@ -423,7 +423,15 @@ export default {
             atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
-        })
+            evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
+
+        }),
+        signosVitales() {
+            console.log("Evoluciones en Centro Quirúrgico:", this.evoluciones); // <- Ver si hay datos
+            const evolucion = this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {};
+            return evolucion.SignoVital;
+        }
+    
     },
 
     watch: {

@@ -150,7 +150,7 @@ export default {
     computed: {
         ...mapState({
             medicos: state => state.repo.maestras.medicos,
-            atencion: (state) => state.cqx.atencion.data,
+          //  atencion: (state) => state.cqx.atencion.data,
 
             estancia: (state) => state.cqx.atencion.atencion?.EstanciaActual || {},
             estancias: (state) => state.cqx.atencion.atencion.Estancias,

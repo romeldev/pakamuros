@@ -148,7 +148,7 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.cqx.atencion.data,
+          //  atencion: (state) => state.cqx.atencion.data,
 
           //  atencion: (state) => state.cqx.atencion.atencion,
             estancia: (state) => state.cqx.atencion.atencion?.EstanciaActual || {},

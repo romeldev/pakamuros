@@ -244,6 +244,7 @@ export default {
             saving: false,
             loading: false,
             apiResource: '/cqx/signos-vitales',
+            readonly: false,
 
             form: new Form({
                 IdSignoVital: null,
@@ -294,7 +295,7 @@ export default {
         
         ...mapState({
             triajeValoresNormales: state => state.repo.maestras.triajeValoresNormales,
-            atencion: (state) => state.cqx.atencion.data,
+          //  atencion: (state) => state.cqx.atencion.data,
 
             estancia: (state) => state.cqx.atencion.atencion?.EstanciaActual || {},
             estancias: (state) => state.cqx.atencion.atencion.Estancias,

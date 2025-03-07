@@ -92,13 +92,14 @@
       }
     },
     computed: {
-        items() {
-            return this.form[this.formKey]
-        },
+        // items() {
+        //     return this.form[this.formKey]
+        // },
 
         ...mapState({
             medicos: state => state.repo.maestras.medicos,
-        })
+        }),
+    
     },
   
     mounted() {
