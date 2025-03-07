@@ -9,6 +9,7 @@ use Modules\Enfermeria\Http\Requests\EscalaAtencionDetalleRequest;
 use Modules\Enfermeria\Http\Requests\EscalaAtencionRequest;
 use Modules\Enfermeria\Http\Resources\EscalaAtencionDetalleResource;
 use Modules\Enfermeria\Http\Resources\EscalaAtencionResource;
+use Modules\Enfermeria\Http\Resources\EscalaCampoDetalleResource;
 use Modules\Enfermeria\Models\EscalaAtencion;
 use Modules\Enfermeria\Models\EscalaAtencionDetalle;
 use Modules\Enfermeria\Models\EscalaAtencionDetalleDetalle;
@@ -480,6 +481,72 @@ class EscalaAtencionController extends Controller
         $pdf->setOption('footer-left', $escaladetalle->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+    public function historialEscala($IdAtencion)
+    {
+        // Obtener los datos de la base de datos
+        $escalas = EscalaAtencion::with(['escalaDetalles.camposDetalle'])
+            ->where('IdAtencion', $IdAtencion)
+            ->get();
+
+        // Preparar los datos sin agrupar por nombreEscala
+        $result = [];
+        foreach ($escalas as $escala) {
+            $fechaRegistro = $escala->FechaRegistro ? $escala->FechaRegistro->format('Y-m-d H:i') : 'Sin fecha';
+
+            $escalaData = [
+                'IdEscalaAtencion' => $escala->IdEscalaAtencion, // Identificador único
+                'nombreEscala' => $escala->escala->Descripcion ?? 'Sin nombre',
+                'FechaRegistro' => $fechaRegistro,
+                'subescalas' => [],
+            ];
+
+            // Recorrer las subescalas de la escala actual
+            foreach ($escala->escalaDetalles as $subescala) {
+                $subescalaData = [
+                    'IdSubescala' => $subescala->IdSubescala,
+                    'nombreSubescala' => $subescala->subescala->Descripcion ?? 'Sin nombre',
+                    'Puntaje' => $subescala->Puntaje ?? 0, // Incluimos el puntaje
+                    'Comentario' => $subescala->Comentario ?? null,
+                    'camposDetalle' => EscalaCampoDetalleResource::collection($subescala->camposDetalle)->toArray($subescala->camposDetalle),
+                ];
+
+                $escalaData['subescalas'][] = $subescalaData;
+            }
+
+            $result[] = $escalaData;
+        }
+
+        // Retornar la respuesta en formato JSON
+        return response()->json([
+            'success' => true,
+            'data' => $result,
+        ]);
+    }
+
+
+    public function generarPdf(EscalaAtencion $escaladetalle, Request $request)
+    {
+        // Obtener los datos de la escala con sus relaciones
+        $escala = $escaladetalle->load(['escalaDetalles.camposDetalle.valorCampo', 'escalaDetalles.subescala']);
+    
+        // Renderizar la vista dinámica
+        $view = view('enfermeria::reports.escalas.dinamico', compact('escala'))->render();
+    
+        // Si el formato es HTML, devolver la vista
+        if ($request->format == 'html') return $view;
+    
+        // Generar el PDF
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $escala->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+    
         return $pdf->inline();
     }
 }
