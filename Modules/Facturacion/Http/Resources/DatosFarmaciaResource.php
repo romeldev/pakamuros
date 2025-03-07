@@ -54,10 +54,15 @@ class DatosFarmaciaResource extends JsonResource
             $importeConv    = $bienFinanciado->TotalFinanciado ?? '0.00';
         }
 
+        if($generaPago == 1){
+            $pago = $this->ordenBien->detalles->firstWhere('IdProducto', $this->idProducto);
+            $totalPag = $pago->PrecioVenta;
+        }
+
 
         $cantidadDevolver   = $this->devoluciones[0]->CantidadAdevolver ?? 0;
         $cantidad           = $this->cantidad - $cantidadDevolver;
-        $precio             = $generaPago == 1 ?  $this->precio : $catalagoParticular->PrecioUnitario ?? $this->precio;
+        $precio             = $generaPago == 1 ?  $totalPag : $catalagoParticular->PrecioUnitario ?? $this->precio;
         $total              =  number_format($cantidad * $precio/*$this->precio*/ ,2,'.','');
 
         return [

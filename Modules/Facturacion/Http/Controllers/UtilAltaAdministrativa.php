@@ -107,13 +107,16 @@ class UtilAltaAdministrativa extends Controller
         }
         
         foreach ($puntoCarga as $idpuntocarga => $total) {
-            FacturacionCuentaAtencionPto::create([
-                'idCuentaAtencion'      => $cuenta,
-                'idPuntoCarga'          => $idpuntocarga,
-                'TotalConsumos'         => floatval($total),
-                'TotalPagos'            => 0.00,
-                'TotalPagosReembolso'   => 0.00,
-            ]);
+            if($total > 0){
+                FacturacionCuentaAtencionPto::create([
+                    'idCuentaAtencion'      => $cuenta,
+                    'idPuntoCarga'          => $idpuntocarga,
+                    'TotalConsumos'         => floatval($total),
+                    'TotalPagos'            => 0.00,
+                    'TotalPagosReembolso'   => 0.00,
+                ]);
+            }
+            
 
         }
 
@@ -166,6 +169,7 @@ class UtilAltaAdministrativa extends Controller
         if($generaPago == 1 ){
             $facturacion->TotalPagado   = $pagado;
             $facturacion->TotalPorPagar = $consumo;
+            $facturacion->TotalAsegurado = 0;
         }else{
             $facturacion->TotalAsegurado = $consumo;
             $facturacion->TotalPorPagar = $consumo;

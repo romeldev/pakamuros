@@ -3,6 +3,7 @@
 namespace Modules\Facturacion\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 
@@ -102,7 +103,7 @@ class DatosServiciosResource extends JsonResource
             'CatalogoPrecio'    => number_format($catalagoServicio->PrecioUnitario ?? 0 ,2,'.',''),
 
             'CantPag'           => $this->Cantidad,
-            'TotalPag'          =>  $generaPago == 1 ? $total : '0.00',
+            'TotalPag'          =>  $generaPago == 1 ? ( in_array($ordenServicioPago->IdEstadoFacturacion,[EstadoFacturacion::PAGADO, EstadoFacturacion::ANULADO])  ? 0 :  $total) : '0.00',
             'tipofinanciamiento'    => $this->tipoFinanciamiento,
             //'Devoluciones'      => $this->servicioDevoluciones,
             'EsConvenio'    => $esConvenio,

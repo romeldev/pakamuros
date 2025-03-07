@@ -147,6 +147,7 @@ class EstadoCuentaController extends Controller
         $data = FarmMovimientoVentaDetalle::with([
                                         'devoluciones',
                                         'ordenBien.estadoFacturacion',
+                                        'ordenBien.detalles',
                                         'venta',
                                         'movimiento',
                                         'movimiento.origen:idAlmacen,descripcion',

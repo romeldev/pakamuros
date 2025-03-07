@@ -52,6 +52,8 @@ class CambioFuenteFinanciamientoController extends Controller
             $atencion->IdFormaPago = $financiamientoNuevo->IdTipoFinanciamiento;
             $atencion->idFuenteFinanciamiento = $request->fuenteFinanciamientoId; //$request->productoPlanId;
             $atencion->save();
+            UtilAltaAdministrativa::facturacionCuentasAtencionPtosEliminarXcuenta($atencion->IdCuentaAtencion);
+            UtilAltaAdministrativa::actualizarPuntosCarga($atencion->IdCuentaAtencion);
             $message = "Cta: ".$atencion->IdCuentaAtencion."  Nuev: ".$financiamientoNuevo->Descripcion." Ant: ".$tipoFinanciamientoAnterior->Descripcion;                                 
             Auditoria::AgregarV( auth()->id(), Auditoria::AGREGAR, $atencion->IdCuentaAtencion, 'Recalculó Cta', 613, deviceName(), $message);
             DB::connection('sigh')->commit();
@@ -175,9 +177,9 @@ class CambioFuenteFinanciamientoController extends Controller
                             'idOrden' => $idOrden
         
                         ]);
-                        $despacho->Precio = $precioUnitarioServicio;
+                        /*$despacho->Precio = $precioUnitarioServicio;
                         $despacho->Total = $despacho->Cantidad * $precioUnitarioServicio;
-                        $despacho->save();
+                        $despacho->save();*/
                         //exec AuditoriaAgregar @IdUsuarioAuditoria ,'A',@idOrden,'FacturacionServicioFinanciamientos'
                     }else $creaDetallePagos = true;
     
@@ -209,14 +211,14 @@ class CambioFuenteFinanciamientoController extends Controller
     
                         ]); // no guarda auditoria
 
-                        $despacho->Precio = $precioUnitario;
+                        /*$despacho->Precio = $precioUnitario;
                         $despacho->Total = $despacho->Cantidad * $precioUnitario;
-                        $despacho->save();
+                        $despacho->save();*/
     
                         $detallePago = $detallePago + 1;
     
                     }
-                    //dd('vvv');
+
                 }
 
             }
@@ -244,19 +246,19 @@ class CambioFuenteFinanciamientoController extends Controller
                                 $q->where('idEstadoMovimiento',1);
                             })
                             ->get();
-        
+
         foreach ($farMovVentas as $key => $venta) {
             
             $factOrdenBien = FactOrdenBien::where('MovNumero', $venta->movNumero)
                                                 ->where('MovTipo', $venta->movTipo)
-                                                ->first(); 
+                                                ->first();
             /*if(!$factOrdenBien){
                 $factOrdenBien =  new FactOrdenBien();
                 $factOrdenBien->idComprobantePago = 0;
                 $factOrdenBien->idOrden = 0;
             }*/
 
-            if($factOrdenBien->idComprobantePago > 0){
+            if(optional($factOrdenBien)->idComprobantePago > 0){
                 //$nuevo = true;
                 $ordenPagoMov[] =  $factOrdenBien->MovNumero;
             }/*else{
@@ -266,7 +268,6 @@ class CambioFuenteFinanciamientoController extends Controller
                     'idEstadoFacturacion' => 9 //anulado
                 ]);
             }*/
-
             FacturacionBienFinanciamiento::where('MovNumero',$venta->movNumero)
                                             ->where('MovTipo',$venta->movTipo)
                                             ->delete();
@@ -296,7 +297,7 @@ class CambioFuenteFinanciamientoController extends Controller
                         'idCuentaAtencion'      => $atencion->IdCuentaAtencion,
                         'idEstadoFacturacion'   => 1,
                         'IdPaciente'            => $venta->idPaciente,
-                        'idPreventa'            => 0,
+                        'idPreventa'            => null,
                         'idPuntoCarga'          => 5,
                         'idUsuario'             => userId(),
                         'MovNumero'             => $venta->movNumero,
