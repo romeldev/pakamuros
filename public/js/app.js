@@ -94605,7 +94605,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       // 🔹 Almacena la última columna agregada
       horaFin: null,
       recetasSeleccionadas: [],
-      item: {},
       form: new Form({
         IdReceta: null,
         idRecetaGeneral: null,
@@ -94675,47 +94674,37 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     readonly: function readonly() {
       return ['delete', 'show'].includes(this.action);
-    },
-    medicamentosUnificados: function medicamentosUnificados() {
-      var mapaMedicamentos = {};
-
-      // Recorremos todas las recetas y sus detalles
-      this.form.Detalles.forEach(function (receta) {
-        receta.Detalles.forEach(function (detalle) {
-          var key = detalle.Nombre; // Clave única para agrupar
-
-          if (!mapaMedicamentos[key]) {
-            mapaMedicamentos[key] = {
-              Nombre: detalle.Nombre,
-              IdVias: new Set(),
-              // Almacena las vías únicas
-              IdRecetas: new Set(),
-              // Almacena los IdReceta únicos
-              Dosis: {},
-              // Guarda las dosis separadas por receta
-              Cantidades: {} // Guarda las cantidades separadas
-            };
-          }
-          // Guardamos los IDs únicos de la receta y vía
-          mapaMedicamentos[key].IdRecetas.add(receta.IdReceta);
-          mapaMedicamentos[key].IdVias.add(detalle.IdVia);
-          // Agregamos las dosis separadas por IdReceta
-          mapaMedicamentos[key].Dosis[receta.IdReceta] = detalle.DosisUnitaria;
-          mapaMedicamentos[key].Cantidades[receta.IdReceta] = detalle.Cantidad;
-        });
-      });
-
-      // Convertimos los Sets a arrays y devolvemos la lista de medicamentos
-      return Object.values(mapaMedicamentos).map(function (med) {
-        return _objectSpread(_objectSpread({}, med), {}, {
-          IdRecetas: Array.from(med.IdRecetas).join(', '),
-          // Convertimos a string separado por comas
-          IdVias: Array.from(med.IdVias).join(', ') // Convertimos a string separado por comas
-        });
-      });
-    }
+    } // medicamentosUnificados() {
+    //     let mapaMedicamentos = {};
+    //     // Recorremos todas las recetas y sus detalles
+    //     this.form.Detalles.forEach(receta => {
+    //         receta.Detalles.forEach(detalle => {
+    //             let key = detalle.Nombre; // Clave única para agrupar
+    //             if (!mapaMedicamentos[key]) {
+    //                 mapaMedicamentos[key] = {
+    //                     Nombre: detalle.Nombre,
+    //                     IdVias: new Set(), // Almacena las vías únicas
+    //                     IdRecetas: new Set(), // Almacena los IdReceta únicos
+    //                     Dosis: {}, // Guarda las dosis separadas por receta
+    //                     Cantidades: {} // Guarda las cantidades separadas
+    //                 };
+    //             }
+    //             // Guardamos los IDs únicos de la receta y vía
+    //             mapaMedicamentos[key].IdRecetas.add(receta.IdReceta);
+    //             mapaMedicamentos[key].IdVias.add(detalle.IdVia);
+    //             // Agregamos las dosis separadas por IdReceta
+    //             mapaMedicamentos[key].Dosis[receta.IdReceta] = detalle.DosisUnitaria;
+    //             mapaMedicamentos[key].Cantidades[receta.IdReceta] = detalle.Cantidad;
+    //         });
+    //     });
+    //     // Convertimos los Sets a arrays y devolvemos la lista de medicamentos
+    //     return Object.values(mapaMedicamentos).map(med => ({
+    //         ...med,
+    //         IdRecetas: Array.from(med.IdRecetas).join(', '), // Convertimos a string separado por comas
+    //         IdVias: Array.from(med.IdVias).join(', ') // Convertimos a string separado por comas
+    //     }));
+    // }
   }),
-
   methods: {
     agregarReceta: function agregarReceta(receta) {
       this.recetasSeleccionadas.push(receta);
@@ -94760,33 +94749,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       // Forzar actualización si es necesario
       this.form.Detalles = _toConsumableArray(this.form.Detalles);
     },
-    eliminarItem: function eliminarItem(id) {
-      if (!id) {
-        console.error("Error: ID no definido");
-        return;
+    eliminarUltimaColumnaDosis: function eliminarUltimaColumnaDosis() {
+      if (this.dosisColumns.length > 1) {
+        var ultimaColumna = this.dosisColumns.length - 1; // Última columna
+        // Eliminar la última columna de la lista
+        this.dosisColumns.pop();
+        // Limpiar la última columna en cada fila
+        this.form.Detalles.forEach(function (item) {
+          if (item.DosisUnitaria) {
+            delete item.DosisUnitaria[ultimaColumna];
+          }
+          if (item.HorasDosis) {
+            delete item.HorasDosis[ultimaColumna];
+          }
+        });
+        console.log("Última columna eliminada:", this.form.Detalles);
       }
-      console.log("Eliminando item con ID:", id);
-      this.items = this.items.filter(function (item) {
-        return item.IdItem !== id;
-      });
     },
-    // eliminarUltimaColumnaDosis() {
-    //     if (this.dosisColumns.length > 1) {
-    //         const ultimaColumna = this.dosisColumns.length - 1; // Última columna
-    //         // Eliminar la última columna de la lista
-    //         this.dosisColumns.pop();
-    //         // Limpiar la última columna en cada fila
-    //         this.form.Detalles.forEach(item => {
-    //             if (item.DosisUnitaria) {
-    //                 delete item.DosisUnitaria[ultimaColumna];
-    //             }
-    //             if (item.HorasDosis) {
-    //                 delete item.HorasDosis[ultimaColumna];
-    //             }
-    //         });
-    //         console.log("Última columna eliminada:", this.form.Detalles);
-    //     }
-    // },
     agregarColumnaDosis: function agregarColumnaDosis() {
       var nuevaColumna = this.dosisColumns.length; // Obtiene el índice de la nueva columna
       this.dosisColumns.push(nuevaColumna);
@@ -94911,11 +94890,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       };
       this.form.Detalles.push(med);
     },
-    removeItem: function removeItem(item) {
-      var index = this.form.Detalles.findIndex(function (x) {
-        return x.IdItem == item.IdItem;
+    // removeItem(idReceta) {
+    //     console.log("Intentando eliminar receta con ID:", idReceta);
+    //     // Buscar el índice correcto en `form.Detalles`
+    //     const index = this.form.Detalles.findIndex(x => x.IdReceta === idReceta);
+    //     if (index !== -1) {
+    //         this.form.Detalles.splice(index, 1); // Eliminar la receta correcta
+    //         console.log("Receta eliminada correctamente.");
+    //     } else {
+    //         console.error("Error: No se encontró la receta con ID:", idReceta);
+    //     }
+    // },
+    removeReceta: function removeReceta(idReceta) {
+      console.log("Intentando eliminar receta con ID:", idReceta);
+
+      // Filtra las recetas para eliminar solo la seleccionada
+      this.form.Detalles = this.form.Detalles.filter(function (receta) {
+        return receta.IdReceta !== idReceta;
       });
-      this.form.Detalles.splice(index, 1);
+      console.log("Receta eliminada correctamente. Nueva lista de recetas:", this.form.Detalles);
     },
     openForm: function openForm(_ref) {
       var action = _ref.action,
@@ -257635,21 +257628,28 @@ var render = function render() {
     staticStyle: {
       "margin-bottom": "0px"
     }
-  }, [_c("tbody", _vm._l(_vm.recetas, function (receta, index) {
-    return _c("tr", {
-      key: receta.idReceta
-    }, [_c("td", [_vm._v(_vm._s(receta.medicamento))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(receta.via))]), _vm._v(" "), _vm._l(receta.dosis, function (dosis, dIndex) {
-      return _c("td", {
-        key: "dosis-" + dIndex
-      }, [_vm._v(_vm._s(dosis) + "\n                                ")]);
-    }), _vm._v(" "), _c("td", [_c("button", {
+  }, [_c("thead", [_c("tr", {
+    staticClass: "text-center"
+  }, [_c("th", [_vm._v("MEDICAMENTOS")]), _vm._v(" "), _c("th", {
+    attrs: {
+      width: "100"
+    }
+  }, [_vm._v("VIA")]), _vm._v(" "), _vm._l(_vm.dosisColumns, function (col, index) {
+    return _c("th", {
+      key: "dosis-header-" + index
+    }, [_vm._v("\n                                    DOSIS " + _vm._s(index + 1) + "\n                                    "), index === _vm.dosisColumns.length - 1 && _vm.dosisColumns.length > 1 ? _c("button", {
+      staticStyle: {
+        "margin-left": "5px",
+        cursor: "pointer",
+        background: "none",
+        border: "none",
+        color: "red"
+      },
       on: {
-        click: function click($event) {
-          return _vm.eliminarItem(_vm.item ? _vm.item.IdItem : null);
-        }
+        click: _vm.eliminarUltimaColumnaDosis
       }
-    }, [_vm._v("Eliminar")])])], 2);
-  }), 0), _vm._v(" "), _vm._l(_vm.form.Detalles, function (receta, recetaIndex) {
+    }, [_vm._v("\n                                        🗑️\n                                    ")]) : _vm._e()]);
+  }), _vm._v(" "), _c("th")], 2)]), _vm._v(" "), _vm._l(_vm.form.Detalles, function (receta, recetaIndex) {
     return _c("tbody", {
       key: "receta-" + recetaIndex
     }, [_c("tr", {
@@ -257666,7 +257666,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.removeItem(_vm.item);
+          return _vm.removeReceta(receta.IdReceta);
         }
       }
     }, [_c("v-icon", {

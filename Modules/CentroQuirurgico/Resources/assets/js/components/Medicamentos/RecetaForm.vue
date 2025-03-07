@@ -40,7 +40,7 @@
                             </v-btn>
                         </div>
                         <table class="table table-bordered table-sm" style="margin-bottom: 0px;">
-                            <!-- <thead>
+                            <thead>
                                 <tr class="text-center">
                                     <th>MEDICAMENTOS</th>
                                     <th width="100">VIA</th>
@@ -54,19 +54,7 @@
                                     </th>
                                     <th></th>
                                 </tr>
-                            </thead> -->
-                            <tbody>
-                                <tr v-for="(receta, index) in recetas" :key="receta.idReceta">
-                                    <td>{{ receta.medicamento }}</td>
-                                    <td>{{ receta.via }}</td>
-                                    <td v-for="(dosis, dIndex) in receta.dosis" :key="'dosis-' + dIndex">{{ dosis }}
-                                    </td>
-                                    <td>
-                                        <button @click="eliminarItem(item ? item.IdItem : null)">Eliminar</button>
-
-                                    </td>
-                                </tr>
-                            </tbody>
+                            </thead>
 
                             <tbody v-for="(receta, recetaIndex) in form.Detalles" :key="'receta-' + recetaIndex">
                                 <!-- Encabezado de cada receta -->
@@ -76,7 +64,7 @@
                                         receta.IdAtencion }}
 
                                     </td>
-                                    <v-btn @click="removeItem(item)" icon small v-if="!readonly">
+                                    <v-btn @click="removeReceta(receta.IdReceta)" icon small v-if="!readonly">
                                         <v-icon small>mdi-delete</v-icon>
                                     </v-btn>
                                 </tr>
@@ -102,11 +90,16 @@
                                         </select>
                                     </td>
 
-                                    <td v-for="(col, i) in dosisColumns"
+                                     <td v-for="(col, i) in dosisColumns"
                                         :key="'dosis-' + recetaIndex + '-' + index + '-' + i">
                                         <input v-model="item.DosisUnitaria[col]"
                                             :disabled="item.finalizado || i < dosisColumns.length - 1">
-                                    </td>
+                                    </td>   
+          
+        
+  
+
+
                                     <!-- 
                                     <td>
                                         <input type="number" v-model="item.Cantidad"
@@ -196,7 +189,6 @@ export default {
             ultimaColumnaActiva: 0, // 🔹 Almacena la última columna agregada
             horaFin: null,
             recetasSeleccionadas: [],
-            item: {},
 
 
             form: new Form({
@@ -210,6 +202,7 @@ export default {
                 IdVia: null,
                 Detalles: [],
             }),
+            
 
             index: null,
             action: null,
@@ -232,6 +225,7 @@ export default {
             metaLoaded: false,
         }
     },
+  
     computed: {
         ...mapState({
             puntosOrdenesMedicas: (state) => state.repo.maestras.puntosOrdenesMedicas,
@@ -243,45 +237,53 @@ export default {
         readonly() {
             return ['delete', 'show'].includes(this.action)
         },
-        medicamentosUnificados() {
-            let mapaMedicamentos = {};
+   
 
-            // Recorremos todas las recetas y sus detalles
-            this.form.Detalles.forEach(receta => {
-                receta.Detalles.forEach(detalle => {
-                    let key = detalle.Nombre; // Clave única para agrupar
+        // medicamentosUnificados() {
+        //     let mapaMedicamentos = {};
 
-                    if (!mapaMedicamentos[key]) {
-                        mapaMedicamentos[key] = {
-                            Nombre: detalle.Nombre,
-                            IdVias: new Set(), // Almacena las vías únicas
-                            IdRecetas: new Set(), // Almacena los IdReceta únicos
-                            Dosis: {}, // Guarda las dosis separadas por receta
-                            Cantidades: {} // Guarda las cantidades separadas
-                        };
-                    }
-                    // Guardamos los IDs únicos de la receta y vía
-                    mapaMedicamentos[key].IdRecetas.add(receta.IdReceta);
-                    mapaMedicamentos[key].IdVias.add(detalle.IdVia);
-                    // Agregamos las dosis separadas por IdReceta
-                    mapaMedicamentos[key].Dosis[receta.IdReceta] = detalle.DosisUnitaria;
-                    mapaMedicamentos[key].Cantidades[receta.IdReceta] = detalle.Cantidad;
-                });
-            });
+        //     // Recorremos todas las recetas y sus detalles
+        //     this.form.Detalles.forEach(receta => {
+        //         receta.Detalles.forEach(detalle => {
+        //             let key = detalle.Nombre; // Clave única para agrupar
 
-            // Convertimos los Sets a arrays y devolvemos la lista de medicamentos
-            return Object.values(mapaMedicamentos).map(med => ({
-                ...med,
-                IdRecetas: Array.from(med.IdRecetas).join(', '), // Convertimos a string separado por comas
-                IdVias: Array.from(med.IdVias).join(', ') // Convertimos a string separado por comas
-            }));
-        }
+        //             if (!mapaMedicamentos[key]) {
+        //                 mapaMedicamentos[key] = {
+        //                     Nombre: detalle.Nombre,
+        //                     IdVias: new Set(), // Almacena las vías únicas
+        //                     IdRecetas: new Set(), // Almacena los IdReceta únicos
+        //                     Dosis: {}, // Guarda las dosis separadas por receta
+        //                     Cantidades: {} // Guarda las cantidades separadas
+        //                 };
+        //             }
+        //             // Guardamos los IDs únicos de la receta y vía
+        //             mapaMedicamentos[key].IdRecetas.add(receta.IdReceta);
+        //             mapaMedicamentos[key].IdVias.add(detalle.IdVia);
+        //             // Agregamos las dosis separadas por IdReceta
+        //             mapaMedicamentos[key].Dosis[receta.IdReceta] = detalle.DosisUnitaria;
+        //             mapaMedicamentos[key].Cantidades[receta.IdReceta] = detalle.Cantidad;
+        //         });
+        //     });
+
+        //     // Convertimos los Sets a arrays y devolvemos la lista de medicamentos
+        //     return Object.values(mapaMedicamentos).map(med => ({
+        //         ...med,
+        //         IdRecetas: Array.from(med.IdRecetas).join(', '), // Convertimos a string separado por comas
+        //         IdVias: Array.from(med.IdVias).join(', ') // Convertimos a string separado por comas
+        //     }));
+        // }
     },
+
+
+
 
     methods: {
         agregarReceta(receta) {
             this.recetasSeleccionadas.push(receta);
         },
+  
+      
+     
 
         inicializar() {
             this.modoEdicion = true; // Activa la edición
@@ -322,31 +324,23 @@ export default {
             // Forzar actualización si es necesario
             this.form.Detalles = [...this.form.Detalles];
         },
-        eliminarItem(id) {
-            if (!id) {
-                console.error("Error: ID no definido");
-                return;
+        eliminarUltimaColumnaDosis() {
+            if (this.dosisColumns.length > 1) {
+                const ultimaColumna = this.dosisColumns.length - 1; // Última columna
+                // Eliminar la última columna de la lista
+                this.dosisColumns.pop();
+                // Limpiar la última columna en cada fila
+                this.form.Detalles.forEach(item => {
+                    if (item.DosisUnitaria) {
+                        delete item.DosisUnitaria[ultimaColumna];
+                    }
+                    if (item.HorasDosis) {
+                        delete item.HorasDosis[ultimaColumna];
+                    }
+                });
+                console.log("Última columna eliminada:", this.form.Detalles);
             }
-            console.log("Eliminando item con ID:", id);
-            this.items = this.items.filter(item => item.IdItem !== id);
         },
-        // eliminarUltimaColumnaDosis() {
-        //     if (this.dosisColumns.length > 1) {
-        //         const ultimaColumna = this.dosisColumns.length - 1; // Última columna
-        //         // Eliminar la última columna de la lista
-        //         this.dosisColumns.pop();
-        //         // Limpiar la última columna en cada fila
-        //         this.form.Detalles.forEach(item => {
-        //             if (item.DosisUnitaria) {
-        //                 delete item.DosisUnitaria[ultimaColumna];
-        //             }
-        //             if (item.HorasDosis) {
-        //                 delete item.HorasDosis[ultimaColumna];
-        //             }
-        //         });
-        //         console.log("Última columna eliminada:", this.form.Detalles);
-        //     }
-        // },
         agregarColumnaDosis() {
             const nuevaColumna = this.dosisColumns.length; // Obtiene el índice de la nueva columna
             this.dosisColumns.push(nuevaColumna);
@@ -469,12 +463,27 @@ export default {
             };
             this.form.Detalles.push(med);
         },
+        // removeItem(idReceta) {
+        //     console.log("Intentando eliminar receta con ID:", idReceta);
 
-        removeItem(item) {
-            const index = this.form.Detalles.findIndex(x => x.IdItem == item.IdItem)
-            this.form.Detalles.splice(index, 1)
+        //     // Buscar el índice correcto en `form.Detalles`
+        //     const index = this.form.Detalles.findIndex(x => x.IdReceta === idReceta);
+
+        //     if (index !== -1) {
+        //         this.form.Detalles.splice(index, 1); // Eliminar la receta correcta
+        //         console.log("Receta eliminada correctamente.");
+        //     } else {
+        //         console.error("Error: No se encontró la receta con ID:", idReceta);
+        //     }
+        // },
+        removeReceta(idReceta) {
+            console.log("Intentando eliminar receta con ID:", idReceta);
+
+            // Filtra las recetas para eliminar solo la seleccionada
+            this.form.Detalles = this.form.Detalles.filter(receta => receta.IdReceta !== idReceta);
+
+            console.log("Receta eliminada correctamente. Nueva lista de recetas:", this.form.Detalles);
         },
-
         openForm({ action, item, index }) {
             console.log(" Datos recibidos en openForm:", item);
 
