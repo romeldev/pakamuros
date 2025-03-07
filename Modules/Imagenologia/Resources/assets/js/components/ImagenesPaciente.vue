@@ -43,7 +43,15 @@
                                             item-key="hash" disable-sort disable-filtering disable-pagination
                                             hide-default-footer>
                                             <template v-slot:item.datetime="{ item }">
-                                                {{ item.datetime | moment('DD/MM/YYYY HH:mm A')}}
+                                                {{ item.datetime | moment('DD/MM/YYYY HH:mm A') }}
+                                            </template>
+                                            <template v-slot:item.file_paths="{ item }">
+                                                <template v-if="Array.isArray(item.file_paths)">
+                                                    <v-btn icon small v-for="(file, i) in item.file_paths" :key="i"
+                                                        @click="openReport(file)">
+                                                        <v-icon color="error">mdi-file-pdf-box</v-icon>
+                                                    </v-btn>
+                                                </template>
                                             </template>
                                         </v-data-table>
                                         <!-- <table class="table table-sm" style="font-size: .78rem" width="100%">
@@ -99,8 +107,10 @@ export default {
         studies_select: [],
         headers: [
             { text: 'ID', value: 'id' },
+            { text: 'MOD', value: 'modality' },
             { text: 'FECHA', value: 'datetime' },
             { text: 'DESCRIPCIÓN', value: 'description' },
+            { text: 'REPORTE', value: 'file_paths' },
         ],
     }),
     computed: {
@@ -150,6 +160,10 @@ export default {
             };
             let token = JSON.stringify(payload);
             window.open('/imagenologia/imagenes?token=' + token, '_blank');
+        },
+        openReport(file) {
+            let url = "http://172.16.100.65:8181/api/dicom/report/" + file;
+            window.open(url, '_blank');
         },
         convert_into_array(data) {
             return Object.keys(data).map((key) => {
