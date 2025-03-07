@@ -23,7 +23,7 @@ class CommonController extends Controller
     {
         try {
             $pacienteId = $request->IdPaciente;
-            $url = "http://172.16.100.65:8181/api/dicom/records?patiend_id=$pacienteId";
+            $url = "http://172.16.100.65:8181/api/dicom/records?patient_id=$pacienteId";
             $response = Http::withHeaders([
                 'Accept' => 'application/json',
             ])->get($url);
