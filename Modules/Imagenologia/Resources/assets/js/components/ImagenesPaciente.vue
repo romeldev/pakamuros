@@ -42,6 +42,9 @@
                                             dense show-select v-model="studies_select" :items-per-page="-1"
                                             item-key="hash" disable-sort disable-filtering disable-pagination
                                             hide-default-footer>
+                                            <template v-slot:item.datetime="{ item }">
+                                                {{ item.datetime | moment('DD/MM/YYYY HH:mm A')}}
+                                            </template>
                                         </v-data-table>
                                         <!-- <table class="table table-sm" style="font-size: .78rem" width="100%">
                                         <tbody>
@@ -153,6 +156,8 @@ export default {
                 let temp = data[key];
                 temp.hash = key;
                 return temp;
+            }).sort((a, b) => {
+                return new Date(b.datetime) - new Date(a.datetime);
             });
         }
     },
