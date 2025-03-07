@@ -62,14 +62,14 @@
                             <td>{{ campo.nombreCampo }}</td>
                             <td v-for="(registro, index) in escala.registros" :key="index">
                             <!-- Tooltip para mostrar la descripción -->
-                            <v-tooltip bottom>
-                                <template v-slot:activator="{ on, attrs }">
-                                <span v-bind="attrs" v-on="on">
-                                    {{ obtenerValor(registro, campo.nombreCampo) }}
-                                </span>
-                                </template>
-                                <span>{{ obtenerDescripcion(registro, campo.nombreCampo) }}</span>
-                            </v-tooltip>
+                                <v-tooltip bottom>
+                                    <template v-slot:activator="{ on, attrs }">
+                                        <span v-bind="attrs" v-on="on">
+                                            {{ obtenerValor(registro, campo.nombreCampo) }}
+                                        </span>
+                                    </template>
+                                    <span>{{ obtenerDescripcion(registro, campo.nombreCampo) }}</span>
+                                </v-tooltip>
                             </td>
                         </tr>
                         <!-- Fila para el comentario de cada subescala -->
@@ -206,12 +206,12 @@ export default {
         
         obtenerValor(registro, nombreCampo) {
             const valor = registro.valores[nombreCampo];
-            return valor ? valor.split('(')[1].replace(')', '') : 'N/A'; // Extrae solo el valorItem
+            return valor ? valor.valorItem : 'N/A'; // Devuelve el valorItem
         },
-        // Método para obtener la descripción del campo
+
         obtenerDescripcion(registro, nombreCampo) {
             const valor = registro.valores[nombreCampo];
-            return valor ? valor.split('(')[0].trim() : 'N/A'; // Extrae solo la descripcionItem
+            return valor ? valor.descripcionItem : 'N/A'; // Devuelve la descripcionItem completa
         },
         // Método para obtener el puntaje total de las subescalas
         obtenerPuntajeTotal(subescalas) {
@@ -242,16 +242,19 @@ export default {
         },
         // Método para obtener los valores de los campos por registro
         obtenerValoresPorCampo(subescalas) {
-        const valores = {};
+            const valores = {};
 
-        subescalas.forEach((subescala) => {
-            subescala.camposDetalle.forEach((campo) => {
-            valores[campo.nombreCampo] = `${campo.descripcionItem} (${campo.valorItem})`;
+            subescalas.forEach((subescala) => {
+                subescala.camposDetalle.forEach((campo) => {
+                valores[campo.nombreCampo] = {
+                    descripcionItem: campo.descripcionItem, // Descripción del campo
+                    valorItem: campo.valorItem, // Valor del campo
+                };
+                });
             });
-        });
 
-        return valores;
-        },
+            return valores;
+        }
         
     },
 };
