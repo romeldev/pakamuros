@@ -83,8 +83,8 @@ class RecetaDetalle extends ModelSIGH {
     {
         return $this->belongsTo(CatalogoServicio::class, 'idItem', 'IdProducto')->withDefault();
     }
-    public function detalleDosis()
-    {
-        return $this->belongsTo(DetalleDosis::class, 'IdDetalle', 'idReceta')->withDefault();
-    }
+    // public function detalleDosis()
+    // {
+    //     return $this->belongsTo(DetalleDosis::class, 'IdDetalle', 'idReceta')->withDefault();
+    // }
 }

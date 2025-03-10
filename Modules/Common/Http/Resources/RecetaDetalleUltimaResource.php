@@ -24,6 +24,7 @@ class RecetaDetalleUltimaResource extends JsonResource
             'FechaRegistro' => $this->FechaRegistro,
             'Estado'  => $this->Estado,
             'NombreMed' =>$this->Item->Nombre ?? null,
+            'Via' =>$this->Via->Descripcion ?? null,
             
             'DetalleDosis' =>DetalleDosisResource::collection($this->detallesDosis),
 

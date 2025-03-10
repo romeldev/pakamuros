@@ -20,8 +20,6 @@
                                 <v-chip class="ml-3" color="red" text-color="white" v-if="horaFin">
                                     Hora Fin: {{ horaFin }}
                                 </v-chip>
-                                <!-- <BuscadorRecetaFarm class="ml-3"  @click:row="handleBuscar"
-                                title="NUEVO" v-if="readonly == false" ref="BuscadorServMed" /> -->
                                 <BuscadorRecetaFarm @receta-seleccionada="handleBuscar" />
 
                                 <v-btn small color="success" class="ml-3" v-if="!modoEdicion" title="Inicializar"
@@ -33,7 +31,6 @@
                                     <v-icon>mdi-stop</v-icon>Finalizar
                                 </v-btn>
                             </div>
-
                             <div class="d-flex justify-end">
                                 <v-btn small color="success" class="ml-3" icon v-if="modoEdicion"
                                     title="Agregar columna de Dosis" @click="agregarColumnaDosis">
@@ -56,7 +53,6 @@
                                         <th></th>
                                     </tr>
                                 </thead>
-
                                 <tbody v-for="(receta, recetaIndex) in form.Detalles" :key="'receta-' + recetaIndex">
                                     <!-- Encabezado de cada receta -->
                                     <tr class="bg-primary text-white">
@@ -69,53 +65,22 @@
                                             <v-icon small>mdi-delete</v-icon>
                                         </v-btn>
                                     </tr>
-
                                     <!-- Detalles de cada receta -->
                                     <tr v-for="(item, index) in receta.Detalles" :key="`med-${recetaIndex}-${index}`">
-                                        <!-- <td>
-                                        <select v-model="item.IdDiagnostico" :disabled="readonly">
-                                            <option :value="null">Select</option>
-                                            <option v-for="(x, key) in diagnosticos" :key="key"
-                                                :value="x.IdDiagnostico">{{ x.Codigo }}</option>
-                                        </select>
-                                    </td> -->
                                         <td>{{ item.Nombre }}</td>
                                         <td>{{ item.Via }}</td>
-                                        <!-- <td>
-                                        <select v-model="item.IdVia"
-                                            :disabled="item.finalizado || dosisColumns.length > 1">
-                                            <option :value="null">Select</option>
-                                            <option v-for="(x, key) in meta.vias" :key="key" :value="x.value">{{ x.text
-                                            }}</option>
-                                        </select>
-                                    </td> -->
+                             
                                         <td v-for="(col, i) in dosisColumns"
                                             :key="'dosis-' + recetaIndex + '-' + index + '-' + i">
-                                            <!-- <input v-model="item.DosisUnitaria"
-                                            :disabled="item.finalizado || i < dosisColumns.length - 1"> -->
                                             <input v-model="item.DosisUnitaria[i]"
                                                 :disabled="item.finalizado || i < dosisColumns.length - 1">
-
                                         </td>
-
-                                        <!-- 
-                                    <td>
-                                        <input type="number" v-model="item.Cantidad"
-                                            :disabled="item.finalizado || i < dosisColumns.length - 1">
-                                    </td> -->
-
                                         <td class="text-center">
                                             <v-icon @click="toggleBandera(item)" style="cursor: pointer;"
                                                 :color="item.finalizado ? 'grey' : 'red'">
                                                 mdi-flag
                                             </v-icon>
                                         </td>
-
-                                        <!-- <td class="text-center">
-                                        <v-btn @click="removeItem(item)" icon small v-if="!readonly">
-                                            <v-icon small>mdi-delete</v-icon>
-                                        </v-btn>
-                                    </td> -->
                                     </tr>
                                     <!-- Horas para cada receta -->
                                     <tr class="text-center">
@@ -133,31 +98,40 @@
                     </v-row>
                 </v-template>
                 <v-template v-else>
-    <v-row class="ma-0">
-        <v-col cols="12">
-            <h3>Datos de la Receta</h3>
-            <p><strong>ID Receta General:</strong> {{ form.data.Dosis }}</p>
-            <p><strong>ID Atención:</strong> {{ form.data.IdAtencion }}</p>
-
-            <h3>Detalles de la Receta</h3>
-            <div v-for="(receta, recetaIndex) in form.Detalles" :key="'receta-' + recetaIndex">
-                <h4>Receta ID: {{ receta.IdReceta }}</h4>
-
-                <div v-for="(item, index) in receta.DetalleCabMed" :key="`med-${recetaIndex}-${index}`">
-                    <p><strong>Medicamento:</strong> {{ item.NombreMed }}</p>
-                    <p><strong>Vía:</strong> {{ item.IdVia }}</p>
-                    
-                    <h5>Dosis</h5>
-                    <ul>
-                        <li v-for="(dosis, i) in item.DetalleDosis" :key="`dosis-${recetaIndex}-${index}-${i}`">
-                            {{ dosis.Dosis }}
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </v-col>
-    </v-row>
-</v-template>
+                    <v-row class="ma-0">
+                        <v-col cols="12" v-if="recetaData">
+                            <table class="table table-bordered table-sm" style="margin-bottom: 0px;">
+                                <thead>
+                                    <tr class="text-center">
+                                        <th>MEDICAMENTOS</th>
+                                        <th width="100">VIA</th>
+                                        <th>DOSIS </th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody v-for="detalle in recetaData.Detalles" :key="detalle.id">
+                                    <!-- Encabezado de cada receta -->
+                                    <tr class="bg-primary text-white">
+                                        <td colspan="7" class="text-center">
+                                            <strong>Receta ID:{{ detalle.IdReceta }}</strong> - Atención: {{
+                                            detalle.IdReceta }} - ID{{
+                                                detalle.IdRecetaGeneral }}
+                                        </td>
+                                    </tr>
+                                    <!-- Detalles de cada receta -->
+                                    <tr v-for="cabMed in detalle.DetalleCabMed" :key="cabMed.id">
+                                        <td>{{ cabMed.NombreMed }}</td>
+                                        <td>{{ cabMed.Via }}</td>
+                                        <!-- Mostrar dosis dinámicamente -->
+                                        <td v-for="(dosis, index) in cabMed.DetalleDosis" :key="index">
+                                            {{ dosis.Dosis }}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </v-col>
+                    </v-row>
+                </v-template>
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
@@ -168,13 +142,6 @@
                 <v-btn color="error" @click="onSubmit()" :loading="saving" v-if="action == 'delete'">Eliminar</v-btn>
             </v-card-actions>
         </v-card>
-        <!-- <DialogSync ref="prompt" width="500">
-            <template slot-scope="{ value }">
-                <v-select color v-model="value.diagnostico"
-                    :items="diagnosticos.map(x => ({ ...x, text: `${x.Codigo} - ${x.Diagnostico}`, value: x.IdDiagnostico }))"
-                    label="Seleccione un diagnostico" return-object></v-select>
-            </template>
-        </DialogSync> -->
     </v-dialog>
 </template>
 
@@ -270,10 +237,36 @@ export default {
 
     },
 
+    mounted() {
+        // Llamada a la API, pasando un objeto `item` con `IdRecetaGeneral`
+        const item = { IdRecetaGeneral: 115 };  // Solo un ejemplo
+        this.fetchRecetaData(item);
+    },
 
 
 
     methods: {
+
+        async fetchRecetaData(item) {
+        
+            try {
+                this.recetaData = null;
+                const response = await axios.get(`/common/receta-quirurgico/${item.IdRecetaGeneral}`);
+                console.log("Respuesta completa de la API:", response);
+                console.log("response.data.data:", response.data.data);
+
+                if (!response.data || !response.data.data) {
+                    console.error("Error: La API no devolvió datos válidos.");
+                    return;
+                }
+
+                this.recetaData = response.data.data;
+                console.log("Datos a asignar:", this.recetaData);
+            } catch (error) {
+                console.error("Error obteniendo la receta:", error.response?.data || error);
+            }
+        },
+
         agregarReceta(receta) {
             this.recetasSeleccionadas.push(receta);
         },
@@ -482,19 +475,6 @@ export default {
             };
             this.form.Detalles.push(med);
         },
-        // removeItem(idReceta) {
-        //     console.log("Intentando eliminar receta con ID:", idReceta);
-
-        //     // Buscar el índice correcto en `form.Detalles`
-        //     const index = this.form.Detalles.findIndex(x => x.IdReceta === idReceta);
-
-        //     if (index !== -1) {
-        //         this.form.Detalles.splice(index, 1); // Eliminar la receta correcta
-        //         console.log("Receta eliminada correctamente.");
-        //     } else {
-        //         console.error("Error: No se encontró la receta con ID:", idReceta);
-        //     }
-        // },
         removeReceta(idReceta) {
             console.log("Intentando eliminar receta con ID:", idReceta);
 
@@ -517,8 +497,8 @@ export default {
             //Restablecer valores iniciale
             this.modoEdicion = false
             this.mostrarBandera = false
-            this.horasDosis= {} 
-            this.horaFin =  null
+            this.horasDosis = {}
+            this.horaFin = null
             this.dosisColumns = [0]
             this.recetasSeleccionadas = [];
 
@@ -535,7 +515,7 @@ export default {
                     DosisUnitaria: [], // Asegurar que sea un array
                 },
             }),
-            console.log("Formulario reiniciado:", this.form);
+                console.log("Formulario reiniciado:", this.form);
 
 
             if (action == "create") {
@@ -545,19 +525,18 @@ export default {
                     ...item,
                     Detalles: Array.isArray(item.data) ? item.data : [], // Asignamos todas las recetas
                 });
-            } else {
-                this.form.fill({
-                    ...item,
-                    Detalles: Array.isArray(item.CabecerasReceta) ? item.CabecerasReceta : [], // Asignamos todas las recetas
-                });
-            }
+            } 
+            // else {
+            //     console.log("SHOWVER")
+            //     this.form.fill({
+            //         ...item,
+            //         Detalles: Array.isArray(item.DetalleCabMed) ? item.DetalleCabMed : [], // Asignamos todas las recetas
+            //     });
+            // }
 
 
             console.log(" Datos después de asignar a this.form:", this.form);
 
-            // if (!this.loadedMeta) {
-            //     this.getMeta();
-            // }
         },
 
 
@@ -585,7 +564,7 @@ export default {
                 if (this.action == 'create') {
                     this.$toast('success', 'Solicitud Registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
-                    
+
                 } else if (this.action == 'edit') {
                     this.$toast('success', 'Solicitud Actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })

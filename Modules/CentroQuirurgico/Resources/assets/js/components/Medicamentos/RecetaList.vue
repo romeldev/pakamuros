@@ -87,6 +87,7 @@ export default {
             item: null,
             loading: false,
             items: [],
+            recetaData: null,
 
             form: new Form({
                 IdRecetaGeneral: null,
@@ -94,6 +95,7 @@ export default {
                 IdReceta: null,
                 FechaRegistro: null,
                 Detalles: [] // La tabla necesita este campo para mostrar los datos
+                
             }),
             headers: [
                 { text: 'IdRecetaGeneral', value: 'IdRecetaGeneral' },
@@ -186,12 +188,14 @@ export default {
                 }
             }
             else if (action === 'show') {
-                try {
-                    if (!item || !item.IdRecetaGeneral) {
-                        console.error("Error: No se ha proporcionado una receta válida.");
-                        return;
-                    }
+                console.log("Item recibido en show:", item); // 🔹 Verificar qué llega
 
+                if (!item || !item.IdRecetaGeneral) {
+                    console.error("Error: item o IdRecetaGeneral es undefined");
+                    return;
+                }
+
+                try {
                     const response = await axios.get(`/common/receta-quirurgico/${item.IdRecetaGeneral}`);
                     console.log("Respuesta completa de la API:", response);
                     console.log("response.data.data:", response.data.data);
@@ -204,50 +208,18 @@ export default {
                     const recetaData = response.data.data;
                     console.log("Datos a asignar:", recetaData);
 
-                    // Asignar correctamente los datos a `this.form`
                     this.form = recetaData;
 
                     console.log("Form después de la asignación:", this.form);
                 } catch (error) {
                     console.error("Error obteniendo la receta:", error.response?.data || error);
-                    return; // Detener la ejecución si hay error
+                    return;
                 }
             } else {
                 item = JSON.parse(JSON.stringify(item));
             }
 
             this.$emit('click:crud', { action, item, index });
-            // else if (action === 'show') {
-            //     try {
-            //         if (!item || !item.IdRecetaGeneral) {
-            //             console.error(" Error: No se ha proporcionado una receta válida.");
-            //             return;
-            //         }
-            //         const response = await axios.get(`/common/receta-quirurgico/${item.IdRecetaGeneral}`);
-            //         console.log(" Respuesta completa de la API:", response);
-            //         console.log(" response.data.data:", response.data.data);
-
-            //         if (!response.data || !response.data.data) {
-            //             console.error(" Error: La API no devolvió datos válidos.");
-            //             return;
-            //         }
-
-            //         const recetaData = response.data.data;
-
-            //         console.log(" Datos a asignar:", recetaData);
-
-            //         //  Asignar correctamente los datos a `this.form`
-            //         item = recetaData
-            //         console.log(" Form después de la asignación:", this.form);
-            //     } catch (error) {
-            //         console.error("Error obteniendo la receta:", error.response?.data || error);
-            //         return; // Detener la ejecución si hay error
-            //     }
-            // } else {
-            //     item = JSON.parse(JSON.stringify(item));
-            // }
-
-            // this.$emit('click:crud', { action, item, index });
         },
 
         openForm(action='create', item=null, index=null) {
