@@ -26,12 +26,13 @@
 
             </td>
             <td width="70%" class="text-center border-bottom">
-                <div class="text-center">
+                <div class="text-center b">
                     <div style="font-size: 18px; font-family: 'Verdana', sans-serif; font-weight: bold;">{{ $nombre }}</div>
                     <div style="font-size: 11px; font-family: 'Verdana', sans-serif;">{{ $direccion }}</div>
                     <div style="font-size: 11px; font-family: 'Verdana', sans-serif;">TEL: {{ $telefono }}</div>
                     <div style="font-size: 11px; font-family: 'Verdana', sans-serif;">RUC: {{ $ruc }}</div>
-                    <div style="font-size: 12px; font-family: 'Verdana', sans-serif;"><b>{{ date('d-m-Y') }} - {{ date('H:i A') }}</b></div>
+                    <div style="font-size: 12px; font-family: 'Verdana', sans-serif;"><b>{{ date('d-m-Y') }} - {{ date('H:i A') }}</b>
+                    </div>
                 </div>
 
             </td>
