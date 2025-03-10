@@ -75,13 +75,15 @@
                 <tbody>
                     @foreach ($bills as $comprobante)
                         @php
-                            $subTotalGrupal += $comprobante->SubTotal;
-                            $exoneracionGrupal += $comprobante->Exoneraciones;
-                            $totalGrupal += $comprobante->Total;
+                            if ($comprobante->IdEstadoComprobante == 4) {
+                                $subTotalGrupal += $comprobante->SubTotal;
+                                $exoneracionGrupal += $comprobante->Exoneraciones;
+                                $totalGrupal += $comprobante->Total;
 
-                            $subtotal += $comprobante->SubTotal;
-                            $exoneraciones += $comprobante->Exoneraciones;
-                            $total += $comprobante->Total;
+                                $subtotal += $comprobante->SubTotal;
+                                $exoneraciones += $comprobante->Exoneraciones;
+                                $total += $comprobante->Total;
+                            }
                         @endphp
                         <tr style="{{ $comprobante->IdEstadoComprobante == 4 ? '' : 'background-color: #ffcccc ' }}">
                             <td>{{ $loop->iteration }}</td>
