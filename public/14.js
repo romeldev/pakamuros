@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[14],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue?vue&type=script&lang=js&":
@@ -442,6 +441,3 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
-=======
-(window.webpackJsonp=window.webpackJsonp||[]).push([[14],{mnRW:function(i,n,o){"use strict";o.r(n);var t={components:{AdmisionForm:o("M2UX").a},data:function(){return{}},mounted:function(){this.openAdmisionCe()},methods:{openAdmisionCe:function(){this.$refs.AdmisionForm.open({action:"create",items:{IdCita:null,IdProgramacion:66630,Fecha:"2025-01-28",HoraInicio:"08:00",HoraFin:"08:15",IdMedico:2604,IdServicio:289,IdEspecialidad:1}})},handleSignatureOk:function(i){var n=i.docs;console.log("Signature OK",n)},openFirmaDigital:function(){this.$refs.FirmaDigital.open({onSignature:!1,token:{meta:{docs:[{TipoReporte:"FORMATO_CE",IdReporte:780077,Source:"http://pakamuros.test/externa/reportes/780077/formato"}]},param:{oneByOne:!0}}})}}},e=o("KHd+"),a=Object(e.a)(t,(function(){var i=this._self._c;return i("div",{staticClass:"ma-3"},[i("v-btn",{on:{click:this.openFirmaDigital}},[this._v("Open")]),this._v(" "),i("firma-digital",{ref:"FirmaDigital",on:{"signature:ok":this.handleSignatureOk}}),this._v(" "),i("AdmisionForm",{ref:"AdmisionForm"})],1)}),[],!1,null,null,null);n.default=a.exports}}]);
->>>>>>> 4699a5554a27bd8855a1e1b593f76862ed15b275

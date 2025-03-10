@@ -129,11 +129,24 @@ class AdmisionRequest extends FormRequest
         }
 
         $servicio = Servicio::find($this->IdServicioIngreso);
-        $codigoEstabGeneral = Parametro::findKey('DATOS_GENERALES.CODIGO'); // Se agregó - Código del establecimiento general del sistema
-        $codigoEstabPaciente = $this->Filiacion['CodigoEstab'] ?? null; // Se agregó - Código del establecimiento de filiación del paciente
-       
-      //  if ($servicio) {
-            // Verificar el valor de RupturaAdscripcion
+
+         $codigoEstabGeneral = Parametro::findKey('DATOS_GENERALES.CODIGO'); // Se agregó - Código del establecimiento general del sistema
+         $codigoEstabPaciente = $this->Filiacion['CodigoEstab'] ?? null; // Se agregó - Código del establecimiento de filiación del paciente
+
+        // if ($servicio) {
+        // Verificar el valor de RupturaAdscripcion
+        // if ($servicio && $codigoEstabPaciente !== $codigoEstabGeneral) {
+        //     // Verificar el valor de RupturaAdscripcion
+        //     if ($servicio->RupturaAdscripcion == Servicio::RUPTURA_ACTIVA) {
+        //         // Reglas cuando la ruptura es activa
+        //         $rules['IdEstablecimientoOrigen'] = 'required';
+        //         $rules['NroReferenciaOrigen'] = 'required';
+        //     } elseif ($servicio->RupturaAdscripcion == Servicio::RUPTURA_INACTIVA) {
+        //         // Reglas cuando la ruptura es inactiva
+        //         unset($rules['IdEstablecimientoOrigen']);
+        //         unset($rules['NroReferenciaOrigen']);
+        //     }
+        if ($this->IdTipoFinanciamiento == TipoFinanciamiento::SIS) {  // Validar solo si el tipo de financiamiento es SIS
             if ($servicio && $codigoEstabPaciente !== $codigoEstabGeneral) {
                 // Verificar el valor de RupturaAdscripcion
                 if ($servicio->RupturaAdscripcion == Servicio::RUPTURA_ACTIVA) {
@@ -145,6 +158,7 @@ class AdmisionRequest extends FormRequest
                     unset($rules['IdEstablecimientoOrigen']);
                     unset($rules['NroReferenciaOrigen']);
                 }
+            }
 
             // Verificar el valor de SincronizaLab
             if ($servicio->SincronizaLab == 1) {
