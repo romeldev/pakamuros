@@ -186959,11 +186959,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'ID',
         value: 'id'
       }, {
+        text: 'MOD',
+        value: 'modality'
+      }, {
         text: 'FECHA',
         value: 'datetime'
       }, {
         text: 'DESCRIPCIÓN',
         value: 'description'
+      }, {
+        text: 'REPORTE',
+        value: 'file_paths'
       }]
     };
   },
@@ -187054,11 +187060,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var token = JSON.stringify(payload);
       window.open('/imagenologia/imagenes?token=' + token, '_blank');
     },
+    openReport: function openReport(file) {
+      var url = "http://172.16.100.65:8181/api/dicom/report/" + file;
+      window.open(url, '_blank');
+    },
     convert_into_array: function convert_into_array(data) {
       return Object.keys(data).map(function (key) {
         var temp = data[key];
         temp.hash = key;
         return temp;
+      }).sort(function (a, b) {
+        return new Date(b.datetime) - new Date(a.datetime);
       });
     }
   }
@@ -366850,6 +366862,36 @@ var render = function render() {
         "disable-pagination": "",
         "hide-default-footer": ""
       },
+      scopedSlots: _vm._u([{
+        key: "item.datetime",
+        fn: function fn(_ref) {
+          var item = _ref.item;
+          return [_vm._v("\n                                            " + _vm._s(_vm._f("moment")(item.datetime, "DD/MM/YYYY HH:mm A")) + "\n                                        ")];
+        }
+      }, {
+        key: "item.file_paths",
+        fn: function fn(_ref2) {
+          var item = _ref2.item;
+          return [Array.isArray(item.file_paths) ? _vm._l(item.file_paths, function (file, i) {
+            return _c("v-btn", {
+              key: i,
+              attrs: {
+                icon: "",
+                small: ""
+              },
+              on: {
+                click: function click($event) {
+                  return _vm.openReport(file);
+                }
+              }
+            }, [_c("v-icon", {
+              attrs: {
+                color: "error"
+              }
+            }, [_vm._v("mdi-file-pdf-box")])], 1);
+          }) : _vm._e()];
+        }
+      }], null, true),
       model: {
         value: _vm.studies_select,
         callback: function callback($$v) {
