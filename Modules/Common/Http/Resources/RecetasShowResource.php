@@ -23,8 +23,8 @@ class RecetasShowResource extends JsonResource
             'CabecerasReceta' => $this->whenLoaded('CabecerasReceta', function () {
                 return $this->CabecerasReceta->map(function ($cabecera) {
                     return [
-                        'IdReceta' => $cabecera->IdReceta,
-                        'IdRecetaGeneral' => $cabecera->IdRecetaGeneral,
+                      //  'IdReceta' => $cabecera->IdReceta,
+                        //'IdRecetaGeneral' => $cabecera->IdRecetaGeneral,
                         'Detalles' => $cabecera->relationLoaded('detalles') 
                             ? $cabecera->detalles->map(function ($detalle) {
                                 return [

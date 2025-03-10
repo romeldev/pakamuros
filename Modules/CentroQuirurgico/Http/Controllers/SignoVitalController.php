@@ -142,4 +142,29 @@ class SignoVitalController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+    public function obtenerHistorialAgrupado($idAtencion)
+    {
+        // Obtener los signos vitales de la atención específica
+        $signosVitales = SignoVital::where('IdAtencion', $idAtencion)->get();
+
+        // Transformar datos usando el Resource
+        $datosTransformados = SignoVitalResource::collection($signosVitales)->toArray(request());
+
+        // Agrupar por cada campo
+        $datosAgrupados = [];
+        foreach ($datosTransformados as $registro) {
+            foreach ($registro as $key => $value) {
+                if (!isset($datosAgrupados[$key])) {
+                    $datosAgrupados[$key] = [];
+                }
+                if (!is_null($value)) {
+                    $datosAgrupados[$key][] = $value;
+                }
+            }
+        }
+
+        return response()->json($datosAgrupados);
+    }
+
+
 }

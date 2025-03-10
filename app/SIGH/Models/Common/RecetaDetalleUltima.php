@@ -45,6 +45,10 @@ class RecetaDetalleUltima extends ModelBase {
     {
         return $this->belongsTo(CatalogoBienInsumo::class, 'IdItem', 'IdProducto');
     }
-
+    public function detallesDosis()
+    {
+        return $this->hasMany(DetalleDosis::class, 'idRecetaDetalleUlima', 'id');
+    }
+  
    
 }

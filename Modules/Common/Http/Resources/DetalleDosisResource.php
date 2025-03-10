@@ -15,7 +15,7 @@ class DetalleDosisResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdDetalleDosis' => $this->IdDetalleDosis,
+            'IdDetalleDOsis' => $this->IdDetalleDOsis,
             'idRecetaDetalleUlima' => $this->idRecetaDetalleUlima,
             'Dosis' => $this->Dosis,
             'FechaRegistro' => $this->FechaRegistro,

@@ -32,7 +32,7 @@ class RecetaFarmResource extends JsonResource
             'PuntoCarga' => $this->PuntoCarga->Descripcion,
             'RecetaInterna' => $this->RecetaInterna,
 
-            'Detalles' => $this->Detalles->map(function($detalle){
+            'Detalles' => $this->Detalles->map(function ($detalle) {
                 return [
                     'IdItem' => $detalle->idItem,
                     'Cantidad' => $detalle->CantidadPedida,
@@ -54,7 +54,11 @@ class RecetaFarmResource extends JsonResource
                     // 'Diagnostico' => $detalle->diagnostico->Descripcion,
 
                     'TipoProducto' => $detalle->Item->TipoProducto,
-                    'DosisUnitaria' => $detalle->DosisUnitaria,
+                    // 'DosisUnitaria' => $detalle->DosisUnitaria,
+                    'DosisUnitaria' => is_string($detalle->DosisUnitaria)
+                        ? array_map('trim', explode(',', $detalle->DosisUnitaria))
+                        : ($detalle->DosisUnitaria ?? []),
+
                     'UnidadMedida' => $detalle->UnidadMedida,
                     'DuracionTratamiento' => $detalle->DuracionTratamiento,
                     'Indicacion' => $detalle->IndicacionEvo

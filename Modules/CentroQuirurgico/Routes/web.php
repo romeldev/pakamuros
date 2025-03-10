@@ -94,6 +94,8 @@ Route::prefix('cqx')->group(function () {
     
 
     Route::get('grafica-sv', 'ReporteAnestesiologoController@graficaSv');
+    Route::get('grafica/{idAtencion}', 'SignoVitalController@obtenerHistorialAgrupado');
+
 
     Route::apiResource('programaciones', 'ProgramacionController')->parameters([
         'programaciones' => 'programacion'

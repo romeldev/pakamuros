@@ -22,6 +22,9 @@
                 <v-icon left>mdi-timer</v-icon>
                 {{ tiempoTranscurrido }}
             </v-chip>
+            <Grafica ref="Grafica"    :IdAtencion="IdAtencion"
+            :Atencion="Atencion"/>
+
             <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')">
                 <v-icon small left>mdi-plus</v-icon> Nuevo
             </v-btn>
@@ -74,6 +77,7 @@
 <script>
 //import SignosVitalesGrafica from './SignosVitalesGrafica.vue'
 import SignosVitalesGrafica from './SignosVitalesGrafica.vue'
+import Grafica from './Grafica.vue'
 import {mapState} from 'vuex'
 export default {
     props: {
@@ -85,6 +89,7 @@ export default {
 
     components: {
         SignosVitalesGrafica,
+        Grafica
     },
 
     data() {

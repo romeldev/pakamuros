@@ -10,144 +10,171 @@
                 </v-btn>
             </v-card-title>
             <v-card-text class="pa-0">
-                <v-row class="ma-0">
-                    <v-col cols="12">
-                        <div class="d-flex justify-end">
-                            <v-chip class="ml-3" color="orange" text-color="white" v-if="horasDosis[0]">
-                                Hora Inicio: {{ horasDosis[0] }}
-                            </v-chip>
-                            <v-chip class="ml-3" color="red" text-color="white" v-if="horaFin">
-                                Hora Fin: {{ horaFin }}
-                            </v-chip>
-                            <!-- <BuscadorRecetaFarm class="ml-3"  @click:row="handleBuscar"
+                <v-template v-if="action == 'create'">
+                    <v-row class="ma-0">
+                        <v-col cols="12">
+                            <div class="d-flex justify-end">
+                                <v-chip class="ml-3" color="orange" text-color="white" v-if="horasDosis[0]">
+                                    Hora Inicio: {{ horasDosis[0] }}
+                                </v-chip>
+                                <v-chip class="ml-3" color="red" text-color="white" v-if="horaFin">
+                                    Hora Fin: {{ horaFin }}
+                                </v-chip>
+                                <!-- <BuscadorRecetaFarm class="ml-3"  @click:row="handleBuscar"
                                 title="NUEVO" v-if="readonly == false" ref="BuscadorServMed" /> -->
-                            <BuscadorRecetaFarm @receta-seleccionada="handleBuscar" />
+                                <BuscadorRecetaFarm @receta-seleccionada="handleBuscar" />
 
-                            <v-btn small color="success" class="ml-3" v-if="!modoEdicion" title="Inicializar"
-                                @click="inicializar">
-                                <v-icon>mdi-play</v-icon>Inicializar
-                            </v-btn>
-                            <v-btn small color="error" class="ml-3" v-if="modoEdicion" title="Finalizar"
-                                @click="finalizar">
-                                <v-icon>mdi-stop</v-icon>Finalizar
-                            </v-btn>
-                        </div>
+                                <v-btn small color="success" class="ml-3" v-if="!modoEdicion" title="Inicializar"
+                                    @click="inicializar">
+                                    <v-icon>mdi-play</v-icon>Inicializar
+                                </v-btn>
+                                <v-btn small color="error" class="ml-3" v-if="modoEdicion" title="Finalizar"
+                                    @click="finalizar">
+                                    <v-icon>mdi-stop</v-icon>Finalizar
+                                </v-btn>
+                            </div>
 
-                        <div class="d-flex justify-end">
-                            <v-btn small color="success" class="ml-3" icon v-if="modoEdicion"
-                                title="Agregar columna de Dosis" @click="agregarColumnaDosis">
-                                <v-icon>mdi-plus</v-icon>
-                            </v-btn>
-                        </div>
-                        <table class="table table-bordered table-sm" style="margin-bottom: 0px;">
-                            <thead>
-                                <tr class="text-center">
-                                    <th>MEDICAMENTOS</th>
-                                    <th width="100">VIA</th>
-                                    <th v-for="(col, index) in dosisColumns" :key="'dosis-header-' + index">
-                                        DOSIS {{ index + 1 }}
-                                        <button v-if="index === dosisColumns.length - 1 && dosisColumns.length > 1"
-                                            @click="eliminarUltimaColumnaDosis"
-                                            style="margin-left: 5px; cursor: pointer; background: none; border: none; color: red;">
-                                            🗑️
-                                        </button>
-                                    </th>
-                                    <th></th>
-                                </tr>
-                            </thead>
+                            <div class="d-flex justify-end">
+                                <v-btn small color="success" class="ml-3" icon v-if="modoEdicion"
+                                    title="Agregar columna de Dosis" @click="agregarColumnaDosis">
+                                    <v-icon>mdi-plus</v-icon>
+                                </v-btn>
+                            </div>
+                            <table class="table table-bordered table-sm" style="margin-bottom: 0px;">
+                                <thead>
+                                    <tr class="text-center">
+                                        <th>MEDICAMENTOS</th>
+                                        <th width="100">VIA</th>
+                                        <th v-for="(col, index) in dosisColumns" :key="'dosis-header-' + index">
+                                            DOSIS {{ index + 1 }}
+                                            <button v-if="index === dosisColumns.length - 1 && dosisColumns.length > 1"
+                                                @click="eliminarUltimaColumnaDosis"
+                                                style="margin-left: 5px; cursor: pointer; background: none; border: none; color: red;">
+                                                🗑️
+                                            </button>
+                                        </th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
 
-                            <tbody v-for="(receta, recetaIndex) in form.Detalles" :key="'receta-' + recetaIndex">
-                                <!-- Encabezado de cada receta -->
-                                <tr class="bg-primary text-white">
-                                    <td colspan="7" class="text-center">
-                                        <strong>Receta ID: {{ receta.IdReceta }}</strong> - Atención: {{
-                                        receta.IdAtencion }}
+                                <tbody v-for="(receta, recetaIndex) in form.Detalles" :key="'receta-' + recetaIndex">
+                                    <!-- Encabezado de cada receta -->
+                                    <tr class="bg-primary text-white">
+                                        <td colspan="7" class="text-center">
+                                            <strong>Receta ID: {{ receta.IdReceta }}</strong> - Atención: {{
+                                            receta.IdAtencion }}
 
-                                    </td>
-                                    <v-btn @click="removeReceta(receta.IdReceta)" icon small v-if="!readonly">
-                                        <v-icon small>mdi-delete</v-icon>
-                                    </v-btn>
-                                </tr>
+                                        </td>
+                                        <v-btn @click="removeReceta(receta.IdReceta)" icon small v-if="!readonly">
+                                            <v-icon small>mdi-delete</v-icon>
+                                        </v-btn>
+                                    </tr>
 
-
-                                <!-- Detalles de cada receta -->
-                                <tr v-for="(item, index) in receta.Detalles" :key="`med-${recetaIndex}-${index}`">
-                                    <!-- <td>
+                                    <!-- Detalles de cada receta -->
+                                    <tr v-for="(item, index) in receta.Detalles" :key="`med-${recetaIndex}-${index}`">
+                                        <!-- <td>
                                         <select v-model="item.IdDiagnostico" :disabled="readonly">
                                             <option :value="null">Select</option>
                                             <option v-for="(x, key) in diagnosticos" :key="key"
                                                 :value="x.IdDiagnostico">{{ x.Codigo }}</option>
                                         </select>
                                     </td> -->
-
-                                    <td>{{ item.Nombre }}</td>
-                                    <td>
+                                        <td>{{ item.Nombre }}</td>
+                                        <td>{{ item.Via }}</td>
+                                        <!-- <td>
                                         <select v-model="item.IdVia"
                                             :disabled="item.finalizado || dosisColumns.length > 1">
                                             <option :value="null">Select</option>
                                             <option v-for="(x, key) in meta.vias" :key="key" :value="x.value">{{ x.text
-                                                }}</option>
+                                            }}</option>
                                         </select>
-                                    </td>
+                                    </td> -->
+                                        <td v-for="(col, i) in dosisColumns"
+                                            :key="'dosis-' + recetaIndex + '-' + index + '-' + i">
+                                            <!-- <input v-model="item.DosisUnitaria"
+                                            :disabled="item.finalizado || i < dosisColumns.length - 1"> -->
+                                            <input v-model="item.DosisUnitaria[i]"
+                                                :disabled="item.finalizado || i < dosisColumns.length - 1">
 
-                                     <td v-for="(col, i) in dosisColumns"
-                                        :key="'dosis-' + recetaIndex + '-' + index + '-' + i">
-                                        <input v-model="item.DosisUnitaria[col]"
-                                            :disabled="item.finalizado || i < dosisColumns.length - 1">
-                                    </td>   
-          
-        
-  
+                                        </td>
 
-
-                                    <!-- 
+                                        <!-- 
                                     <td>
                                         <input type="number" v-model="item.Cantidad"
                                             :disabled="item.finalizado || i < dosisColumns.length - 1">
                                     </td> -->
 
-                                    <td class="text-center">
-                                        <v-icon @click="toggleBandera(item)" style="cursor: pointer;"
-                                            :color="item.finalizado ? 'grey' : 'red'">
-                                            mdi-flag
-                                        </v-icon>
-                                    </td>
+                                        <td class="text-center">
+                                            <v-icon @click="toggleBandera(item)" style="cursor: pointer;"
+                                                :color="item.finalizado ? 'grey' : 'red'">
+                                                mdi-flag
+                                            </v-icon>
+                                        </td>
 
-                                    <!-- <td class="text-center">
+                                        <!-- <td class="text-center">
                                         <v-btn @click="removeItem(item)" icon small v-if="!readonly">
                                             <v-icon small>mdi-delete</v-icon>
                                         </v-btn>
                                     </td> -->
-                                </tr>
-                                <!-- Horas para cada receta -->
-                                <tr class="text-center">
-                                    <td colspan="3"><strong>Horas</strong></td>
-                                    <td v-for="(col, index) in dosisColumns" :key="'hora-' + recetaIndex + '-' + index">
-                                        {{ horasDosis[col] || '--:--' }}
-                                    </td>
-                                    <td></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <error-message :message="form.errors.get('Detalles')" class="ml-3"></error-message>
-                    </v-col>
-                </v-row>
+                                    </tr>
+                                    <!-- Horas para cada receta -->
+                                    <tr class="text-center">
+                                        <td colspan="2"><strong>Horas</strong></td>
+                                        <td v-for="(col, index) in dosisColumns"
+                                            :key="'hora-' + recetaIndex + '-' + index">
+                                            {{ horasDosis[col] || '--:--' }}
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <error-message :message="form.errors.get('Detalles')" class="ml-3"></error-message>
+                        </v-col>
+                    </v-row>
+                </v-template>
+                <v-template v-else>
+    <v-row class="ma-0">
+        <v-col cols="12">
+            <h3>Datos de la Receta</h3>
+            <p><strong>ID Receta General:</strong> {{ form.data.Dosis }}</p>
+            <p><strong>ID Atención:</strong> {{ form.data.IdAtencion }}</p>
+
+            <h3>Detalles de la Receta</h3>
+            <div v-for="(receta, recetaIndex) in form.Detalles" :key="'receta-' + recetaIndex">
+                <h4>Receta ID: {{ receta.IdReceta }}</h4>
+
+                <div v-for="(item, index) in receta.DetalleCabMed" :key="`med-${recetaIndex}-${index}`">
+                    <p><strong>Medicamento:</strong> {{ item.NombreMed }}</p>
+                    <p><strong>Vía:</strong> {{ item.IdVia }}</p>
+                    
+                    <h5>Dosis</h5>
+                    <ul>
+                        <li v-for="(dosis, i) in item.DetalleDosis" :key="`dosis-${recetaIndex}-${index}-${i}`">
+                            {{ dosis.Dosis }}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </v-col>
+    </v-row>
+</v-template>
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
+                <!--  -->
                 <v-btn color="primary" @click="onSubmit()" :loading="saving" :disabled="modoEdicion"
                     v-if="action == 'create'">Crear</v-btn>
                 <v-btn color="success" @click="onSubmit()" :loading="saving" v-if="action == 'edit'">Modificar</v-btn>
                 <v-btn color="error" @click="onSubmit()" :loading="saving" v-if="action == 'delete'">Eliminar</v-btn>
             </v-card-actions>
         </v-card>
-        <DialogSync ref="prompt" width="500">
+        <!-- <DialogSync ref="prompt" width="500">
             <template slot-scope="{ value }">
                 <v-select color v-model="value.diagnostico"
                     :items="diagnosticos.map(x => ({ ...x, text: `${x.Codigo} - ${x.Diagnostico}`, value: x.IdDiagnostico }))"
                     label="Seleccione un diagnostico" return-object></v-select>
             </template>
-        </DialogSync>
+        </DialogSync> -->
     </v-dialog>
 </template>
 
@@ -183,7 +210,7 @@ export default {
             modoEdicion: false, // Controla el estado de los botones
             mostrarBandera: false, // Controla si las banderas deben aparecer o no
             horasDosis: {}, // Almacena las horas por cada columna de dosis
-            DosisUnitaria: false,
+            DosisUnitaria: [],
             Dosis: false,
             mostrarBanderas: {},
             ultimaColumnaActiva: 0, // 🔹 Almacena la última columna agregada
@@ -200,9 +227,11 @@ export default {
                 IdAtencion: null,
                 nombre: null,
                 IdVia: null,
-                Detalles: [],
+                Detalles: {
+                    DosisUnitaria: [], // Asegurar que sea un array
+                },
             }),
-            
+
 
             index: null,
             action: null,
@@ -225,7 +254,7 @@ export default {
             metaLoaded: false,
         }
     },
-  
+
     computed: {
         ...mapState({
             puntosOrdenesMedicas: (state) => state.repo.maestras.puntosOrdenesMedicas,
@@ -237,41 +266,8 @@ export default {
         readonly() {
             return ['delete', 'show'].includes(this.action)
         },
-   
 
-        // medicamentosUnificados() {
-        //     let mapaMedicamentos = {};
 
-        //     // Recorremos todas las recetas y sus detalles
-        //     this.form.Detalles.forEach(receta => {
-        //         receta.Detalles.forEach(detalle => {
-        //             let key = detalle.Nombre; // Clave única para agrupar
-
-        //             if (!mapaMedicamentos[key]) {
-        //                 mapaMedicamentos[key] = {
-        //                     Nombre: detalle.Nombre,
-        //                     IdVias: new Set(), // Almacena las vías únicas
-        //                     IdRecetas: new Set(), // Almacena los IdReceta únicos
-        //                     Dosis: {}, // Guarda las dosis separadas por receta
-        //                     Cantidades: {} // Guarda las cantidades separadas
-        //                 };
-        //             }
-        //             // Guardamos los IDs únicos de la receta y vía
-        //             mapaMedicamentos[key].IdRecetas.add(receta.IdReceta);
-        //             mapaMedicamentos[key].IdVias.add(detalle.IdVia);
-        //             // Agregamos las dosis separadas por IdReceta
-        //             mapaMedicamentos[key].Dosis[receta.IdReceta] = detalle.DosisUnitaria;
-        //             mapaMedicamentos[key].Cantidades[receta.IdReceta] = detalle.Cantidad;
-        //         });
-        //     });
-
-        //     // Convertimos los Sets a arrays y devolvemos la lista de medicamentos
-        //     return Object.values(mapaMedicamentos).map(med => ({
-        //         ...med,
-        //         IdRecetas: Array.from(med.IdRecetas).join(', '), // Convertimos a string separado por comas
-        //         IdVias: Array.from(med.IdVias).join(', ') // Convertimos a string separado por comas
-        //     }));
-        // }
     },
 
 
@@ -281,12 +277,13 @@ export default {
         agregarReceta(receta) {
             this.recetasSeleccionadas.push(receta);
         },
-  
-      
-     
+
+
+
 
         inicializar() {
-            this.modoEdicion = true; // Activa la edición
+            this.modoEdicion = true; // Desactiva la edición
+
             this.mostrarBandera = true; // Muestra las banderas
             const horaActual = new Date().toLocaleTimeString(); // Obtener la hora actual
             this.horasDosis[0] = horaActual; // Guardar la hora en la estructura visual
@@ -305,7 +302,7 @@ export default {
         iniciarCronometro() {
             this.timer = setInterval(() => {
                 this.agregarColumnaDosis(); // Duplicar la columna de dosis cada minuto
-            }, 30000); // 60000 ms = 1 minuto
+            }, 120000); // 60000 ms = 1 minuto
         },
         finalizar() {
             this.modoEdicion = false; // Desactiva la edición
@@ -342,34 +339,55 @@ export default {
             }
         },
         agregarColumnaDosis() {
-            const nuevaColumna = this.dosisColumns.length; // Obtiene el índice de la nueva columna
+            const nuevaColumna = this.dosisColumns.length; // Índice de la nueva columna
             this.dosisColumns.push(nuevaColumna);
-            this.ultimaColumnaActiva = nuevaColumna; // se agrego - Actualiza la última columna
-            const horaActual = new Date().toLocaleTimeString(); // Obtener la hora actual
-            this.horasDosis[nuevaColumna] = horaActual;
-            this.form.Detalles.forEach(item => {
-                if (!item.finalizado) { // Solo modificar si no está finalizado
-                    if (!item.DosisUnitaria) {
-                        item.DosisUnitaria = {};
-                    }
-                    if (!item.HorasDosis) {
-                        item.HorasDosis = {};
-                    }
-                    // Solo agregar la hora si no existe en la columna nueva
-                    if (!item.HorasDosis[nuevaColumna]) {
-                        item.HorasDosis[nuevaColumna] = horaActual;
-                    }
+            this.ultimaColumnaActiva = nuevaColumna;
+            const horaActual = new Date().toLocaleTimeString();
+            this.$set(this.horasDosis, nuevaColumna, horaActual);
 
-                    // Inicializar la dosis en la nueva columna (si es necesario)
-                    if (!item.DosisUnitaria[nuevaColumna]) {
-                        item.DosisUnitaria[nuevaColumna] = "";
+            console.log("Detalles antes de modificar:", JSON.stringify(this.form.Detalles, null, 2));
+
+            this.form.Detalles.forEach((receta, recetaIndex) => {
+                receta.Detalles.forEach((item, itemIndex) => {
+                    if (!item.finalizado) {
+                        // Asegurar que `DosisUnitaria` es un array y que tenga espacio suficiente
+                        if (!Array.isArray(item.DosisUnitaria)) {
+                            this.$set(item, "DosisUnitaria", []);
+                        }
+
+                        // Expandir `DosisUnitaria` para que tenga la misma longitud que `dosisColumns`
+                        while (item.DosisUnitaria.length < this.dosisColumns.length) {
+                            item.DosisUnitaria.push(""); // Rellenar con valores vacíos si es necesario
+                        }
+
+                        // Asegurar que `HorasDosis` es un objeto
+                        if (!item.HorasDosis || typeof item.HorasDosis !== "object") {
+                            this.$set(item, "HorasDosis", {});
+                        }
+
+                        // Obtener la última columna existente
+                        const ultimaColumna = this.dosisColumns.length - 2;
+                        let ultimaDosis = item.DosisUnitaria[ultimaColumna] !== undefined
+                            ? item.DosisUnitaria[ultimaColumna]
+                            : "";
+
+                        // Asignar el nuevo valor
+                        this.$set(item.DosisUnitaria, nuevaColumna, ultimaDosis);
+                        this.$set(item.HorasDosis, nuevaColumna, horaActual);
+
+                        console.log(`Receta ${recetaIndex} - Medicamento ${itemIndex}`);
+                        console.log("DosisUnitaria después de modificar:", JSON.stringify(item.DosisUnitaria, null, 2));
+                        console.log("HorasDosis después de modificar:", JSON.stringify(item.HorasDosis, null, 2));
                     }
-                    item.DosisUnitaria[nuevaColumna] = "";
-                }
+                });
             });
 
-            console.log("Dosis y horas después de agregar:", this.form.Detalles);
+            console.log("Dosis y horas después de agregar:", JSON.stringify(this.form.Detalles, null, 2));
         },
+
+
+
+
         realIndex(IdItem) {
             return this.form.Detalles.findIndex(x => x.IdItem == IdItem)
         },
@@ -443,6 +461,7 @@ export default {
         },
 
         addItem(idReceta, Nombre) {
+
             const dosisUnitaria = {};
             const horasDosis = {};
             // Generar dosis vacías y registrar la hora correspondiente si existe una dosis
@@ -495,23 +514,50 @@ export default {
             this.index = index;
 
 
-            if(action=="create"){
+            //Restablecer valores iniciale
+            this.modoEdicion = false
+            this.mostrarBandera = false
+            this.horasDosis= {} 
+            this.horaFin =  null
+            this.dosisColumns = [0]
+            this.recetasSeleccionadas = [];
+
+            this.form = new Form({
+                IdReceta: null,
+                idRecetaGeneral: null,
+                Fecha: null,
+                IdEstado: 1,
+                IdCuenta: null,
+                IdAtencion: null,
+                nombre: null,
+                IdVia: null,
+                Detalles: {
+                    DosisUnitaria: [], // Asegurar que sea un array
+                },
+            }),
+            console.log("Formulario reiniciado:", this.form);
+
+
+            if (action == "create") {
                 // Si item tiene un array `data`, asignamos todas las recetas a Detalles
+                console.log("detalles")
                 this.form.fill({
                     ...item,
                     Detalles: Array.isArray(item.data) ? item.data : [], // Asignamos todas las recetas
                 });
-            }else{
+            } else {
                 this.form.fill({
                     ...item,
                     Detalles: Array.isArray(item.CabecerasReceta) ? item.CabecerasReceta : [], // Asignamos todas las recetas
-                });  
+                });
             }
+
+
             console.log(" Datos después de asignar a this.form:", this.form);
 
-            if (!this.loadedMeta) {
-                this.getMeta();
-            }
+            // if (!this.loadedMeta) {
+            //     this.getMeta();
+            // }
         },
 
 
@@ -539,6 +585,7 @@ export default {
                 if (this.action == 'create') {
                     this.$toast('success', 'Solicitud Registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
+                    
                 } else if (this.action == 'edit') {
                     this.$toast('success', 'Solicitud Actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
@@ -561,7 +608,6 @@ export default {
                     service: 'getMetaFormRecetas',
                 }
                 const { data } = await this.form.get('/common', { params })
-                console.log(this.form.Detalles); // Verificar si llegan todas las dosis
                 this.meta = data
                 this.loadedMeta = true
             } catch (error) {

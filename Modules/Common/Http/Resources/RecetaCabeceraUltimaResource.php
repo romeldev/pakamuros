@@ -14,11 +14,13 @@ class RecetaCabeceraUltimaResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'idRecetaGeneral' => $this->idRecetaGeneral,
-            'idAtencion' => $this->idAtencion,
+            'id' => $this->id,
+            'IdReceta' => $this->IdReceta,
+            'IdRecetaGeneral' => $this->IdRecetaGeneral,
             'FechaRegistro' => $this->FechaRegistro,
+            'DetalleCabMed' =>RecetaDetalleUltimaResource::collection($this->detalles),
+            
         
-            'detalles' => RecetaDetalleUltimaResource::collection($this->whenLoaded('detalles'))
         ];
     }
 }

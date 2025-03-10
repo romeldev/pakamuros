@@ -1,0 +1,42 @@
+<?php
+
+namespace App\SIGH\Models\Common;
+
+use App\Models\ModelBase;
+use Awobaz\Compoships\Compoships;
+use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+
+class DetalleDosis extends ModelBase {
+
+    use Compoships;
+
+    protected $table = 'cqx_DetalleDosis';
+
+    protected $primaryKey = 'IdDetalleDOsis';
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'Dosis',       
+        'FechaRegistro',
+        'Estado',
+        'IdItem',
+        'idRecetaDetalleUlima',
+        'IdVia'
+        
+    ];
+
+    protected $casts = [
+        'IdDetalleDOsis' => 'integer',
+        'IdItem' => 'integer',
+        'IdVia' => 'integer',
+       'idRecetaDetalleUlima' => 'integer'
+        
+    ];
+
+
+
+   
+}

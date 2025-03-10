@@ -17,18 +17,20 @@ class RecetaDetalleUltimaResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'IdReceta' => $this->IdReceta ?? null,
             'DosisUnitaria' => $this->DosisUnitaria,
             'IdVia'  => $this->IdVia,
             'IdItem'  => $this->IdItem,
             'FechaRegistro' => $this->FechaRegistro,
             'Estado'  => $this->Estado,
+            'NombreMed' =>$this->Item->Nombre ?? null,
+            
+            'DetalleDosis' =>DetalleDosisResource::collection($this->detallesDosis),
 
-            'Item' => $this->Item->map(function($item){
-                return [
-                    'IdItem' => $item->Nombre,
-                  
-                ];
-            }),
+
+        
+
+  
            
         ];
     }

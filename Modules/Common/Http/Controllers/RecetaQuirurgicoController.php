@@ -58,33 +58,56 @@ class RecetaQuirurgicoController extends Controller
     public function store(Request $request)
     {
        // dd($request->all()); // Verifica la estructura exacta que estás recibiendo
-    
+
         $receta = RecetaGeneral::create([
             'IdAtencion' => $request->IdAtencion,
             'FechaRegistro' => $request->Fecha
         ]);
-    
+        // ---> 01
+
+
         // Guardar los detalles de la receta
         foreach ($request->Detalles as $detalle) {
             $recetaDetalle = RecetaCabeceraUltima::create([
                 'IdRecetaGeneral' => $receta->IdRecetaGeneral,
                 'IdReceta' => $detalle['IdReceta'],
-             //   'DosisUnitaria' => $detalle['DosisUnitaria']
+                //   'DosisUnitaria' => $detalle['DosisUnitaria']
             ]);
-    
+
+
             // Guardar los detalles de la dosis
             if (isset($detalle['Detalles'])) {
                 foreach ($detalle['Detalles'] as $dosis) {
-                    RecetaDetalleUltima::create([
+
+ 
+                    $recetaDetalleUltima = RecetaDetalleUltima::create([
                         'idRecetaDetalleUlima' => $recetaDetalle->id,
-                         'DosisUnitaria' => $dosis['DosisUnitaria'],
-                         'IdReceta' => $detalle['IdReceta'], // Clave foránea correcta
-                         'IdItem' => $dosis['IdItem'],
-                         'FechaRegistro' => $request->Fecha
-                      /*  'FechaRegistro' => now(),
-                        'Estado' => 1,
-                        'IdItem' => $dosis['IdItem'] */
+                        'DosisUnitaria' => array_sum($dosis['DosisUnitaria']),
+                        'IdReceta' => $detalle['IdReceta'],
+                        'IdItem' => $dosis['IdItem'],
+                        'FechaRegistro' => $request->Fecha
                     ]);
+
+                    // foreach ($dosis['DosisUnitaria'] as $key => $value) {
+    
+                    //     DetalleDosis::create([
+                    //         'IdDetalleDOsis' => $recetaDetalle->id,
+
+                    //             'Dosis' => $value,
+                    //             'IdItem' => $dosis['IdItem'],
+                    //     ]);
+                    foreach ($dosis['DosisUnitaria'] as $key => $value) {
+                        DetalleDosis::create([
+                            'Dosis' => $value,
+                            'IdItem' => $dosis['IdItem'],
+                            'idRecetaDetalleUlima' => $recetaDetalleUltima->id, // Asignar la clave foránea
+                            'FechaRegistro' => $request->Fecha,
+                            'Estado' => 1, // Asignar un estado por defecto si es necesario
+                            'IdVia' => $dosis['IdVia'] ?? null, // Asignar IdVia si está presente
+                        ]);
+                    }
+
+                     
                 }
             }
         }
@@ -109,11 +132,11 @@ class RecetaQuirurgicoController extends Controller
 
     public function show(RecetaGeneral $recetaQuirurgico)
     {
-        $recetaQuirurgico->load('CabecerasReceta.detalles'); // Carga todas las relaciones necesarias
-        return new RecetasShowResource($recetaQuirurgico);
-    }
+        $recetaQuirurgico->load('CabecerasReceta.detalles.detallesDosis');
     
-
+       // dd($recetaQuirurgico->toArray()); // Verifica si "detallesDosis" aparece en la salida
+        return new RecetaGeneralResource($recetaQuirurgico);
+    }
     public function destroy(RecetaFarm $recetaFarm)
     {
         DB::connection('sigh')->beginTransaction();
