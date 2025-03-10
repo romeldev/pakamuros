@@ -20,7 +20,7 @@ class HisPrecioResource extends JsonResource
             'idProducto' => $this->idProducto,
             'fecha' => $this->fecha,
             'PrecioCompra' => $this->PrecioCompra,
-            'PrecioCompra' => $this->PrecioCompra,
+          //  'PrecioCompra' => $this->PrecioCompra,
             'PrecioDistribucion' => $this->PrecioDistribucion,
             'PrecioVenta' => $this->PrecioVenta,
             'PrecioDonacion' => $this->PrecioDonacion,

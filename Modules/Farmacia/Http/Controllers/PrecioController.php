@@ -136,6 +136,8 @@ class PrecioController extends Controller
             $precio->fecha =  Carbon::now()->format('d/m/Y H:i:s');
             $precio->IdUsuario = auth()->id();
             $precio->save();
+
+            $catalogo = CatalogoBienInsumo::where('IdProducto', $precio->idProducto)->first();
             $otenerproductos = farmHistPrecio::where('idProducto', $precio->idProducto)
                 ->whereYear('fecha', Carbon::now()->year)
                 ->get();
@@ -147,12 +149,21 @@ class PrecioController extends Controller
                 $precio->save();  // Guardar los cambios
             }
             // **Actualizar la tabla CatalogoBienInsumo con los nuevos precios**
-            CatalogoBienInsumo::where('IdProducto', $precio->idProducto)->update([
-                'PrecioCompra' => $precio->PrecioCompra,
-                'PrecioDistribucion' => $precio->PrecioDistribucion,
-                'PrecioDonacion' => $precio->PrecioDonacion,
-            ]);
+            // CatalogoBienInsumo::where('IdProducto', $precio->idProducto)->update([
+            //     'PrecioCompra' => $precio->PrecioCompra,
+            //     'PrecioDistribucion' => $precio->PrecioDistribucion,
+            //     'PrecioDonacion' => $precio->PrecioDonacion,
+            // ]);
             // **Actualizar la tabla CatalogoBienInsumoHosp con PrecioUnitario = PrecioVenta**
+            // **Actualizar la tabla CatalogoBienInsumo con los nuevos precios**
+            if ($catalogo) {
+                $catalogo->update([
+                    'PrecioCompra' => $precio->PrecioCompra,
+                    'PrecioDistribucion' => $precio->PrecioDistribucion,
+                    'PrecioDonacion' => $precio->PrecioDonacion,
+                    'idTipoSalidaBienInsumo' => $catalogo->idTipoSalidaBienInsumo // Se obtiene de CatalogoBienInsumo
+                ]);
+            }
             CatalogoBienInsumoHosp::where('IdProducto', $precio->idProducto)->update([
                 'PrecioUnitario' => $precio->PrecioVenta, // PrecioUnitario es equivalente a PrecioVenta
             ]);
