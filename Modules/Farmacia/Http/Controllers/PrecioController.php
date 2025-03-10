@@ -2,17 +2,19 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
-use App\Classes\MPDFClass;
 use Carbon\Carbon;
+use App\Classes\MPDFClass;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Models\Precio;
 use Modules\Farmacia\Models\Almacen;
+use Modules\Farmacia\Models\farmHistPrecio;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Modules\Farmacia\Http\Resources\HisPrecioResource;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 use Modules\Farmacia\Http\Resources\DependenciaResource;
 use Modules\Farmacia\Http\Resources\CatBienesInsumosResource;
-use Illuminate\Support\Facades\DB;
-use Modules\Farmacia\Http\Resources\HisPrecioResource;
-use Modules\Farmacia\Models\farmHistPrecio;
 
 class PrecioController extends Controller
 {
@@ -77,48 +79,86 @@ class PrecioController extends Controller
     
         return HisPrecioResource::collection($data);
     }
-    
+
+    // public function store(Request $request)
+    // {
+
+    //     // dd($request->idProducto['IdProducto']);
+    //     try {
+    //         // $precio = (new farmHistPrecio())->saveData($request);
+
+    //         $precio = new farmHistPrecio();
+    //         $precio->idProducto = $request->idProducto['IdProducto'];
+
+    //         $precio->PrecioCompra = $request->PrecioCompra;
+    //         $precio->PrecioDistribucion = $request->PrecioDistribucion;
+    //         $precio->PrecioVenta = $request->PrecioVenta;
+    //         $precio->PrecioDonacion = $request->PrecioDonacion;
+    //         // $precio->fecha=Carbon::now();
+    //         $precio->fecha =  Carbon::now()->format('d/m/Y H:i:s');
+    //         $precio->IdUsuario = auth()->id();
+    //         $precio->save();
+
+
+    //         // Obtener los productos del año actual
+    //         $otenerproductos = farmHistPrecio::where('idProducto', $precio->idProducto)
+    //             ->whereYear('fecha', Carbon::now()->year)
+    //             ->get();
+
+    //         // Calcular la suma de PrecioVenta y el número de registros obtenidos
+    //         $sumaPrecioVenta = $otenerproductos->sum('PrecioVenta');
+    //         $numeroDeRegistros = $otenerproductos->count();
+
+    //         if ($numeroDeRegistros) {
+    //             $promedioPrecioVenta = $sumaPrecioVenta / $numeroDeRegistros;
+    //             // $ultimoRegistro = $otenerproductos->last();
+    //             // $ultimoRegistro->PrecioVenta = $promedioPrecioVenta;
+    //             // $ultimoRegistro->save();
+    //             $precio->PrecioVenta = $promedioPrecioVenta;
+    //             $precio->save();  // Guardar los cambios
+
+    //         }
+    //     } catch (\Exception $e) {
+    //         return response()->json($e->getMessage(), 500);
+    //     }
+    // }
     public function store(Request $request)
     {
-       
+
         // dd($request->idProducto['IdProducto']);
         try {
-            // $precio = (new farmHistPrecio())->saveData($request);
-
             $precio = new farmHistPrecio();
             $precio->idProducto = $request->idProducto['IdProducto'];
-
             $precio->PrecioCompra = $request->PrecioCompra;
             $precio->PrecioDistribucion = $request->PrecioDistribucion;
             $precio->PrecioVenta = $request->PrecioVenta;
             $precio->PrecioDonacion = $request->PrecioDonacion;
-            // $precio->fecha=Carbon::now();
             $precio->fecha =  Carbon::now()->format('d/m/Y H:i:s');
             $precio->IdUsuario = auth()->id();
             $precio->save();
- 
- 
-             // Obtener los productos del año actual
-             $otenerproductos = farmHistPrecio::where('idProducto', $precio->idProducto)
-             ->whereYear('fecha', Carbon::now()->year)
-             ->get();
- 
-            // Calcular la suma de PrecioVenta y el número de registros obtenidos
+            $otenerproductos = farmHistPrecio::where('idProducto', $precio->idProducto)
+                ->whereYear('fecha', Carbon::now()->year)
+                ->get();
             $sumaPrecioVenta = $otenerproductos->sum('PrecioVenta');
             $numeroDeRegistros = $otenerproductos->count();
-
             if ($numeroDeRegistros) {
                 $promedioPrecioVenta = $sumaPrecioVenta / $numeroDeRegistros;
-                // $ultimoRegistro = $otenerproductos->last();
-                // $ultimoRegistro->PrecioVenta = $promedioPrecioVenta;
-                // $ultimoRegistro->save();
                 $precio->PrecioVenta = $promedioPrecioVenta;
                 $precio->save();  // Guardar los cambios
-                       
             }
+            // **Actualizar la tabla CatalogoBienInsumo con los nuevos precios**
+            CatalogoBienInsumo::where('IdProducto', $precio->idProducto)->update([
+                'PrecioCompra' => $precio->PrecioCompra,
+                'PrecioDistribucion' => $precio->PrecioDistribucion,
+                'PrecioDonacion' => $precio->PrecioDonacion,
+            ]);
+            // **Actualizar la tabla CatalogoBienInsumoHosp con PrecioUnitario = PrecioVenta**
+            CatalogoBienInsumoHosp::where('IdProducto', $precio->idProducto)->update([
+                'PrecioUnitario' => $precio->PrecioVenta, // PrecioUnitario es equivalente a PrecioVenta
+            ]);
 
-        
-          
+
+        return response()->json(['message' => 'Registro guardado y precios actualizados en CatalogoBienInsumo'], 200);
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
