@@ -53,7 +53,11 @@ class Consultorio  extends ModelSIGH
         'GeneraFuaEnBuzon',
         'HisProgramas',
         'IdsFarmacia',
+<<<<<<< HEAD
         'RupturaAdscripcion'
+=======
+        'GeneraRecetaDU',
+>>>>>>> 6fd5af594f0a4c6e6ec9d30bbc658b6b7a9c173f
     ];
 
     protected $casts = [
@@ -86,7 +90,11 @@ class Consultorio  extends ModelSIGH
         'SincronizaLab'=>'boolean',
         'GeneraFuaEnBuzon'=>'boolean',
         'HisProgramas' => 'boolean',
+<<<<<<< HEAD
         'RupturaAdscripcion' => 'boolean',
+=======
+        'GeneraRecetaDU' => 'boolean',
+>>>>>>> 6fd5af594f0a4c6e6ec9d30bbc658b6b7a9c173f
     ];
 
     public function scopeDisplaySelect($builder)
@@ -165,8 +173,12 @@ class Consultorio  extends ModelSIGH
         $this->GeneraOrden = $request->GeneraOrden;
         $this->HisProgramas = $request->HisProgramas;
         $this->IdsFarmacia = $this->getFarmacias($request->Farmacias);
+<<<<<<< HEAD
         $this->RupturaAdscripcion = $request->RupturaAdscripcion;
 
+=======
+        $this->GeneraRecetaDU = $request->GeneraRecetaDU;
+>>>>>>> 6fd5af594f0a4c6e6ec9d30bbc658b6b7a9c173f
         $this->save();
 
         $this->saveServicios($request);

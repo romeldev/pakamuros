@@ -22,7 +22,8 @@ class PreventaResource extends JsonResource
             'MovNumero'             => $this->movNumero,
             'MovTipo'               => $this->movTipo,
             'IdPrescriptor'         => $this->idPrescriptor,
-            'IdReceta'              => $this->receta->idReceta ?? null,
+            //'IdReceta'              => $this->receta->idReceta ?? null,
+            'IdReceta'              => $this->IdReceta, // add
             'IdTipoFinanciamiento'  => $this->idTipoFinanciamiento,
             'IdDiagnostico'         => $this->idDiagnostico,
             'TipoFinanciamiento'    => $this->tipoFinanciamiento->Descripcion ?? null,
@@ -45,9 +46,9 @@ class PreventaResource extends JsonResource
             'Estado'                => $this->estado->Estado,
             'FarmaciaOrigen'        => $this->almacen->descripcion,
             'Usuario'               => $this->vendedor->FullName,
-            'DocumentoNumero'       => $this->movimientoVenta->movimiento->DocumentoNumero ?? null,
-            'DocumentoIdtipo'       => $this->movimientoVenta->movimiento->DocumentoIdtipo ?? null,
-            'IdMotivoAnulacion'     => $this->movimientoVenta->movimiento->IdMotivoAnulacion,
+            'DocumentoNumero'       => optional($this->movimientoVenta)->movimiento->DocumentoNumero ?? null,
+            'DocumentoIdtipo'       => optional($this->movimientoVenta)->movimiento->DocumentoIdtipo ?? null,
+            'IdMotivoAnulacion'     => optional($this->movimientoVenta)->movimiento->IdMotivoAnulacion ?? null,
             'IdFactDocIdent'        => $this->IdFactDocIdent,
             'DocIdentidadExt'       => $this->DocIdentidadExt,
             'PacienteExt'           => $this->PacienteExt,
@@ -55,6 +56,8 @@ class PreventaResource extends JsonResource
             'EsPreventa'            => true,
             'CanEdit'               => $this->canEdit(),
             'CanDelete'             => $this->canDelete(),
+            'IdEvolucion'           => $this->RecetaFarm->IdEvolucion ?? null,
+            'Prescripcion'          => $this->RecetaFarm->Evolucion->PrescripcionItems ?? null,
         ];
     }
 

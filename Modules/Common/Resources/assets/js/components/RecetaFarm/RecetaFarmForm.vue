@@ -11,6 +11,7 @@
                     :IdServicio="IdServicio"
                     :IdPuntoCarga="this.form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                    :IdTipoRecetaAtencion="form.IdTipoRecetaAtencion"
                     @click:row="handleBuscar"
                     title="Farmacia"
                     v-if="readonly==false"
@@ -27,13 +28,13 @@
                     @click:select="handleSelectPack"
                     v-if="readonly==false"
                 />
-                <v-switch
+                <!--v-switch
                     dense hide-details="auto"
                     class="mt-2 ml-4"
                     v-model="form.RecetaInterna"
                     label="Receta Rápida"
                     :disabled="readonly"
-                ></v-switch>
+                ></v-switch-->
                 
                 <v-spacer></v-spacer>
                 
@@ -49,7 +50,7 @@
                             <th>MEDICAMENTOS</th>
                             <th width="100">VIA</th>
                             <th>DOSIS</th>
-                            <th>UM</th>
+                            <th width="80">UM</th>
                             <th>FRECUENCIA</th>
                             <th>DURACION</th>
                             <th width="50">CANT</th>
@@ -120,7 +121,23 @@
                             </td>
                             <!-- UNIDAD MEDIDA -->
                             <td>
-                                <input
+                                <select
+                                        v-model="item.UnidadMedida"
+                                        :class="{
+                                            'input-cell': true,
+                                            'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.UnidadMedida`)
+                                        }"
+                                        @change="changeUnidadMedida($event, item)"
+                                        :disabled="readonly"
+                                    >
+                                        <option
+                                            v-for="(x, key) in meta.unidadMedidas"
+                                            :key="key"
+                                            :value="x.abrev"
+                                            v-html="x.text"
+                                        ></option>
+                                </select>
+                                <!--input
                                     v-model="item.UnidadMedida"
                                     :class="{
                                         'input-cell': true,
@@ -128,7 +145,7 @@
                                     }"
                                     :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.UnidadMedida`) || '' "
                                     :disabled="readonly"
-                                >
+                            -->
                             </td>
                             <!-- FRECUENCIA -->
                             <td>
@@ -149,7 +166,7 @@
                                         ></option>
                                     </select>
 
-                                    <input v-if="item.IdFrecuencia==1 && !form.RecetaInterna"
+                                    <input v-if="item.IdFrecuencia==1 && form.IdTipoRecetaAtencion == RAPIDA /*!form.RecetaInterna*/"
                                         v-model="item.Observaciones"
                                         :class="{
                                             'input-cell': true,
@@ -174,6 +191,7 @@
                             <td>
                                 <input type="number"
                                     v-model="item.Cantidad"
+                                    :readonly="form.IdTipoRecetaAtencion == DOSISUNITARIA"
                                     :class="{
                                         'input-cell': true,
                                         'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Cantidad`)
@@ -236,6 +254,7 @@
                             <td>
                                 <input type="number"
                                     v-model="item.Cantidad"
+                                    :readonly="form.IdTipoRecetaAtencion == DOSISUNITARIA"
                                     :class="{
                                         'input-cell': true,
                                         'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Cantidad`)
@@ -319,6 +338,7 @@
 <script>
 import { mapState } from 'vuex'
 import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
+import { event } from 'jquery';
 
 export default {
     components: {
@@ -330,12 +350,14 @@ export default {
         diagnosticos: { type: Array, default: () => [] },
         IdFarmacia: { type: Number },
         IdServicio: { type: Number },
+
+        tiposReceta: { type: Array, default: () => [] },
     },
 
     data() {
         return {
             icon: 'mdi-pill',
-            title: 'RECETA - DETALLE',
+            //title: 'RECETA - DETALLE',
             apiResource: '/common/receta-farms',
             dialog: false,
             saving: false,
@@ -355,7 +377,9 @@ export default {
                 IdEvolucion: null,
                 PuntoCarga: null,
                 Detalles: [],
-                RecetaInterna:false,
+                //RecetaInterna:false,
+                IdTipoRecetaAtencion: null,
+                IdUnidadMedidaDosis: null,
             }),
 
             index: null,
@@ -380,8 +404,15 @@ export default {
                 dosis: [],
                 farmacias: [],
                 frecuencias: [],
+                unidadMedidas: [],
             },
             metaLoaded: false,
+
+            DOSISUNITARIA: 1,
+            ALTA: 2,
+            RAPIDA: 3,
+            SOLICITUDDISPOSITIVOS: 4,
+            
         }
     },
 
@@ -402,12 +433,21 @@ export default {
         _itemsSinStock() {
             return this.form.Detalles.filter(x => !x.Hay)
         },
+
+        title(){
+            let tipo = this.tiposReceta?.find(item => item.value === this.form.IdTipoRecetaAtencion);
+            return `RECETA ${tipo ? tipo.text.toUpperCase() : ''} - DETALLE `
+        }
     },
 
     methods: {
         handleSelectPack({paquete, diagnostico}){
             this.$refs.SelectorPaqueteFarmacia.close()
 
+            if(this.form.IdTipoRecetaAtencion == this.SOLICITUDDISPOSITIVOS){
+                paquete.Detalles = paquete.Detalles.filter( item => item.TipoProducto == '1')
+            }
+            
             paquete.Detalles.forEach(item => {
                 const esInsumo = item.TipoProducto == '1'
                 const IdDiagnostico = diagnostico?.IdDiagnostico || null
@@ -440,7 +480,7 @@ export default {
                         item.IdProducto,
                         item.Codigo+' - '+item.Nombre,
                         item.Precio,
-                        1,
+                        this.form.IdTipoRecetaAtencion == this.DOSISUNITARIA ? 0 : 1, //1,
                         IdDiagnostico,
                         item.StockGeneral > 0,
                         esInsumo? 1: null, // cada 24 horas
@@ -460,6 +500,11 @@ export default {
             const frecuencia = this.meta.frecuencias.find(x => x.IdFrecuencia == item.IdFrecuencia)
             item.Observaciones = frecuencia.IdFrecuencia==1? null: frecuencia.Descripcion
             // this.calcularCantidad(item)
+        },
+
+        changeUnidadMedida(event, item) {
+            const unidaMedida = this.meta.unidadMedidas.find(x => x.abrev == event.target.value)
+            item.IdUnidadMedidaDosis = unidaMedida.value
         },
 
         calcularCantidad(item) {
@@ -526,10 +571,10 @@ export default {
                         item.IdProducto,
                         item.Codigo+' - '+item.Nombre,
                         item.Precio,
-                        1,
+                        this.form.IdTipoRecetaAtencion == this.DOSISUNITARIA ? 0 : 1, //1,
                         IdDiagnostico,
                         item.StockGeneral > 0,
-                        this.form.RecetaInterna ? 8 : 7, // cada 24 horas
+                        this.form.IdTipoRecetaAtencion == this.RAPIDA /*this.form.RecetaInterna*/ ? 8 : 7, // cada 24 horas
                         item.TipoProducto
                     )
                     this.$toast('info', `Item ${item.Nombre} agregado!`)
@@ -587,7 +632,7 @@ export default {
             this.index = index
 
             this.form.fill(item)
-
+      
             if(!this.loadedMeta){
                 this.getMeta()
             }
@@ -635,7 +680,7 @@ export default {
                     service: 'getMetaFormRecetas',
                 }
                 const {data} = await this.form.get('/common', {params})
-                this.meta = data
+                this.meta = data                
                 this.loadedMeta = true
             } catch (error) {
                 this.$toast('error', error.message)

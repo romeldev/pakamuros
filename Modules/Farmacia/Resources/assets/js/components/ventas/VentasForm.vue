@@ -163,6 +163,10 @@
                                 </template>
                             </v-text-field>
                         </v-col>
+                        <v-col cols="2">
+                            <ShowFloating ref="Prescripcion" title="PRESCRIPCIÓN" v-if="IdEvolucion" :items="Prescripcion" />
+                        </v-col>
+                        
                         <v-col cols="12" class="text-left">
                             <BuscadorServMed :TienePaquetes="true" :IdFarmacia="form.IdAlmacen" :IdPuntoCarga="5"
                                 :IdTipoFinanciamiento="form.IdTipoFinanciamiento" @click:row="handleBuscar"
@@ -286,8 +290,10 @@ import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
 import VSelectMed from "./VSelectMed.vue";
 import StockWarning from "./StockWarning.vue"
+import ShowFloating from "../../../../../../Emergencia/Resources/assets/js/components/Prescripcion/ShowFloating.vue";
+
 export default {
-    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed, StockWarning },
+    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed, StockWarning,ShowFloating },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO VENTAS",
@@ -335,7 +341,11 @@ export default {
             /*DETALLES*/
             Detalles: [],
             Total: 0,
+
+            esRecetaDosisUnitaria: false, //add
         }),
+        IdEvolucion: null, //add
+        Prescripcion: [],
     }),
     computed: {
         ...mapState({
@@ -390,7 +400,7 @@ export default {
                 // Detalles: this.form.TipoVenta == 'P' ? !(this.form.TipoVenta == 'P' && this.action == 'edit') : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
                 Detalles: this.form.TipoVenta == 'P' ?
                     !(this.action == 'edit' || this.isCreate)
-                    : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
+                    : (!this.form.esRecetaDosisUnitaria && (!this.isCreate || this.isNotNull(this.form.IdReceta))), // add esRecetaDosisUnitaria
             }
         },
         atencionErrorMessages() {
@@ -488,6 +498,7 @@ export default {
             this.form.IdAlmacen = value;
         },
         openForm(action = 'create', data) {
+            this.IdEvolucion = null; //add
             this.form.IdAlmacen = this.idFarmVentaDefault;
             this.action = action;
             this.dialog = true;
@@ -505,6 +516,7 @@ export default {
             this.clearForm();
             this.dialog = false;
             this.tab = 'tab-1';
+            this.$refs.Prescripcion ? this.$refs.Prescripcion.showFloating = false : null
         },
         async submit() {
             try {
@@ -544,12 +556,16 @@ export default {
             let { data } = await this.form.get(`${this.apiUrl}/${movNumero}`);
             this.form.busy = false;
             this.form.fillMatch(data);
+            this.IdEvolucion = data.IdEvolucion
+            this.Prescripcion = data.Prescripcion            
         },
         async findPreventa(idPreventa) {
             this.form.busy = true;
             let { data } = await this.form.get(`/farmacia/preventa/${idPreventa}`);
             this.form.busy = false;
             this.form.fillMatch(data);
+            this.IdEvolucion = data.IdEvolucion
+            this.Prescripcion = data.Prescripcion 
             //load Saldos
             this.form.Detalles.map(element => {
                 let saldo = element._Saldos.find(x => x.IdAlmacen == this.form.IdAlmacen)?.Cantidad || 0;
@@ -715,6 +731,8 @@ export default {
             return state;
         },
         async handleReceta(item) {
+            this.IdEvolucion = item.IdEvolucion //add
+            this.Prescripcion = item.Prescripcion
             this.clearReceta();
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', `La receta tiene estado ${item.Estado}`)
@@ -739,6 +757,7 @@ export default {
             this.form.FechaHoraPrescribe = this.$moment(item.Fecha, "YYYY-MM-DD HH:mm").format("YYYY-MM-DDTHH:mm");
             this.form.IdTipoReceta = 1;
             this.form.IdPrescriptor = item.IdMedico;
+            this.form.esRecetaDosisUnitaria = item.esRecetaDosisUnitaria // add
             this.form.Detalles = [];
             item.Detalles.forEach(x => {
                 let saldo = x.SaldosFarm.find(x => x.idAlmacen == this.form.IdAlmacen)?.cantidad || 0;

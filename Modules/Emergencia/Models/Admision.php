@@ -91,6 +91,8 @@ class Admision extends Atencion
         $edad = Paciente::calcularEdad($paciente->FechaNacimiento, $atencion->FechaHoraIngreso);
         $atencion->IdTipoEdad = $edad['TipoEdad'];
         $atencion->Edad = $edad['Edad'];
+        $atencion->IdTipoFinanciamiento = $atencionOrigen->IdFormaPago;
+        $atencion->idFuenteFinanciamiento = $atencionOrigen->idFuenteFinanciamiento;
 
 
         return $atencion;

@@ -15,6 +15,7 @@ use App\Http\Resources\Buscar\IEOldResource;
 use App\Http\Resources\Buscar\IEResource;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteServ;
@@ -120,6 +121,9 @@ class BuscarV2Controller extends Controller
         $buscarSinStock = param('RECETA.SIN_STOCK')==='1';
 
         $data = CatalogoBienInsumo::query()
+        ->when($request->IdTipoRecetaAtencion == Receta::RECETA_SOLICITUD_DISPOSITIVOS, function($query, $value){
+            $query->where('TipoProducto','<>', 0);
+        })
         ->when($request->search, function($query, $search) {
             if(is_numeric($search)){
                 return $query->where('Codigo', $search);

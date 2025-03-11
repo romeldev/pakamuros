@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Resources;
 
+use App\SIGH\Models\Common\Receta;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class RecetaFarmGlobResource extends JsonResource
@@ -34,6 +35,7 @@ class RecetaFarmGlobResource extends JsonResource
             'EstadoColor' => $this->Estado->Color,
             'PuntoCarga' => $this->PuntoCarga->Descripcion,
             'Servicio' => $this->Servicio->Nombre,
+            'esRecetaDosisUnitaria' => $this->IdTipoRecetaAtencion === Receta::RECETA_DOSIS_UNITARIA,
             'Atencion' => [
                 'IdPaciente' => $this->Atencion->IdPaciente,
                 'Paciente' => $this->Atencion->paciente->ApellidosNombres,
@@ -81,6 +83,7 @@ class RecetaFarmGlobResource extends JsonResource
                     'DuracionTratamiento' => $detalle->DuracionTratamiento,
                 ];
             }),
+            'Prescripcion' => $this->Evolucion->PrescripcionItems,
 
         ];
     }
