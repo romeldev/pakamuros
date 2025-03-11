@@ -151,7 +151,8 @@
                     <button type="button" 
                         style="color: white;" 
                         class="btn btn-secondary"
-                        @click="cambiaFuente()"
+                        :disabled="saving"
+                        @click="accionCambiarFuente()"
                     >Cambia a otra "Fuente Financiamiento/IAFA"</button>
                 </v-col>
               </v-card-text>
@@ -207,8 +208,9 @@ export default {
                 '4' : "La cuenta se ha cerrado correctamente",
                 '5' : "La cuenta pasó a estado ANULADA",
                 '6' : "La cuenta pasó a estado CUENTA CERRADA, PENDIENTE DE PAGO CON GARANTE"
-            }
+            },
 
+            saving: false,
 
         }
     },
@@ -260,11 +262,23 @@ export default {
 
         },
 
+        accionCambiarFuente(){
+            const message = 'Esta seguro de realizar el cambio de fuente de financiamiento?'
+            this.$store.dispatch("SHOW_CONFIRM", {
+                title: "",
+                message: message,
+                callback: () => {
+                    this.cambiaFuente();
+                },
+            });
+        },
+
         async cambiaFuente(){
 
             try {
                 //this.form.opcion = tipo
-                this.form.cuenta = this.cuenta;
+                this.saving = true
+                this.form.cuenta = this.cuenta
                 const params = {
                     ...this.form.data(),
                 };
@@ -277,6 +291,9 @@ export default {
                 this.$emit('closeModal')
                 } catch (error) {
                     this.$toast("error", error.message)
+                }
+                finally{
+                    this.saving = false
                 }
                 
         },

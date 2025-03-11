@@ -11,6 +11,7 @@ use Modules\Facturacion\Http\Resources\DatosCabeceraResource;
 use Modules\Facturacion\Http\Resources\DatosFarmaciaResource;
 use Modules\Facturacion\Http\Resources\DatosServiciosResource;
 use Modules\Facturacion\Http\Resources\EstadoCuentaResource;
+use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
@@ -121,8 +122,8 @@ class EstadoCuentaController extends Controller
                     $q->whereIn('NoCubreSIS',[0,1]);
                 })
                 ->whereHas('ordenServicio', function($q){
-                    $q->where('IdEstadoFacturacion','<>',9);
-                    $q->where('IdEstadoFacturacion','<>',12);
+                    $q->where('IdEstadoFacturacion','<>', EstadoFacturacion::ANULADO);
+                    $q->where('IdEstadoFacturacion','<>', EstadoFacturacion::REGISTRADO);
                 })
                 ->get();
 
