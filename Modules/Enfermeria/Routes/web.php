@@ -127,6 +127,11 @@ Route::prefix('enfermeria')->group(function () {
     Route::apiResource('/escaladetalle', 'EscalaAtencionController')->parameters([
         'escaladetalle' => 'escaladetalle'
     ]);
+    
+    Route::get('escaladetalle/{escaladetalle}/generar-pdf', 'EscalaAtencionController@generarPdf');
+
+    Route::get('escaladetalle/historial/{IdAtencion}', 'EscalaAtencionController@historialEscala');
+
     Route::get('escaladetalle/{escaladetalle}/escalaDownton', 'EscalaAtencionController@escalaDownton');
     Route::get('escaladetalle/{escaladetalle}/escalaHumpty', 'EscalaAtencionController@escalaHumpty');
     Route::get('escaladetalle/{escaladetalle}/escalaNorton', 'EscalaAtencionController@escalaNorton');

@@ -11,6 +11,7 @@
             >
                 <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
             </v-btn>
+            <EscalaHistorial :IdAtencion="IdAtencion" :Atencion="Atencion" ref="EscalaHistorial" />
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense
@@ -45,6 +46,11 @@
                         <v-chip x-small dark v-if="detalle.IdSubescala === 18" :color="getColorLPP(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 19" :color="getColorPIPP(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
                         <v-chip x-small dark v-if="detalle.IdSubescala === 20" :color="getColorTISS(detalle.Puntaje)">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 21" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 22" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 23" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 24" class="primary">{{ detalle.nombreSubescala }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 25" class="primary">{{ detalle.nombreSubescala }}</v-chip>
                     </div>
 
                 </template>
@@ -74,6 +80,11 @@
                         <v-chip x-small dark v-if="detalle.IdSubescala === 19" :color="getColorPIPP(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
 
                         <v-chip x-small dark v-if="detalle.IdSubescala === 20" :color="getColorTISS(detalle.Puntaje)">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 21" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 22" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 23" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 24" class="primary">{{ detalle.Puntaje }}</v-chip>
+                        <v-chip x-small dark v-if="detalle.IdSubescala === 25" class="primary">{{ detalle.Puntaje }}</v-chip>
                     </div>
                 </template>
                 <!-- <template v-slot:[`item.Comentario`]="{ item }">
@@ -104,6 +115,12 @@
                                         Editar
                                 </v-list-item-title>
                             </v-list-item>
+                            <!-- <v-list-item @click="generatePdf(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - DINAMICO
+                                </v-list-item-title>
+                            </v-list-item> -->
                             <v-list-item v-if="paciente.EsAdultoEscala && item.IdEscala === 1" @click="generateDownton(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-printer</v-icon>
@@ -242,7 +259,7 @@
 
 <script>
 import { success } from 'toastr';
-
+import EscalaHistorial from './EscalaHistorial.vue'
 
 export default {
     props: {
@@ -252,6 +269,7 @@ export default {
     },
 
     components: {
+        EscalaHistorial
     },
 
     data() {
@@ -424,6 +442,10 @@ export default {
                 //this.items.push(item)
                 this.getData()
             }
+        },
+        generatePdf(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/generar-pdf`;
+            window.open(url, '_blank');
         },
         generateDownton(item) {
             const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaDownton`
