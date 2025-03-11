@@ -174,12 +174,12 @@
                 <tbody>
                     @foreach ($contenido as $contenidoFila)
                         @php
+                            $subTotalFila = $contenidoFila->Cantidad * $contenidoFila->PrecioUnitario;
+                            $exoneracionGrupal_a += $contenidoFila->Descuento;
+                            if ($contenidoFila->Descuento > 0) {
+                                $subTotalFila = 0;
+                            }
                             if ($contenidoFila->comprobante->IdEstadoComprobante == 4) {
-                                $subTotalFila = $contenidoFila->Cantidad * $contenidoFila->PrecioUnitario;
-                                $exoneracionGrupal_a += $contenidoFila->Descuento;
-                                if ($contenidoFila->Descuento > 0) {
-                                    $subTotalFila = 0;
-                                }
                                 $subTotalGrupal += $subTotalFila;
                             }
                         @endphp
