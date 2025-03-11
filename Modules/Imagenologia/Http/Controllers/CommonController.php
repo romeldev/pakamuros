@@ -62,11 +62,7 @@ class CommonController extends Controller
             $data = $response->json();
 
             if ($code == 200) {
-                if (count($data) > 0) {
-                    return response()->json($data, 200);
-                } else {
-                    return response()->json(['message' => 'No se encontraron estudios realizados'], 404);
-                }
+                return response()->json($data, 200);
             } else {
                 return response()->json($response->json(), 500);
             }
