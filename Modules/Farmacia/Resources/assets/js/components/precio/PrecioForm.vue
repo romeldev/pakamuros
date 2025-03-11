@@ -178,6 +178,68 @@ export default {
                 this.loading = false;
             }
         },
+        // calcular() {
+        //     let bien_insumo = this.form.idTipoSalidaBienInsumo
+        //     let catalogo = this.form.idProducto
+        //     console.log(bien_insumo, 'bien_insumo');
+        //     console.log(catalogo, 'catalogo');
+        //     console.log(this.form.idProducto);  // Para verificar que los datos se cargan correctamente
+
+        //     if (!bien_insumo) {
+        //         this.form.PrecioCompra = "";
+        //         this.$toast('error', "Por favor seleccione el bien de insumo");
+        //         return;
+        //     }
+        //     if (!catalogo) {
+        //         this.form.PrecioCompra = ""; // Limpia el PrecioCompra
+        //         this.$toast('error', "Por favor seleccione un Producto del Catálogo");
+        //         return; // Detiene la ejecución si no se selecciona catalogo
+        //     }
+
+        //     switch (bien_insumo) {
+                
+        //         case 2://intervenciones
+        //             let precioC = parseFloat(this.form.PrecioCompra);  
+        //             let precioD = precioC + (precioC * 0.125);  // Realiza el cálculo
+        //             this.form.PrecioDistribucion = precioD.toFixed(4);  // Redondea a 2 decimales
+        //             this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
+        //             this.form.PrecioVenta = this.form.PrecioDistribucion;
+        //             break;
+                
+        //         case 3://venta insanitaria
+        //             let precioCo = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
+        //             let precioDi = precioCo + (precioCo * 0.125); 
+        //             let precioVe = precioDi + (precioDi * 0.125);
+        //             this.form.PrecioDistribucion = precioDi;
+        //            // this.form.PrecioDistribucion = precioDi.toFixed(4);  // Redondea a 2 decimales
+        //             this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
+        //             this.form.PrecioVenta = precioVe.toFixed(4);
+        //             break;
+
+                    
+        //         case 4://donaciones
+        //             this.form.PrecioDistribucion = this.form.PrecioCompra;
+        //             this.form.PrecioDonacion = this.form.PrecioCompra;
+        //             this.form.PrecioVenta = this.form.PrecioCompra;
+        //             break;
+
+                
+        //         case 1: //venta
+        //         console.log(bien_insumo, 'venta');
+        //             let precioCompra = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
+        //             let precioDistribucion = precioCompra + (precioCompra * 0.125);  // Realiza el cálculo
+        //             this.form.PrecioDistribucion = precioDistribucion;  // Redondea a 2 decimales
+        //            // this.form.PrecioDistribucion = precioDistribucion.toFixed(4);
+        //            this.form.PrecioDonacion = parseFloat(0.0000)
+        //            // this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
+        //             let precioVent = precioCompra + (precioCompra * 0.25);
+        //             this.form.PrecioVenta = precioVent;
+        //           //  this.form.PrecioVenta = precioVent.toFixed(4);
+        //             break;
+        //         default:
+        //             break;
+        //     }
+        // },
         calcular() {
             let bien_insumo = this.form.idTipoSalidaBienInsumo
             let catalogo = this.form.idProducto
@@ -197,51 +259,51 @@ export default {
             }
 
             switch (bien_insumo) {
-                case 2:
-                    let precioC = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
-                    let precioD = precioC + (precioC * 0.125);  // Realiza el cálculo
-                    this.form.PrecioDistribucion = precioD.toFixed(4);  // Redondea a 2 decimales
+                
+                case 2://intervenciones
+                console.log(bien_insumo, 'intervenciones');
 
+                    let precioCompraInte = parseFloat(this.form.PrecioCompra);  
+                    let precioDistribucionInt = precioCompraInte + (precioCompraInte * 0.125);  // Realiza el cálculo
+                    this.form.PrecioDistribucion = precioDistribucionInt;  // Redondea a 2 decimales
                     this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
-                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
-                    // let precioV = precioD + (precioD * 0.125);
-                    // this.form.PrecioVenta = precioV.toFixed(2);
-                    this.form.PrecioVenta = this.form.PrecioDistribucion;
+                    let precioVentaInt = precioCompraInte  + (precioCompraInte * 0.25);
+                    this.form.PrecioVenta = precioVentaInt;
                     break;
-                case 3:
-                    let precioCo = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
-                    let precioDi = precioCo + (precioCo * 0.125);  // Realiza el cálculo
-                    this.form.PrecioDistribucion = precioDi.toFixed(4);  // Redondea a 2 decimales
-                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
-                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
-                    let precioVe = precioDi + (precioDi * 0.125);
-                    this.form.PrecioVenta = precioVe.toFixed(4);
-                    break;
-                case 4:
-                    // let precioCom = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
-                    // let precioDis = precioCom + (precioCom * 0.125);  // Realiza el cálculo
-                    // this.form.PrecioDistribucion = precioDis.toFixed(2);  // Redondea a 2 decimales
-                    this.form.PrecioDistribucion = this.form.PrecioCompra;
-
-                    // this.form.PrecioDonacion= parseFloat(0.0000).toFixed(2)
-                    this.form.PrecioDonacion = this.form.PrecioCompra;
-
-                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
-                    // let precioVen = precioDis + (precioDis * 0.125);
-                    // this.form.PrecioVenta = precioVen.toFixed(2);
-                    this.form.PrecioVenta = this.form.PrecioCompra;
+                
+                case 3://venta insanitaria
+                console.log(bien_insumo, 'venta insanitaria');
+                    let precioCompraIns = parseFloat(this.form.PrecioCompra);
+                    let precioDistribucionIns = precioCompraIns + (precioCompraIns * 0.125);
+                    this.form.PrecioDistribucion = precioDistribucionIns;
+                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4);
+                    let precioVentaIns = precioCompraIns + (precioCompraIns * 0.25);
+                    this.form.PrecioVenta = precioVentaIns;
                     break;
 
-                case 1:
+                case 4://donaciones
+                console.log(bien_insumo, 'donaciones');
+                     let precioCompraD = parseFloat(this.form.PrecioCompra);
+                     let PrecioDistritibucionD = precioCompraD + (precioCompraD * 0.125);
+                     this.form.PrecioDistribucion = PrecioDistritibucionD;
+                     this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4);
+                     let precioVentaD = precioCompraD + (precioCompraD * 0.25);
+                     this.form.PrecioVenta = precioVentaD;
+        
+                    break;
+
+                
+                case 1: //venta
+                    console.log(bien_insumo, 'venta');
                     let precioCompra = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
                     let precioDistribucion = precioCompra + (precioCompra * 0.125);  // Realiza el cálculo
-                    this.form.PrecioDistribucion = precioDistribucion.toFixed(4);  // Redondea a 2 decimales
-
-                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
-
-                    // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
-                    let precioVent = precioDistribucion + (precioDistribucion * 0.125);
-                    this.form.PrecioVenta = precioVent.toFixed(4);
+                    this.form.PrecioDistribucion = precioDistribucion;  // Redondea a 2 decimales
+                    // this.form.PrecioDistribucion = precioDistribucion.toFixed(4);
+                    this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4);
+                    // this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
+                    let precioVent = precioCompra + (precioCompra * 0.25);
+                    this.form.PrecioVenta = precioVent;
+                    //  this.form.PrecioVenta = precioVent.toFixed(4);
                     break;
                 default:
                     break;
