@@ -55,7 +55,8 @@
                                                     </template>
                                                 </template>
                                                 <template v-else>
-                                                    <v-progress-circular indeterminate color="amber" />
+                                                    <VueIcon icon="gif-servidor" left></VueIcon>
+                                                    <!-- <v-progress-circular indeterminate color="amber" /> -->
                                                     <div v-show="false">{{ load_reports(item) }}</div>
                                                 </template>
                                             </template>
