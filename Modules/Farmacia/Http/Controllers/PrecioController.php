@@ -149,24 +149,25 @@ class PrecioController extends Controller
                 $precio->save();  // Guardar los cambios
             }
             // **Actualizar la tabla CatalogoBienInsumo con los nuevos precios**
-            // CatalogoBienInsumo::where('IdProducto', $precio->idProducto)->update([
-            //     'PrecioCompra' => $precio->PrecioCompra,
-            //     'PrecioDistribucion' => $precio->PrecioDistribucion,
-            //     'PrecioDonacion' => $precio->PrecioDonacion,
-            // ]);
-            // **Actualizar la tabla CatalogoBienInsumoHosp con PrecioUnitario = PrecioVenta**
-            // **Actualizar la tabla CatalogoBienInsumo con los nuevos precios**
             if ($catalogo) {
                 $catalogo->update([
                     'PrecioCompra' => $precio->PrecioCompra,
                     'PrecioDistribucion' => $precio->PrecioDistribucion,
                     'PrecioDonacion' => $precio->PrecioDonacion,
-                    'idTipoSalidaBienInsumo' => $catalogo->idTipoSalidaBienInsumo // Se obtiene de CatalogoBienInsumo
+                    'idTipoSalidaBienInsumo' => $request->idTipoSalidaBienInsumo ?? $catalogo->idTipoSalidaBienInsumo 
                 ]);
             }
-            CatalogoBienInsumoHosp::where('IdProducto', $precio->idProducto)->update([
-                'PrecioUnitario' => $precio->PrecioVenta, // PrecioUnitario es equivalente a PrecioVenta
-            ]);
+            // CatalogoBienInsumoHosp::where('IdProducto', $precio->idProducto)->update([
+            //     'PrecioUnitario' => $precio->PrecioVenta, // PrecioUnitario es equivalente a PrecioVenta
+            // ]);
+            CatalogoBienInsumoHosp::updateOrCreate(
+                ['IdProducto' => $precio->idProducto], // Busca por IdProducto
+                [
+                    'PrecioUnitario' => $precio->PrecioVenta,
+                    'IdTipoFinanciamiento' => $precio->IdTipoFinanciamiento ?? 1, // Valor por defecto si es NULL
+                    'Activo' => $precio->Activo ?? 1 // Valor por defecto si es NULL
+                ]
+            );
 
 
         return response()->json(['message' => 'Registro guardado y precios actualizados en CatalogoBienInsumo'], 200);
