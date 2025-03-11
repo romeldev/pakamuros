@@ -53,11 +53,8 @@ class Consultorio  extends ModelSIGH
         'GeneraFuaEnBuzon',
         'HisProgramas',
         'IdsFarmacia',
-<<<<<<< HEAD
-        'RupturaAdscripcion'
-=======
+        'RupturaAdscripcion',
         'GeneraRecetaDU',
->>>>>>> 6fd5af594f0a4c6e6ec9d30bbc658b6b7a9c173f
     ];
 
     protected $casts = [
