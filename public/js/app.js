@@ -167143,6 +167143,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       // Filtra si coincide con el nombre o el código
       return item.Nombre.toLowerCase().includes(query) || item.Codigo.toLowerCase().includes(query);
     },
+    onSelectItem: function onSelectItem(selectedItem) {
+      if (selectedItem) {
+        console.log("Seleccionado:", selectedItem);
+        this.form.idProducto = selectedItem; // Mantiene el insumo seleccionado
+      }
+    },
     // formatDecimal(value) {
     //     // Permite solo números, el punto decimal y hasta cuatro decimales
     //     const formattedValue = value.replace(/[^0-9.]/g, '') // Elimina caracteres no numéricos
@@ -167150,105 +167156,90 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     //                                .replace(/^(\d+)\.(\d{4}).*/, '$1.$2'); // Limita a 4 decimales
     //     this.form.PrecioCompra = formattedValue;
     // },
+    // async querySearch(search) {
+    //     // console.log(search)
+    //     console.log("Buscando:", search)
+    //     let idTipoSalidaBienInsumo = this.form.idTipoSalidaBienInsumo
+    //     if (!idTipoSalidaBienInsumo) {
+    //         this.$toast('error', "Por favor seleccione tipo de salida del bien insumo");
+    //     }
+    //     if (!search) return; // Evita hacer la búsqueda si search está vacío
+    //     this.loading = true;
+    //     try {
+    //         const response = await axios.get(`/farmacia/buscar-catalago?query=${search}&idsalidainsumo=${idTipoSalidaBienInsumo}`);
+    //         // this.items = response.data;
+    //         this.items = response.data;  // Asegúrate de que items sea un array
+    //     } catch (error) {
+    //         console.error("Error al cargar los datos:", error);
+    //     } finally {
+    //         this.loading = false;
+    //     }
+    // },
     querySearch: function querySearch(search) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var idTipoSalidaBienInsumo, response;
+        var idTipoSalidaBienInsumo, response, seleccionado;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              // console.log(search)
               console.log("Buscando:", search);
               idTipoSalidaBienInsumo = _this.form.idTipoSalidaBienInsumo;
-              if (!idTipoSalidaBienInsumo) {
-                _this.$toast('error', "Por favor seleccione tipo de salida del bien insumo");
-              }
-              if (search) {
+              if (idTipoSalidaBienInsumo) {
                 _context.next = 5;
                 break;
               }
+              _this.$toast('error', "Por favor seleccione tipo de salida del bien insumo");
               return _context.abrupt("return");
             case 5:
-              // Evita hacer la búsqueda si search está vacío
+              if (!(!search || search.trim() === "")) {
+                _context.next = 7;
+                break;
+              }
+              return _context.abrupt("return");
+            case 7:
               _this.loading = true;
-              _context.prev = 6;
-              _context.next = 9;
-              return axios.get("/farmacia/buscar-catalago?query=".concat(search, "&idsalidainsumo=").concat(idTipoSalidaBienInsumo));
-            case 9:
+              _context.prev = 8;
+              _context.next = 11;
+              return axios.get("/farmacia/buscar-catalago", {
+                params: {
+                  query: search.trim(),
+                  idsalidainsumo: idTipoSalidaBienInsumo
+                }
+              });
+            case 11:
               response = _context.sent;
-              // this.items = response.data;
-              _this.items = response.data; // Asegúrate de que items sea un array
-              _context.next = 16;
+              if (Array.isArray(response.data)) {
+                _this.items = response.data;
+
+                // Verifica si el producto seleccionado sigue en la lista
+                seleccionado = _this.items.find(function (item) {
+                  return item.NombreCodigo === _this.form.idProducto.NombreCodigo;
+                });
+                if (!seleccionado) {
+                  _this.form.idProducto = null; // Solo lo limpia si ya no está en la lista
+                }
+              } else {
+                console.error("Respuesta inesperada:", response.data);
+                _this.items = [];
+              }
+              _context.next = 19;
               break;
-            case 13:
-              _context.prev = 13;
-              _context.t0 = _context["catch"](6);
+            case 15:
+              _context.prev = 15;
+              _context.t0 = _context["catch"](8);
               console.error("Error al cargar los datos:", _context.t0);
-            case 16:
-              _context.prev = 16;
-              _this.loading = false;
-              return _context.finish(16);
+              _this.$toast('error', "Error al buscar en el catálogo.");
             case 19:
+              _context.prev = 19;
+              _this.loading = false;
+              return _context.finish(19);
+            case 22:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[6, 13, 16, 19]]);
+        }, _callee, null, [[8, 15, 19, 22]]);
       }))();
     },
-    // calcular() {
-    //     let bien_insumo = this.form.idTipoSalidaBienInsumo
-    //     let catalogo = this.form.idProducto
-    //     console.log(bien_insumo, 'bien_insumo');
-    //     console.log(catalogo, 'catalogo');
-    //     console.log(this.form.idProducto);  // Para verificar que los datos se cargan correctamente
-    //     if (!bien_insumo) {
-    //         this.form.PrecioCompra = "";
-    //         this.$toast('error', "Por favor seleccione el bien de insumo");
-    //         return;
-    //     }
-    //     if (!catalogo) {
-    //         this.form.PrecioCompra = ""; // Limpia el PrecioCompra
-    //         this.$toast('error', "Por favor seleccione un Producto del Catálogo");
-    //         return; // Detiene la ejecución si no se selecciona catalogo
-    //     }
-    //     switch (bien_insumo) {
-    //         case 2://intervenciones
-    //             let precioC = parseFloat(this.form.PrecioCompra);  
-    //             let precioD = precioC + (precioC * 0.125);  // Realiza el cálculo
-    //             this.form.PrecioDistribucion = precioD.toFixed(4);  // Redondea a 2 decimales
-    //             this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
-    //             this.form.PrecioVenta = this.form.PrecioDistribucion;
-    //             break;
-    //         case 3://venta insanitaria
-    //             let precioCo = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
-    //             let precioDi = precioCo + (precioCo * 0.125); 
-    //             let precioVe = precioDi + (precioDi * 0.125);
-    //             this.form.PrecioDistribucion = precioDi;
-    //            // this.form.PrecioDistribucion = precioDi.toFixed(4);  // Redondea a 2 decimales
-    //             this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
-    //             this.form.PrecioVenta = precioVe.toFixed(4);
-    //             break;
-    //         case 4://donaciones
-    //             this.form.PrecioDistribucion = this.form.PrecioCompra;
-    //             this.form.PrecioDonacion = this.form.PrecioCompra;
-    //             this.form.PrecioVenta = this.form.PrecioCompra;
-    //             break;
-    //         case 1: //venta
-    //         console.log(bien_insumo, 'venta');
-    //             let precioCompra = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
-    //             let precioDistribucion = precioCompra + (precioCompra * 0.125);  // Realiza el cálculo
-    //             this.form.PrecioDistribucion = precioDistribucion;  // Redondea a 2 decimales
-    //            // this.form.PrecioDistribucion = precioDistribucion.toFixed(4);
-    //            this.form.PrecioDonacion = parseFloat(0.0000)
-    //            // this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
-    //             let precioVent = precioCompra + (precioCompra * 0.25);
-    //             this.form.PrecioVenta = precioVent;
-    //           //  this.form.PrecioVenta = precioVent.toFixed(4);
-    //             break;
-    //         default:
-    //             break;
-    //     }
-    // },
     calcular: function calcular() {
       var bien_insumo = this.form.idTipoSalidaBienInsumo;
       var catalogo = this.form.idProducto;
@@ -167269,47 +167260,50 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
       switch (bien_insumo) {
         case 2:
-          //intervenciones
-          console.log(bien_insumo, 'intervenciones');
-          var precioCompraInte = parseFloat(this.form.PrecioCompra);
-          var precioDistribucionInt = precioCompraInte + precioCompraInte * 0.125; // Realiza el cálculo
-          this.form.PrecioDistribucion = precioDistribucionInt; // Redondea a 2 decimales
+          var precioC = parseFloat(this.form.PrecioCompra); // Asegúrate de convertirlo a número
+          var precioD = precioC + precioC * 0.125; // Realiza el cálculo
+          this.form.PrecioDistribucion = precioD.toFixed(4); // Redondea a 2 decimales
+
           this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4);
-          var precioVentaInt = precioCompraInte + precioCompraInte * 0.25;
-          this.form.PrecioVenta = precioVentaInt;
+          // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+          // let precioV = precioD + (precioD * 0.125);
+          // this.form.PrecioVenta = precioV.toFixed(2);
+          var precioVentaIns = precioDi + precioDi * 0.125;
+          this.form.PrecioVenta = this.form.PrecioDistribucion;
           break;
         case 3:
-          //venta insanitaria
-          console.log(bien_insumo, 'venta insanitaria');
-          var precioCompraIns = parseFloat(this.form.PrecioCompra);
-          var precioDistribucionIns = precioCompraIns + precioCompraIns * 0.125;
-          this.form.PrecioDistribucion = precioDistribucionIns;
+          var precioCo = parseFloat(this.form.PrecioCompra); // Asegúrate de convertirlo a número
+          var precioDi = precioCo + precioCo * 0.125; // Realiza el cálculo
+          this.form.PrecioDistribucion = precioDi.toFixed(4); // Redondea a 2 decimales
           this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4);
-          var precioVentaIns = precioCompraIns + precioCompraIns * 0.25;
-          this.form.PrecioVenta = precioVentaIns;
+          // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+          var precioVe = precioDi + precioDi * 0.125;
+          this.form.PrecioVenta = precioVe.toFixed(4);
           break;
         case 4:
-          //donaciones
-          console.log(bien_insumo, 'donaciones');
-          var precioCompraD = parseFloat(this.form.PrecioCompra);
-          var PrecioDistritibucionD = precioCompraD + precioCompraD * 0.125;
-          this.form.PrecioDistribucion = PrecioDistritibucionD;
-          this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4);
-          var precioVentaD = precioCompraD + precioCompraD * 0.25;
-          this.form.PrecioVenta = precioVentaD;
+          // let precioCom = parseFloat(this.form.PrecioCompra);  // Asegúrate de convertirlo a número
+          // let precioDis = precioCom + (precioCom * 0.125);  // Realiza el cálculo
+          // this.form.PrecioDistribucion = precioDis.toFixed(2);  // Redondea a 2 decimales
+          this.form.PrecioDistribucion = this.form.PrecioCompra;
+
+          // this.form.PrecioDonacion= parseFloat(0.0000).toFixed(2)
+          this.form.PrecioDonacion = this.form.PrecioCompra;
+
+          // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+          // let precioVen = precioDis + (precioDis * 0.125);
+          // this.form.PrecioVenta = precioVen.toFixed(2);
+          this.form.PrecioVenta = this.form.PrecioCompra;
           break;
         case 1:
-          //venta
-          console.log(bien_insumo, 'venta');
           var precioCompra = parseFloat(this.form.PrecioCompra); // Asegúrate de convertirlo a número
           var precioDistribucion = precioCompra + precioCompra * 0.125; // Realiza el cálculo
-          this.form.PrecioDistribucion = precioDistribucion; // Redondea a 2 decimales
-          // this.form.PrecioDistribucion = precioDistribucion.toFixed(4);
+          this.form.PrecioDistribucion = precioDistribucion.toFixed(4); // Redondea a 2 decimales
+
           this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4);
-          // this.form.PrecioDonacion = parseFloat(0.0000).toFixed(4)
-          var precioVent = precioCompra + precioCompra * 0.25;
-          this.form.PrecioVenta = precioVent;
-          //  this.form.PrecioVenta = precioVent.toFixed(4);
+
+          // this.form.PrecioVenta= parseFloat(this.form.PrecioCompra + (this.form.PrecioCompra *0.125)).toFixed(2)
+          var precioVent = precioDistribucion + precioDistribucion * 0.125;
+          this.form.PrecioVenta = precioVent.toFixed(4);
           break;
         default:
           break;
@@ -340914,7 +340908,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v(" " + _vm._s(_vm.icon) + " ")]), _vm._v(" " + _vm._s(_vm.title) + "\n        ")], 1)];
+        }, [_vm._v(" " + _vm._s(_vm.icon) + " ")]), _vm._v(" " + _vm._s(_vm.title) + "\n            ")], 1)];
       },
       proxy: true
     }, {
@@ -340963,6 +340957,7 @@ var render = function render() {
             filter: _vm.customFilter
           },
           on: {
+            change: _vm.onSelectItem,
             keyup: function keyup($event) {
               if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
               return _vm.querySearch($event.target.value);
