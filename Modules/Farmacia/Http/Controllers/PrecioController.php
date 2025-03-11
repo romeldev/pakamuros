@@ -155,13 +155,15 @@ class PrecioController extends Controller
                     'idTipoSalidaBienInsumo' => $request->idTipoSalidaBienInsumo ?? $catalogo->idTipoSalidaBienInsumo 
                 ]);
             }
-                //  Lista de todos los IdTipoFinanciamiento disponibles
-            $idTiposFinanciamiento = [
-                0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 14, 16, 18, 
-                19, 20, 21, 22, 23, 24, 25, 26, 27
-            ];
+            //  Lista de todos los IdTipoFinanciamiento disponibles
+          //  $idTiposFinanciamiento = DB::table('FuentesFinanciamientoTarifas')
+            $idTiposFinanciamiento = DB::connection('sqlsrv_sigh')->table("FuentesFinanciamientoTarifas")
+                ->distinct()
+                ->orderBy('idTipoFinanciamiento')
+                ->pluck('idTipoFinanciamiento')
+                ->toArray(); // Convertir a array
 
-            //  Insertar múltiples registros en CatalogoBienInsumoHosp
+            // Insertar múltiples registros en CatalogoBienInsumoHosp
             foreach ($idTiposFinanciamiento as $idTipo) {
                 CatalogoBienInsumoHosp::updateOrCreate(
                     [
@@ -174,7 +176,25 @@ class PrecioController extends Controller
                     ]
                 );
             }
- 
+            // $idTiposFinanciamiento = [
+            //     0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 14, 16, 18, 
+            //     19, 20, 21, 22, 23, 24, 25, 26, 27
+            // ];
+
+            // //  Insertar múltiples registros en CatalogoBienInsumoHosp
+            // foreach ($idTiposFinanciamiento as $idTipo) {
+            //     CatalogoBienInsumoHosp::updateOrCreate(
+            //         [
+            //             'IdProducto' => $precio->idProducto,
+            //             'IdTipoFinanciamiento' => $idTipo
+            //         ],
+            //         [
+            //             'PrecioUnitario' => $precio->PrecioVenta,
+            //             'Activo' => 1 // Activo por defecto
+            //         ]
+            //     );
+            // }
+
             // CatalogoBienInsumoHosp::updateOrCreate(
             //     ['IdProducto' => $precio->idProducto], // Busca por IdProducto
             //     [
@@ -185,7 +205,7 @@ class PrecioController extends Controller
             // );
 
 
-        return response()->json(['message' => 'Registro guardado y precios actualizados en CatalogoBienInsumo'], 200);
+            return response()->json(['message' => 'Registro guardado y precios actualizados en CatalogoBienInsumo'], 200);
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
