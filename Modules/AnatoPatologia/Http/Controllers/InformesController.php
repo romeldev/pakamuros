@@ -7,9 +7,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\AnatoPatologia\Http\Requests\InformesRequest;
 use Modules\AnatoPatologia\Http\Resources\InformesResource;
-use Modules\AnatoPatologia\Models\DetalleCervicalInforme;
-use Modules\AnatoPatologia\Models\DetalleCitologiaInforme;
 use Modules\AnatoPatologia\Models\Informes;
+use Modules\AnatoPatologia\Models\InformesMacro;
 
 class InformesController extends Controller
 {
@@ -17,8 +16,7 @@ class InformesController extends Controller
     {
         $data = Informes::with([
                 'solicitudes.solicitudAnato', // Cargar Solicitud y TipoSolicitud
-                'detalleCervicalInf', // Cargar DetalleCervicalInforme si existe
-                'detalleCitologiaInf.diagnosticosInf',
+                'informeMacro', // Cargar informeMacro si existe
             ])
             ->where('EstadoPro', 1)
             ->when($request->IdInforme, function ($query) use ($request) {
@@ -48,89 +46,32 @@ class InformesController extends Controller
             $informe->save();
             $informe->IdTipoSolicitud = $request->input('IdTipoSolicitud');
             // Si la informe es de tipo 3, actualizar los detallesInf en DetalleCervical
-            if ($informe->IdTipoSolicitud == 3) {
-                $detallesInf = $request->input('detallesInf', []); // Usar un array vacío como valor predeterminado
-                // dd('Datos de detallesInf recibidos:', $detallesInf); // Depuración con dd
-
-                $detalleCervicalInf = DetalleCervicalInforme::where('IdInforme', $informe->IdInforme)->first();
-
-                if ($detalleCervicalInf) {
-                    // Actualizar detallesInf existentes
-                    $detalleCervicalInf->update([
-                        'MetodoEva' => $detallesInf['MetodoEva'] ?? null,
-                        'OrigenMuestra' => $detallesInf['OrigenMuestra'] ?? null,
-                        'CalidadMuestra' => $detallesInf['CalidadMuestra'] ?? null,
-                        'Interpretacion' => $detallesInf['Interpretacion'] ?? null,
-                        'OtrosHallazgos' => $detallesInf['OtrosHallazgos'] ?? null,
-                    ]);
-                    // dd('DetallesInf actualizados correctamente.'); // Depuración con dd
-                } else {
-                    // Crear un nuevo registro si no existe
-                    DetalleCervicalInforme::create([
-                        'IdInforme' => $informe->IdInforme,
-                        'MetodoEva' => $detallesInf['MetodoEva'] ?? null,
-                        'OrigenMuestra' => $detallesInf['OrigenMuestra'] ?? null,
-                        'CalidadMuestra' => $detallesInf['CalidadMuestra'] ?? null,
-                        'Interpretacion' => $detallesInf['Interpretacion'] ?? null,
-                        'OtrosHallazgos' => $detallesInf['OtrosHallazgos'] ?? null,
-                    ]);
-                    // dd('DetallesInf creados correctamente.'); // Depuración con dd
-                }
-            }
+            
             if (in_array($informe->IdTipoSolicitud, [1, 2, 4, 5, 6])) {
                 $detallesInf = $request->input('detallesInf', []); // Usar un array vacío como valor predeterminado
                 // dd('Datos de detallesInf recibidos:', $detallesInf); // Depuración con dd
 
-                $detalleCitologiaInf = DetalleCitologiaInforme::where('IdInforme', $informe->IdInforme)->first();
+                $detallesMacro = InformesMacro::where('IdInforme', $informe->IdInforme)->first();
 
-                if ($detalleCitologiaInf) {
+                if ($detallesMacro) {
                     // Actualizar detallesInf existentes
-                    $detalleCitologiaInf->update([
-                        'DescripcionMicro' => $detallesInf['DescripcionMicro'] ?? null,
-                        'DescripcionMacro' => $detallesInf['DescripcionMacro'] ?? null,
+                    $detallesMacro->update([
+                        'Descripcion' => $detallesInf['Descripcion'] ?? null,
                     ]);
-
-                    // Manejar los diagnósticos
-                    if (isset($detallesInf['Diagnosticos']) && is_array($detallesInf['Diagnosticos'])) {
-                        // Eliminar diagnósticos existentes (opcional, dependiendo de tu lógica)
-                        $detalleCitologiaInf->diagnosticosInf()->delete();
-
-                        // Crear nuevos diagnósticos
-                        foreach ($detallesInf['Diagnosticos'] as $diagnosticoData) {
-                            $detalleCitologiaInf->diagnosticosInf()->create([
-                                'IdDiagnostico' => $diagnosticoData['IdDiagnostico'] ?? null,
-                                'Codigo' => $diagnosticoData['Codigo'] ?? null,
-                                'Descripcion' => $diagnosticoData['Descripcion'] ?? null,
-                                'Tipo' => $diagnosticoData['Tipo'] ?? null,
-                            ]);
-                        }
-                    }
                     // dd('DetallesInf actualizados correctamente.'); // Depuración con dd
                 } else {
                     // Crear un nuevo registro si no existe
-                    $detalleCitologiaInf = DetalleCitologiaInforme::create([
+                    $detallesMacro = InformesMacro::create([
                         'IdInforme' => $informe->IdInforme,
-                        'DescripcionMicro' => $detallesInf['DescripcionMicro'] ?? null,
-                        'DescripcionMacro' => $detallesInf['DescripcionMacro'] ?? null,
+                        'Descripcion' => $detallesInf['Descripcion'] ?? null,
+                        'FechaRegistro' => now()->format('Y-m-d H:i'), // Fecha actual en formato 'YYYY-MM-DD HH:MM'
+                        'IdUsuario' => auth()->id(), // ID del usuario autenticado
                     ]);
-
-                    // Manejar los diagnósticos
-                    if (isset($detallesInf['Diagnosticos']) && is_array($detallesInf['Diagnosticos'])) {
-                        foreach ($detallesInf['Diagnosticos'] as $diagnosticoData) {
-                            $detalleCitologiaInf->diagnosticosInf()->create([
-                                'IdDiagnostico' => $diagnosticoData['IdDiagnostico'] ?? null,
-                                'Codigo' => $diagnosticoData['Codigo'] ?? null,
-                                'Descripcion' => $diagnosticoData['Descripcion'] ?? null,
-                                'Tipo' => $diagnosticoData['Tipo'] ?? null,
-                            ]);
-                        }
-                    }
-                    // dd('DetallesInf creados correctamente.'); // Depuración con dd
                 }
             }
 
             DB::connection('sigh')->commit();
-            $informe->load('detalleCervicalInf');
+            $informe->load('informeMacro');
             // Devolver la respuesta con el objeto actualizado
             return response()->json([
                 'message' => 'Informe actualizada con éxito',

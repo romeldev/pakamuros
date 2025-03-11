@@ -20,7 +20,7 @@ class DetalleDiagnosticoInf extends ModelSIGH
 
     // Especificar los campos que se pueden asignar en masa
     protected $fillable = [
-        'IdCitologiaInforme',
+        'IdInformeMicro',
         'IdDiagnostico',
         'Descripcion',
         'Codigo',
@@ -28,7 +28,7 @@ class DetalleDiagnosticoInf extends ModelSIGH
     ];
 
     protected $casts = [
-        'IdCitologiaInforme' => 'integer',
+        'IdInformeMicro' => 'integer',
         'IdDiagnostico' => 'integer',
         // 'FechaColposcopia' => 'date:Y-m-d', // Asegura el formato correcto
         // 'UltimaRegla' => 'date:Y-m-d',

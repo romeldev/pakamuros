@@ -28,6 +28,13 @@ Route::prefix('anatopatologia')->group(function() {
     Route::post('/informes/{id}/revertirInforme', 'InformesController@revertirInforme');
     Route::post('/informes/{id}/finalizar', 'InformesController@finalizar');
 
+    Route::apiResource('subprocesos', 'SubprocesosController')->parameters([
+        'subprocesos' => 'subproceso'
+    ]);
+    Route::apiResource('microscopia', 'MicroscopiaController')->parameters([
+        'microscopia' => 'microscopia'
+    ]);
+
     Route::apiResource('resultados', 'ResultadosController')->parameters([
         'resultados' => 'resultado'
     ]);

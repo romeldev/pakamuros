@@ -116,9 +116,9 @@ export default {
     },
     data() {
         return {
-            icon: 'mdi-tools',
-            title: 'PROCESAMIENTOS - SOLICITUDES',
-            apiResource: '/anatopatologia/informes',
+            icon: 'mdi-microscope',
+            title: 'MICROSCOPÍA',
+            apiResource: '/anatopatologia/microscopia',
             loading: false,
 
             headers: [

@@ -280,8 +280,8 @@ export default {
                     </head>
                     <body>
                         <div class="footer-text">${CodigoMuestra}</div><br>
-                        ${printContent}<br>
-                        <div class="footer-text">Pakamuros Soft</div>
+                        <div style="margin-top: -20px;">${printContent}</div><br>
+                        <div style="margin-top: -20px;" class="footer-text">Pakamuros Soft</div>
                     </body>
                 </html>
             `);

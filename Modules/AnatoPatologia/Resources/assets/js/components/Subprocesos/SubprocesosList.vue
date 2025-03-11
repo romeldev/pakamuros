@@ -22,18 +22,7 @@
                         disable-sort
                         :loading="loading"
                     >   <template v-slot:[`item.CodigoMuestra`]="{ item }">
-                            <v-chip small color="#a4f5ff">{{ item.CodigoMuestra }}</v-chip>
-                        </template>
-                        <template v-slot:[`item.Firma`]="{ item }">
-                            <v-icon color="firma" v-if="item.Estado == 2 && item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
-                            <BtnFormato 
-                                title="Firmar Solicitud"
-                                :item="item"
-                                tipoReporte="SOLICITUD_ANATO"
-                                pageSize="A4"
-                                url="#"
-                                
-                            />   <!-- @submited="submited"   -->
+                            <v-chip small dark class="anatoPato">{{ item.CodigoMuestra }}</v-chip>
                         </template>
                         <template v-slot:[`item.EstadoPro`]="{ item }">
                             <v-chip small dark :color="chipColor(item.EstadoPro)">
@@ -96,7 +85,6 @@
 
 <script>
 import { EventBus } from '../../Eventos/eventBus.js';
-import BtnFormato from '../Atencion/BtnFormato.vue';
 
 export default {
     props: {
@@ -106,21 +94,18 @@ export default {
         readMode: { type: Boolean, default: false },
     },
     components: {
-        BtnFormato
-    //     ProcesamientosList,
     },
     data() {
         return {
-            icon: 'mdi-file-sign',
-            title: 'RESULTADOS - SOLICITUDES',
-            apiResource: '/anatopatologia/resultados',
+            icon: 'mdi-chart-gantt',
+            title: 'SUBPROCESOS - PROCESAMIENTOS',
+            apiResource: '/anatopatologia/subprocesos',
             loading: false,
 
             headers: [
                 { text: 'ID', value: 'IdInforme', align: 'center' },
                 { text: 'Nombre Solicitud', value: 'nombreSolicitud'},
                 { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
-                { text: 'Firma', value: 'Firma', align: 'center' },
                 { text: 'Fecha Recepción', value: 'FechaRecepcion', align: 'center' },
                 { text: 'Estado', value: 'EstadoPro', align: 'center' },
                 { text: 'Usuario', value: 'nombreUsuario' },
@@ -213,41 +198,6 @@ export default {
                 this.getData()
             }
         },
-        async revertirResultado(id) {
-            try {
-                this.loading = true; // Activar el estado de carga
-
-                // Usar this.apiResource para construir la URL
-                const response = await axios.post(`${this.apiResource}/${id}/revertirResultado`);
-
-                if (response.data.message) {
-                    // Mostrar mensaje de éxito
-                    this.$toast('warning', response.data.message);
-
-                    // Actualizar la lista de solicitudes
-                    // await this.getData(); // Recargar los datos
-                }
-                this.getData()
-
-                EventBus.$emit('revertir-resultado'); // Emitir el evento
-
-            } catch (error) {
-                // Mostrar mensaje de error
-                console.error(error.message);
-                this.$toast('error', error.response?.data?.message || 'Error al revertir el resultado');
-            } finally {
-                this.loading = false; // Desactivar el estado de carga
-            }
-        },
-        generateCervico(item) {
-            const url = `/anatopatologia/resultados/${item.IdInforme}/informeCervico`
-            window.open(url, '_blank');
-        },
-        generateCitologia(item) {
-            const url = `/anatopatologia/resultados/${item.IdInforme}/informeCitologia`
-            window.open(url, '_blank');
-        },
-
     },
     beforeDestroy() {
         // Limpiar el listener cuando el componente se destruye

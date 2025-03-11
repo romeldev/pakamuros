@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-class CreateAnatoDetalleCitologiaInformeTable extends Migration
+class CreateAnatoInformesMacroTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,19 +14,19 @@ class CreateAnatoDetalleCitologiaInformeTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->create('AnatoDetalleCitologiaInforme', function (Blueprint $table) {
-            $table->id('IdCitologiaInforme');
+        Schema::connection('sigh')->create('AnatoInformesMacro', function (Blueprint $table) {
+            $table->id('IdInformeMacro');
+            $table->string('Descripcion', 500);
             $table->unsignedBigInteger('IdInforme')->nullable();
-            // $table->string('DiagnosticoInf')->nullable();
-            $table->string('DescripcionMicro')->nullable();
-            $table->string('DescripcionMacro')->nullable();
-
+            $table->integer('IdUsuario')->nullable();
+            $table->dateTime('FechaRegistro')->nullable();
+            $table->timestamps();
             $table->foreign('IdInforme')->references('IdInforme')->on('AnatoInformes')->onDelete('set null');
         });
     }
 
     public function down()
     {
-        Schema::connection('sigh')->dropIfExists('AnatoDetalleCitologiaInforme');
+        Schema::connection('sigh')->dropIfExists('AnatoInformesMacro');
     }
 }

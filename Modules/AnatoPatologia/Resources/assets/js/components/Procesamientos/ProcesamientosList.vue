@@ -117,7 +117,7 @@ export default {
     data() {
         return {
             icon: 'mdi-tools',
-            title: 'PROCESAMIENTOS - SOLICITUDES',
+            title: 'MACROSCOPÍA',
             apiResource: '/anatopatologia/informes',
             loading: false,
 

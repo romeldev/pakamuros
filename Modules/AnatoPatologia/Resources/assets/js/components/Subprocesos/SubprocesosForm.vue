@@ -25,97 +25,79 @@
                                 <h5 class="mb-0">{{form.nombreSolicitud}}</h5>
                             </div>
                     </v-col>
-                    <template v-if="form.IdTipoSolicitud == 3">
+
+                    <template v-if="[1, 2, 6].includes(this.form.IdTipoSolicitud)">
                         <v-col cols="12" sm="6">
-                            <v-text-field dense outlined
-                                label="Método de Evaluación"
-                                v-model="form.detallesInf.MetodoEva"
-                                hide-details="auto"
-                                :error="form.errors.has('detallesInf.MetodoEva')"
-                                :error-messages="form.errors.get('detallesInf.MetodoEva')"
-                                :loading="loadingMeta"
-                                :readonly="readonly"
-                                :clearable="clearable"
-                            ></v-text-field>
+                            <v-checkbox
+                                v-model="form.detallesSub.Corte"
+                                label="Corte"
+                                dense hide-details
+                                class="custom-checkbox"
+                                :readonly="readonly || this.form.detallesSub.Corte == true" 
+                            ></v-checkbox>
                         </v-col>
-                        <v-col cols="12" sm="6">
-                            <v-text-field dense outlined
-                                label="Origen de Muestra"
-                                v-model="form.detallesInf.OrigenMuestra"
-                                hide-details="auto"
-                                :error="form.errors.has('detallesInf.OrigenMuestra')"
-                                :error-messages="form.errors.get('detallesInf.OrigenMuestra')"
-                                :loading="loadingMeta"
-                                :readonly="readonly"
-                                :clearable="clearable"
-                            ></v-text-field>
-                        </v-col>
-                        <!-- Calidad de la Muestra -->
-                        <v-col cols="12" sm="6">
-                            <v-textarea dense outlined rows="3" label="Calidad de la Muestra"
-                                v-model="form.detallesInf.CalidadMuestra" hide-details="auto"
-                                :error="form.errors.has('detallesInf.CalidadMuestra')" auto-grow
-                                :error-messages="form.errors.get('detallesInf.CalidadMuestra')"
-                                :readonly="readonly"
-                                :clearable="clearable"
-                            ></v-textarea>
-                        </v-col>
-                        <!-- Interpretación -->
-                        <v-col cols="12" sm="6">
-                            <v-textarea dense outlined rows="3" label="Interpretación"
-                                v-model="form.detallesInf.Interpretacion" hide-details="auto"
-                                :error="form.errors.has('detallesInf.Interpretacion')" auto-grow
-                                :error-messages="form.errors.get('detallesInf.Interpretacion')"
-                                :readonly="readonly"
-                                :clearable="clearable"
-                            ></v-textarea>
-                        </v-col>
-                        <!-- Otros Hallazgos -->
-                        <v-col cols="12">
-                            <v-textarea dense outlined rows="1" label="Otros Hallazgos"
-                                v-model="form.detallesInf.OtrosHallazgos" hide-details="auto"
-                                :error="form.errors.has('detallesInf.OtrosHallazgos')" auto-grow
-                                :error-messages="form.errors.get('detallesInf.OtrosHallazgos')"
-                                :readonly="readonly"
-                                :clearable="clearable"
+                        <v-col cols="12" sm="6" v-if="action != 'create'">
+                            <v-textarea dense outlined rows="1" label="Usuario Corte"
+                                v-model="form.detallesSub.UserCorte" hide-details="auto"
+                                :error="form.errors.has('detallesSub.UserCorte')" auto-grow
+                                :error-messages="form.errors.get('detallesSub.UserCorte')"
+                                readonly
                             ></v-textarea>
                         </v-col>
                     </template>
-                    <template v-if="[1, 2, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
-                        <v-col cols="12">
-                            <Diagnosticos
-                                :form="form.detallesInf"
-                                formKey="Diagnosticos"
-                                :readonly="readonly"
-                            />
-                            <div class="red--text text-caption ml-3"
-                                v-if="form.errors.has('detallesInf.Diagnosticos')"
-                                v-html="form.errors.get('detallesInf.Diagnosticos')"
-                            ></div>
+                        
+                    <v-col cols="12" sm="6">
+                        <v-checkbox
+                            v-model="form.detallesSub.Coloracion"
+                            label="Coloración y Montaje"
+                            dense hide-details
+                            class="custom-checkbox"
+                            :readonly="readonly || this.form.detallesSub.Corte != true" 
+                        ></v-checkbox>
+                    </v-col>
+                    <v-col cols="12" sm="6" v-if="action != 'create'">
+                        <v-textarea dense outlined rows="1" label="Usuario Coloración"
+                            v-model="form.detallesSub.UserColor" hide-details="auto"
+                            :error="form.errors.has('detallesSub.UserColor')" auto-grow
+                            :error-messages="form.errors.get('detallesSub.UserColor')"
+                            readonly
+                        ></v-textarea>
+                    </v-col>
+                    <template v-if="[3].includes(this.form.IdTipoSolicitud)">
+                        <v-col cols="12" sm="6">
+                            <v-checkbox
+                                v-model="form.detallesSub.Prelectura"
+                                label="Pre Lectura"
+                                dense hide-details
+                                class="custom-checkbox"
+                                :readonly="readonly || this.form.detallesSub.Coloracion != true"
+                            ></v-checkbox>
                         </v-col>
-                        <template v-if="this.form.IdTipoSolicitud != 6">
-                            <!-- Descripción Macroscópica -->
-                            <v-col cols="12" sm="6">
-                                <v-textarea dense outlined rows="3" label="Descripción Macroscópica"
-                                    v-model="form.detallesInf.DescripcionMacro" hide-details="auto"
-                                    :error="form.errors.has('detallesInf.DescripcionMacro')" auto-grow
-                                    :error-messages="form.errors.get('detallesInf.DescripcionMacro')"
-                                    :readonly="readonly"
-                                    :clearable="clearable"
-                                ></v-textarea>
-                            </v-col>
-                            <!-- Descripción Microscópica -->
-                            <v-col cols="12" sm="6">
-                                <v-textarea dense outlined rows="3" label="Descripción Microscópica"
-                                    v-model="form.detallesInf.DescripcionMicro" hide-details="auto"
-                                    :error="form.errors.has('detallesInf.DescripcionMicro')" auto-grow
-                                    :error-messages="form.errors.get('detallesInf.DescripcionMicro')"
-                                    :readonly="readonly"
-                                    :clearable="clearable"
-                                ></v-textarea>
-                            </v-col>
-                        </template>
+                        <v-col cols="12" sm="6" v-if="action != 'create'">
+                            <v-textarea dense outlined rows="1" label="Usuario Pre Lectura"
+                                v-model="form.detallesSub.UserLectura" hide-details="auto"
+                                :error="form.errors.has('detallesSub.UserLectura')" auto-grow
+                                :error-messages="form.errors.get('detallesSub.UserLectura')"
+                                readonly
+                            ></v-textarea>
+                        </v-col>
                     </template>
+                    <v-col cols="12" sm="6">
+                        <v-checkbox
+                            v-model="form.detallesSub.Lamina"
+                            label="Entrega de Láminas"
+                            dense hide-details
+                            class="custom-checkbox"
+                        ></v-checkbox>
+                    </v-col>
+                    <v-col cols="12" sm="6" v-if="action != 'create'">
+                        <v-textarea dense outlined rows="1" label="Usuario Revisa Lámina"
+                            v-model="form.detallesSub.UserLamina" hide-details="auto"
+                            :error="form.errors.has('detallesSub.UserLamina')" auto-grow
+                            :error-messages="form.errors.get('detallesSub.UserLamina')"
+                            readonly
+                        ></v-textarea>
+                    </v-col>
                 </v-row>
             </v-card-text>
 
@@ -136,17 +118,13 @@
 </template>
 
 <script>
-import Diagnosticos from '../Solicitudes/Diagnosticos.vue';
 
 export default {
-    components: {
-        Diagnosticos,
-    },
     data() {
         return {
-            icon: 'mdi-file-sign',
-            title: 'RESULTADOS',
-            apiResource: '/anatopatologia/resultados',
+            icon: 'mdi-chart-gantt',
+            title: 'SUBPROCESOS',
+            apiResource: '/anatopatologia/subprocesos',
             dialog: false,
             saving: false,
             loading: false,
@@ -154,8 +132,11 @@ export default {
             form: new Form({
                 IdInforme: null,
                 IdAtencion: null,
-                detallesInf: {
-                    Diagnosticos: [],
+                detallesSub: {
+                    Corte: null,
+                    Coloracion: null,
+                    Lamina: null,
+                    Prelectura: null,
                 },
                 EstadoPro: 1,
 
@@ -166,11 +147,6 @@ export default {
             }),
 
             action: null,
-
-            meta: {
-                tipoSolicitudes: [],
-            },
-
             paciente: {},
             atencion: {},
 
@@ -183,9 +159,6 @@ export default {
         readonly() {
             return ['delete', 'show'].includes(this.action)
         },
-        clearable() {
-            return ['create', 'edit'].includes(this.action)
-        },
     },
 
     methods: {
@@ -195,16 +168,6 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
-            if (item) {
-                // Si detallesInf es null, inicialízalo como un objeto vacío
-                if (item.detallesInf === null) {
-                item.detallesInf = {};
-                }
-                // Asegúrate de que Diagnosticos sea un array
-                if (!Array.isArray(item.detallesInf.Diagnosticos)) {
-                item.detallesInf.Diagnosticos = [];
-                }
-            }
             // if(!this.loadedMeta) await this.getMeta()
 
             if(this.action !== 'create'){
@@ -218,29 +181,10 @@ export default {
             this.form.reset()
             this.dialog = false
         },
-        // async getMeta() {
-        //     try {
-        //         this.loadingMeta = true
-        //         const params = {
-        //             service: 'getMetaTipoSolicitudForm',
-        //         }
-        //         const {data} = await this.form.get('/anatopatologia/common', {params})
-        //         this.meta = data
-        //         this.loadedMeta = true
-
-        //         console.log(this.meta)
-        //     } catch (error) {
-        //         console.error(error.message)
-        //         this.$toast('error', 'Error al obtener los meta datos')
-        //     } finally {
-        //         this.loadingMeta = false
-        //     }
-        // },
         async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
-
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdInforme}`
                 const {data} = await this.form.submit(method, url)
@@ -265,3 +209,8 @@ export default {
     }
 }
 </script>
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
+</style>

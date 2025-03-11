@@ -33,33 +33,33 @@ class InformesRequest extends FormRequest
         ];
 
         // Reglas condicionales según el tipo de informe
-        $tipoSolicitud = $this->input('IdTipoSolicitud');
+        // $tipoSolicitud = $this->input('IdTipoSolicitud');
 
-        if ($tipoSolicitud == 3) {
-            // Reglas para DetalleCervical
-            $rules['detallesInf.MetodoEva'] = 'required|string|max:255';
-            $rules['detallesInf.OrigenMuestra'] = 'required|string|max:255';
-            $rules['detallesInf.CalidadMuestra'] = 'required|string|max:255';
-            $rules['detallesInf.Interpretacion'] = 'required|string|max:255';
-            $rules['detallesInf.OtrosHallazgos'] = 'required|string|max:255';
-        }
+        // if ($tipoSolicitud == 3) {
+        //     // Reglas para DetalleCervical
+        //     $rules['detallesInf.MetodoEva'] = 'required|string|max:255';
+        //     $rules['detallesInf.OrigenMuestra'] = 'required|string|max:255';
+        //     $rules['detallesInf.CalidadMuestra'] = 'required|string|max:255';
+        //     $rules['detallesInf.Interpretacion'] = 'required|string|max:255';
+        //     $rules['detallesInf.OtrosHallazgos'] = 'required|string|max:255';
+        // }
 
-        if (in_array($tipoSolicitud, [1, 2, 4, 5])) {
-            // Reglas para DetalleCitologia
-            $rules['detallesInf.Diagnosticos'] = 'min:1|required|array';
-
-
-            $rules['detallesInf.DescripcionMicro'] = 'required|string|max:255';
-            $rules['detallesInf.DescripcionMacro'] = 'required|string|max:255';
-        }
-        if (($tipoSolicitud == 6)) {
-            // Reglas para DetalleCitologia
-            $rules['detallesInf.Diagnosticos'] = 'min:1|required|array';
+        // if (in_array($tipoSolicitud, [1, 2, 4, 5])) {
+        //     // Reglas para DetalleCitologia
+        //     $rules['detallesInf.Diagnosticos'] = 'min:1|required|array';
 
 
-            $rules['detallesInf.DescripcionMicro'] = 'nullable|string|max:255';
-            $rules['detallesInf.DescripcionMacro'] = 'nullable|string|max:255';
-        }
+        //     $rules['detallesInf.DescripcionMicro'] = 'required|string|max:255';
+        //     $rules['detallesInf.DescripcionMacro'] = 'required|string|max:255';
+        // }
+        // if (($tipoSolicitud == 6)) {
+        //     // Reglas para DetalleCitologia
+        //     $rules['detallesInf.Diagnosticos'] = 'min:1|required|array';
+
+
+        //     $rules['detallesInf.DescripcionMicro'] = 'nullable|string|max:255';
+        //     $rules['detallesInf.DescripcionMacro'] = 'nullable|string|max:255';
+        // }
 
         return $rules;
     }

@@ -68,17 +68,22 @@ class Informes extends ModelSIGH
     {                                                   //actual            pk de la otra tabla
         return $this->belongsTo(Solicitudes::class, 'IdSolicitud', 'IdSolicitud');
     }
+    public function informeMacro()
+    {                                                   //actual            pk de la otra tabla
+        return $this->hasOne(InformesMacro::class, 'IdInforme', 'IdInforme');
+    }
+    public function subprocesos()
+    {
+        return $this->hasOne(Subprocesos::class, 'IdInforme', 'IdInforme');
+    }
+    public function informeMicro()
+    {                                                   //actual            pk de la otra tabla
+        return $this->hasOne(InformesMicro::class, 'IdInforme', 'IdInforme');
+    }
+    
     public function usuario()
     {
         return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado');  // Relación con el modelo Empleado
-    }
-    public function detalleCervicalInf()
-    {
-        return $this->hasOne(DetalleCervicalInforme::class, 'IdInforme', 'IdInforme');
-    }
-    public function detalleCitologiaInf()
-    {
-        return $this->hasOne(DetalleCitologiaInforme::class, 'IdInforme', 'IdInforme');
     }
 
 }

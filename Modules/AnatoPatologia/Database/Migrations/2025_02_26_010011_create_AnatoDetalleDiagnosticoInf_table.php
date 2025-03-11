@@ -16,13 +16,13 @@ class CreateAnatoDetalleDiagnosticoInfTable extends Migration
     {
         Schema::connection('sigh')->create('AnatoDetalleDiagnosticoInf', function (Blueprint $table) {
             $table->id('IdAnatoDetalleDiagnosticoInf');
-            $table->unsignedBigInteger('IdCitologiaInforme')->nullable();
+            $table->unsignedBigInteger('IdInformeMicro')->nullable();
             $table->integer('IdDiagnostico')->nullable();
             $table->string('Descripcion')->nullable();
             $table->string('Codigo')->nullable();
             $table->string('Tipo')->nullable();
 
-            $table->foreign('IdCitologiaInforme')->references('IdCitologiaInforme')->on('AnatoDetalleCitologiaInforme')->onDelete('set null');
+            $table->foreign('IdInformeMicro')->references('IdInformeMicro')->on('AnatoInformesMicro')->onDelete('set null');
             // $table->foreign('IdDiagnostico')->references('IdDiagnostico')->on('Diagnosticos')->onDelete('set null');
         });
     }

@@ -15,6 +15,15 @@ class InformesResource extends JsonResource
     public function toArray($request)
     {
         $tipoSolicitud = $this->solicitudes->solicitudAnato->IdTipoSolicitud ?? null;
+        $usuarioMacro = $this->informeMacro->usuarioMacro->ApellidosNombres ?? null;
+        $fechaMacro = isset($this->informeMacro->FechaRegistro) 
+            ? \Carbon\Carbon::parse($this->informeMacro->FechaRegistro)->format('Y-m-d H:i') 
+            : null;
+
+        $usuarioMicro = $this->informeMicro->usuarioMicro->ApellidosNombres ?? null;
+        $fechaMicro = isset($this->informeMicro->FechaRegistro) 
+            ? \Carbon\Carbon::parse($this->informeMicro->FechaRegistro)->format('Y-m-d H:i') 
+            : null;
 
         return [
             'IdInforme' => $this->IdInforme,
@@ -29,26 +38,12 @@ class InformesResource extends JsonResource
             'FechaRecepcion' => $this->FechaRecepcion ? $this->FechaRecepcion->format('Y-m-d H:i') : null,
             'nombreUsuario' => $this->usuario->Nombres . ' ' . $this->usuario->ApellidoPaterno . ' ' . $this->usuario->ApellidoMaterno,
 
-            'detallesInf' => $tipoSolicitud == 3 ? [
-                'MetodoEva' => $this->detalleCervicalInf->MetodoEva ?? null,
-                'OrigenMuestra' => $this->detalleCervicalInf->OrigenMuestra ?? null,
-                'CalidadMuestra' => $this->detalleCervicalInf->CalidadMuestra ?? null,
-                'Interpretacion' => $this->detalleCervicalInf->Interpretacion ?? null,
-                'OtrosHallazgos' => $this->detalleCervicalInf->OtrosHallazgos ?? null,
+            'detallesInf' => $tipoSolicitud == 3 ? [ null,
             ] : (in_array($tipoSolicitud, [1, 2, 6, 4, 5]) ? array_merge(
                 [
-                    'DescripcionMicro' => $this->detalleCitologiaInf->DescripcionMicro ?? null,
-                    'DescripcionMacro' => $this->detalleCitologiaInf->DescripcionMacro ?? null,
-                    'Diagnosticos' => $this->detalleCitologiaInf 
-                        ? $this->detalleCitologiaInf->diagnosticosInf->map(function ($diagnostico) {
-                            return [
-                                'IdDiagnostico' => $diagnostico->IdDiagnostico ?? null,
-                                'Codigo' => $diagnostico->Codigo ?? null,
-                                'Descripcion' => $diagnostico->Descripcion ?? null,
-                                'Tipo' => $diagnostico->Tipo ?? null,
-                            ];
-                        })->toArray() 
-                        : [],
+                    'Descripcion' => $this->informeMacro->Descripcion ?? null,
+                    'UsuarioDescribe' => $usuarioMacro ?? null,
+                    'FechaDescripcion' => $fechaMacro ?? null,
                 ],
                 in_array($tipoSolicitud, [1, 2, 6]) ? [
                     'DiagnosticosSoli' => $this->solicitudes && $this->solicitudes->detallesBiospia
@@ -71,7 +66,71 @@ class InformesResource extends JsonResource
                         : null,
                 ] : []
             ) : null),
+            'detallesSub' => (in_array($tipoSolicitud, [1, 2, 3, 6, 4, 5]) ? array_merge(
+                [
+                    'IdInforme' => $this->IdInforme,
+                    // 'IdSubproceso' => $this->subprocesos->IdSubproceso ?? null,
 
+                    'Corte' => $this->subprocesos->Corte ?? null,
+                    'FechaCorte' => $this->subprocesos->FechaCorte ?? null,
+                    // ? $this->FechaCorte->format('Y-m-d H:i') : null,
+                    'UsuarioCorte' => $this->subprocesos->UsuarioCorte ?? null,
+                    'UserCorte' => $this->subprocesos->usuarioCorte->ApellidosNombres ?? null,
+                    
+                    'Coloracion' => $this->subprocesos->Coloracion ?? null,
+                    'FechaColoracion' => $this->subprocesos->FechaColoracion ?? null,
+                    // ? $this->FechaColoracion->format('Y-m-d H:i') : null,
+                    'UsuarioColoracion' => $this->subprocesos->UsuarioColoracion ?? null,
+                    'UserColor' => $this->subprocesos->usuarioColor->ApellidosNombres ?? null,
+
+                    'Lamina' => $this->subprocesos->Lamina ?? null,
+                    'FechaLamina' => $this->subprocesos->FechaLamina ?? null,
+                    // ? $this->FechaLamina->format('Y-m-d H:i') : null,
+                    'UsuarioLamina' => $this->subprocesos->UsuarioLamina ?? null,
+                    'UserLamina' => $this->subprocesos->usuarioLamina->ApellidosNombres ?? null,
+
+                    'Prelectura' => $this->subprocesos->Prelectura ?? null,
+                    'FechaPrelectura' => $this->subprocesos->FechaPrelectura ?? null,
+                    // ? $this->FechaPrelectura->format('Y-m-d H:i') : null,
+                    'UsuarioPrelectura' => $this->subprocesos->UsuarioPrelectura ?? null,
+                    'UserLectura' => $this->subprocesos->usuarioLectura->ApellidosNombres ?? null,
+                ],
+            ) : null),
+            'detallesMicro' => (in_array($tipoSolicitud, [1, 2, 3, 6, 4, 5]) ? array_merge(
+                [
+                    'Descripcion' => $this->informeMicro->Descripcion ?? null,
+                    'UsuarioDescribe' => $usuarioMicro ?? null,
+                    'FechaRegistro' => $fechaMicro ?? null,
+                    'Diagnosticos' => $this->informeMicro ? $this->informeMicro->diagnosticosInf->map(function ($diagnostico) {
+                        return [
+                            'IdDiagnostico' => $diagnostico->IdDiagnostico,
+                            'Codigo' => $diagnostico->Codigo,
+                            'Descripcion' => $diagnostico->Descripcion,
+                            'Tipo' => $diagnostico->Tipo,
+                        ];
+                    }) : [],
+                ],
+                in_array($tipoSolicitud, [1, 2, 6]) ? [
+                    'DiagnosticosSoli' => $this->solicitudes && $this->solicitudes->detallesBiospia
+                        ? $this->solicitudes->detallesBiospia->diagnosticos->map(function ($diagnostico) {
+                            return [
+                                'IdDiagnostico' => $diagnostico->IdDiagnostico ?? null,
+                                'Codigo' => $diagnostico->Codigo ?? null,
+                                'Descripcion' => $diagnostico->Descripcion ?? null,
+                                'Tipo' => $diagnostico->Tipo ?? null,
+                            ];
+                        })->toArray() 
+                        : [],
+                ] : [],
+                in_array($tipoSolicitud, [4, 5]) ? [
+                    'RelatoEnf' => $this->solicitudes && $this->solicitudes->detalleCitologia 
+                        ? $this->solicitudes->detalleCitologia->RelatoEnf ?? null 
+                        : null,
+                    'SintPrincipal' => $this->solicitudes && $this->solicitudes->detalleCitologia 
+                        ? $this->solicitudes->detalleCitologia->SintPrincipal ?? null 
+                        : null,
+                ] : []
+            ) : null),
         ];
     }
 
