@@ -53,6 +53,7 @@ class Consultorio  extends ModelSIGH
         'GeneraFuaEnBuzon',
         'HisProgramas',
         'IdsFarmacia',
+        'RupturaAdscripcion',
         'GeneraRecetaDU',
     ];
 
@@ -86,6 +87,7 @@ class Consultorio  extends ModelSIGH
         'SincronizaLab'=>'boolean',
         'GeneraFuaEnBuzon'=>'boolean',
         'HisProgramas' => 'boolean',
+        'RupturaAdscripcion' => 'boolean',
         'GeneraRecetaDU' => 'boolean',
     ];
 
@@ -165,6 +167,7 @@ class Consultorio  extends ModelSIGH
         $this->GeneraOrden = $request->GeneraOrden;
         $this->HisProgramas = $request->HisProgramas;
         $this->IdsFarmacia = $this->getFarmacias($request->Farmacias);
+        $this->RupturaAdscripcion = $request->RupturaAdscripcion;
         $this->GeneraRecetaDU = $request->GeneraRecetaDU;
         $this->save();
 

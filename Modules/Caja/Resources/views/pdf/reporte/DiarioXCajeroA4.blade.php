@@ -7,10 +7,13 @@
         ->sortBy('TipoOrigen')
         ->groupBy('TipoOrigen')
         ->mapWithKeys(function ($group, $key) {
-            return [$key => $group->sortBy('TipoComprobante.Descripcion')
-            ->sortBy('NroSerie')
-            ->sortBy('NroDocumento')
-            ->groupBy('TipoComprobante.Descripcion')];
+            return [
+                $key => $group
+                    ->sortBy('TipoComprobante.Descripcion')
+                    ->sortBy('NroSerie')
+                    ->sortBy('NroDocumento')
+                    ->groupBy('TipoComprobante.Descripcion'),
+            ];
         });
     $detalles = $detalles
         ->sortBy('TipoOrigen')
@@ -72,13 +75,15 @@
                 <tbody>
                     @foreach ($bills as $comprobante)
                         @php
-                            $subTotalGrupal += $comprobante->SubTotal;
-                            $exoneracionGrupal += $comprobante->Exoneraciones;
-                            $totalGrupal += $comprobante->Total;
+                            if ($comprobante->IdEstadoComprobante == 4) {
+                                $subTotalGrupal += $comprobante->SubTotal;
+                                $exoneracionGrupal += $comprobante->Exoneraciones;
+                                $totalGrupal += $comprobante->Total;
 
-                            $subtotal += $comprobante->SubTotal;
-                            $exoneraciones += $comprobante->Exoneraciones;
-                            $total += $comprobante->Total;
+                                $subtotal += $comprobante->SubTotal;
+                                $exoneraciones += $comprobante->Exoneraciones;
+                                $total += $comprobante->Total;
+                            }
                         @endphp
                         <tr style="{{ $comprobante->IdEstadoComprobante == 4 ? '' : 'background-color: #ffcccc ' }}">
                             <td>{{ $loop->iteration }}</td>
@@ -169,14 +174,17 @@
                 <tbody>
                     @foreach ($contenido as $contenidoFila)
                         @php
-                            $subTotalFila = $contenidoFila->Cantidad * $contenidoFila->PrecioUnitario;
-                            $exoneracionGrupal_a += $contenidoFila->Descuento;
-                            if ($contenidoFila->Descuento > 0) {
-                                $subTotalFila = 0;
+                            if ($contenidoFila->comprobante->IdEstadoComprobante == 4) {
+                                $subTotalFila = $contenidoFila->Cantidad * $contenidoFila->PrecioUnitario;
+                                $exoneracionGrupal_a += $contenidoFila->Descuento;
+                                if ($contenidoFila->Descuento > 0) {
+                                    $subTotalFila = 0;
+                                }
+                                $subTotalGrupal += $subTotalFila;
                             }
-                            $subTotalGrupal += $subTotalFila;
                         @endphp
-                        <tr>
+                        <tr
+                            style="{{ $contenidoFila->comprobante->IdEstadoComprobante == 4 ? '' : 'background-color: #ffcccc ' }}">
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $contenidoFila->Codigo }}</td>
                             <td style="text-align: left">{{ $contenidoFila->Nombre }}</td>

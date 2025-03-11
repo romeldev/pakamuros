@@ -232,7 +232,9 @@ const mixin = {
                         reject(error);
                     });
             });
-        }
+        },
+
+
     }
 }
 

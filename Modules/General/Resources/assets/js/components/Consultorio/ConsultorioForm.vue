@@ -152,6 +152,16 @@
                                                     :readonly="readonly"
                                                 ></v-checkbox>
                                             </v-col>
+                                            <v-col cols="12">
+                                                <v-checkbox dense outlined
+                                                    class="custom-checkbox"
+                                                    label="Ruptura de adscripción"
+                                                    v-model="form.RupturaAdscripcion"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('RupturaAdscripcion')"
+                                                    :error-messages="form.errors.get('RupturaAdscripcion')"
+                                                ></v-checkbox>
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -518,6 +528,7 @@ export default {
                 Color:null,
                 RegistraCondicionMaterna: null,
                 UsaModuloOdontologico: null,
+                RupturaAdscripcion: null,
 
                 SincronizaLab:null,
 
