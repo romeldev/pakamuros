@@ -132,6 +132,7 @@
                                 $subtotal -= $row->Comprobante->SubTotal;
                                 $exoneraciones -= $row->Comprobante->Exoneraciones;
                                 $total -= $row->Comprobante->Total;
+                                $devuelto += $row->Comprobante->Total;
                             @endphp
                             <tr>
                                 <td>{{ $row->Serie }}</td>
