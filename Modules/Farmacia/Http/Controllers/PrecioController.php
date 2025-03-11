@@ -124,8 +124,6 @@ class PrecioController extends Controller
     // }
     public function store(Request $request)
     {
-
-        // dd($request->idProducto['IdProducto']);
         try {
             $precio = new farmHistPrecio();
             $precio->idProducto = $request->idProducto['IdProducto'];
@@ -157,17 +155,34 @@ class PrecioController extends Controller
                     'idTipoSalidaBienInsumo' => $request->idTipoSalidaBienInsumo ?? $catalogo->idTipoSalidaBienInsumo 
                 ]);
             }
-            // CatalogoBienInsumoHosp::where('IdProducto', $precio->idProducto)->update([
-            //     'PrecioUnitario' => $precio->PrecioVenta, // PrecioUnitario es equivalente a PrecioVenta
-            // ]);
-            CatalogoBienInsumoHosp::updateOrCreate(
-                ['IdProducto' => $precio->idProducto], // Busca por IdProducto
-                [
-                    'PrecioUnitario' => $precio->PrecioVenta,
-                    'IdTipoFinanciamiento' => $precio->IdTipoFinanciamiento ?? 1, // Valor por defecto si es NULL
-                    'Activo' => $precio->Activo ?? 1 // Valor por defecto si es NULL
-                ]
-            );
+                //  Lista de todos los IdTipoFinanciamiento disponibles
+            $idTiposFinanciamiento = [
+                0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 14, 16, 18, 
+                19, 20, 21, 22, 23, 24, 25, 26, 27
+            ];
+
+            //  Insertar múltiples registros en CatalogoBienInsumoHosp
+            foreach ($idTiposFinanciamiento as $idTipo) {
+                CatalogoBienInsumoHosp::updateOrCreate(
+                    [
+                        'IdProducto' => $precio->idProducto,
+                        'IdTipoFinanciamiento' => $idTipo
+                    ],
+                    [
+                        'PrecioUnitario' => $precio->PrecioVenta,
+                        'Activo' => 1 // Activo por defecto
+                    ]
+                );
+            }
+ 
+            // CatalogoBienInsumoHosp::updateOrCreate(
+            //     ['IdProducto' => $precio->idProducto], // Busca por IdProducto
+            //     [
+            //         'PrecioUnitario' => $precio->PrecioVenta,
+            //         'IdTipoFinanciamiento' => $precio->IdTipoFinanciamiento ?? 1, // Valor por defecto si es NULL
+            //         'Activo' => $precio->Activo ?? 1 // Valor por defecto si es NULL
+            //     ]
+            // );
 
 
         return response()->json(['message' => 'Registro guardado y precios actualizados en CatalogoBienInsumo'], 200);
