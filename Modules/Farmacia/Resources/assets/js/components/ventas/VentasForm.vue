@@ -350,7 +350,6 @@ export default {
             esRecetaDosisUnitaria: false, //add
         }),
         IdEvolucion: null, //add
-        Prescripcion: [],
     }),
     computed: {
         ...mapState({
@@ -561,8 +560,7 @@ export default {
             let { data } = await this.form.get(`${this.apiUrl}/${movNumero}`);
             this.form.busy = false;
             this.form.fillMatch(data);
-            this.IdEvolucion = data.IdEvolucion
-            this.Prescripcion = data.Prescripcion            
+            this.IdEvolucion = data.IdEvolucion         
         },
         async findPreventa(idPreventa) {
             this.form.busy = true;
@@ -570,7 +568,6 @@ export default {
             this.form.busy = false;
             this.form.fillMatch(data);
             this.IdEvolucion = data.IdEvolucion
-            this.Prescripcion = data.Prescripcion 
             //load Saldos
             this.form.Detalles.map(element => {
                 let saldo = element._Saldos.find(x => x.IdAlmacen == this.form.IdAlmacen)?.Cantidad || 0;
@@ -737,7 +734,6 @@ export default {
         },
         async handleReceta(item) {
             this.IdEvolucion = item.IdEvolucion //add
-            this.Prescripcion = item.Prescripcion
             this.clearReceta();
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', `La receta tiene estado ${item.Estado}`)

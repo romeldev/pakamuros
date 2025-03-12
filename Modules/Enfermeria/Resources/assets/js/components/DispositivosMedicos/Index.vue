@@ -1,9 +1,9 @@
 <template>
     <div>
-        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
+        <!--ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
             :IdAtencion="IdAtencion"
             :Atencion="Atencion"
-        />
+        /-->
 
         <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.open($event)"
             :IdAtencion="IdAtencion"
@@ -15,7 +15,7 @@
 
 <script>
 
-import ResourceForm from './DispositivoForm.vue'
+//import ResourceForm from './DispositivoForm.vue'
 import ResourceList from './DispositivoList.vue'
 
 export default {
@@ -26,7 +26,7 @@ export default {
     },
 
     components: {
-        ResourceForm,
+        //ResourceForm,
         ResourceList,
     },
 

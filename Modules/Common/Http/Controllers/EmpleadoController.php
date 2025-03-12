@@ -14,6 +14,7 @@ use Modules\Common\Http\Resources\Seguridad\EmpleadoShowResource;
 use Modules\Common\Models\Empleado;
 use App\Services\JReport;
 use App\Services\Reniec;
+use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
@@ -60,6 +61,7 @@ class EmpleadoController extends Controller
         try {
             $empleado = (new Empleado())->saveData($request);
             // return new EmpleadoResource($empleado);
+            Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $empleado->IdEmpleado, 'Empleados', deviceName(), $empleado->load(['roles','cargos'])->toArray() );
             DB::connection('sigh')->commit();
             return new EmpleadoResource($empleado);
         } catch (\Exception $e) {
@@ -74,6 +76,7 @@ class EmpleadoController extends Controller
         try {
             $empleado->saveData($request);
             // return new EmpleadoResource($empleado);
+            Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $empleado->IdEmpleado, 'Empleados', deviceName(), $empleado->load(['roles','cargos'])->toArray() );
             DB::connection('sigh')->commit();
             return new EmpleadoResource($empleado);
         } catch (\Exception $e) {
@@ -91,6 +94,7 @@ class EmpleadoController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $empleado->IdEmpleado, 'Empleados', deviceName(), $empleado->load(['roles','cargos'])->toArray() );
             $deleted = $empleado->deleteData($request);
             // return response()->json(['deleted' => $deleted]);
             DB::connection('sigh')->commit();

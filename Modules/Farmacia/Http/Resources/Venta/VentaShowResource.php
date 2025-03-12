@@ -54,7 +54,6 @@ class VentaShowResource extends JsonResource
             'IdDiagnostico'         => $this->idDiagnostico,
             'Diagnostico'           => optional($this->Diagnostico)->Descripcion,
             'IdEvolucion'           => $this->idPreVenta ? ($this->Preventa->RecetaFarm->IdEvolucion ?? null) :  $this->Receta->IdEvolucion ?? null,
-            'Prescripcion'          => $this->idPreVenta ? ($this->Preventa->RecetaFarm->Evolucion->PrescripcionItems ?? null) : $this->Receta->Evolucion->PrescripcionItems ?? null,
         ];
     }
 

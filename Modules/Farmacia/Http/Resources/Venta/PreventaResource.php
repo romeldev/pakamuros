@@ -57,7 +57,6 @@ class PreventaResource extends JsonResource
             'CanEdit'               => $this->canEdit(),
             'CanDelete'             => $this->canDelete(),
             'IdEvolucion'           => $this->RecetaFarm->IdEvolucion ?? null,
-            'Prescripcion'          => $this->RecetaFarm->Evolucion->PrescripcionItems ?? null,
         ];
     }
 
