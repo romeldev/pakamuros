@@ -6,21 +6,21 @@
                 borderless
                 v-model="tab"
             >   
-                <v-btn value="procesamientos" :color="tab === 'procesamientos' ? 'warning' : ''" :style="{ color: tab === 'procesamientos' ? 'white' : 'black' }">
+                <v-btn value="procesamientos" :color="tab === 'procesamientos' ? '#9e5c25' : ''" :style="{ color: tab === 'procesamientos' ? 'white' : 'black' }">
                     <!-- <v-icon :style="{ color: tab === 'procesamientos' ? 'white' : 'black' }">img-ce</v-icon> -->
                     <v-avatar size="24" tile class="elevation-4 mr-1 rounded">
                                 <img src="/anato/macro.png">
                             </v-avatar>
                     <span class="hidden-xs-only">MACROSCOPÍA</span>
                 </v-btn>
-                <v-btn value="subprocesos" :color="tab === 'subprocesos' ? 'primary' : ''" :style="{ color: tab === 'subprocesos' ? 'white' : 'black' }">
+                <v-btn value="subprocesos" :color="tab === 'subprocesos' ? '#168681' : ''" :style="{ color: tab === 'subprocesos' ? 'white' : 'black' }">
                     <!-- <v-icon :style="{ color: tab === 'subprocesos' ? 'white' : 'black' }">mdi-file-document-arrow-right</v-icon> -->
                     <v-avatar size="24" tile class="elevation-4 mr-1 rounded">
                                 <img src="/anato/subproceso.png">
                             </v-avatar>
                     <span class="hidden-xs-only">SUBPROCESOS</span>
                 </v-btn>
-                <v-btn value="procesamientosmicro" :color="tab === 'procesamientosmicro' ? 'success' : ''" :style="{ color: tab === 'procesamientosmicro' ? 'white' : 'black' }">
+                <v-btn value="procesamientosmicro" :color="tab === 'procesamientosmicro' ? '#df61e1' : ''" :style="{ color: tab === 'procesamientosmicro' ? 'white' : 'black' }">
                     <!-- <v-icon :style="{ color: tab === 'procesamientosmicro' ? 'white' : 'black' }">mdi-file-sign</v-icon> -->
                     <v-avatar size="24" tile class="elevation-4 mr-1 rounded">
                                 <img src="/anato/mIcro.png">
@@ -51,7 +51,7 @@
 
 <script>
 import Subprocesos from '../../components/Subprocesos/Index.vue'
-import Procesamientos from '../../components/Procesamientos/Index.vue'
+import Procesamientos from '../../components/ProcesamientosMacro/Index.vue'
 import ProcesamientosMicro from '../../components/ProcesamientosMicro/Index.vue'
 import {mapState} from 'vuex'
 

@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Empleado;
 
+//DIAGNOSTICO DE LA SOLICITUD
 class DetalleDiagnostico extends ModelSIGH
 {
     // Especificar la tabla asociada a este modelo

@@ -45,7 +45,7 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="eliminarEditar(item)" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
@@ -65,7 +65,7 @@
                                             Revertir
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('delete', item, index )">
+                                    <v-list-item v-if="eliminarEditar(item)" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
@@ -156,7 +156,10 @@ export default {
         },
     },
     methods: {
-
+        eliminarEditar(item) {
+            return item.EstadoPro == 1 && item.detallesSub.UsuarioLamina != null;
+        },
+        
         clickCrud(action='create', item=null){
             this.$emit('click:crud',{action, item})
         },

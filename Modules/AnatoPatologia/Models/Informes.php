@@ -80,6 +80,10 @@ class Informes extends ModelSIGH
     {                                                   //actual            pk de la otra tabla
         return $this->hasOne(InformesMicro::class, 'IdInforme', 'IdInforme');
     }
+    public function informeCervico()
+    {                                                   //actual            pk de la otra tabla
+        return $this->hasOne(DetalleCervicalInforme::class, 'IdInforme', 'IdInforme');
+    }
     
     public function usuario()
     {

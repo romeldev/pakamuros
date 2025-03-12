@@ -4,6 +4,7 @@ namespace Modules\AnatoPatologia\Models;
 
 use App\Models\ModelSIGH;
 
+//PARA EXAMENES A ELEGIR EN LA SOLICITUD
 class TipoExamen extends ModelSIGH
 {
     // Especificar la tabla asociada a este modelo

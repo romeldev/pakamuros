@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use Modules\Firma\Models\Doc;
 
+//CABECERA DE LA SOLCITUD
 class Solicitudes extends ModelSIGH
 {
     // Especificar la tabla asociada a este modelo

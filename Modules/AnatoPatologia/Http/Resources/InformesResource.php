@@ -24,7 +24,9 @@ class InformesResource extends JsonResource
         $fechaMicro = isset($this->informeMicro->FechaRegistro) 
             ? \Carbon\Carbon::parse($this->informeMicro->FechaRegistro)->format('Y-m-d H:i') 
             : null;
-
+        $fechaCervico = isset($this->informeCervico->FechaRegistro) 
+            ? \Carbon\Carbon::parse($this->informeCervico->FechaRegistro)->format('Y-m-d H:i') 
+            : null;
         return [
             'IdInforme' => $this->IdInforme,
             'Firma' => FirmaResource::make($this->firma),
@@ -97,7 +99,8 @@ class InformesResource extends JsonResource
                 ],
             ) : null),
             'detallesMicro' => (in_array($tipoSolicitud, [1, 2, 3, 6, 4, 5]) ? array_merge(
-                [
+                [   
+                    'IdInforme' => $this->IdInforme,
                     'Descripcion' => $this->informeMicro->Descripcion ?? null,
                     'UsuarioDescribe' => $usuarioMicro ?? null,
                     'FechaRegistro' => $fechaMicro ?? null,
@@ -130,6 +133,29 @@ class InformesResource extends JsonResource
                         ? $this->solicitudes->detalleCitologia->SintPrincipal ?? null 
                         : null,
                 ] : []
+            ) : null),
+            'detallesCervico' => (in_array($tipoSolicitud, [3]) ? array_merge(
+                [   
+                    'IdInforme' => $this->IdInforme,
+                    'IdAnatoMetodoEvaluacion' => $this->informeCervico->IdAnatoMetodoEvaluacion ?? null,
+                    'OrigenMuestra' => $this->informeCervico->OrigenMuestra ?? null,
+                    'CalidadMuestra' => $this->informeCervico->CalidadMuestra ?? null,
+                    'MotivoSatis' => $this->informeCervico->MotivoSatis ?? null,
+                    'ComponenteEndo' => $this->informeCervico->ComponenteEndo ?? null,
+                    'IdAnatoAnormalidades' => $this->informeCervico->IdAnatoAnormalidades ?? null,
+                    'OtrosHallazgos' => $this->informeCervico->OtrosHallazgos ?? null,
+
+                    'UserCervico' => $this->informeCervico->IdUsuario ?? null,
+                    'UsuarioCervico' => $this->informeCervico->usuarioCervico->ApellidosNombres ?? null,
+                    'FechaCervico' => $fechaCervico ?? null,
+                    // Obtener los organismos relacionados (solo los valores de IdAnatoOrganismos)
+                    'IdAnatoOrganismos' => $this->informeCervico ? $this->informeCervico->detalleOrganismos
+                                        ->pluck('IdAnatoOrganismos')->toArray() : [],
+
+                    // Obtener los cambios celulares relacionados (solo los valores de IdAnatoCambiosCelulares)
+                    'IdAnatoCambiosCelulares' => $this->informeCervico ? $this->informeCervico->detallesCambiosCel
+                                              ->pluck('IdAnatoCambiosCelulares')->toArray() : [],
+                ],
             ) : null),
         ];
     }

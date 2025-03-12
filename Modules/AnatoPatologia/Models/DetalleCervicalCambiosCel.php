@@ -6,28 +6,27 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 
-class DetalleCitologiaInforme extends ModelSIGH
+class DetalleCervicalCambiosCel extends ModelSIGH
 {
     // Especificar la tabla asociada a este modelo
-    protected $table = 'SIGH.dbo.AnatoDetalleCitologiaInforme';
+    protected $table = 'SIGH.dbo.AnatoDetalleCervicalCambiosCel';
 
     // Especificar el nombre de la clave primaria si no es "id"
-    protected $primaryKey = 'IdCitologiaInforme';
+    protected $primaryKey = 'IdCervicalCambiosCel';
 
     // Desactivar las marcas de tiempo si no existen en la tabla
     public $timestamps = false;
 
     // Especificar los campos que se pueden asignar en masa
     protected $fillable = [
-        'IdInforme',
-        'DiagnosticoInf',
-        'DescripcionMicro',
-        'DescripcionMacro',
+        'IdCervicalInforme',
+        'IdAnatoCambiosCelulares',
 
     ];
 
     protected $casts = [
-        'IdInforme' => 'integer',
+        'IdCervicalInforme' => 'integer',
+        'IdAnatoCambiosCelulares' => 'integer',
     ];
 
 
@@ -36,12 +35,12 @@ class DetalleCitologiaInforme extends ModelSIGH
         return $this->delete();
         return true;
     }
-    public function informeCito()
+    public function detalleCervical()
     {
-        return $this->belongsTo(Informes::class, 'IdInforme', 'IdInforme');
+        return $this->belongsTo(DetalleCervicalInforme::class, 'IdCervicalInforme', 'IdCervicalInforme');
     }
-    public function diagnosticosInf()
+    public function cambiosCelulares()
     {
-        return $this->hasMany(DetalleDiagnosticoInf::class, 'IdCitologiaInforme', 'IdCitologiaInforme');
+        return $this->belongsTo(CambiosCelulares::class, 'IdAnatoCambiosCelulares', 'IdAnatoCambiosCelulares');
     }
 }

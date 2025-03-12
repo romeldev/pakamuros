@@ -17,13 +17,20 @@ class CreateAnatoDetalleCervicalInformeTable extends Migration
         Schema::connection('sigh')->create('AnatoDetalleCervicalInforme', function (Blueprint $table) {
             $table->id('IdCervicalInforme');
             $table->unsignedBigInteger('IdInforme')->nullable();
-            $table->string('MetodoEva')->nullable();
+            $table->unsignedBigInteger('IdAnatoMetodoEvaluacion')->nullable();
             $table->string('OrigenMuestra')->nullable();
             $table->string('CalidadMuestra')->nullable();
-            $table->string('Interpretacion')->nullable();
+            $table->string('MotivoSatis')->nullable();
+            $table->string('ComponenteEndo')->nullable();
+            $table->unsignedBigInteger('IdAnatoAnormalidades')->nullable();
             $table->string('OtrosHallazgos')->nullable();
+            $table->integer('IdUsuario')->nullable();
+            $table->dateTime('FechaRegistro')->nullable();
+            $table->timestamps();
 
             $table->foreign('IdInforme')->references('IdInforme')->on('AnatoInformes')->onDelete('set null');
+            $table->foreign('IdAnatoMetodoEvaluacion')->references('IdAnatoMetodoEvaluacion')->on('AnatoMetodoEvaluacion')->onDelete('set null');
+            $table->foreign('IdAnatoAnormalidades')->references('IdAnatoAnormalidades')->on('AnatoAnormalidades')->onDelete('set null');
         });
     }
 

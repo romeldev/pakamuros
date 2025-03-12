@@ -4,6 +4,7 @@ namespace Modules\AnatoPatologia\Models;
 
 use App\Models\ModelSIGH;
 
+// MODELO DE LAS 6 SOLICITUDES PRESENTES HASTA EL MOMENTO
 class TipoSolicitud extends ModelSIGH
 {
     // Especificar la tabla asociada a este modelo

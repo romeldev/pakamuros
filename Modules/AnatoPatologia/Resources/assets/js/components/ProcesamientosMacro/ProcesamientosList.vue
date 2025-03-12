@@ -51,20 +51,7 @@
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="(item.EstadoPro == 1 && item.detallesInf &&
-                                        (
-                                        Object.entries(item.detallesInf)
-                                            .filter(([key]) => !['DiagnosticosSoli', 'RelatoEnf', 'SintPrincipal'].includes(key)) // Excluir DiagnosticosSoli
-                                            .some(([_, value]) => value !== null && value !== undefined &&
-                                            (Array.isArray(value) ? value.length > 0 : true)
-                                            )
-                                        )
-                                    )" @click="revertirInforme(item.IdInforme)">
-                                        <v-list-item-title class="warning--text">
-                                            <v-icon small class="warning--text" left>mdi-arrow-left-top-bold</v-icon>
-                                            Revertir
-                                        </v-list-item-title>
-                                    </v-list-item>
+                                    
                                     <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
@@ -73,32 +60,7 @@
                                     </v-list-item>
                                 </v-list>
                             </v-menu>
-                                <v-tooltip bottom>
-                                    <template v-slot:activator="{ on, attrs }">
-                                        <v-btn
-                                            v-bind="attrs"
-                                            v-on="on"
-                                            small
-                                            icon
-                                            :disabled="!(item.EstadoPro == 1 && item.detallesInf &&
-                                                (
-                                                Object.entries(item.detallesInf)
-                                                    .filter(([key]) => !['DiagnosticosSoli', 'RelatoEnf', 'SintPrincipal'].includes(key)) // Excluir los tres campos
-                                                    .some(([_, value]) => value !== null && value !== undefined &&
-                                                        (Array.isArray(value) ? value.length > 0 : true)
-                                                    )
-                                                ) &&
-                                                (item.IdTipoSolicitud == 3 || (item.detallesInf.Diagnosticos != null && item.detallesInf.Diagnosticos !== undefined &&
-                                                    (Array.isArray(item.detallesInf.Diagnosticos) ? item.detallesInf.Diagnosticos.length > 0 : true)
-                                                ))
-                                            )"
-                                            @click="finalizarSolicitud(item.IdInforme)"
-                                        >
-                                            <v-icon color="primary" size="25">mdi-send-circle</v-icon>
-                                        </v-btn>
-                                    </template>
-                                    <span>FINALIZAR</span>
-                                </v-tooltip>
+                                
                         </template>
                     </v-data-table>
             </v-card-text>
@@ -117,7 +79,7 @@ export default {
     data() {
         return {
             icon: 'mdi-tools',
-            title: 'PROCESAMIENTOS - SOLICITUDES',
+            title: 'MACROSCOPÍA',
             apiResource: '/anatopatologia/informes',
             loading: false,
 
@@ -197,58 +159,7 @@ export default {
                 this.loading = false
             }
         },
-        async finalizarSolicitud(id) {
-            try {
-                this.loading = true; // Activar el estado de carga
-
-                // Usar this.apiResource para construir la URL
-                const response = await axios.post(`${this.apiResource}/${id}/finalizar`);
-
-                if (response.data.message) {
-                    // Mostrar mensaje de éxito
-                    this.$toast('success', response.data.message);
-
-                    // Actualizar la lista de solicitudes
-                    // await this.getData(); // Recargar los datos
-                }
-                this.getData()
-
-                EventBus.$emit('informe-finalizado'); // Emitir el evento
-
-            } catch (error) {
-                // Mostrar mensaje de error
-                console.error(error.message);
-                this.$toast('error', error.response?.data?.message || 'Error al finalizar la solicitud');
-            } finally {
-                this.loading = false; // Desactivar el estado de carga
-            }
-        },
-        async revertirInforme(id) {
-            try {
-                this.loading = true; // Activar el estado de carga
-
-                // Usar this.apiResource para construir la URL
-                const response = await axios.post(`${this.apiResource}/${id}/revertirInforme`);
-
-                if (response.data.message) {
-                    // Mostrar mensaje de éxito
-                    this.$toast('warning', response.data.message);
-
-                    // Actualizar la lista de solicitudes
-                    // await this.getData(); // Recargar los datos
-                }
-                this.getData()
-
-                EventBus.$emit('informe-revertido');
-
-            } catch (error) {
-                // Mostrar mensaje de error
-                console.error(error.message);
-                this.$toast('error', error.response?.data?.message || 'Error al revertir el Procesamiento');
-            } finally {
-                this.loading = false; // Desactivar el estado de carga
-            }
-        },
+        
         updateItem({action, item}){
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdInforme==item.IdInforme)

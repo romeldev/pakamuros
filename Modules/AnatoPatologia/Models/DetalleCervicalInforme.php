@@ -15,21 +15,31 @@ class DetalleCervicalInforme extends ModelSIGH
     protected $primaryKey = 'IdCervicalInforme';
 
     // Desactivar las marcas de tiempo si no existen en la tabla
-    public $timestamps = false;
+    public $timestamps = true;
 
     // Especificar los campos que se pueden asignar en masa
     protected $fillable = [
         'IdInforme',
-        'MetodoEva',
+        'IdAnatoMetodoEvaluacion',
         'OrigenMuestra',
         'CalidadMuestra',
-        'Interpretacion',
+        'MotivoSatis',
+        'ComponenteEndo',
+        'IdAnatoAnormalidades',
         'OtrosHallazgos',
+
+        'IdUsuario',
+        'FechaRegistro',
 
     ];
 
     protected $casts = [
         'IdInforme' => 'integer',
+        'IdAnatoMetodoEvaluacion' => 'integer',
+        'IdAnatoAnormalidades' => 'integer',
+        'IdInforme' => 'integer',
+        'CalidadMuestra' => 'integer',
+        'ComponenteEndo' => 'integer',
     ];
 
 
@@ -42,5 +52,25 @@ class DetalleCervicalInforme extends ModelSIGH
     {
         return $this->belongsTo(Informes::class, 'IdInforme', 'IdInforme');
     }
+    public function evaluacion()
+    {
+        return $this->belongsTo(MetodoEvaluacion::class, 'IdAnatoMetodoEvaluacion', 'IdAnatoMetodoEvaluacion');
+    }
+    public function anormalidad()
+    {
+        return $this->belongsTo(Anormalidades::class, 'IdAnatoAnormalidades', 'IdAnatoAnormalidades');
+    }
+    public function usuarioCervico()
+    {
+        return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado');  // Relación con el modelo Empleado
+    }
 
+    public function detalleOrganismos()
+    {
+        return $this->hasMany(DetalleCervicalOrganismo::class, 'IdCervicalInforme');  // Relación con el modelo Empleado
+    }
+    public function detallesCambiosCel()
+    {
+        return $this->hasMany(DetalleCervicalCambiosCel::class, 'IdCervicalInforme');  // Relación con el modelo Empleado
+    }
 }

@@ -91,6 +91,24 @@
                                     :clearable="clearable"
                                 ></v-textarea>
                             </v-col>
+                            <template v-if="action != 'create'">
+                                <v-col cols="12" sm="6">
+                                    <v-textarea dense outlined rows="1" label="Usuario Describe"
+                                        v-model="form.detallesMicro.UsuarioDescribe" hide-details="auto"
+                                        :error="form.errors.has('detallesMicro.UsuarioDescribe')" auto-grow
+                                        :error-messages="form.errors.get('detallesMicro.UsuarioDescribe')"
+                                        readonly
+                                    ></v-textarea>
+                                </v-col>
+                                <v-col cols="12" sm="6">
+                                    <v-textarea dense outlined rows="1" label="Fecha de Descripción"
+                                        v-model="form.detallesMicro.FechaRegistro" hide-details="auto"
+                                        :error="form.errors.has('detallesMicro.FechaRegistro')" auto-grow
+                                        :error-messages="form.errors.get('detallesMicro.FechaRegistro')"
+                                        readonly
+                                    ></v-textarea>
+                                </v-col>
+                            </template>
                     </template>
                 </v-row>
             </v-card-text>

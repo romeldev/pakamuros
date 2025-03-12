@@ -19,6 +19,9 @@ class InformesController extends Controller
                 'informeMacro', // Cargar informeMacro si existe
             ])
             ->where('EstadoPro', 1)
+            ->whereHas('solicitudes.solicitudAnato', function ($query) {
+                $query->where('IdTipoSolicitud', '!=', 3); // Excluir IdTipoSolicitud = 3
+            })
             ->when($request->IdInforme, function ($query) use ($request) {
                 return $query->where('IdInforme', $request->IdInforme); // Corregido
             })

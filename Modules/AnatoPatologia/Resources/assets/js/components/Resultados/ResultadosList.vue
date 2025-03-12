@@ -74,7 +74,7 @@
                                             Imprimir
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="item.EstadoPro == 1 || item.IdTipoSolicitud === 3" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
