@@ -3,7 +3,7 @@
         <v-btn rounded class="ml-1" x-small color="error" @click="open()">
             <v-icon small>mdi-clipboard-text-clock</v-icon>&nbsp;GRÁFICA
         </v-btn>
-        <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-dialog v-model="dialog" width="800" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
             <v-card :loading="loading">
                 <v-card-title>
                     <v-icon left v-if="icon">{{ icon }}</v-icon>
@@ -20,10 +20,10 @@
                     <div v-if="filteredData">
                         <!-- Primera gráfica: Ud, Temp, Pulso, Presion -->
                         <div class="grafica-container">
-                            <h3>Gráfica 1: Ud, Temp, Pulso, Presion</h3>
+                            <h3>Gráfica 1: </h3>
                             <canvas ref="grafica1"></canvas>
                             <div class="legend">
-                                <div v-for="(key, index) in Object.keys(filteredData).filter(k => ['Ud', 'Temp', 'Pulso', 'Presion'].includes(k))" :key="key" class="legend-item">
+                                <div v-for="(key, index) in Object.keys(filteredData).filter(k => [ 'Temp', 'Pulso', 'Presion'].includes(k))" :key="key" class="legend-item">
                                     <span class="legend-color" :style="{ backgroundColor: colores[index] }"></span>
                                     <span>{{ key }}</span>
                                 </div>
@@ -32,7 +32,7 @@
 
                         <!-- Segunda gráfica: Sato2, Fc, Fr, Pab -->
                         <div class="grafica-container">
-                            <h3>Gráfica 2: Sato2, Fc, Fr, Pab</h3>
+                            <h3>Gráfica 2:</h3>
                             <canvas ref="grafica2"></canvas>
                             <div class="legend">
                                 <div v-for="(key, index) in Object.keys(filteredData).filter(k => ['Sato2', 'Fc', 'Fr', 'Pab'].includes(k))" :key="key" class="legend-item">
@@ -44,7 +44,7 @@
 
                         <!-- Tercera gráfica: Ekg, Pam, Co2, Pvc, Biss -->
                         <div class="grafica-container">
-                            <h3>Gráfica 3: Ekg, Pam, Co2, Pvc, Biss</h3>
+                            <h3>Gráfica 3: </h3>
                             <canvas ref="grafica3"></canvas>
                             <div class="legend">
                                 <div v-for="(key, index) in Object.keys(filteredData).filter(k => ['Ekg', 'Pam', 'Co2', 'Pvc', 'Biss'].includes(k))" :key="key" class="legend-item">
@@ -87,6 +87,7 @@ export default {
         paciente() {
             return this.Atencion.Paciente;
         },
+        
     },
     methods: {
         open() {
@@ -124,7 +125,7 @@ export default {
         filtrarDatos() {
             // Seleccionar solo los campos específicos
             const campos = [
-                'Ud', 'Temp', 'Pulso', 'Presion', 'Sato2', 'Fc', 'Fr',
+                 'Temp', 'Pulso', 'Presion', 'Sato2', 'Fc', 'Fr',
                 'Pab', 'Ekg', 'Pam', 'Co2', 'Pvc', 'Biss'
             ];
             this.filteredData = {};
@@ -137,12 +138,17 @@ export default {
                         .filter(valor => !isNaN(valor)); // Eliminar valores no numéricos
                 }
             });
+            // Guardar las fechas si existen
+            if (this.groupedData.fechas) {
+                this.filteredData.fechas = this.groupedData.fechas;
+            }
+            
 
             console.log('Datos filtrados:', this.filteredData);
         },
 
         dibujarGrafica1() {
-            this.dibujarGrafica('grafica1', ['Ud', 'Temp', 'Pulso', 'Presion']);
+            this.dibujarGrafica('grafica1', [ 'Temp', 'Pulso', 'Presion']);
         },
 
         dibujarGrafica2() {
@@ -181,7 +187,7 @@ export default {
             const scaleY = height / (maxValor - minValor + 1); // Evitar división por 0
 
             // Dibujar ejes
-            ctx.strokeStyle = "#ccc";
+            ctx.strokeStyle = "#ffffff";
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(padding, padding);
@@ -230,6 +236,12 @@ export default {
                     ctx.fillStyle = "#000"; // Color negro para el texto
                     ctx.fillText(valor, x, y - 10);
                     ctx.fillStyle = color; // Restaurar el color del punto
+
+                    // Mostrar la fecha debajo del punto
+                    if (this.filteredData.fechas && this.filteredData.fechas[i]) {
+                        ctx.font = "12px Arial";
+                        ctx.fillText(this.filteredData.fechas[i], x, canvas.height - padding + 20);
+                    }
                 });
             });
         }
@@ -239,32 +251,49 @@ export default {
 
 <style scoped>
 /* Estilos para la leyenda */
+.grafica-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #b7d4fa, #e6e6e6);
+    /* background: linear-gradient(135deg, #f8a0a0, #e6e6e6); */
+    /* background: linear-gradient(135deg, #f3f3f3, #e6e6e6); */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(226, 106, 106, 0.1);
+    /* box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); */
+}
+
+.grafica-title {
+    font-size: 1.5rem;
+    color: #09315a;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.grafica-canvas {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
 .legend {
     display: flex;
     justify-content: center;
-    margin-top: 20px;
-    flex-wrap: wrap;
+    margin-top: 15px;
 }
 
 .legend-item {
     display: flex;
     align-items: center;
-    margin-right: 20px;
+    margin: 0 10px;
 }
 
 .legend-color {
-    width: 16px;
-    height: 16px;
-    margin-right: 8px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
-}
-
-.grafica-container {
-    margin-bottom: 40px;
-}
-
-.grafica-container h3 {
-    text-align: center;
-    margin-bottom: 10px;
+    display: inline-block;
+    margin-right: 5px;
 }
 </style>

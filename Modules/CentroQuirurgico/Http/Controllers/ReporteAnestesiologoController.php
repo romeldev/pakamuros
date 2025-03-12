@@ -41,14 +41,34 @@ class ReporteAnestesiologoController extends Controller
     }
 
 
+    // public function store(ReporteAnestesiologoRequest $request)
+    // {
+    //     DB::beginTransaction();
+    //     try {
+    //         $reporteAnestesiologo = (new ReporteAnestesiologo())->saveData($request);
+    //         // return new ReporteAnestesiologoResource($reporteAnestesiologo);
+    //         DB::commit();
+    //         return new ReporteAnestesiologoResource($reporteAnestesiologo);
+    //     } catch (\Exception $e) {
+    //         DB::rollBack();
+    //         return response()->json($e->getMessage(), 500);
+    //     }
+    // }
     public function store(ReporteAnestesiologoRequest $request)
     {
         DB::beginTransaction();
         try {
-            $reporteAnestesiologo = (new ReporteAnestesiologo())->saveData($request);
-            // return new ReporteAnestesiologoResource($reporteAnestesiologo);
+            $anestesiologo = (new ReporteAnestesiologo())->saveData($request);
+
+            $anestesiologo->load([
+                'AnestesiologoDiagnosticos.Diagnostico',
+                 'AnestesiologoProcedimientos.Procedimiento',
+                // 'programacionProfesionales.Profesional',
+            ]);
+            // dd($programacion->toArray());
+            // return new ProgramacionResource($programacion);
             DB::commit();
-            return new ReporteAnestesiologoResource($reporteAnestesiologo);
+            return new ReporteAnestesiologoResource($anestesiologo);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);

@@ -36,6 +36,15 @@ class ReporteAnestesiologoResource extends JsonResource
             'OtroDestinoPaciente' => $this->OtroDestinoPaciente,
             'Grafica' => $this->Grafica,
             'Balance' => $this->Balance,
+
+            'Diagnosticos' => $this->AnestesiologoDiagnosticos->map(function ($item) {
+                return [
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'Codigo' => $item->Diagnostico->Codigo,
+                    'Descripcion' => $item->Diagnostico->Descripcion,
+                ];
+            }),
+            
      
 
            // 'especialidad' => $this->Programacion->Especialidad->Nombre ?? 'Sin Especialidad', // 👈 Aquí agregamos la Especialidad

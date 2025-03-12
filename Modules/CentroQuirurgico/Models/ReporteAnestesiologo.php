@@ -67,6 +67,15 @@ class ReporteAnestesiologo extends ModelBase
     {
         return $this->belongsTo(Servicio::class, 'IdServicioDestino', 'IdServicio')->withDefault();
     }
+    public function anestesiologoDiagnosticos()
+    {
+        return $this->hasMany(AnestesiologoDiagnostico::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
+    }
+    public function diagnosticos()
+    {
+        return $this->belongsToMany(CatalogoDiagnostico::class, AnestesiologoDiagnostico::class, 'IdReporteAnestesiologo', 'IdDiagnostico', 'IdReporteAnestesiologo', 'IdDiagnostico');
+    }
+
 
     public function saveData($request)
     {
@@ -90,9 +99,24 @@ class ReporteAnestesiologo extends ModelBase
         $this->Grafica = $request->Grafica;
         $this->Balance = $request->Balance;
         $this->save();
+
+        $this->saveDiagnosticos($request->Diagnosticos);
+
         // dd('reporteAnestesiologo', $this->toArray());
         return $this;
     }
+    public function saveDiagnosticos($data)
+    {
+        // $detalles = collect($data)->mapWithKeys(function ($row) {
+        //     return [
+        //         $row['IdDiagnostico']
+        //     ];
+        // })->toArray();
+        $detalles = collect($data)->pluck('IdDiagnostico')->toArray();
+
+        $this->Diagnosticos()->sync($detalles);
+    }
+
 
     public function calcReport($IdProgramacion)
     {

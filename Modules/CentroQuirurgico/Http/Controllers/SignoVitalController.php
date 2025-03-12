@@ -120,18 +120,40 @@ class SignoVitalController extends Controller
         }
     }
 
+    // public function duplicarUltimoRegistro()
+    // {
+    //     DB::connection('sigh')->beginTransaction();
+
+    //     try {
+    //         // Obtener el último registro (el de IdPrueba más alto)
+    //         $ultimoRegistro = SignoVital::latest('IdSignoVital')->first();
+
+    //         if ($ultimoRegistro) {
+    //             // Duplicar el registro
+    //             $nuevoRegistro = $ultimoRegistro->replicate();
+    //             $nuevoRegistro->FechaCreacion = now(); // Actualizar la fecha de registro
+    //             $nuevoRegistro->save();
+    //         }
+
+    //         DB::connection('sigh')->commit();
+    //         return response()->json($nuevoRegistro);
+    //     } catch (\Exception $e) {
+    //         DB::connection('sigh')->rollBack();
+    //         return response()->json($e->getMessage(), 500);
+    //     }
+    // }
     public function duplicarUltimoRegistro()
     {
         DB::connection('sigh')->beginTransaction();
 
         try {
-            // Obtener el último registro (el de IdPrueba más alto)
+            // Obtener el último registro (el de IdSignoVital más alto)
             $ultimoRegistro = SignoVital::latest('IdSignoVital')->first();
 
             if ($ultimoRegistro) {
-                // Duplicar el registro
+                // Duplicar el registro sin copiar la fecha original
                 $nuevoRegistro = $ultimoRegistro->replicate();
-                $nuevoRegistro->FechaCreacion = now(); // Actualizar la fecha de registro
+                $nuevoRegistro->Fecha = now(); // Asignar solo la hora actual en vez de duplicar la anterior
                 $nuevoRegistro->save();
             }
 
@@ -142,6 +164,30 @@ class SignoVitalController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+    // public function obtenerHistorialAgrupado($idAtencion)
+    // {
+    //     // Obtener los signos vitales de la atención específica
+    //     $signosVitales = SignoVital::where('IdAtencion', $idAtencion)->get();
+
+    //     // Transformar datos usando el Resource
+    //     $datosTransformados = SignoVitalResource::collection($signosVitales)->toArray(request());
+
+    //     // Agrupar por cada campo
+    //     $datosAgrupados = [];
+    //     foreach ($datosTransformados as $registro) {
+    //         foreach ($registro as $key => $value) {
+    //             if (!isset($datosAgrupados[$key])) {
+    //                 $datosAgrupados[$key] = [];
+    //             }
+    //             if (!is_null($value)) {
+    //                 $datosAgrupados[$key][] = $value;
+    //             }
+    //         }
+    //     }
+
+    //     return response()->json($datosAgrupados);
+    // }
     public function obtenerHistorialAgrupado($idAtencion)
     {
         // Obtener los signos vitales de la atención específica
@@ -150,8 +196,11 @@ class SignoVitalController extends Controller
         // Transformar datos usando el Resource
         $datosTransformados = SignoVitalResource::collection($signosVitales)->toArray(request());
 
-        // Agrupar por cada campo
-        $datosAgrupados = [];
+        // Inicializar array para agrupar datos
+        $datosAgrupados = [
+            'fechas' => []  // Agregar un array para las fechas
+        ];
+
         foreach ($datosTransformados as $registro) {
             foreach ($registro as $key => $value) {
                 if (!isset($datosAgrupados[$key])) {
@@ -160,6 +209,11 @@ class SignoVitalController extends Controller
                 if (!is_null($value)) {
                     $datosAgrupados[$key][] = $value;
                 }
+            }
+
+            // Guardar la fecha en el array 'fechas'
+            if (isset($registro['Fecha'])) {
+                $datosAgrupados['fechas'][] = $registro['Fecha'];
             }
         }
 

@@ -25,7 +25,14 @@ class SignoVitalResource extends JsonResource
             'Sato2' => $this->Sato2,
             'Fc' => $this->Fc,
             'Fr' => $this->Fr,
-            'Fecha' => $this->Fecha,
+          //  'Fecha' => $this->Fecha,
+            //'Fecha' => $this->Fecha ? $this->Fecha->format('d/m H:i') : '',
+          //  'FechaCreacion' => $this->FechaCreacion ? $this->FechaCreacion->format('H:i') : '',
+            'Fecha' => $this->Fecha ? $this->Fecha->format('d/m H:i') : '',
+             'FechaCreacion' => $this->FechaCreacion,
+
+
+
             'IdUsuario' => $this->IdUsuario,
             'PresionSistolica' => $this->PresionSistolica,
             'PresionDiastolica' => $this->PresionDiastolica,

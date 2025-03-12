@@ -106798,7 +106798,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     filtrarDatos: function filtrarDatos() {
       var _this2 = this;
       // Seleccionar solo los campos específicos
-      var campos = ['Ud', 'Temp', 'Pulso', 'Presion', 'Sato2', 'Fc', 'Fr', 'Pab', 'Ekg', 'Pam', 'Co2', 'Pvc', 'Biss'];
+      var campos = ['Temp', 'Pulso', 'Presion', 'Sato2', 'Fc', 'Fr', 'Pab', 'Ekg', 'Pam', 'Co2', 'Pvc', 'Biss'];
       this.filteredData = {};
       campos.forEach(function (campo) {
         if (_this2.groupedData[campo]) {
@@ -106810,11 +106810,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }); // Eliminar valores no numéricos
         }
       });
-
+      // Guardar las fechas si existen
+      if (this.groupedData.fechas) {
+        this.filteredData.fechas = this.groupedData.fechas;
+      }
       console.log('Datos filtrados:', this.filteredData);
     },
     dibujarGrafica1: function dibujarGrafica1() {
-      this.dibujarGrafica('grafica1', ['Ud', 'Temp', 'Pulso', 'Presion']);
+      this.dibujarGrafica('grafica1', ['Temp', 'Pulso', 'Presion']);
     },
     dibujarGrafica2: function dibujarGrafica2() {
       this.dibujarGrafica('grafica2', ['Sato2', 'Fc', 'Fr', 'Pab']);
@@ -106852,7 +106855,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var scaleY = height / (maxValor - minValor + 1); // Evitar división por 0
 
       // Dibujar ejes
-      ctx.strokeStyle = "#ccc";
+      ctx.strokeStyle = "#ffffff";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(padding, padding);
@@ -106897,6 +106900,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           ctx.fillStyle = "#000"; // Color negro para el texto
           ctx.fillText(valor, x, y - 10);
           ctx.fillStyle = color; // Restaurar el color del punto
+
+          // Mostrar la fecha debajo del punto
+          if (_this3.filteredData.fechas && _this3.filteredData.fechas[i]) {
+            ctx.font = "12px Arial";
+            ctx.fillText(_this3.filteredData.fechas[i], x, canvas.height - padding + 20);
+          }
         });
       });
     }
@@ -273049,7 +273058,7 @@ var render = function render() {
     }
   }, [_vm._v("mdi-clipboard-text-clock")]), _vm._v(" GRÁFICA\n    ")], 1), _vm._v(" "), _c("v-dialog", {
     attrs: {
-      width: "1200",
+      width: "800",
       scrollable: "",
       persistent: "",
       fullscreen: _vm.$vuetify.breakpoint.smAndDown
@@ -273095,12 +273104,12 @@ var render = function render() {
     }
   }) : _vm._e(), _vm._v(" "), _vm.filteredData ? _c("div", [_c("div", {
     staticClass: "grafica-container"
-  }, [_c("h3", [_vm._v("Gráfica 1: Ud, Temp, Pulso, Presion")]), _vm._v(" "), _c("canvas", {
+  }, [_c("h3", [_vm._v("Gráfica 1: ")]), _vm._v(" "), _c("canvas", {
     ref: "grafica1"
   }), _vm._v(" "), _c("div", {
     staticClass: "legend"
   }, _vm._l(Object.keys(_vm.filteredData).filter(function (k) {
-    return ["Ud", "Temp", "Pulso", "Presion"].includes(k);
+    return ["Temp", "Pulso", "Presion"].includes(k);
   }), function (key, index) {
     return _c("div", {
       key: key,
@@ -273113,7 +273122,7 @@ var render = function render() {
     }), _vm._v(" "), _c("span", [_vm._v(_vm._s(key))])]);
   }), 0)]), _vm._v(" "), _c("div", {
     staticClass: "grafica-container"
-  }, [_c("h3", [_vm._v("Gráfica 2: Sato2, Fc, Fr, Pab")]), _vm._v(" "), _c("canvas", {
+  }, [_c("h3", [_vm._v("Gráfica 2:")]), _vm._v(" "), _c("canvas", {
     ref: "grafica2"
   }), _vm._v(" "), _c("div", {
     staticClass: "legend"
@@ -273131,7 +273140,7 @@ var render = function render() {
     }), _vm._v(" "), _c("span", [_vm._v(_vm._s(key))])]);
   }), 0)]), _vm._v(" "), _c("div", {
     staticClass: "grafica-container"
-  }, [_c("h3", [_vm._v("Gráfica 3: Ekg, Pam, Co2, Pvc, Biss")]), _vm._v(" "), _c("canvas", {
+  }, [_c("h3", [_vm._v("Gráfica 3: ")]), _vm._v(" "), _c("canvas", {
     ref: "grafica3"
   }), _vm._v(" "), _c("div", {
     staticClass: "legend"
@@ -273742,25 +273751,19 @@ var render = function render() {
       loading: _vm.loading
     },
     scopedSlots: _vm._u([{
-      key: "item.Fecha",
-      fn: function fn(_ref) {
-        var item = _ref.item;
-        return [_vm._v("\n                " + _vm._s(_vm._f("moment")(item.Fecha, "DD/MM/YYYY HH:mm A")) + "\n            ")];
-      }
-    }, {
       key: "item.actions",
-      fn: function fn(_ref2) {
-        var item = _ref2.item,
-          index = _ref2.index;
+      fn: function fn(_ref) {
+        var item = _ref.item,
+          index = _ref.index;
         return [_c("v-menu", {
           attrs: {
             "offset-y": ""
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref3) {
-              var on = _ref3.on,
-                attrs = _ref3.attrs;
+            fn: function fn(_ref2) {
+              var on = _ref2.on,
+                attrs = _ref2.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
@@ -455376,7 +455379,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\r\n/* Estilos para la leyenda */\n.legend[data-v-f67c414a] {\r\n    display: flex;\r\n    justify-content: center;\r\n    margin-top: 20px;\r\n    flex-wrap: wrap;\n}\n.legend-item[data-v-f67c414a] {\r\n    display: flex;\r\n    align-items: center;\r\n    margin-right: 20px;\n}\n.legend-color[data-v-f67c414a] {\r\n    width: 16px;\r\n    height: 16px;\r\n    margin-right: 8px;\r\n    border-radius: 50%;\n}\n.grafica-container[data-v-f67c414a] {\r\n    margin-bottom: 40px;\n}\n.grafica-container h3[data-v-f67c414a] {\r\n    text-align: center;\r\n    margin-bottom: 10px;\n}\r\n", ""]);
+exports.push([module.i, "\r\n/* Estilos para la leyenda */\n.grafica-container[data-v-f67c414a] {\r\n    display: flex;\r\n    flex-direction: column;\r\n    align-items: center;\r\n    background: linear-gradient(135deg, #b7d4fa, #e6e6e6);\r\n    /* background: linear-gradient(135deg, #f8a0a0, #e6e6e6); */\r\n    /* background: linear-gradient(135deg, #f3f3f3, #e6e6e6); */\r\n    padding: 20px;\r\n    border-radius: 12px;\r\n    box-shadow: 0px 4px 10px rgba(226, 106, 106, 0.1);\r\n    /* box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); */\n}\n.grafica-title[data-v-f67c414a] {\r\n    font-size: 1.5rem;\r\n    color: #09315a;\r\n    margin-bottom: 10px;\r\n    font-weight: bold;\n}\n.grafica-canvas[data-v-f67c414a] {\r\n    background: white;\r\n    border-radius: 8px;\r\n    border: 1px solid #ccc;\n}\n.legend[data-v-f67c414a] {\r\n    display: flex;\r\n    justify-content: center;\r\n    margin-top: 15px;\n}\n.legend-item[data-v-f67c414a] {\r\n    display: flex;\r\n    align-items: center;\r\n    margin: 0 10px;\n}\n.legend-color[data-v-f67c414a] {\r\n    width: 15px;\r\n    height: 15px;\r\n    border-radius: 50%;\r\n    display: inline-block;\r\n    margin-right: 5px;\n}\r\n", ""]);
 
 // exports
 

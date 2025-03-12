@@ -32,9 +32,9 @@
         <v-card-text class="pa-0">
             <v-data-table dense :headers="headers" :items="_sortedItems" disable-filtering disable-sort
                 :loading="loading">
-                <template v-slot:[`item.Fecha`]="{ item }">
+                <!-- <template v-slot:[`item.Fecha`]="{ item }">
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
-                </template>
+                </template> -->
 
                 <template v-slot:[`item.actions`]="{ item, index }">
                     <v-menu offset-y>
