@@ -63,7 +63,7 @@ class ReporteAnestesiologoController extends Controller
             $anestesiologo->load([
                 'AnestesiologoDiagnosticos.Diagnostico',
                  'AnestesiologoProcedimientos.Procedimiento',
-                // 'programacionProfesionales.Profesional',
+                 'AnestesiologoProfesionales.Profesional',
             ]);
             // dd($programacion->toArray());
             // return new ProgramacionResource($programacion);

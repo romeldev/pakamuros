@@ -75,6 +75,15 @@ class ReporteAnestesiologo extends ModelBase
     {
         return $this->belongsToMany(CatalogoDiagnostico::class, AnestesiologoDiagnostico::class, 'IdReporteAnestesiologo', 'IdDiagnostico', 'IdReporteAnestesiologo', 'IdDiagnostico');
     }
+    public function procedimientos()
+    {
+        return $this->belongsToMany(CatalogoServicio::class, AnestesiologoProcedimiento::class, 'IdReporteAnestesiologo', 'IdProducto', 'IdReporteAnestesiologo', 'IdProducto');
+    }
+    public function anestesiologoProcedimientos()
+    {
+        return $this->hasMany(AnestesiologoProcedimiento::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
+    }
+
 
 
     public function saveData($request)
@@ -101,21 +110,32 @@ class ReporteAnestesiologo extends ModelBase
         $this->save();
 
         $this->saveDiagnosticos($request->Diagnosticos);
+        $this->saveProcedimientos($request->Procedimientos);
+        
+
 
         // dd('reporteAnestesiologo', $this->toArray());
         return $this;
     }
     public function saveDiagnosticos($data)
     {
-        // $detalles = collect($data)->mapWithKeys(function ($row) {
-        //     return [
-        //         $row['IdDiagnostico']
-        //     ];
-        // })->toArray();
         $detalles = collect($data)->pluck('IdDiagnostico')->toArray();
-
         $this->Diagnosticos()->sync($detalles);
     }
+    public function saveProcedimientos($data)
+    {
+        $detalles = collect($data)->mapWithKeys(function ($row) {
+            return [
+                $row['IdProducto'] => [
+                    'IdDiagnostico' => $row['IdDiagnostico'],
+                    'Tipo' => $row['Tipo'],
+                ]
+            ];
+        })->toArray();
+
+        $this->Procedimientos()->sync($detalles);
+    }
+
 
 
     public function calcReport($IdProgramacion)
