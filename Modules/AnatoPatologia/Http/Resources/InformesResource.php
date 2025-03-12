@@ -40,7 +40,8 @@ class InformesResource extends JsonResource
             'FechaRecepcion' => $this->FechaRecepcion ? $this->FechaRecepcion->format('Y-m-d H:i') : null,
             'nombreUsuario' => $this->usuario->Nombres . ' ' . $this->usuario->ApellidoPaterno . ' ' . $this->usuario->ApellidoMaterno,
 
-            'detallesInf' => $tipoSolicitud == 3 ? [ null,
+            'detallesInf' => $tipoSolicitud == 3 ? [ 
+                'SintomaActual' => $this->solicitudes->detalleCervical->Sintomas ?? null,
             ] : (in_array($tipoSolicitud, [1, 2, 6, 4, 5]) ? array_merge(
                 [
                     'Descripcion' => $this->informeMacro->Descripcion ?? null,
@@ -101,6 +102,7 @@ class InformesResource extends JsonResource
             'detallesMicro' => (in_array($tipoSolicitud, [1, 2, 3, 6, 4, 5]) ? array_merge(
                 [   
                     'IdInforme' => $this->IdInforme,
+                    'SintomaActual' => $this->solicitudes->detalleCervical->Sintomas ?? null,
                     'Descripcion' => $this->informeMicro->Descripcion ?? null,
                     'UsuarioDescribe' => $usuarioMicro ?? null,
                     'FechaRegistro' => $fechaMicro ?? null,
@@ -134,29 +136,25 @@ class InformesResource extends JsonResource
                         : null,
                 ] : []
             ) : null),
-            'detallesCervico' => (in_array($tipoSolicitud, [3]) ? array_merge(
-                [   
-                    'IdInforme' => $this->IdInforme,
-                    'IdAnatoMetodoEvaluacion' => $this->informeCervico->IdAnatoMetodoEvaluacion ?? null,
-                    'OrigenMuestra' => $this->informeCervico->OrigenMuestra ?? null,
-                    'CalidadMuestra' => $this->informeCervico->CalidadMuestra ?? null,
-                    'MotivoSatis' => $this->informeCervico->MotivoSatis ?? null,
-                    'ComponenteEndo' => $this->informeCervico->ComponenteEndo ?? null,
-                    'IdAnatoAnormalidades' => $this->informeCervico->IdAnatoAnormalidades ?? null,
-                    'OtrosHallazgos' => $this->informeCervico->OtrosHallazgos ?? null,
-
-                    'UserCervico' => $this->informeCervico->IdUsuario ?? null,
-                    'UsuarioCervico' => $this->informeCervico->usuarioCervico->ApellidosNombres ?? null,
-                    'FechaCervico' => $fechaCervico ?? null,
-                    // Obtener los organismos relacionados (solo los valores de IdAnatoOrganismos)
-                    'IdAnatoOrganismos' => $this->informeCervico ? $this->informeCervico->detalleOrganismos
-                                        ->pluck('IdAnatoOrganismos')->toArray() : [],
-
-                    // Obtener los cambios celulares relacionados (solo los valores de IdAnatoCambiosCelulares)
-                    'IdAnatoCambiosCelulares' => $this->informeCervico ? $this->informeCervico->detallesCambiosCel
-                                              ->pluck('IdAnatoCambiosCelulares')->toArray() : [],
-                ],
-            ) : null),
+            'detallesCervico' => (in_array($tipoSolicitud, [3]) ? [
+                'IdInforme' => $this->IdInforme,
+                'IdAnatoMetodoEvaluacion' => $this->informeCervico->IdAnatoMetodoEvaluacion ?? null,
+                'OrigenMuestra' => $this->informeCervico->OrigenMuestra ?? null,
+                'CalidadMuestra' => $this->informeCervico->CalidadMuestra ?? null,
+                'MotivoSatis' => $this->informeCervico->MotivoSatis ?? null,
+                'ComponenteEndo' => $this->informeCervico->ComponenteEndo ?? null,
+                'IdAnatoAnormalidades' => $this->informeCervico->IdAnatoAnormalidades ?? null,
+                'OtrosHallazgos' => $this->informeCervico->OtrosHallazgos ?? null,
+                'UserCervico' => $this->informeCervico->IdUsuario ?? null,
+                'UsuarioCervico' => $this->informeCervico->usuarioCervico->ApellidosNombres ?? null,
+                'FechaCervico' => $fechaCervico ?? null,
+                'IdAnatoOrganismos' => $this->informeCervico && $this->informeCervico->detalleOrganismos
+                    ? $this->informeCervico->detalleOrganismos->pluck('IdAnatoOrganismos')->toArray()
+                    : [],
+                'IdAnatoCambiosCelulares' => $this->informeCervico && $this->informeCervico->detallesCambiosCel
+                    ? $this->informeCervico->detallesCambiosCel->pluck('IdAnatoCambiosCelulares')->toArray()
+                    : [],
+            ] : null),
         ];
     }
 

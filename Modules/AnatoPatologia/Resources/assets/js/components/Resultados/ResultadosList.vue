@@ -56,7 +56,13 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.EstadoPro == 2" @click="revertirResultado(item.IdInforme)">
+                                    <v-list-item v-if="item.EstadoPro == 1 || item.IdTipoSolicitud === 3" @click="clickCrud('edit', item, index )">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="(item.IdTipoSolicitud != 3 && item.EstadoPro == 2) || (item.IdTipoSolicitud == 3 && item.detallesCervico.FechaCervico == null)" @click="revertirResultado(item.IdInforme)">
                                         <v-list-item-title class="warning--text">
                                             <v-icon small class="warning--text" left>mdi-arrow-left-top-bold</v-icon>
                                             Revertir
@@ -74,13 +80,7 @@
                                             Imprimir
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.EstadoPro == 1 || item.IdTipoSolicitud === 3" @click="clickCrud('edit', item, index )">
-                                        <v-list-item-title class="success--text">
-                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
-                                            Editar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('delete', item, index )">
+                                    <v-list-item v-if="item.EstadoPro == 2 && [3].includes(item.IdTipoSolicitud) && item.detallesCervico.FechaCervico != null" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
@@ -143,10 +143,9 @@ export default {
         EventBus.$on('solicitud-procesada', this.actualizarVista);
         // Escuchar el evento 'informe-revertido' de Procesamientos a Solicitudes
         EventBus.$on('informe-revertido', this.actualizarVista);
+
         // Escuchar el evento 'informe-revertido' de Procesamientos a Resultados
         EventBus.$on('informe-finalizado', this.actualizarVista);
-        // Escuchar el evento 'informe-eliminado' de Resultados a Procesamientos
-        EventBus.$on('informe-eliminado', this.actualizarVista);
     },
     computed:{
         paciente(){
@@ -207,6 +206,7 @@ export default {
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdInforme==item)
                 this.items.splice(index, 1)
+                this.getData()
             }else{
                 //this.items.unshift(item)
                 //this.items.push(item)
@@ -254,11 +254,9 @@ export default {
         EventBus.$off('solicitud-procesada', this.actualizarVista);
         // Limpiar el listener cuando el componente se destruye
         EventBus.$off('informe-revertido', this.actualizarVista);
+
         // Limpiar el listener cuando el componente se destruye
         EventBus.$off('informe-finalizado', this.actualizarVista);
-        // Limpiar el listener cuando el componente se destruye
-        EventBus.$off('informe-eliminado', this.actualizarVista);
-
     }
 }
 </script>

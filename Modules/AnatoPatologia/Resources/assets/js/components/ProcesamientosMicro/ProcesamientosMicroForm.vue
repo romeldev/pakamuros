@@ -62,8 +62,17 @@
                                     :error-messages="form.errors.get('detallesMicro.RelatoEnf')"
                                     readonly
                                 ></v-textarea>
-                            </v-col>
-                                                      
+                            </v-col>                              
+                        </template>
+                        <template v-if="[3].includes(this.form.IdTipoSolicitud)">
+                            <v-col cols="12" sm="12">
+                                <v-textarea dense outlined rows="1" label="Síntomas Actuales de Solicitud"
+                                    v-model="form.detallesMicro.SintomaActual" hide-details="auto"
+                                    :error="form.errors.has('detallesMicro.SintomaActual')" auto-grow
+                                    :error-messages="form.errors.get('detallesMicro.SintomaActual')"
+                                    readonly
+                                ></v-textarea>
+                            </v-col>                     
                         </template>
                             <v-col cols="12">
                                 <Diagnosticos

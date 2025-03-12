@@ -45,27 +45,14 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="eliminarEditar(item)" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="editar(item)" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="(item.EstadoPro == 1 && item.detallesInf &&
-                                        (
-                                        Object.entries(item.detallesInf)
-                                            .filter(([key]) => !['DiagnosticosSoli', 'RelatoEnf', 'SintPrincipal'].includes(key)) // Excluir DiagnosticosSoli
-                                            .some(([_, value]) => value !== null && value !== undefined &&
-                                            (Array.isArray(value) ? value.length > 0 : true)
-                                            )
-                                        )
-                                    )" @click="revertirInforme(item.IdInforme)">
-                                        <v-list-item-title class="warning--text">
-                                            <v-icon small class="warning--text" left>mdi-arrow-left-top-bold</v-icon>
-                                            Revertir
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item v-if="eliminarEditar(item)" @click="clickCrud('delete', item, index )">
+                                    
+                                    <v-list-item v-if="eliminar(item)" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
@@ -75,26 +62,13 @@
                             </v-menu>
                                 <v-tooltip bottom>
                                     <template v-slot:activator="{ on, attrs }">
-                                        <v-btn
+                                        <v-btn @click="finalizarSolicitud(item.IdInforme)"
                                             v-bind="attrs"
                                             v-on="on"
                                             small
                                             icon
-                                            :disabled="!(item.EstadoPro == 1 && item.detallesInf &&
-                                                (
-                                                Object.entries(item.detallesInf)
-                                                    .filter(([key]) => !['DiagnosticosSoli', 'RelatoEnf', 'SintPrincipal'].includes(key)) // Excluir los tres campos
-                                                    .some(([_, value]) => value !== null && value !== undefined &&
-                                                        (Array.isArray(value) ? value.length > 0 : true)
-                                                    )
-                                                ) &&
-                                                (item.IdTipoSolicitud == 3 || (item.detallesInf.Diagnosticos != null && item.detallesInf.Diagnosticos !== undefined &&
-                                                    (Array.isArray(item.detallesInf.Diagnosticos) ? item.detallesInf.Diagnosticos.length > 0 : true)
-                                                ))
-                                            )"
-                                            @click="finalizarSolicitud(item.IdInforme)"
-                                        >
-                                            <v-icon color="primary" size="25">mdi-send-circle</v-icon>
+                                            :disabled="item.EstadoPro == 1 && item.detallesMicro.UsuarioDescribe == null"
+                                        ><v-icon color="primary" size="25">mdi-send-circle</v-icon>
                                         </v-btn>
                                     </template>
                                     <span>FINALIZAR</span>
@@ -144,6 +118,19 @@ export default {
     created() {
         // Escuchar el evento 'solicitud-procesada' de Solicitudes a Procesamientos
         EventBus.$on('solicitud-procesada', this.actualizarVista);
+        // Escuchar el evento 'informe-revertido' de Procesamientos a Solicitudes
+        EventBus.$on('informe-revertido', this.actualizarVista);
+        
+        // Escuchar el evento 'detalle-macro-editado' en Microscopia
+        EventBus.$on('detalle-macro-editado', this.actualizarVista);
+        // Escuchar el evento 'detalle-macro-eliminado' en Microscopia
+        EventBus.$on('detalle-macro-eliminado', this.actualizarVista);
+        // Escuchar el evento 'detalle-subproceso-editado' en Microscopia
+        EventBus.$on('detalle-subproceso-editado', this.actualizarVista);
+        // Escuchar el evento 'detalle-subproceso-eliminado' en Microscopia
+        EventBus.$on('detalle-subproceso-eliminado', this.actualizarVista);
+
+
         // Escuchar el evento 'revertir-resultado' de Resultados a Procesamientos
         EventBus.$on('revertir-resultado', this.actualizarVista);
     },
@@ -156,8 +143,11 @@ export default {
         },
     },
     methods: {
-        eliminarEditar(item) {
+        editar(item) {
             return item.EstadoPro == 1 && item.detallesSub.UsuarioLamina != null;
+        },
+        eliminar(item) {
+            return item.EstadoPro == 1 && item.detallesSub.UsuarioLamina != null && item.detallesMicro.Descripcion != null;
         },
         
         clickCrud(action='create', item=null){
@@ -226,43 +216,19 @@ export default {
                 this.loading = false; // Desactivar el estado de carga
             }
         },
-        async revertirInforme(id) {
-            try {
-                this.loading = true; // Activar el estado de carga
-
-                // Usar this.apiResource para construir la URL
-                const response = await axios.post(`${this.apiResource}/${id}/revertirInforme`);
-
-                if (response.data.message) {
-                    // Mostrar mensaje de éxito
-                    this.$toast('warning', response.data.message);
-
-                    // Actualizar la lista de solicitudes
-                    // await this.getData(); // Recargar los datos
-                }
-                this.getData()
-
-                EventBus.$emit('informe-revertido');
-
-            } catch (error) {
-                // Mostrar mensaje de error
-                console.error(error.message);
-                this.$toast('error', error.response?.data?.message || 'Error al revertir el Procesamiento');
-            } finally {
-                this.loading = false; // Desactivar el estado de carga
-            }
-        },
+        
         updateItem({action, item}){
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdInforme==item.IdInforme)
                 // this.items.splice(index, 1, item)
                 this.getData()
+                EventBus.$emit('detalle-micro-editado');
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdInforme==item)
                 this.items.splice(index, 1)
                 this.getData()
                 //agregar evento para cambiar de estado en Solicitudes
-                EventBus.$emit('informe-eliminado');
+                EventBus.$emit('detalle-micro-eliminado');
             }else{
                 //this.items.unshift(item)
                 //this.items.push(item)
@@ -274,6 +240,20 @@ export default {
     beforeDestroy() {
         // Limpiar el listener cuando el componente se destruye
         EventBus.$off('solicitud-procesada', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('informe-revertido', this.actualizarVista);
+
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('detalle-macro-editado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye ---
+        EventBus.$off('detalle-macro-eliminado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('detalle-subproceso-editado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye ---
+        EventBus.$off('detalle-subproceso-eliminado', this.actualizarVista);
+
+
+
         // Limpiar el listener cuando el componente se destruye
         EventBus.$off('revertir-resultado', this.actualizarVista);
     }

@@ -45,14 +45,19 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="editar(item)" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    
-                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('delete', item, index )">
+                                    <v-list-item v-if="revertir(item)" @click="revertirInforme(item.IdInforme)">
+                                        <v-list-item-title class="warning--text">
+                                            <v-icon small class="warning--text" left>mdi-arrow-left-top-bold</v-icon>
+                                            Revertir
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="eliminar(item)" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
@@ -106,6 +111,18 @@ export default {
     created() {
         // Escuchar el evento 'solicitud-procesada' de Solicitudes a Procesamientos
         EventBus.$on('solicitud-procesada', this.actualizarVista);
+        
+        // Escuchar el evento 'detalle-subproceso-editado' de Solicitudes a Procesamientos
+        EventBus.$on('detalle-subproceso-editado', this.actualizarVista);
+        // Escuchar el evento 'detalle-subproceso-eliminado' de Solicitudes a Procesamientos
+        EventBus.$on('detalle-subproceso-eliminado', this.actualizarVista);
+        // Escuchar el evento 'detalle-micro-editado' en Microscopia
+        EventBus.$on('detalle-micro-editado', this.actualizarVista);
+        // Escuchar el evento 'detalle-micro-eliminado' en Microscopia
+        EventBus.$on('detalle-micro-eliminado', this.actualizarVista);
+
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$on('informe-finalizado', this.actualizarVista);
         // Escuchar el evento 'revertir-resultado' de Resultados a Procesamientos
         EventBus.$on('revertir-resultado', this.actualizarVista);
     },
@@ -118,7 +135,53 @@ export default {
         },
     },
     methods: {
+        editar(item) {
+            if (item.EstadoPro !== 1 || item.IdTipoSolicitud === 3) {
+                return false;
+            }
 
+            if ([4, 5].includes(item.IdTipoSolicitud)) {
+                return item.detallesSub.UsuarioColoracion == null;
+            }
+
+            if ([1, 2, 6].includes(item.IdTipoSolicitud)) {
+                return item.detallesSub.UsuarioCorte == null;
+            }
+
+            return false;
+        },
+        revertir(item) {
+            // Condición 1: EstadoPro == 1, IdTipoSolicitud != 3 y UsuarioDescribe == null
+            const condition1 = item.EstadoPro == 1 && 
+                            item.IdTipoSolicitud != 3 && 
+                            item.detallesInf.UsuarioDescribe == null;
+
+            // Condición 2: IdTipoSolicitud == 3 y UsuarioColoracion == null
+            const condition2 = item.IdTipoSolicitud == 3 && 
+                            item.detallesSub.UsuarioColoracion == null;
+
+            // Mostrar el botón si se cumple alguna de las condiciones
+            return condition1 || condition2;
+        },
+        eliminar(item) {
+            // Verificar el estado, el tipo de solicitud y que UsuarioDescribe no sea null
+            if (item.EstadoPro !== 1 || item.IdTipoSolicitud === 3 || item.detallesInf.UsuarioDescribe == null) {
+                return false;
+            }
+
+            // Verificar condiciones específicas para tipos de solicitud 4 y 5
+            if ([4, 5].includes(item.IdTipoSolicitud)) {
+                return item.detallesSub.UsuarioColoracion == null;
+            }
+
+            // Verificar condiciones específicas para tipos de solicitud 1, 2 y 6
+            if ([1, 2, 6].includes(item.IdTipoSolicitud)) {
+                return item.detallesSub.UsuarioCorte == null;
+            }
+
+            // Si no cumple ninguna condición, no mostrar el botón
+            return false;
+        },
         clickCrud(action='create', item=null){
             this.$emit('click:crud',{action, item})
         },
@@ -159,18 +222,44 @@ export default {
                 this.loading = false
             }
         },
-        
+        async revertirInforme(id) {
+            try {
+                this.loading = true; // Activar el estado de carga
+
+                // Usar this.apiResource para construir la URL
+                const response = await axios.post(`${this.apiResource}/${id}/revertirInforme`);
+
+                if (response.data.message) {
+                    // Mostrar mensaje de éxito
+                    this.$toast('warning', response.data.message);
+
+                    // Actualizar la lista de solicitudes
+                    // await this.getData(); // Recargar los datos
+                }
+                this.getData()
+
+                EventBus.$emit('informe-revertido');
+
+            } catch (error) {
+                // Mostrar mensaje de error
+                console.error(error.message);
+                this.$toast('error', error.response?.data?.message || 'Error al revertir el Procesamiento');
+            } finally {
+                this.loading = false; // Desactivar el estado de carga
+            }
+        },
         updateItem({action, item}){
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdInforme==item.IdInforme)
                 // this.items.splice(index, 1, item)
                 this.getData()
+                EventBus.$emit('detalle-macro-editado');
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdInforme==item)
                 this.items.splice(index, 1)
                 this.getData()
                 //agregar evento para cambiar de estado en Solicitudes
-                EventBus.$emit('informe-eliminado');
+                EventBus.$emit('detalle-macro-eliminado');
             }else{
                 //this.items.unshift(item)
                 //this.items.push(item)
@@ -182,6 +271,18 @@ export default {
     beforeDestroy() {
         // Limpiar el listener cuando el componente se destruye
         EventBus.$off('solicitud-procesada', this.actualizarVista);
+
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('detalle-subproceso-editado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('detalle-subproceso-eliminado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye ---
+        EventBus.$off('detalle-micro-editado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye ---
+        EventBus.$off('detalle-micro-eliminado', this.actualizarVista);
+
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('informe-finalizado', this.actualizarVista);
         // Limpiar el listener cuando el componente se destruye
         EventBus.$off('revertir-resultado', this.actualizarVista);
     }

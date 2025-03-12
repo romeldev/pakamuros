@@ -205,12 +205,15 @@ export default {
     created() {
         // Escuchar el evento 'informe-revertido' de Procesamientos a Solicitudes
         EventBus.$on('informe-revertido', this.actualizarVista);
+        // Escuchar el evento 'detalle-macro-eliminado' de Resultados a Procesamientos
+        // EventBus.$on('detalle-macro-eliminado', this.actualizarVista);
+
+
+        
         // Escuchar el evento 'informe-finalizado' de Procesamientos a Resultados
         EventBus.$on('informe-finalizado', this.actualizarVista);
         // Escuchar el evento 'revertir-resultado' de Resultados a Procesamientos
         EventBus.$on('revertir-resultado', this.actualizarVista);
-        // Escuchar el evento 'informe-eliminado' de Resultados a Procesamientos
-        EventBus.$on('informe-eliminado', this.actualizarVista);
     },
     computed:{
         paciente(){
@@ -395,11 +398,12 @@ export default {
         // Limpiar el listener cuando el componente se destruye
         EventBus.$off('informe-revertido', this.actualizarVista);
         // Limpiar el listener cuando el componente se destruye
+        // EventBus.$off('detalle-macro-eliminado', this.actualizarVista);
+
+        // Limpiar el listener cuando el componente se destruye
         EventBus.$off('informe-finalizado', this.actualizarVista);
         // Limpiar el listener cuando el componente se destruye
         EventBus.$off('revertir-resultado', this.actualizarVista);
-        // Limpiar el listener cuando el componente se destruye
-        EventBus.$off('informe-eliminado', this.actualizarVista);
     }
 }
 </script>

@@ -119,51 +119,36 @@ class SubprocesosController extends Controller
         return new InformesResource($subproceso);
     }
 
-    public function destroy(Informes $informe)
+    public function destroy(Informes $subproceso)
     {
         DB::connection('sigh')->beginTransaction();
         try {
             // Verificar si existe la solicitud asociada
-            if (!$informe->solicitudes) {
+            if (!$subproceso->solicitudes) {
                 throw new \Exception('No se encontró la solicitud asociada al informe.');
             }
-
             // Obtener el IdTipoSolicitud desde la solicitud asociada
-            $tipoSoli = $informe->solicitudes->IdTipoSolicitud;
+            $tipoSoli = $subproceso->solicitudes->IdTipoSolicitud;
             // logger('IdTipoSolicitud:', ['IdTipoSolicitud' => $tipoSoli]); // Depuración
 
             // Eliminar detalles relacionados según el tipo de solicitud
-            if ($tipoSoli == 3) {
-                // Eliminar detalles de tipo cervical (DetalleCervicalInforme)
-                if ($informe->detalleCervicalInf) {
-                    $informe->detalleCervicalInf->delete(); // Eliminar el registro
-                }
-            } elseif (in_array($tipoSoli, [1, 2, 4, 5, 6])) {
-                // Eliminar detalles de tipo citología (DetalleCitologiaInforme)
-                if ($informe->detalleCitologiaInf) {
-                    // Eliminar los diagnósticos relacionados
-                    $informe->detalleCitologiaInf->diagnosticosInf()->delete();
-                    // Eliminar el detalle de citología
-                    $informe->detalleCitologiaInf->delete();
+            if (in_array($tipoSoli, [1, 2, 3, 4, 5, 6])) {
+                // Eliminar detalles
+                if ($subproceso->subprocesos) {
+                    // Eliminar el detalle de Cada informe en sUBPROCESO
+                    $subproceso->subprocesos->delete();
                 }
             }
-
-            // Eliminar el informe principal
-            $informe->delete();
-
-            // Cambiar el estado de la solicitud asociada a 0 (pendiente)
-            $informe->solicitudes->Estado = 0; // Cambiar el estado a 0 (pendiente)
-            $informe->solicitudes->save();
 
             DB::connection('sigh')->commit();
 
             return response()->json([
-                'message' => 'Informe eliminado con éxito y solicitud marcada como pendiente',
+                'message' => 'Subprocesos eliminados con éxito',
             ], 200);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json([
-                'message' => 'Error al eliminar el informe',
+                'message' => 'Error al eliminar los subprocesos',
                 'error' => $e->getMessage(),
             ], 500);
         }

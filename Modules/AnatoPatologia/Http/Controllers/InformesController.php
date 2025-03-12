@@ -19,9 +19,9 @@ class InformesController extends Controller
                 'informeMacro', // Cargar informeMacro si existe
             ])
             ->where('EstadoPro', 1)
-            ->whereHas('solicitudes.solicitudAnato', function ($query) {
-                $query->where('IdTipoSolicitud', '!=', 3); // Excluir IdTipoSolicitud = 3
-            })
+            // ->whereHas('solicitudes.solicitudAnato', function ($query) {
+            //     $query->where('IdTipoSolicitud', '!=', 3); // Excluir IdTipoSolicitud = 3
+            // })
             ->when($request->IdInforme, function ($query) use ($request) {
                 return $query->where('IdInforme', $request->IdInforme); // Corregido
             })
@@ -109,27 +109,18 @@ class InformesController extends Controller
             // logger('IdTipoSolicitud:', ['IdTipoSolicitud' => $tipoSoli]); // Depuración
 
             // Eliminar detalles relacionados según el tipo de solicitud
-            if ($tipoSoli == 3) {
-                // Eliminar detalles de tipo cervical (DetalleCervicalInforme)
-                if ($informe->detalleCervicalInf) {
-                    $informe->detalleCervicalInf->delete(); // Eliminar el registro
-                }
-            } elseif (in_array($tipoSoli, [1, 2, 4, 5, 6])) {
-                // Eliminar detalles de tipo citología (DetalleCitologiaInforme)
-                if ($informe->detalleCitologiaInf) {
-                    // Eliminar los diagnósticos relacionados
-                    $informe->detalleCitologiaInf->diagnosticosInf()->delete();
-                    // Eliminar el detalle de citología
-                    $informe->detalleCitologiaInf->delete();
+            if (in_array($tipoSoli, [1, 2, 4, 5, 6])) {
+                // Eliminar detalles
+                if ($informe->informeMacro) {
+                    // Eliminar el detalle de Cada informe en Macrocopia
+                    $informe->informeMacro->delete();
                 }
             }
 
-            // Eliminar el informe principal
-            $informe->delete();
-
-            // Cambiar el estado de la solicitud asociada a 0 (pendiente)
-            $informe->solicitudes->Estado = 0; // Cambiar el estado a 0 (pendiente)
-            $informe->solicitudes->save();
+            // $informe->update(['EstadoPro' => 0]);
+            // // Cambiar el estado de la solicitud asociada a 0 (pendiente)
+            // $informe->solicitudes->Estado = 0; // Cambiar el estado a 0 (pendiente)
+            // $informe->solicitudes->save();
 
             DB::connection('sigh')->commit();
 
@@ -144,90 +135,7 @@ class InformesController extends Controller
             ], 500);
         }
     }
-    public function finalizar($id)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            // Buscar el informe por su ID
-            $informe = Informes::on('sigh')->find($id);
 
-            if (!$informe) {
-                return response()->json(['message' => 'Informe no encontrado'], 404);
-            }
-
-            // Validar que el informe esté en estado "En Proceso" (1)
-            if ($informe->EstadoPro != 1) {
-                return response()->json(['message' => 'El INFORME no está en estado "En Proceso"'], 400);
-            }
-
-            // Cambiar el estado del informe a "Finalizado" (2)
-            $informe->update(['EstadoPro' => 2]);
-
-            // Obtener la solicitud asociada al informe
-            $solicitud = $informe->solicitudes;
-
-            if ($solicitud) {
-                // Cambiar el estado de la solicitud a "Finalizado" (2)
-                $solicitud->update(['Estado' => 2]);
-            }
-
-            DB::connection('sigh')->commit();
-
-            // Devolver el informe actualizado
-            return response()->json([
-                'message' => 'Informe y solicitud finalizados correctamente',
-                'data' => $informe,
-            ], 200);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json([
-                'message' => 'Error al procesar el Informe',
-                'error' => $e->getMessage(),
-            ], 500);
-        }
-    }
-    public function revertirResultado($id)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            // Buscar el informe por su ID
-            $informe = Informes::on('sigh')->find($id);
-
-            if (!$informe) {
-                return response()->json(['message' => 'Informe no encontrado'], 404);
-            }
-
-            // Validar que el informe esté en estado "Finalizado" (2)
-            if ($informe->EstadoPro != 2) {
-                return response()->json(['message' => 'El INFORME no está en estado "Finalizado"'], 400);
-            }
-
-            // Cambiar el estado del informe a "En Proceso" (1)
-            $informe->update(['EstadoPro' => 1]);
-
-            // Obtener la solicitud asociada al informe
-            $solicitud = $informe->solicitudes;
-
-            if ($solicitud) {
-                // Cambiar el estado de la solicitud a "En Proceso" (1)
-                $solicitud->update(['Estado' => 1]);
-            }
-
-            DB::connection('sigh')->commit();
-
-            // Devolver el informe actualizado
-            return response()->json([
-                'message' => 'Informe y solicitud revertidos correctamente a "EN PROCESO"',
-                'data' => $informe,
-            ], 200);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json([
-                'message' => 'Error al procesar el Informe',
-                'error' => $e->getMessage(),
-            ], 500);
-        }
-    }
     public function revertirInforme($id)
     {
         DB::connection('sigh')->beginTransaction();

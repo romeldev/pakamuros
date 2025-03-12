@@ -126,51 +126,39 @@ class MicroscopiaController extends Controller
         return new InformesResource($microscopia);
     }
 
-    public function destroy(Informes $informe)
+    public function destroy(Informes $microscopia)
     {
         DB::connection('sigh')->beginTransaction();
         try {
             // Verificar si existe la solicitud asociada
-            if (!$informe->solicitudes) {
+            if (!$microscopia->solicitudes) {
                 throw new \Exception('No se encontró la solicitud asociada al informe.');
             }
-
             // Obtener el IdTipoSolicitud desde la solicitud asociada
-            $tipoSoli = $informe->solicitudes->IdTipoSolicitud;
+            $tipoSoli = $microscopia->solicitudes->IdTipoSolicitud;
             // logger('IdTipoSolicitud:', ['IdTipoSolicitud' => $tipoSoli]); // Depuración
 
             // Eliminar detalles relacionados según el tipo de solicitud
-            if ($tipoSoli == 3) {
-                // Eliminar detalles de tipo cervical (DetalleCervicalInforme)
-                if ($informe->detalleCervicalInf) {
-                    $informe->detalleCervicalInf->delete(); // Eliminar el registro
-                }
-            } elseif (in_array($tipoSoli, [1, 2, 4, 5, 6])) {
-                // Eliminar detalles de tipo citología (DetalleCitologiaInforme)
-                if ($informe->detalleCitologiaInf) {
-                    // Eliminar los diagnósticos relacionados
-                    $informe->detalleCitologiaInf->diagnosticosInf()->delete();
-                    // Eliminar el detalle de citología
-                    $informe->detalleCitologiaInf->delete();
+            if (in_array($tipoSoli, [1, 2, 3, 4, 5, 6])) {
+                // Verificar si existe el informeMicro
+                if ($microscopia->informeMicro) {
+                    // Eliminar los detalles relacionados (diagnosticosInf)
+                    $microscopia->informeMicro->diagnosticosInf()->delete();
+    
+                    // Eliminar el detalle de Cada informe en microscopia
+                    $microscopia->informeMicro->delete();
                 }
             }
-
-            // Eliminar el informe principal
-            $informe->delete();
-
-            // Cambiar el estado de la solicitud asociada a 0 (pendiente)
-            $informe->solicitudes->Estado = 0; // Cambiar el estado a 0 (pendiente)
-            $informe->solicitudes->save();
 
             DB::connection('sigh')->commit();
 
             return response()->json([
-                'message' => 'Informe eliminado con éxito y solicitud marcada como pendiente',
+                'message' => 'Microscopia y Diagnosticos eliminados con éxito',
             ], 200);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json([
-                'message' => 'Error al eliminar el informe',
+                'message' => 'Error al eliminar los Microscopia y Diagnostico',
                 'error' => $e->getMessage(),
             ], 500);
         }
@@ -255,48 +243,6 @@ class MicroscopiaController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json([
                 'message' => 'Error al procesar el Informe',
-                'error' => $e->getMessage(),
-            ], 500);
-        }
-    }
-    public function revertirInforme($id)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            // Buscar el informe por su ID
-            $informe = Informes::on('sigh')->find($id);
-
-            if (!$informe) {
-                return response()->json(['message' => 'Informe no encontrado'], 404);
-            }
-
-            // Validar que el informe esté en estado "En proceso" (1)
-            if ($informe->EstadoPro != 1) {
-                return response()->json(['message' => 'El INFORME no está en estado "En Proceso"'], 400);
-            }
-
-            // Cambiar el estado del informe a "Pendiente" (1)
-            $informe->update(['EstadoPro' => 0]);
-
-            // Obtener la solicitud asociada al informe
-            $solicitud = $informe->solicitudes;
-
-            if ($solicitud) {
-                // Cambiar el estado de la solicitud a "Pendiente" (1)
-                $solicitud->update(['Estado' => 0]);
-            }
-
-            DB::connection('sigh')->commit();
-
-            // Devolver el informe actualizado
-            return response()->json([
-                'message' => 'Informe y solicitud revertidos correctamente a "PENDIENTE"',
-                'data' => $informe,
-            ], 200);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json([
-                'message' => 'Error al REVERTIR el Informe',
                 'error' => $e->getMessage(),
             ], 500);
         }

@@ -18,10 +18,10 @@ class ResultadosController extends Controller
     {
         $data = Informes::with([
                 'solicitudes.solicitudAnato', // Cargar Solicitud y TipoSolicitud
-                // 'detalleCervicalInf', // Cargar DetalleCervicalInforme si existe
-                // 'detalleCitologiaInf.diagnosticosInf',
+                'informeCervico', // Cargar DetalleCervicalInforme si existe
+                // 'informeCervico.diagnosticosInf',
             ])
-            // ->where('EstadoPro', 2)
+            ->where('EstadoPro', 2)
             ->when($request->IdInforme, function ($query) use ($request) {
                 return $query->where('IdInforme', $request->IdInforme); // Corregido
             })
@@ -152,7 +152,45 @@ class ResultadosController extends Controller
             ], 500);
         }
     }
+    public function destroy(Informes $resultado)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            // Verificar si existe la solicitud asociada
+            if (!$resultado->solicitudes) {
+                throw new \Exception('No se encontró la solicitud asociada al informe.');
+            }
+            // Obtener el IdTipoSolicitud desde la solicitud asociada
+            $tipoSoli = $resultado->solicitudes->IdTipoSolicitud;
+            // logger('IdTipoSolicitud:', ['IdTipoSolicitud' => $tipoSoli]); // Depuración
 
+            // Eliminar detalles relacionados según el tipo de solicitud
+            if (in_array($tipoSoli, [3])) {
+                // Verificar si existe el informeCervico
+                if ($resultado->informeCervico) {
+                    // Eliminar los detalles relacionados (detalleOrganismos)
+                    $resultado->informeCervico->detalleOrganismos()->delete();
+                    // Eliminar los detalles relacionados (detallesCambiosCel)
+                    $resultado->informeCervico->detallesCambiosCel()->delete();
+    
+                    // Eliminar el detalle de Cada informe en resultado
+                    $resultado->informeCervico->delete();
+                }
+            }
+
+            DB::connection('sigh')->commit();
+
+            return response()->json([
+                'message' => 'Detalles de CCV eliminados con éxito',
+            ], 200);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json([
+                'message' => 'Error al eliminar Detalles de CCV',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
     public function informeCervico(Informes $informe, Request $request)
     {
         $view = view('anatopatologia::reports.resultados.cervico', compact('informe'))->render();

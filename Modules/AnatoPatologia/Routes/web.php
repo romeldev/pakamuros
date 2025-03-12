@@ -16,17 +16,20 @@ Route::prefix('anatopatologia')->group(function() {
     Route::get('common', 'CommonController@index');
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
+
     Route::get('solicitudes/buscar', 'SolicitudesController@buscarPorCodigo');
+
     Route::apiResource('solicitudes', 'SolicitudesController')->parameters([
         'solicitudes' => 'solicitude'
     ]);
     Route::post('/solicitudes/{id}/procesar', 'SolicitudesController@procesar');
 
+    
     Route::apiResource('informes', 'InformesController')->only(['index', 'update', 'show', 'destroy'])->parameters([
         'informes' => 'informe'
     ]);
     Route::post('/informes/{id}/revertirInforme', 'InformesController@revertirInforme');
-    Route::post('/informes/{id}/finalizar', 'InformesController@finalizar');
+    
 
     Route::apiResource('subprocesos', 'SubprocesosController')->parameters([
         'subprocesos' => 'subproceso'
@@ -34,6 +37,8 @@ Route::prefix('anatopatologia')->group(function() {
     Route::apiResource('microscopia', 'MicroscopiaController')->parameters([
         'microscopia' => 'microscopia'
     ]);
+    Route::post('/microscopia/{id}/finalizar', 'MicroscopiaController@finalizar');
+
 
     Route::apiResource('resultados', 'ResultadosController')->parameters([
         'resultados' => 'resultado'

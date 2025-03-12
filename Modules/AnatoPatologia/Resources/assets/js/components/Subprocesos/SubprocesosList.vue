@@ -45,13 +45,13 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="eliminarEditar(item)" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="editar(item)" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="eliminarEditar(item)" @click="clickCrud('delete', item, index )">
+                                    <v-list-item v-if="eliminar(item)" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
@@ -110,10 +110,20 @@ export default {
         EventBus.$on('solicitud-procesada', this.actualizarVista);
         // Escuchar el evento 'informe-revertido' de Procesamientos a Solicitudes
         EventBus.$on('informe-revertido', this.actualizarVista);
+        // Escuchar el evento 'detalle-macro-editado' en Macroscopia
+        EventBus.$on('detalle-macro-editado', this.actualizarVista);
+        // Escuchar el evento 'detalle-macro-eliminado' en Macroscopia
+        EventBus.$on('detalle-macro-eliminado', this.actualizarVista);
+        // Escuchar el evento 'detalle-micro-editado' en Microscopia
+        EventBus.$on('detalle-micro-editado', this.actualizarVista);
+        // Escuchar el evento 'detalle-micro-eliminado' en Microscopia
+        EventBus.$on('detalle-micro-eliminado', this.actualizarVista);
+
+
         // Escuchar el evento 'informe-revertido' de Procesamientos a Resultados
         EventBus.$on('informe-finalizado', this.actualizarVista);
-        // Escuchar el evento 'informe-eliminado' de Resultados a Procesamientos
-        EventBus.$on('informe-eliminado', this.actualizarVista);
+        // Escuchar el evento 'revertir-resultado' de Resultados a Procesamientos
+        EventBus.$on('revertir-resultado', this.actualizarVista);
     },
     computed:{
         paciente(){
@@ -125,8 +135,15 @@ export default {
     },
     methods: {
 
-        eliminarEditar(item) {
-            return item.EstadoPro == 1 && (item.detallesInf.Descripcion != null || item.IdTipoSolicitud == 3);
+        editar(item) {
+            return item.EstadoPro == 1 && (item.detallesInf.Descripcion != null || item.IdTipoSolicitud == 3) 
+                                       && item.detallesMicro.Descripcion == null && item.detallesSub.UsuarioLamina == null;
+        },
+        eliminar(item) {
+            return item.EstadoPro == 1 && (item.detallesInf.Descripcion != null || item.IdTipoSolicitud == 3)
+                                       && item.detallesMicro.Descripcion == null && (
+                                       ([3,4,5].includes(item.IdTipoSolicitud) && item.detallesSub.UsuarioColoracion != null) || 
+                                       ([1,2,6].includes(item.IdTipoSolicitud) && item.detallesSub.UsuarioCorte != null));
         },
 
         clickCrud(action='create', item=null){
@@ -175,9 +192,12 @@ export default {
                 const index = this.items.findIndex(x => x.IdInforme==item.IdInforme)
                 // this.items.splice(index, 1, item)
                 this.getData()
+                EventBus.$emit('detalle-subproceso-editado');
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdInforme==item)
                 this.items.splice(index, 1)
+                this.getData()
+                EventBus.$emit('detalle-subproceso-eliminado');
             }else{
                 //this.items.unshift(item)
                 //this.items.push(item)
@@ -186,15 +206,26 @@ export default {
         },
     },
     beforeDestroy() {
-        // Limpiar el listener cuando el componente se destruye
+        // Limpiar el listener cuando el componente se destruye ---
         EventBus.$off('solicitud-procesada', this.actualizarVista);
+
         // Limpiar el listener cuando el componente se destruye
         EventBus.$off('informe-revertido', this.actualizarVista);
+
+        // Limpiar el listener cuando el componente se destruye ---
+        EventBus.$off('detalle-macro-editado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye ---
+        EventBus.$off('detalle-macro-eliminado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye ---
+        EventBus.$off('detalle-micro-editado', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye ---
+        EventBus.$off('detalle-micro-eliminado', this.actualizarVista);
+
+        
         // Limpiar el listener cuando el componente se destruye
         EventBus.$off('informe-finalizado', this.actualizarVista);
         // Limpiar el listener cuando el componente se destruye
-        EventBus.$off('informe-eliminado', this.actualizarVista);
-
+        EventBus.$off('revertir-resultado', this.actualizarVista);
     }
 }
 </script>

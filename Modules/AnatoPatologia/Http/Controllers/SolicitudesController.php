@@ -28,6 +28,7 @@ class SolicitudesController extends Controller
             ->when(!$request->IdSolicitud && $request->IdAtencion, function ($query) use ($request) {
                 return $query->where('IdAtencion', $request->IdAtencion);
             })
+            ->orderBy('Estado', 'asc')
             ->paginate($request->itemsPerPage ?? 10);
 
         return SolicitudesResource::collection($data);
@@ -394,10 +395,6 @@ class SolicitudesController extends Controller
                 // Si ya existe un informe, actualizar su estado y limpiar detalles
                 $informeExistente->update(['EstadoPro' => 1]);
 
-                // Limpiar detallesInf si ya existe un registro
-                if ($informeExistente->detalleCitologiaInf) {
-                    $informeExistente->detalleCitologiaInf->diagnosticosInf()->delete(); // Eliminar diagnósticos existentes
-                }
             } else {
                 // Si no existe un informe, crear uno nuevo
                 $informe = Informes::create([
