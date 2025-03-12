@@ -28,7 +28,7 @@
                                             <strong>{{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm A') }}</strong>
                                         </v-col>
                                         <v-col cols="12" sm="9">
-                                            {{ evolucion.Medico }}
+                                            {{ evolucion.Servicio }}
                                             <v-chip small dark color="purple lighten-3"
                                                 v-if="evolucion.IdEvolucion === IdEvolucion">
                                                 actual
@@ -155,7 +155,7 @@
             cuenta: this.Cuenta
           };
           const { data } = await axios.get("/emergencia/common", { params })
-          this.evoluciones = data.Evoluciones
+          this.evoluciones = data.Evoluciones.concat(data.EmerHosp?.Evoluciones || []).sort((a, b) => b.IdEvolucion - a.IdEvolucion)
         } catch (error) {
           this.$toast('error', error.message)
         } finally {

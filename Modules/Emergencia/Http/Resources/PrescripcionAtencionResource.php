@@ -6,19 +6,18 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class PrescripcionAtencionResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return array
-     */
+
     public function toArray($request)
     {
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
-            'EmerHosp' => $this->EmerHosp,
-            'Evoluciones' => $this->Evoluciones->sortByDesc('IdEvolucion')->values(),
+            'EmerHosp' => 
+                        $this->AtencionEmerHospi ? [
+                            'Atencion' => $this->AtencionEmerHospi->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso','IdTipoServicio']),
+                            'Evoluciones' => EvolucionPrescripcionRecetaResource::collection($this->AtencionEmerHospi->Evoluciones)
+                        ] : null,
+            'Evoluciones' => EvolucionPrescripcionRecetaResource::collection($this->Evoluciones)
         ];
     }
 }

@@ -164,8 +164,8 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="4">
-                            <v-btn small @click="$refs.PrescripcionHistory.showFloating= true">Prescripción</v-btn>
-                            <v-btn small @click="$refs.RecetaHistory.showFloating= true">Receta</v-btn>
+                            <v-btn v-if="IdEvolucion" small @click="$refs.PrescripcionHistory.showFloating= true">Prescripción</v-btn>
+                            <v-btn v-if="IdEvolucion" small @click="$refs.RecetaHistory.showFloating= true">Receta</v-btn>
                         </v-col>
                         
                         <v-col cols="12" class="text-left">

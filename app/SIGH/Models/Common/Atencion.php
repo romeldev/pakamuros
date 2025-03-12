@@ -964,6 +964,16 @@ class Atencion extends ModelSIGH
         }
     }
 
+    public function getAtencionEmerHospiAttribute()
+    {   
+        if($this->EmerHosp){
+            if($this->IdTipoServicio == TipoServicio::EMERGENCIA) 
+                return  $this->EmerHosp->AtencionH;  
+            else return $this->EmerHosp->AtencionE;
+        }
+        return null;
+    }
+
     public function firma()
     {
         return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')

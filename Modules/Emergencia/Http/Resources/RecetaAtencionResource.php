@@ -18,18 +18,12 @@ class RecetaAtencionResource extends JsonResource
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
-            'EmerHosp' => $this->EmerHosp,
-            'Evoluciones' => $this->Evoluciones->sortByDesc('IdEvolucion')->values()->map(function($evo){
-                return [
-                    'IdEvolucion' => $evo->IdEvolucion,
-                    'IdAtencion' => $evo->IdAtencion,
-                    'SecuenciaEstancia' => $evo->SecuenciaEstancia,
-                    'IdServicio' => $evo->IdServicio,
-                    'IdMedico' => $evo->IdMedico,
-                    'Fecha' => $evo->Fecha,
-                    'RecetasFarm' =>  RecetaFarmResource::collection($evo->RecetasFarm),
-                ];
-            }),
+            'EmerHosp' => $this->AtencionEmerHospi ? [
+                            'Atencion' => $this->AtencionEmerHospi->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso','IdTipoServicio']),
+                            'Evoluciones' => EvolucionRecetaResource::collection($this->AtencionEmerHospi->Evoluciones)
+                        ] : null,
+
+            'Evoluciones' => EvolucionRecetaResource::collection($this->Evoluciones)
         ];
     }
 }
