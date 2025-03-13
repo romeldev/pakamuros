@@ -159,8 +159,7 @@ export default {
   },
 
   mounted() {
-      this.getData()
-      //this.getMeta()        
+      this.getData()        
   },
 
   
@@ -221,35 +220,6 @@ export default {
           }
       },
 
-      /*async getMeta() {
-          try {
-              this.loadingMeta = true
-              const params = {
-                  service: 'getMetaHisList',
-              }
-              const {data} = await axios.get(`/his/common`, {params})
-              this.meta = data
-              this.meta.servicios = this.servicios
-              this.meta.especialidades = this.especialidades
-              this.meta.tiposServicio = this.tiposServicio
-              
-              this.loadedMeta = true
-          } catch (error) {
-              console.error(error.message)
-              this.$toast('error', 'Error al obtener los datos meta')
-          } finally {
-              this.loadingMeta = false
-          }
-      },*/
-
-      selected(IdMedico){
-          this.form.IdMedico = IdMedico
-          this.getData()
-      },
-    
-      printConsentimiento(IdConsentimiento) {
-            window.open(`${this.apiResource}/print/${IdConsentimiento}`, "_blank");
-        },
 
   }
 }

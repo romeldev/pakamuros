@@ -11,7 +11,7 @@
           <v-icon left v-if="icon">{{ icon }}</v-icon>
           {{ title }}
           <v-spacer></v-spacer>
-          <v-btn dark fab x-small color="error" @click="close()">
+          <v-btn dark fab x-small color="error" @click="closeForm()">
               <v-icon >mdi-close</v-icon>
           </v-btn>
       </v-card-title>
@@ -19,7 +19,8 @@
       <v-card-text class="pt-3" ref="form">
         <v-row>
           <v-col cols="12">
-            <v-text-field
+            <v-textarea
+            rows="2"
             v-model="form.Descripcion"
             label="Tipo"
             hide-details="auto"
@@ -27,7 +28,7 @@
             :error-messages="form.errors.get('Descripcion')"
             dense outlined
             >
-            </v-text-field>
+            </v-textarea>
           </v-col>
           <v-col cols="8" sm="8" md="8">
             <v-text-field
@@ -110,25 +111,11 @@ export default {
         Descripcion: null,
         Abreviatura: null,
         Activo: true,
-        Content: null
+        //Content: null
 
       }),
 
-      item: null,
-
-      loadedMeta: false,
       action: null,
-
-      content: "",
-      editorOptions: {
-        modules: {
-          mutationObserver: false, // Desactiva la advertencia de DOMNodeInserted
-          clipboard: {
-            matchVisual: false, // Evita problemas con pegado de estilos
-          },
-        },
-        theme: 'snow',
-      },
 
       editor: null,
       editorContent: "",
@@ -167,13 +154,6 @@ export default {
     clear(){
 
     },
-
-    close() {
-      this.action = null;
-      this.item = null;
-      this.dialog = false;
-      
-    }, 
 
     async onSubmit() {
       try {
@@ -217,7 +197,6 @@ export default {
 
     closeForm(){
       this.action = null
-      this.item = null
       this.dialog = false
     },
     
