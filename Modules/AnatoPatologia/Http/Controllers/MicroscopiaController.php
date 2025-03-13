@@ -180,8 +180,7 @@ class MicroscopiaController extends Controller
             }
 
             // Cambiar el estado del informe a "Finalizado" (2)
-            $informe->update(['EstadoPro' => 2]);
-
+            $informe->update(['EstadoPro' => 2, 'UsuarioFinaliza' => auth()->id()]);
             // Obtener la solicitud asociada al informe
             $solicitud = $informe->solicitudes;
 
@@ -222,8 +221,7 @@ class MicroscopiaController extends Controller
             }
 
             // Cambiar el estado del informe a "En Proceso" (1)
-            $informe->update(['EstadoPro' => 1]);
-
+            $informe->update(['EstadoPro' => 1, 'UsuarioFinaliza' => null]);
             // Obtener la solicitud asociada al informe
             $solicitud = $informe->solicitudes;
 

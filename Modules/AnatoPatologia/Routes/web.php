@@ -48,4 +48,6 @@ Route::prefix('anatopatologia')->group(function() {
     // REPORTES
     Route::get('solicitudes/{solicitude}/solicitud', 'SolicitudesController@solicitud');
     Route::get('resultados/{informe}/informe', 'ResultadosController@informe');
+
+    Route::get('/informes/historial/{idAtencion}', 'InformesController@historial');
 });

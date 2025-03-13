@@ -27,18 +27,37 @@ class InformesResource extends JsonResource
         $fechaCervico = isset($this->informeCervico->FechaRegistro) 
             ? \Carbon\Carbon::parse($this->informeCervico->FechaRegistro)->format('Y-m-d H:i') 
             : null;
+
+            $fechaCorte = isset($this->subprocesos->FechaCorte) 
+            ? \Carbon\Carbon::parse($this->subprocesos->FechaCorte)->format('Y-m-d H:i') 
+            : null;
+            $fechaColoracion = isset($this->subprocesos->FechaColoracion) 
+            ? \Carbon\Carbon::parse($this->subprocesos->FechaColoracion)->format('Y-m-d H:i') 
+            : null;
+            $fechaPrelectura = isset($this->subprocesos->FechaLamina) 
+            ? \Carbon\Carbon::parse($this->subprocesos->FechaLamina)->format('Y-m-d H:i') 
+            : null;
+            $fechaLamina = isset($this->subprocesos->FechaPrelectura) 
+            ? \Carbon\Carbon::parse($this->subprocesos->FechaPrelectura)->format('Y-m-d H:i') 
+            : null;
+
+
         return [
             'IdInforme' => $this->IdInforme,
             'Firma' => FirmaResource::make($this->firma),
             'IdSolicitud' => $this->solicitudes->IdSolicitud,
             'IdTipoSolicitud' => $tipoSolicitud,
+            'FechaSolicitud' => $this->solicitudes->FechaRegistro ? $this->solicitudes->FechaRegistro->format('Y-m-d H:i') : null,
+            'UsuarioSolicitud' => $this->solicitudes->usuario->ApellidosNombres ?? null,
             'EstadoPro' => $this->EstadoPro,
             'nombreSolicitud' => $this->solicitudes->solicitudAnato->Descripcion ?? null,
             'IdAtencion' => $this->solicitudes->IdAtencion ?? null,
             'CodigoMuestra' => $this->solicitudes->CodigoMuestra,
             'IdUsuario' => $this->IdUsuario,
+            'UsuarioFinaliza' => $this->usuarioFin->ApellidosNombres ?? null,
+            'FechaFinaliza' => $this->updated_at ? $this->updated_at->format('Y-m-d H:i') : null,
             'FechaRecepcion' => $this->FechaRecepcion ? $this->FechaRecepcion->format('Y-m-d H:i') : null,
-            'nombreUsuario' => $this->usuario->Nombres . ' ' . $this->usuario->ApellidoPaterno . ' ' . $this->usuario->ApellidoMaterno,
+            'nombreUsuario' => $this->usuario->ApellidosNombres ?? null,
 
             'detallesInf' => $tipoSolicitud == 3 ? [ 
                 'SintomaActual' => $this->solicitudes->detalleCervical->Sintomas ?? null,
@@ -75,25 +94,25 @@ class InformesResource extends JsonResource
                     // 'IdSubproceso' => $this->subprocesos->IdSubproceso ?? null,
 
                     'Corte' => $this->subprocesos->Corte ?? null,
-                    'FechaCorte' => $this->subprocesos->FechaCorte ?? null,
+                    'FechaCorte' => $fechaCorte ?? null,
                     // ? $this->FechaCorte->format('Y-m-d H:i') : null,
                     'UsuarioCorte' => $this->subprocesos->UsuarioCorte ?? null,
                     'UserCorte' => $this->subprocesos->usuarioCorte->ApellidosNombres ?? null,
                     
                     'Coloracion' => $this->subprocesos->Coloracion ?? null,
-                    'FechaColoracion' => $this->subprocesos->FechaColoracion ?? null,
+                    'FechaColoracion' => $fechaColoracion ?? null,
                     // ? $this->FechaColoracion->format('Y-m-d H:i') : null,
                     'UsuarioColoracion' => $this->subprocesos->UsuarioColoracion ?? null,
                     'UserColor' => $this->subprocesos->usuarioColor->ApellidosNombres ?? null,
 
                     'Lamina' => $this->subprocesos->Lamina ?? null,
-                    'FechaLamina' => $this->subprocesos->FechaLamina ?? null,
+                    'FechaLamina' => $fechaPrelectura ?? null,
                     // ? $this->FechaLamina->format('Y-m-d H:i') : null,
                     'UsuarioLamina' => $this->subprocesos->UsuarioLamina ?? null,
                     'UserLamina' => $this->subprocesos->usuarioLamina->ApellidosNombres ?? null,
 
                     'Prelectura' => $this->subprocesos->Prelectura ?? null,
-                    'FechaPrelectura' => $this->subprocesos->FechaPrelectura ?? null,
+                    'FechaPrelectura' => $fechaLamina ?? null,
                     // ? $this->FechaPrelectura->format('Y-m-d H:i') : null,
                     'UsuarioPrelectura' => $this->subprocesos->UsuarioPrelectura ?? null,
                     'UserLectura' => $this->subprocesos->usuarioLectura->ApellidosNombres ?? null,

@@ -18,7 +18,6 @@
                 :headers="headers"
                 :items="items"
                 disable-filtering
-                disable-pagination
                 disable-sort
                 :loading="loading"
             >
@@ -115,12 +114,12 @@
                                         Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <!-- <v-list-item @click="generatePdf(item)">
+                            <v-list-item @click="generatePdf(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-printer</v-icon>
                                     Imprimir - DINAMICO
                                 </v-list-item-title>
-                            </v-list-item> -->
+                            </v-list-item>
                             <v-list-item v-if="paciente.EsAdultoEscala && item.IdEscala === 1" @click="generateDownton(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-printer</v-icon>

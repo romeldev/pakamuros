@@ -24,6 +24,7 @@ class Informes extends ModelSIGH
         'EstadoPro',
         'FechaRecepcion',
         'IdUsuario',
+        'UsuarioFinaliza',
     ];
 
     protected $casts = [
@@ -88,6 +89,10 @@ class Informes extends ModelSIGH
     public function usuario()
     {
         return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado');  // Relación con el modelo Empleado
+    }
+    public function usuarioFin()
+    {
+        return $this->belongsTo(Empleado::class, 'UsuarioFinaliza', 'IdEmpleado');  // Relación con el modelo Empleado
     }
 
 }

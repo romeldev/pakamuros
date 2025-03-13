@@ -11,6 +11,7 @@
              && !tieneAlta
                 <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
             </v-btn>-->
+            <Historial :IdAtencion="IdAtencion" :Atencion="Atencion" ref="Historial"/>
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
@@ -68,7 +69,7 @@
                                             Revertir
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="[1, 2, 3, 4, 5, 6].includes(item.IdTipoSolicitud) && item.EstadoPro == 2" @click="generateInforme(item)">
+                                    <v-list-item v-if="([1, 2, 4, 5, 6].includes(item.IdTipoSolicitud) && item.EstadoPro == 2) || (item.IdTipoSolicitud == 3 && item.detallesCervico.FechaCervico != null)" @click="generateInforme(item)">
                                         <v-list-item-title class="primary--text">
                                             <v-icon small class="primary--text" left>mdi-printer</v-icon>
                                             Imprimir
@@ -89,6 +90,7 @@
 </template>
 
 <script>
+import Historial from './HistorialSolicitudes.vue'
 import { EventBus } from '../../Eventos/eventBus.js';
 import BtnFormato from '../Atencion/BtnFormato.vue';
 
@@ -100,8 +102,8 @@ export default {
         readMode: { type: Boolean, default: false },
     },
     components: {
-        BtnFormato
-    //     ProcesamientosList,
+        BtnFormato,
+        Historial,
     },
     data() {
         return {

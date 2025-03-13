@@ -103,6 +103,22 @@
                                     :clearable="clearable && this.form.IdTipoSolicitud != 3"
                                 ></v-textarea>
                             </v-col>
+                            <v-col cols="12" sm="6">
+                                <v-textarea dense outlined rows="1" label="Usuario Finaliza"
+                                    v-model="form.UsuarioFinaliza" hide-details="auto"
+                                    :error="form.errors.has('UsuarioFinaliza')" auto-grow
+                                    :error-messages="form.errors.get('UsuarioFinaliza')"
+                                    readonly
+                                ></v-textarea>
+                            </v-col>
+                            <v-col cols="12" sm="6">
+                                <v-textarea dense outlined rows="1" label="Fecha Finzaliza"
+                                    v-model="form.FechaFinaliza" hide-details="auto"
+                                    :error="form.errors.has('FechaFinaliza')" auto-grow
+                                    :error-messages="form.errors.get('FechaFinaliza')"
+                                    readonly
+                                ></v-textarea>
+                            </v-col>
                     </template>
                     <template v-if="form.IdTipoSolicitud == 3">
                         <v-col cols="12" sm="6">
@@ -359,6 +375,9 @@ export default {
                 detallesCervico: {
                 },
                 EstadoPro: 1,
+
+                UsuarioFinaliza: null,
+                FechaFinaliza: null,
 
             IdTipoSolicitud: null,
             nombreSolicitud: null,

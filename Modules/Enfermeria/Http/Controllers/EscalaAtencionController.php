@@ -29,7 +29,7 @@ class EscalaAtencionController extends Controller
             ->when($request->IdAtencion, function ($query) use ($request) {
                 return $query->where('IdAtencion', $request->IdAtencion);
             })
-            ->paginate($request->itemsPerPage ?? 10);
+            ->get();
 
         return EscalaAtencionResource::collection($data);
     }

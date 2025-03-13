@@ -15,7 +15,7 @@
 
         <v-card-text class="pa-0">
             <v-data-table :headers="headers" dense :items="items" density="compact" item-key="name"
-                disable-filtering disable-sort disable-pagination :loading="loading">
+                disable-filtering disable-sort :loading="loading">
                 <template v-slot:[`item.FechaApertura`]="{ item }">
 
                     {{ formatFecha(item.FechaApertura) }}

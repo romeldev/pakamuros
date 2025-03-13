@@ -221,4 +221,26 @@ class InformesController extends Controller
         }
     }
 
+    public function historial($idAtencion)
+    {
+        // Obtener los informes relacionados a la atención
+        $informes = Informes::with([
+            'solicitudes.usuario',
+            'solicitudes.solicitudAnato',
+            'informeMacro',
+            'subprocesos.usuarioCorte',
+            'subprocesos.usuarioColor',
+            'subprocesos.usuarioLamina',
+            'subprocesos.usuarioLectura',
+            'informeMicro',
+            'usuario',
+            'usuarioFin',
+        ])->whereHas('solicitudes', function ($query) use ($idAtencion) {
+            $query->where('IdAtencion', $idAtencion);
+        })->get();
+
+        // Devolver los datos en formato JSON
+        return InformesResource::collection($informes);
+    }
+
 }

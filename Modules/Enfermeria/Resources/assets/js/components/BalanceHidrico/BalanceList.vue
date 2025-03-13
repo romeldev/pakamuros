@@ -17,7 +17,6 @@
                 :headers="headers"
                 :items="_sortedItems"
                 disable-filtering
-                disable-pagination
                 disable-sort
                 :loading="loading"
             >
