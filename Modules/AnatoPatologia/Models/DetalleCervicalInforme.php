@@ -40,6 +40,7 @@ class DetalleCervicalInforme extends ModelSIGH
         'IdInforme' => 'integer',
         'CalidadMuestra' => 'integer',
         'ComponenteEndo' => 'integer',
+        'FechaRegistro' => 'datetime',
     ];
 
 

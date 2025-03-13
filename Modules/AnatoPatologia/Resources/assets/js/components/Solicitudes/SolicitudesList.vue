@@ -83,19 +83,7 @@
                                             Procesar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="[1, 2, 6].includes(item.IdTipoSolicitud)" @click="generateBiopsia(item)">
-                                        <v-list-item-title class="primary--text">
-                                            <v-icon small class="primary--text" left>mdi-printer</v-icon>
-                                            Imprimir
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item v-if="[4, 5].includes(item.IdTipoSolicitud)" @click="generateCitologia(item)">
-                                        <v-list-item-title class="primary--text">
-                                            <v-icon small class="primary--text" left>mdi-printer</v-icon>
-                                            Imprimir
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item v-if="[3].includes(item.IdTipoSolicitud)" @click="generateCervico(item)">
+                                    <v-list-item v-if="[1, 2, 3, 4, 5, 6].includes(item.IdTipoSolicitud)" @click="generateSolicitud(item)">
                                         <v-list-item-title class="primary--text">
                                             <v-icon small class="primary--text" left>mdi-printer</v-icon>
                                             Imprimir
@@ -380,16 +368,8 @@ export default {
                 this.getData(); // Vuelve a cargar los datos sin filtro
             });
         },
-        generateBiopsia(item) {
-            const url = `/anatopatologia/solicitudes/${item.IdSolicitud}/solicitudBiopsia`
-            window.open(url, '_blank');
-        },
-        generateCitologia(item) {
-            const url = `/anatopatologia/solicitudes/${item.IdSolicitud}/solicitudCitologia`
-            window.open(url, '_blank');
-        },
-        generateCervico(item) {
-            const url = `/anatopatologia/solicitudes/${item.IdSolicitud}/solicitudCervico`
+        generateSolicitud(item) {
+            const url = `/anatopatologia/solicitudes/${item.IdSolicitud}/solicitud`
             window.open(url, '_blank');
         },
 

@@ -178,5 +178,47 @@ class InformesController extends Controller
             ], 500);
         }
     }
+    public function revertirResultado($id)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            // Buscar el informe por su ID
+            $informe = Informes::on('sigh')->find($id);
+
+            if (!$informe) {
+                return response()->json(['message' => 'Informe no encontrado'], 404);
+            }
+
+            // Validar que el informe esté en estado "Finalizado" (2)
+            if ($informe->EstadoPro != 2) {
+                return response()->json(['message' => 'El INFORME no está en estado "Finalizado"'], 400);
+            }
+
+            // Cambiar el estado del informe a "En Proceso" (1)
+            $informe->update(['EstadoPro' => 1]);
+
+            // Obtener la solicitud asociada al informe
+            $solicitud = $informe->solicitudes;
+
+            if ($solicitud) {
+                // Cambiar el estado de la solicitud a "En Proceso" (1)
+                $solicitud->update(['Estado' => 1]);
+            }
+
+            DB::connection('sigh')->commit();
+
+            // Devolver el informe actualizado
+            return response()->json([
+                'message' => 'Informe y solicitud revertidos correctamente a "EN PROCESO"',
+                'data' => $informe,
+            ], 200);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json([
+                'message' => 'Error al procesar el Informe',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
 
 }

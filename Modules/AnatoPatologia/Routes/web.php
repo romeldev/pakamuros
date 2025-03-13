@@ -45,12 +45,7 @@ Route::prefix('anatopatologia')->group(function() {
     ]);
     Route::post('/resultados/{id}/revertirResultado', 'InformesController@revertirResultado');
 
-
-    Route::get('solicitudes/{solicitude}/solicitudBiopsia', 'SolicitudesController@solicitudBiopsia');
-    Route::get('solicitudes/{solicitude}/solicitudCitologia', 'SolicitudesController@solicitudCitologia');
-    Route::get('solicitudes/{solicitude}/solicitudCervico', 'SolicitudesController@solicitudCervico');
-    // Route::apiResource('atenciones/{atencion}/solicitudes', 'SolicitudesController')->parameters([
-    //     'solicitudes' => 'solicitudes']);
-    Route::get('resultados/{informe}/informeCitologia', 'ResultadosController@informeCitologia');
-    Route::get('resultados/{informe}/informeCervico', 'ResultadosController@informeCervico');
+    // REPORTES
+    Route::get('solicitudes/{solicitude}/solicitud', 'SolicitudesController@solicitud');
+    Route::get('resultados/{informe}/informe', 'ResultadosController@informe');
 });

@@ -254,7 +254,7 @@
                                                 <v-card>
                                                     <v-card-subtitle class="d-flex py-2">
                                                         <v-icon left :size="20">mdi-alert</v-icon>
-                                                        <b>Anormalidades de células epiteleales</b>
+                                                        <b>Anormalidades de células epiteliales</b>
                                                     </v-card-subtitle>
                                                     <v-divider class="ma-0"></v-divider>
                                                     <v-card-text>

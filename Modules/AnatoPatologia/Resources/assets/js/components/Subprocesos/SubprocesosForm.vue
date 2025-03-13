@@ -34,7 +34,9 @@
                                     label="Corte"
                                     dense hide-details
                                     class="custom-checkbox"
-                                    :readonly="readonly || this.form.detallesSub.UsuarioCorte != null" 
+                                    :readonly="readonly || this.form.detallesSub.UsuarioCorte != null"
+                                    :error="form.errors.has('detallesSub.Corte')" auto-grow
+                                    :error-messages="form.errors.get('detallesSub.Corte')" 
                                 ></v-checkbox>
                             </v-col>
                             <v-col cols="12" sm="6" v-if="action != 'create'">
@@ -56,6 +58,8 @@
                                     dense hide-details
                                     class="custom-checkbox"
                                     :readonly="readonly || this.form.detallesSub.UsuarioColoracion != null" 
+                                    :error="form.errors.has('detallesSub.Coloracion')" auto-grow
+                                    :error-messages="form.errors.get('detallesSub.Coloracion')" 
                                 ></v-checkbox>
                             </v-col>
                             <v-col cols="12" sm="6" v-if="action != 'create'">
@@ -75,6 +79,8 @@
                                     dense hide-details
                                     class="custom-checkbox"
                                     :readonly="readonly || this.form.detallesSub.UsuarioPrelectura != null"
+                                    :error="form.errors.has('detallesSub.Prelectura')" auto-grow
+                                    :error-messages="form.errors.get('detallesSub.Prelectura')" 
                                 ></v-checkbox>
                             </v-col>
                             <v-col cols="12" sm="6" v-if="action != 'create'">
@@ -95,6 +101,8 @@
                                     dense hide-details
                                     class="custom-checkbox"
                                     :readonly="readonly || this.form.detallesSub.UsuarioLamina != null"
+                                    :error="form.errors.has('detallesSub.Lamina')" auto-grow
+                                    :error-messages="form.errors.get('detallesSub.Lamina')" 
                                 ></v-checkbox>
                             </v-col>
                             <v-col cols="12" sm="6" v-if="action != 'create'">

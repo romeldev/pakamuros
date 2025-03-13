@@ -11,7 +11,7 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <!-- - {{ Atencion.Paciente.sexoEscala }} -->
-                <template v-if="action !='create'">{{ this.form.IdTipoSolicitud }}</template>
+                <template v-if="action !='create'"> [{{ this.form.IdTipoSolicitud }}]</template>
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon >mdi-close</v-icon>

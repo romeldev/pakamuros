@@ -38,9 +38,13 @@ class Subprocesos extends ModelSIGH
     protected $casts = [
         'IdInforme' => 'integer',
         'Corte' => 'boolean',
+        'FechaCorte' => 'datetime',
         'Coloracion' => 'boolean',
+        'FechaColoracion' => 'datetime',
         'Lamina' => 'boolean',
+        'FechaLamina' => 'datetime',
         'Prelectura' => 'boolean',
+        'FechaPrelectura' => 'datetime',
     ];
 
     public function scopeDisplaySelect($builder)

@@ -33,33 +33,78 @@ class SubprocesosRequest extends FormRequest
         ];
 
         // Reglas condicionales según el tipo de informe
-        // $tipoSolicitud = $this->input('IdTipoSolicitud');
+        $tipoSolicitud = $this->input('IdTipoSolicitud');
 
-        // if ($tipoSolicitud == 3) {
-        //     // Reglas para DetalleCervical
-        //     $rules['detallesInf.MetodoEva'] = 'required|string|max:255';
-        //     $rules['detallesInf.OrigenMuestra'] = 'required|string|max:255';
-        //     $rules['detallesInf.CalidadMuestra'] = 'required|string|max:255';
-        //     $rules['detallesInf.Interpretacion'] = 'required|string|max:255';
-        //     $rules['detallesInf.OtrosHallazgos'] = 'required|string|max:255';
-        // }
+        if (in_array($tipoSolicitud, [1, 2, 6])) {
+            // Reglas para DetalleCervical
+            $rules['detallesSub.Corte'] = [
+                'required',
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+            $rules['detallesSub.Coloracion'] = [
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+            
+            $rules['detallesSub.Lamina'] = [
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+        }
 
-        // if (in_array($tipoSolicitud, [1, 2, 4, 5])) {
-        //     // Reglas para DetalleCitologia
-        //     $rules['detallesInf.Diagnosticos'] = 'min:1|required|array';
-
-
-        //     $rules['detallesInf.DescripcionMicro'] = 'required|string|max:255';
-        //     $rules['detallesInf.DescripcionMacro'] = 'required|string|max:255';
-        // }
-        // if (($tipoSolicitud == 6)) {
-        //     // Reglas para DetalleCitologia
-        //     $rules['detallesInf.Diagnosticos'] = 'min:1|required|array';
-
-
-        //     $rules['detallesInf.DescripcionMicro'] = 'nullable|string|max:255';
-        //     $rules['detallesInf.DescripcionMacro'] = 'nullable|string|max:255';
-        // }
+        if (in_array($tipoSolicitud, [4, 5])) {
+            // Reglas para DetalleCervical
+            $rules['detallesSub.Coloracion'] = [
+                'required',
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true ) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+            $rules['detallesSub.Lamina'] = [
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+        }
+        if (in_array($tipoSolicitud, [3])) {
+            // Reglas para DetalleCervical
+            $rules['detallesSub.Coloracion'] = [
+                'required',
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+            $rules['detallesSub.Prelectura'] = [
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+            $rules['detallesSub.Lamina'] = [
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+        }
 
         return $rules;
     }

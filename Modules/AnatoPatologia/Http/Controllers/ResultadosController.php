@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\AnatoPatologia\Http\Requests\InformesRequest;
+use Modules\AnatoPatologia\Http\Requests\ResultadoRequest;
 use Modules\AnatoPatologia\Http\Resources\InformesResource;
 use Modules\AnatoPatologia\Models\DetalleCervicalCambiosCel;
 use Modules\AnatoPatologia\Models\DetalleCervicalInforme;
@@ -44,7 +45,7 @@ class ResultadosController extends Controller
     {
         return new InformesResource($informe);
     }
-    public function update(InformesRequest $request, Informes $resultado)
+    public function update(ResultadoRequest $request, Informes $resultado)
     {
         DB::connection('sigh')->beginTransaction();
         try {
@@ -191,24 +192,10 @@ class ResultadosController extends Controller
             ], 500);
         }
     }
-    public function informeCervico(Informes $informe, Request $request)
-    {
-        $view = view('anatopatologia::reports.resultados.cervico', compact('informe'))->render();
-        if($request->format=='html') return $view;
 
-        $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-left', '15mm');
-        $pdf->setOption('margin-right', '15mm');
-        $pdf->setOption('margin-bottom', '30mm');
-        $pdf->setOption('footer-left', $informe->solicitudes->atencionAnato->MedicoEgreso->Empleado->ApellidosNombres);
-        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
-        $pdf->loadHTML($view);
-        return $pdf->inline();
-    }
-    public function informeCitologia(Informes $informe, Request $request)
+    public function informe(Informes $informe, Request $request)
     {
-        $view = view('anatopatologia::reports.resultados.citologia', compact('informe'))->render();
+        $view = view('anatopatologia::reports.resultados.informe', compact('informe'))->render();
         if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');

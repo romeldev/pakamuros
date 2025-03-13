@@ -42,19 +42,19 @@ class SolicitudesRequest extends FormRequest
             $rules['detalles.UltimaRegla'] = 'required|date';
             $rules['detalles.Embarazada'] = 'required|boolean';
             $rules['detalles.UsaAnti'] = 'required|boolean';
-            $rules['detalles.NombreAnti'] = 'required_if:detalles.UsaAnti,1|string|max:255|nullable';
-            $rules['detalles.Sintomas'] = 'required|string|max:255';
+            $rules['detalles.NombreAnti'] = 'required_if:detalles.UsaAnti,1|string|min:3|max:30|nullable';
+            $rules['detalles.Sintomas'] = 'required|string|min:10|max:255';
             $rules['detalles.Colposcopia'] = 'required|boolean';
             $rules['detalles.FechaColposcopia'] = 'required_if:detalles.Colposcopia,1|date|nullable';
             $rules['detalles.ResulColposcopia'] = 'required_if:detalles.Colposcopia,1|boolean|nullable';
-            $rules['detalles.Hallazgos'] = 'string|max:255|nullable';
+            $rules['detalles.Hallazgos'] = 'string|min:10|max:255|nullable';
         }
 
         if (in_array($tipoSolicitud, [4, 5])) {
             // Reglas para DetalleCitologia
-            $rules['detalles.TiempoEnf'] = 'required|string|max:255';
-            $rules['detalles.SintPrincipal'] = 'required|string|max:255';
-            $rules['detalles.RelatoEnf'] = 'required|string|max:255';
+            $rules['detalles.TiempoEnf'] = 'required|string|min:4|max:255';
+            $rules['detalles.SintPrincipal'] = 'required|string|min:10|max:255';
+            $rules['detalles.RelatoEnf'] = 'required|string|min:10|max:255';
 
             // Reglas para los exámenes de citología
             $rules['detalles.Examenes'] = 'min:1|required|array';
@@ -66,9 +66,9 @@ class SolicitudesRequest extends FormRequest
 
         if (in_array($tipoSolicitud, [1, 2, 6])) {
             // Reglas para DetalleBiopsia
-            $rules['detalles.MotivoEstudio'] = 'required|string|max:255';
-            $rules['detalles.DatosClinicos'] = 'required|string|max:255';
-            $rules['detalles.DatosMuestra'] = 'required|string|max:255';
+            $rules['detalles.MotivoEstudio'] = 'required|string|min:10|max:255';
+            $rules['detalles.DatosClinicos'] = 'required|string|min:10|max:255';
+            $rules['detalles.DatosMuestra'] = 'required|string|min:10|max:255';
 
             // Reglas para los diagnósticos de biopsia
             $rules['detalles.Diagnosticos'] = 'min:1|required|array';

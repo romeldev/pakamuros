@@ -68,13 +68,7 @@
                                             Revertir
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="[1, 2, 4, 5, 6].includes(item.IdTipoSolicitud) && item.EstadoPro == 2" @click="generateCitologia(item)">
-                                        <v-list-item-title class="primary--text">
-                                            <v-icon small class="primary--text" left>mdi-printer</v-icon>
-                                            Imprimir
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item v-if="[3].includes(item.IdTipoSolicitud) && item.EstadoPro == 2" @click="generateCervico(item)">
+                                    <v-list-item v-if="[1, 2, 3, 4, 5, 6].includes(item.IdTipoSolicitud) && item.EstadoPro == 2" @click="generateInforme(item)">
                                         <v-list-item-title class="primary--text">
                                             <v-icon small class="primary--text" left>mdi-printer</v-icon>
                                             Imprimir
@@ -239,12 +233,8 @@ export default {
                 this.loading = false; // Desactivar el estado de carga
             }
         },
-        generateCervico(item) {
-            const url = `/anatopatologia/resultados/${item.IdInforme}/informeCervico`
-            window.open(url, '_blank');
-        },
-        generateCitologia(item) {
-            const url = `/anatopatologia/resultados/${item.IdInforme}/informeCitologia`
+        generateInforme(item) {
+            const url = `/anatopatologia/resultados/${item.IdInforme}/informe`
             window.open(url, '_blank');
         },
 
