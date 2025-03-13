@@ -9,5 +9,12 @@ export default {
             to: { name: "docencia.consentimiento" },
             clave: "ConsentimientoDC",
         },
+
+        {
+            icon: "mdi-text-box-check-outline",
+            title: "Tipo Consentimiento",
+            to: { name: "docencia.tipo-consentimiento" },
+            clave: "ConsentimientoDC",
+        },
     ],
 };

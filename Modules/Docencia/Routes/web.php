@@ -13,5 +13,9 @@ Route::prefix('docencia')->group(function() {
     Route::get('/representante-paciente', 'ConsentimientoController@buscarRepresentante');
 
     Route::put('/consentimiento/{consentimiento}/revocar', 'ConsentimientoController@revocar');
+
+    Route::apiResource('/tipo-consentimiento', 'TipoConsentimientoController')->parameters([
+        'tipoConsentimiento' => 'tipoConsentimiento'
+    ]);
 });
 

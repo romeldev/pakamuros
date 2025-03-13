@@ -39,4 +39,13 @@ class TipoConsentimiento extends ModelBase {
     }
 
 
+    public function saveData($request){
+        $this->Descripcion = $request->Descripcion;
+        $this->Abreviatura = $request->Abreviatura;
+        $this->Activo = $request->Activo;
+        $this->save();
+        return $this;
+    }
+
+
 }
