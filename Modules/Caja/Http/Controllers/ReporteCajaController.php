@@ -223,7 +223,7 @@ class ReporteCajaController extends Controller
             })->get();
         if ($format_pdf === 'a4') {
             $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-            $mpdf = mpdfclass(["margin_top" => 22]);
+            $mpdf = mpdfclass(["margin_top" => 28]);
             $mpdf->loadHeaderView('pdf.common.header_landscape');
             $mpdf->getMpdf()->SetFooter("| $usuarioGenera |");
             $html = view('caja::pdf.reporte.DiarioXCajeroA4', compact('gestion', 'detalles'))->render();

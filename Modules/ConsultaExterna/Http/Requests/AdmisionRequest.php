@@ -105,6 +105,7 @@ class AdmisionRequest extends FormRequest
         if($this->IdTipoFinanciamiento== TipoFinanciamiento::SIS) {
             $rules['Filiacion.IdSiaSis'] = 'required';
             $rules['Filiacion.CodigoAsegurado'] = 'required';
+
         }
 
         if($this->IdTipoReferenciaOrigen) {
@@ -112,9 +113,9 @@ class AdmisionRequest extends FormRequest
             $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{3,5}-\d{5}$/';
             $rules['FechaReferencia'] = 'nullable|date';
 
-            if(param('ADMISION.VALIDA_REFERENCIA') && $this->IdTipoReferenciaOrigen==TipoReferencia::MINSA) {
-                $rules['IdReferenciaOrigen'] = 'required';
-            }
+            // if(param('ADMISION.VALIDA_REFERENCIA') && $this->IdTipoReferenciaOrigen==TipoReferencia::MINSA) {
+            //     $rules['IdReferenciaOrigen'] = 'required';
+            // }se quitó 
         }
 
         if($this->IdTipoFinanciamiento==TipoFinanciamiento::SIS) {
@@ -129,18 +130,36 @@ class AdmisionRequest extends FormRequest
 
         $servicio = Servicio::find($this->IdServicioIngreso);
 
-        if ($servicio) {
-            // Verificar el valor de RupturaAdscripcion
-            // if ($servicio->RupturaAdscripcion == Servicio::RUPTURA_ACTIVA) {
-            //     // Reglas cuando la ruptura es activa
-            //     $rules['IdEstablecimientoOrigen'] = 'required';
-            //     $rules['NroReferenciaOrigen'] = 'required';
-            // } elseif ($servicio->RupturaAdscripcion == Servicio::RUPTURA_INACTIVA) {
-            //     // Reglas cuando la ruptura es inactiva
-            //     unset($rules['IdEstablecimientoOrigen']);
-            //     unset($rules['NroReferenciaOrigen']);
-            // }
-        
+         $codigoEstabGeneral = Parametro::findKey('DATOS_GENERALES.CODIGO'); // Se agregó - Código del establecimiento general del sistema
+         $codigoEstabPaciente = $this->Filiacion['CodigoEstab'] ?? null; // Se agregó - Código del establecimiento de filiación del paciente
+
+        // if ($servicio) {
+        // Verificar el valor de RupturaAdscripcion
+        // if ($servicio && $codigoEstabPaciente !== $codigoEstabGeneral) {
+        //     // Verificar el valor de RupturaAdscripcion
+        //     if ($servicio->RupturaAdscripcion == Servicio::RUPTURA_ACTIVA) {
+        //         // Reglas cuando la ruptura es activa
+        //         $rules['IdEstablecimientoOrigen'] = 'required';
+        //         $rules['NroReferenciaOrigen'] = 'required';
+        //     } elseif ($servicio->RupturaAdscripcion == Servicio::RUPTURA_INACTIVA) {
+        //         // Reglas cuando la ruptura es inactiva
+        //         unset($rules['IdEstablecimientoOrigen']);
+        //         unset($rules['NroReferenciaOrigen']);
+        //     }
+        if ($this->IdTipoFinanciamiento == TipoFinanciamiento::SIS) {  // Validar solo si el tipo de financiamiento es SIS
+            if ($servicio && $codigoEstabPaciente !== $codigoEstabGeneral) {
+                // Verificar el valor de RupturaAdscripcion
+                if ($servicio->RupturaAdscripcion == Servicio::RUPTURA_ACTIVA) {
+                    // Reglas cuando la ruptura es activa
+                    $rules['IdEstablecimientoOrigen'] = 'required';
+                    $rules['NroReferenciaOrigen'] = 'required';
+                } elseif ($servicio->RupturaAdscripcion == Servicio::RUPTURA_INACTIVA) {
+                    // Reglas cuando la ruptura es inactiva
+                    unset($rules['IdEstablecimientoOrigen']);
+                    unset($rules['NroReferenciaOrigen']);
+                }
+            }
+
             // Verificar el valor de SincronizaLab
             if ($servicio->SincronizaLab == 1) {
                 $rules['IdEmpleadoPrueba'] = 'required';
@@ -173,7 +192,7 @@ class AdmisionRequest extends FormRequest
     {
         return [
             'Filiacion.FechaCaducidad.after_or_equal' => 'La fecha de caducidad debe ser mayor o igual a la fecha de ingreso',
-            'IdReferenciaOrigen.required' => 'El ID de referencia REFCON es requerido',
+           // 'IdReferenciaOrigen.required' => 'El ID de referencia REFCON es requerido', se quitó
 
             'NombreSolicitante.required' => 'El nombre es obligatorio.',
             'NombreSolicitante.min' => 'El nombre debe tener al menos 2 caracteres.',

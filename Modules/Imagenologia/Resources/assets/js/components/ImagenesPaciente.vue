@@ -42,26 +42,25 @@
                                             dense show-select v-model="studies_select" :items-per-page="-1"
                                             item-key="hash" disable-sort disable-filtering disable-pagination
                                             hide-default-footer>
+                                            <template v-slot:item.datetime="{ item }">
+                                                {{ item.datetime | moment('DD/MM/YYYY HH:mm A') }}
+                                            </template>
+                                            <template v-slot:item.file_paths="{ item }">
+                                                <template v-if="item.loaded">
+                                                    <template v-if="Array.isArray(item.file_paths)">
+                                                        <v-btn icon small v-for="(file, i) in item.file_paths" :key="i"
+                                                            @click="openReport(file)">
+                                                            <v-icon color="error">mdi-file-pdf-box</v-icon>
+                                                        </v-btn>
+                                                    </template>
+                                                </template>
+                                                <template v-else>
+                                                    <VueIcon icon="gif-servidor" left></VueIcon>
+                                                    <!-- <v-progress-circular indeterminate color="amber" /> -->
+                                                    <div v-show="false">{{ load_reports(item) }}</div>
+                                                </template>
+                                            </template>
                                         </v-data-table>
-                                        <!-- <table class="table table-sm" style="font-size: .78rem" width="100%">
-                                        <tbody>
-                                            <tr class="text-center" style="background-color: #f1f1f1">
-                                                <th>ID</th>
-                                                <th>FECHA</th>
-                                                <th>RESUMEN</th>
-                                                <th></th>
-                                            </tr>
-                                            <tr v-for="(row, i) in patient.studies" style="font-size: .83rem"
-                                                @click="clickItem(i)" :key="i" id="item">
-                                                <td>{{ row.id }}</td>
-                                                <td class="text-center">{{ row.datetime }}</td>
-                                                <td class="text-center">{{ row.description }}</td>
-                                                <td class="text-center">
-                                                    <v-icon color="primary" @click="clickItem(i)">mdi-eye</v-icon>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table> -->
                                     </v-expansion-panel-content>
                                 </v-expansion-panel>
                             </v-expansion-panels>
@@ -89,6 +88,7 @@ export default {
         title: 'ESTUDIOS REALIZADOS',
         dialog: false,
         items: new Array(),
+        host: null,
         form: new Form({
             IdPaciente: null,
             Nombre: null,
@@ -96,14 +96,14 @@ export default {
         studies_select: [],
         headers: [
             { text: 'ID', value: 'id' },
+            { text: 'MOD', value: 'modality' },
             { text: 'FECHA', value: 'datetime' },
             { text: 'DESCRIPCIÓN', value: 'description' },
+            { text: 'REPORTE', value: 'file_paths' },
         ],
     }),
-    computed: {
-        // ...mapState({
-        //     registro: state => state.enfermeria.kardex.form || {}
-        // }),
+    mounted() {
+        this.$store.dispatch('fetchMeta');
     },
     methods: {
         clear() {
@@ -131,11 +131,25 @@ export default {
                 params.params = { IdPaciente: this.form.IdPaciente };
                 params.params.Nombre = this.form.Nombre;
                 let { data } = await this.$fetchCommon('/imagenologia/common', params);
-                this.items = data;
+                this.items = data.data;
+                this.host = data.host;
             } catch (error) {
                 this.$toast2('error', error)
             } finally {
                 this.form.busy = false;
+            }
+        },
+        async load_reports(study) {
+            try {
+                let params = {};
+                params.service = "getReportesRealizados";
+                params.params = { StudyHash: study.hash };
+                let { data } = await this.$fetchCommon('/imagenologia/common', params);
+                study.file_paths = data;
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
+                study.loaded = true;
             }
         },
         openImages() {
@@ -143,16 +157,22 @@ export default {
             let hash = this.studies_select.map((item) => item.hash);
             const payload = {
                 array: hash,
-                host: "http://172.16.100.65:8181"
+                host: this.host,
             };
             let token = JSON.stringify(payload);
             window.open('/imagenologia/imagenes?token=' + token, '_blank');
+        },
+        openReport(file) {
+            let url = "/imagenologia/common?service=showReport&hash=" + file;
+            window.open(url, '_blank');
         },
         convert_into_array(data) {
             return Object.keys(data).map((key) => {
                 let temp = data[key];
                 temp.hash = key;
                 return temp;
+            }).sort((a, b) => {
+                return new Date(b.datetime) - new Date(a.datetime);
             });
         }
     },
