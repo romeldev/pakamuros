@@ -7,14 +7,15 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>HISTORIA - CE</title>
 
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-    {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    {{--<link rel="stylesheet" href="{{ asset('css/oficio.css') }}">--}}
+    {!! cssInLine('css/oficio.css') !!} 
 </head>
 
 <body>
     @php
         $filiacion = $atencion->DatosAdicionales->SisFiliacion;
         $paciente = $atencion->paciente;
+        
         $datosAdicionales = $atencion->DatosAdicionales;
 
         $consulta = $atencion->AtencionCe;
