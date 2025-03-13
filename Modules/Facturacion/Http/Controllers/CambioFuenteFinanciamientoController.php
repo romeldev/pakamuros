@@ -221,9 +221,9 @@ class CambioFuenteFinanciamientoController extends Controller
 
             }
 
-            if( !$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago == 0){
+            /*if( !$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago == 0){
                 FactOrdenServicioPago::find($ordenServicioPago->idOrdenPago)->delete();
-            }
+            }*/
 
         }
 
@@ -339,9 +339,9 @@ class CambioFuenteFinanciamientoController extends Controller
                 
             }
 
-            if(!$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago > 0){ // EVALUAR
+            /*if(!$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago > 0){ // EVALUAR
                 FactOrdenBien::find($ordenBien->idOrden)->delete();
-            }
+            }*/
         }
 
     }
