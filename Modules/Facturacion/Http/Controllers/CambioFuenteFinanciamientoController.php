@@ -111,10 +111,10 @@ class CambioFuenteFinanciamientoController extends Controller
                 }  
             }
 
-            if (!$generaReciboPago) { // a tener en cuenta esto puede carmbiar la cabecera si genera pago 
+            /*if (!$generaReciboPago) { // a tener en cuenta esto puede carmbiar la cabecera si genera pago 
                 $result = Procedure::FactCatalogoServiciosSeleccionarPorIdYtipoFinanciamiento($orden->IdProducto, $financiamientoNuevo->IdTipoFinanciamiento);
                 if(count($result)==0) $lbCreaCabeceraPagosParaSegurosQueNoCubre = true;
-            }
+            }*/
 
             $idOrdexAux = $idOrden;
         }
@@ -258,12 +258,12 @@ class CambioFuenteFinanciamientoController extends Controller
                                             ->where('MovTipo',$venta->movTipo)
                                             ->delete();
             
-            foreach ($venta->Detalles as $key => $detalle) {
+            /*foreach ($venta->Detalles as $key => $detalle) {
                 if(!$generaReciboPago){
                     $catalogoBien = self::catalogoBienHosp($detalle->idProducto, $financiamientoNuevo->IdTipoFinanciamiento);
                     if(!$catalogoBien) $lbCreaCabeceraPagosParaSegurosQueNoCubre = true;
                 }
-            }
+            }*/
 
                                         
         }
@@ -319,7 +319,7 @@ class CambioFuenteFinanciamientoController extends Controller
                             'MovTipo' => $venta->movTipo,
 
                         ]);
-                    }else $creaDetallePagos = true;
+                    }else $creaDetallePagos = true; // EVALUAR
                 }
 
                 if($generaReciboPago || $creaDetallePagos){
@@ -334,12 +334,12 @@ class CambioFuenteFinanciamientoController extends Controller
                             'IdOrden' => $ordenBien->idOrden
 
                         ]);
-                    }else $detallePago = $detallePago + 1;
+                    }else $detallePago = $detallePago + 1; // EVALUAR
                 }
                 
             }
 
-            if(!$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago > 0){
+            if(!$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago > 0){ // EVALUAR
                 FactOrdenBien::find($ordenBien->idOrden)->delete();
             }
         }
