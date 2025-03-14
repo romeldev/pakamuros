@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <EvolucionSV :form="form" :readMode="readMode" />
-
+        <EvolucionFB :form="form" :readMode="readMode" />
         <v-card-subtitle class="py-2">
             <v-icon left>mdi-information</v-icon>
             <span>ATENCION</span>
@@ -253,6 +253,7 @@
 <script>
 import ExamenFisico from './ExamenFisico.vue'
 import EvolucionSV from './EvolucionSV.vue'
+import EvolucionFB from './EvolucionFB.vue'
 import { mapState, mapGetters } from 'vuex'
 // import HistoriaEmergencia from './../Atencion/HistoriaEmergencia.vue'
 export default {
@@ -268,6 +269,7 @@ export default {
     components: {
         ExamenFisico,
         EvolucionSV,
+        EvolucionFB
         // HistoriaEmergencia,
     },
 
