@@ -37,4 +37,9 @@ class ReporteChequeoPreSop extends Reporte
     {
 
     }
+    
+    public function programacion()
+    {
+        return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');
+    }
 }

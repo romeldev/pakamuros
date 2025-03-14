@@ -138,7 +138,7 @@
                 <v-spacer />
                 <v-btn text class="cqx"
                     v-if="action=='create'"
-                    @click="onSubmit()"
+                    @click="onSave()"
                     :loading="saving"
                 >
                     Generar
@@ -163,6 +163,8 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
+
 export default {
     data() {
         return {
@@ -216,7 +218,21 @@ export default {
     computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
-        }
+        },
+        ...mapState({
+            reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
+
+            programacion: state => state.cqx.atencion.programacion,
+            reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+            medicos: state => state.repo.maestras.medicos,
+
+            tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
+            destinosPaciente: state => state.cqx.meta.destinosPaciente,
+            servicios: state => state.repo.maestras.servicios,
+
+
+        }),
+
     },
 
     methods: {
@@ -233,13 +249,45 @@ export default {
             this.form.Items.splice(index, 1)
         },
         
-        async open({action, id, atencion}) {
-            this.dialog = true
-            this.action = action
+        // async open({action, id, atencion}) {
+        //     this.dialog = true
+        //     this.action = action
 
-            if(action=='create'){
-                this.form.IdProgramacion = atencion.Programacion.IdProgramacion
-                this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD\THH:mm')
+        //     if(action=='create'){
+        //         this.form.IdProgramacion = atencion.Programacion.IdProgramacion
+        //         this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD\THH:mm')
+
+        //         this.form.Items = this.items.map(item => {
+        //             return {
+        //                 IdItem: item.value,
+        //                 Descripcion: item.text,
+        //                 Respuesta: 'NO',
+        //                 Original: 1,
+        //             }
+        //         })
+
+        //         this.form.Paciente = JSON.parse(JSON.stringify(atencion.Paciente))
+        //         this.form.DiagnosticosPreSop = JSON.parse(JSON.stringify(atencion.Programacion.Diagnosticos))
+        //         this.form.CirugiasPropuestas = JSON.parse(JSON.stringify(atencion.Programacion.Procedimientos))
+        //     }else {
+        //         const reporte = await this.getItem(id)
+        //         if(reporte) {
+        //             this.form.fill(reporte)
+        //         }
+        //     }
+        // },
+        async open({ action, id, atencion }) {
+            console.log("🔹 Método open llamado con:", { action, id, atencion }); // 👀 Verifica los datos recibidos
+
+            this.dialog = true;
+            this.action = action;
+
+            if (action === 'create') {
+                console.log("📌 atencion.Programacion:", atencion.Programacion);
+                console.log("📌 atencion.Paciente:", atencion.Paciente);
+
+                this.form.IdProgramacion = atencion.Programacion.IdProgramacion;
+                this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD\THH:mm');
 
                 this.form.Items = this.items.map(item => {
                     return {
@@ -247,19 +295,21 @@ export default {
                         Descripcion: item.text,
                         Respuesta: 'NO',
                         Original: 1,
-                    }
-                })
+                    };
+                });
 
-                this.form.Paciente = JSON.parse(JSON.stringify(atencion.Paciente))
-                this.form.DiagnosticosPreSop = JSON.parse(JSON.stringify(atencion.Programacion.Diagnosticos))
-                this.form.CirugiasPropuestas = JSON.parse(JSON.stringify(atencion.Programacion.Procedimientos))
-            }else {
-                const reporte = await this.getItem(id)
-                if(reporte) {
-                    this.form.fill(reporte)
+                this.form.Paciente = JSON.parse(JSON.stringify(atencion.Paciente));
+                this.form.DiagnosticosPreSop = JSON.parse(JSON.stringify(atencion.Programacion.Diagnosticos));
+                this.form.CirugiasPropuestas = JSON.parse(JSON.stringify(atencion.Programacion.Procedimientos));
+            } else {
+                const reporte = await this.getItem(id);
+                if (reporte) {
+                    console.log("📌 Reporte encontrado:", reporte);
+                    this.form.fill(reporte);
                 }
             }
         },
+
 
         close() {
             this.dialog = false
@@ -304,6 +354,19 @@ export default {
                 this.close()
             } catch (error) {
                 this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+           async onSave() {
+            this.form.IdProgramacion = this.programacion.IdProgramacion
+            try {
+                this.saving = true
+                const {data} = await this.form.post(`${this.apiResource}`)
+                this.$store.commit('cqx/atencion/SET_REPORTE_ENFERMERIA', data.data)
+                this.$toast('success', 'Reporte anestesiólogo guardado correctamente');
+            } catch (error) {
+                console.error(error)
             } finally {
                 this.saving = false
             }

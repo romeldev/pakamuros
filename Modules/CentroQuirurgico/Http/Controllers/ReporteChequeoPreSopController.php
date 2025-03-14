@@ -31,19 +31,42 @@ class ReporteChequeoPreSopController extends Controller
         return ReporteChequeoPreSopResource::collection($data);
     }
 
+    // public function store(ReporteChequeoPreSopRequest $request)
+    // {
+    //     DB::beginTransaction();
+    //     try {
+    //         $reporteChequeoPreSop = (new ReporteChequeoPreSop())->saveData($request);
+    //         // return new ReporteChequeoPreSopResource($reporteChequeoPreSop);
+    //         DB::commit();
+    //         return new ReporteChequeoPreSopResource($reporteChequeoPreSop);
+    //     } catch (\Exception $e) {
+    //         DB::rollBack();
+    //         return response()->json($e->getMessage(), 500);
+    //     }
+    // }
     public function store(ReporteChequeoPreSopRequest $request)
     {
         DB::beginTransaction();
         try {
+            // Guardar el chequeo preoperatorio
             $reporteChequeoPreSop = (new ReporteChequeoPreSop())->saveData($request);
-            // return new ReporteChequeoPreSopResource($reporteChequeoPreSop);
+
+            // Cargar la relación programacion para asegurarnos de que se incluya
+            $reporteChequeoPreSop->load('programacion');
+
             DB::commit();
+
+            // Retornar el recurso con la relación programacion cargada
             return new ReporteChequeoPreSopResource($reporteChequeoPreSop);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($e->getMessage(), 500);
+            return response()->json([
+                'message' => 'Error al guardar el chequeo preoperatorio',
+                'error' => $e->getMessage()
+            ], 500);
         }
     }
+
 
     public function update(ReporteChequeoPreSopRequest $request, ReporteChequeoPreSop $reporteChequeoPreSop)
     {

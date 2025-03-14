@@ -23,6 +23,8 @@ class ReporteChequeoPreSopResource extends JsonResource
             'CirugiasPropuestas' => $this->Contenido['CirugiasPropuestas'],
             'Paciente' => $this->Contenido['Paciente'],
             'Items' => $this->Contenido['Items'],
+            'Programacion' => new ProgramacionResource($this->whenLoaded('programacion')), // Opcional
+
         ];
     }
 }

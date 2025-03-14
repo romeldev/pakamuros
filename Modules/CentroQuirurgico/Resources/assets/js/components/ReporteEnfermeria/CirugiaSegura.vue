@@ -115,9 +115,16 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer />
+                <!-- <v-btn text class="cqx"
+                    v-if="action=='create'"
+                    @click="onSave()"
+                    :loading="saving"
+                >
+                    Generar
+                </v-btn> -->
                 <v-btn text class="cqx"
                     v-if="action=='create'"
-                    @click="onSubmit()"
+                    @click="onSave()"
                     :loading="saving"
                 >
                     Generar
@@ -145,6 +152,8 @@
 import CirugiaSeguraEntrada from './CirugiaSeguraEntrada.vue';
 import CirugiaSeguraPausa from './CirugiaSeguraPausa.vue';
 import CirugiaSeguraSalida from './CirugiaSeguraSalida.vue';
+import { mapState } from 'vuex'
+
 
 export default {
     components: {
@@ -159,7 +168,7 @@ export default {
             saving: false,
             action: null,
             loading: false,
-            apiResource: '/cqx/reportes-chequeos-pre-sop',
+            apiResource: '/cqx/reportes-cirujia-segura',
 
             form: new Form({
                 IdReporte: null,
@@ -196,12 +205,7 @@ export default {
 
             }),
 
-            headers: [
-                { text: '', value: 'Delete', width: '50'},
-                { text: 'ITEMS', value: 'Descripcion' },
-                { text: 'SI/NO', value: 'Respuesta', width: '80' },
-            ],
-
+          
             meta: {
                 itemsEntrada: [],
                 itemsPausa: [],
@@ -217,7 +221,20 @@ export default {
     computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
-        }
+        },
+        ...mapState({
+            reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
+
+            programacion: state => state.cqx.atencion.programacion,
+            reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+            medicos: state => state.repo.maestras.medicos,
+
+            tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
+            destinosPaciente: state => state.cqx.meta.destinosPaciente,
+            servicios: state => state.repo.maestras.servicios,
+
+
+        }),
     },
 
     methods: {
@@ -326,6 +343,19 @@ export default {
                 this.close()
             } catch (error) {
                 this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+        async onSave() {
+            this.form.IdProgramacion = this.programacion.IdProgramacion
+            try {
+                this.saving = true
+                const {data} = await this.form.post(`${this.apiResource}`)
+                this.$store.commit('cqx/atencion/SET_REPORTE_ENFERMERIA', data.data)
+                this.$toast('success', 'Reporte anestesiólogo guardado correctamente');
+            } catch (error) {
+                console.error(error)
             } finally {
                 this.saving = false
             }

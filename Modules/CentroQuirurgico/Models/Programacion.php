@@ -81,6 +81,11 @@ class Programacion extends ModelBase
     {
         return $this->hasOne(ReporteAnestesiologo::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
     }
+    public function reporteEnfermeria()
+    {
+        return $this->hasOne(ReporteChequeoPreSop::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+    }
+    
 
     public function sala()
     {
