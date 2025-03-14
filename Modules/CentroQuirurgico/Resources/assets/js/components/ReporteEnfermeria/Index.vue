@@ -109,6 +109,14 @@ import MaterialQuirurgico from  '../../components/ReporteEnfermeria/MaterialQuir
 import { mapState } from 'vuex';
 import { ref } from 'vue';
 export default {
+    props: {
+
+        programacion: {
+            type: Object,
+            required: true,
+        },
+
+    },
     components: {
         ChequeoPreSop,
         CirugiaSegura,
@@ -133,16 +141,19 @@ export default {
         }
     },
 
-
     computed: {
         ...mapState({
             atencion: (state) => state.cqx.atencion.data,
-            programacion: state => state.cqx.atencion.data?.Programacion || {},
-        }),
+            paciente: (state) => state.cqx.atencion.data.Paciente || {},
+            emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+            readonly() {
+            return ['delete', 'show'].includes(this.action)
+        }
 
-        IdReporte() {
-            return this.programacion.ReporteChequeoPreSop?.IdReporte  || null
-        },
+
+        }),
+     
+
     },
 
     methods: {
@@ -150,12 +161,18 @@ export default {
         //     this.btnActivo = !this.btnActivo; // Alterna el color del botón
         // },
         openChequeoPreSop(action) {
-            if(action == 'create') {
-                this.$refs.ChequeoPreSop.open({action: 'create', id: null, atencion: this.atencion })
-            }else {
-                this.$refs.ChequeoPreSop.open({action: action, id: this.IdReporte, atencion: this.atencion })
-            }
-        },
+    console.log("Referencia de ChequeoPreSop:", this.$refs.ChequeoPreSop);
+    if (this.$refs.ChequeoPreSop) {
+        if (action == 'create') {
+            this.$refs.ChequeoPreSop.open({ action: 'create', id: null, atencion: this.atencion });
+        } else {
+            this.$refs.ChequeoPreSop.open({ action: action, id: this.IdReporte, atencion: this.atencion });
+        }
+    } else {
+        console.error("No se encontró la referencia a ChequeoPreSop.");
+    }
+},
+
         openMaterialQuirurgico(action) {
             if(action == 'create') {
                 this.$refs.MaterialQuirurgico.open({action: 'create', id: null, atencion: this.atencion })

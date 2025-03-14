@@ -93,6 +93,7 @@ class NotaQuirurgico extends ModelBase
     // }
     public function saveData($request)
     {
+        
         if (!$this->IdNota) {
             $this->IdAtencion = $request->IdAtencion;
 

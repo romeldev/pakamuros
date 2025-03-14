@@ -33,6 +33,7 @@ class ReporteChequeoPreSopController extends Controller
 
     public function store(ReporteChequeoPreSopRequest $request)
     {
+        dd('Datos recibidos:', $request->all()); // Ver qué datos llegan antes de la validación
         DB::beginTransaction();
         try {
             $reporteChequeoPreSop = (new ReporteChequeoPreSop())->saveData($request);

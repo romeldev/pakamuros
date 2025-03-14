@@ -10,76 +10,6 @@
             </v-card-title>
             <v-card-text>
                 <v-row>
-                    <!-- Paciente -->
-                    <!-- <v-col cols="12">
-                        <v-card outlined>
-                            <v-card-subtitle class="d-flex py-2">
-                                <b>DATOS DEL PACIENTE</b>
-                            </v-card-subtitle>
-                            <v-card-text>
-                                <v-row no-gutters>
-                                    <v-col cols="12">
-                                        <b>{{ form.Paciente.ApellidosNombres }}</b>
-                                    </v-col>
-                                    <v-col cols="12" sm="6">
-                                        <b>N° Historia:</b> {{ form.Paciente.NumeroHistoria }}
-                                    </v-col>
-                                    <v-col cols="12" sm="6">
-                                        <b>N° Archivo:</b> {{ form.Paciente.NumeroArchivo }}
-                                    </v-col>
-                                    <v-col cols="12" sm="6">
-                                        <b>Sexo:</b> {{ form.Paciente.Sexo }}
-                                    </v-col>
-                                    <v-col cols="12" sm="6">
-                                        <b>F.Nacimiento:</b> {{ form.Paciente.FechaNacimiento? $moment(form.Paciente.FechaNacimiento).format('DD/MM/YYYY') : ''}}
-                                    </v-col>
-                                </v-row>
-                            </v-card-text>
-                        </v-card>
-                    </v-col> -->
-                    <!-- FechaRegistro -->
-                    <!-- <v-col cols="12">
-                        <v-text-field dense outlined
-                            type="datetime-local"
-                            label="Fecha de Registro"
-                            v-model="form.FechaRegistro"
-                            hide-details="auto"
-                            :error="form.errors.has('FechaRegistro')"
-                            :error-messages="form.errors.get('FechaRegistro')"
-                            :readonly="readonly"
-                        ></v-text-field>
-                    </v-col> -->
-                    <!-- DiagnosticosPreSop -->
-                    <!-- <v-col cols="12">
-                        <v-card outlined>
-                            <v-card-subtitle class="d-flex py-2">
-                                <b>DIAGNÓSTICO PRE SOP</b>
-                            </v-card-subtitle>
-                            <v-card-text class="pb-2">
-                                <ul class="custom-ul">
-                                    <li v-for="(diagnostico, key) in form.DiagnosticosPreSop" :key="key">
-                                        <b>{{ diagnostico.Codigo }}</b> - {{ diagnostico.Descripcion }}
-                                    </li>
-                                </ul>
-                            </v-card-text>
-                        </v-card>
-                    </v-col> -->
-                    <!-- CirugiasPropuestas -->
-                    <!-- <v-col cols="12">
-                        <v-card outlined>
-                            <v-card-subtitle class="d-flex py-2">
-                                <b>CIRUGÍA PROPUESTA</b>
-                            </v-card-subtitle>
-                            <v-card-text class="pb-2">
-                                <ul class="custom-ul">
-                                    <li v-for="(cirugia, key) in form.CirugiasPropuestas" :key="key">
-                                        <b>{{ cirugia.Codigo }}</b> - {{ cirugia.Nombre }}
-                                    </li>
-                                </ul>
-                            </v-card-text>
-                        </v-card>
-                    </v-col> -->
-                    <!-- Items -->
                     <v-col cols="12">
                         <v-card outlined>
                             <v-card-text class="pa-0">
@@ -91,26 +21,16 @@
                                                 'input-invalid': form.errors.has(`Items.${index}.Descripcion`)
                                             }" :title="form.errors.get(`Items.${index}.Descripcion`)"
                                             :disabled="item.Original==1">
-
                                     </template>
-                                    <!-- <template v-slot:[`item.Respuesta`]="{ item }" >
-                                        <v-switch dense inset
-                                            true-value="SI"
-                                            false-value="NO"
-                                            v-model="item.Respuesta"
-                                            hide-details="auto"
-                                            style="margin-top: 0"
-                                        ></v-switch>
-                                    </template> -->
                                     <template v-slot:[`item.si`]="{ item }">
-                                        <v-checkbox dense :value="item.Respuesta === 'SI'"
-                                            @change="item.Respuesta = 'SI'" hide-details="auto"
-                                            style="margin-top: 0"></v-checkbox>
+                                        <v-checkbox dense :input-value="item.Respuesta === 'SI'"
+                                            @change="item.Respuesta = 'SI'" hide-details="auto" style="margin-top: 0">
+                                        </v-checkbox>
                                     </template>
                                     <template v-slot:[`item.no`]="{ item }">
-                                        <v-checkbox dense :value="item.Respuesta === 'NO'"
-                                            @change="item.Respuesta = 'NO'" hide-details="auto"
-                                            style="margin-top: 0"></v-checkbox>
+                                        <v-checkbox dense :input-value="item.Respuesta === 'NO'"
+                                            @change="item.Respuesta = 'NO'" hide-details="auto" style="margin-top: 0">
+                                        </v-checkbox>
                                     </template>
                                     <template v-slot:[`item.Observacion`]="{ item, index }">
                                         <input v-model="item.Observacion" :class="{
@@ -119,7 +39,6 @@
                                             }" :title="form.errors.get(`Items.${index}.Observacion`)"
                                             :disabled="item.Original==1">
                                     </template>
-
                                     <template v-slot:[`item.Delete`]="{ item, index }">
                                         <v-icon v-if="item.Original==1">mdi-apps</v-icon>
                                         <v-btn icon small @click="removeItem(index)" color="error" v-else tabindex="-1">
@@ -136,13 +55,12 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-spacer />
+                <!-- <v-spacer /> -->
                 <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
-                  >Guardar</v-btn>
-
-                <v-btn text class="cqx" v-if="action=='create'" @click="onSubmit()" :loading="saving">
+                    :disabled="loadingForm">Guardar</v-btn>
+                <!-- <v-btn text class="cqx" v-if="action=='create'" @click="onSubmit()" :loading="saving">
                     Generar
-                </v-btn>
+                </v-btn> -->
                 <v-btn text class="success" v-if="action=='edit'" @click="onSubmit()" :loading="saving">
                     Modificar
                 </v-btn>
@@ -156,6 +74,16 @@
 
 <script>
 export default {
+    props: {
+        atencion: { type: Object, default: () => { } },
+        IdAtencion: { type: Number },
+        Atencion: { type: Object },
+        readMode: { type: Boolean, default: false },
+        programacion: {
+            type: Object,
+            required: true,
+        },
+    },
     data() {
         return {
             title: 'CHEQUEO PRE SOP',
@@ -174,7 +102,11 @@ export default {
                 Paciente: {},
                 Items: [],
             }),
-
+            loadingMeta: false,
+            loadedMeta: false,
+            index: null,
+            action: null,
+            ingreso: {},
             headers: [
                 { text: '', value: 'Delete', width: '50'},
                 { text: 'ITEMS', value: 'Descripcion' },
@@ -182,7 +114,6 @@ export default {
                 { text: 'NO', value: 'no', width: '80' },
                 { text: 'OBSERVACIONES', value: 'Observacion', width: '80' },
             ],
-
             items: [
                 { value: 1, text: 'HISTORIA CLÍNICA COMPLETA' },
                 { value: 2, text: 'SOLICITUD DE SOP' },
@@ -206,44 +137,99 @@ export default {
             ],
         }
     },
-
     computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
         }
     },
-
     methods: {
         toggleRespuesta(item) {
         item.Respuesta = item.Respuesta === 'SI' ? 'NO' : 'SI';
     },
         // addItem() {
-        //     this.form.Items.push({
-        //         IdItem: null,
-        //         Descripcion: null,
-        //         Observacion: null,
-        //         Respuesta: 'NO',
-        //         Original: 0,
-        //     })
+        //     const nextIndex = this.form.Items.length; // Obtener la posición siguiente
+        //     if (nextIndex < this.items.length) { // Evitar sobrepasar la lista
+        //         this.form.Items.push({
+        //             IdItem: this.items[nextIndex].value,
+        //             Descripcion: this.items[nextIndex].text,
+        //             Observacion: null,
+        //             Respuesta: 'NO',
+        //             Original: 0,
+        //         });
+        //     }
         // },
         addItem() {
-            const nextIndex = this.form.Items.length; // Obtener la posición siguiente
-            if (nextIndex < this.items.length) { // Evitar sobrepasar la lista
+            if (this.form.Items.length < this.items.length) {
+                const nextItem = this.items[this.form.Items.length];
                 this.form.Items.push({
-                    IdItem: this.items[nextIndex].value,
-                    Descripcion: this.items[nextIndex].text,
+                    IdItem: nextItem.value,
+                    Descripcion: nextItem.text,
                     Observacion: null,
                     Respuesta: 'NO',
                     Original: 0,
                 });
             }
         },
-
         removeItem(index){
             this.form.Items.splice(index, 1)
         },
-        
+        // async open({ action = 'create', item = null, index = null, ingreso }) {
+        //     console.log(" Método open llamado con:", { action, item, index, ingreso });
+
+        //     this.form.clear();
+        //     this.form.reset();
+        //     this.dialog = true;
+        //     this.action = action;
+        //     this.ingreso = ingreso;
+
+        //     if (!this.loadedMeta) {
+        //         console.log(" Cargando metadatos...");
+        //         this.getMeta();
+        //     }
+
+        //     if (action === 'create') {
+        //         console.log(" Acción: Crear nuevo reporte");
+
+        //         console.log(" atencion antes de asignar datos:", atencion);
+
+        //        // this.form.IdProgramacion = atencion.Programacion.IdProgramacion;
+        //        this.form.IdProgramacion = ingreso[0]?.IdProgramacion || null;
+
+        //         this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD\THH:mm');
+
+        //         this.form.Items = this.items.map(item => {
+        //             return {
+        //                 IdItem: item.value,
+        //                 Descripcion: item.text,
+        //                 Respuesta: 'NO',
+        //                 Original: 1,
+        //             };
+        //         });
+
+        //         this.form.Paciente = JSON.parse(JSON.stringify(atencion.Paciente));
+        //         this.form.DiagnosticosPreSop = JSON.parse(JSON.stringify(atencion.Programacion.Diagnosticos));
+        //         this.form.CirugiasPropuestas = JSON.parse(JSON.stringify(atencion.Programacion.Procedimientos));
+
+        //         console.log(" Datos después de asignar:", JSON.parse(JSON.stringify(this.form)));
+
+        //     } else {
+        //         console.log(" Acción: Editar reporte existente");
+
+        //         const reporte = await this.getItem(id);
+
+        //         if (reporte) {
+        //             console.log(" Reporte encontrado:", reporte);
+        //             this.form.fill(reporte);
+        //         } else {
+        //             console.log(" No se encontró el reporte con id:", id);
+        //         }
+        //     }
+        // },
+   
+
         async open({action, id, atencion}) {
+            console.log("Método open llamado con:", { action, id, atencion});
+
             this.dialog = true
             this.action = action
 
@@ -270,7 +256,6 @@ export default {
                 }
             }
         },
-
         close() {
             this.dialog = false
             this.form.clear()
@@ -292,8 +277,8 @@ export default {
                 this.loading = false
             }
         },
-
         async onSubmit() {
+            
             try {
                 this.saving = true
                 this.form.clear()
