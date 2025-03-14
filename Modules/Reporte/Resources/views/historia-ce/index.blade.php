@@ -26,6 +26,8 @@
 
         $interconsultas = $atencion->AtencionInterconsultas;
         $interconsultasOld = $atencion->SolicitudesEspecialidades->where('IdEstado', 1)->unique('IdEspecialidad');
+
+        $atencionCe = $atencion->atencionCe;
     @endphp
 
     {{-- TITULO --}}
@@ -58,6 +60,10 @@
                                     <td class="text-bold">Financ:</td>
                                     <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
                                 </tr>
+                                <tr>
+                                    <td class="text-bold">Filiación</td>
+                                    <td>{{ $filiacion->CodigoAsegurado }}</td>
+                                </tr>
                             </table>
                         </td>
                         <td width="50%">
@@ -82,13 +88,19 @@
                                         {{ $paciente->Sexo->Descripcion }}
                                         <span style="padding-left: 20px">
                                             <b>Edad</b>
-                                            {{ $atencion->EdadText }}
+                                            {{ $atencion->EdadAtencionText }}
                                         </span>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="text-bold">Filiación</td>
-                                    <td>{{ $filiacion->CodigoAsegurado }}</td>
+                                    <td class="text-bold">Talla</td>
+                                    <td>
+                                        {{ $atencionCe->TriajeTalla }} {{ $atencionCe->TriajeTalla ? 'cm' : '' }}
+                                        <span style="padding-left: 25px">
+                                            <b>Peso</b>
+                                            {{ $atencionCe->TriajePeso }} {{ $atencionCe->TriajeTalla ? 'Kg' : '' }}
+                                        </span>
+                                    </td>
                                 </tr>
                             </table>
                         </td>
@@ -415,6 +427,13 @@
                         @endif
                     </div>
                 @endif
+            </div>
+        </li>
+        {{-- CONDICION --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">CONDICIÓN / EVOLUCIÓN</div>
+            <div>
+                {{ $atencion->condicionAlta->Descripcion }}
             </div>
         </li>
         {{-- PRÓXIMA CITA --}}
