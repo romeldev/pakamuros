@@ -90,20 +90,6 @@
                         </td>
                     </tr>
 
-                    @if ($atencion->Origen->Codigo==='R')
-                        <tr>
-                            <td colspan="2">
-                                <label>
-                                    <strong>Establecimiento de referencia:</strong>
-                                    <span>{{ $datosAdicionales->EstablecimientoOrigen->Nombre }}</span>
-                                </label>
-                                <label style="margin-left: 20px;">
-                                    <strong>N° de referencia:</strong>
-                                    <span>{{ $datosAdicionales->NroReferenciaOrigen }}</span>
-                                </label>
-                            </td>
-                        </tr>
-                    @endif
                 </table>
             </div>
         </li>
@@ -139,6 +125,20 @@
                         </table>
                     </td>
                 </tr>
+                @if ($atencion->Origen->Codigo==='R')
+                    <tr>
+                        <td colspan="2">
+                            <label>
+                                <strong>Establecimiento de referencia:</strong>
+                                <span>{{ $datosAdicionales->EstablecimientoOrigen->Nombre }}</span>
+                            </label>
+                            <label style="margin-left: 20px;">
+                                <strong>N° de referencia:</strong>
+                                <span>{{ $datosAdicionales->NroReferenciaOrigen }}</span>
+                            </label>
+                        </td>
+                    </tr>
+                @endif
             </table>
 
         </li>
