@@ -91,7 +91,7 @@
                     </tr>
                     <tr>
                         <td class="text-bold">Edad:</td>
-                        <td>{{ $paciente->EdadText }}</td>
+                        <td>{{ $paciente->EdadYmdText }}</td>
                     </tr>
                     <tr>
                         <td class="text-bold">Filiación:</td>
