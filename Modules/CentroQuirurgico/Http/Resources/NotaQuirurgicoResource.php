@@ -25,11 +25,13 @@ class NotaQuirurgicoResource extends JsonResource
             'DatosSubjetivos' => $this->DatosSubjetivos,
             'CierreFinal' => $this->CierreFinal,
             'Apreciacion' => $this->Apreciacion,
-            'PlanPreanestesica' => $this->PlanPreanestesica,
+            'PlanPreanestesica' => $this->PlanPreanestesica ?? null,
+           // 'IdReporteAnestesiologo' => $this->IdReporteAnestesiologo,
            // 'IdEstanciaHospitalaria'=> $this->IdEstanciaHospitalaria,
            
 
             // Relations
+            'IdReporteAnestesiologo' => $this->reporteAnestesiologo->IdReporteAnestesiologo ?? null,
             'Usuario' => $this->Responsable->UserAbrev,
             'Servicio' => $this->Estancia->Servicio->Nombre ?? '',
           

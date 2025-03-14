@@ -16,17 +16,21 @@ class CreateCqxNotasTable extends Migration
         Schema::create('cqx_Notas', function (Blueprint $table) {
             $table->id('IdNota');
             $table->foreignId('IdAtencion');
-            $table->foreignId('IdServicio');
-            $table->foreignId('SecEstancia')->nullable(); //secuencia de la estancia
-            $table->foreignId('IdEstanciaHospitalaria');
+            //  $table->foreignId('IdServicio');
+            //  $table->foreignId('SecEstancia')->nullable(); //secuencia de la estancia
+            //  $table->foreignId('IdEstanciaHospitalaria');
+            $table->foreignId('IdReporteAnestesiologo');
             $table->foreignId('IdResponsable');
             $table->datetime('FechaApertura');
             $table->datetime('FechaCierre')->nullable();
             $table->string('DatosSubjetivos')->nullable();
             $table->string('DatosObjetivos')->nullable();
-            $table->string('Observacion')->nullable();
-            $table->boolean('CierreFinal')->nullable()->default(false);
-            $table->foreignId('IdSignoVital')->nullable()->constrained('cqx_signos_vitales', 'IdSignoVital');
+            $table->integer('Estado')->nullable();
+            $table->string('Apreciacion')->nullable();
+            $table->string('PlanPreanestesica')->nullable();
+            // $table->string('Observacion')->nullable();
+            // $table->boolean('CierreFinal')->nullable()->default(false);
+            //  $table->foreignId('IdSignoVital')->nullable()->constrained('cqx_signos_vitales', 'IdSignoVital');
         });
     }
 
@@ -37,6 +41,6 @@ class CreateCqxNotasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('EnfNotas');
+        Schema::dropIfExists('cqx_Notas');
     }
 }

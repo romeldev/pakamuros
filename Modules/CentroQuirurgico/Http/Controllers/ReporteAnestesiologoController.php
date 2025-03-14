@@ -14,29 +14,30 @@ use Modules\CentroQuirurgico\Models\HojaGrafica;
 use Modules\CentroQuirurgico\Models\Programacion;
 
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
+use Modules\CentroQuirurgico\Http\Resources\ProgramacionResource;
 use Modules\CentroQuirurgico\Http\Requests\ReporteAnestesiologoRequest;
 use Modules\CentroQuirurgico\Http\Resources\ReporteAnestesiologoResource;
+use Modules\Enfermeria\Models\Turno;
+
 
 class ReporteAnestesiologoController extends Controller
 {
-    
+
     public function index(Request $request)
     {
-        // 🔍 Verifica que el número de atención llega en la petición
+        //  Verifica que el número de atención llega en la petición
         if (!$request->has('BuscarTexto')) {
             return response()->json(['error' => 'El número de atención es requerido'], 400);
         }
-    
-        // 🔍 Busca la programación que tiene ese número de atención
+        //  Busca la programación que tiene ese número de atención
         $data = Programacion::where('IdAtencion', $request->BuscarTexto)
-        ->with('Especialidad', 'Diagnosticos', 'Procedimientos', 'Atencion.Estancias.Servicio') // Carga la relación Especialidad
-        ->get();
-    
-        // 🔍 Verifica qué datos está devolviendo antes de enviar la respuesta
+            ->with('Especialidad', 'Diagnosticos', 'Procedimientos', 'Atencion.Estancias.Servicio') // Carga la relación Especialidad
+            ->get();
+
+        //  Verifica qué datos está devolviendo antes de enviar la respuesta
         if ($data->isEmpty()) {
             return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
         }
-    
         return response()->json($data);
     }
 
@@ -62,8 +63,8 @@ class ReporteAnestesiologoController extends Controller
 
             $anestesiologo->load([
                 'AnestesiologoDiagnosticos.Diagnostico',
-                 'AnestesiologoProcedimientos.Procedimiento',
-                 'AnestesiologoProfesionales.Profesional',
+                'AnestesiologoProcedimientos.Procedimiento',
+                'AnestesiologoProfesionales.Profesional',
             ]);
             // dd($programacion->toArray());
             // return new ProgramacionResource($programacion);
@@ -118,7 +119,7 @@ class ReporteAnestesiologoController extends Controller
     public function report(Request $request, ReporteAnestesiologo $reporteAnestesiologo)
     {
         $view = view('centroquirurgico::reports.reporte-anestesiologo', compact('reporteAnestesiologo'))->render();
-        if($request->format=='html') return $view;
+        if ($request->format == 'html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
@@ -127,24 +128,12 @@ class ReporteAnestesiologoController extends Controller
         $pdf->setOption('margin-bottom', '30mm');
         $pdf->setOption('footer-left', $reporteAnestesiologo->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
-        $pdf->loadHTML($view);
-        return $pdf->inline();
-    }
-    public function escalaDownton(ReporteAnestesiologo $escaladetalle, Request $request)
-    {
-        $view = view('centroquirurgico::reports.reporte-anestesiologo', compact('escaladetalle'))->render();
-        if($request->format=='html') return $view;
 
-        $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-left', '15mm');
-        $pdf->setOption('margin-right', '15mm');
-        $pdf->setOption('margin-bottom', '30mm');
-        $pdf->setOption('footer-left', $escaladetalle->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
-        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
+
+
 
 
 
@@ -154,15 +143,15 @@ class ReporteAnestesiologoController extends Controller
 
         $atencion = Atencion::find($request->IdAtencion);
         $estancia = Estancia::find($request->IdEstancia); // agregado
- 
 
 
-        $signos_vitales=DB::table('cqx_signos_vitales')
-        ->where('IdAtencion',$request->IdAtencion)
-        ->orderBy('FechaCreacion','Desc')
-        ->first();
 
-    
+        $signos_vitales = DB::table('cqx_signos_vitales')
+            ->where('IdAtencion', $request->IdAtencion)
+            ->orderBy('FechaCreacion', 'Desc')
+            ->first();
+
+
 
         return response()->json([
             'atencion' => $atencion,

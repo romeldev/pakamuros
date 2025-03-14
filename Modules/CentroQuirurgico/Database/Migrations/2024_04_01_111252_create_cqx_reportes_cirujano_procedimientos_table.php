@@ -14,7 +14,7 @@ class CreateCqxReportesCirujanoProcedimientosTable extends Migration
     public function up()
     {
         Schema::create('cqx_reportes_cirujano_procedimientos', function (Blueprint $table) {
-            $table->id('IdDetalle');
+            $table->id('IdCirujanoProcedimiento');
             $table->foreignId("IdReporteCirujano")->constrained("cqx_reportes_cirujano", 'IdReporteCirujano')->cascadeOnDelete();
             $table->foreignId("IdProducto");
             $table->foreignId("IdDiagnostico");

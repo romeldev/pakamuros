@@ -19,7 +19,8 @@ class DetalleDosis extends ModelBase {
     public $timestamps = false;
 
     protected $fillable = [
-        'Dosis',       
+        'Dosis', 
+        'IdReceta',      
         'FechaRegistro',
         'Estado',
         'IdItem',
@@ -32,7 +33,8 @@ class DetalleDosis extends ModelBase {
         'IdDetalleDOsis' => 'integer',
         'IdItem' => 'integer',
         'IdVia' => 'integer',
-       'idRecetaDetalleUlima' => 'integer'
+       'idRecetaDetalleUlima' => 'integer',
+       'IdReceta' => 'integer'
         
     ];
 

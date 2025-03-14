@@ -24,6 +24,7 @@ class CreateCqxTiposRespiracionTable extends Migration
             ['Nombre' => 'Espontanea'],
             ['Nombre' => 'Asistida'],
             ['Nombre' => 'Controlada'],
+            
         ]);
     }
 

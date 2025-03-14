@@ -33,6 +33,9 @@ export default {
             atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.cqx.atencion.data.EmerHosp,
+            programacion: state => state.cqx.atencion.programacion,
+           // reporteAnestesiologo: state => state.cqx.programacion.ReporteAnestesiologo,
+
         }),
         _estancias(){
             if(this.emerHosp){

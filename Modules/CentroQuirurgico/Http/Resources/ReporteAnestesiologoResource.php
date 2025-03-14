@@ -36,8 +36,12 @@ class ReporteAnestesiologoResource extends JsonResource
             'OtroDestinoPaciente' => $this->OtroDestinoPaciente,
             'Grafica' => $this->Grafica,
             'Balance' => $this->Balance,
+            'TratamientoSOP' => $this->TratamientoSOP,
+            'ComplicacionesSOP' => $this->ComplicacionesSOP,
             'Cirujanos' => $this->Cirujanos->pluck('ApellidosNombres')->implode(', '),
             'Anestesiologos' => $this->Anestesiologos->pluck('ApellidosNombres')->implode(', '),
+            'Enfermeras' => $this->Enfermeras->pluck('ApellidosNombres')->implode(', '),
+            'Tecnicos' => $this->Tecnicos->pluck('ApellidosNombres')->implode(', '),
 
             'Diagnosticos' => $this->AnestesiologoDiagnosticos->map(function ($item) {
                 return [

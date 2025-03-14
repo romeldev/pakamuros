@@ -59,7 +59,7 @@ Route::prefix('cqx')->group(function () {
 
 
      //reporte pdf
-    Route::get('escaladetalle/escalaDownton', 'ReporteAnestesiologoController@escalaDownton');
+    // Route::get('escaladetalle/escalaDownton', 'ReporteAnestesiologoController@escalaDownton');
 
 
     Route::apiResource('notas-quirurgico', 'NotaQuirurgicoController')->parameters([
@@ -91,7 +91,8 @@ Route::prefix('cqx')->group(function () {
     Route::get('parametroBh/save', 'BalanceHidricoDetalleController@detalleParametroSave');
 
     Route::get('datos-signos', 'ReporteAnestesiologoController@obtenerSignosVitales');
-    
+    Route::get('get_id_reporte_anestesiologo/{idAtencion}','NotaQuirurgicoController@getIdReporteAnestesiologo');
+
 
     Route::get('grafica-sv', 'ReporteAnestesiologoController@graficaSv');
     Route::get('grafica/{idAtencion}', 'SignoVitalController@obtenerHistorialAgrupado');
@@ -120,6 +121,7 @@ Route::prefix('cqx')->group(function () {
 
     Route::put('reporte-anestesiologo/{reporteAnestesiologo}', 'ReporteAnestesiologoController@update');
     Route::get('reporte-anestesiologo/{reporteAnestesiologo}/report', 'ReporteAnestesiologoController@report');
+    Route::get('reporte-cirujano/{reporteCirujano}/report', 'ReporteCirujanoController@report');
 
 
     Route::get('/atenciones/{atencion}', [AtencionController::class, 'show']);

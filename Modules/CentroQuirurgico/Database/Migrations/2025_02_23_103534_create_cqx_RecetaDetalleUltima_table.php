@@ -21,6 +21,7 @@ class CreateCqxRecetaDetalleUltimaTable extends Migration
             $table->Integer('IdItem')->nullable()->default(1);
             $table->dateTime('FechaRegistro')->nullable();
             $table->Integer('Estado')->nullable()->default(1);
+            
 
         });
     }

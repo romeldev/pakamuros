@@ -140,18 +140,16 @@
                                         <!-- Diagnosticos -->
 
                                         <v-col cols="12 " sm="6" class="pt-0">
-                                            <Cirujanos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                formKey="Diagnosticos" />
-                                            <div class="red--text text-caption ml-3"
-                                                v-if="form.errors.has('Diagnosticos')"
-                                                v-html="form.errors.get('Diagnosticos')"></div>
+                                            <Cirujanos :form="form" :IdCuenta="atencion.IdCuenta" formKey="Cirujanos" />
+                                            <div class="red--text text-caption ml-3" v-if="form.errors.has('Cirujanos')"
+                                                v-html="form.errors.get('Cirujanos')"></div>
                                         </v-col>
                                         <v-col cols="12 " sm="6" class="pt-0">
                                             <Anestesiologos :form="form" :IdCuenta="atencion.IdCuenta"
-                                                formKey="Diagnosticos" />
+                                                formKey="Anestesiologos" />
                                             <div class="red--text text-caption ml-3"
-                                                v-if="form.errors.has('Diagnosticos')"
-                                                v-html="form.errors.get('Diagnosticos')"></div>
+                                                v-if="form.errors.has('Anestesiologos')"
+                                                v-html="form.errors.get('Anestesiologos')"></div>
                                         </v-col>
                                         <v-col cols="12 " sm="6" class="pt-0">
                                             <Enfermeras :form="form" formKey="Enfermeras" />
@@ -338,9 +336,11 @@
                 :loading="generating" :disabled="!form.TieneMuestraQuirurgica">
                 Generar
             </v-btn>
-            <v-btn color="info" @click="showDoc()" v-if="form.IdDocumento" :loading="generating">
+            <!-- <v-btn color="info" @click="showDoc()" v-if="form.IdDocumento" :loading="generating">
                 Documento
-            </v-btn>
+            </v-btn> -->
+            <v-btn color="green" dark @click="goReport()" v-if="form.IdReporteCirujano">Documento</v-btn>
+
 
             <v-btn color="success" @click="onUpdate()" :loading="saving"
                 v-if="form.IdReporteCirujano && !form.IdDocumento">Actualizar</v-btn>
@@ -356,10 +356,10 @@ import Diagnosticos from '../ReporteCirujano/Diagnosticos.vue'
 import Procedimientos from '../ReporteCirujano/Procedimientos.vue'
 import Drenajes from '../ReporteCirujano/Drenajes.vue'
 import PreOperatoerio from '../ReporteCirujano/PreOperatoerio.vue'
-import Cirujanos from '../ReporteCirujano/Cirujano.vue'
-import Anestesiologos from '../ReporteCirujano/Anestesiologo.vue'
-import Enfermeras from  '../ReporteAnestesiologo/Enfermeros.vue'
-import Tecnicos from  '../ReporteAnestesiologo/Enfermeros.vue'
+import Cirujanos from  '../Programacion/Cirujanos.vue'
+import Anestesiologos from  '../Programacion/Anestesiologos.vue'
+ import Enfermeras from  '../ReporteAnestesiologo/Enfermeros.vue'
+ import Tecnicos from   '../ReporteAnestesiologo//TecEnfermeros.vue'
 import TriajeEvolucion from  '../../../../../../Emergencia/Resources/assets/js/components/Evolucion/TriajeEvolucion.vue'
 
 
@@ -396,6 +396,8 @@ export default {
                 RecuentoGasasObservacion: null,
                 TieneMuestraQuirurgica: false,
                 Observaciones: null,
+                Cirujanos: [],
+                Anestesiologos: [],
                 Diagnosticos: [],
                 Procedimientos: [],
                 Drenajes: [],
@@ -470,6 +472,10 @@ export default {
 
         showDoc() {
             const url = `${this.apiResource}/${this.form.IdReporteCirujano}/documento`
+            window.open(url, '_blank')
+        },
+        goReport() {
+            const url = `${this.apiResource}/${this.form.IdReporteCirujano}/report`
             window.open(url, '_blank')
         },
 

@@ -18,6 +18,7 @@ class CreateCqxRecetaCabeceraUltimaTable extends Migration
             $table->foreignId('IdReceta')->nullable();
             $table->foreignId('IdRecetaGeneral')->nullable();
             $table->dateTime('FechaRegistro')->nullable();
+            
 
         });
     }

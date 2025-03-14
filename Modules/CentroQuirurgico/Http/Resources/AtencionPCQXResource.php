@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\ArchivoClinico\Http\Resources\AtencionShowResource;
+use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
 use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 
 
@@ -43,6 +44,7 @@ class AtencionPCQXResource extends JsonResource
 
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
             'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm), //se agrego
+         //   'ReporteAnestesiologo' =>  ReporteAnestesiologoResource::collection($this->ReporteAnestesiologo), //se agrego
             
 
 

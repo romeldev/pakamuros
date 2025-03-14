@@ -17,6 +17,7 @@ class CreateCqxRecetasGeneralTable extends Migration
             $table->id('IdRecetaGeneral');
             $table->foreignId('IdAtencion')->nullable();
             $table->dateTime('FechaRegistro')->nullable();
+            
 
         });
     }

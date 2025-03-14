@@ -22,6 +22,8 @@ class CreateCqxReportesCirujanoTable extends Migration
             $table->string("RecuentoGasasObservacion")->nullable();
             $table->boolean("TieneMuestraQuirurgica")->nullable();
             $table->text("Observaciones")->nullable();
+            $table->string('TratamientoSOP')->nullable();
+            $table->string('ComplicacionesSOP')->nullable();
         });
     }
 

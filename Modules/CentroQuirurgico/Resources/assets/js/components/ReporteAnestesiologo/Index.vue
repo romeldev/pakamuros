@@ -378,8 +378,9 @@ import Procedimientos from './Procedimientos.vue'
 import Drenajes from './Drenajes.vue'
 import PreOperatoerio from '../ReporteAnestesiologo/PreOperatorio.vue'
 import NotaIngreso from  '../../views/atencion/notas.vue'
-import Cirujanos from  '../ReporteAnestesiologo/Cirujano.vue'
-import Anestesiologos from '../ReporteAnestesiologo/Anestesiologo.vue'
+import Cirujanos from   '../Programacion/Cirujanos.vue'
+/* import Anestesiologos from '../ReporteAnestesiologo/Anestesiologo.vue'
+ */import Anestesiologos from  '../Programacion/Anestesiologos.vue'
  import Enfermeras from  '../ReporteAnestesiologo/Enfermeros.vue'
  import Tecnicos from   '../ReporteAnestesiologo//TecEnfermeros.vue'
 import Monitoreo from  './Monitoreo.vue'
@@ -456,6 +457,9 @@ export default {
                 Diagnosticos: [],
                 Enfermeras: [],
                 Tecnicos: [],
+                Cirujanos: [],
+                Anestesiologos: [],
+
             }),
         }
     },

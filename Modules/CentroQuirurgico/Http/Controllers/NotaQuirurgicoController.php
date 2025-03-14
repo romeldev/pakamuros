@@ -2,30 +2,51 @@
 
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
-use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Support\Facades\Validator;
+use Modules\CentroQuirurgico\Models\Programacion;
+use Modules\CentroQuirurgico\Models\NotaQuirurgico;
+use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use Modules\CentroQuirurgico\Http\Requests\NotaQuirurgicoRequest;
 use Modules\CentroQuirurgico\Http\Resources\NotaQuirurgicoResource;
-use Modules\CentroQuirurgico\Models\NotaQuirurgico;
 
 class NotaQuirurgicoController extends Controller
 {
+    // public function index(Request $request)
+    // {
+    //     $validator = Validator::make($request->all(), [
+    //         'IdAtencion' => 'required|integer',
+    //     ]);
+    //     if ($validator->fails()) return response()->json($validator->errors(), 422);
+    //     $data = NotaQuirurgico::whereIn('IdAtencion', [$request->IdAtencion,$request->IdEmerHosp])
+    //         ->with(['Responsable'])
+    //         ->orderBy('FechaApertura', 'desc')
+    //         ->get();
+
+    //     return NotaQuirurgicoResource::collection($data);
+    // }
     public function index(Request $request)
     {
+        // Validate the request
         $validator = Validator::make($request->all(), [
             'IdAtencion' => 'required|integer',
         ]);
+
         if ($validator->fails()) return response()->json($validator->errors(), 422);
-        $data = NotaQuirurgico::whereIn('IdAtencion', [$request->IdAtencion,$request->IdEmerHosp])
-            ->with(['Responsable'])
+
+        // Get the data with the relationship to ReporteAnestesiologo
+        $data = NotaQuirurgico::whereIn('IdAtencion', [$request->IdAtencion, $request->IdEmerHosp])
+            ->with(['Responsable', 'ReporteAnestesiologo'])  // Load the ReporteAnestesiologo relationship
             ->orderBy('FechaApertura', 'desc')
             ->get();
 
+        // Format and return the data
         return NotaQuirurgicoResource::collection($data);
     }
+  
 
     public function store(NotaQuirurgicoRequest $request)
     {
@@ -204,4 +225,18 @@ class NotaQuirurgicoController extends Controller
             return response()->json(['error' => true, 'message' => 'Ocurrió un error al actualizar, inténtelo más tarde', 'details' => $e->getMessage()]);
         }
     }
+    public function getIdReporteAnestesiologo($idAtencion)
+    {
+        // Buscar la atención y su reporte de anestesiología asociado
+        $atencion = Atencion::where('IdAtencion', $idAtencion)->with('anestesiologo.reporteAnestesiologo')->first();
+
+        if ($atencion && $atencion->anestesiologo && $atencion->anestesiologo->reporteAnestesiologo) {
+            return response()->json([
+                'idReporteAnestesiologo' => $atencion->anestesiologo->reporteAnestesiologo->id
+            ]);
+        } else {
+            return response()->json(['message' => 'No se encontró el reporte de anestesiología para esta atención'], 404);
+        }
+    }
+    
 }

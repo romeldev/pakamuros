@@ -33,7 +33,7 @@
                     <v-col cols="12">
                         <strong>Anestesologo(a) de turno:</strong>
                         <span class="patient-text">
-                            {{ empleado }}
+                            {{ empleado }}{{ idReporteAnestesiologo}}
 
                         </span>
                     </v-col>
@@ -52,8 +52,8 @@
                                     <span class="patient-text">{{ paciente }}</span>
                                 </v-col>
                                 <v-col cols="12" class="d-flex align-center">
-                                    <strong class="mr-2">Enfermero(a) de turno:</strong>
-                                    <span class="patient-text">{{ this.form.IdResponsablee }}</span>
+                                    <strong class="mr-2">Anestesiologo(a) de turno:</strong>
+                                    <span class="patient-text">{{ this.form.IdResponsablee }} </span>
                                 </v-col>
                                 <v-col cols="12">
                                     <v-checkbox v-model="form.CierreFinal" label="Es nota de enfermería final"
@@ -114,6 +114,7 @@ export default {
             paciente: '',
             servicio: '',
             empleado: '',
+            idReporteAnestesiologo: '',
             title: '',
             dialog: false,
             saving: false,
@@ -130,6 +131,7 @@ export default {
                 IdResponsablee: null,
                 IdNota: null,
                 IdAtencion: null,
+                IdReporteAnestesiologo: null,
                 CierreFinal: false,
                 IdServicio: null,
                 // HoraApertura: null,
@@ -210,6 +212,7 @@ export default {
                 this.loading = true
                 const params = {
                     IdAtencion: this.IdAtencion,
+                    IdReporteAnestesiologo: this.IdReporteAnestesiologo,
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
 
                 }
@@ -284,12 +287,16 @@ export default {
                 this.form.HoraCierre = horaActual;
                 this.form.IdServicio = item.IdServicio;
                 this.form.IdResponsablee = item.IdResponsablee;
+                this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
+
                 console.log('item', item)
             }
             else if (action === 'cerrarnota') {
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
                 this.form.IdResponsablee = item.IdResponsablee;
+                this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
+
 
             }
             await this.getMeta()
@@ -300,6 +307,7 @@ export default {
                 this.FechaApertura = item.FechaApertura
                 this.form.IdServicio = item.IdServicio
                 this.form.IdResponsablee = item.IdResponsablee;
+                this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
                 this.title = 'NOTA DE INGRESO - ' + this.paciente
                 console.log('item', item)
             }
@@ -309,6 +317,8 @@ export default {
                 this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
                 this.IdResponsablee = item.IdResponsablee
+                this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
+
                 console.log('item---->', item)
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
@@ -374,6 +384,21 @@ export default {
             } catch (error) {
                 console.error('Error al obtener los datos del usuario:', error);
                 this.empleado = null;
+            }
+        },
+        async obtenerIdReporteAnestesiologo(idAtencion) {
+            try {
+               // const response = await axios.get(`/cqx/get_id_reporte_anestesiologo/${idAtencion}`);
+                const response = await axios.get('/cqx/get_id_reporte_anestesiologo/${idAtencion}`');
+                if (response.data && response.data.idReporteAnestesiologo) {
+                    this.idReporteAnestesiologo = response.data.idReporteAnestesiologo;
+                } else {
+                    console.warn('No se encontró el ID del reporte de anestesiología.');
+                    this.idReporteAnestesiologo = null;
+                }
+            } catch (error) {
+                console.error('Error al obtener el ID del reporte de anestesiología:', error);
+                this.idReporteAnestesiologo = null;
             }
         },
 

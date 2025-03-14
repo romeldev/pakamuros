@@ -41,11 +41,11 @@
         <template v-slot:[`item.Observaciones`]="{ item }">
           {{ item.Observaciones }}
         </template>
-        <template v-slot:item.TratamientoPreSop="{ item }">
-          <v-textarea v-model="item.TratamientoPreSop" dense outlined rows="2"></v-textarea>
+        <template v-slot:item.TratamientoSOP="{ item }">
+          <v-textarea v-model="item.TratamientoSOP" dense outlined rows="2"></v-textarea>
         </template>
-        <template v-slot:item.ComplicacionesPreSop="{ item }">
-          <v-textarea v-model="item.ComplicacionPreSop" dense outlined rows="2"></v-textarea>
+        <template v-slot:item.ComplicacionesSOP="{ item }">
+          <v-textarea v-model="item.ComplicacionesSOP" dense outlined rows="2"></v-textarea>
         </template>
         <template v-slot:item.especialidad.Descripcion="{ item }">
           {{ item.especialidad ? item.especialidad.Descripcion : '-' }}
@@ -87,8 +87,8 @@
           { text: 'Especialidad', value: 'especialidad.Descripcion', width: '250px' },
       //    { text: 'T. Anestsia', value: 'TipoAnestesia', width: '250px' },
         //  { text: 'Estancia Hosp.', value: 'Servicio', width: '250px' },
-          { text: 'Tratamiento para SOP', value: 'TratamientoPreSop', width: '250px' },
-          { text: 'Complicacion para SOP', value: 'ComplicacionesPreSop', width: '250px' },
+          { text: 'Tratamiento para SOP', value: 'TratamientoSOP', width: '250px' },
+          { text: 'Complicacion para SOP', value: 'ComplicacionesSOP', width: '250px' },
         
         ],
       }

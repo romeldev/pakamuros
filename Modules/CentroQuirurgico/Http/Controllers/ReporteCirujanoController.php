@@ -59,6 +59,8 @@ class ReporteCirujanoController extends Controller
                 'ReporteCirujanoDiagnosticos.Diagnostico',
                 'ReporteCirujanoProcedimientos.Procedimiento',
                 'ReporteCirujanoDrenajes.Drenaje',
+                'CirujanoProfesionales.Profesional',
+
             ]);
             // return new ReporteCirujanoResource($reporteCirujano);
             DB::commit();
@@ -68,6 +70,7 @@ class ReporteCirujanoController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
 
     public function update(ReporteCirujanoRequest $request, ReporteCirujano $reporteCirujano)
     {
@@ -102,18 +105,36 @@ class ReporteCirujanoController extends Controller
         }
     }
 
+    // public function report(Request $request, ReporteCirujano $reporteCirujano)
+    // {
+    //     $config = [
+    //         'output' => request()->format?? 'inline',
+    //         'title' => 'ReporteCirujano-'. time(),
+    //         'options' => [
+    //             'margin-top' => '30mm',
+    //         ]
+    //     ];
+
+    //     return $reporteCirujano->makeDocumento($config);
+    // }
     public function report(Request $request, ReporteCirujano $reporteCirujano)
     {
-        $config = [
-            'output' => request()->format?? 'inline',
-            'title' => 'ReporteCirujano-'. time(),
-            'options' => [
-                'margin-top' => '30mm',
-            ]
-        ];
+        $view = view('centroquirurgico::reports.reporte-cirujano', compact('reporteCirujano'))->render();
+        if ($request->format == 'html') return $view;
 
-        return $reporteCirujano->makeDocumento($config);
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $reporteCirujano->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+
+        $pdf->loadHTML($view);
+        return $pdf->inline();
     }
+
+
 
     public function generate(ReporteCirujano $reporteCirujano)
     {

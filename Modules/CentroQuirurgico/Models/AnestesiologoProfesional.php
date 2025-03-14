@@ -7,24 +7,27 @@ use App\SIGH\Models\Common\VEmpleado;
 
 class AnestesiologoProfesional extends ModelBase
 {
-    protected $table = 'cqx_programaciones_profesionales';
+    protected $table = 'cqx_anestesiologo_profesionales';
 
-    public $primaryKey = 'IdProgramacionProfesional';
+    public $primaryKey = 'IdAnestesiologoProfesional';
 
     public $timestamps = false;
 
     const TIPO_CIRUJANO = 'cirujano';
 
     const TIPO_ANESTESIOLOGO = 'anestesiologo';
+    const TIPO_ENFERMERA = 'enfermera';
+    const TIPO_TECNICO = 'tecnico';
+
 
     protected $fillable = [
-        'IdProgramacion',
+        'IdReporteAnestesiologo',
         'IdProfesional',
         'Tipo',
     ];
 
     protected $casts = [
-        'IdProgramacion' => 'integer',
+        'IdReporteAnestesiologo' => 'integer',
         'IdProfesional' => 'integer',
     ];
 

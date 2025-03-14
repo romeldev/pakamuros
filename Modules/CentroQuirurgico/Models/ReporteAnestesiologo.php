@@ -3,6 +3,7 @@ namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\VEmpleado;
 use Modules\Firma\Traits\Documentable;
 
 class ReporteAnestesiologo extends ModelBase
@@ -19,25 +20,27 @@ class ReporteAnestesiologo extends ModelBase
 
     protected $fillable = [
         'IdProgramacion',
-        'InicioAnestesia', //1
-        'FinAnestesia',//2
-        'InicioCirugia', //3
-        'FinCirugia', //4
-        'UltimoAnestEnSala', //5
-        'IdUltimoAnestesiologo', //6
-        'IdTipoAnestesiaAplicada', //7
-        'OtraAnestesiaAplicada', //8
-        'Induccion', //13
-        'Mantenimiento', //14
-        'RecuperacionPostAnestesica', //15
-        'CondicionAbandonarSop', //16
-        'Indicaciones', //17
-        'IdDestinoPaciente', //18
+        'InicioAnestesia', 
+        'FinAnestesia',
+        'InicioCirugia', 
+        'FinCirugia', 
+        'UltimoAnestEnSala', 
+        'IdUltimoAnestesiologo', 
+        'IdTipoAnestesiaAplicada', 
+        'OtraAnestesiaAplicada', 
+        'Induccion', 
+        'Mantenimiento', 
+        'RecuperacionPostAnestesica', 
+        'CondicionAbandonarSop', 
+        'Indicaciones', 
+        'IdDestinoPaciente', 
          //'NotaAnestesioloho',
         'IdServicioDestino',
         'OtroDestinoPaciente',
         'Grafica',
-        'Balance', //9
+        'Balance', 
+        'TratamientoSOP',
+        'ComplicacionesSOP', 
     ];
 
     protected $casts = [
@@ -83,6 +86,37 @@ class ReporteAnestesiologo extends ModelBase
     {
         return $this->hasMany(AnestesiologoProcedimiento::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
     }
+    public function profesionales()
+    {
+        return $this->belongsToMany(VEmpleado::class, AnestesiologoProfesional::class, 'IdReporteAnestesiologo', 'IdEmpleado', 'IdReporteAnestesiologo', 'IdEmpleado');
+    }
+
+    public function cirujanos()
+    {
+        return $this->profesionales()->where('Tipo', AnestesiologoProfesional::TIPO_CIRUJANO);
+    }
+
+    public function anestesiologos()
+    {
+        return $this->profesionales()->where('Tipo', AnestesiologoProfesional::TIPO_ANESTESIOLOGO);
+    }
+    public function enfermeras()
+    {
+        return $this->profesionales()->where('Tipo', AnestesiologoProfesional::TIPO_ENFERMERA);
+    }
+    public function tecnicos()
+    {
+        return $this->profesionales()->where('Tipo', AnestesiologoProfesional::TIPO_TECNICO);
+    }
+    public function AnestesiologoProfesionales()
+    {
+        return $this->hasMany(AnestesiologoProfesional::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
+    }
+    public function notasQuirurgicas()
+{
+    return $this->hasMany(NotaQuirurgico::class, 'IdReporteAnestesiologo');
+}
+
 
 
 
@@ -107,10 +141,14 @@ class ReporteAnestesiologo extends ModelBase
         $this->OtroDestinoPaciente = $request->OtroDestinoPaciente;
         $this->Grafica = $request->Grafica;
         $this->Balance = $request->Balance;
+        $this->TratamientoSOP = $request->TratamientoSOP;
+        $this->ComplicacionesSOP = $request->ComplicacionesSOP;
         $this->save();
 
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveProcedimientos($request->Procedimientos);
+        $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos,$request->Enfermeras,$request->Tecnicos);
+
         
 
 
@@ -134,6 +172,51 @@ class ReporteAnestesiologo extends ModelBase
         })->toArray();
 
         $this->Procedimientos()->sync($detalles);
+    }
+    public function saveCirujanosAnestesiologosEnfermerasTecnicos($dataCirujanos, $dataAnestesiologos, $dataEnfermeras, $dataTecnicos)
+    {
+        // Initialize an empty array to hold all professionals
+        $data = [];
+    
+        // Define professional types in an associative array to avoid redundancy
+        $professionalTypes = [
+            AnestesiologoProfesional::TIPO_CIRUJANO => $dataCirujanos,
+            AnestesiologoProfesional::TIPO_ANESTESIOLOGO => $dataAnestesiologos,
+            AnestesiologoProfesional::TIPO_ENFERMERA => $dataEnfermeras,
+            AnestesiologoProfesional::TIPO_TECNICO => $dataTecnicos,
+        ];
+    
+        // Loop through each professional type and append to the $data array
+        foreach ($professionalTypes as $type => $dataSet) {
+            // Ensure that $dataSet is an array and not null or invalid
+            if (is_array($dataSet) && !empty($dataSet)) {
+                foreach ($dataSet as $row) {
+                    // Check if the 'IdEmpleado' key exists in the row
+                    if (isset($row['IdEmpleado'])) {
+                        $data[$row['IdEmpleado']] = [
+                            'Tipo' => $type,
+                        ];
+                    }
+                }
+            }
+        }
+    
+        // Sync the professionals with the given data
+        $this->Profesionales()->sync($data);
+    }
+    
+
+    public function saveProfesionales($data, $tipo)
+    {
+        $detalles = collect($data)->mapWithKeys(function ($row) use($tipo) {
+            return [
+                $row['IdEmpleado'] => [
+                    'Tipo' => $tipo,
+                ]
+            ];
+        })->toArray();
+
+        $this->Profesionales()->sync($detalles);
     }
 
 

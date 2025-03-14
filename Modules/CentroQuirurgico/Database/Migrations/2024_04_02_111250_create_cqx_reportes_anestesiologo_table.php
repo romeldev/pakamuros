@@ -34,6 +34,8 @@ class CreateCqxReportesAnestesiologoTable extends Migration
             $table->string('OtroDestinoPaciente')->nullable();
             $table->text('Grafica')->nullable();
             $table->string('Balance')->nullable();
+            $table->string('TratamientoSOP')->nullable();
+            $table->string('ComplicacionesSOP')->nullable();
         });
     }
 
