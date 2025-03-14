@@ -49,8 +49,8 @@
                                     <td>{{ $atencion->IdCuenta }}</td>
                                 </tr>
                                 <tr>
-                                    <td class="text-bold">Fecha:</td>
-                                    <td>{{ $atencion->FechaIngreso->format('d/m/Y') }}</td>
+                                    <td class="text-bold">Fecha Nac:</td>
+                                    <td>{{ $paciente->FechaNacimiento->format('d/m/Y') }}</td>
                                 </tr>
                                 <tr>
                                     <td class="text-bold">Consultorio:</td>
@@ -60,10 +60,7 @@
                                     <td class="text-bold">Financ:</td>
                                     <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
                                 </tr>
-                                <tr>
-                                    <td class="text-bold">Filiación</td>
-                                    <td>{{ $filiacion->CodigoAsegurado }}</td>
-                                </tr>
+                                
                             </table>
                         </td>
                         <td width="50%">
@@ -88,20 +85,15 @@
                                         {{ $paciente->Sexo->Descripcion }}
                                         <span style="padding-left: 20px">
                                             <b>Edad</b>
-                                            {{ $atencion->EdadAtencionText }}
+                                            {{ $atencion->EdadYmdText }}
                                         </span>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="text-bold">Talla</td>
-                                    <td>
-                                        {{ $atencionCe->TriajeTalla }} {{ $atencionCe->TriajeTalla ? 'cm' : '' }}
-                                        <span style="padding-left: 25px">
-                                            <b>Peso</b>
-                                            {{ $atencionCe->TriajePeso }} {{ $atencionCe->TriajeTalla ? 'Kg' : '' }}
-                                        </span>
-                                    </td>
+                                    <td class="text-bold">Filiación</td>
+                                    <td>{{ $filiacion->CodigoAsegurado }}</td>
                                 </tr>
+
                             </table>
                         </td>
                     </tr>
@@ -127,6 +119,9 @@
         <li style="margin-top: 12px;">
             <div class="text-bold">ENFERMEDAD ACTUAL</div>
             <div>
+                <div>
+                    <b>Fecha y hora atención:</b> {{ $atencion->FechaHoraIngreso2 ?? '' }}
+                </div>
                 <div>
                     <b>Motivo de consulta:</b> {{ $consulta->CitaMotivoJson->MotivoConsulta?? '' }}
                 </div>
@@ -297,6 +292,14 @@
                             @endforeach --}}
                         </li>
                     @endif
+                    <li>
+                        <span class="text-bold">Talla:</span>
+                        {{ $atencionCe->TriajeTalla }} {{ $atencionCe->TriajeTalla ? 'cm' : '' }}
+                    </li>
+                    <li>
+                        <span class="text-bold">Peso:</span>
+                        {{ $atencionCe->TriajePeso }} {{ $atencionCe->TriajeTalla ? 'Kg' : '' }}
+                    </li>
                 </ul>
             </div>
         </li>

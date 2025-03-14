@@ -230,7 +230,7 @@ class Atencion extends ModelSIGH
         }
     }
 
-    public function getEdadAtencionTextAttribute()
+    public function getEdadYmdTextAttribute()
     {   
         if (!$this->paciente->FechaNacimiento || !$this->FechaIngreso) return null;
         $diferencia = $this->paciente->FechaNacimiento->diff($this->FechaIngreso);
