@@ -20,15 +20,13 @@ class HisPrecioResource extends JsonResource
             'idProducto' => $this->idProducto,
             'fecha' => $this->fecha,
             'PrecioCompra' => $this->PrecioCompra,
-          //  'PrecioCompra' => $this->PrecioCompra,
             'PrecioDistribucion' => $this->PrecioDistribucion,
             'PrecioVenta' => $this->PrecioVenta,
             'PrecioDonacion' => $this->PrecioDonacion,
             'IdUsuario' => $this->IdUsuario,
-            'Codigo' => $this->catalogo->Codigo, 
+            'Codigo' => $this->catalogo->Codigo,
             'Nombre' => $this->catalogo->Nombre,
-            'idTipoSalidaBienInsumo' => $this -> catalogo->idTipoSalidaBienInsumo,
-            // 'Tipo' => $this -> catalogo->tipoInsumo->Tipo,
+            'idTipoSalidaBienInsumo' => $this->catalogo->idTipoSalidaBienInsumo,
             'tipo' => $this->catalogo->tipoInsumo ? $this->catalogo->tipoInsumo->tipo : null // Accediendo al Tipo
 
 
