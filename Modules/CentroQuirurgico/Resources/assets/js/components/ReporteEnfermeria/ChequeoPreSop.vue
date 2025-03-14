@@ -118,7 +118,6 @@
                                                 'input-invalid': form.errors.has(`Items.${index}.Observacion`)
                                             }" :title="form.errors.get(`Items.${index}.Observacion`)"
                                             :disabled="item.Original==1">
-
                                     </template>
 
                                     <template v-slot:[`item.Delete`]="{ item, index }">
@@ -138,6 +137,9 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer />
+                <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
+                  >Guardar</v-btn>
+
                 <v-btn text class="cqx" v-if="action=='create'" @click="onSubmit()" :loading="saving">
                     Generar
                 </v-btn>

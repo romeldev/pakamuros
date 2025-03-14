@@ -266400,6 +266400,16 @@ var render = function render() {
       }
     }
   }, [_vm._v("Nuevo")])], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+    attrs: {
+      color: "primary",
+      loading: _vm.saving
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_vm._v("Guardar")]) : _vm._e(), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     staticClass: "cqx",
     attrs: {
       text: "",
