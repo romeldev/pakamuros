@@ -57,7 +57,7 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.EstadoPro == 1 || item.IdTipoSolicitud === 3" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="item.EstadoPro == 2 && item.IdTipoSolicitud === 3 && (item.detallesCervico.UserCervico == null || String(item.detallesCervico.UserCervico) === String($user().IdEmpleado))" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
@@ -117,9 +117,9 @@ export default {
                 { text: 'Nombre Solicitud', value: 'nombreSolicitud'},
                 { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
                 { text: 'Firma', value: 'Firma', align: 'center' },
-                { text: 'Fecha Recepción', value: 'FechaRecepcion', align: 'center' },
+                { text: 'Fecha Finalización', value: 'FechaFinaliza', align: 'center' },
                 { text: 'Estado', value: 'EstadoPro', align: 'center' },
-                { text: 'Usuario', value: 'nombreUsuario' },
+                { text: 'Usuario Finaliza', value: 'UsuarioFinaliza' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 

@@ -22,12 +22,12 @@
 
             <v-card>
                 <v-card-title>
-                    <v-text-field dense solo
+                    <v-text-field dense outlined
                         class="select-prepend"
                         type="search"
                         autofocus
                         ref="search"
-                        placeholder="Buscar"
+                        label="Buscar (CIE10 - Nombre)"
                         v-model="form.search"
                         @keydown.stop="onKeyDown"
                         @keyup.enter="getData()"
@@ -37,7 +37,7 @@
                     ></v-text-field>
                 </v-card-title>
 
-                <v-card-text class="pa-0">
+                <v-card-text class="mt-n4 pa-0">
                     <v-col cols="12">
                         <v-data-table dense
                         :headers="headers"
@@ -51,6 +51,7 @@
                         disable-pagination
                         hide-default-footer
                         height="300px"
+                        class="elevation-2 rounded"
                     >
                         <template v-slot:[`item.SaldoCantidad`]="{ item }" >
                             {{ item.SaldoCantidad | decimal(0) }}
@@ -110,8 +111,8 @@ export default {
             itemsPerPage: 10,
 
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
-                { text: 'Descripcion', value: 'Descripcion' },
+                { text: 'Código', value: 'Codigo' },
+                { text: 'Descripción', value: 'Descripcion' },
             ],
         }
     },

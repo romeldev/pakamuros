@@ -99,6 +99,11 @@ export default {
         },
 
         addItem(item) {
+            // Validar si el código es null o vacío
+            if (!item.Codigo) {
+                this.$toast('warning', 'El Diagnóstico debe tener CÓDIGO.');
+                return; // Detener la ejecución si el código es inválido
+            }
             const foundItem = this.items.find(i => i.IdDiagnostico === item.IdDiagnostico)
 
             if (foundItem) {

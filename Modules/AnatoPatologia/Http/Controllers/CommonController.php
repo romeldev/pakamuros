@@ -4,6 +4,8 @@ namespace Modules\AnatoPatologia\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\RecetaServ;
 use Modules\AnatoPatologia\Models\Anormalidades;
 use Modules\AnatoPatologia\Models\CambiosCelulares;
 use Modules\AnatoPatologia\Models\MetodoEvaluacion;
@@ -27,6 +29,50 @@ class CommonController extends Controller
     {
         $data['tipoSolicitudes'] = TipoSolicitud::DisplaySelect();
         $data['tipoExamenes'] = TipoExamen::DisplaySelect();
+
+        // Obtener el IdAtencion de los parámetros de consulta
+        $idAtencion = $request->input('IdAtencion');
+
+        // Validar que IdAtencion esté presente
+        if (!$idAtencion) {
+            return response()->json(['error' => 'IdAtencion es requerido'], 400);
+        }
+        // Obtener las recetas de la atención específica con IdPuntoCarga = 3
+        $recetas = RecetaServ::where('IdAtencion', $idAtencion)
+            ->where('IdPuntoCarga', 3)
+            ->with(['detalles.item']) // Cargar detalles y productos asociados
+            ->get();
+
+        // Formatear los detalles de las recetas para obtener los productos
+        $data['solicitudCE'] = $recetas->flatMap(function ($receta) {
+            return $receta->detalles->map(function ($detalle) {
+                return [
+                    'IdProducto' => $detalle->item->IdProducto, // Id del producto
+                    'Nombre' => $detalle->item->Nombre, // Nombre del producto
+                ];
+            });
+        });
+
+        return response()->json($data);
+    }
+    public function getSolicitudForm(Request $request, $idAtencion)
+    {
+        // Obtener datos de tipo de solicitudes y exámenes
+        $data['tipoSolicitudes'] = TipoSolicitud::DisplaySelect();
+        $data['tipoExamenes'] = TipoExamen::DisplaySelect();
+
+        // Obtener las recetas de la atención específica con IdPuntoCarga = 3
+        $recetas = RecetaServ::where('IdAtencion', $idAtencion)
+            ->where('IdPuntoCarga', 3)
+            ->get();
+
+        // Formatear las recetas para el autocomplete
+        $data['solicitudCE'] = $recetas->map(function ($receta) {
+            return [
+                'value' => $receta->IdReceta, // Valor que se enviará al seleccionar
+                'label' => $receta->Descripcion, // Texto que se mostrará en el autocomplete
+            ];
+        });
 
         return response()->json($data);
     }

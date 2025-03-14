@@ -5,6 +5,7 @@ namespace Modules\AnatoPatologia\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Modules\Firma\Models\Doc;
 
 //CABECERA DE LA SOLCITUD
@@ -23,6 +24,7 @@ class Solicitudes extends ModelSIGH
     protected $fillable = [
         'CodigoMuestra',
         'IdTipoSolicitud',
+        'IdProcedimiento',
         'IdAtencion',
         'Estado',
         'FechaRegistro',
@@ -33,7 +35,7 @@ class Solicitudes extends ModelSIGH
         'IdTipoSolicitud' => 'integer',
         'IdAtencion' => 'integer',
         'FechaRegistro' => 'datetime',
-        // 'Estado' => 'integer',
+        'IdProcedimiento' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -78,6 +80,10 @@ class Solicitudes extends ModelSIGH
     public function usuario()
     {
         return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado');  // Relación con el modelo Empleado
+    }
+    public function procedimiento()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'IdProcedimiento', 'IdProducto');  // Relación con el modelo Empleado
     }
 
     public function firma()

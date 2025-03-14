@@ -20,12 +20,22 @@ class AtencionResource extends JsonResource
         return [
             'IdAtencion' => $this->IdAtencion,
 
-            'RecetasPuntosCarga' => $this->recetas->map(function ($receta) {
+            'RecetasPuntosCarga' => $this->recetasServ->map(function ($receta) {
                 return [
                     'IdPuntoCarga' => $receta->IdPuntoCarga,
                     'DescripcionPuntoCarga' => $receta->puntoCarga->Descripcion ?? null,
                 ];
             }),
+            'ProductosDeRecetas' => $this->recetasServ
+                ->where('IdPuntoCarga', 3) // Filtrar recetas con IdPuntoCarga = 3
+                ->flatMap(function ($receta) {
+                    return $receta->detalles->map(function ($detalle) {
+                        return [
+                            'IdProducto' => $detalle->item->IdProducto ?? null,
+                            'NombreProducto' => $detalle->item->Nombre ?? null,
+                        ];
+                    });
+                }),
             
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdTipoServicio' => $this->IdTipoServicio,

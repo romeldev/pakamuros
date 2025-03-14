@@ -35,7 +35,7 @@
         $fechaFormateadaInf = (new DateTime($fechaInf))->format('d-m-Y H:i');
 
         $usuarioSolicitante = $informe->solicitudes->usuario->ApellidosNombres;
-        $usuarioInforme = $informe->usuario->ApellidosNombres;
+        $usuarioInforme = $informe->usuarioFin->ApellidosNombres;
         $serv = $informe->solicitudes->atencionAnato->IdTipoServicio;
         
         if ($serv != 1) {
@@ -104,7 +104,7 @@
     </table>
 
     <br><br>
-    @if ($tipoSoli != 3)
+    @if ($tipoSoli != 7)
     <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
         {{-- VARIABLES --}}
         @if ($informe->informeMicro && $informe->informeMicro->diagnosticosInf->count() > 0)
@@ -139,7 +139,19 @@
                 </td>
             </tr>
         @endif
+        <tr>
+            <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="30px">
+                &nbsp;<b>DESCRIPCIÓN MACROSCÓPICA:</b>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" style="vertical-align: middle; border: 1px solid black;" height="40px">
+                &nbsp;{{ $informe->informeMicro->Descripcion }}
+            </td>
+        </tr>
     </table> <br><br>
+    @endif
+    @if ($tipoSoli != 3)
     <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
         @if ($tipoSoli != 6)
         <tr>
@@ -292,7 +304,7 @@
         @endif
     </table>
     @endif
-    <br><br> <br> <br>
+    <br><br> 
     <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: 10px;" >
         <tr>
             <td style="text-align: center; vertical-align: bottom; border: 1px solid black;" height="180px">FIRMA Y SELLO DEl ASISTENTE RESPONSABLE</td>

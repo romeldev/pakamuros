@@ -52,7 +52,7 @@ class SubprocesosController extends Controller
     
             // Si el informe es de tipo 1, 2, 3, 4, 5 o 6, actualizar los detallesSub
             if (in_array($subproceso->IdTipoSolicitud, [1, 2, 3, 4, 5, 6])) {
-                $detallesSub = $request->input('detallesSub', []); // Usar un array vacío como valor predeterminado
+                $detallesSub = $request->input('detallesSub', []);
     
                 // Buscar el registro de detallesSub existente
                 $detallesSubproceso = Subprocesos::where('IdInforme', $subproceso->IdInforme)->first();
@@ -61,30 +61,42 @@ class SubprocesosController extends Controller
                 if (!$detallesSubproceso) {
                     $detallesSubproceso = new Subprocesos();
                     $detallesSubproceso->IdInforme = $subproceso->IdInforme;
+    
+                    // Inicializar todos los campos con NULL
+                    $detallesSubproceso->Corte = null;
+                    $detallesSubproceso->FechaCorte = null;
+                    $detallesSubproceso->UsuarioCorte = null;
+                    $detallesSubproceso->Coloracion = null;
+                    $detallesSubproceso->FechaColoracion = null;
+                    $detallesSubproceso->UsuarioColoracion = null;
+                    $detallesSubproceso->Prelectura = null;
+                    $detallesSubproceso->FechaPrelectura = null;
+                    $detallesSubproceso->UsuarioPrelectura = null;
+                    $detallesSubproceso->Lamina = null;
+                    $detallesSubproceso->FechaLamina = null;
+                    $detallesSubproceso->UsuarioLamina = null;
                 }
     
-                // Actualizar los campos de detallesSub
-                $detallesSubproceso->Corte = $detallesSub['Corte'] ?? null;
-                $detallesSubproceso->Coloracion = $detallesSub['Coloracion'] ?? null;
-                $detallesSubproceso->Lamina = $detallesSub['Lamina'] ?? null;
-                $detallesSubproceso->Prelectura = $detallesSub['Prelectura'] ?? null;
-    
-                // Asignar fechas y usuarios solo para los campos que se están guardando
-                if (isset($detallesSub['Corte'])) {
+                // Actualizar los campos de detallesSub solo si no tienen un valor previamente asignado
+                if (isset($detallesSub['Corte']) && $detallesSubproceso->UsuarioCorte === null) {
+                    $detallesSubproceso->Corte = $detallesSub['Corte'];
                     $detallesSubproceso->FechaCorte = now()->format('Y-m-d H:i');
                     $detallesSubproceso->UsuarioCorte = auth()->id();
                 }
-                if (isset($detallesSub['Coloracion'])) {
+                if (isset($detallesSub['Coloracion']) && $detallesSubproceso->UsuarioColoracion === null) {
+                    $detallesSubproceso->Coloracion = $detallesSub['Coloracion'];
                     $detallesSubproceso->FechaColoracion = now()->format('Y-m-d H:i');
                     $detallesSubproceso->UsuarioColoracion = auth()->id();
                 }
-                if (isset($detallesSub['Lamina'])) {
-                    $detallesSubproceso->FechaLamina = now()->format('Y-m-d H:i');
-                    $detallesSubproceso->UsuarioLamina = auth()->id();
-                }
-                if (isset($detallesSub['Prelectura'])) {
+                if (isset($detallesSub['Prelectura']) && $detallesSubproceso->UsuarioPrelectura === null) {
+                    $detallesSubproceso->Prelectura = $detallesSub['Prelectura'];
                     $detallesSubproceso->FechaPrelectura = now()->format('Y-m-d H:i');
                     $detallesSubproceso->UsuarioPrelectura = auth()->id();
+                }
+                if (isset($detallesSub['Lamina']) && $detallesSubproceso->UsuarioLamina === null) {
+                    $detallesSubproceso->Lamina = $detallesSub['Lamina'];
+                    $detallesSubproceso->FechaLamina = now()->format('Y-m-d H:i');
+                    $detallesSubproceso->UsuarioLamina = auth()->id();
                 }
     
                 // Guardar los cambios

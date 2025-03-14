@@ -30,7 +30,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- IdTipoSolicitud -->
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12" sm="8" md="8">
                         <v-autocomplete dense outlined
                             :items="filteredTipoSolicitudes"
                             label="Tipo de Solicitud"
@@ -46,7 +46,7 @@
                     </v-col>
 
                     <!-- CodigoMuestra -->
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12" sm="4" md="4">
                         <v-text-field dense outlined
                             label="Código de Muestra"
                             v-model="form.CodigoMuestra"
@@ -55,6 +55,22 @@
                             :error-messages="form.errors.get('CodigoMuestra')"
                             readonly
                         ></v-text-field>
+                    </v-col>
+                    <!-- CodigoMuestra -->
+                    <v-col cols="12" sm="12" md="12">
+                        <v-autocomplete dense outlined
+                            :items="meta.solicitudCE"
+                            label="Solicitud de CE"
+                            v-model="form.IdProcedimiento"
+                            hide-details="auto"
+                            :item-text="item => `${item.IdProducto} - ${item.Nombre}`"
+                            item-value="IdProducto"
+                            :loading="loadingMeta"
+                            :error="form.errors.has('IdProcedimiento')"
+                            :error-messages="form.errors.get('IdProcedimiento')"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        ></v-autocomplete>
                     </v-col>
 
 <!-- ----------------------------------------------------------------------------- -->
@@ -379,6 +395,7 @@ export default {
                 IdUsuario: null,
                 CodigoMuestra: null,
                 IdTipoSolicitud: null,
+                IdProcedimiento: null,
                 IdTipoExamen: null,
                 Estado: 0,
 
@@ -404,6 +421,8 @@ export default {
             meta: {
                 tipoSolicitudes: [],
                 tipoExamenes: [],
+                
+                solicitudCE: [],
             },
 
             paciente: {},
@@ -627,6 +646,7 @@ export default {
                 this.loadingMeta = true
                 const params = {
                     service: 'getMetaTipoSolicitudForm',
+                    IdAtencion: this.IdAtencion, // Incluir IdAtencion en los params
                 }
                 const {data} = await this.form.get('/anatopatologia/common', {params})
                 this.meta = data

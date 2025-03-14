@@ -44,6 +44,7 @@ class SolicitudesController extends Controller
             $solicitud->IdAtencion = $request->IdAtencion;
             $solicitud->CodigoMuestra = $request->CodigoMuestra;
             $solicitud->IdTipoSolicitud = $request->IdTipoSolicitud;
+            $solicitud->IdProcedimiento = $request->IdProcedimiento;
             $solicitud->Estado = $request->Estado;
             $solicitud->FechaRegistro = now()->format('Y-m-d H:i');
             $solicitud->IdUsuario = auth()->id();
@@ -130,6 +131,7 @@ class SolicitudesController extends Controller
             $solicitude->IdAtencion = $request->IdAtencion;
             $solicitude->CodigoMuestra = $request->CodigoMuestra;
             $solicitude->Estado = $request->Estado;
+            $solicitude->IdProcedimiento = $request->IdProcedimiento;
             $solicitude->save();
 
             // Si la solicitude es de tipo 3, actualizar los detalles en DetalleCervical

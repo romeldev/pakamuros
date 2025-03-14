@@ -71,7 +71,7 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.Estado == 0" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="item.Estado == 0 && String(item.IdUsuario) === String($user().IdEmpleado)" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
@@ -89,7 +89,7 @@
                                             Imprimir
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.Estado == 0 && item.IdInforme == null" @click="clickCrud('delete', item, index )">
+                                    <v-list-item v-if="item.Estado == 0 && item.IdInforme == null && String(item.IdUsuario) === String($user().IdEmpleado)" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar

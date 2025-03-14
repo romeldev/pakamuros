@@ -195,7 +195,7 @@ class InformesController extends Controller
             }
 
             // Cambiar el estado del informe a "En Proceso" (1)
-            $informe->update(['EstadoPro' => 1]);
+            $informe->update(['EstadoPro' => 1, 'UsuarioFinaliza' => null]);
 
             // Obtener la solicitud asociada al informe
             $solicitud = $informe->solicitudes;

@@ -45,7 +45,7 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="editar(item)" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="editar(item) && ((item.detallesMicro.UsuarioMicro == null) || String(item.detallesMicro.UsuarioMicro) === String($user().IdEmpleado))" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
@@ -101,7 +101,7 @@ export default {
                 { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
                 { text: 'Fecha Recepción', value: 'FechaRecepcion', align: 'center' },
                 { text: 'Estado', value: 'EstadoPro', align: 'center' },
-                { text: 'Usuario', value: 'nombreUsuario' },
+                { text: 'Usuario Recepción', value: 'nombreUsuario' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 

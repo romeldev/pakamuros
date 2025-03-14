@@ -39,14 +39,14 @@
                                     :error-messages="form.errors.get('detallesSub.Corte')" 
                                 ></v-checkbox>
                             </v-col>
-                            <v-col cols="12" sm="6" v-if="action != 'create'">
+                            <!-- <v-col cols="12" sm="6" v-if="action != 'create'">
                                 <v-textarea dense outlined rows="1" label="Usuario Corte"
                                     v-model="form.detallesSub.UserCorte" hide-details="auto"
                                     :error="form.errors.has('detallesSub.UserCorte')" auto-grow
                                     :error-messages="form.errors.get('detallesSub.UserCorte')"
                                     readonly
                                 ></v-textarea>
-                            </v-col>
+                            </v-col> -->
                         </template>
                         
                         <template v-if="([3, 4, 5].includes(this.form.IdTipoSolicitud)) || 
@@ -62,14 +62,14 @@
                                     :error-messages="form.errors.get('detallesSub.Coloracion')" 
                                 ></v-checkbox>
                             </v-col>
-                            <v-col cols="12" sm="6" v-if="action != 'create'">
+                            <!-- <v-col cols="12" sm="6" v-if="action != 'create'">
                                 <v-textarea dense outlined rows="1" label="Usuario Coloración"
                                     v-model="form.detallesSub.UserColor" hide-details="auto"
                                     :error="form.errors.has('detallesSub.UserColor')" auto-grow
                                     :error-messages="form.errors.get('detallesSub.UserColor')"
                                     readonly
                                 ></v-textarea>
-                            </v-col>
+                            </v-col> -->
                         </template>
                         <template v-if="[3].includes(this.form.IdTipoSolicitud) && this.form.detallesSub.UsuarioColoracion != null">
                             <v-col cols="12" sm="6">
@@ -83,14 +83,14 @@
                                     :error-messages="form.errors.get('detallesSub.Prelectura')" 
                                 ></v-checkbox>
                             </v-col>
-                            <v-col cols="12" sm="6" v-if="action != 'create'">
+                            <!-- <v-col cols="12" sm="6" v-if="action != 'create'">
                                 <v-textarea dense outlined rows="1" label="Usuario Pre Lectura"
                                     v-model="form.detallesSub.UserLectura" hide-details="auto"
                                     :error="form.errors.has('detallesSub.UserLectura')" auto-grow
                                     :error-messages="form.errors.get('detallesSub.UserLectura')"
                                     readonly
                                 ></v-textarea>
-                            </v-col>
+                            </v-col> -->
                         </template>
                         <template v-if="(this.form.IdTipoSolicitud == 3 && this.form.detallesSub.UsuarioPrelectura != null) || 
                                     ([1, 2, 4, 5, 6].includes(this.form.IdTipoSolicitud) && this.form.detallesSub.UsuarioColoracion != null)">
@@ -105,14 +105,14 @@
                                     :error-messages="form.errors.get('detallesSub.Lamina')" 
                                 ></v-checkbox>
                             </v-col>
-                            <v-col cols="12" sm="6" v-if="action != 'create'">
+                            <!-- <v-col cols="12" sm="6" v-if="action != 'create'">
                                 <v-textarea dense outlined rows="1" label="Usuario Revisa Lámina"
                                     v-model="form.detallesSub.UserLamina" hide-details="auto"
                                     :error="form.errors.has('detallesSub.UserLamina')" auto-grow
                                     :error-messages="form.errors.get('detallesSub.UserLamina')"
                                     readonly
                                 ></v-textarea>
-                            </v-col>
+                            </v-col> -->
                         </template>
                     </template>
                 </v-row>

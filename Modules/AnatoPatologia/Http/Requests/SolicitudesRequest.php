@@ -27,6 +27,7 @@ class SolicitudesRequest extends FormRequest
         $rules = [
 
             'IdTipoSolicitud' => 'required|integer',
+            'IdProcedimiento' => 'nullable|integer',
             'CodigoMuestra' => 'required|string|unique:sigh.AnatoSolicitudes,CodigoMuestra,'.$solicitud.',IdSolicitud',
             'FechaRegistro' => 'nullable|string',
             'Estado' => 'required|integer',
@@ -76,7 +77,7 @@ class SolicitudesRequest extends FormRequest
             // |exists:sigh.AnatoDetalleDiagnostico,IdDiagnostico';
             $rules['detalles.Diagnosticos.*.Descripcion'] = 'required|string|max:255';
             $rules['detalles.Diagnosticos.*.Codigo'] = 'required|string|max:50';
-            $rules['detalles.Diagnosticos.*.Tipo'] = 'nullable|string|max:50';
+            $rules['detalles.Diagnosticos.*.Tipo'] = 'required|string|max:50';
         }
 
         return $rules;

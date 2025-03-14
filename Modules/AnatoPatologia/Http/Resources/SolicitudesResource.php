@@ -19,6 +19,7 @@ class SolicitudesResource extends JsonResource
             'IdSolicitud' => $this->IdSolicitud,
             'Firma' => FirmaResource::make($this->firma), // crear firma resoruce
             'IdTipoSolicitud' => $this->IdTipoSolicitud,
+            'IdProcedimiento' => $this->IdProcedimiento,
             'CodigoMuestra' => $this->CodigoMuestra,
             'Estado' => $this->Estado,
             'nombreSolicitud' => $this->solicitudAnato->Descripcion ?? null,

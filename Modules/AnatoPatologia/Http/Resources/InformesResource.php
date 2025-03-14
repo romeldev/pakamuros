@@ -64,6 +64,7 @@ class InformesResource extends JsonResource
             ] : (in_array($tipoSolicitud, [1, 2, 6, 4, 5]) ? array_merge(
                 [
                     'Descripcion' => $this->informeMacro->Descripcion ?? null,
+                    'UsuarioMacro' => $this->informeMacro->IdUsuario ?? null,
                     'UsuarioDescribe' => $usuarioMacro ?? null,
                     'FechaDescripcion' => $fechaMacro ?? null,
                 ],
@@ -124,6 +125,7 @@ class InformesResource extends JsonResource
                     'SintomaActual' => $this->solicitudes->detalleCervical->Sintomas ?? null,
                     'Descripcion' => $this->informeMicro->Descripcion ?? null,
                     'UsuarioDescribe' => $usuarioMicro ?? null,
+                    'UsuarioMicro' => $this->informeMicro->IdUsuario ?? null,
                     'FechaRegistro' => $fechaMicro ?? null,
                     'Diagnosticos' => $this->informeMicro ? $this->informeMicro->diagnosticosInf->map(function ($diagnostico) {
                         return [

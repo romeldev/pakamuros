@@ -199,7 +199,6 @@
                                             <v-col cols="12" sm="12" md="12" class="mt-0 d-flex align-center">
                                                 <v-radio-group class="mt-n2" dense hide-details
                                                     v-model="form.detallesCervico.ComponenteEndo" row :readonly="readonly"
-                                                    @change="limpiarMotivo"
                                                     :error="form.errors.has('detallesCervico.ComponenteEndo')"
                                                     :error-messages="form.errors.get('detallesCervico.ComponenteEndo')"
                                                 >
