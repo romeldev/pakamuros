@@ -133,7 +133,7 @@
         $now = now();
 
 
-        $edad = $atencion? $atencion->EdadText: null;
+        $edad = $atencion? $atencion->EdadYmdText: null;
     @endphp
 
 
