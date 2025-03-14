@@ -77,7 +77,7 @@ export default {
         icon: "mdi-cash",
         dialog: false,
         action: "create",
-        apiUrl: "/farmacia/c",
+        apiUrl: "/farmacia/precio",
         loading: false,
         loadingForm: false,
         srv_id: null,
