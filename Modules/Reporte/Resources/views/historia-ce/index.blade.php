@@ -280,6 +280,14 @@
                                 @endif
                             </span>
                         </li>
+                        <li>
+                            <span class="text-bold">Talla:</span>
+                            {{ $atencionCe->TriajeTalla }} {{ $atencionCe->TriajeTalla ? 'cm' : '' }}
+                        </li>
+                        <li>
+                            <span class="text-bold">Peso:</span>
+                            {{ $atencionCe->TriajePeso }} {{ $atencionCe->TriajeTalla ? 'Kg' : '' }}
+                        </li>
                     @endif
 
                     @if (count($examenRegional) > 0)
@@ -316,15 +324,7 @@
                                 <div>{{ $key }}: {{ $value }}</div>
                             @endforeach --}}
                         </li>
-                    @endif
-                    <li>
-                        <span class="text-bold">Talla:</span>
-                        {{ $atencionCe->TriajeTalla }} {{ $atencionCe->TriajeTalla ? 'cm' : '' }}
-                    </li>
-                    <li>
-                        <span class="text-bold">Peso:</span>
-                        {{ $atencionCe->TriajePeso }} {{ $atencionCe->TriajeTalla ? 'Kg' : '' }}
-                    </li>
+                    @endif                    
                 </ul>
             </div>
         </li>
