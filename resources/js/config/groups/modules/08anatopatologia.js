@@ -1,7 +1,7 @@
 export default {
     icon: "mdi-microscope",
     clave: "EP",
-    title: "Anato Patología",
+    title: "Anatomía Patológica",
     items: [
         {
             // icon: "mdi-file-document-arrow-right",

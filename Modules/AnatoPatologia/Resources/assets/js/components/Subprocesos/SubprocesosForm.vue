@@ -27,7 +27,47 @@
                     </v-col>
 
                     <template v-if="[1, 2, 3, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
-                        <template v-if="[1, 2, 6].includes(this.form.IdTipoSolicitud)">
+                        <template v-if="[1, 4].includes(this.form.IdTipoSolicitud)">
+                            <v-col cols="12" sm="6">
+                                <v-checkbox
+                                    v-model="form.detallesSub.Tejido"
+                                    label="Procesador de Tejidos"
+                                    dense hide-details
+                                    class="custom-checkbox"
+                                    :readonly="readonly || this.form.detallesSub.UsuarioTejido != null"
+                                    :error="form.errors.has('detallesSub.Tejido')" auto-grow
+                                    :error-messages="form.errors.get('detallesSub.Tejido')" 
+                                ></v-checkbox>
+                            </v-col>
+                            <!-- <v-col cols="12" sm="6" v-if="action != 'create'">
+                                <v-textarea dense outlined rows="1" label="Usuario Tejido"
+                                    v-model="form.detallesSub.UserTejido" hide-details="auto"
+                                    :error="form.errors.has('detallesSub.UserTejido')" auto-grow
+                                    :error-messages="form.errors.get('detallesSub.UserTejido')"
+                                    readonly
+                                ></v-textarea>
+                            </v-col> -->
+                            <v-col cols="12" sm="6" v-if="this.form.detallesSub.UsuarioTejido != null">
+                                <v-checkbox
+                                    v-model="form.detallesSub.Inclusion"
+                                    label="Inclusión"
+                                    dense hide-details
+                                    class="custom-checkbox"
+                                    :readonly="readonly || this.form.detallesSub.UsuarioInclusion != null"
+                                    :error="form.errors.has('detallesSub.Inclusion')" auto-grow
+                                    :error-messages="form.errors.get('detallesSub.Inclusion')" 
+                                ></v-checkbox>
+                            </v-col>
+                            <!-- <v-col cols="12" sm="6" v-if="action != 'create'">
+                                <v-textarea dense outlined rows="1" label="Usuario Inclusion"
+                                    v-model="form.detallesSub.UserInclusion" hide-details="auto"
+                                    :error="form.errors.has('detallesSub.UserInclusion')" auto-grow
+                                    :error-messages="form.errors.get('detallesSub.UserInclusion')"
+                                    readonly
+                                ></v-textarea>
+                            </v-col> -->
+                        </template>
+                        <template v-if="[2, 6].includes(this.form.IdTipoSolicitud) || ([1, 4].includes(this.form.IdTipoSolicitud) && this.form.detallesSub.UsuarioInclusion != null)">
                             <v-col cols="12" sm="6">
                                 <v-checkbox
                                     v-model="form.detallesSub.Corte"
@@ -49,8 +89,8 @@
                             </v-col> -->
                         </template>
                         
-                        <template v-if="([3, 4, 5].includes(this.form.IdTipoSolicitud)) || 
-                                    ([1, 2, 6].includes(this.form.IdTipoSolicitud) && this.form.detallesSub.UsuarioCorte != null)">
+                        <template v-if="([3, 5].includes(this.form.IdTipoSolicitud)) || 
+                                    ([1, 2, 4, 6].includes(this.form.IdTipoSolicitud) && this.form.detallesSub.UsuarioCorte != null)">
                             <v-col cols="12" sm="6">
                                 <v-checkbox
                                     v-model="form.detallesSub.Coloracion"
@@ -150,6 +190,8 @@ export default {
                 IdInforme: null,
                 IdAtencion: null,
                 detallesSub: {
+                    Tejido: null,
+                    Inclusion: null,
                     Corte: null,
                     Coloracion: null,
                     Lamina: null,

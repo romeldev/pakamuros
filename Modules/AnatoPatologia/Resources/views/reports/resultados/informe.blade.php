@@ -19,6 +19,7 @@
         $titulo = $informe->solicitudes->solicitudAnato->Descripcion;
         $tipoSoli = $informe->solicitudes->IdTipoSolicitud;
         $paciente = $informe->solicitudes->atencionAnato->paciente;
+        $fechaNacimiento =  $paciente->FechaNacimiento;
         $codSeguro = $informe->solicitudes->atencionAnato->DatosAdicionales->SisFiliacion->CodigoAsegurado;
         $tipoSeguro = $informe->solicitudes->atencionAnato->fuenteFinanciamiento->Descripcion;
         $nombreCompleto = $paciente->nombre_completo;
@@ -27,11 +28,7 @@
         $fecha = $informe->FechaRecepcion;
         $fechaFormateada = (new DateTime($fecha))->format('d-m-Y H:i');
 
-        if ( $tipoSoli == 3 ) {
-            $fechaInf= $informe->informeCervico->updated_at;
-        } else {
-            $fechaInf= $informe->updated_at;
-        }
+        $fechaInf= $informe->updated_at;
         $fechaFormateadaInf = (new DateTime($fechaInf))->format('d-m-Y H:i');
 
         $usuarioSolicitante = $informe->solicitudes->usuario->ApellidosNombres;
@@ -42,6 +39,27 @@
             $servActual = $informe->solicitudes->atencionAnato->estanciaActual->servicio->Nombre;
         } else {
             $servActual = $informe->solicitudes->atencionAnato->ServicioIngreso->Nombre;
+        }
+
+        $edad = Carbon::parse($fechaNacimiento)->age; // Calcular la edad
+
+        $edadAnios = $fechaNacimiento->diffInYears($fecha);
+        $edadMeses = $fechaNacimiento->diffInMonths($fecha) % 12; // Meses restantes después de los años
+        $edadDias = $fechaNacimiento->diffInDays($fecha->copy()->subMonths($fechaNacimiento->diffInMonths($fecha))); // Días restantes después de los meses
+
+        // Construir la salida según la edad
+        if ($edadAnios > 0) {
+            $edadTexto = "{$edadAnios} años";
+            if ($edadMeses > 0) {
+                $edadTexto .= " y {$edadMeses} meses";
+            }
+        } elseif ($edadMeses > 0) {
+            $edadTexto = "{$edadMeses} meses";
+            if ($edadDias > 0) {
+                $edadTexto .= " y {$edadDias} días";
+            }
+        } else {
+            $edadTexto = "{$edadDias} días";
         }
 
     @endphp
@@ -69,7 +87,7 @@
             </td>
         </tr>
         <tr>
-            <td colspan="1" height="20px" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>EDAD:</b>&nbsp;{{ $paciente->EdadText }}</td>
+            <td colspan="1" height="20px" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>EDAD:</b>&nbsp;{{ $edadTexto }}</td>
             <td colspan="1" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>SEXO:</b>&nbsp;{{ $paciente->sexo->Descripcion }}</td>
             <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>N° HISTORIA CLÍNICA:</b>&nbsp;{{ $paciente->NumeroHistoria }}</td>
             <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>{{ strtoupper($tipoSeguro) }}:</b>&nbsp;{{ $codSeguro ?: 'S/N' }}</td>
@@ -104,69 +122,44 @@
     </table>
 
     <br><br>
-    @if ($tipoSoli != 7)
-    <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
-        {{-- VARIABLES --}}
-        @if ($informe->informeMicro && $informe->informeMicro->diagnosticosInf->count() > 0)
-            <tr>
-                <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #d8d8d8;" height="25px">
-                    CIE 10
-                </th>
-                <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #d8d8d8;" height="25px">
-                    Diagnóstico
-                </th>
-                <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #d8d8d8;" height="25px">
-                    Tipo
-                </th>
-            </tr>
-            @foreach ($informe->informeMicro->diagnosticosInf as $diagnostico)
+    @if ($tipoSoli != 3)
+        <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
+            {{-- VARIABLES --}}
+            @if ($informe->informeMicro && $informe->informeMicro->diagnosticosInf->count() > 0)
                 <tr>
-                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                        {{ $diagnostico->Codigo }}
-                    </td>
-                    <td style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                        {{ $diagnostico->Descripcion }}
-                    </td>
-                    <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                        {{ $diagnostico->Tipo }}
+                    <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #d8d8d8;" height="25px">
+                        CIE 10
+                    </th>
+                    <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #d8d8d8;" height="25px">
+                        Diagnóstico
+                    </th>
+                    <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #d8d8d8;" height="25px">
+                        Tipo
+                    </th>
+                </tr>
+                @foreach ($informe->informeMicro->diagnosticosInf as $diagnostico)
+                    <tr>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
+                            {{ $diagnostico->Codigo }}
+                        </td>
+                        <td style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
+                            {{ $diagnostico->Descripcion }}
+                        </td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
+                            {{ $diagnostico->Tipo }}
+                        </td>
+                    </tr>
+                @endforeach
+            @else
+                <tr>
+                    <td colspan="3" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="35px">
+                        No hay exámenes registrados.
                     </td>
                 </tr>
-            @endforeach
-        @else
-            <tr>
-                <td colspan="3" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="35px">
-                    No hay exámenes registrados.
-                </td>
-            </tr>
-        @endif
-        <tr>
-            <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="30px">
-                &nbsp;<b>DESCRIPCIÓN MACROSCÓPICA:</b>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="3" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                &nbsp;{{ $informe->informeMicro->Descripcion }}
-            </td>
-        </tr>
-    </table> <br><br>
-    @endif
-    @if ($tipoSoli != 3)
-    <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
-        @if ($tipoSoli != 6)
-        <tr>
-            <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="30px">
-                &nbsp;<b>DESCRIPCIÓN MICROSCÓPICA:</b>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="3" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                &nbsp;{{ $informe->informeMacro->Descripcion }}
-            </td>
-        </tr>
+            @endif
             <tr>
                 <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="30px">
-                    &nbsp;<b>DESCRIPCIÓN MACROSCÓPICA:</b>
+                    &nbsp;<b>DESCRIPCIÓN MICROSCÓPICA:</b>
                 </td>
             </tr>
             <tr>
@@ -174,135 +167,146 @@
                     &nbsp;{{ $informe->informeMicro->Descripcion }}
                 </td>
             </tr>
-        @endif
-    </table>
+                <tr>
+                    <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="30px">
+                        &nbsp;<b>DESCRIPCIÓN MACROSCÓPICA:</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="vertical-align: middle; border: 1px solid black;" height="40px">
+                        &nbsp;{{ $informe->informeMacro->Descripcion }}
+                    </td>
+                </tr>
+        </table>
     @else
-    <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
-        {{-- VARIABLES --}}
-        <tr>
-            <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="40px">
-                <b><h3>REPORTE CITOLÓGICO</h3></b>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
-                &nbsp;<b>MÉTODO DE LA EVALUACIÓN:</b>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                &nbsp;{{ $informe->informeCervico->evaluacion->Descripcion }}
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
-                &nbsp;<b>ORIGEN DE LA MUESTRA:</b>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                &nbsp;{{ $informe->informeCervico->OrigenMuestra }}
-            </td>
-        </tr>
-
-        <tr>
-            <td width="50%" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
-                &nbsp;<b>CALIDAD DE LA MUESTRA</b>
-            </td>
-            <td style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
-                &nbsp;<b>
-                    @if($informe->informeCervico->CalidadMuestra == 1)
-                        COMPONENTE ENDOCERVICAL 
-                    @else
-                        MOTIVO
-                    @endif</b>
-            </td>
-        </tr>
-        <tr>
-            <td style="vertical-align: middle; border: 1px solid black;" height="40px">
-                &nbsp;{{ $informe->informeCervico->CalidadMuestra == 1 ? 'Satisfactoria' : 'Insatisfactoria' }}
-            </td>
-            <td style="vertical-align: middle; border: 1px solid black;" height="40px">
-                &nbsp;@if($informe->informeCervico->CalidadMuestra == 1)
-                    {{ $informe->informeCervico->ComponenteEndo == 1 ? 'Con presencia' : 'Sin presencia' }}
-                @else
-                    {{ $informe->informeCervico->MotivoSatis}}
-                @endif
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8" height="30px">
-                &nbsp;<b>INTERPRETACIÓN:</b>
-            </td>
-        </tr>
-        @if (($informe->informeCervico && $informe->informeCervico->detalleOrganismos->count() > 0) || ($informe->informeCervico && $informe->informeCervico->detallesCambiosCel->count() > 0))
+        <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
+            {{-- VARIABLES --}}
             <tr>
-                <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
-                    ORGANISMOS
-                </th>
-                <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
-                    CAMBIOS CELULARES
-                </th>
-            </tr>    
-        @php
-            // Obtener el número máximo de filas necesarias
-            $maxRows = max(
-                $informe->informeCervico->detalleOrganismos->count(),
-                $informe->informeCervico->detallesCambiosCel->count()
-            );
-        @endphp
-    
-        @for ($i = 0; $i < $maxRows; $i++)
-            <tr>
-                <!-- Columna para Organismos -->
-                <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                    @if (isset($informe->informeCervico->detalleOrganismos[$i]))
-                        {{ $informe->informeCervico->detalleOrganismos[$i]->organismos->Descripcion }}
-                    @else
-                        <!-- Si no hay datos, dejar vacío -->
-                    @endif
+                <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="40px">
+                    <b><h3>REPORTE CITOLÓGICO</h3></b>
                 </td>
-    
-                <!-- Columna para Cambios Celulares -->
-                <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                    @if (isset($informe->informeCervico->detallesCambiosCel[$i]))
-                        {{ $informe->informeCervico->detallesCambiosCel[$i]->cambiosCelulares->Descripcion }}
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
+                    &nbsp;<b>MÉTODO DE LA EVALUACIÓN:</b>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
+                    &nbsp;{{ $informe->informeCervico->evaluacion->Descripcion }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
+                    &nbsp;<b>ORIGEN DE LA MUESTRA:</b>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
+                    &nbsp;{{ $informe->informeCervico->OrigenMuestra }}
+                </td>
+            </tr>
+
+            <tr>
+                <td width="50%" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
+                    &nbsp;<b>CALIDAD DE LA MUESTRA</b>
+                </td>
+                <td style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
+                    &nbsp;<b>
+                        @if($informe->informeCervico->CalidadMuestra == 1)
+                            COMPONENTE ENDOCERVICAL 
+                        @else
+                            MOTIVO
+                        @endif</b>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: middle; border: 1px solid black;" height="40px">
+                    &nbsp;{{ $informe->informeCervico->CalidadMuestra == 1 ? 'Satisfactoria' : 'Insatisfactoria' }}
+                </td>
+                <td style="vertical-align: middle; border: 1px solid black;" height="40px">
+                    &nbsp;@if($informe->informeCervico->CalidadMuestra == 1)
+                        {{ $informe->informeCervico->ComponenteEndo == 1 ? 'Presente' : 'Ausente' }}
                     @else
-                        <!-- Si no hay datos, dejar vacío -->
+                        {{ $informe->informeCervico->MotivoSatis}}
                     @endif
                 </td>
             </tr>
-        @endfor
-    @else
-        <tr>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="35px">
-                No hay DATOS registrados.
-            </td>
-        </tr>
-    @endif
-        <tr>
-            <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
-                &nbsp;<b>ANORMALIDADES DE CELULAS EPITELIALES:</b>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                &nbsp;{{ $informe->informeCervico->anormalidad->Descripcion }}
-            </td>
-        </tr>
-        @if ($informe->informeCervico->IdAnatoAnormalidades == 12)
-        <tr>
-            <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
-                &nbsp;<b>OTROS HALLAZGOS:</b>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                &nbsp;{{ $informe->informeCervico->OtrosHallazgos }}
-            </td>
-        </tr>
-        @endif
-    </table>
+            @if($informe->informeCervico->CalidadMuestra == 1)
+                <tr>
+                    <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8" height="30px">
+                        &nbsp;<b>INTERPRETACIÓN:</b>
+                    </td>
+                </tr>
+                @if (($informe->informeCervico && $informe->informeCervico->detalleOrganismos->count() > 0) || ($informe->informeCervico && $informe->informeCervico->detallesCambiosCel->count() > 0))
+                    <tr>
+                        <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
+                            ORGANISMOS
+                        </th>
+                        <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
+                            CAMBIOS CELULARES
+                        </th>
+                    </tr>    
+                    @php
+                        // Obtener el número máximo de filas necesarias
+                        $maxRows = max(
+                            $informe->informeCervico->detalleOrganismos->count(),
+                            $informe->informeCervico->detallesCambiosCel->count()
+                        );
+                    @endphp
+            
+                    @for ($i = 0; $i < $maxRows; $i++)
+                        <tr>
+                            <!-- Columna para Organismos -->
+                            <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
+                                @if (isset($informe->informeCervico->detalleOrganismos[$i]))
+                                    {{ $informe->informeCervico->detalleOrganismos[$i]->organismos->Descripcion }}
+                                @else
+                                    <!-- Si no hay datos, dejar vacío -->
+                                @endif
+                            </td>
+                
+                            <!-- Columna para Cambios Celulares -->
+                            <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
+                                @if (isset($informe->informeCervico->detallesCambiosCel[$i]))
+                                    {{ $informe->informeCervico->detallesCambiosCel[$i]->cambiosCelulares->Descripcion }}
+                                @else
+                                    <!-- Si no hay datos, dejar vacío -->
+                                @endif
+                            </td>
+                        </tr>
+                    @endfor
+                @else
+                    <tr>
+                        <td colspan="2" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="35px">
+                            No hay DATOS registrados.
+                        </td>
+                    </tr>
+                @endif
+                <tr>
+                    <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
+                        &nbsp;<b>ANORMALIDADES DE CELULAS EPITELIALES:</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
+                        &nbsp;{{ $informe->informeCervico->anormalidad->Descripcion }}
+                    </td>
+                </tr>
+                @if ($informe->informeCervico->IdAnatoAnormalidades == 12)
+                <tr>
+                    <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
+                        &nbsp;<b>OTROS HALLAZGOS:</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
+                        &nbsp;{{ $informe->informeCervico->OtrosHallazgos }}
+                    </td>
+                </tr>
+                @endif
+            @endif
+        </table>
     @endif
     <br><br> 
     <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: 10px;" >

@@ -63,6 +63,13 @@ class SubprocesosController extends Controller
                     $detallesSubproceso->IdInforme = $subproceso->IdInforme;
     
                     // Inicializar todos los campos con NULL
+                    $detallesSubproceso->Tejido = null;
+                    $detallesSubproceso->FechaTejido = null;
+                    $detallesSubproceso->UsuarioTejido = null;
+                    $detallesSubproceso->Inclusion = null;
+                    $detallesSubproceso->FechaInclusion = null;
+                    $detallesSubproceso->UsuarioInclusion = null;
+
                     $detallesSubproceso->Corte = null;
                     $detallesSubproceso->FechaCorte = null;
                     $detallesSubproceso->UsuarioCorte = null;
@@ -78,6 +85,16 @@ class SubprocesosController extends Controller
                 }
     
                 // Actualizar los campos de detallesSub solo si no tienen un valor previamente asignado
+                if (isset($detallesSub['Tejido']) && $detallesSubproceso->UsuarioTejido === null) {
+                    $detallesSubproceso->Tejido = $detallesSub['Tejido'];
+                    $detallesSubproceso->FechaTejido = now()->format('Y-m-d H:i');
+                    $detallesSubproceso->UsuarioTejido = auth()->id();
+                }
+                if (isset($detallesSub['Inclusion']) && $detallesSubproceso->UsuarioInclusion === null) {
+                    $detallesSubproceso->Inclusion = $detallesSub['Inclusion'];
+                    $detallesSubproceso->FechaInclusion = now()->format('Y-m-d H:i');
+                    $detallesSubproceso->UsuarioInclusion = auth()->id();
+                }
                 if (isset($detallesSub['Corte']) && $detallesSubproceso->UsuarioCorte === null) {
                     $detallesSubproceso->Corte = $detallesSub['Corte'];
                     $detallesSubproceso->FechaCorte = now()->format('Y-m-d H:i');

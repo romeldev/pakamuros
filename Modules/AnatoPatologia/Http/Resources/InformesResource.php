@@ -27,7 +27,12 @@ class InformesResource extends JsonResource
         $fechaCervico = isset($this->informeCervico->FechaRegistro) 
             ? \Carbon\Carbon::parse($this->informeCervico->FechaRegistro)->format('Y-m-d H:i') 
             : null;
-
+            $fechaTejido = isset($this->subprocesos->FechaTejido) 
+            ? \Carbon\Carbon::parse($this->subprocesos->FechaTejido)->format('Y-m-d H:i') 
+            : null;
+            $fechaInclusion = isset($this->subprocesos->FechaInclusion) 
+            ? \Carbon\Carbon::parse($this->subprocesos->FechaInclusion)->format('Y-m-d H:i') 
+            : null;
             $fechaCorte = isset($this->subprocesos->FechaCorte) 
             ? \Carbon\Carbon::parse($this->subprocesos->FechaCorte)->format('Y-m-d H:i') 
             : null;
@@ -93,6 +98,18 @@ class InformesResource extends JsonResource
                 [
                     'IdInforme' => $this->IdInforme,
                     // 'IdSubproceso' => $this->subprocesos->IdSubproceso ?? null,
+
+                    'Tejido' => $this->subprocesos->Tejido ?? null,
+                    'FechaTejido' => $fechaTejido ?? null,
+                    // ? $this->FechaTejido->format('Y-m-d H:i') : null,
+                    'UsuarioTejido' => $this->subprocesos->UsuarioTejido ?? null,
+                    'UserTejido' => $this->subprocesos->usuarioTejido->ApellidosNombres ?? null,
+
+                    'Inclusion' => $this->subprocesos->Inclusion ?? null,
+                    'FechaInclusion' => $fechaInclusion ?? null,
+                    // ? $this->FechaInclusion->format('Y-m-d H:i') : null,
+                    'UsuarioInclusion' => $this->subprocesos->UsuarioInclusion ?? null,
+                    'UserInclusion' => $this->subprocesos->usuarioInclusion->ApellidosNombres ?? null,
 
                     'Corte' => $this->subprocesos->Corte ?? null,
                     'FechaCorte' => $fechaCorte ?? null,

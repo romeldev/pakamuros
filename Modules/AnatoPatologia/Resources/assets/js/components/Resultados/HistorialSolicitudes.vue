@@ -230,17 +230,27 @@ export default {
                     usuario: solicitud.detallesInf?.UsuarioDescribe || null,
                 },
                 {
+                    nombre: 'Procesador de Tejidos',
+                    fecha: solicitud.detallesSub?.FechaTejido || null,
+                    usuario: solicitud.detallesSub?.UserTejido || null,
+                },
+                {
+                    nombre: 'Inclusión',
+                    fecha: solicitud.detallesSub?.FechaInclusion || null,
+                    usuario: solicitud.detallesSub?.UserInclusion || null,
+                },
+                {
                     nombre: 'Corte',
                     fecha: solicitud.detallesSub?.FechaCorte || null,
                     usuario: solicitud.detallesSub?.UserCorte || null,
                 },
                 {
-                    nombre: 'Coloración',
+                    nombre: 'Coloración y Montaje',
                     fecha: solicitud.detallesSub?.FechaColoracion || null,
                     usuario: solicitud.detallesSub?.UserColor || null,
                 },
                 {
-                    nombre: 'Lámina',
+                    nombre: 'Entrega de Láminas',
                     fecha: solicitud.detallesSub?.FechaLamina || null,
                     usuario: solicitud.detallesSub?.UserLamina || null,
                 },
@@ -254,6 +264,11 @@ export default {
                     fecha: solicitud.detallesMicro?.FechaRegistro || null,
                     usuario: solicitud.detallesMicro?.UsuarioDescribe || null,
                 },
+                // {
+                //     nombre: 'Resultados',
+                //     fecha: solicitud.FechaFinaliza || null,
+                //     usuario: solicitud.UsuarioFinaliza || null,
+                // },
             ];
 
             // Agregar "Resultados" solo si el estado es 2 (Finalizado)

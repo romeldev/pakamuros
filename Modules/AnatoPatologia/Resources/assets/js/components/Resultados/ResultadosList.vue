@@ -57,25 +57,25 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.EstadoPro == 2 && item.IdTipoSolicitud === 3 && (item.detallesCervico.UserCervico == null || String(item.detallesCervico.UserCervico) === String($user().IdEmpleado))" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="(item.IdTipoSolicitud != 3 && item.EstadoPro == 2) || (item.IdTipoSolicitud == 3 && item.detallesCervico.FechaCervico == null)" @click="revertirResultado(item.IdInforme)">
+                                    <v-list-item v-if="item.EstadoPro == 2" @click="revertirResultado(item.IdInforme)">
                                         <v-list-item-title class="warning--text">
                                             <v-icon small class="warning--text" left>mdi-arrow-left-top-bold</v-icon>
                                             Revertir
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="([1, 2, 4, 5, 6].includes(item.IdTipoSolicitud) && item.EstadoPro == 2) || (item.IdTipoSolicitud == 3 && item.detallesCervico.FechaCervico != null)" @click="generateInforme(item)">
+                                    <v-list-item v-if="item.EstadoPro == 2" @click="generateInforme(item)">
                                         <v-list-item-title class="primary--text">
                                             <v-icon small class="primary--text" left>mdi-printer</v-icon>
                                             Imprimir
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.EstadoPro == 2 && [3].includes(item.IdTipoSolicitud) && item.detallesCervico.FechaCervico != null" @click="clickCrud('delete', item, index )">
+                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('delete', item, index )">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar

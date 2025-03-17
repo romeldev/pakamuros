@@ -45,7 +45,13 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="editar(item) && ((item.detallesMicro.UsuarioMicro == null) || String(item.detallesMicro.UsuarioMicro) === String($user().IdEmpleado))" @click="clickCrud('edit', item, index )">
+                                    <!-- falta mofificar -->
+                                    <v-list-item v-if="editar(item) && 
+                                        ((item.IdTipoSolicitud != 3 && ((item.detallesMicro.UsuarioMicro == null) || 
+                                        String(item.detallesMicro.UsuarioMicro) === String($user().IdEmpleado))) || 
+                                        (item.IdTipoSolicitud == 3 && ((item.detallesCervico.UserCervico == null) || 
+                                        String(item.detallesCervico.UserCervico) === String($user().IdEmpleado))))" 
+                                        @click="clickCrud('edit', item, index )">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
@@ -64,10 +70,10 @@
                                     <template v-slot:activator="{ on, attrs }">
                                         <v-btn @click="finalizarSolicitud(item.IdInforme)"
                                             v-bind="attrs"
-                                            v-on="on"
-                                            small
-                                            icon
-                                            :disabled="item.EstadoPro == 1 && item.detallesMicro.UsuarioDescribe == null"
+                                            v-on="on" small icon
+                                            :disabled="item.EstadoPro == 1 && 
+                                            ((item.IdTipoSolicitud != 3 && item.detallesMicro.UsuarioDescribe == null) || 
+                                            (item.IdTipoSolicitud == 3 && item.detallesCervico.UsuarioCervico == null))"
                                         ><v-icon color="primary" size="25">mdi-send-circle</v-icon>
                                         </v-btn>
                                     </template>
@@ -147,7 +153,9 @@ export default {
             return item.EstadoPro == 1 && item.detallesSub.UsuarioLamina != null;
         },
         eliminar(item) {
-            return item.EstadoPro == 1 && item.detallesSub.UsuarioLamina != null && item.detallesMicro.Descripcion != null;
+            return item.EstadoPro == 1 && item.detallesSub.UsuarioLamina != null && 
+                ((item.IdTipoSolicitud != 3 && item.detallesMicro.Descripcion != null) || 
+                (item.IdTipoSolicitud == 3 && item.detallesCervico.IdAnatoMetodoEvaluacion != null));
         },
         
         clickCrud(action='create', item=null){

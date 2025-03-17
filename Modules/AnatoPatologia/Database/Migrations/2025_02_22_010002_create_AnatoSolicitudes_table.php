@@ -19,6 +19,7 @@ class CreateAnatoSolicitudesTable extends Migration
             $table->string('CodigoMuestra');
             $table->unsignedBigInteger('IdAtencion');
             $table->unsignedBigInteger('IdTipoSolicitud')->nullable();
+            $table->integer('IdProcedimiento')->nullable();
             $table->integer('IdUsuario');
             $table->string('Estado')->nullable();
             $table->dateTime('FechaRegistro')->nullable();

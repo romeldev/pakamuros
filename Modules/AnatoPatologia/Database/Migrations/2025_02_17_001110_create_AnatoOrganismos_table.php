@@ -20,11 +20,12 @@ class CreateAnatoOrganismosTable extends Migration
         });
         // Insertar datos directamente después de la creación de la tabla
         DB::connection('sigh')->table('AnatoOrganismos')->insert([
-            ['Descripcion' => 'Candida SPP'],//1
-            ['Descripcion' => 'Herpes Virus'],//2
-            ['Descripcion' => 'Trichomona Vaginalis'],//3
-            ['Descripcion' => 'Cambios en la flora sugestivos de vaginosis bacteriana'],//4
-            ['Descripcion' => 'Actinomyces SPP'],//5
+            ['Descripcion' => 'Ninguno'],//1
+            ['Descripcion' => 'Candida SPP'],//2
+            ['Descripcion' => 'Herpes Virus'],//3
+            ['Descripcion' => 'Trichomona Vaginalis'],//4
+            ['Descripcion' => 'Cambios en la flora sugestivos de vaginosis bacteriana'],//5
+            ['Descripcion' => 'Actinomyces SPP'],//6
         ]);
     }
 

@@ -139,12 +139,14 @@ export default {
             if (item.EstadoPro !== 1 || item.IdTipoSolicitud === 3) {
                 return false;
             }
-
-            if ([4, 5].includes(item.IdTipoSolicitud)) {
+            if ([1, 4].includes(item.IdTipoSolicitud)) {
+                return item.detallesSub.UsuarioTejido == null;
+            }
+            if ([3, 5].includes(item.IdTipoSolicitud)) {
                 return item.detallesSub.UsuarioColoracion == null;
             }
 
-            if ([1, 2, 6].includes(item.IdTipoSolicitud)) {
+            if ([2, 6].includes(item.IdTipoSolicitud)) {
                 return item.detallesSub.UsuarioCorte == null;
             }
 

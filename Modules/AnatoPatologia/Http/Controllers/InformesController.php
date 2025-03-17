@@ -228,6 +228,8 @@ class InformesController extends Controller
             'solicitudes.usuario',
             'solicitudes.solicitudAnato',
             'informeMacro',
+            'subprocesos.usuarioTejido',
+            'subprocesos.usuarioInclusion',
             'subprocesos.usuarioCorte',
             'subprocesos.usuarioColor',
             'subprocesos.usuarioLamina',

@@ -35,7 +35,48 @@ class SubprocesosRequest extends FormRequest
         // Reglas condicionales según el tipo de informe
         $tipoSolicitud = $this->input('IdTipoSolicitud');
 
-        if (in_array($tipoSolicitud, [1, 2, 6])) {
+        if (in_array($tipoSolicitud, [1, 4])) {
+            // Reglas para DetalleCervical
+            $rules['detallesSub.Tejido'] = [
+                'required',
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+            $rules['detallesSub.Inclusion'] = [
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+            $rules['detallesSub.Corte'] = [
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+            $rules['detallesSub.Coloracion'] = [
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+            
+            $rules['detallesSub.Lamina'] = [
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && $value !== true) {
+                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
+                    }
+                },
+            ];
+        }
+
+        if (in_array($tipoSolicitud, [2, 6])) {
             // Reglas para DetalleCervical
             $rules['detallesSub.Corte'] = [
                 'required',
@@ -62,30 +103,12 @@ class SubprocesosRequest extends FormRequest
             ];
         }
 
-        if (in_array($tipoSolicitud, [4, 5])) {
+        if (in_array($tipoSolicitud, [3, 5])) {
             // Reglas para DetalleCervical
             $rules['detallesSub.Coloracion'] = [
                 'required',
                 function ($attribute, $value, $fail) {
                     if ($value !== null && $value !== true ) {
-                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
-                    }
-                },
-            ];
-            $rules['detallesSub.Lamina'] = [
-                function ($attribute, $value, $fail) {
-                    if ($value !== null && $value !== true) {
-                        $fail('El campo ' . $attribute . ' solo puede ser null o true.');
-                    }
-                },
-            ];
-        }
-        if (in_array($tipoSolicitud, [3])) {
-            // Reglas para DetalleCervical
-            $rules['detallesSub.Coloracion'] = [
-                'required',
-                function ($attribute, $value, $fail) {
-                    if ($value !== null && $value !== true) {
                         $fail('El campo ' . $attribute . ' solo puede ser null o true.');
                     }
                 },

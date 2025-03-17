@@ -17,6 +17,12 @@ class CreateAnatoSubprocesosTable extends Migration
         Schema::connection('sigh')->create('AnatoSubprocesos', function (Blueprint $table) {
             $table->id('IdSubproceso');
             $table->unsignedBigInteger('IdInforme')->nullable();
+            $table->boolean('Tejido')->nullable();
+            $table->integer('UsuarioTejido')->nullable();
+            $table->dateTime('FechaTejido')->nullable();
+            $table->boolean('Inclusion')->nullable();
+            $table->integer('UsuarioInclusion')->nullable();
+            $table->dateTime('FechaInclusion')->nullable();
             $table->boolean('Corte')->nullable();
             $table->integer('UsuarioCorte')->nullable();
             $table->dateTime('FechaCorte')->nullable();

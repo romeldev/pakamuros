@@ -10,6 +10,9 @@ use Modules\AnatoPatologia\Http\Requests\MicroscopiaRequest;
 use Modules\AnatoPatologia\Http\Requests\SubprocesosRequest;
 use Modules\AnatoPatologia\Http\Resources\InformesResource;
 use Modules\AnatoPatologia\Http\Resources\SubprocesosResource;
+use Modules\AnatoPatologia\Models\DetalleCervicalCambiosCel;
+use Modules\AnatoPatologia\Models\DetalleCervicalInforme;
+use Modules\AnatoPatologia\Models\DetalleCervicalOrganismo;
 use Modules\AnatoPatologia\Models\Informes;
 use Modules\AnatoPatologia\Models\InformesMacro;
 use Modules\AnatoPatologia\Models\InformesMicro;
@@ -53,7 +56,7 @@ class MicroscopiaController extends Controller
             $microscopia->IdTipoSolicitud = $request->input('IdTipoSolicitud');
 
             // Si el informe es de tipo 1, 2, 3, 4, 5 o 6, actualizar detallesMicro
-            if (in_array($microscopia->IdTipoSolicitud, [1, 2, 3, 4, 5, 6])) {
+            if (in_array($microscopia->IdTipoSolicitud, [1, 2, 4, 5, 6])) {
                 $detallesMicro = $request->input('detallesMicro', []); // Usar un array vacío como valor predeterminado
 
                 // Buscar el registro de detallesMicro existente
@@ -84,9 +87,106 @@ class MicroscopiaController extends Controller
                     }
                 }
             }
+            // Si el informe es de tipo 3, actualizar los detallesCervico en DetalleCervical
+            if (in_array($microscopia->IdTipoSolicitud, [3])) {
+                $detallesCervico = $request->input('detallesCervico', []); // Usar un array vacío como valor predeterminado
+            
+                // Buscar o crear el registro en DetalleCervicalInforme
+                $detallesCervicoModel = DetalleCervicalInforme::where('IdInforme', $microscopia->IdInforme)->first();
+            
+                if ($detallesCervicoModel) {
+                    // Actualizar detallesCervico existentes
+                    $detallesCervicoModel->update([
+                        'IdAnatoMetodoEvaluacion' => $detallesCervico['IdAnatoMetodoEvaluacion'] ?? null,
+                        'OrigenMuestra' => $detallesCervico['OrigenMuestra'] ?? null,
+                        'CalidadMuestra' => $detallesCervico['CalidadMuestra'] ?? null,
+                        'MotivoSatis' => $detallesCervico['MotivoSatis'] ?? null,
+                        'ComponenteEndo' => $detallesCervico['ComponenteEndo'] ?? null,
+                        'IdAnatoAnormalidades' => $detallesCervico['IdAnatoAnormalidades'] ?? null,
+                        'OtrosHallazgos' => $detallesCervico['OtrosHallazgos'] ?? null,
+                    ]);
+            
+                    // Si CalidadMuestra es 0, eliminar organismos y cambios celulares
+                    if ($detallesCervico['CalidadMuestra'] == 0) {
+                        // Eliminar organismos relacionados
+                        $detallesCervicoModel->detalleOrganismos()->delete();
+            
+                        // Eliminar cambios celulares relacionados
+                        $detallesCervicoModel->detallesCambiosCel()->delete();
+            
+                        // Establecer campos relacionados como nulos
+                        $detallesCervicoModel->update([
+                            'IdAnatoAnormalidades' => null,
+                            'OtrosHallazgos' => null,
+                        ]);
+                    } else {
+                        // Si CalidadMuestra es 1, manejar organismos y cambios celulares
+                        if (isset($detallesCervico['IdAnatoOrganismos']) && is_array($detallesCervico['IdAnatoOrganismos'])) {
+                            // Eliminar los organismos antiguos
+                            $detallesCervicoModel->detalleOrganismos()->delete();
+            
+                            // Insertar los nuevos organismos
+                            foreach ($detallesCervico['IdAnatoOrganismos'] as $organismo) {
+                                DetalleCervicalOrganismo::create([
+                                    'IdCervicalInforme' => $detallesCervicoModel->IdCervicalInforme,
+                                    'IdAnatoOrganismos' => $organismo,
+                                ]);
+                            }
+                        }
+            
+                        if (isset($detallesCervico['IdAnatoCambiosCelulares']) && is_array($detallesCervico['IdAnatoCambiosCelulares'])) {
+                            // Eliminar los cambios celulares antiguos
+                            $detallesCervicoModel->detallesCambiosCel()->delete();
+            
+                            // Insertar los nuevos cambios celulares
+                            foreach ($detallesCervico['IdAnatoCambiosCelulares'] as $cambioCel) {
+                                DetalleCervicalCambiosCel::create([
+                                    'IdCervicalInforme' => $detallesCervicoModel->IdCervicalInforme,
+                                    'IdAnatoCambiosCelulares' => $cambioCel,
+                                ]);
+                            }
+                        }
+                    }
+                } else {
+                    // Crear un nuevo registro si no existe
+                    $detallesCervicoModel = DetalleCervicalInforme::create([
+                        'IdInforme' => $microscopia->IdInforme,
+                        'IdAnatoMetodoEvaluacion' => $detallesCervico['IdAnatoMetodoEvaluacion'] ?? null,
+                        'OrigenMuestra' => $detallesCervico['OrigenMuestra'] ?? null,
+                        'CalidadMuestra' => $detallesCervico['CalidadMuestra'] ?? null,
+                        'MotivoSatis' => $detallesCervico['MotivoSatis'] ?? null,
+                        'ComponenteEndo' => $detallesCervico['ComponenteEndo'] ?? null,
+                        'IdAnatoAnormalidades' => $detallesCervico['IdAnatoAnormalidades'] ?? null,
+                        'OtrosHallazgos' => $detallesCervico['OtrosHallazgos'] ?? null,
+                        'FechaRegistro' => now()->format('Y-m-d H:i'), // Fecha actual en formato 'YYYY-MM-DD HH:MM'
+                        'IdUsuario' => auth()->id(), // ID del usuario autenticado
+                    ]);
+            
+                    // Si CalidadMuestra es 1, manejar organismos y cambios celulares
+                    if ($detallesCervico['CalidadMuestra'] == 1) {
+                        if (isset($detallesCervico['IdAnatoOrganismos']) && is_array($detallesCervico['IdAnatoOrganismos'])) {
+                            foreach ($detallesCervico['IdAnatoOrganismos'] as $organismo) {
+                                DetalleCervicalOrganismo::create([
+                                    'IdCervicalInforme' => $detallesCervicoModel->IdCervicalInforme,
+                                    'IdAnatoOrganismos' => $organismo,
+                                ]);
+                            }
+                        }
+            
+                        if (isset($detallesCervico['IdAnatoCambiosCelulares']) && is_array($detallesCervico['IdAnatoCambiosCelulares'])) {
+                            foreach ($detallesCervico['IdAnatoCambiosCelulares'] as $cambioCel) {
+                                DetalleCervicalCambiosCel::create([
+                                    'IdCervicalInforme' => $detallesCervicoModel->IdCervicalInforme,
+                                    'IdAnatoCambiosCelulares' => $cambioCel,
+                                ]);
+                            }
+                        }
+                    }
+                }
+            }
 
             DB::connection('sigh')->commit();
-            $microscopia->load('informeMicro'); // Cargar la relación informeMicro para la respuesta
+            $microscopia->load(['informeMicro', 'informeCervico']); // Cargar la relación informeMicro para la respuesta
             return response()->json([
                 'message' => 'Informe actualizado con éxito',
                 'data' => new InformesResource($microscopia),
@@ -139,7 +239,7 @@ class MicroscopiaController extends Controller
             // logger('IdTipoSolicitud:', ['IdTipoSolicitud' => $tipoSoli]); // Depuración
 
             // Eliminar detalles relacionados según el tipo de solicitud
-            if (in_array($tipoSoli, [1, 2, 3, 4, 5, 6])) {
+            if (in_array($tipoSoli, [1, 2, 4, 5, 6])) {
                 // Verificar si existe el informeMicro
                 if ($microscopia->informeMicro) {
                     // Eliminar los detalles relacionados (diagnosticosInf)
@@ -147,6 +247,19 @@ class MicroscopiaController extends Controller
     
                     // Eliminar el detalle de Cada informe en microscopia
                     $microscopia->informeMicro->delete();
+                }
+            }
+            // Eliminar detalles relacionados según el tipo de solicitud
+            if (in_array($tipoSoli, [3])) {
+                // Verificar si existe el informeCervico
+                if ($microscopia->informeCervico) {
+                    // Eliminar los detalles relacionados (detalleOrganismos)
+                    $microscopia->informeCervico->detalleOrganismos()->delete();
+                    // Eliminar los detalles relacionados (detallesCambiosCel)
+                    $microscopia->informeCervico->detallesCambiosCel()->delete();
+    
+                    // Eliminar el detalle de Cada informe en microscopia
+                    $microscopia->informeCervico->delete();
                 }
             }
 

@@ -7,7 +7,7 @@
         :loading="loadingMeta"
         :fullscreen="$vuetify.breakpoint.xsOnly"
     >
-        <v-card outlined>
+        <v-card outlined :loading="loadingMeta">
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}&nbsp;
@@ -24,52 +24,14 @@
                             <div class="alert alert-info text-center">
                                 <h5 class="mb-0">
                                     {{form.nombreSolicitud}} 
-                                    <v-btn v-if="this.form.IdTipoSolicitud == 3" icon small @click="openDialog()" 
+                                    <!-- <v-btn v-if="this.form.IdTipoSolicitud == 3" icon small @click="openDialog()" 
                                     title="VER PROCESAMIENTO">
                                         <v-icon color="success">mdi-eye</v-icon>
-                                        <!--v-icon left>mdi-history</v-icon-->
-                                    </v-btn>
+                                        <v-icon left>mdi-history</v-icon
+                                    </v-btn> -->
                                 </h5>
                             </div>
                     </v-col>
-                    <v-dialog v-model="dialogDiag" width="600" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
-                        <v-card outlined>
-                            <v-card-title>
-                                <v-icon left>mdi-loupe</v-icon>
-                                DIAGNÓSTICO
-                                <v-spacer></v-spacer>
-                                <v-btn dark fab x-small color="error" @click="dialogDiag = false">
-                                    <v-icon>mdi-close</v-icon>
-                                </v-btn>
-                            </v-card-title>
-                            <v-divider class="ma-0"></v-divider>
-                            <v-card-text class="pt-3">
-                                <v-row>
-                                    <v-col cols="12">
-                                        <Diagnosticos
-                                            :form="form.detallesMicro"
-                                            formKey="Diagnosticos"
-                                            :readonly="readonly || this.form.IdTipoSolicitud == 3"
-                                        />
-                                        <div class="red--text text-caption ml-3"
-                                            v-if="form.errors.has('detallesMicro.Diagnosticos')"
-                                            v-html="form.errors.get('detallesMicro.Diagnosticos')"
-                                        ></div>
-                                    </v-col>
-                                    <!-- Descripción Microscópica -->
-                                    <v-col cols="12" sm="12">
-                                        <v-textarea dense outlined rows="1" label="Descripción Microscópica"
-                                            v-model="form.detallesMicro.Descripcion" hide-details="auto"
-                                            :error="form.errors.has('detallesMicro.Descripcion')" auto-grow
-                                            :error-messages="form.errors.get('detallesMicro.Descripcion')"
-                                            :readonly="readonly || this.form.IdTipoSolicitud == 3"
-                                            :clearable="clearable && this.form.IdTipoSolicitud != 3"
-                                        ></v-textarea>
-                                    </v-col>
-                                </v-row>
-                            </v-card-text>
-                        </v-card>
-                    </v-dialog>
                     <template v-if="[1, 2, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
                         <v-col cols="12">
                             <Diagnosticos
@@ -211,7 +173,7 @@
                             </v-card>
                         </v-col>
                         <!-- Interpretación -->
-                        <v-col cols="12">
+                        <v-col cols="12" v-if="form.detallesCervico.CalidadMuestra==1">
                             <v-card>
                                 <v-card-subtitle class="d-flex py-2">
                                     <v-icon left :size="20">mdi-account-file</v-icon>

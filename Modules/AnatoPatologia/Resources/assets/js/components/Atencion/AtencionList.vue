@@ -151,7 +151,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ATENCIONES - ANATOPATOLOGÍA',
+            title: 'ATENCIONES - ANATOMÍA PATOLÓGICA',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,

@@ -20,6 +20,15 @@ class Subprocesos extends ModelSIGH
     // Especificar los campos que se pueden asignar en masa
     protected $fillable = [
         'IdInforme',
+
+        'Tejido',
+        'UsuarioTejido',
+        'FechaTejido',
+
+        'Inclusion',
+        'UsuarioInclusion',
+        'FechaInclusion',
+
         'Corte',
         'UsuarioCorte',
         'FechaCorte',
@@ -27,9 +36,11 @@ class Subprocesos extends ModelSIGH
         'Coloracion',
         'UsuarioColoracion',
         'FechaColoracion',
+
         'Lamina',
         'UsuarioLamina',
         'FechaLamina',
+
         'Prelectura',
         'UsuarioPrelectura',
         'FechaPrelectura',
@@ -37,6 +48,10 @@ class Subprocesos extends ModelSIGH
 
     protected $casts = [
         'IdInforme' => 'integer',
+        'Tejido' => 'boolean',
+        'FechaTejido' => 'datetime',
+        'Inclusion' => 'boolean',
+        'FechaInclusion' => 'datetime',
         'Corte' => 'boolean',
         'FechaCorte' => 'datetime',
         'Coloracion' => 'boolean',
@@ -77,6 +92,14 @@ class Subprocesos extends ModelSIGH
     public function informes()
     {                                                   //actual            pk de la otra tabla
         return $this->belongsTo(Informes::class, 'IdInforme', 'IdInforme');
+    }
+    public function usuarioTejido()
+    {
+        return $this->belongsTo(Empleado::class, 'UsuarioTejido', 'IdEmpleado');  // Relación con el modelo Empleado
+    }
+    public function usuarioInclusion()
+    {
+        return $this->belongsTo(Empleado::class, 'UsuarioInclusion', 'IdEmpleado');  // Relación con el modelo Empleado
     }
     public function usuarioCorte()
     {
