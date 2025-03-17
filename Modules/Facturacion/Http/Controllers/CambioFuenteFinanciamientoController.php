@@ -6,9 +6,8 @@ use App\Services\Procedure;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\FacturacionServicioFinanciamiento;
-use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
-use CreateFacturacionBienesPagosView;
+use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +15,7 @@ use Modules\Caja\Models\FactBienPago;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Caja\Models\FactOrdenServicioPago;
 use Modules\Facturacion\Models\CatalogoServicioHosp;
+use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 use Modules\Facturacion\Models\OrdenServicio;
 use Modules\Facturacion\Models\PuntoCarga;
@@ -27,34 +27,53 @@ use Modules\Farmacia\Models\Venta;
 
 class CambioFuenteFinanciamientoController extends Controller
 {
-    
+    use ValidatesRequests;
 
     public function cambiarFinanciamiento(Request $request){
 
-        //dd($request->all());
-        $financiamientoNuevo = TipoFinanciamiento::find($request->fuenteFinanciamientoId);
+        $this->validate($request, [
+            'fuenteFinanciamientoId' => 'required',
+            'productoPlanId' => 'required',
+        ]);
 
-        $atencion       = $atencion = Atencion::with(['tipoFinanciamiento'])->where('IdCuentaAtencion',$request->cuenta)->first();
-        $financiamiento = $atencion->tipoFinanciamiento;
-        dd($financiamiento);
-        $this->recalculoServicio($atencion, $financiamientoNuevo, $request->productoPlanId);
-        $this->recalculoFarmacia($atencion, $financiamientoNuevo, $request->productoPlanId);
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $financiamientoNuevo = TipoFinanciamiento::find($request->productoPlanId);
 
-        $atencion->IdFormaPago = $financiamientoNuevo->IdTipoFinanciamiento;
-        $atencion->idFuenteFinanciamiento = $request->productoPlanId;
-        $atencion->save();
+            $atencion       = $atencion = Atencion::with(['tipoFinanciamiento'])->where('IdCuentaAtencion',$request->cuenta)->first();
+            $tipoFinanciamientoAnterior = $atencion->TipoFinanciamiento;
+            
+            if($atencion->IdFormaPago == $request->productoPlanId && $atencion->idFuenteFinanciamiento == $request->fuenteFinanciamientoId){
+                return response()->json(['status' => 'ERROR', "message" => 'La nueva Fuente de Financiamiento debe ser diferente a la actual']);
+            }
 
+            $this->recalculoServicio($atencion, $financiamientoNuevo, $request->fuenteFinanciamientoId);
+            $this->recalculoFarmacia($atencion, $financiamientoNuevo, $request->fuenteFinanciamientoId);
+            $atencion->IdFormaPago = $financiamientoNuevo->IdTipoFinanciamiento;
+            $atencion->idFuenteFinanciamiento = $request->fuenteFinanciamientoId;
+            $atencion->save();
+            UtilAltaAdministrativa::facturacionCuentasAtencionPtosEliminarXcuenta($atencion->IdCuentaAtencion);
+            UtilAltaAdministrativa::actualizarPuntosCarga($atencion->IdCuentaAtencion);
+            $message = "Cta: ".$atencion->IdCuentaAtencion."  Nuev: ".$financiamientoNuevo->Descripcion." Ant: ".$tipoFinanciamientoAnterior->Descripcion;                                 
+            Auditoria::AgregarV( auth()->id(), Auditoria::AGREGAR, $atencion->IdCuentaAtencion, 'Recalculó Cta', 613, deviceName(), $message);
 
+            DB::connection('sigh')->commit();
+            return response()->json(['status' => 'OK']);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e, 500);
+        }
+        
     }
 
-    public function recalculoServicio($atencion, $financiamientoNuevo, $idFuenteFinanciamiento){ //  POR TERMINAR
+    public function recalculoServicio($atencion, $financiamientoNuevo, $idFuenteFinanciamiento){
 
         $generaReciboPago = $financiamientoNuevo->GeneraPago == 1 ? true : false;
         $lbCreaCabeceraPagosParaSegurosQueNoCubre = $generaReciboPago;
         $nuevoPlanConPreciosAntPlan = false;
 
         
-        $master = collect(DB::connection('sigh')->select('EXEC FactOrdenServicioPagosPorIdCuentaAtencion ?', array($atencion->IdCuentaAtencion)));
+        $master = collect(Procedure::FactOrdenServicioPagosPorIdCuentaAtencion($atencion->IdCuentaAtencion)); //[FactOrdenServicio RIGHT OUTER JOIN FactOrdenServicioPagos]
 
         $ordenesPago= $master->filter(function ($item) {
             return $item->IdEstadoFacturacion <> "1";
@@ -63,36 +82,39 @@ class CambioFuenteFinanciamientoController extends Controller
         // Anula los Pagos Pendientes de Pagos -servicios
 
         $ordenesPagoPendiente = $master->filter(function ($item) {
-            return $item->IdEstadoFacturacion == "1";
+            return $item->IdEstadoFacturacion == EstadoFacturacion::ATENDIDO;
         })->values();
+
         $ordenesPagoIds = $ordenesPagoPendiente->pluck('idOrdenPago')->toArray();
         FactOrdenServicioPago::whereIn('idOrdenPago',$ordenesPagoIds)->update([
             'idComprobantePago'     => null,
             'idOrden'               => 0,
-            'IdEstadoFacturacion'   => 9,
+            'IdEstadoFacturacion'   => EstadoFacturacion::ANULADO,
 
-        ]); // no se esta guardando auditoria
+        ]);
 
         // Elimina datos de FINANCIAMIENTOS - servicios
 
-        $dataOrigen = collect(DB::connection('sigh')->select('EXEC FactOrdenServicioFiltraPorIdCuenta ?', array($atencion->IdCuentaAtencion)));
+        $dataOrigen = Procedure::FactOrdenServicioFiltraPorIdCuenta($atencion->IdCuentaAtencion); //[FactOrdenServicio RIGHT OUTER JOIN FacturacionServicioDespacho]
         $data = $dataOrigen->filter(function ($item) {
-            return $item->IdEstadoFacturacion == "1"; //atendido
+            return $item->IdEstadoFacturacion == EstadoFacturacion::ATENDIDO;
         })->values();
 
         $idOrdexAux = null;
         foreach ($data as $orden) {
             $idOrden = $orden->IdOrden;
             if($idOrdexAux != $idOrden){
-                $factServFinan = FacturacionServicioFinanciamiento::where('idOrden',$idOrden)->get(); // agregar auditoria
-                Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $idOrden, $factServFinan->getTable(), deviceName(), $factServFinan->toArray());
-                $factServFinan->delete();
+                $factServFinan = FacturacionServicioFinanciamiento::where('idOrden',$idOrden);//->get(); // agregar auditoria
+                if($factServFinan->exists()){ // add
+                    Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $idOrden, 'FacturacionServicioFinanciamientos'/*$factServFinan->getTable()*/, deviceName(), $factServFinan->get()->toArray());
+                    $factServFinan->delete();
+                }  
             }
 
-            if (!$generaReciboPago) {
-                $result = DB::connection('sigh')->select('EXEC FactCatalogoServiciosSeleccionarPorIdYtipoFinanciamiento ?', array($orden->IdProducto, $financiamientoNuevo->IdTipoFinanciamiento));
+            /*if (!$generaReciboPago) { // a tener en cuenta esto puede carmbiar la cabecera si genera pago 
+                $result = Procedure::FactCatalogoServiciosSeleccionarPorIdYtipoFinanciamiento($orden->IdProducto, $financiamientoNuevo->IdTipoFinanciamiento);
                 if(count($result)==0) $lbCreaCabeceraPagosParaSegurosQueNoCubre = true;
-            }
+            }*/
 
             $idOrdexAux = $idOrden;
         }
@@ -101,30 +123,31 @@ class CambioFuenteFinanciamientoController extends Controller
         
         $factOrdenServicio = OrdenServicio::with(['serviciosDespacho'])
                                             ->where('IdCuentaAtencion',$atencion->IdCuentaAtencion)
-                                            ->where('IdEstadoFacturacion',1)
+                                            ->where('IdEstadoFacturacion', EstadoFacturacion::ATENDIDO)
                                             ->get();
-        
+
         foreach ($factOrdenServicio as $key => $orden) {
             $idOrden = $orden->IdOrden;
-            $lbNuevo = false;
-            if(!$ordenesPago->contains('IdOrden',$idOrden)) $lbNuevo = true;
+            $exist = false;
+            if($ordenesPago->contains('IdOrden',$idOrden)) $exist = true;
 
-            if($lbNuevo){ // esa orden de pago ya fue pagada o anulada
+            if($exist){ // esa orden de pago ya fue pagada o anulada
                 continue;
             }else{
                 if($lbCreaCabeceraPagosParaSegurosQueNoCubre){
                     $ordenServicioPago = FactOrdenServicioPago::create([
                         'FechaCreacion'         => now(),
-                        'IdEstadoFacturacion'   => 1, //registrado
+                        'IdEstadoFacturacion'   => EstadoFacturacion::ATENDIDO,
                         'idOrden'               => $idOrden,
                         'IdUsuario'             => auth()->id(),
                         'ImporteExonerado'      => 0.00
 
                     ]);
-                } // no guarda auditoria
+                }
             }
 
             $detallePago = 0;
+
             foreach ($orden->serviciosDespacho as $key => $despacho) {
 
                 $creaDetallePagos = false;
@@ -152,6 +175,9 @@ class CambioFuenteFinanciamientoController extends Controller
                             'idOrden' => $idOrden
         
                         ]);
+                        /*$despacho->Precio = $precioUnitarioServicio;
+                        $despacho->Total = $despacho->Cantidad * $precioUnitarioServicio;
+                        $despacho->save();*/
                         //exec AuditoriaAgregar @IdUsuarioAuditoria ,'A',@idOrden,'FacturacionServicioFinanciamientos'
                     }else $creaDetallePagos = true;
     
@@ -159,41 +185,45 @@ class CambioFuenteFinanciamientoController extends Controller
                 }
 
                 if($generaReciboPago || $creaDetallePagos){
-                
                     if($atencion->IdTipoFinanciamiento == 3 && $financiamientoNuevo->IdTipoFinanciamiento == 1 && $nuevoPlanConPreciosAntPlan){
                         // solo cuando es SOAT y pasa hacia PARTICULAR, -->solo si tiene el Check de "Pasa de Soat hacia PARTICULAR con Precios SOAT"
                         // '******toma precios SOAT
-                        $catSerHosp = self::catalogoServicioHosp($orden->IdProducto, $atencion->IdTipoFinanciamiento);
+                        $catSerHosp = self::catalogoServicioHosp($despacho->IdProducto, $atencion->IdTipoFinanciamiento);
                     }else{
-                        $catSerHosp = self::catalogoServicioHosp($orden->IdProducto, $financiamientoNuevo->IdTipoFinanciamiento);
+                        $catSerHosp = self::catalogoServicioHosp($despacho->IdProducto, $financiamientoNuevo->IdTipoFinanciamiento);
                     }
-    
+                    
                     if($catSerHosp){
     
                         $precioUnitario = $catSerHosp->PrecioUnitario;
                         if($precioUnitario > 0 && $orden->IdPuntoCarga == PuntoCarga::ADMISION_HOSP){
                             $precioUnitario = round($precioUnitario / 24, 4);
                         }
-    
+
                         ServicioPago::create([
-                            'Cantidad' => $orden->Cantidad,
-                            'idProducto' => $orden->IdProducto,
+                            'Cantidad' => $despacho->Cantidad,
+                            'idProducto' => $despacho->IdProducto,
                             'Precio' => $precioUnitario,
-                            'Total' => round($precioUnitario * $orden->Cantidad, 2),
+                            'Total' => round($precioUnitario * $despacho->Cantidad, 2),
                             'idOrdenPago' => $ordenServicioPago->idOrdenPago
     
                         ]); // no guarda auditoria
+
+                        /*$despacho->Precio = $precioUnitario;
+                        $despacho->Total = $despacho->Cantidad * $precioUnitario;
+                        $despacho->save();*/
     
                         $detallePago = $detallePago + 1;
     
                     }
+
                 }
 
             }
 
-            if( !$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago == 0){
+            /*if( !$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago == 0){
                 FactOrdenServicioPago::find($ordenServicioPago->idOrdenPago)->delete();
-            }
+            }*/
 
         }
 
@@ -211,69 +241,55 @@ class CambioFuenteFinanciamientoController extends Controller
         $farMovVentas =  Venta::with(['detalles','movimiento'])
                             ->where('idCuentaAtencion',$atencion->IdCuentaAtencion)
                             ->whereHas('movimiento', function($q){
-                                $q->where('idEstadoMovimiento',1);
+                                $q->where('idEstadoMovimiento',1); // 1 = activo, 0 = anulado
                             })
                             ->get();
-        
+
         foreach ($farMovVentas as $key => $venta) {
             
             $factOrdenBien = FactOrdenBien::where('MovNumero', $venta->movNumero)
                                                 ->where('MovTipo', $venta->movTipo)
-                                                ->first(); 
-            if(!$factOrdenBien){
-                $factOrdenBien =  new FactOrdenBien();
-                $factOrdenBien->idComprobantePago = 0;
-                $factOrdenBien->idOrden = 0;
-            }
+                                                ->first();
 
-            if($factOrdenBien->idComprobantePago > 0){
-                //$nuevo = true;
+            if(optional($factOrdenBien)->idComprobantePago > 0){
                 $ordenPagoMov[] =  $factOrdenBien->MovNumero;
-            }else{
-
-                $factOrdenBien->update([
-                    'MovNumero' => "",
-                    'idEstadoFacturacion' => 9 //anulado
-                ]);
             }
-
             FacturacionBienFinanciamiento::where('MovNumero',$venta->movNumero)
                                             ->where('MovTipo',$venta->movTipo)
                                             ->delete();
             
-            foreach ($venta->Detalles as $key => $detalle) {
+            /*foreach ($venta->Detalles as $key => $detalle) {
                 if(!$generaReciboPago){
                     $catalogoBien = self::catalogoBienHosp($detalle->idProducto, $financiamientoNuevo->IdTipoFinanciamiento);
                     if(!$catalogoBien) $lbCreaCabeceraPagosParaSegurosQueNoCubre = true;
                 }
-            }
+            }*/
 
                                         
         }
-
-        // Agrega nuevos Pagos y Financiamientos -farmacia
-
+       
         foreach ($farMovVentas as $key => $venta) {
-            $lbNuevo = false;
-            if(!in_array($venta->MovNumero,$ordenPagoMov)) $lbNuevo = true;
+            $exist = false;
+            if(in_array($venta->movNumero,$ordenPagoMov)) $exist = true;
 
-            if($lbNuevo){ // esa orden de pago ya fue pagada o anulada
+            if($exist){ // esa orden de pago ya fue pagada o anulada
                 continue;
             }else{
                 if($lbCreaCabeceraPagosParaSegurosQueNoCubre){
                     $ordenBien = FactOrdenBien::create([
                         'FechaCreacion'         => now(),
                         'idCuentaAtencion'      => $atencion->IdCuentaAtencion,
-                        'idEstadoFacturacion'   => 1,
+                        'idEstadoFacturacion'   => EstadoFacturacion::ATENDIDO,
                         'IdPaciente'            => $venta->idPaciente,
-                        'idPreventa'            => 0,
-                        'idPuntoCarga'          => 5,
+                        'idPreventa'            => null,
+                        'idPuntoCarga'          => PuntoCarga::FARMACIA,
                         'idUsuario'             => userId(),
                         'MovNumero'             => $venta->movNumero,
-                        'MovTipo'               => $venta->movTipo
+                        'MovTipo'               => $venta->movTipo,
+                        'ImporteExonerado'      => 0,
 
                     ]);
-                } // no guarda auditoria
+                }
             }
 
             $detallePago = 0;
@@ -303,7 +319,7 @@ class CambioFuenteFinanciamientoController extends Controller
                             'MovTipo' => $venta->movTipo,
 
                         ]);
-                    }else $creaDetallePagos = true;
+                    }else $creaDetallePagos = true; // EVALUAR
                 }
 
                 if($generaReciboPago || $creaDetallePagos){
@@ -318,14 +334,14 @@ class CambioFuenteFinanciamientoController extends Controller
                             'IdOrden' => $ordenBien->idOrden
 
                         ]);
-                    }else $detallePago = $detallePago + 1;
+                    }else $detallePago = $detallePago + 1; // EVALUAR
                 }
                 
             }
 
-            if(!$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago > 0){
+            /*if(!$generaReciboPago && $lbCreaCabeceraPagosParaSegurosQueNoCubre && $detallePago > 0){ // EVALUAR
                 FactOrdenBien::find($ordenBien->idOrden)->delete();
-            }
+            }*/
         }
 
     }
