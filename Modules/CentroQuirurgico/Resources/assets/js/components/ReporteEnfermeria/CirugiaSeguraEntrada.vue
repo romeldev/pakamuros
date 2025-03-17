@@ -1,469 +1,237 @@
 <template>
     <v-row no-gutters>
-        <!-- <v-col cols="12">
-            <v-checkbox dense
-                label="Se ha confirmado en el paciente: Nombre, Procedimiento a realiza y Concentimiento informado"
-                hide-details="auto"
-                class="custom-checkbox"
-                v-model="form.entrada_1"
-            ></v-checkbox>
-        </v-col> -->
         <v-col cols="12">
-            <span > Se ha confirmado en el paciente: </span>
-        </v-col> 
-        <v-row>
-            <v-col cols="6">
-                <span >Nombre</span>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="Sí"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_2"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="No"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_3"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="4">
-                <v-checkbox
-                    dense
-                    label="No Aplica"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_4"
-                ></v-checkbox>
-            </v-col>
-        </v-row>
-        <v-row>
-            <v-col cols="6">
-                <span >Procedimiento a realizar</span>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="Sí"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_2"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="No"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_3"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="4">
-                <v-checkbox
-                    dense
-                    label="No Aplica"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_4"
-                ></v-checkbox>
-            </v-col>
-        </v-row>
-        <v-row>
-            <v-col cols="6">
-                <span >Consentimiento informado</span>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="Sí"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_2"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="No"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_3"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="4">
-                <v-checkbox
-                    dense
-                    label="No Aplica"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_4"
-                ></v-checkbox>
-            </v-col>
-        </v-row>
-        <v-col cols="6" >
-            </v-col>
-            <v-col cols="6" class="d-flex justify-end" >
-                <v-textarea dense outlined rows="1"  
-                v-model="form.entrada_6" hide-details="auto"
-                :error="form.errors.has('entrada_6')"
-                :error-messages="form.errors.get('entrada_6')">
-                    <template v-slot:label>
-                        <span >Observaciones</span>
-                    </template>
-                </v-textarea>
-            </v-col>
-        
-        <v-col cols="12">
-            <v-divider class="my-2"></v-divider>
-                <span > Se ha marcado la zona a ser operada: </span>
-        </v-col> 
-        <v-row>
-            <v-col cols="6">
-               
-                <span >No se aplica</span>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="Sí"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_3"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="No"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_3"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="4">
-                <v-checkbox
-                    dense
-                    label="No Aplica"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_3"
-                ></v-checkbox>
-            </v-col>
-        </v-row>
-
-        <v-row>
-            <v-col cols="6">
-                <span >Se ha completado la revisión de seguridad de la anestesia </span>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="Sí"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_4"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="No"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_4"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="4">
-                <v-checkbox
-                    dense
-                    label="No Aplica"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_4"
-                ></v-checkbox>
-            </v-col>
-        </v-row>
-        <v-row>
-            <v-col cols="6">
-                <span >Oxímetro colocado en el paciente y funcionando </span>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="Sí"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_5"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="1">
-                <v-checkbox
-                    dense
-                    label="No"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_5"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="4">
-                <v-checkbox
-                    dense
-                    label="No Aplica"
-                    hide-details="auto"
-                    class="custom-checkbox"
-                    v-model="form.entrada_5"
-                ></v-checkbox>
-            </v-col>
-        </v-row>
-        <v-col cols="6" >
-            </v-col>
-            <v-col cols="6" class="d-flex justify-end" >
-                <v-textarea dense outlined rows="1"  
-                v-model="form.entrada_6" hide-details="auto"
-                :error="form.errors.has('entrada_6')"
-                :error-messages="form.errors.get('entrada_6')">
-                    <template v-slot:label>
-                        <span >Observaciones</span>
-                    </template>
-                </v-textarea>
-            </v-col>
-
-        <!-- <v-col cols="12">
-            <v-divider class="my-2"></v-divider>
-            <v-checkbox dense
-                label="Se ha marcado la zona a ser operada"
-                hide-details="auto"
-                class="custom-checkbox"
-                v-model="form.entrada_2"
-            ></v-checkbox>
+            <span>Se ha confirmado en el paciente:</span>
         </v-col>
-        <v-col cols="12">
-            <v-checkbox dense
-                label="No se aplica"
-                hide-details="auto"
-                class="custom-checkbox"
-                v-model="form.entrada_3"
-            ></v-checkbox>
-        </v-col>
-        <v-col cols="12">
-            <v-checkbox dense
-                label="Se ha completado la revisión de seguridad de la anestesia"
-                hide-details="auto"
-                class="custom-checkbox"
-                v-model="form.entrada_4"
-            ></v-checkbox>
-        </v-col>
-        <v-col cols="12">
-            <v-checkbox dense
-                label="Oxímetro colocado en el paciente y funcionando"
-                hide-details="auto"
-                class="custom-checkbox"
-                v-model="form.entrada_5"
-            ></v-checkbox>
-        </v-col> -->
 
-        <v-col cols="12">
-            <v-divider class="my-2"></v-divider>
-            <span >
-                Si sabe si el paciente tiene:
-            </span>
-        </v-col> 
-        <v-col cols="12">
-            <span >
-                Alérgias conocida?
-            </span>
-        </v-col> 
-        <v-row>
-            <v-col cols="3">
-                <v-checkbox
-                    dense
-                    label="Sí"
-                    hide-details="auto"
-                    
-                    v-model="form.entrada_6"
-                ></v-checkbox>
-            </v-col>
-            <v-col cols="3">
-                <v-checkbox
-                    dense
-                    label="No"
-                    hide-details="auto"
-                   
-                    v-model="form.entrada_6"
-                ></v-checkbox>
+
+        <!--    <v-row v-for="(item, index) in entradaItems" :key="index">
+            <v-col cols="6">
+                <span>{{ item.Descripcion }}</span>
             </v-col>
             <v-col cols="6">
-                <v-textarea dense outlined rows="1" 
-                v-model="form.entrada_6" hide-details="auto"
-                :error="form.errors.has('entrada_6')"
-                :error-messages="form.errors.get('entrada_6')">
-                    <template v-slot:label>
-                        <span style="color: red;">escribir, si es sí</span>
-                    </template>
-                </v-textarea>
-                 
+                <v-radio-group v-model="form[item.IdItem]" row @change="emitirItems">
+                    <v-radio label="Sí" value="SI"></v-radio>
+                    <v-radio label="No" value="NO"></v-radio>
+                    <v-radio label="No Aplica" value="NO_APLICA"></v-radio>
+                </v-radio-group>
             </v-col>
         </v-row>
+
         <v-col cols="12">
-            <span >
-                Dificultad en la vía respiratoria riesgo de asipración
-            </span>
-        </v-col> 
-        <v-row>
-            <v-col cols="12">
-                <v-checkbox
-                    dense
-                    label="No"
-                    hide-details="auto"
-                    v-model="form.entrada_7"
-                ></v-checkbox>
-                <v-checkbox
-                    dense
-                    label="Si y equipamiento/ asistencia disponible"
-                    hide-details="auto"
-                    v-model="form.entrada_7"
-                ></v-checkbox>
+            <v-textarea dense outlined rows="1" v-model="form.entrada_observaciones" hide-details="auto"
+                @input="emitirItems" :error="form.errors.has('entrada_observaciones')"
+                :error-messages="form.errors.get('entrada_observaciones')">
+                <template v-slot:label>
+                    <span>Observaciones</span>
+                </template>
+</v-textarea>
+</v-col> -->
+        <v-row v-for="(item, index) in entradaItems" :key="index">
+            <v-col cols="6">
+                <span>{{ item.Descripcion }}</span>
             </v-col>
-          
+            <v-col cols="6">
+                <v-radio-group v-model="form[item.IdItem]" row @change="emitirItems">
+                    <!-- Cambiar el label del radio "Sí" para los items 8 y 9   Sí y equipamiento/ asistencia disponible-->
+                    <v-radio :label="item.IdItem === 'entrada_8'
+                        ? 'Sí y equipamiento/ asistencia disponible'
+                        : item.IdItem === 'entrada_9'
+                            ? 'Sí y tiene una vía EV y reemplazo planificado'
+                            : 'Sí'" value="SI">
+                    </v-radio>
+                    <v-radio label="No" value="NO"></v-radio>
+                    <!-- Ocultar "No Aplica" para entrada_7, entrada_8 y entrada_9 -->
+                    <v-radio v-if="!['entrada_7', 'entrada_8', 'entrada_9'].includes(item.IdItem)" label="No Aplica"
+                        value="NO_APLICA"></v-radio>
+                </v-radio-group>
+            </v-col>
+
+            <!-- Mostrar observaciones justo después de "Consentimiento informado" -->
+
+            <template v-if="item.IdItem === 'entrada_3'">
+
+                <v-col cols="12">
+                    <v-textarea dense outlined rows="1" v-model="form.entrada_observaciones" hide-details="auto"
+                        @input="emitirItems" :error="form.errors.has('entrada_observaciones')"
+                        :error-messages="form.errors.get('entrada_observaciones')">
+                        <template v-slot:label>
+                            <span>Observaciones</span>
+                        </template>
+                    </v-textarea>
+                </v-col>
+                <v-col cols="12">
+                    <v-divider></v-divider>
+                </v-col>
+            </template>
+            <!-- Mostrar observaciones después de "Oximetro colocado en el paciente y funcionando" -->
+            <template v-if="item.IdItem === 'entrada_6'">
+                <v-col cols="12">
+                    <v-textarea dense outlined rows="1" v-model="form.entrada_observaciones_2" hide-details="auto"
+                        @input="emitirItems" :error="form.errors.has('entrada_observaciones_2')"
+                        :error-messages="form.errors.get('entrada_observaciones_2')">
+                        <template v-slot:label>
+                            <span>Observaciones</span>
+                        </template>
+                    </v-textarea>
+                </v-col>
+                <v-col cols="12">
+                    <v-divider></v-divider>
+                </v-col>
+            </template>
+            <template v-if="item.IdItem === 'entrada_7'">
+                <v-col cols="12">
+                    <v-textarea dense outlined rows="1" v-model="form.entrada_observaciones_3" hide-details="auto"
+                        @input="emitirItems" :error="form.errors.has('entrada_observaciones_3')"
+                        :error-messages="form.errors.get('entrada_observaciones_3')">
+                        <template v-slot:label>
+                            <span>Observaciones</span>
+                        </template>
+                    </v-textarea>
+                </v-col>
+            </template>
+            <template v-if="item.IdItem === 'entrada_9'">
+                <v-col cols="12">
+                    <v-textarea dense outlined rows="1" v-model="form.entrada_observaciones_4" hide-details="auto"
+                        @input="emitirItems" :error="form.errors.has('entrada_observaciones_4')"
+                        :error-messages="form.errors.get('entrada_observaciones_4')">
+                        <template v-slot:label>
+                            <span>Observaciones</span>
+                        </template>
+                    </v-textarea>
+                </v-col>
+            </template>
         </v-row>
-   
-        <v-col cols="12">
-            <span >
-                Riesgo de pérdida de más de 500 ml de sangre (71/kg en niños)
-            </span>
-        </v-col> 
-        <v-row>
-            <v-col cols="12">
-                <v-checkbox
-                    dense
-                    label="No"
-                    hide-details="auto"
-                   
-                    v-model="form.entrada_8"
-                ></v-checkbox>
-                <v-checkbox
-                    dense
-                    label="Si y tiene una vía EV y reemplazo planificado"
-                    hide-details="auto"
-                  
-                    v-model="form.entrada_8"
-                ></v-checkbox>
-            </v-col>
-        </v-row>
-            <v-col cols="6" >
-            </v-col>
-            <v-col cols="6" class="d-flex justify-end" >
-                <v-textarea dense outlined rows="1"  
-                v-model="form.entrada_6" hide-details="auto"
-                :error="form.errors.has('entrada_6')"
-                :error-messages="form.errors.get('entrada_6')">
-                    <template v-slot:label>
-                        <span >Observaciones</span>
-                    </template>
-                </v-textarea>
-                 
-            </v-col>
-
-        <!-- <v-col cols="12">
-            <span class="custom-label">
-                Si sabe si el paciente tiene alérgias conocida?
-            </span> 
-            <v-radio-group row
-                v-model="form.entrada_6"
-                hide-details="auto"
-                style="margin-top: 0;"
-            >
-                <v-radio
-                    label="SI"
-                    value="SI"
-                    class="custom-radio"
-                ></v-radio>
-                <v-radio
-                    label="NO"
-                    value="NO"
-                    class="custom-radio"
-                ></v-radio>
-            </v-radio-group>
-        </v-col> -->
-
-        <!-- <v-col cols="12">
-            <span class="custom-label">
-                Dificultad en la vía respiratoria riesgo de aspiración
-            </span>
-            <v-radio-group row
-                v-model="form.entrada_7"
-                hide-details="auto"
-                style="margin-top: 0;"
-            >
-                <v-radio
-                    label="SI y equipamiento/asistencia disponible"
-                    value="SI"
-                    class="custom-radio"
-                ></v-radio>
-                <v-radio
-                    label="NO"
-                    value="NO"
-                    class="custom-radio"
-                ></v-radio>
-            </v-radio-group>
-        </v-col> -->
-
-        <!-- <v-col cols="12">
-            <span class="custom-label">
-                Riesgo de pérdida de mas de 500 ml de sangre (71/kg en niños)
-            </span>
-            <v-radio-group row
-                v-model="form.entrada_8"
-                hide-details="auto"
-                style="margin-top: 0;"
-            >
-                <v-radio dense
-                    label="SI y tiene una vía EV y reemplazo planificado"
-                    value="SI"
-                    class="custom-radio"
-                ></v-radio>
-                <v-radio
-                    label="NO"
-                    value="NO"
-                    class="custom-radio"
-                ></v-radio>
-            </v-radio-group>
-        </v-col> -->
     </v-row>
 </template>
 
 <script>
-
 export default {
     props: {
         form: {
             type: Object,
             required: true
         }
+    },
+    computed: {
+        entradaItems() {
+            return [
+                { IdItem: "entrada_1", Descripcion: "Nombre" },
+                { IdItem: "entrada_2", Descripcion: "Procedimiento a realizar" },
+                { IdItem: "entrada_3", Descripcion: "Consentimiento informado" },
+                { IdItem: "entrada_4", Descripcion: "Se ha marcado la zona a ser operada" },
+                { IdItem: "entrada_5", Descripcion: "Se ha completado la revisón de seguridad de la anestesia " },
+                { IdItem: "entrada_6", Descripcion: "Oximetro colocado en el paciente y funcionando " },
+                { IdItem: "entrada_7", Descripcion: "Si sabe si el paciente tiene: Alérgias conocida? " },
+                { IdItem: "entrada_8", Descripcion: "Dificultad en la vía respiratoria riesgo de aspiración?" },
+                { IdItem: "entrada_9", Descripcion: "Riesgo de pérdida de más de 500 ml de sangre (7/kg en niños) " },
+            ];
+        }
+    },
+    watch: {
+        form: {
+            deep: true,
+            handler(newForm) {
+                this.updateLocalForm(newForm);
+            }
+        }
+    },
+    methods: {
+        // updateLocalForm(newForm) {
+        //     this.entradaItems.forEach(item => {
+        //         this.$set(this.form, item.IdItem,
+        //             newForm.Items.find(i => i.IdItem === item.IdItem)?.Respuesta || "NO"
+        //         );
+        //     });
+
+        //     // Asegurar que Observaciones también se cargue
+        //     this.$set(this.form, "entrada_observaciones",
+        //         newForm.Items.find(i => i.IdItem === "entrada_observaciones")?.Respuesta || ""
+        //     );
+            
+        // },
+
+
+        // emitirItems() {
+        //     const items = this.entradaItems.map(item => ({
+        //         IdItem: item.IdItem,
+        //         Descripcion: item.Descripcion,
+        //         // Respuesta: this.form[item.IdItem] || "",
+        //         Respuesta: this.form[item.IdItem] || "NO",
+        //         Original: 1 // Agregar el campo 'Original'
+        //     }));
+
+        //     // Agregar Observaciones
+        //     items.push({
+        //         IdItem: "entrada_observaciones",
+        //         Descripcion: "Observaciones",
+        //         Respuesta: this.form.entrada_observaciones && this.form.entrada_observaciones.trim() !== ""
+        //             ? this.form.entrada_observaciones
+        //             // : "",
+        //             : "NO",
+        //         Original: 1
+        //     });
+
+        //     console.log("🚀 Items enviados desde Entrada:", items); // Depuración
+        //     this.$emit('updateItems', items);
+        // }
+        updateLocalForm(newForm) {
+            this.entradaItems.forEach(item => {
+                this.$set(this.form, item.IdItem,
+                    newForm.Items.find(i => i.IdItem === item.IdItem)?.Respuesta || "NO"
+                );
+            });
+
+            // Asegurar que ambas Observaciones también se carguen correctamente
+            this.$set(this.form, "entrada_observaciones",
+                newForm.Items.find(i => i.IdItem === "entrada_observaciones")?.Respuesta || ""
+            );
+
+            this.$set(this.form, "entrada_observaciones_2",
+                newForm.Items.find(i => i.IdItem === "entrada_observaciones_2")?.Respuesta || ""
+            );
+            this.$set(this.form, "entrada_observaciones_3",
+                newForm.Items.find(i => i.IdItem === "entrada_observaciones_3")?.Respuesta || ""
+            );
+            this.$set(this.form, "entrada_observaciones_4",
+                newForm.Items.find(i => i.IdItem === "entrada_observaciones_4")?.Respuesta || ""
+            );
+
+
+            console.log("✅ Formulario actualizado:", this.form);
+        },
+
+        emitirItems() {
+            const items = this.entradaItems.map(item => ({
+                IdItem: item.IdItem,
+                Descripcion: item.Descripcion,
+                Respuesta: this.form[item.IdItem] || "NO",
+                Original: 1 // Agregar el campo 'Original'
+            }));
+
+            // Agregar ambas Observaciones correctamente
+            const observaciones = [
+                { IdItem: "entrada_observaciones", Descripcion: "Observaciones (Consentimiento informado)", Valor: this.form.entrada_observaciones },
+                { IdItem: "entrada_observaciones_2", Descripcion: "Observaciones (Oximetro colocado en el paciente)", Valor: this.form.entrada_observaciones_2 },
+                { IdItem: "entrada_observaciones_3", Descripcion: "Observaciones (Oximetro colocado en el paciente)", Valor: this.form.entrada_observaciones_3 },
+                { IdItem: "entrada_observaciones_4", Descripcion: "Observaciones (Oximetro colocado en el paciente)", Valor: this.form.entrada_observaciones_4 }
+                
+
+            ];
+
+            observaciones.forEach(obs => {
+                items.push({
+                    IdItem: obs.IdItem,
+                    Descripcion: obs.Descripcion,
+                    Respuesta: obs.Valor && obs.Valor.trim() !== "" ? obs.Valor : "NO",
+                    Original: 1
+                });
+            });
+
+            console.log("🚀 Items enviados desde Entrada:", items); // Depuración
+            this.$emit('updateItems', items);
+        }
+
     }
 }
 </script>
-
-<style scoped>
-    .custom-checkbox >>> label {
-        margin-bottom: 0 !important;
-    }
-
-    .custom-radio >>> label {
-        margin-bottom: 0 !important;
-    }
-
-    .custom-label {
-        margin-left: 30px;
-        margin-top: 8px;
-        font-size: 16px;
-        display: block;
-    }
-</style>

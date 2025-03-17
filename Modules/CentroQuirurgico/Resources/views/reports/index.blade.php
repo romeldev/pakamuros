@@ -97,7 +97,7 @@
         <svg class="svg-sv">
             @foreach ($datasets as $dataset)
                 @if ($dataset['circle'])
-                    @include('enfermeria::reports.grafica-sv.circle', [
+                    @include('centroquirurgico::reports.grafica-sv.circle', [
                         'color' => $dataset['color'],
                         'x' => $dataset['center'][0],
                         'y' => $dataset['center'][1],
@@ -107,17 +107,17 @@
 
                 @if (count($dataset['data']))
                     @if($dataset['type']=='lineas')
-                        @include('enfermeria::reports.grafica-sv.polyline', [
+                        @include('centroquirurgico::reports.grafica-sv.polyline', [
                             'dataset' => $dataset,
                         ])
                     @endif
                     @if($dataset['type']=='lineas-temp')
-                        @include('enfermeria::reports.grafica-sv.polyline-temp', [
+                        @include('centroquirurgico::reports.grafica-sv.polyline-temp', [
                             'dataset' => $dataset,
                         ])
                     @endif
                     @if($dataset['type']=='barras')
-                        @include('enfermeria::reports.grafica-sv.barras', [
+                        @include('centroquirurgico::reports.grafica-sv.barras', [
                             'dataset' => $dataset,
                         ])
                     @endif
@@ -126,7 +126,7 @@
 
             @endforeach
 
-            @include('enfermeria::reports.grafica-sv.linea-control')
+            @include('centroquirurgico::reports.grafica-sv.linea-control')
         </svg>
 
         <table class="table ">
@@ -169,7 +169,7 @@
                 <td class="cell nb" colspan="3">
                     <img src="{{ $logoHospital }}" alt="hospital" width="100%">
                 </td>
-                <td class="cell nb title" colspan="15">HOJA GRÁFICA DE SIGNOS VITALES <br>DE ENFERMERIA</td>
+                <td class="cell nb title" colspan="15">HOJA GRÁFICA DE SIGNOS VITALES <br>DE CENTRO QUIRURGICO</td>
                 <td class="cell nb br" colspan="3" style="padding:1px">
                     <img src="{{ $logoRegion }}" alt="region" width="100%">
                 </td>
@@ -245,67 +245,7 @@
             <!-- break -->
             <tr><td colspan="30" class="cell-break"></td></tr>
             <!-- FECHA -->
-            <tr>
-                <td class="cell" colspan="9">Medicamentos</td>
-                <td class="cell" colspan="3">Dosis</td>
-                <td class="cell" colspan="3">Dosis</td>
-                <td class="cell" colspan="3">Dosis</td>
-                <td class="cell" colspan="3">Dosis</td>
-                <td class="cell" colspan="3">Dosis</td>
-                <td class="cell" colspan="3">Dosis</td>
-                <td class="cell" colspan="3">Dosis</td>
-            </tr>
-            <tr>
-                <td class="cell" colspan="9">FECHA</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(0)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(1)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(2)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(3)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(4)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(5)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(6)->format('d/m/Y') }}</td>
-            </tr>
-            <tr>
-                <td class="cell" colspan="9">Días de hospitalización</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-            </tr>
-            <tr>
-                <td class="cell" colspan="9">Días de menstruación</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-            </tr>
-            <tr>
-                <td class="cell" colspan="9">Operación realizada</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-            </tr>
-            <tr>
-                <td class="cell" colspan="9">Días post operación</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-            </tr>
-
+           
             <!-- SIGNOS -->
             <tr>
                 <td class="cell" colspan="3">PA</td>
@@ -2546,13 +2486,7 @@
             <!-- SATURACION -->
             <tr>
                 <td class="cell" colspan="9">Sat O2 (%)</td>
-                {{--<td class="cell" colspan="3">{{ $pesosTallas[0]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[1]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[2]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[3]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[4]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[5]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[6]['Sato2']?? null }}</td>--}}
+
                 @foreach(range(0, 20) as $index)
                     <td class="cell">{{ $sato[$index]['Sato2']}}</td>
                 @endforeach

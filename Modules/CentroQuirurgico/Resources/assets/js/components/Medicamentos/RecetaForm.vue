@@ -239,7 +239,7 @@ export default {
 
     mounted() {
         // Llamada a la API, pasando un objeto `item` con `IdRecetaGeneral`
-        const item = { IdRecetaGeneral: 115 };  // Solo un ejemplo
+        // const item = { IdRecetaGeneral: 4 };  // Solo un ejemplo
         this.fetchRecetaData(item);
     },
 
@@ -526,13 +526,13 @@ export default {
                     Detalles: Array.isArray(item.data) ? item.data : [], // Asignamos todas las recetas
                 });
             } 
-            // else {
-            //     console.log("SHOWVER")
-            //     this.form.fill({
-            //         ...item,
-            //         Detalles: Array.isArray(item.DetalleCabMed) ? item.DetalleCabMed : [], // Asignamos todas las recetas
-            //     });
-            // }
+            else {
+                console.log("SHOWVER")
+                this.form.fill({
+                    ...item,
+                    Detalles: Array.isArray(item.DetalleCabMed) ? item.DetalleCabMed : [], // Asignamos todas las recetas
+                });
+            }
 
 
             console.log(" Datos después de asignar a this.form:", this.form);

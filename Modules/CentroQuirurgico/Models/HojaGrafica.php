@@ -174,42 +174,7 @@ class HojaGrafica extends Atencion {
         $turnoFin = Turno::rangoPorTurno('N', $fecha)->Fin;
 
         $turnosProcesados = []; //
-        /*$tomasPorTurno = $data->filter(function($sv) use($turnoInicio, $turnoFin) {
-            return $sv->Fecha->gte($turnoInicio) && $sv->Fecha->lte($turnoFin);
-        })
-        ->sortBy('Fecha')
-        ->map(function($sv){
-
-            $turno = Turno::calculaTurnoPorFecha($sv->Fecha);
-
-            
-            $minutosTurno = $turno->Inicio->diffInMinutes($turno->Fin);
-            $minutosToma = $sv->Fecha->diffInMinutes($turno->Inicio);
-
-            $celda = $turno->Numero + $minutosToma/$minutosTurno;
-
-
-            $body = [
-                'Presion' => $sv->Presion,
-                'Temp' => $sv->Temp,
-                'Pulso' => $sv->Pulso,
-                'Sato2' => $sv->Sato2,
-                'Fc' => $sv->Fc,
-                'Fr' => $sv->Fr,
-                'Ps' => $sv->PresionSistolica,
-                'Pd' => $sv->PresionDiastolica,
-                'Fecha' => $sv->Fecha,
-                'Hora' => $sv->Fecha->format('H:i'),
-                'FechaHora' => $sv->Fecha->format('Y-m-d H:i'),
-
-                'MinutosTurno' => $minutosTurno,
-                'MinutosToma' => $minutosToma,
-                'NumeroTurno' => $turno->Numero,
-                'Celda' => $celda,
-            ];
-            
-            return $body;
-        })->toArray();*/
+ 
 
         $tomasPorTurno = $data->filter(function($sv) use($turnoInicio, $turnoFin) {
             return $sv->Fecha->gte($turnoInicio) && $sv->Fecha->lte($turnoFin);

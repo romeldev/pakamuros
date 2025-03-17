@@ -17,10 +17,10 @@
                                     disable-filtering disable-sort disable-pagination mobile-breakpoint="0">
                                     <template v-slot:[`item.Descripcion`]="{ item, index }">
                                         <input v-model="item.Descripcion" :class="{
-                                                'input-cell': true,
-                                                'input-invalid': form.errors.has(`Items.${index}.Descripcion`)
-                                            }" :title="form.errors.get(`Items.${index}.Descripcion`)"
-                                            :disabled="item.Original==1">
+                                            'input-cell': true,
+                                            'input-invalid': form.errors.has(`Items.${index}.Descripcion`)
+                                        }" :title="form.errors.get(`Items.${index}.Descripcion`)"
+                                            :disabled="item.Original == 1">
                                     </template>
                                     <template v-slot:[`item.si`]="{ item }">
                                         <v-checkbox dense :input-value="item.Respuesta === 'SI'"
@@ -34,13 +34,13 @@
                                     </template>
                                     <template v-slot:[`item.Observacion`]="{ item, index }">
                                         <input v-model="item.Observacion" :class="{
-                                                'input-cell': true,
-                                                'input-invalid': form.errors.has(`Items.${index}.Observacion`)
-                                            }" :title="form.errors.get(`Items.${index}.Observacion`)"
-                                            :disabled="item.Original==1">
+                                            'input-cell': true,
+                                            'input-invalid': form.errors.has(`Items.${index}.Observacion`)
+                                        }" :title="form.errors.get(`Items.${index}.Observacion`)"
+                                            :disabled="item.Original == 1">
                                     </template>
                                     <template v-slot:[`item.Delete`]="{ item, index }">
-                                        <v-icon v-if="item.Original==1">mdi-apps</v-icon>
+                                        <v-icon v-if="item.Original == 1">mdi-apps</v-icon>
                                         <v-btn icon small @click="removeItem(index)" color="error" v-else tabindex="-1">
                                             <v-icon>mdi-close</v-icon>
                                         </v-btn>
@@ -56,23 +56,27 @@
             </v-card-text>
             <v-card-actions>
                 <!-- <v-spacer /> -->
-                <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
-                    :disabled="loadingForm">Guardar</v-btn>
+                <v-btn text class="cqx" v-if="action == 'create'" @click="onSave()" :loading="saving">
+                    Guardar
+                </v-btn>
+
+                <!-- <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
+                    :disabled="loadingForm">Guardar</v-btn> -->
                 <!-- <v-btn text class="cqx" v-if="action=='create'" @click="onSubmit()" :loading="saving">
                     Generar
                 </v-btn> -->
-                <v-btn text class="success" v-if="action=='edit'" @click="onSubmit()" :loading="saving">
+                <v-btn text class="success" v-if="action == 'edit'" @click="onSave()" :loading="saving">
                     Modificar
                 </v-btn>
-                <v-btn text class="error" v-if="action=='delete'" @click="onSubmit()" :loading="saving">
-                    Eliminar
-                </v-btn>
+
             </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
 
 <script>
+import { mapState } from 'vuex'
+
 export default {
     props: {
         atencion: { type: Object, default: () => { } },
@@ -96,6 +100,7 @@ export default {
             form: new Form({
                 IdReporte: null,
                 IdProgramacion: null,
+                Tipo:null,
                 FechaRegistro: null,
                 DiagnosticosPreSop: [],
                 CirugiasPropuestas: [],
@@ -108,7 +113,7 @@ export default {
             action: null,
             ingreso: {},
             headers: [
-                { text: '', value: 'Delete', width: '50'},
+                { text: '', value: 'Delete', width: '50' },
                 { text: 'ITEMS', value: 'Descripcion' },
                 { text: 'SI', value: 'si', width: '80' },
                 { text: 'NO', value: 'no', width: '80' },
@@ -140,12 +145,25 @@ export default {
     computed: {
         readonly() {
             return ['delete', 'show'].includes(this.action)
-        }
+        },
+        ...mapState({
+            reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
+
+            programacion: state => state.cqx.atencion.programacion,
+            reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+            medicos: state => state.repo.maestras.medicos,
+
+            tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
+            destinosPaciente: state => state.cqx.meta.destinosPaciente,
+            servicios: state => state.repo.maestras.servicios,
+
+
+        }),
     },
     methods: {
         toggleRespuesta(item) {
-        item.Respuesta = item.Respuesta === 'SI' ? 'NO' : 'SI';
-    },
+            item.Respuesta = item.Respuesta === 'SI' ? 'NO' : 'SI';
+        },
         // addItem() {
         //     const nextIndex = this.form.Items.length; // Obtener la posición siguiente
         //     if (nextIndex < this.items.length) { // Evitar sobrepasar la lista
@@ -170,70 +188,18 @@ export default {
                 });
             }
         },
-        removeItem(index){
+        removeItem(index) {
             this.form.Items.splice(index, 1)
         },
-        // async open({ action = 'create', item = null, index = null, ingreso }) {
-        //     console.log(" Método open llamado con:", { action, item, index, ingreso });
 
-        //     this.form.clear();
-        //     this.form.reset();
-        //     this.dialog = true;
-        //     this.action = action;
-        //     this.ingreso = ingreso;
 
-        //     if (!this.loadedMeta) {
-        //         console.log(" Cargando metadatos...");
-        //         this.getMeta();
-        //     }
-
-        //     if (action === 'create') {
-        //         console.log(" Acción: Crear nuevo reporte");
-
-        //         console.log(" atencion antes de asignar datos:", atencion);
-
-        //        // this.form.IdProgramacion = atencion.Programacion.IdProgramacion;
-        //        this.form.IdProgramacion = ingreso[0]?.IdProgramacion || null;
-
-        //         this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD\THH:mm');
-
-        //         this.form.Items = this.items.map(item => {
-        //             return {
-        //                 IdItem: item.value,
-        //                 Descripcion: item.text,
-        //                 Respuesta: 'NO',
-        //                 Original: 1,
-        //             };
-        //         });
-
-        //         this.form.Paciente = JSON.parse(JSON.stringify(atencion.Paciente));
-        //         this.form.DiagnosticosPreSop = JSON.parse(JSON.stringify(atencion.Programacion.Diagnosticos));
-        //         this.form.CirugiasPropuestas = JSON.parse(JSON.stringify(atencion.Programacion.Procedimientos));
-
-        //         console.log(" Datos después de asignar:", JSON.parse(JSON.stringify(this.form)));
-
-        //     } else {
-        //         console.log(" Acción: Editar reporte existente");
-
-        //         const reporte = await this.getItem(id);
-
-        //         if (reporte) {
-        //             console.log(" Reporte encontrado:", reporte);
-        //             this.form.fill(reporte);
-        //         } else {
-        //             console.log(" No se encontró el reporte con id:", id);
-        //         }
-        //     }
-        // },
-   
-
-        async open({action, id, atencion}) {
-            console.log("Método open llamado con:", { action, id, atencion});
+        async open({ action, id, atencion }) {
+            console.log("Método open llamado con:", { action, id, atencion });
 
             this.dialog = true
             this.action = action
 
-            if(action=='create'){
+            if (action == 'create') {
                 this.form.IdProgramacion = atencion.Programacion.IdProgramacion
                 this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD\THH:mm')
 
@@ -249,9 +215,9 @@ export default {
                 this.form.Paciente = JSON.parse(JSON.stringify(atencion.Paciente))
                 this.form.DiagnosticosPreSop = JSON.parse(JSON.stringify(atencion.Programacion.Diagnosticos))
                 this.form.CirugiasPropuestas = JSON.parse(JSON.stringify(atencion.Programacion.Procedimientos))
-            }else {
+            } else {
                 const reporte = await this.getItem(id)
-                if(reporte) {
+                if (reporte) {
                     this.form.fill(reporte)
                 }
             }
@@ -267,7 +233,7 @@ export default {
             try {
                 this.loading = true
                 this.form.clear()
-                const {data} = await axios.get(`${this.apiResource}/${id}`)
+                const { data } = await axios.get(`${this.apiResource}/${id}`)
                 return data.data
             } catch (error) {
                 console.log(error.message)
@@ -277,58 +243,64 @@ export default {
                 this.loading = false
             }
         },
-        async onSubmit() {
+    
+        async onSave() {
+
+            console.log("action", this.action)
+            this.form.IdProgramacion = this.programacion.IdProgramacion;
+            this.form.Tipo = 'chequeo-pre-sop';
             
+
             try {
-                this.saving = true
-                this.form.clear()
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReporte}`
-                const {data} = await this.form.submit(method, url)
-                // return
-                if( this.action== 'create'){
-                    this.$toast('success', 'Chequeo SOP registrado!')
-                    this.$emit('submited', { action: this.action, item: data.data })
-                }else if( this.action== 'edit'){
-                    this.$toast('success', 'Chequeo SOP actualizado!')
-                    this.$emit('submited', { action: this.action, item: data.data })
-                }else if( this.action== 'delete'){
-                    this.$toast('info', 'Chequeo SOP eliminado!')
-                    this.$emit('submited', { action: this.action, item: this.form.data() })
+                this.saving = true;
+                // const { data } = await this.form.post(`${this.apiResource}`);
+
+                const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
+                const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdReporte}`
+                const { data } = await this.form.submit(method, url)
+                this.$store.commit('cqx/atencion/SET_REPORTE_ENFERMERIA', data.data);
+                if (this.action == 'create') {
+                    this.$toast('success', 'Reporte anestesiólogo guardado correctamente')
+                } else if (this.action == 'edit') {
+                    this.$toast('success', 'Reporte anestesiólogo actualizado correctamente!')
                 }
-                this.close()
+                // Emitiendo el evento para que el componente padre lo reciba
+                this.$emit('submited', { action: this.action, item: data.data });
+                this.close();
             } catch (error) {
-                this.$toast('error', error.message)
+                console.error("❌ Error en onSave:", error);
             } finally {
-                this.saving = false
+                this.saving = false;
             }
         },
+
+
     }
 }
 </script>
 
 <style scoped>
-    .custom-ul {
-        list-style-type: none;
-        padding: 0;
-        margin: 0;
-    }
+.custom-ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
 
-    .input-cell {
-        width: 100% !important;
-        outline: 0 !important;
-        /* text-align-last:center !important; */
-    }
+.input-cell {
+    width: 100% !important;
+    outline: 0 !important;
+    /* text-align-last:center !important; */
+}
 
-    .input-cell:focus {
-        border: solid;
-        border-width: 1px !important;
-        border-color: #2B81D6 !important
-    }
+.input-cell:focus {
+    border: solid;
+    border-width: 1px !important;
+    border-color: #2B81D6 !important
+}
 
-    .input-invalid {
-        border: solid;
-        border-width: 1px !important;
-        border-color: red !important
-    }
+.input-invalid {
+    border: solid;
+    border-width: 1px !important;
+    border-color: red !important
+}
 </style>

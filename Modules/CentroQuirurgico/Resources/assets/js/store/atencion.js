@@ -32,6 +32,7 @@ export default {
 
         reporteCirujano: null,
         reporteAnestesiologo: null,
+        reporteEnfermeria: null,
     },
 
     getters: {
@@ -75,6 +76,9 @@ export default {
 
         SET_REPORTE_ANESTESIOLOGO: (state, value) => {
             state.reporteAnestesiologo = value
+        },
+        SET_REPORTE_ENFERMERIA: (state, value) => {
+            state.reporteEnfermeria = value
         },
 
         SET_DOC_REPORTE_CIRUJANO: (state, value) => {
@@ -126,6 +130,7 @@ export default {
             state.programacion = null
             state.reporteCirujano = null
             state.reporteAnestesiologo = null
+            state.reporteEnfermeria = null
             state.estancias = []
             state.estanciasLoaded = false
 
@@ -173,9 +178,12 @@ export default {
 
                     const reporteAnestesiologo = programacion.ReporteAnestesiologo
                     delete programacion.ReporteAnestesiologo
+                    const reporteEnfermeria = programacion.ReporteEnfermeria
+                    delete programacion.ReporteEnfermeria
 
                     commit('SET_REPORTE_ANESTESIOLOGO', reporteAnestesiologo)
                     commit('SET_REPORTE_CIRUJANO', reporteCirujano)
+                    commit('SET_REPORTE_ENFERMERIA', reporteEnfermeria)
                     commit('SET_DIAGNOSTICOS', diagnosticos)
                     commit('SET_PROGRAMACION', programacion)
                     commit('SET_PROGRAMACION', programacion)

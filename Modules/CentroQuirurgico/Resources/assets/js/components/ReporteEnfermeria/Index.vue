@@ -24,6 +24,11 @@
                         <div class="red--text text-caption ml-3" v-if="form.errors.has('PreOperatoerio')"
                             v-html="form.errors.get('PreOperatoerio')"></div>
                     </v-col>
+                    <v-col cols="12 " class="pt-0">
+
+                        <ChequeoPreSopList ref="ChequeoPreSopList" @click:crud="handleCrudClick" />
+
+                    </v-col>
                 </v-row>
             </v-sheet>
         </v-col>
@@ -32,23 +37,15 @@
                 <v-row align="center">
                     <v-col cols="12" md="4" class="d-flex justify-center">
                         <v-card-title class="text-center">
-                            <v-btn   class="cqx btn-fixed" @click="openChequeoPreSop()" v-if="!IdReporte">
-                                CHEQUEO PRE OPERATORIO
+                            <v-btn class="cqx" @click="openChequeoPreSop('create')" v-if="!IdReporte">
+                                GENERAR
                             </v-btn>
-                            <v-btn-toggle v-else dense>
-                                <v-btn @click="openChequeoPreSop('delete')">
-                                    <v-icon>mdi-delete-empty-outline</v-icon>
-                                </v-btn>
-                                <v-btn @click="openChequeoPreSop('edit')">
-                                    <v-icon>mdi-pencil</v-icon>
-                                </v-btn>
-                            </v-btn-toggle>
                         </v-card-title>
                         <v-card-text v-if="IdReporte">
                             <iframe :src="`/cqx/reportes-chequeos-pre-sop/${IdReporte}/reporte`" width="100%"
                                 height="500px" frameborder="0"></iframe>
                         </v-card-text>
-                        <ChequeoPreSop ref="ChequeoPreSop" />
+                        <ChequeoPreSopForm ref="ChequeoPreSopForm" @submited="refreshList" />
                     </v-col>
                     <v-col cols="12" md="4" class="d-flex justify-center">
                         <v-card-title class="text-center">
@@ -73,23 +70,16 @@
                     <v-col cols="12" md="4" class="d-flex justify-center">
                         <v-card-title class="text-center">
 
-                            <v-btn class="cqx btn-fixed" @click="openCirugiaSegura()" v-if="true">
+                            <v-btn class="cqx btn-fixed" @click="openCirugiaSeguraForm('create')" v-if="true">
                                 LVCS
                             </v-btn>
-                            <v-btn-toggle v-else dense>
-                                <v-btn @click="openCirugiaSegura('delete')">
-                                    <v-icon>mdi-delete-empty-outline</v-icon>
-                                </v-btn>
-                                <v-btn @click="openCirugiaSegura('edit')">
-                                    <v-icon>mdi-pencil</v-icon>
-                                </v-btn>
-                            </v-btn-toggle>
+                      
                         </v-card-title>
                         <v-card-text v-if="IdReporte">
                             <iframe :src="`/cqx/reportes-chequeos-pre-sop/${IdReporte}/reporte`" width="100%"
                                 height="500px" frameborder="0"></iframe>
                         </v-card-text>
-                        <CirugiaSegura ref="CirugiaSegura" />
+                        <CirugiaSeguraForm ref="CirugiaSeguraForm"  @submited="refreshList"/>
                     </v-col>
                 </v-row>
             </v-sheet>
@@ -100,10 +90,11 @@
 </template>
 
 <script>
-import ChequeoPreSop from '../../components/ReporteEnfermeria/ChequeoPreSop.vue';
-import CirugiaSegura from '../../components/ReporteEnfermeria/CirugiaSegura.vue';
-import PreOperatoerio from  '../ReporteAnestesiologo/PreOperatorio.vue'
-import MaterialQuirurgico from  '../../components/ReporteEnfermeria/MaterialQuirurgico.vue';
+import ChequeoPreSopForm from '../../components/ReporteEnfermeria/ChequeoPreSopForm.vue';
+import ChequeoPreSopList from '../../components/ReporteEnfermeria/ChequeoPreSopList.vue';
+import CirugiaSeguraForm from '../../components/ReporteEnfermeria/CirugiaSeguraForm.vue';
+import PreOperatoerio from '../ReporteAnestesiologo/PreOperatorio.vue'
+import MaterialQuirurgico from '../../components/ReporteEnfermeria/MaterialQuirurgico.vue';
 
 
 import { mapState } from 'vuex';
@@ -118,21 +109,22 @@ export default {
 
     },
     components: {
-        ChequeoPreSop,
-        CirugiaSegura,
+        ChequeoPreSopForm,
+        CirugiaSeguraForm,
         PreOperatoerio,
-        MaterialQuirurgico
+        MaterialQuirurgico,
+        ChequeoPreSopList
 
     },
     data() {
         return {
             title: 'Reporte Anestesiólogo',
-            apiResource: '/cqx/reporte-anestesiologo',
+            apiResource: '/cqx/reportes-chequeos-pre-sop',
             saving: false,
-            estanciasX : [],
+            estanciasX: [],
             btnActivo: false,
 
-          
+
 
             form: new Form({
                 IdProgramacion: null,
@@ -147,12 +139,12 @@ export default {
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             readonly() {
-            return ['delete', 'show'].includes(this.action)
-        }
+                return ['delete', 'show'].includes(this.action)
+            }
 
 
         }),
-     
+
 
     },
 
@@ -160,33 +152,94 @@ export default {
         // openChequeoPreSop() {
         //     this.btnActivo = !this.btnActivo; // Alterna el color del botón
         // },
-        openChequeoPreSop(action) {
-    console.log("Referencia de ChequeoPreSop:", this.$refs.ChequeoPreSop);
-    if (this.$refs.ChequeoPreSop) {
-        if (action == 'create') {
-            this.$refs.ChequeoPreSop.open({ action: 'create', id: null, atencion: this.atencion });
-        } else {
-            this.$refs.ChequeoPreSop.open({ action: action, id: this.IdReporte, atencion: this.atencion });
-        }
-    } else {
-        console.error("No se encontró la referencia a ChequeoPreSop.");
-    }
-},
+        async handleCrudClick({ action, item }) {
+            console.log('Tipo',item.Tipo)
 
+            if (action === 'show' && item.Tipo ==='chequeo-pre-sop') {
+                this.$refs.ChequeoPreSopForm.open({ action: 'show', id: item?.IdReporte, atencion: this.atencion });
+            }
+
+            if (action === 'edit' && item.Tipo ==='chequeo-pre-sop') {
+                this.$refs.ChequeoPreSopForm.open({ action: 'edit', id: item?.IdReporte, atencion: this.atencion });
+            }
+
+            if (action === 'show' && item.Tipo ==='LVCS') {
+                this.$refs.CirugiaSeguraForm.open({ action: 'show', id: item?.IdReporte, atencion: this.atencion });
+            }
+
+            if (action === 'edit' && item.Tipo ==='LVCS') {
+                this.$refs.CirugiaSeguraForm.open({ action: 'edit', id: item?.IdReporte, atencion: this.atencion });
+            }
+
+
+            if (action === 'delete') {
+                console.log("HOla")
+                console.log("item",item)
+
+                try {
+                    this.saving = true;
+                    await axios.delete(`${this.apiResource}/${item.IdReporte}`); // Usar DELETE con el ID del item
+                    this.$toast('success', 'Reporte eliminado correctamente');
+
+                    // Recargar la lista
+                    this.$refs.ChequeoPreSopList.getData();
+                } catch (error) {
+                    console.error("❌ Error al eliminar el reporte:", error);
+                    this.$toast('error', 'Error al eliminar el reporte');
+                } finally {
+                    this.saving = false;
+                }
+            }
+
+            if (action === 'show') {
+                console.log("Mostrando reporte:", item);
+            }
+        },
+
+        openChequeoPreSop(action) {
+            console.log("Referencia de ChequeoPreSop:", this.$refs.ChequeoPreSopForm);
+            if (this.$refs.ChequeoPreSopForm) {
+                if (action == 'create') {
+                    this.$refs.ChequeoPreSopForm.open({ action: 'create', id: null, atencion: this.atencion });
+                } else {
+                    this.$refs.ChequeoPreSopForm.open({ action: action, id: this.IdReporte, atencion: this.atencion });
+                }
+            } else {
+                console.error("No se encontró la referencia a ChequeoPreSopForm.");
+            }
+        },
+        openCirugiaSeguraForm(action) {
+            console.log("Referencia de ChequeoPreSop:", this.$refs.CirugiaSeguraForm);
+            if (this.$refs.CirugiaSeguraForm) {
+                if (action == 'create') {
+                    this.$refs.CirugiaSeguraForm.open({ action: 'create', id: null, atencion: this.atencion });
+                } else {
+                    this.$refs.CirugiaSeguraForm.open({ action: action, id: this.IdReporte, atencion: this.atencion });
+                }
+            } else {
+                console.error("No se encontró la referencia a ChequeoPreSopForm.");
+            }
+        },
+    
+        refreshList(event) {
+            console.log("✅ Evento submited recibido en ReporteEnfermeria:", event);
+
+            if (this.$refs.ChequeoPreSopList) {
+                this.$refs.ChequeoPreSopList.getData(); // Recargar datos
+            } else {
+                console.error("❌ No se encontró la referencia a ChequeoPreSopList.");
+            }
+
+            this.$forceUpdate(); // Forzar actualización
+        },
         openMaterialQuirurgico(action) {
-            if(action == 'create') {
-                this.$refs.MaterialQuirurgico.open({action: 'create', id: null, atencion: this.atencion })
-            }else {
-                this.$refs.MaterialQuirurgico.open({action: action, id: this.IdReporte, atencion: this.atencion })
+            if (action == 'create') {
+                this.$refs.MaterialQuirurgico.open({ action: 'create', id: null, atencion: this.atencion })
+            } else {
+                this.$refs.MaterialQuirurgico.open({ action: action, id: this.IdReporte, atencion: this.atencion })
             }
         },
-        openCirugiaSegura(action) {
-            if(action == 'create') {
-                this.$refs.CirugiaSegura.open({action: 'create', id: null, atencion: this.atencion })
-            }else {
-                this.$refs.CirugiaSegura.open({action: action, id: this.IdReporte, atencion: this.atencion })
-            }
-        },
+   
     },
 
     mounted() {

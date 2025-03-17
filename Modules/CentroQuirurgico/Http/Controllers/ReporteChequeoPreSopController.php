@@ -15,17 +15,18 @@ class ReporteChequeoPreSopController extends Controller
     {
         $data = ReporteChequeoPreSop::query()
             ->with([
-                'Atencion.Paciente',
-                'Sala',
-                'Especialidad',
-                'TipoAnestesia',
-                'Diagnosticos',
-                'Procedimientos',
-                'Cirujanos',
-                'Anestesiologos',
+                'Programacion',
+                // 'Atencion.Paciente',
+                // 'Sala',
+                // 'Especialidad',
+                // 'TipoAnestesia',
+                // 'Diagnosticos',
+                // 'Procedimientos',
+                // 'Cirujanos',
+                // 'Anestesiologos',
             ])
-            ->orderBy('IdSala')
-            ->orderBy('IdReporteChequeoPreSop')
+           // ->orderBy('IdSala')
+           // ->orderBy('IdReporteChequeoPreSop')
             ->paginate($request->itemsPerPage?? 10);
 
         return ReporteChequeoPreSopResource::collection($data);
@@ -33,7 +34,7 @@ class ReporteChequeoPreSopController extends Controller
 
     public function store(ReporteChequeoPreSopRequest $request)
     {
-        dd('Datos recibidos:', $request->all()); // Ver qué datos llegan antes de la validación
+     //   dd('Datos recibidos:', $request->all()); // Ver qué datos llegan antes de la validación
         DB::beginTransaction();
         try {
             $reporteChequeoPreSop = (new ReporteChequeoPreSop())->saveData($request);
