@@ -253,7 +253,7 @@
 <script>
 import ExamenFisico from './ExamenFisico.vue'
 import EvolucionSV from './EvolucionSV.vue'
-import EvolucionFB from './EvolucionFB.vue'
+import EvolucionFB from './FuncionBiologica/EvolucionFB.vue'
 import { mapState, mapGetters } from 'vuex'
 // import HistoriaEmergencia from './../Atencion/HistoriaEmergencia.vue'
 export default {

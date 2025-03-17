@@ -53,7 +53,6 @@ export default {
         BuscarFB
     },
     mounted(){
-        console.log('ffff::'+JSON.stringify(this.funcionesBiologicas));
         
     },
 

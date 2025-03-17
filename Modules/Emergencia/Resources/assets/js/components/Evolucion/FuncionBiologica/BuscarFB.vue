@@ -54,6 +54,7 @@
 <script>
 import { mapState } from 'vuex';
 import FuncionBiologicaForm from './FuncionBiologicaForm.vue';
+import { head } from 'lodash';
 
 export default {
     components: {
@@ -72,7 +73,7 @@ export default {
 
             items: [],
 
-            headers: [
+            /*headers: [
                 { text: '', value: 'actions', align: 'center' },
                 //{ text: 'ID', value: 'IdSignoVital' },
                 { text: 'Fecha', value: 'Fecha' },
@@ -87,16 +88,29 @@ export default {
                 { text: 'Pab', value: 'Pab' },
                 { text: 'Servicio', value: 'Servicio' },
                 { text: 'Usuario', value: 'Usuario' },
-            ],
+            ],*/
 
         }
+    },
+
+    mounted(){
+        //console.log('fn:::'+JSON.stringify(this.headers))
+        
     },
 
     computed: {
         ...mapState({
             atencion: state => state.emergencia.atencion.atencion,
             paciente: state => state.emergencia.atencion.paciente,
-        })
+            funcionesBiologicas: state => state.repo.maestras.funcionesBiologicas,
+        }),
+
+        headers(){
+            return this.funcionesBiologicas.map(e =>({
+                text: e.Descripcion,
+                value: e.Id
+            })
+        )},
     },
 
     methods: {
