@@ -53,6 +53,8 @@ class EvolucionRequest extends FormRequest
         }else {
             $rules['Subjetivo'] = 'required';
             $rules['Apreciacion'] = 'required';
+            $rules['EstadoEvolucion'] = 'required';
+            $rules['Pronostico'] = 'required';
         }
 
         //validar que almenos dos items del examen fisico esten llenos

@@ -62,6 +62,8 @@ class EvolucionResource extends JsonResource
             'Transfusiones' => $this->Extras['Transfusiones']?? null,
             'SeHospitaliza' => $this->SeHospitaliza ? 'SI' : 'NO',
             'FuncionesBiologicas' => FuncionBiologicaResource::make($this->EvolucionFuncionBiologica),
+            'EstadoEvolucion' => $this->EstadoEvolucion,
+            'Pronostico' => $this->Pronostico,
         ];
     }
 }

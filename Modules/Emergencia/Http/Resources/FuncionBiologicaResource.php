@@ -9,7 +9,7 @@ class FuncionBiologicaResource extends JsonResource
 {
     public function toArray($request)
     {   
-        $funciones = FuncionBiologica::where('Activo',true)->get();
+        $funciones = FuncionBiologica::all();
         return $this->groupBy('IdFuncionBiologica')
         ->mapWithKeys(function ($items, $key) use ($funciones) {
             $funcion = $funciones->firstWhere('Id', $key);

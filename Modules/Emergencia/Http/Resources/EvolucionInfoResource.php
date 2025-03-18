@@ -16,12 +16,7 @@ class EvolucionInfoResource extends JsonResource
      * @return array
      */
     public function toArray($request)
-    {$categorias = [
-        1 => 'Apetito',
-        2 => 'Sed',
-        3 => 'Orina',
-        4 => 'Deposicion'
-    ];
+    {
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdEvolucion' => $this->IdEvolucion,
@@ -87,7 +82,9 @@ class EvolucionInfoResource extends JsonResource
 
             //'GeneraEnfermedadActual' => $this->GeneraEnfermedadActual,
             'SeHospitaliza' => $this->SeHospitaliza ? 'SI' : 'NO',
-            'FuncionesBiologicas' => FuncionBiologicaResource::make($this->EvolucionFuncionBiologica), 
+            'FuncionesBiologicas' => FuncionBiologicaResource::make($this->EvolucionFuncionBiologica),
+            'EstadoEvolucion' => $this->EstadoEvolucion,
+            'Pronostico' => $this->Pronostico, 
         ];
     }
 }

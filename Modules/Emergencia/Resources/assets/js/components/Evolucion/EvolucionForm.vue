@@ -153,10 +153,32 @@
                         :error-messages="form.errors.get('Apreciacion')"
                     ></v-textarea>
                 </v-col>
+                <v-col cols="12" sm="6">
+                    <v-select dense outlined clearable
+                        label="Evolución"
+                        :items="EstadosEvolucion"
+                        v-model="form.EstadoEvolucion"
+                        hide-details="auto"
+                        :error="form.errors.has('EstadoEvolucion')"
+                        :error-messages="form.errors.get('EstadoEvolucion')"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-select dense outlined clearable
+                        label="Pronóstico"
+                        :items="Pronosticos"
+                        v-model="form.Pronostico"
+                        hide-details="auto"
+                        :error="form.errors.has('Pronostico')"
+                        :error-messages="form.errors.get('Pronostico')"
+                    ></v-select>
+                </v-col>
                 <error-message :message="form.errors.get('IdAtencion')" />
                 <error-message :message="form.errors.get('IdServicio')" />
             </v-row>
         </div>
+        <v-divider></v-divider>
+       
 
         <v-row class="mx-2 pb-5">
                 <!-- pregunta -->
@@ -314,9 +336,25 @@ export default {
                 Transfusiones: {},
                 GeneraEnfermedadActual: false,
                 SeHospitaliza: 'NO', // add
-                FuncionesBiologicas: [],  
+                FuncionesBiologicas: [],
+                EstadoEvolucion: null,
+                Pronostico: null,  
             }),
             IdServicioHospi: 3,
+
+            EstadosEvolucion: [
+                {text : 'Favorable', value: 'Favorable'},
+                {text : 'Estacionario', value: 'Estacionario'},
+                {text : 'Desfavorable', value: 'Desfavorable'},
+                {text : 'Tórpida', value: 'Tórpida'},
+            ],
+
+            Pronosticos: [
+                {text : 'Bueno', value: 'Bueno'},
+                {text : 'Reservado', value: 'Reservado'},
+                {text : 'Malo', value: 'Malo'},
+                {text : 'Muy Reservado', value: 'Muy Reservado'},
+            ]
         }
     },
 

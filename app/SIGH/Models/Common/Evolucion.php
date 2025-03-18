@@ -55,6 +55,9 @@ class Evolucion extends ModelBase {
         'Extras',
         'GeneraEnfermedadActual',
         'SeHospitaliza',
+
+        'EstadoEvolucion',
+        'Pronostico',
     ];
 
     protected $casts = [
@@ -298,6 +301,9 @@ class Evolucion extends ModelBase {
 
         $this->IdSignoVital = $request->IdSignoVital;
 
+        $this->EstadoEvolucion = $request->EstadoEvolucion;
+        $this->Pronostico = $request->Pronostico;
+
 
         // Datos extras
         $extras = $this->Extras;
@@ -463,12 +469,10 @@ class Evolucion extends ModelBase {
 
         foreach ($funciones as $key => $values) {
             if(!is_array($values)) $values = [$values];
-            $alex = $key;
+            $fn = $key;
             foreach ($values as $key => $value) {
                 if(!$value) continue;
-                //dd($alex);
-                $funcion = FuncionBiologica::where('Value',$alex)->first();
-                //dd($funcion);
+                $funcion = FuncionBiologica::where('Value',$fn)->first();
                 $valor = $funcion->TieneValores ? FbValor::find($value) : null;
                 EvolucionFuncionBiologica::create([
                     'IdEvolucion' => $this->IdEvolucion,

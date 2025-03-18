@@ -83,7 +83,7 @@
                     </v-col>
 
                     <!-- DEPOSICION -->
-                    <v-col cols="6" sm="6">
+                    <!--v-col cols="6" sm="6">
                         <v-text-field dense outlined multiple
                             label="Deposición"
                             v-model="form.Extra"
@@ -93,7 +93,7 @@
                             :clearable="clearable"
                             :readonly="readonly"
                         ></v-text-field>
-                    </v-col>
+                    </v-col-->
                    
                 </v-row>
             </v-card-text>
