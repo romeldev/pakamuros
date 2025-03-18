@@ -230,6 +230,13 @@ class Atencion extends ModelSIGH
         }
     }
 
+    public function getEdadYmdTextAttribute()
+    {   
+        if (!$this->paciente->FechaNacimiento || !$this->FechaIngreso) return null;
+        $diferencia = $this->paciente->FechaNacimiento->diff($this->FechaIngreso);
+        return $diferencia->y.' años '.$diferencia->m.' meses '.$diferencia->d.' días';
+    }
+
     public static function tiposCondicion()
     {
         return collect([
@@ -962,6 +969,16 @@ class Atencion extends ModelSIGH
         if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
             return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
         }
+    }
+
+    public function getAtencionEmerHospiAttribute()
+    {   
+        if($this->EmerHosp){
+            if($this->IdTipoServicio == TipoServicio::EMERGENCIA) 
+                return  $this->EmerHosp->AtencionH;  
+            else return $this->EmerHosp->AtencionE;
+        }
+        return null;
     }
 
     public function firma()

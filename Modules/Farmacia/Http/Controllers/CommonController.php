@@ -301,39 +301,30 @@ class CommonController extends Controller
         return CatBienesInsumosResource::collection($data);
     }
 
-
-    // public function insumos_filtro(Request $request)
-    // {
-    //     // Obtener los datos desde la tabla FactCatalogoBienesInsumos usando la clase CatalogoBienInsumo
-    //     $search = $request->input('query');
-    //     $results = Precio::where('Codigo', 'LIKE', "%$search%")->get();
-    //     return response()->json($results);
-
-
-
-    // }
     public function insumos_filtro(Request $request)
     {
         $search = $request->input('query');
-        $idsalidainsumo = $request->input('idsalidainsumo');
-
+        //    $idsalidainsumo = $request->input('idsalidainsumo');
         if (empty($search)) {
             return response()->json([]); // Devuelve un array vacío si no hay búsqueda
         }
-
-        // $results = Precio::where('Codigo', 'LIKE', "%$search%")
-        // ->where('idTipoSalidaBienInsumo',$idsalidainsumo)
-        // ->get();
-        $results = Precio::from('FactCatalogoBienesInsumos as p')
-            ->select(DB::raw("CONCAT(p.Codigo, ' - ',p.Nombre) as NombreCodigo,p.*"))
-            ->where(function ($query) use ($search) {
-                $query->where('p.Codigo', 'LIKE', "%$search%")
+        // Iniciar consulta
+        $query = Precio::from('FactCatalogoBienesInsumos as p')
+            ->select(DB::raw("CONCAT(p.Codigo, ' - ', p.Nombre) as NombreCodigo, p.*"))
+            ->where(function ($q) use ($search) {
+                $q->where('p.Codigo', 'LIKE', "%$search%")
                     ->orWhere('p.Nombre', 'LIKE', "%$search%");
-            })
-            ->where('idTipoSalidaBienInsumo', $idsalidainsumo)
-            ->get();
+            });
+
+        // Agregar filtro si idsalidainsumo está presente
+        if (!empty($idsalidainsumo)) {
+            $query->where('idTipoSalidaBienInsumo', $idsalidainsumo);
+        }
+        $results = $query->get();
+        // dd($results->toSql(), $results->getBindings());
         return response()->json($results);
     }
+
 
     public function getMetaSelectFormInsumos($request)
     {

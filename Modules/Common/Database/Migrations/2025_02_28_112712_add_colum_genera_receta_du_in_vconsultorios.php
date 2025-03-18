@@ -47,6 +47,7 @@ class AddColumGeneraRecetaDuInVconsultorios extends Migration
             GeneraOrden,
             HisProgramas,
             IdsFarmacia,
+            RupturaAdscripcion,
             GeneraRecetaDU
         FROM
             dbo.Servicios'

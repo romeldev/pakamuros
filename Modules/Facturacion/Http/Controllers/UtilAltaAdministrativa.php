@@ -107,13 +107,16 @@ class UtilAltaAdministrativa extends Controller
         }
         
         foreach ($puntoCarga as $idpuntocarga => $total) {
-            FacturacionCuentaAtencionPto::create([
-                'idCuentaAtencion'      => $cuenta,
-                'idPuntoCarga'          => $idpuntocarga,
-                'TotalConsumos'         => floatval($total),
-                'TotalPagos'            => 0.00,
-                'TotalPagosReembolso'   => 0.00,
-            ]);
+            //if($total > 0){
+                FacturacionCuentaAtencionPto::create([
+                    'idCuentaAtencion'      => $cuenta,
+                    'idPuntoCarga'          => $idpuntocarga,
+                    'TotalConsumos'         => floatval($total),
+                    'TotalPagos'            => 0.00,
+                    'TotalPagosReembolso'   => 0.00,
+                ]);
+            //}
+            
 
         }
 
@@ -125,7 +128,6 @@ class UtilAltaAdministrativa extends Controller
 
             if($comprobante->IdTipoOrden == 1){ // orden servicio
                 if($comprobante->IdEstadoComprobante != 4) continue;
-                //$resultados = DB::connection('sigh')->select('EXEC FacturacionServiciosPagosSeleccionarPorIdComprobantePago ?', array($comprobante->IdComprobantePago));
                 $resultados = Procedure::FacturacionServiciosPagosSeleccionarPorIdComprobantePago($comprobante->IdComprobantePago);
                 foreach ($resultados as $result) {
                     $punto = FacturacionCuentaAtencionPto::where('idCuentaAtencion',$result->IdCuentaAtencion)
@@ -138,7 +140,7 @@ class UtilAltaAdministrativa extends Controller
                         FacturacionCuentaAtencionPto::create([
                             'idCuentaAtencion' => $result->IdCuentaAtencion,
                             'idPuntoCarga'      => $result->IdPuntoCarga,
-                            'TotalPagos'        => floatval($result->Total)
+                            'TotalPagos'        => floatval($result->Total),
                         ]);
                     }
                 }
@@ -146,9 +148,11 @@ class UtilAltaAdministrativa extends Controller
             else{
                 $punto = FacturacionCuentaAtencionPto::where('idCuentaAtencion',$comprobante->IdCuentaAtencion)
                                                         ->where('idPuntoCarga',PuntoCarga::FARMACIA)->first();
-
-                $punto->TotalPagos =  floatval($punto->TotalPagos) + floatval($comprobante->Total);
-                $punto->save();
+                if($punto){
+                    $punto->TotalPagos = floatval($punto->TotalPagos) + floatval($comprobante->Total);
+                    $punto->save();
+                }
+                
             }
             
         }
@@ -166,6 +170,7 @@ class UtilAltaAdministrativa extends Controller
         if($generaPago == 1 ){
             $facturacion->TotalPagado   = $pagado;
             $facturacion->TotalPorPagar = $consumo;
+            $facturacion->TotalAsegurado = 0;
         }else{
             $facturacion->TotalAsegurado = $consumo;
             $facturacion->TotalPorPagar = $consumo;

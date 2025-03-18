@@ -163,8 +163,9 @@
                                 </template>
                             </v-text-field>
                         </v-col>
-                        <v-col cols="2">
-                            <ShowFloating ref="Prescripcion" title="PRESCRIPCIÓN" v-if="IdEvolucion" :items="Prescripcion" />
+                        <v-col cols="4">
+                            <v-btn v-if="IdEvolucion" small @click="$refs.PrescripcionHistory.showFloating= true">Prescripción</v-btn>
+                            <v-btn v-if="IdEvolucion" small @click="$refs.RecetaHistory.showFloating= true">Receta</v-btn>
                         </v-col>
                         
                         <v-col cols="12" class="text-left">
@@ -278,8 +279,11 @@
             </v-row>
             <ConsultaReniec ref="ConsultaReniec" show-save-btn @success="handlePacienteExt" />
             <ConsultaFiliacionSis ref="ConsultaFiliacion" hide-button-accept @click:accept="handleConsultaFiliacion" />
+            <PrescripcionHistoryFloating ref="PrescripcionHistory"  v-if="IdEvolucion" :IdEvolucion="IdEvolucion" :Cuenta="form.IdCuenta" />
+            <RecetaHistoryFloating ref="RecetaHistory"  v-if="IdEvolucion" :IdEvolucion="IdEvolucion" :Cuenta="form.IdCuenta" />
         </template>
     </CDataForm>
+    
 </template>
 
 <script>
@@ -290,10 +294,11 @@ import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
 import VSelectMed from "./VSelectMed.vue";
 import StockWarning from "./StockWarning.vue"
-import ShowFloating from "../../../../../../Emergencia/Resources/assets/js/components/Prescripcion/ShowFloating.vue";
+import PrescripcionHistoryFloating from "../../../../../../Emergencia/Resources/assets/js/components/Prescripcion/PrescripcionHistoryFloating.vue";
+import RecetaHistoryFloating from "../../../../../../Common/Resources/assets/js/components/RecetaFarm/RecetaHistoryFloating.vue";
 
 export default {
-    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed, StockWarning,ShowFloating },
+    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed, StockWarning,PrescripcionHistoryFloating,RecetaHistoryFloating },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO VENTAS",
@@ -345,7 +350,6 @@ export default {
             esRecetaDosisUnitaria: false, //add
         }),
         IdEvolucion: null, //add
-        Prescripcion: [],
     }),
     computed: {
         ...mapState({
@@ -556,8 +560,7 @@ export default {
             let { data } = await this.form.get(`${this.apiUrl}/${movNumero}`);
             this.form.busy = false;
             this.form.fillMatch(data);
-            this.IdEvolucion = data.IdEvolucion
-            this.Prescripcion = data.Prescripcion            
+            this.IdEvolucion = data.IdEvolucion         
         },
         async findPreventa(idPreventa) {
             this.form.busy = true;
@@ -565,7 +568,6 @@ export default {
             this.form.busy = false;
             this.form.fillMatch(data);
             this.IdEvolucion = data.IdEvolucion
-            this.Prescripcion = data.Prescripcion 
             //load Saldos
             this.form.Detalles.map(element => {
                 let saldo = element._Saldos.find(x => x.IdAlmacen == this.form.IdAlmacen)?.Cantidad || 0;
@@ -732,7 +734,6 @@ export default {
         },
         async handleReceta(item) {
             this.IdEvolucion = item.IdEvolucion //add
-            this.Prescripcion = item.Prescripcion
             this.clearReceta();
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', `La receta tiene estado ${item.Estado}`)

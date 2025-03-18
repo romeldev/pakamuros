@@ -506,6 +506,12 @@ class Paciente extends ModelSIGH
 
         return null;
     }
+    public function getEdadYmdTextAttribute()
+    {   
+        if (!$this->FechaNacimiento) return null;
+        $diferencia = $this->FechaNacimiento->diff(now());
+        return $diferencia->y.' años '.$diferencia->m.' meses '.$diferencia->d.' días';
+    }
 
     public function makeAutogenerado()
     {
