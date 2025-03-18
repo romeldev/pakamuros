@@ -31,7 +31,7 @@
                         <v-select dense outlined
                             label="Apetito"
                             v-model="form.Apetito"
-                            :items="getFuncion(1)" 
+                            :items="getFuncionBiologica(1)" 
                             hide-details="auto"
                             :error="form.errors.has(form.Apetito)"
                             :error-messages="form.errors.get(form.Apetito)"
@@ -45,7 +45,7 @@
                         <v-select dense outlined
                             label="Sed"
                             v-model="form.Sed"
-                            :items="getFuncion(2)" 
+                            :items="getFuncionBiologica(2)" 
                             hide-details="auto"
                             :error="form.errors.has(form.Sed)"
                             :error-messages="form.errors.get(form.Sed)"
@@ -59,7 +59,7 @@
                         <v-select dense outlined multiple
                             label="Orina"
                             v-model="form.Orina"
-                            :items="getFuncion(3)" 
+                            :items="getFuncionBiologica(3)" 
                             hide-details="auto"
                             :error="form.errors.has(form.Orina)"
                             :error-messages="form.errors.get(form.Orina)"
@@ -73,7 +73,7 @@
                         <v-select dense outlined multiple
                             label="Deposición"
                             v-model="form.Deposicion"
-                            :items="getFuncion(4)" 
+                            :items="getFuncionBiologica(4)" 
                             hide-details="auto"
                             :error="form.errors.has(form.Deposicion)"
                             :error-messages="form.errors.get(form.Deposicion)"
@@ -174,15 +174,12 @@ export default {
 
     methods: {
 
-        async open({action='create', item=null, index=null, ingreso}){
+        async open({action='create', item=null, index=null}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
-            this.ingreso = ingreso
-            console.log('item:::'+JSON.stringify(item));
             this.form.fill(JSON.parse(JSON.stringify(item)));
-            //console.log('form:::'+JSON.stringify(this.form.data()))
             
             
             if(action==='create'){
@@ -211,14 +208,6 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
-                /*item = {
-                    IdEvolucion: this.form.IdEvolucion,
-                    IdFuncionBiologica: ''
-
-                }*/
-                /*const valores = Object.values(this.form.data()).flat()
-
-                this.$emit('submited', { item: valores })*/
                 this.$emit('submited', { item: this.form.data() })
                 this.close()
 
@@ -229,15 +218,7 @@ export default {
             }
         },
 
-        getFuncionByValor(IdValor)
-        {   
-            return this.funcionesBiologicas
-                        .flatMap(funcion => funcion.Valores.map(v => ({ ...v, Descripcion: funcion.Descripcion })))
-                        .find(item => item.value === valor) || null;
-            //const data = this.funcionesBiologicas.find(e => e.Id == Id)
-        },
-
-        getFuncion(Id)
+        getFuncionBiologica(Id)
         {
             const data = this.funcionesBiologicas.find(e => e.Id == Id)
             return this.valores(data.Valores)

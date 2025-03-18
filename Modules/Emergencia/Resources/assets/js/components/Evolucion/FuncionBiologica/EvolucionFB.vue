@@ -1,16 +1,12 @@
 <template>
     <div>
         <v-card-subtitle class="py-2">
-            <v-icon left>mdi-heart-pulse</v-icon>
+            <v-icon left>mdi-recycle</v-icon>
             <span>FUNCIONES BIOLÓGICAS</span>
-
-            <!--v-btn icon small @click="$refs.BuscarFB.open(form.IdAtencion)"  v-if="!readMode">
-                <v-icon small>mdi-magnify</v-icon>
-            </v-btn-->
             <v-btn icon small @click="openFuncionBiologicaForm()"  v-if="!readMode">
-                <v-icon small>mdi-magnify</v-icon>
+                <v-icon small>mdi-plus-thick</v-icon>
             </v-btn>
-            <!--BuscarFB ref="BuscarFB" @select="handleSelectFB"/-->
+
         </v-card-subtitle>
         <v-row class="m-2">
             <table width="100%" class="table-grey">
@@ -31,7 +27,6 @@
 
 <script>
 import { mapState, mapGetters } from 'vuex'
-import BuscarFB from './BuscarFB.vue';
 import FuncionBiologicaForm from './FuncionBiologicaForm.vue';
 export default {
     props: {
@@ -45,12 +40,10 @@ export default {
     },
 
     components: {
-        BuscarFB,
         FuncionBiologicaForm
     },
     mounted(){
         //.log('from::'+JSON.stringify(this.form.data()));
-        
     },
 
     computed: {
@@ -66,17 +59,6 @@ export default {
     methods: {
 
         openFuncionBiologicaForm(action='create', item=null){
-            /*if(action=='create'){
-                const tomaAnterior = null //this.items[0]
-                item = {
-                    IdEvolucion: this.form.IdEvolucion, //this.atencion.IdAtencion,
-                    Apetito: tomaAnterior? tomaAnterior.Apetito: null,
-                    Sed: tomaAnterior? tomaAnterior.Sed: null,
-                    Orina: tomaAnterior? tomaAnterior.Orina: null,
-                    Deposicion: tomaAnterior ? tomaAnterior.Deposicion : null, 
-                }
-            }*/
-
             this.$refs.FuncionBiologicaForm.open({
                 action: action,
                 item: this.form.FuncionesBiologicas 
@@ -124,11 +106,6 @@ export default {
         border-width: 1px !important;
         border-color: red !important
     }
-
-
-    /* .table-grey {
-        border: '#E0E0E0';
-    } */
 
     table,th,td
     {

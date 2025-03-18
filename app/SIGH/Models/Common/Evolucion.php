@@ -225,6 +225,20 @@ class Evolucion extends ModelBase {
         return $this->hasMany(EvolucionFuncionBiologica::class, 'IdEvolucion', 'IdEvolucion');
     }
 
+    public function getFuncionesBiologicasAttribute(){
+        return $this->EvolucionFuncionBiologica->groupBy('IdFuncionBiologica')->mapWithKeys(function ($items, $key) {
+            return [
+                $key => $items->map(function ($item) {
+                    return (Object)[
+                        'IdFuncionBiologica' => $item->IdFuncionBiologica ?? null,
+                        'IdFbValor' => $item->IdFbValor ?? null,
+                        'Resultado' => $item->Resultado ?? null,
+                        'Categoria' => $item->FbValor->Categoria->Descripcion ?? null
+                    ];
+                })->values()
+            ];
+        });
+    }
 
     public function saveData($request)
     {
