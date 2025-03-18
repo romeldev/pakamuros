@@ -14,10 +14,15 @@ class FuncionBiologica extends ModelBase
 
     protected $fillable = [
         'Descripcion',
+        'Value',
+        'Multiple',
+        'TieneValores',
         'Activo',
     ];
 
     protected $casts = [
+        'Multiple' => 'boolean',
+        'TieneValores' => 'boolean',
         'Activo' => 'boolean',
     ];
 

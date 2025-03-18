@@ -17,6 +17,8 @@ class RepoFuncionesBiologicasResource extends JsonResource
         return [
             'Id' => $this->Id,
             'Descripcion' => $this->Descripcion,
+            'Value' => $this->Value,
+            'Multiple' => $this->Multiple,
             'Valores' => $this->Valores->map(function($v){
                 return [
                     'value' => $v->Id,

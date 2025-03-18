@@ -13,17 +13,86 @@
             <v-card-text class="pt-3">
                 <v-row justify="center">
                     <!-- PresionSistolica -->
-                    <v-col v-for="(item, index) in funcionesBiologicas" :key="index" cols="6" sm="6">
+                    <!--v-col v-for="(item, index) in funcionesBiologicas" :key="item.Id" cols="6" sm="6">
                         <v-select dense outlined
+                            :multiple="item.Multiple"
                             :label="item.Descripcion"
-                            v-model="form.PresionSistolica"
+                            v-model="item.Id"
                             :items="valores(item.Valores)"
                             hide-details="auto"
-                            :error="form.errors.has('PresionSistolica')"
-                            :error-messages="form.errors.get('PresionSistolica')"
+                            :error="form.errors.has(item.Id)"
+                            :error-messages="form.errors.get(item.Id)"
                             :clearable="clearable"
                             :readonly="readonly"
                         ></v-select>
+                    </v-col-->
+                    <!-- APETITO -->
+                    <v-col cols="6" sm="6">
+                        <v-select dense outlined
+                            label="Apetito"
+                            v-model="form.Apetito"
+                            :items="getFuncion(1)" 
+                            hide-details="auto"
+                            :error="form.errors.has(form.Apetito)"
+                            :error-messages="form.errors.get(form.Apetito)"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        ></v-select>
+                    </v-col>
+
+                    <!-- SED -->
+                    <v-col cols="6" sm="6">
+                        <v-select dense outlined
+                            label="Sed"
+                            v-model="form.Sed"
+                            :items="getFuncion(2)" 
+                            hide-details="auto"
+                            :error="form.errors.has(form.Sed)"
+                            :error-messages="form.errors.get(form.Sed)"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        ></v-select>
+                    </v-col>
+
+                    <!-- ORINA -->
+                    <v-col cols="6" sm="6">
+                        <v-select dense outlined multiple
+                            label="Orina"
+                            v-model="form.Orina"
+                            :items="getFuncion(3)" 
+                            hide-details="auto"
+                            :error="form.errors.has(form.Orina)"
+                            :error-messages="form.errors.get(form.Orina)"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        ></v-select>
+                    </v-col>
+
+                    <!-- DEPOSICION -->
+                    <v-col cols="6" sm="6">
+                        <v-select dense outlined multiple
+                            label="Deposición"
+                            v-model="form.Deposicion"
+                            :items="getFuncion(4)" 
+                            hide-details="auto"
+                            :error="form.errors.has(form.Deposicion)"
+                            :error-messages="form.errors.get(form.Deposicion)"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        ></v-select>
+                    </v-col>
+
+                    <!-- DEPOSICION -->
+                    <v-col cols="6" sm="6">
+                        <v-text-field dense outlined multiple
+                            label="Deposición"
+                            v-model="form.Extra"
+                            hide-details="auto"
+                            :error="form.errors.has(form.Extra)"
+                            :error-messages="form.errors.get(form.Extra)"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        ></v-text-field>
                     </v-col>
                    
                 </v-row>
@@ -36,7 +105,7 @@
                     :loading="saving"
                     :disabled="loadingForm"
                 >Guardar</v-btn>
-                <v-btn color="success"
+                <!--v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
                     :loading="saving"
@@ -47,7 +116,7 @@
                     v-if="action=='delete'"
                     :loading="saving"
                     :disabled="loadingForm"
-                >Eliminar</v-btn>
+                >Eliminar</v-btn-->
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -65,26 +134,28 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            apiResource: '/enfermeria/signos-vitales',
+            apiResource: '/emergencia/evolucion-funcion-biologica',
 
             form: new Form({
-                IdSignoVital: null,
-                IdAtencion: null,
-                Temp: null,
-                Peso: null,
-                Talla: null,
-                Pulso: null,
-                Sato2: null,
-                Fc: null,
-                Fr: null,
+                Apetito: null,
+                Sed: null,
+                Orina: null,
+                Deposicion: null,
+                Extra: null,
             }),
 
             index: null,
             action: null,
 
             ingreso: {},
+            loadingForm: false,
 
         }
+    },
+
+    mounted(){
+        //console.log('fn::'+JSON.stringify(this.funcionesBiologicas))
+        
     },
 
     computed: {
@@ -109,16 +180,20 @@ export default {
             this.dialog = true
             this.action = action
             this.ingreso = ingreso
+            console.log('item:::'+JSON.stringify(item));
+            this.form.fill(JSON.parse(JSON.stringify(item)));
+            //console.log('form:::'+JSON.stringify(this.form.data()))
+            
+            
             if(action==='create'){
-                this.form.IdAtencion = item.IdAtencion
+                /*this.form.IdAtencion = item.IdAtencion
                 this.form.Peso = item.Peso
                 this.form.Talla = item.Talla
-                this.form.Sato2 = item.Sato2
-                this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
+                this.form.Sato2 = item.Sato2*/
             }else{
-                const itemTmp = JSON.parse(JSON.stringify(item))
+                /*const itemTmp = JSON.parse(JSON.stringify(item))
                 itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
-                this.form.fill(itemTmp)
+                this.form.fill(itemTmp)*/
             }
         },
 
@@ -136,30 +211,36 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
+                /*item = {
+                    IdEvolucion: this.form.IdEvolucion,
+                    IdFuncionBiologica: ''
 
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdSignoVital}`
-                const { data } = await this.form.submit(method, url)
-                // return
-                if( this.action== 'create'){
-                    this.$toast('success', 'Signos Vitales Registrados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                }else if( this.action== 'edit'){
-                    this.$toast('success', 'Signos Vitales Actualizados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                }else if( this.action== 'delete'){
-                    this.$toast('info', 'Signos Vitales Eliminados!')
-                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
-                }
+                }*/
+                /*const valores = Object.values(this.form.data()).flat()
 
-                this.$emit('submited', { item: data.data })
-
+                this.$emit('submited', { item: valores })*/
+                this.$emit('submited', { item: this.form.data() })
                 this.close()
+
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
             }
+        },
+
+        getFuncionByValor(IdValor)
+        {   
+            return this.funcionesBiologicas
+                        .flatMap(funcion => funcion.Valores.map(v => ({ ...v, Descripcion: funcion.Descripcion })))
+                        .find(item => item.value === valor) || null;
+            //const data = this.funcionesBiologicas.find(e => e.Id == Id)
+        },
+
+        getFuncion(Id)
+        {
+            const data = this.funcionesBiologicas.find(e => e.Id == Id)
+            return this.valores(data.Valores)
         },
 
         valores(data) {

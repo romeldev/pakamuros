@@ -313,7 +313,8 @@ export default {
                 Rams: {},
                 Transfusiones: {},
                 GeneraEnfermedadActual: false,
-                SeHospitaliza: 'NO', // add  
+                SeHospitaliza: 'NO', // add
+                FuncionesBiologicas: [],  
             }),
             IdServicioHospi: 3,
         }
@@ -348,6 +349,8 @@ export default {
 
     methods: {
         setData(data) {
+            //console.log('data::'+JSON.stringify(data))
+            
             const dataTmp = JSON.parse(JSON.stringify(data))
             dataTmp.Fecha = this.$moment(dataTmp.Fecha).format('YYYY-MM-DDTHH:mm')
             this.form.fill(dataTmp)

@@ -12,8 +12,10 @@ class CreateFuncionesBiologicasTable extends Migration
     {
         Schema::create('FuncionesBiologicas', function (Blueprint $table) {
             $table->increments('Id');
-            $table->string('Descripcion',100)->unique();
+            $table->string('Descripcion',80);
+            $table->string('Value',80)->unique();
             $table->boolean('Multiple')->default(false);
+            $table->boolean('TieneValores')->default(false);
             $table->boolean('Activo')->default(true);
         });
 
@@ -29,10 +31,11 @@ class CreateFuncionesBiologicasTable extends Migration
 
     public function getData(){
         return [
-            ['Descripcion' => 'Apetito', 'Multiple' => false],
-            ['Descripcion' => 'Sed', 'Multiple' => false],
-            ['Descripcion' => 'Orina', 'Multiple' => true ],
-            ['Descripcion' => 'Deposición', 'Multiple' => true],
+            ['Descripcion' => 'Apetito', 'Value'=> 'Apetito', 'Multiple' => false, 'TieneValores'=> true],
+            ['Descripcion' => 'Sed', 'Value'=> 'Sed', 'Multiple' => false , 'TieneValores'=> true],
+            ['Descripcion' => 'Orina', 'Value'=> 'Orina', 'Multiple' => true, 'TieneValores'=> true ],
+            ['Descripcion' => 'Deposición', 'Value'=> 'Deposicion', 'Multiple' => true, 'TieneValores'=> true],
+            ['Descripcion' => 'Extra', 'Value'=> 'Extra', 'Multiple' => false, 'TieneValores'=> false],
         ];
     }
 }

@@ -190,6 +190,7 @@ class AtencionController extends Controller
                     'Procedimientos.Producto',
                     'Procedimientos.Diagnostico',
                     'EvolucionIndicaciones',
+                    'EvolucionFuncionBiologica',
                 ]);
             },
         ]);
