@@ -43,7 +43,7 @@ export default {
         FuncionBiologicaForm
     },
     mounted(){
-        //.log('from::'+JSON.stringify(this.form.data()));
+        //console.log('fn::'+JSON.stringify(this.funcionesBiologicas));
     },
 
     computed: {
@@ -71,15 +71,22 @@ export default {
 
         getByFuncion(descripcion){
             const value = this.form.FuncionesBiologicas[descripcion]
+            const fn = this.funcionesBiologicas.find(item => item.Value == descripcion)
+            const tieneValores = fn.Valores.length > 0
             if(!value) return 
             if(Array.isArray(value)){
                 return `${value.map(f => {
-                const data = this.valores.find(item => item.value == f);
-                return `${data?.categoria ? data.categoria + ': ' : ''}${data?.text || ''}<br>`;
+                    if(tieneValores){
+                        const data = this.valores.find(item => item.value == f);
+                        return `${data?.categoria ? data.categoria + ': ' : ''}${data?.text || ''}<br>`;
+                    }else {
+                        return `${value}<br>`;
+                    }
+                
             }).join('')}`;
                 
-            }else{
-                const valor = this.valores.find(item => item.value == value )
+            }else{  
+                const valor = tieneValores ?  this.valores.find(item => item.value == value ) : null
                 return valor ? valor?.text : value
             }
         }
