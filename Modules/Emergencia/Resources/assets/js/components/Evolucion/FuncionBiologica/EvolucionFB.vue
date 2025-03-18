@@ -73,10 +73,10 @@ export default {
             const value = this.form.FuncionesBiologicas[descripcion]
             if(!value) return 
             if(Array.isArray(value)){
-                return `<ul>${value.map(f => {
+                return `${value.map(f => {
                 const data = this.valores.find(item => item.value == f);
-                return `<li>${data?.categoria ? data.categoria + ': ' : ''}${data?.text || ''}</li>`;
-            }).join('')}</ul>`;
+                return `${data?.categoria ? data.categoria + ': ' : ''}${data?.text || ''}<br>`;
+            }).join('')}`;
                 
             }else{
                 const valor = this.valores.find(item => item.value == value )

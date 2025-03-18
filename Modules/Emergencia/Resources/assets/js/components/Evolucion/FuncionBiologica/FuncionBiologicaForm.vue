@@ -11,7 +11,7 @@
             </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <v-row justify="center">
+                <v-row>
                     <!-- PresionSistolica -->
                     <!--v-col v-for="(item, index) in funcionesBiologicas" :key="item.Id" cols="6" sm="6">
                         <v-select dense outlined
@@ -28,7 +28,7 @@
                     </v-col-->
                     <!-- APETITO -->
                     <v-col cols="6" sm="6">
-                        <v-select dense outlined
+                        <v-autocomplete dense outlined
                             label="Apetito"
                             v-model="form.Apetito"
                             :items="getFuncionBiologica(1)" 
@@ -37,12 +37,12 @@
                             :error-messages="form.errors.get(form.Apetito)"
                             :clearable="clearable"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
 
                     <!-- SED -->
                     <v-col cols="6" sm="6">
-                        <v-select dense outlined
+                        <v-autocomplete dense outlined
                             label="Sed"
                             v-model="form.Sed"
                             :items="getFuncionBiologica(2)" 
@@ -51,12 +51,12 @@
                             :error-messages="form.errors.get(form.Sed)"
                             :clearable="clearable"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
 
                     <!-- ORINA -->
                     <v-col cols="6" sm="6">
-                        <v-select dense outlined multiple
+                        <v-autocomplete dense outlined multiple
                             label="Orina"
                             v-model="form.Orina"
                             :items="getFuncionBiologica(3)" 
@@ -65,12 +65,12 @@
                             :error-messages="form.errors.get(form.Orina)"
                             :clearable="clearable"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
 
                     <!-- DEPOSICION -->
                     <v-col cols="6" sm="6">
-                        <v-select dense outlined multiple
+                        <v-autocomplete dense outlined multiple
                             label="Deposición"
                             v-model="form.Deposicion"
                             :items="getFuncionBiologica(4)" 
@@ -79,21 +79,22 @@
                             :error-messages="form.errors.get(form.Deposicion)"
                             :clearable="clearable"
                             :readonly="readonly"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
 
-                    <!-- DEPOSICION -->
-                    <!--v-col cols="6" sm="6">
-                        <v-text-field dense outlined multiple
-                            label="Deposición"
-                            v-model="form.Extra"
+                    <!-- SUENIO -->
+                    <v-col cols="6" sm="6">
+                        <v-autocomplete dense outlined
+                            label="Sueño"
+                            v-model="form.Suenio"
+                            :items="getFuncionBiologica(5)" 
                             hide-details="auto"
-                            :error="form.errors.has(form.Extra)"
-                            :error-messages="form.errors.get(form.Extra)"
+                            :error="form.errors.has(form.Suenio)"
+                            :error-messages="form.errors.get(form.Suenio)"
                             :clearable="clearable"
                             :readonly="readonly"
-                        ></v-text-field>
-                    </v-col-->
+                        ></v-autocomplete>
+                    </v-col>
                    
                 </v-row>
             </v-card-text>
@@ -105,18 +106,6 @@
                     :loading="saving"
                     :disabled="loadingForm"
                 >Guardar</v-btn>
-                <!--v-btn color="success"
-                    @click="onSubmit()"
-                    v-if="action=='edit'"
-                    :loading="saving"
-                    :disabled="loadingForm"
-                >Actualizar</v-btn>
-                <v-btn color="error"
-                    @click="onSubmit()"
-                    v-if="action=='delete'"
-                    :loading="saving"
-                    :disabled="loadingForm"
-                >Eliminar</v-btn-->
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -141,7 +130,7 @@ export default {
                 Sed: null,
                 Orina: null,
                 Deposicion: null,
-                Extra: null,
+                Suenio: null,
             }),
 
             index: null,

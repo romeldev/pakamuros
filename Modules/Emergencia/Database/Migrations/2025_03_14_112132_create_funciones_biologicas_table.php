@@ -35,7 +35,7 @@ class CreateFuncionesBiologicasTable extends Migration
             ['Descripcion' => 'Sed', 'Value'=> 'Sed', 'Multiple' => false , 'TieneValores'=> true],
             ['Descripcion' => 'Orina', 'Value'=> 'Orina', 'Multiple' => true, 'TieneValores'=> true ],
             ['Descripcion' => 'Deposición', 'Value'=> 'Deposicion', 'Multiple' => true, 'TieneValores'=> true],
-            ['Descripcion' => 'Extra', 'Value'=> 'Extra', 'Multiple' => false, 'TieneValores'=> false],
+            ['Descripcion' => 'Sueño', 'Value'=> 'Suenio', 'Multiple' => false, 'TieneValores'=> true],
         ];
     }
 }

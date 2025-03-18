@@ -76,6 +76,13 @@ class CreateFnbValoresTable extends Migration
             ['IdFuncionBiologica'=> 4, 'IdFbCategoria'=> 5, 'Descripcion'=> 'Esteatorrea (grasa en heces)'],
             ['IdFuncionBiologica'=> 4, 'IdFbCategoria'=> 5, 'Descripcion'=> 'Melena (heces negras y alquitranosas por sangrado digestivo)'],
 
+            // SUEÑO
+            ['IdFuncionBiologica'=> 5, 'IdFbCategoria'=> null, 'Descripcion'=> 'Conservado'],
+            ['IdFuncionBiologica'=> 5, 'IdFbCategoria'=> null, 'Descripcion'=> 'Somnoliento'],
+            ['IdFuncionBiologica'=> 5, 'IdFbCategoria'=> null, 'Descripcion'=> 'Sopor'],
+            ['IdFuncionBiologica'=> 5, 'IdFbCategoria'=> null, 'Descripcion'=> 'Coma'],
+            ['IdFuncionBiologica'=> 5, 'IdFbCategoria'=> null, 'Descripcion'=> 'Coma profundo'],
+
         ];
     }
 }
