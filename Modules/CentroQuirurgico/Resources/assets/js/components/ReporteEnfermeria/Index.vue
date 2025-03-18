@@ -18,27 +18,27 @@
                         <span class="text-h6 font-family: Roboto, sans-serif">PRE OPERATORIO</span>
                         <v-divider class="mt-2"></v-divider> <!-- Línea separadora  19c3d52e -->
                     </v-col>
-
                     <v-col cols="12 " class="pt-0">
                         <PreOperatoerio :form="form" :IdCuenta="atencion.IdCuenta" formKey="PreOperatoerio" />
                         <div class="red--text text-caption ml-3" v-if="form.errors.has('PreOperatoerio')"
                             v-html="form.errors.get('PreOperatoerio')"></div>
                     </v-col>
-                    <v-col cols="12 " class="pt-0">
-
+                    <!-- <v-col cols="12 " class="pt-0">
                         <ChequeoPreSopList ref="ChequeoPreSopList" @click:crud="handleCrudClick" />
-
-                    </v-col>
+                    </v-col> -->
                 </v-row>
             </v-sheet>
         </v-col>
         <v-col cols="12">
             <v-sheet class="pa-4 rounded-lg" elevation="2" style="background-color: #d4f2ef;">
+                <v-col cols="12 " class="pt-0">
+                        <ChequeoPreSopList ref="ChequeoPreSopList" @click:crud="handleCrudClick" />
+                    </v-col>
                 <v-row align="center">
                     <v-col cols="12" md="4" class="d-flex justify-center">
                         <v-card-title class="text-center">
-                            <v-btn class="cqx" @click="openChequeoPreSop('create')" v-if="!IdReporte">
-                                GENERAR
+                            <v-btn class="cqx btn-fixed" @click="openChequeoPreSop('create')" v-if="!IdReporte">
+                                CHEQUEO PRE OPERATORIO
                             </v-btn>
                         </v-card-title>
                         <v-card-text v-if="IdReporte">
@@ -52,14 +52,14 @@
                             <v-btn class="cqx btn-fixed" @click="openMaterialQuirurgico()" v-if="true">
                                 REGISTRO DE MATERIAL QUIRÚRGICO
                             </v-btn>
-                            <v-btn-toggle v-else dense>
+                            <!-- <v-btn-toggle v-else dense>
                                 <v-btn @click="openMaterialQuirurgico('delete')">
                                     <v-icon>mdi-delete-empty-outline</v-icon>
                                 </v-btn>
                                 <v-btn @click="openMaterialQuirurgico('edit')">
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-btn>
-                            </v-btn-toggle>
+                            </v-btn-toggle> -->
                         </v-card-title>
                         <v-card-text v-if="IdReporte">
                             <iframe :src="`/cqx/reportes-chequeos-pre-sop/${IdReporte}/reporte`" width="100%"
@@ -73,13 +73,13 @@
                             <v-btn class="cqx btn-fixed" @click="openCirugiaSeguraForm('create')" v-if="true">
                                 LVCS
                             </v-btn>
-                      
+
                         </v-card-title>
                         <v-card-text v-if="IdReporte">
                             <iframe :src="`/cqx/reportes-chequeos-pre-sop/${IdReporte}/reporte`" width="100%"
                                 height="500px" frameborder="0"></iframe>
                         </v-card-text>
-                        <CirugiaSeguraForm ref="CirugiaSeguraForm"  @submited="refreshList"/>
+                        <CirugiaSeguraForm ref="CirugiaSeguraForm" @submited="refreshList" />
                     </v-col>
                 </v-row>
             </v-sheet>
@@ -93,7 +93,8 @@
 import ChequeoPreSopForm from '../../components/ReporteEnfermeria/ChequeoPreSopForm.vue';
 import ChequeoPreSopList from '../../components/ReporteEnfermeria/ChequeoPreSopList.vue';
 import CirugiaSeguraForm from '../../components/ReporteEnfermeria/CirugiaSeguraForm.vue';
-import PreOperatoerio from '../ReporteAnestesiologo/PreOperatorio.vue'
+// import PreOperatoerio from '../ReporteAnestesiologo/PreOperatorio.vue'
+import PreOperatoerio from './PreOperatorio.vue'
 import MaterialQuirurgico from '../../components/ReporteEnfermeria/MaterialQuirurgico.vue';
 
 
@@ -153,28 +154,28 @@ export default {
         //     this.btnActivo = !this.btnActivo; // Alterna el color del botón
         // },
         async handleCrudClick({ action, item }) {
-            console.log('Tipo',item.Tipo)
+            console.log('Tipo', item.Tipo)
 
-            if (action === 'show' && item.Tipo ==='chequeo-pre-sop') {
+            if (action === 'show' && item.Tipo === 'chequeo-pre-sop') {
                 this.$refs.ChequeoPreSopForm.open({ action: 'show', id: item?.IdReporte, atencion: this.atencion });
             }
 
-            if (action === 'edit' && item.Tipo ==='chequeo-pre-sop') {
+            if (action === 'edit' && item.Tipo === 'chequeo-pre-sop') {
                 this.$refs.ChequeoPreSopForm.open({ action: 'edit', id: item?.IdReporte, atencion: this.atencion });
             }
 
-            if (action === 'show' && item.Tipo ==='LVCS') {
+            if (action === 'show' && item.Tipo === 'LVCS') {
                 this.$refs.CirugiaSeguraForm.open({ action: 'show', id: item?.IdReporte, atencion: this.atencion });
             }
 
-            if (action === 'edit' && item.Tipo ==='LVCS') {
+            if (action === 'edit' && item.Tipo === 'LVCS') {
                 this.$refs.CirugiaSeguraForm.open({ action: 'edit', id: item?.IdReporte, atencion: this.atencion });
             }
 
 
             if (action === 'delete') {
                 console.log("HOla")
-                console.log("item",item)
+                console.log("item", item)
 
                 try {
                     this.saving = true;
@@ -220,7 +221,7 @@ export default {
                 console.error("No se encontró la referencia a ChequeoPreSopForm.");
             }
         },
-    
+
         refreshList(event) {
             console.log("✅ Evento submited recibido en ReporteEnfermeria:", event);
 
@@ -239,7 +240,7 @@ export default {
                 this.$refs.MaterialQuirurgico.open({ action: action, id: this.IdReporte, atencion: this.atencion })
             }
         },
-   
+
     },
 
     mounted() {

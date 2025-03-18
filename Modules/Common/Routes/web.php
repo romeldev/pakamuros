@@ -72,6 +72,8 @@ Route::prefix('common')->group(function() {
     Route::get('/search/diagnosticos', 'SearchController@diagnosticos');
     Route::get('/search/recetas', 'SearchController@recetas');//se agrego
     Route::get('/search/enfermeros', 'SearchController@enfermeros');//se agrego
+    Route::get('/search/instrumentos', 'SearchController@instrumentos');//se agrego
+    Route::get('/search/equipos', 'SearchController@equipos');//se agrego
 
 
 

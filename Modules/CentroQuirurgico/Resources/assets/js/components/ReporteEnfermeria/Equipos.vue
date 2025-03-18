@@ -5,8 +5,8 @@
         {{ title }}
     </div>
 
-            <BuscarServicioDialog
-                ref="BuscarServicioDialog"
+            <BuscarEquipoquirurgicoDialog
+                ref="BuscarEquipoquirurgicoDialog"
                 @select="handleBuscarServicio"
                 :close-after-select="false"
                 v-if="!readonly"

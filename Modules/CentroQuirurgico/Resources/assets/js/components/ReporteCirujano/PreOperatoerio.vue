@@ -85,8 +85,6 @@
           { text: 'Diagnósticos', value: 'diagnosticos', width: '250px' },
           { text: 'Procedimientos', value: 'procedimientos', width: '350px' },
           { text: 'Especialidad', value: 'especialidad.Descripcion', width: '250px' },
-      //    { text: 'T. Anestsia', value: 'TipoAnestesia', width: '250px' },
-        //  { text: 'Estancia Hosp.', value: 'Servicio', width: '250px' },
           { text: 'Tratamiento para SOP', value: 'TratamientoSOP', width: '250px' },
           { text: 'Complicacion para SOP', value: 'ComplicacionesSOP', width: '250px' },
         

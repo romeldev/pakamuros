@@ -6,7 +6,7 @@
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
-            <template >
+            <template>
                 <!-- <v-btn rounded class="ml-3" x-small color="green" dark @click="clickCrud('create')" 
              >
                     <v-icon  left>mdi-plus</v-icon> Nuevo
@@ -34,15 +34,15 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <template >
-                                <v-list-item @click="clickCrud('show', item, index)" >
+                            <template>
+                                <v-list-item @click="clickCrud('show', item, index)">
                                     <v-list-item-icon>
                                         <v-icon>mdi-eye</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-title>Ver</v-list-item-title>
                                 </v-list-item>
 
-                                <v-list-item @click="clickCrud('edit', item, index)" >
+                                <v-list-item @click="clickCrud('edit', item, index)">
                                     <v-list-item-icon>
                                         <v-icon>mdi-pencil</v-icon>
                                     </v-list-item-icon>
@@ -50,7 +50,7 @@
                                 </v-list-item>
 
 
-                                <v-list-item @click="clickCrud('delete', item, index)" >
+                                <v-list-item @click="clickCrud('delete', item, index)">
                                     <v-list-item-icon>
                                         <v-icon color="error">mdi-delete</v-icon>
                                     </v-list-item-icon>
@@ -66,7 +66,7 @@
 </template>
 <script>
 import moment from "moment";
-import {mapState} from 'vuex'
+import { mapState } from 'vuex'
 
 export default {
     props: {
@@ -82,17 +82,17 @@ export default {
     data() {
         return {
             icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
-            title: 'NOTAS DE INGRESO',
+            title: 'REPORTES CHEQUEO PRE OPERATORIO Y LVCS',
             loading: false,
             apiResource: '/cqx/reportes-chequeos-pre-sop',
             estanciasX: [],
-     
+
             headers: [
                 { text: 'ID', value: 'IdReporte' },
                 { text: 'IdProgramacion', value: 'IdProgramacion' },
                 { text: 'Tipo', value: 'Tipo' },
                 { text: 'Acciones', value: 'actions' },
-                
+
             ],
             items: [],
             itemsLoaded: false,
@@ -105,48 +105,48 @@ export default {
         this.getData()
         console.log('66666--->')
     },
-    computed:{
+    computed: {
         ...mapState({
-     
+
             estancia: (state) => state.cqx.atencion.atencion?.EstanciaActual || {},
             emerHosp: (state) => state.cqx.atencion.atencion.EmerHosp,
         }),
 
 
- 
+
     },
-    
+
     methods: {
         // formatFecha(fecha) {
         //     console.log("hola fecha");
         //     return moment(fecha).format('DD/MM/YYYY HH:mm');
         // },
-        clickCrud(action='create', item=null, index=null){
-    
+        clickCrud(action = 'create', item = null, index = null) {
 
-            if(action=="edit"){
+
+            if (action == "edit") {
 
                 console.log("hola edit")
-                console.log("item",item)
+                console.log("item", item)
             }
 
 
-            if(action=="show"){
+            if (action == "show") {
                 console.log("hola edit")
-                console.log("item",item)
+                console.log("item", item)
 
             }
 
-            if(action=="delete"){
+            if (action == "delete") {
                 console.log("hola edit")
-                console.log("item",item)
+                console.log("item", item)
 
             }
-           
 
-            this.$emit('click:crud', {action, item, index})
+
+            this.$emit('click:crud', { action, item, index })
         },
- 
+
         formatFecha(fecha) {
             if (!fecha) {
                 return '';
@@ -179,16 +179,16 @@ export default {
                 }
             }
             this.$emit('click:crud', { action, item, index })
-        },  
-        updateItem({action, item, index}){
-            if(action=='create'){
+        },
+        updateItem({ action, item, index }) {
+            if (action == 'create') {
                 this.items.unshift(item)
-                this.$emit('submited', { item: item, action : action })
-            } else if(action=='delete'){
+                this.$emit('submited', { item: item, action: action })
+            } else if (action == 'delete') {
                 const foundIndex = this.items.findIndex(x => x.IdReporte == item.IdReporte)
                 this.items.splice(foundIndex, 1)
-                this.$emit('submited', { item: item, action : action })
-            } else if(action=='edit'){
+                this.$emit('submited', { item: item, action: action })
+            } else if (action == 'edit') {
                 const foundIndex = this.items.findIndex(x => x.IdReporte == item.IdReporte)
                 this.items.splice(foundIndex, 1, item)
             }
@@ -200,6 +200,4 @@ export default {
     }
 }
 </script>
-<style>
-
-</style>
+<style></style>

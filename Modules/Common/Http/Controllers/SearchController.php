@@ -26,6 +26,7 @@ use Modules\Common\Http\Resources\Search\EmpleadoResource;
 use Modules\Common\Http\Resources\Search\PacienteResource;
 use Modules\Common\Http\Resources\Search\ServicioResource;
 use Modules\Common\Http\Requests\Search\ConsultaSisRequest;
+use Modules\CentroQuirurgico\Models\InstrumentosQuirurgicos;
 use Modules\Common\Http\Resources\Search\PreventivoResource;
 use Modules\Common\Http\Requests\Search\ColegioMedicoRequest;
 use Modules\Common\Http\Resources\Search\DiagnosticoResource;
@@ -34,6 +35,7 @@ use Modules\Common\Http\Resources\Search\CentroPobladoResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoResource;
 use Modules\Common\Http\Resources\Search\ConsultaPacienteReniecResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoNoMinsaResource;
+use Modules\CentroQuirurgico\Http\Resources\InstrumentoQuirurgicoResource;
 
 
 class SearchController extends Controller
@@ -313,6 +315,30 @@ class SearchController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
 
         return EmpleadoResource::collection($data);
+    }
+    public function instrumentos(Request $request)
+    {
+        $data = InstrumentosQuirurgicos::query()
+            ->where('IdTipoInstrumento', 1) // Filtrar solo enfermeros
+            ->when($request->search, function ($q, $value) {
+                $q->where('Nombre', 'like', "%{$value}%")
+                ->orWhere('Codigo', 'like', "%{$value}%");
+            })
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return InstrumentoQuirurgicoResource::collection($data);
+    }
+    public function equipos(Request $request)
+    {
+        $data = InstrumentosQuirurgicos::query()
+            ->where('IdTipoInstrumento', 2) // Filtrar solo enfermeros
+            ->when($request->search, function ($q, $value) {
+                $q->where('Nombre', 'like', "%{$value}%")
+                ->orWhere('Codigo', 'like', "%{$value}%");
+            })
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return InstrumentoQuirurgicoResource::collection($data);
     }
     
     

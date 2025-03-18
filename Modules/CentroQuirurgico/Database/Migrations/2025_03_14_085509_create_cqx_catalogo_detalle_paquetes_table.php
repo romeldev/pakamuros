@@ -14,6 +14,7 @@ class CreateCqxCatalogoDetallePaquetesTable extends Migration
     public function up()
     {
         Schema::create('cqx_CatalogoDetallePaquetes', function (Blueprint $table) {
+            $table->id('IdCatalogoDetallePaquetes');
             $table->foreignId('IdCatalogoPaquetes');
             $table->foreignId('IdProcedencia');
             $table->foreignId('IdInstrumento');
@@ -45,14 +46,14 @@ class CreateCqxCatalogoDetallePaquetesTable extends Migration
     public function data()
     {
         return [
-            [ 'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 2,'Cantidad' => 3 ],
-            [ 'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 1,'Cantidad' => 2 ],
-            [ 'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 7,'Cantidad' => 1 ],
-            [ 'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 8,'Cantidad' => 1 ],
-            [ 'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 10,'Cantidad' => 1 ],
-            [ 'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 11,'Cantidad' => 4 ],
-            [ 'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 9,'Cantidad' => 2 ],
-            [ 'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 13,'Cantidad' => 1 ],
+            [  'IdCatalogoDetallePaquetes' => 1, 'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 2,'Cantidad' => 3 ],
+            [  'IdCatalogoDetallePaquetes' => 2,'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 1,'Cantidad' => 2 ],
+            [  'IdCatalogoDetallePaquetes' => 3,'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 7,'Cantidad' => 1 ],
+            [  'IdCatalogoDetallePaquetes' => 4,'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 8,'Cantidad' => 1 ],
+            [  'IdCatalogoDetallePaquetes' => 5,'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 10,'Cantidad' => 1 ],
+            [  'IdCatalogoDetallePaquetes' => 6,'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 11,'Cantidad' => 4 ],
+            [  'IdCatalogoDetallePaquetes' => 7,'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 9,'Cantidad' => 2 ],
+            [  'IdCatalogoDetallePaquetes' => 8,'IdCatalogoPaquetes' => 1, 'IdProcedencia' => 1, 'IdInstrumento' => 13,'Cantidad' => 1 ],
            
             
         ];

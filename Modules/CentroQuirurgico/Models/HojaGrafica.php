@@ -5,7 +5,8 @@ namespace Modules\CentroQuirurgico\Models;
 use App\SIGH\Models\Common\Atencion;
 use Carbon\Carbon;
 
-class HojaGrafica extends Atencion {
+class HojaGrafica extends Atencion
+{
 
 
     // TURNOS:
@@ -19,19 +20,19 @@ class HojaGrafica extends Atencion {
     {
         $turno = static::turnos()[$codigo];
 
-        $hi = (int) explode(':', $turno[0])[0]?? null;
-        $mi = (int) explode(':', $turno[0])[1]?? null;
+        $hi = (int) explode(':', $turno[0])[0] ?? null;
+        $mi = (int) explode(':', $turno[0])[1] ?? null;
 
-        $hf = (int) explode(':', $turno[1])[0]?? null;
-        $mf = (int) explode(':', $turno[1])[1]?? null;
+        $hf = (int) explode(':', $turno[1])[0] ?? null;
+        $mf = (int) explode(':', $turno[1])[1] ?? null;
 
         $inicio = Carbon::create($fecha->year, $fecha->month, $fecha->day, $hi, $mi);
         $fin = Carbon::create($fecha->year, $fecha->month, $fecha->day, $hf, $mf);
 
 
-        if($codigo=='N') {
+        if ($codigo == 'N') {
             // verficiar si la fecha $fin es menor a la fecha $inicio, sumar un dia al $fin
-            if($fin->lt($inicio)) $fin->addDay();
+            if ($fin->lt($inicio)) $fin->addDay();
         }
 
         return (object) [
@@ -53,69 +54,65 @@ class HojaGrafica extends Atencion {
 
 
     // calcular datos segun los datos de la toma de signos vitales y los registro de gresos en 24 horas
-    public function calDatosPorHoja($IdEstancia=0)
-    {   
-        if($IdEstancia > 0){
-            $signosVitales = $this->registrosSv->where('IdEstanciaHospitalaria',$IdEstancia);
-        }else $signosVitales = $this->RegistrosSv;
-        
-        $this->setRelation('RegistrosSv',$signosVitales);
-        $this->load([/*'RegistrosSv',*/'RegistrosE24.Detalles']);
-        // ultima fecha de toma de signos vitales
+    public function calDatosPorHoja($IdEstancia = 0)
+    {
+        if ($IdEstancia > 0) {
+            $signosVitales = $this->registrosSv->where('IdEstanciaHospitalaria', $IdEstancia);
+        } else {
+            $signosVitales = $this->RegistrosSv;
+        }
 
-        
-        $fechaInicio = $this->RegistrosSv->min('Fecha') ?? Carbon::now();
-        $fechaFin = $this->RegistrosSv->max('Fecha') ?? Carbon::now()->addDays(6);
+        $this->setRelation('RegistrosSv', $signosVitales);
+        $this->load(['RegistrosE24.Detalles']);
 
-        //si el primer turno es turno noche del siguiente dia, restamos un dia a la fecha de inicio
-        if(self::getTurnoNocheSiguienteDia($this->RegistrosSv)) $fechaInicio = $fechaInicio->subDay();
+        // Definir fecha de inicio y fin con un rango de 3 horas
+        $fechaInicio = Carbon::now(); //Traer la fecha de registro  
+        $fechaFin = Carbon::now()->addHours(3);  // Traer la fecha fin (opcion 1 , agregarle fecha fin) (opción 2 recorrer el ultimo registro de la tabla detalle y obtener su ultima fecha fin)
 
         $fecha = $fechaInicio->clone();
-
-        $hojas =  [];
+        $hojas = [];
         $nroHoja = 0;
         $indexHoja = 0;
 
-        // dd($fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i'));
-
-        $count = [];
-        $svCopy = $this->RegistrosSv->map(function($item) { // replica de la relacion
+        // Crear copia de registros para evitar mutaciones en la colección original
+        $svCopy = $this->RegistrosSv->map(function ($item) {
             return $item->replicate();
         });
 
-        // while($fecha->lte($fechaFin))
-        while($fecha->copy()->startOfDay()->lte($fechaFin->copy()->startOfDay()))
-        {
-            if(!isset($hojas[$nroHoja]['FechaInicio'])){
-                // calcular inicio y fin de la hoja
-                $hojas[$nroHoja]['FechaInicio'] = Turno::rangoPorTurno('M', $fecha->clone())->Inicio;
-                $hojas[$nroHoja]['FechaFin'] = Turno::rangoPorTurno('N', $fecha->clone()->addDays(6))->Fin;
-                // $hojas[$nroHoja]['FechaInicio'] = Turno::rangoPorTurno('M', $fechaInicio)->Inicio->format('Y-m-d H:i');
-                // $hojas[$nroHoja]['FechaFin'] = Turno::rangoPorTurno('N', $fechaInicio->clone()->addDays(6))->Fin->format('Y-m-d H:i');
+        // Mientras la fecha esté dentro del rango de 3 horas
+        while ($fecha->lte($fechaFin)) {
+            // Inicializar la estructura de la hoja si no existe
+            if (!isset($hojas[$nroHoja])) {
+                $hojas[$nroHoja] = [
+                    'FechaInicio' => $fechaInicio->format('Y-m-d H:i'),
+                    'FechaFin' => $fechaFin->format('Y-m-d H:i'),
+                    'Intervalos' => [],
+                    'SignosVitales' => [],
+                    'PesosTallas' => [],
+                    'Egresos24' => [],
+                ];
             }
 
-            $hojas[$nroHoja]['SignosVitales'][$fecha->format('Y-m-d')] = $this->calSignosVitalesPorDia($fecha, /*$this->RegistrosSv*/ $svCopy);
-            $hojas[$nroHoja]['PesosTallas'][$fecha->format('Y-m-d')] = $this->calPesosTallasPorDia($fecha, $this->RegistrosSv);
-            $hojas[$nroHoja]['Egresos24'][$fecha->format('Y-m-d')] = $this->calEgresos24PorDia($fecha, $this->RegistrosE24);
+            // Almacenar los intervalos de 15 minutos
+            $hojas[$nroHoja]['Intervalos'][] = $fecha->format('H:i');
 
-            $indexHoja++;
+            // Calcular y almacenar datos por cada intervalo de 15 minutos
+            $hojas[$nroHoja]['SignosVitales'][$fecha->format('Y-m-d H:i')] =
+                $this->calSignosVitalesPorDia($fecha, $svCopy);
 
-            if($indexHoja==7) {
-                $nroHoja++;
-                $indexHoja = 0;
-            }
+            $hojas[$nroHoja]['PesosTallas'][$fecha->format('Y-m-d H:i')] =
+                $this->calPesosTallasPorDia($fecha, $this->RegistrosSv);
 
-            // $count[] = $fecha->format('Y-m-d H:i:s').' <= '.$fechaFin->format('Y-m-d H:i:s');
+            $hojas[$nroHoja]['Egresos24'][$fecha->format('Y-m-d H:i')] =
+                $this->calEgresos24PorDia($fecha, $this->RegistrosE24);
 
-            $fecha->addDay();
+            // Avanzar en intervalos de 15 minutos
+            $fecha->addMinutes(15);
         }
-
-        //dd($count, $hojas[0]['SignosVitales']);
-        /*if(self::modificaHoja($fechaInicio, $this->RegistrosSv)) // si no hay turno mañana coge y hay turno noche que le pertenece a la fecha
-            $hojas = self::modificarHoja($hojas, $fechaInicio, $this->RegistrosSv); // inserta la ultima toma del turno noche*/
 
         return $hojas;
     }
+
 
     public function calDatos()
     {
@@ -138,8 +135,7 @@ class HojaGrafica extends Atencion {
         $hojas =  [];
         $nroHoja = 0;
 
-        while($fecha->lte($fechaFin))
-        {
+        while ($fecha->lte($fechaFin)) {
 
             $pesosTallas[$fecha->format('Y-m-d')] = $this->calPesosTallasPorDia($fecha, $this->RegistrosSv);
             $egresos24[$fecha->format('Y-m-d')] = $this->calEgresos24PorDia($fecha, $this->RegistrosE24);
@@ -155,7 +151,7 @@ class HojaGrafica extends Atencion {
 
         //diferencia en dias entre inicio y fin
         $days = $fechaFin->diffInDays($fechaInicio) + 1;
-        $nroHojas = (int) ceil($days/7);
+        $nroHojas = (int) ceil($days / 7);
 
         $data = [
             'FechaInicio' => $fechaInicio,
@@ -169,70 +165,70 @@ class HojaGrafica extends Atencion {
     }
 
     public function calSignosVitalesPorDia($fecha, $data)
-    {//dd($data);
+    { //dd($data);
         $turnoInicio = Turno::rangoPorTurno('M', $fecha)->Inicio;
         $turnoFin = Turno::rangoPorTurno('N', $fecha)->Fin;
 
         $turnosProcesados = []; //
- 
 
-        $tomasPorTurno = $data->filter(function($sv) use($turnoInicio, $turnoFin) {
+
+        $tomasPorTurno = $data->filter(function ($sv) use ($turnoInicio, $turnoFin) {
             return $sv->Fecha->gte($turnoInicio) && $sv->Fecha->lte($turnoFin);
         })
-        ->sortBy('Fecha')
-        ->map(function($sv) use (&$turnosProcesados) {
+            ->sortBy('Fecha')
+            ->map(function ($sv) use (&$turnosProcesados) {
 
-            $turno = Turno::calculaTurnoPorFecha($sv->Fecha);
-            if (in_array($turno->Numero, $turnosProcesados)) { // solo un registro por turno
-                return null;
-            }
-        
-            $turnosProcesados[] = $turno->Numero;
+                $turno = Turno::calculaTurnoPorFecha($sv->Fecha);
+                if (in_array($turno->Numero, $turnosProcesados)) { // solo un registro por turno
+                    return null;
+                }
 
-            //dd($sv->Fecha);
-            //cambio de hora a toma
-            if(!$turno->DiaAnterior){
-                $codigo = $turno->Codigo;
-                $hora = self::AsignaHoraTurno($codigo);
-                $sv->Fecha = $sv->Fecha->setTime($hora[0], $hora[1], 0);
-            }
-            
-            $minutosTurno = $turno->Inicio->diffInMinutes($turno->Fin);
-            $minutosToma = $sv->Fecha->diffInMinutes($turno->DiaAnterior ? $turno->Inicio->subDay()->addMinute() : $turno->Inicio); //para turnos noche que coge dia siguiente 
+                $turnosProcesados[] = $turno->Numero;
 
-            $celda = $turno->Numero + $minutosToma/$minutosTurno;
+                //dd($sv->Fecha);
+                //cambio de hora a toma
+                if (!$turno->DiaAnterior) {
+                    $codigo = $turno->Codigo;
+                    $hora = self::AsignaHoraTurno($codigo);
+                    $sv->Fecha = $sv->Fecha->setTime($hora[0], $hora[1], 0);
+                }
+
+                $minutosTurno = $turno->Inicio->diffInMinutes($turno->Fin);
+                $minutosToma = $sv->Fecha->diffInMinutes($turno->DiaAnterior ? $turno->Inicio->subDay()->addMinute() : $turno->Inicio); //para turnos noche que coge dia siguiente 
+
+                $celda = $turno->Numero + $minutosToma / $minutosTurno;
 
 
-            $body = [
-                'Presion' => $sv->Presion,
-                'Temp' => $sv->Temp,
-                'Pulso' => $sv->Pulso,
-                'Sato2' => $sv->Sato2,
-                'Fc' => $sv->Fc,
-                'Fr' => $sv->Fr,
-                'Ps' => $sv->PresionSistolica,
-                'Pd' => $sv->PresionDiastolica,
-                'Fecha' => $sv->Fecha,
-                'Hora' => $sv->Fecha->format('H:i'),
-                'FechaHora' => $sv->Fecha->format('Y-m-d H:i'),
+                $body = [
+                    'Presion' => $sv->Presion,
+                    'Temp' => $sv->Temp,
+                    'Pulso' => $sv->Pulso,
+                    'Sato2' => $sv->Sato2,
+                    'Fc' => $sv->Fc,
+                    'Fr' => $sv->Fr,
+                    'Ps' => $sv->PresionSistolica,
+                    'Pd' => $sv->PresionDiastolica,
+                    'Fecha' => $sv->Fecha,
+                    'Hora' => $sv->Fecha->format('H:i'),
+                    'FechaHora' => $sv->Fecha->format('Y-m-d H:i'),
 
-                'MinutosTurno' => $minutosTurno,
-                'MinutosToma' => $minutosToma,
-                'NumeroTurno' => $turno->Numero,
-                'Celda' => $celda,
-            ];
-            
-            return $body;
-        })->filter()->toArray();
+                    'MinutosTurno' => $minutosTurno,
+                    'MinutosToma' => $minutosToma,
+                    'NumeroTurno' => $turno->Numero,
+                    'Celda' => $celda,
+                ];
+
+                return $body;
+            })->filter()->toArray();
         return $tomasPorTurno;
     }
 
     public function calPesosTallasPorDia($fecha, $data)
-    {   
+    {
         $start = Turno::rangoPorTurno('M', $fecha)->Inicio;
         $end = Turno::rangoPorTurno('N', $fecha)->Fin;
 
-        $ultimaTomaSv = $data->filter(function($sv) use ($start, $end) {
+        $ultimaTomaSv = $data->filter(function ($sv) use ($start, $end) {
             return $sv->Fecha->gte($start) && $sv->Fecha->lte($end);
         })->sortByDesc('Fecha')->first();
 
@@ -241,14 +237,14 @@ class HojaGrafica extends Atencion {
         })->sortByDesc('Fecha')->first();*/
 
         return [
-            'Peso' => $ultimaTomaSv? $ultimaTomaSv->Peso : null,
-            'Talla' => $ultimaTomaSv? $ultimaTomaSv->Talla : null,
-            'Sato2' => $ultimaTomaSv? $ultimaTomaSv->Sato2 : null,
+            'Peso' => $ultimaTomaSv ? $ultimaTomaSv->Peso : null,
+            'Talla' => $ultimaTomaSv ? $ultimaTomaSv->Talla : null,
+            'Sato2' => $ultimaTomaSv ? $ultimaTomaSv->Sato2 : null,
         ];
     }
 
     public function calEgresos24PorDia($fecha, $data)
-    {   
+    {
         $start = Turno::rangoPorTurno('M', $fecha)->Inicio;
         $end = Turno::rangoPorTurno('N', $fecha)->Fin;
 
@@ -256,12 +252,12 @@ class HojaGrafica extends Atencion {
             return $egreso->FechaRegistro->isSameDay($fecha);
         });*/
 
-        $items = $data->filter(function($egreso) use ($start, $end) {
+        $items = $data->filter(function ($egreso) use ($start, $end) {
             return $egreso->FechaRegistro->gte($start) && $egreso->FechaRegistro->lte($end);
         });
 
         // Aplanar detalles
-        $detallesPlain = $items->map(function($egreso) {
+        $detallesPlain = $items->map(function ($egreso) {
             return $egreso->Detalles;
         })->flatten();
 
@@ -291,7 +287,7 @@ class HojaGrafica extends Atencion {
         $dataFc = static::generateDatasetFromData('Fc', $data, $nroHoja, $fechaInicioHoja);
         $dataFr = static::generateDatasetFromData('Fr', $data, $nroHoja, $fechaInicioHoja);
         $dataPa = static::generateDatasetFromData('Presion', $data, $nroHoja, $fechaInicioHoja);
-        
+
         $datasets = [
             'PA' => [
                 'minValue' => 0,
@@ -359,25 +355,23 @@ class HojaGrafica extends Atencion {
         $counter = 0;
 
 
-        foreach($data as $fechaTurno => $tomasPorTurno)
-        {
-            foreach($tomasPorTurno as $toma)
-            {
+        foreach ($data as $fechaTurno => $tomasPorTurno) {
+            foreach ($tomasPorTurno as $toma) {
                 $valorY = $toma[$key]; // valor real tomado
                 $valorX = null; // valor en celdas basado en la fecha y hora de la toma
 
-            
+
                 $nroDia = $fechaInicioHoja->diffInDays($toma['Fecha']);
 
-                $valorX = ($nroDia *3) + $toma['Celda'];
+                $valorX = ($nroDia * 3) + $toma['Celda'];
 
                 // $valorX = $valorX - (7 * $nroHoja);
-                
+
                 $points[] = [$valorX, $valorY];
             }
         }
 
-        if($nroHoja==1) {
+        if ($nroHoja == 1) {
             // dd($points, $nroHoja);
         }
 
@@ -394,9 +388,8 @@ class HojaGrafica extends Atencion {
 
         $counter = 1;
 
-        foreach($data as $fechaTurno => $tomasPorTurno)
-        {
-            if($hojaFechaInicio==null){
+        foreach ($data as $fechaTurno => $tomasPorTurno) {
+            if ($hojaFechaInicio == null) {
                 $turnoM = static::calTurno('M', Carbon::create($fechaTurno));
                 $turnoN = static::calTurno('N', Carbon::create($fechaTurno)->addDays(6));
                 $hojaFechaInicio = $turnoM->inicio;
@@ -409,8 +402,7 @@ class HojaGrafica extends Atencion {
                 // }
             }
 
-            foreach($tomasPorTurno as $toma)
-            {
+            foreach ($tomasPorTurno as $toma) {
                 $valorX = $toma[$key]; // valor real tomado
                 $valorY = null; // valor en px basado en la fecha y hora de la toma
 
@@ -427,7 +419,7 @@ class HojaGrafica extends Atencion {
                 $y = $valorYMinutos;
                 $valorY = interpolar($y0, $x0, $y1, $x1, $y);
 
-                $valorYC = ($valorY - 270)/30;
+                $valorYC = ($valorY - 270) / 30;
 
                 // dd([
                 //     'x0' => $x0,
@@ -459,25 +451,20 @@ class HojaGrafica extends Atencion {
                 // }
 
                 $counter++;
-
-
-                
             }
-
-
         }
 
         return $points;
     }
 
-    public static function generateDatasetFake($min, $max, $cant=21)
+    public static function generateDatasetFake($min, $max, $cant = 21)
     {
         $arr = [];
         for ($i = 0; $i < $cant; $i++) {
 
-            $x = $i + mt_rand(100000, 900000)/1000000.0;
+            $x = $i + mt_rand(100000, 900000) / 1000000.0;
 
-            $y = rand($min, $max) + mt_rand(100000, 900000)/1000000.0;
+            $y = rand($min, $max) + mt_rand(100000, 900000) / 1000000.0;
 
             $arr[] = [$x, $y];
         }
@@ -485,30 +472,31 @@ class HojaGrafica extends Atencion {
         return $arr;
     }
 
-    public static function getTurnoNocheSiguienteDia($data){
-        if(count($data)==0) return false;
-        $firstToma = $data->sortBy('Fecha')->first();        
+    public static function getTurnoNocheSiguienteDia($data)
+    {
+        if (count($data) == 0) return false;
+        $firstToma = $data->sortBy('Fecha')->first();
         $turno = Turno::calculaTurnoPorFecha($firstToma->Fecha);
         return $turno->DiaAnterior;
-
     }
 
-    public static function existeTurnoM($fecha, $data){
+    public static function existeTurnoM($fecha, $data)
+    {
         //dd($data);
         $turnoM = Turno::rangoPorTurno('M', $fecha);
-        $svTurnoM = $data->filter(function($sv) use($turnoM) {
+        $svTurnoM = $data->filter(function ($sv) use ($turnoM) {
             return $sv->Fecha->gte($turnoM->Inicio) && $sv->Fecha->lte($turnoM->Fin);
         });
         //dd($svTurnoM);
         return !$svTurnoM->isEmpty();
-        
     }
 
-    public static function ultimoRegistroTurnoN($fecha, $data){
+    public static function ultimoRegistroTurnoN($fecha, $data)
+    {
         $fecha = $fecha->copy();
         $fechaAnterior = $fecha->subDay();
         $turnoN = Turno::rangoPorTurno('N', $fechaAnterior);
-        $svTurnoN = $data->filter(function($sv) use($turnoN) {
+        $svTurnoN = $data->filter(function ($sv) use ($turnoN) {
             return $sv->Fecha->gte($turnoN->Inicio) && $sv->Fecha->lte($turnoN->Fin);
         })->sortBy('Fecha');
         $sv = $svTurnoN->last();
@@ -516,9 +504,9 @@ class HojaGrafica extends Atencion {
         $turnoM = Turno::rangoPorTurno('M', $fecha);
 
         $minutosTurno = $turnoN->Inicio->diffInMinutes($turnoN->Fin);
-        $minutosToma = $turnoM->Fin->subMinutes(30)->diffInMinutes($turnoM->Inicio); 
+        $minutosToma = $turnoM->Fin->subMinutes(30)->diffInMinutes($turnoM->Inicio);
 
-        $celda = $turnoM->Numero + $minutosToma/$minutosTurno;
+        $celda = $turnoM->Numero + $minutosToma / $minutosTurno;
 
 
         return  [
@@ -536,41 +524,42 @@ class HojaGrafica extends Atencion {
 
             'MinutosTurno' => $minutosTurno,
             'MinutosToma' => $minutosToma,
-            'NumeroTurno' => $turnoM->Numero,//$turnoN->Numero,
+            'NumeroTurno' => $turnoM->Numero, //$turnoN->Numero,
             'Celda' => $celda,
         ];
-
-        
     }
 
-    public static function modificaHoja($fechaInicio, $sv){
-        if(!self::existeTurnoM($fechaInicio, $sv)){
-            if(self::getTurnoNocheSiguienteDia($sv)){
+    public static function modificaHoja($fechaInicio, $sv)
+    {
+        if (!self::existeTurnoM($fechaInicio, $sv)) {
+            if (self::getTurnoNocheSiguienteDia($sv)) {
                 return true;
             }
         }
         return false;
     }
 
-    public static function modificarHoja($hojas, $fechaInicio, $sv){
+    public static function modificarHoja($hojas, $fechaInicio, $sv)
+    {
         $signosVitales = &$hojas[0]['SignosVitales'][$fechaInicio->format('Y-m-d')];
         array_unshift($signosVitales, self::ultimoRegistroTurnoN($fechaInicio, $sv));
         return $hojas;
     }
 
-    public static function AsignaHoraTurno($codigo){
+    public static function AsignaHoraTurno($codigo)
+    {
         //$turno = Turno::data()->where('Codigo', $codigo)->first();
         $turno = Turno::rangoPorTurno($codigo, now());
-        $hora = $turno->Inicio->addMinutes($turno->Minutos/2)->format('H:i');
+        $hora = $turno->Inicio->addMinutes($turno->Minutos / 2)->format('H:i');
         $hora = explode(':', $hora);
         //dd($hora);
-        switch($codigo) {
-            case 'M': return $hora; //[10,30];
-            case 'T': return $hora; //[16,30];
-            case 'N': return [11,59];
+        switch ($codigo) {
+            case 'M':
+                return $hora; //[10,30];
+            case 'T':
+                return $hora; //[16,30];
+            case 'N':
+                return [11, 59];
         }
-
-
     }
 }
-

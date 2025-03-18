@@ -1,39 +1,15 @@
 <template>
     <v-row no-gutters>
         <v-col cols="12">
-            <span>Se ha confirmado en el paciente:</span>
+            <span class="custom-text">Se ha confirmado en el paciente:</span>
         </v-col>
-
-
-        <!--    <v-row v-for="(item, index) in entradaItems" :key="index">
-            <v-col cols="6">
-                <span>{{ item.Descripcion }}</span>
+        <v-row v-for="(item, index) in entradaItems" :key="index" no-gutters>
+            <v-col :cols="['entrada_8', 'entrada_9'].includes(item.IdItem) ? 12 : 6" class="d-flex align-center">
+                <span class="custom-text  mr-3">{{ item.Descripcion }}</span>
             </v-col>
-            <v-col cols="6">
-                <v-radio-group v-model="form[item.IdItem]" row @change="emitirItems">
-                    <v-radio label="Sí" value="SI"></v-radio>
-                    <v-radio label="No" value="NO"></v-radio>
-                    <v-radio label="No Aplica" value="NO_APLICA"></v-radio>
-                </v-radio-group>
-            </v-col>
-        </v-row>
 
-        <v-col cols="12">
-            <v-textarea dense outlined rows="1" v-model="form.entrada_observaciones" hide-details="auto"
-                @input="emitirItems" :error="form.errors.has('entrada_observaciones')"
-                :error-messages="form.errors.get('entrada_observaciones')">
-                <template v-slot:label>
-                    <span>Observaciones</span>
-                </template>
-</v-textarea>
-</v-col> -->
-        <v-row v-for="(item, index) in entradaItems" :key="index">
-            <v-col cols="6">
-                <span>{{ item.Descripcion }}</span>
-            </v-col>
-            <v-col cols="6">
-                <v-radio-group v-model="form[item.IdItem]" row @change="emitirItems">
-                    <!-- Cambiar el label del radio "Sí" para los items 8 y 9   Sí y equipamiento/ asistencia disponible-->
+            <v-col :cols="['entrada_8', 'entrada_9'].includes(item.IdItem) ? 12 : 6">
+                <v-radio-group v-model="form[item.IdItem]" row @change="emitirItems" class="custom-radio-group">
                     <v-radio :label="item.IdItem === 'entrada_8'
                         ? 'Sí y equipamiento/ asistencia disponible'
                         : item.IdItem === 'entrada_9'
@@ -41,16 +17,12 @@
                             : 'Sí'" value="SI">
                     </v-radio>
                     <v-radio label="No" value="NO"></v-radio>
-                    <!-- Ocultar "No Aplica" para entrada_7, entrada_8 y entrada_9 -->
                     <v-radio v-if="!['entrada_7', 'entrada_8', 'entrada_9'].includes(item.IdItem)" label="No Aplica"
                         value="NO_APLICA"></v-radio>
                 </v-radio-group>
             </v-col>
-
             <!-- Mostrar observaciones justo después de "Consentimiento informado" -->
-
             <template v-if="item.IdItem === 'entrada_3'">
-
                 <v-col cols="12">
                     <v-textarea dense outlined rows="1" v-model="form.entrada_observaciones" hide-details="auto"
                         @input="emitirItems" :error="form.errors.has('entrada_observaciones')"
@@ -61,7 +33,7 @@
                     </v-textarea>
                 </v-col>
                 <v-col cols="12">
-                    <v-divider></v-divider>
+                    <v-divider class="my-2 thick-divider"></v-divider>
                 </v-col>
             </template>
             <!-- Mostrar observaciones después de "Oximetro colocado en el paciente y funcionando" -->
@@ -76,11 +48,11 @@
                     </v-textarea>
                 </v-col>
                 <v-col cols="12">
-                    <v-divider></v-divider>
+                    <v-divider class="my-2 thick-divider"></v-divider>
                 </v-col>
             </template>
             <template v-if="item.IdItem === 'entrada_7'">
-                <v-col cols="12">
+                <v-col cols="12" class="mb-4">
                     <v-textarea dense outlined rows="1" v-model="form.entrada_observaciones_3" hide-details="auto"
                         @input="emitirItems" :error="form.errors.has('entrada_observaciones_3')"
                         :error-messages="form.errors.get('entrada_observaciones_3')">
@@ -88,6 +60,9 @@
                             <span>Observaciones</span>
                         </template>
                     </v-textarea>
+                </v-col>
+                <v-col cols="12">
+
                 </v-col>
             </template>
             <template v-if="item.IdItem === 'entrada_9'">
@@ -137,51 +112,13 @@ export default {
         }
     },
     methods: {
-        // updateLocalForm(newForm) {
-        //     this.entradaItems.forEach(item => {
-        //         this.$set(this.form, item.IdItem,
-        //             newForm.Items.find(i => i.IdItem === item.IdItem)?.Respuesta || "NO"
-        //         );
-        //     });
 
-        //     // Asegurar que Observaciones también se cargue
-        //     this.$set(this.form, "entrada_observaciones",
-        //         newForm.Items.find(i => i.IdItem === "entrada_observaciones")?.Respuesta || ""
-        //     );
-            
-        // },
-
-
-        // emitirItems() {
-        //     const items = this.entradaItems.map(item => ({
-        //         IdItem: item.IdItem,
-        //         Descripcion: item.Descripcion,
-        //         // Respuesta: this.form[item.IdItem] || "",
-        //         Respuesta: this.form[item.IdItem] || "NO",
-        //         Original: 1 // Agregar el campo 'Original'
-        //     }));
-
-        //     // Agregar Observaciones
-        //     items.push({
-        //         IdItem: "entrada_observaciones",
-        //         Descripcion: "Observaciones",
-        //         Respuesta: this.form.entrada_observaciones && this.form.entrada_observaciones.trim() !== ""
-        //             ? this.form.entrada_observaciones
-        //             // : "",
-        //             : "NO",
-        //         Original: 1
-        //     });
-
-        //     console.log("🚀 Items enviados desde Entrada:", items); // Depuración
-        //     this.$emit('updateItems', items);
-        // }
         updateLocalForm(newForm) {
             this.entradaItems.forEach(item => {
                 this.$set(this.form, item.IdItem,
                     newForm.Items.find(i => i.IdItem === item.IdItem)?.Respuesta || "NO"
                 );
             });
-
             // Asegurar que ambas Observaciones también se carguen correctamente
             this.$set(this.form, "entrada_observaciones",
                 newForm.Items.find(i => i.IdItem === "entrada_observaciones")?.Respuesta || ""
@@ -196,8 +133,6 @@ export default {
             this.$set(this.form, "entrada_observaciones_4",
                 newForm.Items.find(i => i.IdItem === "entrada_observaciones_4")?.Respuesta || ""
             );
-
-
             console.log("✅ Formulario actualizado:", this.form);
         },
 
@@ -215,7 +150,6 @@ export default {
                 { IdItem: "entrada_observaciones_2", Descripcion: "Observaciones (Oximetro colocado en el paciente)", Valor: this.form.entrada_observaciones_2 },
                 { IdItem: "entrada_observaciones_3", Descripcion: "Observaciones (Oximetro colocado en el paciente)", Valor: this.form.entrada_observaciones_3 },
                 { IdItem: "entrada_observaciones_4", Descripcion: "Observaciones (Oximetro colocado en el paciente)", Valor: this.form.entrada_observaciones_4 }
-                
 
             ];
 
@@ -235,3 +169,38 @@ export default {
     }
 }
 </script>
+<style scoped>
+.custom-radio-group>>>label {
+    margin-bottom: 0 !important;
+    display: flex;
+    align-items: center;
+}
+
+.custom-radio-group>>>.v-label {
+    font-family: 'Roboto', sans-serif !important;
+    /* Usa la fuente que prefieras */
+    font-size: 14px;
+    /* Ajusta el tamaño si es necesario */
+    font-weight: 400;
+    /* Ajusta el grosor si lo necesitas */
+}
+
+.custom-text {
+    font-family: 'Roboto', sans-serif !important;
+    /* Usa la fuente que prefieras */
+    font-size: 14px;
+    /* Ajusta el tamaño si es necesario */
+    font-weight: 400;
+    /* Ajusta el grosor si lo necesitas */
+    display: flex;
+    align-items: center;
+
+}
+
+.thick-divider {
+    border-width: 1px !important;
+    /* Ajusta el grosor */
+    background-color: black !important;
+    /* Color opcional */
+}
+</style>

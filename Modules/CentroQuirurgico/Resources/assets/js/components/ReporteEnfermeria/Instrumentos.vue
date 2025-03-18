@@ -5,7 +5,7 @@
                 {{ title }}
             </div>
 
-            <BuscarServicioDialog ref="BuscarServicioDialog" @select="handleBuscarServicio" :close-after-select="false"
+            <BuscarInstrumentoQuirurgicoDialog ref="BuscarInstrumentoQuirurgicoDialog" @select="handleBuscarServicio" :close-after-select="false"
                 v-if="!readonly" />
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -22,16 +22,19 @@
                         </option>
                     </select>
                 </template>
-                <template v-slot:[`item.Tipo`]="{ item, index }">
-                    <select v-model="item.Tipo" :class="{
-                            'input-cell': true,
-                            'input-invalid': form.errors.has(`${formKey}.${index}.Tipo`)
-                        }" :readonly="readonly">
-                        <option v-for="(item, key) in tiposDx" :key="key" :value="item.value">
-                            {{ item.text }}
-                        </option>
-                    </select>
+                <template v-slot:[`item.Cantidad`]="{ item, index }">
+                    <input v-model="item.Cantidad" type="text" :class="{
+                        'input-cell': true,
+                        'input-invalid': form.errors.has(`${formKey}.${index}.Cantidad`)
+                    }" :readonly="readonly" />
                 </template>
+                <template v-slot:[`item.Observaciones`]="{ item, index }">
+                    <input v-model="item.Observaciones" type="text" :class="{
+                        'input-cell': true,
+                        'input-invalid': form.errors.has(`${formKey}.${index}.Observaciones`)
+                    }" :readonly="readonly" />
+                </template>
+          
 
                 <template v-slot:[`item.actions`]="{ item }">
                     <v-btn icon small @click="removeItem(item)" v-if="!readonly">
@@ -69,11 +72,13 @@ export default {
 
     data() {
         return {
+            apiResource: '/cqx/reporte-cirujano',
+            loading: false,
 
             headers: [
-                { text: 'NOMBRE DEL EQUIPO', value: 'Codigo', width: 200 },
-                { text: 'Nª  DE PIEZAS', value: 'Diagnostico', width: 150 },
-                { text: 'OBSERVACIONES', value: 'Tipo', width: 150 },
+                { text: 'NOMBRE DEL EQUIPO', value: 'Nombre', width: 200 },
+                { text: 'Nª  DE PIEZAS', value: 'Cantidad', width: 150 },
+                { text: 'OBSERVACIONES', value: 'Observaciones', width: 150 },
                 { text: '', value: 'actions', width: 50 }
             ],
 
