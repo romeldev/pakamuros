@@ -123,7 +123,7 @@ export default {
                     result[key].Total += parseFloat(current.ImporteConv)
                 }
                 if (this.cabecera.GeneraPago == 1) { // PARTICULAR
-                    result[key].Total += parseFloat(current.Total)
+                    result[key].Total += parseFloat(current.TotalPag)
                 }
                 
                 return result;

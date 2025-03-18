@@ -126,6 +126,8 @@
                         hide-details="auto" 
                         clearable
                         v-model="form.fuenteFinanciamientoId"
+                        :error="form.errors.has('fuenteFinanciamientoId')"
+                        :error-messages="form.errors.get('fuenteFinanciamientoId')"
                         dense outlined>
                     </v-autocomplete>
                 </v-col>
@@ -137,6 +139,8 @@
                     outlined
                     :items="productoPlan"
                     v-model="form.productoPlanId"
+                    :error="form.errors.has('productoPlanId')"
+                    :error-messages="form.errors.get('productoPlanId')"
                   >
                   </v-autocomplete>
                 </v-col>
@@ -147,7 +151,8 @@
                     <button type="button" 
                         style="color: white;" 
                         class="btn btn-secondary"
-                        @click="cambiaFuente()"
+                        :disabled="saving"
+                        @click="accionCambiarFuente()"
                     >Cambia a otra "Fuente Financiamiento/IAFA"</button>
                 </v-col>
               </v-card-text>
@@ -203,8 +208,9 @@ export default {
                 '4' : "La cuenta se ha cerrado correctamente",
                 '5' : "La cuenta pasó a estado ANULADA",
                 '6' : "La cuenta pasó a estado CUENTA CERRADA, PENDIENTE DE PAGO CON GARANTE"
-            }
+            },
 
+            saving: false,
 
         }
     },
@@ -256,19 +262,38 @@ export default {
 
         },
 
+        accionCambiarFuente(){
+            const message = 'Esta seguro de realizar el cambio de fuente de financiamiento?'
+            this.$store.dispatch("SHOW_CONFIRM", {
+                title: "",
+                message: message,
+                callback: () => {
+                    this.cambiaFuente();
+                },
+            });
+        },
+
         async cambiaFuente(){
 
             try {
                 //this.form.opcion = tipo
-                this.form.cuenta = this.cuenta;
+                this.saving = true
+                this.form.cuenta = this.cuenta
                 const params = {
                     ...this.form.data(),
                 };
                 const {data} = await this.form.post('/facturacion/cambio-financiamiento', { params})
-                console.log(JSON.stringify(data));
-                //this.$toast("success", 'Registro con  éxito!!');
+                if(data.status == 'ERROR'){
+                    this.$toast("info", data.message)
+                    return
+                }
+                this.$toast("success", 'Se realizó el cambio de fuente de financiamiento')
+                this.$emit('closeModal')
                 } catch (error) {
-                    this.$toast("error", error.message);
+                    this.$toast("error", error.message)
+                }
+                finally{
+                    this.saving = false
                 }
                 
         },
