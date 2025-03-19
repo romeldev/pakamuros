@@ -18,8 +18,14 @@
                     </td>
                 </tr>
             </table>
-
-            <!--ErrorMessage :message="form.errors.get('IdSignoVital')" /-->
+            <div v-if="Object.keys(form.errors.all()).some(key => key.startsWith('FuncionesBiologicas.'))">
+                <ul>
+                    <li v-for="(errors, field) in form.errors.all()" :key="field" v-if="field.startsWith('FuncionesBiologicas.')">
+                        <ErrorMessage :message="errors[0]" />
+                    </li>
+                </ul>
+            </div>
+            <!--ErrorMessage :message="form.errors.get('FuncionesBiologicas.Orina')" /-->
         </v-row>
         <FuncionBiologicaForm ref="FuncionBiologicaForm" @submited="handleFuncionBiologicaForm" />
     </div>

@@ -62,6 +62,17 @@ class EvolucionRequest extends FormRequest
             $rules['ExamenFisico'] = 'required';
         }
 
+        // validacion funciones biologicas
+        /*
+        $rules['FuncionesBiologicas'] = ['required', 'array'];
+        $rules['FuncionesBiologicas.Apetito']    = ['required'];
+        $rules['FuncionesBiologicas.Sed']        = ['required'];
+        $rules['FuncionesBiologicas.Orina']      = ['required', 'array', 'min:1'];
+        $rules['FuncionesBiologicas.Orina.*']    = ['required'];
+        $rules['FuncionesBiologicas.Deposicion'] = ['required', 'array', 'min:1'];  
+        $rules['FuncionesBiologicas.Deposicion.*'] = ['required'];
+        $rules['FuncionesBiologicas.Suenio']     = ['required'];*/
+
         return $rules;
     }
 
