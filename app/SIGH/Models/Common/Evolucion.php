@@ -478,9 +478,8 @@ class Evolucion extends ModelBase {
     }
 
     public function saveFuncionesBiologicas($funciones)
-    {   //dd($funciones);
+    {
         $this->evolucionFuncionBiologica()->delete();
-
         foreach ($funciones as $key => $values) {
             if(!is_array($values)) $values = [$values];
             $fn = $key;
