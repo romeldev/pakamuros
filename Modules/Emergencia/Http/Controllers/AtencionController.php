@@ -37,6 +37,7 @@ use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeDiagnostico;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Emergencia\Models\FuncionBiologica;
 
 class AtencionController extends Controller
 {
@@ -380,6 +381,7 @@ class AtencionController extends Controller
 
         $evolucion = $atencion->EvolucionCero;
         $countEvoluciones = count($atencion->Evoluciones);
+        $funcionesBiologicas = FuncionBiologica::where('Activo',True)->get();
 
         $evolucion->load([
             'EvolucionDiagnosticos.Diagnostico',
@@ -394,9 +396,12 @@ class AtencionController extends Controller
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
 
+            'EvolucionFuncionBiologica.FuncionBiologica',
+            'EvolucionFuncionBiologica.FbValor',
+
         ]);
 
-        $view = view('emergencia::reports.historia', compact('atencion', 'evolucion','countEvoluciones'))->render();
+        $view = view('emergencia::reports.historia', compact('atencion', 'evolucion','countEvoluciones','funcionesBiologicas'))->render();
         if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');

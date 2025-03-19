@@ -208,8 +208,8 @@
     <div>
         <div class="text-bold mb-1">3. APRECIACIÓN</div>
         <div class="text-justify">{{ $evolucion->Apreciacion }}</div>
-        <div class="text-justify">Evolucion: {{ $evolucion->EstadoEvolucion}}</div>
-        <div class="text-justify">Pronóstico: {{ $evolucion->Pronostico}}</div>
+        <div class="text-justify"><b>Evolucion:</b> {{ $evolucion->EstadoEvolucion}}</div>
+        <div class="text-justify"><b>Pronóstico:</b> {{ $evolucion->Pronostico}}</div>
     </div>
 
     <br>
