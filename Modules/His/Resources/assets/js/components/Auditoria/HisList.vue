@@ -475,13 +475,12 @@ export default {
             try {
                 this.isSending = true
                 const { data } = await axios.post(`${this.apiResource}/${item.Id}/send`)
-                //console.log('data'+JSON.stringify(data));
-                if(data.codigo == '0000' && data.mensaje==''){
+                if(data.codigo == '0000' && data.estado == '2' && data.idCita /* && data.mensaje==''*/){
                     this.$toast("success", 'Envío exitoso, cita generada:'+data.idCita);
                     this.updateItem({action: 'edit', item: data.His})
                 }else{
                     this.$toast("info", data.mensaje)
-                    console.log(JSON.stringify(data))
+                    //console.log(JSON.stringify(data))
                 } 
 
             } catch (error) {

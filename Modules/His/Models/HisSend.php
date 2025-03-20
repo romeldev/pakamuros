@@ -12,7 +12,7 @@ class HisSend extends HisAtencion
 
     public function __construct(){
 
-        $this->codigoEstablecimiento = (String) /*param('DATOS_GENERALES.CODIGO_ESTABL_HIS'); //*/"99990001";
+        $this->codigoEstablecimiento = (String) param('DATOS_GENERALES.CODIGO_ESTABL_HIS'); //*/"99990001";
     }
 
     public function trama(){
@@ -63,8 +63,8 @@ class HisSend extends HisAtencion
         
         return[
             'fecAtencion' => (string) $this->FechaIngreso->format('Ymd'),
-            'idUPS' => (string) /*optional($this->Servicio->Especialidad->UpsHis)->Codigo,*/ "303101", //FALTA
-            "codRenipress" => param('DATOS_GENERALES.COD RENAES'), //"4210", // BUSCAR ESTE DATO
+            'idUPS' => (string) optional($this->Servicio->Especialidad->UpsHis)->Codigo, //"303101",
+            "codRenipress" => param('DATOS_GENERALES.COD_RENIPRESS'),
             'idTurno' => (string) $this->Turno->Codigo,
             'idFinanciador' => (string )$this->IdFinanciamiento,
             'idTipCondEstab' => (string) $this->TipoCondicionALEstab->abrev, // NO OBLIGATORIO
@@ -224,7 +224,7 @@ class HisSend extends HisAtencion
 
     public function saveResponse($response, $trama, $action){
 
-        if($response['codigo'] == '0000' && $response['mensaje'] == '' ){
+        if($response['codigo'] == '0000' && $response['estado']=='2' && $response['idCita'] /*&& $response['mensaje'] == ''*/ ){ // estado 2 => migrado
 
             HisRespuesta::create([
                 'IdHis' => $this->Id,
