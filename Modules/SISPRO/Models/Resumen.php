@@ -205,6 +205,7 @@ class Resumen extends ModelSISPRO {
             'FuaAtencionMedicamentos',
             'FuaAtencionInsumos',
             'FuaAtencionSmis',
+            'FuaServiciosAdicionales',
         ])->get();
 
         $resumen = new FuaResumen();
@@ -220,7 +221,7 @@ class Resumen extends ModelSISPRO {
         $resumen->CantMED = $fuaAtenciones->pluck('FuaAtencionMedicamentos')->flatten()->count();
         $resumen->CantINS = $fuaAtenciones->pluck('FuaAtencionInsumos')->flatten()->count();
         $resumen->CantPRO = $fuaAtenciones->pluck('FuaAtencionProcedimientos')->flatten()->count();
-        $resumen->CantSER = 0;
+        $resumen->CantSER = $fuaAtenciones->pluck('FuaServiciosAdicionales')->flatten()->count();
         $resumen->CantNRN = 0;
         $resumen->NombreApp = env('APP_NAME', 'SISPRO');
         $resumen->VersionApp = env('APP_VERSION', '1.0.1');
