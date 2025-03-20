@@ -11,6 +11,7 @@
             >
                 <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
             </v-btn>
+            <EscalaHistorial :IdAtencion="IdAtencion" :Atencion="Atencion" ref="EscalaHistorial"/>
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense
@@ -108,12 +109,18 @@
                                         Ver
                                     </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item )" v-if="!readMode && !item.FechaCierre">
+                            <v-list-item @click="clickCrud('edit', item )" v-if="!readMode && !item.FechaCierre && esEditable(item) && !tieneAlta">
                                 <v-list-item-title class="success--text">
                                     <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                         Editar
                                 </v-list-item-title>
                             </v-list-item>
+                            <!-- <v-list-item @click="generatePdf(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                    Imprimir - DINAMICO
+                                </v-list-item-title>
+                            </v-list-item> -->
                             <v-list-item v-if="paciente.EsAdultoEscala && item.IdEscala === 1" @click="generateDownton(item)">
                                 <v-list-item-title class="primary--text">
                                     <v-icon small class="primary--text" left>mdi-printer</v-icon>
@@ -234,7 +241,7 @@
                                     Imprimir - TISS-28
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item )" v-if="!readMode && !item.FechaCierre">
+                            <v-list-item @click="clickCrud('delete', item )" v-if="!readMode && !item.FechaCierre && esEditable(item) && !tieneAlta">
                                 <v-list-item-title class="error--text">
                                     <v-icon small class="error--text" left>mdi-delete</v-icon>
                                     Eliminar
@@ -252,7 +259,7 @@
 
 <script>
 import { success } from 'toastr';
-
+import EscalaHistorial from './EscalaHistorial.vue'
 
 export default {
     props: {
@@ -262,6 +269,7 @@ export default {
     },
 
     components: {
+        EscalaHistorial
     },
 
     data() {
@@ -397,7 +405,31 @@ export default {
             else if (puntaje >= 20 && puntaje <= 39 ) return 'brown';
             else return 'red';
         },
+        esEditable(item) {
+            if (!this.items || this.items.length === 0) {
+                return false; // No hay registros disponibles
+            }
 
+            // Mapear los registros para obtener el IdEscalaAtencion más alto por cada IdSubescala
+            let maxIdsPorSubescala = {};
+
+            this.items.forEach((registro) => {
+                registro.escalaDetalles.forEach((detalle) => {
+                    const subescala = detalle.IdSubescala;
+                    const escalaAtencion = registro.IdEscalaAtencion;
+
+                    // Si no existe o encontramos un IdEscalaAtencion más alto, actualizamos
+                    if (!maxIdsPorSubescala[subescala] || escalaAtencion > maxIdsPorSubescala[subescala]) {
+                        maxIdsPorSubescala[subescala] = escalaAtencion;
+                    }
+                });
+            });
+
+            // Verificar si el item actual tiene el IdEscalaAtencion más alto para su IdSubescala
+            return item.escalaDetalles.some(
+                (detalle) => maxIdsPorSubescala[detalle.IdSubescala] === item.IdEscalaAtencion
+            );
+        },
         async getData() {
             try {
                 this.loading = true
@@ -434,6 +466,10 @@ export default {
                 //this.items.push(item)
                 this.getData()
             }
+        },
+        generatePdf(item) {
+            const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/generar-pdf`;
+            window.open(url, '_blank');
         },
         generateDownton(item) {
             const url = `/enfermeria/escaladetalle/${item.IdEscalaAtencion}/escalaDownton`

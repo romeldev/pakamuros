@@ -188,6 +188,10 @@ class FuaShowResource extends JsonResource
             'Observacion' => $this->Observacion,
             'Manual' => $this->Manual,
             'IdResponsableFinal' => $this->IdResponsableFinal,
+
+            'ServiciosAdicionales' => $this->FuaServiciosAdicionales->map(function($detalle) {
+                return $detalle->Codigo;
+            }),
         ];
     }
 

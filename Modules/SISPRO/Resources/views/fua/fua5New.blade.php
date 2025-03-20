@@ -29,6 +29,8 @@
     $consejeriaNutricional = $resultadoActividad('307');
     $pab=$resultadoActividad('015');
 
+    $controlPreNatal=$resultadoActividad('207');
+
     $imc = null;
     if( $peso && $talla){
         $imc = number_format($peso / (($talla / 100) ** 2), 2);
@@ -76,7 +78,7 @@
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark">CPN (N°)</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">{{ $controlPreNatal}}</td>
         <td colspan="4" class="bbr bold dark">EDAD GEST RN (SEM)</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="2" class="bbr bold dark">CRED N°</td>

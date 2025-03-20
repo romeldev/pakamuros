@@ -88,7 +88,13 @@ class IntegracionFacturacionController extends Controller
             $descuentoRest = array();
             $descuentoRest["codigo"] = "02";
             $descuentoRest["descripcion"] = "DESCUENTO GLOBAL QUE AFECTA LA BASE IMPONIBLE";
-            $descuentoRest["factor"] = round($objComprobante->Exoneraciones / $objComprobante->SubTotal, 2);
+            if($objComprobante->SubTotal>0.00){
+                $descuentoRest["factor"] = round($objComprobante->Exoneraciones / $objComprobante->SubTotal, 2);
+            }else{
+                $descuentoRest["factor"] = 1.00;
+            }
+
+            
             $descuentoRest["monto"] = round($objComprobante->Exoneraciones, 2);
 
             // SISGALENPLUS tiene una particularidad: Guarda los datos de manera diferente para boleta que para factura

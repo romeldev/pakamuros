@@ -7,14 +7,15 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>HISTORIA - CE</title>
 
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-    {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    {{--<link rel="stylesheet" href="{{ asset('css/oficio.css') }}">--}}
+    {!! cssInLine('css/oficio.css') !!} 
 </head>
 
 <body>
     @php
         $filiacion = $atencion->DatosAdicionales->SisFiliacion;
         $paciente = $atencion->paciente;
+        
         $datosAdicionales = $atencion->DatosAdicionales;
 
         $consulta = $atencion->AtencionCe;
@@ -25,6 +26,8 @@
 
         $interconsultas = $atencion->AtencionInterconsultas;
         $interconsultasOld = $atencion->SolicitudesEspecialidades->where('IdEstado', 1)->unique('IdEspecialidad');
+
+        $atencionCe = $atencion->atencionCe;
     @endphp
 
     {{-- TITULO --}}
@@ -42,74 +45,104 @@
                         <td width="50%">
                             <table class="table table-condensed">
                                 <tr>
-                                    <td class="text-bold" width="100px;">Cuenta:</td>
-                                    <td>{{ $atencion->IdCuenta }}</td>
+                                    <td class="text-bold" width="100px;">Paciente:</td>
+                                    <td>{{ $paciente->ApellidosNombres }}</td>
                                 </tr>
                                 <tr>
-                                    <td class="text-bold">Fecha:</td>
-                                    <td>{{ $atencion->FechaIngreso->format('d/m/Y') }}</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-bold">Consultorio:</td>
-                                    <td>{{ $atencion->ServicioIngreso->Nombre }}</td>
+                                    <td class="text-bold">Fecha Nac:</td>
+                                    <td>{{ $paciente->FechaNacimiento->format('d/m/Y') }}</td>
                                 </tr>
                                 <tr>
                                     <td class="text-bold">Financ:</td>
                                     <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
                                 </tr>
+                                
                             </table>
                         </td>
                         <td width="50%">
                             <table class="table table-condensed">
                                 <tr>
-                                    <td class="text-bold" width="100px;">Paciente</td>
-                                    <td>{{ $paciente->ApellidosNombres }}</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-bold">N° Historia</td>
+                                    <td class="text-bold">N° Historia:</td>
                                     <td>
                                         {{ $paciente->NumeroHistoria }}
                                         <span style="padding-left: 20px">
-                                            <b>N° Archivo</b>
+                                            <b>N° Archivo:</b>
                                             {{ $paciente->NumeroArchivo }}
                                         </span>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="text-bold">Sexo</td>
+                                    <td class="text-bold">Sexo:</td>
                                     <td>
                                         {{ $paciente->Sexo->Descripcion }}
                                         <span style="padding-left: 20px">
-                                            <b>Edad</b>
-                                            {{ $atencion->EdadText }}
+                                            <b>Edad:</b>
+                                            {{ $atencion->EdadYmdText }}
                                         </span>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="text-bold">Filiación</td>
+                                    <td class="text-bold">Afiliación:</td>
                                     <td>{{ $filiacion->CodigoAsegurado }}</td>
                                 </tr>
+
                             </table>
                         </td>
                     </tr>
 
-                    @if ($atencion->Origen->Codigo==='R')
-                        <tr>
-                            <td colspan="2">
-                                <label>
-                                    <strong>Establecimiento de referencia:</strong>
-                                    <span>{{ $datosAdicionales->EstablecimientoOrigen->Nombre }}</span>
-                                </label>
-                                <label style="margin-left: 20px;">
-                                    <strong>N° de referencia:</strong>
-                                    <span>{{ $datosAdicionales->NroReferenciaOrigen }}</span>
-                                </label>
-                            </td>
-                        </tr>
-                    @endif
                 </table>
             </div>
         </li>
+
+        {{-- DATOS DE LA ATENCION --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">DATOS DE LA ATENCIÓN</div>
+            <table border="0" width="100%">
+                <tr>
+                    <td width="50%">
+                        <table class="table table-condensed">
+                            <tr>
+                                <td class="text-bold" width="100px;">Cuenta:</td>
+                                <td>{{ $atencion->IdCuenta }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold">Consultorio:</td>
+                                <td>{{ $atencion->ServicioIngreso->Nombre }}</td>
+                            </tr>
+                            
+                        </table>
+                    </td>
+                    <td width="50%">
+                        <table class="table table-condensed">
+                            <tr>
+                                <td class="text-bold">Fecha y hora:</td>
+                                <td>{{ $atencion->FechaHoraIngreso2 ?? '' }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold"></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                @if ($atencion->Origen->Codigo==='R')
+                    <tr>
+                        <td colspan="2">
+                            <label>
+                                <strong>Establecimiento de referencia:</strong>
+                                <span>{{ $datosAdicionales->EstablecimientoOrigen->Nombre }}</span>
+                            </label>
+                            <label style="margin-left: 20px;">
+                                <strong>N° de referencia:</strong>
+                                <span>{{ $datosAdicionales->NroReferenciaOrigen }}</span>
+                            </label>
+                        </td>
+                    </tr>
+                @endif
+            </table>
+
+        </li>
+
         {{-- ANAMNESIS --}}
         <li style="margin-top: 12px;">
             <div class="text-bold">ENFERMEDAD ACTUAL</div>
@@ -247,6 +280,14 @@
                                 @endif
                             </span>
                         </li>
+                        <li>
+                            <span class="text-bold">Talla:</span>
+                            {{ $atencionCe->TriajeTalla }} {{ $atencionCe->TriajeTalla ? 'cm' : '' }}
+                        </li>
+                        <li>
+                            <span class="text-bold">Peso:</span>
+                            {{ $atencionCe->TriajePeso }} {{ $atencionCe->TriajeTalla ? 'Kg' : '' }}
+                        </li>
                     @endif
 
                     @if (count($examenRegional) > 0)
@@ -283,7 +324,7 @@
                                 <div>{{ $key }}: {{ $value }}</div>
                             @endforeach --}}
                         </li>
-                    @endif
+                    @endif                    
                 </ul>
             </div>
         </li>
@@ -414,6 +455,13 @@
                         @endif
                     </div>
                 @endif
+            </div>
+        </li>
+        {{-- CONDICION --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">CONDICIÓN / EVOLUCIÓN</div>
+            <div>
+                {{ $atencion->condicionAlta->Descripcion }}
             </div>
         </li>
         {{-- PRÓXIMA CITA --}}

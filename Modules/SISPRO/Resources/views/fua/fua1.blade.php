@@ -7,6 +7,8 @@
 
     $CodigoIpress = $fua->IpressRenaes;
     $NombreIpress = $fua->Ipress->Nombre;
+    $prestacion=$fua->CodigoPrestacion;
+
 
     $DeLaIpress = $fua->PersonalAtiende==OrigenPersonal::DEL_ESTABLECIMIENTO? 'X' : null;
     $Itinerante = $fua->PersonalAtiende==OrigenPersonal::ITINERANTE? 'X' : null;
@@ -16,9 +18,15 @@
     $LugarAtencionIntramural = $fua->IdLugarAtencion==LugarAtencion::INTRAMURAL? 'X' : null;
     $LugarAtencionExtramural = $fua->IdLugarAtencion==LugarAtencion::EXTRAMURAL? 'X' : null;
 
-    $AtencionAmbulatoria = $fua->IdTipoAtencion==TipoAtencion::AMBULATORIA? 'X' : null;
-    $AtencionReferencia = $fua->IdTipoAtencion==TipoAtencion::REFERENCIA? 'X' : null;
-    $AtencionEmergencia = $fua->IdTipoAtencion==TipoAtencion::EMERGENCIA? 'X' : null;
+    if($prestacion<>300){
+        $AtencionAmbulatoria = $fua->IdTipoAtencion==TipoAtencion::AMBULATORIA? 'X' : null;
+        $AtencionReferencia = $fua->IdTipoAtencion==TipoAtencion::REFERENCIA? 'X' : null;
+        $AtencionEmergencia = $fua->IdTipoAtencion==TipoAtencion::EMERGENCIA? 'X' : null;
+    }  else {
+        $AtencionAmbulatoria =  null;
+        $AtencionReferencia =  null;
+        $AtencionEmergencia = null;
+    }  
 
     if($fua->IdTipoAtencion==TipoAtencion::REFERENCIA) {
         $ReferenciaOrigenCodigo = $fua->OrigenRefRenaes;
