@@ -1387,7 +1387,8 @@ export default {
                 if(this.form.Filiacion.CodigoEstab!==this._codigoEstab) {
                     this.form.IdTipoReferenciaOrigen = 1
 
-                    this.form.IdOrigenAtencion = 12 // Referencia
+                    //this.form.IdOrigenAtencion = 12 // Referencia
+                    this.form.IdOrigenAtencion = 10 // Referencia
                 }
             }
         },

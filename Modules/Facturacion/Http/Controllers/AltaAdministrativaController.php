@@ -61,30 +61,49 @@ class AltaAdministrativaController extends Controller
     public function cuentaPagada($cuenta){
         $this->facturacionCuentaPagada($cuenta);
         UtilAltaAdministrativa::camasActualizarXIdPaciente($cuenta);
+
+        UtilAltaAdministrativa::facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        UtilAltaAdministrativa::actualizarPuntosCarga($cuenta);
+
     }
 
     public function pendientePagoSeguros($cuenta){
         $this->facturacionCuentasAtencionPendientePagoSeguro($cuenta);
         UtilAltaAdministrativa::camasActualizarXIdPaciente($cuenta);
+
+        UtilAltaAdministrativa::facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        UtilAltaAdministrativa::actualizarPuntosCarga($cuenta);
     }
 
     public function abrirCuenta($cuenta){
         $this->facturacionCuentasAtencionAbrir($cuenta);
+
+        UtilAltaAdministrativa::facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        UtilAltaAdministrativa::actualizarPuntosCarga($cuenta);
     }
 
     public function cerrarCuenta($cuenta){
         $this->facturacionCuentasAtencionCerrar($cuenta);
         UtilAltaAdministrativa::camasActualizarXIdPaciente($cuenta);
+
+        UtilAltaAdministrativa::facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        UtilAltaAdministrativa::actualizarPuntosCarga($cuenta);
     }
 
     public function anularCuenta($cuenta){
         $this->facturacionCuentasAtencionAnulada($cuenta);
         UtilAltaAdministrativa::camasActualizarXIdPaciente($cuenta);
+
+        UtilAltaAdministrativa::facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        UtilAltaAdministrativa::actualizarPuntosCarga($cuenta);
     }
 
     public function cuentaGarante($cuenta){
         $this->facturacionCuentasAtencionAltaConDeudaYGarante($cuenta);
         UtilAltaAdministrativa::camasActualizarXIdPaciente($cuenta);
+
+        UtilAltaAdministrativa::facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        UtilAltaAdministrativa::actualizarPuntosCarga($cuenta);
     }
     
 
