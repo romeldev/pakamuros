@@ -470,7 +470,7 @@ class HisAtencion extends ModelBase
         $arCp = [];
         foreach ($data as $key => $actividad) {
             $tipo = $actividad['TipoAct'] ?? 'X';
-            if( in_array($actividad['TipoItem'], ['CX','EX']) || $tipo =='DX'){
+            if( /*in_array($actividad['TipoItem'], ['CX','EX']) ||*/ $tipo =='DX'){
                 $cx['IdHis'] = $this->Id;
                 $cx['Codigo'] = $actividad['Codigo'];
                 //$cx['CodigoLote'] = $actividad['CodigoLote'];
@@ -482,7 +482,7 @@ class HisAtencion extends ModelBase
                 $cx['TipoItem'] = $actividad['TipoItem'];
                 array_push($arCx, new HisDiagnostico($cx));
             }
-            if(in_array($actividad['TipoItem'], ['CP','PL']) || $tipo == 'PRO'){
+            if(/*in_array($actividad['TipoItem'], ['CP','PL']) ||*/ $tipo == 'PRO'){
                 $cp['IdHis'] = $this->Id;
                 $cp['Codigo'] = $actividad['Codigo'];
                 //$cp['CodigoLote'] = $actividad['CodigoLote'];
