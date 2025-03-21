@@ -40,12 +40,14 @@ class CreateFnbValoresTable extends Migration
             ['IdFuncionBiologica'=> 1, 'IdFbCategoria'=> null, 'Descripcion'=> 'Aumentado (Hiperfagia/Polifagia)'],
             ['IdFuncionBiologica'=> 1, 'IdFbCategoria'=> null, 'Descripcion'=> 'Disminuido (Hiporexia)'],
             ['IdFuncionBiologica'=> 1, 'IdFbCategoria'=> null, 'Descripcion'=> 'Ausente (Anorexia)'],
+            ['IdFuncionBiologica'=> 1, 'IdFbCategoria'=> null, 'Descripcion'=> 'No evaluable'],
 
             // sed
             ['IdFuncionBiologica'=> 2, 'IdFbCategoria'=> null, 'Descripcion'=> 'Conservado (Normal)'],
             ['IdFuncionBiologica'=> 2, 'IdFbCategoria'=> null, 'Descripcion'=> 'Aumentado (Polidipsia)'],
             ['IdFuncionBiologica'=> 2, 'IdFbCategoria'=> null, 'Descripcion'=> 'Disminuido (Hipodipsia)'],
             ['IdFuncionBiologica'=> 2, 'IdFbCategoria'=> null, 'Descripcion'=> 'Ausente (Adipsia)'],
+            ['IdFuncionBiologica'=> 2, 'IdFbCategoria'=> null, 'Descripcion'=> 'No evaluable'],
 
             // orina
             ['IdFuncionBiologica'=> 3, 'IdFbCategoria'=> 1, 'Descripcion'=> 'Normal (Eururia)'],
@@ -82,6 +84,7 @@ class CreateFnbValoresTable extends Migration
             ['IdFuncionBiologica'=> 5, 'IdFbCategoria'=> null, 'Descripcion'=> 'Sopor'],
             ['IdFuncionBiologica'=> 5, 'IdFbCategoria'=> null, 'Descripcion'=> 'Coma'],
             ['IdFuncionBiologica'=> 5, 'IdFbCategoria'=> null, 'Descripcion'=> 'Coma profundo'],
+            ['IdFuncionBiologica'=> 5, 'IdFbCategoria'=> null, 'Descripcion'=> 'No evaluable'],
 
         ];
     }
