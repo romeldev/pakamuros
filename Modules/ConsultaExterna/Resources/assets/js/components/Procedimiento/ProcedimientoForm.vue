@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="920" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
@@ -57,44 +57,8 @@
                             :error="form.errors.has('CantidadEjecutada')"
                             :error-messages="form.errors.get('CantidadEjecutada')"></v-text-field>
                     </v-col>
-                     <!-- campo lab 1 -->
-                     <v-col cols="12" sm="4" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
-                            :items="meta.hisLab"
-                            label="Lab 1"
-                            v-model="form.IdHisLab"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab')"
-                            :error-messages="form.errors.get('IdHisLab')"
-                        >
-                        </v-autocomplete>
-                    </v-col>
-
-                    <!-- campo lab 2 -->
-                    <v-col cols="12" sm="4" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
-                            :items="meta.hisLab"
-                            label="Lab 2"
-                            v-model="form.IdHisLab2"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab2')"
-                            :error-messages="form.errors.get('IdHisLab2')"
-                        >
-                        </v-autocomplete>
-                    </v-col>
-
-                    <!-- campo lab 3 -->
-                    <v-col cols="12" sm="4" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
-                            :items="meta.hisLab"
-                            label="Lab 3"
-                            v-model="form.IdHisLab3"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab3')"
-                            :error-messages="form.errors.get('IdHisLab3')"
-                        >
-                        </v-autocomplete>
-                    </v-col>
+                    <!-- LABS -->
+                    <LabForm :meta="meta" :form="form" v-if="HisProgramas"/>
 
                     <!-- Resultado -->
                     <v-col cols="12">
@@ -128,6 +92,7 @@
 
 <script>
 import SelectProcedimiento from './SelectProcedimiento.vue'
+import LabForm from './LabForm.vue'
 
 export default {
     props: {
@@ -140,7 +105,7 @@ export default {
     },
 
     components: {
-        SelectProcedimiento,
+        SelectProcedimiento,LabForm
     },
 
     data() {
@@ -167,6 +132,10 @@ export default {
                 IdHisLab: null,
                 IdHisLab2: null,
                 IdHisLab3: null,
+
+                LabNumeric: null,
+                Lab2Numeric: null,
+                Lab3Numeric: null,
             }),
 
             action: null,
