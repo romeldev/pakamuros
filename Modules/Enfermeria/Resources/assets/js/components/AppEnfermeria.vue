@@ -58,7 +58,7 @@
         </v-list>
         </v-navigation-drawer>
 
-        <v-card-text>
+        <v-card-text style="overflow-y: auto; height: calc(100% - 24px);">
             <router-view />
         </v-card-text>
     </v-card>

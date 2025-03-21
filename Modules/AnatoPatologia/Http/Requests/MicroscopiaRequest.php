@@ -37,14 +37,15 @@ class MicroscopiaRequest extends FormRequest
         if ($tipoSolicitud == 3) {
             // Reglas para DetalleCervical
             $rules['detallesCervico.IdAnatoMetodoEvaluacion'] = 'integer|required';
-            $rules['detallesCervico.OrigenMuestra'] = 'required|string';
+            $rules['detallesCervico.IdAnatoOrigenMuestra'] = 'required|integer';
             $rules['detallesCervico.CalidadMuestra'] = 'required|boolean';
             $rules['detallesCervico.MotivoSatis'] = 'required_if:detallesCervico.CalidadMuestra,0|string|min:10|max:255|nullable';
             $rules['detallesCervico.ComponenteEndo'] = 'required_if:detallesCervico.CalidadMuestra,1|boolean|nullable';
 
             $rules['detallesCervico.IdAnatoAnormalidades'] = 'required_if:detallesCervico.CalidadMuestra,1|integer|nullable';
-            $rules['detallesCervico.OtrosHallazgos'] = 'required_if:detallesCervico.IdAnatoAnormalidades,12|string|min:10|max:255|nullable';
-
+            $rules['detallesCervico.OtrosHallazgos'] = 'required_if:detallesCervico.IdAnatoAnormalidades,13|string|min:10|max:255|nullable';
+            
+            $rules['detallesCervico.Negativo'] = 'required_if:detallesCervico.CalidadMuestra,1|boolean|nullable';
             // ✅ Validación para detalleOrganismos (relación hasMany)
             $rules['detallesCervico.IdAnatoOrganismos'] = 'required_if:detallesCervico.CalidadMuestra,1|array|nullable|min:1'; // Debe ser un array y requerido
 

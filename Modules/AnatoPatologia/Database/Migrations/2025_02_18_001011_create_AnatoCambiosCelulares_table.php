@@ -20,12 +20,11 @@ class CreateAnatoCambiosCelularesTable extends Migration
         });
         // Insertar datos directamente después de la creación de la tabla
         DB::connection('sigh')->table('AnatoCambiosCelulares')->insert([
-            ['Descripcion' => 'Ninguno'],//1
-            ['Descripcion' => 'Radiación'],//2
-            ['Descripcion' => 'Atrofia'],//3
-            ['Descripcion' => 'Inflamación (L) (M) (S)'],//4
-            ['Descripcion' => 'DIU'],//5
-            ['Descripcion' => 'Status de células glandulares post histerectomía'],//6
+            ['Descripcion' => 'Radiación'],//1
+            ['Descripcion' => 'Atrofia'],//2
+            ['Descripcion' => 'Inflamación (L) (M) (S)'],//3
+            ['Descripcion' => 'DIU'],//4
+            ['Descripcion' => 'Status de células glandulares post histerectomía'],//5
         ]);
     }
 

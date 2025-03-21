@@ -45,6 +45,8 @@ class SolicitudesController extends Controller
             $solicitud->CodigoMuestra = $request->CodigoMuestra;
             $solicitud->IdTipoSolicitud = $request->IdTipoSolicitud;
             $solicitud->IdProcedimiento = $request->IdProcedimiento;
+            $solicitud->IdDiagnostico = $request->IdDiagnostico;
+            $solicitud->Cantidad = $request->Cantidad;
             $solicitud->Estado = $request->Estado;
             $solicitud->FechaRegistro = now()->format('Y-m-d H:i');
             $solicitud->IdUsuario = auth()->id();
@@ -101,17 +103,17 @@ class SolicitudesController extends Controller
                 $detallesBiospia->save();
 
                 // 4️⃣ Guardar los exámenes asociados en `DiagnosticosCitologia`
-                if (!empty($detalles['Diagnosticos'])) {
-                    foreach ($detalles['Diagnosticos'] as $diagnostico) {
-                        $detalleDiagnostico = new DetalleDiagnostico();
-                        $detalleDiagnostico->IdAnatoDetalleBiopsia = $detallesBiospia->IdAnatoDetalleBiopsia;
-                        $detalleDiagnostico->IdDiagnostico = $diagnostico['IdDiagnostico'];
-                        $detalleDiagnostico->Descripcion = $diagnostico['Descripcion'];
-                        $detalleDiagnostico->Codigo = $diagnostico['Codigo'];
-                        $detalleDiagnostico->Tipo = $diagnostico['Tipo'] ?? null;
-                        $detalleDiagnostico->save();
-                    }
-                }
+                // if (!empty($detalles['Diagnosticos'])) {
+                //     foreach ($detalles['Diagnosticos'] as $diagnostico) {
+                //         $detalleDiagnostico = new DetalleDiagnostico();
+                //         $detalleDiagnostico->IdAnatoDetalleBiopsia = $detallesBiospia->IdAnatoDetalleBiopsia;
+                //         $detalleDiagnostico->IdDiagnostico = $diagnostico['IdDiagnostico'];
+                //         $detalleDiagnostico->Descripcion = $diagnostico['Descripcion'];
+                //         $detalleDiagnostico->Codigo = $diagnostico['Codigo'];
+                //         $detalleDiagnostico->Tipo = $diagnostico['Tipo'] ?? null;
+                //         $detalleDiagnostico->save();
+                //     }
+                // }
             }
 
             DB::connection('sigh')->commit();
@@ -130,8 +132,10 @@ class SolicitudesController extends Controller
             // Actualizar solo los campos permitidos
             $solicitude->IdAtencion = $request->IdAtencion;
             $solicitude->CodigoMuestra = $request->CodigoMuestra;
-            $solicitude->Estado = $request->Estado;
             $solicitude->IdProcedimiento = $request->IdProcedimiento;
+            $solicitude->IdDiagnostico = $request->IdDiagnostico;
+            $solicitude->Cantidad = $request->Cantidad;
+            $solicitude->Estado = $request->Estado;
             $solicitude->save();
 
             // Si la solicitude es de tipo 3, actualizar los detalles en DetalleCervical
@@ -212,35 +216,35 @@ class SolicitudesController extends Controller
                     $detallesBiospia->save();
 
                     // Sincronizar diagnósticos
-                    if (!empty($detalles['Diagnosticos'])) {
-                        $diagnosticosEnviados = collect($detalles['Diagnosticos']);
-                        $diagnosticosExistentes = $detallesBiospia->diagnosticos;
+                    // if (!empty($detalles['Diagnosticos'])) {
+                    //     $diagnosticosEnviados = collect($detalles['Diagnosticos']);
+                    //     $diagnosticosExistentes = $detallesBiospia->diagnosticos;
 
-                        // Eliminar diagnósticos que ya no están en la lista enviada
-                        $diagnosticosExistentes->each(function ($diagnostico) use ($diagnosticosEnviados) {
-                            if (!$diagnosticosEnviados->contains('IdDiagnostico', $diagnostico->IdDiagnostico)) {
-                                $diagnostico->delete();
-                            }
-                        });
+                    //     // Eliminar diagnósticos que ya no están en la lista enviada
+                    //     $diagnosticosExistentes->each(function ($diagnostico) use ($diagnosticosEnviados) {
+                    //         if (!$diagnosticosEnviados->contains('IdDiagnostico', $diagnostico->IdDiagnostico)) {
+                    //             $diagnostico->delete();
+                    //         }
+                    //     });
 
-                        // Actualizar o crear nuevos diagnósticos
-                        foreach ($diagnosticosEnviados as $diagnostico) {
-                            $detalleDiagnostico = DetalleDiagnostico::updateOrCreate(
-                                [
-                                    'IdAnatoDetalleBiopsia' => $detallesBiospia->IdAnatoDetalleBiopsia,
-                                    'IdDiagnostico' => $diagnostico['IdDiagnostico'],
-                                ],
-                                [
-                                    'Descripcion' => $diagnostico['Descripcion'],
-                                    'Codigo' => $diagnostico['Codigo'],
-                                    'Tipo' => $diagnostico['Tipo'] ?? null,
-                                ]
-                            );
-                        }
-                    } else {
-                        // Si no se enviaron diagnósticos, eliminar todos los existentes
-                        $detallesBiospia->diagnosticos()->delete();
-                    }
+                    //     // Actualizar o crear nuevos diagnósticos
+                    //     foreach ($diagnosticosEnviados as $diagnostico) {
+                    //         $detalleDiagnostico = DetalleDiagnostico::updateOrCreate(
+                    //             [
+                    //                 'IdAnatoDetalleBiopsia' => $detallesBiospia->IdAnatoDetalleBiopsia,
+                    //                 'IdDiagnostico' => $diagnostico['IdDiagnostico'],
+                    //             ],
+                    //             [
+                    //                 'Descripcion' => $diagnostico['Descripcion'],
+                    //                 'Codigo' => $diagnostico['Codigo'],
+                    //                 'Tipo' => $diagnostico['Tipo'] ?? null,
+                    //             ]
+                    //         );
+                    //     }
+                    // } else {
+                    //     // Si no se enviaron diagnósticos, eliminar todos los existentes
+                    //     $detallesBiospia->diagnosticos()->delete();
+                    // }
                 }
             }
 
@@ -282,7 +286,7 @@ class SolicitudesController extends Controller
                 // Eliminar detalles de DetalleBiopsia y sus diagnósticos
                 $detallesBiospia = DetalleBiopsia::where('IdSolicitud', $solicitude->IdSolicitud)->first();
                 if ($detallesBiospia) {
-                    $detallesBiospia->diagnosticos()->delete(); // Eliminar diagnósticos relacionados
+                    // $detallesBiospia->diagnosticos()->delete(); // Eliminar diagnósticos relacionados
                     $detallesBiospia->delete(); // Eliminar el detalle de biopsia
                 }
             }

@@ -27,7 +27,9 @@ class SolicitudesRequest extends FormRequest
         $rules = [
 
             'IdTipoSolicitud' => 'required|integer',
-            'IdProcedimiento' => 'nullable|integer',
+            'IdProcedimiento' => 'required|integer',
+            'IdDiagnostico' => 'required|integer',
+            'Cantidad' => 'required|integer|min:1|max:10',
             'CodigoMuestra' => 'required|string|unique:sigh.AnatoSolicitudes,CodigoMuestra,'.$solicitud.',IdSolicitud',
             'FechaRegistro' => 'nullable|string',
             'Estado' => 'required|integer',
@@ -72,12 +74,12 @@ class SolicitudesRequest extends FormRequest
             $rules['detalles.DatosMuestra'] = 'required|string|min:10|max:255';
 
             // Reglas para los diagnósticos de biopsia
-            $rules['detalles.Diagnosticos'] = 'min:1|required|array';
-            $rules['detalles.Diagnosticos.*.IdDiagnostico'] = 'required|integer';
-            // |exists:sigh.AnatoDetalleDiagnostico,IdDiagnostico';
-            $rules['detalles.Diagnosticos.*.Descripcion'] = 'required|string|max:255';
-            $rules['detalles.Diagnosticos.*.Codigo'] = 'required|string|max:50';
-            $rules['detalles.Diagnosticos.*.Tipo'] = 'required|string|max:50';
+            // $rules['detalles.Diagnosticos'] = 'min:1|required|array';
+            // $rules['detalles.Diagnosticos.*.IdDiagnostico'] = 'required|integer';
+            // // |exists:sigh.AnatoDetalleDiagnostico,IdDiagnostico';
+            // $rules['detalles.Diagnosticos.*.Descripcion'] = 'required|string|max:255';
+            // $rules['detalles.Diagnosticos.*.Codigo'] = 'required|string|max:50';
+            // $rules['detalles.Diagnosticos.*.Tipo'] = 'required|string|max:50';
         }
 
         return $rules;

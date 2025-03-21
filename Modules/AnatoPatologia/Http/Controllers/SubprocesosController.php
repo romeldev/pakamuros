@@ -78,6 +78,7 @@ class SubprocesosController extends Controller
                     $detallesSubproceso->UsuarioColoracion = null;
                     $detallesSubproceso->Prelectura = null;
                     $detallesSubproceso->FechaPrelectura = null;
+                    $detallesSubproceso->DescripcionPrelectura = null;
                     $detallesSubproceso->UsuarioPrelectura = null;
                     $detallesSubproceso->Lamina = null;
                     $detallesSubproceso->FechaLamina = null;
@@ -107,6 +108,7 @@ class SubprocesosController extends Controller
                 }
                 if (isset($detallesSub['Prelectura']) && $detallesSubproceso->UsuarioPrelectura === null) {
                     $detallesSubproceso->Prelectura = $detallesSub['Prelectura'];
+                    $detallesSubproceso->DescripcionPrelectura = $detallesSub['DescripcionPrelectura'];
                     $detallesSubproceso->FechaPrelectura = now()->format('Y-m-d H:i');
                     $detallesSubproceso->UsuarioPrelectura = auth()->id();
                 }

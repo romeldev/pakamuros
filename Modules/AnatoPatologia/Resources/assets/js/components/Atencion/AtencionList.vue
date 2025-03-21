@@ -4,11 +4,11 @@
             <v-icon left>{{ icon }}</v-icon>
             <b>{{ title }}</b>
 
-            <v-btn small icon color="primary" class="ml-1"
+            <!-- <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud('create', null, null)"
             >
                 <v-icon>mdi-plus</v-icon>
-            </v-btn>
+            </v-btn> -->
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
@@ -220,7 +220,7 @@ export default {
         },
 
         _tiposServicios() {
-            return this.tiposServicios.filter( x => [1, 2, 3, 4].includes(x.IdTipoServicio))
+            return this.tiposServicios.filter( x => [1, 2, 3].includes(x.IdTipoServicio))
         },
 
         _servicios() {

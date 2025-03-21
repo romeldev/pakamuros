@@ -26,7 +26,7 @@
                             </div>
                     </v-col>
                     <template v-if="[1, 2, 3, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
-                        <template v-if="[1, 2, 6].includes(this.form.IdTipoSolicitud)">
+                        <template v-if="[1, 2, 3, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
                             <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2 mb-n2">
@@ -139,11 +139,11 @@
                                     <v-select
                                         dense outlined
                                         label="Origen de Muestra"
-                                        v-model="form.detallesCervico.OrigenMuestra"
-                                        :items="itemsOrigenMuestra"
+                                        v-model="form.detallesCervico.IdAnatoOrigenMuestra"
+                                        :items="meta.origenmuestra"
                                         hide-details="auto"
-                                        :error="form.errors.has('detallesCervico.OrigenMuestra')"
-                                        :error-messages="form.errors.get('detallesCervico.OrigenMuestra')"
+                                        :error="form.errors.has('detallesCervico.IdAnatoOrigenMuestra')"
+                                        :error-messages="form.errors.get('detallesCervico.IdAnatoOrigenMuestra')"
                                         :loading="loadingMeta"
                                         :readonly="readonly"
                                         :clearable="clearable"
@@ -219,16 +219,17 @@
                                         <v-divider class="ma-0"></v-divider>
                                         <v-card-text>
                                             <v-row>
-                                                    <v-col cols="12" sm="12" md="12">
-                                                        <v-card>
-                                                            <v-card-subtitle class="d-flex py-2">
+                                                    <v-col cols="12" sm="6" md="6">
+                                                        <!-- <v-card>
+                                                             <v-card-subtitle class="d-flex py-2">
+                                                                
                                                                 <v-icon left :size="20">mdi-alert-circle</v-icon>
-                                                                <b>Negativo para lesión Intraepiteleal</b>
-                                                            </v-card-subtitle>
-                                                            <v-divider class="ma-0"></v-divider>
-                                                            <v-card-text>
+                                                                <b>Negativo para lesión Intraepiteleal</b> 
+                                                            </v-card-subtitle>                                                             
+                                                            <v-divider class="ma-0"></v-divider> 
+                                                            <v-card-text> -->
                                                                 <v-row>
-                                                                        <v-col cols="12" sm="6">
+                                                                        <v-col cols="12" sm="12">
                                                                             <v-autocomplete
                                                                                 dense outlined multiple
                                                                                 label="Organismos"
@@ -244,7 +245,21 @@
                                                                                 :clearable="clearable"
                                                                             ></v-autocomplete>
                                                                         </v-col>
-                                                                        <v-col cols="12" sm="6">
+                                                                </v-row>
+                                                            <!-- </v-card-text>
+                                                        </v-card> -->
+                                                    </v-col>
+                                                    <v-col cols="12" sm="6" md="6">
+                                                        <!-- <v-card>
+                                                             <v-card-subtitle class="d-flex py-2">
+                                                                
+                                                                <v-icon left :size="20">mdi-alert-circle</v-icon>
+                                                                <b>Negativo para lesión Intraepiteleal</b> 
+                                                            </v-card-subtitle>                                                             
+                                                            <v-divider class="ma-0"></v-divider>  
+                                                            <v-card-text>-->
+                                                                <v-row>
+                                                                        <v-col cols="12" sm="12">
                                                                             <v-autocomplete
                                                                                 dense outlined multiple
                                                                                 label="Cambios Celulares"
@@ -261,8 +276,19 @@
                                                                             ></v-autocomplete>
                                                                         </v-col>
                                                                 </v-row>
-                                                            </v-card-text>
-                                                        </v-card>
+                                                            <!-- </v-card-text>
+                                                        </v-card> -->
+                                                    </v-col>
+                                                    <v-col cols="12" sm="10" md="8" class="mb-2">
+                                                        <v-checkbox dense
+                                                            label="Negativo para lesión Intraepiteleal o malignidad"
+                                                            v-model="form.detallesCervico.Negativo"
+                                                            hide-details="auto" class="custom-checkbox"
+                                                            :error="form.errors.has('detallesCervico.Negativo')"
+                                                            :error-messages="form.errors.get('detallesCervico.Negativo')"
+                                                            :loading="loadingMeta"
+                                                            :readonly="readonly"
+                                                        ></v-checkbox>
                                                     </v-col>
                                                     <v-col cols="12" sm="12" md="12">
                                                         <v-card>
@@ -282,6 +308,7 @@
                                                                                 hide-details="auto"
                                                                                 item-text="text"
                                                                                 item-value="value"
+                                                                                @change="limpiarAnormalidades"
                                                                                 :error="form.errors.has('detallesCervico.IdAnatoAnormalidades')"
                                                                                 :error-messages="form.errors.get('detallesCervico.IdAnatoAnormalidades')"
                                                                                 :loading="loadingMeta"
@@ -386,6 +413,7 @@ export default {
             meta: {
                 tipoSolicitudes: [],
                 metodosEva: [],
+                origenmuestra: [],
                 organismosMeta: [],
                 cambiosMeta: [],
                 anormalidadesMeta: [],
@@ -400,11 +428,6 @@ export default {
 
             loadingMeta: false,
             loadedMeta: false,
-
-            itemsOrigenMuestra: [
-                { text: 'Cérvix', value: 'Cervix' },
-                { text: 'Cúpula vaginal', value: 'Cupula' }
-            ],
         }
     },
 
@@ -474,9 +497,27 @@ export default {
             if (value == 0) {
                 this.form.detallesCervico.ComponenteEndo = null;
 
+                this.form.detallesCervico.Negativo = null;
                 this.form.detallesCervico.IdAnatoOrganismos = null;
                 this.form.detallesCervico.IdAnatoCambiosCelulares = null;
                 this.form.detallesCervico.IdAnatoAnormalidades = null;
+                this.form.detallesCervico.OtrosHallazgos = null;
+
+                this.$nextTick(() => {
+                    this.form.detallesCervico = { ...this.form.detallesCervico };
+                });
+            }
+        },
+        limpiarAnormalidades(value) {
+            if (value == 13) {
+                this.form.detallesCervico.IdAnatoAnormalidades = null;
+
+                this.$nextTick(() => {
+                    this.form.detallesCervico = { ...this.form.detallesCervico };
+                });
+            }
+            
+            if (value != 13) {
                 this.form.detallesCervico.OtrosHallazgos = null;
 
                 this.$nextTick(() => {

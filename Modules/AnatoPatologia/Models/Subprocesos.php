@@ -38,6 +38,7 @@ class Subprocesos extends ModelSIGH
         'FechaColoracion',
 
         'Lamina',
+        'DescripcionPrelectura',
         'UsuarioLamina',
         'FechaLamina',
 

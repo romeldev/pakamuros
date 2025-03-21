@@ -98,10 +98,11 @@ class MicroscopiaController extends Controller
                     // Actualizar detallesCervico existentes
                     $detallesCervicoModel->update([
                         'IdAnatoMetodoEvaluacion' => $detallesCervico['IdAnatoMetodoEvaluacion'] ?? null,
-                        'OrigenMuestra' => $detallesCervico['OrigenMuestra'] ?? null,
+                        'IdAnatoOrigenMuestra' => $detallesCervico['IdAnatoOrigenMuestra'] ?? null,
                         'CalidadMuestra' => $detallesCervico['CalidadMuestra'] ?? null,
                         'MotivoSatis' => $detallesCervico['MotivoSatis'] ?? null,
                         'ComponenteEndo' => $detallesCervico['ComponenteEndo'] ?? null,
+                        'Negativo' => $detallesCervico['Negativo'] ?? null,
                         'IdAnatoAnormalidades' => $detallesCervico['IdAnatoAnormalidades'] ?? null,
                         'OtrosHallazgos' => $detallesCervico['OtrosHallazgos'] ?? null,
                     ]);
@@ -152,10 +153,11 @@ class MicroscopiaController extends Controller
                     $detallesCervicoModel = DetalleCervicalInforme::create([
                         'IdInforme' => $microscopia->IdInforme,
                         'IdAnatoMetodoEvaluacion' => $detallesCervico['IdAnatoMetodoEvaluacion'] ?? null,
-                        'OrigenMuestra' => $detallesCervico['OrigenMuestra'] ?? null,
+                        'IdAnatoOrigenMuestra' => $detallesCervico['IdAnatoOrigenMuestra'] ?? null,
                         'CalidadMuestra' => $detallesCervico['CalidadMuestra'] ?? null,
                         'MotivoSatis' => $detallesCervico['MotivoSatis'] ?? null,
                         'ComponenteEndo' => $detallesCervico['ComponenteEndo'] ?? null,
+                        'Negativo' => $detallesCervico['Negativo'] ?? null,
                         'IdAnatoAnormalidades' => $detallesCervico['IdAnatoAnormalidades'] ?? null,
                         'OtrosHallazgos' => $detallesCervico['OtrosHallazgos'] ?? null,
                         'FechaRegistro' => now()->format('Y-m-d H:i'), // Fecha actual en formato 'YYYY-MM-DD HH:MM'

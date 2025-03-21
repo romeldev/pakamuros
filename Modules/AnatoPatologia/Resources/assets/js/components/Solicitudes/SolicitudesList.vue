@@ -158,7 +158,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-document-arrow-right',
-            title: 'SOLICITUDES - ÓRDENES',
+            title: 'SOLICITUDES - ANATOMÍA PATOLÓGICA',
             apiResource: '/anatopatologia/solicitudes',
             loading: false,
             formularioAbierto: false,

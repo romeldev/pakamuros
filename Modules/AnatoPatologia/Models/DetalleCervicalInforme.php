@@ -21,10 +21,11 @@ class DetalleCervicalInforme extends ModelSIGH
     protected $fillable = [
         'IdInforme',
         'IdAnatoMetodoEvaluacion',
-        'OrigenMuestra',
+        'IdAnatoOrigenMuestra',
         'CalidadMuestra',
         'MotivoSatis',
         'ComponenteEndo',
+        'Negativo',
         'IdAnatoAnormalidades',
         'OtrosHallazgos',
 
@@ -37,6 +38,8 @@ class DetalleCervicalInforme extends ModelSIGH
         'IdInforme' => 'integer',
         'IdAnatoMetodoEvaluacion' => 'integer',
         'IdAnatoAnormalidades' => 'integer',
+        'IdAnatoOrigenMuestra' => 'integer',
+        'Negativo' => 'boolean',
         'IdInforme' => 'integer',
         'CalidadMuestra' => 'integer',
         'ComponenteEndo' => 'integer',
@@ -56,6 +59,10 @@ class DetalleCervicalInforme extends ModelSIGH
     public function evaluacion()
     {
         return $this->belongsTo(MetodoEvaluacion::class, 'IdAnatoMetodoEvaluacion', 'IdAnatoMetodoEvaluacion');
+    }
+    public function origenMuestra()
+    {
+        return $this->belongsTo(OrigenMuestra::class, 'IdAnatoOrigenMuestra', 'IdAnatoOrigenMuestra');
     }
     public function anormalidad()
     {

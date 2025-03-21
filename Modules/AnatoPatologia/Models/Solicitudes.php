@@ -4,6 +4,8 @@ namespace Modules\AnatoPatologia\Models;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Modules\Firma\Models\Doc;
@@ -25,6 +27,8 @@ class Solicitudes extends ModelSIGH
         'CodigoMuestra',
         'IdTipoSolicitud',
         'IdProcedimiento',
+        'IdDiagnostico',
+        'Cantidad',
         'IdAtencion',
         'Estado',
         'FechaRegistro',
@@ -36,6 +40,7 @@ class Solicitudes extends ModelSIGH
         'IdAtencion' => 'integer',
         'FechaRegistro' => 'datetime',
         'IdProcedimiento' => 'integer',
+        'IdDiagnostico' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -110,6 +115,12 @@ class Solicitudes extends ModelSIGH
     {
         return $this->hasOne(Informes::class, 'IdSolicitud', 'IdSolicitud');
     }
-
-
+    public function diagnosticos()
+    {
+        return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico');
+    }
+    public function diagnostico()
+    {
+        return $this->belongsTo(AtencionDiagnostico::class, 'IdDiagnostico', 'IdAtencionDiagnostico');
+    }
 }

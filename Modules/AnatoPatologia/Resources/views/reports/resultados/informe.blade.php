@@ -12,6 +12,14 @@
     {{-- {{ !! cssInLine('css/oficio.css') !! }} --}}
     <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
     {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    <style>
+        .text-success {
+            color: green;
+        }
+        .text-danger {
+            color: red;
+        }
+    </style>
 </head>
 <body>
     @php
@@ -285,6 +293,15 @@
                 @endif
                 <tr>
                     <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
+                        &nbsp;<b>NEGATIVO PARA LESIÓN INTRAEPITELEAL O MALIGNIDAD:
+                            <span style="font-size: 16px;" class="{{ $informe->informeCervico->Negativo == 1 ? 'text-success' : 'text-danger' }}">
+                                {{ $informe->informeCervico->Negativo == 1 ? '[✔]' : '[✖]' }}
+                            </span>
+                        </b>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
                         &nbsp;<b>ANORMALIDADES DE CELULAS EPITELIALES:</b>
                     </td>
                 </tr>
@@ -309,10 +326,10 @@
         </table>
     @endif
     <br><br> 
-    <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: 10px;" >
+    {{-- <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: 10px;" >
         <tr>
             <td style="text-align: center; vertical-align: bottom; border: 1px solid black;" height="180px">FIRMA Y SELLO DEl ASISTENTE RESPONSABLE</td>
         </tr>
-    </table>
+    </table> --}}
 </body>
 </html>

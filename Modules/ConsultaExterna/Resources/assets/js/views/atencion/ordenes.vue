@@ -45,7 +45,7 @@
             /> -->
         <!--/v-col-->
         <!-- OrdenTerapias -->
-        <v-col cols="12">
+        <v-col cols="12" sm="6">
             <OrdenTerapias ref="OrdenTerapias"
                 :readonly="readonly"
                 :IdAtencion="atencion.IdAtencion"
@@ -53,6 +53,17 @@
                 :IdServicio="atencion.IdServicioIngreso"
                 :IdMedico="atencion.IdMedicoIngreso"
                 :items="ordenesTerapias"
+                :Diagnosticos="diagnosticos"
+                :readMode="readonly"
+            />
+        </v-col>
+        <v-col cols="12" sm="6">
+            <Solicitudes ref="Solicitudes"
+                :readonly="readonly"
+                :IdAtencion="atencion.IdAtencion"
+                :IdPaciente="atencion.IdPaciente"
+                :IdServicio="atencion.IdServicioIngreso"
+                :IdMedico="atencion.IdMedicoIngreso"
                 :Diagnosticos="diagnosticos"
                 :readMode="readonly"
             />
@@ -81,6 +92,7 @@ import ApoyoDx from '../../components/ApoyoDx/Index.vue'
 import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimiento/Index.vue'
 import OrdenTerapias from '@moduleReh/components/OrdenTerapia/Index.vue'
 import OtrasActividades from '@moduleHis/views/OtrasActividades.vue'
+import Solicitudes from '@moduleAnatoPato/components/Solicitudes/Index.vue'
 
 export default {
     components: {
@@ -88,7 +100,8 @@ export default {
         ApoyoDx,
         SolicitudesProcedimientos,
         OrdenTerapias,
-        OtrasActividades
+        OtrasActividades,
+        Solicitudes
     },
 
     data() {

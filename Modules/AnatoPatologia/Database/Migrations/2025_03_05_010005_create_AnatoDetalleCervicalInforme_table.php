@@ -18,10 +18,11 @@ class CreateAnatoDetalleCervicalInformeTable extends Migration
             $table->id('IdCervicalInforme');
             $table->unsignedBigInteger('IdInforme')->nullable();
             $table->unsignedBigInteger('IdAnatoMetodoEvaluacion')->nullable();
-            $table->string('OrigenMuestra')->nullable();
+            $table->unsignedBigInteger('IdAnatoOrigenMuestra')->nullable();
             $table->string('CalidadMuestra')->nullable();
             $table->string('MotivoSatis')->nullable();
             $table->string('ComponenteEndo')->nullable();
+            $table->boolean('Negativo')->nullable();
             $table->unsignedBigInteger('IdAnatoAnormalidades')->nullable();
             $table->string('OtrosHallazgos')->nullable();
             $table->integer('IdUsuario')->nullable();
@@ -29,6 +30,7 @@ class CreateAnatoDetalleCervicalInformeTable extends Migration
             $table->timestamps();
 
             $table->foreign('IdInforme')->references('IdInforme')->on('AnatoInformes')->onDelete('set null');
+            $table->foreign('IdAnatoOrigenMuestra')->references('IdAnatoOrigenMuestra')->on('AnatoOrigenMuestra')->onDelete('set null');
             $table->foreign('IdAnatoMetodoEvaluacion')->references('IdAnatoMetodoEvaluacion')->on('AnatoMetodoEvaluacion')->onDelete('set null');
             $table->foreign('IdAnatoAnormalidades')->references('IdAnatoAnormalidades')->on('AnatoAnormalidades')->onDelete('set null');
         });

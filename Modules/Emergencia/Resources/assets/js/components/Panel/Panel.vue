@@ -43,6 +43,16 @@
                             <img src="/img/icon/enfermera.png">
                         </v-avatar>
                     </v-btn>
+                    <!-- <v-btn
+                        icon
+                        class="mr-2"
+                        title="Ir a ANATOMPIA PATOLÓGICA"
+                        @click="goAtencionAnato()"
+                    >
+                        <v-avatar size="32">
+                            <img src="/anato/micro.png">
+                        </v-avatar>
+                    </v-btn> -->
 
                     <template v-for="(menu, key) in menus">
                         <v-btn icon dark v-if="menu.path=='emer.atencion.evolucion'"
@@ -155,6 +165,9 @@ export default {
     methods: {
         goAtencionEnf() {
             window.open(`/spa/enfermeria/atencion/${this.atencion.IdAtencion}`, '_blank')
+        },
+        goAtencionAnato() {
+            window.open(`/spa/anatopatologia/atencion/${this.atencion.IdAtencion}`, '_blank')
         },
     }
 }

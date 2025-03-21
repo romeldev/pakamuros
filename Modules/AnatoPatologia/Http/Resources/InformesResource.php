@@ -64,27 +64,40 @@ class InformesResource extends JsonResource
             'FechaRecepcion' => $this->FechaRecepcion ? $this->FechaRecepcion->format('Y-m-d H:i') : null,
             'nombreUsuario' => $this->usuario->ApellidosNombres ?? null,
 
-            'detallesInf' => $tipoSolicitud == 3 ? [ 
-                'SintomaActual' => $this->solicitudes->detalleCervical->Sintomas ?? null,
-            ] : (in_array($tipoSolicitud, [1, 2, 6, 4, 5]) ? array_merge(
+            'detallesInf' => array_merge(
+                // Campos comunes para todos los tipos de solicitud (1 al 6)
                 [
+                    // Agregar diagnósticos de manera específica para la solicitud actual
+                    'DiagnosticosSoli' => $this->solicitudes && $this->solicitudes->atencionAnato
+                        ? $this->solicitudes->atencionAnato->diagnosticos
+                            ->filter(function ($diagnostico) {
+                                // Filtrar solo el diagnóstico asociado a la solicitud actual
+                                return $diagnostico->IdDiagnostico == $this->solicitudes->IdDiagnostico;
+                            })
+                            ->map(function ($diagnostico) {
+                                return [
+                                    'IdDiagnostico' => $diagnostico->IdDiagnostico ?? null,
+                                    'Codigo' => $diagnostico->diagnostico->CodigoCIE10 ?? null,
+                                    'Descripcion' => $diagnostico->diagnostico->Descripcion ?? null,
+                                    'Tipo' => $diagnostico->tipo->Descripcion ?? null,
+                                ];
+                            })
+                            ->values() // Reindexar el array
+                            ->toArray()
+                        : [],
+                ],
+                // Campos específicos para los tipos 1, 2, 6, 4, 5
+                in_array($tipoSolicitud, [1, 2, 6, 4, 5]) ? [
                     'Descripcion' => $this->informeMacro->Descripcion ?? null,
                     'UsuarioMacro' => $this->informeMacro->IdUsuario ?? null,
                     'UsuarioDescribe' => $usuarioMacro ?? null,
                     'FechaDescripcion' => $fechaMacro ?? null,
-                ],
-                in_array($tipoSolicitud, [1, 2, 6]) ? [
-                    'DiagnosticosSoli' => $this->solicitudes && $this->solicitudes->detallesBiospia
-                        ? $this->solicitudes->detallesBiospia->diagnosticos->map(function ($diagnostico) {
-                            return [
-                                'IdDiagnostico' => $diagnostico->IdDiagnostico ?? null,
-                                'Codigo' => $diagnostico->Codigo ?? null,
-                                'Descripcion' => $diagnostico->Descripcion ?? null,
-                                'Tipo' => $diagnostico->Tipo ?? null,
-                            ];
-                        })->toArray() 
-                        : [],
                 ] : [],
+                // Campos específicos para el tipo 3
+                $tipoSolicitud == 3 ? [
+                    'SintomaActual' => $this->solicitudes->detalleCervical->Sintomas ?? null,
+                ] : [],
+                // Campos específicos para los tipos 4 y 5
                 in_array($tipoSolicitud, [4, 5]) ? [
                     'RelatoEnf' => $this->solicitudes && $this->solicitudes->detalleCitologia 
                         ? $this->solicitudes->detalleCitologia->RelatoEnf ?? null 
@@ -93,7 +106,7 @@ class InformesResource extends JsonResource
                         ? $this->solicitudes->detalleCitologia->SintPrincipal ?? null 
                         : null,
                 ] : []
-            ) : null),
+            ),
             'detallesSub' => (in_array($tipoSolicitud, [1, 2, 3, 6, 4, 5]) ? array_merge(
                 [
                     'IdInforme' => $this->IdInforme,
@@ -131,6 +144,7 @@ class InformesResource extends JsonResource
 
                     'Prelectura' => $this->subprocesos->Prelectura ?? null,
                     'FechaPrelectura' => $fechaLamina ?? null,
+                    'DescripcionPrelectura' => $this->subprocesos->DescripcionPrelectura ?? null,
                     // ? $this->FechaPrelectura->format('Y-m-d H:i') : null,
                     'UsuarioPrelectura' => $this->subprocesos->UsuarioPrelectura ?? null,
                     'UserLectura' => $this->subprocesos->usuarioLectura->ApellidosNombres ?? null,
@@ -153,18 +167,26 @@ class InformesResource extends JsonResource
                         ];
                     }) : [],
                 ],
-                in_array($tipoSolicitud, [1, 2, 6]) ? [
-                    'DiagnosticosSoli' => $this->solicitudes && $this->solicitudes->detallesBiospia
-                        ? $this->solicitudes->detallesBiospia->diagnosticos->map(function ($diagnostico) {
-                            return [
-                                'IdDiagnostico' => $diagnostico->IdDiagnostico ?? null,
-                                'Codigo' => $diagnostico->Codigo ?? null,
-                                'Descripcion' => $diagnostico->Descripcion ?? null,
-                                'Tipo' => $diagnostico->Tipo ?? null,
-                            ];
-                        })->toArray() 
+                [
+                    // Agregar diagnósticos de manera específica para la solicitud actual
+                    'DiagnosticosSoli' => $this->solicitudes && $this->solicitudes->atencionAnato
+                        ? $this->solicitudes->atencionAnato->diagnosticos
+                            ->filter(function ($diagnostico) {
+                                // Filtrar solo el diagnóstico asociado a la solicitud actual
+                                return $diagnostico->IdDiagnostico == $this->solicitudes->IdDiagnostico;
+                            })
+                            ->map(function ($diagnostico) {
+                                return [
+                                    'IdDiagnostico' => $diagnostico->IdDiagnostico ?? null,
+                                    'Codigo' => $diagnostico->diagnostico->CodigoCIE10 ?? null,
+                                    'Descripcion' => $diagnostico->diagnostico->Descripcion ?? null,
+                                    'Tipo' => $diagnostico->tipo->Descripcion ?? null,
+                                ];
+                            })
+                            ->values() // Reindexar el array
+                            ->toArray()
                         : [],
-                ] : [],
+                ],
                 in_array($tipoSolicitud, [4, 5]) ? [
                     'RelatoEnf' => $this->solicitudes && $this->solicitudes->detalleCitologia 
                         ? $this->solicitudes->detalleCitologia->RelatoEnf ?? null 
@@ -177,8 +199,9 @@ class InformesResource extends JsonResource
             'detallesCervico' => (in_array($tipoSolicitud, [3]) ? [
                 'IdInforme' => $this->IdInforme,
                 'IdAnatoMetodoEvaluacion' => $this->informeCervico->IdAnatoMetodoEvaluacion ?? null,
-                'OrigenMuestra' => $this->informeCervico->OrigenMuestra ?? null,
+                'IdAnatoOrigenMuestra' => $this->informeCervico->IdAnatoOrigenMuestra ?? null,
                 'CalidadMuestra' => $this->informeCervico->CalidadMuestra ?? null,
+                'Negativo' => $this->informeCervico->Negativo ?? null,
                 'MotivoSatis' => $this->informeCervico->MotivoSatis ?? null,
                 'ComponenteEndo' => $this->informeCervico->ComponenteEndo ?? null,
                 'IdAnatoAnormalidades' => $this->informeCervico->IdAnatoAnormalidades ?? null,

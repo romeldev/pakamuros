@@ -381,7 +381,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ADMISIÓN - ANATOPATOLOGÍA',
+            title: 'ADMISIÓN - ANATOMÍA PATOLÓGICA',
             dialog: false,
             saving: false,
             loading: false,

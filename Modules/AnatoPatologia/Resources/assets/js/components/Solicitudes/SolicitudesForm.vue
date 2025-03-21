@@ -56,15 +56,15 @@
                             readonly
                         ></v-text-field>
                     </v-col>
-                    <!-- CodigoMuestra -->
+                    <!-- Servicio solciitdado -->
                     <v-col cols="12" sm="12" md="12">
                         <v-autocomplete dense outlined
                             :items="meta.solicitudCE"
-                            label="Solicitud de CE"
+                            label="Solicitud a Realizar"
                             v-model="form.IdProcedimiento"
                             hide-details="auto"
-                            :item-text="item => `${item.IdProducto} - ${item.Nombre}`"
-                            item-value="IdProducto"
+                            item-text="text"
+                            item-value="value"
                             :loading="loadingMeta"
                             :error="form.errors.has('IdProcedimiento')"
                             :error-messages="form.errors.get('IdProcedimiento')"
@@ -72,10 +72,36 @@
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
-
+                    <template v-if="this.form.IdProcedimiento != null">
+                        <v-col cols="12" sm="8">
+                            <v-select dense outlined
+                                :items="meta.diagnosticosList"
+                                label="Seleccione Diagnóstico"
+                                v-model="form.IdDiagnostico"
+                                hide-details="auto"
+                                :error="form.errors.has('IdDiagnostico')"
+                                :error-messages="form.errors.get('IdDiagnostico')"
+                                :readonly="readonly"
+                            ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="4">
+                            <v-text-field dense outlined
+                                    type="number"
+                                    label="Cantidad"
+                                    min="1" max="10" step="1" 
+                                    v-model="form.Cantidad"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Cantidad')"
+                                    :error-messages="form.errors.get('Cantidad')"
+                                    :loading="loadingMeta"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                ></v-text-field>
+                        </v-col>
+                    </template>
 <!-- ----------------------------------------------------------------------------- -->
                     <template v-if="[1, 2, 6].includes(this.form.IdTipoSolicitud)">
-                        <v-col cols="12">
+                        <!-- <v-col cols="12">
                             <Diagnosticos
                                 :form="form.detalles"
                                 formKey="Diagnosticos"
@@ -85,8 +111,8 @@
                                 v-if="form.errors.has('detalles.Diagnosticos')"
                                 v-html="form.errors.get('detalles.Diagnosticos')"
                             ></div>
-                        </v-col>
-                        <v-col cols="12">
+                        </v-col> -->
+                        <v-col cols="12" sm="6">
                                 <v-textarea dense outlined rows="2" label="Motivo de Estudio"
                                     v-model="form.detalles.MotivoEstudio" hide-details="auto"
                                     :error="form.errors.has('detalles.MotivoEstudio')" auto-grow
@@ -95,7 +121,7 @@
                                     :clearable="clearable"
                                 ></v-textarea>
                         </v-col>
-                        <v-col cols="12">
+                        <v-col cols="12" sm="6">
                                 <v-textarea dense outlined rows="2" label="Datos Clínicos"
                                     v-model="form.detalles.DatosClinicos" hide-details="auto"
                                     :error="form.errors.has('detalles.DatosClinicos')" auto-grow
@@ -375,7 +401,12 @@ import Diagnosticos from './Diagnosticos.vue';
 export default {
     props: {
         IdAtencion: { type: Number },
-        Atencion: { type: Object },
+        Atencion: {
+            type: Object,
+            default: () => ({
+                Paciente: {}, // Asegúrate de que Paciente esté definido
+            }),
+        },
     },
     components: {
         Diagnosticos,
@@ -383,10 +414,11 @@ export default {
     data() {
         return {
             icon: 'mdi-file-document-arrow-right',
-            title: 'SOLICITUDES - ÓRDENES',
+            title: 'SOLICITUDES - ANATOMÍA PATOLÓGICA',
             apiResource: '/anatopatologia/solicitudes',
             dialog: false,
             saving: false,
+            puntoCarga: null, // Almacena el punto de carga seleccionado
             loading: false,
             codigoBarras: '', // Almacena el código escaneado
             form: new Form({
@@ -396,6 +428,8 @@ export default {
                 CodigoMuestra: null,
                 IdTipoSolicitud: null,
                 IdProcedimiento: null,
+                Cantidad: null,
+                IdDiagnostico: null,
                 IdTipoExamen: null,
                 Estado: 0,
 
@@ -421,7 +455,7 @@ export default {
             meta: {
                 tipoSolicitudes: [],
                 tipoExamenes: [],
-                
+                diagnosticosList: [],
                 solicitudCE: [],
             },
 
@@ -441,10 +475,15 @@ export default {
             return ['create', 'edit'].includes(this.action)
         },
         filteredTipoSolicitudes() {
-            if (this.Atencion.Paciente.IdTipoSexo == 1) {
-                return this.meta.tipoSolicitudes.filter(item => item.value !== 3);
-            }
-            return this.meta.tipoSolicitudes;
+            return this.meta.tipoSolicitudes.filter(item => {
+                if (
+                    this.Atencion.Paciente.IdTipoSexo == 1 ||  // Caso 1: Masculino
+                    (this.Atencion.Paciente.IdTipoSexo == 2 && this.Atencion.Paciente.edadEscala < 14) // Caso 2: Femenino < 14 años
+                ) {
+                    return item.value !== 3; // Excluir el tipo 3
+                }
+                return true; // Devolver todos los demás
+            });
         },
         iconColor() {
             const colores = {
@@ -511,6 +550,10 @@ export default {
                 this.form.fill(itemTmp);
                 console.log('Formulario después de cargar los datos en open:', this.form);
             } else {
+                if (item) {
+                    this.form.IdPuntoCarga = item.value; // Asignar el IdPuntoCarga
+                    this.form.PuntoCarga = item.text; // Asignar la descripción del punto de carga
+                }
                 this.form.IdAtencion = this.IdAtencion || null;
                 this.form.IdSolicitud = null;
             }
@@ -649,7 +692,14 @@ export default {
                     IdAtencion: this.IdAtencion, // Incluir IdAtencion en los params
                 }
                 const {data} = await this.form.get('/anatopatologia/common', {params})
-                this.meta = data
+                // Convertir los valores a números
+                this.meta = {
+                    ...data,
+                    solicitudCE: data.solicitudCE.map(item => ({
+                        value: Number(item.value), // Convertir a número
+                        text: item.text,
+                    })),
+                };
                 this.loadedMeta = true
 
                 console.log(this.meta)
@@ -666,14 +716,14 @@ export default {
                 this.saving = true;
                 this.form.clear();
 
-                if ([1, 2, 6].includes(this.form.IdTipoSolicitud)) {
-                    const tiposValidos = ['Presuntivo', 'Definitivo', 'Repetido'];
-                    const diagnosticosInvalidos = this.form.detalles.Diagnosticos.some(d => !tiposValidos.includes(d.Tipo));
-                    if (diagnosticosInvalidos) {
-                        this.$toast('warning', 'El Tipo de diagnóstico debe ser agregado');
-                        return;
-                    }
-                }
+                // if ([1, 2, 6].includes(this.form.IdTipoSolicitud)) {
+                //     const tiposValidos = ['Presuntivo', 'Definitivo', 'Repetido'];
+                //     const diagnosticosInvalidos = this.form.detalles.Diagnosticos.some(d => !tiposValidos.includes(d.Tipo));
+                //     if (diagnosticosInvalidos) {
+                //         this.$toast('warning', 'El Tipo de diagnóstico debe ser agregado');
+                //         return;
+                //     }
+                // }
 
                 const method = this.action === 'edit' ? 'PUT' : (this.action === 'delete' ? 'DELETE' : 'POST');
                 const url = method === 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdSolicitud}`;

@@ -30,14 +30,28 @@ class AtencionController extends Controller
                 $query->where('IdEstado', '<>', 9);
             });
         })
+        // ->where(function ($query) {
+        //     $query->whereHas('recetas', function ($query) {
+        //         $query->where('IdPuntoCarga', 3); // Filtra recetas con IdPuntoCarga = 3
+        //     })
+        //     ->orWhereHas('servicioIngreso', function ($query) {
+        //         $query->where('IdServicio', 324); // Filtra atenciones con IdServicioIngreso = 324
+        //     });
+        // })
         ->where(function ($query) {
-            $query->whereHas('recetas', function ($query) {
-                $query->where('IdPuntoCarga', 3); // Filtra recetas con IdPuntoCarga = 3
-            })
-            ->orWhereHas('servicioIngreso', function ($query) {
-                $query->where('IdServicio', 324); // Filtra atenciones con IdServicioIngreso = 324
-            });
+            $query->whereHas('solicitudesAnato') // 🔥 Si tiene solicitudes asociadas
+                  ->orWhereHas('servicioIngreso', function ($q) {
+                      $q->where('IdServicio', 324); // 🔥 O si su servicio ingreso es 324
+                  });
         })
+        // ->where(function ($query) {
+        //     $query->whereHas('recetas', function ($query) {
+        //         $query->where('IdPuntoCarga', 3);
+        //     }, '>=', 2); // ✅ Filtra atenciones con 2 o más recetas con IdPuntoCarga = 3
+            // ->orWhereHas('servicioIngreso', function ($query) {
+            //     $query->where('IdServicio', 324);
+            // });
+        // })
         // ->whereHas('recetas', function ($query) {
         //     $query->where('IdPuntoCarga', 3); // Filtra solo las Atenciones con IdPuntoCarga = 3
         // })

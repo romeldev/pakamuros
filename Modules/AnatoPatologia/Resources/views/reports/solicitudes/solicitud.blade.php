@@ -79,15 +79,15 @@
             </td>
         </tr>
     </table>
-    @if ($tipoSoli == 1 || $tipoSoli == 2 || $tipoSoli == 6)
+    
         <table style="width: 100%; border-collapse: collapse; margin-top: -1px;">
             <tr>
-                <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="35px">
+                <td colspan="4" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="35px">
                     <b><h4>DIAGNÓSTICOS MÉDICOS - CLÍNICOS</h4></b>
                 </td>
             </tr>
 
-            @if ($solicitude->detallesBiospia && $solicitude->detallesBiospia->diagnosticos->count() > 0)
+            @if ($solicitude->IdDiagnostico != null)
                 <tr>
                     <th width="10%" style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
                         CIE 10
@@ -98,20 +98,34 @@
                     <th width="20%" style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
                         Tipo
                     </th>
+                    <th width="15%" style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
+                        N° Muestras
+                    </th>
                 </tr>
-                @foreach ($solicitude->detallesBiospia->diagnosticos as $diagnostico)
+                {{-- @foreach ($solicitude->detallesBiospia->diagnosticos as $diagnostico) --}}
                     <tr>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                            {{ $diagnostico->Codigo }}
+                            {{ $solicitude->diagnosticos->CodigoCIE10 }}
                         </td>
                         <td style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                            {{ $diagnostico->Descripcion }}
+                            {{ $solicitude->diagnosticos->Descripcion }}
                         </td>
                         <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                            {{ $diagnostico->Tipo }}
+                            @if($solicitude->atencionAnato && $solicitude->atencionAnato->diagnosticos->isNotEmpty())
+                                @foreach($solicitude->atencionAnato->diagnosticos as $diagnostico)
+                                    @if($diagnostico->IdDiagnostico == $solicitude->IdDiagnostico)
+                                        {{ $diagnostico->tipo->Descripcion }}
+                                    @endif
+                                @endforeach
+                            @else
+                                N/A
+                            @endif
+                        </td>
+                        <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
+                            {{ $solicitude->Cantidad }}
                         </td>
                     </tr>
-                @endforeach
+                {{-- @endforeach --}}
             @else
                 <tr>
                     <td colspan="3" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="35px">
@@ -119,42 +133,42 @@
                     </td>
                 </tr>
             @endif
+    @if ($tipoSoli == 1 || $tipoSoli == 2 || $tipoSoli == 6)
             <tr><td style="border-left: 1px solid white; border-right: 1px solid white;"><br></td></tr>
             {{-- VARIABLES --}}
             <tr>
-                <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="35px">
+                <td colspan="4" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="35px">
                     <b><h4>MOTIVO DE {{$solicitude->solicitudAnato->Descripcion}}</h4></b>
                 </td>
             </tr>
             <tr>
-                <td colspan="3" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="50px">
+                <td colspan="4" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="50px">
                     {{ $solicitude->detallesBiospia->MotivoEstudio }}
                 </td>
             </tr>
             {{-- VARIABLES --}}
             <tr>
-                <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="35px">
+                <td colspan="4" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="35px">
                     <b><h4>DATOS CLÍNICOS, ENDOSCÓPICOS Y/O IMAGENOLÓGICOS DE IMPORTANCIA</h4></b>
                 </td>
             </tr>
             <tr>
-                <td colspan="3" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="50px">
+                <td colspan="4" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="50px">
                     {{ $solicitude->detallesBiospia->DatosClinicos }}
                 </td>
             </tr>
             {{-- VARIABLES --}}
             <tr>
-                <td colspan="3" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="35px">
+                <td colspan="4" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d8d8d8;" height="35px">
                     <b><h4>DATOS DE MUESTRA</h4></b>
                 </td>
             </tr>
             <tr>
-                <td colspan="3" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="50px">
+                <td colspan="4" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="50px">
                     {{ $solicitude->detallesBiospia->DatosMuestra }}
                 </td>
             </tr>
         </table>
-        
     @endif
     @if ($tipoSoli == 4 || $tipoSoli == 5)
         <table style="width: 100%; border-collapse: collapse; margin-top: -1px;">
@@ -381,10 +395,10 @@
             </tr>
         </table>
     <br><br>
-    <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: 10px;" >
+    {{-- <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: 10px;" >
         <tr>
             <td style="text-align: center; vertical-align: bottom; border: 1px solid black;" height="180px">FIRMA Y SELLO DEL ASISTENTE RESPONSABLE</td>
         </tr>
-    </table>
+    </table> --}}
 </body>
 </html>

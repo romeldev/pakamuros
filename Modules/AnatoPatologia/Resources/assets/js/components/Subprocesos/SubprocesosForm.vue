@@ -112,7 +112,7 @@
                             </v-col> -->
                         </template>
                         <template v-if="[3].includes(this.form.IdTipoSolicitud) && this.form.detallesSub.UsuarioColoracion != null">
-                            <v-col cols="12" sm="6">
+                            <v-col cols="12" sm="2">
                                 <v-checkbox
                                     v-model="form.detallesSub.Prelectura"
                                     label="Pre Lectura"
@@ -122,6 +122,14 @@
                                     :error="form.errors.has('detallesSub.Prelectura')" auto-grow
                                     :error-messages="form.errors.get('detallesSub.Prelectura')" 
                                 ></v-checkbox>
+                            </v-col>
+                            <v-col cols="12" sm="4" v-if="this.form.detallesSub.Prelectura == true">
+                                <v-textarea dense outlined rows="1" label="Descripción"
+                                    v-model="form.detallesSub.DescripcionPrelectura" hide-details="auto"
+                                    :error="form.errors.has('detallesSub.DescripcionPrelectura')" auto-grow
+                                    :error-messages="form.errors.get('detallesSub.DescripcionPrelectura')"
+                                    :readonly="readonly || this.form.detallesSub.UsuarioPrelectura != null" :clearable="clearable"
+                                ></v-textarea>
                             </v-col>
                             <!-- <v-col cols="12" sm="6" v-if="action != 'create'">
                                 <v-textarea dense outlined rows="1" label="Usuario Pre Lectura"
@@ -196,6 +204,7 @@ export default {
                     Coloracion: null,
                     Lamina: null,
                     Prelectura: null,
+                    DescripcionPrelectura: null,
                 },
                 EstadoPro: 1,
 

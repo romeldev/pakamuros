@@ -25,8 +25,8 @@
                                 <h5 class="mb-0">{{form.nombreSolicitud}}</h5>
                             </div>
                     </v-col>
-                    <template v-if="[1, 2, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
-                        <template v-if="[1, 2, 6].includes(this.form.IdTipoSolicitud)">
+                    <template v-if="[1, 2, 3, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
+                        <template v-if="[1, 2, 3, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
                             <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2 mb-n2">

@@ -20,6 +20,8 @@ class SolicitudesResource extends JsonResource
             'Firma' => FirmaResource::make($this->firma), // crear firma resoruce
             'IdTipoSolicitud' => $this->IdTipoSolicitud,
             'IdProcedimiento' => $this->IdProcedimiento,
+            'IdDiagnostico' => $this->IdDiagnostico,
+            'Cantidad' => $this->Cantidad,
             'CodigoMuestra' => $this->CodigoMuestra,
             'Estado' => $this->Estado,
             'nombreSolicitud' => $this->solicitudAnato->Descripcion ?? null,
@@ -58,14 +60,14 @@ class SolicitudesResource extends JsonResource
                 'MotivoEstudio' => $this->detallesBiospia->MotivoEstudio ?? null,
                 'DatosClinicos' => $this->detallesBiospia->DatosClinicos ?? null,
                 'DatosMuestra' => $this->detallesBiospia->DatosMuestra ?? null,
-                'Diagnosticos' => $this->detallesBiospia->diagnosticos->map(function ($diagnostico) {
-                    return [
-                        'IdDiagnostico' => $diagnostico->IdDiagnostico,
-                        'Codigo' => $diagnostico->Codigo,
-                        'Descripcion' => $diagnostico->Descripcion,
-                        'Tipo' => $diagnostico->Tipo,
-                    ];
-                }),
+                // 'Diagnosticos' => $this->detallesBiospia->diagnosticos->map(function ($diagnostico) {
+                //     return [
+                //         'IdDiagnostico' => $diagnostico->IdDiagnostico,
+                //         'Codigo' => $diagnostico->Codigo,
+                //         'Descripcion' => $diagnostico->Descripcion,
+                //         'Tipo' => $diagnostico->Tipo,
+                //     ];
+                // }),
             ] : null)),
         ];
 
