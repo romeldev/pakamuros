@@ -44,7 +44,7 @@ class FuaController extends Controller
         ->when($request->Estado, function($query, $value){
             $query->whereIn('IdEstado', $value);
         })
-        ->whereIn('IdTipoAtencion', [TipoAtencion::AMBULATORIA, TipoAtencion::REFERENCIA, TipoAtencion::EMERGENCIA]) // TODO: solo consulta externa de momento
+        ->whereIn('IdTipoAtencion', [TipoAtencion::AMBULATORIA, TipoAtencion::REFERENCIA, TipoAtencion::EMERGENCIA,TipoAtencion::SIN_TIPO]) // TODO: solo consulta externa de momento
 
         ->where('Manual', $manual)
         // ->when($request->FormatoManual=='1', function($query, $value){
