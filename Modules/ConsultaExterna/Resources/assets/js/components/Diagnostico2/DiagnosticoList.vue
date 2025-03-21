@@ -38,11 +38,11 @@
                     </template>
 
                     <template v-slot:[`item.HisLab2`]="{ item }" >
-                        {{ item.HisLab2.Codigo == LAB_NUMERIC  ? item.Lab2Numeric : item.HisLab.Valor}}
+                        {{ item.HisLab2.Codigo == LAB_NUMERIC  ? item.Lab2Numeric : item.HisLab2.Valor}}
                     </template>
 
                     <template v-slot:[`item.HisLab3`]="{ item }" >
-                        {{ item.HisLab3.Codigo == LAB_NUMERIC  ? item.Lab3Numeric : item.HisLab.Valor}}
+                        {{ item.HisLab3.Codigo == LAB_NUMERIC  ? item.Lab3Numeric : item.HisLab3.Valor}}
                     </template>
 
                     <template v-slot:[`item.IdSubClasificacionDx`]="{ item, index }" >

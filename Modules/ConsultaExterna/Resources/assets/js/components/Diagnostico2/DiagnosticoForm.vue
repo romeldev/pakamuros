@@ -38,87 +38,9 @@
                             :readonly="readonly"
                         ></v-select>
                     </v-col>
-                    <template v-if="HisProgramas"> <!-- LABS -->
-                        <!-- campo lab -->
-                        <v-col :sm="isLabNumeric(form.IdHisLab) ? 9 : 12" :md="isLabNumeric(form.IdHisLab) ? 9 : 12">
-                            <v-autocomplete dense outlined clearable
-                                :loading="loadingMeta"
-                                :items="meta.hisLab"
-                                label="Lab 1"
-                                v-model="form.IdHisLab"
-                                hide-details="auto"
-                                :error="form.errors.has('IdHisLab')"
-                                :error-messages="form.errors.get('IdHisLab')"
-                                :readonly="readonly"
-                                @change="changeLab()"
-                            >
-                            </v-autocomplete>
-                            
-                        </v-col>
-                        <v-col cols="3" v-if="isLabNumeric(form.IdHisLab)">
-                            <v-text-field 
-                                label="Número"
-                                v-model="form.LabNumeric"
-                                hide-details="auto"
-                                dense outlined
-                                :error="form.errors.has('LabNumeric')"
-                                :error-messages="form.errors.get('LabNumeric')" 
-                            />
-                        </v-col>
-                        
-                        <!-- campo lab2 -->
-                        <v-col :sm="isLabNumeric(form.IdHisLab2) ? 9 : 12" :md="isLabNumeric(form.IdHisLab2) ? 9 : 12">
-                            <v-autocomplete dense outlined clearable
-                                :items="meta.hisLab"
-                                label="Lab 2"
-                                v-model="form.IdHisLab2"
-                                hide-details="auto"
-                                :error="form.errors.has('IdHisLab2')"
-                                :error-messages="form.errors.get('IdHisLab2')"
-                                :readonly="readonly"
-                                @change="changeLab()"
-                            >
-                            </v-autocomplete>
-                        </v-col>
-                        <v-col cols="3" v-if="isLabNumeric(form.IdHisLab2)">
-                            <v-text-field
-                                label="Número"
-                                v-model="form.Lab2Numeric"
-                                hide-details="auto"
-                                dense outlined
-                                :error="form.errors.has('Lab2Numeric')"
-                                :error-messages="form.errors.get('Lab2Numeric')"  
-                            />
-                        </v-col>
-
-                        <!-- campo lab3 -->
-                        <v-col :sm="isLabNumeric(form.IdHisLab3) ? 9 : 12" :md="isLabNumeric(form.IdHisLab3) ? 9 : 12">
-                            <v-autocomplete dense outlined clearable
-                                :items="meta.hisLab"
-                                label="Lab 3"
-                                v-model="form.IdHisLab3"
-                                hide-details="auto"
-                                :error="form.errors.has('IdHisLab3')"
-                                :error-messages="form.errors.get('IdHisLab3')"
-                                :readonly="readonly"
-                                @change="changeLab()"
-                            >
-                            </v-autocomplete>
-                            
-                        </v-col>
-                        <v-col cols="3" v-if="isLabNumeric(form.IdHisLab3)">
-                            <v-text-field
-                                label="Número"
-                                v-model="form.Lab3Numeric"
-                                hide-details="auto"
-                                dense outlined
-                                :error="form.errors.has('Lab3Numeric')"
-                                :error-messages="form.errors.get('Lab3Numeric')"  
-                            />
-                        </v-col>
+                    <!-- LABS -->
+                    <LabForm :meta="meta" :form="form" v-if="HisProgramas"/>
                     
-                    </template>
-
                     <!-- Errores -->
                     <v-col cols="12" v-if="form.errors.any()">
                         <v-alert dense outlined color="error" class="mb-0">
@@ -169,6 +91,7 @@
 
 <script>
 import SelectDx from '@moduleCommon/components/Select/SelectDx.vue'
+import LabForm from './LabForm.vue'
 
 export default {
     props: {
@@ -182,7 +105,7 @@ export default {
     },
 
     components: {
-        SelectDx,
+        SelectDx,LabForm
     },
 
     data() {

@@ -38,6 +38,17 @@
                     >
                     </input>
                 </template>
+                <template v-slot:[`item.Lab1`]="{ item }" >
+                    {{ item.Lab1?.Codigo == LAB_NUMERIC  ? item.LabsNumericos[0] : item.Lab1?.Valor}}
+                </template>
+
+                <template v-slot:[`item.Lab2`]="{ item }" >
+                    {{ item.Lab2?.Codigo == LAB_NUMERIC  ? item.LabsNumericos[1] : item.Lab2?.Valor}}
+                </template>
+
+                <template v-slot:[`item.Lab3`]="{ item }" >
+                    {{ item.Lab3?.Codigo == LAB_NUMERIC  ? item.LabsNumericos[2] : item.Lab3?.Valor}}
+                </template>
 
                 <!--template v-slot:[`item.IdHisLab`]="{ item }" >
                     {{ getValorHis(item.IdHisLab) }}
@@ -101,9 +112,9 @@ export default {
                 { text: 'Codigo', value: 'Codigo', width: 100, align: 'center' },
                 { text: 'Actividad', value: 'Descripcion' },
                 { text: 'Tipo Dx', value: 'TipoDx', width: 100, align: 'center' },
-                { text: 'Lab 01', value: 'Lab1.Valor', width: 100, align: 'center' },
-                { text: 'Lab 02', value: 'Lab2.Valor', width: 100, align: 'center' },
-                { text: 'Lab 03', value: 'Lab3.Valor', width: 100, align: 'center' },
+                { text: 'Lab 01', value: 'Lab1', width: 100, align: 'center' },
+                { text: 'Lab 02', value: 'Lab2', width: 100, align: 'center' },
+                { text: 'Lab 03', value: 'Lab3', width: 100, align: 'center' },
                 { text: '', value: 'Actions', width: 60, align: 'center' },
             ],
 
@@ -111,6 +122,7 @@ export default {
                 hisLab: [],
                 TiposActividad: []
             },
+            LAB_NUMERIC: 999999,
         }
     },
 
@@ -156,12 +168,15 @@ export default {
             })
         },
 
-        selected(data){            
+        selected(data){
+            //console.log('data'+JSON.stringify(this.items));
+                        
             const actividad = this.items.find(item => item.Codigo === data.Codigo)
             if(actividad) {
                 this.$toast('warning', `La actividad ${actividad.Descripcion} ya esta agregada.`)
                 return
             }
+            //console.log('111');
             this.items.push({
                 Orden: this.items.length +1,
                 TipoItem: data.TipoItem,
@@ -174,7 +189,9 @@ export default {
                 Lab2: this.getLab(data.IdHisLab2),
                 IdHisLab3: data.IdHisLab3,
                 Lab3: this.getLab(data.IdHisLab3),
+                LabsNumericos: [data?.LabNumeric,data?.Lab2Numeric,data?.Lab3Numeric]
             })
+            //console.log(JSON.stringify(this.items));
             
         },
 

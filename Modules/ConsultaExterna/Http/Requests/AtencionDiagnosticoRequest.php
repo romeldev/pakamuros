@@ -27,7 +27,6 @@ class AtencionDiagnosticoRequest extends FormRequest
     {
         //$id = 'NULL';
         $id = ($model = $this->route('atencionDiagnostico'))? $model->IdAtencionDiagnostico : 'NULL';
-        $labs = HisLab::where('Estado','1')->get();
         $rules = [
             'IdAtencion' => 'required|integer',
             'IdDiagnostico' => "required|integer|unique:sigh.AtencionesDiagnosticos,IdDiagnostico,$id,IdAtencionDiagnostico,IdAtencion,$this->IdAtencion",

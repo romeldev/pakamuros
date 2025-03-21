@@ -3,22 +3,17 @@
 namespace Modules\ConsultaExterna\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Modules\ConsultaExterna\Models\HisLab;
 
 class AtencionProcedimientoRequest extends FormRequest
 {
-    /**
-     * Determina si el usuario tiene autorización
-     * @return bool
-     */
+
     public function authorize()
     {
         return true;
     }
 
-    /**
-     *  Reglas de validación que se aplicaran al request
-     * @return array
-     */
     public function rules()
     {
         $id = ($model = $this->route('atencionProcedimiento'))? $model->IdAtencionProcedimiento : 'NULL';
@@ -31,6 +26,10 @@ class AtencionProcedimientoRequest extends FormRequest
             'CantidadEjecutada' => "nullable|integer|gt:0|lte:CantidadSolicitada",
             //'IdSubclasificacionDx' => "required|integer",
             //'IdHisLab' => "required"
+
+            'LabNumeric'   => $this->getLabValidation('IdHisLab'),
+            'Lab2Numeric'  => $this->getLabValidation('IdHisLab2'),
+            'Lab3Numeric'  => $this->getLabValidation('IdHisLab3'),
         ];
 
 
@@ -50,5 +49,17 @@ class AtencionProcedimientoRequest extends FormRequest
 
             });
         }
+    }
+
+    private function getLabValidation($labField)
+    {
+        return [
+            'nullable',
+            Rule::requiredIf(function () use ($labField) {
+                $hisLab = $this->{$labField} ? HisLab::find($this->{$labField}) : null;
+                return $hisLab && $hisLab->Codigo == 999999;
+            }),
+            'numeric'
+        ];
     }
 }

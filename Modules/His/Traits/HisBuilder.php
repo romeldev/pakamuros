@@ -85,7 +85,7 @@ trait HisBuilder
     public function getDiagnosticos(){
 
         return $this->getActividades()->filter(function($item){
-            return in_array($item->TipoItem, ['CX','EX']) || $item->TipoAct == 'DX';
+            return /*in_array($item->TipoItem, ['CX','EX']) ||*/ $item->TipoAct == 'DX';
         })->map(function($item){
             return new HisDiagnostico([
                 'Codigo' => $item->Codigo,
@@ -96,6 +96,7 @@ trait HisBuilder
                 'IdHisLab2' => $item->IdHisLab2,
                 'IdHisLab3' => $item->IdHisLab3,
                 'TipoItem' => $item->TipoItem,
+                'ValorNumericoLabs' => $item->ValorNumericoLabs,
             ]);
         });
     }
@@ -103,7 +104,7 @@ trait HisBuilder
     public function getProcedimientos(){
 
         return $this->getActividades()->filter(function($item){
-            return in_array($item->TipoItem, ['CP','PL']) || $item->TipoAct == 'PRO';
+            return /*in_array($item->TipoItem, ['CP','PL']) ||*/ $item->TipoAct == 'PRO';
         })->map(function($item){
             return new HisProcedimiento([
                 'Codigo' => $item->Codigo,
@@ -114,6 +115,7 @@ trait HisBuilder
                 'IdHisLab2' => $item->IdHisLab2,
                 'IdHisLab3' => $item->IdHisLab3,
                 'TipoItem' => $item->TipoItem,
+                'ValorNumericoLabs' => $item->ValorNumericoLabs,
             ]);
         });
     }
@@ -132,6 +134,7 @@ trait HisBuilder
                 'TipoItem'  =>  optional($dx->Diagnostico->TipoActividad)->Tipo,
                 'TipoAct'   =>  'DX',
                 'CodigoLote'   =>  null,
+                'ValorNumericoLabs' => $dx->ValorNumericoLabs,
 
             ];
             $detalles->push($item);
@@ -152,6 +155,7 @@ trait HisBuilder
                 'TipoItem'      =>  optional($procedimiento->Producto->TipoActividad)->Tipo,
                 'TipoAct'       =>  'PRO',
                 'CodigoLote'    =>  null,
+                'ValorNumericoLabs' => $procedimiento->ValorNumericoLabs,
             ];
             $detalles->push($item);
             $counter++;
@@ -171,6 +175,7 @@ trait HisBuilder
                 'TipoItem'      =>  optional($actividad->Producto->TipoActividad)->Tipo,
                 'TipoAct'       =>  'PRO',
                 'CodigoLote'    =>  null,
+                'ValorNumericoLabs' => $actividad->ValorNumericoLabs ?? null,
             ];
             $detalles->push($item);
             $counter++;

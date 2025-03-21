@@ -254,6 +254,9 @@ class HisAtencion extends ModelBase
                 'Codigo'        => $dx->Codigo,
                 'TipoItem'      => $dx->TipoItem,
                 'CodigoLote'    => $dx->CodigoLote,
+                'LabsNumericos' => $dx->LabsNumericos,
+                'ValorNumericoLabs' => $dx->ValorNumericoLabs,
+                'TipoAct'       => 'DX',
             ];
         })->concat($this->Procedimientos->map(function($procedimiento){
             return (Object)[
@@ -269,6 +272,9 @@ class HisAtencion extends ModelBase
                 'Codigo'        => $procedimiento->Codigo,
                 'TipoItem'      => $procedimiento->TipoItem,
                 'CodigoLote'    => $procedimiento->CodigoLote,
+                'LabsNumericos' => $procedimiento->LabsNumericos,
+                'ValorNumericoLabs' => $procedimiento->ValorNumericoLabs,
+                'TipoAct'       => 'PRO',
             ];
         }))
         ->sortBy('Orden')
@@ -465,7 +471,7 @@ class HisAtencion extends ModelBase
     }
 
     public function saveActividades($data){
-
+        dd($data);
         $arCx = [];
         $arCp = [];
         foreach ($data as $key => $actividad) {
@@ -480,6 +486,7 @@ class HisAtencion extends ModelBase
                 $cx['IdHisLab2'] = $actividad['IdHisLab2'];
                 $cx['IdHisLab3'] = $actividad['IdHisLab3'];
                 $cx['TipoItem'] = $actividad['TipoItem'];
+                $cx['ValorNumericoLabs'] = $actividad['ValorNumericoLabs'];
                 array_push($arCx, new HisDiagnostico($cx));
             }
             if(/*in_array($actividad['TipoItem'], ['CP','PL']) ||*/ $tipo == 'PRO'){
@@ -492,6 +499,7 @@ class HisAtencion extends ModelBase
                 $cp['IdHisLab2'] = $actividad['IdHisLab2'];
                 $cp['IdHisLab3'] = $actividad['IdHisLab3'];
                 $cp['TipoItem'] = $actividad['TipoItem'];
+                $cp['ValorNumericoLabs'] = $actividad['ValorNumericoLabs'];
                 array_push($arCp, new HisProcedimiento($cp));
 
             }

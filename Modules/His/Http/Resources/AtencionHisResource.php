@@ -75,8 +75,9 @@ class AtencionHisResource extends JsonResource
                 'IdHisLab3' =>  $dx->IdHisLab3,
                 'Codigo'    =>  trim($dx->Diagnostico->codigoCIEsinPto),
                 'TipoItem'  =>  optional($dx->Diagnostico->TipoActividad)->Tipo,
+                'ValorNumericoLabs' => $dx->ValorNumericoLabs,
                 'TipoAct'   =>  'DX',
-                'IdSubclasificacionDx'  => $dx->IdSubclasificacionDx
+                //'IdSubclasificacionDx'  => $dx->IdSubclasificacionDx
             ];
             $detalles->push($item);
             $counter++;
@@ -99,6 +100,7 @@ class AtencionHisResource extends JsonResource
                 'IdHisLab3'     =>  $procedimiento->IdHisLab3,
                 'Codigo'        =>  trim($procedimiento->Producto->Codigo),
                 'TipoItem'      =>  optional($procedimiento->Producto->TipoActividad)->Tipo,
+                'ValorNumericoLabs' => $procedimiento->ValorNumericoLabs,
                 'TipoAct'       =>  'PRO'
             ];
             $detalles->push($item);
@@ -112,7 +114,7 @@ class AtencionHisResource extends JsonResource
             $item = (object) [
                 'Orden' => $counter,
                 'Descripcion'   =>  $actividad->Producto->Nombre,
-                'IdSubclasificacionDx' => $actividad->IdSubclasificacionDx,
+                //'IdSubclasificacionDx' => $actividad->IdSubclasificacionDx,
                 'TipoDx'        =>  $subClasificacionDx->Codigo,
                 'Lab1'          =>  $actividad->HisLab->Valor ?? '',
                 'Lab2'          =>  $actividad->HisLab2->Valor ?? '',
@@ -122,6 +124,7 @@ class AtencionHisResource extends JsonResource
                 'IdHisLab3'     =>  $actividad->IdHisLab3,
                 'Codigo'        =>  trim($actividad->Producto->Codigo),
                 'TipoItem'      =>  optional($actividad->Producto->TipoActividad)->Tipo,
+                'ValorNumericoLabs' => $procedimiento->ValorNumericoLabs,
                 'TipoAct'       =>  'PRO'
             ];
             $detalles->push($item);

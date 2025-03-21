@@ -32,7 +32,8 @@ class AtencionProcedimiento extends ModelBase {
         'IdSubclasificacionDx',
         'IdHisLab',
         'IdHisLab2',
-        'IdHisLab3'
+        'IdHisLab3',
+        'ValorNumericoLabs',
     ];
 
     protected $casts = [
@@ -114,6 +115,8 @@ class AtencionProcedimiento extends ModelBase {
         $this->IdHisLab2  = $request->IdHisLab2;
         $this->IdHisLab3  = $request->IdHisLab3;
 
+        $this->ValorNumericoLabs = $this->getValorNumericoLabs($request);
+
         $this->save();
         // dd('atencionProcedimiento', $this->toArray());
         return $this;
@@ -122,5 +125,13 @@ class AtencionProcedimiento extends ModelBase {
     public function deleteData()
     {
         return $this->delete();
+    }
+
+    public function getValorNumericoLabs($request){
+        if($request->LabNumeric || $request->Lab2Numeric || $request->Lab3Numeric){
+            return implode(';', [$request->LabNumeric, $request->Lab2Numeric, $request->Lab3Numeric]);
+        }
+        return null;
+
     }
 }

@@ -1,6 +1,6 @@
 <template>
 
-    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="600" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
 
         <v-card :loading="loading">
             <v-card-title>
@@ -39,7 +39,7 @@
                     </v-col>
 
                     <!-- IdSubClasificacionDx -->
-                    <v-col cols="6">
+                    <v-col cols="12">
                         <v-select dense outlined
                             :items="tiposDx"
                             label="Tipo Dx"
@@ -51,8 +51,11 @@
                         ></v-select>
                     </v-col>
 
+                    <!-- LABS -->
+                    <LabForm :meta="meta" :form="form" />
+
                     <!-- campo lab -->
-                    <v-col cols="6">
+                    <!--v-col cols="12">
                         <v-autocomplete dense outlined clearable
                             :loading="loadingMeta"
                             :items="meta.hisLab"
@@ -66,8 +69,8 @@
                         </v-autocomplete>
                     </v-col>
 
-                    <!-- campo lab2 -->
-                    <v-col cols="6">
+
+                    <v-col cols="12">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 2"
@@ -80,8 +83,8 @@
                         </v-autocomplete>
                     </v-col>
 
-                    <!-- campo lab3 -->
-                    <v-col cols="6">
+
+                    <v-col cols="12">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 3"
@@ -92,13 +95,6 @@
                             :readonly="readonly"
                         >
                         </v-autocomplete>
-                    </v-col>
-                    <!--v-col cols="12" v-if="_diagnosticosRelacionados.length">
-                        <v-alert outlined type="warning" prominent border="left">
-
-                            Ya existe diagnosticos asociados ({{ _diagnosticosRelacionados.map(x => x.Codigo).join(',') }})  al diagnostico ingresado. Verifique y elija solo uno de los diagnósticos. <br>
-                            <span class="font-italic">Regla: Duplicidad de codigo SIS</span>
-                        </v-alert>
                     </v-col-->
                 </v-row>
             </v-card-text>
@@ -125,6 +121,7 @@
 
 <script>
 import SelectActividad from './SelectActividad.vue';
+import LabForm from '../../../../../../ConsultaExterna/Resources/assets/js/components/Diagnostico2/LabForm.vue';
 
 export default {
     props: {
@@ -135,7 +132,7 @@ export default {
     },
 
     components: {
-        SelectActividad,
+        SelectActividad,LabForm
     },
 
     data() {
@@ -160,7 +157,11 @@ export default {
                 IdHisLab3: null,
                 TipoItem: null,
 
-                Orden: null, 
+                Orden: null,
+                
+                LabNumeric: null,
+                Lab2Numeric: null,
+                Lab3Numeric: null,
 
             }),
 

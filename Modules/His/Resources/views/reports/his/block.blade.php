@@ -32,6 +32,7 @@
     
     $_atencion = $_atencion?? '';
     //dd($atencion);
+    $CODIGO_NUMERIC_LAB = 999999;
 @endphp
 
 <tr class="{{ $breakPage? 'break-page': '' }}" >
@@ -66,7 +67,11 @@
 </tr>
 
 <tr>
-    <?php $detalle = $_detalles->get(0); ?>
+    <?php 
+        $detalle = $_detalles->get(0);
+        $labsNumericos = $detalle->LabsNumericos ?? [];
+        //dd($labsNumericos); 
+    ?>
     <td class="nb">&nbsp;</td>
     <td colspan="2" rowspan="3">{{ $Dia }}</td>
     {{-- <td>03</td> --}}
@@ -95,14 +100,41 @@
     <td>{{ Optional($detalle)->TipoDx == 'P' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'D' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'R' ? 'X' : '' }}</td>
-    <td>{{ $detalle->Lab1->Valor ?? '' }}</td>
-    <td>{{ $detalle->Lab2->Valor ?? '' }}</td>
-    <td>{{ $detalle->Lab3->Valor ?? '' }}</td>
+    <td> 
+        @if(isset($detalle->Lab1))
+            @if($detalle->Lab1->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab1->Estado == '1')
+                {{ $labsNumericos[0] ?? ''  }}
+            @else
+            {{ $detalle->Lab1->Valor ?? '' }}
+            @endif
+        @endif
+    </td>
+    <td>
+        @if (isset($detalle->Lab2))
+            @if ($detalle->Lab2->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab2->Estado == '1')
+                {{ $labsNumericos[1] ?? '' }}
+            @else
+                {{ $detalle->Lab2->Valor ?? '' }}
+            @endif
+        @endif
+    </td>
+    <td>
+        @if (isset($detalle->Lab3))
+            @if ($detalle->Lab3->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab3->Estado == '1')
+                {{ $labsNumericos[2] ?? '' }}
+            @else
+                {{ $detalle->Lab3->Valor }}
+            @endif
+        @endif
+    </td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
     
 </tr>
 <tr>
-    <?php $detalle = $_detalles->get(1); ?>
+    <?php 
+        $detalle = $_detalles->get(1);
+        $labsNumericos = $detalle->LabsNumericos ?? []; 
+    ?>
     <td class="nb">&nbsp;</td>
     <td colspan="2" rowspan="1">{{ $_NroHistoria}}</td>
     {{-- <td colspan="2">{{ $Dia }}</td> --}}
@@ -139,13 +171,40 @@
     <td>{{ Optional($detalle)->TipoDx == 'P' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'D' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'R' ? 'X' : '' }}</td>
-    <td>{{ $detalle->Lab1->Valor ?? '' }}</td>
-    <td>{{ $detalle->Lab2->Valor ?? '' }}</td>
-    <td>{{ $detalle->Lab3->Valor ?? '' }}</td>
+    <td> 
+        @if(isset($detalle->Lab1))
+            @if($detalle->Lab1->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab1->Estado == '1')
+                {{ $labsNumericos[0] ?? ''  }}
+            @else
+            {{ $detalle->Lab1->Valor ?? '' }}
+            @endif
+        @endif
+    </td>
+    <td>
+        @if (isset($detalle->Lab2))
+            @if ($detalle->Lab2->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab2->Estado == '1')
+                {{ $labsNumericos[1] ?? '' }}
+            @else
+                {{ $detalle->Lab2->Valor ?? '' }}
+            @endif
+        @endif
+    </td>
+    <td>
+        @if (isset($detalle->Lab3))
+            @if ($detalle->Lab3->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab3->Estado == '1')
+                {{ $labsNumericos[2] ?? '' }}
+            @else
+                {{ $detalle->Lab3->Valor ?? '' }}
+            @endif
+        @endif
+    </td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 <tr>
-    <?php $detalle = $_detalles->get(2); ?>
+    <?php 
+        $detalle = $_detalles->get(2);
+        $labsNumericos = $detalle->LabsNumericos ?? []; 
+    ?>
     <td class="nb">&nbsp;</td>
     {{-- <td colspan="2">{{ $Dia }}</td> --}}
     {{-- <td>03</td> --}}
@@ -178,9 +237,33 @@
     <td>{{ Optional($detalle)->TipoDx == 'P' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'D' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'R' ? 'X' : '' }}</td>
-    <td>{{ $detalle->Lab1->Valor ?? '' }}</td>
-    <td>{{ $detalle->Lab2->Valor ?? '' }}</td>
-    <td>{{ $detalle->Lab3->Valor ?? '' }}</td>
+    <td> 
+        @if(isset($detalle->Lab1))
+            @if($detalle->Lab1->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab1->Estado == '1')
+                {{ $labsNumericos[0] ?? ''  }}
+            @else
+            {{ $detalle->Lab1->Valor }}
+            @endif
+        @endif
+    </td>
+    <td>
+        @if (isset($detalle->Lab2))
+            @if ($detalle->Lab2->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab2->Estado == '1')
+                {{ $labsNumericos[1] ?? '' }}
+            @else
+                {{ $detalle->Lab2->Valor }}
+            @endif
+        @endif
+    </td>
+    <td>
+        @if (isset($detalle->Lab3))
+            @if ($detalle->Lab3->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab3->Estado == '1')
+                {{ $labsNumericos[2] ?? '' }}
+            @else
+                {{ $detalle->Lab3->Valor }}
+            @endif
+        @endif
+    </td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 

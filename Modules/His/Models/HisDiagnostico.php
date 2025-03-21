@@ -4,7 +4,6 @@ namespace Modules\His\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Diagnostico;
-use Modules\Common\Models\TipoDocumento;
 use Modules\ConsultaExterna\Models\HisLab;
 
 class HisDiagnostico extends ModelBase
@@ -17,19 +16,18 @@ class HisDiagnostico extends ModelBase
         "IdHis",
         "Codigo",
         "TipoDx",
-        //"IdSubclasificacionDx",
         "Orden",
         "IdHisLab",
         "IdHisLab2",
         "IdHisLab3",
         "TipoItem",
-        "CodigoLote"
+        "CodigoLote",
+        "ValorNumericoLabs"
     ];
 
     public $casts = [
         'IdHis'     => 'integer',
         'Orden'     => 'integer',
-        //'IdSubclasificacionDx' => 'integer',
         'IdHisLab'  => 'integer',
         'IdHisLab2' => 'integer',
         'IdHisLab3' => 'integer',
@@ -50,21 +48,21 @@ class HisDiagnostico extends ModelBase
     {
         return $this->belongsTo(Diagnostico::class, 'Codigo', 'codigoCIEsinPto')->withDefault();
     }
-    /*public function subClasificacionDx()
-    {
-        return $this->belongsTo(SubClasificacionDx::class, 'IdSubclasificacionDx', 'IdSubclasificacionDx')->withDefault();
-    }*/
 
     public function hisLab(){
-        return $this->belongsTo(HisLab::class,'IdHisLab','Id');
+        return $this->belongsTo(HisLab::class,'IdHisLab','Id')->withDefault();
     }
 
     public function hisLab2(){
-        return $this->belongsTo(HisLab::class,'IdHisLab2','Id');
+        return $this->belongsTo(HisLab::class,'IdHisLab2','Id')->withDefault();
     }
 
     public function hisLab3(){
-        return $this->belongsTo(HisLab::class,'IdHisLab3','Id');
+        return $this->belongsTo(HisLab::class,'IdHisLab3','Id')->withDefault();
+    }
+
+    public function getLabsNumericosAttribute(){
+        return explode(';', $this->ValorNumericoLabs);
     }
 
 
