@@ -27,7 +27,8 @@ class AtencionDiagnostico extends ModelSIGH {
         'idordenDx',
         'IdHisLab',
         'IdHisLab2',
-        'IdHisLab3'
+        'IdHisLab3',
+        'ValorNumericoLabs',
     ];
 
     protected $casts = [
@@ -191,6 +192,7 @@ class AtencionDiagnostico extends ModelSIGH {
         // $this->GrupoHis = $request->GrupoHis;
         // $this->SubGrupoHis = $request->SubGrupoHis;
         $this->IdOrdenDx = $request->IdOrdenDx;
+        $this->ValorNumericoLabs = $this->getValorNumericoLabs($request);
         $this->save();
         // dd('atencionDiagnostico', $this->toArray());
         return $this;
@@ -200,5 +202,13 @@ class AtencionDiagnostico extends ModelSIGH {
     {
         $this->delete();
         return true;
+    }
+
+    public function getValorNumericoLabs($request){
+        if($request->LabNumeric || $request->Lab2Numeric || $request->Lab3Numeric){
+            return implode(';', [$request->LabNumeric, $request->Lab2Numeric, $request->Lab3Numeric]);
+        }
+        return null;
+
     }
 }

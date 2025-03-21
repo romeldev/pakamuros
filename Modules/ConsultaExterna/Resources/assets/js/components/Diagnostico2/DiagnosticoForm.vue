@@ -38,9 +38,9 @@
                             :readonly="readonly"
                         ></v-select>
                     </v-col>
-
+                    <template v-if="HisProgramas">
                     <!-- campo lab -->
-                    <v-col cols="12" v-if="HisProgramas">
+                    <v-col :sm="isLabNumeric(form.IdHisLab) ? 9 : 12" :md="isLabNumeric(form.IdHisLab) ? 9 : 12">
                         <v-autocomplete dense outlined clearable
                             :loading="loadingMeta"
                             :items="meta.hisLab"
@@ -52,10 +52,22 @@
                             :readonly="readonly"
                         >
                         </v-autocomplete>
+                        
+                    </v-col>
+                    <v-col cols="3" v-if="isLabNumeric(form.IdHisLab)">
+                        <v-text-field 
+                            label="Número"
+                            v-model="form.LabNumeric"
+                            hide-details="auto"
+                            dense outlined
+                            :error="form.errors.has('LabNumeric')"
+                            :error-messages="form.errors.get('LabNumeric')" 
+                        />
                     </v-col>
 
+
                     <!-- campo lab2 -->
-                    <v-col cols="12" v-if="HisProgramas">
+                    <v-col :sm="isLabNumeric(form.IdHisLab2) ? 9 : 12" :md="isLabNumeric(form.IdHisLab2) ? 9 : 12">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 2"
@@ -67,9 +79,19 @@
                         >
                         </v-autocomplete>
                     </v-col>
+                    <v-col cols="3" v-if="isLabNumeric(form.IdHisLab2)">
+                        <v-text-field
+                            label="Número"
+                            v-model="form.Lab2Numeric"
+                            hide-details="auto"
+                            dense outlined
+                            :error="form.errors.has('Lab2Numeric')"
+                            :error-messages="form.errors.get('Lab2Numeric')"  
+                        />
+                    </v-col>
 
                     <!-- campo lab3 -->
-                    <v-col cols="12" v-if="HisProgramas">
+                    <v-col :sm="isLabNumeric(form.IdHisLab3) ? 9 : 12" :md="isLabNumeric(form.IdHisLab3) ? 9 : 12">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 3"
@@ -80,7 +102,20 @@
                             :readonly="readonly"
                         >
                         </v-autocomplete>
+                        
                     </v-col>
+                    <v-col cols="3" v-if="isLabNumeric(form.IdHisLab3)">
+                        <v-text-field
+                            label="Número"
+                            v-model="form.Lab3Numeric"
+                            hide-details="auto"
+                            dense outlined
+                            :error="form.errors.has('Lab3Numeric')"
+                            :error-messages="form.errors.get('Lab3Numeric')"  
+                        />
+                    </v-col>
+                    
+                </template>
 
                     <!-- Errores -->
                     <v-col cols="12" v-if="form.errors.any()">
@@ -172,6 +207,9 @@ export default {
                 SubGrupoHis: 0,
                 IdOrdenDx: null, // siempre null
                 CodigoSis: null,
+                LabNumeric: null,
+                Lab2Numeric: null,
+                Lab3Numeric: null,
             }),
 
             CodigoSis: null,
@@ -182,7 +220,8 @@ export default {
 
             meta: {
                 hisLab: []
-            }
+            },
+            COD_LAB_NUMERICO: 999999
         }
     },
 
@@ -210,7 +249,7 @@ export default {
         _diagnosticosRelacionados() {
             const diagnosticos = this.items.filter(x => x.IdDiagnostico!=this.form.IdDiagnostico && x.CodigoSis && (x.CodigoSis == this.form.CodigoSis) )
             return diagnosticos;
-        }
+        },
     },
 
     mounted(){
@@ -306,6 +345,10 @@ export default {
                 this.loadingMeta = false;
             }
         },
+
+        isLabNumeric(IdHisLab){ 
+            return this.meta.hisLab.find(item => item.value == IdHisLab)?.data.Codigo == this.COD_LAB_NUMERICO
+        }
     }
 }
 </script>
