@@ -156,7 +156,7 @@ export default {
         },
 
         async getData() {
-            console.log("HOLA SISY")
+            console.log("get data" )
             try {
                 this.loading = true
                 const params = {}

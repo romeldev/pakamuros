@@ -83,10 +83,10 @@ export default {
         IdAtencion: { type: Number },
         Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
-        programacion: {
+  /*       programacion: {
             type: Object,
             required: true,
-        },
+        }, */
     },
     data() {
         return {

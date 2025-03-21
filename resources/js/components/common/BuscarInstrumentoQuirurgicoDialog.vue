@@ -116,6 +116,9 @@ export default {
             headers: [
                 { text: 'Codigo', value: 'Codigo' },
                 { text: 'Descripción', value: 'Nombre' },
+                { text: 'IdInstrumento', value: 'IdInstrumento' },
+                { text: 'IdTipoInstrumento', value: 'IdTipoInstrumento' },
+              //  { text: 'IdInstrumento', value: 'IdInstrumento' },
             ],
         }
     },

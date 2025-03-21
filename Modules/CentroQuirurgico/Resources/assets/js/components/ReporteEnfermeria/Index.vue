@@ -31,9 +31,51 @@
         </v-col>
         <v-col cols="12">
             <v-sheet class="pa-4 rounded-lg" elevation="2" style="background-color: #d4f2ef;">
-                <v-col cols="12 " class="pt-0">
-                        <ChequeoPreSopList ref="ChequeoPreSopList" @click:crud="handleCrudClick" />
-                    </v-col>
+                <v-card-text class="pt-3 pa-0">
+                    <v-tabs v-model="tab" background-color="#2cbdb7" dark class="pa-0">
+                        <!-- Tab 1: Resumen -->
+                        <v-tab>
+                            <div class="d-flex align-center">
+                                <span>Listado de Reportes</span>
+
+                            </div>
+                        </v-tab>
+                        <v-tab>
+                            <div class="d-flex align-center">
+                                <span>Listado de Instrumentos </span>
+                            </div>
+                        </v-tab>
+                    </v-tabs>
+
+                    <!-- Contenido de las pestañas -->
+                    <v-tabs-items v-model="tab">
+                        <!-- Contenido Tab 1: Resumen -->
+                        <v-tab-item>
+                            <v-card-text>
+                                <v-row dense>
+                                    <v-col cols="12 " class="pt-0">
+                                        <ChequeoPreSopList ref="ChequeoPreSopList" @click:crud="handleCrudClick" />
+                                    </v-col>
+                                </v-row>
+                            </v-card-text>
+                        </v-tab-item>
+
+                        <!-- Contenido Tab 3: Atención -->
+                        <v-tab-item>
+                            <v-card-text>
+                                <v-row dense>
+                                    <v-col cols="12 " class="pt-0">
+                                        <InstrumentosEnfermeriaList :form="form" formKey="InstrumentosEnfermeriaList" />
+                                        <div class="red--text text-caption ml-3"
+                                            v-if="form.errors.has('InstrumentosEnfermeriaList')"
+                                            v-html="form.errors.get('InstrumentosEnfermeriaList')"></div>
+                                    </v-col>
+                                </v-row>
+                            </v-card-text>
+                        </v-tab-item>
+                    </v-tabs-items>
+                </v-card-text>
+
                 <v-row align="center">
                     <v-col cols="12" md="4" class="d-flex justify-center">
                         <v-card-title class="text-center">
@@ -61,11 +103,11 @@
                                 </v-btn>
                             </v-btn-toggle> -->
                         </v-card-title>
-                        <v-card-text v-if="IdReporte">
+                        <!-- <v-card-text v-if="IdReporte">
                             <iframe :src="`/cqx/reportes-chequeos-pre-sop/${IdReporte}/reporte`" width="100%"
                                 height="500px" frameborder="0"></iframe>
-                        </v-card-text>
-                        <MaterialQuirurgico ref="MaterialQuirurgico" />
+                        </v-card-text> -->
+                        <InstrumentosEnfermeria ref="InstrumentosEnfermeria" />
                     </v-col>
                     <v-col cols="12" md="4" class="d-flex justify-center">
                         <v-card-title class="text-center">
@@ -90,12 +132,14 @@
 </template>
 
 <script>
-import ChequeoPreSopForm from '../../components/ReporteEnfermeria/ChequeoPreSopForm.vue';
-import ChequeoPreSopList from '../../components/ReporteEnfermeria/ChequeoPreSopList.vue';
-import CirugiaSeguraForm from '../../components/ReporteEnfermeria/CirugiaSeguraForm.vue';
+import ChequeoPreSopForm from '../../components/ReporteEnfermeria/ChequeoPreSopForm.vue'
+import ChequeoPreSopList from '../../components/ReporteEnfermeria/ChequeoPreSopList.vue'
+import CirugiaSeguraForm from '../../components/ReporteEnfermeria/CirugiaSeguraForm.vue'
 // import PreOperatoerio from '../ReporteAnestesiologo/PreOperatorio.vue'
 import PreOperatoerio from './PreOperatorio.vue'
-import MaterialQuirurgico from '../../components/ReporteEnfermeria/MaterialQuirurgico.vue';
+ import InstrumentosEnfermeria from '../InstrumentosEnfermeria/InstrumentosEnfermeriaForm.vue'
+ import InstrumentosEnfermeriaList from '../InstrumentosEnfermeria/Index.vue'
+
 
 
 import { mapState } from 'vuex';
@@ -113,8 +157,9 @@ export default {
         ChequeoPreSopForm,
         CirugiaSeguraForm,
         PreOperatoerio,
-        MaterialQuirurgico,
-        ChequeoPreSopList
+        InstrumentosEnfermeria,
+        ChequeoPreSopList,
+        InstrumentosEnfermeriaList
 
     },
     data() {
@@ -124,12 +169,18 @@ export default {
             saving: false,
             estanciasX: [],
             btnActivo: false,
+            tabdos: 0,
+            tabtres: 0,
+            tab: 0, // Inicia en la primera pestaña
+            IdReporte: null, 
 
 
 
             form: new Form({
                 IdProgramacion: null,
+                IdReporte: null, 
                 IdAtencion: null,
+                InstrumentosEnfermeriaList: [],
             }),
         }
     },
@@ -235,9 +286,9 @@ export default {
         },
         openMaterialQuirurgico(action) {
             if (action == 'create') {
-                this.$refs.MaterialQuirurgico.open({ action: 'create', id: null, atencion: this.atencion })
+                this.$refs.InstrumentosEnfermeria.open({ action: 'create', id: null, atencion: this.atencion })
             } else {
-                this.$refs.MaterialQuirurgico.open({ action: action, id: this.IdReporte, atencion: this.atencion })
+                this.$refs.InstrumentosEnfermeria.open({ action: action, id: this.IdReporte, atencion: this.atencion })
             }
         },
 

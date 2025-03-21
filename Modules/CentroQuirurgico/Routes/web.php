@@ -132,6 +132,12 @@ Route::prefix('cqx')->group(function () {
     ]);
 
     Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ReporteChequeoPreSopController::class, 'reporte']);
+    Route::get('/search/insumos', 'CommonController@insumos');
+
+
+    Route::apiResource('instrumento-enfermeria', 'InstrumentoEnfermeriaController')->parameters([
+        'instrumento-enfermeria' => 'instrumentoEnfermeria'
+    ]);
 
     Route::prefix('rq')->group(function () {
         Route::apiResource('cardiologico', 'RQCardioController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['cardiologico' => 'seguimiento']);

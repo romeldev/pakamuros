@@ -5,23 +5,13 @@
                 {{ title }}
             </div>
 
-            <BuscarInstrumentoQuirurgicoDialog ref="BuscarInstrumentoQuirurgicoDialog" @select="handleBuscarServicio" :close-after-select="false"
+            <BuscarEquipoquirurgicoDialog ref="BuscarEquipoquirurgicoDialog" @select="handleBuscarServicio" :close-after-select="false"
                 v-if="!readonly" />
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense :headers="headers" :items="items" disable-filtering disable-sort disable-pagination
                 hide-default-footer>
-                <template v-slot:[`item.Diagnostico`]="{ item, index }">
-                    <select v-model="item.IdDiagnostico" :class="{
-                            'input-cell': true,
-                            'input-invalid': form.errors.has(`${formKey}.${index}.IdDiagnostico`)
-                        }" :readonly="readonly">
-                        <option v-for="(dx, key) in diagnosticos" :key="key" :value="dx.IdDiagnostico"
-                            :title="dx.Descripcion">
-                            {{ dx.Codigo }}
-                        </option>
-                    </select>
-                </template>
+           
                 <template v-slot:[`item.Cantidad`]="{ item, index }">
                     <input v-model="item.Cantidad" type="text" :class="{
                         'input-cell': true,
@@ -34,6 +24,18 @@
                         'input-invalid': form.errors.has(`${formKey}.${index}.Observaciones`)
                     }" :readonly="readonly" />
                 </template>
+                <template v-slot:[`item.IdInstrumento`]="{ item, index }">
+                    <input v-model="item.IdInstrumento" type="text" :class="{
+                        'input-cell': true,
+                        'input-invalid': form.errors.has(`${formKey}.${index}.IdInstrumento`)
+                    }" :readonly="readonly" />
+                </template>   <template v-slot:[`item.IdTipoInstrumento`]="{ item, index }">
+                    <input v-model="item.IdTipoInstrumento" type="text" :class="{
+                        'input-cell': true,
+                        'input-invalid': form.errors.has(`${formKey}.${index}.IdTipoInstrumento`)
+                    }" :readonly="readonly" />
+                </template>
+          
           
 
                 <template v-slot:[`item.actions`]="{ item }">
@@ -51,7 +53,7 @@ export default {
     props: {
         title: {
             type: String,
-            default: 'I. INSTRUMENTAL QUIRURGICO'
+            default: 'III. EQUIPO DE ROPA'
         },
 
         form: {
@@ -79,15 +81,11 @@ export default {
                 { text: 'NOMBRE DEL EQUIPO', value: 'Nombre', width: 200 },
                 { text: 'Nª  DE PIEZAS', value: 'Cantidad', width: 150 },
                 { text: 'OBSERVACIONES', value: 'Observaciones', width: 150 },
+                // { text: 'IdInstrumento', value: 'IdInstrumento', width: 150 },
+                // { text: 'IdTipoInstrumento', value: 'IdTipoInstrumento', width: 150 },
                 { text: '', value: 'actions', width: 50 }
             ],
 
-            tiposDx: [
-                { text: 'A', value: 'A' },
-                { text: 'B', value: 'B' },
-                { text: 'C', value: 'C' },
-                { text: 'D', value: 'D' },
-            ]
         }
     },
 
@@ -107,7 +105,7 @@ export default {
         },
 
         addItem(item) {
-            const foundItem = this.items.find(i => i.IdProducto === item.IdProducto)
+            const foundItem = this.items.find(i => i.IdInstrumento === item.IdInstrumento)
 
             if(foundItem) {
                 this.$toast('warning', `La cirugía ${item.Codigo} ya ha sido agregada`)
@@ -115,17 +113,16 @@ export default {
             }
 
             this.items.push({
-                IdProducto: item.IdProducto,
+                IdInstrumento: item.IdInstrumento,
                 Codigo: item.Codigo,
                 Nombre: item.Nombre,
+                IdTipoInstrumento: item.IdTipoInstrumento,
 
-                IdDiagnostico: null,
-                Tipo: null,
             })
         },
 
         removeItem(item) {
-            const index = this.items.findIndex(x => x.IdDiagnostico === item.IdDiagnostico)
+            const index = this.items.findIndex(x => x.IdInstrumento === item.IdInstrumento)
             this.items.splice(index, 1)
         },
     }

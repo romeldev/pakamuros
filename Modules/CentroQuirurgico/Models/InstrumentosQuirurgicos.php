@@ -15,16 +15,16 @@ class InstrumentosQuirurgicos extends ModelBase {
     protected $fillable = [
         'Codigo',
         'Nombre',
-        'IdTipoInatrumento',
+        'IdTipoInsttrumento',
       
     ];
 
     protected $casts = [
-        'IdTipoInatrumento' => 'integer',
+        'IdTipoInsttrumento' => 'integer',
     ];
     public function tipo()
     {
-        return $this->belongsTo(TipoIntrumentoQuirurgico::class, 'IdTipoInatrumento','IdTipoInatrumento');
+        return $this->belongsTo(TipoIntrumentoQuirurgico::class, 'IdTipoInstrumento','IdTipoInstrumento');
     }
 
 

@@ -1,0 +1,21 @@
+<?php
+
+namespace Modules\CentroQuirurgico\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class InstrumentoEnfermeriaResource extends JsonResource
+{
+
+    public function toArray($request)
+    {
+        return [
+            'IdInstrumentoEnfermeria' => $this->IdInstrumentoEnfermeria,
+            'IdProgramacion' => $this->IdProgramacion,
+            'FechaRegistro'=> $this->FechaRegistro,
+             'DetalleInstrumentos' =>InstrumentoDetalleResource::collection($this->detalle),
+           
+
+        ];
+    }
+}

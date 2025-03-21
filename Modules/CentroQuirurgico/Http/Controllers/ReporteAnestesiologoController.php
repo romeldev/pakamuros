@@ -160,7 +160,7 @@ class ReporteAnestesiologoController extends Controller
         ]);
     }
 
-    public function graficaSv(Request $request)
+    public function graficaSv_old(Request $request)
     {
         $tipoServicio = TipoServicio::find(TipoServicio::EMERGENCIA);
 
@@ -204,4 +204,42 @@ class ReporteAnestesiologoController extends Controller
         $pdf->setOption('footer-line', false);
         return $pdf->inline();
     }
+
+
+    public function graficaSv(Request $request)
+    {
+        $tipoServicio = TipoServicio::find(TipoServicio::EMERGENCIA);
+        $hojaGrafica = HojaGrafica::find($request->IdAtencion);
+        $atencion = Atencion::find($request->IdAtencion);
+        $estancia = Estancia::find($request->IdEstancia);
+    
+        $hojas = $hojaGrafica->calDatosPorHoja($request->IdEstancia);
+    
+        $views = [];
+        foreach ($hojas as $nroHoja => $datosPorHoja) {
+            $datasets = HojaGrafica::buildDatasets($datosPorHoja['SignosVitales'], $nroHoja, $datosPorHoja['FechaInicio']);
+    
+            $views[] = view('centroquirurgico::reports.index', [
+                'datos' => $datosPorHoja,
+                'datasets' => $datasets,
+                'atencion' => $atencion,
+                'estancia' => $estancia,
+            ])->render();
+        }
+    
+        // Siempre devolver el HTML sin procesarlo en PDF
+        return response()->make(implode('<div style="page-break-after: always;"></div>', $views));
+    }
+    
+
+
+
+
+
+
+
+
+
+
+    
 }

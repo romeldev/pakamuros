@@ -131,7 +131,7 @@
                                 @click="$emit('click:crud', { action: 'delete', item: item })">
                                 <v-list-item-title class="error--text">
                                     <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>
-                                    ELIMINAR
+                                    NO PROGRAMAR 
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -205,6 +205,7 @@ export default {
             { text: "Consultorio Origen", value: "servicio_text", },
             { text: "Tipo", value: "tipoSolicitud", },
             { text: "Cirujano", value: "especialista_text", },
+            { text: "Estado", value: "", },
             { text: "Fecha Cirugía", value: "fecha_estimada_qx", },
             { text: "Fecha Registro", value: "created_at", },
             // { text: "Estado", value: "estado", },

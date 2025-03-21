@@ -4,7 +4,7 @@
             <div class="flex-grow-1 text-center font-weight-bold">
                 {{ title }}
             </div>
-            <BuscarBienInsumoQuirurgico ref="BuscarBienInsumoQuirurgico" @select="handleBuscarServicio"
+            <BuscarBienInsumo ref="BuscarBienInsumo" @select="handleBuscarServicio"
                 :close-after-select="false" v-if="!readonly" />
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -76,17 +76,10 @@ export default {
                 { text: 'NOMBRE DEL INSUMO', value: 'Nombre', width: 200 },
                 { text: 'CANTIDAD USADA', value: 'Cantidad', width: 150 },
                 { text: 'OBSERVACIONES', value: 'Observaciones', width: 150 },
-                // { text: 'CANTIDAD USADA', value: 'Tipo', width: 150 },
-                // { text: 'OBSERVACIONES', value: 'Nombre', width: 150 },
                 { text: '', value: 'actions', width: 50 }
             ],
 
-            // tiposDx: [
-            //     { text: 'A', value: 'A' },
-            //     { text: 'B', value: 'B' },
-            //     { text: 'C', value: 'C' },
-            //     { text: 'D', value: 'D' },
-            // ]
+       
         }
     },
 
