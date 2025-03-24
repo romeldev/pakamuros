@@ -33,6 +33,7 @@ class SeguimientoController extends Controller
             $atenciones = Atencion::with(['tipoServicio','servicioIngreso','atencionCe'])
                                 ->where('IdPaciente',$paciente->IdPaciente)
                                 ->where('idEstadoAtencion','<>',EstadoAtencion::ANULADO)
+                                ->whereDate('FechaIngreso', '<=', now()->format('Y-m-d')) // 2025-03-24
                                 ->orderBy('FechaIngreso','desc')
                                 ->orderBy('HoraIngreso','desc')
                                 ->get();

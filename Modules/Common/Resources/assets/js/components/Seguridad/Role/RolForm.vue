@@ -15,7 +15,7 @@
                     <!-- Nombre -->
                     <v-col cols="8" sm="9" md="10">
                         <v-text-field dense outlined
-                            label="Nombre" clearable
+                            label="Nombre"
                             v-model="form.Nombre"
                             hide-details="auto"
                             :error="form.errors.has('Nombre')"

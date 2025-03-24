@@ -32,6 +32,7 @@ class RecetaServ extends Receta {
 
     public function saveData($request)
     {
+        $action = 'A';
         if(!$this->idReceta){
             $diasVigencia = parametro(356)?? 0;
             $this->FechaReceta = now();
@@ -48,10 +49,11 @@ class RecetaServ extends Receta {
             $this->save();
         }else{
             $this->detalles()->delete();
+            $action = 'M';
         }
 
         $this->saveDetalles($request->Detalles);
-        // dd('RecetaFarm', $this->toArray());
+        auditSIGH($this, $action);
         return $this;
     }
 
@@ -82,6 +84,7 @@ class RecetaServ extends Receta {
     public function removeData()
     {
         $this->detalles()->delete();
+        auditSIGH($this, "E");
         return $this->delete();
     }
 }
