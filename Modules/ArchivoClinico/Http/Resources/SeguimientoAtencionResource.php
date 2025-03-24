@@ -44,6 +44,7 @@ class SeguimientoAtencionResource extends JsonResource
             'ServicioIngreso'   => $this->ServicioIngreso->Nombre,
             'MedicoIngreso'     => $this->MedicoIngreso->Empleado->ApellidosNombres,
             'CitaMotivo'        => $this->AtencionCe->CitaMotivo,
+            'MotivoEmerHospi'        => $this->evoluciones->first()->Motivo ?? null,
             'DiagnosticoIngreso'  =>  $diagnosticoIngreso,
             'DiagnosticoEgreso' => $diagnosticoEgreso,
             'Evoluciones'     => $evoluciones,

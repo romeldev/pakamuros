@@ -200,7 +200,7 @@
                                             </template>
                                             <template v-slot:[`item.actions`]="{ item }">
                                                 <template>
-                                                    <v-btn icon small @click="openMotivoModal(item)" v-if="item.CitaMotivo">
+                                                    <v-btn icon small @click="openMotivoModal(item)" v-if="item.CitaMotivo || item.MotivoEmerHospi">
                                                         <v-icon title="VER MOTIVO">mdi-eye</v-icon>
                                                     </v-btn>
                                                     <v-btn icon small @click="viewHistoria(item)" v-if="viewIcon(item)/*item.DiagnosticoIngreso && [1,2,4].includes(item.IdTipoServicio)*/" >
@@ -236,7 +236,8 @@
                 </v-card-title>
                 <v-divider class="ma-0 mb-2"></v-divider>
                 <v-card-text class="pt-3">
-                    <v-row v-if="parsedMotivo">
+                    <v-row>
+                        <template v-if="parsedMotivo">
                         <v-col cols="12">
                             <v-textarea
                             outlined dense hide-details
@@ -270,11 +271,22 @@
                             rows="1"
                             auto-grow
                             ></v-textarea>
-                        </v-col>                        
-                    </v-row>
-                    <v-alert v-else type="info">
+                        </v-col>
+                        </template>     
+                    <!-- <v-alert v-else type="info">
                         No se encontró información del motivo de consulta
-                    </v-alert>
+                    </v-alert> -->
+                    <template v-else>
+                        <v-col cols="12">
+                            <v-textarea
+                            outlined dense hide-details
+                            readonly rows="1" auto-grow
+                            label="Motivo de Consulta"
+                            :value="motivoEmerHospi || 'No especificado'"
+                            ></v-textarea>
+                        </v-col>
+                        </template>
+                    </v-row>
                 </v-card-text>
             </v-card>
         </v-dialog>
@@ -323,6 +335,7 @@ export default {
             },
             motivoModal: false,
       parsedMotivo: null,
+            motivoEmerHospi: null,
             headers: [
                 
                 { text: "Apellido Paterno", value: "ApellidoPaterno" },
@@ -362,11 +375,17 @@ computed: {
   methods: {
     openMotivoModal(item) {
       try {
-        // Parseamos el JSON string a objeto
+        if (item.IdTipoServicio === 1 && item.CitaMotivo) {
         this.parsedMotivo = JSON.parse(item.CitaMotivo);
+        this.motivoEmerHospi = null; // Limpiamos el otro motivo
+        } else {
+        this.parsedMotivo = null;
+        this.motivoEmerHospi = item.MotivoEmerHospi || 'No especificado';
+        }
       } catch (e) {
         console.error("Error parsing CitaMotivo:", e);
         this.parsedMotivo = null;
+        this.motivoEmerHospi = item.MotivoEmerHospi || 'No especificado';
       }
       this.motivoModal = true;
     },
