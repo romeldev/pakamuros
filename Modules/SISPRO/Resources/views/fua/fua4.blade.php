@@ -11,17 +11,35 @@
     // 8	Hospitalizado
     // 11	Corte Administrativo
 
-    $destinoAlta = $fua->IdDestinoAsegurado==1 ? 'X' : '';
-    $destinoCita = $fua->IdDestinoAsegurado==2 ? 'X' : '';
-    $destinoHosp = $fua->IdDestinoAsegurado==8 ? 'X' : '';
+    $prestacion=$fua->CodigoPrestacion;
 
-    $destinoRefEmergencia = $fua->IdDestinoAsegurado==3 ? 'X' : '';
-    $destinoRefCe = $fua->IdDestinoAsegurado==4 ? 'X' : '';
-    $destinoRefApoyoDx = $fua->IdDestinoAsegurado==5 ? 'X' : '';
+    if($prestacion<>300){
+        $destinoAlta = $fua->IdDestinoAsegurado==1 ? 'X' : '';
+        $destinoCita = $fua->IdDestinoAsegurado==2 ? 'X' : '';
+        $destinoHosp = $fua->IdDestinoAsegurado==8 ? 'X' : '';
 
-    $destinoContraReferido = $fua->IdDestinoAsegurado==6 ? 'X' : '';
-    $destinoFallecido = $fua->IdDestinoAsegurado==7 ? 'X' : '';
-    $destinoCorteAdmin = $fua->IdDestinoAsegurado==11 ? 'X' : '';
+        $destinoRefEmergencia = $fua->IdDestinoAsegurado==3 ? 'X' : '';
+        $destinoRefCe = $fua->IdDestinoAsegurado==4 ? 'X' : '';
+        $destinoRefApoyoDx = $fua->IdDestinoAsegurado==5 ? 'X' : '';
+
+        $destinoContraReferido = $fua->IdDestinoAsegurado==6 ? 'X' : '';
+        $destinoFallecido = $fua->IdDestinoAsegurado==7 ? 'X' : '';
+        $destinoCorteAdmin = $fua->IdDestinoAsegurado==11 ? 'X' : '';
+    }else{
+        $destinoAlta = '';
+        $destinoCita = '';
+        $destinoHosp = '';
+
+        $destinoRefEmergencia = '';
+        $destinoRefCe = '';
+        $destinoRefApoyoDx = '';
+
+        $destinoContraReferido = '';
+        $destinoFallecido = '';
+        $destinoCorteAdmin = '';
+    }
+    
+
 
     $DestinoRefNumero = $fua->DestinoRefNumero;
     $DestinoRefRenaes = $fua->DestinoRefRenaes;

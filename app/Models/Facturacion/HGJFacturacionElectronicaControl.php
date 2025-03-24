@@ -97,7 +97,7 @@ class HGJFacturacionElectronicaControl extends Model
             if (!$this->comprobante()->exists()) {
                 $this->ErrorMsg   =  "Comprobante no encontrado";
                 $this->save();
-                throw new \Exception("Comprobante no encontrado");
+                // throw new \Exception("Comprobante no encontrado");
             }
             $comprobante = $this->comprobante;
             if (isset($this->comprobante->datoAdicional) && $this->id_tipo_comprobante == 2) {
