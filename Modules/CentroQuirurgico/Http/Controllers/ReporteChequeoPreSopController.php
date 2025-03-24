@@ -5,9 +5,11 @@ namespace Modules\CentroQuirurgico\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use App\SIGH\Models\Common\RecetaFarm;
+use Modules\CentroQuirurgico\Models\ReporteChequeoPreSop;
+use Modules\CentroQuirurgico\Http\Resources\RecetaQuirurgicoResource;
 use Modules\CentroQuirurgico\Http\Requests\ReporteChequeoPreSopRequest;
 use Modules\CentroQuirurgico\Http\Resources\ReporteChequeoPreSopResource;
-use Modules\CentroQuirurgico\Models\ReporteChequeoPreSop;
 
 class ReporteChequeoPreSopController extends Controller
 {
@@ -25,16 +27,16 @@ class ReporteChequeoPreSopController extends Controller
                 // 'Cirujanos',
                 // 'Anestesiologos',
             ])
-           // ->orderBy('IdSala')
-           // ->orderBy('IdReporteChequeoPreSop')
-            ->paginate($request->itemsPerPage?? 10);
+            // ->orderBy('IdSala')
+            // ->orderBy('IdReporteChequeoPreSop')
+            ->paginate($request->itemsPerPage ?? 10);
 
         return ReporteChequeoPreSopResource::collection($data);
     }
 
     public function store(ReporteChequeoPreSopRequest $request)
     {
-     //   dd('Datos recibidos:', $request->all()); // Ver qué datos llegan antes de la validación
+        //   dd('Datos recibidos:', $request->all()); // Ver qué datos llegan antes de la validación
         DB::beginTransaction();
         try {
             $reporteChequeoPreSop = (new ReporteChequeoPreSop())->saveData($request);
@@ -95,7 +97,7 @@ class ReporteChequeoPreSopController extends Controller
 
         $view = view('centroquirurgico::reports.reporte-chequeo-pre-sop', compact('reporte'))->render();
 
-        if($request->format=='html') return $view;
+        if ($request->format == 'html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-left', '5mm');
@@ -106,5 +108,49 @@ class ReporteChequeoPreSopController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline("Reporte Anestesiologo {$reporte->IdReporteAc}.pdf");
     }
+
+    public function insumos()
+    {
+        // Obtener ReporteChequeoPreSop actual directamente (sin depender del usuario autenticado)
+        $enfermeria = ReporteChequeoPreSop::first(); // O usa otro criterio para obtener la enfermería correcta
+
+        // Verificar si hay una enfermería encontrada
+        if (!$enfermeria) {
+            return response()->json(['message' => 'No se encontró la enfermería asociada'], 404);
+        }
+        // Obtener la programación desde la relación en ReporteChequeoPreSop
+        $programacion = $enfermeria->programacion;
+        // Verificar si se encontró la programación
+        if (!$programacion) {
+            return response()->json(['message' => 'No se encontró la programación asociada'], 404);
+        }
+        // Obtener el IdAtencion desde Programacion
+        $idAtencion = $programacion->IdAtencion;
+        // Obtener recetas filtradas por IdAtencion
+        $recetas = RecetaFarm::with(['Detalles.Item'])
+            ->where('IdAtencion', $idAtencion)
+            ->paginate(10); // Número de elementos por página
+        return RecetaQuirurgicoResource::collection($recetas);
+    }
+
+
+    //     public function insumos(Request $request)
+    // {
+    //     $recetas = RecetaFarm::with(['Detalles.Item'])
+    //         ->where('IdAtencion', $request->IdAtencion)
+    //         ->when($request->search, function ($q, $value) {
+    //             $q->whereHas('Detalles.Item', function ($query) use ($value) {
+    //                 // Usa los nombres de columna correctos de FactCatalogoBienesInsumos
+    //                 $query->where('Codigo', 'like', "%{$value}%")  
+    //                       ->orWhere('Nombre', 'like', "%{$value}%");
+    //             });
+    //         })
+    //         ->paginate($request->itemsPerPage ?? 10);
+
+    //     return RecetaQuirurgicoResource::collection($recetas);
+    // }
+
+
+
 
 }

@@ -9,6 +9,7 @@ use App\Jobs\DuplicarSignoVitalJob;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Validator;
+use Modules\CentroQuirurgico\Models\AdmiMecEnfermeria;
 use Modules\CentroQuirurgico\Models\InstrumentoDetalle;
 use Modules\CentroQuirurgico\Models\InstrumentoEnfermeria;
 use Modules\CentroQuirurgico\Http\Requests\InstrumentoEnfermeriaRequest;
@@ -23,17 +24,57 @@ class InstrumentoEnfermeriaController extends Controller
         return InstrumentoEnfermeriaResource::collection($data);
     }
 
+    // public function store(Request $request)
+    // {
+
+    //     // Crear el registro en la tabla principal
+    //     $instrumento = InstrumentoEnfermeria::create([
+    //         'IdProgramacion' => $request->IdProgramacion,
+    //         'FechaRegistro' => $request->FechaCreacion ?? now() // Usar fecha actual si viene null
+
+    //     ]);
+
+    //     // Verificar y recorrer Equipos
+    //     if (is_array($request->Equipos)) {
+    //         foreach ($request->Equipos as $equipo) {
+    //             InstrumentoDetalle::create([
+    //                 'IdInstrumentoEnfermeria' => $instrumento->IdInstrumentoEnfermeria,
+    //                 'IdProgramacion' => $request->IdProgramacion,
+    //                 'IdInstrumento' => $equipo['IdInstrumento'] ?? null,
+    //                 'IdTipoInstrumento' => $equipo['IdTipoInstrumento'] ?? null,
+    //                 'Cantidad' => $equipo['Cantidad'] ?? null,
+    //                 'Observaciones' => $equipo['Observaciones'] ?? null,
+    //                 'FechaCreacion' => now(), // O usa la fecha que viene en la petición
+    //             ]);
+    //         }
+    //     }
+
+    //     // Verificar y recorrer Instrumentos
+    //     if (is_array($request->Instrumentos)) {
+    //         foreach ($request->Instrumentos as $instrumentoData) {
+    //             InstrumentoDetalle::create([
+    //                 'IdInstrumentoEnfermeria' => $instrumento->IdInstrumentoEnfermeria,
+    //                 'IdProgramacion' => $request->IdProgramacion,
+    //                 'IdInstrumento' => $instrumentoData['IdInstrumento'] ?? null,
+    //                 'IdTipoInstrumento' => $instrumentoData['IdTipoInstrumento'] ?? null,
+    //                 'Cantidad' => $instrumentoData['Cantidad'] ?? null,
+    //                 'Observaciones' => $instrumentoData['Observaciones'] ?? null,
+    //                 'FechaCreacion' => now(),
+    //             ]);
+    //         }
+    //     }
+
+    //     return response()->json(['message' => 'Registro guardado con éxito'], 201);
+    // }
     public function store(Request $request)
     {
-
         // Crear el registro en la tabla principal
         $instrumento = InstrumentoEnfermeria::create([
             'IdProgramacion' => $request->IdProgramacion,
             'FechaRegistro' => $request->FechaCreacion ?? now() // Usar fecha actual si viene null
-
         ]);
 
-        // Verificar y recorrer Equipos
+        // Guardar Equipos
         if (is_array($request->Equipos)) {
             foreach ($request->Equipos as $equipo) {
                 InstrumentoDetalle::create([
@@ -43,12 +84,12 @@ class InstrumentoEnfermeriaController extends Controller
                     'IdTipoInstrumento' => $equipo['IdTipoInstrumento'] ?? null,
                     'Cantidad' => $equipo['Cantidad'] ?? null,
                     'Observaciones' => $equipo['Observaciones'] ?? null,
-                    'FechaCreacion' => now(), // O usa la fecha que viene en la petición
+                    'FechaCreacion' => now(),
                 ]);
             }
         }
 
-        // Verificar y recorrer Instrumentos
+        // Guardar Instrumentos
         if (is_array($request->Instrumentos)) {
             foreach ($request->Instrumentos as $instrumentoData) {
                 InstrumentoDetalle::create([
@@ -63,8 +104,23 @@ class InstrumentoEnfermeriaController extends Controller
             }
         }
 
+        // ✅ Guardar Insumos (Nueva Sección)
+        if (is_array($request->Insumos)) {
+            foreach ($request->Insumos as $insumo) {
+                AdmiMecEnfermeria::create([
+                    'IdInstrumentoEnfermeria' => $instrumento->IdInstrumentoEnfermeria,
+                    'IdProgramacion' => $request->IdProgramacion,
+                    'IdReceta' => $insumo['IdReceta'] ?? null,  // Clave del insumo
+                    'CantidadUsada' => $insumo['Cantidad'] ?? null,
+                    'Observaciones' => $insumo['Observaciones'] ?? null,
+                    'FechaCreacion' => now(),
+                ]);
+            }
+        }
+
         return response()->json(['message' => 'Registro guardado con éxito'], 201);
     }
+
 
 
 

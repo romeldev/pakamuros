@@ -36,6 +36,8 @@ use Modules\CentroQuirurgico\Models\TipoRecuentoGasa;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
 use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
 use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
+use Illuminate\Support\Facades\DB;
+
 
 class CommonController extends Controller
 {
@@ -409,26 +411,5 @@ class CommonController extends Controller
         $meta['tiposRespiracion'] = TiposRespiracion::displaySelect();
         return response()->json($meta);
     }
-    private function insumos(Request $request)
-    {
-        // Validación de datos
-        $validator = Validator::make($request->all(), [
-            'IdAtencion' => 'required|integer',
-        ]);
-    
-        if ($validator->fails()) {
-            return response()->json($validator->errors(), 422);
-        }
-    
-        // Consulta usando Query Builder
-        $recetas = DB::table('RecetaCabecera as rc')
-            ->join('RecetaDetalle as rd', 'rc.idReceta', '=', 'rd.idReceta')
-            ->join('FactCatalogoBienesInsumos as ci', 'ci.IdProducto', '=', 'rd.idItem')
-            ->where('rc.IdAtencion', $request->IdAtencion)
-            ->select('rd.idReceta', 'ci.Nombre')
-            ->orderBy('ci.Nombre', 'ASC') // Ordenado por Nombre
-            ->get();
-    
-        return response()->json($recetas);
-    }
+   
 }

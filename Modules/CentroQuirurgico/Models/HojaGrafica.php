@@ -83,46 +83,18 @@ class HojaGrafica extends Atencion
         $svCopy = $this->RegistrosSv->map(function ($item) { // replica de la relacion
             return $item->replicate();
         });
-        $signosVitalesOrdenados = $signosVitales->sortBy('FechaCreacion');
-
-
-        // while($fecha->copy()->startOfDay()->lte($fechaFin->copy()->startOfDay()))
-        // {
-        //     if(!isset($hojas[$nroHoja]['FechaInicio'])){
-        //         // calcular inicio y fin de la hoja
-        //         $hojas[$nroHoja]['FechaInicio'] = Turno::rangoPorTurno('M', $fecha->clone())->Inicio;
-        //         $hojas[$nroHoja]['FechaFin'] = Turno::rangoPorTurno('N', $fecha->clone()->addDays(6))->Fin;
-        //         // $hojas[$nroHoja]['FechaInicio'] = Turno::rangoPorTurno('M', $fechaInicio)->Inicio->format('Y-m-d H:i');
-        //         // $hojas[$nroHoja]['FechaFin'] = Turno::rangoPorTurno('N', $fechaInicio->clone()->addDays(6))->Fin->format('Y-m-d H:i');
-        //     }
-
-        //     $hojas[$nroHoja]['SignosVitales'][$fecha->format('Y-m-d')] = $this->calSignosVitalesPorDia($fecha, /*$this->RegistrosSv*/ $svCopy);
-        //     $hojas[$nroHoja]['PesosTallas'][$fecha->format('Y-m-d')] = $this->calPesosTallasPorDia($fecha, $this->RegistrosSv);
-        //     $hojas[$nroHoja]['Egresos24'][$fecha->format('Y-m-d')] = $this->calEgresos24PorDia($fecha, $this->RegistrosE24);
-
-        //     $indexHoja++;
-
-        //     if($indexHoja==7) {
-        //         $nroHoja++;
-        //         $indexHoja = 0;
-        //     }
-
-        //     // $count[] = $fecha->format('Y-m-d H:i:s').' <= '.$fechaFin->format('Y-m-d H:i:s');
-
-        //     $fecha->addDay();
-        // }
-
-
+        $signosVitalesOrdenados = $signosVitales->sortBy('Fecha');
+ 
 
 
 
         // Ordenar los signos vitales por FechaCreacion
-        $signosVitalesOrdenados = $signosVitales->sortBy('FechaCreacion');
+        $signosVitalesOrdenados = $signosVitales->sortBy('Fecha');
         // Si hay registros, inicializar la hoja
         if ($signosVitalesOrdenados->isNotEmpty()) {
             $hojas[$nroHoja] = [
-                'FechaInicio' => $signosVitalesOrdenados->first()->FechaCreacion->format('Y-m-d H:i'),
-                'FechaFin' => $signosVitalesOrdenados->last()->FechaCreacion->format('Y-m-d H:i'),
+                'FechaInicio' => $signosVitalesOrdenados->first()->Fecha->format('Y-m-d H:i'),
+                'FechaFin' => $signosVitalesOrdenados->last()->Fecha->format('Y-m-d H:i'),
                 'Intervalos' => [],  // Se llenará con las horas de la FechaCreacion
                 'SignosVitales' => [],
                 'PesosTallas' => [],
@@ -132,30 +104,59 @@ class HojaGrafica extends Atencion
             // Iterar sobre cada registro de signos vitales
             foreach ($signosVitalesOrdenados as $signoVital) {
                 // Guardar la hora de FechaCreacion en Intervalos
-                $horaCreacion = $signoVital->FechaCreacion->format('H:i');
+                $fechaCreacion = $signoVital->Fecha->format('d/m');
+                $hojas[$nroHoja]['fecha'][] = $fechaCreacion;
+
+                $horaCreacion = $signoVital->Fecha->format('H:i');
                 $hojas[$nroHoja]['Intervalos'][] = $horaCreacion;
 
-                // Almacenar los datos de cada registro bajo su FechaCreacion
-                // $hojas[$nroHoja]['SignosVitales'][$signoVital->FechaCreacion->format('Y-m-d H:i')] =
-                //     $this->calSignosVitalesPorDia($signoVital->FechaCreacion, $this->RegistrosSv);
 
-                $hojas[$nroHoja]['PesosTallas'][$signoVital->FechaCreacion->format('Y-m-d H:i')] =
-                    $this->calPesosTallasPorDia($signoVital->FechaCreacion, $this->RegistrosSv);
 
-                $hojas[$nroHoja]['Egresos24'][$signoVital->FechaCreacion->format('Y-m-d H:i')] =
-                    $this->calEgresos24PorDia($signoVital->FechaCreacion, $this->RegistrosE24);
+                $hojas[$nroHoja]['SignosVitales'][$signoVital->Fecha->format('Y-m-d H:i')] =
+                    $this->callSignosVitales($signoVital->Fecha, $this->RegistrosSv);
+
+
+                $hojas[$nroHoja]['PesosTallas'][$signoVital->Fecha->format('Y-m-d H:i')] =
+                    $this->calPesosTallasPorDia($signoVital->Fecha, $this->RegistrosSv);
+
+                $hojas[$nroHoja]['Egresos24'][$signoVital->Fecha->format('Y-m-d H:i')] =
+                    $this->calEgresos24PorDia($signoVital->Fecha, $this->RegistrosE24);
             }
         }
 
 
 
-        //dd($count, $hojas[0]['SignosVitales']);
-        /*if(self::modificaHoja($fechaInicio, $this->RegistrosSv)) // si no hay turno mañana coge y hay turno noche que le pertenece a la fecha
-            $hojas = self::modificarHoja($hojas, $fechaInicio, $this->RegistrosSv); // inserta la ultima toma del turno noche*/
-
+   
         return $hojas;
     }
+ 
 
+    public function callSignosVitales($Fecha, $RegistrosSv)
+    {
+        return $RegistrosSv->filter(function ($data) use ($Fecha) {
+            // Asegurar que exista 'Fecha'
+            if (!isset($data['Fecha'])) {
+                return false;
+            }
+    
+            // Convertir a Carbon si no lo es
+            $fechaRegistro = $data['Fecha'] instanceof Carbon
+                ? $data['Fecha']
+                : Carbon::parse($data['Fecha']);
+    
+            // Comparar fecha exacta (hasta minutos)
+            return $fechaRegistro->format('Y-m-d H:i') === $Fecha->format('Y-m-d H:i') &&
+                   isset($data['Temp'], $data['Fr']);
+        })->map(function ($data) {
+            return [
+                'PA'   => $data['Presion'],
+                'TEMP' => $data['Temp'],
+                'FC'   => $data['Fc'],
+                'FR'   => $data['Fr'],
+            ];
+        })->values(); // Reindexar colección si es necesario
+    }
+    
     public function calDatos()
     {
         $this->load(['RegistrosSv', 'RegistrosE24.Detalles']);
@@ -356,14 +357,48 @@ class HojaGrafica extends Atencion
         $dataFc = [];
         $dataFr = [];
         $dataPa = [];
-        $dataTemp = static::generateDatasetFake(35, 40);
-        $dataFc = static::generateDatasetFake(40, 160);
-        $dataFr = static::generateDatasetFake(10, 70);
+        $index = 0.5;
 
-        // $dataTemp = static::generateDatasetFromData('Temp', $data, $nroHoja, $fechaInicioHoja);
-        // $dataFc = static::generateDatasetFromData('Fc', $data, $nroHoja, $fechaInicioHoja);
-        // $dataFr = static::generateDatasetFromData('Fr', $data, $nroHoja, $fechaInicioHoja);
-        // $dataPa = static::generateDatasetFromData('Presion', $data, $nroHoja, $fechaInicioHoja);
+
+
+        foreach ($data as $fecha => $valores) {
+
+            foreach ($valores as $registro) {
+                
+                // PA
+                if(!empty($registro['PA'])){
+                    $dataPa[] = [$index,(string) $registro['PA']];
+                }
+                // Temp
+                if(!empty($registro['TEMP'])){
+                    $dataTemp[] = [$index,(float) $registro['TEMP']];
+                }
+                // FC
+                if(!empty($registro['FC'])){
+                    $dataFc[] = [$index,(float) $registro['FC']];
+                }
+                
+                // FR
+                if(!empty($registro['FR'])){
+                    $dataFr[] = [$index,(float) $registro['FR']];
+                }
+                $index += 1.0; 
+
+
+
+            }
+
+        }
+        // dd($dataPa);
+        // dd($dataTemp);
+        // dd($dataFc);
+        // dd($dataFr);
+
+        // $dataTemp = static::generateDatasetFake(35, 40);
+        // $dataFc = static::generateDatasetFake(40, 160);
+        // $dataFr = static::generateDatasetFake(10, 70);
+
+
 
         $datasets = [
             'PA' => [
@@ -372,52 +407,60 @@ class HojaGrafica extends Atencion
                 'center' => [15, 121],
                 'color' => 'grey',
                 'circle' => false,
+                // 'data' => [
+                //     [0.5, "120/80"],
+                //     [1.5, "110/60"]
+                // ],
                 'data' => $dataPa,
-                'minCell' => 36,
-                'maxCell' => 66,
+                'minCell' => 13,
+                'maxCell' => 43,
                 'type' => 'barras',
             ],
             'TEMP' => [
                 'minValue' => 35,
                 'maxValue' => 41,
-                'center' => [105, 286],
+                'center' => [105, 544],
                 'color' => 'blue',
-                'circle' => true,
+                'circle' => false,
                 'maxColorValue' => 37,
                 'maxColor' => 'blue',
                 'data' => $dataTemp,
                 // 'data' => [
-                //     [0.5, 40],
-                //     [0.7, 40],
-                //     [1.5, 36],
-                //     [2.5, 37],
-                //     [3.5, 41.5],
-                //     [4.5, 34.5],
+                //     [0.5, 41],
+                //     [1.5, 35],
                 // ],
-                'minCell' => 36,
-                'maxCell' => 66,
+                'minCell' => 13,
+                'maxCell' => 43,
                 'type' => 'lineas-temp',
             ],
             'FC' => [
                 'minValue' => 40,
                 'maxValue' => 160,
-                'center' => [195, 616],
+                'center' => [195, 874],
                 'color' => 'red',
-                'circle' => true,
+                'circle' => false,
+                // 'data' => [
+                //     [0.5, 150],
+                //     [1.5, 160],
+                // ],
                 'data' => $dataFc,
-                'minCell' => 1,
-                'maxCell' => 61,
+                'minCell' => -22,     
+                'maxCell' => 38, // ???
                 'type' => 'lineas',
             ],
             'FR' => [
                 'minValue' => 10,
                 'maxValue' => 70,
-                'center' => [105, 671],
+                'center' => [105, 929],
                 'color' => 'blue',
-                'circle' => true,
+                'circle' => false,
+                // 'data' => [
+                //     [0.5, 55],
+                //     [1.5, 70],
+                // ],
                 'data' => $dataFr,
-                'minCell' => 1,
-                'maxCell' => 31,
+                'minCell' => -22,
+                'maxCell' => 8,
                 'type' => 'lineas',
             ],
         ];

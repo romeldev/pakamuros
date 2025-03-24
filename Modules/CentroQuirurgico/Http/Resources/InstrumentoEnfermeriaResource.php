@@ -14,6 +14,7 @@ class InstrumentoEnfermeriaResource extends JsonResource
             'IdProgramacion' => $this->IdProgramacion,
             'FechaRegistro'=> $this->FechaRegistro,
              'DetalleInstrumentos' =>InstrumentoDetalleResource::collection($this->detalle),
+             'DetalleMedic' =>AdmiMecEnfermeriaResource::collection($this->detalleMedic),
            
 
         ];

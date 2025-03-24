@@ -44,7 +44,7 @@
             $x2 = $points[$index+1][0];
             $y2 = $points[$index+1][1];
         @endphp
-        <line x1={{ $x1}} y1={{ $y1 }} x2={{ $x2 }} y2={{ $y2 }} stroke={{ $colorLine }} stroke-width="1.5" fill="none" />
+        <line x1={{ $x1}} y1="485" x2={{ $x2 }} y2="485" stroke={{ $colorLine }} stroke-width="1.5" fill="none" />
     @endif
 @endforeach
 

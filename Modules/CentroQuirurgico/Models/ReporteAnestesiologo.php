@@ -108,6 +108,14 @@ class ReporteAnestesiologo extends ModelBase
     {
         return $this->profesionales()->where('Tipo', AnestesiologoProfesional::TIPO_TECNICO);
     }
+    public function circulante()
+    {
+        return $this->profesionales()->where('Rol', AnestesiologoProfesional::ROL_CIRCULANTE);
+    }
+    public function instumentista()
+    {
+        return $this->profesionales()->where('Rol', AnestesiologoProfesional::ROL_INSTRUMESTISTA);
+    }
     public function AnestesiologoProfesionales()
     {
         return $this->hasMany(AnestesiologoProfesional::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
@@ -147,7 +155,7 @@ class ReporteAnestesiologo extends ModelBase
 
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveProcedimientos($request->Procedimientos);
-        $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos,$request->Enfermeras,$request->Tecnicos);
+        $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos,$request->Enfermeras,$request->Tecnicos, $request->Circulante,$request->Instumentista);
 
         
 
@@ -173,7 +181,7 @@ class ReporteAnestesiologo extends ModelBase
 
         $this->Procedimientos()->sync($detalles);
     }
-    public function saveCirujanosAnestesiologosEnfermerasTecnicos($dataCirujanos, $dataAnestesiologos, $dataEnfermeras, $dataTecnicos)
+    public function saveCirujanosAnestesiologosEnfermerasTecnicos($dataCirujanos, $dataAnestesiologos, $dataEnfermeras, $dataTecnicos, $dataCirculante, $dataInstrumentista)
     {
         // Initialize an empty array to hold all professionals
         $data = [];
@@ -184,6 +192,8 @@ class ReporteAnestesiologo extends ModelBase
             AnestesiologoProfesional::TIPO_ANESTESIOLOGO => $dataAnestesiologos,
             AnestesiologoProfesional::TIPO_ENFERMERA => $dataEnfermeras,
             AnestesiologoProfesional::TIPO_TECNICO => $dataTecnicos,
+            AnestesiologoProfesional::ROL_CIRCULANTE => $dataCirculante,
+            AnestesiologoProfesional::ROL_INSTRUMESTISTA => $dataInstrumentista,
         ];
     
         // Loop through each professional type and append to the $data array
@@ -195,6 +205,7 @@ class ReporteAnestesiologo extends ModelBase
                     if (isset($row['IdEmpleado'])) {
                         $data[$row['IdEmpleado']] = [
                             'Tipo' => $type,
+                            'Rol' => $type,
                         ];
                     }
                 }

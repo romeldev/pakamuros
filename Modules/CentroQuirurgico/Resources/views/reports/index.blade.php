@@ -91,12 +91,12 @@
 
                 .circulo {
                     position: absolute;
-                    top: 50%;
-                    left: 50%;
+                    top: -15%;
+                    left: -15%;
                     width: 30px;
                     height: 30px;
                     border: 2px solid #fff;
-                    transform: translate(-50%, -50%);
+                    transform: translate(-30%, -30%);
                     border-radius: 999999px;
                     pointer-events: none;
                 }
@@ -144,9 +144,11 @@
 
             @endforeach
 
-            @include('enfermeria::reports.grafica-sv.linea-control')
+            {{-- @include('enfermeria::reports.grafica-sv.linea-control') --}}
+            <line x1="255" y1="485" x2="900" y2="485" style="stroke:rgb(187, 0, 0);stroke-width:3"></line>
         </svg>
 
+        <div class="" style="overflow-x: auto">
         <table class="table ">
             <!-- size -->
             <tr class="tr-cell">
@@ -264,83 +266,22 @@
             <!-- break -->
             <tr><td colspan="30" class="cell-break"></td></tr>
             <!-- FECHA -->
+             
+        
             <tr>
                 <td class="cell" colspan="9">FECHA</td>
-                {{-- <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(0)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(1)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(2)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(3)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(4)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(5)->format('d/m/Y') }}</td>
-                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(6)->format('d/m/Y') }}</td> --}}
+                @foreach ($datos['fecha'] as $fecha)
+                <td class="cell text-center"  style="font-size: 8px" colspan="1" >{{ $fecha }}</td>
+            @endforeach
             </tr>
-            <tr>
-                <td class="cell" colspan="9">Días de hospitalización</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-            </tr>
-            <tr>
-                <td class="cell" colspan="9">Días de menstruación</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-            </tr>
-            <tr>
-                <td class="cell" colspan="9">Operación realizada</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-            </tr>
-            <tr>
-                <td class="cell" colspan="9">Días post operación</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-            </tr>
-
             <!-- SIGNOS -->
             <tr>
                 <td class="cell" colspan="3">PA</td>
                 <td class="cell" colspan="3">TEMP</td>
                 <td class="cell" colspan="3">FC</td>
-                <td class="cell">M</td>
-                <td class="cell">T</td>
-                <td class="cell">N</td>
-                <td class="cell">M</td>
-                <td class="cell">T</td>
-                <td class="cell">N</td>
-                <td class="cell">M</td>
-                <td class="cell">T</td>
-                <td class="cell">N</td>
-                <td class="cell">M</td>
-                <td class="cell">T</td>
-                <td class="cell">N</td>
-                <td class="cell">M</td>
-                <td class="cell">T</td>
-                <td class="cell">N</td>
-                <td class="cell">M</td>
-                <td class="cell">T</td>
-                <td class="cell">N</td>
-                <td class="cell">M</td>
-                <td class="cell">T</td>
-                <td class="cell">N</td>
+                @foreach ($datos['Intervalos'] as $hora)
+                <td class="cell text-center" style="font-size: 8px"  colspan="1" >{{ $hora }}</td>
+            @endforeach
             </tr>
             <!-- 1 (200, 41) -->
             <tr class="nb bl">
@@ -353,27 +294,9 @@
                 <td class="nb"></td>
                 <td class="nb"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 2 -->
             <tr class="nb bl">
@@ -386,27 +309,9 @@
                 <td class="nb"></td>
                 <td class="nb"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 3 -->
             <tr class="nb bl">
@@ -419,27 +324,9 @@
                 <td class="nb"></td>
                 <td class="nb"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 4 -->
             <tr class="nb bl">
@@ -452,27 +339,9 @@
                 <td class="nb"></td>
                 <td class="nb"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 5 -->
             <tr class="nb bl">
@@ -485,27 +354,9 @@
                 <td class="nb"></td>
                 <td class="nb"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 6 (250, 40, 160) -->
             <tr class="nb bl">
@@ -518,27 +369,9 @@
                 <td class="nb" rowspan="2">160</td>
                 <td class="nb"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 7 -->
             <tr class="nb bl">
@@ -551,27 +384,9 @@
                 {{-- <td></td> --}}
                 <td class="nb br bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 8 -->
             <tr class="nb bl">
@@ -584,27 +399,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 9 -->
             <tr class="nb bl">
@@ -617,27 +414,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 10 -->
             <tr class="nb bl">
@@ -650,27 +429,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 11 (200, 39, 150) -->
             <tr class="nb bl">
@@ -683,27 +444,9 @@
                 <td class="nb" rowspan="2">150</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 12 -->
             <tr class="nb bl">
@@ -716,27 +459,9 @@
                 {{-- <td></td> --}}
                 <td class="nb br bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 13 -->
             <tr class="nb bl">
@@ -749,27 +474,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 14 -->
             <tr class="nb bl">
@@ -782,27 +489,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 15 -->
             <tr class="nb bl">
@@ -815,27 +504,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 16 (150, 38, 140) -->
             <tr class="nb bl">
@@ -848,27 +519,9 @@
                 <td class="nb" rowspan="2">140</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 17 -->
             <tr class="nb bl">
@@ -881,27 +534,9 @@
                 {{-- <td></td> --}}
                 <td class="nb br bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 18 -->
             <tr class="nb bl">
@@ -914,27 +549,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 19 -->
             <tr class="nb bl">
@@ -947,27 +564,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 20 -->
             <tr class="nb bl">
@@ -980,27 +579,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 21 (100, 37, 130) -->
             <tr class="nb bl">
@@ -1013,27 +594,9 @@
                 <td class="nb" rowspan="2">130</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 22 -->
             <tr class="nb bl">
@@ -1046,27 +609,9 @@
                 {{-- <td></td> --}}
                 <td class="nb br bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 23 -->
             <tr class="nb bl">
@@ -1079,27 +624,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 24 -->
             <tr class="nb bl">
@@ -1112,27 +639,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 25 -->
             <tr class="nb bl">
@@ -1145,60 +654,24 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 26 (50, 36, 120) -->
             <tr class="nb bl">
                 <td class="nb" rowspan="2">50</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td class="nb" style="position: relative" rowspan="2">36<span class="circulo azul"></span></td>
+                <td class="nb refTemp" style="position: relative" rowspan="2">36<span class="circulo azul"></span></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
                 <td class="nb" rowspan="2">120</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 27 -->
             <tr class="nb bl">
@@ -1211,27 +684,9 @@
                 {{-- <td></td> --}}
                 <td class="nb br bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 28 -->
             <tr class="nb bl">
@@ -1244,27 +699,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 29 -->
             <tr class="nb bl">
@@ -1277,27 +714,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 30 -->
             <tr class="nb bl">
@@ -1310,27 +729,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 31 (0, 35, 110) -->
             <tr class="nb bl">
@@ -1343,27 +744,9 @@
                 <td class="nb" rowspan="2">110</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 32 -->
             <tr class="nb bl">
@@ -1376,27 +759,9 @@
                 {{-- <td></td> --}}
                 <td class="nb bt br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 33 -->
             <tr class="nb bl">
@@ -1409,27 +774,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 34 (FR) -->
             <tr class="nb bl">
@@ -1440,27 +787,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 35 -->
             <tr class="nb bl">
@@ -1473,27 +802,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 36 (X, 70, 100) -->
             <tr class="nb bl">
@@ -1506,27 +817,9 @@
                 <td class="nb" rowspan="2">100</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 37 -->
             <tr class="nb bl">
@@ -1539,27 +832,9 @@
                 {{-- <td></td> --}}
                 <td class="nb br bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 38 -->
             <tr class="nb bl">
@@ -1572,27 +847,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 39 -->
             <tr class="nb bl">
@@ -1605,27 +862,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 40 -->
             <tr class="nb bl">
@@ -1638,27 +877,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 41 (X, 60, 90) -->
             <tr class="nb bl">
@@ -1671,27 +892,9 @@
                 <td class="nb" rowspan="2">90</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 42 -->
             <tr class="nb bl">
@@ -1704,27 +907,9 @@
                 {{-- <td></td> --}}
                 <td class="nb br bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 43 -->
             <tr class="nb bl">
@@ -1737,27 +922,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 44 -->
             <tr class="nb bl">
@@ -1770,27 +937,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 45 -->
             <tr class="nb bl">
@@ -1803,27 +952,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 46 (X, 50, 80) -->
             <tr class="nb bl">
@@ -1836,27 +967,9 @@
                 <td class="nb" rowspan="2">80</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 47 -->
             <tr class="nb bl">
@@ -1869,27 +982,9 @@
                 {{-- <td></td> --}}
                 <td class="nb br bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 48 -->
             <tr class="nb bl">
@@ -1902,27 +997,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 49 -->
             <tr class="nb bl">
@@ -1935,27 +1012,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 50 -->
             <tr class="nb bl">
@@ -1968,27 +1027,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 51 (X, 40, 70) -->
             <tr class="nb bl">
@@ -2001,27 +1042,9 @@
                 <td class="nb" rowspan="2">70</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 52 -->
             <tr class="nb bl">
@@ -2034,27 +1057,9 @@
                 {{-- <td></td> --}}
                 <td class="nb br bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 53 -->
             <tr class="nb bl">
@@ -2067,27 +1072,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 54 -->
             <tr class="nb bl">
@@ -2100,27 +1087,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 55 -->
             <tr class="nb bl">
@@ -2133,27 +1102,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 56 (X, 30, 60) -->
             <tr class="nb bl">
@@ -2163,30 +1114,12 @@
                 <td class="nb" rowspan="2">30</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td class="nb" style="position: relative" rowspan="2">60 <span class="circulo rojo"></span></td>
+                <td class="nb refFC" style="position: relative" rowspan="2">60 <span class="circulo rojo"></span></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 57 -->
             <tr class="nb bl">
@@ -2199,27 +1132,9 @@
                 {{-- <td></td> --}}
                 <td class="nb br bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 58 -->
             <tr class="nb bl">
@@ -2232,27 +1147,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 59 -->
             <tr class="nb bl">
@@ -2265,27 +1162,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 60 -->
             <tr class="nb bl">
@@ -2298,60 +1177,24 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 61 (X, 20, 50) -->
             <tr class="nb bl">
                 <td class="nb"></td>
                 <td class="nb"></td>
                 <td class="nb"></td>
-                <td class="nb" style="position: relative" rowspan="2">20 <span class="circulo azul"></span></td>
+                <td class="nb refFR" style="position: relative" rowspan="2">20 <span class="circulo azul"></span></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
                 <td class="nb" rowspan="2">50</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 62 -->
             <tr class="nb bl">
@@ -2364,27 +1207,9 @@
                 {{-- <td></td> --}}
                 <td class="nb br bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 63 -->
             <tr class="nb bl">
@@ -2397,27 +1222,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 64 -->
             <tr class="nb bl">
@@ -2430,27 +1237,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 65 -->
             <tr class="nb bl">
@@ -2463,27 +1252,9 @@
                 <td class="nb"></td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 66 (X, 10, 40) -->
             <tr class="nb bl">
@@ -2496,27 +1267,9 @@
                 <td class="nb" rowspan="2">40</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
             <!-- 67 -->
             <tr class="nb bl">
@@ -2529,50 +1282,25 @@
                 {{-- <td></td> --}}
                 <td class="nb bt"></td>
                 <td class="nb"></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                                @foreach ($datos['Intervalos'] as $hora)
+                <td class=" " > </td>
+            @endforeach
             </tr>
     
             <!-- SATURACION -->
-            <tr>
+            {{-- <tr>
                 <td class="cell" colspan="9">Sat O2 (%)</td>
-                {{--<td class="cell" colspan="3">{{ $pesosTallas[0]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[1]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[2]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[3]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[4]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[5]['Sato2']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[6]['Sato2']?? null }}</td>--}}
+              
                 @foreach(range(0, 20) as $index)
-                {{-- <td class="cell">{{ $sato[$index]['Sato2']}}</td> --}}
-                <td class="cell">79</td>
+                 <td class="cell">79</td>
                 @endforeach
 
                 
-            </tr>
+            </tr> --}}
             <!-- break -->
             <tr><td colspan="30" class="cell-break bg-grey"></td></tr>
             <!-- Hemoderivados -->
-            <tr>
+            {{-- <tr>
                 <td class="cell" colspan="9">Hemoderivados</td>
                 <td class="cell" colspan="3"></td>
                 <td class="cell" colspan="3"></td>
@@ -2581,16 +1309,15 @@
                 <td class="cell" colspan="3"></td>
                 <td class="cell" colspan="3"></td>
                 <td class="cell" colspan="3"></td>
-            </tr>
+            </tr> --}}
             <!-- break -->
-            <tr><td colspan="30" class="cell-break bg-grey"></td></tr>
+            {{-- <tr><td colspan="30" class="cell-break bg-grey"></td></tr> --}}
 
             {{-- EGRESOS EN 24 HORAS --}}
             <!-- Diuresis -->
-            <tr>
+            {{-- <tr>
                 <td class="cell" colspan="3" rowspan="7">
-                    {{-- <img src="{{ asset('build/img/egresos_24h.png')}}" alt="" width="28px"> --}}
-                    <img src="{{ imgInline('build/img/egresos_24h.png') }}" alt="" width="28px">
+                     <img src="{{ imgInline('build/img/egresos_24h.png') }}" alt="" width="28px">
                 </td>
                 <td class="cell" colspan="6">Diuresis</td>
                 <td class="cell" colspan="3">{{ $egresos24[0]['DIUR']?? null }}</td>
@@ -2600,9 +1327,9 @@
                 <td class="cell" colspan="3">{{ $egresos24[4]['DIUR']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[5]['DIUR']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[6]['DIUR']?? null }}</td>
-            </tr>
+            </tr> --}}
             <!-- Deposición -->
-            <tr>
+            {{-- <tr>
                 <td class="cell" colspan="6">Deposición</td>
                 <td class="cell" colspan="3">{{ $egresos24[0]['DEP']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[1]['DEP']?? null }}</td>
@@ -2611,9 +1338,9 @@
                 <td class="cell" colspan="3">{{ $egresos24[4]['DEP']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[5]['DEP']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[6]['DEP']?? null }}</td>
-            </tr>
+            </tr> --}}
             <!-- Vómito -->
-            <tr>
+            {{-- <tr>
                 <td class="cell" colspan="6">Vómito</td>
                 <td class="cell" colspan="3">{{ $egresos24[0]['VOM']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[1]['VOM']?? null }}</td>
@@ -2622,9 +1349,9 @@
                 <td class="cell" colspan="3">{{ $egresos24[4]['VOM']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[5]['VOM']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[6]['VOM']?? null }}</td>
-            </tr>
+            </tr> --}}
             <!-- Aspiración -->
-            <tr>
+            {{-- <tr>
                 <td class="cell" colspan="6">Aspiración</td>
                 <td class="cell" colspan="3">{{ $egresos24[0]['ASP']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[1]['ASP']?? null }}</td>
@@ -2633,9 +1360,9 @@
                 <td class="cell" colspan="3">{{ $egresos24[4]['ASP']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[5]['ASP']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[6]['ASP']?? null }}</td>
-            </tr>
+            </tr> --}}
             <!-- Drenaje -->
-            <tr>
+            {{-- <tr>
                 <td class="cell" colspan="6">Drenaje</td>
                 <td class="cell" colspan="3">{{ $egresos24[0]['DRE01']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[1]['DRE01']?? null }}</td>
@@ -2644,9 +1371,9 @@
                 <td class="cell" colspan="3">{{ $egresos24[4]['DRE01']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[5]['DRE01']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[6]['DRE01']?? null }}</td>
-            </tr>
+            </tr> --}}
             <!-- Otros #1 -->
-            <tr>
+            {{-- <tr>
                 <td class="cell" colspan="6">Otros #1</td>
                 <td class="cell" colspan="3">{{ $egresos24[0]['OE01']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[1]['OE01']?? null }}</td>
@@ -2655,9 +1382,9 @@
                 <td class="cell" colspan="3">{{ $egresos24[4]['OE01']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[5]['OE01']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[6]['OE01']?? null }}</td>
-            </tr>
+            </tr> --}}
             <!-- Otros #2 -->
-            <tr>
+            {{-- <tr>
                 <td class="cell" colspan="6">Otros #2</td>
                 <td class="cell" colspan="3">{{ $egresos24[0]['OE02']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[1]['OE02']?? null }}</td>
@@ -2666,10 +1393,10 @@
                 <td class="cell" colspan="3">{{ $egresos24[4]['OE02']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[5]['OE02']?? null }}</td>
                 <td class="cell" colspan="3">{{ $egresos24[6]['OE02']?? null }}</td>
-            </tr>
+            </tr> --}}
 
             {{-- PESO Y TALLA --}}
-            <tr>
+            {{-- <tr>
                 <td class="cell" colspan="9">PESO</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[0]['Peso']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[1]['Peso']?? null }}</td>
@@ -2688,9 +1415,48 @@
                 <td class="cell" colspan="3">{{ $pesosTallas[4]['Talla']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[5]['Talla']?? null }}</td>
                 <td class="cell" colspan="3">{{ $pesosTallas[6]['Talla']?? null }}</td>
-            </tr>
+            </tr> --}}
         </table>
-
+    </div>
     </div>
 </body>
+
+<script>
+    const table = document.querySelector('.table')
+    const svg = document.querySelector('.svg-sv');
+
+    const rect = table.getBoundingClientRect();
+    svg.setAttribute('width', rect.width);
+    svg.setAttribute('height', rect.height);
+
+    console.log(rect);
+    console.log(table);
+
+    const cellTemp = document.querySelector('.refTemp')
+    const cellFC = document.querySelector('.refFC')
+    const cellFR = document.querySelector('.refFR')
+
+    const cellRectTemp = cellTemp.getBoundingClientRect()
+    const cellRectFC = cellFC.getBoundingClientRect()
+    const cellRectFR = cellFR.getBoundingClientRect()
+
+    const coordTemp = {
+        x: cellRectTemp.left - rect.left + cellRectTemp.width / 2,
+        y: cellRectTemp.top - rect.top + cellRectTemp.height / 2
+    }
+
+    const coordFC = {
+        x: cellRectFC.left - rect.left + cellRectFC.width / 2,
+        y: cellRectFC.top - rect.top + cellRectFC.height / 2
+    }
+
+    const coordFR = {
+        x: cellRectFR.left - rect.left + cellRectFR.width / 2,
+        y: cellRectFR.top - rect.top + cellRectFR.height / 2
+    }
+
+    console.log(coordTemp);
+    console.log(coordFC);
+    console.log(coordFR);
+</script>
 </html>

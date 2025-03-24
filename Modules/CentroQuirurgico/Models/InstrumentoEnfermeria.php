@@ -38,6 +38,10 @@ class InstrumentoEnfermeria extends ModelBase
     {
         return $this->hasMany(InstrumentoDetalle::class, 'IdInstrumentoEnfermeria', 'IdInstrumentoEnfermeria');
     }
+    public function detalleMedic()
+    {
+        return $this->hasMany(AdmiMecEnfermeria::class, 'IdInstrumentoEnfermeria', 'IdInstrumentoEnfermeria');
+    }
     public function programacion()
     {
         return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');

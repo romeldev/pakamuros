@@ -55,7 +55,7 @@
         $x = $point[0]+1;
         $y = $point[1];
 
-        $w = 29;
+        $w = 30;
         $h = $point[2];
     @endphp
 

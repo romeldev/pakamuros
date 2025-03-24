@@ -79,6 +79,7 @@ export default {
                 Instrumentos: [],
                 Insumos: [],
                 DetalleInstrumentos: [],
+                DetalleMedic: [],
 
 
             }),
@@ -138,6 +139,7 @@ export default {
                     DetalleInstrumentos: item.DetalleInstrumentos || [],
                     Instrumentos: item.DetalleInstrumentos?.filter(detalle => detalle.IdTipoInstrumento == "1") || [],
                     Equipos: item.DetalleInstrumentos?.filter(detalle => detalle.IdTipoInstrumento == "2") || [],
+                    Insumos: item.DetalleMedic || [],
                 });
 
                 console.log("✅ Datos asignados en modo EDIT:", this.form);

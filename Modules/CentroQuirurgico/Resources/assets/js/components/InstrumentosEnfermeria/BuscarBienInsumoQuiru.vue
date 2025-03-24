@@ -19,6 +19,7 @@
                     icon
                 >
                     <v-icon>mdi-magnify</v-icon>
+                  
                 </v-btn>
             </template>
 
@@ -68,6 +69,8 @@
                         <template v-slot:[`item.Precio`]="{ item }" >
                             {{ item.Precio | decimal(2) }}
                         </template>
+                        
+                        
                     </v-data-table>
                 </v-card-text>
                 <v-card-actions>
@@ -84,12 +87,22 @@
 </template>
 
 <script>
+import { mapState, mapGetters } from 'vuex'
+
 export default {
 
     props: {
         width: { type: Number, default: 500 },
         closeAfterSelect: { type: Boolean, default: false },
+
     },
+    props: {
+        atencion: { type: Object, default: () => { } },
+        IdAtencion: { type: Number },
+        Atencion: { type: Object },
+        readMode: { type: Boolean, default: false },
+    },
+
 
     data() {
         return {
@@ -98,6 +111,7 @@ export default {
 
             form: new Form({
                 search: null,
+                IdAtencion: null
             }),
 
             loading: false,
@@ -113,8 +127,9 @@ export default {
             itemsPerPage: 10,
 
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
-                { text: 'Descripción', value: 'Nombre' },
+            
+            { text: "IdReceta", value: "IdReceta" }, 
+            { text: "Descripción", value: "Detalles[0].Nombre" }, 
             ],
         }
     },
@@ -126,7 +141,26 @@ export default {
 
         'form.search'() {
             this.allowEscKey = true; // establece la variable de estado en true cuando se escribe texto
-        }
+        },
+        
+    },
+    
+    computed: {
+        ...mapState({
+            programacion: state => state.cqx.atencion.programacion,
+            reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+
+            tiposRecuentoGasas: state => state.cqx.meta.tiposRecuentoGasas,
+            tiposDrenaje: state => state.cqx.meta.tiposDrenaje,
+
+            atencion: state => state.cqx.atencion.data,
+
+            paciente: (state) => state.cqx.atencion.data.Paciente || {},
+            emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+            evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
+
+        }),
+
     },
 
 

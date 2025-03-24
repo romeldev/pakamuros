@@ -1,0 +1,25 @@
+<?php
+
+namespace Modules\CentroQuirurgico\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class AdmiMecEnfermeriaResource extends JsonResource
+{
+
+    public function toArray($request)
+    {
+        return [
+            'IdMedicamentoEnfermeria' => $this->IdMedicamentoEnfermeria,
+            'IdProgramacion' => $this->Programacion->IdProgramacion ?? null,
+            'IdReceta' => $this->IdReceta,
+           //  'IdReceta' => $this->Recetas->IdReceta ?? null,
+         //   'Nombre' => $this->Instrumentos->Nombre?? null,
+            'Cantidad' => $this->CantidadUsada,
+            'Observaciones' => $this->Observaciones,
+            'FechaCreacion' => $this->FechaCreacion,
+            'IdInstrumentoEnfermeria'=> $this->IdInstrumentoEnfermeria,
+
+        ];
+    }
+}

@@ -159,34 +159,33 @@ class ReporteAnestesiologoController extends Controller
             'signos_vitales' => $signos_vitales
         ]);
     }
+ 
 
-    public function graficaSv_old(Request $request)
+
+    public function graficaSv(Request $request)
     {
         $tipoServicio = TipoServicio::find(TipoServicio::EMERGENCIA);
-
-        //$ups = 'EMERGENCIA';
-
         $hojaGrafica = HojaGrafica::find($request->IdAtencion);
-
         $atencion = Atencion::find($request->IdAtencion);
-        $estancia = Estancia::find($request->IdEstancia); // agregado
-
-        // $hojas = $hojaGrafica->calDatos();
+        $estancia = Estancia::find($request->IdEstancia);
+    
         $hojas = $hojaGrafica->calDatosPorHoja($request->IdEstancia);
+    
 
         $views = [];
-        // Renderizar cada hoja en una vista separada
         foreach ($hojas as $nroHoja => $datosPorHoja) {
             $datasets = HojaGrafica::buildDatasets($datosPorHoja['SignosVitales'], $nroHoja, $datosPorHoja['FechaInicio']);
-
+    
             $views[] = view('centroquirurgico::reports.index', [
                 'datos' => $datosPorHoja,
                 'datasets' => $datasets,
                 'atencion' => $atencion,
                 'estancia' => $estancia,
-                //'ups' => $ups,
             ])->render();
         }
+    
+        // Siempre devolver el HTML sin procesarlo en PDF
+        // return response()->make(implode('<div style="page-break-after: always;"></div>', $views));
 
         if ($request->format == 'html') {
             return implode('<div style="page-break-after: always;"></div>', $views);
@@ -203,32 +202,9 @@ class ReporteAnestesiologoController extends Controller
         $pdf->setOption('footer-html', '<div></div>');
         $pdf->setOption('footer-line', false);
         return $pdf->inline();
-    }
 
 
-    public function graficaSv(Request $request)
-    {
-        $tipoServicio = TipoServicio::find(TipoServicio::EMERGENCIA);
-        $hojaGrafica = HojaGrafica::find($request->IdAtencion);
-        $atencion = Atencion::find($request->IdAtencion);
-        $estancia = Estancia::find($request->IdEstancia);
-    
-        $hojas = $hojaGrafica->calDatosPorHoja($request->IdEstancia);
-    
-        $views = [];
-        foreach ($hojas as $nroHoja => $datosPorHoja) {
-            $datasets = HojaGrafica::buildDatasets($datosPorHoja['SignosVitales'], $nroHoja, $datosPorHoja['FechaInicio']);
-    
-            $views[] = view('centroquirurgico::reports.index', [
-                'datos' => $datosPorHoja,
-                'datasets' => $datasets,
-                'atencion' => $atencion,
-                'estancia' => $estancia,
-            ])->render();
-        }
-    
-        // Siempre devolver el HTML sin procesarlo en PDF
-        return response()->make(implode('<div style="page-break-after: always;"></div>', $views));
+
     }
     
 

@@ -4,4 +4,4 @@
     $y = 21*$hc;
 @endphp
 
-<line x1="{{$x}}" y1="{{$y}}" x2="{{$x1}}" y2="{{$y}}" style="stroke:rgb(187, 0, 0);stroke-width:3" />
+<line x1="{{$x}}" y1="485" x2="{{$x1}}" y2="485" style="stroke:rgb(187, 0, 0);stroke-width:3" />

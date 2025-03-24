@@ -64,7 +64,7 @@ export default {
         return {
 
             headers: [
-                { text: 'Apellido Paterno', value: 'ApellidoPaterno', width: 100 },
+                { text: 'Nombres', value: 'ApellidoPaterno', width: 100 },
                 { text: '', value: 'actions', width: 50 }
             ],
 
