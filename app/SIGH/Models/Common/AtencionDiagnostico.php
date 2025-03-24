@@ -177,6 +177,10 @@ class AtencionDiagnostico extends ModelSIGH {
         $this->attributes['GrupoHIS'] = $value;
     }
 
+    public function getLabsNumericosAttribute(){
+        return explode(';', $this->ValorNumericoLabs);
+    }
+
     public function saveData($request)
     {   
         $this->IdAtencion = $request->IdAtencion;

@@ -69,6 +69,7 @@
 <tr>
     <?php 
         $detalle = $_detalles->get(0);
+        //dd($detalle);
         $labsNumericos = $detalle->LabsNumericos ?? [];
         //dd($labsNumericos); 
     ?>
@@ -100,33 +101,9 @@
     <td>{{ Optional($detalle)->TipoDx == 'P' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'D' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'R' ? 'X' : '' }}</td>
-    <td> 
-        @if(isset($detalle->Lab1))
-            @if($detalle->Lab1->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab1->Estado == '1')
-                {{ $labsNumericos[0] ?? ''  }}
-            @else
-            {{ $detalle->Lab1->Valor ?? '' }}
-            @endif
-        @endif
-    </td>
-    <td>
-        @if (isset($detalle->Lab2))
-            @if ($detalle->Lab2->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab2->Estado == '1')
-                {{ $labsNumericos[1] ?? '' }}
-            @else
-                {{ $detalle->Lab2->Valor ?? '' }}
-            @endif
-        @endif
-    </td>
-    <td>
-        @if (isset($detalle->Lab3))
-            @if ($detalle->Lab3->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab3->Estado == '1')
-                {{ $labsNumericos[2] ?? '' }}
-            @else
-                {{ $detalle->Lab3->Valor }}
-            @endif
-        @endif
-    </td>
+    <td>{{ $detalle->Lab1->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab2->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab3->Valor ?? '' }} </td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
     
 </tr>
@@ -171,33 +148,9 @@
     <td>{{ Optional($detalle)->TipoDx == 'P' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'D' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'R' ? 'X' : '' }}</td>
-    <td> 
-        @if(isset($detalle->Lab1))
-            @if($detalle->Lab1->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab1->Estado == '1')
-                {{ $labsNumericos[0] ?? ''  }}
-            @else
-            {{ $detalle->Lab1->Valor ?? '' }}
-            @endif
-        @endif
-    </td>
-    <td>
-        @if (isset($detalle->Lab2))
-            @if ($detalle->Lab2->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab2->Estado == '1')
-                {{ $labsNumericos[1] ?? '' }}
-            @else
-                {{ $detalle->Lab2->Valor ?? '' }}
-            @endif
-        @endif
-    </td>
-    <td>
-        @if (isset($detalle->Lab3))
-            @if ($detalle->Lab3->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab3->Estado == '1')
-                {{ $labsNumericos[2] ?? '' }}
-            @else
-                {{ $detalle->Lab3->Valor ?? '' }}
-            @endif
-        @endif
-    </td>
+    <td>{{ $detalle->Lab1->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab2->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab3->Valor ?? '' }} </td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 <tr>
@@ -237,33 +190,9 @@
     <td>{{ Optional($detalle)->TipoDx == 'P' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'D' ? 'X' : '' }}</td>
     <td>{{ Optional($detalle)->TipoDx == 'R' ? 'X' : '' }}</td>
-    <td> 
-        @if(isset($detalle->Lab1))
-            @if($detalle->Lab1->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab1->Estado == '1')
-                {{ $labsNumericos[0] ?? ''  }}
-            @else
-            {{ $detalle->Lab1->Valor }}
-            @endif
-        @endif
-    </td>
-    <td>
-        @if (isset($detalle->Lab2))
-            @if ($detalle->Lab2->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab2->Estado == '1')
-                {{ $labsNumericos[1] ?? '' }}
-            @else
-                {{ $detalle->Lab2->Valor }}
-            @endif
-        @endif
-    </td>
-    <td>
-        @if (isset($detalle->Lab3))
-            @if ($detalle->Lab3->Codigo == $CODIGO_NUMERIC_LAB && $detalle->Lab3->Estado == '1')
-                {{ $labsNumericos[2] ?? '' }}
-            @else
-                {{ $detalle->Lab3->Valor }}
-            @endif
-        @endif
-    </td>
+    <td>{{ $detalle->Lab1->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab2->Valor ?? '' }}</td>
+    <td>{{ $detalle->Lab3->Valor ?? '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 

@@ -84,8 +84,8 @@ trait HisBuilder
 
     public function getDiagnosticos(){
 
-        return $this->getActividades()->filter(function($item){
-            return /*in_array($item->TipoItem, ['CX','EX']) ||*/ $item->TipoAct == 'DX';
+        return $this->Atencion->Actividades->filter(function($item){
+            return $item->TipoAct == 'DX';
         })->map(function($item){
             return new HisDiagnostico([
                 'Codigo' => $item->Codigo,
@@ -103,8 +103,8 @@ trait HisBuilder
 
     public function getProcedimientos(){
 
-        return $this->getActividades()->filter(function($item){
-            return /*in_array($item->TipoItem, ['CP','PL']) ||*/ $item->TipoAct == 'PRO';
+        return $this->Atencion->Actividades->filter(function($item){
+            return $item->TipoAct == 'PRO';
         })->map(function($item){
             return new HisProcedimiento([
                 'Codigo' => $item->Codigo,
@@ -119,73 +119,5 @@ trait HisBuilder
             ]);
         });
     }
-
-    public function getActividades(){
-        $counter = 1;
-        $detalles = collect([]);
-        foreach ($this->Atencion->AtencionDiagnosticos as $dx) {
-            $item = (object) [
-                'Orden' => $counter,
-                'TipoDx'    =>  $dx->SubClasificacionDx->Codigo,
-                'IdHisLab'  =>  $dx->IdHisLab,
-                'IdHisLab2' =>  $dx->IdHisLab2,
-                'IdHisLab3' =>  $dx->IdHisLab3,
-                'Codigo'    =>  trim($dx->Diagnostico->codigoCIEsinPto),
-                'TipoItem'  =>  optional($dx->Diagnostico->TipoActividad)->Tipo,
-                'TipoAct'   =>  'DX',
-                'CodigoLote'   =>  null,
-                'ValorNumericoLabs' => $dx->ValorNumericoLabs,
-
-            ];
-            $detalles->push($item);
-            $counter++;
-        }
-
-        foreach ($this->Atencion->Procedimientos as $procedimiento) {
-
-            $subClasificacionDx = $procedimiento->SubClasificacionDx;
-
-            $item = (object) [
-                'Orden' => $counter,
-                'TipoDx'        =>  $subClasificacionDx->Codigo,
-                'IdHisLab'      =>  $procedimiento->IdHisLab,
-                'IdHisLab2'     =>  $procedimiento->IdHisLab2,
-                'IdHisLab3'     =>  $procedimiento->IdHisLab3,
-                'Codigo'        =>  trim($procedimiento->Producto->Codigo),
-                'TipoItem'      =>  optional($procedimiento->Producto->TipoActividad)->Tipo,
-                'TipoAct'       =>  'PRO',
-                'CodigoLote'    =>  null,
-                'ValorNumericoLabs' => $procedimiento->ValorNumericoLabs,
-            ];
-            $detalles->push($item);
-            $counter++;
-        }
-
-        foreach ($this->Atencion->OtrasActividades as $actividad) {
-
-            $subClasificacionDx = $actividad->SubClasificacionDx;
-
-            $item = (object) [
-                'Orden' => $counter,
-                'TipoDx'        =>  $subClasificacionDx->Codigo,
-                'IdHisLab'      =>  $actividad->IdHisLab,
-                'IdHisLab2'     =>  $actividad->IdHisLab2,
-                'IdHisLab3'     =>  $actividad->IdHisLab3,
-                'Codigo'        =>  trim($actividad->Producto->Codigo),
-                'TipoItem'      =>  optional($actividad->Producto->TipoActividad)->Tipo,
-                'TipoAct'       =>  'PRO',
-                'CodigoLote'    =>  null,
-                'ValorNumericoLabs' => $actividad->ValorNumericoLabs ?? null,
-            ];
-            $detalles->push($item);
-            $counter++;
-        }
-
-        return $detalles;
-    }
-
-    
-
-
     
 }

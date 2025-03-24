@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -22,7 +22,7 @@
                                 />
                             </v-col>
                             <!-- tipo diagnostico -->
-                            <v-col cols="12" sm="2">
+                            <v-col cols="12" sm="12">
                                 <v-select dense outlined 
                                     :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
                                     label="Tipo Dx"
@@ -32,8 +32,10 @@
                                     :error-messages="form.errors.get('IdSubclasificacionDx')">
                                 </v-select>
                             </v-col>
-                             <!-- campo lab 1 -->
-                            <v-col cols="12" sm="5">
+
+                            <!-- LABS -->
+                            <LabForm :meta="meta" :form="form" />
+                            <!--v-col cols="12" sm="5">
                                 <v-autocomplete dense outlined clearable
                                     :items="meta.hisLab"
                                     label="Lab 1"
@@ -45,7 +47,6 @@
                                 </v-autocomplete>
                             </v-col>
 
-                            <!-- campo lab 2 -->
                             <v-col cols="12" sm="5">
                                 <v-autocomplete dense outlined clearable
                                     :items="meta.hisLab"
@@ -58,7 +59,6 @@
                                 </v-autocomplete>
                             </v-col>
 
-                            <!-- campo lab 3 -->
                             <v-col cols="12" sm="5">
                                 <v-autocomplete dense outlined clearable
                                     :items="meta.hisLab"
@@ -69,7 +69,7 @@
                                     :error-messages="form.errors.get('IdHisLab3')"
                                 >
                                 </v-autocomplete>
-                            </v-col>
+                            </v-col-->
                         </v-row>
                     </v-col>
                 </v-row>
@@ -99,6 +99,7 @@
 
 <script>
 import SelectProcedimiento from './SelectProcedimiento.vue'
+import LabForm from '../../../../../../ConsultaExterna/Resources/assets/js/components/Diagnostico2/LabForm.vue'
 
 export default {
     props: {
@@ -108,7 +109,7 @@ export default {
         SubClasificacionesDx: { type: Array, default: () => [] },
     },
     components:{
-        SelectProcedimiento,
+        SelectProcedimiento,LabForm
     },
 
     data() {
@@ -129,6 +130,10 @@ export default {
                 IdHisLab: null,
                 IdHisLab2: null,
                 IdHisLab3: null,
+
+                LabNumeric: null,
+                Lab2Numeric: null,
+                Lab3Numeric: null,
             }),
 
             index: null,

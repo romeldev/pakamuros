@@ -94,6 +94,10 @@ class AtencionProcedimiento extends ModelBase {
         return $this->belongsTo(HisLab::class, 'IdHisLab3', 'Id')->withDefault();
     }
 
+    public function getLabsNumericosAttribute(){
+        return explode(';', $this->ValorNumericoLabs);
+    }
+
     public function saveData($request)
     {
         if($this->IdAtencionProcedimiento == null){

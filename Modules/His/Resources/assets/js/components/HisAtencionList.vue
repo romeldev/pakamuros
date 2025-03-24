@@ -1,5 +1,5 @@
 <template>
-    <v-card elevation="0" class="m-2">
+    <v-card :loading="loading" elevation="0" class="m-2">
       <v-card-title class="pb-1">
         <v-row>
             <v-col cols="12" class="d-flex">
@@ -282,6 +282,7 @@ export default {
     async getData(resetPage=true){
       if(resetPage) this.page = 1
       try{
+        this.loading = true;
         const params = {
           ...this.form.data(),
           page: this.page,
@@ -298,7 +299,7 @@ export default {
           this.$toast("error", error.message);
         }
       } finally {
-        this.loadingMeta = false;
+        this.loading = false;
       }
     },
 

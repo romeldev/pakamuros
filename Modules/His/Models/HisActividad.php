@@ -11,6 +11,7 @@ class HisActividad extends ModelSIGH
     public $timestamps      = false;
 
     protected $fillable = [
+        "Tabla",
         "IdTipoActividad",
         "Codigo",
         "Descripcion",

@@ -54,48 +54,6 @@
                     <!-- LABS -->
                     <LabForm :meta="meta" :form="form" />
 
-                    <!-- campo lab -->
-                    <!--v-col cols="12">
-                        <v-autocomplete dense outlined clearable
-                            :loading="loadingMeta"
-                            :items="meta.hisLab"
-                            label="Lab 1"
-                            v-model="form.IdHisLab"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab')"
-                            :error-messages="form.errors.get('IdHisLab')"
-                            :readonly="readonly"
-                        >
-                        </v-autocomplete>
-                    </v-col>
-
-
-                    <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
-                            :items="meta.hisLab"
-                            label="Lab 2"
-                            v-model="form.IdHisLab2"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab2')"
-                            :error-messages="form.errors.get('IdHisLab2')"
-                            :readonly="readonly"
-                        >
-                        </v-autocomplete>
-                    </v-col>
-
-
-                    <v-col cols="12">
-                        <v-autocomplete dense outlined clearable
-                            :items="meta.hisLab"
-                            label="Lab 3"
-                            v-model="form.IdHisLab3"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab3')"
-                            :error-messages="form.errors.get('IdHisLab3')"
-                            :readonly="readonly"
-                        >
-                        </v-autocomplete>
-                    </v-col-->
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -137,8 +95,8 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-file-eye-outline',
-            title: 'ACTIVIDAD',
+            icon: 'mdi-clipboard-list',
+            title: 'REGISTRAR ACTIVIDAD',
             apiResource: '/his/atenciones-his',
             saving: false,
             loading: false,
@@ -156,6 +114,7 @@ export default {
                 IdHisLab2: null,
                 IdHisLab3: null,
                 TipoItem: null,
+                TipoAct: null,
 
                 Orden: null,
                 
@@ -169,6 +128,8 @@ export default {
 
             loadedDx: false,
             loadedMeta: false,
+
+            LAB_NUMERIC: 999999,
         }
     },
 
@@ -177,12 +138,6 @@ export default {
             return this.action =='delete'
         },
 
-        /*_diagnosticosRelacionados() {
-            const diagnosticos = this.items.filter(x => x.IdDiagnostico!=this.form.IdDiagnostico && x.CodigoSis && (x.CodigoSis == this.form.CodigoSis) )
-            return diagnosticos;
-        }*/
-
-        
     },
 
     mounted(){
@@ -198,11 +153,13 @@ export default {
             if(data) {
                 this.form.Codigo = data.Codigo
                 this.form.Descripcion = data.Nombre
-                this.form.TipoItem = data.Tipo.Tipo 
+                this.form.TipoItem = data.Tipo.Tipo
+                this.form.TipoAct = data.TipoAct 
             }else {
                 this.form.Codigo = null
                 this.form.Descripcion = null
                 this.form.TipoItem = null
+                this.form.TipoAct = null
             }
         },
 
@@ -258,8 +215,35 @@ export default {
                 this.form.errors.set('TipoDx', 'El campo TipoDx es obligatorio');
                 message = true
             }
-            return message
+            if(this.form.IdHisLab){
+                message =  this.validaLabNumeric(this.form.IdHisLab, 'LabNumeric')
+            }
+            if(this.form.IdHisLab2){
+                message =  this.validaLabNumeric(this.form.IdHisLab2, 'Lab2Numeric')
+            }
+            if(this.form.IdHisLab3){
+                message =  this.validaLabNumeric(this.form.IdHisLab3, 'Lab3Numeric')
+            }
 
+            return message
+        },
+
+        validaLabNumeric(IdHisLab,LabNumeric ){
+            const lab = this.getLab(IdHisLab)
+            if(lab && lab.Codigo === this.LAB_NUMERIC)
+                if(!this.form[LabNumeric]){
+                    this.form.errors.set(LabNumeric, 'El campo es obligatorio');
+                    return true
+                }
+            return false
+
+        },
+
+        getLab(Id){
+            if(!Id) return null
+            const lab =  this.meta.hisLab.find(lab => lab.value == Id)            
+            if(lab) return lab.data
+            return null
         },
         
     }

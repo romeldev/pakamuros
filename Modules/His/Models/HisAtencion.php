@@ -3,7 +3,6 @@
 namespace Modules\His\Models;
 
 use App\Models\ModelBase;
-use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -211,7 +210,7 @@ class HisAtencion extends ModelBase
 
     public function atencion()
     {
-        return $this->belongsTo(Atencion::class, 'IdAtencion','IdAtencion'); 
+        return $this->belongsTo(AtencionHis::class, 'IdAtencion','IdAtencion'); 
     }
 
     public function servicio()
@@ -248,9 +247,9 @@ class HisAtencion extends ModelBase
                 'IdHisLab'      => $dx->IdHisLab,
                 'IdHisLab2'     => $dx->IdHisLab2,
                 'IdHisLab3'     => $dx->IdHisLab3,
-                'Lab1'          => $dx->HisLab,
-                'Lab2'          => $dx->HisLab2,
-                'Lab3'          => $dx->HisLab3,
+                'Lab1'          => AtencionHis::Lab($dx->HisLab, $dx->LabsNumericos, 0),
+                'Lab2'          => AtencionHis::Lab($dx->HisLab2, $dx->LabsNumericos, 1),
+                'Lab3'          => AtencionHis::Lab($dx->HisLab3, $dx->LabsNumericos, 2),
                 'Codigo'        => $dx->Codigo,
                 'TipoItem'      => $dx->TipoItem,
                 'CodigoLote'    => $dx->CodigoLote,
@@ -266,9 +265,9 @@ class HisAtencion extends ModelBase
                 'IdHisLab'      => $procedimiento->IdHisLab,
                 'IdHisLab2'     => $procedimiento->IdHisLab2,
                 'IdHisLab3'     => $procedimiento->IdHisLab3,
-                'Lab1'          => $procedimiento->HisLab,
-                'Lab2'          => $procedimiento->HisLab2,
-                'Lab3'          => $procedimiento->HisLab3,
+                'Lab1'          => AtencionHis::Lab($procedimiento->HisLab, $procedimiento->LabsNumericos, 0),
+                'Lab2'          => AtencionHis::Lab($procedimiento->HisLab2, $procedimiento->LabsNumericos, 1),
+                'Lab3'          => AtencionHis::Lab($procedimiento->HisLab3, $procedimiento->LabsNumericos, 2),
                 'Codigo'        => $procedimiento->Codigo,
                 'TipoItem'      => $procedimiento->TipoItem,
                 'CodigoLote'    => $procedimiento->CodigoLote,
@@ -471,12 +470,12 @@ class HisAtencion extends ModelBase
     }
 
     public function saveActividades($data){
-        dd($data);
+
         $arCx = [];
         $arCp = [];
         foreach ($data as $key => $actividad) {
             $tipo = $actividad['TipoAct'] ?? 'X';
-            if( /*in_array($actividad['TipoItem'], ['CX','EX']) ||*/ $tipo =='DX'){
+            if($tipo =='DX'){
                 $cx['IdHis'] = $this->Id;
                 $cx['Codigo'] = $actividad['Codigo'];
                 //$cx['CodigoLote'] = $actividad['CodigoLote'];
@@ -489,7 +488,7 @@ class HisAtencion extends ModelBase
                 $cx['ValorNumericoLabs'] = $actividad['ValorNumericoLabs'];
                 array_push($arCx, new HisDiagnostico($cx));
             }
-            if(/*in_array($actividad['TipoItem'], ['CP','PL']) ||*/ $tipo == 'PRO'){
+            if($tipo == 'PRO'){
                 $cp['IdHis'] = $this->Id;
                 $cp['Codigo'] = $actividad['Codigo'];
                 //$cp['CodigoLote'] = $actividad['CodigoLote'];

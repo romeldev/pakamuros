@@ -2,8 +2,6 @@
 
 namespace Modules\His\Models;
 
-use App\SIGH\Models\Maestra\Edad;
-use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\His\Http\Resources\HisResource;
 
 class HisSend extends HisAtencion
@@ -18,7 +16,7 @@ class HisSend extends HisAtencion
     public function trama(){
         $data =  [
             'idEntidad' => $this->codigoEstablecimiento, //código de Ipress
-            'fecEnvio'  => now()->format('Ymd'),// "20250119",
+            'fecEnvio'  => now()->format('Ymd'),
             'tipoEnvio' => "1",
             'accion'    => "1",
             'registro'  => [$this->registro()],
@@ -63,7 +61,7 @@ class HisSend extends HisAtencion
         
         return[
             'fecAtencion' => (string) $this->FechaIngreso->format('Ymd'),
-            'idUPS' => (string) optional($this->Servicio->Especialidad->UpsHis)->Codigo, //"303101",
+            'idUPS' => (string) optional($this->Servicio->Especialidad->UpsHis)->Codigo,
             "codRenipress" => param('DATOS_GENERALES.COD_RENIPRESS'),
             'idTurno' => (string) $this->Turno->Codigo,
             'idFinanciador' => (string )$this->IdFinanciamiento,
@@ -71,24 +69,6 @@ class HisSend extends HisAtencion
             'idTipCondServ' => (string) $this->TipoCondicionAlServicio->abrev, // NO OBLIGATORIO
             'numeroAfiliacion' => (string) $this->NumeroAfiliacion,
             'fechaUltimaRegla' => (string) optional($this->FechaUltimaRegla)->format('Ymd'), // NO OBLIGATORIO
-            //'idCondicionGestante' => NULL, // NO OBLIGATORIO
-            //'idCentroPoblado' => NULL, // NO OBLIGATORIO
-            //'codModularInstEducativa' => NULL, // NO OBLIGATORIO
-
-
-            /*'edadregistro' => (string) $this->Edad, // opcional
-            
-            
-            'componente' => (string) $this->Component,
-            'idestablecimiento' => $this->codigoEstablecimiento,
-            
-            'annioedad' => (string) $this->getEdadPorTipo(Edad::YEARS),
-            'mesedad' => (string) $this->getEdadPorTipo(Edad::MONTHS),
-            'diaedad' => (string) $this->getEdadPorTipo(Edad::DAYS),
-            'idtipedadregistro' => (string) $this->TipoEdad->Codigo,
-            
-            
-            'estadoregistro' => (string) $this->EstadoRegistro,*/
             'examenFisico' => [
                 "peso" => (string) $this->Peso,
                 "talla" => (string) $this->Talla,
@@ -98,8 +78,6 @@ class HisSend extends HisAtencion
                 //"pesoPregestacional" => "60.5"
             ],
             'items' => $this->itemCita(),
-            
-
 
         ];
     }
@@ -115,11 +93,8 @@ class HisSend extends HisAtencion
             'fecNacimiento' => (string) $this->FechaNacimiento->format('Ymd'),
             'idGenero'    => (string) $this->Sexo->CodigoHis,
             'idPais'    => (string) $this->Pais->Codigo,
-            //'idestablecimiento' => (string) $this->codigoEstablecimiento,
             'idEtnia' => (string) $this->IdEtnia,
             'numHistoria' => (string) $this->NroArchivo,
-            //'idflag' => (string)$this->IdFlag,
-
 
         ];
     }
@@ -135,7 +110,6 @@ class HisSend extends HisAtencion
             'fecNacimiento' => (string) $this->PersonalAtiendeRegistra->EmpleadoRegistra->FechaNacimiento->format('Ymd'),
             'idGenero' => (string) $this->PersonalAtiendeRegistra->EmpleadoRegistra->TipoSexo->CodigoHis,
             'idPais' => (string) $this->PersonalAtiendeRegistra->PaisReg->Codigo,
-            //'idestablecimiento' => $this->codigoEstablecimiento,
             'idProfesion' => (string) str_pad($this->PersonalAtiendeRegistra->IdProfesionReg, 2, '0', STR_PAD_LEFT),
             'idCondicion' => (string) $this->PersonalAtiendeRegistra->IdCondicionReg, 
             
@@ -154,7 +128,6 @@ class HisSend extends HisAtencion
             'fecNacimiento' => (string) $this->PersonalAtiendeRegistra->EmpleadoAtiende->FechaNacimiento->format('Ymd'),
             'idGenero' => (string) $this->PersonalAtiendeRegistra->EmpleadoAtiende->TipoSexo->CodigoHis,
             'idPais' => (string) $this->PersonalAtiendeRegistra->PaisAt->Codigo,
-            //'idestablecimiento' => $this->codigoEstablecimiento,
             'idProfesion' => (string) str_pad($this->PersonalAtiendeRegistra->IdProfesionAt, 2, '0', STR_PAD_LEFT),
             'idCondicion' => (string) $this->PersonalAtiendeRegistra->IdCondicionAt,
             
@@ -163,6 +136,38 @@ class HisSend extends HisAtencion
     }
 
     public function itemCita(){
+        $actividades =  $this->Actividades->map(function($item){
+            $labs = [];
+            if($item->IdHisLab){
+                array_push($labs, [
+                    "codigo" => (string) $item->Lab1->Codigo,
+                    "valor"  => $item->Lab1->Valor
+                ]) ;
+            }
+            if($item->IdHisLab2){
+                array_push($labs, [
+                    "codigo" => (string) $item->Lab2->Codigo,
+                    "valor"  => $item->Lab2->Valor
+                ]) ;
+            }
+            if($item->IdHisLab3){
+                array_push($labs, [
+                    "codigo" => (string) $item->Lab3->Codigo,
+                    "valor"  => $item->Lab3->Valor
+                ]) ;
+            }
+            return [
+                "tipoDiagnostico" => $item->TipoDx,
+                "tipoItem" => $item->TipoItem,
+                "codigoItem" => $item->Codigo,
+                "labs" => $labs,  
+            ];
+        });
+
+        return $actividades->toArray();
+    }
+    /*
+    public function itemCita2(){
         $dx =  $this->Diagnosticos->map(function($dx){
             $labs = [];
             if($dx->IdHisLab){
@@ -220,7 +225,7 @@ class HisSend extends HisAtencion
         });
 
         return array_merge($dx->toArray(),$cp->toArray());
-    }
+    }*/
 
     public function saveResponse($response, $trama, $action){
 

@@ -28,6 +28,18 @@
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
                 </template-->
 
+                <template v-slot:[`item.HisLab`]="{ item }" >
+                        {{ (item.HisLab.Codigo == LAB_NUMERIC && item.HisLab.Estado == '1' )  ? item.LabNumeric : item.HisLab.Valor}}
+                    </template>
+
+                    <template v-slot:[`item.HisLab2`]="{ item }" >
+                        {{ (item.HisLab2.Codigo == LAB_NUMERIC && item.HisLab2.Estado == '1')  ? item.Lab2Numeric : item.HisLab2.Valor}}
+                    </template>
+
+                    <template v-slot:[`item.HisLab3`]="{ item }" >
+                        {{ (item.HisLab3.Codigo == LAB_NUMERIC && item.HisLab3.Estado == '1')  ? item.Lab3Numeric : item.HisLab3.Valor}}
+                    </template>
+
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -85,9 +97,9 @@ export default {
                 { text: 'Código', value: 'Codigo' },
                 { text: 'Actividad', value: 'Actividad' },
                 { text: 'Tipo Dx', value: 'SubClasificacionDx' },
-                { text: 'Lab 1', value: 'HisLab.Valor' },
-                { text: 'Lab 2', value: 'HisLab2.Valor' },
-                { text: 'Lab 3', value: 'HisLab3.Valor' },
+                { text: 'Lab 1', value: 'HisLab' },
+                { text: 'Lab 2', value: 'HisLab2' },
+                { text: 'Lab 3', value: 'HisLab3' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
@@ -97,6 +109,7 @@ export default {
 
             //items: [],
             loading: false,
+            LAB_NUMERIC: 999999,
         }
     },
 

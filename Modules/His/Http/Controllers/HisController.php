@@ -23,6 +23,7 @@ use Modules\His\Http\Resources\ActividadResource;
 use Modules\His\Http\Resources\BuscarAtencionResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
+use Modules\His\Models\AtencionHis;
 
 class HisController extends Controller
 {
@@ -160,7 +161,7 @@ class HisController extends Controller
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
 
-        $atenciones = Atencion::with(['HisAtencion'])->where('Atenciones.IdServicioIngreso', $IdServicio)
+        $atenciones = AtencionHis::with(['HisAtencion'])->where('Atenciones.IdServicioIngreso', $IdServicio)
             ->where('Atenciones.idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->whereNotNull('Atenciones.FechaEgreso')
             ->where('Atenciones.IdMedicoIngreso', $IdMedico)
@@ -202,7 +203,7 @@ class HisController extends Controller
 
     public function atencion(Request $request){
 
-        $atencion = Atencion::where('IdAtencion',$request->idAtencion)
+        $atencion = AtencionHis::where('IdAtencion',$request->idAtencion)
             ->with([
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',

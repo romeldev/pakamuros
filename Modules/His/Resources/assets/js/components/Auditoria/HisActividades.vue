@@ -38,30 +38,22 @@
                     >
                     </input>
                 </template>
-                <template v-slot:[`item.Lab1`]="{ item }" >
-                    {{ item.Lab1?.Codigo == LAB_NUMERIC  ? item.LabsNumericos[0] : item.Lab1?.Valor}}
+
+                <template v-slot:[`item.Lab1`]="{ item, index }" >
+                    {{ (item.Lab1.Codigo == LAB_NUMERIC && item.Lab1.Estado == '1' )  ? item.LabsNumericos[0] : item.Lab1.Valor}}
+                    <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.Lab1`)"></error-message>
                 </template>
 
-                <template v-slot:[`item.Lab2`]="{ item }" >
-                    {{ item.Lab2?.Codigo == LAB_NUMERIC  ? item.LabsNumericos[1] : item.Lab2?.Valor}}
+                <template v-slot:[`item.Lab2`]="{ item, index }" >
+                    {{ (item.Lab2.Codigo == LAB_NUMERIC && item.Lab2.Estado == '1')  ? item.LabsNumericos[1] : item.Lab2.Valor}}
+                    <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.Lab2`)"></error-message>
                 </template>
 
-                <template v-slot:[`item.Lab3`]="{ item }" >
-                    {{ item.Lab3?.Codigo == LAB_NUMERIC  ? item.LabsNumericos[2] : item.Lab3?.Valor}}
+                <template v-slot:[`item.Lab3`]="{ item, index }" >
+                    {{ (item.Lab3.Codigo == LAB_NUMERIC && item.Lab3.Estado == '1')  ? item.LabsNumericos[2] : item.Lab3.Valor}}
+                    <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.Lab3`)"></error-message>
                 </template>
 
-                <!--template v-slot:[`item.IdHisLab`]="{ item }" >
-                    {{ getValorHis(item.IdHisLab) }}
-                </template>
-
-                <template v-slot:[`item.IdHisLab2`]="{ item }" >
-                    {{ getValorHis(item.IdHisLab2) }}
-                </template>
-
-                <template v-slot:[`item.IdHisLab3`]="{ item }" >
-                    {{ getValorHis(item.IdHisLab3) }}
-                </template-->
-                
                 <template v-slot:[`item.Actions`]="{ item, index }">
                     <v-btn small icon v-if="!readonly">
                         <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
@@ -169,17 +161,18 @@ export default {
         },
 
         selected(data){
-            //console.log('data'+JSON.stringify(this.items));
-                        
+
             const actividad = this.items.find(item => item.Codigo === data.Codigo)
             if(actividad) {
                 this.$toast('warning', `La actividad ${actividad.Descripcion} ya esta agregada.`)
                 return
             }
-            //console.log('111');
+
+            const LabsNumericos =  [data?.LabNumeric,data?.Lab2Numeric,data?.Lab3Numeric]
             this.items.push({
                 Orden: this.items.length +1,
                 TipoItem: data.TipoItem,
+                TipoAct: data.TipoAct,
                 Codigo: data.Codigo,
                 Descripcion: data.Descripcion,
                 TipoDx: data.TipoDx,
@@ -189,9 +182,9 @@ export default {
                 Lab2: this.getLab(data.IdHisLab2),
                 IdHisLab3: data.IdHisLab3,
                 Lab3: this.getLab(data.IdHisLab3),
-                LabsNumericos: [data?.LabNumeric,data?.Lab2Numeric,data?.Lab3Numeric]
+                LabsNumericos: LabsNumericos,
+                ValorNumericoLabs: LabsNumericos.join(";"),
             })
-            //console.log(JSON.stringify(this.items));
             
         },
 

@@ -19,6 +19,7 @@
             <v-col cols="12" v-if="isLabNumeric(form.IdHisLab)">
                 <v-text-field
                     label="Número Lab 1"
+                    type="Number"
                     v-model="form.LabNumeric"
                     hide-details="auto"
                     dense outlined
@@ -44,6 +45,7 @@
             <v-col cols="12" v-if="isLabNumeric(form.IdHisLab2)">
                 <v-text-field
                     label="Número Lab 2"
+                    type="number"
                     v-model="form.Lab2Numeric"
                     hide-details="auto"
                     dense outlined
@@ -69,6 +71,7 @@
             <v-col cols="12" v-if="isLabNumeric(form.IdHisLab3)">
                 <v-text-field
                     label="Número Lab 3"
+                    type="number"
                     v-model="form.Lab3Numeric"
                     hide-details="auto"
                     dense outlined
@@ -107,12 +110,6 @@ export default {
     methods: {
         isLabNumeric(IdHisLab){ 
             return this.meta.hisLab.find(item => item.value == IdHisLab)?.data.Codigo == this.COD_LAB_NUMERICO
-        },
-
-        changeLab(){
-            if(!this.isLabNumeric(this.form.IdHisLab)) this.form.LabNumeric = null
-            if(!this.isLabNumeric(this.form.IdHisLab2)) this.form.Lab2Numeric = null
-            if(!this.isLabNumeric(this.form.IdHisLab3)) this.form.Lab3Numeric = null
         },
 
         removeTypeNumeric(lab){
