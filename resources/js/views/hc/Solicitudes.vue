@@ -81,7 +81,7 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12">
-                    <v-data-table :headers="headers" :items="records" :loading="loading" disable-sort disable-filtering dense
+                    <v-data-table :headers="headers" :items="records" :loading="loading" disable-sort disable-filtering
                         hide-default-footer :items-per-page="itemsPerPage" density="compact" class="elevation-2 rounded" >
 
                         <template v-slot:[`item.ApellidoPaterno`]="{ item }">

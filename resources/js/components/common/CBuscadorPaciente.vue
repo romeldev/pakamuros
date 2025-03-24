@@ -9,6 +9,7 @@
             hide-details="auto"
             class="input-prepend"
             @change="pacienteChange()"
+            @keydown="onlyLetters"
             @keyup="buscarPaciente($event)"
             prepend-inner-icon="mdi-account-search"
         >
@@ -50,6 +51,22 @@ export default {
             }, 300); 
   
         },
+        onlyLetters(event) {
+            const key = event.key; // Obtiene el carácter presionado
+            
+            // Expresión regular que permite letras (incluye acentos y ñ/Ñ)
+            const letterPattern = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]$/;
+            
+            // Permite teclas de control (backspace, delete, flechas)
+            const controlKeys = [
+                'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 
+                'Tab', 'Home', 'End'
+            ];
+
+            if (!letterPattern.test(key) && !controlKeys.includes(key)) {
+                event.preventDefault();
+            }
+        },
 
         pacienteChange(){
             if (!this.pacienteId) {
@@ -62,6 +79,7 @@ export default {
         limpiarRegistro(){
             this.pacienteId = null
         },
+        
 
     }
 }
