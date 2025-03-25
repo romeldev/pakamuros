@@ -160,6 +160,7 @@ export default {
                 host: this.host,
             };
             let token = JSON.stringify(payload);
+            token = btoa(unescape(encodeURIComponent(token)));
             window.open('/imagenologia/imagenes?token=' + token, '_blank');
         },
         openReport(file) {
