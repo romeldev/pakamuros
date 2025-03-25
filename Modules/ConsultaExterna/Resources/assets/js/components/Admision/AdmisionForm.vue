@@ -1028,6 +1028,7 @@ export default {
                 { text: "", value: "delete" },
             ],
             IdClasificacionDx: 1,
+            RupturaAdscripcion: 0,
         }
     },
 
@@ -1260,7 +1261,7 @@ export default {
         },
 
         async open({action, item=null}) {
-            console.warn('AdmisionForm.vue > open', action, item)
+            //console.warn('AdmisionForm.vue > open', action, item)
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -1300,6 +1301,7 @@ export default {
                 if( this._tiposConsulta.length > 0) {
                     this.form.IdProductoCita = this._tiposConsulta[0].value
                 }
+                this.RupturaAdscripcion = programacion.RupturaAdscripcion
             } else {
                 const admision = await this.getAdmision(item.IdAtencion)
                 admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
@@ -1386,9 +1388,8 @@ export default {
 
                 if(this.form.Filiacion.CodigoEstab!==this._codigoEstab) {
                     this.form.IdTipoReferenciaOrigen = 1
-
-                    //this.form.IdOrigenAtencion = 12 // Referencia
-                    this.form.IdOrigenAtencion = 10 // Referencia
+                    if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
+                    else this.form.IdOrigenAtencion = 12 // Referencia
                 }
             }
         },
