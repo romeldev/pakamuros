@@ -20,6 +20,7 @@ Route::get('/oauth/pdf/example.pdf', function () {
 });
 
 Route::middleware('auth:api2')->get('/oauth/user', 'AccountController@user');
+Route::middleware('auth:api2')->get('/oauth/legacy-user', 'AccountController@legacyUser');
 
 Route::middleware('client')->get('/oauth/test-client-credentials', function (Request $request) {
     return response()->json([

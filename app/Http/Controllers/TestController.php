@@ -64,6 +64,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+
+
+        dd(config('sanctum'));
+
         $user = User::whereId(4792)->first();
         dd($user->toArray());
     }

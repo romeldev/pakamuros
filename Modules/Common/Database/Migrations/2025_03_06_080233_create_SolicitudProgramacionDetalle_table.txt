@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateSolicitudProgramacionDetalleTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::connection('sigh')->create('SolicitudProgramacionDetalle', function (Blueprint $table) {
+            $table->foreignId('IdSolicitudProgramacion')->constrained('SolicitudProgramacion', 'IdSolicitudProgramacion')->onDelete('cascade');
+            $table->foreignId('IdProgramacionGeneral')->constrained('ProgramacionGeneral', 'IdProgramacionGeneral');
+            $table->primary(['IdSolicitudProgramacion', 'IdProgramacionGeneral']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::connection('sigh')->dropIfExists('SolicitudProgramacionDetalle');
+    }
+}

@@ -11,7 +11,7 @@
 |
 */
 
-Route::prefix('sis')->group(function() {
+Route::prefix('sis')->middleware('auth')->group(function() {
     // Route::get('/', 'SISController@index');
 
     Route::get('common', 'CommonController@index');

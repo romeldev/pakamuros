@@ -61,6 +61,7 @@ window.Pusher = require('pusher-js');
 // ver si es http o https
 const isSecure = window.location.protocol == 'https:'
 
+
 if( process.env.MIX_DEV_WITHOUT_SOCKETS != 'true' ) {
     window.Echo = new Echo({
         broadcaster: 'pusher',

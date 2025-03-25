@@ -1,0 +1,43 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateSolicitudProgramacionTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::connection('sigh')->create('SolicitudProgramacion', function (Blueprint $table) {
+            $table->id('IdSolicitudProgramacion');
+            $table->integer('IdPeriodoProgramacion');
+            $table->integer('IdEspecialidad');
+
+            $table->dateTime('FechaSolicitud');
+            $table->integer('IdEmpleadoSolicitud');
+            $table->text('NotaSolicitud')->nullable();
+
+            $table->dateTime('FechaRespuesta')->nullable();
+            $table->integer('IdEmpleadoRespuesta')->nullable();
+            $table->text('NotaRespuesta')->nullable();
+            $table->foreignId('IdEstado');
+
+            $table->foreign('IdEstado')->references('IdEstadoProgramacion')->on('EstadoProgramacion');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::connection('sigh')->dropIfExists('SolicitudProgramacion');
+    }
+}

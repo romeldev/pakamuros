@@ -1,6 +1,7 @@
 @extends('layouts.spa')
 
 @section('content')
+
     @php
         $user = Auth::user()->append(['ApellidosNombres','ApiTokenAuthorization']);
         $user->IdMedico = $user->medico? $user->medico->IdMedico: null;
@@ -20,7 +21,6 @@
     <app-component
         :user="{{ json_encode($user) }}"
         :roles="{{ $roles->toJson() }}"
-
         :items="{{json_encode($user->BarItems()->get())}}"
         :groups="{{json_encode($user->BarGroups()->pluck('Clave')->toArray())}}"
         :cargos="{{json_encode($user->cargos->pluck('Cargo')->toArray())}}"
