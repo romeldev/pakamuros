@@ -347,7 +347,7 @@ trait FuaBuilder
 
     public function calCodigoUps()
     {
-        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA || $this->Atencion->IdTipoServicio==TipoServicio::TELESALUD) {
             return $this->Atencion->ServicioIngreso->codigoServicioRenaes;
         }
 
@@ -362,7 +362,7 @@ trait FuaBuilder
 
     public function calCodigoPres()
     {
-        if ($this->Atencion->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+        if ($this->Atencion->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA || $this->Atencion->IdTipoServicio==TipoServicio::TELESALUD) {
             // dd($this->ServicioIngreso->CodigoPrestacional->toArray());            
             //return $this->Atencion->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
             return $this->Atencion->ServicioIngreso->CodigoPrestacionalFua;
@@ -380,7 +380,7 @@ trait FuaBuilder
 
     public function calDiagnosticos()
     {
-        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA || $this->Atencion->IdTipoServicio==TipoServicio::TELESALUD) {
             // seleccionar diagnosticos usados con recetas
             $this->Atencion->AtencionDiagnosticos->load('Diagnostico');
             return $this->Atencion->AtencionDiagnosticos;
@@ -397,7 +397,7 @@ trait FuaBuilder
 
     public function calRecetaMedicamentos()
     {
-        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA || $this->Atencion->IdTipoServicio==TipoServicio::TELESALUD) {
             $detalles = $this->Atencion->RecetasFarm->flatMap(function ($recetasFarm) {
                 return $recetasFarm->Detalles->where('Item.TipoProducto', CatalogoBienInsumo::TIPO_MEDICAMENTO);
             });
@@ -421,7 +421,7 @@ trait FuaBuilder
 
     public function calRecetaInsumos()
     {
-        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA || $this->Atencion->IdTipoServicio==TipoServicio::TELESALUD) {
             $detalles = $this->Atencion->RecetasFarm->flatMap(function ($recetasFarm) {
                 return $recetasFarm->Detalles->where('Item.TipoProducto', CatalogoBienInsumo::TIPO_INSUMO);
             });
@@ -446,7 +446,7 @@ trait FuaBuilder
     public function calRecetaDetallesServ()
     {
         $detalles = collect([]);
-        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA || $this->Atencion->IdTipoServicio==TipoServicio::TELESALUD) {
             $detalles = $this->Atencion->RecetasServ->flatMap(function ($recetasServ) {
                 return $recetasServ->Detalles;
             });
@@ -479,7 +479,7 @@ trait FuaBuilder
 
     public function calSmis()
     {
-        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA || $this->Atencion->IdTipoServicio==TipoServicio::TELESALUD ) {
 
             // Peso, Talla, Presion
             $data = [];
@@ -571,7 +571,7 @@ trait FuaBuilder
 
     public function calEmpleadoResponsable()
     {
-        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA || $this->Atencion->IdTipoServicio==TipoServicio::TELESALUD) {
             $medico = Medico::find($this->Atencion->IdMedicoIngreso);
             return $medico->Empleado;
         }

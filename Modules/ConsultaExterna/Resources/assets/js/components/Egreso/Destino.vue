@@ -186,6 +186,7 @@ export default {
             ],
 
             autoloadEstabOnlyOnce: true,
+            TIPO_SERVICIO_TELESALUD : 9,
         }
     },
 
@@ -218,6 +219,14 @@ export default {
                     this.form.reset()
                 }
             }
+        },
+        esTeleSalud: {
+            immediate: true,
+            handler(value) {
+                if(value){
+                    this.form.IdDestinoAtencion = this.destinoTeleSalud.IdDestinoAtencion
+                }
+            }
         }
     },
 
@@ -227,10 +236,11 @@ export default {
             destinosAtencion: (state) => state.repo.maestras.destinosAtencion,
             servicios: (state) => state.repo.maestras.servicios,
             condicionesAlta: (state) => state.repo.maestras.condicionesAlta,
+            tiposServicioGeneraCita: (state) => state.repo.maestras.tiposServicioGeneraCita,
         }),
 
         _destinos() {
-            return this.destinosAtencion.filter((item) => item.IdTipoServicio == 1)
+            return this.destinosAtencion.filter((item) => this.tiposServicioGeneraCita.includes(item.IdTipoServicio))
         },
 
         _destinosAtencion() {
@@ -246,6 +256,15 @@ export default {
                 return this.condicionesAlta
             }
         },
+
+        esTeleSalud(){
+            return this.Atencion.IdTipoServicio == this.TIPO_SERVICIO_TELESALUD
+        },
+
+        destinoTeleSalud(){
+            return this.destinosAtencion.find(item => item.IdTipoServicio == this.TIPO_SERVICIO_TELESALUD && item.Codigo == 'S')
+        }
+
     },
 
     methods: {

@@ -60,7 +60,7 @@ class AtencionController extends Controller
             'MedicoIngreso.Empleado',
             'Firma',
         ])
-            ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
+            ->whereIn('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA, TipoServicio::TELESALUD ])
             ->where('EsPacienteExterno', '<>', 1);
 
         $query->when($request->Fecha, function ($query) use ($request) {

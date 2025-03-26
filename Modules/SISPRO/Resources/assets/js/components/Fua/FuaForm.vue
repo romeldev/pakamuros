@@ -671,8 +671,7 @@ export default {
                 }
                 const {data} = await axios.get(`/sis/common`, {params})                
                 this.codigosPrestacionales = data.codigosPrestacionales
-                this.codigosPrestacionalesPreventivos = data.codigosPrestacionalesPreventivos
-                
+                this.codigosPrestacionalesPreventivos = data.codigosPrestacionalesPreventivos  
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos meta')

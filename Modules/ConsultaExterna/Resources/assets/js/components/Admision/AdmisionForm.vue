@@ -1033,6 +1033,7 @@ export default {
             ],
             IdClasificacionDx: 1,
             RupturaAdscripcion: 0,
+            ID_TIPO_SERVICIO_TELESALUD: 9,
         }
     },
 
@@ -1086,6 +1087,10 @@ export default {
         esReferencia(){
             let origen = this.origenesAtencion.find(origen => origen.IdOrigenAtencion == this.form.IdOrigenAtencion)
             return origen?.Codigo == 'R'
+        },
+
+        origenSinTipoTelesalud(){
+            return this.origenesAtencion.find( origen => origen.IdTipoServicio == this.ID_TIPO_SERVICIO_TELESALUD && origen.Codigo == 'S')
         }
     },
 
@@ -1302,7 +1307,10 @@ export default {
                 this.form.Telefono = item.Telefono
                 this.form.HoraFin = item.HoraFin
                 this.form.EsCitaAdicional = false
-                this.form.IdOrigenAtencion = 10 // CE - Domicilio
+                console.log('=>>>'+JSON.stringify(this.origenSinTipoTelesalud))
+                
+                if(this.form.IdTipoServicio == this.ID_TIPO_SERVICIO_TELESALUD) this.form.IdOrigenAtencion = this.origenSinTipoTelesalud.IdOrigenAtencion
+                else this.form.IdOrigenAtencion = 10 // CE - Domicilio
                 this.form.IdEstadoCuenta = 1 // ABIERTO
                 this.form.IdEstadoAtencion = 1 // REGISTRADO
                 this.form.IdEstadoCita = 1 // SEPARADA

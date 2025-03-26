@@ -56,7 +56,7 @@ class CommonController extends Controller
 
     private function getMetaAdmisionForm($request)
     {
-        $IdsTiposServicios = [1, 5];
+        $IdsTiposServicios = [1, 5, 9, 11];
         //$IdsTiposServicios = [2, 5];
 
         $data['tiposServicios'] = TipoServicio::whereIn('IdTipoServicio', $IdsTiposServicios)
