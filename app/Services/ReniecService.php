@@ -6,7 +6,6 @@ use GuzzleHttp\Client;
 use Modules\Common\Models\Parametro;
 use GuzzleHttp\Psr7\Request;
 use Modules\Log\Jobs\RegAuditReniec;
-use Modules\Log\Models\ExternalApiStat;
 
 class ReniecService
 {
@@ -44,30 +43,16 @@ class ReniecService
                 $resCode = $data['cod_error'];
                 $resMessage = $data['dato1'];
 
-                $found = $data['cod_error'] == '0000';
+                [$url, $module] = $this->getUrlAndModule(request()->headers->get('referer'));
+                $auditPayload = $this->buildAuditPayload($document, $url, $module, $data);
 
-                // register audit here
-                RegAuditReniec::dispatch($document, $refer, auth()->id(), deviceName(), $resCode, $resMessage, $payload);
+                RegAuditReniec::dispatch($document, $url, $module, auth()->id(), deviceName(), $resCode, $resMessage, $auditPayload);
 
-
-                ExternalApiStat::create([
-                    'service_name' => 'reniec',
-                    'query_type' => 'search_document',
-                    'document_number' => $document,
-                    'search_params' => ['nrodoc' => $document],
-                    'was_successful' => $found,
-                    'response_code' => $data['cod_error'],
-                    'error_message' => $data['cod_error'] == '0000' ? null : $data['cod_error'],
-                    'requested_at' => now(),
-                ]);
-
-                $found = $resCode == '0000';
-
-                if($found) {
+                if($resCode == '0000') {
                     $result['success'] = true;
                     $result['data'] = $data;
                 }else {
-                    $result['message'] = 'RENIEC Response Code: '.$data['cod_error'];
+                    $result['message'] = 'RENIEC Response Code: '.$resCode;
                 }
             }else {
                 $result['message'] = 'HTTP Status Code: '.$response->getStatusCode();
@@ -118,6 +103,37 @@ class ReniecService
         }
 
         return $item;
+    }
+
+    protected function buildAuditPayload(string $documento, string $url, string $module, array $data): array
+    {
+        return [
+            "idApp" => "Pakamuros",
+            "usuario" => auth()->id(),
+            "ipUsuario" => deviceName(),
+            "urlAplicativo" => $url,
+            "moduloAplicativo" => $module,
+            "tipoDocumentoConsulta" => "DNI",
+            "numeroDocumentoConsulta" => $documento,
+            "fechaHoraConsulta" => now()->format('d-m-Y H:i:s.v'),
+            "respuestaConsulta" => $data['cod_error'],
+            "observaciones" => $data['dato1']
+        ];
+    }
+
+    protected function getUrlAndModule($referer): array
+    {
+        $url = substr($referer, 0, strpos($referer, 'spa') + 4);
+        $module = 'Inicio';
+
+        if ($referer) {
+            $queryPos = strpos($referer, '?');
+            $start = strpos($referer, 'spa') + 4;
+            $length = $queryPos ? $queryPos - $start : strlen($referer) - $start;
+            $module = trim(substr($referer, $start, $length)) ?: 'Inicio';
+        }
+
+        return [$url, $module];
     }
 
 	public static function dataMap()
@@ -198,4 +214,32 @@ class ReniecService
 
         return [$url, $module];
     }
+
+    public static function decodeNombres($data)
+	{
+		$nombreParts = explode(' ', $data);
+
+		$data = [
+			'primer_nombre' => null,
+			'segundo_nombre' => null,
+			'tercer_nombre' => null,
+		];
+
+		if(count($nombreParts)==1){
+            $data['primer_nombre'] = $nombreParts[0];
+        }else if(count($nombreParts)==2){
+            $data['primer_nombre'] = $nombreParts[0];
+            $data['segundo_nombre'] = $nombreParts[1];
+        }else if(count($nombreParts)==3){
+            $data['primer_nombre'] = $nombreParts[0];
+            $data['segundo_nombre'] = $nombreParts[1];
+            $data['tercer_nombre'] = $nombreParts[2];
+        }else {
+            $data['primer_nombre'] = $nombreParts[0];
+            $data['segundo_nombre'] = $nombreParts[1];
+            $data['tercer_nombre'] = join(' ', array_slice($nombreParts, 2));
+        }
+
+		return $data;
+	}
 }

@@ -12,9 +12,7 @@ use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
-use App\Http\Resources\PacienteNNResource;
 use App\Services\ConsultaSis;
-use App\Services\ConsultaSis2;
 use App\Services\Identidad;
 use App\Services\ReniecService;
 use App\Services\SISFiliacionService;
@@ -726,7 +724,7 @@ class BuscarController extends Controller
         return response()->json(['data' => $items]);
     }
 
-    public function consultaReniec(Request $request, ReniecService $reniecService){
+    public function consultaReniec(Request $request){
         $validator = Validator::make($request->all(), [
             'NroDocumento' => [
                 'required','digits_between:8,12',
@@ -742,10 +740,7 @@ class BuscarController extends Controller
 
         if($validator->fails()) return response()->json($validator->errors(), 422);
         if($request->TipoDocumento == DocIdentidad::DNI) { //consulta reniec
-
-            $result = $reniecService->search($request->NroDocumento);
-
-
+            $result = app(ReniecService::class)->search($request->NroDocumento);
             if($result['success'] == true){
                 return response()->json([
                     'success' => true,
@@ -768,10 +763,10 @@ class BuscarController extends Controller
 
     }
 
-    public function consultaReniecPdf(Request $request, ReniecService $reniecService){
+    public function consultaReniecPdf(Request $request){
 
         if($request->TipoDoc == DocIdentidad::DNI){
-            $result = $reniecService->search($request->NroDocumento);
+            $result = app(ReniecService::class)->search($request->NroDocumento);
             $data = Paciente::fillAllFromReniec($result['data']);
             $data = $data->toArray();
         }else if($request->TipoDoc == DocIdentidad::CARNET_EXT){

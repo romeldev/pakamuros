@@ -6,7 +6,7 @@ use App\Classes\MIGRATIONS;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use Illuminate\Database\Eloquent\Model;
-use App\Services\Reniec as ReniecService;
+use App\Services\ReniecService;
 
 
 class Identidad extends Model
@@ -14,17 +14,17 @@ class Identidad extends Model
     // 43707693: persona con tres nombres
 
     public static function buscar($IdDocIdentidad, $NroDocumento, $busquedaLocal=true)
-    {   
+    {
         if($busquedaLocal){
             $data = self::buscarLocal($IdDocIdentidad, $NroDocumento);
             if($data['success']) return $data;
         }
-        
+
         if($IdDocIdentidad==DocIdentidad::DNI) { //SOLO DNI
             return  self::buscarReniec($NroDocumento);
         }
         else if($IdDocIdentidad==DocIdentidad::CARNET_EXT){
-            
+
             return  MIGRATIONS::consultaCarnetExt($NroDocumento);
 
         }
@@ -34,18 +34,14 @@ class Identidad extends Model
 
     public static function buscarReniec($NroDocumento)
     {
-        $result = ReniecService::consulta($NroDocumento);
+        $result = app(ReniecService::class)->search($NroDocumento);
         if($result['success']){
-
             $persona = Paciente::fillFromReniec($result['data']);
             $data = ['success' => true, 'source' => 'RENIEC', 'data' => $persona ];
-
         }else{
-
             $data = [ 'success' => false, 'source' => null, 'message'=> $result['message'],  'data' => null ];
         }
         return  $data;
-
     }
 
     public static function buscarLocal($IdDocIdentidad, $NroDocumento)
@@ -72,7 +68,7 @@ class Identidad extends Model
                 'Source' => 'local',
             ];
             return $data;*/
-            
+
             $data = [ 'success' => true, 'source' => 'LOCAL', 'data' => $paciente ];
             return $data;
         }
