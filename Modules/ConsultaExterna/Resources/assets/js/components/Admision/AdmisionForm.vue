@@ -314,6 +314,10 @@
                                                     v-if="form.errors.has('Filiacion.FechaCaducidad')"
                                                     v-html="form.errors.get('Filiacion.FechaCaducidad')"
                                                 ></span>
+                                                <span class="text-caption red--text pl-3"
+                                                    v-if="form.errors.has('Filiacion.IdSiaSis')"
+                                                    v-html="form.errors.get('Filiacion.IdSiaSis')"
+                                                ></span>
                                             </v-col>
                                             <!-- <v-col cols="12" sm="6" v-if="action !== 'create'">
                                                 <v-text-field dense outlined
@@ -375,7 +379,7 @@
                                 </v-card>
                             </v-col>
                             <!-- REFERENCIA -->
-                            <v-col cols="12" v-if="!esDeNuestroEstab">
+                            <v-col cols="12" v-if="esReferencia">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>REFERENCIA</b>
@@ -1039,6 +1043,7 @@ export default {
     computed: {
         ...mapState({
             config: state => state.system.config,
+            origenesAtencion: (state) => state.repo.maestras.origenesAtencion,
         }),
 
         _codigoEstab() {
@@ -1076,6 +1081,11 @@ export default {
 
         tieneIdReferencia(){
             return !!this.form.IdReferenciaOrigen
+        },
+
+        esReferencia(){
+            let origen = this.origenesAtencion.find(origen => origen.IdOrigenAtencion == this.form.IdOrigenAtencion)
+            return origen?.Codigo == 'R'
         }
     },
 
@@ -1391,7 +1401,9 @@ export default {
                     if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
                     else this.form.IdOrigenAtencion = 12 // Referencia
                 }
-            }
+            }          
+            console.log('esreferencia::'+this.esReferencia);
+            
         },
 
         async getMeta() {

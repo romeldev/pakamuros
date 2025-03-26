@@ -1106,6 +1106,7 @@ export default {
                 
                 let admision = data.data
                 admision.FechaHoraIngreso = this.$moment(admision.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
+                admision.FechaReferencia = admision.FechaReferencia? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD'): null;
                 this.form.fill(admision)
 
                 // consultar filiacion por IdPaciente
