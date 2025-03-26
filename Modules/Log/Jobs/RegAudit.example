@@ -1,0 +1,82 @@
+<?php
+
+namespace Modules\Log\Jobs;
+
+use App\SIGH\Models\Common\Auditoria;
+use Carbon\Carbon;
+use Illuminate\Bus\Queueable;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Support\Facades\Log;
+
+class RegAudit implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public array $data;
+
+    /**
+     * Create a new job instance.
+     *
+     * @return void
+     */
+    public function __construct(array $data = [])
+    {
+        $this->onQueue('audit');
+
+        // required: resource, record, action, user
+        // optional: created_at, device, payload
+        $action = trim($data['action']?? '');
+        if($action === '') throw new \Exception('audit: action is required');
+
+        $resource = trim($data['resource']?? '');
+        if($resource === '') throw new \Exception('audit: resource is required');
+
+        $record = trim($data['record']?? '');
+        if($record === '') throw new \Exception('audit: record is required');
+
+        $user = trim($data['user']?? '');
+        if($user === '') throw new \Exception('audit: record is required');
+
+        if( !isset($data['created_at']) || !$data['created_at'] ) {
+            $data['created_at'] = now()->toIso8601String();
+        }
+
+        $this->data = $data;
+    }
+
+    /**
+     * Execute the job.
+     *
+     * @return void
+     */
+    public function handle()
+    {
+        try {
+            $created_at = Carbon::parse($this->data['created_at']);
+            $action = $this->data['action'];
+            $resource = $this->data['resource'];
+            $record = $this->data['record'];
+            $user = $this->data['user'];
+
+            $device = $this->data['device']?? null;
+            $payload = $this->data['payload']?? null;
+
+            $audit = Auditoria::create([
+                'Accion' => $action,
+                'Tabla' => $resource,
+                'IdRegistro' => $record,
+                'IdEmpleado' => $user,
+                'nombrePc' => $device,
+                'Payload' => $payload,
+                'FechaHora' => $created_at
+            ]);
+
+        } catch (\Throwable $e) {
+            Log::error('RegAudit', ['error' => $e->getMessage()]);
+        }
+
+    }
+}

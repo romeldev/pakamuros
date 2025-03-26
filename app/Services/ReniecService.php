@@ -2,135 +2,123 @@
 
 namespace App\Services;
 
-use App\SIGH\Models\Common\Auditoria;
-use GuzzleHttp\Client as GuzzleClient;
-use GuzzleHttp\Psr7\Request as GuzzleRequest;
-use Modules\Common\Models\AuditoriaReniec;
+use GuzzleHttp\Client;
 use Modules\Common\Models\Parametro;
+use GuzzleHttp\Psr7\Request;
+use Modules\Log\Jobs\RegAuditReniec;
+use Modules\Log\Models\ExternalApiStat;
 
-class Reniec
+class ReniecService
 {
-	public static function consulta($NroDocumento)
-    {
-		$app = Parametro::findKey('RENIEC.APP');
-		$usuario = Parametro::findKey('RENIEC.USUARIO');
-		$clave = Parametro::findKey('RENIEC.CLAVE');
+    protected Client $client;
+    protected string $app;
+    protected string $user;
+    protected string $password;
 
-        $client = new GuzzleClient();
+    public function __construct(Client $client)
+    {
+        $this->client = $client;
+        $this->app = Parametro::findKey('RENIEC.APP');
+        $this->user = Parametro::findKey('RENIEC.USUARIO');
+        $this->password = Parametro::findKey('RENIEC.CLAVE');
+    }
+
+	public function search(string $document)
+    {
+        $result = [ 'success' => false, 'message' => null, 'data' => null ];
 
         $headers = [
             'Content-Type' => 'text/xml; charset=utf-8',
             'SOAPAction' => 'http://tempuri.org/obtenerDatosCompletos'
         ];
 
-        $body =
-        '<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+        $body = $this->buildSoapBody($document);
+
+        try {
+            $request = new Request('POST', 'http://wsvmin.minsa.gob.pe/wsreniecmq/serviciomq.asmx', $headers, $body);
+            $response = $this->client->sendAsync($request)->wait();
+
+            if ($response->getStatusCode() == 200) {
+
+                $data = $this->parseXml((string) $response->getBody());
+                $resCode = $data['cod_error'];
+                $resMessage = $data['dato1'];
+
+                $found = $data['cod_error'] == '0000';
+
+                // register audit here
+                RegAuditReniec::dispatch($document, $refer, auth()->id(), deviceName(), $resCode, $resMessage, $payload);
+
+
+                ExternalApiStat::create([
+                    'service_name' => 'reniec',
+                    'query_type' => 'search_document',
+                    'document_number' => $document,
+                    'search_params' => ['nrodoc' => $document],
+                    'was_successful' => $found,
+                    'response_code' => $data['cod_error'],
+                    'error_message' => $data['cod_error'] == '0000' ? null : $data['cod_error'],
+                    'requested_at' => now(),
+                ]);
+
+                $found = $resCode == '0000';
+
+                if($found) {
+                    $result['success'] = true;
+                    $result['data'] = $data;
+                }else {
+                    $result['message'] = 'RENIEC Response Code: '.$data['cod_error'];
+                }
+            }else {
+                $result['message'] = 'HTTP Status Code: '.$response->getStatusCode();
+            }
+        } catch (\Throwable $e) {
+            $result['message'] = $e->getMessage();
+        }
+
+
+        return $result;
+    }
+
+    private function buildSoapBody(string $document)
+    {
+        return '<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
             <soap:Header>
                 <Credencialmq xmlns="http://tempuri.org/">
-                <app>'.$app.'</app>
-                <usuario>'.$usuario.'</usuario>
-                <clave>'.$clave.'</clave>
+                <app>'.$this->app.'</app>
+                <usuario>'.$this->user.'</usuario>
+                <clave>'.$this->password.'</clave>
                 </Credencialmq>
             </soap:Header>
             <soap:Body>
                 <obtenerDatosCompletos xmlns="http://tempuri.org/">
-                <nrodoc>'.$NroDocumento.'</nrodoc>
+                <nrodoc>'.$document.'</nrodoc>
                 </obtenerDatosCompletos>
             </soap:Body>
         </soap:Envelope>';
-
-        $request = new GuzzleRequest('POST', 'http://wsvmin.minsa.gob.pe/wsreniecmq/serviciomq.asmx', $headers, $body);
-        $res = $client->sendAsync($request)->wait();
-	
-
-        $code = $res->getStatusCode(); // Obtiene el código de estado HTTP
-        $data = (string) $res->getBody(); // Obtiene el cuerpo de la respuesta
-
-		$codigo_error='';
-		$resp_error='';
-
-		if($code==200){
-            $xml = str_replace('soap:', '', $data);
-            $xml = simplexml_load_string($xml);
-            $data = (array) $xml->Body->obtenerDatosCompletosResponse->obtenerDatosCompletosResult->string;
-			$data = self::fill($data);
-			
-			$codigo_error=$data['cod_error'];
-			$resp_error=$data['dato1'];
-
-			/**** REGISTRO DE AUDITORIA */
-			$refer=request()->headers->get('referer');		
-			$posPregunta=strpos($refer,'?');	
-			
-			$UrlLocal=substr($refer,0,strpos($refer,'spa') + 4);
-
-			if ($posPregunta==0)
-			{				
-				if(strlen($refer)<=strpos($refer,'spa') + 4)
-					$ModuloLocal='Inicio';
-				else	
-					$ModuloLocal=substr($refer,strpos($refer,'spa') + 4,strlen($refer) - (strpos($refer,'spa') + 4));
-			}else{
-				$ModuloLocal=substr($refer,strpos($refer,'spa') + 4,(strpos($refer,'?')) - (strpos($refer,'spa') + 4));
-			}	
-
-			$payload=[ 
-				"idApp"=>"Pakamuros",
-				"usuario"=> trim(auth()->user()->DNI), 
-				"ipUsuario"=> deviceName(), 
-				"urlAplicativo"=>$UrlLocal, 
-				"moduloAplicativo"=> $ModuloLocal, 
-				"tipoDocumentoConsulta"=> "DNI", 
-				"numeroDocumentoConsulta"=> $NroDocumento, 
-				"fechaHoraConsulta"=> now()->format('d-m-Y H:i:s.v'), 
-				"respuestaConsulta"=> $codigo_error,
-				"observaciones"=> $resp_error
-			];
-		
-			Auditoria::Agregar(auth()->id(), Auditoria::CONSULTAR, $NroDocumento, 'CONSULTA_RENIEC', deviceName(),$payload);		
-			AuditoriaReniec::Agregar('PAKAMUROS SOFT',trim(auth()->user()->DNI),deviceName(),$UrlLocal,$ModuloLocal,'DNI',$NroDocumento,$codigo_error,$resp_error,$payload);
-
-			/*** END REGISTRO DE AUDITORIA */
-
-			$success = $data['cod_error']==='0000';
-
-			if($success) {
-				return [
-					'success' => true,
-					'data' => $data,
-				];
-			}else {
-				return [
-					'success' => false,
-					'message' => "Error: {$data['cod_error']}",
-				];
-			}
-        }else {
-            return [
-                'success' => false,
-                'message' => "Error estatus: {$code}",
-            ];
-        }	
-
     }
 
-	public static function fill($data)
-	{
-		$map = self::dataMap();
+    private function parseXml(string $response): array
+    {
+        $xml = str_replace('soap:', '', $response);
+        $xml = simplexml_load_string($xml);
+        $data = (array) $xml->Body->obtenerDatosCompletosResponse->obtenerDatosCompletosResult->string;
 
-		$item = [];
+        return $this->fillData($data);
+    }
 
-		$clearVal = function($value) {
-			if($value==='SIN DATOS' || $value===null) return null;
-			return trim($value);
-		};
+    protected function fillData(array $data): array
+    {
+        $map = $this->dataMap();
+        $clean = fn($v) => ($v === 'SIN DATOS' || is_null($v)) ? null : trim($v);
 
-		foreach($map as $key => $var) {
-			$item[$var['name']] = isset($data[$key])? $clearVal($data[$key]): null;
-		}
+        $item = [];
+        foreach ($map as $key => $var) {
+            $item[$var['name']] = isset($data[$key]) ? $clean($data[$key]) : null;
+        }
 
-		return $item;
-	}
+        return $item;
+    }
 
 	public static function dataMap()
 	{
@@ -159,7 +147,7 @@ class Reniec
 			['id' => '20', 'name' => 'estado_civil', 'descrip' => 'Estado civil del ciudadano'],
 			['id' => '21', 'name' => 'dato21', 'descrip' => null],
 			['id' => '22', 'name' => 'sexo', 'descrip' => 'Sexo'],
-			
+
 			['id' => '23', 'name' => 'cod_depa_naci', 'descrip' => 'Código de ubigeo departamento de nacimiento'],
 			['id' => '24', 'name' => 'cod_prov_naci', 'descrip' => 'Código de ubigeo provincia de nacimiento'],
 			['id' => '25', 'name' => 'cod_dist_naci', 'descrip' => 'Código de ubigeo distrito de nacimiento'],
@@ -167,7 +155,7 @@ class Reniec
 			['id' => '26', 'name' => 'depa_naci', 'descrip' => 'Departamento de nacimiento'],
 			['id' => '27', 'name' => 'prov_naci', 'descrip' => 'Provincia de nacimiento'],
 			['id' => '28', 'name' => 'dist_naci', 'descrip' => 'Distrito de nacimiento'],
-			
+
 			['id' => '29', 'name' => 'fecha_naci', 'descrip' => 'Fecha de nacimiento'],
 			['id' => '30', 'name' => 'nombre_padre', 'descrip' => 'Nombres del padre'],
 			['id' => '31', 'name' => 'nombre_madre', 'descrip' => 'Nombres de la madre'],
@@ -192,4 +180,22 @@ class Reniec
 			['id' => '48', 'field' => 'firma', 'name' => 'firma', 'descrip' => 'Firma en base64'],
 		];
 	}
+
+    public static function getUrlAndPathFormRefer($value)
+    {
+        $url = substr($value, 0, strpos($value,'spa') + 4);
+
+        $queryPosition=strpos($value,'?');
+
+        if ($queryPosition==0) {
+            if(strlen($value) <= strpos($value,'spa') + 4)
+                $module='Inicio';
+            else
+                $module=substr($value, strpos($value,'spa') + 4, strlen($refer) - (strpos($value, 'spa') + 4));
+        }else{
+            $module=substr($value, strpos($value,'spa') + 4, (strpos($value,'?')) - (strpos($value, 'spa') + 4));
+        }
+
+        return [$url, $module];
+    }
 }

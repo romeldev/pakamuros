@@ -16,7 +16,7 @@ use App\Http\Resources\PacienteNNResource;
 use App\Services\ConsultaSis;
 use App\Services\ConsultaSis2;
 use App\Services\Identidad;
-use App\Services\Reniec as ServicesReniec;
+use App\Services\ReniecService;
 use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
@@ -726,7 +726,7 @@ class BuscarController extends Controller
         return response()->json(['data' => $items]);
     }
 
-    public function consultaReniec(Request $request){
+    public function consultaReniec(Request $request, ReniecService $reniecService){
         $validator = Validator::make($request->all(), [
             'NroDocumento' => [
                 'required','digits_between:8,12',
@@ -737,12 +737,15 @@ class BuscarController extends Controller
                 },
             ],
             'TipoDocumento' => 'required',
-            
+
         ]);
 
         if($validator->fails()) return response()->json($validator->errors(), 422);
         if($request->TipoDocumento == DocIdentidad::DNI) { //consulta reniec
-            $result = ServicesReniec::consulta($request->NroDocumento);
+
+            $result = $reniecService->search($request->NroDocumento);
+
+
             if($result['success'] == true){
                 return response()->json([
                     'success' => true,
@@ -765,17 +768,17 @@ class BuscarController extends Controller
 
     }
 
-    public function consultaReniecPdf(Request $request){
+    public function consultaReniecPdf(Request $request, ReniecService $reniecService){
 
         if($request->TipoDoc == DocIdentidad::DNI){
-            $result = ServicesReniec::consulta($request->NroDocumento);
+            $result = $reniecService->search($request->NroDocumento);
             $data = Paciente::fillAllFromReniec($result['data']);
             $data = $data->toArray();
         }else if($request->TipoDoc == DocIdentidad::CARNET_EXT){
             $result = MIGRATIONS::consultaCarnetExt($request->NroDocumento);
             $data = $result['data']->toArray();
         }
-        
+
         $mpdf = mpdfclass(["margin_top" => 28], false);
         $mpdf->loadHeaderView('pdf.common.header_landscape_v2');
         $mpdf->loadView('pdf.consulta_reniec.consulta', compact('data'));
@@ -1097,11 +1100,11 @@ class BuscarController extends Controller
             if($request->type == 'ID'){
                 $query = $query->where('IdEmpleado',$value);
             }else{
-                $query = $query->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',Nombres) LIKE ?", ["%$value%"]); 
+                $query = $query->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',Nombres) LIKE ?", ["%$value%"]);
             }
             $data = $query->displaySelect();
         }
         return $data;
-  
+
     }
 }
