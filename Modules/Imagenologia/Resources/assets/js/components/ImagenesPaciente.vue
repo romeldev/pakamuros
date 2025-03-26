@@ -140,7 +140,9 @@ export default {
             }
         },
         async load_reports(study) {
+            if (study.loaded || study.busy) return;
             try {
+                study.busy = true;
                 let params = {};
                 params.service = "getReportesRealizados";
                 params.params = { StudyHash: study.hash };
@@ -150,6 +152,7 @@ export default {
                 this.$toast2('error', error)
             } finally {
                 study.loaded = true;
+                study.busy = false;
             }
         },
         openImages() {
@@ -160,6 +163,7 @@ export default {
                 host: this.host,
             };
             let token = JSON.stringify(payload);
+            token = btoa(unescape(encodeURIComponent(token)));
             window.open('/imagenologia/imagenes?token=' + token, '_blank');
         },
         openReport(file) {

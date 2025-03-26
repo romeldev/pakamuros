@@ -10,7 +10,7 @@
     $prestacion=$fua->CodigoPrestacion;
 
 
-    $DeLaIpress = $fua->PersonalAtiende==OrigenPersonal::DEL_ESTABLECIMIENTO? 'X' : null;
+    $DeLaIpress = $fua->PersonalAtiende==OrigenPersonal::DEL_ESTABLECIMIENTO || $fua->PersonalAtiende==OrigenPersonal::TELESALUD? 'X' : null;
     $Itinerante = $fua->PersonalAtiende==OrigenPersonal::ITINERANTE? 'X' : null;
     $OfertaFlexible = $fua->PersonalAtiende==OrigenPersonal::ORFERTA_FLEXIBLE? 'X' : null;
     $CodigoOfertaFlexible = $fua->CodigoOfertaFlexible?? null;
@@ -26,7 +26,7 @@
         $AtencionAmbulatoria =  null;
         $AtencionReferencia =  null;
         $AtencionEmergencia = null;
-    }  
+    }
 
     if($fua->IdTipoAtencion==TipoAtencion::REFERENCIA) {
         $ReferenciaOrigenCodigo = $fua->OrigenRefRenaes;
