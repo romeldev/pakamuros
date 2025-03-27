@@ -215,7 +215,7 @@ export default {
                 let params = this.data;
                 params.IdCuentaAtencion = this.idCuenta;
                 const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/seguimiento`, params)
-                this.data.fill(data);
+                this.data._fill(data);
                 this.$toast('success', 'Datos de consulta guardados!')
                 this.$emit('success', this.data)
             } catch (error) {
