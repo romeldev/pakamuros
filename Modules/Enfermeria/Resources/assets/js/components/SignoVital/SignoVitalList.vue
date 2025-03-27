@@ -23,7 +23,6 @@
                 :items="_sortedItems"
                 disable-filtering
                 disable-sort
-                disable-pagination
                 :loading="loading"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >

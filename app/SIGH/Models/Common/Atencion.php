@@ -1125,7 +1125,7 @@ class Atencion extends ModelSIGH
 
     public function calIdDestinoAsegurado()
     {
-        if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+        if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA || $this->IdTipoServicio == TipoServicio::TELESALUD) {
             return $this->DestinoAtencion->id_destinoAseguradoSIS;
         }
 

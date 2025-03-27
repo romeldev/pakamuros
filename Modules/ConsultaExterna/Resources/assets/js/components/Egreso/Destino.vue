@@ -220,14 +220,10 @@ export default {
                 }
             }
         },
-        esTeleSalud: {
-            immediate: true,
-            handler(value) {
-                if(value){
-                    this.form.IdDestinoAtencion = this.destinoTeleSalud.IdDestinoAtencion
-                }
-            }
-        }
+    },
+    
+    mounted(){
+        if(this.esTeleSalud)this.form.IdDestinoAtencion = this.destinoTeleSalud.IdDestinoAtencion
     },
 
 
@@ -236,11 +232,13 @@ export default {
             destinosAtencion: (state) => state.repo.maestras.destinosAtencion,
             servicios: (state) => state.repo.maestras.servicios,
             condicionesAlta: (state) => state.repo.maestras.condicionesAlta,
-            tiposServicioGeneraCita: (state) => state.repo.maestras.tiposServicioGeneraCita,
         }),
 
         _destinos() {
-            return this.destinosAtencion.filter((item) => this.tiposServicioGeneraCita.includes(item.IdTipoServicio))
+            if(this.esTeleSalud){
+                return this.destinosAtencion.filter((item) => item.IdDestinoAtencion == this.destinoTeleSalud.IdDestinoAtencion)
+            } 
+            return this.destinosAtencion.filter((item) => item.IdTipoServicio == 1)
         },
 
         _destinosAtencion() {

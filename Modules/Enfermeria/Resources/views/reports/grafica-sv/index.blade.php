@@ -30,11 +30,11 @@
         $pesosTallas = array_values($datos['PesosTallas']);
         $egresos24 = array_values($datos['Egresos24']);
 
-        $data = collect($datos['SignosVitales']);
+        $sv = collect($datos['SignosVitales']);
         $fechaInicio = $datos['FechaInicio'];
         foreach (range(0,6) as $value) { // para los 7 dias por hoja
             $fechaActual = $fechaInicio->copy()->addDays($value)->format('Y-m-d');
-            $dataByFecha = $data[$fechaActual] ?? [];
+            $dataByFecha = $sv[$fechaActual] ?? [];
             foreach (range(0,2) as $turno) {
                 $registro = collect($dataByFecha)->filter(function ($item) use ( $turno) { // mostrar la primera toma por turno
                             return  $item["NumeroTurno"] == $turno;
@@ -44,6 +44,18 @@
                 else $sato[] = ['Sato2' => ''];
             }
         }
+
+        $fechaIngreso = $atencion->FechaIngreso;
+        $fechaDesocupacion  = $estancia->FechaDesocupacion ?? now();
+        
+        $diasTranscurridos = function($fecha) use($sv, $fechaIngreso, $fechaDesocupacion){
+            if($fecha->format('Y-m-d') <= $fechaDesocupacion->format('Y-m-d')){
+                if(isset($sv[$fecha->format('Y-m-d')]) && count($sv[$fecha->format('Y-m-d')])>0)
+                    return $fechaIngreso->diff($fecha)->days+1;
+                else return '';
+            }
+            return '';
+        };
 
         //dd($datasets);
     @endphp
@@ -257,13 +269,13 @@
             </tr>
             <tr>
                 <td class="cell" colspan="9">Días de hospitalización</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="3">{{ $diasTranscurridos($fechaInicio->clone()->addDays(0)) }}</td>
+                <td class="cell" colspan="3">{{ $diasTranscurridos($fechaInicio->clone()->addDays(1)) }}</td>
+                <td class="cell" colspan="3">{{ $diasTranscurridos($fechaInicio->clone()->addDays(2)) }}</td>
+                <td class="cell" colspan="3">{{ $diasTranscurridos($fechaInicio->clone()->addDays(3)) }}</td>
+                <td class="cell" colspan="3">{{ $diasTranscurridos($fechaInicio->clone()->addDays(4)) }}</td>
+                <td class="cell" colspan="3">{{ $diasTranscurridos($fechaInicio->clone()->addDays(5)) }}</td>
+                <td class="cell" colspan="3">{{ $diasTranscurridos($fechaInicio->clone()->addDays(6)) }}</td>
             </tr>
             <tr>
                 <td class="cell" colspan="9">Días de menstruación</td>

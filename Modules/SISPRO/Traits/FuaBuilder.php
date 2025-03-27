@@ -25,6 +25,7 @@ use Modules\SISPRO\Models\Maestra\EstadoFua;
 use Modules\SISPRO\Models\Maestra\Insumo;
 use Modules\SISPRO\Models\Maestra\Medicamento;
 use Modules\SISPRO\Models\Maestra\ModalidadAtencion;
+use Modules\SISPRO\Models\Maestra\OrigenPersonal;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
 use Modules\SISPRO\Models\Rc\Rc24;
@@ -41,7 +42,10 @@ trait FuaBuilder
         }else {
             if( $this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
                 return TipoAtencion::AMBULATORIA;
-            }else if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            }else if($this->Atencion->IdTipoServicio==TipoServicio::TELESALUD){
+                return TipoAtencion::SIN_TIPO;
+            }
+            else if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
                 return TipoAtencion::EMERGENCIA;
             }else if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
                 
@@ -84,7 +88,7 @@ trait FuaBuilder
         $this->IdGradoIE = null;
         $this->SeccionIE = null;
         // Personal que atiende
-        $this->PersonalAtiende = 1; // DE LA IPRESS;
+        $this->PersonalAtiende = $this->Atencion->IdTipoServicio==TipoServicio::TELESALUD ? OrigenPersonal::TELESALUD:  OrigenPersonal::DEL_ESTABLECIMIENTO; // DE LA IPRESS;
         $this->CodigoOfertaFlexible = null;
         $this->IdLugarAtencion = 1; // INTRAMURAL
         $this->IdTipoAtencion = $this->calIdTipoAtencion();
