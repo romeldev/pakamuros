@@ -10,8 +10,8 @@
 
     
 <script type="module">
-import init, * as bindings from '/ris/pkm_visor-310ce4224b3daf33.js';
-const wasm = await init({ module_or_path: '/ris/pkm_visor-310ce4224b3daf33_bg.wasm' });
+import init, * as bindings from '/ris/pkm_visor-a2f108f74817698f.js';
+const wasm = await init({ module_or_path: '/ris/pkm_visor-a2f108f74817698f_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -124,7 +124,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
             }
         }
     </style>
-<link rel="modulepreload" href="/ris/pkm_visor-310ce4224b3daf33.js" crossorigin="anonymous" integrity="sha384-P9SMoFMdMy4UvVK9BEHVyGc6ovzFHkFRnmFglBB1vf2m0widP/CjLjbdfTvgRvR0"><link rel="preload" href="/ris/pkm_visor-310ce4224b3daf33_bg.wasm" crossorigin="anonymous" integrity="sha384-hv0OEp7+FabMf2xQU+No1tY/8XhR9HooonLUcJO6kueJCBQrq4LXHLp0DmPKBsyD" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/ris/pkm_visor-a2f108f74817698f.js" crossorigin="anonymous" integrity="sha384-HIuRk3hVwEqYucpTQi3dzYy3kD+F4QlCvE2QN9M1hTDb42tYviHUpegPmEYCRSYC"><link rel="preload" href="/ris/pkm_visor-a2f108f74817698f_bg.wasm" crossorigin="anonymous" integrity="sha384-Be/UooUi+TP7+d9n+chT8zhDb4d3F4O1c+KG30bT85BmhKzd50dRmcZNewPthlIr" as="fetch" type="application/wasm"></head>
 
 <body>
     <!-- The WASM code will resize the canvas dynamically -->
