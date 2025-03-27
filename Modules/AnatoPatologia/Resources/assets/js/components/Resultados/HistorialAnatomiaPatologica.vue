@@ -1,7 +1,7 @@
 <template>
-    <div style="margin-top: -2px;">
-        <v-btn rounded class="ml-1" x-small color="error" @click="open()">
-            <v-icon small>mdi-microscope</v-icon>
+    <div>
+        <v-btn icon small @click="open()" title="VER SOLICITUDES E INFORMES">
+            <v-icon size="26" color="white">mdi-microscope</v-icon>
         </v-btn>
 
         <v-dialog v-model="dialog" width="800" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
@@ -43,6 +43,7 @@
                                         <v-simple-table dense class="elevation-2 rounded mt-n2">
                                             <thead>
                                                 <tr>
+                                                    <th style="background-color: #358bc6">PDF</th>
                                                     <th style="background-color: #358bc6">Proceso</th>
                                                     <th style="background-color: #358bc6">Fecha</th>
                                                     <th style="background-color: #358bc6">Usuario</th>
@@ -50,6 +51,14 @@
                                             </thead>
                                             <tbody>
                                                 <tr v-for="proceso in solicitud.procesos" :key="proceso.nombre">
+                                                    <td>
+                                                        <v-btn v-if="proceso.nombre === 'Solicitud'" icon small @click="generateSolicitud(solicitud.IdSolicitud)">
+                                                            <v-icon color="error">mdi-file-pdf-box</v-icon>
+                                                        </v-btn>
+                                                        <v-btn v-if="proceso.nombre === 'Resultados'" icon small @click="generateInforme(solicitud.IdInforme)">
+                                                            <v-icon color="error">mdi-file-pdf-box</v-icon>
+                                                        </v-btn>
+                                                    </td>
                                                     <td>{{ proceso.nombre }}</td>
                                                     <td>{{ proceso.fecha }}</td>
                                                     <td>{{ proceso.usuario }}</td>
@@ -75,7 +84,9 @@
 export default {
     props: {
         IdAtencion: { type: Number },
-        Atencion: { type: Object },
+        Atencion: { type: Object, default: () => ({
+                Paciente: {}, // Asegúrate de que Paciente esté definido
+            }), },
     },
     data() {
         return {
@@ -85,7 +96,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            apiResource: '/anatopatologia/historial',
+            apiResource: '/anatopatologia/historialSR',
             action: null,
             loadingForm: false,
             items: [],
@@ -103,6 +114,7 @@ export default {
     methods: {
         open() {
             this.dialog = true
+            this.loadHistorialData();
         },
         // Método para obtener el color según el estado
             getEstadoColor(estado) {
@@ -146,6 +158,7 @@ export default {
                 // Transformar los datos para que coincidan con el formato esperado
                 this.historialData = data.map(solicitud => ({
                     IdInforme: solicitud.IdInforme,
+                    IdSolicitud: solicitud.IdSolicitud,
                     nombreSolicitud: solicitud.nombreSolicitud,
                     CodigoMuestra: solicitud.CodigoMuestra,
                     EstadoPro: solicitud.EstadoPro,
@@ -167,6 +180,11 @@ export default {
                     fecha: solicitud.FechaSolicitud || null,
                     usuario: solicitud.UsuarioSolicitud || null,
                 },
+                {
+                    nombre: 'Informe',
+                    fecha: solicitud.FechaRecepcion || null,
+                    usuario: solicitud.nombreUsuario || null,
+                },
             ];
 
             // Agregar "Resultados" solo si el estado es 2 (Finalizado)
@@ -180,6 +198,14 @@ export default {
 
             // Filtrar procesos donde tanto la fecha como el usuario no sean null
             return procesos.filter(proceso => proceso.fecha !== null || proceso.usuario !== null);
+        },
+        generateSolicitud(IdSolicitud) {
+            const url = `/anatopatologia/solicitudes/${IdSolicitud}/solicitud`
+            window.open(url, '_blank');
+        },
+        generateInforme(IdInforme) {
+            const url = `/anatopatologia/resultados/${IdInforme}/informe`
+            window.open(url, '_blank');
         },
         
     },

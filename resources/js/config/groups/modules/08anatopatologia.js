@@ -1,6 +1,6 @@
 export default {
     icon: "mdi-microscope",
-    clave: "EP",
+    clave: "AP",
     title: "Anatomía Patológica",
     items: [
         {
@@ -8,7 +8,7 @@ export default {
             icon: "mdi-clipboard-account-outline",
             title: "Atenciones",
             to: { name: "anatopatologia.atenciones" },
-            clave: "Diabetes",
+            clave: "ProcesarSolicitud",
         },
     ],
 };

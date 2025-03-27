@@ -20,7 +20,7 @@
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
                             ref="SelectDx"
-                            :disabled="action != 'create'"
+                            :readonly="readonly"
                             :IdFuenteFinanciamiento="IdFuenteFinanciamiento"
                             @change="changeDiagnostico"
                             return-object
@@ -42,7 +42,7 @@
 
                     <!-- campo lab -->
                     <v-col cols="12" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined :clearable="clearable"
                             :loading="loadingMeta"
                             :items="meta.hisLab"
                             label="Lab 1"
@@ -57,7 +57,7 @@
 
                     <!-- campo lab2 -->
                     <v-col cols="12" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined :clearable="clearable"
                             :items="meta.hisLab"
                             label="Lab 2"
                             v-model="form.IdHisLab2"
@@ -71,7 +71,7 @@
 
                     <!-- campo lab3 -->
                     <v-col cols="12" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
+                        <v-autocomplete dense outlined :clearable="clearable"
                             :items="meta.hisLab"
                             label="Lab 3"
                             v-model="form.IdHisLab3"
@@ -188,8 +188,11 @@ export default {
     },
 
     computed: {
-        readonly(){
-            return this.action =='delete'
+        readonly() {
+            return ['delete', 'show'].includes(this.action);
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action);
         },
 
         formErrors() {

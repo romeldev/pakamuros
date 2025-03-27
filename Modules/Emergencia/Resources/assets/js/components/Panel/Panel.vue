@@ -28,6 +28,7 @@
                     </span> -->
 
                     <v-spacer/>
+                    <HistorialAnato :IdAtencion="atencion.IdAtencion" ref="HistorialAnato" />
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
                     <ImagenesPaciente :DocPaciente="paciente.NroDocumento" ref="imagenes" />
@@ -97,6 +98,7 @@ import PanelEvolucion from './PanelEvolucion.vue'
 import Laboratorio from './LaboratorioList.vue'
 import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue'
 import ImagenesPaciente from '@moduleImagenologia/components/ImagenesPaciente.vue'
+import HistorialAnato from '@moduleAnatoPato/components/Resultados/HistorialAnatomiaPatologica.vue'
 
 export default {
     components: {
@@ -104,7 +106,8 @@ export default {
         PanelEvolucion,
         Historial,
         Laboratorio,
-        ImagenesPaciente
+        ImagenesPaciente,
+        HistorialAnato
     },
     data() {
         return {

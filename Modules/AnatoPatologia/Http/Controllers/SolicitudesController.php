@@ -215,36 +215,6 @@ class SolicitudesController extends Controller
                     $detallesBiospia->DatosMuestra = $detalles['DatosMuestra'] ?? null;
                     $detallesBiospia->save();
 
-                    // Sincronizar diagnósticos
-                    // if (!empty($detalles['Diagnosticos'])) {
-                    //     $diagnosticosEnviados = collect($detalles['Diagnosticos']);
-                    //     $diagnosticosExistentes = $detallesBiospia->diagnosticos;
-
-                    //     // Eliminar diagnósticos que ya no están en la lista enviada
-                    //     $diagnosticosExistentes->each(function ($diagnostico) use ($diagnosticosEnviados) {
-                    //         if (!$diagnosticosEnviados->contains('IdDiagnostico', $diagnostico->IdDiagnostico)) {
-                    //             $diagnostico->delete();
-                    //         }
-                    //     });
-
-                    //     // Actualizar o crear nuevos diagnósticos
-                    //     foreach ($diagnosticosEnviados as $diagnostico) {
-                    //         $detalleDiagnostico = DetalleDiagnostico::updateOrCreate(
-                    //             [
-                    //                 'IdAnatoDetalleBiopsia' => $detallesBiospia->IdAnatoDetalleBiopsia,
-                    //                 'IdDiagnostico' => $diagnostico['IdDiagnostico'],
-                    //             ],
-                    //             [
-                    //                 'Descripcion' => $diagnostico['Descripcion'],
-                    //                 'Codigo' => $diagnostico['Codigo'],
-                    //                 'Tipo' => $diagnostico['Tipo'] ?? null,
-                    //             ]
-                    //         );
-                    //     }
-                    // } else {
-                    //     // Si no se enviaron diagnósticos, eliminar todos los existentes
-                    //     $detallesBiospia->diagnosticos()->delete();
-                    // }
                 }
             }
 

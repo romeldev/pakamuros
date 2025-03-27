@@ -64,7 +64,7 @@
                             <v-icon small>mdi-pencil</v-icon>
                         </v-btn>
                         <v-btn icon small
-                            v-if="!readonly"
+                            :disabled="readonly"
                             @click="clickCrud('delete', item)"
                         >
                             <v-icon color="error" small>mdi-delete</v-icon>
