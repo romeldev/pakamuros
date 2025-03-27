@@ -1,83 +1,86 @@
+
 <template>
-    <div>
-      <line-chart :chart-data="chartData" :options="chartOptions" ref="lineChart" />
+    <div class="card">
+        <Chart type="line" :data="chartData" :options="chartOptions" class="h-[30rem]" />
     </div>
-  </template>
+</template>
 
-  <script>
-  import { Line } from 'vue-chartjs'
-
-  export default {
-    name: 'RealTimeLineChart',
+<script>
+import Chart from 'primevue/chart';
+export default {
     components: {
-      LineChart: {
-        extends: Line,
-        props: ['chartData', 'options'],
-        mounted() {
-          this.renderChart(this.chartData, this.options)
-        },
-        watch: {
-          chartData(newData) {
-            this.renderChart(newData, this.options)
-          }
-        }
-      }
+        Chart
     },
     data() {
-      return {
-        chartData: {
-          labels: [],
-          datasets: [
-            {
-              label: 'Transferencia de Datos (KB)',
-              borderColor: 'rgba(75,192,192,1)',
-              backgroundColor: 'rgba(75,192,192,0.2)',
-              data: [],
-              fill: true
-            }
-          ]
-        },
-        chartOptions: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: false,
-          scales: {
-            yAxes: [{
-              ticks: {
-                beginAtZero: true
-              }
-            }]
-          }
-        },
-        interval: null
-      }
+        return {
+            chartData: null,
+            chartOptions: null
+        };
     },
     mounted() {
-      this.interval = setInterval(() => {
-        const now = new Date()
-        const label = now.toLocaleTimeString()
-
-        // Simular datos (entre 10 y 100 KB)
-        const value = Math.floor(Math.random() * 90 + 10)
-
-        // Agregar nuevo valor y mantener solo los últimos 10
-        if (this.chartData.labels.length >= 10) {
-          this.chartData.labels.shift()
-          this.chartData.datasets[0].data.shift()
-        }
-
-        this.chartData.labels.push(label)
-        this.chartData.datasets[0].data.push(value)
-      }, 1000)
+        this.chartData = this.setChartData();
+        this.chartOptions = this.setChartOptions();
     },
-    beforeDestroy() {
-      clearInterval(this.interval)
-    }
-  }
-  </script>
+    methods: {
+        setChartData() {
+            const documentStyle = getComputedStyle(document.documentElement);
 
-  <style scoped>
-  div {
-    height: 400px;
-  }
-  </style>
+            return {
+                labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+                datasets: [
+                    {
+                        label: 'First Dataset',
+                        data: [65, 59, 80, 81, 56, 55, 40],
+                        fill: false,
+                        borderColor: documentStyle.getPropertyValue('--p-cyan-500'),
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Second Dataset',
+                        data: [28, 48, 40, 19, 86, 27, 90],
+                        fill: false,
+                        borderColor: documentStyle.getPropertyValue('--p-gray-500'),
+                        tension: 0.4
+                    }
+                ]
+            };
+        },
+        setChartOptions() {
+            const documentStyle = getComputedStyle(document.documentElement);
+            const textColor = documentStyle.getPropertyValue('--p-text-color');
+            const textColorSecondary = documentStyle.getPropertyValue('--p-text-muted-color');
+            const surfaceBorder = documentStyle.getPropertyValue('--p-content-border-color');
+
+            return {
+                maintainAspectRatio: false,
+                aspectRatio: 0.6,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: textColor
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            color: textColorSecondary
+                        },
+                        grid: {
+                            color: surfaceBorder
+                        }
+                    },
+                    y: {
+                        ticks: {
+                            color: textColorSecondary
+                        },
+                        grid: {
+                            color: surfaceBorder
+                        }
+                    }
+                }
+            };
+        }
+    }
+};
+</script>
