@@ -53,12 +53,25 @@ class EvolucionRequest extends FormRequest
         }else {
             $rules['Subjetivo'] = 'required';
             $rules['Apreciacion'] = 'required';
+            $rules['EstadoEvolucion'] = 'required';
+            $rules['Pronostico'] = 'required';
         }
 
         //validar que almenos dos items del examen fisico esten llenos
         if($this->someOneEF()==0) {
             $rules['ExamenFisico'] = 'required';
         }
+
+        // validacion funciones biologicas
+        /*
+        $rules['FuncionesBiologicas'] = ['required', 'array'];
+        $rules['FuncionesBiologicas.Apetito']    = ['required'];
+        $rules['FuncionesBiologicas.Sed']        = ['required'];
+        $rules['FuncionesBiologicas.Orina']      = ['required', 'array', 'min:1'];
+        $rules['FuncionesBiologicas.Orina.*']    = ['required'];
+        $rules['FuncionesBiologicas.Deposicion'] = ['required', 'array', 'min:1'];  
+        $rules['FuncionesBiologicas.Deposicion.*'] = ['required'];
+        $rules['FuncionesBiologicas.Suenio']     = ['required'];*/
 
         return $rules;
     }

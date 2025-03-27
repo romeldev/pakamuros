@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <EvolucionSV :form="form" :readMode="readMode" />
-
+        <EvolucionFB :form="form" :readMode="readMode" />
         <v-card-subtitle class="py-2">
             <v-icon left>mdi-information</v-icon>
             <span>ATENCION</span>
@@ -153,10 +153,32 @@
                         :error-messages="form.errors.get('Apreciacion')"
                     ></v-textarea>
                 </v-col>
+                <v-col cols="12" sm="6">
+                    <v-select dense outlined clearable
+                        label="Evolución"
+                        :items="EstadosEvolucion"
+                        v-model="form.EstadoEvolucion"
+                        hide-details="auto"
+                        :error="form.errors.has('EstadoEvolucion')"
+                        :error-messages="form.errors.get('EstadoEvolucion')"
+                    ></v-select>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-select dense outlined clearable
+                        label="Pronóstico"
+                        :items="Pronosticos"
+                        v-model="form.Pronostico"
+                        hide-details="auto"
+                        :error="form.errors.has('Pronostico')"
+                        :error-messages="form.errors.get('Pronostico')"
+                    ></v-select>
+                </v-col>
                 <error-message :message="form.errors.get('IdAtencion')" />
                 <error-message :message="form.errors.get('IdServicio')" />
             </v-row>
         </div>
+        <v-divider></v-divider>
+       
 
         <v-row class="mx-2 pb-5">
                 <!-- pregunta -->
@@ -253,6 +275,7 @@
 <script>
 import ExamenFisico from './ExamenFisico.vue'
 import EvolucionSV from './EvolucionSV.vue'
+import EvolucionFB from './FuncionBiologica/EvolucionFB.vue'
 import { mapState, mapGetters } from 'vuex'
 // import HistoriaEmergencia from './../Atencion/HistoriaEmergencia.vue'
 export default {
@@ -268,6 +291,7 @@ export default {
     components: {
         ExamenFisico,
         EvolucionSV,
+        EvolucionFB
         // HistoriaEmergencia,
     },
 
@@ -311,9 +335,26 @@ export default {
                 Rams: {},
                 Transfusiones: {},
                 GeneraEnfermedadActual: false,
-                SeHospitaliza: 'NO', // add  
+                SeHospitaliza: 'NO', // add
+                FuncionesBiologicas: [],
+                EstadoEvolucion: null,
+                Pronostico: null,  
             }),
             IdServicioHospi: 3,
+
+            EstadosEvolucion: [
+                {text : 'Favorable', value: 'Favorable'},
+                {text : 'Estacionario', value: 'Estacionario'},
+                {text : 'Desfavorable', value: 'Desfavorable'},
+                {text : 'Tórpida', value: 'Tórpida'},
+            ],
+
+            Pronosticos: [
+                {text : 'Bueno', value: 'Bueno'},
+                {text : 'Reservado', value: 'Reservado'},
+                {text : 'Malo', value: 'Malo'},
+                {text : 'Muy Reservado', value: 'Muy Reservado'},
+            ]
         }
     },
 
@@ -346,6 +387,8 @@ export default {
 
     methods: {
         setData(data) {
+            //console.log('data::'+JSON.stringify(data))
+            
             const dataTmp = JSON.parse(JSON.stringify(data))
             dataTmp.Fecha = this.$moment(dataTmp.Fecha).format('YYYY-MM-DDTHH:mm')
             this.form.fill(dataTmp)

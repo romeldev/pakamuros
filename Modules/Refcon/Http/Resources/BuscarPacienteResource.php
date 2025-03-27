@@ -2,10 +2,9 @@
 
 namespace Modules\Refcon\Http\Resources;
 
-use App\Services\ConsultaReniec;
+use App\Services\ReniecService;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\DocIdentidad;
-use App\SIGH\Models\Maestra\Sexo;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class BuscarPacienteResource extends JsonResource
@@ -35,7 +34,7 @@ class BuscarPacienteResource extends JsonResource
             'UbigeoReniec' => $this->DistritoProcedencia->CodigoReniec,
             'UbigeoActualDescripcion' => $this->DistritoDomicilio->Nombre,
             'UbigeoReniecDescripcion' => $this->DistritoProcedencia->Nombre,
-            
+
             // 'UbigeoActual' => $this->DistritoDomicilio->CodigoReniec,
             // 'UbigeoReniec' => $pacienteReniec? $pacienteReniec->DistritoDomicilio->CodigoReniec: null,
             // 'UbigeoActualDescripcion' => $this->DistritoActual->Descripcion,
@@ -46,8 +45,7 @@ class BuscarPacienteResource extends JsonResource
     public function getPacienteReniec()
     {
         if($this->IdDocIdentidad==DocIdentidad::DNI){
-            $consultaReniec = new ConsultaReniec();
-            $data = $consultaReniec->consultaDocumento($this->NroDocumento);
+            $data = app(ReniecService::class)->search($this->NroDocumento);
             if($data['success']===false) return null;
             return Paciente::fillFromReniec($data['data']);
         }else {
