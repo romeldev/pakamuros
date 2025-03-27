@@ -1,7 +1,7 @@
 <template>
     <v-row>
         <!-- Recetas -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <Recetas ref="Recetas"
                 :readonly="readonly"
                 :atencion="atencion"
@@ -14,7 +14,7 @@
             />
         </v-col>
         <!-- ApoyoDx -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <ApoyoDx ref="ApoyoDx"
                 :readonly="readonly"
                 :atencion="atencion"
@@ -45,7 +45,7 @@
             /> -->
         <!--/v-col-->
         <!-- OrdenTerapias -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <OrdenTerapias ref="OrdenTerapias"
                 :readonly="readonly"
                 :IdAtencion="atencion.IdAtencion"
@@ -57,7 +57,7 @@
                 :readMode="readonly"
             />
         </v-col>
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <Solicitudes ref="Solicitudes"
                 :readonly="readonly"
                 :IdAtencion="atencion.IdAtencion"

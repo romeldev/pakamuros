@@ -2,9 +2,9 @@
     <div>
         <v-card outlined>
             <v-card-subtitle class="d-flex py-2">
-                <v-icon left>{{icon}}</v-icon>
+                <v-icon size="20" left>{{icon}}</v-icon>
                 <b class="mt-1">{{ title }}</b>
-                <v-btn small color="primary" class="ml-3"
+                <v-btn small color="primary" class="ml-1"
                     icon
                     @click="clickCrud('create', null)"
                     v-if="!readonly"
@@ -67,17 +67,11 @@
                             v-if="!readonly"
                             @click="clickCrud('delete', item)"
                         >
-                            <v-icon small>mdi-delete</v-icon>
+                            <v-icon color="error" small>mdi-delete</v-icon>
                         </v-btn>
                     </template>
-                </v-data-table>
-
-
-                
+                </v-data-table> 
             </v-card-text>
-
-            
-
         </v-card>
 
         <v-alert dense outlined type="error" class="mt-5" v-if="diagnosticosSisDuplicados.length">
@@ -144,9 +138,9 @@ export default {
 
         headers() {
             const headers = [
-                { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
-                { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
-                { text: 'Descripcion', value: 'Diagnostico' },
+                { text: 'Código CIE10', value: 'Codigo', align: 'center', width: 120 },
+                { text: 'Código SIS', value: 'CodigoSis', align: 'center', width: 100 },
+                { text: 'Descripción', value: 'Diagnostico' },
                 { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
             ];
             if (this.HisProgramas) {
@@ -157,7 +151,7 @@ export default {
                 );
             }
             headers.push(
-                { text: '', value: 'actions', width: 100, align: 'center' }
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' }
             );
             return headers;
         }

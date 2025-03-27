@@ -8,9 +8,9 @@
                   <!--v-icon small @click="$emit('click:search')">mdi-reload</v-icon-->
               </v-card-subtitle>
               <v-divider class="ma-0"></v-divider>
-              <v-card-text class="pa-0">
+              <v-card-text class="pt-3">
                 <v-row class="mx-1">
-                    <v-col cols="12" md="4" class="pb-0 d-flex justify-center align-center"> 
+                    <v-col cols="12" md="4" class="d-flex justify-center align-center"> 
                         <v-btn depressed
                         @click="accionCuenta('1')"
                         >
@@ -24,7 +24,7 @@
                     </v-col>
                 </v-row>
                 <v-row class="mx-1">
-                    <v-col cols="12" md="4" class="pb-0 d-flex justify-center align-center"> 
+                    <v-col cols="12" md="4" class="d-flex justify-center align-center"> 
                         <div>
                             <v-btn depressed x-small
                             @click="accionCuenta('2')"
@@ -42,7 +42,7 @@
                     </v-col>
                 </v-row>
                 <v-row class="mx-1">
-                    <v-col cols="12" md="4" class="pb-0 d-flex justify-center align-center"> 
+                    <v-col cols="12" md="4" class="d-flex justify-center align-center"> 
                         <v-btn depressed
                         @click="accionCuenta('3')"
                         >
@@ -57,7 +57,7 @@
                     </v-col>
                 </v-row>
                 <v-row class="mx-1">
-                    <v-col cols="12" md="4" class="pb-0 d-flex justify-center align-center"> 
+                    <v-col cols="12" md="4" class="d-flex justify-center align-center"> 
                         <v-btn depressed
                         @click="accionCuenta('4')"
                         >
@@ -73,7 +73,7 @@
                 </v-row>
 
                 <v-row class="mx-1">
-                    <v-col cols="12" md="4" class="pb-0 d-flex justify-center align-center"> 
+                    <v-col cols="12" md="4" class="d-flex justify-center align-center"> 
                         <v-btn depressed
                         @click="accionCuenta('5')"
                         >
@@ -89,7 +89,7 @@
                 </v-row>
 
                 <v-row class="mx-1">
-                    <v-col cols="12" md="4" class="pb-0 d-flex justify-center align-center"> 
+                    <v-col cols="12" md="4" class="d-flex justify-center align-center"> 
                         <v-btn depressed
                         @click="accionCuenta('6')"
                         >
@@ -105,7 +105,7 @@
               </v-card-text>
             </v-card>
         </v-col>
-        <v-col cols="12" md="4" class="pl-0">
+        <v-col cols="12" md="4">
             <v-card outlined>
               <v-card-subtitle class="d-flex py-2">
                   <b>RECALCULO DE CUENTA DE ATENCIÓN</b>
@@ -113,13 +113,14 @@
                   <!--v-icon small @click="$emit('click:search')">mdi-reload</v-icon-->
               </v-card-subtitle>
               <v-divider class="ma-0"></v-divider>
-              <v-card-text class="pa-0">
-                <v-col cols="12" class="pb-0"> 
+              <v-card-text>
+                <v-row>
+                    <v-col cols="12"> 
                     <div>
                         Es usado cuando se cambia el "Plan de Atención" a un Paciente.
                     </div>
                 </v-col>
-                <v-col cols="12" class="pb-0"> 
+                <v-col cols="12" sm="6" md="12"> 
                     <v-autocomplete 
                         :items="fuenteFinanciamiento"
                         label="Nueva Fuente Financiamineto" 
@@ -131,7 +132,7 @@
                         dense outlined>
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="12"> 
+                <v-col cols="12" sm="6" md="12"> 
                   <v-autocomplete
                     label="Nuevo Producto/Plan"
                     hide-details="auto"
@@ -144,17 +145,18 @@
                   >
                   </v-autocomplete>
                 </v-col>
-                <v-col cols="12" md="12">
+                <v-col cols="12" class="d-flex justify-center align-center">
                     <!--v-btn small color="primary">
                         Cambia a otra "Fuente Financiamiento/IAFA"
                     </v-btn-->
                     <button type="button" 
-                        style="color: white;" 
-                        class="btn btn-secondary"
+                        style="color: black; background-color: #ffb046" 
+                        class="btn btn-warning"
                         :disabled="saving"
                         @click="accionCambiarFuente()"
-                    >Cambia a otra "Fuente Financiamiento/IAFA"</button>
+                    ><b>Cambia a otra "Fuente Financiamiento/IAFA"</b></button>
                 </v-col>
+                </v-row>
               </v-card-text>
             </v-card>
           </v-col>

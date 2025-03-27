@@ -1,109 +1,115 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" width="1000" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }} - {{ _puntoCarga.Descripcion }}
 
-                <BuscadorServMed class="ml-3"
+                <BuscadorServMed class="ml-3" style="margin-top: -4px;"
                     :TienePaquetes="_puntoCarga.TienePaquetes||false"
                     :IdPuntoCarga="form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
-                    v-if="readonly==false"
+                    v-if="!readonly"
                 />
 
-                <SelectorPaqueteFarmacia class="ml-3"
+                <SelectorPaqueteFarmacia class="ml-3" style="margin-top: -4px;"
                     ref="SelectorPaqueteFarmacia"
                     :IdPuntoCarga="this.form.IdPuntoCarga"
                     :IdFarmacia="null"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     :diagnosticos="diagnosticos"
                     @click:select="handleSelectPack"
+                    v-if="!readonly"
                 />
 
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="py-0">
-                <v-data-table
-                    :headers="headers"
-                    :items="form.Detalles"
-                    hide-default-footer
-                    disable-filtering
-                    disable-pagination
-                    disable-sort
-                    mobile-breakpoint="0"
-                >
-                    <!-- IdDiagnostico -->
-                    <template v-slot:[`item.IdDiagnostico`]="{ item, index }" >
-                        <select
-                            v-model="item.IdDiagnostico"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.IdDiagnostico`)
-                            }"
-                            :title="form.errors.get(`Detalles.${index}.IdDiagnostico`) || '' "
-                            :disabled="readonly"
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="12">
+                        <v-data-table dense
+                            :headers="headers"
+                            :items="form.Detalles"
+                            hide-default-footer
+                            disable-filtering
+                            disable-pagination
+                            disable-sort
+                            class="elevation-2 rounded"
                         >
-                            <option :value="null">Select</option>
-                            <option
-                                v-for="(x, key) in diagnosticos"
-                                :key="key"
-                                :value="x.IdDiagnostico"
-                                v-html="x.Codigo"
-                                :title="x.Diagnostico"
-                            ></option>
-                        </select>
-                    </template>
+                            <!-- IdDiagnostico -->
+                            <template v-slot:[`item.IdDiagnostico`]="{ item, index }" >
+                                <select
+                                    v-model="item.IdDiagnostico"
+                                    :class="{
+                                        'input-cell': true,
+                                        'input-invalid': form.errors.has(`Detalles.${index}.IdDiagnostico`)
+                                    }"
+                                    :title="form.errors.get(`Detalles.${index}.IdDiagnostico`) || '' "
+                                    :disabled="readonly"
+                                >
+                                    <option :value="null">Select</option>
+                                    <option
+                                        v-for="(x, key) in diagnosticos"
+                                        :key="key"
+                                        :value="x.IdDiagnostico"
+                                        v-html="x.Codigo"
+                                        :title="x.Diagnostico"
+                                    ></option>
+                                </select>
+                            </template>
 
-                    <!-- Cantidad -->
-                    <template v-slot:[`item.Cantidad`]="{ item, index }">
-                        <input type="number"
-                            v-model="item.Cantidad"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
-                            }"
-                            :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
-                            :disabled="readonly"
-                        >
-                    </template>
+                            <!-- Cantidad -->
+                            <template v-slot:[`item.Cantidad`]="{ item, index }">
+                                <input type="number"
+                                    min="1"
+                                    v-model="item.Cantidad"
+                                    :class="{
+                                        'input-cell': true,
+                                        'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
+                                    }"
+                                    :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
+                                    :disabled="readonly"
+                                >
+                            </template>
 
-                    <!-- Observaciones -->
-                    <template v-slot:[`item.Observaciones`]="{ item, index }">
-                        <textarea rows="1"
-                            v-model="item.Observaciones"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.Observaciones`)
-                            }"
-                            placeholder="..."
-                            :disabled="readonly"
-                        />
-                    </template>
+                            <!-- Observaciones -->
+                            <template v-slot:[`item.Observaciones`]="{ item, index }">
+                                <textarea rows="1"
+                                    v-model="item.Observaciones"
+                                    :class="{
+                                        'input-cell': true,
+                                        'input-invalid': form.errors.has(`Detalles.${index}.Observaciones`)
+                                    }"
+                                    placeholder="..."
+                                    :disabled="readonly"
+                                />
+                            </template>
 
-                    <!-- Actions -->
-                    <template v-slot:[`item.actions`]="{ item, index }" >
-                        <v-btn @click="removeItem(item, index )" icon small tabindex="-1" v-if="!readonly">
-                            <v-icon small>mdi-delete</v-icon>
-                        </v-btn>
+                            <!-- Actions -->
+                            <template v-slot:[`item.actions`]="{ item, index }" >
+                                <v-btn @click="removeItem(item, index )" icon small tabindex="-1" disabled="readonly">
+                                    <v-icon color="error" small>mdi-delete</v-icon>
+                                </v-btn>
 
-                        <v-btn icon small tabindex="-1" v-if="[2, 3].includes(form.IdEstado)" title="Resultado" @click="openResultado(item)">
-                            <v-icon small>mdi-folder-text-outline</v-icon>
-                        </v-btn>
+                                <v-btn icon small tabindex="-1" v-if="[2, 3].includes(form.IdEstado)" title="Resultado" @click="openResultado(item)">
+                                    <v-icon small>mdi-folder-text-outline</v-icon>
+                                </v-btn>
 
-                    </template>
-                </v-data-table>
+                            </template>
+                        </v-data-table>
+                    </v-col>
+                </v-row>
             </v-card-text>
             <v-card-actions>
                 <v-btn
                     @click="generateTicket()"
                     v-if="form.IdReceta"
-                    text
-                    color="info"
+                    dark color="info"
                 >
                     <v-icon left>mdi-printer</v-icon>
                     Ticket
@@ -119,7 +125,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='edit'"
-                >Modificar</v-btn>
+                >Actualizar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -188,11 +194,11 @@ export default {
             action: null,
 
             headers: [
-                { value: 'Nombre', text: ' NOMBRE' },
+                { value: 'Nombre', text: 'NOMBRE' },
                 { value: 'IdDiagnostico', text: 'DX', width: '100', align: 'center' },
-                { value: 'Cantidad', text: 'CANT', width: '80', align: 'center' },
+                { value: 'Cantidad', text: 'CANTIDAD', width: '80', align: 'center' },
                 { value: 'Observaciones', text: 'OBSERVACIONES', width: '200', align: 'center' },
-                { value: 'actions', text: '', width: '50', align: 'center' },
+                { value: 'actions', text: 'ACCIONES', width: '50', align: 'center' },
             ],
 
             meta: {

@@ -121,7 +121,7 @@ class SubprocesosRequest extends FormRequest
                 },
             ];
             // Regla condicional para DescripcionPrelectura
-            $rules['detallesSub.DescripcionPrelectura'] = 'required_if:detallesSub.Prelectura,true|min:6|max:100';
+            $rules['detallesSub.DescripcionPrelectura'] = 'nullable|required_if:detallesSub.Prelectura,true|min:6|max:100';
 
             $rules['detallesSub.Lamina'] = [
                 function ($attribute, $value, $fail) {

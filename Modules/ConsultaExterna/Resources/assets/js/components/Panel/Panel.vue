@@ -36,18 +36,25 @@
                             mdi-face-woman
                         </v-icon>
                     </v-avatar>
-                    <span class="ml-1 mr-3">{{ `${apellidosNombres} - ${atencion.EdadText}` }}</span>
-
-                    <span class="mr-3">({{atencion.TipoFinanciamiento }})</span>
-
-                    <span>({{atencion.ServicioIngreso }})</span>
-
+                    <template v-if="$vuetify.breakpoint.mdAndUp">
+                        <span class="ml-1 mr-1 mt-1">{{ `${apellidosNombres} - ${atencion.EdadText}` }}</span>
+                        <span class="mr-1 mt-1">({{atencion.TipoFinanciamiento }})</span>
+                        <span class="mt-1">({{atencion.ServicioIngreso }})</span>
+                        
+                    </template>
                     <v-spacer></v-spacer>
-
+                    <HistorialAnato :IdAtencion="atencion.IdAtencion" :Paciente="paciente" ref="HistorialAnato" />
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
                     <ImagenesPaciente :DocPaciente="paciente.NroDocumento" ref="imagenes" />
                 </v-col>
+                <template v-if="$vuetify.breakpoint.smAndDown">
+                    <v-col cols="12" class="d-flex justify-center">
+                        <span>{{ `${apellidosNombres} - ${atencion.EdadText}` }}
+                        ({{atencion.TipoFinanciamiento }})
+                        ({{atencion.ServicioIngreso }})</span>
+                    </v-col>
+                </template>
             </v-row>
         </v-card-subtitle>
 
@@ -98,6 +105,7 @@ import Historial from './../Consulta/Historial.vue'
 import atencion from '../../../../../../Emergencia/Resources/assets/js/store/atencion';
 import Laboratorio from '../../../../../../Emergencia/Resources/assets/js/components/Panel/LaboratorioList.vue';
 import ImagenesPaciente from '@moduleImagenologia/components/ImagenesPaciente.vue'
+import HistorialAnato from '@moduleAnatoPato/components/Resultados/HistorialAnatomiaPatologica.vue'
 
 export default {
     components: {
@@ -105,7 +113,8 @@ export default {
         TriajeCe,
         Historial,
         Laboratorio,
-        ImagenesPaciente
+        ImagenesPaciente,
+        HistorialAnato
     },
     data() {
         return {
@@ -114,11 +123,11 @@ export default {
             group: null,
 
             menus: [
-                { text: 'Filiacíon', path: 'externa.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
+                { text: 'Filiación', path: 'externa.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
                 { text: 'Consulta', path: 'externa.atencion.consulta', icon: 'mdi-clipboard-text-outline' },
                 { text: 'Diagnósticos', path: 'externa.atencion.diagnosticos', icon: 'mdi-loupe' },
                 { text: 'Procedimientos', path: 'externa.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
-                { text: 'Ordenes/Solicitudes', path: 'externa.atencion.ordenes', icon: 'mdi-file-sign' },
+                { text: 'Órdenes/Solicitudes', path: 'externa.atencion.ordenes', icon: 'mdi-file-sign' },
                 { text: 'Odonto', path: 'externa.atencion.odonto', icon: 'mdi-tooth-outline' },
                 { text: 'Egreso', path: 'externa.atencion.egreso', icon: 'mdi-door-open' },
                 // { text: 'Historial', path: 'externa.atencion.historial', icon: 'mdi-history' },

@@ -2,14 +2,14 @@
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <v-icon left :size="20">{{icon}}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3" x-small color="primary"
+            <b class="mt-1">{{ title }}</b>
+            <!-- <v-spacer></v-spacer> -->
+            <v-btn rounded class="ml-1" small icon color="primary"
                 @click="clickCrud('create')"
                 v-if="!readMode && !$route.query.IdSolicitud"
                 :disabled="!itemsLoaded">
             <!--  && !tieneAlta -->
-                <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
+                <v-icon>mdi-plus</v-icon>
             </v-btn>
             <v-btn
                 rounded
@@ -77,7 +77,7 @@
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.Estado == 0" @click="procesarSolicitud(item.IdSolicitud)">
+                                    <v-list-item v-if="item.Estado == 0 && $canItem('ProcesarSolicitud', 'Consultar')" @click="procesarSolicitud(item.IdSolicitud)">
                                         <v-list-item-title class="warning--text">
                                             <v-icon small class="warning--text" left>mdi-arrow-right-top-bold</v-icon>
                                             Procesar

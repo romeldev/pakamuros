@@ -67,7 +67,7 @@ class DatosServiciosResource extends JsonResource
             $pago = $ordenServicioPago->servicioPagos->firstWhere('idProducto', $this->IdProducto);
             $totalPag = $pago->Precio;
         }
-        $precio             = $generaPago == 1 ? $totalPag : $catalagoParticular->PrecioUnitario;
+        $precio             = $generaPago == 1 ? $totalPag : $catalagoParticular->PrecioUnitario ?? null;
         
         if ($generaPago != 1 && $this->ordenServicio->puntoCarga->IdPuntoCarga == PuntoCarga::ADMISION_HOSP) {
             $precio = $precio / 24;

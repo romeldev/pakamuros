@@ -9,36 +9,38 @@
     <v-card :loading="loading">
       <v-card-title>
         <v-icon left v-if="icon">{{ icon }}</v-icon>
-        {{ title }}
-
+        {{ title }} &nbsp;&nbsp;
+        <div style="width: 200px;">
+          <v-text-field
+            v-model="formFiltro.Cuenta"
+            label="N° Cuenta"
+            hide-details="auto" rounded
+            dense outlined append-icon="mdi-magnify"
+            @keyup.enter="getData()" 
+          >
+          </v-text-field>
+        </div>
         <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
+        <v-btn dark fab x-small color="error" @click="close()">
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
-      <v-card-text ref="form">        
+      <v-divider class="ma-0 mb-2"></v-divider>
+      <v-card-text class="pt-3" ref="form">    
         <v-row>
-          <v-col class="d-flex" cols="12" md="3">
+          <!--<v-col class="d-flex" cols="12" md="3">
             <v-card outlined>
               <v-card-subtitle class="d-flex py-2">
-                  <b>Busqueda</b>
+                  <b>Búsqueda</b>
                   <v-spacer></v-spacer>
-                  <!--v-icon small @click="$emit('click:search')">mdi-reload</v-icon-->
+                  <v-icon small @click="$emit('click:search')">mdi-reload</v-icon
               </v-card-subtitle>
               <v-divider class="ma-0"></v-divider>
               <v-card-text class="pa-0">
-                <v-col cols="12" class="pb-0"> 
-                      <v-text-field
-                        v-model="formFiltro.Cuenta"
-                        label="Nro Cuenta"
-                        hide-details="auto"
-                        dense
-                        outlined
-                        @keyup.enter="getData()" 
-                      >
-                      </v-text-field>
+                <v-col cols="12"> 
+                      
                 </v-col>
-                <!--v-col cols="12" class="pb-0"> 
+                <v-col cols="12" class="pb-0"> 
                   <v-text-field
                     v-model="formFiltro.Orden"
                     label="Nro Orden Pago Serv"
@@ -57,29 +59,32 @@
                     outlined 
                   >
                   </v-text-field>
-                </v-col-->
+                </v-col
               </v-card-text>
             </v-card>
           </v-col>
 
-          <!--- sfsd-->
+          - sfsd-->
 
-          <v-col cols="12" md="9" class="pl-0">
+          <v-col cols="12">
             <v-card outlined>
-              <v-card-subtitle class="d-flex align-center py-2">
+              <v-card-subtitle class="d-flex py-2">
                   <b>Datos del Paciente</b>
+                    
+                  <!--v-spacer></v-spacer-->
+              </v-card-subtitle>
+              <v-divider class="ma-0"></v-divider>
+              <v-card-text>
+                <v-row dense>
+                  <v-col cols="12">
                     <v-select hide-details dense outlined
                         label="Atenciones"
                         :items="data.atenciones"
                         v-model="cuentaAtencion"
                         @change="selectAtencion"
                     ></v-select>
-                  <!--v-spacer></v-spacer-->
-              </v-card-subtitle>
-              <v-divider class="mb-3 mt-0"></v-divider>
-              <v-card-text class="pa-0">
-                <v-row class="mx-1">
-                  <v-col cols="12" md="6" class="pr-0 pb-0 pl-1"> 
+                  </v-col>
+                  <v-col cols="12" sm="8" md="6"> 
                       <v-text-field
                         v-model="form.Paciente"
                         label="Nombres"
@@ -90,10 +95,10 @@
                       >
                       </v-text-field>
                   </v-col>
-                  <v-col cols="12" sm="2" class="pr-0 pb-0">
+                  <v-col cols="4" sm="4" md="3">
                     <v-text-field
                         v-model="form.Archivo"
-                        label="Nro Archivo"
+                        label="N° Archivo"
                         hide-details="auto"
                         dense
                         outlined
@@ -101,7 +106,7 @@
                       >
                       </v-text-field>
                   </v-col>
-                  <v-col cols="12" sm="4" class="pb-0" >
+                  <v-col cols="8" sm="4" md="3">
                     <v-text-field v-model="form.FechaIngreso"
                       value-format="yyyy-MM-dd" 
                       format="dd/MM/yyyy" 
@@ -112,7 +117,7 @@
                       >
                     </v-text-field>
                   </v-col>
-                  <v-col cols="12" sm="2" class="pr-0 pb-0 pl-1">
+                  <!-- <v-col cols="12" sm="2">
                     <v-text-field
                         v-model="form.Cuenta"
                         label="Cuenta"
@@ -122,8 +127,8 @@
                         readonly
                       >
                       </v-text-field>
-                  </v-col>
-                  <v-col cols="12" md="6" class="pr-0 pb-0"> 
+                  </v-col> -->
+                  <v-col cols="12" sm="8" md="6"> 
                       <v-text-field
                         v-model="form.CuentaInfo"
                         label="Información"
@@ -134,18 +139,30 @@
                       >
                       </v-text-field>
                   </v-col>
-                  <v-col cols="12" sm="4" class="pb-0">
+                  <v-col cols="6" sm="6" md="6">
                     <v-text-field v-model="form.FechaAperturaCuenta"
                       value-format="yyyy-MM-dd" 
                       format="dd/MM/yyyy" 
-                      label="Fecha Apertura Cta" 
+                      label="Fecha Apertura Cuenta" 
                       hide-details dense
                       outlined
                       readonly
                       >
                     </v-text-field>
                   </v-col>
-                  <v-col cols="12" md="8" class="pb-0 pr-0 pl-1"> 
+                  
+                  <v-col cols="6" sm="6" md="4">
+                    <v-text-field v-model="form.FechaEgreso"
+                      value-format="yyyy-MM-dd" 
+                      format="dd/MM/yyyy" 
+                      label="Fecha Alta Médica" 
+                      hide-details dense
+                      outlined
+                      readonly
+                      >
+                    </v-text-field>
+                  </v-col>
+                  <v-col cols="12" sm="8" md="8"> 
                     <v-text-field
                     v-model="form.ServicioEgreso"
                     label="Servicio Egreso"
@@ -156,30 +173,7 @@
                     >
                     </v-text-field>
                   </v-col>
-                  <v-col cols="12" sm="4" class="pb-0">
-                    <v-text-field v-model="form.FechaEgreso"
-                      value-format="yyyy-MM-dd" 
-                      format="dd/MM/yyyy" 
-                      label="Fecha Alta Med." 
-                      hide-details dense
-                      outlined
-                      readonly
-                      >
-                    </v-text-field>
-                  </v-col>
-                  <v-col cols="12" md="8" class="pb-0 pr-0 pl-1"> 
-                    <v-text-field
-                      v-model="form.DxEgreso"
-                      label="Diagnóstico Egreso"
-                      hide-details="auto"
-                      dense
-                      outlined
-                      readonly
-                    >
-                    </v-text-field>
-                  </v-col>
-                  
-                  <v-col cols="12" sm="4" class="pb-0">
+                  <v-col cols="12" sm="4" md="4">
                     <v-text-field v-model="form.FechaEgresoAdministrativo"
                       value-format="yyyy-MM-dd" 
                       format="dd/MM/yyyy" 
@@ -190,8 +184,19 @@
                       >
                     </v-text-field>
                   </v-col>
+                  <v-col cols="12" sm="12" md="8"> 
+                    <v-text-field
+                      v-model="form.DxEgreso"
+                      label="Diagnóstico Egreso"
+                      hide-details="auto"
+                      dense
+                      outlined
+                      readonly
+                    >
+                    </v-text-field>
+                  </v-col>
 
-                  <v-col cols="12" md="12" class="mb-4 pl-1"> 
+                  <v-col cols="12"> 
                     <v-text-field
                       v-model="form.Domicilio"
                       label="Domicilio"
@@ -211,9 +216,9 @@
         </v-row>
         <v-row>
           <v-col cols="12" md="12">
-            <v-tabs
+            <v-tabs outlined
                 background-color="primary"
-                dark
+                dark rounded
                 v-model="tab"
                 align-tabs="center"
                 >
@@ -224,8 +229,8 @@
                 <!--v-tab>Reembolso</v-tab>
                 <v-tab>Farmacia-Donaciones</v-tab-->
             </v-tabs>
-            <v-tabs-items v-model="tab" v-if="cabecera">
-                <v-tab-item class="mb-2">
+            <v-tabs-items v-model="tab" v-if="cabecera" outlined>
+                <v-tab-item>
                   <Servicios :ordenes="data.servicio" 
                               :cabecera="cabecera" />
                 </v-tab-item>

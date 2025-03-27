@@ -370,7 +370,7 @@
                         v-model="form.Estado"
                         :items="estados"
                         label="Estado"
-                        :readonly="action !== 'edit'"
+                        readonly
                         :error="form.errors.has('Estado')"
                         :error-messages="form.errors.get('Estado')"
                         outlined  dense hide-details

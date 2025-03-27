@@ -4,13 +4,13 @@
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
         </v-card-subtitle>
-        <!-- <v-divider class="ma-0"></v-divider> -->
+        <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row>
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="12" md="6">
                     <v-row>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
+                            <v-textarea dense outlined rows="2" auto-grow
                                 label="Quirúrgicos"
                                 v-model="form.Antecedentes.Quirurgicos"
                                 hide-details="auto"
@@ -20,7 +20,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
+                            <v-textarea dense outlined rows="2" auto-grow
                                 label="Patológicos"
                                 v-model="form.Antecedentes.Patologicos"
                                 hide-details="auto"
@@ -30,7 +30,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
+                            <v-textarea dense outlined rows="2" auto-grow
                                 label="Obstétricos"
                                 v-model="form.Antecedentes.Obstetricos"
                                 hide-details="auto"
@@ -41,11 +41,11 @@
                         </v-col>
                      </v-row>
                 </v-col>
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="12" md="6">
                     <v-row>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
-                                label="Alergicos"
+                            <v-textarea dense outlined rows="2" auto-grow
+                                label="Alérgicos"
                                 v-model="form.Antecedentes.Alergicos"
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Alergicos')"
@@ -54,7 +54,7 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
+                            <v-textarea dense outlined rows="2" auto-grow
                                 label="Familiares"
                                 v-model="form.Antecedentes.Familiares"
                                 hide-details="auto"
@@ -64,8 +64,8 @@
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
-                                label="Antecedentes.Otros"
+                            <v-textarea dense outlined rows="2" auto-grow
+                                label="Antecedentes Otros"
                                 v-model="form.Antecedentes.Otros"
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Otros')"

@@ -1,57 +1,52 @@
 <template>
     <v-card outlined>
-        <v-row dense no-gutters class="m-2">
-            <v-col cols="6">
+        <v-row dense class="m-2">
+            <v-col cols="12" sm="12" md="6">
                 <v-row dense justify="space-between">
-                    <v-col cols="12">
-                        <v-row dense no-gutters>
-                            <v-col cols="auto">
-                                <v-autocomplete v-model="condicion" :items="condiciones" :readonly="readonly"
-                                    label="Condición dental" hide-details dense clearable outlined full-width>
-                                </v-autocomplete>
-                            </v-col>
-                            <v-col cols="auto" v-if="tieneEstado">
-                                <v-checkbox dense outlined class="custom-checkbox" checked
-                                    :label="estado ? 'BUEN ESTADO' : 'MAL ESTADO'" v-model="estado" hide-details="auto">
-                                </v-checkbox>
-                            </v-col>
-                            <v-spacer />
-                            <v-col cols="auto">
-                                <v-btn color="error" rounded small @click="openGlosario()" outlined>
-                                    <v-icon>mdi-file-document</v-icon>GLOSARIO</v-btn>
-                            </v-col>
-                            <v-col cols="auto">
-                                <v-btn rounded small @click="openHistorial()"> <v-icon>mdi-history</v-icon>
-                                    HISTORIAL</v-btn>
-                            </v-col>
-                        </v-row>
+                    <v-col cols="6" sm="4" md="4">
+                        <v-autocomplete v-model="condicion" :items="condiciones" :readonly="readonly"
+                            label="Condición dental" hide-details dense clearable outlined>
+                        </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" class="mt-3">
+                    <v-col v-if="tieneEstado" cols="6" sm="4" md="3">
+                        <v-checkbox dense outlined class="custom-checkbox" checked
+                            :label="estado ? 'BUEN ESTADO' : 'MAL ESTADO'" v-model="estado" hide-details="auto">
+                        </v-checkbox>
+                    </v-col>
+                    <v-col cols="12" sm="4" md="5" class="d-flex justify-end">
+                        <v-spacer></v-spacer>
+                        <v-btn class="mr-2" color="error" small @click="openGlosario()" dark>
+                            <v-icon size="20">mdi-file-document</v-icon>GLOSARIO</v-btn>
+                        <v-btn small @click="openHistorial()"> <v-icon>mdi-history</v-icon>
+                            HISTORIAL
+                        </v-btn>
+                    </v-col>
+                    <v-col cols="12" class="mt-2">
                         <Odontograma :readonly="readonly" :openModal="isNull(condicion)" :dientesIni="DientesIni"
                             @updated="updateDientesIniciales" @dienteSelected="dienteSelected" />
                     </v-col>
                 </v-row>
             </v-col>
-            <v-col cols="6">
+            <v-col cols="12" sm="12" md="6">
                 <v-row dense>
-                    <v-col cols="2">
+                    <v-col cols="4" sm="4" md="4">
                         <v-text-field dense outlined label="Cariados" v-model="form.Cariados" hide-details="auto"
-                            :error-messages="form.errors.get('Cariados')" :readonly="readonly">
+                            :error-messages="form.errors.get('Cariados')" :readonly="readonly" :clearable="!readonly">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="2">
+                    <v-col cols="4" sm="4" md="4">
                         <v-text-field dense outlined label="Perdidos" v-model="form.Perdidos" hide-details="auto"
-                            :error-messages="form.errors.get('Perdidos')" :readonly="readonly">
+                            :error-messages="form.errors.get('Perdidos')" :readonly="readonly" :clearable="!readonly">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="2">
+                    <v-col cols="4" sm="4" md="4">
                         <v-text-field dense outlined label="Por extraer" v-model="form.Extraer" hide-details="auto"
-                            :error-messages="form.errors.get('Extraer')" :readonly="readonly">
+                            :error-messages="form.errors.get('Extraer')" :readonly="readonly" :clearable="!readonly">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="2">
+                    <v-col cols="4" sm="4" md="4">
                         <v-text-field dense outlined label="Obturados" v-model="form.Obturados" hide-details="auto"
-                            :error-messages="form.errors.get('Obturados')" :readonly="readonly">
+                            :error-messages="form.errors.get('Obturados')" :readonly="readonly" :clearable="!readonly">
                         </v-text-field>
                     </v-col>
                     <!-- <v-col cols="2">
@@ -59,38 +54,38 @@
                             :error-messages="form.errors.get('CPOD_CEOD')" :readonly="readonly">
                         </v-text-field>
                     </v-col> -->
-                    <v-col cols="4">
+                    <v-col cols="8" sm="8" md="8">
                         <v-select label="Tipo Oclusión" hide-details="auto" dense outlined :readonly="readonly"
                             v-model="form.OclusionId" :items="meta['oclusiones'] || []" :loading="form.busy"
-                            :error-messages="form.errors.get('OclusionId')">
+                            :error-messages="form.errors.get('OclusionId')" :clearable="!readonly">
                         </v-select>
                     </v-col>
-                    <v-col cols="6">
+                    <v-col cols="12" sm="6">
                         <v-select label="Experiencia de caries" hide-details="auto" dense outlined :readonly="readonly"
                             v-model="form.ExpCariesId" :items="meta['experienciasCaries'] || []" :loading="form.busy"
-                            :error-messages="form.errors.get('ExpCariesId')">
+                            :error-messages="form.errors.get('ExpCariesId')" :clearable="!readonly">
                         </v-select>
                     </v-col>
-                    <v-col cols="6">
-                        <v-select label="Consumo de azúcares" hide-details="auto" dense outlined
+                    <v-col cols="12" sm="6">
+                        <v-select label="Consumo de azúcares" hide-details="auto" dense outlined :clearable="!readonly"
                             v-model="form.ConsAzucarId" :readonly="readonly" :items="meta['consumosAzucar'] || []"
                             :loading="form.busy" :error-messages="form.errors.get('ConsAzucarId')">
                         </v-select>
                     </v-col>
-                    <v-col cols="6">
-                        <v-select label="Estado de Higiene(IHO-s)" hide-details="auto" dense outlined
+                    <v-col cols="12" sm="6">
+                        <v-select label="Estado de Higiene(IHO-s)" hide-details="auto" dense outlined :clearable="!readonly"
                             :readonly="readonly" v-model="form.EstadoHigieneId" :items="meta['estadosHigiene'] || []"
                             :loading="form.busy" :error-messages="form.errors.get('EstadoHigieneId')">
                         </v-select>
                     </v-col>
-                    <v-col cols="6">
-                        <v-select label="Riesgo de Caries" hide-details="auto" dense outlined
+                    <v-col cols="12" sm="6">
+                        <v-select label="Riesgo de Caries" hide-details="auto" dense outlined :clearable="!readonly"
                             v-model="form.NivelRiesgoId" :readonly="readonly" :items="meta['riesgosCaries'] || []"
                             :loading="form.busy" :error-messages="form.errors.get('NivelRiesgoId')">
                         </v-select>
                     </v-col>
                     <v-col cols="12">
-                        <v-textarea dense outlined label="Observaciones" v-model="form.Observaciones"
+                        <v-textarea dense outlined label="Observaciones" v-model="form.Observaciones" auto-grow :clearable="!readonly"
                             hide-details="auto" :error-messages="form.errors.get('Observaciones')" :readonly="readonly"
                             rows="2">
                         </v-textarea>
@@ -113,7 +108,7 @@
         </v-row>
         <v-card-actions>
             <v-btn color="error" @click="openPrint()" :disabled="isNull(form.id)">
-                <v-icon left large>mdi-file-pdf-box</v-icon>
+                <v-icon left size="28">mdi-file-pdf-box</v-icon>
                 FORMATO
             </v-btn>
             <v-spacer></v-spacer>

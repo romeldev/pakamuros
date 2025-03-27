@@ -11,6 +11,7 @@
              && !tieneAlta
                 <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
             </v-btn>-->
+            <HistorialAnato :IdAtencion="IdAtencion" :Atencion="Atencion" ref="HistorialAnato"/>
             <Historial :IdAtencion="IdAtencion" :Atencion="Atencion" ref="Historial"/>
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
@@ -90,6 +91,7 @@
 </template>
 
 <script>
+import HistorialAnato from './HistorialAnatomiaPatologica.vue'
 import Historial from './HistorialSolicitudes.vue'
 import { EventBus } from '../../Eventos/eventBus.js';
 import BtnFormato from '../Atencion/BtnFormato.vue';
@@ -104,6 +106,7 @@ export default {
     components: {
         BtnFormato,
         Historial,
+        HistorialAnato,
     },
     data() {
         return {
