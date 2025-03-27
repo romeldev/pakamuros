@@ -34,10 +34,18 @@ class SeguimientoController extends Controller
                                 ->where('IdPaciente',$paciente->IdPaciente)
                                 ->where('idEstadoAtencion','<>',EstadoAtencion::ANULADO)
                                 // ->whereDate('FechaIngreso', '<=', now()->format('Y-m-d')) // 2025-03-24
-                                ->orderBy('FechaIngreso','desc')
-                                ->orderBy('HoraIngreso','desc')
-                                ->get();
+                                ->orderBy('IdCuentaAtencion','desc')
+                                // ->orderBy('HoraIngreso','desc')
+                                // ->limit(20)
+                                // ->get();
+                                ->paginate($request->itemsPerPage?? 10);
             $data['Atenciones'] = SeguimientoAtencionResource::collection($atenciones);
+            $data['meta'] = [
+                'total' => $atenciones->total(),
+                'per_page' => $atenciones->perPage(),
+                'current_page' => $atenciones->currentPage(),
+                'last_page' => $atenciones->lastPage(),
+            ];
         }
         
         return response()->json($data);

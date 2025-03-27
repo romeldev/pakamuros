@@ -8,7 +8,10 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use Awobaz\Compoships\Compoships;
 use Modules\Common\Models\Interconsulta;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\Emergencia\Models\EvolucionFuncionBiologica;
 use Modules\Emergencia\Models\EvolucionIndicacion;
+use Modules\Emergencia\Models\FbValor;
+use Modules\Emergencia\Models\FuncionBiologica;
 use Modules\Enfermeria\Models\SignoVital;
 
 class Evolucion extends ModelBase {
@@ -52,6 +55,9 @@ class Evolucion extends ModelBase {
         'Extras',
         'GeneraEnfermedadActual',
         'SeHospitaliza',
+
+        'EstadoEvolucion',
+        'Pronostico',
     ];
 
     protected $casts = [
@@ -214,6 +220,25 @@ class Evolucion extends ModelBase {
         return $this->hasMany(AtencionProcedimiento::class, 'IdEvolucion', 'IdEvolucion');
     }
 
+    public function evolucionFuncionBiologica()
+    {
+        return $this->hasMany(EvolucionFuncionBiologica::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
+    public function getFuncionesBiologicasAttribute(){
+        return $this->EvolucionFuncionBiologica->groupBy('IdFuncionBiologica')->mapWithKeys(function ($items, $key) {
+            return [
+                $key => $items->map(function ($item) {
+                    return (Object)[
+                        'IdFuncionBiologica' => $item->IdFuncionBiologica ?? null,
+                        'IdFbValor' => $item->IdFbValor ?? null,
+                        'Resultado' => $item->Resultado ?? null,
+                        'Categoria' => $item->FbValor->Categoria->Descripcion ?? null
+                    ];
+                })->values()
+            ];
+        });
+    }
 
     public function saveData($request)
     {
@@ -290,6 +315,9 @@ class Evolucion extends ModelBase {
 
         $this->IdSignoVital = $request->IdSignoVital;
 
+        $this->EstadoEvolucion = $request->EstadoEvolucion;
+        $this->Pronostico = $request->Pronostico;
+
 
         // Datos extras
         $extras = $this->Extras;
@@ -308,6 +336,7 @@ class Evolucion extends ModelBase {
         // sincronizar con la el modelo de atencion de emergencia
         $this->syncAtencionEmergencia();
         // dd('evolucion', $this->toArray());
+        $this->saveFuncionesBiologicas($request->FuncionesBiologicas);
         return $this;
     }
 
@@ -446,5 +475,27 @@ class Evolucion extends ModelBase {
             'status' => true,
             'message' => 'Evolucion eliminada'
         ];
+    }
+
+    public function saveFuncionesBiologicas($funciones)
+    {
+        $this->evolucionFuncionBiologica()->delete();
+        foreach ($funciones as $key => $values) {
+            if(!is_array($values)) $values = [$values];
+            $fn = $key;
+            foreach ($values as $key => $value) {
+                if(!$value) continue;
+                $funcion = FuncionBiologica::where('Value',$fn)->first();
+                $valor = $funcion->TieneValores ? FbValor::find($value) : null;
+                EvolucionFuncionBiologica::create([
+                    'IdEvolucion' => $this->IdEvolucion,
+                    'IdFuncionBiologica' => $funcion->Id,
+                    'IdFbValor' => $funcion->TieneValores ?  $valor->Id : null,
+                    'Resultado' => $funcion->TieneValores ? $valor->Descripcion : $value,
+                ]); 
+            }
+           
+        }
+
     }
 }

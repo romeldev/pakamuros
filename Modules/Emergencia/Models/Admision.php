@@ -91,6 +91,14 @@ class Admision extends Atencion
         $edad = Paciente::calcularEdad($paciente->FechaNacimiento, $atencion->FechaHoraIngreso);
         $atencion->IdTipoEdad = $edad['TipoEdad'];
         $atencion->Edad = $edad['Edad'];
+        
+        // CARGO DATOS DE REFERENCIA
+        $atencion->DatosAdicionales->IdEstablecimientoOrigen = $atencionOrigen->DatosAdicionales->IdEstablecimientoOrigen;
+        $atencion->DatosAdicionales->IdEstablecimientoNoMinsaOrigen = $atencionOrigen->DatosAdicionales->IdEstablecimientoNoMinsaOrigen;
+        $atencion->DatosAdicionales->NroReferenciaOrigen = $atencionOrigen->DatosAdicionales->NroReferenciaOrigen;
+        $atencion->DatosAdicionales->IdReferenciaOrigen = $atencionOrigen->DatosAdicionales->IdReferenciaOrigen;
+        $atencion->DatosAdicionales->FechaReferencia = $atencionOrigen->DatosAdicionales->FechaReferencia;
+        $atencion->DatosAdicionales->IdTipoReferenciaOrigen = $atencionOrigen->DatosAdicionales->IdTipoReferenciaOrigen;
 
 
         return $atencion;

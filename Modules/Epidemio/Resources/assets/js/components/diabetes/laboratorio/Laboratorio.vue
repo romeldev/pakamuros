@@ -127,7 +127,7 @@ export default {
                 this.busy = true
                 let params = this.data;
                 const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/laboratorio`, params)
-                this.data.fill(data);
+                this.data._fill(data);
                 this.$toast('success', 'Datos de consulta guardados!')
                 this.$emit('success', this.data)
                 this.resetDataOriginal()
@@ -146,7 +146,7 @@ export default {
                 let params = { service: 'diabetesLaboratorioByCuenta' }
                 params.params = { IdCuenta: this.idCuenta }
                 const { data } = await this.$fetchCommon('/epidemio/common', params);
-                this.data.fill(data);
+                this.data._fill(data);
             } catch (error) {
                 this.$toast2('error', error)
             } finally {

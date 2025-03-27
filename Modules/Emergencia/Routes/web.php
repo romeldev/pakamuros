@@ -179,4 +179,8 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
     Route::apiResource('/evolucion-indicaciones', 'EvolucionIndicacionController')
         ->parameters(['evolucion-indicaciones' => 'evolucionIndicacion'])
         ->only(['store', 'update', 'destroy']);
+
+    Route::apiResource('/evolucion-funcion-biologica', 'EvolucionFuncionBiologicaController')
+            ->parameters(['evolucion-funcion-biologica' => 'evolucionFuncionBiologica']);
+
 });
