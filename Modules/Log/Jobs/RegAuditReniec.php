@@ -11,6 +11,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Log;
 use Modules\Common\Models\AuditoriaReniec;
+use Modules\Log\Events\NewExternalRequestApi;
 use Modules\Log\Models\ExternalApiStat;
 
 class RegAuditReniec implements ShouldQueue
@@ -55,10 +56,7 @@ class RegAuditReniec implements ShouldQueue
     public function handle()
     {
         try {
-
-            Log::info("consulta reniec!");
-
-            ExternalApiStat::create([
+            $stat = ExternalApiStat::create([
                 'service_name' => 'reniec',
                 'query_type' => 'search_document',
                 'document_number' => $this->number,
@@ -92,6 +90,8 @@ class RegAuditReniec implements ShouldQueue
                 'Payload' => $this->payload,
                 'FechaHoraConsulta'  => Carbon::parse($this->requested_at),
             ]);
+
+
         } catch (\Throwable $e) {
             Log::error('RegAudit', ['error' => $e->getMessage()]);
         }

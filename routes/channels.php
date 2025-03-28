@@ -80,7 +80,10 @@ Broadcast::channel('epidemio', function ($user) {
     }
 });
 
-
 Broadcast::channel('signature.{id}', function ($user, $id) {
     return (int) $user->id === (int) $id;
+});
+
+Broadcast::channel('log', function ($user) {
+    return auth()->check();
 });

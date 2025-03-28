@@ -205,7 +205,7 @@ class SearchController extends Controller
 
     public function consultaReniec(ConsultaReniecRequest $request)
     {
-        $data = app(ReniecService::class)->search->search($request->NroDocumento);
+        $data = app(ReniecService::class)->search($request->NroDocumento);
 
         if($data['success']===false) {
             return response()->json(['data' => null]);

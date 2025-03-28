@@ -2,78 +2,99 @@
 
 namespace Modules\Log\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Log\Models\ExternalApiStat;
 
 class LogController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+
+    public function externalApiStats(Request $request)
     {
-        return view('log::index');
+        $type = 'hour';
+        $firstDate = now()->subDay(0)->startOfDay();
+        $lastDate = now()->subDay(0);
+
+        $serviceNames = ExternalApiStat::select('service_name')->distinct()->pluck('service_name');
+
+        $allResults = ExternalApiStat::whereDate('requested_at', $firstDate->format('Y-m-d'))->get();
+
+        $stats = [];
+
+
+        // build labels
+        $labels = [];
+        $current = $firstDate->copy();
+        while ($current->lessThanOrEqualTo($lastDate)) {
+
+            $dt = $current->copy()->startOfHour(); // type = hour
+            $labels[] = [
+                'dt' => $dt,
+                'text' => $dt->format('H:i'),
+            ];
+            $current->addHour(); // type = hour
+        }
+        // dd($labels);
+
+        // build datasets
+        $services = [];
+        foreach ($serviceNames as $serviceName) {
+            $serviceResults = $allResults->where('service_name', $serviceName);
+            $current = $firstDate->copy();
+
+            $serviceRecords = [];
+
+            foreach($labels as $label) {
+                $serviceRecords[] = $serviceResults->sum(function ($result) use ($label) {
+                    return $result->requested_at->isSameHour($label['dt']) ? 1 : 0; // isSameHour when type = hour
+                });
+            }
+            $services[] = [
+                'name' => $serviceName,
+                'records' => $serviceRecords,
+            ];
+        }
+
+        return response()->json([
+            'labels' => $labels,
+            'services' => $services,
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('log::create');
-    }
+    // public function externalApiStats(Request $request)
+    // {
+    //     $firstDate = now()->startOfDay();
+    //     $lastDate = now();
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+    //     $results = ExternalApiStat::whereDate('requested_at', $firstDate->format('Y-m-d'))
+    //         ->where('service_name', 'reniec')
+    //         ->get();
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('log::show');
-    }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('log::edit');
-    }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+    //     $hours = [];
+    //     $requests = [];
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
-    }
+    //     $lastResult = $results->last();
+
+    //     if ($lastResult) {
+
+    //         $current = $firstDate->copy();
+
+    //         while ($current->lessThanOrEqualTo($lastDate)) {
+    //             $hours[] = $current->format('H:00');
+    //             $requests[] = $results->sum(function ($result) use ($current) {
+    //                 return $result->requested_at->isSameHour($current) ? 1 : 0;
+    //             });
+    //             $current->addHour();
+    //         }
+    //     }
+
+    //     return response()->json([
+    //         'hours' => $hours,
+    //         'requests' => $requests,
+    //     ]);
+    // }
 }

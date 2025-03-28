@@ -13,6 +13,6 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::middleware('auth:api')->get('/log', function (Request $request) {
-    return $request->user();
+Route::prefix('log')->middleware('auth')->group(function () {
+    Route::get('external-api-stats', 'LogController@externalApiStats');
 });

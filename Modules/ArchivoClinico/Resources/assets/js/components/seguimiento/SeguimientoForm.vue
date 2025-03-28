@@ -174,8 +174,9 @@
                             <v-card-text>
                                 <v-row>
                                     <v-col cols="12" class="mb-2">
-                                        <v-data-table v-if="atenciones.length>0" :headers="headersAtenciones" :items="atenciones" class="elevation-2 rounded"
-                                            :items-per-page="10" density="compact" disable-sort >
+                                        <v-data-table v-if="atenciones.length>0" :headers="headersAtenciones" 
+                                            :items="atenciones" class="elevation-2 rounded" disable-filtering :loading="loading"
+                                            disable-pagination hide-default-footer density="compact" disable-sort >
 
                                             <template v-slot:[`item.DiagnosticoIngreso`]="{ item }" >
                                                 <template v-if="item.DiagnosticoIngreso.length > 0" >
@@ -213,6 +214,23 @@
                                                 </template>
                                             </template>
                                         </v-data-table>
+                                    </v-col>
+                                    <v-col cols="12" sm="2" md="2">
+                                        <v-select dense outlined
+                                            v-model="itemsPerPage"
+                                            :items="[10, 15, 25, 50]"
+                                            label="Ítems por página"
+                                            hide-details="auto"
+                                            @change="getData()"
+                                        ></v-select>
+                                    </v-col>
+                                    <v-col cols="12" sm="10" md="10">
+                                        <v-pagination
+                                            v-model="page"
+                                            :length="pageCount"
+                                            total-visible="7"
+                                            @input="getData(false)"
+                                        ></v-pagination>
                                     </v-col> 
                                 </v-row>
                             </v-card-text>
@@ -360,6 +378,9 @@ export default {
             ],
 
             atenciones: [],
+            itemsPerPage: 10,
+            pageCount: 0,
+            page: 1,
 
         };
     },
@@ -445,27 +466,44 @@ computed: {
         return true;
     },
 
-    async getData(){
-
+    async getData(resetPage = true) {
+        if (resetPage) this.page = 1;
         try {
-            this.clear()
-            this.loading = true
+            this.loading = true;
+            this.clear(); // Si realmente necesitas limpiar antes de cargar
+            
             const params = {
-                ...this.form.data()
+                ...this.form.data(),
+                itemsPerPage: this.itemsPerPage,
+                page: this.page,
             };
-            const {data} = await this.form.get('/archivoclinico/seguimiento',{ params })
-            if(data.Paciente){
+
+            // Usar axios directamente como en CajaCaja
+            const { data } = await axios.get('/archivoclinico/seguimiento', { params });
+
+            // Estructura de respuesta consistente
+            if (data.Paciente) {
                 this.Paciente = data.Paciente
                 this.atenciones = data.Atenciones
-            }else{
-                this.$toast('info',`Sin resultados`)
-                //this.clear()
-            } 
-            
-            
+                
+                // Manejo de paginación como en CajaCaja
+                this.pageCount = data.Atenciones?.length === 0 ? 0 : (data.meta?.last_page || 1);
+                
+                // Si no hay resultados pero la estructura es diferente
+                if (data.Atenciones?.length === 0) {
+                    this.$toast('info', 'Sin resultados');
+                }
+            } else {
+                this.$toast('info', 'Sin resultados');
+                this.Paciente = null;
+                this.atenciones = [];
+                this.pageCount = 0;
+            }
         } catch (error) {
-            this.$toast('error',error)
-        } finally{
+            // Manejo de error consistente
+            const errorMessage = error.response?.data?.message || error.message;
+            this.$toast('error', errorMessage);
+        } finally {
             this.loading = false;
         }
     }
