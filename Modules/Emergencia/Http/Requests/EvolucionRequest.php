@@ -93,6 +93,12 @@ class EvolucionRequest extends FormRequest
     {
         return [
             'ExamenFisico.required' => 'Debe ingresar al menos dos items del examen fisico.',
+
+            'FuncionesBiologicas.Apetito.required' => 'El campo apetito es obligatorio.',
+            'FuncionesBiologicas.Sed.required' => 'El campo sed es obligatorio.',
+            'FuncionesBiologicas.Orina.required' => 'El campo orina es obligatorio.',
+            'FuncionesBiologicas.Deposicion.required' => 'El campo deposición es obligatorio.',
+            'FuncionesBiologicas.Suenio.required' => 'El campo sueño es obligatorio.',
         ];
     }
 }
