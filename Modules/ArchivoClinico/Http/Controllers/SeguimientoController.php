@@ -34,8 +34,9 @@ class SeguimientoController extends Controller
                                 ->where('IdPaciente',$paciente->IdPaciente)
                                 ->where('idEstadoAtencion','<>',EstadoAtencion::ANULADO)
                                 // ->whereDate('FechaIngreso', '<=', now()->format('Y-m-d')) // 2025-03-24
-                                ->orderBy('IdCuentaAtencion','desc')
-                                // ->orderBy('HoraIngreso','desc')
+                                // ->orderBy('IdCuentaAtencion','desc')
+                                ->orderBy('FechaIngreso','desc')
+                                ->orderBy('HoraIngreso','desc')
                                 // ->limit(20)
                                 // ->get();
                                 ->paginate($request->itemsPerPage?? 10);
