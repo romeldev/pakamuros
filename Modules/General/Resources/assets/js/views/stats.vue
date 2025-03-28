@@ -1,13 +1,13 @@
 <template>
     <v-row class="ma-3">
-        <v-col cols="12" sm="6" md="4">
+        <v-col cols="12">
             <ConsultaReniec />
         </v-col>
     </v-row>
 </template>
 
 <script>
-import ConsultaReniec from '../components/Stat/ConsultaReniec.vue';
+import ConsultaReniec from '../components/Stat/ExternalRequestApi.vue';
 export default {
     components: {
         ConsultaReniec

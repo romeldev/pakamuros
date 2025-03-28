@@ -2,16 +2,6 @@ require('./bootstrap');
 
 window.Vue = require('vue');
 
-
-import PrimeVue from 'primevue/config'
-
-// Importar CSS base
-import 'primevue/resources/themes/saga-blue/theme.css'     // o cualquier otro tema
-import 'primevue/resources/primevue.min.css'
-import 'primeicons/primeicons.css'
-
-Vue.use(PrimeVue)
-
 import './mixin'
 
 const files = require.context('./components/common', true, /\.vue$/i)

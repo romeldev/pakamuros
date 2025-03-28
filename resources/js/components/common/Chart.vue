@@ -1,14 +1,18 @@
 <template>
     <div>
-        <canvas ref="myChart"></canvas>
+        <canvas ref="myChart" ></canvas>
     </div>
 </template>
 
 <script>
-// import Chart from 'chart.js'
+import Chart from 'chart.js'
 
 export default {
     name: 'MyChart',
+
+    components: {
+        Chart,
+    },
 
     props: {
         chartData: {
@@ -31,14 +35,14 @@ export default {
     },
 
     mounted() {
-        // this.$nextTick(() => {
-        //     const ctx = this.$refs.myChart.getContext('2d')
-        //     this.chart = new Chart(ctx, {
-        //         type: this.type,
-        //         options: this.chartOptions,
-        //         data: this.chartData,
-        //     })
-        // })
+        this.$nextTick(() => {
+            const ctx = this.$refs.myChart.getContext('2d')
+            this.chart = new Chart(ctx, {
+                type: this.type,
+                options: this.chartOptions,
+                data: this.chartData,
+            })
+        })
     },
 
     watch: {

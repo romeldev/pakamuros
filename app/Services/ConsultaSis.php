@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Auditoria;
 use Carbon\Carbon;
 
 use Illuminate\Support\Facades\Http;
+use Modules\Log\Models\ExternalApiStat;
 
 class ConsultaSis {
 
@@ -120,29 +121,55 @@ class ConsultaSis {
             'content-type' => 'text/xml; charset=utf-8',
             "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
         ];
-        
+
         try {
             $response = $this->fetch($this->url, $body, $headers);
             $httpCode = $response['status'];
-            
+
             Auditoria::AgregarV(auth()->id(), Auditoria::CONSULTAR, 2, 'CONSULTA_SIS', NULL, deviceName(), $nroDocumento);
 
             if($httpCode===200){
                 $xml = $response['data'];
                 $xml = str_replace('soap:', '', $xml);
                 $xml = simplexml_load_string($xml);
-    
+
                 $data = (array) $xml->Body->ConsultarAfiliadoFuaEResponse->ConsultarAfiliadoFuaEResult?? null;
 
                 $dataCode = $data['IdError'];
-    
+                $dataResult = $data['Resultado'];
+
                 if($dataCode==='0') {
                     $res['success'] = true;
                     $res['data'] = $data;
-                    $res['message'] = $data['Resultado'];
+                    $res['message'] = $dataResult;
                 }else {
-                    $res['message'] = $data['Resultado'];
+                    $res['message'] = $dataResult;
                 }
+
+                // registrar el consulmo de la api (independientemente de si se encuentra o no el registro)
+                $wasSuccessful = $dataCode === '0' ? true : false;
+
+                $number = trim($nroDocumento)!=='' ? $nroDocumento : $tipoFormato.'-'.$nroContrato;
+
+                ExternalApiStat::create([
+                    'service_name' => 'sis',
+                    'query_type' => 'search_affiliation',
+                    'document_number' => $number,
+                    'search_params' => [
+                        'opcion' => $opcion,
+                        'tipoDocumento' => $tipoDocumento,
+                        'nroDocumento' => $nroDocumento,
+                        'disa' => $disa,
+                        'tipoFormato' => $tipoFormato,
+                        'nroContrato' => $nroContrato,
+                        'correlativo' => $correlativo,
+                    ],
+                    'was_successful' => $wasSuccessful,
+                    'response_code' => $dataCode,
+                    'error_message' => $wasSuccessful ? null : $dataResult,
+                    'requested_at' => now(),
+                ]);
+
             }else {
 				$res['message'] = "Error: HTTP_CODE ({$httpCode})";
             }
@@ -152,6 +179,7 @@ class ConsultaSis {
                 'message' => $e->getMessage(),
             ];
         }
+
 
         return $res;
     }
