@@ -33,6 +33,7 @@ class ReniecService
 
         $body = $this->buildSoapBody($document);
 
+
         try {
             $request = new Request('POST', 'http://wsvmin.minsa.gob.pe/wsreniecmq/serviciomq.asmx', $headers, $body);
             $response = $this->client->sendAsync($request)->wait();

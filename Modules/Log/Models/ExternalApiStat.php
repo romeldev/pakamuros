@@ -3,6 +3,8 @@
 namespace Modules\Log\Models;
 
 use App\Models\ModelBase;
+use Carbon\Carbon;
+use Modules\Log\Events\NewExternalRequestApi;
 
 class ExternalApiStat extends ModelBase {
 
@@ -28,5 +30,12 @@ class ExternalApiStat extends ModelBase {
     public function getDateFormat()
     {
         return env('DEV_EXT_DATETIME_FORMAT', 'd-m-Y H:i:s.v');
+    }
+
+    protected static function booted()
+    {
+        static::created(function ($stat) {
+            event(new NewExternalRequestApi($stat->toArray()));
+        });
     }
 }

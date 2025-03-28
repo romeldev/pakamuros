@@ -2,9 +2,6 @@ require('./bootstrap');
 
 window.Vue = require('vue');
 
-
-
-
 import './mixin'
 
 const files = require.context('./components/common', true, /\.vue$/i)
