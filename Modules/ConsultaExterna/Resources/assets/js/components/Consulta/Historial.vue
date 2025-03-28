@@ -29,8 +29,6 @@
                                 disable-sort
                                 disable-filtering
                                 :loading="loading"
-                                :height="$vuetify.breakpoint.smAndDown? null: '500px'"
-                                :fixed-header="!$vuetify.breakpoint.smAndDown"
                             >
                                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                                     {{ item.FechaHoraIngreso | moment("DD/MM/YYYY HH:mm") }}

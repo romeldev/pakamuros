@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon size="20" left>{{icon}}</v-icon>
             {{ title }}
 
             <!-- <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>

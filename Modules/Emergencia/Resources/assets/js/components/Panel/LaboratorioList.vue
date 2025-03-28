@@ -62,7 +62,7 @@
                                                         <div style="overflow-x: auto;">
                                                         <table width="100%" class="table table-sm mt-2" style="font-size: .78rem; min-width: 200px;">
                                                             <thead>
-                                                                <tr style="background-color: #f1f1f1">
+                                                                <tr style="background-color: #358bc6; color: white;">
                                                                     <th>DESCRIPCIÓN</th>
                                                                     <th>RESULTADO</th>
                                                                     <th>MEDIDA</th>

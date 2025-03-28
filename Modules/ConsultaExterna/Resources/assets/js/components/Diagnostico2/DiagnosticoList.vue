@@ -26,10 +26,10 @@
                     :loading="loading"
                 >
                     <template v-slot:[`item.Codigo`]="{ item }" >
-                        <v-chip x-small class="success" oulined>{{ item.Codigo }}</v-chip>
+                        <v-chip x-small class="success" outlined>{{ item.Codigo }}</v-chip>
                     </template>
                     <template v-slot:[`item.CodigoSis`]="{ item }" >
-                        <v-chip x-small class="info" oulined>{{ item.CodigoSis }}</v-chip>
+                        <v-chip x-small class="info" outlined>{{ item.CodigoSis }}</v-chip>
                     </template>
                     <template v-slot:[`item.IdSubClasificacionDx`]="{ item, index }" >
                         <select
@@ -56,19 +56,37 @@
                             v-if="updating.includes(item.IdAtencionDiagnostico)"
                         ></v-progress-linear>
                     </template>
-                    <template v-slot:[`item.actions`]="{ item }" >
-                        <v-btn icon small
-                            v-if="!readonly && HisProgramas"
-                            @click="clickCrud('edit', item)"
-                        >
-                            <v-icon small>mdi-pencil</v-icon>
-                        </v-btn>
-                        <v-btn icon small
-                            :disabled="readonly"
-                            @click="clickCrud('delete', item)"
-                        >
-                            <v-icon color="error" small>mdi-delete</v-icon>
-                        </v-btn>
+                    <template v-slot:[`item.actions`]="{ item, index }" >
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                    >
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list class="py-0" dense>
+                                    <v-list-item @click="clickCrud('show', item, index )">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="!readonly && HisProgramas">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="!readonly">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
                     </template>
                 </v-data-table> 
             </v-card-text>

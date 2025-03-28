@@ -106,7 +106,7 @@
                 CONSULTAR DATOS DE CUENTA
             </v-btn>
             <v-spacer></v-spacer>
-            <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly || busy">
+            <v-btn color="purple" dark @click="onSave" :loading="busy" :disabled="readonly || busy">
                 Guardar
             </v-btn>
         </v-card-actions>

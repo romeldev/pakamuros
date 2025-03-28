@@ -2,42 +2,49 @@
     <div class="text-center">
         <v-dialog v-model="dialog" persistent :max-width="dialogWidth">
             <template v-slot:activator="{ on, attrs }">
-                <v-btn block v-bind="attrs" v-on="on" color="primary">REGISTRAR VIAJE</v-btn>
+                <v-btn block v-bind="attrs" v-on="on" color="primary">
+                    <v-icon left>mdi-train-car</v-icon>REGISTRAR VIAJE</v-btn>
             </template>
             <v-card>
                 <v-card-title>
-                    <h6>REGISTRO DE VIAJE</h6>
+                    <v-icon left>mdi-train-car</v-icon>
+                    REGISTRO DE VIAJE
+                    <v-spacer></v-spacer>
+                    <v-btn dark fab x-small color="error" @click="close()">
+                        <v-icon >mdi-close</v-icon>
+                    </v-btn>
                 </v-card-title>
-                <v-card-text class="pb-0">
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-3">
                     <v-form ref="form">
-                        <div class="row">
-                            <div class="col-sm-6">
+                        <v-row>
+                            <v-col cols="12" sm="6">
                                 <v-text-field v-model="form.FechaViaje" :max="dateMax" :rules="[rules.required]"
                                     hideDetails="auto" outlined type="date" dense label="Fecha Viaje">
                                 </v-text-field>
-                            </div>
-                            <div class="col-sm-6">
+                            </v-col>
+                            <v-col cols="12" sm="6">
                                 <v-text-field v-model="form.Lugar" :rules="[rules.required]" hideDetails="auto" outlined
                                     dense label="Lugar">
                                 </v-text-field>
-                            </div>
-                            <div class="col-sm-6">
+                            </v-col>
+                            <v-col cols="12" sm="6">
                                 <v-select v-model="permanencia" :items="meta.permanencias" :rules="[rules.required]"
                                     hideDetails="auto" outlined dense label="Duracion">
                                 </v-select>
-                            </div>
-                            <div class="col-sm-6">
+                            </v-col>
+                            <v-col cols="12" sm="6">
                                 <v-text-field v-model="form.ValorPermanencia" :rules="[rules.required]" hideDetails="auto"
                                     outlined dense label="Permanencia">
                                 </v-text-field>
-                            </div>
-                        </div>
+                            </v-col>
+                        </v-row>
                     </v-form>
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
-                    <v-btn color="danger" text @click="close()"> Cerrar</v-btn>
-                    <v-btn color="primary" text @click="add()"> Agregar</v-btn>
+                    <!-- <v-btn color="danger" text @click="close()"> Cerrar</v-btn> -->
+                    <v-btn color="primary" dark @click="add()">Crear</v-btn>
                 </v-card-actions>
             </v-card>
         </v-dialog>

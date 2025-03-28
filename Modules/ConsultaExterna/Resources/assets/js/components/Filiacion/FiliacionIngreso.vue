@@ -11,10 +11,10 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="100">N° Cuenta</th>
+                        <th width="130">N° Cuenta</th>
                         <td>
                             {{ atencion.IdCuenta }}
-                            <v-chip class="ml-3" x-small dark
+                            <v-chip class="ml-2" x-small dark
                                 :color="atencion.EstadoCuentaColor"
                             >{{atencion.EstadoCuenta}}</v-chip>
                         </td>

@@ -36,10 +36,10 @@
                             mdi-face-woman
                         </v-icon>
                     </v-avatar>
-                    <template v-if="$vuetify.breakpoint.mdAndUp">
-                        <span class="ml-1 mr-1 mt-1">{{ `${apellidosNombres} - ${atencion.EdadText}` }}</span>
-                        <span class="mr-1 mt-1">({{atencion.TipoFinanciamiento }})</span>
-                        <span class="mt-1">({{atencion.ServicioIngreso }})</span>
+                    <template v-if="$vuetify.breakpoint.smAndUp">
+                        <span class="ml-1 mr-1 mt-1">{{ `${apellidosNombres} - ${atencion.EdadText}` }} 
+                            ({{atencion.TipoFinanciamiento }})
+                        ({{atencion.ServicioIngreso }})</span>
                         
                     </template>
                     <v-spacer></v-spacer>
@@ -48,8 +48,8 @@
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
                     <ImagenesPaciente :DocPaciente="paciente.NroDocumento" ref="imagenes" />
                 </v-col>
-                <template v-if="$vuetify.breakpoint.smAndDown">
-                    <v-col cols="12" class="d-flex justify-center">
+                <template v-if="$vuetify.breakpoint.xsOnly">
+                    <v-col cols="12" class="d-flex justify-center text-center">
                         <span>{{ `${apellidosNombres} - ${atencion.EdadText}` }}
                         ({{atencion.TipoFinanciamiento }})
                         ({{atencion.ServicioIngreso }})</span>
@@ -64,17 +64,17 @@
             color="primary"
         >
             <template v-for="(menu, key ) in menus">
-                <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
+                <v-btn v-if="$vuetify.breakpoint.mdAndUp" :key="`btn-${key}`"
                     @click="navigateTo(menu.path)"
                     :disabled="canNavCe===false"
                 >
-                    <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
+                    <span v-if="$vuetify.breakpoint.mdAndUp">{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
                 </v-btn>
 
                 <v-tooltip :key="`tooltop-${key}`" bottom v-else>
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn
+                        <v-btn style="min-width: 40px;"
                             v-bind="attrs"
                             v-on="on"
                             @click="navigateTo(menu.path)"
