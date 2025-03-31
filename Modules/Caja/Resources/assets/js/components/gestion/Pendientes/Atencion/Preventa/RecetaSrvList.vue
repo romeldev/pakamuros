@@ -28,6 +28,9 @@
                 <template v-slot:[`item.Fecha`]="{ item }">
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
+                <template v-slot:[`item.Comprobante`]="{ item }">
+                    <v-chip x-small outlined :title="item.ComprobanteEstado" :color="item.ComprobanteColor">{{ item.Comprobante }}</v-chip>
+                </template>
 
                 <template v-slot:[`item.Estado`]="{ item }">
                     <v-chip x-small outlined :color="item.EstadoColor">
@@ -73,6 +76,7 @@ export default {
             headers: [
                 { text: 'Codigo', value: 'IdReceta' },
                 { text: 'Fecha', value: 'Fecha' },
+                { text: 'Comprobante', value: 'Comprobante' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Seguimiento', value: 'Seguimiento', align: 'center' },
                 { text: 'Punto', value: 'PuntoCarga' },

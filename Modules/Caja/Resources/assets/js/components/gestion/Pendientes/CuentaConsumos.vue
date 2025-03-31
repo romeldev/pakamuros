@@ -1,6 +1,6 @@
 <template>
     <v-dialog v-model="showModal" persistent width="100%">
-        <v-card>
+        <v-card v-if="!busy">
             <v-card-title>
                 CONSUMO GENERAL DE CUENTA
                 <v-btn elevation="0" x-small @click="close()" :disabled="busy" color="error" title="Cerrar" fab absolute
@@ -17,23 +17,24 @@
                         <FiliacionPaciente :paciente="atencion.Paciente || {}" />
                     </v-col>
                     <v-col cols="6">
-                        <OrdenSrvList :atencion="atencion" :IdServicio="atencion.IdServicio" :IdMedico="atencion.IdMedico"
-                            :IdEvolucion="atencion.IdEvolucion" :items="atencion.OrdenesServicios || []"
-                            @handleItem="handleItem($event, 'OrdenSrv')" />
+                        <OrdenSrvList :atencion="atencion" :IdServicio="atencion.IdServicio"
+                            :IdMedico="atencion.IdMedico" :IdEvolucion="atencion.IdEvolucion"
+                            :items="atencion.OrdenesServicios || []" @handleItem="handleItem($event, 'OrdenSrv')" />
                     </v-col>
                     <v-col cols="6">
-                        <RecetaSrvList :atencion="atencion" :IdServicio="atencion.IdServicio" :IdMedico="atencion.IdMedico"
-                            :IdEvolucion="atencion.IdEvolucion" :items="atencion.RecetasServ || []"
-                            @handleItem="handleItem($event, 'RecetaSrv')" />
+                        <RecetaSrvList :atencion="atencion" :IdServicio="atencion.IdServicio"
+                            :IdMedico="atencion.IdMedico" :IdEvolucion="atencion.IdEvolucion"
+                            :items="atencion.RecetasServ || []" @handleItem="handleItem($event, 'RecetaSrv')" />
                     </v-col>
                     <v-col cols="6">
-                        <PreventaFarm :atencion="atencion" :IdServicio="atencion.IdServicio" :IdMedico="atencion.IdMedico"
-                            :IdEvolucion="atencion.IdEvolucion" :items="atencion.PreventasFarm || []"
-                            @handleItem="handleItem($event, 'PreventaFarm')" />
+                        <PreventaFarm :atencion="atencion" :IdServicio="atencion.IdServicio"
+                            :IdMedico="atencion.IdMedico" :IdEvolucion="atencion.IdEvolucion"
+                            :items="atencion.PreventasFarm || []" @handleItem="handleItem($event, 'PreventaFarm')" />
                     </v-col>
                 </v-row>
             </v-card-text>
         </v-card>
+        <v-skeleton-loader v-else v-bind="attrs" type="article, actions"></v-skeleton-loader>
     </v-dialog>
 </template>
 
@@ -70,10 +71,13 @@ export default {
         },
         async find() {
             try {
+                this.busy = true;
                 let { data } = await axios.get(`/caja/common?service=consumoPorCuenta&cuenta=${this.cuenta}`)
                 this.atencion = data;
             } catch (error) {
                 this.$toast2('error', error);
+            } finally {
+                this.busy = false;
             }
         },
         handleItem(item, type) {
