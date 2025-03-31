@@ -218,6 +218,7 @@ class Orden extends ModelBase
             'Procesando' => 'warning',
             'Completado' => 'success',
             'Ingresado' => 'primary',
+            'Pendiente Pago' => 'error',
         ];
         return $this->Estado ? $data[$this->Estado] : 'error';
     }

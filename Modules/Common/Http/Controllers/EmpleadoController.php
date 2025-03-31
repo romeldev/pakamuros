@@ -2,7 +2,6 @@
 
 namespace Modules\Common\Http\Controllers;
 
-use App\Classes\MIGRATIONS;
 use App\Exports\ExportExcel;
 use App\Services\Identidad;
 use Illuminate\Http\Request;
@@ -13,12 +12,12 @@ use Modules\Common\Http\Resources\Seguridad\EmpleadoResource;
 use Modules\Common\Http\Resources\Seguridad\EmpleadoShowResource;
 use Modules\Common\Models\Empleado;
 use App\Services\JReport;
-use App\Services\Reniec;
-use App\SIGH\Models\Common\Auditoria;
+use App\Services\ReniecService;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Http\Resources\EmpleadoReniecResource;
+use App\SIGH\Models\Common\Auditoria;
 
 class EmpleadoController extends Controller
 {
@@ -172,7 +171,9 @@ class EmpleadoController extends Controller
     public function buscarDatos(Request $request)
     {
         if($request->IdTipoDocumento == DocIdentidad::DNI){
-            $res = Reniec::search($request->NroDocumento);
+
+
+            $res = app(ReniecService::class)->search($request->NroDocumento);
 
             if($res['status']==true){
                 $data = $res['data'];
