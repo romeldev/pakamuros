@@ -82,6 +82,9 @@ class EvolucionInfoResource extends JsonResource
 
             //'GeneraEnfermedadActual' => $this->GeneraEnfermedadActual,
             'SeHospitaliza' => $this->SeHospitaliza ? 'SI' : 'NO',
+            'FuncionesBiologicas' => FuncionBiologicaResource::make($this->EvolucionFuncionBiologica),
+            'EstadoEvolucion' => $this->EstadoEvolucion,
+            'Pronostico' => $this->Pronostico, 
         ];
     }
 }

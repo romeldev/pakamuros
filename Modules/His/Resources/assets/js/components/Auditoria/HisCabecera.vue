@@ -21,7 +21,7 @@
                         </v-col>
                         <v-col cols="12" md="3"><!-- datetime-local -->
                             <v-text-field dense outlined
-                                type="date" 
+                                type="date"
                                 label="Fecha Atencion"
                                 v-model="form.FechaIngreso"
                                 hide-details="auto"
@@ -279,7 +279,7 @@
                                 :error-messages="form.errors.get('PersonalAtiende.NumeroDocumento')"
                                 :readonly="readonly"
                             ></v-text-field>
-                        </v-col>                       
+                        </v-col>
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 type="date"
@@ -372,7 +372,7 @@
                                 :error-messages="form.errors.get('PersonalRegistra.NumeroDocumento')"
                                 :readonly="readonly"
                             ></v-text-field>
-                        </v-col>                       
+                        </v-col>
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 type="date"
@@ -474,17 +474,17 @@ export default {
         selectedAtiende(data){
             if (data) {
                 data.Empleado.FechaNacimiento = this.$moment(data.Empleado.FechaNacimiento).format('YYYY-MM-DD')
-                this.form.PersonalAtiende.fill(data.Empleado)
+                this.form.PersonalAtiende._fill(data.Empleado)
             }
-            
+
         },
 
         selectedRegistra(data){
             if(data){
                 data.Empleado.FechaNacimiento = this.$moment(data.Empleado.FechaNacimiento).format('YYYY-MM-DD')
-                this.form.PersonalRegistra.fill(data.Empleado)
+                this.form.PersonalRegistra._fill(data.Empleado)
             }
-            
+
         },
 
         clearBuscadorMedico(){
@@ -493,9 +493,9 @@ export default {
                 this.$refs.BuscadorMedico.clear()
                 this.$refs.BuscadorEmpleado.clear()
             }
-                
+
             //})
-            
+
         }
 
     }

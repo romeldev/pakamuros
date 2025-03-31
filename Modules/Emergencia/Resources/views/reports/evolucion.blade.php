@@ -34,6 +34,7 @@
 
         $procedimientos = $evolucion->Procedimientos;
 
+        $evolucionFunciones = $evolucion->FuncionesBiologicas;
     @endphp
 
     {{-- TITULO --}}
@@ -127,6 +128,30 @@
             </tr>
         </table>
     </div>
+    <br>
+    {{-- FUNCIONES BIOLOGICAS --}}
+    <div>
+        <div class="text-bold mb-1">FUNCIONES BIOLÓGICAS</div>
+        <table class="table table-border">
+            <tr>
+                @foreach ($funcionesBiologicas as $item)
+                    <td class="text-center text-bold">{{ $item->Descripcion}}</td>
+                @endforeach
+            </tr>
+            <tr>
+                @foreach ($funcionesBiologicas as $item)
+                @php
+                    $funciones = isset($evolucionFunciones[$item->Id]) ? $evolucionFunciones[$item->Id] : []
+                @endphp
+                    <td class="text-center">
+                        @foreach ($funciones as $fn)
+                            <span>{{ $fn->Categoria}}{{ $fn->Categoria ? ':' : '' }}{{ $fn->Resultado}}</span><br>
+                        @endforeach
+                    </td>
+                @endforeach
+            </tr>
+        </table>
+    </div>
 
     <br>
     <!-- DIAGNÓSTICOS -->
@@ -183,6 +208,8 @@
     <div>
         <div class="text-bold mb-1">3. APRECIACIÓN</div>
         <div class="text-justify">{{ $evolucion->Apreciacion }}</div>
+        <div class="text-justify"><b>Evolucion:</b> {{ $evolucion->EstadoEvolucion}}</div>
+        <div class="text-justify"><b>Pronóstico:</b> {{ $evolucion->Pronostico}}</div>
     </div>
 
     <br>

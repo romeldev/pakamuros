@@ -2,9 +2,9 @@
 
 namespace Modules\Common\Http\Controllers;
 
-use App\Services\ConsultaReniec;
 use App\Services\ConsultaSis;
 use App\Services\PkCenter;
+use App\Services\ReniecService;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
@@ -28,7 +28,6 @@ use Modules\Common\Http\Resources\Search\PacienteResource;
 use Modules\Common\Http\Resources\Search\PreventivoResource;
 use Modules\Common\Http\Resources\Search\ServicioResource;
 use Modules\Facturacion\Models\CatalogoServicio;
-use Modules\SISPRO\Models\Maestra\Cpms;
 use Modules\SISPRO\Models\Maestra\Preventivo;
 
 class SearchController extends Controller
@@ -206,8 +205,7 @@ class SearchController extends Controller
 
     public function consultaReniec(ConsultaReniecRequest $request)
     {
-        $consultaReniec = new ConsultaReniec();
-        $data = $consultaReniec->consultaDocumento($request->NroDocumento);
+        $data = app(ReniecService::class)->search($request->NroDocumento);
 
         if($data['success']===false) {
             return response()->json(['data' => null]);

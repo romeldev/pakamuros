@@ -56,6 +56,7 @@ class OrdenSrvResource extends JsonResource
 
     private function enabled(): bool
     {
-        return in_array($this->IdEstadoFacturacion, [1, 3]);
+        // return in_array($this->IdEstadoFacturacion, [1, 3]);
+        return true;
     }
 }

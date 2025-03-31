@@ -731,10 +731,10 @@ export default {
 
         handleConsultaReferencia(data) {
             this.form.IdTipoReferenciaOrigen = 1 // ES MINSA
-            this.form.IdEstablecimientoOrigen = data.EstabOrigen.IdEstablecimiento;
+            this.form.IdEstablecimientoOrigen = data.IpressOrigen.IdEstablecimiento;
             this.form.NroReferenciaOrigen = data.NumeroReferencia;
             this.form.FechaReferencia = data.FechaEnvio? this.$moment(data.FechaEnvio).format('YYYY-MM-DD'): null;
-            this.form.EstablecimientoOrigen = `${data.EstabOrigen.Codigo} - ${data.EstabOrigen.Nombre}`
+            this.form.EstablecimientoOrigen = `${data.IpressOrigen.Codigo} - ${data.IpressOrigen.Nombre}`;
             this.form.IdReferenciaOrigen = data.IdReferencia
         },
 
@@ -1106,6 +1106,7 @@ export default {
                 
                 let admision = data.data
                 admision.FechaHoraIngreso = this.$moment(admision.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
+                admision.FechaReferencia = admision.FechaReferencia? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD'): null;
                 this.form.fill(admision)
 
                 // consultar filiacion por IdPaciente
