@@ -230,6 +230,13 @@ class Atencion extends ModelSIGH
         }
     }
 
+    public function getEdadYmdTextAttribute()
+    {   
+        if (!$this->paciente->FechaNacimiento || !$this->FechaIngreso) return null;
+        $diferencia = $this->paciente->FechaNacimiento->diff($this->FechaIngreso);
+        return $diferencia->y.' años '.$diferencia->m.' meses '.$diferencia->d.' días';
+    }
+
     public static function tiposCondicion()
     {
         return collect([

@@ -31,6 +31,7 @@
         $diagnosticosEgreso = $atencion->AtencionDiagnosticosEgreso;
 
         $procedimientos = $evolucion->Procedimientos;
+        $evolucionFunciones = $evolucion->FuncionesBiologicas;
     @endphp
 
     {{-- TITULO --}}
@@ -108,7 +109,7 @@
                     </tr>
                     <tr>
                         <td class="text-bold">Edad</td>
-                        <td>{{ $paciente->EdadText }}</td>
+                        <td>{{ $paciente->EdadYmdText }}</td>
                     </tr>
                     <tr>
                         <td class="text-bold">F.Nacimiento</td>
@@ -190,6 +191,30 @@
                 <td class="text-center">{{ $sv->Temp? $sv->Temp.' °C': '' }}</td>
                 <td class="text-center">{{ $sv->Peso? $sv->Peso.' kg': '' }}</td>
                 <td class="text-center">{{ $sv->Talla? $sv->Talla.' cm': '' }}</td>
+            </tr>
+        </table>
+    </div>
+    <br>
+    {{-- FUNCIONES BIOLOGICAS --}}
+    <div>
+        <div class="text-bold mb-1">FUNCIONES BIOLÓGICAS</div>
+        <table class="table table-border">
+            <tr>
+                @foreach ($funcionesBiologicas as $item)
+                    <td class="text-center text-bold">{{ $item->Descripcion}}</td>
+                @endforeach
+            </tr>
+            <tr>
+                @foreach ($funcionesBiologicas as $item)
+                @php
+                    $funciones = isset($evolucionFunciones[$item->Id]) ? $evolucionFunciones[$item->Id] : []
+                @endphp
+                    <td class="text-center">
+                        @foreach ($funciones as $fn)
+                            <span>{{ $fn->Categoria}}{{ $fn->Categoria ? ':' : '' }}{{ $fn->Resultado}}</span><br>
+                        @endforeach
+                    </td>
+                @endforeach
             </tr>
         </table>
     </div>

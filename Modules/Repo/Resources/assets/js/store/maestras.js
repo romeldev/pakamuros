@@ -18,6 +18,7 @@ export default {
         tiposServicios: [],
         tiposCondicionPaciente: [],
         condicionesAlta: [],
+        funcionesBiologicas: [],
         loadedData: false
     },
 
@@ -139,6 +140,7 @@ export default {
 
 
             state.triajeValoresNormales = data.triajeValoresNormales
+            state.funcionesBiologicas = data.funcionesBiologicas
 
             state.tiposEdad = data.tiposEdad
 

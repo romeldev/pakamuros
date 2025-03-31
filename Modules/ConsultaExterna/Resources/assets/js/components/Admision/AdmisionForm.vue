@@ -314,6 +314,10 @@
                                                     v-if="form.errors.has('Filiacion.FechaCaducidad')"
                                                     v-html="form.errors.get('Filiacion.FechaCaducidad')"
                                                 ></span>
+                                                <span class="text-caption red--text pl-3"
+                                                    v-if="form.errors.has('Filiacion.IdSiaSis')"
+                                                    v-html="form.errors.get('Filiacion.IdSiaSis')"
+                                                ></span>
                                             </v-col>
                                             <!-- <v-col cols="12" sm="6" v-if="action !== 'create'">
                                                 <v-text-field dense outlined
@@ -375,7 +379,7 @@
                                 </v-card>
                             </v-col>
                             <!-- REFERENCIA -->
-                            <v-col cols="12" v-if="!esDeNuestroEstab">
+                            <v-col cols="12" v-if="esReferencia">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>REFERENCIA</b>
@@ -1028,6 +1032,7 @@ export default {
                 { text: "", value: "delete" },
             ],
             IdClasificacionDx: 1,
+            RupturaAdscripcion: 0,
         }
     },
 
@@ -1038,6 +1043,7 @@ export default {
     computed: {
         ...mapState({
             config: state => state.system.config,
+            origenesAtencion: (state) => state.repo.maestras.origenesAtencion,
         }),
 
         _codigoEstab() {
@@ -1075,6 +1081,11 @@ export default {
 
         tieneIdReferencia(){
             return !!this.form.IdReferenciaOrigen
+        },
+
+        esReferencia(){
+            let origen = this.origenesAtencion.find(origen => origen.IdOrigenAtencion == this.form.IdOrigenAtencion)
+            return origen?.Codigo == 'R'
         }
     },
 
@@ -1260,7 +1271,7 @@ export default {
         },
 
         async open({action, item=null}) {
-            console.warn('AdmisionForm.vue > open', action, item)
+            //console.warn('AdmisionForm.vue > open', action, item)
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -1300,6 +1311,7 @@ export default {
                 if( this._tiposConsulta.length > 0) {
                     this.form.IdProductoCita = this._tiposConsulta[0].value
                 }
+                this.RupturaAdscripcion = programacion.RupturaAdscripcion
             } else {
                 const admision = await this.getAdmision(item.IdAtencion)
                 admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
@@ -1386,10 +1398,12 @@ export default {
 
                 if(this.form.Filiacion.CodigoEstab!==this._codigoEstab) {
                     this.form.IdTipoReferenciaOrigen = 1
-
-                    this.form.IdOrigenAtencion = 12 // Referencia
+                    if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
+                    else this.form.IdOrigenAtencion = 12 // Referencia
                 }
-            }
+            }          
+            console.log('esreferencia::'+this.esReferencia);
+            
         },
 
         async getMeta() {

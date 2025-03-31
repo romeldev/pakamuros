@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Requests;
 
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -17,7 +18,8 @@ class AdmisionRequest extends FormRequest
 
     public function rules()
     {
-        $refOrigenes = [21/*, 22, 35, 55*/];
+        //$refOrigenes = [21/*, 22, 35, 55*/];
+        $origenAtencion = OrigenAtencion::find($this->IdOrigenAtencion);
 
         $rules = [
             'IdPaciente' => 'required',
@@ -36,7 +38,8 @@ class AdmisionRequest extends FormRequest
             $rules['Causas.IdCausaExternaMorbilidad'] = 'required';
         }
 
-        if( in_array($this->IdOrigenAtencion, $refOrigenes) ){
+        //if( in_array($this->IdOrigenAtencion, $refOrigenes) ){
+        if( $origenAtencion->Codigo === 'R' ){
             $rules['IdTipoReferenciaOrigen'] = 'required';
             $rules['NroReferenciaOrigen'] = ['required'];
             $rules['IdEstablecimientoOrigen'] = 'required';

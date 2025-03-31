@@ -13,32 +13,34 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="12" sm="4" md="3">
+                <v-col cols="12" sm="6" md="3">
                     <v-text-field dense outlined clearable
                         label="N° Historia"
                         v-model="form.nroHistoria"
                         hide-details="auto"
                         class="input-prepend"
                         @keyup.enter="getData()"
+                        @keypress="onlyNumber($event)"
                     >
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="4" md="3">
+                <v-col cols="12" sm="6" md="3">
                     <v-text-field dense outlined clearable 
                         label="N° Archivo"
                         v-model="form.nroArchivo"
                         hide-details
                         @keyup.enter="getData()"
+                        @keypress="onlyNumber($event)"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="6" sm="4" md="3">
+                <!-- <v-col cols="6" sm="4" md="3">
                     <v-text-field dense outlined clearable hide-details="auto" v-model="form.desde" label="Fecha Inicio" type="date"></v-text-field>
                 </v-col>
                 <v-col cols="6" sm="4" md="3">
                     <v-text-field dense outlined clearable hide-details="auto" v-model="form.hasta" label="Fecha Fin" type="date"></v-text-field>
-                </v-col>
+                </v-col> -->
                 
-                <v-col cols="10" sm="7" md="4">
+                <v-col cols="10" sm="6" md="5">
                     <CBuscadorPaciente @selected="selected" />
                 </v-col>
                 <v-col cols="2" md="1" sm="1" class="text-left">
@@ -197,7 +199,12 @@ export default {
                 this.getData()
             }
         },
-
+        onlyNumber(event) {
+            const charCode = event.which ? event.which : event.keyCode;
+            if (charCode < 48 || charCode > 57) {
+            event.preventDefault(); // Evita la entrada si no es un número (0-9)
+            }
+        },
         selected(pacienteId){
             this.form.pacienteId = pacienteId
             this.getData();

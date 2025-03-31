@@ -2,11 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Classes\MIGRATIONS;
-use App\Classes\RENIEC;
 use App\Services\Identidad;
-use App\Services\Reniec as ServicesReniec;
-use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\PacienteDatosAdd;
 use App\SIGH\Models\Maestra\DocIdentidad;
@@ -17,7 +13,6 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\PacienteRequest;
 use Modules\Emergencia\Http\Resources\EpisodioClinicoResource;
-use Modules\Emergencia\Http\Resources\EpisodiosClinicos;
 use Modules\Emergencia\Http\Resources\PacienteAntecedentesResource;
 use Modules\Emergencia\Http\Resources\PacienteDetalleAtencionResource;
 use Modules\Emergencia\Http\Resources\PacienteInfoResource;
@@ -25,7 +20,6 @@ use Modules\Emergencia\Http\Resources\PacienteResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Requests\PacienteAlergiaRequest;
-use Modules\Emergencia\Http\Resources\BuscarPacienteResource;
 
 class PacienteController extends Controller
 {

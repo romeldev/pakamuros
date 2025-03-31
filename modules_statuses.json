@@ -35,5 +35,9 @@
     "Pkcenter": true,
     "Libreria": true,
     "Firma": true,
+<<<<<<< HEAD
     "Docencia": true
+=======
+    "Log": true
+>>>>>>> 7d77a10ae1000a3c3d145d514c45c05a019ce4a1
 }

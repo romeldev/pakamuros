@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Traits;
 
 use App\Services\ConsultaReniec;
+use App\Services\ReniecService;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoReferencia;
@@ -39,11 +40,11 @@ trait ReferenciaBuilder
         $this->buildCita();
 
         $this->buildPaciente();
-        
+
         $this->buildResponsables();
-        
+
         $this->buildDiagnosticos();
-        
+
         $this->buildTratamientos();
 
         // dd(
@@ -213,12 +214,10 @@ trait ReferenciaBuilder
     public function getPacienteReniec($NroDocumento)
     {
         try {
-            $consultaReniec = new ConsultaReniec();
-            $data = $consultaReniec->consultaDocumento($NroDocumento);
+            $data = app(ReniecService::class)->search($NroDocumento);
             if($data['success']===false) return null;
             return Paciente::fillFromReniec($data['data']);
         } catch (\Exception $th) {
-            //registrar exepcion en el logger
             return null;
         }
 

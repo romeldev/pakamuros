@@ -152,6 +152,8 @@ class Impresora extends ModelBase
 
     public static function reconnect($data)
     {
+        $data['password'] = env('WIN_PRINTER_SRV_PASSWORD');
+        $data['user'] = env('WIN_PRINTER_SRV_USER');
         $body = [
             'printers' => collect($data['printers'])->map(function ($printer) {
                 return $printer['name'];
@@ -171,6 +173,9 @@ class Impresora extends ModelBase
 
     public static function sharedByHost($data)
     {
+        $data['password'] = env('WIN_PRINTER_SRV_PASSWORD');
+        $data['user'] = env('WIN_PRINTER_SRV_USER');
+        // dd($data);
         $res = Http::post(config('printserver.url') . '/print/shared-by-host', $data);
         if ($res->ok() && $res->status() == 200) {
             $records = $res->json();

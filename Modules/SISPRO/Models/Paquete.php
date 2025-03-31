@@ -237,6 +237,7 @@ class Paquete extends ModelSISPRO {
             'FuaMedicamentos',
             'FuaInsumos',
             'FuaSmis',
+            'FuaServiciosAdicionales'
         ]);
 
         $this->Resumen->Anio = substr($this->Nombre, 8, 4);
@@ -251,7 +252,7 @@ class Paquete extends ModelSISPRO {
         $this->Resumen->CantMED = $fuas->pluck('FuaMedicamentos')->flatten()->count();
         $this->Resumen->CantINS = $fuas->pluck('FuaInsumos')->flatten()->count();
         $this->Resumen->CantPRO = $fuas->pluck('FuaProcedimientos')->flatten()->count();
-        $this->Resumen->CantSER = 0;
+        $this->Resumen->CantSER = $fuas->pluck('FuaServiciosAdicionales')->flatten()->count();
         $this->Resumen->CantNRN = 0;
         $this->Resumen->NombreApp = env('APP_NAME', 'SISPRO');
         $this->Resumen->VersionApp = env('APP_VERSION', '1.0.1');
@@ -271,6 +272,7 @@ class Paquete extends ModelSISPRO {
             'FuaMedicamentos',
             'FuaInsumos',
             'FuaSmis',
+            'FuaServiciosAdicionales'
         ]);
 
         // Actualiza el resumen
@@ -280,7 +282,7 @@ class Paquete extends ModelSISPRO {
         $this->Resumen->CantMED = $fuas->pluck('FuaMedicamentos')->flatten()->count();
         $this->Resumen->CantINS = $fuas->pluck('FuaInsumos')->flatten()->count();
         $this->Resumen->CantPRO = $fuas->pluck('FuaProcedimientos')->flatten()->count();
-        $this->Resumen->CantSER = 0;
+        $this->Resumen->CantSER = $fuas->pluck('FuaServiciosAdicionales')->flatten()->count();
         $this->Resumen->CantNRN = 0;
         $this->Resumen->save();
 
@@ -303,6 +305,7 @@ class Paquete extends ModelSISPRO {
             foreach($fua->FuaInsumos as $fuaInsumo) $tramas['Insumos'][] = $fuaInsumo->getTrama();
             foreach($fua->FuaProcedimientos as $fuaProcedimiento) $tramas['Procedimientos'][] = $fuaProcedimiento->getTrama();
             foreach($fua->FuaSmis as $fuaSmi) $tramas['Smis'][] = $fuaSmi->getTrama();
+            foreach($fua->FuaServiciosAdicionales as $servicios) $tramas['Servicios'][] = $servicios->getTrama();
         }
 
         $tramas['Resumen'][] = $this->Resumen->getTrama();
