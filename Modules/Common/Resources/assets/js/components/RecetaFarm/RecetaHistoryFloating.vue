@@ -86,12 +86,9 @@
     },
     data() {
       return {
-        evoluciones: []
+        evoluciones: [],
+        loaded: false,
       };
-    },
-
-    async created(){
-      await this.getData()
     },
 
     computed: {
@@ -112,6 +109,7 @@
           };
           const { data } = await axios.get("/emergencia/common", { params })
           this.evoluciones = data.Evoluciones.concat(data.EmerHosp?.Evoluciones || []).sort((a, b) => b.IdEvolucion - a.IdEvolucion)
+          this.loaded = true;
         } catch (error) {
           this.$toast('error', error.message)
         } finally {

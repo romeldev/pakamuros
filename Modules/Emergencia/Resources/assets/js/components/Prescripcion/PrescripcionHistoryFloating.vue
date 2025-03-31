@@ -54,49 +54,15 @@
     },
     data() {
       return {
-        showFloating: false,
-        dragging: false,
-        offsetX: 0,
-        offsetY: 0,
-        posX: 100,
-        posY: 100,
-
-        evoluciones: []
+        evoluciones: [],
+        loaded: false,
       };
-    },
-
-    async created(){
-      await this.getData()
     },
 
     computed: {
 
     },
     methods: {
-      startDrag(event) {
-        this.dragging = true;
-        this.offsetX = event.clientX - this.posX;
-        this.offsetY = event.clientY - this.posY;
-  
-        document.addEventListener("pointermove", this.drag);
-        document.addEventListener("pointerup", this.stopDrag);
-      },
-      drag(event) {
-        if (this.dragging) {
-          this.posX = event.clientX - this.offsetX;
-          this.posY = event.clientY - this.offsetY;
-        }
-      },
-      stopDrag() {
-        this.dragging = false;
-        document.removeEventListener("pointermove", this.drag);
-        document.removeEventListener("pointerup", this.stopDrag);
-      },
-
-      close(){
-        this.showFloating = false
-      },
-
       getItems(text) {
             if( text == null ) return [];
 
@@ -111,7 +77,7 @@
           };
           const { data } = await axios.get("/emergencia/common", { params })
           this.evoluciones = data.Evoluciones.concat(data.EmerHosp?.Evoluciones || []).sort((a, b) => b.IdEvolucion - a.IdEvolucion)
-          
+          this.loaded = true
         } catch (error) {
           this.$toast('error', error.message)
         } finally {
