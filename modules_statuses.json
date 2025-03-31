@@ -35,5 +35,6 @@
     "Pkcenter": true,
     "Libreria": true,
     "Firma": true,
-    "Log": true
+    "Log": true,
+    "Fhir": true
 }

@@ -1,0 +1,13 @@
+{
+    "name": "Fhir",
+    "alias": "fhir",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Fhir\\Providers\\FhirServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
