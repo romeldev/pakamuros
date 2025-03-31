@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\FactIdenDoc;
 
 class  ComprobanteStoreRequest extends FormRequest
@@ -84,12 +85,12 @@ class  ComprobanteStoreRequest extends FormRequest
                 if (!$receta) {
                     $validator->errors()->add('IdReceta', 'La receta no existe en el sistema');
                 }
-                if ($receta->idEstado != 1) {
-                    $validator->errors()->add('IdReceta', 'La receta tiene estado distinto a registrado');
+                $comprobante = CajaComprobantePago::where('IdReceta', $IdReceta)->first();
+                if ($comprobante->EsValido) {
+                    $validator->errors()->add('IdReceta', 'La receta ya fue facturada: ' . $comprobante->ComprobanteFMT);
                 }
                 if ($receta->IdPuntoCarga != 5) {
                     $this->validateServicios($validator);
-                } else {
                 }
             }
         });
