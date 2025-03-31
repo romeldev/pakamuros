@@ -6,6 +6,7 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use Modules\Laboratorio\Models\v1\Orden;
+use Modules\Caja\Models\CajaComprobantePago;
 
 class Receta extends ModelSIGH {
 
@@ -116,6 +117,11 @@ class Receta extends ModelSIGH {
     public function ordenLab()
     {
         return $this->hasOne(Orden::class, 'IdReceta', 'idReceta')->withDefault();
+    }
+
+    public function comprobantePago()
+    {
+        return $this->hasOne(CajaComprobantePago::class, 'IdReceta', 'idReceta')->withDefault();
     }
 
 }

@@ -3,20 +3,20 @@
 namespace Modules\Caja\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Common\Http\Resources\AtencionFileResource;
-use Modules\Common\Http\Resources\OrdenSrvResource;
+// use Modules\Common\Http\Resources\AtencionFileResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 
-use Modules\Common\Http\Resources\PreventaFarmResource;
-use Modules\Common\Http\Resources\RecetaServResource;
-use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
-use Modules\ConsultaExterna\Http\Resources\BothInterconsultaResource;
-use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
-use Modules\ConsultaExterna\Http\Resources\EgresoResource;
-use Modules\ConsultaExterna\Http\Resources\TriajeCeResource;
-use Modules\Emergencia\Http\Resources\EstanciaResource;
-use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
+// use Modules\Common\Http\Resources\PreventaFarmResource;
+// use Modules\Common\Http\Resources\OrdenSrvResource;
+// use Modules\Common\Http\Resources\RecetaServResource;
+// use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
+// use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
+// use Modules\ConsultaExterna\Http\Resources\BothInterconsultaResource;
+// use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
+// use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+// use Modules\ConsultaExterna\Http\Resources\TriajeCeResource;
+// use Modules\Emergencia\Http\Resources\EstanciaResource;
+// use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
 
 class AtencionConsumoResource extends JsonResource
 {
@@ -107,29 +107,26 @@ class AtencionConsumoResource extends JsonResource
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
 
             'Paciente' => new PacienteShowResource($this->Paciente),
-
             'OrdenesServicios' =>  OrdenSrvResource::collection($OrdenesServicios),
-
             'PreventasFarm' =>  PreventaFarmResource::collection($this->PreventasFarm),
-
             'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
 
-            'Interconsultas' => (new BothInterconsultaResource($this))->resolve(),
+            // 'Interconsultas' => (new BothInterconsultaResource($this))->resolve(),
 
-            'Egreso' => new EgresoResource($this),
+            // 'Egreso' => new EgresoResource($this),
 
-            'SolicitudesProcedimientos' => SolicitudProcedimientoResource::collection($this->SolicitudesProcedimientos),
+            // 'SolicitudesProcedimientos' => SolicitudProcedimientoResource::collection($this->SolicitudesProcedimientos),
 
-            'OrdenesTerapias' => OrdenTerapiaResource::collection($this->OrdenesTerapias),
+            // 'OrdenesTerapias' => OrdenTerapiaResource::collection($this->OrdenesTerapias),
 
-            'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
+            // 'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
 
-            'Consulta' => new ConsultaResource($this),
+            // 'Consulta' => new ConsultaResource($this),
 
-            'IdFua' => $this->Fua->IdFua?? null,
+            // 'IdFua' => $this->Fua->IdFua?? null,
 
             //ESTANCIA ACTUAL
-            'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
+            // 'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
         ];
     }
 }
