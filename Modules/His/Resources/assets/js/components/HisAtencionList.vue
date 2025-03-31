@@ -191,6 +191,7 @@ export default {
       },
       loadingMeta: false,
       loadedMeta: false,
+      loading: false,
     };
   },
 
