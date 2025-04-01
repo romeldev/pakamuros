@@ -10,20 +10,15 @@ use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Common\Models\Consultorio;
 use Modules\Common\Models\Medico;
-use Modules\SIS\Models\Fua as FuaGenerator;
 use Modules\SISPRO\Models\FuaDiagnostico;
 use Modules\SISPRO\Models\FuaInsumo;
 use Modules\SISPRO\Models\FuaMedicamento;
 use Modules\SISPRO\Models\FuaProcedimiento;
 use Modules\SISPRO\Models\FuaResponsable;
 use Modules\SISPRO\Models\FuaSmi;
+use Modules\SISPRO\Models\Generador;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
-use Modules\SISPRO\Models\Maestra\Cpms;
-use Modules\SISPRO\Models\Maestra\Cpt;
-use Modules\SISPRO\Models\Maestra\Diagnostico;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
-use Modules\SISPRO\Models\Maestra\Insumo;
-use Modules\SISPRO\Models\Maestra\Medicamento;
 use Modules\SISPRO\Models\Maestra\ModalidadAtencion;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
@@ -44,7 +39,7 @@ trait FuaBuilder
             }else if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
                 return TipoAtencion::EMERGENCIA;
             }else if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
-                
+
                 if($this->Atencion->IdCuentaOrigen){
                     if($this->Atencion->AtencionOrigen->IdTipoServicio === TipoServicio::CONSULTA_EXTERNA) {
                         return TipoAtencion::AMBULATORIA;
@@ -69,12 +64,13 @@ trait FuaBuilder
             $this->IdAtencion = $IdAtencion;
         }
 
-        $fuaGenerator = FuaGenerator::first();
+        $generator = Generador::first();
+
         $ipress = Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO'));
 
         $this->IdEstado = EstadoFua::ABIERTO;
-        $this->FuaDisa = $fuaGenerator->FuaDisa;
-        $this->FuaLote = $fuaGenerator->FuaLote;
+        $this->FuaDisa = $generator->Disa;
+        $this->Lote = $generator->Lote;
         $this->FuaNumero = 'AUTO';
 
         $this->IpressRenaes = $ipress->Codigo;
@@ -138,7 +134,7 @@ trait FuaBuilder
         $this->CpAutorizacion = null;
         $this->CpMonto = null;
         $this->CodigoPrestacion = $this->calCodigoPres();
-        
+
         // Hospitalizacion
         $this->FechaIngresoHos = null;
         $this->FechaAltaHos = null;
@@ -160,12 +156,13 @@ trait FuaBuilder
         // dd($consultorio->toArray());
         $consultorio = Consultorio::find($this->Atencion->IdServicioIngreso);
         $this->Manual = $consultorio->GeneraFuaEnCita?? false;
-       
+
 
         // verificar si tiene una cuenta vinculate
         $this->FuaVinculado = $this->calFuaFinculado();
 
         $this->setRelation('Atenciones', Atencion::where('IdAtencion', $this->IdAtencion)->get());
+
 
         // Diagnosticos
         $fuaDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
@@ -363,7 +360,7 @@ trait FuaBuilder
     public function calCodigoPres()
     {
         if ($this->Atencion->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
-            // dd($this->ServicioIngreso->CodigoPrestacional->toArray());            
+            // dd($this->ServicioIngreso->CodigoPrestacional->toArray());
             //return $this->Atencion->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
             return $this->Atencion->ServicioIngreso->CodigoPrestacionalFua;
         }
@@ -534,7 +531,7 @@ trait FuaBuilder
                 ];
             }
 
-            return collect($data); 
+            return collect($data);
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
@@ -581,7 +578,7 @@ trait FuaBuilder
             if($this->Manual){
                 $medico = Medico::find($this->Atencion->IdMedicoIngreso);
             }else $medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
-            
+
             // find add
 
             //$medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
@@ -594,7 +591,7 @@ trait FuaBuilder
             if($this->Manual){
                 $medico = Medico::find($this->Atencion->IdMedicoIngreso);
             }else dd('IMPLEMENTAR'); //$medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
-            
+
             // find add
             return $medico->Empleado;
         }
