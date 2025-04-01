@@ -6,7 +6,7 @@
                     <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/emergencia/atenciones')">
                         <v-icon>mdi-arrow-left-bold</v-icon>
                     </v-btn>
-                    <v-chip class="mr-3"
+                    <v-chip class="mr-2"
                         color="white"
                         label small
                         title="Cuenta"
@@ -14,11 +14,16 @@
                         <v-icon left>mdi-cash</v-icon>
                         <b>{{atencion.IdCuenta}}</b>
                     </v-chip>
-
-                    <span class="pt-1">
-                        <b>{{ menu.text }}</b>
-                    </span>
-
+                    <template v-if="$vuetify.breakpoint.smAndUp">
+                        <b class="mr-2">{{ menu.text }}</b>
+                    </template>
+                    <template v-if="isScreenWide">
+                        <InfoLine
+                            :atencion="atencion"
+                            :paciente="paciente"
+                            :estanciaActual="estanciaActual"
+                        />
+                    </template>
 
                     <!-- <span class="ml-3">
                         Alta: {{ ateEmTieneAlta }}
@@ -76,7 +81,7 @@
                         </v-btn>
                     </template>
                 </v-col>
-                <v-col cols="12" md="6">
+                <v-col cols="12" v-if="!isScreenWide">
                     <InfoLine
                         :atencion="atencion"
                         :paciente="paciente"
@@ -134,6 +139,9 @@ export default {
     computed: {
         menu() {
             return this.menus.find(x => x.path == this.$route.name) || {}
+        },
+        isScreenWide() {
+            return this.$vuetify.breakpoint.width >= 900;
         },
 
         ...mapState({

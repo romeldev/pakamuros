@@ -1,33 +1,40 @@
 <template>
     <div>
 
-        <span class="d-flex">
-            <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
-                <v-icon dark color="blue">
-                    <!-- mdi-gender-male -->
-                    mdi-face-man
-                </v-icon>
-            </v-avatar>
-            <v-avatar color="white" size="28" title="Femenino" v-else>
-                <v-icon dark color="pink">
-                    <!-- mdi-gender-female -->
-                    mdi-face-woman
-                </v-icon>
-            </v-avatar>
-
-            <span class="ml-2">
-                {{ paciente.ApellidosNombres }} ({{ paciente.EdadText }})
-            </span>
-
-            <Alergias :paciente="paciente" class="ml-2"/>
-        </span>
-
-        {{ estanciaActual.Servicio }}
+        <v-row no-gutters align="center">
+            <v-col cols="auto" sm="auto" md="auto">
+                <div class="d-flex align-center">
+                    <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
+                        <v-icon dark color="blue">mdi-face-man</v-icon>
+                    </v-avatar>
+                    <v-avatar color="white" size="28" title="Femenino" v-else>
+                        <v-icon dark color="pink">mdi-face-woman</v-icon>
+                    </v-avatar> &nbsp;
+                    {{ paciente.ApellidosNombres }} ({{ paciente.EdadText }})
+                </div>
+            </v-col>
+            
+            <v-col cols="auto" sm="auto" md="auto">
+                <div class="d-flex align-center">
+                    <Alergias :paciente="paciente" class="ml-2"/>
+                    &nbsp;{{ estanciaActual.Servicio }}
+                    <template v-if="$vuetify.breakpoint.xsOnly">
+                        <v-chip v-if="estanciaActual.Cama?.Codigo" small class="ml-2" color="orange" dark>
+                            <v-icon left>mdi-bed</v-icon>
+                            <b>{{ estanciaActual.Cama?.Codigo }}</b>
+                        </v-chip>
+                    </template>
+                </div>
+            </v-col>
+            <v-col cols="auto" v-if="$vuetify.breakpoint.smAndUp">
+                <v-chip v-if="estanciaActual.Cama?.Codigo" small class="ml-2" color="orange" dark>
+                    <v-icon left>mdi-bed</v-icon>
+                    <b>{{ estanciaActual.Cama?.Codigo }}</b>
+                </v-chip>
+            </v-col>
+        </v-row>       
         
-        <v-chip v-if="estanciaActual.Cama?.Codigo" small class="ml-2" color="orange" dark>
-            <v-icon left>mdi-bed</v-icon>
-            <b>{{ estanciaActual.Cama?.Codigo }}</b>
-        </v-chip>
+        
     </div>
 </template>
 

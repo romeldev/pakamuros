@@ -1,18 +1,18 @@
 <template>
     <v-row>
-        <v-col cols="3">
+        <v-col cols="12" md="4" lg="3">
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-2">
                     <v-icon left>mdi-chart-line-variant</v-icon>
-                    <span>EVOLUCIONES</span>
+                    <span><b>EVOLUCIONES</b></span>
                     <v-spacer></v-spacer>
-                    <v-btn rounded class="ml-3 info" x-small
+                    <v-btn rounded class="ml-2 info" x-small
                         @click="openNuevaEvolucion()"
                         v-if="evoluciones.length && !ateEmTieneAlta"
                         :disabled="evolucionActual.SeHospitaliza=='SI'"
                         
                     >
-                        <v-icon small left>mdi-plus</v-icon> NUEVA
+                        <v-icon small>mdi-plus</v-icon>&nbsp;NUEVA
                     </v-btn>
                     
                     <v-btn rounded class="emergencia" x-small
@@ -27,14 +27,19 @@
                 </v-card-subtitle>
                 <v-divider class="ma-0"></v-divider>
 
-                <v-list dense  class="pa-0">
-                    <v-list-item-group
-                        active-class="primary lighten-4"
-                    >
+                <!-- <v-list dense  class="pa-0"> -->
+                <v-list dense class="pa-0 overflow-y-auto" :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '35vh' : '50vh' }">
+                    <v-expansion-panels flat multiple v-model="expandedServices">
                         <template v-for="estancia in items">
-                            <v-subheader :key="`sh-${estancia.IdEstancia}-${estancia.Secuencia}`">{{ estancia.Servicio }}</v-subheader>
-                            <v-divider :key="`divider-${estancia.IdEstancia}-${estancia.Secuencia}`" class="ma-0"></v-divider>
-
+                        <v-expansion-panel :key="`panel-${estancia.IdEstancia}`">
+                            <v-expansion-panel-header class="py-0 px-0">
+                            <v-subheader class="pl-0 d-flex align-center">
+                                <v-icon small class="mr-2">{{ expandedServices.includes(estancia.IdEstancia) ? 'mdi-chevron-down' : 'mdi-chevron-right' }}</v-icon>
+                                <b>{{ estancia.Servicio }}</b>
+                            </v-subheader>
+                            </v-expansion-panel-header>
+                            <v-expansion-panel-content class="pt-0">
+                            <v-list-item-group active-class="primary lighten-4">
                             <template v-for="evolucion in estancia.evoluciones">
                                 <v-card :key="`card-${evolucion.IdEvolucion}`" :loading="navigationLoading && navigationIdEvolucion==evolucion.IdEvolucion" tile flat>
                                     <v-list-item
@@ -62,8 +67,11 @@
                                 </v-card>
                                 <v-divider :key="`div2-${evolucion.IdEvolucion}`" class="ma-0"></v-divider>
                             </template>
+                            </v-list-item-group>
+                            </v-expansion-panel-content>
+                        </v-expansion-panel>
                         </template>
-                    </v-list-item-group>
+                    </v-expansion-panels>
                 </v-list>
 
                 
@@ -71,7 +79,7 @@
         </v-col>
 
         <!-- actions and content -->
-        <v-col cols="9">
+        <v-col cols="12" md="8" lg="9">
             <v-row>
                 <!-- Menu Evolucion -->
                 <v-col cols="12" class="pt-0">
@@ -81,16 +89,16 @@
                         color="primary"
                     >
                         <template v-for="(menu, key ) in menus">
-                            <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
+                            <v-btn v-if="isScreenWide" style="min-width: 60px;" :key="`btn-${key}`"
                                 @click="navigateTo(menu.name)"
                             >
-                                <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.title }}</span>
+                                <span v-if="isScreenWide">{{ menu.title }}</span>
                                 <v-icon>{{ menu.icon }}</v-icon>
                             </v-btn>
 
                             <v-tooltip :key="`tooltop-${key}`" bottom v-else>
                                 <template v-slot:activator="{ on, attrs }">
-                                    <v-btn
+                                    <v-btn style="min-width: 40px;"
                                         v-bind="attrs"
                                         v-on="on"
                                         @click="navigateTo(menu.name)"
@@ -128,10 +136,11 @@ export default {
             selectedGroups: null,
             // comentario
             btnNav: null,
+            expandedServices: [0], // Guarda los IDs de servicios expandidos
 
             menus: [
-                { title: 'Atencion', name: 'consulta', icon: 'mdi-clipboard-text-outline' },
-                { title: 'Diagnosticoss', name: 'diagnosticos', icon: 'mdi-loupe' },
+                { title: 'Atención', name: 'consulta', icon: 'mdi-clipboard-text-outline' },
+                { title: 'Diagnósticoss', name: 'diagnosticos', icon: 'mdi-loupe' },
                 { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
                 { title: 'Indicaciones', name: 'prescripcion', icon: 'mdi-prescription' },
@@ -160,6 +169,10 @@ export default {
     computed: {
         buttonName() {
             return this.menus[this.btnNav]?.name || null
+        },
+        
+        isScreenWide() {
+            return this.$vuetify.breakpoint.width >= 700;
         },
 
         ...mapState({
