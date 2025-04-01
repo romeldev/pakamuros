@@ -152,6 +152,9 @@
                                     </v-row>
                                 </fieldset>
                             </v-col>
+                            <v-col cols="12">
+                                <ErrorMsg :errors="form.errors.get('IdReceta')"></ErrorMsg>
+                            </v-col>
                         </v-row>
                         <!-- END PACIENTE-RECEPTOR -->
                         <v-row>
