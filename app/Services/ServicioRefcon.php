@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Http;
+use Modules\Log\Models\ExternalApiStat;
 use Modules\Refcon\Models\ConsultaRefcon;
 use Modules\Refcon\Models\EstadoSolicitud;
 
@@ -60,7 +61,7 @@ class ServicioRefcon
 
 				//eliminar la clave "respuesta" del array data
 				unset($data['respuesta']);
-				
+
 				return [
 					'success' => $codigo==='0000',
 					'code' => $codigo,
@@ -140,14 +141,14 @@ class ServicioRefcon
 
 		$url = $this->urlIntegra.'/'.$slug;
 
-		$data = [
+		$body = [
 			'establecimientoDestino' => fill($CodEstabDestino, '0', 8),
 			'numerodocumento' => $NroDocumento,
 			'tipodocumento' => $IdTipoDocumento
 		];
 
 		try {
-			$res = $this->http('post', $url, $data);
+			$res = $this->http('post', $url, $body);
 
 			if($res->status()==200){
 				$data = $res->json();
@@ -156,6 +157,16 @@ class ServicioRefcon
 				$data = $data['referencia'];
 				$success = $codigo==='0000';
 
+                ExternalApiStat::create([
+                    'service_name' => 'refcon',
+                    'query_type' => 'search_reference',
+                    'document_number' => $NroDocumento,
+                    'search_params' => $body,
+                    'was_successful' => $success,
+                    'response_code' => $codigo,
+                    'error_message' => $success ? null : $message,
+                    'requested_at' => now(),
+                ]);
 
 				if($success) $data = $this->collectionConsultas($data);
 
@@ -331,7 +342,7 @@ class ServicioRefcon
 				'username' => $this->username,
 				'Content-Type' => 'application/json',
 			];
-			
+
 			$res = Http::withHeaders($headers)->{$method}($url, $params);
 
 			if($res->status()===200){
@@ -381,7 +392,7 @@ class ServicioRefcon
 		$api = $this->urlInterop.'/'.$slug;
 		return $this->fetch($method, $api, $params, 'interop');
 	}
-	
+
 	public function fetchIntegra($method, $slug, $params=[])
 	{
 		$api = $this->urlIntegra.'/'.$slug;

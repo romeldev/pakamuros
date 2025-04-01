@@ -1,6 +1,6 @@
 <template>
     <div>
-        <canvas ref="myChart"></canvas>
+        <canvas ref="myChart" ></canvas>
     </div>
 </template>
 
@@ -9,6 +9,10 @@ import Chart from 'chart.js'
 
 export default {
     name: 'MyChart',
+
+    components: {
+        Chart,
+    },
 
     props: {
         chartData: {

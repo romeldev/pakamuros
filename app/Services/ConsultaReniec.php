@@ -136,7 +136,7 @@ class ConsultaReniec
 			['id' => '20', 'name' => 'estado_civil', 'descrip' => 'Estado civil del ciudadano'],
 			['id' => '21', 'name' => 'dato21', 'descrip' => null],
 			['id' => '22', 'name' => 'sexo', 'descrip' => 'Sexo'],
-			
+
 			['id' => '23', 'name' => 'cod_depa_naci', 'descrip' => 'Código de ubigeo departamento de nacimiento'],
 			['id' => '24', 'name' => 'cod_prov_naci', 'descrip' => 'Código de ubigeo provincia de nacimiento'],
 			['id' => '25', 'name' => 'cod_dist_naci', 'descrip' => 'Código de ubigeo distrito de nacimiento'],
@@ -144,7 +144,7 @@ class ConsultaReniec
 			['id' => '26', 'name' => 'depa_naci', 'descrip' => 'Departamento de nacimiento'],
 			['id' => '27', 'name' => 'prov_naci', 'descrip' => 'Provincia de nacimiento'],
 			['id' => '28', 'name' => 'dist_naci', 'descrip' => 'Distrito de nacimiento'],
-			
+
 			['id' => '29', 'name' => 'fecha_naci', 'descrip' => 'Fecha de nacimiento'],
 			['id' => '30', 'name' => 'nombre_padre', 'descrip' => 'Nombres del padre'],
 			['id' => '31', 'name' => 'nombre_madre', 'descrip' => 'Nombres de la madre'],

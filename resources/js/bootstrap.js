@@ -16,7 +16,7 @@ try {
     window.Toastify = require('toastify-js');
     window.Toastr = require('toastr');
     window.QueryString = require('query-string');
-    window.Chart = require('chart.js');
+    // window.Chart = require('chart.js');
     window.Toastr.options = {
         closeButton: true,
         timeOut: 8000,
