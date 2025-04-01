@@ -8,6 +8,7 @@ use App\SIGH\Models\Common\PacienteDatosAdd;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Negocios\PacienteAdmin;
+use App\SIGH\Negocios\PacienteService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -54,8 +55,8 @@ class PacienteController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $paciente = new PacienteAdmin();
-            $paciente->saveData($request);
+            $service = new PacienteService(null);
+            $paciente = $service->saveData($request);
             // return new PacienteResource($paciente);
             DB::connection('sigh')->commit();
             return new PacienteResource($paciente);
@@ -80,11 +81,12 @@ class PacienteController extends Controller
         return new PacienteDetalleAtencionResource($paciente);
     }
 
-    public function update(PacienteRequest $request, PacienteAdmin $paciente)
+    public function update(PacienteRequest $request, Paciente $paciente)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $paciente->saveData($request);
+            $service = new PacienteService($paciente);
+            $paciente = $service->saveData($request);
             // return new PacienteResource($paciente);s
             DB::connection('sigh')->commit();
             return new PacienteResource($paciente);
@@ -94,11 +96,13 @@ class PacienteController extends Controller
         }
     }
 
-    public function destroy(Request $request, PacienteAdmin $paciente)
+    public function destroy(Request $request, Paciente $paciente)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $paciente->deleteData();
+
+            $service = new PacienteService($paciente);
+            $service->deleteData($request);
             // return response()->json([ 'deleted' => true ]);
             DB::connection('sigh')->commit();
             return response()->json([ 'deleted' => true ]);

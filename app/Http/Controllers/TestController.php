@@ -32,6 +32,7 @@ use Modules\Refcon\Models\Estab;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
 use Faker\Factory as Faker;
+use Modules\Fhir\Observers\PacienteObserver;
 use Modules\Firma\Models\Firma;
 use Modules\Firma\Services\FirmaPeruService;
 use Modules\Log\Events\NewExternalRequestApi;
@@ -63,10 +64,15 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
+        dd('crear relacion polimorfica de pacientes y sync_resource');
+        $pacientes = Paciente::orderBy('IdPaciente', 'desc')->where('IdDocIdentidad', 1)->limit(20)->get();
 
-        event(new NewExternalRequestApi(['author' => 'romel']));
-        dd('ok');
+        foreach($pacientes as $paciente)
+        {
+            (new PacienteObserver())->created($paciente);
+        }
 
+        dd('send to hapi fhir server reniec!');
     }
 
     public function atencionesParaContrareferencias()
