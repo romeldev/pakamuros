@@ -24,7 +24,8 @@
                 :IdServicio="atencion.IdServicioIngreso"
                 :IdMedico="atencion.IdMedicoIngreso"
                 :diagnosticos="diagnosticos"
-                
+                :Atencion="atencion"
+                :Paciente="paciente"
             />
         </v-col>
     </v-row>
@@ -51,6 +52,7 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
+            paciente: (state) => state.emergencia.atencion.paciente,
             evoluciones: (state) => state.emergencia.atencion.evoluciones,
         }),
 

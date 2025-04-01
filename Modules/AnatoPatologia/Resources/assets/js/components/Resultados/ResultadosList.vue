@@ -1,8 +1,8 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left small>{{icon}}</v-icon>
-            {{ title }}
+            <v-icon left :size="20">{{icon}}</v-icon>
+            <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
             <!-- <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickCrud('create')"
@@ -11,7 +11,7 @@
              && !tieneAlta
                 <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
             </v-btn>-->
-            <HistorialAnato :IdAtencion="IdAtencion" :Atencion="Atencion" ref="HistorialAnato"/>
+            <!-- <HistorialAnato :IdAtencion="IdAtencion" :Atencion="Atencion" ref="HistorialAnato"/> -->
             <Historial :IdAtencion="IdAtencion" :Atencion="Atencion" ref="Historial"/>
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>

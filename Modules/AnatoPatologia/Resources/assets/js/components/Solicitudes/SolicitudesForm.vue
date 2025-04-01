@@ -11,7 +11,7 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <!-- - {{ Atencion.Paciente.sexoEscala }} -->
-                <template v-if="action !='create'"> [{{ this.form.IdTipoSolicitud }}]</template>
+                <template v-if="action !='create'"> [{{ this.IdAtencion }}]</template>
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon >mdi-close</v-icon>
@@ -401,6 +401,7 @@ import Diagnosticos from './Diagnosticos.vue';
 export default {
     props: {
         IdAtencion: { type: Number },
+        Paciente: { type: Object },
         Atencion: {
             type: Object,
             default: () => ({
@@ -477,8 +478,10 @@ export default {
         filteredTipoSolicitudes() {
             return this.meta.tipoSolicitudes.filter(item => {
                 if (
-                    this.Atencion.Paciente.IdTipoSexo == 1 ||  // Caso 1: Masculino
-                    (this.Atencion.Paciente.IdTipoSexo == 2 && this.Atencion.Paciente.edadEscala < 14) // Caso 2: Femenino < 14 años
+                    (this.Atencion.Paciente?.IdTipoSexo == 1 ||  // Caso 1: Masculino
+                    (this.Atencion.Paciente?.IdTipoSexo == 2 && this.Atencion.Paciente?.edadEscala < 14)) ||
+                    (this.Paciente?.IdTipoSexo == 1 ||  // Caso 1: Masculino
+                    (this.Paciente?.IdTipoSexo == 2 && this.Paciente?.edadEscala < 14)) // Caso 2: Femenino < 14 años
                 ) {
                     return item.value !== 3; // Excluir el tipo 3
                 }

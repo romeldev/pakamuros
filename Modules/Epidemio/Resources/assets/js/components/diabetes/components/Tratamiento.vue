@@ -95,7 +95,7 @@
                         :error-messages="errors.get('TiempoMeses')" dense outlined />
                 </v-col>
                 <v-col cols="12">
-                    <v-checkbox dense label="Recibión educación en diabetes" hide-details="auto" class="custom-checkbox"
+                    <v-checkbox dense label="Recibió educación en diabetes" hide-details="auto" class="custom-checkbox"
                         :error-messages="errors.get('Educacion')" :false-value="2" :true-value="1"
                         v-model="data.Educacion" />
                 </v-col>

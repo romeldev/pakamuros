@@ -4,6 +4,7 @@
             @submited="$refs.ResourceList.updateItem($event)"
             :IdAtencion="IdAtencion"
             :Atencion="Atencion"
+            :Paciente="Paciente"
         />
 
         <ResourceList ref="ResourceList"
@@ -23,6 +24,7 @@ export default {
     props: {
         IdAtencion: { type: Number },
         Atencion: { type: Object },
+        Paciente: { type: Object },
         readMode: { type: Boolean, default: false },
     },
     components: {

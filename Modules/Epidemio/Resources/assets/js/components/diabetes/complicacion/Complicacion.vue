@@ -3,7 +3,7 @@
         <v-card-text>
             <v-row dense>
                 <v-col cols="12">
-                    <v-checkbox dense label="El caso fue evaluado?" hide-details="auto" class="custom-checkbox"
+                    <v-checkbox dense label="¿El caso fue evaluado?" hide-details="auto" class="custom-checkbox"
                         :error-messages="errors.get('Evaluado')" color="success" :false-value="2" :true-value="1"
                         v-model="data.Evaluado" />
                     <hr class="my-2">

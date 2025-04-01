@@ -50,7 +50,7 @@ class PuntoCarga extends ModelSIGH {
             'ecografiaO' => 23,
             'ecografiaG' => 20,
             'tomografia' => 22,
-            'anatomia' => 3,
+            // 'anatomia' => 3,
             'patologia' => 2,
             'banco' => 11,
             'procedimiento' => 2040,

@@ -14,7 +14,7 @@
                 <v-card-text class="pt-3">
                     <v-row>
                         <v-col cols="12" sm="8" md="9">
-                            <v-autocomplete v-model="condicion" :items="condicionesRaw" label="Condición" readonly
+                            <v-autocomplete v-model="condicion" :items="condicionesRaw" label="Condición"
                                 hide-details dense outlined></v-autocomplete>
                         </v-col>
                         <v-col cols="12" sm="4" md="3" v-if="tieneEstado">

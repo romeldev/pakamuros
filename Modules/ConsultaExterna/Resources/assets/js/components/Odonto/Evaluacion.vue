@@ -335,7 +335,8 @@ export default {
 }
 
 .resumen-scroll {
-    height: calc(50vh - 64px - 96px - 32px);
+    min-height: 150px;
+    max-height: 300px;
     overflow-y: auto;
 }
 </style>

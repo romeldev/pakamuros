@@ -1,5 +1,5 @@
 <template>
-    <div style="margin-top: -2px;">
+    <div>
         <v-btn rounded class="ml-1" x-small color="error" @click="open()">
             <v-icon small>mdi-clipboard-text-clock</v-icon>&nbsp;HISTORIAL
         </v-btn>

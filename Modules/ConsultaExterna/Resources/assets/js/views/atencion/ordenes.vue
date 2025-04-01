@@ -60,6 +60,7 @@
         <v-col cols="12" sm="12" md="6">
             <Solicitudes ref="Solicitudes"
                 :readonly="readonly"
+                :Atencion="atencion"
                 :IdAtencion="atencion.IdAtencion"
                 :IdPaciente="atencion.IdPaciente"
                 :IdServicio="atencion.IdServicioIngreso"

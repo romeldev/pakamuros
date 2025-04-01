@@ -121,8 +121,9 @@
                 </v-col>
                 <v-col cols="12" sm="12" md="5" lg="4">
                     <CSlimDataTable v-if="historico.length > 0" :respHeaders="historicoHeaders" :items="historico">
-                        <template #top>
-                            <strong class="ml-5">HISTORICO POSTULANTE</strong>
+                        <template #top >
+                            <v-icon size="20" class="ml-2 mt-2 mb-1" left>mdi-account-details</v-icon>
+                            <strong class="mt-1">HISTÓRICO POSTULANTE</strong>
                         </template>
                         <template #FechaSolicitud="{ item }">
                             <v-chip x-small outlined label>
@@ -136,7 +137,7 @@
                             <CState :values="item.Precalificacion" xsmall></CState>
                         </template>
                         <template #actions="{ item }">
-                            <v-btn icon x-small @click="openSolicitud(item.Id)"> <v-icon>mdi-eye</v-icon> </v-btn>
+                            <v-btn icon x-small @click="openSolicitud(item.Id)"> <v-icon color="success">mdi-eye</v-icon> </v-btn>
                         </template>
                     </CSlimDataTable>
                     <ViajesList v-model="form.Viajes"></ViajesList>
@@ -155,7 +156,7 @@
                 <v-col cols="12"><v-alert dense outlined type="warning" v-if="diasUltimaDonacion < diasHabilitacion">
                         <strong>Alerta:</strong> El postulante tiene una donación reciente <strong>({{
                             form.Info.FechaUltimaDonacion
-                        }})</strong>, no puede donar hasta que pasen
+                        }})</strong>, podrá donar después de
                         <strong>{{ diasHabilitacion - diasUltimaDonacion }} días</strong>
                     </v-alert></v-col>
                 <v-col cols="12"><v-alert dense outlined type="warning" v-if="diasParaHabilitacion < 0">
@@ -221,12 +222,12 @@ export default {
         }),
         original: null,
         historicoHeaders: [
-            { text: "F. Solicitud", sortable: false, value: "FechaSolicitud" },
-            { text: "Tip. Don.", sortable: false, value: "TipoDonante", },
+            { text: "F. Solicitud", sortable: false, value: "FechaSolicitud", align: 'center' },
+            { text: "Tipo Donante", sortable: false, value: "TipoDonante", align: 'center' },
             { text: "Diferido", sortable: false, value: "MotivoDiferido", },
-            { text: "Exam. Fisico", sortable: false, value: "EstadoExamenFisico", },
-            { text: "Precalificación", sortable: false, value: "Precalificacion", },
-            { text: "", sortable: false, value: "actions", width: "0.5rem" },
+            { text: "Exam. Físico", sortable: false, value: "EstadoExamenFisico", align: 'center' },
+            { text: "Precalificación", sortable: false, value: "Precalificacion", align: 'center' },
+            { text: "Acciones", sortable: false, value: "actions", width: "0.5rem", align: 'center' },
         ],
     }),
     computed: {
