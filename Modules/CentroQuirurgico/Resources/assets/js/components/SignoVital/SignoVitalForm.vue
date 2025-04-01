@@ -163,6 +163,7 @@
                             :error="form.errors.has('Pam')"
                             :error-messages="form.errors.get('Pam')"
                             suffix=""
+                            disabled  
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
@@ -290,6 +291,15 @@ export default {
             SAT: 10,
         }
     },
+    watch: {
+        // Observar cambios en la presión sistólica y diastólica
+        'form.PresionSistolica'(newVal) {
+            this.calculatePAM();
+        },
+        'form.PresionDiastolica'(newVal) {
+            this.calculatePAM();
+        }
+    },
 
     computed: {
         
@@ -350,6 +360,20 @@ export default {
     },
 
     methods: {
+        calculatePAM() {
+            // Verificamos si los valores de presión sistólica y diastólica son válidos
+            const sistolica = parseFloat(this.form.PresionSistolica);
+            const diastolica = parseFloat(this.form.PresionDiastolica);
+
+            if (!isNaN(sistolica) && !isNaN(diastolica)) {
+                // Aplicamos la fórmula PAM = (PS + 2 * PD) / 3
+                const pam = (sistolica + 2 * diastolica) / 3;
+                // Asignamos el valor calculado a PAM
+                this.form.Pam = pam.toFixed(2); // Redondeamos a dos decimales
+            } else {
+                this.form.Pam = null;
+            }
+        },
 
   
         rangeStr(vn) {

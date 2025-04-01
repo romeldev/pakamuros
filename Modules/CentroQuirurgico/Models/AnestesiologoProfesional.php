@@ -19,19 +19,23 @@ class AnestesiologoProfesional extends ModelBase
     const TIPO_ENFERMERA = 'enfermera';
     const TIPO_TECNICO = 'tecnico';
     const ROL_CIRCULANTE = 'circulante';
-    const ROL_INSTRUMESTISTA = 'instrumentista';
+    //const ROL_INSTRUMESTISTA = 'instrumentista';
+    const ROL_INSTRUMENTISTA = 'instrumentista'; 
+    const ROL_PRINCIPAL = 'principal'; 
+    const ROL_ASISTENTE = 'asistente'; 
 
 
     protected $fillable = [
         'IdReporteAnestesiologo',
-        'IdProfesional',
+        'IdEmpleado',
+        // 'IdProfesional',
         'Tipo',
         'Rol'
     ];
 
     protected $casts = [
         'IdReporteAnestesiologo' => 'integer',
-        'IdProfesional' => 'integer',
+        'IdEmpleado' => 'integer',
     ];
 
     public function profesional()

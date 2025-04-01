@@ -58,7 +58,7 @@
                                     <tr class="bg-primary text-white">
                                         <td colspan="7" class="text-center">
                                             <strong>Receta ID: {{ receta.IdReceta }}</strong> - Atención: {{
-                                            receta.IdAtencion }}
+                                                receta.IdAtencion }}
 
                                         </td>
                                         <v-btn @click="removeReceta(receta.IdReceta)" icon small v-if="!readonly">
@@ -69,7 +69,7 @@
                                     <tr v-for="(item, index) in receta.Detalles" :key="`med-${recetaIndex}-${index}`">
                                         <td>{{ item.Nombre }}</td>
                                         <td>{{ item.Via }}</td>
-                             
+
                                         <td v-for="(col, i) in dosisColumns"
                                             :key="'dosis-' + recetaIndex + '-' + index + '-' + i">
                                             <input v-model="item.DosisUnitaria[i]"
@@ -99,7 +99,9 @@
                 </v-template>
                 <v-template v-else>
                     <v-row class="ma-0">
+                    
                         <v-col cols="12" v-if="recetaData">
+                            
                             <table class="table table-bordered table-sm" style="margin-bottom: 0px;">
                                 <thead>
                                     <tr class="text-center">
@@ -114,7 +116,7 @@
                                     <tr class="bg-primary text-white">
                                         <td colspan="7" class="text-center">
                                             <strong>Receta ID:{{ detalle.IdReceta }}</strong> - Atención: {{
-                                            detalle.IdReceta }} - ID{{
+                                                detalle.IdReceta }} - ID{{
                                                 detalle.IdRecetaGeneral }}
                                         </td>
                                     </tr>
@@ -148,7 +150,7 @@
 <script>
 import { mapState } from 'vuex'
 
-import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
+//import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
 import BuscadorRecetaFarm from '../../../../../../../resources/js/components/common/BuscadorRecetaFarm.vue'
 export default {
     props: {
@@ -160,7 +162,7 @@ export default {
     },
 
     components: {
-        SelectorPaqueteFarmacia,
+       // SelectorPaqueteFarmacia,
         BuscadorRecetaFarm
     },
 
@@ -183,6 +185,7 @@ export default {
             ultimaColumnaActiva: 0, // 🔹 Almacena la última columna agregada
             horaFin: null,
             recetasSeleccionadas: [],
+            recetaData: null, // <---- AGREGAR ESTO
 
 
             form: new Form({
@@ -239,8 +242,7 @@ export default {
 
     mounted() {
         // Llamada a la API, pasando un objeto `item` con `IdRecetaGeneral`
-        // const item = { IdRecetaGeneral: 4 };  // Solo un ejemplo
-        this.fetchRecetaData(item);
+  
     },
 
 
@@ -248,7 +250,7 @@ export default {
     methods: {
 
         async fetchRecetaData(item) {
-        
+            console.log('hola fetchRecetaData')
             try {
                 this.recetaData = null;
                 const response = await axios.get(`/common/receta-quirurgico/${item.IdRecetaGeneral}`);
@@ -483,7 +485,7 @@ export default {
 
             console.log("Receta eliminada correctamente. Nueva lista de recetas:", this.form.Detalles);
         },
-        openForm({ action, item, index }) {
+        async openForm({ action, item, index }) {
             console.log(" Datos recibidos en openForm:", item);
 
             this.form.clear();
@@ -520,18 +522,22 @@ export default {
 
             if (action == "create") {
                 // Si item tiene un array `data`, asignamos todas las recetas a Detalles
-                console.log("detalles")
+                console.log("Prueba crear")
                 this.form.fill({
                     ...item,
                     Detalles: Array.isArray(item.data) ? item.data : [], // Asignamos todas las recetas
                 });
-            } 
+            }
             else {
                 console.log("SHOWVER")
+                 console.log('item',item.IdRecetaGeneral)
                 this.form.fill({
                     ...item,
-                    Detalles: Array.isArray(item.DetalleCabMed) ? item.DetalleCabMed : [], // Asignamos todas las recetas
+                    Detalles: Array.isArray(item.Detalles) ? item : [], // Asignamos todas las recetas
                 });
+                this.fetchRecetaData({ IdRecetaGeneral: item.IdRecetaGeneral })
+ 
+                 
             }
 
 

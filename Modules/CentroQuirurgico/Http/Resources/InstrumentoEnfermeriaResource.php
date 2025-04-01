@@ -13,7 +13,8 @@ class InstrumentoEnfermeriaResource extends JsonResource
             'IdInstrumentoEnfermeria' => $this->IdInstrumentoEnfermeria,
             'IdProgramacion' => $this->IdProgramacion,
             'FechaRegistro'=> $this->FechaRegistro,
-             'DetalleInstrumentos' =>InstrumentoDetalleResource::collection($this->detalle),
+             'DetalleInstrumentos' =>SetMaterialesDetallesResource::collection($this->detalle),
+             'DetalleEquipoRopa' =>SetEquipoRopaDetallesResource::collection($this->detalleSetRopa),
              'DetalleMedic' =>AdmiMecEnfermeriaResource::collection($this->detalleMedic),
            
 

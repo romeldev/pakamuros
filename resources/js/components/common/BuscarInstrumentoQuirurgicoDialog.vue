@@ -114,10 +114,10 @@ export default {
             itemsPerPage: 10,
 
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
+                { text: 'IdSetMateriales', value: 'IdSetMateriales',width: 100 },
                 { text: 'Descripción', value: 'Nombre' },
-                { text: 'IdInstrumento', value: 'IdInstrumento' },
-                { text: 'IdTipoInstrumento', value: 'IdTipoInstrumento' },
+                // { text: 'IdInstrumento', value: 'IdInstrumento' },
+                // { text: 'IdTipoInstrumento', value: 'IdTipoInstrumento' },
               //  { text: 'IdInstrumento', value: 'IdInstrumento' },
             ],
         }

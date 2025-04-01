@@ -36,7 +36,11 @@ class InstrumentoEnfermeria extends ModelBase
     }
     public function detalle()
     {
-        return $this->hasMany(InstrumentoDetalle::class, 'IdInstrumentoEnfermeria', 'IdInstrumentoEnfermeria');
+        return $this->hasMany(SetMaterialesDetalles::class, 'IdInstrumentoEnfermeria', 'IdInstrumentoEnfermeria');
+    }
+    public function detalleSetRopa()
+    {
+        return $this->hasMany(SetEquipoRopaDetalles::class, 'IdInstrumentoEnfermeria', 'IdInstrumentoEnfermeria');
     }
     public function detalleMedic()
     {

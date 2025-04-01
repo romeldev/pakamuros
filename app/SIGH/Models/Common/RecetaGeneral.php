@@ -7,6 +7,7 @@ use App\SIGH\Models\Emergencia\RelacionAgresorVictima;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
 use Awobaz\Compoships\Compoships;
+use Modules\CentroQuirurgico\Models\Programacion;
 
 class RecetaGeneral extends ModelBase {
 
@@ -39,6 +40,10 @@ class RecetaGeneral extends ModelBase {
         public function cabecerasReceta()
     {
         return $this->hasMany(RecetaCabeceraUltima::class, 'IdRecetaGeneral', 'IdRecetaGeneral');
+    }
+    public function programacion()
+    {
+        return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');
     }
     // public function detalles()
     // {

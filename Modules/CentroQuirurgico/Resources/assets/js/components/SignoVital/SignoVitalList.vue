@@ -151,6 +151,7 @@ export default {
 
     },
 
+
     computed: {
         ...mapState({
           //  atencion: (state) => state.cqx.atencion.data,
@@ -203,6 +204,7 @@ export default {
         //         this.saving = false;
         //     }
         // },
+
         async iniciarDuplicacion() {
             try {
                 // Supongamos que quieres pasar un ID, por ejemplo, `ultimoSignoVital.IdSignoVital`

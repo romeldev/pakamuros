@@ -25,6 +25,7 @@ class ReporteCirujanoController extends Controller
     //             'Procedimientos',
     //             'Cirujanos',
     //             'Anestesiologos',
+    //             'Programacion'
     //         ])
     //         ->orderBy('IdSala')
     //         ->orderBy('IdReporteCirujano')
@@ -39,7 +40,7 @@ class ReporteCirujanoController extends Controller
         }
 
         $data = Programacion::where('IdAtencion', $request->BuscarTexto)
-            ->with('Especialidad', 'Diagnosticos', 'Procedimientos', 'Atencion.Estancias.Servicio')
+            ->with('Especialidad', 'Diagnosticos', 'Procedimientos', 'Atencion.Estancias.Servicio', 'reporteAnestesiologo')
             ->get();
 
         if ($data->isEmpty()) {
@@ -48,6 +49,7 @@ class ReporteCirujanoController extends Controller
 
         return response()->json($data);
     }
+
 
 
     public function store(ReporteCirujanoRequest $request)

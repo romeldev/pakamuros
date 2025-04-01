@@ -18,17 +18,26 @@ class CirujanoProfesional extends ModelBase
     const TIPO_ANESTESIOLOGO = 'anestesiologo';
     const TIPO_ENFERMERA = 'enfermera';
     const TIPO_TECNICO = 'tecnico';
+    const ROL_CIRCULANTE = 'circulante';
+    //const ROL_INSTRUMESTISTA = 'instrumentista';
+    const ROL_INSTRUMENTISTA = 'instrumentista'; 
+    const ROL_PRINCIPAL = 'principal'; 
+    const ROL_ASISTENTE = 'asistente';
+
+
 
 
     protected $fillable = [
         'IdReporteCirujano',
-        'IdProfesional',
+        //  'IdProfesional',
+        'IdEmpleado',
+        'Rol',
         'Tipo',
     ];
 
     protected $casts = [
         'IdReporteCirujano' => 'integer',
-        'IdProfesional' => 'integer',
+        'IdEmpleado' => 'integer',
     ];
 
     public function profesional()

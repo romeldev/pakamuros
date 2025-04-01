@@ -86,9 +86,11 @@
         headers: [
           
           { text: 'Anestesiologos', value: 'Anestesiologos', width: '200px' },
-          {  value: 'ApellidosNombres'  },
-          { text: '', value: 'actions', width: 50 }
+          // {  value: 'ApellidosNombres'  },
+          { text: 'Nombre', value: 'ApellidosNombres' },
+          { text: 'Acciones', value: 'actions', width: 50 }
         ],
+        
       }
     },
     computed: {
@@ -139,6 +141,7 @@
             const index = this.items.findIndex(x => x.IdEmpleado === item.IdEmpleado)
             this.items.splice(index, 1)
         },
+  
       async getData() {
         try {
           this.loading = true

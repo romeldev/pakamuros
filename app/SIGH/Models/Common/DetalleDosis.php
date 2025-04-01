@@ -39,6 +39,9 @@ class DetalleDosis extends ModelBase {
     ];
 
 
-
+    public function item()
+    {
+        return $this->belongsTo(CatalogoBienInsumo::class, 'IdItem', 'IdProducto');
+    }
    
 }

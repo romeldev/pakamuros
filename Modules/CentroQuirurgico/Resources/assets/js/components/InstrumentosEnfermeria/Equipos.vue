@@ -4,39 +4,41 @@
             <div class="flex-grow-1 text-center font-weight-bold">
                 {{ title }}
             </div>
-
-            <BuscarEquipoquirurgicoDialog ref="BuscarEquipoquirurgicoDialog" @select="handleBuscarServicio" :close-after-select="false"
-                v-if="!readonly" />
+            <BuscarEquipoquirurgicoDialog ref="BuscarEquipoquirurgicoDialog" @select="handleBuscarServicio"
+                :close-after-select="false" v-if="!readonly" />
         </v-card-subtitle>
         <v-card-text class="pa-0">
-            <v-data-table dense :headers="headers" :items="items" disable-filtering disable-sort disable-pagination
-                hide-default-footer>
-           
-                <template v-slot:[`item.Cantidad`]="{ item, index }">
-                    <input v-model="item.Cantidad" type="text" :class="{
-                        'input-cell': true,
-                        'input-invalid': form.errors.has(`${formKey}.${index}.Cantidad`)
-                    }" :readonly="readonly" />
-                </template>
+            <v-data-table dense :headers="headers" :items="items" @click:row="handleRowClick" disable-filtering
+                disable-sort disable-pagination hide-default-footer>
                 <template v-slot:[`item.Observaciones`]="{ item, index }">
                     <input v-model="item.Observaciones" type="text" :class="{
                         'input-cell': true,
                         'input-invalid': form.errors.has(`${formKey}.${index}.Observaciones`)
                     }" :readonly="readonly" />
                 </template>
-                <template v-slot:[`item.IdInstrumento`]="{ item, index }">
-                    <input v-model="item.IdInstrumento" type="text" :class="{
-                        'input-cell': true,
-                        'input-invalid': form.errors.has(`${formKey}.${index}.IdInstrumento`)
-                    }" :readonly="readonly" />
-                </template>   <template v-slot:[`item.IdTipoInstrumento`]="{ item, index }">
-                    <input v-model="item.IdTipoInstrumento" type="text" :class="{
-                        'input-cell': true,
-                        'input-invalid': form.errors.has(`${formKey}.${index}.IdTipoInstrumento`)
-                    }" :readonly="readonly" />
+                <!-- <template v-slot:[`item.CantidadPiezas`]="{ item }" >
+                    <div v-html="getCantidadPiezasWithLineBreaks(item)"></div>
                 </template>
-          
-          
+
+                <template v-slot:[`item.Contenido`]="{ item }" >
+                    <div v-html="getContenidoWithLineBreaks(item)"></div>
+                </template> -->
+                <template v-slot:[`item.Contenido`]="{ item }">
+                    <div>
+                        <div v-for="(line, index) in getContenidoWithLineBreaks(item)" :key="'contenido-' + index">
+                            {{ line }}
+                        </div>
+                    </div>
+                </template>
+
+                <template v-slot:[`item.CantidadPiezas`]="{ item }">
+                    <div>
+                        <!-- Iterar sobre las líneas de cantidad de piezas, si existe el salto de línea -->
+                        <div v-for="(line, index) in getCantidadPiezasWithLineBreaks(item)" :key="'cantidad-' + index">
+                            {{ line }}
+                        </div>
+                    </div>
+                </template>
 
                 <template v-slot:[`item.actions`]="{ item }">
                     <v-btn icon small @click="removeItem(item)" v-if="!readonly">
@@ -53,7 +55,7 @@ export default {
     props: {
         title: {
             type: String,
-            default: 'III. EQUIPO DE ROPA'
+            default: 'I. EQUIPO ROPA'
         },
 
         form: {
@@ -76,27 +78,46 @@ export default {
         return {
             apiResource: '/cqx/reporte-cirujano',
             loading: false,
-
+            action: 'create',
             headers: [
-                { text: 'NOMBRE DEL EQUIPO', value: 'Nombre', width: 200 },
-                { text: 'Nª  DE PIEZAS', value: 'Cantidad', width: 150 },
+                { text: 'NOMBRE DEL PAQUETE', value: 'Nombre', width: 200 },
+                { text: 'PROCEDENCIA', value: 'Descripcion', width: 200 },
+                { text: 'CONTENIDO', value: 'Contenido', width: 300 },
+                { text: 'CANTIDAD', value: 'CantidadPiezas', width: 100 },
+                { text: 'TOTAL DE PIEZAS ', value: 'TotalPiezas', width: 100 },
                 { text: 'OBSERVACIONES', value: 'Observaciones', width: 150 },
-                // { text: 'IdInstrumento', value: 'IdInstrumento', width: 150 },
-                // { text: 'IdTipoInstrumento', value: 'IdTipoInstrumento', width: 150 },
+             //   { text: 'ID', value: 'IdInstrumento', width: 150 },
                 { text: '', value: 'actions', width: 50 }
             ],
-
         }
     },
 
     computed: {
         items() {
+            console.log('Datos recibidos para renderizar:', this.form[this.formKey]); // Verificar datos recibidos
+
             return this.form[this.formKey]
         },
 
         diagnosticos() {
             return this.form.Diagnosticos
         },
+        getContenidoWithLineBreaks() {
+            return function (item) {
+                return Array.isArray(item.Contenido) ? item.Contenido : item.Contenido.split('\n');
+            };
+        },
+        getCantidadPiezasWithLineBreaks() {
+            return function (item) {
+                // Verificar si item.CantidadPiezas es una cadena
+                if (typeof item.CantidadPiezas === 'string') {
+                    // Si es una cadena, la dividimos por saltos de línea
+                    return item.CantidadPiezas.split('\n');
+                }
+                // Si no es una cadena, devolvemos el valor tal cual (si es un arreglo, será iterado directamente)
+                return item.CantidadPiezas || [];
+            };
+        }
     },
 
     methods: {
@@ -104,31 +125,74 @@ export default {
             this.addItem(data)
         },
 
-        addItem(item) {
-            const foundItem = this.items.find(i => i.IdInstrumento === item.IdInstrumento)
-
-            if(foundItem) {
-                this.$toast('warning', `La cirugía ${item.Codigo} ya ha sido agregada`)
-                return
-            }
-
-            this.items.push({
-                IdInstrumento: item.IdInstrumento,
-                Codigo: item.Codigo,
-                Nombre: item.Nombre,
-                IdTipoInstrumento: item.IdTipoInstrumento,
-
-            })
+        handleRowClick(item) {
+            this.fetchSetMaterialDetails(item.IdSetMateriales); 
         },
 
+        async fetchSetMaterialDetails(IdSetMateriales) {
+            try {
+                this.loading = true;
+                const response = await this.$axios.get(`/api/setMateriales/${IdSetMateriales}`); 
+                const setMaterial = response.data;
+                this.addItem(setMaterial);
+            } catch (error) {
+                console.error('Error al obtener los detalles del set de materiales', error);
+                this.$toast('error', 'Error al obtener los detalles del set de materiales');
+            } finally {
+                this.loading = false;
+            }
+        },
+
+
+ 
+        addItem(item) {
+            const foundItem = this.items.find(i => i.IdSetEquipoRopa === item.IdSetEquipoRopa);
+
+            if (foundItem) {
+                this.$toast('warning', `La cirugía ${item.Nombre} ya ha sido agregada`);
+                return;
+            }
+
+            if (Array.isArray(item.detalles)) {
+                // Creamos el contenido como un arreglo de nombres
+                const contenido = item.detalles
+                    .map(detalle => detalle.Nombre);
+
+                // Creamos la cantidad de piezas como un arreglo de cantidades
+                const cantidadpieszas = item.detalles
+                    .map(detalle => detalle.Cantidad);
+                     // Obtenemos los IdInstrumento correspondientes a los nombres
+                // const instrumento = item.detalles
+                //     .map(detalle => detalle.IdProcedencia);
+
+                console.log(contenido);
+                console.log(cantidadpieszas);
+
+                // Añadimos el item al arreglo de items
+                this.items.push({
+                    IdSetEquipoRopa: item.IdSetEquipoRopa,
+                    Nombre: item.Nombre,
+                    TotalPiezas: item.TotalPiezas,
+                
+                    Contenido: contenido,
+                    CantidadPiezas: cantidadpieszas,
+                    Descripcion:  item.Descripcion,
+                 //   IdProcedencia: instrumento  // Aquí estamos agregando los IdInstrumentos
+                });
+            } else {
+                console.error('Detalles no encontrados o mal formateados', item.detalles);
+            }
+        },
+
+
+
         removeItem(item) {
-            const index = this.items.findIndex(x => x.IdInstrumento === item.IdInstrumento)
-            this.items.splice(index, 1)
+            const index = this.items.findIndex(x => x.IdSetEquipoRopa === item.IdSetEquipoRopa);
+            this.items.splice(index, 1);
         },
     }
 }
 </script>
-
 <style scoped>
     .input-cell {
         width: 100% !important;

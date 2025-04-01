@@ -7,17 +7,19 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Estancia;
-use Barryvdh\Snappy\Facades\SnappyPdf;
+use Modules\Enfermeria\Models\Turno;
 
+use Barryvdh\Snappy\Facades\SnappyPdf;
+use App\SIGH\Models\Common\RecetaGeneral;
 use App\SIGH\Models\Maestra\TipoServicio;
+
 use Modules\CentroQuirurgico\Models\HojaGrafica;
 use Modules\CentroQuirurgico\Models\Programacion;
-
+use Modules\Common\Http\Resources\RecetaGeneralResource;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
 use Modules\CentroQuirurgico\Http\Resources\ProgramacionResource;
 use Modules\CentroQuirurgico\Http\Requests\ReporteAnestesiologoRequest;
 use Modules\CentroQuirurgico\Http\Resources\ReporteAnestesiologoResource;
-use Modules\Enfermeria\Models\Turno;
 
 
 class ReporteAnestesiologoController extends Controller
@@ -159,7 +161,7 @@ class ReporteAnestesiologoController extends Controller
             'signos_vitales' => $signos_vitales
         ]);
     }
- 
+
 
 
     public function graficaSv(Request $request)
@@ -169,30 +171,43 @@ class ReporteAnestesiologoController extends Controller
         $atencion = Atencion::find($request->IdAtencion);
         $estancia = Estancia::find($request->IdEstancia);
     
-        $hojas = $hojaGrafica->calDatosPorHoja($request->IdEstancia);
+        $recetaGeneralId = DB::table('cqx_RecetasGeneral')
+            ->where('IdAtencion', $request->IdAtencion)
+            ->value('IdRecetaGeneral');
     
-
+        if (!$recetaGeneralId) {
+            return response()->json(['error' => 'No se encontró la receta general asociada a esta atención.'], 404);
+        }
+    
+        // Cargar el modelo RecetaGeneral usando Route Model Binding
+        $recetaData = RecetaGeneral::with('cabecerasReceta.detalles.detallesDosis','cabecerasReceta.detalles.detallesDosis.item'   )
+        ->findOrFail($recetaGeneralId);
+     
+    
+        // Convertir a Resource igual que en show()
+     
+        // Para verificar si los datos se cargaron correctamente
+        // dd($recetaData);
+    
+        $hojas = $hojaGrafica->calDatosPorHoja($request->IdEstancia);
         $views = [];
         foreach ($hojas as $nroHoja => $datosPorHoja) {
             $datasets = HojaGrafica::buildDatasets($datosPorHoja['SignosVitales'], $nroHoja, $datosPorHoja['FechaInicio']);
-    
+         //   dd($datosPorHoja);
+
             $views[] = view('centroquirurgico::reports.index', [
                 'datos' => $datosPorHoja,
                 'datasets' => $datasets,
                 'atencion' => $atencion,
                 'estancia' => $estancia,
+                'recetaData' => $recetaData, // Pasamos el Resource convertido a array al Blade
             ])->render();
         }
     
-        // Siempre devolver el HTML sin procesarlo en PDF
-        // return response()->make(implode('<div style="page-break-after: always;"></div>', $views));
-
         if ($request->format == 'html') {
             return implode('<div style="page-break-after: always;"></div>', $views);
         }
-
-        if ($request->format == 'html') return $view;
-
+    
         $pdf = SnappyPdf::loadHTML(implode('<div style="page-break-after: always;"></div>', $views));
         $pdf->setOption('page-size', 'A4');
         $pdf->setOption('margin-top', '8mm');
@@ -202,20 +217,7 @@ class ReporteAnestesiologoController extends Controller
         $pdf->setOption('footer-html', '<div></div>');
         $pdf->setOption('footer-line', false);
         return $pdf->inline();
-
-
-
     }
     
-
-
-
-
-
-
-
-
-
-
     
 }

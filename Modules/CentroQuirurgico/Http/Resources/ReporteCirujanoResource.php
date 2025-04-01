@@ -24,6 +24,16 @@ class ReporteCirujanoResource extends JsonResource
             'TieneMuestraQuirurgica' => $this->TieneMuestraQuirurgica,
             'SolicitudPatologica' => $this->SolicitudPatologica,
             'Observaciones' => $this->Observaciones,
+            
+            'InicioAnestesia' => $this->Programacion->ReporteAnestesiologo->InicioAnestesia,
+            'FinAnestesia' => $this->Programacion->ReporteAnestesiologo->FinAnestesia,
+            'InicioCirugia' => $this->Programacion->ReporteAnestesiologo->InicioCirugia,
+            'FinCirugia' => $this->Programacion->ReporteAnestesiologo->FinCirugia,
+
+            'Cirujanos' => $this->Cirujanos->pluck('ApellidosNombres')->implode(', '),
+            'Anestesiologos' => $this->Anestesiologos->pluck('ApellidosNombres')->implode(', '),
+            'Enfermeras' => $this->Enfermeras->pluck('ApellidosNombres')->implode(', '),
+            'Tecnicos' => $this->Tecnicos->pluck('ApellidosNombres')->implode(', '),
 
             'Diagnosticos' => $this->ReporteCirujanoDiagnosticos->map(function($item) {
                 return [

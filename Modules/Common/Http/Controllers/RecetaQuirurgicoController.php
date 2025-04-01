@@ -132,7 +132,7 @@ class RecetaQuirurgicoController extends Controller
 
     public function show(RecetaGeneral $recetaQuirurgico)
     {
-        $recetaQuirurgico->load('CabecerasReceta.detalles.detallesDosis');
+         $recetaQuirurgico->load('CabecerasReceta.detalles.detallesDosis');
     
        // dd($recetaQuirurgico->toArray()); // Verifica si "detallesDosis" aparece en la salida
         return new RecetaGeneralResource($recetaQuirurgico);

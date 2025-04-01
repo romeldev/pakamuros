@@ -82,7 +82,7 @@ export default {
             headers: [
                 { text: 'Nombres', value: 'ApellidoPaterno', width: 100 },
                 { text: 'Rol', value: 'Rol', width: 50 },
-                { text: '', value: 'actions', width: 50 }
+                { text: 'Acciones', value: 'actions', width: 50 }
             ],
             tiposR: [
                 { text: 'Circulante', value: 'Circulante' },

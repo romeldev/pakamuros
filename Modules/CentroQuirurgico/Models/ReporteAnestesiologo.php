@@ -5,6 +5,7 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\VEmpleado;
 use Modules\Firma\Traits\Documentable;
+use App\SIGH\Models\Common\RecetaGeneral;
 
 class ReporteAnestesiologo extends ModelBase
 {
@@ -60,6 +61,10 @@ class ReporteAnestesiologo extends ModelBase
     {
         return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');
     }
+    public function receta()
+    {
+        return $this->belongsTo(RecetaGeneral::class, 'IdProgramacion', 'IdProgramacion');
+    }
 
     public function destinoPaciente()
     {
@@ -91,6 +96,7 @@ class ReporteAnestesiologo extends ModelBase
         return $this->belongsToMany(VEmpleado::class, AnestesiologoProfesional::class, 'IdReporteAnestesiologo', 'IdEmpleado', 'IdReporteAnestesiologo', 'IdEmpleado');
     }
 
+
     public function cirujanos()
     {
         return $this->profesionales()->where('Tipo', AnestesiologoProfesional::TIPO_CIRUJANO);
@@ -114,7 +120,15 @@ class ReporteAnestesiologo extends ModelBase
     }
     public function instumentista()
     {
-        return $this->profesionales()->where('Rol', AnestesiologoProfesional::ROL_INSTRUMESTISTA);
+        return $this->profesionales()->where('Rol', AnestesiologoProfesional::ROL_INSTRUMENTISTA);
+    }
+    public function principal()
+    {
+        return $this->profesionales()->where('Rol', AnestesiologoProfesional::ROL_PRINCIPAL);
+    }
+    public function asistente()
+    {
+        return $this->profesionales()->where('Rol', AnestesiologoProfesional::ROL_ASISTENTE);
     }
     public function AnestesiologoProfesionales()
     {
@@ -155,7 +169,7 @@ class ReporteAnestesiologo extends ModelBase
 
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveProcedimientos($request->Procedimientos);
-        $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos,$request->Enfermeras,$request->Tecnicos, $request->Circulante,$request->Instumentista);
+        $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos,$request->Enfermeras,$request->Tecnicos, $request->Circulante,$request->Instumentista,$request->Principal,$request->Asistente);
 
         
 
@@ -192,8 +206,8 @@ class ReporteAnestesiologo extends ModelBase
             AnestesiologoProfesional::TIPO_ANESTESIOLOGO => $dataAnestesiologos,
             AnestesiologoProfesional::TIPO_ENFERMERA => $dataEnfermeras,
             AnestesiologoProfesional::TIPO_TECNICO => $dataTecnicos,
-            AnestesiologoProfesional::ROL_CIRCULANTE => $dataCirculante,
-            AnestesiologoProfesional::ROL_INSTRUMESTISTA => $dataInstrumentista,
+            // AnestesiologoProfesional::ROL_CIRCULANTE => $dataCirculante,
+            // AnestesiologoProfesional::ROL_INSTRUMENTISTA => $dataInstrumentista,
         ];
     
         // Loop through each professional type and append to the $data array
@@ -205,7 +219,8 @@ class ReporteAnestesiologo extends ModelBase
                     if (isset($row['IdEmpleado'])) {
                         $data[$row['IdEmpleado']] = [
                             'Tipo' => $type,
-                            'Rol' => $type,
+                            'Rol' => $row['Rol'],
+                           
                         ];
                     }
                 }
@@ -215,7 +230,8 @@ class ReporteAnestesiologo extends ModelBase
         // Sync the professionals with the given data
         $this->Profesionales()->sync($data);
     }
-    
+
+
 
     public function saveProfesionales($data, $tipo)
     {
@@ -229,6 +245,10 @@ class ReporteAnestesiologo extends ModelBase
 
         $this->Profesionales()->sync($detalles);
     }
+
+
+
+
 
 
 

@@ -25,6 +25,22 @@
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
+                <template v-slot:[`item.Rol`]="{ item, index }" >
+                    <select v-model="item.Rol"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Rol`)
+                        }"
+                        :readonly="readonly"
+                    >
+                        <option v-for="(item, key) in tiposR"
+                            :key="key"
+                            :value="item.value"
+                        >
+                            {{ item.text }}
+                        </option>
+                    </select>
+                </template>
                 <!-- Cirujanos -->
                 <!-- <template v-slot:[`item.ApellidoPaterno`]="{ item }">
                     {{ item.ApellidoPaterno }}
@@ -65,8 +81,14 @@ export default {
 
             headers: [
                 { text: 'Nombres', value: 'ApellidoPaterno', width: 100 },
-                { text: '', value: 'actions', width: 50 }
+                { text: 'Rol', value: 'Rol', width: 50 },
+                { text: 'Acciones', value: 'actions', width: 50 }
             ],
+            tiposR: [
+                { text: 'Circulante', value: 'Circulante' },
+                { text: 'Instrumentista', value: 'Instrumentista' },
+             
+            ]
 
            
         }
@@ -112,21 +134,10 @@ export default {
 
 <style scoped>
     .input-cell {
-        width: 100% !important;
-        outline: 0 !important;
-        text-align-last:center !important;
+        /* width: 100% !important; */
+
         background-color: #D7D7D7 !important;
     }
 
-    .input-cell:focus {
-        border: solid;
-        border-width: 1px !important;
-        border-color: #2B81D6 !important
-    }
 
-    .input-invalid {
-        border: solid;
-        border-width: 1px !important;
-        border-color: red !important
-    }
 </style>

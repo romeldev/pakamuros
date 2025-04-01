@@ -4,7 +4,7 @@
             v-model="menu"
             :close-on-content-click="false"
             :close-on-press-espace="true"
-            :nudge-width="width"
+          
             offset-y
 
         >
@@ -92,7 +92,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
 
     props: {
-        width: { type: Number, default: 500 },
+       // width: { type: Number, default: 500 },
         closeAfterSelect: { type: Boolean, default: false },
 
     },
@@ -129,7 +129,7 @@ export default {
             headers: [
             
             { text: "IdReceta", value: "IdReceta" }, 
-            { text: "Descripción", value: "Detalles[0].Nombre" }, 
+        //    { text: "Descripción", value: "Detalles[0].Nombre" }, 
             ],
         }
     },
@@ -153,7 +153,7 @@ export default {
             tiposRecuentoGasas: state => state.cqx.meta.tiposRecuentoGasas,
             tiposDrenaje: state => state.cqx.meta.tiposDrenaje,
 
-            atencion: state => state.cqx.atencion.data,
+          //  atencion: state => state.cqx.atencion.data,
 
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,

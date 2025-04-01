@@ -21,6 +21,8 @@ class AdmiMecEnfermeria extends ModelBase
         'Observaciones',
         'FechaCreacion',
         'IdInstrumentoEnfermeria',
+        'Contenido'
+        
     ];
 
     protected $casts = [

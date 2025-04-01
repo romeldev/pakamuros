@@ -74,7 +74,7 @@ export default {
             headers: [
                 { text: 'Id', value: 'IdInstrumentoEnfermeria' },
                 { text: 'IdProgramacion', value: 'IdProgramacion' },
-                { text: 'FechaRegistro', value: 'FechaRegistro' },
+               // { text: 'FechaRegistro', value: 'FechaRegistro' },
                 { text: '', value: 'actions' },
             ],
             items: [],

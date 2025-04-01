@@ -126,7 +126,8 @@
 
             @endforeach
 
-            @include('enfermeria::reports.grafica-sv.linea-control')
+            {{-- @include('enfermeria::reports.grafica-sv.linea-control') --}}
+            <line x1="255" y1="485" x2="905" y2="485" style="stroke:rgb(187, 0, 0);stroke-width:3"></line>
         </svg>
 
         <table class="table ">

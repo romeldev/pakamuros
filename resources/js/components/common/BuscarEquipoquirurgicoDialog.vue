@@ -114,8 +114,9 @@ export default {
             itemsPerPage: 10,
 
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
-                { text: 'Descripción', value: 'Nombre' },
+            { text: 'IdSetEquipoRopa', value: 'IdSetEquipoRopa',width: 100},
+            { text: 'Descripción', value: 'Nombre' },
+            { text: 'Procedencia', value: 'Descripcion' },
             ],
         }
     },

@@ -17,6 +17,7 @@ use App\SIGH\Models\Maestra\CentroPoblado;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\SISPRO\Models\Maestra\Preventivo;
 use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\CentroQuirurgico\Models\SetEquipoRopa;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Modules\Common\Http\Resources\RecetaFarmResource;
@@ -28,14 +29,19 @@ use Modules\Common\Http\Resources\Search\ServicioResource;
 use Modules\Common\Http\Requests\Search\ConsultaSisRequest;
 use Modules\CentroQuirurgico\Models\InstrumentosQuirurgicos;
 use Modules\Common\Http\Resources\Search\PreventivoResource;
+use Modules\CentroQuirurgico\Models\SetMaterialesQuirurgicos;
 use Modules\Common\Http\Requests\Search\ColegioMedicoRequest;
 use Modules\Common\Http\Resources\Search\DiagnosticoResource;
 use Modules\Common\Http\Requests\Search\ConsultaReniecRequest;
 use Modules\Common\Http\Resources\Search\CentroPobladoResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoResource;
+use Modules\CentroQuirurgico\Http\Resources\SetEquipoRopaResource;
+use Modules\CentroQuirurgico\Models\SetDetalleMaterialesQuirurgicos;
 use Modules\Common\Http\Resources\Search\ConsultaPacienteReniecResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoNoMinsaResource;
 use Modules\CentroQuirurgico\Http\Resources\InstrumentoQuirurgicoResource;
+use Modules\CentroQuirurgico\Http\Resources\SetMaterialQuirurgicoResource;
+use Modules\CentroQuirurgico\Http\Resources\SetDetalleMaterialQuirurgicoResource;
 
 
 class SearchController extends Controller
@@ -316,30 +322,68 @@ class SearchController extends Controller
 
         return EmpleadoResource::collection($data);
     }
-    public function instrumentos(Request $request)
-    {
-        $data = InstrumentosQuirurgicos::query()
-            ->where('IdTipoInstrumento', 1) // Filtrar solo enfermeros
-            ->when($request->search, function ($q, $value) {
-                $q->where('Nombre', 'like', "%{$value}%")
-                ->orWhere('Codigo', 'like', "%{$value}%");
-            })
-            ->paginate($request->itemsPerPage ?? 10);
+    // public function instrumentos(Request $request)
+    // {
+    //     $data = InstrumentosQuirurgicos::query()
+    //         ->where('IdTipoInstrumento', 1) // Filtrar solo enfermeros
+    //         ->when($request->search, function ($q, $value) {
+    //             $q->where('Nombre', 'like', "%{$value}%")
+    //             ->orWhere('Codigo', 'like', "%{$value}%");
+    //         })
+    //         ->paginate($request->itemsPerPage ?? 10);
 
-        return InstrumentoQuirurgicoResource::collection($data);
-    }
+    //     return InstrumentoQuirurgicoResource::collection($data);
+    // // }
+    // public function equiposs(Request $request)
+    // {
+    //     $data = InstrumentosQuirurgicos::query()
+    //         ->where('IdTipoInstrumento', 2) // Filtrar solo enfermeros
+    //         ->when($request->search, function ($q, $value) {
+    //             $q->where('Nombre', 'like', "%{$value}%")
+    //             ->orWhere('Codigo', 'like', "%{$value}%");
+    //         })
+    //         ->paginate($request->itemsPerPage ?? 10);
+
+    //     return InstrumentoQuirurgicoResource::collection($data);
+    // }
     public function equipos(Request $request)
     {
-        $data = InstrumentosQuirurgicos::query()
-            ->where('IdTipoInstrumento', 2) // Filtrar solo enfermeros
-            ->when($request->search, function ($q, $value) {
-                $q->where('Nombre', 'like', "%{$value}%")
-                ->orWhere('Codigo', 'like', "%{$value}%");
+        // Realizamos la consulta dinámica de los 'SetMaterialesQuirurgicos'
+        $data = SetEquipoRopa::query()
+            ->when($request->search, function ($query, $value) {
+                // Filtrar los registros que coincidan con el valor de búsqueda en el campo 'Nombre'
+                $query->where('Nombre', 'like', "%{$value}%");
             })
-            ->paginate($request->itemsPerPage ?? 10);
+            ->with('detalles.instrumentos') // Cargamos la relación 'detalles' e 'instrumentos'
+            ->paginate($request->itemsPerPage ?? 10); // Paginamos los resultados
 
-        return InstrumentoQuirurgicoResource::collection($data);
+        // Retornamos los datos utilizando el recurso
+        return SetEquipoRopaResource::collection($data);
     }
-    
+    // public function instrumentoss(Request $request)
+    // {
+    //     $data = SetMaterialesQuirurgicos::query()
+    //         ->when($request->search, function ($q, $value) {
+    //             $q->where('Nombre', 'like', "%{$value}%");
+    //          //   ->orWhere('Codigo', 'like', "%{$value}%");
+    //         })
+    //         ->paginate($request->itemsPerPage ?? 10);
+
+    //     return SetMaterialQuirurgicoResource::collection($data);
+    // }
+    public function instrumentos(Request $request)
+    {
+        // Realizamos la consulta dinámica de los 'SetMaterialesQuirurgicos'
+        $data = SetMaterialesQuirurgicos::query()
+            ->when($request->search, function ($query, $value) {
+                // Filtrar los registros que coincidan con el valor de búsqueda en el campo 'Nombre'
+                $query->where('Nombre', 'like', "%{$value}%");
+            })
+            ->with('detalles.instrumentos') // Cargamos la relación 'detalles' e 'instrumentos'
+            ->paginate($request->itemsPerPage ?? 10); // Paginamos los resultados
+
+        // Retornamos los datos utilizando el recurso
+        return SetMaterialQuirurgicoResource::collection($data);
+    }
     
 }

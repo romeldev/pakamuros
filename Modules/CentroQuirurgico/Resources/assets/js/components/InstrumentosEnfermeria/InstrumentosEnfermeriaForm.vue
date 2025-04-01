@@ -79,6 +79,7 @@ export default {
                 Instrumentos: [],
                 Insumos: [],
                 DetalleInstrumentos: [],
+                DetalleEquipoRopa: [],
                 DetalleMedic: [],
 
 
@@ -114,7 +115,41 @@ export default {
             item.Respuesta = item.Respuesta === 'SI' ? 'NO' : 'SI';
         },
 
-        async open({ action = 'create', item = null, index = null, ingreso }) {
+        // async open({ action = 'create', item = null, index = null, ingreso }) {
+        //     console.log("🔹 Datos recibidos en open:", { action, item, index, ingreso });
+
+        //     this.form.clear();
+        //     console.log("✅ this.form.clear ejecutado");
+
+        //     this.form.reset();
+        //     console.log("✅ this.form.reset ejecutado");
+
+        //     this.dialog = true;
+        //     this.action = action;
+        //     this.ingreso = ingreso;
+        //     console.log("✅ Variables de estado asignadas");
+
+        //     if (action === 'create') {
+        //         this.form.fill(item);
+        //         this.form.IdProgramacion = item?.IdProgramacion || null;
+        //         console.log("✅ Datos asignados en modo CREATE:", this.form);
+        //     } else {
+        //         this.form.fill({
+        //             IdInstrumentoEnfermeria: item.IdInstrumentoEnfermeria,
+        //           //  IdProgramacion: item.IdProgramacion,
+        //             DetalleInstrumentos: item.DetalleInstrumentos || [],
+        //             DetalleEquipoRopa: item.DetalleEquipoRopa || [],
+        //             Instrumentos: item.Instrumentos || [],
+        //             Equipos: item.Equipos || [],
+        //             Insumos: item.DetalleMedic || [],
+        //         });
+
+        //         console.log("✅ Datos asignados en modo EDIT:", this.form);
+        //         console.log("🔍 Instrumentos cargados:", this.form.Instrumentos);
+        //         console.log("🔍 Equipos cargados:", this.form.Equipos);
+        //     }
+        // },
+             async open({ action = 'create', item = null, index = null, ingreso }) {
             console.log("🔹 Datos recibidos en open:", { action, item, index, ingreso });
 
             this.form.clear();
@@ -133,20 +168,23 @@ export default {
                 this.form.IdProgramacion = item?.IdProgramacion || null;
                 console.log("✅ Datos asignados en modo CREATE:", this.form);
             } else {
+
+                console.log("itemsi",item.DetalleEquipoRopa)
                 this.form.fill({
                     IdInstrumentoEnfermeria: item.IdInstrumentoEnfermeria,
-                    IdProgramacion: item.IdProgramacion,
-                    DetalleInstrumentos: item.DetalleInstrumentos || [],
-                    Instrumentos: item.DetalleInstrumentos?.filter(detalle => detalle.IdTipoInstrumento == "1") || [],
-                    Equipos: item.DetalleInstrumentos?.filter(detalle => detalle.IdTipoInstrumento == "2") || [],
+                    Instrumentos: item.DetalleInstrumentos || [],
+                    Equipos: item.DetalleEquipoRopa || [],
                     Insumos: item.DetalleMedic || [],
                 });
 
-                console.log("✅ Datos asignados en modo EDIT:", this.form);
-                console.log("🔍 Instrumentos cargados:", this.form.Instrumentos);
-                console.log("🔍 Equipos cargados:", this.form.Equipos);
+                this.form.IdProgramacion = item?.IdProgramacion || null;
+                console.log("✅ Datos asignados en modo CREATE:", this.form);
+
+                console.log("🔍 Instrumentos en CREATE:", this.form.Instrumentos);
+                console.log("🔍 Equipos en CREATE:", this.form.Equipos);
             }
         },
+  
 
 
         close() {

@@ -19,6 +19,14 @@ class AdmiMecEnfermeriaResource extends JsonResource
             'Observaciones' => $this->Observaciones,
             'FechaCreacion' => $this->FechaCreacion,
             'IdInstrumentoEnfermeria'=> $this->IdInstrumentoEnfermeria,
+            'Contenido'=> $this->Contenido,
+             'CantidadUsada'=> $this->CantidadUsada,
+
+
+
+            // 'Descripcion' => $this->Procedencia,
+            // 'CantidadPiezas'=> $this->Cantidad,
+            // 'Nombre'=> $this->Nombre,
 
         ];
     }

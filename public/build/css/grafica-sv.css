@@ -49,14 +49,18 @@ tr.tr-cell {
     position: relative;
 }
 
-.svg-sv {
+/* .svg-sv {
     position: absolute;
     top: 338px;
     left: 0px;
-    width: 900px; /* 30x30 */
-    height: 737px; /* 11x67 */
-    /* color gris con transparencia */
-    /* background: rgba(202, 199, 255, 0.5); */
+    width: 900px; 
+    height: 737px; 
+   
+} */
+.svg-sv {
+    position: absolute;
+   
+   
 }
 
 tr.nb, td.nb {

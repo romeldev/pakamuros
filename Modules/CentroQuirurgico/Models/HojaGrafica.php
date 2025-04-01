@@ -2,8 +2,9 @@
 
 namespace Modules\CentroQuirurgico\Models;
 
-use App\SIGH\Models\Common\Atencion;
 use Carbon\Carbon;
+use Carbon\CarbonTimeZone;
+use App\SIGH\Models\Common\Atencion;
 
 class HojaGrafica extends Atencion
 {
@@ -84,7 +85,7 @@ class HojaGrafica extends Atencion
             return $item->replicate();
         });
         $signosVitalesOrdenados = $signosVitales->sortBy('Fecha');
- 
+
 
 
 
@@ -126,10 +127,10 @@ class HojaGrafica extends Atencion
 
 
 
-   
+
         return $hojas;
     }
- 
+
 
     public function callSignosVitales($Fecha, $RegistrosSv)
     {
@@ -138,15 +139,15 @@ class HojaGrafica extends Atencion
             if (!isset($data['Fecha'])) {
                 return false;
             }
-    
+
             // Convertir a Carbon si no lo es
             $fechaRegistro = $data['Fecha'] instanceof Carbon
                 ? $data['Fecha']
                 : Carbon::parse($data['Fecha']);
-    
+
             // Comparar fecha exacta (hasta minutos)
             return $fechaRegistro->format('Y-m-d H:i') === $Fecha->format('Y-m-d H:i') &&
-                   isset($data['Temp'], $data['Fr']);
+                isset($data['Temp'], $data['Fr']);
         })->map(function ($data) {
             return [
                 'PA'   => $data['Presion'],
@@ -156,7 +157,7 @@ class HojaGrafica extends Atencion
             ];
         })->values(); // Reindexar colección si es necesario
     }
-    
+
     public function calDatos()
     {
         $this->load(['RegistrosSv', 'RegistrosE24.Detalles']);
@@ -303,16 +304,24 @@ class HojaGrafica extends Atencion
 
     public function calPesosTallasPorDia($fecha, $data)
     {
-        $start = Turno::rangoPorTurno('M', $fecha)->Inicio;
-        $end = Turno::rangoPorTurno('N', $fecha)->Fin;
 
-        $ultimaTomaSv = $data->filter(function ($sv) use ($start, $end) {
-            return $sv->Fecha->gte($start) && $sv->Fecha->lte($end);
-        })->sortByDesc('Fecha')->first();
+        if (!($fecha instanceof Carbon)) {
+            $fecha = Carbon::parse($fecha, new CarbonTimeZone('America/Lima'));
+        }
 
-        /*$ultimaTomaSv = $data->filter(function($sv) use ($fecha) {
-            return $sv->Fecha->isSameDay($fecha);
-        })->sortByDesc('Fecha')->first();*/
+        // Convertir todas las fechas a objetos Carbon antes de filtrar y ordenar
+        $data->each(function ($sv) {
+            if (!($sv->Fecha instanceof Carbon)) {
+                $sv->Fecha = Carbon::parse($sv->Fecha, new CarbonTimeZone('America/Lima'));
+            }
+        });
+
+        // Filtrar los datos que coinciden con la fecha y hora exacta dada y ordenarlos de manera descendente
+        $ultimaTomaSv = $data->filter(function ($sv) use ($fecha) {
+            return $sv->Fecha->eq($fecha); // Ahora se compara la fecha y hora exacta
+        })->sortByDesc(function ($sv) {
+            return $sv->Fecha->timestamp;
+        })->first();
 
         return [
             'Peso' => $ultimaTomaSv ? $ultimaTomaSv->Peso : null,
@@ -364,30 +373,26 @@ class HojaGrafica extends Atencion
         foreach ($data as $fecha => $valores) {
 
             foreach ($valores as $registro) {
-                
+
                 // PA
-                if(!empty($registro['PA'])){
-                    $dataPa[] = [$index,(string) $registro['PA']];
+                if (!empty($registro['PA'])) {
+                    $dataPa[] = [$index, (string) $registro['PA']];
                 }
                 // Temp
-                if(!empty($registro['TEMP'])){
-                    $dataTemp[] = [$index,(float) $registro['TEMP']];
+                if (!empty($registro['TEMP'])) {
+                    $dataTemp[] = [$index, (float) $registro['TEMP']];
                 }
                 // FC
-                if(!empty($registro['FC'])){
-                    $dataFc[] = [$index,(float) $registro['FC']];
+                if (!empty($registro['FC'])) {
+                    $dataFc[] = [$index, (float) $registro['FC']];
                 }
-                
+
                 // FR
-                if(!empty($registro['FR'])){
-                    $dataFr[] = [$index,(float) $registro['FR']];
+                if (!empty($registro['FR'])) {
+                    $dataFr[] = [$index, (float) $registro['FR']];
                 }
-                $index += 1.0; 
-
-
-
+                $index += 1.0;
             }
-
         }
         // dd($dataPa);
         // dd($dataTemp);
@@ -444,7 +449,7 @@ class HojaGrafica extends Atencion
                 //     [1.5, 160],
                 // ],
                 'data' => $dataFc,
-                'minCell' => -22,     
+                'minCell' => -22,
                 'maxCell' => 38, // ???
                 'type' => 'lineas',
             ],

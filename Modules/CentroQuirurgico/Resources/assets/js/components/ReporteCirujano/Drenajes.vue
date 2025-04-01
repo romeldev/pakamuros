@@ -8,7 +8,7 @@
             <v-spacer></v-spacer>
             <v-row align="center" class="d-flex">
                 <v-col cols="6" sm="7" class="d-flex justify-end align-center">
-                    <v-switch dense class="v-custom-switch" label="SI/NO" hide-details="auto"
+                    <v-switch dense class="v-custom-switch" label="NO/SI" hide-details="auto"
                      v-model="switchActivo" style="max-width: 200px;"></v-switch>
                 </v-col>
                 <v-col cols="6" sm="5">

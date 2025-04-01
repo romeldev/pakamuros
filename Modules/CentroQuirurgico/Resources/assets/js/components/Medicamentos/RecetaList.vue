@@ -237,11 +237,11 @@ export default {
                 this.$emit('submited', { item: item, action : action })
                 this.getData()
             } else if (action == 'delete') {
-                const foundIndex = this.items.findIndex(x => x.IdGeneralAtencion == item.IdGeneralAtencion)
+                const foundIndex = this.items.findIndex(x => x.IdRecetaGeneral == item.IdRecetaGeneral)
                 this.items.splice(foundIndex, 1)
                 this.$emit('submited', { item: item, action : action })
             } else if (action == 'edit') {
-                const foundIndex = this.items.findIndex(x => x.IdGeneralAtencion == item.IdGeneralAtencion)
+                const foundIndex = this.items.findIndex(x => x.IdRecetaGeneral == item.IdRecetaGeneral)
                 this.items.splice(foundIndex, 1, item)
             }
         },

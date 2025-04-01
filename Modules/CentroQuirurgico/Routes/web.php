@@ -27,6 +27,12 @@ Route::prefix('cqx')->group(function () {
             Route::post('consecuencia-notratam', 'SOPSolicitudController@consecuenciaNotratamStore');
             Route::get('index', 'SOPSolicitudController@index');
             Route::get('print/{solicitud}', 'SOPSolicitudController@print');
+            Route::put('solicitudes/{id}/estado', 'SOPSolicitudController@updateStatus');
+            Route::post('motivo/{id}/agregar-motivo', 'SOPSolicitudController@agregarMotivo');
+          //  Route::post('actualizar_motivo/{id}', 'SOPSolicitudController@updatemotivo');
+        //  Route::post('/atenciones/{atencion}/agregar-motivo', 'SOPSolicitudController@agregarMotivo');
+
+
         });
         Route::resource('solicitud', SOPSolicitudController::class);
 

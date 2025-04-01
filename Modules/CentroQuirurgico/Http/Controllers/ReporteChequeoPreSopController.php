@@ -111,44 +111,29 @@ class ReporteChequeoPreSopController extends Controller
 
     public function insumos()
     {
-        // Obtener ReporteChequeoPreSop actual directamente (sin depender del usuario autenticado)
         $enfermeria = ReporteChequeoPreSop::first(); // O usa otro criterio para obtener la enfermería correcta
 
-        // Verificar si hay una enfermería encontrada
         if (!$enfermeria) {
             return response()->json(['message' => 'No se encontró la enfermería asociada'], 404);
         }
-        // Obtener la programación desde la relación en ReporteChequeoPreSop
         $programacion = $enfermeria->programacion;
-        // Verificar si se encontró la programación
         if (!$programacion) {
             return response()->json(['message' => 'No se encontró la programación asociada'], 404);
         }
-        // Obtener el IdAtencion desde Programacion
         $idAtencion = $programacion->IdAtencion;
-        // Obtener recetas filtradas por IdAtencion
         $recetas = RecetaFarm::with(['Detalles.Item'])
             ->where('IdAtencion', $idAtencion)
-            ->paginate(10); // Número de elementos por página
+            ->paginate(10); 
         return RecetaQuirurgicoResource::collection($recetas);
     }
 
 
-    //     public function insumos(Request $request)
-    // {
-    //     $recetas = RecetaFarm::with(['Detalles.Item'])
-    //         ->where('IdAtencion', $request->IdAtencion)
-    //         ->when($request->search, function ($q, $value) {
-    //             $q->whereHas('Detalles.Item', function ($query) use ($value) {
-    //                 // Usa los nombres de columna correctos de FactCatalogoBienesInsumos
-    //                 $query->where('Codigo', 'like', "%{$value}%")  
-    //                       ->orWhere('Nombre', 'like', "%{$value}%");
-    //             });
-    //         })
-    //         ->paginate($request->itemsPerPage ?? 10);
+  
+   
+    
+    
 
-    //     return RecetaQuirurgicoResource::collection($recetas);
-    // }
+
 
 
 

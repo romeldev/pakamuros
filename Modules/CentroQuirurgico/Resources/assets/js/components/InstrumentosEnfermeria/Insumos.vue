@@ -11,12 +11,12 @@
             <v-data-table dense :headers="headers" :items="items" disable-filtering disable-sort disable-pagination
                 hide-default-footer>
 
-                <template v-slot:[`item.Cantidad`]="{ item, index }">
+                <!-- <template v-slot:[`item.Cantidad`]="{ item, index }">
                     <input v-model="item.Cantidad" type="text" :class="{
                         'input-cell': true,
                         'input-invalid': form.errors.has(`${formKey}.${index}.Cantidad`)
                     }" :readonly="readonly" />
-                </template>
+                </template> -->
                 <template v-slot:[`item.Observaciones`]="{ item, index }">
                     <input v-model="item.Observaciones" type="text" :class="{
                         'input-cell': true,
@@ -29,6 +29,27 @@
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
+                <!-- <template v-slot:[`item.Contenido`]="{ item }">
+                    <div v-html="getContenidoWithLineBreaks(item)"></div>
+                </template>
+                <template v-slot:[`item.CantidadPiezas`]="{ item }">
+                    <div v-html="getCantidadPiezasWithLineBreaks(item)"></div>
+                </template> -->
+                <template v-slot:[`item.Contenido`]="{ item }">
+                    <div>
+                        <div v-for="(line, index) in getContenidoWithLineBreaks(item)" :key="'contenido-' + index">
+                            {{ line }}
+                        </div>
+                    </div>
+                </template> 
+
+                <template v-slot:[`item.CantidadUsada`]="{ item }">
+                    <div>
+                        <div v-for="(line, index) in getCantidadPiezasWithLineBreaks(item)" :key="'cantidad-' + index">
+                            {{ line }}
+                        </div>
+                    </div>
+                </template> 
             </v-data-table>
         </v-card-text>
     </v-card>
@@ -78,8 +99,8 @@ export default {
 
             headers: [
                 { text: "ID RECETA", value: "IdReceta" }, 
-                { text: "Descripción", value: "Nombre" }, // Usa el mismo nombre del slot
-                { text: 'CANTIDAD USADA', value: 'Cantidad', width: 150 },
+                { text: "Descripción", value: "Contenido" }, // Usa el mismo nombre del slot
+                { text: 'CANTIDAD USADA', value: 'CantidadUsada', width: 150 },
                 { text: 'OBSERVACIONES', value: 'Observaciones', width: 150 },
                 { text: '', value: 'actions', width: 50 }
             ],
@@ -100,6 +121,22 @@ export default {
         diagnosticos() {
             return this.form.Diagnosticos
         },
+        getContenidoWithLineBreaks() {
+            return function (item) {
+                return Array.isArray(item.Contenido) ? item.Contenido : item.Contenido.split('\n');
+            };
+        },
+        getCantidadPiezasWithLineBreaks() {
+            return function (item) {
+                // Verificar si item.CantidadPiezas es una cadena
+                if (typeof item.CantidadUsada === 'string') {
+                    // Si es una cadena, la dividimos por saltos de línea
+                    return item.CantidadUsada.split('\n');
+                }
+                // Si no es una cadena, devolvemos el valor tal cual (si es un arreglo, será iterado directamente)
+                return item.CantidadUsada || [];
+            };
+        }
     },
 
     methods: {
@@ -107,18 +144,53 @@ export default {
             this.addItem(data)
         },
 
+        // addItem(item) {
+        //     const foundItem = this.items.find(i => i.IdReceta === item.IdReceta)
+
+        //     if (foundItem) {
+        //         this.$toast('warning', `La cirugía ${item.Nombre} ya ha sido agregada`)
+        //         return
+        //     }
+
+        //     this.items.push({
+        //         IdReceta: item.IdReceta,
+        //         Nombre: item.Nombre,
+        //     })
+        // },
         addItem(item) {
-            const foundItem = this.items.find(i => i.IdReceta === item.IdReceta)
+            const foundItem = this.items.find(i => i.IdReceta === item.IdReceta);
 
             if (foundItem) {
-                this.$toast('warning', `La cirugía ${item.Nombre} ya ha sido agregada`)
-                return
+                this.$toast('warning', `La cirugía ${item.Nombre} ya ha sido agregada`);
+                return;
             }
 
-            this.items.push({
-                IdReceta: item.IdReceta,
-                Nombre: item.Nombre,
-            })
+            if (Array.isArray(item.Detalles)) {
+                // Creamos el contenido como un arreglo de nombres
+                const contenido = item.Detalles
+                    .map(detalle => detalle.Nombre);
+
+                // Creamos la cantidad de piezas como un arreglo de cantidades
+                const cantidadusada = item.Detalles
+                    .map(detalle => detalle.Cantidad);
+                     // Obtenemos los IdInstrumento correspondientes a los nombres
+                // const instrumento = item.detalles
+                //     .map(detalle => detalle.IdProcedencia);
+
+                console.log(contenido);
+                console.log(cantidadusada);
+
+                // Añadimos el item al arreglo de items
+                this.items.push({
+                    IdReceta: item.IdReceta,
+                    Nombre: item.Nombre,
+                    Contenido: contenido,
+                    CantidadUsada: cantidadusada,
+                 //   IdProcedencia: instrumento  // Aquí estamos agregando los IdInstrumentos
+                });
+            } else {
+                console.error('Detalles no encontrados o mal formateados', item.detalles);
+            }
         },
 
         removeItem(item) {

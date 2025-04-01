@@ -38,7 +38,7 @@ class ReporteCirujano extends ModelBase
     {
         return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');
     }
-
+  
     public function recuentoGasa()
     {
         return $this->belongsTo(TipoRecuentoGasa::class, 'IdTipoRecuentoGasa', 'IdTipoRecuentoGasa')->withDefault();
@@ -96,6 +96,22 @@ class ReporteCirujano extends ModelBase
     {
         return $this->profesionales()->where('Tipo', CirujanoProfesional::TIPO_TECNICO);
     }
+    public function circulante()
+    {
+        return $this->profesionales()->where('Rol', CirujanoProfesional::ROL_CIRCULANTE);
+    }
+    public function instumentista()
+    {
+        return $this->profesionales()->where('Rol', CirujanoProfesional::ROL_INSTRUMENTISTA);
+    }
+    public function principal()
+    {
+        return $this->profesionales()->where('Rol', CirujanoProfesional::ROL_PRINCIPAL);
+    }
+    public function asistente()
+    {
+        return $this->profesionales()->where('Rol', CirujanoProfesional::ROL_ASISTENTE);
+    }
     public function CirujanoProfesionales()
     {
         return $this->hasMany(CirujanoProfesional::class, 'IdReporteCirujano', 'IdReporteCirujano');
@@ -121,7 +137,7 @@ class ReporteCirujano extends ModelBase
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveProcedimientos($request->Procedimientos);
         $this->saveDrenajes($request->Drenajes);
-        $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos,$request->Enfermeras,$request->Tecnicos);
+        $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos,$request->Enfermeras,$request->Tecnicos,$request->Circulante,$request->Instumentista,$request->Principal,$request->Asistente);
 
 
         // $this->load([
@@ -188,6 +204,7 @@ class ReporteCirujano extends ModelBase
                     if (isset($row['IdEmpleado'])) {
                         $data[$row['IdEmpleado']] = [
                             'Tipo' => $type,
+                            'Rol' => $row['Rol'],
                         ];
                     }
                 }

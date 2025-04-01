@@ -27,6 +27,7 @@ class Programacion extends ModelBase
         'TiempoHoras',
         'Observaciones',
         'Orden',
+        'RecibidoSolicitudSOP'
     ];
 
     protected $casts = [
@@ -39,6 +40,7 @@ class Programacion extends ModelBase
         'IdTipoAnestesia' => 'integer',
         'IdSala' => 'integer',
         'Orden' => 'integer',
+        'RecibidoSolicitudSOP' => 'integer',
     ];
 
     public function getTiempoTextAttribute()
@@ -169,6 +171,7 @@ class Programacion extends ModelBase
         $this->Orden = $request->Orden;
         $this->TiempoHoras = $request->TiempoHoras;
         $this->Observaciones = $request->Observaciones;
+        $this->RecibidoSolicitudSOP = 1;
         $this->save();
 
         $this->saveDiagnosticos($request->Diagnosticos);
