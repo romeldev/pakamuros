@@ -1,4 +1,5 @@
 @php
+    use App\SIGH\Models\Maestra\TipoServicio;
 
     // 0	Sin Destino
     // 1	Alta
@@ -13,7 +14,10 @@
 
     $prestacion=$fua->CodigoPrestacion;
 
-    if($prestacion<>300){
+    $atencion = $fua->Atencion;
+
+    //if($prestacion<>300){
+    if($atencion->IdTipoServicio <> TipoServicio::TELESALUD ){
         $destinoAlta = $fua->IdDestinoAsegurado==1 ? 'X' : '';
         $destinoCita = $fua->IdDestinoAsegurado==2 ? 'X' : '';
         $destinoHosp = $fua->IdDestinoAsegurado==8 ? 'X' : '';

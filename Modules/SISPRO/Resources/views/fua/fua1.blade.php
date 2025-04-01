@@ -3,11 +3,14 @@
     use Modules\SISPRO\Models\Maestra\OrigenPersonal;
     use Modules\SISPRO\Models\Maestra\LugarAtencion;
     use Modules\SISPRO\Models\Maestra\TipoAtencion;
+    use App\SIGH\Models\Maestra\TipoServicio;
 
 
     $CodigoIpress = $fua->IpressRenaes;
     $NombreIpress = $fua->Ipress->Nombre;
     $prestacion=$fua->CodigoPrestacion;
+
+    $atencion = $fua->Atencion;
 
 
     $DeLaIpress = $fua->PersonalAtiende==OrigenPersonal::DEL_ESTABLECIMIENTO || $fua->PersonalAtiende==OrigenPersonal::TELESALUD? 'X' : null;
@@ -18,7 +21,8 @@
     $LugarAtencionIntramural = $fua->IdLugarAtencion==LugarAtencion::INTRAMURAL? 'X' : null;
     $LugarAtencionExtramural = $fua->IdLugarAtencion==LugarAtencion::EXTRAMURAL? 'X' : null;
 
-    if($prestacion<>300){
+    //if($prestacion<>300){
+    if($atencion->IdTipoServicio <> TipoServicio::TELESALUD ){
         $AtencionAmbulatoria = $fua->IdTipoAtencion==TipoAtencion::AMBULATORIA? 'X' : null;
         $AtencionReferencia = $fua->IdTipoAtencion==TipoAtencion::REFERENCIA? 'X' : null;
         $AtencionEmergencia = $fua->IdTipoAtencion==TipoAtencion::EMERGENCIA? 'X' : null;

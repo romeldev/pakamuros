@@ -184,6 +184,7 @@ class FuaController extends Controller
 
         $fua->load('FuaSmis.Preventivo');
         $fua->load('FuaServiciosAdicionales');
+        $fua->load('Atencion');
 
         $view = view('sispro::fua.index', compact('fua', 'esManual', 'catalogoManual'))->render();
 
