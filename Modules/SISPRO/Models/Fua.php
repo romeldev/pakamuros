@@ -19,12 +19,11 @@ use Modules\SISPRO\Models\Maestra\Servicio;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
 use Modules\SISPRO\Traits\FuaBuilder;
-use Modules\SISPRO\Traits\FuaGenerateExcel;
 use Modules\SISPRO\Traits\FuaSync;
 
 class Fua extends ModelSISPRO {
 
-    use FuaGenerateExcel, FuaBuilder, FuaSync;
+    use FuaBuilder, FuaSync;
 
     protected $table = 'SIS_PRO.dbo.Fuas';
 
@@ -782,7 +781,7 @@ class Fua extends ModelSISPRO {
             $this->FuaResponsable->Rne = null;
             $this->FuaResponsable->EsEgresado = FuaResponsable::NO_EGRESADO;
         }
-        
+
         $this->FuaResponsable->Colegiatura = $data['Colegiatura'];
         $this->FuaResponsable->save();
         // dd('FuaResponsable', $this->FuaResponsable->toArray());
@@ -972,16 +971,16 @@ class Fua extends ModelSISPRO {
 
         // 16. DISA del formato del asegurado SIS
         $trama->setValue(16, $this->AfiliacionDisa);
-        
+
         // 17. Lote del formato del asegurado SIS
         $trama->setValue(17, $this->AfiliacionTipoFormato);
-        
+
         // 18. Número del formato del asegurado SIS
         $trama->setValue(18, $this->AfiliacionNroFormato);
-        
+
         // 19. Correlativo del integrante del asegurado y secuencia para las inscripciones
         $trama->setValue(19, $this->AfiliacionNroIntegrante);
-        
+
         // 20. Tipo de tabla del contrato del asegurado SIS
         $trama->setValue(20, $this->AfiliacionCodigo);
 
@@ -999,25 +998,25 @@ class Fua extends ModelSISPRO {
 
         // 25. Número de documento de identidad del asegurado
         $trama->setValue(25, $this->NumeroDocumento);
-        
+
         // 26. Apellido paterno del asegurado
         $trama->setValue(26, $this->ApellidoPaterno);
-        
+
         // 27. Apellido materno del asegurado
         $trama->setValue(27, $this->ApellidoMaterno);
-        
+
         // 28. Primer nombre del asegurado
         $trama->setValue(28, $this->PrimerNombre);
-        
+
         // 29. Otros nombres del asegurado
         $trama->setValue(29, $this->OtrosNombres);
 
         // 30. Fecha de nacimiento
         $trama->setValue(30, $this->FechaNacimiento->format('d/m/Y'));
-        
+
         // 31. Sexo del asegurado
         $trama->setValue(31, $this->IdSexo);
-        
+
         // 32. Código del distrito del asegurado
         $trama->setValue(32, $this->IdDistritoDomicilio);
 
@@ -1072,7 +1071,7 @@ class Fua extends ModelSISPRO {
         $trama->setValue(48,$this->DestinoRefRenaes? str_pad($this->DestinoRefRenaes, '10', '0', STR_PAD_LEFT): null  );
 
         // 49. Número de hoja de referencia/contrareferencia
-        
+
         $trama->setValue(49, $this->DestinoRefNumero);
 
         // 50. Fecha de parto o fecha probable de parto
