@@ -1089,6 +1089,10 @@ export default {
             return origen?.Codigo == 'R'
         },
 
+        esTeleSalud(){
+            return this.form.IdTipoServicio == this.ID_TIPO_SERVICIO_TELESALUD
+        },
+
         origenSinTipoTelesalud(){
             return this.origenesAtencion.find( origen => origen.IdTipoServicio == this.ID_TIPO_SERVICIO_TELESALUD && origen.Codigo == 'S')
         }
@@ -1307,7 +1311,7 @@ export default {
                 this.form.Telefono = item.Telefono
                 this.form.HoraFin = item.HoraFin
                 this.form.EsCitaAdicional = false
-                if(this.form.IdTipoServicio == this.ID_TIPO_SERVICIO_TELESALUD) this.form.IdOrigenAtencion = this.origenSinTipoTelesalud.IdOrigenAtencion
+                if(this.esTeleSalud) this.form.IdOrigenAtencion = this.origenSinTipoTelesalud.IdOrigenAtencion
                 else this.form.IdOrigenAtencion = 10 // CE - Domicilio
                 this.form.IdEstadoCuenta = 1 // ABIERTO
                 this.form.IdEstadoAtencion = 1 // REGISTRADO
@@ -1404,8 +1408,11 @@ export default {
 
                 if(this.form.Filiacion.CodigoEstab!==this._codigoEstab) {
                     this.form.IdTipoReferenciaOrigen = 1
-                    if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
-                    else this.form.IdOrigenAtencion = 12 // Referencia
+                    if(!this.esTeleSalud){
+                        if(this.RupturaAdscripcion == 1) this.form.IdOrigenAtencion = 10 // Casa
+                        else this.form.IdOrigenAtencion = 12 // Referencia
+                    }
+                    
                 }
             }          
             console.log('esreferencia::'+this.esReferencia);

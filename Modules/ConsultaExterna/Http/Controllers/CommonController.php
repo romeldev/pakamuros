@@ -386,7 +386,7 @@ class CommonController extends Controller
             return response()->json(['errors' => $validator->errors()], 422);
         }
 
-        if ($atencion->IdTipoServicio != 1) {
+        if (!in_array($atencion->IdTipoServicio, [TipoServicio::CONSULTA_EXTERNA, TipoServicio::TELESALUD])) {
             $validator->errors()->add('IdCuenta', 'La cuenta no pertenece a consulta externa');
             return response()->json(['errors' => $validator->errors()], 422);
         }
