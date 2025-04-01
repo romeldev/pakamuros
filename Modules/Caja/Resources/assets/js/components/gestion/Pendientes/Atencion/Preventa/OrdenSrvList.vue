@@ -32,6 +32,9 @@
                 <template v-slot:[`item.Estado`]="{ item }">
                     <v-chip x-small outlined :color="item.EstadoColor">{{ item.Estado }}</v-chip>
                 </template>
+                <template v-slot:[`item.Comprobante`]="{ item }">
+                    <v-chip x-small outlined :title="item.ComprobanteEstado" :color="item.EstadoColor">{{ item.Comprobante }}</v-chip>
+                </template>
 
                 <template v-slot:[`item.actions`]="{ item }">
                     <v-btn @click="$emit('handleItem', item)" x-small icon outlined color="primary"
@@ -66,7 +69,7 @@ export default {
             headers: [
                 { text: 'OrdenPago', value: 'IdOrdenPago' },
                 { text: 'Fecha', value: 'FechaCreacion' },
-                { text: 'Comprobante', value: 'Comprobante', align: 'center' },
+                { text: 'Comprobante', value: 'Comprobante' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
