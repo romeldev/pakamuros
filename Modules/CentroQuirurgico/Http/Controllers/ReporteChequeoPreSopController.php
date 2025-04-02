@@ -5,11 +5,17 @@ namespace Modules\CentroQuirurgico\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\RecetaFarm;
+use Modules\CentroQuirurgico\Models\SetEquipoRopa;
+use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\CentroQuirurgico\Models\ReporteChequeoPreSop;
+use Modules\CentroQuirurgico\Models\SetMaterialesQuirurgicos;
+use Modules\CentroQuirurgico\Http\Resources\SetEquipoRopaResource;
 use Modules\CentroQuirurgico\Http\Resources\RecetaQuirurgicoResource;
 use Modules\CentroQuirurgico\Http\Requests\ReporteChequeoPreSopRequest;
 use Modules\CentroQuirurgico\Http\Resources\ReporteChequeoPreSopResource;
+use Modules\CentroQuirurgico\Http\Resources\SetMaterialQuirurgicoResource;
 
 class ReporteChequeoPreSopController extends Controller
 {
@@ -126,6 +132,52 @@ class ReporteChequeoPreSopController extends Controller
             ->paginate(10); 
         return RecetaQuirurgicoResource::collection($recetas);
     }
+    public function equipos(Request $request)
+    {
+        $data = SetEquipoRopa::query()
+            ->when($request->search, function ($query, $value) {
+                $query->where('Nombre', 'like', "%{$value}%");
+            })
+            ->with('detalles.instrumentos') 
+            ->paginate($request->itemsPerPage ?? 10); 
+        return SetEquipoRopaResource::collection($data);
+    }
+    public function instrumentos(Request $request)
+    {
+        $data = SetMaterialesQuirurgicos::query()
+            ->when($request->search, function ($query, $value) {
+                $query->where('Nombre', 'like', "%{$value}%");
+            })
+            ->with('detalles.instrumentos') 
+            ->paginate($request->itemsPerPage ?? 10); 
+        return SetMaterialQuirurgicoResource::collection($data);
+    }
+    public function recetas(Request $request)
+    {
+        $data = RecetaFarm::query()
+            ->when($request->search, function($q, $value){
+                $q->where('idReceta', 'like', "%{$value}%")
+                    ->orWhere('idCuentaAtencion', 'like', "%{$value}%");
+            })
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return RecetaFarmResource::collection($data);
+    }
+    public function enfermeros(Request $request)
+    {
+        $data = Empleado::query()
+            ->where('IdTipoEmpleado', 19) // Filtrar solo enfermeros
+            ->when($request->search, function ($q, $value) {
+                $q->where('Nombres', 'like', "%{$value}%")
+                ->orWhere('ApellidoPaterno', 'like', "%{$value}%");
+            })
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return EmpleadoResource::collection($data);
+    }
+
+
+
 
 
   

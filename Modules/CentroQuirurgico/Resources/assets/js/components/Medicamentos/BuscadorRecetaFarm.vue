@@ -48,7 +48,9 @@ export default {
     data() {
         return {
             menu: false,
-            apiResource: '/common/search/recetas',
+          //  apiResource: '/common/search/recetas',
+            apiResource: '/cqx/search/recetas',
+
 
 
             form: new

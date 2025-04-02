@@ -94,7 +94,8 @@ export default {
     data() {
         return {
             menu: false,
-            apiResource: '/common/search/equipos',
+            apiResource: '/cqx/search/equipos',
+
 
 
             form: new Form({

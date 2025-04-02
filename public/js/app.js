@@ -105899,7 +105899,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       menu: false,
-      apiResource: '/common/search/equipos',
+      apiResource: '/cqx/search/equipos',
       form: new Form({
         search: null
       }),
@@ -106048,7 +106048,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       menu: false,
-      apiResource: '/common/search/instrumentos',
+      apiResource: '/cqx/search/instrumentos',
       form: new Form({
         search: null
       }),
@@ -107257,7 +107257,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     return {
       menu: false,
-      apiResource: '/common/search/recetas',
+      //  apiResource: '/common/search/recetas',
+      apiResource: '/cqx/search/recetas',
       form: new Form({
         search: null
       }),

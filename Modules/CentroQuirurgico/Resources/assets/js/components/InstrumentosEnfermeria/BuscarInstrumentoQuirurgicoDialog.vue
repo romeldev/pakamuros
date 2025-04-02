@@ -94,7 +94,8 @@ export default {
     data() {
         return {
             menu: false,
-            apiResource: '/common/search/instrumentos',
+            apiResource: '/cqx/search/instrumentos',
+
 
 
             form: new Form({

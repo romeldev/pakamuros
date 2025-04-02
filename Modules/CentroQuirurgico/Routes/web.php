@@ -139,6 +139,11 @@ Route::prefix('cqx')->group(function () {
 
     Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ReporteChequeoPreSopController::class, 'reporte']);
     Route::get('/search/insumos', 'ReporteChequeoPreSopController@insumos');
+    Route::get('/search/equipos', 'ReporteChequeoPreSopController@equipos');//se agrego
+    Route::get('/search/instrumentos', 'ReporteChequeoPreSopController@instrumentos');//se agrego
+    Route::get('/search/recetas', 'ReporteChequeoPreSopController@recetas');//se agrego
+    Route::get('/search/enfermeros', 'ReporteChequeoPreSopController@enfermeros');//se agrego
+
 
 
     Route::apiResource('instrumento-enfermeria', 'InstrumentoEnfermeriaController')->parameters([
