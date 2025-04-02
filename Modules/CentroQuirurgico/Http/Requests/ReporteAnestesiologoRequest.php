@@ -32,8 +32,8 @@ class ReporteAnestesiologoRequest extends FormRequest
             'FinCirugia' => 'required|date|after:InicioCirugia',
 
             'UltimoAnestEnSala' => 'required|boolean',
-            'IdUltimoAnestesiologo' => 'required|integer',
-            'IdTipoAnestesiaAplicada' => 'required|integer',
+           /*  'IdUltimoAnestesiologo' => 'required|integer', */
+          /*   'IdTipoAnestesiaAplicada' => 'required|integer', */
             'OtraAnestesiaAplicada' => 'nullable',
             
             'Induccion' => 'required',
@@ -44,7 +44,7 @@ class ReporteAnestesiologoRequest extends FormRequest
             'IdDestinoPaciente' => 'required|integer',
 
             'Grafica' => 'nullable',
-            'Balance' => 'integer',
+          /*   'Balance' => 'integer', */
         ];
 
         if($this->IdTipoRecuentoGasa == 2) {

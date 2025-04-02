@@ -18,6 +18,7 @@ class ReporteChequeoPreSopResource extends JsonResource
         return [
             'IdReporte' => $this->IdReporte,
             'IdProgramacion' => $this->IdProgramacion,
+            'Tipo' => $this->Tipo,
             'FechaRegistro' => $this->Contenido['FechaRegistro'],
             'DiagnosticosPreSop' => $this->Contenido['DiagnosticosPreSop'],
             'CirugiasPropuestas' => $this->Contenido['CirugiasPropuestas'],

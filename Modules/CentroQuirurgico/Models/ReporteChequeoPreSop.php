@@ -8,13 +8,15 @@ class ReporteChequeoPreSop extends Reporte
 {
     public function saveData($request)
     {
+        //dd($request->all()); // Verifica qué datos están llegando
         if(!$this->IdReporte){
             $this->FechaCreacion = now()->format('Y');
             $this->IdUsuario = auth()->id();
         }
 
         $this->IdProgramacion = $request->IdProgramacion;
-        $this->Tipo = 'chequeo-pre-sop';
+        $this->Tipo = $request->Tipo;
+       
         $this->Contenido = [
             'FechaRegistro' => $request->FechaRegistro,
             'DiagnosticosPreSop' => $request->DiagnosticosPreSop,
@@ -36,5 +38,9 @@ class ReporteChequeoPreSop extends Reporte
     public function generatePdf()
     {
 
+    }
+    public function programacion()
+    {
+        return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');
     }
 }

@@ -27,6 +27,12 @@ Route::prefix('cqx')->group(function () {
             Route::post('consecuencia-notratam', 'SOPSolicitudController@consecuenciaNotratamStore');
             Route::get('index', 'SOPSolicitudController@index');
             Route::get('print/{solicitud}', 'SOPSolicitudController@print');
+            Route::put('solicitudes/{id}/estado', 'SOPSolicitudController@updateStatus');
+            Route::post('motivo/{id}/agregar-motivo', 'SOPSolicitudController@agregarMotivo');
+          //  Route::post('actualizar_motivo/{id}', 'SOPSolicitudController@updatemotivo');
+        //  Route::post('/atenciones/{atencion}/agregar-motivo', 'SOPSolicitudController@agregarMotivo');
+
+
         });
         Route::resource('solicitud', SOPSolicitudController::class);
 
@@ -50,6 +56,54 @@ Route::prefix('cqx')->group(function () {
     Route::get('/programaciones/generar/reporte', [ProgramacionController::class, 'generarReporte']);
 
 
+    // Route::post('detener-duplicacion/{id}', 'SignoVitalController@detenerDuplicacion');
+    // Route::post('iniciar-duplicacion/{id}', 'SignoVitalController@iniciarDuplicacion');
+    // Route::post('ejecutar-duplicacion/{id}', 'SignoVitalController@ejecutarDuplicacion');
+    Route::post('iniciar-duplicacion', 'SignoVitalController@iniciarDuplicacion');
+    Route::post('ejecutar-duplicacion', 'SignoVitalController@duplicarUltimoRegistro');
+    Route::post('detener-duplicacion', 'SignoVitalController@finalizarDuplicacion');
+
+
+     //reporte pdf
+    // Route::get('escaladetalle/escalaDownton', 'ReporteAnestesiologoController@escalaDownton');
+
+
+    Route::apiResource('notas-quirurgico', 'NotaQuirurgicoController')->parameters([
+        'notas-quirurgico' => 'NotaQuirurgico'
+    ]);
+    Route::post('actualizar_notas_null/{id}', 'NotaQuirurgicoController@updatenotasnull');
+    Route::post('actualizar_notasdatossubjetivos_null/{id}', 'NotaQuirurgicoController@updatenotadatossubjetivossnull');
+    Route::post('actualizar_apreciacion_null/{id}', 'NotaQuirurgicoController@updateapreciacionnull');
+    Route::post('actualizar_plan_null/{id}', 'NotaQuirurgicoController@updateplannnull');
+    Route::get('eliminar-nota/{id}', 'NotaQuirurgicoController@eliminarnota');
+
+    Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
+        'signos-vitales' => 'signoVital'
+    ]);
+    // Balance Hidrico
+    Route::apiResource('bHidrico', 'BalanceHidricoController')->parameters([
+        'bHidrico' => 'bHidrico'
+    ]);
+    Route::get('bHidrico/{bHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
+    Route::post('bHidrico/{bHidrico}/cerrar', 'BalanceHidricoController@cerrarBalance');
+    Route::post('bHidrico/{bHidrico}/abrir', 'BalanceHidricoController@abrirBalance');
+
+       // Balance Hidrico Detalle
+       Route::apiResource('bHDetalle', 'BalanceHidricoDetalleController')->parameters([
+        'bHDetalle' => 'bHDetalle'
+    ]);
+    Route::get('parametroBh/historial-turno', 'BalanceHidricoDetalleController@historial');
+    Route::get('parametroBh/delete', 'BalanceHidricoDetalleController@detalleParametroDelete');
+    Route::get('parametroBh/save', 'BalanceHidricoDetalleController@detalleParametroSave');
+
+    Route::get('datos-signos', 'ReporteAnestesiologoController@obtenerSignosVitales');
+    Route::get('get_id_reporte_anestesiologo/{idAtencion}','NotaQuirurgicoController@getIdReporteAnestesiologo');
+
+
+    Route::get('grafica-sv', 'ReporteAnestesiologoController@graficaSv');
+    Route::get('grafica/{idAtencion}', 'SignoVitalController@obtenerHistorialAgrupado');
+
+
     Route::apiResource('programaciones', 'ProgramacionController')->parameters([
         'programaciones' => 'programacion'
     ]);
@@ -65,9 +119,15 @@ Route::prefix('cqx')->group(function () {
     Route::get('reporte-cirujano/{reporteCirujano}/generate', 'ReporteCirujanoController@generate');
     Route::get('reporte-cirujano/{reporteCirujano}/documento', 'ReporteCirujanoController@documento');
 
+    Route::apiResource('reporte-anestesiologo', 'ReporteAnestesiologoController')->parameters([
+        'reporte-anestesiologo' => 'reporteAnestesiologo'
+    ]);
+
     Route::post('reporte-anestesiologo', 'ReporteAnestesiologoController@store');
+
     Route::put('reporte-anestesiologo/{reporteAnestesiologo}', 'ReporteAnestesiologoController@update');
     Route::get('reporte-anestesiologo/{reporteAnestesiologo}/report', 'ReporteAnestesiologoController@report');
+    Route::get('reporte-cirujano/{reporteCirujano}/report', 'ReporteCirujanoController@report');
 
 
     Route::get('/atenciones/{atencion}', [AtencionController::class, 'show']);
@@ -78,6 +138,12 @@ Route::prefix('cqx')->group(function () {
     ]);
 
     Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ReporteChequeoPreSopController::class, 'reporte']);
+    Route::get('/search/insumos', 'ReporteChequeoPreSopController@insumos');
+
+
+    Route::apiResource('instrumento-enfermeria', 'InstrumentoEnfermeriaController')->parameters([
+        'instrumento-enfermeria' => 'instrumentoEnfermeria'
+    ]);
 
     Route::prefix('rq')->group(function () {
         Route::apiResource('cardiologico', 'RQCardioController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['cardiologico' => 'seguimiento']);
