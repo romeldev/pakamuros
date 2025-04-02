@@ -34,9 +34,8 @@
                         :loading="loading"
                     >
                         <template v-slot:[`item.CodigoMuestra`]="{ item }">
-                            <div>{{ item.nombreSolicitud }}</div>
                             <v-chip x-small dark :color="chipColor(item.Estado)" @click="abrirModal(item)">{{ item.CodigoMuestra }}</v-chip>
-
+                            <div>{{ item.nombreSolicitud }}</div>
                             <!-- <v-icon color="firma" v-if="item.Firma.EstaFirmado" >mdi-seal-variant</v-icon> -->
                                        
                         </template>
@@ -167,7 +166,7 @@ export default {
             headers: [
                 // { text: 'ID', value: 'IdSolicitud', align: 'center' },
                 // { text: 'Tipo Solicitud', value: 'nombreSolicitud' },
-                { text: 'Tipo Solicitud/Código Muestra', value: 'CodigoMuestra', align: 'center' },
+                { text: 'Código Muestra/Tipo Solicitud', value: 'CodigoMuestra', align: 'center' },
                 { text: 'Firma', value: 'Firma', align: 'center' },
                 // { text: 'N° Cuenta', value: 'IdAtencion', align: 'center' },
                 { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center' },
