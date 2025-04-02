@@ -1,22 +1,25 @@
 <template>
-    <div class="text-center">
-        <v-dialog v-model="show" width="50rem">
+    <!-- <div class="text-center"> -->
+        <v-dialog v-model="show" width="50rem" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
             <v-card>
-                <v-card-title class="headline">
-                    ESTADO DEL DIENTE
-                    <strong>{{ `(${form.cuadrante}${form.posicion})` }}</strong>
+                <v-card-title>
+                    <v-icon left>mdi-tooth-outline</v-icon>
+                    <b>ESTADO DEL DIENTE {{ `(${form.cuadrante}${form.posicion})` }}</b>
+                    <v-spacer></v-spacer>
+                    <v-btn x-small @click="closeForm()" color="error" title="Cerrar" fab dark>
+                        <v-icon color="white">mdi-close</v-icon>
+                    </v-btn>
                 </v-card-title>
-                <v-card-text>
-                    <div class="row">
-                        <div class="col-md-6 col-lg-6">
-                            <div class="row">
-                                <div class="col-12">
-                                    <v-autocomplete v-model="condicion" :items="condicionesRaw" label="Condicion"
-                                        hide-details dense outlined></v-autocomplete>
-                                </div>
-                                <div class="col-12" v-if="tieneEstado">
-                                    <div class="form-check">
-                                        <input id="flexCheckChecked" class="form-check-input" type="checkbox" checked
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-3">
+                    <v-row>
+                        <v-col cols="12" sm="8" md="9">
+                            <v-autocomplete v-model="condicion" :items="condicionesRaw" label="Condición"
+                                hide-details dense outlined></v-autocomplete>
+                        </v-col>
+                        <v-col cols="12" sm="4" md="3" v-if="tieneEstado">
+                                    <div class="form-check mt-2">
+                                        <input id="flexCheckChecked" class="form-check-input" type="checkbox" checked readonly
                                             v-model="estado" />
                                         <label class="form-check-label" for="flexCheckChecked">
                                             <strong for="flexCheckChecked">
@@ -24,8 +27,8 @@
                                             </strong>
                                         </label>
                                     </div>
-                                </div>
-                                <div class="col-12">
+                                </v-col>
+                                <v-col cols="12" sm="5" md="5">
                                     <div class="diente-container">
                                         <div class="diente-with">
                                             <strong class="info-text-lg">{{ getCondText }}</strong>
@@ -37,23 +40,23 @@
                                             </component>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 col-lg-6">
+                                </v-col>
+                            <!-- </v-row>
+                        </v-col> -->
+                        <v-col cols="12" sm="7" md="7">
                             <CSlimDataTable :respHeaders.sync="RespHeaders" :items="getCondArray" :perPage="10">
                             </CSlimDataTable>
-                        </div>
-                    </div>
+                        </v-col>
+                    </v-row>
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
-                    <v-btn color="error" text @click="closeForm()">Cerrar</v-btn>
-                    <v-btn color="primary" text @click="saveForm()">Guardar</v-btn>
+                    <!-- <v-btn color="error" text @click="closeForm()">Cerrar</v-btn> -->
+                    <v-btn color="primary" dark @click="saveForm()">Guardar</v-btn>
                 </v-card-actions>
             </v-card>
         </v-dialog>
-    </div>
+    <!-- </div> -->
 </template>
 
 <script>
@@ -92,8 +95,8 @@ export default {
             condiciones: new Object(),
         }),
         RespHeaders: [
-            { text: "Sección", value: "seccion_clave" },
-            { text: "Condición", value: "text" },
+            { text: "Sección", value: "seccion_clave", align: 'left' },
+            { text: "Condición", value: "text", align: 'left' },
         ],
     }),
     computed: {

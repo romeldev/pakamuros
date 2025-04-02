@@ -120,7 +120,7 @@
         </v-col>
 
         <!-- Datos del asegurado -->
-        <v-col cols="12" md="9" sm="12">
+        <v-col cols="12">
             <v-card outlined>
                 <v-card-subtitle>
                     <b>Datos del Asegurado / Usuario</b>
@@ -258,20 +258,6 @@
                         </v-col>
                     </v-row>
                 </v-card-text>
-            </v-card>
-        </v-col>
-
-        <!-- Afiliación del seguro -->
-        <v-col cols="12" sm="4" md="3">
-            <v-card outlined>
-                <v-card-subtitle>
-                    <b>Afiliación del seguro</b>
-                </v-card-subtitle>
-                <!-- <v-card-text>
-                    <v-row>
-                        contenido...
-                    </v-row>
-                </v-card-text> -->
             </v-card>
         </v-col>
 

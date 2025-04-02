@@ -5,14 +5,14 @@
             <template v-slot:default>
                 <thead>
                     <tr>
-                        <th class="text-center" colspan="2">
+                        <th class="text-center" style="background-color: #115884; color: white !important;" colspan="2">
                             {{ title }}
                         </th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="100">Cuenta</th>
+                        <th width="130">N° Cuenta</th>
                         <td>
                             {{ registro.Atencion.IdCuentaAtencion }}
                             <v-chip class="ml-3" x-small dark :color="registro.Atencion.EstadoCuentaColor">{{
@@ -21,7 +21,7 @@
                     </tr>
 
                     <tr>
-                        <th>Financiamiento</th>
+                        <th>F. Financiamiento</th>
                         <td>
                             {{ registro.Atencion.FuenteFinanciamiento }}
                             <span v-if="registro.Atencion.IdFuenteFinanciamiento == 3"
@@ -35,11 +35,11 @@
                         </td>
                     </tr>
                     <tr>
-                        <th>Fecha</th>
+                        <th>Fecha Ingreso</th>
                         <td>{{ registro.Atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm a') }}</td>
                     </tr>
                     <tr>
-                        <th>Médico</th>
+                        <th>P. de la Salud</th>
                         <td>{{ registro.Atencion.MedicoIngreso }}</td>
                     </tr>
                     <tr>

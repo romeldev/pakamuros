@@ -9,9 +9,9 @@
                     <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0"></v-divider>
-            <v-card-text>
-                <v-row class="mt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
 
                     <v-col cols="12">
                         <v-row>
@@ -208,7 +208,7 @@
                     <!-- regimen -->
                     <v-col cols="12" sm="6" md="4">
                         <v-autocomplete dense outlined
-                            label="Regimen Laboral" clearable
+                            label="Regimen Laboral"
                             :items="meta.RegimenLaboral"
                             v-model="form.IdRegimenLaboral"
                             hide-details="auto"
@@ -221,7 +221,7 @@
                     </v-col>
                     <!-- IdCondicionTrabajo -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-select dense outlined clearbale
+                        <v-select dense outlined
                             :items="filteredCondiciones"
                             label="Condición Laboral"
                             v-model="form.IdCondicionTrabajo"

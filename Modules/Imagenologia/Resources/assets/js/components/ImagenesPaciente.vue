@@ -15,24 +15,25 @@
                     <v-icon left v-if="icon">{{ icon }}</v-icon>
                     {{ title }}
                     <v-spacer></v-spacer>
-                    <v-btn icon @click="close()">
+                    <v-btn dark fab x-small absolute right color="error" style="right: 20px;top: 16px;" @click="close()">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </v-card-title>
-                <v-card-text class="pt-3">
+                <v-divider class="ma-0"></v-divider>
+                <v-card-text>
                     <v-skeleton-loader v-if="form.busy" type="list-item-three-line" :loading="form.busy" />
-                    <v-timeline v-else align-top dense>
+                    <v-timeline v-else align-top dense class="ml-n10">
                         <v-timeline-item v-for="(patient, key) in items" :key="key" small color='teal lighten-3'>
                             <v-expansion-panels>
-                                <v-expansion-panel>
+                                <v-expansion-panel class="ml-n5">
                                     <v-expansion-panel-header>
-                                        <v-row class="pt-1">
+                                        <v-row>
                                             <v-col cols="12" sm="6">
                                                 <strong>{{ patient.name }}</strong>
                                                 ({{ patient.birth_date }})
                                             </v-col>
                                             <v-col cols="12" sm="6">
-                                                <strong>N°DOC: {{ patient.id }}</strong>
+                                                <strong>N° DOC: {{ patient.id }}</strong>
                                                 ({{ patient.sex == 'M' ? 'MASCULINO' : 'FEMENINO' }})
                                             </v-col>
                                         </v-row>
@@ -41,7 +42,7 @@
                                         <v-data-table :items="convert_into_array(patient.studies)" :headers="headers"
                                             dense show-select v-model="studies_select" :items-per-page="-1"
                                             item-key="hash" disable-sort disable-filtering disable-pagination
-                                            hide-default-footer>
+                                            hide-default-footer class="elevation-2 rounded">
                                             <template v-slot:item.datetime="{ item }">
                                                 {{ item.datetime | moment('DD/MM/YYYY HH:mm A') }}
                                             </template>
@@ -70,7 +71,7 @@
                 <v-card-actions>
                     <v-spacer></v-spacer>
                     <v-btn v-if="studies_select.length > 0" color="primary" @click="openImages()">
-                        Visualizar Imagenes</v-btn>
+                        <v-icon left>mdi-eye</v-icon>Visualizar Imagenes</v-btn>
                 </v-card-actions>
             </v-card>
         </v-dialog>

@@ -1,6 +1,7 @@
 <template>
-    <div>
-        <Recetas ref="Recetas"
+    <v-row>
+        <v-col cols="12" sm="12">
+            <Recetas ref="Recetas"
             :atencion="atencion"
             :diagnosticos="diagnosticos"
             :IdMedico="evolucion.IdMedico"
@@ -15,16 +16,30 @@
 
             :evoluciones="evoluciones"
         />
-    </div>
+        </v-col>
+        <v-col cols="12" sm="12">
+            <Solicitudes ref="Solicitudes"
+                :IdAtencion="atencion.IdAtencion"
+                :IdPaciente="atencion.IdPaciente"
+                :IdServicio="atencion.IdServicioIngreso"
+                :IdMedico="atencion.IdMedicoIngreso"
+                :diagnosticos="diagnosticos"
+                :Atencion="atencion"
+                :Paciente="paciente"
+            />
+        </v-col>
+    </v-row>
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 import Recetas from '@moduleCommon/components/RecetaServ/Index.vue'
+import Solicitudes from '@moduleAnatoPato/components/Solicitudes/Index.vue'
 
 export default {
     components: {
         Recetas,
+        Solicitudes
     },
 
     data() {
@@ -37,6 +52,7 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
+            paciente: (state) => state.emergencia.atencion.paciente,
             evoluciones: (state) => state.emergencia.atencion.evoluciones,
         }),
 

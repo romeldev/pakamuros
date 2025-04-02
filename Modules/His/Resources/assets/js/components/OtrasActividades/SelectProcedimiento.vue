@@ -10,6 +10,7 @@
         hide-details="auto"
         :error="error"
         :error-messages="errorMessages"
+        :readonly="readonly"
     >
         <template #append>
             <v-icon>mdi-magnify</v-icon>
@@ -42,6 +43,7 @@ export default {
         label: { type: String, default: 'Buscar' },
         value: { type: undefined },
         error: { type: Boolean },
+        readonly: { type: Boolean },
         errorMessages: { type: String },
     },
 

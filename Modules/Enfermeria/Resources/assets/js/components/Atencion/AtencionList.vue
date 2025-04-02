@@ -57,7 +57,7 @@
                 </v-col>
 
 
-                <v-col cols="6" sm="6" md="2">
+                <v-col cols="6" sm="3" md="2">
                     <v-checkbox dense
                         class="custom-checkbox"
                         true-value="1"

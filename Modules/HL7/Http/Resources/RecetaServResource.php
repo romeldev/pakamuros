@@ -67,6 +67,7 @@ class RecetaServResource extends JsonResource
 
     private function enabled(): bool
     {
-        return $this->idEstado == 1;
+        // return $this->idEstado == 1;
+        return true;
     }
 }

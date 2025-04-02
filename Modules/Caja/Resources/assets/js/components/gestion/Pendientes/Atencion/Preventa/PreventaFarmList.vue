@@ -48,6 +48,9 @@
                 <template v-slot:[`item.FechaCreacion`]="{ item }">
                     {{ item.FechaCreacion | moment('DD/MM/YYYY') }}
                 </template>
+                <template v-slot:[`item.Comprobante`]="{ item }">
+                    <v-chip x-small outlined :title="item.ComprobanteEstado" :color="item.ComprobanteColor">{{ item.Comprobante }}</v-chip>
+                </template>
 
                 <template v-slot:[`item.Estado`]="{ item }">
                     <v-chip x-small outlined :color="item.EstadoColor">{{ item.Estado }}</v-chip>
@@ -86,6 +89,7 @@ export default {
             headers: [
                 { text: 'Codigo', value: 'IdPreventa' },
                 { text: 'Fecha', value: 'FechaCreacion' },
+                { text: 'Comprobante', value: 'Comprobante' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],

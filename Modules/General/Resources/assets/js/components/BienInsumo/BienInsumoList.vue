@@ -55,7 +55,7 @@
                 </v-col>
                 <v-col cols="8" sm="4" md="4">
                     <v-select dense outlined
-                        clearable class="custom-checkbox"
+                        clearable 
                         :items="meta.tiposFinanciamiento"
                         type="search"
                         label="Plan"
@@ -63,20 +63,21 @@
                         hide-details
                         @change="getData()"
                     ></v-select>
-                </v-col>&nbsp;&nbsp;
-                <v-col cols="8" sm="5" md="3" class="mt-n3">
+                </v-col>
+                <v-col cols="6" sm="4" md="3" class="mt-n3">
                     <v-switch dense inset
-                        label="Tiene Financiamiento"
+                        label="Con Financiamiento"
                         true-value="1"
                         false-value="0"
+                        class="custom-checkbox"
                         v-model="form.TieneFinanciamiento"
                         hide-details
                         @change="getData()"
                     ></v-switch>
                 </v-col>
-                <v-col cols="10" sm="6" md="2" >
+                <v-col cols="4" sm="3" md="2" class="mt-n3">
                     <v-switch dense inset
-                        class="mt-1"
+                        class="custom-checkbox"
                         true-value="1"
                         false-value="0"
                         label="ACTIVO"
@@ -97,7 +98,7 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col> -->
-                <v-col cols="2" sm="2" md="2" class="text-left">
+                <v-col cols="2" sm="1" md="1" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mb-2">
