@@ -284782,7 +284782,12 @@ var render = function render() {
           attrs: {
             dense: ""
           }
-        }, [[!_vm.readMode ? _c("v-list-item", {
+        }, [[_c("v-list-item", [_c("v-list-item-title", [_c("v-icon", {
+          attrs: {
+            left: "",
+            color: "success"
+          }
+        }, [_vm._v("mdi-eye theme--light")]), _vm._v("\n                                    Vista Previa\n                                ")], 1)], 1), _vm._v(" "), !_vm.readMode ? _c("v-list-item", {
           attrs: {
             disabled: String(item.IdResponsable) !== String(_vm.$user().IdEmpleado)
           },

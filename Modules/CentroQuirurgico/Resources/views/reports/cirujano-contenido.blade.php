@@ -20,7 +20,7 @@
     @endphp
 
     <table border="0">
-        <tr>
+        {{-- <tr>
             <td width="12%"></td>
             <td width="12%"></td>
             <td width="12%"></td>
@@ -29,15 +29,15 @@
             <td width="12%"></td>
             <td width="12%"></td>
             <td width="12%"></td>
-        </tr>
-        <tr>
+        </tr> --}}
+        {{-- <tr>
             <td colspan="8" class="text-center text-bold" style="font-size: 24px">
                 REPORTE CIRUJANO
             </td>
-        </tr>
+        </tr> --}}
         {{-- <tr><td colspan="8">&nbsp;</td></tr> --}}
 
-        <tr>
+        {{-- <tr>
             <td colspan="8" class="text-bold">
                 PACIENTE: {{ $paciente->NombreCompleto }} <br>
             </td>
@@ -59,10 +59,10 @@
 
             </td>
         </tr>
-        <tr><td colspan="8">&nbsp;</td></tr>
+        <tr><td colspan="8">&nbsp;</td></tr> --}}
 
         <tr>
-            <td colspan="2" class="text-bold">DIAGNÓSTICO PRE SOP:</td>
+            <td colspan="2" class="bg-grey">DIAGNÓSTICO PRE SOP:</td>
             <td colspan="6">
                 @foreach ($diagnosticosPreSop as $detalle)
                     {{ $detalle->Diagnostico->Codigo.': '.$detalle->Diagnostico->Descripcion }}<br>
@@ -71,39 +71,38 @@
         </tr>
 
         <tr>
-            <td colspan="2" class="text-bold">CIRUGÍA PROPUESTA:</td>
+            <td colspan="2" class="bg-grey">CIRUGÍA PROPUESTA:</td>
             <td colspan="6">
                 @foreach ($cirugiasPropuestas as $detalle)
                     {{ $detalle->Procedimiento->Codigo.': '.$detalle->Procedimiento->Nombre }}<br>
                 @endforeach
             </td>
         </tr>
-        <tr><td colspan="8">&nbsp;</td></tr>
+        {{-- <tr><td colspan="8">&nbsp;</td></tr> --}}
 
         <tr>
-            <td colspan="3" class="text-bold">ANETESIA</td>
-            <td colspan="2"></td>
-            <td colspan="3" class="text-bold">CIRUGÍA</td>
+            <td colspan="4" class="bg-grey">ANETESIA</td>
+            {{-- <td colspan="2"></td> --}}
+            <td colspan="4" class="bg-grey">CIRUGÍA</td>
         </tr>
         <tr>
-            <td colspan="1" class="text-bold">Inicio</td>
-            <td colspan="2">{{ $reporteAnestesiologo->InicioAnestesia->format('d/m/Y H:i A') }}</td>
-            <td colspan="2"></td>
-            <td colspan="1" class="text-bold">Inicio</td>
-            <td colspan="2">{{ $reporteAnestesiologo->InicioCirugia->format('d/m/Y H:i A') }}</td>
+            <td colspan="2" class="bg-grey ">INICIO</td>
+            <td colspan="2">{{ $reporteAnestesiologo->InicioAnestesia->format('d/m/Y H:i ') }}</td>
+            {{-- <td colspan="2"></td> --}}
+            <td colspan="2" class="bg-grey">INICIO</td>
+            <td colspan="2">{{ $reporteAnestesiologo->InicioCirugia->format('d/m/Y H:i ') }}</td>
         </tr>
         <tr>
-            <td colspan="1" class="text-bold">Fin</td>
-            <td colspan="2">{{ $reporteAnestesiologo->FinAnestesia->format('d/m/Y H:i A') }}</td>
-            <td colspan="2"></td>
-            <td colspan="1" class="text-bold">Fin</td>
-            <td colspan="2">{{ $reporteAnestesiologo->FinCirugia->format('d/m/Y H:i A') }}</td>
+            <td colspan="2" class="bg-grey">FIN</td>
+            <td colspan="2">{{ $reporteAnestesiologo->FinAnestesia->format('d/m/Y H:i ') }}</td>
+            {{-- <td colspan="2"></td> --}}
+            <td colspan="2" class="bg-grey" >FIN</td>
+            <td colspan="2">{{ $reporteAnestesiologo->FinCirugia->format('d/m/Y H:i ') }}</td>
         </tr>
 
-        <tr><td colspan="8">&nbsp;</td></tr>
 
         <tr>
-            <td colspan="2" class="text-bold">DIAGNÓSTICO POST SOP:</td>
+            <td colspan="2" class="bg-grey ">DIAGNÓSTICO POST SOP:</td>
             <td colspan="6">
                 @foreach ($diagnosticosPostSop as $detalle)
                     {{ $detalle->Diagnostico->Codigo.': '.$detalle->Diagnostico->Descripcion }}<br>
@@ -112,7 +111,7 @@
         </tr>
 
         <tr>
-            <td colspan="2" class="text-bold">CIRUGÍA REALIZADA:</td>
+            <td colspan="2" class="bg-grey ">CIRUGÍA REALIZADA:</td>
             <td colspan="6">
                 @foreach ($cirugiasRealizadas as $detalle)
                     {{ $detalle->Procedimiento->Codigo.': '.$detalle->Procedimiento->Nombre }}<br>
@@ -147,43 +146,38 @@
             </td>
         </tr>
 
-        <tr><td colspan="8">&nbsp;</td></tr>
 
         <tr>
-            <td colspan="3" class="text-bold">RECUENTO DE GASAS</td>
-            <td colspan="2"></td>
-            <td colspan="3" class="text-bold">DRENAJES</td>
+            <td colspan="2" class="bg-grey" rowspan="2">RECUENTO DE GASAS:</td>
+            <td colspan="3" class="bg-grey">COMPLETA</td>
+            <td colspan="3" class="bg-grey">INCOMPLETA</td>
         </tr>
         <tr>
-            <td colspan="3">
-                {{ $reporteCirujano->RecuentoGasa->Descripcion }}
-
-                @if ($reporteCirujano->IdTipoRecuentoGasa == 2)
-                    <div class="text-italic">
-                        {{ $reporteCirujano->RecuentoGasasObservacion }}
-                    </div>
+            {{-- Resultado de "Completa" --}}
+            <td colspan="3" class="text-center">
+                @if ($reporteCirujano->IdTipoRecuentoGasa == 1)
+                    ✔
+                @else
+                    ☐
                 @endif
             </td>
-            <td colspan="2"></td>
-            <td colspan="3">
-                <ul style="margin:0; padding-left: 20px">
-                    @foreach ($reporteCirujano->reporteCirujanoDrenajes as $detalle)
-                        <li>
-                            {{ $detalle->Drenaje->Descripcion }} ({{ $detalle->Cantidad }})
-                            @if ($detalle->Observacion)
-                                <div class="text-italic">{{ $detalle->Observacion }}</div>
-                            @endif
-                        </li>
-                    @endforeach
-                </ul>
+            
+            {{-- Resultado de "Incompleta" --}}
+            <td colspan="3" class="text-center">
+                @if ($reporteCirujano->IdTipoRecuentoGasa == 2)
+                    <div class="text-italic">
+                        ✔  {{ $reporteCirujano->RecuentoGasasObservacion }}
+                    </div>
+                @else
+                    ☐
+                @endif
             </td>
         </tr>
 
-        <tr><td colspan="8">&nbsp;</td></tr>
 
         <tr>
-            <td colspan="4" class="text-bold text-center">HALLAZGOS QUIRÚRGICOS</td>
-            <td colspan="4" class="text-bold text-center">PROCEDIMIENTO QUIRÚRGICO</td>
+            <td colspan="4" class="bg-grey">HALLAZGOS QUIRÚRGICOS</td>
+            <td colspan="4" class="bg-grey">PROCEDIMIENTO QUIRÚRGICO</td>
         </tr>
         <tr>
             <td colspan="4">
@@ -193,22 +187,24 @@
                 {{ $reporteCirujano->ProcedimientoQuirurgico }}
             </td>
         </tr>
+      
         <tr>
-            <td colspan="8" class="text-bold">
-                MUESTRA QUIRÚRGICA: {{ $reporteCirujano->TieneMuestraQuirurgica? 'SI': 'NO' }}
+            <td colspan="2" class="bg-grey">MUESTRA QUIRÚRGICA:</td>
+           
+            <td colspan="6" class="text-bold">
+               {{ $reporteCirujano->TieneMuestraQuirurgica? 'SI': 'NO' }}
             </td>
         </tr>
-
-        <tr><td colspan="8">&nbsp;</td></tr>
-
         <tr>
-            <td colspan="8" class="text-bold">OBSERVACIONES</td>
-        </tr>
-        <tr>
-            <td colspan="8">
+            <td colspan="2" class="bg-grey">OBSERVACIONES</td>
+           
+            <td colspan="6" class="text-bold">
                 {{ $reporteCirujano->Observaciones }}
             </td>
         </tr>
+
+
+      
 
     </table>
 </body>

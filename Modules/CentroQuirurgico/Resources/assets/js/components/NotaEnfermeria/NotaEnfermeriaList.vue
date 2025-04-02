@@ -35,12 +35,12 @@
                         </template>
                         <v-list dense>
                             <template >
-                                <!-- <v-list-item >
+                                 <v-list-item >
                                     <v-list-item-title>
                                         <v-icon left color="success">mdi-eye theme--light</v-icon>
                                         Vista Previa
                                     </v-list-item-title>
-                                </v-list-item> -->
+                                </v-list-item> 
 
                                 <v-list-item @click="clickCrud('edit', item, index)" v-if="!readMode"
                                     :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">

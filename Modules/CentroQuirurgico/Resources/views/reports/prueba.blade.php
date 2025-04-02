@@ -3,6 +3,7 @@
 
     @php
         $programacion = $reporteAnestesiologo->Programacion;
+       /// $programacion = $reporteAnestesiologo->NotasQuirurgicas;
         $atencion = $programacion->Atencion;
         $paciente = $atencion->Paciente;
         // $edad = $atencion->Paciente->FechaNacimiento;
@@ -15,6 +16,10 @@
 
         $diagnosticosPreSop = $programacion->ProgramacionDiagnosticos;
         $cirugiasPropuestas = $programacion->ProgramacionProcedimientos;
+
+        $esEmergencia = $programacion->SolicitudSop->es_emergencia;
+
+        $tipoCirugia = $esEmergencia===null? 'DIAP': ($esEmergencia===true? 'EMER' : 'ELEC');
 
 
     @endphp
@@ -96,6 +101,32 @@
             </td>
         </tr>
         <tr>
+            <td colspan="3">
+                @if ($tipoCirugia == 'ELEC')
+                    <b>(X)</b>
+                @else
+                    <b>(&nbsp;)</b>
+                @endif
+                ELECTIVA
+            </td>
+            <td colspan="2">
+                @if ($tipoCirugia == 'EMER')
+                    <b>(X)</b>
+                @else
+                    <b>( )</b>
+                @endif
+                EMERGENCIA
+            </td>
+            <td colspan="3">
+                @if ($tipoCirugia == 'DIAP')
+                    <b>(X)</b>
+                @else
+                    <b>( )</b>
+                @endif
+                DIA/PROCEDIMIENTO
+            </td>
+        </tr>
+        {{-- <tr>
             <td colspan="2" class="bg-grey">TRATAMIENTO PRE SOP:</td>
             <td colspan="6">
             </td>
@@ -104,7 +135,7 @@
             <td colspan="2" class="bg-grey">COMPLICACIONES PRE SOP:</td>
             <td colspan="6">
             </td>
-        </tr>
+        </tr> --}}
 
         {{-- <tr><td colspan="8">&nbsp;</td></tr> --}}
         <tr>
