@@ -14,6 +14,7 @@ use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use App\Models\Paciente;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\HistoriaSolicitada;
+use Modules\ArchivoClinico\Http\Requests\MovimientoHCRequest;
 use Modules\ArchivoClinico\Http\Resources\DevolucionHCResource;
 use Modules\ArchivoClinico\Http\Resources\HistoriaMovimientoResource;
 use Modules\ArchivoClinico\Http\Resources\HistoriaSolicitadaResource;
@@ -67,8 +68,8 @@ class MovimientoHCController extends Controller
 
         $this->validate($request, [
             'IdMotivo' => 'required',
-            'fecha' => 'required',
-            'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
+            'Fecha' => 'required',
+            'IdServicioDestino'=> $request->Hc != null ? 'nullable' : 'required'
         ]);
 
         $tipoMotivoServicio = [
@@ -89,29 +90,29 @@ class MovimientoHCController extends Controller
                                     ->whereHas('atencion', function($q) use($tipoServicio){
                                             $q->where('IdTipoServicio',$tipoServicio);
                                     })
-                                    ->when($request->hc, function($q, $value){
+                                    ->when($request->Hc, function($q, $value){
                                         $q->whereHas('paciente', function ($q) use ($value) {
                                             $q->where('NroHistoriaClinica','=', $value);
                                         });
                                     })
-                                    ->when($request->fecha, function($q) use($request){
+                                    ->when($request->Fecha, function($q) use($request){
                                         if ($request->operadorFiltro) {
                                             if ($request->operadorFiltro == 'entre') {
-                                                $q->whereDate('FechaRequerida', '>=', $request->fecha)
-                                                    ->whereDate('FechaRequerida', '<=', $request->fecha_hasta ? $request->fecha_hasta : $request->fecha );
+                                                $q->whereDate('FechaRequerida', '>=', $request->Fecha)
+                                                    ->whereDate('FechaRequerida', '<=', $request->fecha_hasta ? $request->fecha_hasta : $request->Fecha );
                                             }else {
-                                                $q->whereDate('FechaRequerida',$request->operadorFiltro,$request->fecha);
+                                                $q->whereDate('FechaRequerida',$request->operadorFiltro,$request->Fecha);
                                             }
                                         }else{
-                                            $q->whereDate('FechaRequerida','=',$request->fecha);
+                                            $q->whereDate('FechaRequerida','=',$request->Fecha);
                                         }
                                         
                                     })
-                                    ->when($request->servicio_destino, function($q, $value){
+                                    ->when($request->IdServicioDestino, function($q, $value){
                                         $q->where('IdServicio','=', $value);
                                     })
-                                    ->when($request->turno != 'X', function($q)use ($request){
-                                        if($request->turno == 'M'){
+                                    ->when($request->Turno != 'X', function($q)use ($request){
+                                        if($request->Turno == 'M'){
                                             $q->whereTime('HoraRequerida', '<=', '12:59:00');
                                         }else{
                                             $q->whereTime('HoraRequerida', '>=', '13:00:00');
@@ -135,7 +136,7 @@ class MovimientoHCController extends Controller
         $data = Paciente::selectRaw('IdPaciente,NroHistoriaClinica NroArchivo, CONCAT(ApellidoPaterno, \' \', ApellidoMaterno, \' \', PrimerNombre) as PacienteNombre')
                                 ->with(['ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino',
                                 'ultimoMovimiento.destino:IdServicio,Nombre'])
-                                ->where('NroHistoriaClinica', '=', $request->hc)
+                                ->where('NroHistoriaClinica', '=', $request->Hc)
                                 ->first();
 
        return response()->json($data);
@@ -145,8 +146,8 @@ class MovimientoHCController extends Controller
 
         $this->validate($request, [
             'IdMotivo' => 'required',
-            'fecha' => 'required',
-            'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
+            'Fecha' => 'required',
+            'IdServicioDestino'=> $request->Hc != null ? 'nullable' : 'required'
         ]);
 
         $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica', 
@@ -157,30 +158,30 @@ class MovimientoHCController extends Controller
                                             'empleadoTransporte:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
                                             'empleadoRecepcion:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres'
                                             ])
-                                    ->when($request->hc, function($q, $value){
+                                    ->when($request->Hc, function($q, $value){
                                         $q->whereHas('paciente', function ($q) use ($value) {
                                             $q->where('NroHistoriaClinica','=', $value);
                                         })->latest('IdMovimiento')->limit(1);
                                     })
-                                    ->when(!$request->hc, function($q) use ($request){
-                                        $q->when($request->servicio_destino, function($q, $value){
+                                    ->when(!$request->Hc, function($q) use ($request){
+                                        $q->when($request->IdServicioDestino, function($q, $value){
                                             $q->where('IdServicioDestino','=', $value);
                                         })
-                                        ->when($request->fecha, function($q) use($request){
+                                        ->when($request->Fecha, function($q) use($request){
                                             if ($request->operadorFiltro) {
                                                 if ($request->operadorFiltro == 'entre') {
-                                                    $q->whereDate('FechaMovimiento', '>=', $request->fecha);
-                                                    $q->whereDate('FechaMovimiento', '<=', $request->fecha_hasta ? $request->fecha_hasta : $request->fecha );
+                                                    $q->whereDate('FechaMovimiento', '>=', $request->Fecha);
+                                                    $q->whereDate('FechaMovimiento', '<=', $request->fecha_hasta ? $request->fecha_hasta : $request->Fecha );
                                                 }else {
-                                                    $q->whereDate('FechaMovimiento',$request->operadorFiltro,$request->fecha);
+                                                    $q->whereDate('FechaMovimiento',$request->operadorFiltro,$request->Fecha);
                                                 }
                                             }else{
-                                                $q->whereDate('FechaMovimiento','=',$request->fecha);
+                                                $q->whereDate('FechaMovimiento','=',$request->Fecha);
                                             }
                                             
                                         })
-                                        ->when($request->turno != 'X', function($q)use ($request){
-                                            if($request->turno == 'M'){
+                                        ->when($request->Turno != 'X', function($q)use ($request){
+                                            if($request->Turno == 'M'){
                                                 $q->whereTime('FechaMovimiento', '<=', '12:59:00');
                                             }else{
                                                 $q->whereTime('FechaMovimiento', '>=', '13:00:00');
@@ -196,38 +197,38 @@ class MovimientoHCController extends Controller
     public function movimientoGenerico(Request $request){
 
         $this->validate($request, [
-            'hc'                => 'required',
-            'servicio_destino'  => 'required'
+            'IdMotivo'          => 'required',
+            'Hc'                => 'required',
+            'IdServicioDestino' => 'required'
         ]);       
         $data = Paciente::with(['ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino',
                                 'ultimoMovimiento.destino:IdServicio,Nombre'])
-                                ->where('NroHistoriaClinica', '=', $request->hc)
+                                ->where('NroHistoriaClinica', '=', $request->Hc)
                                 ->get();
 
         return HistoriaMovimientoResource::collection($data);
     }
 
 
-    public function store(Request $request)
+    public function store(MovimientoHCRequest $request)
     {   
-        $formData = $request->input('formData');
         $generaHistoriaSolicitada = array(4,5,6,8,10); // IdMotivo que va a generar registro de historia solicitada
-        $idMotivo = intval($formData['IdMotivo']);
+        $idMotivo = intval($request->IdMotivo);
         DB::connection('sigh')->beginTransaction();
         
         try {
             $cant = 0;
             $historiaSolicitada = null;
             $parametro = Parametro::find(9);
-            foreach ($request->input('historias') as $data) {
+            foreach ($request->Historias as $data) {
                 $datos = (Object)[
                     'IdPaciente' => $data['IdPaciente'],
-                    'IdMotivo' =>   $formData['IdMotivo'],
-                    'Observacion'=> isset($data['ObservacionItem']) ? $data['ObservacionItem'] :  $formData['Observacion'],
+                    'IdMotivo' =>   $request->IdMotivo,
+                    'Observacion'=> isset($data['ObservacionItem']) ? $data['ObservacionItem'] :  $request->Observacion,
                     'IdServicioOrigen' => isset($data['UltimoMovimiento']) ? $data['UltimoMovimiento']['IdServicioDestino'] : $parametro->ValorInt, //48 si no tiene ultimo movimiento se asigna archivo  
                     'IdServicioDestino' => $data['IdServicio'],
-                    'IdEmpleadoTransporte' => $formData['IdEmpleadoTransporte'],
-                    'IdEmpleadoRecepcion' => $formData['IdEmpleadoRecepcion'],
+                    'IdEmpleadoTransporte' => $request->IdEmpleadoTransporte,
+                    'IdEmpleadoRecepcion' => $request->IdEmpleadoRecepcion,
                     'IdAtencion' => isset($data['IdAtencion']) ? $data['IdAtencion'] : null,
                 ];
                 if(in_array($idMotivo, $generaHistoriaSolicitada)) $historiaSolicitada = $this->historiaSolicitadaAgregar($datos);
