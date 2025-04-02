@@ -3,15 +3,18 @@
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
 use App\Models\Auditoria;
-use Modules\CentroQuirurgico\Models\SOPSolicitud;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use App\SIGH\Models\Common\Atencion;
+use Modules\CentroQuirurgico\Models\Complicacion;
+use Modules\CentroQuirurgico\Models\SOPSolicitud;
+use Modules\CentroQuirurgico\Models\IntervencionSSOP;
+use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
 use Modules\CentroQuirurgico\Http\Requests\SolicSalaOpeRequest;
 use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
 use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudShowResource;
-use Modules\CentroQuirurgico\Models\Complicacion;
-use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
-use Modules\CentroQuirurgico\Models\IntervencionSSOP;
+use Illuminate\Support\Facades\DB;
+
 
 class SOPSolicitudController extends Controller
 {
@@ -160,4 +163,78 @@ class SOPSolicitudController extends Controller
         $complicacion = ConsecuenciaNotratamiento::create($request->all());
         return response()->json($complicacion);
     }
+    public function updateStatus(Request $request, $id)
+    {
+        // Validar la entrada: asegurarse de que el EstadoProgramacion es un valor válido
+        $request->validate([
+            'EstadoProgramacion' => 'required|integer|in:1,0,-1',  // 1, 0 o -1
+        ]);
+
+        try {
+            // Buscar la solicitud por su ID
+            $solicitud = SOPSolicitud::findOrFail($id);
+
+            // Verificar que el estado de la programación sea diferente al actual antes de actualizar
+            if ($solicitud->EstadoProgramacion == $request->EstadoProgramacion) {
+                return response()->json([
+                    'message' => 'El estado ya está en el valor solicitado',
+                    'solicitud' => $solicitud
+                ], 200);
+            }
+
+            // Actualizar el estado de la programación
+            $solicitud->EstadoProgramacion = $request->EstadoProgramacion;
+            $solicitud->save();  // Guardar el cambio en la base de datos
+
+            return response()->json([
+                'message' => 'Estado actualizado correctamente',
+                'solicitud' => $solicitud
+            ], 200);
+        } catch (\Exception $e) {
+            // En caso de error, manejar la excepción y devolver un mensaje de error
+            return response()->json([
+                'message' => 'Error al actualizar el estado',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+    public function agregarMotivo(Request $request, $id)
+    {
+        // Validar la entrada: asegurarse de que el MotivoDenegado no esté vacío
+        $request->validate([
+            'MotivoDenegado' => 'required|string|max:255', // Puedes ajustar la longitud según tu requerimiento
+        ]);
+
+        try {
+            // Buscar la solicitud por su ID
+            $solicitud = SOPSolicitud::findOrFail($id);
+
+            // Verificar si el estado es "denegado" (puedes verificar EstadoProgramacion si es necesario)
+            if ($solicitud->EstadoProgramacion !== -1) {
+                return response()->json([
+                    'message' => 'El estado debe ser denegado para agregar un motivo.',
+                    'solicitud' => $solicitud
+                ], 400); // Retorna un código de error si el estado no es denegado
+            }
+
+            // Actualizar el motivo de denegación
+            $solicitud->MotivoDenegado = $request->MotivoDenegado;
+            $solicitud->save();  // Guardar el cambio en la base de datos
+
+            return response()->json([
+                'message' => 'Motivo de denegación agregado correctamente',
+                'solicitud' => $solicitud
+            ], 200);
+        } catch (\Exception $e) {
+            // En caso de error, manejar la excepción y devolver un mensaje de error
+            return response()->json([
+                'message' => 'Error al agregar el motivo',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+ 
+
+    
 }
