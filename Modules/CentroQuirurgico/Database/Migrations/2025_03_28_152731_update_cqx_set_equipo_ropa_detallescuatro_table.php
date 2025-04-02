@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class UpdateCqxSetEquipoRopaDetallesTable extends Migration
+class UpdateCqxSetEquipoRopaDetallescuatroTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,8 +14,7 @@ class UpdateCqxSetEquipoRopaDetallesTable extends Migration
     public function up()
     {
         Schema::table('cqx_SetEquipoRopaDetalles', function (Blueprint $table) {
-            $table->dropColumn('IdProcedencia'); // 
-            $table->string('Procedencia')->nullable();
+            $table->dropColumn('IdInstrumento'); // 
         });
     }
 
@@ -27,8 +26,7 @@ class UpdateCqxSetEquipoRopaDetallesTable extends Migration
     public function down()
     {
         Schema::table('cqx_SetEquipoRopaDetalles', function (Blueprint $table) {
-            $table->dropColumn('IdProcedencia'); 
-            $table->string('Procedencia')->nullable(); 
+            $table->dropColumn('IdInstrumento'); 
         });
     }
 }
