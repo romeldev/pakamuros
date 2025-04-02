@@ -4,7 +4,6 @@ namespace Modules\ArchivoClinico\Http\Controllers;
 
 use App\SIGH\Models\Common\Empleado;
 use Carbon\Carbon;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
