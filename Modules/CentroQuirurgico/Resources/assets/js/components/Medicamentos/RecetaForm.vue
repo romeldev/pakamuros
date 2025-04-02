@@ -151,8 +151,7 @@
 import { mapState } from 'vuex'
 
 //import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
-// import BuscadorRecetaFarm from '../../../../../../../resources/js/components/common/BuscadorRecetaFarm.vue'
- import BuscadorRecetaFarm from './BuscadorRecetaFarm.vue'
+import BuscadorRecetaFarm from './BuscadorRecetaFarm.vue'
 export default {
     props: {
         atencion: { type: Object, default: () => { } },
@@ -163,16 +162,14 @@ export default {
     },
 
     components: {
-       // SelectorPaqueteFarmacia,
-       BuscadorRecetaFarm
-       
+        //SelectorPaqueteFarmacia,
+        BuscadorRecetaFarm
     },
 
     data() {
         return {
             icon: 'mdi-pill',
             title: 'RECETA - DETALLE',
-           // apiResource: '/common/receta-quirurgico',
             apiResource: '/cqx/receta-quirurgico',
             dialog: false,
             saving: false,
@@ -189,7 +186,6 @@ export default {
             horaFin: null,
             recetasSeleccionadas: [],
             recetaData: null, // <---- AGREGAR ESTO
-            horacero: '',
 
 
             form: new Form({
@@ -291,11 +287,8 @@ export default {
                     item.HorasDosis = {};
                 }
                 item.HorasDosis[0] = horaActual; // Guardar la hora en el array que se enviará
-                this.horacero = item.HorasDosis[0];
                 item.finalizado = false; // Se asegura de que la bandera esté visible al iniciar
             });
-            console.log("horacero:", this.horacero);
-
             // Iniciar el cronómetro
             this.iniciarCronometro();
             console.log("Horas después de inicializar:", this.horasDosis);
@@ -303,8 +296,8 @@ export default {
         },
         iniciarCronometro() {
             this.timer = setInterval(() => {
-                this.agregarColumnaDosis(); 
-            }, 900000); //  15 minuto
+                this.agregarColumnaDosis(); // Duplicar la columna de dosis cada minuto
+            }, 120000); // 60000 ms = 1 minuto
         },
         finalizar() {
             this.modoEdicion = false; // Desactiva la edición
@@ -347,12 +340,10 @@ export default {
             const horaActual = new Date().toLocaleTimeString();
             this.$set(this.horasDosis, nuevaColumna, horaActual);
 
-            // console.log("Detalles antes de modificar:", JSON.stringify(this.form.Detalles, null, 2));
+            console.log("Detalles antes de modificar:", JSON.stringify(this.form.Detalles, null, 2));
 
             this.form.Detalles.forEach((receta, recetaIndex) => {
                 receta.Detalles.forEach((item, itemIndex) => {
-                    
-
                     if (!item.finalizado) {
                         // Asegurar que `DosisUnitaria` es un array y que tenga espacio suficiente
                         if (!Array.isArray(item.DosisUnitaria)) {
@@ -368,9 +359,6 @@ export default {
                         if (!item.HorasDosis || typeof item.HorasDosis !== "object") {
                             this.$set(item, "HorasDosis", {});
                         }
-                        item.HorasDosis[0] = this.horacero;
-
-                        console.log("horacero:", item.HorasDosis);
 
                         // Obtener la última columna existente
                         const ultimaColumna = this.dosisColumns.length - 2;
@@ -382,14 +370,14 @@ export default {
                         this.$set(item.DosisUnitaria, nuevaColumna, ultimaDosis);
                         this.$set(item.HorasDosis, nuevaColumna, horaActual);
 
-                        // console.log(`Receta ${recetaIndex} - Medicamento ${itemIndex}`);
-                        // console.log("DosisUnitaria después de modificar:", JSON.stringify(item.DosisUnitaria, null, 2));
-                        // console.log("HorasDosis después de modificar:", JSON.stringify(item.HorasDosis, null, 2));
+                        console.log(`Receta ${recetaIndex} - Medicamento ${itemIndex}`);
+                        console.log("DosisUnitaria después de modificar:", JSON.stringify(item.DosisUnitaria, null, 2));
+                        console.log("HorasDosis después de modificar:", JSON.stringify(item.HorasDosis, null, 2));
                     }
                 });
             });
 
-            // console.log("Dosis y horas después de agregar:", JSON.stringify(this.form.Detalles, null, 2));
+            console.log("Dosis y horas después de agregar:", JSON.stringify(this.form.Detalles, null, 2));
         },
 
 
@@ -534,7 +522,7 @@ export default {
 
             if (action == "create") {
                 // Si item tiene un array `data`, asignamos todas las recetas a Detalles
-                console.log("Prueba crear==>",item.data);
+                console.log("Prueba crear")
                 this.form.fill({
                     ...item,
                     Detalles: Array.isArray(item.data) ? item.data : [], // Asignamos todas las recetas

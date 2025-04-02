@@ -107520,7 +107520,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 
 //import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
-// import BuscadorRecetaFarm from '../../../../../../../resources/js/components/common/BuscadorRecetaFarm.vue'
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -107546,14 +107545,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   },
   components: {
-    // SelectorPaqueteFarmacia,
+    //SelectorPaqueteFarmacia,
     BuscadorRecetaFarm: _BuscadorRecetaFarm_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   data: function data() {
     return {
       icon: 'mdi-pill',
       title: 'RECETA - DETALLE',
-      // apiResource: '/common/receta-quirurgico',
       apiResource: '/cqx/receta-quirurgico',
       dialog: false,
       saving: false,
@@ -107576,7 +107574,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       recetasSeleccionadas: [],
       recetaData: null,
       // <---- AGREGAR ESTO
-      horacero: '',
+
       form: new Form({
         IdReceta: null,
         idRecetaGeneral: null,
@@ -107697,7 +107695,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.recetasSeleccionadas.push(receta);
     },
     inicializar: function inicializar() {
-      var _this3 = this;
       this.modoEdicion = true; // Desactiva la edición
 
       this.mostrarBandera = true; // Muestra las banderas
@@ -107708,22 +107705,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           item.HorasDosis = {};
         }
         item.HorasDosis[0] = horaActual; // Guardar la hora en el array que se enviará
-        _this3.horacero = item.HorasDosis[0];
         item.finalizado = false; // Se asegura de que la bandera esté visible al iniciar
       });
-
-      console.log("horacero:", this.horacero);
-
       // Iniciar el cronómetro
       this.iniciarCronometro();
       console.log("Horas después de inicializar:", this.horasDosis);
       console.log("Horas en Detalles después de inicializar:", this.form.Detalles);
     },
     iniciarCronometro: function iniciarCronometro() {
-      var _this4 = this;
+      var _this3 = this;
       this.timer = setInterval(function () {
-        _this4.agregarColumnaDosis();
-      }, 900000); //  15 minuto
+        _this3.agregarColumnaDosis(); // Duplicar la columna de dosis cada minuto
+      }, 120000); // 60000 ms = 1 minuto
     },
     finalizar: function finalizar() {
       this.modoEdicion = false; // Desactiva la edición
@@ -107760,51 +107753,45 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     agregarColumnaDosis: function agregarColumnaDosis() {
-      var _this5 = this;
+      var _this4 = this;
       var nuevaColumna = this.dosisColumns.length; // Índice de la nueva columna
       this.dosisColumns.push(nuevaColumna);
       this.ultimaColumnaActiva = nuevaColumna;
       var horaActual = new Date().toLocaleTimeString();
       this.$set(this.horasDosis, nuevaColumna, horaActual);
-
-      // console.log("Detalles antes de modificar:", JSON.stringify(this.form.Detalles, null, 2));
-
+      console.log("Detalles antes de modificar:", JSON.stringify(this.form.Detalles, null, 2));
       this.form.Detalles.forEach(function (receta, recetaIndex) {
         receta.Detalles.forEach(function (item, itemIndex) {
           if (!item.finalizado) {
             // Asegurar que `DosisUnitaria` es un array y que tenga espacio suficiente
             if (!Array.isArray(item.DosisUnitaria)) {
-              _this5.$set(item, "DosisUnitaria", []);
+              _this4.$set(item, "DosisUnitaria", []);
             }
 
             // Expandir `DosisUnitaria` para que tenga la misma longitud que `dosisColumns`
-            while (item.DosisUnitaria.length < _this5.dosisColumns.length) {
+            while (item.DosisUnitaria.length < _this4.dosisColumns.length) {
               item.DosisUnitaria.push(""); // Rellenar con valores vacíos si es necesario
             }
 
             // Asegurar que `HorasDosis` es un objeto
             if (!item.HorasDosis || _typeof(item.HorasDosis) !== "object") {
-              _this5.$set(item, "HorasDosis", {});
+              _this4.$set(item, "HorasDosis", {});
             }
-            item.HorasDosis[0] = _this5.horacero;
-            console.log("horacero:", item.HorasDosis);
 
             // Obtener la última columna existente
-            var ultimaColumna = _this5.dosisColumns.length - 2;
+            var ultimaColumna = _this4.dosisColumns.length - 2;
             var ultimaDosis = item.DosisUnitaria[ultimaColumna] !== undefined ? item.DosisUnitaria[ultimaColumna] : "";
 
             // Asignar el nuevo valor
-            _this5.$set(item.DosisUnitaria, nuevaColumna, ultimaDosis);
-            _this5.$set(item.HorasDosis, nuevaColumna, horaActual);
-
-            // console.log(`Receta ${recetaIndex} - Medicamento ${itemIndex}`);
-            // console.log("DosisUnitaria después de modificar:", JSON.stringify(item.DosisUnitaria, null, 2));
-            // console.log("HorasDosis después de modificar:", JSON.stringify(item.HorasDosis, null, 2));
+            _this4.$set(item.DosisUnitaria, nuevaColumna, ultimaDosis);
+            _this4.$set(item.HorasDosis, nuevaColumna, horaActual);
+            console.log("Receta ".concat(recetaIndex, " - Medicamento ").concat(itemIndex));
+            console.log("DosisUnitaria después de modificar:", JSON.stringify(item.DosisUnitaria, null, 2));
+            console.log("HorasDosis después de modificar:", JSON.stringify(item.HorasDosis, null, 2));
           }
         });
       });
-
-      // console.log("Dosis y horas después de agregar:", JSON.stringify(this.form.Detalles, null, 2));
+      console.log("Dosis y horas después de agregar:", JSON.stringify(this.form.Detalles, null, 2));
     },
     realIndex: function realIndex(IdItem) {
       return this.form.Detalles.findIndex(function (x) {
@@ -107911,7 +107898,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       console.log("Receta eliminada correctamente. Nueva lista de recetas:", this.form.Detalles);
     },
     openForm: function openForm(_ref) {
-      var _this6 = this;
+      var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var action, item, index;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
@@ -107919,20 +107906,20 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 0:
               action = _ref.action, item = _ref.item, index = _ref.index;
               console.log(" Datos recibidos en openForm:", item);
-              _this6.form.clear();
-              _this6.form.reset();
-              _this6.dialog = true;
-              _this6.action = action;
-              _this6.index = index;
+              _this5.form.clear();
+              _this5.form.reset();
+              _this5.dialog = true;
+              _this5.action = action;
+              _this5.index = index;
 
               //Restablecer valores iniciale
-              _this6.modoEdicion = false;
-              _this6.mostrarBandera = false;
-              _this6.horasDosis = {};
-              _this6.horaFin = null;
-              _this6.dosisColumns = [0];
-              _this6.recetasSeleccionadas = [];
-              _this6.form = new Form({
+              _this5.modoEdicion = false;
+              _this5.mostrarBandera = false;
+              _this5.horasDosis = {};
+              _this5.horaFin = null;
+              _this5.dosisColumns = [0];
+              _this5.recetasSeleccionadas = [];
+              _this5.form = new Form({
                 IdReceta: null,
                 idRecetaGeneral: null,
                 Fecha: null,
@@ -107944,25 +107931,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 Detalles: {
                   DosisUnitaria: [] // Asegurar que sea un array
                 }
-              }), console.log("Formulario reiniciado:", _this6.form);
+              }), console.log("Formulario reiniciado:", _this5.form);
               if (action == "create") {
                 // Si item tiene un array `data`, asignamos todas las recetas a Detalles
-                console.log("Prueba crear==>", item.data);
-                _this6.form.fill(_objectSpread(_objectSpread({}, item), {}, {
+                console.log("Prueba crear");
+                _this5.form.fill(_objectSpread(_objectSpread({}, item), {}, {
                   Detalles: Array.isArray(item.data) ? item.data : [] // Asignamos todas las recetas
                 }));
               } else {
                 console.log("SHOWVER");
                 console.log('item', item.IdRecetaGeneral);
-                _this6.form.fill(_objectSpread(_objectSpread({}, item), {}, {
+                _this5.form.fill(_objectSpread(_objectSpread({}, item), {}, {
                   Detalles: Array.isArray(item.Detalles) ? item : [] // Asignamos todas las recetas
                 }));
 
-                _this6.fetchRecetaData({
+                _this5.fetchRecetaData({
                   IdRecetaGeneral: item.IdRecetaGeneral
                 });
               }
-              console.log(" Datos después de asignar a this.form:", _this6.form);
+              console.log(" Datos después de asignar a this.form:", _this5.form);
             case 16:
             case "end":
               return _context2.stop();
@@ -107978,64 +107965,64 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.index = null;
     },
     onSubmit: function onSubmit() {
-      var _this7 = this;
+      var _this6 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var method, url, _yield$_this7$form$su, data;
+        var method, url, _yield$_this6$form$su, data;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              if (!_this7.form.RecetaInterna) {
-                _this7.form.RecetaInterna = null;
+              if (!_this6.form.RecetaInterna) {
+                _this6.form.RecetaInterna = null;
               }
-              if (!(_this7.action == 'delete' && !confirm("¿Desea eliminar el registro?"))) {
+              if (!(_this6.action == 'delete' && !confirm("¿Desea eliminar el registro?"))) {
                 _context3.next = 3;
                 break;
               }
               return _context3.abrupt("return");
             case 3:
               _context3.prev = 3;
-              _this7.saving = true;
-              _this7.form.clear();
-              method = _this7.action == 'edit' ? 'PUT' : _this7.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this7.apiResource) : "".concat(_this7.apiResource, "/").concat(_this7.form.idRecetaGeneral);
+              _this6.saving = true;
+              _this6.form.clear();
+              method = _this6.action == 'edit' ? 'PUT' : _this6.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this6.apiResource) : "".concat(_this6.apiResource, "/").concat(_this6.form.idRecetaGeneral);
               _context3.next = 10;
-              return _this7.form.submit(method, url);
+              return _this6.form.submit(method, url);
             case 10:
-              _yield$_this7$form$su = _context3.sent;
-              data = _yield$_this7$form$su.data;
+              _yield$_this6$form$su = _context3.sent;
+              data = _yield$_this6$form$su.data;
               // return
-              if (_this7.action == 'create') {
-                _this7.$toast('success', 'Solicitud Registrada!');
-                _this7.$emit('submited', {
-                  action: _this7.action,
+              if (_this6.action == 'create') {
+                _this6.$toast('success', 'Solicitud Registrada!');
+                _this6.$emit('submited', {
+                  action: _this6.action,
                   item: data.data,
-                  index: _this7.index
+                  index: _this6.index
                 });
-              } else if (_this7.action == 'edit') {
-                _this7.$toast('success', 'Solicitud Actualizada!');
-                _this7.$emit('submited', {
-                  action: _this7.action,
+              } else if (_this6.action == 'edit') {
+                _this6.$toast('success', 'Solicitud Actualizada!');
+                _this6.$emit('submited', {
+                  action: _this6.action,
                   item: data.data,
-                  index: _this7.index
+                  index: _this6.index
                 });
-              } else if (_this7.action == 'delete') {
-                _this7.$toast('info', 'Solicitud Eliminada!');
-                _this7.$emit('submited', {
-                  action: _this7.action,
-                  item: _this7.form.data(),
-                  index: _this7.index
+              } else if (_this6.action == 'delete') {
+                _this6.$toast('info', 'Solicitud Eliminada!');
+                _this6.$emit('submited', {
+                  action: _this6.action,
+                  item: _this6.form.data(),
+                  index: _this6.index
                 });
               }
-              _this7.closeForm();
+              _this6.closeForm();
               _context3.next = 19;
               break;
             case 16:
               _context3.prev = 16;
               _context3.t0 = _context3["catch"](3);
-              _this7.$toast('error', _context3.t0.message);
+              _this6.$toast('error', _context3.t0.message);
             case 19:
               _context3.prev = 19;
-              _this7.saving = false;
+              _this6.saving = false;
               return _context3.finish(19);
             case 22:
             case "end":
@@ -108045,35 +108032,35 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     getMeta: function getMeta() {
-      var _this8 = this;
+      var _this7 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var params, _yield$_this8$form$ge, data;
+        var params, _yield$_this7$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
               _context4.prev = 0;
-              _this8.loadingMeta = true;
+              _this7.loadingMeta = true;
               params = {
                 service: 'getMetaFormRecetas'
               };
               _context4.next = 5;
-              return _this8.form.get('/common', {
+              return _this7.form.get('/common', {
                 params: params
               });
             case 5:
-              _yield$_this8$form$ge = _context4.sent;
-              data = _yield$_this8$form$ge.data;
-              _this8.meta = data;
-              _this8.loadedMeta = true;
+              _yield$_this7$form$ge = _context4.sent;
+              data = _yield$_this7$form$ge.data;
+              _this7.meta = data;
+              _this7.loadedMeta = true;
               _context4.next = 14;
               break;
             case 11:
               _context4.prev = 11;
               _context4.t0 = _context4["catch"](0);
-              _this8.$toast('error', _context4.t0.message);
+              _this7.$toast('error', _context4.t0.message);
             case 14:
               _context4.prev = 14;
-              _this8.loadingMeta = false;
+              _this7.loadingMeta = false;
               return _context4.finish(14);
             case 17:
             case "end":
