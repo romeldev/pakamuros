@@ -72,7 +72,7 @@ export default {
     props: {
         title: {
             type: String,
-            default: 'CIRUGÍAS'
+            default: 'CIRUGÍAS REALIZADAS'
         },
 
         form: {

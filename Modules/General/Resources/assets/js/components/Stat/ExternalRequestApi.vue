@@ -74,7 +74,7 @@ export default {
 
     mounted() {
         this.getData();
-        this.startSocket();
+        // this.startSocket();
     },
 
     beforeDestroy() {

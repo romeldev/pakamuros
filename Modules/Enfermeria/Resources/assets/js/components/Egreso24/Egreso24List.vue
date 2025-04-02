@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon size="20" left>{{icon}}</v-icon>
             {{ title }}
 
             <v-spacer></v-spacer>
@@ -19,7 +19,6 @@
                 :items="_sortedItems"
                 disable-filtering
                 disable-sort
-                disable-pagination
                 :loading="loading"
             >
                 <template v-slot:[`item.FechaRegistro`]="{ item }" >

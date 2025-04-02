@@ -42,6 +42,12 @@
                         </v-btn>
                     </template>
                     <v-list>
+                        <v-list-item v-if="$vuetify.breakpoint.smAndDown">
+                            <v-list-item-action>
+                                <v-icon light class="success--text">mdi-account-circle</v-icon>
+                            </v-list-item-action>
+                            <v-list-item-title class="success--text">{{ title }}</v-list-item-title>
+                        </v-list-item>
                         <v-list-item @click="showPassForm = true">
                             <v-list-item-action>
                                 <v-icon light>mdi-shield-lock-outline</v-icon>

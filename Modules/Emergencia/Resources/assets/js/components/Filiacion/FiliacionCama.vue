@@ -4,7 +4,7 @@
             <template v-slot:default>
                 <thead>
                     <tr>
-                        <th class="text-center" colspan="2">
+                        <th class="text-center" style="background-color: #115884; color: white !important;" colspan="2">
                             {{ title }}
                         </th>
                     </tr>

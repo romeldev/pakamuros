@@ -29,6 +29,7 @@ class EstadoCuentaResource extends JsonResource
             'ApellidoMaterno'   => $this->paciente->ApellidoMaterno,
             'PrimerNombre'      => $this->paciente->PrimerNombre,
             'SegundoNombre'     => $this->paciente->SegundoNombre,
+            'ApeNombres'        => $this->Paciente->ApellidosNombres,
             'NroDocumento'      => $this->paciente->NroDocumento,
             'NroArchivo'        => $this->paciente->NroHistoriaClinica,
             'FechaNacimiento'   => $this->paciente->FechaNacimiento ? Carbon::parse($this->paciente->FechaNacimiento)->format('d/m/Y') : '',

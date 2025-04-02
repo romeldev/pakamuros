@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-col cols="12" md="7">
+        <v-col cols="12" md="12" lg="6">
             <ResourceForm ref="ResourceForm"
                 @submited="$refs.PrescripcionHistory.updateItem($event)"
                 :IdEvolucion="IdEvolucion"
@@ -8,7 +8,7 @@
                 :evoluciones="evoluciones"
             />
         </v-col>
-        <v-col cols="12" md="5">
+        <v-col cols="12" md="12" lg="6">
             <PrescripcionHistory ref="PrescripcionHistory"
                 :evoluciones="evoluciones"
                 :IdEvolucion="IdEvolucion"

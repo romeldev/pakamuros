@@ -64,6 +64,7 @@ use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
+use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
 
@@ -976,6 +977,11 @@ class Atencion extends ModelSIGH
             return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
         }
     }*/
+
+    public function solicitudesAnato()
+    {
+        return $this->hasMany(Solicitudes::class, 'IdAtencion', 'IdAtencion');
+    }
 
     public function firma()
     {

@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon size="20" left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small color="primary" class="ml-3"
+            <v-btn small color="primary" class="ml-1"
                 icon
                 @click="clickCrud()"
                 v-if="!readonly"
@@ -78,7 +78,6 @@
                 :items="items"
                 disable-sort
                 disable-filtering
-                mobile-breakpoint="0"
             > 
                 <template v-slot:[`item.CodigoDx`]="{ item }">                
                     <template v-if="item.CodigoDx">                        
@@ -119,16 +118,19 @@
                                 <v-list dense>
                                     <v-list-item @click="clickCrud('show', item)">
                                         <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
                                     <v-list-item @click="clickCrud('edit', item)" v-if="!readonly">
-                                        <v-list-item-title>
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
                                     <v-list-item @click="clickCrud('delete', item)" v-if="!readonly">
-                                        <v-list-item-title>
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar
                                         </v-list-item-title>
                                     </v-list-item>
@@ -168,12 +170,12 @@ export default {
               
             }),
             headers: [
-                { text: "Codigo", value: "CodigoProducto" },
+                { text: "Código", value: "CodigoProducto", align: "center" },
                 { text: "Descripción", value: "NombreProducto" },                             
-                { text: "Diagnostico", value: "CodigoDx" },
-                { text: "Resultado", value: "Resultado" },
-                { text: "Ejecutado", value: "CantidadEjecutada" },
-                { text: "Operaciones", value: "actions", width: 100, align: "center" },
+                { text: "Diagnóstico", value: "CodigoDx", align: "center" },
+                { text: "Resultado", value: "Resultado", align: "center" },
+                { text: "Ejecutado", value: "CantidadEjecutada", align: "center" },
+                { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
         }
         

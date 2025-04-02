@@ -6,8 +6,7 @@
             :items="empleados"
             placeholder="Apellidos y Nombres"
             v-model="empleadoId"
-            hide-details="auto"
-            class="input-prepend"
+
             @change="empleadoChange()"
             @keyup="buscarEmpleado($event)"
             prepend-inner-icon="mdi-account-search"

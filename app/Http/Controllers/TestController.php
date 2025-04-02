@@ -35,6 +35,7 @@ use Faker\Factory as Faker;
 use Modules\Firma\Models\Firma;
 use Modules\Firma\Services\FirmaPeruService;
 use Modules\Log\Events\NewExternalRequestApi;
+use Modules\Log\Services\UpdateReniecService;
 use Modules\Reporte\Models\ReporteRecetaFarmacia;
 
 use Modules\Refcon\Models\Maestro\CalificacionReferencia;
@@ -63,10 +64,14 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
+        $timeStart = microtime(true);
 
-        event(new NewExternalRequestApi(['author' => 'romel']));
-        dd('ok');
+        $service = new UpdateReniecService();
+        $service->updatePatientFromReniec(1, 10);
 
+        $duration = microtime(true) - $timeStart;
+        $duration = number_format($duration, 2);
+        dd($duration);
     }
 
     public function atencionesParaContrareferencias()

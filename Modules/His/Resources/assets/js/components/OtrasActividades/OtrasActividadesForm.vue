@@ -5,27 +5,28 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12">
                         <v-row>
                             <!-- Fecha -->
-                            <v-col cols="12" sm="12">
+                            <v-col cols="12" sm="9">
                                 <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
                                     :error="form.errors.has('IdProducto')" 
                                     :error-messages="form.errors.get('IdProducto')"
-                                    ref="SelectProcedimiento" 
+                                    ref="SelectProcedimiento" :readonly="readonly"
                                 />
                             </v-col>
                             <!-- tipo diagnostico -->
-                            <v-col cols="12" sm="2">
+                            <v-col cols="12" sm="3">
                                 <v-select dense outlined 
                                     :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
-                                    label="Tipo Dx"
+                                    label="Tipo Dx" :readonly="readonly"
                                     v-model="form.IdSubclasificacionDx"
                                     hide-details="auto" 
                                     :error="form.errors.has('IdSubclasificacionDx')"
@@ -33,40 +34,46 @@
                                 </v-select>
                             </v-col>
                              <!-- campo lab 1 -->
-                            <v-col cols="12" sm="5">
-                                <v-autocomplete dense outlined clearable
+                            <v-col cols="12" sm="4">
+                                <v-autocomplete dense outlined 
                                     :items="meta.hisLab"
                                     label="Lab 1"
                                     v-model="form.IdHisLab"
                                     hide-details="auto"
                                     :error="form.errors.has('IdHisLab')"
                                     :error-messages="form.errors.get('IdHisLab')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
                                 >
                                 </v-autocomplete>
                             </v-col>
 
                             <!-- campo lab 2 -->
-                            <v-col cols="12" sm="5">
-                                <v-autocomplete dense outlined clearable
+                            <v-col cols="12" sm="4">
+                                <v-autocomplete dense outlined 
                                     :items="meta.hisLab"
                                     label="Lab 2"
                                     v-model="form.IdHisLab2"
                                     hide-details="auto"
                                     :error="form.errors.has('IdHisLab2')"
                                     :error-messages="form.errors.get('IdHisLab2')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
                                 >
                                 </v-autocomplete>
                             </v-col>
 
                             <!-- campo lab 3 -->
-                            <v-col cols="12" sm="5">
-                                <v-autocomplete dense outlined clearable
+                            <v-col cols="12" sm="4">
+                                <v-autocomplete dense outlined 
                                     :items="meta.hisLab"
                                     label="Lab 3"
                                     v-model="form.IdHisLab3"
                                     hide-details="auto"
                                     :error="form.errors.has('IdHisLab3')"
                                     :error-messages="form.errors.get('IdHisLab3')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
                                 >
                                 </v-autocomplete>
                             </v-col>
@@ -153,6 +160,14 @@ export default {
     mounted() {
         this.getMeta()
         //console.log('diagnosticos::'+JSON.stringify(this.Diagnosticos));
+    },
+    computed: {
+        readonly() {
+            return ['delete', 'show'].includes(this.action);
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action);
+        },
     },
 
     methods: {

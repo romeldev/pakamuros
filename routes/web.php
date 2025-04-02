@@ -40,7 +40,6 @@ Route::get('numberformat', function () {
     $decimal = str_pad($decimal, 2, '0', STR_PAD_LEFT);
     return strtoupper($f->format($value)) . " CON $decimal/100";
 });
-//Route::get('mantenimiento/prestacion-sis', 'Mantenimiento\PrestacionSisController@clonar');
 
 //Laboratorio
 // Route::group(['prefix' => 'laboratorio', 'namespace' => 'Laboratorio'], function () {

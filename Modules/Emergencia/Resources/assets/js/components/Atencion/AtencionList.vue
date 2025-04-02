@@ -69,7 +69,7 @@
                 </v-col>
 
                 <!-- Fecha -->
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="3">
                     <v-text-field dense clearable outlined
                         type="date"
                         label="Fecha"
