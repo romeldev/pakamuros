@@ -29,7 +29,12 @@ export default {
             to: { name: "enfermeria.subescala" },
             clave: "GestionCama",
         },
-
+        {
+            icon: "mdi-arrange-bring-to-front",
+            title: "Rangos Sub Escalas",
+            to: { name: "enfermeria.rangosubescala" },
+            clave: "GestionCama",
+        },
         {
             icon: "mdi-table-row",
             title: "Campos Sub Escalas",

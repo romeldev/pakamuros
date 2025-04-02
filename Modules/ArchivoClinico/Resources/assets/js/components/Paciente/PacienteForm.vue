@@ -6,8 +6,8 @@
                     {{ title }}
                     <v-spacer></v-spacer>
                     <v-btn dark fab x-small color="error" @click="close()">
-                    <v-icon >mdi-close</v-icon>
-                </v-btn>
+                        <v-icon >mdi-close</v-icon>
+                    </v-btn>
             </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
@@ -43,10 +43,9 @@
                                             @click:append="searchPaciente()"
                                             @keyup.enter="searchPaciente()"
                                             :loading="searching"
-                                            :disabled="searching"
+                                            :disabled="searching || readonly"
                                             @keypress="onlyNumber($event)"
                                             :clearable="clearable"
-                                            :readonly="readonly"
                                         ></v-text-field>
                                     </v-col>
                                     <!-- IdTipoNumeracion -->

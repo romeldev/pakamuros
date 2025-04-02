@@ -48,5 +48,12 @@ class EscalaAtencionDetalle extends ModelBase
     {
         return $this->hasMany(EscalaCampoDetalle::class, 'IdEscalaAtencionDetalle');
     }
+    // Relación para obtener el rango basado en el Puntaje
+    public function rangos()
+    {
+        return $this->hasOne(SubEscalaRango::class, 'IdSubescala', 'IdSubescala')
+                    ->where('Menor', '<=', $this->Puntaje)
+                    ->where('Mayor', '>=', $this->Puntaje);
+    }
 
 }

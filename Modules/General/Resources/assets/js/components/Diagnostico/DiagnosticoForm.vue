@@ -160,7 +160,7 @@
                         ></v-checkbox>
                     </v-col>
                     <!-- Tipo Actividad His-->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="6">
                         <v-autocomplete dense outlined clearable
                             :items="meta.tiposActividad"
                             label="Tipo Actividad His"
@@ -169,6 +169,18 @@
                             :error="form.errors.has('IdTipoActividad')"
                             :error-messages="form.errors.get('IdTipoActividad')"
                         ></v-autocomplete>
+                    </v-col>
+                    <!-- Percxapita-->
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            label="Diagnóstico Per Cápita"
+                            v-model="form.PerCapita"
+                            hide-details="auto"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                            :error="form.errors.has('PerCapita')"
+                            :error-messages="form.errors.get('PerCapita')"
+                        ></v-text-field>
                     </v-col>
 
                     <!-- Bloque Restriccion -->
@@ -320,6 +332,7 @@ export default {
                 EdadMinDias: null,
                 IdTipoSexo: null,
                 ClaseDxHIS: null,
+                PerCapita: null,
                 DescripcionMINSA: null,
                 codigoCIEsinPto: null,
                 FechaInicioVigencia: null,

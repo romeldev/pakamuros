@@ -12,6 +12,7 @@
         :error-messages="errorMessages"
         @change="$emit('change', $event)"
         :return-object="returnObject"
+        :readonly="readonly" :clearable="clearable"
     >
         <template #append>
             <v-icon>mdi-magnify</v-icon>
@@ -31,7 +32,7 @@
             <v-pagination class="mx-auto" dense
                 v-model="page"
                 :length="pageCount"
-                total-visible="7"
+                total-visible="6"
                 @input="getData(false)"
             ></v-pagination>
         </template>
@@ -46,7 +47,8 @@ export default {
         error: { type: Boolean },
         errorMessages: { type: Array },
         returnObject: { type: Boolean },
-
+        readonly: {type: Boolean},
+        clearable: {type: Boolean},
         IdPuntoCarga: { type: Number },
         IdTipoFinanciamiento: { type: Number },
         IdServicioIngreso: { type: Number},

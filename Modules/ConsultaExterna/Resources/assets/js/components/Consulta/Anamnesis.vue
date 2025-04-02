@@ -4,11 +4,11 @@
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
         </v-card-subtitle>
-        <!-- <v-divider class="ma-0"></v-divider> -->
+        <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row>
                 <v-col cols="12">
-                    <v-textarea dense outlined rows="1"
+                    <v-textarea dense outlined rows="1" auto-grow
                         label="Motivo de consulta"
                         v-model="form.Anamnesis.MotivoConsulta"
                         hide-details="auto"
@@ -18,7 +18,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea dense outlined rows="1"
+                    <v-textarea dense outlined rows="1" auto-grow
                         label="Tiempo de enfermedad"
                         v-model="form.Anamnesis.TiempoEnfermedad"
                         hide-details="auto"
@@ -28,7 +28,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea dense outlined rows="3"
+                    <v-textarea dense outlined rows="2" auto-grow
                         label="Síntomas y signos"
                         v-model="form.Anamnesis.Relato"
                         hide-details="auto"
@@ -38,7 +38,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea dense outlined rows="1"
+                    <v-textarea dense outlined rows="1" auto-grow
                         label="Funciones biológicas"
                         v-model="form.Anamnesis.FuncionesBiologicas"
                         hide-details="auto"

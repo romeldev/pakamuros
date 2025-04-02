@@ -22,7 +22,7 @@
             </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <v-row>
+                <v-row dense>
                     <!-- Filtro -->
                     <v-col cols="12" sm="6">
                                 <v-autocomplete dense outlined
@@ -66,7 +66,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- CambiarCama -->
-                            <v-col cols="7" sm="6" md="3">
+                            <v-col cols="5" sm="6" md="3">
                                 <v-switch clearable dense outlined
                                     inset
                                     true-value="1"
@@ -81,7 +81,7 @@
 
                             <!-- Actions -->
                             <v-col cols="2" sm="2" md="2">
-                                <v-btn @click="getData()" fab small dark class="primary" title="BUSCAR"><v-icon>mdi-magnify</v-icon></v-btn>
+                                <v-btn @click="getData()" fab small hide-details="auto" dark class="primary" title="BUSCAR"><v-icon>mdi-magnify</v-icon></v-btn>
                             </v-col>
 
                     <!-- Atenciones -->

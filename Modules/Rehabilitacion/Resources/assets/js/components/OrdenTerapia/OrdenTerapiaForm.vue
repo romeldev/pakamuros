@@ -68,7 +68,7 @@
                             </v-col>
                             <!-- Indicaciones -->
                             <v-col cols="12" md="12">
-                                <v-textarea dense outlined rows="3"
+                                <v-textarea dense outlined rows="3" auto-grow
                                     label="Indicaciones"
                                     v-model="form.Indicaciones"
                                     hide-details="auto"
