@@ -46,6 +46,10 @@
 
     $esDosisUnitaria = $receta->IdTipoRecetaAtencion == App\SIGH\Models\Common\Receta::RECETA_DOSIS_UNITARIA;
 
+    if($esDosisUnitaria){
+        $prescripciones = $receta->Evolucion->PrescripcionItems ?? [];
+    }
+
 
 @endphp
     <div class="row">
@@ -236,16 +240,25 @@
                             RECETA RÁPIDA
                         </div>
                     @else
-                        <div class="row mt-20">
-                            <div class="col-xs-12">
-                                <span class="text-bold">Medicamentos: </span>
-                                <ol style="padding-left: 14px;">
-                                    @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
-                                        <li>{{ $detalle->Indicacion }}</li>
-                                    @endforeach
-                                </ol>
+                        @if ($esDosisUnitaria)
+                            <div class="text-bold">Indicaciones:</div>
+                            <ul class="list">
+                                @foreach ($prescripciones as $item)
+                                <li>{{ $item }}</li>
+                                @endforeach
+                            </ul>
+                        @else
+                            <div class="row mt-20">
+                                <div class="col-xs-12">
+                                    <span class="text-bold">Medicamentos: </span>
+                                    <ol style="padding-left: 14px;">
+                                        @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
+                                            <li>{{ $detalle->Indicacion }}</li>
+                                        @endforeach
+                                    </ol>
+                                </div>
                             </div>
-                        </div>
+                        @endif
 
                         <div class="row">
                             <div class="col-xs-12 text-center text-bold" style="margin-top: 50px">
