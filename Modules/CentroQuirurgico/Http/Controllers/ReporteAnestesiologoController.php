@@ -181,7 +181,7 @@ class ReporteAnestesiologoController extends Controller
     
         // Cargar el modelo RecetaGeneral usando Route Model Binding
         $recetaData = RecetaGeneral::with('cabecerasReceta.detalles.detallesDosis','cabecerasReceta.detalles.detallesDosis.item'   )
-        ->findOrFail($recetaGeneralId);
+        ->where('IdAtencion',$request->IdAtencion)->get();
      
     
         // Convertir a Resource igual que en show()
@@ -216,6 +216,7 @@ class ReporteAnestesiologoController extends Controller
         $pdf->setOption('margin-bottom', '0mm');
         $pdf->setOption('footer-html', '<div></div>');
         $pdf->setOption('footer-line', false);
+        
         return $pdf->inline();
     }
     

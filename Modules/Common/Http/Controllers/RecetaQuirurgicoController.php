@@ -41,8 +41,11 @@ class RecetaQuirurgicoController extends Controller
     // }
     public function index()
     {
+
+      //  dd('listar recetas');
         try {
             $recetas = RecetaGeneral::orderBy('IdRecetaGeneral')->get(); // Sin relaciones
+             //dd('listar recetas');
 
             return RecetaGeneralResource::collection($recetas);
         } catch (\Exception $e) {
@@ -85,7 +88,8 @@ class RecetaQuirurgicoController extends Controller
                         'DosisUnitaria' => array_sum($dosis['DosisUnitaria']),
                         'IdReceta' => $detalle['IdReceta'],
                         'IdItem' => $dosis['IdItem'],
-                        'FechaRegistro' => $request->Fecha
+                        'FechaRegistro' => $request->Fecha,
+                        'IdRecetaCabeceraUltima' => $recetaDetalle->id
                     ]);
 
                     // foreach ($dosis['DosisUnitaria'] as $key => $value) {
@@ -133,7 +137,7 @@ class RecetaQuirurgicoController extends Controller
     public function show(RecetaGeneral $recetaQuirurgico)
     {
          $recetaQuirurgico->load('CabecerasReceta.detalles.detallesDosis');
-    
+    //DD("HOLA");
        // dd($recetaQuirurgico->toArray()); // Verifica si "detallesDosis" aparece en la salida
         return new RecetaGeneralResource($recetaQuirurgico);
     }

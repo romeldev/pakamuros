@@ -316,6 +316,8 @@ class HojaGrafica extends Atencion
             }
         });
 
+        //dd($data);
+
         // Filtrar los datos que coinciden con la fecha y hora exacta dada y ordenarlos de manera descendente
         $ultimaTomaSv = $data->filter(function ($sv) use ($fecha) {
             return $sv->Fecha->eq($fecha); // Ahora se compara la fecha y hora exacta

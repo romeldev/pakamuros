@@ -299,6 +299,8 @@ import Recetas from '../../components/ReporteAnestesiologo/RecetasMed.vue'
 import TriajeEvolucion from '../../../../../../Emergencia/Resources/assets/js/components/Evolucion/TriajeEvolucion.vue'
 import Derivacion from '../../views/atencion/derivacion.vue'
 import { mapState, mapGetters } from 'vuex'
+import { watch } from "vue";
+
 export default {
     props: {
 
@@ -524,6 +526,17 @@ export default {
                 const { data } = await this.form.post(`${this.apiResource}`)
                 this.$store.commit('cqx/atencion/SET_REPORTE_ANESTESIOLOGO', data.data)
                 this.$toast('success', 'Reporte anestesiólogo guardado correctamente');
+
+                //guardo en ls
+                const datos = {
+                    InicioAnestesia: this.form.InicioAnestesia,
+                    FinAnestesia: this.form.FinAnestesia,
+                    InicioCirugia: this.form.InicioCirugia,
+                    FinCirugia: this.form.FinCirugia
+                };
+                localStorage.setItem('datosCirugia', JSON.stringify(datos));
+
+
             } catch (error) {
                 console.error(error)
             } finally {
@@ -537,6 +550,15 @@ export default {
                 const { data } = await this.form.put(`${this.apiResource}/${this.form.IdReporteAnestesiologo}`)
                 this.$store.commit('cqx/atencion/SET_REPORTE_ANESTESIOLOGO', data.data)
                 this.$toast('success', 'Reporte anestesiólogo actualizado correctamente');
+
+                const datos = {
+                    InicioAnestesia: this.form.InicioAnestesia,
+                    FinAnestesia: this.form.FinAnestesia,
+                    InicioCirugia: this.form.InicioCirugia,
+                    FinCirugia: this.form.FinCirugia
+                };
+                localStorage.setItem('datosCirugia', JSON.stringify(datos));
+
             } catch (error) {
                 console.error(error)
             } finally {

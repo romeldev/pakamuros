@@ -192,7 +192,7 @@
                     <td class="cell nb" colspan="3">
                         <img src="{{ $logoHospital }}" alt="hospital" width="100%">
                     </td>
-                    <td class="cell nb title" colspan="15">HOJA GRÁFICA DE ANESTESIA <br>CENTRO QUIRURGICO</td>
+                    <td class="cell nb title" colspan="15">HOJA GRÁFICA DE ANESTESIA   <br>DE ENFERMERIA</td>
                     <td class="cell nb br" colspan="3" style="padding:1px">
                         <img src="{{ $logoRegion }}" alt="region" width="100%">
                     </td>
@@ -1328,29 +1328,48 @@
                     <td class="cell" colspan="3">Vía</td>
                     <td class="cell" colspan="13">Dosis</td>
                 </tr>
-
-                @foreach ($recetaData->cabecerasReceta as $cabecera)
-                    <tr style="background-color:#007bff;color:white;">
-                        <td class="cell" colspan="30">
-                            Receta ID: {{ $cabecera->IdReceta }}
-                        </td>
-
-                    </tr>
-
-                    @foreach ($cabecera->detalles as $detalle)
-                        @foreach ($detalle->detallesDosis as $dosis)
+                
+                @foreach ($recetaData as $receta)  <!-- Cambiado para recorrer la colección -->
+                    @foreach ($receta->cabecerasReceta as $cabecera)
+                        <tr style="background-color:#007bff;color:white;">
+                            <td class="cell" colspan="30">
+                                Receta ID: {{ $cabecera->IdReceta }}
+                            </td>
+                        </tr>
+                        
+                        @php
+                            $medicamentos = [];
+                        @endphp
+                
+                        @foreach ($cabecera->detalles as $detalle)
+                            @foreach ($detalle->detallesDosis as $dosis)
+                                @php
+                                    $nombreMedicamento = $dosis->item->Nombre ?? 'No especificado';
+                                    $via = $dosis->IdVia == 1 ? 'Oral' : 'Otro';
+                                    
+                                    if (isset($medicamentos[$nombreMedicamento])) {
+                                        $medicamentos[$nombreMedicamento]['dosis'][] = $dosis->Dosis;
+                                    } else {
+                                        $medicamentos[$nombreMedicamento] = [
+                                            'nombre' => $nombreMedicamento,
+                                            'via' => $via,
+                                            'dosis' => [$dosis->Dosis],
+                                        ];
+                                    }
+                                @endphp
+                            @endforeach
+                        @endforeach
+                
+                        @foreach ($medicamentos as $medicamento)
                             <tr>
-                                <td class="cell" colspan="14">{{ $dosis->item->Nombre ?? 'No especificado' }}
-                                </td>
-                                <td class="cell" colspan="3">{{ $dosis->IdVia == 1 ? 'Oral' : 'Otro' }}</td>
-                                <td class="cell" colspan="13">{{ $dosis->Dosis }}</td>
+                                <td class="cell" colspan="14">{{ $medicamento['nombre'] }}</td>
+                                <td class="cell" colspan="3">{{ $medicamento['via'] }}</td>
+                                <td class="cell" colspan="13">{{ implode(', ', $medicamento['dosis']) }}</td>
                             </tr>
                         @endforeach
                     @endforeach
-                    {{-- <td class="cell" colspan="3">Vía</td>
-                    <td class="cell" colspan="13">Dosis</td>  --}}
                 @endforeach
-
+                
 
 
 

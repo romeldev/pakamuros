@@ -41,7 +41,7 @@ class RecetaCabeceraUltima extends ModelBase
     }
     public function detalles()
     {
-        return $this->hasMany(RecetaDetalleUltima::class, 'IdReceta', 'IdReceta');
+        return $this->hasMany(RecetaDetalleUltima::class, 'IdRecetaCabeceraUltima', 'id');
     }
 
     // public function saveDataRecetaUltima($request)

@@ -50,12 +50,12 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="generaHoja(item)" v-if="!readMode && item.FechaCierre">
+                            <!-- <v-list-item @click="generaHoja(item)" v-if="!readMode && item.FechaCierre">
                                 <v-list-item-icon>
                                     <v-icon left>mdi-file-account-outline</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Hoja de Balance</v-list-item-title>
-                            </v-list-item>
+                            </v-list-item> -->
                             <v-list-item @click="clickCrud('edit', item )" v-if="!readMode && !item.FechaCierre">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>

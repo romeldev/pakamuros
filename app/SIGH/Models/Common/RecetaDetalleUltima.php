@@ -25,7 +25,8 @@ class RecetaDetalleUltima extends ModelBase {
         'IdVia',
         'IdItem',
         'FechaRegistro',
-        'Estado'
+        'Estado',
+        'IdRecetaCabeceraUltima'
         
     ];
 
@@ -34,13 +35,14 @@ class RecetaDetalleUltima extends ModelBase {
         'IdReceta' => 'integer',
         'IdVia' => 'integer',
         'IdItem' => 'integer',
+        'IdRecetaCabeceraUltima'=> 'integer',
        
         
     ];
 
     public function recetaDetalle()
     {
-        return $this->belongsTo(RecetaCabeceraUltima::class, 'id', 'id');
+        return $this->hasMany(RecetaCabeceraUltima::class, 'IdRecetaCabeceraUltima', 'id');
     }
     public function item()
     {
@@ -55,6 +57,8 @@ class RecetaDetalleUltima extends ModelBase {
     {
         return $this->hasMany(DetalleDosis::class, 'idRecetaDetalleUlima', 'id');
     }
+ 
+  
   
    
 }

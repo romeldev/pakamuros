@@ -19,7 +19,7 @@ class RecetaGeneralResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'FechaRegistro' => $this->FechaRegistro,
             'Detalles' =>RecetaCabeceraUltimaResource::collection($this->cabecerasReceta),
-         
+            
         ];
     }
 }

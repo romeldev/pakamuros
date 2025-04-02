@@ -351,6 +351,14 @@ export default {
             tab: 0, // Inicia en la primera pestaña
 
             form: new Form({
+
+
+                InicioAnestesia: null,
+                FinAnestesia: null,
+                InicioCirugia: null,
+                FinCirugia: null,
+
+
                 IdReporteCirujano: null,
                 IdProgramacion: null,
                 IdAtencion: null,
@@ -416,6 +424,21 @@ export default {
     },
 
     methods: {
+        getdatafechas(){
+            const datosGuardados = localStorage.getItem('datosCirugia');
+            console.log('Datos recuperados:', datosGuardados);
+            if (datosGuardados) {
+                const datos = JSON.parse(datosGuardados);
+                this.form.InicioAnestesia = datos.InicioAnestesia;
+                this.form.FinAnestesia = datos.FinAnestesia;
+                this.form.InicioCirugia = datos.InicioCirugia;
+                this.form.FinCirugia = datos.FinCirugia;
+                console.log('Datos recuperados:', datos);
+            } else {
+                console.log('No hay datos guardados en localStorage.');
+            }
+        },
+
         signDoc() {
             this.$refs.Firma.open(this.form.IdDocumento)
         },
@@ -469,7 +492,11 @@ export default {
                 this.saving = false
             }
         }
-    }
+    },
+
+    mounted() {
+        this.getdatafechas();
+    } 
 }
 </script>
 
