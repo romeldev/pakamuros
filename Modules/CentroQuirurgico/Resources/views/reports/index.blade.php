@@ -9,7 +9,7 @@
 
     {{-- importar grafica-sv.css --}}
     {{-- <link rel="stylesheet" href="{{ asset('build/css/grafica-sv.css') }}"> --}}
-    {!! cssInline('build/css/grafica-sv.css') !!}
+    {!! cssInline('build/css/grafica-cq.css') !!}
 </head>
 
 <body>

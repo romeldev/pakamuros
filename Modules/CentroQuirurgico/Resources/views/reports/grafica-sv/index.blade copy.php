@@ -7,7 +7,7 @@
     <title>Grafica SV</title>
 
     {{-- importar grafica-sv.css --}}
-    <link rel="stylesheet" href="{{ asset('build/css/grafica-sv.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/css/grafica-cq.css') }}">
 
 </head>
 <body>
