@@ -17,7 +17,7 @@
                 </v-card-title>
                 <v-divider class="ma-0"></v-divider>
                 <v-card-text>
-                    <v-timeline class="ml-n10" align-top dense v-if="items.length > 0">
+                    <v-timeline class="ml-n10" align-top dense v-if="items && items.length > 0">
                         <v-timeline-item v-for="(item, index) in items" :key="item.Id || index" small>
                             <v-expansion-panels>
                                 <v-expansion-panel>
