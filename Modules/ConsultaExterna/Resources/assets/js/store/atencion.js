@@ -62,6 +62,8 @@ export default {
 
         historiaCe: {},
         historiaCeLoaded: false,
+
+        ria: 0,
     },
 
     getters: {
@@ -185,6 +187,8 @@ export default {
             state.historiaCeLoaded = true
         },
 
+        SET_RIA: (state, value) =>  state.ria = value,
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -233,9 +237,11 @@ export default {
 
             state.fua = {}
             state.fuaLoaded = false
-            
+
             state.historiaCe = {}
             state.historiaCeLoaded = false
+
+            state.ria = 0
         },
     },
 
@@ -257,10 +263,14 @@ export default {
             commit('RESET_STATE')
         },
 
-        fetchAtencion({ dispatch, commit }, IdAtencion) {
+        fetchAtencion({ dispatch, commit, state }, IdAtencion) {
             commit('SET_ID_ATENCION', IdAtencion)
+
+            var url = `/externa/atenciones/${IdAtencion}`
+            if(state.ria) url += '?ria=1'
+
             return dispatch('fetch', {
-                url: `/externa/atenciones/${IdAtencion}`,
+                url: url,
                 method: 'GET',
             }).then( data => {
                 commit('SET_CONSULTA', data.Consulta)
