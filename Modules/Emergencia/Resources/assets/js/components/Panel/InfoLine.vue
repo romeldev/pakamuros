@@ -10,14 +10,15 @@
                     <v-avatar color="white" size="28" title="Femenino" v-else>
                         <v-icon dark color="pink">mdi-face-woman</v-icon>
                     </v-avatar> &nbsp;
-                    {{ paciente.ApellidosNombres }} ({{ paciente.EdadText }})
+                    {{ paciente.ApellidosNombres }} - {{ paciente.EdadText }} ({{ atencion.FuenteFinanciamiento }})
                 </div>
             </v-col>
             
             <v-col cols="auto" sm="auto" md="auto">
                 <div class="d-flex align-center">
+                    &nbsp;({{ estanciaActual.Servicio }})&nbsp;
                     <Alergias :paciente="paciente" class="ml-2"/>
-                    &nbsp;{{ estanciaActual.Servicio }}
+                    
                     <template v-if="$vuetify.breakpoint.xsOnly">
                         <v-chip v-if="estanciaActual.Cama?.Codigo" small class="ml-2" color="orange" dark>
                             <v-icon left>mdi-bed</v-icon>

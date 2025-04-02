@@ -10,7 +10,9 @@
             <v-app-bar-nav-icon @click.stop="drawer = !drawer" icon="mdi-magnify">
                 <v-icon>mdi-apps</v-icon>
             </v-app-bar-nav-icon>
-
+            <!-- <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/enfermeria/atenciones')">
+                <v-icon>mdi-arrow-left-bold</v-icon>
+            </v-btn> DESCOMENTAR ESTO Y COMENTAR MDI-APPS -->
             <!-- <v-toolbar-title>ENFERMERIA</v-toolbar-title> -->
 
             <v-chip small label color="#b3eaf0" class="font-weight-bold;" style="color: #6E7B8B; font-weight: bold;">{{ atencion.IdCuenta }}</v-chip>
@@ -19,6 +21,17 @@
 
             <v-spacer></v-spacer>
 
+            <!-- Menú como botones en la barra -->
+            <!-- <template v-for="(menu, key) in menus">
+                <v-btn class="ma-0"
+                    :key="key" fab dark
+                    icon small
+                    :title="menu.text"
+                    :to="{ name: menu.path }"
+                >
+                    <v-icon>{{ menu.icon }}</v-icon>
+                </v-btn>
+            </template> DESCOMENTAR ESTO -->
             <!-- size tab app: {{  _heightCard  }} -->
 
             <v-btn icon title="Ir a la atención médica"  @click="goAtencionMed()">
@@ -73,8 +86,8 @@ export default {
 
         menus: [
             { text: 'SIGNOS VITALES', path: 'enfermeria.atencion.signos', icon: 'mdi-heart-pulse' },
-            { text: 'NOTAS ENFERMERIA', path: 'enfermeria.atencion.notas', icon: 'mdi-clipboard-edit-outline' },
-            { text: 'BALANCE HIDRICO', path: 'enfermeria.atencion.balance-hidrico', icon: 'mdi-scale-balance' },
+            { text: 'NOTAS DE ENFERMERÍA', path: 'enfermeria.atencion.notas', icon: 'mdi-clipboard-edit-outline' },
+            { text: 'BALANCE HÍDRICO', path: 'enfermeria.atencion.balance-hidrico', icon: 'mdi-scale-balance' },
 
             { text: 'ESCALAS', path: 'enfermeria.atencion.escala-detalle', icon: 'mdi-ruler' },
             // { text: 'GESTIÓN CAMAS', path: 'enfermeria.atencion.gestioncamas', icon: 'notranslate mdi mdi-bed theme--light' },
@@ -104,9 +117,9 @@ export default {
         descripcionPaciente() {
             let descripcion = '';
             if (this.paciente.ApellidosNombres) descripcion += this.paciente.ApellidosNombres;
-            if (this.paciente.FechaNacimiento) descripcion += ` (${this.edadEnAnios(this.paciente.FechaNacimiento)})`;
+            if (this.paciente.FechaNacimiento) descripcion += ` - ${this.edadEnAnios(this.paciente.FechaNacimiento)}`;
 
-            if(this.estancia.Secuencia>=0) descripcion += ` - ${this.estancia.Servicio}`
+            if(this.estancia.Secuencia>=0) descripcion += ` (${this.estancia.Servicio})`
 
             return descripcion
         },

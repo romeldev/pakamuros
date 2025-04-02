@@ -1,7 +1,7 @@
 <template>
     <div>
-        <v-btn icon small @click="open()" title="Historial">
-            <v-icon color="#f0f8ff">mdi mdi-file-table</v-icon>
+        <v-btn icon class="hover-underline" @click="open()" title="HISTORIAL DE ATENCIONES">
+            <v-icon size="32" color="#f0f8ff">mdi-account-file-text</v-icon>
             <!--v-icon left>mdi-history</v-icon-->
         </v-btn>
         <v-dialog
@@ -10,7 +10,7 @@
             persistent
             :fullscreen="$vuetify.breakpoint.smAndDown"
         >
-            <v-card outlined>
+            <v-card outlined :loading="loading">
                 <v-card-title>
                     <v-icon left>{{icon}}</v-icon>
                     <b>{{ title }}</b>
@@ -21,7 +21,7 @@
                 </v-card-title>
                 <v-divider class="ma-0 mb-2"></v-divider>
                 <v-card-text class="pt-3">
-                    <v-row>
+                    <v-row v-if="items.length > 0">
                         <v-col cols="12">
                             <v-data-table class="data-table elevation-2 rounded" dense
                                 :headers="headers"
@@ -44,6 +44,9 @@
                             </v-data-table>
                         </v-col>
                     </v-row>
+                    <v-alert v-else type="error" class="mt-2">
+                        No hay datos de historial disponibles.
+                    </v-alert>
                 </v-card-text>
             </v-card>
         </v-dialog>
@@ -132,5 +135,11 @@ export default {
 <style scoped>
 .data-table >>> thead th {
     background: #124A71 !important;
+}
+.hover-underline:hover {
+    text-decoration: underline;
+    text-decoration-color: #f0f8ff;
+     text-decoration-thickness: 2px;
+     text-underline-offset: 2px;
 }
 </style>

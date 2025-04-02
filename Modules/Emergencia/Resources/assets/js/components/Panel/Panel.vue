@@ -14,9 +14,9 @@
                         <v-icon left>mdi-cash</v-icon>
                         <b>{{atencion.IdCuenta}}</b>
                     </v-chip>
-                    <template v-if="$vuetify.breakpoint.smAndUp">
+                    <!-- <template v-if="$vuetify.breakpoint.smAndUp">
                         <b class="mr-2">{{ menu.text }}</b>
-                    </template>
+                    </template> -->
                     <template v-if="isScreenWide">
                         <InfoLine
                             :atencion="atencion"
@@ -41,11 +41,11 @@
 
                     <v-btn
                         icon
-                        class="mr-2"
-                        title="Ir a la atención de enfermería"
+                        class="mr-2 ml-2"
+                        title="IR A ATENCIÓN DE ENFERMERÍA"
                         @click="goAtencionEnf()"
                     >
-                        <v-avatar size="32">
+                        <v-avatar size="30">
                             <img src="/img/icon/enfermera.png">
                         </v-avatar>
                     </v-btn>

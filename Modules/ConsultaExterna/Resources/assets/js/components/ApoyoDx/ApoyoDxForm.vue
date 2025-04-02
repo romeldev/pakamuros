@@ -92,7 +92,7 @@
 
                             <!-- Actions -->
                             <template v-slot:[`item.actions`]="{ item, index }" >
-                                <v-btn @click="removeItem(item, index )" icon small tabindex="-1" disabled="readonly">
+                                <v-btn @click="removeItem(item, index )" icon small tabindex="-1" :disabled="readonly">
                                     <v-icon color="error" small>mdi-delete</v-icon>
                                 </v-btn>
 

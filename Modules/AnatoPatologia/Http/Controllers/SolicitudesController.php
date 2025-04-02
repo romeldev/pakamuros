@@ -2,6 +2,7 @@
 
 namespace Modules\AnatoPatologia\Http\Controllers;
 
+use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -52,6 +53,14 @@ class SolicitudesController extends Controller
             $solicitud->IdUsuario = auth()->id();
             $solicitud->save();
 
+            $a = Auditoria::Agregar(
+                auth()->id(),                   // ID usuario
+                Auditoria::AGREGAR,             // Acción (AGREGAR)
+                $solicitud->IdSolicitud,       // ID registro afectado
+                $solicitud->getTable(),        // Tabla (ej: "solicitudes")
+                deviceName(),                  // Dispositivo
+                $solicitud->toArray()          // Datos completos
+            );
             // Verificar si es una solicitud tipo 3 para guardar en DetalleCervical
             if ($solicitud->IdTipoSolicitud == 3) {
                 $detalles = $request->input('detalles');
@@ -101,19 +110,6 @@ class SolicitudesController extends Controller
                 $detallesBiospia->DatosClinicos = $detalles['DatosClinicos'] ?? null;
                 $detallesBiospia->DatosMuestra = $detalles['DatosMuestra'] ?? null;
                 $detallesBiospia->save();
-
-                // 4️⃣ Guardar los exámenes asociados en `DiagnosticosCitologia`
-                // if (!empty($detalles['Diagnosticos'])) {
-                //     foreach ($detalles['Diagnosticos'] as $diagnostico) {
-                //         $detalleDiagnostico = new DetalleDiagnostico();
-                //         $detalleDiagnostico->IdAnatoDetalleBiopsia = $detallesBiospia->IdAnatoDetalleBiopsia;
-                //         $detalleDiagnostico->IdDiagnostico = $diagnostico['IdDiagnostico'];
-                //         $detalleDiagnostico->Descripcion = $diagnostico['Descripcion'];
-                //         $detalleDiagnostico->Codigo = $diagnostico['Codigo'];
-                //         $detalleDiagnostico->Tipo = $diagnostico['Tipo'] ?? null;
-                //         $detalleDiagnostico->save();
-                //     }
-                // }
             }
 
             DB::connection('sigh')->commit();
@@ -137,6 +133,15 @@ class SolicitudesController extends Controller
             $solicitude->Cantidad = $request->Cantidad;
             $solicitude->Estado = $request->Estado;
             $solicitude->save();
+
+            $a = Auditoria::Agregar(
+                auth()->id(),                   // ID usuario
+                Auditoria::MODIFICAR,             // Acción (Modificar)
+                $solicitude->IdSolicitud,       // ID registro afectado
+                $solicitude->getTable(),        // Tabla (ej: "solicitudes")
+                deviceName(),                  // Dispositivo
+                $solicitude->toArray()          // Datos completos
+            );
 
             // Si la solicitude es de tipo 3, actualizar los detalles en DetalleCervical
             if ($solicitude->IdTipoSolicitud == 3) {
@@ -263,7 +268,14 @@ class SolicitudesController extends Controller
 
             // Eliminar la solicitud
             $solicitude->delete();
-
+            $a = Auditoria::Agregar(
+                auth()->id(),                   // ID usuario
+                Auditoria::ELIMINAR,             // Acción (Modificar)
+                $solicitude->IdSolicitud,       // ID registro afectado
+                $solicitude->getTable(),        // Tabla (ej: "solicitudes")
+                deviceName(),                  // Dispositivo
+                $solicitude->toArray()          // Datos completos
+            );
             DB::connection('sigh')->commit();
 
             // Devolver una respuesta de éxito

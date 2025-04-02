@@ -26,6 +26,7 @@
                 :diagnosticos="diagnosticos"
                 :Atencion="atencion"
                 :Paciente="paciente"
+                :readMode="!evoEmEditable"
             />
         </v-col>
     </v-row>

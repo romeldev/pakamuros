@@ -6,7 +6,7 @@
             <!-- <v-spacer></v-spacer> -->
             <v-btn rounded class="ml-1" small icon color="primary"
                 @click="clickCrud('create')"
-                v-if="!readMode && !$route.query.IdSolicitud"
+                v-if="(!readMode && !$route.query.IdSolicitud)"
                 :disabled="!itemsLoaded">
             <!--  && !tieneAlta -->
                 <v-icon>mdi-plus</v-icon>
@@ -25,7 +25,7 @@
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
-            <v-data-table dense
+            <v-data-table dense v-if="items.length > 0"
                         :headers="headers"
                         :items="items"
                         disable-filtering
@@ -34,7 +34,8 @@
                         :loading="loading"
                     >
                         <template v-slot:[`item.CodigoMuestra`]="{ item }">
-                            <v-chip small dark class="success" @click="abrirModal(item)">{{ item.CodigoMuestra }}</v-chip>
+                            <div>{{ item.nombreSolicitud }}</div>
+                            <v-chip x-small dark :color="chipColor(item.Estado)" @click="abrirModal(item)">{{ item.CodigoMuestra }}</v-chip>
 
                             <!-- <v-icon color="firma" v-if="item.Firma.EstaFirmado" >mdi-seal-variant</v-icon> -->
                                        
@@ -51,7 +52,7 @@
                             />   <!-- @submited="submited"   -->
                         </template>
                         <template v-slot:[`item.Estado`]="{ item }">
-                            <v-chip small dark :color="chipColor(item.Estado)">
+                            <v-chip x-small outlined :color="chipColor(item.Estado)">
                                 {{ chipLabel(item.Estado) }}
                             </v-chip>
                         </template>
@@ -164,14 +165,14 @@ export default {
             formularioAbierto: false,
 
             headers: [
-                { text: 'ID', value: 'IdSolicitud', align: 'center' },
-                { text: 'Tipo Solicitud', value: 'nombreSolicitud' },
-                { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
+                // { text: 'ID', value: 'IdSolicitud', align: 'center' },
+                // { text: 'Tipo Solicitud', value: 'nombreSolicitud' },
+                { text: 'Tipo Solicitud/Código Muestra', value: 'CodigoMuestra', align: 'center' },
                 { text: 'Firma', value: 'Firma', align: 'center' },
                 // { text: 'N° Cuenta', value: 'IdAtencion', align: 'center' },
                 { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Usuario Solicitud', value: 'nombreUsuario' },
+                // { text: 'Usuario Solicitud', value: 'nombreUsuario' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
@@ -240,7 +241,7 @@ export default {
         },
         chipLabel(estado) {
             const etiquetas = {
-                0: "Pendiente",
+                0: "Solicitado",
                 1: "En Proceso",
                 2: "Finalizado"
             };
