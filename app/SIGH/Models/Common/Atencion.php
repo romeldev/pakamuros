@@ -64,6 +64,7 @@ use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
+use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
 
@@ -231,7 +232,7 @@ class Atencion extends ModelSIGH
     }
 
     public function getEdadYmdTextAttribute()
-    {   
+    {
         if (!$this->paciente->FechaNacimiento || !$this->FechaIngreso) return null;
         $diferencia = $this->paciente->FechaNacimiento->diff($this->FechaIngreso);
         return $diferencia->y.' años '.$diferencia->m.' meses '.$diferencia->d.' días';
@@ -972,13 +973,18 @@ class Atencion extends ModelSIGH
     }
 
     public function getAtencionEmerHospiAttribute()
-    {   
+    {
         if($this->EmerHosp){
-            if($this->IdTipoServicio == TipoServicio::EMERGENCIA) 
-                return  $this->EmerHosp->AtencionH;  
+            if($this->IdTipoServicio == TipoServicio::EMERGENCIA)
+                return  $this->EmerHosp->AtencionH;
             else return $this->EmerHosp->AtencionE;
         }
         return null;
+    }
+
+    public function solicitudesAnato()
+    {
+        return $this->hasMany(Solicitudes::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function firma()

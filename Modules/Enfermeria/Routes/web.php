@@ -174,6 +174,9 @@ Route::prefix('enfermeria')->group(function () {
     Route::apiResource('subescala', 'SubEscalaController')->parameters([
         'subescala' => 'subescala'
     ]);
+    Route::apiResource('subescalarango', 'SubEscalaRangoController')->parameters([
+        'subescalarango' => 'subescalarango'
+    ]);
     Route::apiResource('camposubescala', 'CampoSubEscalaController')->parameters([
         'camposubescala' => 'camposubescala'
     ]);

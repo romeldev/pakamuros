@@ -119,7 +119,7 @@ Object.defineProperty(Object.prototype, 'inner_assign', {
     }
 });
 
-Object.defineProperty(Object.prototype, 'fill', {
+Object.defineProperty(Object.prototype, '_fill', {
     value: function (needle) {
         var that = this;
         Object.keys(that).map(function (key, index) {

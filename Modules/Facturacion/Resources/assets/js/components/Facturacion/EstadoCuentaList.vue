@@ -1,25 +1,22 @@
 <template>
-    <v-card outlined>
+    <v-card class="elevation-0">
         <v-card-title>
-            <v-row>
-                <v-col cols="12" class="d-flex">
                     
                     <v-icon left>{{ icon }}</v-icon>{{ title }}
                     <v-spacer></v-spacer>
-                    <v-btn class="mx-2" fab dark x-small color="primary" @click="getData">
+                    <!-- <v-btn class="mx-2" fab dark x-small color="primary" @click="getData">
                         <v-icon dark>
                             mdi-magnify
                         </v-icon>
-                    </v-btn>
-                    <v-btn color="primary" small rounded @click="clickView()">
-                        <!--v-icon left>mdi-plus</v-icon-->
+                    </v-btn> -->
+                    <v-btn color="primary" small @click="clickView()">
+                        <v-icon left>mdi-magnify</v-icon>
                         Por Paciente
                     </v-btn>
-                </v-col>
-            </v-row>
         </v-card-title>
-        <v-card-text class="px-0 py-0">
-            <v-row class="pa-3">
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text>
+            <v-row dense>
                 <!--v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         type="number"
@@ -30,65 +27,69 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col-->
-                <v-col cols="12" sm="3">
+                <v-col cols="12" sm="5" md="2">
                     <v-select dense outlined
                         clearable
                         :items="tipoServicio"
                         label="Tipo Servicio"
-                        placeholder="Tipo Servicio"
                         v-model="form.tipoServicio"
                         hide-details
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="12" sm="3">
+                <v-col cols="12" sm="7" md="3">
                     <CBuscadorPaciente 
                     @selected="selected"
                     />
                 </v-col>
-                <v-col class="col-md-2 col-lg-2">
-                <v-text-field v-model="form.fechaDesde" type="date" clearable
-                    value-format="yyyy-MM-dd" 
-                    format="dd/MM/yyyy" 
-                    label="Fecha Ingreso Inicio" 
-                    hide-details dense
-                    outlined
-                    @keyup.enter="getData()"
+                <v-col cols="12" sm="4" md="3">
+                    <v-text-field v-model="form.fechaDesde" type="date" clearable
+                        value-format="yyyy-MM-dd" 
+                        format="dd/MM/yyyy" 
+                        label="Fecha Ingreso Inicio" 
+                        hide-details dense
+                        outlined
+                        @keyup.enter="getData()"
                     ></v-text-field>
-            </v-col>
-            <v-col class="col-md-2 col-lg-2">
-                <v-text-field v-model="form.fechaHasta" type="date" clearable
-                    value-format="yyyy-MM-dd" 
-                    format="dd/MM/yyyy" 
-                    label="Fecha Fin" 
-                    hide-details 
-                    dense
-                    @keyup.enter="getData()"
-                    outlined></v-text-field>
-            </v-col>
-            </v-row>
-            <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
-                hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
-                <template v-slot:[`item.actions`]="{ item }">
-                    <template>
-                            <v-btn icon small @click="clickView(item.IdCuentaAtencion)">
-                                <!--v-icon small>mdi-cog</v-icon-->
-                                <v-icon small>mdi-file-table-box</v-icon>
-                            </v-btn>
+                </v-col>
+                <v-col cols="10" sm="4" md="3">
+                    <v-text-field v-model="form.fechaHasta" type="date" clearable
+                        value-format="yyyy-MM-dd" 
+                        format="dd/MM/yyyy" 
+                        label="Fecha Fin" 
+                        hide-details 
+                        dense
+                        @keyup.enter="getData()"
+                        outlined></v-text-field>
+                </v-col>
+                <v-col cols="2" sm="1" md="1" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+                <v-col cols="12">
+                    <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
+                        hide-default-footer :items-per-page="itemsPerPage" class="rounded elevation-2 mt-2 mb-2" density="compact">
+                        <template v-slot:[`item.actions`]="{ item }">
+                            <template>
+                                    <v-btn icon small @click="clickView(item.IdCuentaAtencion)">
+                                        <!--v-icon small>mdi-cog</v-icon-->
+                                        <v-icon size="24" color="success">mdi-eye</v-icon>
+                                    </v-btn>
+                                </template>
+
                         </template>
 
-                </template>
-
-            </v-data-table>
-        </v-card-text>
-        <v-card-actions>
-            <div style="width: 180px">
-                <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Registros por pagina"
+                    </v-data-table>
+                </v-col>
+                <v-col cols="12" sm="2" md="2">
+                    <v-select dense outlined v-model="itemsPerPage" :items="[10, 25, 50, 100]" label="Ítems por página"
                     hide-details="auto" @change="getData()"></v-select>
-            </div>
-            <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
-                @input="getData(false)"></v-pagination>
-        </v-card-actions>
+                </v-col>
+                <v-col cols="12" sm="10" md="10">
+                    <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="6"
+                        @input="getData(false)"></v-pagination>
+                </v-col>
+            </v-row>
+        </v-card-text>
     </v-card>
 </template>
 <script>
@@ -114,21 +115,21 @@ export default {
             },
 
             headers: [
-                { text: "Cuenta Atención", value: "IdCuentaAtencion" },
-                { text: "Apellido Paterno", value: "ApellidoPaterno" },
-                { text: "Apellido Materno", value: "ApellidoMaterno" },
-                { text: "Primer Nombre", value: "PrimerNombre" },
-                //{ text: "SegundoNombre", value: "Segundo Nombre" },
-                { text: "Nro Archivo", value: "NroArchivo" },
-                { text: "Fuente Financiamiento", value: "FuenteFinanciamiento" },
-                { text: "Estado Plan", value: "CuentaEstado" },
-                { text: "Servicio Ingreso", value: "ServicioIngreso" },
-                { text: "Producto Plan", value: "TipoFinanciamiento" },
-                { text: "Fecha Ingreso", value: "FechaIngreso" },
-                { text: "Fecha Egreso", value: "FechaEgreso" },
-                { text: "Fecha Nac.", value: "FechaNacimiento" },
-                { text: "Edad Ate.", value: "Edad" },
-                { text: "", value: "actions", width: 100, align: "center" },
+                { text: "N° Cuenta", value: "IdCuentaAtencion", align: "center" },
+                // { text: "Apellido Paterno", value: "ApellidoPaterno" },
+                // { text: "Apellido Materno", value: "ApellidoMaterno" },
+                // { text: "Primer Nombre", value: "PrimerNombre" },
+                { text: "Paciente", value: "ApeNombres" },
+                { text: "N° Archivo", value: "NroArchivo", align: "center" },
+                { text: "F. Financiamiento", value: "FuenteFinanciamiento", align: "center" },
+                { text: "Estado Plan", value: "CuentaEstado", align: "center" },
+                { text: "Consultorio Ingreso", value: "ServicioIngreso" },
+                // { text: "Producto Plan", value: "TipoFinanciamiento", align: "center" },
+                { text: "Fecha Ingreso", value: "FechaIngreso", align: "center" },
+                { text: "Fecha Egreso", value: "FechaEgreso", align: "center" },
+                { text: "Fecha Nac", value: "FechaNacimiento", align: "center" },
+                { text: "Edad", value: "Edad", align: "center" },
+                { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
 
             tipoServicio: [

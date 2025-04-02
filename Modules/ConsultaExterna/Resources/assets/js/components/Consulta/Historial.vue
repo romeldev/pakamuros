@@ -13,36 +13,37 @@
             <v-card outlined>
                 <v-card-title>
                     <v-icon left>{{icon}}</v-icon>
-                    <b class="mt-1">{{ title }}</b>
+                    <b>{{ title }}</b>
                     <v-spacer></v-spacer>
-                    <v-btn icon @click="close()">
+                    <v-btn dark fab x-small color="error" @click="close()">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </v-card-title>
-                <v-divider class="ma-0"></v-divider>
-                <v-card-text class="pa-0">
-                    <v-data-table class="data-table" dense
-                        :headers="headers"
-                        :items="items"
-                        disable-sort
-                        disable-filtering
-                        :loading="loading"
-                        :height="$vuetify.breakpoint.smAndDown? null: '500px'"
-                        :fixed-header="!$vuetify.breakpoint.smAndDown"
-                        mobile-breakpoint="0"
-                    >
-                        <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
-                            {{ item.FechaHoraIngreso | moment("DD/MM/YYYY HH:mm") }}
-                        </template>
-                        <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn icon v-if="item.IdTipoServicio == ce" small @click=" printHistoria(item.IdAtencion)" color="red lighten-1">
-                                <v-icon>mdi-file-pdf-box</v-icon>
-                            </v-btn>
-                            <v-btn icon v-if="emerHospi.includes(item.IdTipoServicio)" small @click="printEpicrisis(item.IdAtencion) " color="red lighten-1">
-                                <v-icon>mdi-file-pdf-box</v-icon>
-                            </v-btn>
-                        </template>
-                    </v-data-table>
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-3">
+                    <v-row>
+                        <v-col cols="12">
+                            <v-data-table class="data-table elevation-2 rounded" dense
+                                :headers="headers"
+                                :items="items"
+                                disable-sort
+                                disable-filtering
+                                :loading="loading"
+                            >
+                                <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
+                                    {{ item.FechaHoraIngreso | moment("DD/MM/YYYY HH:mm") }}
+                                </template>
+                                <template v-slot:[`item.actions`]="{ item }" >
+                                    <v-btn icon v-if="item.IdTipoServicio == ce" small @click=" printHistoria(item.IdAtencion)" color="red lighten-1">
+                                        <v-icon>mdi-file-pdf-box</v-icon>
+                                    </v-btn>
+                                    <v-btn icon v-if="emerHospi.includes(item.IdTipoServicio)" small @click="printEpicrisis(item.IdAtencion) " color="red lighten-1">
+                                        <v-icon>mdi-file-pdf-box</v-icon>
+                                    </v-btn>
+                                </template>
+                            </v-data-table>
+                        </v-col>
+                    </v-row>
                 </v-card-text>
             </v-card>
         </v-dialog>
@@ -64,11 +65,11 @@ export default {
             dialog: false,
 
             headers: [
-                { text: '', value: 'actions', width: 60, align: 'center' },
-                { text: 'CUENTA', value: 'IdCuenta' },
-                { text: 'FECHA', value: 'FechaHoraIngreso' },
-                { text: 'MÉDICO', value: 'MedicoIngreso' },
-                { text: 'SERVICIO', value: 'ServicioIngreso' },
+                { text: 'FORMATO', value: 'actions', width: 60, align: 'center' },
+                { text: 'N° CUENTA', value: 'IdCuenta', width: 100, align: 'center' },
+                { text: 'FECHA INGRESO', value: 'FechaHoraIngreso', align: 'center' },
+                { text: 'P. DE LA SALUD', value: 'MedicoIngreso' },
+                { text: 'CONSULTORIO', value: 'ServicioIngreso' },
                 /*{ text: 'EDAD', value: 'Edad' },
                 { text: 'PRESION', value: 'Triaje.Presion' },
                 { text: 'TALLA', value: 'Triaje.Talla' },

@@ -430,7 +430,6 @@ export default {
                     ...this.form.data(),
                 }
                 const {data} = await this.form.get('/buscar/filiacion-sis', {params})
-                console.log(JSON.stringify(data.filiacion));
 
                 this.sisData.fill(data)
                 if(data.status) {

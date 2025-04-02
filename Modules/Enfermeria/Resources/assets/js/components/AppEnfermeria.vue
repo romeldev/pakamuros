@@ -5,7 +5,7 @@
         <!-- <v-system-bar color="deep-purple darken-3"></v-system-bar> -->
         <v-app-bar
             color="enfermeria accent-0"
-            dark
+            dark height="70px"
         >
             <v-app-bar-nav-icon @click.stop="drawer = !drawer" icon="mdi-magnify">
                 <v-icon>mdi-apps</v-icon>
@@ -15,7 +15,7 @@
 
             <v-chip small label color="#b3eaf0" class="font-weight-bold;" style="color: #6E7B8B; font-weight: bold;">{{ atencion.IdCuenta }}</v-chip>
 
-            <span class="ml-3 font-weight-bold">{{ descripcionPaciente }}</span>
+            <span class="ml-2 font-weight-bold">{{ descripcionPaciente }}</span>
 
             <v-spacer></v-spacer>
 
@@ -58,7 +58,7 @@
         </v-list>
         </v-navigation-drawer>
 
-        <v-card-text>
+        <v-card-text style="overflow-y: auto; height: calc(100% - 24px);">
             <router-view />
         </v-card-text>
     </v-card>

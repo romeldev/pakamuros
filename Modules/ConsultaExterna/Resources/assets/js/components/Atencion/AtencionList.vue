@@ -15,7 +15,7 @@
                 <!-- BuscarTexto / BuscarPor -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
-                        type="search"
+                        type="search" clearable
                         label="Buscar Filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
@@ -64,7 +64,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- Orden -->
-                <v-col cols="6" sm="3" md="3">
+                <v-col cols="4" sm="3" md="3">
                     <v-select dense outlined
                         :items="['ASC', 'DESC']"
                         v-model="form.Orden"
@@ -209,9 +209,9 @@ export default {
                 { text: 'N° Historia', value: 'NroDocumento', align: 'center' },
                 // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Estado Atención', value: 'Estado', align: 'center' },
-                { text: 'Financiamiento', value: 'Plan', align: 'center' },
+                { text: 'F. Financiamiento', value: 'Plan', align: 'center' },
                 { text: 'Consultorio', value: 'ServicioIngreso' },
-                { text: 'Médico', value: 'MedicoIngreso' },
+                { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
                 { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center' },

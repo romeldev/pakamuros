@@ -1,15 +1,24 @@
 <template>
-    <v-card elevation="0" :max-width="maxWidth">
-        <v-card-text>
+    <v-card elevation="0" :max-width="maxWidth" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-card-title>
+            <v-icon left >mdi-account-search</v-icon>
+            Buscar Atención
+            <v-spacer></v-spacer>
+            <v-btn dark fab x-small color="error" @click="closeEvent()">
+                <v-icon >mdi-close</v-icon>
+            </v-btn>
+        </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
+        <v-card-text class="pt-3" style="max-height: 65vh; overflow-y: auto;">
             <v-row dense>
-                <v-col cols="6" md="5">
-                    <v-row dense no-gutters>
-                        <v-col cols="3">
-                            <v-select :items="searchOpts" v-model="tipoFiltro" dense hide-details outlined single-line>
+                <v-col cols="12" sm="12" md="8">
+                    <v-row dense>
+                        <v-col cols="4">
+                            <v-select :items="searchOpts" v-model="tipoFiltro" dense hide-details outlined>
                             </v-select>
                         </v-col>
-                        <v-col cols="9">
-                            <v-text-field placeholder="Buscar filtro" v-mask="mask" hide-details="auto" dense outlined
+                        <v-col cols="8">
+                            <v-text-field label="Buscar filtro" v-mask="mask" hide-details="auto" dense outlined
                                 v-model="valorFiltro" @keydown.enter="getRecords()" @change="getRecords()" clearable>
                             </v-text-field>
                         </v-col>
@@ -17,18 +26,21 @@
                     <!-- <PacienteField v-model="form.hc" @keydown:enter="getRecords()" @change="getRecords()">
                     </PacienteField> -->
                 </v-col>
-                <v-col cols="6" md="3">
-                    <v-autocomplete :items="medicos" label="Médico" hide-details="auto" dense outlined
+                <v-col cols="12" sm="5" md="4">
+                    <v-autocomplete :items="medicos" label="Profesional de la Salud" hide-details="auto" dense outlined clearable
                         v-model="form.medicoId" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="6" md="3">
-                    <v-autocomplete :items="servicios" label="Servicio" hide-details="auto" dense outlined
+                <v-col cols="10" sm="5" md="4">
+                    <v-autocomplete :items="servicios" label="Consultorio" hide-details="auto" dense outlined clearable
                         v-model="form.servicioId" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
+                <v-col cols="2" sm="2" md="2" class="text-left">
+                    <v-btn class="primary" fab small @click="getRecords()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
                 <v-col cols="12">
-                    <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="4"
+                    <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="6"
                         @dblclick:row="selected($event)">
                         <template #FechaHoraIngreso="{ item }">
                             {{ $moment(item.FechaHoraIngreso).format('DD/MM/YYYY HH:mm') }}
@@ -59,20 +71,20 @@
                         </template>
 
                         <template #actions="{ item }">
-                            <v-btn @click="selected(item)" x-small icon outlined color="primary"
+                            <v-btn @click="selected(item)" dark fab style="width: 24px; height: 24px;" color="primary"
                                 :disabled="disableSelectFunction ? disableSelectFunction(item) : false">
-                                <v-icon>mdi-plus-circle-outline</v-icon>
+                                <v-icon small>mdi-plus</v-icon>
                             </v-btn>
                         </template>
                     </CDataTable>
                 </v-col>
             </v-row>
-            <v-fab-transition>
+            <!-- <v-fab-transition>
                 <v-btn color="error" fab x-small top right absolute tabindex="-1"
                     style="margin-top: 20px; margin-right: -10px" @click="closeEvent()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
-            </v-fab-transition>
+            </v-fab-transition> -->
         </v-card-text>
     </v-card>
 </template>
@@ -82,7 +94,7 @@ import { mapState } from 'vuex';
 export default {
     components: {},
     props: {
-        maxWidth: { type: String, default: "100%" },
+        maxWidth: { type: String, default: "70rem" },
         apiUrl: { type: String, default: "/common" },
         disableSelectFunction: { default: null },
         returnObject: { type: Boolean, default: false },
@@ -104,24 +116,23 @@ export default {
         headers: [
             {
                 text: "N° Cuenta",
-                align: "start",
-                sortable: false,
+                align: "center",
                 value: "IdCuentaAtencion",
             },
-            { text: "Fecha Ingreso", value: "FechaHoraIngreso" },
-            { text: "Tipo Financiamiento", value: "FuenteFinanciamiento" },
-            { text: "Estado", value: "EstadoCuenta" },
-            { text: "Servicio", value: "ServicioIngreso" },
-            { text: "Médico", value: "MedicoIngreso" },
+            { text: "Fecha Ingreso", value: "FechaHoraIngreso", align: 'center' },
+            { text: "F. Financiamiento", value: "FuenteFinanciamiento", align: 'center' },
+            { text: "Estado", value: "EstadoCuenta", align: 'center' },
+            { text: "Consultorio", value: "ServicioIngreso" },
+            { text: "P. de la Salud", value: "MedicoIngreso" },
             { text: "Paciente", value: "Paciente" },
-            { text: "#Archivo", value: "NroHistoriaClinica" },
-            { text: "#DOC", value: "NroDocumento" },
-            { text: "", value: "actions", sortable: false, width: "2rem" },
+            { text: "N° Archivo", value: "NroHistoriaClinica", align: 'center' },
+            { text: "N° Documento", value: "NroDocumento", align: 'center' },
+            { text: "Acciones", value: "actions", width: "2rem", align: 'center' },
         ],
         searchOpts: [
-            { text: "N°DOC/HC", value: "doc" },
-            { text: "N°Archivo", value: "hc" },
-            { text: "Cuenta", value: "cuenta" },
+            { text: "N° Documento", value: "doc" },
+            { text: "N° Archivo", value: "hc" },
+            { text: "N° Cuenta", value: "cuenta" },
             { text: "Apellidos", value: "apellidos" },
         ]
     }),

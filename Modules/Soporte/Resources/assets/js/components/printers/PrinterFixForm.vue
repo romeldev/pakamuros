@@ -25,7 +25,7 @@
                             v-model="form.hostname" placeholder="HGJ0563" :error-messages="form.errors.get('hostname')"
                             clearable />
                     </v-col>
-                    <v-col cols="12" sm="6">
+                    <!-- <v-col cols="12" sm="6">
                         <v-text-field dense outlined hide-details="auto" label="USUARIO DE ACCESO EN RED"
                             v-model="form.user" placeholder="HJAEN\Test" :error-messages="form.errors.get('user')"
                             clearable />
@@ -37,7 +37,7 @@
                             :type="form.showPassword ? 'text' : 'password'"
                             @click:append="form.showPassword = !form.showPassword"
                             :error-messages="form.errors.get('password')" clearable />
-                    </v-col>
+                    </v-col> -->
                     <v-col cols="12" sm="8" md="6" class="d-flex justify-center">
                         <v-btn color="success" @click="fetchShared" dense :loading="form.busy" block>
                             <v-icon>mdi-magnify</v-icon> LISTAR IMPRESORAS COMPARTIDAS</v-btn>

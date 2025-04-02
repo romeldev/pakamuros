@@ -94,6 +94,14 @@ class Admision extends Atencion
         $atencion->IdTipoFinanciamiento = $atencionOrigen->IdFormaPago;
         $atencion->idFuenteFinanciamiento = $atencionOrigen->idFuenteFinanciamiento;
 
+        // CARGO DATOS DE REFERENCIA
+        $atencion->DatosAdicionales->IdEstablecimientoOrigen = $atencionOrigen->DatosAdicionales->IdEstablecimientoOrigen;
+        $atencion->DatosAdicionales->IdEstablecimientoNoMinsaOrigen = $atencionOrigen->DatosAdicionales->IdEstablecimientoNoMinsaOrigen;
+        $atencion->DatosAdicionales->NroReferenciaOrigen = $atencionOrigen->DatosAdicionales->NroReferenciaOrigen;
+        $atencion->DatosAdicionales->IdReferenciaOrigen = $atencionOrigen->DatosAdicionales->IdReferenciaOrigen;
+        $atencion->DatosAdicionales->FechaReferencia = $atencionOrigen->DatosAdicionales->FechaReferencia;
+        $atencion->DatosAdicionales->IdTipoReferenciaOrigen = $atencionOrigen->DatosAdicionales->IdTipoReferenciaOrigen;
+
 
         return $atencion;
     }

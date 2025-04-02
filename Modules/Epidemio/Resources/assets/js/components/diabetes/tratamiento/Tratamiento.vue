@@ -90,7 +90,7 @@
                         :error-messages="errors.get('TiempoMeses')" dense outlined />
                 </v-col>
                 <v-col cols="12">
-                    <v-checkbox dense label="Recibión educación en diabetes" hide-details="auto" class="custom-checkbox"
+                    <v-checkbox dense label="Recibió educación en diabetes" hide-details="auto" class="custom-checkbox"
                         :error-messages="errors.get('Educacion')" :false-value="2" :true-value="1"
                         v-model="data.Educacion" />
                 </v-col>
@@ -106,7 +106,7 @@
                 CONSULTAR DATOS DE CUENTA
             </v-btn>
             <v-spacer></v-spacer>
-            <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly || busy">
+            <v-btn color="purple" dark @click="onSave" :loading="busy" :disabled="readonly || busy">
                 Guardar
             </v-btn>
         </v-card-actions>
@@ -163,7 +163,7 @@ export default {
                 let params = this.data;
                 console.log(params)
                 const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/tratamiento`, params)
-                this.data.fill(data);
+                this.data._fill(data);
                 this.$toast('success', 'Datos de consulta guardados!')
                 this.$emit('success', this.data)
                 this.resetDataOriginal()
@@ -182,7 +182,7 @@ export default {
                 let params = { service: 'diabetesTratamientoByCuenta' }
                 params.params = { IdCuenta: this.idCuenta }
                 const { data } = await this.$fetchCommon('/epidemio/common', params);
-                this.data.fill(data);
+                this.data._fill(data);
             } catch (error) {
                 this.$toast2('error', error)
             } finally {
