@@ -85,6 +85,7 @@ class Fua extends ModelSISPRO {
         'AfiliacionCodigo', // (new)
         'AfiliacionNroIntegrante', // (new)
         'AfiliacionIdPlan', // (new)
+        'AfiliacionGrupoPob', // (new)
         'IdDistritoDomicilio', // (new)
 
         // Datos de la atencion
@@ -174,6 +175,8 @@ class Fua extends ModelSISPRO {
         'IdDigitador' => 'integer',
         'Manual' => 'boolean',
         'IdResponsableFinal' => 'integer',
+
+        'AfiliacionGrupoPob' => 'string',
     ];
 
     public function getTituloAttribute()
@@ -468,6 +471,19 @@ class Fua extends ModelSISPRO {
         return $value!==''? str_pad($value, 8, '0', STR_PAD_LEFT): null;
     }
 
+    public function getNombresAttribute()
+    {
+        $value = $this->PrimerNombre;
+        if($this->OtrosNombres) $value .= ' ' . $this->OtrosNombres;
+        return $value;
+    }
+
+    public function getObservacionFormat()
+    {
+        $value = str_replace(["\r", "\n"], '', $this->Observacion);
+        $value = substr($value, 0, 250);
+    }
+
     public function getFuaVinculadoFormatAttribute()
     {
         if($this->VincDisaFuaFormat!==null && $this->VincLoteFuaFormat!==null && $this->VincNroFuaFormat!==null) {
@@ -635,14 +651,16 @@ class Fua extends ModelSISPRO {
         $this->FechaNacimiento = $request->FechaNacimiento;
         $this->FechaFallecimiento = $request->FechaFallecimiento;
 
+        // Afiliacion
         $this->AfiliacionDisa = $request->AfiliacionDisa;
         $this->AfiliacionTipoFormato = $request->AfiliacionTipoFormato;
         $this->AfiliacionNroFormato = $request->AfiliacionNroFormato;
         $this->IdSiasis = $request->IdSiasis;
-
         $this->AfiliacionCodigo = $request->AfiliacionCodigo;
         $this->AfiliacionNroIntegrante = $request->AfiliacionNroIntegrante;
         $this->AfiliacionIdPlan = $request->AfiliacionIdPlan;
+        $this->AfiliacionGrupoPob = $request->AfiliacionGrupoPob;
+
         $this->IdDistritoDomicilio = $request->IdDistritoDomicilio;
 
         // Datos de la atencion

@@ -57,17 +57,44 @@ use Modules\Refcon\Models\Maestro\TipoSeguro;
 use Modules\Refcon\Models\Maestro\TipoSexo;
 use Modules\Refcon\Models\Maestro\TipoTransporte;
 use Modules\Refcon\Models\Maestro\UnidadTiempo;
+use Modules\SIS\Services\AtencionBuilder;
+use Modules\SIS\Services\PackageService;
+use Modules\SIS\Services\TramaAtencionBuilder;
 
 class TestController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, PackageService $service)
     {
+        // Consultar una fua con medicamentos y procedimientos
+        $fua = Fua::query()
+            ->whereHas('fuaMedicamentos')
+            // ->whereNotNull('VincUdrAuto')
+            // ->whereNotNull('VincNroFua')
+            ->whereNotNull('AfiliacionGrupoPob')
+            ->orderBy('FechaAtencion', 'desc')
+            ->first();
+
+        // dd($fua->toArray());
+        $tramaAtencion = (new TramaAtencionBuilder())->build($fua);
+        dd($tramaAtencion);
 
 
-        event(new NewExternalRequestApi(['author' => 'romel']));
-        dd('ok');
 
+        $passwordDev = "PilotoFUAE123";
+
+        // eviar un paquete
+        // $path = "C:\\Users\\romel\\Documentos\SETISIS\\0000460720250490001.zip";
+        // $path = "C:\\Users\\romel\\Documentos\\SETISIS\\examples\dev\\0000421020250300073.zip";
+        $path = "C:\\Users\\romel\\Documentos\\SETISIS\\examples\dev\\0000421020250400002\\0000421020250400002.zip";
+        $result = $service->send($path);
+        dd($result);
+
+        // consultar paquete
+        // $packageId = '0000460720250490001';
+        // $result = $service->check($packageId);
+        // dd($result);
     }
+
 
     public function atencionesParaContrareferencias()
     {

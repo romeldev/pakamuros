@@ -362,14 +362,15 @@ export default {
                 FechaNacimiento: null,
                 FechaFallecimiento: null,
 
+                IdSiasis: null,
                 AfiliacionDisa: null,
                 AfiliacionTipoFormato: null,
                 AfiliacionNroFormato: null,
-                IdSiasis: null,
-
                 AfiliacionCodigo: null,
                 AfiliacionNroIntegrante: null,
                 AfiliacionIdPlan: null,
+                AfiliacionGrupoPob: null,
+
                 IdDistritoDomicilio: null,
 
                 // Datos de la atencion
@@ -554,7 +555,7 @@ export default {
             }else {
                 await this.getItem(item.IdFua)
             }
-            
+
             this.getCodigosPrestacionalesPorAtencion()
         },
 
@@ -669,10 +670,10 @@ export default {
                     service: 'getCodigosPrestacionalesPorAtencion',
                     IdAtenciones: this.form.IdAtenciones
                 }
-                const {data} = await axios.get(`/sis/common`, {params})                
+                const {data} = await axios.get(`/sis/common`, {params})
                 this.codigosPrestacionales = data.codigosPrestacionales
                 this.codigosPrestacionalesPreventivos = data.codigosPrestacionalesPreventivos
-                
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos meta')
