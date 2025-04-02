@@ -99,7 +99,7 @@ class MovimientoHCController extends Controller
                                         if ($request->operadorFiltro) {
                                             if ($request->operadorFiltro == 'entre') {
                                                 $q->whereDate('FechaRequerida', '>=', $request->Fecha)
-                                                    ->whereDate('FechaRequerida', '<=', $request->fecha_hasta ? $request->fecha_hasta : $request->Fecha );
+                                                    ->whereDate('FechaRequerida', '<=', $request->FechaHasta ? $request->FechaHasta : $request->Fecha );
                                             }else {
                                                 $q->whereDate('FechaRequerida',$request->operadorFiltro,$request->Fecha);
                                             }
@@ -171,7 +171,7 @@ class MovimientoHCController extends Controller
                                             if ($request->operadorFiltro) {
                                                 if ($request->operadorFiltro == 'entre') {
                                                     $q->whereDate('FechaMovimiento', '>=', $request->Fecha);
-                                                    $q->whereDate('FechaMovimiento', '<=', $request->fecha_hasta ? $request->fecha_hasta : $request->Fecha );
+                                                    $q->whereDate('FechaMovimiento', '<=', $request->FechaHasta ? $request->FechaHasta : $request->Fecha );
                                                 }else {
                                                     $q->whereDate('FechaMovimiento',$request->operadorFiltro,$request->Fecha);
                                                 }
