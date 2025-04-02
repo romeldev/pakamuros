@@ -152,6 +152,7 @@ import { mapState } from 'vuex'
 
 //import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
 // import BuscadorRecetaFarm from '../../../../../../../resources/js/components/common/BuscadorRecetaFarm.vue'
+ import BuscadorRecetaFarm from './BuscadorRecetaFarm.vue'
 export default {
     props: {
         atencion: { type: Object, default: () => { } },
@@ -163,7 +164,7 @@ export default {
 
     components: {
        // SelectorPaqueteFarmacia,
-        // BuscadorRecetaFarm
+       BuscadorRecetaFarm
     },
 
     data() {

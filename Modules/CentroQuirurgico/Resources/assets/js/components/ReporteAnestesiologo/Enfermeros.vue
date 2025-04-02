@@ -5,11 +5,11 @@
                 {{ title }}
             </span>
 
-            <!-- <BuscarEnfermeroDialog 
+            <BuscarEnfermeroDialog 
                ref="BuscarEnfermeroDialog" 
                @select="handleBuscarEnfermero"
                :close-after-select="false" 
-               v-if="!readonly" /> -->
+               v-if="!readonly" /> 
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table 
@@ -51,9 +51,13 @@
 </template>
 
 <script>
-// import BuscarEnfermeroDialog from '../../../../../../../resources/js/components/common/BuscarEnfermeroDialog.vue';
+ //import BuscarEnfermeroDialog from '../../../../../../../resources/js/components/common/BuscarEnfermeroDialog.vue';
+ import BuscarEnfermeroDialog from './BuscarEnfermeroDialog.vue';
 
 export default {
+    components: {
+        BuscarEnfermeroDialog,
+    },
     props: {
         title: {
             type: String,

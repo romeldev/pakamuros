@@ -4,8 +4,8 @@
             <div class="flex-grow-1 text-center font-weight-bold">
                 {{ title }}
             </div>
-            <!-- <BuscarInstrumentoQuirurgicoDialog ref="BuscarInstrumentoQuirurgicoDialog" @select="handleBuscarServicio"
-                :close-after-select="false" v-if="!readonly" /> -->
+            <BuscarInstrumentoQuirurgicoDialog ref="BuscarInstrumentoQuirurgicoDialog" @select="handleBuscarServicio"
+                :close-after-select="false" v-if="!readonly" /> 
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense :headers="headers" :items="items" @click:row="handleRowClick" disable-filtering
@@ -50,7 +50,12 @@
 </template>
 
 <script>
+import BuscarInstrumentoQuirurgicoDialog from  './BuscarInstrumentoQuirurgicoDialog.vue'
+
 export default {
+    components: {
+        BuscarInstrumentoQuirurgicoDialog,
+    },
     props: {
         title: {
             type: String,
