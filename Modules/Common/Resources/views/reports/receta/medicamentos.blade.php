@@ -241,7 +241,7 @@
                         </div>
                     @else
                         @if ($esDosisUnitaria)
-                            <div class="text-bold">Indicaciones:</div>
+                            <div class="text-bold mt-20">Indicaciones:</div>
                             <ul class="list">
                                 @foreach ($prescripciones as $item)
                                 <li>{{ $item }}</li>
