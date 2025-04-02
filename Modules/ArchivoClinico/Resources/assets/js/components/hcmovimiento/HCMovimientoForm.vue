@@ -518,7 +518,7 @@ export default {
 
         if (this.form.IdMotivo == '7') { // si es transferencia de servicios
           this.origen = null
-          const { data } = await this.form.get("/archivoclinico/hc-last?hc="+this.form.Hc);
+          const { data } = await this.form.get("/archivoclinico/hc-last?Hc="+this.form.Hc);
 
           if(data){
             this.origen = data.ultimo_movimiento?.destino?.Nombre ?? 'ARCHIVO CLÍNICO'
