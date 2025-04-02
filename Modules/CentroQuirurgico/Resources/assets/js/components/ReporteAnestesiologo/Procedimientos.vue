@@ -5,12 +5,12 @@
                 {{ title }}
             </span>
 
-            <!-- <BuscarServicioDialog
+            <BuscarServicioDialog
                 ref="BuscarServicioDialog"
                 @select="handleBuscarServicio"
                 :close-after-select="false"
                 v-if="!readonly"
-            /> -->
+            /> 
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table

@@ -86,7 +86,7 @@ export default {
             icon: 'mdi-pill',
             title: 'MEDICAMENTOS/INTRA SOP',
             loading: false,
-            apiResource: '/common/receta-quirurgico',
+            apiResource: '/cqx/receta-quirurgico',
             item: null,
             loading: false,
             items: [],
@@ -199,7 +199,7 @@ export default {
                 }
 
                 try {
-                    const response = await axios.get(`/common/receta-quirurgico/${item.IdRecetaGeneral}`);
+                    const response = await axios.get(`/cqx/receta-quirurgico/${item.IdRecetaGeneral}`);
                     console.log("Respuesta completa de la API:", response);
                     console.log("response.data.data:", response.data.data);
 

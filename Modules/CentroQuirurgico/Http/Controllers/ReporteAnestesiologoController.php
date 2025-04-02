@@ -10,13 +10,13 @@ use App\SIGH\Models\Common\Estancia;
 use Modules\Enfermeria\Models\Turno;
 
 use Barryvdh\Snappy\Facades\SnappyPdf;
-use App\SIGH\Models\Common\RecetaGeneral;
 use App\SIGH\Models\Maestra\TipoServicio;
 
 use Modules\CentroQuirurgico\Models\HojaGrafica;
 use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\Common\Http\Resources\RecetaGeneralResource;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
+use Modules\CentroQuirurgico\Models\RecetaGeneral;
 use Modules\CentroQuirurgico\Http\Resources\ProgramacionResource;
 use Modules\CentroQuirurgico\Http\Requests\ReporteAnestesiologoRequest;
 use Modules\CentroQuirurgico\Http\Resources\ReporteAnestesiologoResource;

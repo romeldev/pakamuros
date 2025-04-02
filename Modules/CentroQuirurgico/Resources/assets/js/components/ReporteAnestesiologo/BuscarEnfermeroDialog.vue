@@ -83,7 +83,7 @@ export default {
     data() {
         return {
             menu: false,
-            apiResource: '/common/search/enfermeros',
+            apiResource: '/cqx/search/enfermeros',
 
             form: new Form({
                 search: null,

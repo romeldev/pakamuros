@@ -119,7 +119,7 @@
         <svg class="svg-sv" style="width: 100%">
             @foreach ($datasets as $dataset)
                 @if ($dataset['circle'])
-                    @include('enfermeria::reports.grafica-sv.circle', [
+                    @include('centroquirurgico::reports.grafica-sv.circle', [
                         'color' => $dataset['color'],
                         'x' => $dataset['center'][0],
                         'y' => $dataset['center'][1],
@@ -129,17 +129,17 @@
 
                 @if (count($dataset['data']))
                     @if ($dataset['type'] == 'lineas')
-                        @include('enfermeria::reports.grafica-sv.polyline', [
+                        @include('centroquirurgico::reports.grafica-sv.polyline', [
                             'dataset' => $dataset,
                         ])
                     @endif
                     @if ($dataset['type'] == 'lineas-temp')
-                        @include('enfermeria::reports.grafica-sv.polyline-temp', [
+                        @include('centroquirurgico::reports.grafica-sv.polyline-temp', [
                             'dataset' => $dataset,
                         ])
                     @endif
                     @if ($dataset['type'] == 'barras')
-                        @include('enfermeria::reports.grafica-sv.barras', [
+                        @include('centroquirurgico::reports.grafica-sv.barras', [
                             'dataset' => $dataset,
                         ])
                     @endif
@@ -1323,7 +1323,7 @@
                 </tr>
 
 
-                <tr>
+                {{-- <tr>
                     <td class="cell" colspan="14">Medicamentos</td>
                     <td class="cell" colspan="3">Vía</td>
                     <td class="cell" colspan="13">Dosis</td>
@@ -1369,7 +1369,7 @@
                         @endforeach
                     @endforeach
                 @endforeach
-                
+                 --}}
 
 
 

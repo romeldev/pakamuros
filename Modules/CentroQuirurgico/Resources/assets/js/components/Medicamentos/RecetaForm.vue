@@ -172,7 +172,8 @@ export default {
         return {
             icon: 'mdi-pill',
             title: 'RECETA - DETALLE',
-            apiResource: '/common/receta-quirurgico',
+           // apiResource: '/common/receta-quirurgico',
+            apiResource: '/cqx/receta-quirurgico',
             dialog: false,
             saving: false,
             loading: false,
@@ -256,7 +257,7 @@ export default {
             console.log('hola fetchRecetaData')
             try {
                 this.recetaData = null;
-                const response = await axios.get(`/common/receta-quirurgico/${item.IdRecetaGeneral}`);
+                const response = await axios.get(`/cqx/receta-quirurgico/${item.IdRecetaGeneral}`);
                 console.log("Respuesta completa de la API:", response);
                 console.log("response.data.data:", response.data.data);
 

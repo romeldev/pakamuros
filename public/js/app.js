@@ -107553,7 +107553,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     return {
       icon: 'mdi-pill',
       title: 'RECETA - DETALLE',
-      apiResource: '/common/receta-quirurgico',
+      // apiResource: '/common/receta-quirurgico',
+      apiResource: '/cqx/receta-quirurgico',
       dialog: false,
       saving: false,
       loading: false,
@@ -107665,7 +107666,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context.prev = 1;
               _this2.recetaData = null;
               _context.next = 5;
-              return axios.get("/common/receta-quirurgico/".concat(item.IdRecetaGeneral));
+              return axios.get("/cqx/receta-quirurgico/".concat(item.IdRecetaGeneral));
             case 5:
               response = _context.sent;
               console.log("Respuesta completa de la API:", response);
@@ -108142,7 +108143,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       icon: 'mdi-pill',
       title: 'MEDICAMENTOS/INTRA SOP',
       loading: false,
-      apiResource: '/common/receta-quirurgico',
+      apiResource: '/cqx/receta-quirurgico',
       item: null
     }, _defineProperty(_ref, "loading", false), _defineProperty(_ref, "items", []), _defineProperty(_ref, "recetaData", null), _defineProperty(_ref, "form", new Form({
       IdRecetaGeneral: null,
@@ -108265,7 +108266,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 22:
               _context.prev = 22;
               _context.next = 25;
-              return axios.get("/common/receta-quirurgico/".concat(item.IdRecetaGeneral));
+              return axios.get("/cqx/receta-quirurgico/".concat(item.IdRecetaGeneral));
             case 25:
               _response = _context.sent;
               console.log("Respuesta completa de la API:", _response);
@@ -113742,7 +113743,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       menu: false,
-      apiResource: '/common/search/enfermeros',
+      apiResource: '/cqx/search/enfermeros',
       form: new Form({
         search: null
       }),
@@ -291792,7 +291793,15 @@ var render = function render() {
     staticClass: "d-flex py-2"
   }, [_c("span", {
     staticClass: "font-weight-bold mr-3"
-  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", {
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")]), _vm._v(" "), !_vm.readonly ? _c("BuscarServicioDialog", {
+    ref: "BuscarServicioDialog",
+    attrs: {
+      "close-after-select": false
+    },
+    on: {
+      select: _vm.handleBuscarServicio
+    }
+  }) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
   }, [_c("v-data-table", {
     attrs: {
