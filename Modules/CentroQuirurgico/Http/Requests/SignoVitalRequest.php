@@ -37,6 +37,12 @@ class SignoVitalRequest extends FormRequest
             'PresionDiastolica' => ['nullable', 'numeric' ],
             'Fecha' => ['required', 'date' ],
             'Pab' => ['nullable', 'numeric' ],
+            'Ekg'=> ['nullable', 'numeric' ],
+            'IdTipoRespiracion'=> "required",
+            'Pam' => "required",
+            'Co2' => "required",
+            'Pvc' => "required",
+            'Biss' => "required",
         ];
 
         $rules = $this->validarValoresNormales($rules);

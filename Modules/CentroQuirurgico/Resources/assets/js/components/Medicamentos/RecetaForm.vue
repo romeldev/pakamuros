@@ -303,8 +303,8 @@ export default {
         },
         iniciarCronometro() {
             this.timer = setInterval(() => {
-                this.agregarColumnaDosis(); // Duplicar la columna de dosis cada minuto
-            }, 120000); // 60000 ms = 1 minuto
+                this.agregarColumnaDosis(); 
+            }, 900000); //  15 minuto
         },
         finalizar() {
             this.modoEdicion = false; // Desactiva la edición

@@ -120,19 +120,19 @@ class RecetaQuirurgicoController extends Controller
     }
     
 
-    public function update(RecetaFarmRequest $request, RecetaFarm $recetaFarm)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            $recetaFarm->saveData($request);
-            // return new RecetaFarmResource($recetaFarm);
-            DB::connection('sigh')->commit();
-            return new RecetaFarmResource($recetaFarm);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
+    // public function update(RecetaFarmRequest $request, RecetaFarm $recetaFarm)
+    // {
+    //     DB::connection('sigh')->beginTransaction();
+    //     try {
+    //         $recetaFarm->saveData($request);
+    //         // return new RecetaFarmResource($recetaFarm);
+    //         DB::connection('sigh')->commit();
+    //         return new RecetaFarmResource($recetaFarm);
+    //     } catch (\Exception $e) {
+    //         DB::connection('sigh')->rollBack();
+    //         return response()->json($e->getMessage(), 500);
+    //     }
+    // }
 
     public function show(RecetaGeneral $recetaQuirurgico)
     {
@@ -141,19 +141,19 @@ class RecetaQuirurgicoController extends Controller
        // dd($recetaQuirurgico->toArray()); // Verifica si "detallesDosis" aparece en la salida
         return new RecetaGeneralResource($recetaQuirurgico);
     }
-    public function destroy(RecetaFarm $recetaFarm)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            $recetaFarm->removeData();
-            // return response()->json(['deleted' => true]);
-            DB::connection('sigh')->commit();
-            return response()->json(['deleted' => true]);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
+    // public function destroy(RecetaFarm $recetaFarm)
+    // {
+    //     DB::connection('sigh')->beginTransaction();
+    //     try {
+    //         $recetaFarm->removeData();
+    //         // return response()->json(['deleted' => true]);
+    //         DB::connection('sigh')->commit();
+    //         return response()->json(['deleted' => true]);
+    //     } catch (\Exception $e) {
+    //         DB::connection('sigh')->rollBack();
+    //         return response()->json($e->getMessage(), 500);
+    //     }
+    // }
 
 
 }

@@ -107722,8 +107722,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     iniciarCronometro: function iniciarCronometro() {
       var _this4 = this;
       this.timer = setInterval(function () {
-        _this4.agregarColumnaDosis(); // Duplicar la columna de dosis cada minuto
-      }, 120000); // 60000 ms = 1 minuto
+        _this4.agregarColumnaDosis();
+      }, 900000); //  15 minuto
     },
     finalizar: function finalizar() {
       this.modoEdicion = false; // Desactiva la edición
@@ -121744,7 +121744,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _context3.stop();
           }
         }, _callee3, null, [[0, 8]]);
-      })), 30000); // 120000 ms = 2 minutos
+      })), 900000); //
     },
     iniciarCronometro: function iniciarCronometro() {
       var _this4 = this;

@@ -242,7 +242,7 @@ export default {
                 } catch (error) {
                     this.$toast('error', error.message);
                 }
-            }, 30000); // 120000 ms = 2 minutos
+            }, 900000); //
         },
         iniciarCronometro() {
             this.intervaloReloj = setInterval(() => {
