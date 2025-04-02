@@ -165,6 +165,7 @@ export default {
     components: {
        // SelectorPaqueteFarmacia,
        BuscadorRecetaFarm
+       
     },
 
     data() {

@@ -10,6 +10,7 @@ use App\SIGH\Models\Common\RecetaFarm;
 use Modules\CentroQuirurgico\Models\SetEquipoRopa;
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\CentroQuirurgico\Models\ReporteChequeoPreSop;
+use Modules\Common\Http\Resources\Search\EmpleadoResource;
 use Modules\CentroQuirurgico\Models\SetMaterialesQuirurgicos;
 use Modules\CentroQuirurgico\Http\Resources\SetEquipoRopaResource;
 use Modules\CentroQuirurgico\Http\Resources\RecetaQuirurgicoResource;
