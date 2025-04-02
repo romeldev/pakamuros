@@ -164,8 +164,8 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="4">
-                            <v-btn v-if="IdEvolucion" small @click="$refs.PrescripcionHistory.showFloating= true">Prescripción</v-btn>
-                            <v-btn v-if="IdEvolucion" small @click="$refs.RecetaHistory.showFloating= true">Receta</v-btn>
+                            <v-btn v-if="IdEvolucion" small @click="$refs.PrescripcionHistory.$refs.Floating.showFloating = true">Prescripción</v-btn>
+                            <v-btn v-if="IdEvolucion" small @click="$refs.RecetaHistory.$refs.Floating.showFloating = true">Receta</v-btn>
                         </v-col>
                         
                         <v-col cols="12" class="text-left">
@@ -279,8 +279,8 @@
             </v-row>
             <ConsultaReniec ref="ConsultaReniec" show-save-btn @success="handlePacienteExt" />
             <ConsultaFiliacionSis ref="ConsultaFiliacion" hide-button-accept @click:accept="handleConsultaFiliacion" />
-            <PrescripcionHistoryFloating ref="PrescripcionHistory"  v-if="IdEvolucion" :IdEvolucion="IdEvolucion" :Cuenta="form.IdCuenta" />
-            <RecetaHistoryFloating ref="RecetaHistory"  v-if="IdEvolucion" :IdEvolucion="IdEvolucion" :Cuenta="form.IdCuenta" />
+            <PrescripcionHistoryFloating ref="PrescripcionHistory" :IdEvolucion="IdEvolucion" :Cuenta="form.IdCuenta" />
+            <RecetaHistoryFloating ref="RecetaHistory"  :IdEvolucion="IdEvolucion" :Cuenta="form.IdCuenta" />
         </template>
     </CDataForm>
     
@@ -501,7 +501,7 @@ export default {
             }
             this.form.IdAlmacen = value;
         },
-        openForm(action = 'create', data) {
+        async openForm(action = 'create', data) {
             this.IdEvolucion = null; //add
             this.form.IdAlmacen = this.idFarmVentaDefault;
             this.action = action;
@@ -509,12 +509,13 @@ export default {
             if (data) {
                 this.form.fillMatch(data);
                 if (data.EsPreventa) {
-                    this.findPreventa(data.IdPreVenta);
+                    await this.findPreventa(data.IdPreVenta);
                 }
                 else {
-                    this.findVenta(data.MovNumero);
+                    await this.findVenta(data.MovNumero);
                 }
             }
+            this.loadRecetaAndPrescripcion()
         },
         closeForm() {
             this.clearForm();
@@ -876,6 +877,7 @@ export default {
             if (this.isNull(this.form.IdReceta) || this.$refs.recetaFieldRef.searched) return;
             this.clearReceta();
             await this.$refs.recetaFieldRef.search()
+            this.loadRecetaAndPrescripcion()
         },
         async findPacienteExt() {
             if (this.isNull(this.form.DocIdentidadExt) && this.form.DocIdentidadExt.length != 8) return;
@@ -957,6 +959,13 @@ export default {
                 || this.form.errors.get(`Detalles.${idx}.Cantidad`)
                 || this.form.errors.get(`Detalles.${idx}.Precio`)
                 || this.form.errors.get(`Detalles.${idx}.Total`)
+        },
+
+        loadRecetaAndPrescripcion(){
+            if(this.IdEvolucion){
+                this.$refs.RecetaHistory.getData()
+                this.$refs.PrescripcionHistory.getData()
+            }
         },
     },
 }

@@ -13,11 +13,11 @@ use Modules\Common\Http\Resources\Seguridad\EmpleadoShowResource;
 use Modules\Common\Models\Empleado;
 use App\Services\JReport;
 use App\Services\ReniecService;
-use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Http\Resources\EmpleadoReniecResource;
+use App\SIGH\Models\Common\Auditoria;
 
 class EmpleadoController extends Controller
 {

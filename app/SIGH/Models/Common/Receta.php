@@ -129,6 +129,11 @@ class Receta extends ModelSIGH {
         return $this->hasOne(Orden::class, 'IdReceta', 'idReceta')->withDefault();
     }
 
+    public function comprobantePago()
+    {
+        return $this->hasOne(CajaComprobantePago::class, 'IdReceta', 'idReceta')->withDefault();
+    }
+
     public function tipoRecetaAtencion()
     {
         return $this->belongsTo(TipoRecetaAtencion::class, 'IdTipoRecetaAtencion', 'Id');
@@ -137,11 +142,6 @@ class Receta extends ModelSIGH {
     public function usuarioCrea()
     {
         return $this->belongsTo(Empleado::class, 'IdUsuarioCrea', 'IdEmpleado');
-    }
-
-    public function comprobantePago()
-    {
-        return $this->hasOne(CajaComprobantePago::class, 'IdReceta', 'idReceta')->withDefault();
     }
 
 }
