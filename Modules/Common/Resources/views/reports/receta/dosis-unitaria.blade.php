@@ -68,16 +68,13 @@
 
                     <div class="row mt-20">
                         <div class="col-xs-12 text-bold text-center">
-                            RECETA ÚNICA ESTANDARIZADA
-                        </div>
-                        <div class="col-xs-12 text-bold text-center">
-                            DOSIS UNITARIA
+                            PRESCRIPCIÓN MÉDICA
                         </div>
                         <div class="col-xs-12 text-bold text-center" >
                             <span class="receta-codigo" >N° {{ $receta->idReceta }}</span>
                         </div>
                         <div class="col-xs-12 text-bold text-center" style="margin-top: 10px;">
-                            <span class="title-indicaciones">INDICACIONES</span>
+                            <span class="title-indicaciones">ÓRDENES MÉDICAS</span>
                         </div>
                     </div>
 
@@ -136,10 +133,7 @@
 
                     <div class="row">
                         <div class="col-xs-12 text-bold text-center">
-                            RECETA ÚNICA ESTANDARIZADA
-                        </div>
-                        <div class="col-xs-12 text-bold text-center">
-                            DOSIS UNITARIA
+                            RECETA DOSIS UNITARIA
                         </div>
                         <div class="col-xs-12 text-bold text-center">
                             <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
