@@ -1,26 +1,27 @@
 <template>
     <div>
-        <v-btn rounded class="orange" dark small @click="open()">
-            <v-icon left>{{icon}}</v-icon>
+        <v-btn rounded class="orange" dark x-small @click="open()">
+            <v-icon small left>{{icon}}</v-icon>
             PAQUETES
         </v-btn>
-        <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-dialog v-model="dialog" width="850" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
             <v-card>
                 <v-card-title>
                     <v-icon left v-if="icon">{{icon}}</v-icon>
                     {{ title }} - {{puntosCarga.text}}
 
                     <v-spacer></v-spacer>
-                    <v-btn icon @click="close()">
+                    <v-btn dark fab x-small color="error" @click="close()">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </v-card-title>
-                <v-card-text class="pa-0">
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-3">
 
-                    <v-row no-gutters>
-                        <v-col cols="12" sm="6" class="px-3">
+                    <v-row dense>
+                        <v-col cols="12" sm="6">
                             <v-text-field dense filled rounded
-                                placeholder="Buscar"
+                                placeholder="Buscar" clearable
                                 v-model="search"
                                 append-icon="mdi-magnify"
                                 @keyup.enter="getData()"
@@ -28,7 +29,7 @@
                             ></v-text-field>
                         <error-message class="ml-4 mt-1" :message="this.form.errors.get('message')"></error-message>    
                         </v-col>
-                        <v-col cols="12" sm="6" class="px-3">
+                        <v-col cols="12" sm="6">
                             <v-select dense outlined clearable
                                 :items="diagnosticos"
                                 item-value="IdAtencionDiagnostico"
@@ -47,7 +48,7 @@
                                 :items="items"
                                 disable-filtering
                                 disable-pagination
-                                disable-sort
+                                disable-sort dense
                                 hide-default-footer
                                 :loading="loading"
 
@@ -55,7 +56,7 @@
 
                                 show-expand
                                 item-key="IdFactPaquete"
-                                class="custom-table"
+                                class="custom-table rounded elevation-2 mt-2 mb-2"
                             >
                                 <template v-slot:[`item.Total`]="{ item }" >
                                     {{ item.Total | decimal(2) }}
@@ -70,7 +71,7 @@
                                             disable-pagination
                                             disable-sort
                                             hide-default-footer
-                                            class="blue lighten-5 ma-2 custom-no-hover"
+                                            class="blue lighten-5 ma-2 custom-no-hover rounded elevation-2"
                                         >
                                             <template v-slot:[`item.SaldoFarm`]="{ item }" >
                                                 {{ item.SaldoFarm | decimal(0) }}
@@ -100,16 +101,16 @@
 
                             </v-data-table>
                         </v-col>
+                        <v-col cols="12">
+                            <v-pagination class="mx-auto"
+                                v-model="page"
+                                :length="pageCount"
+                                total-visible="7"
+                                @input="getData(false)"
+                            ></v-pagination>
+                        </v-col>
                     </v-row>
                 </v-card-text>
-                <v-card-actions>
-                <v-pagination class="mx-auto"
-                    v-model="page"
-                    :length="pageCount"
-                    total-visible="7"
-                    @input="getData(false)"
-                ></v-pagination>
-            </v-card-actions>
             </v-card>
         </v-dialog>
     </div>
@@ -139,10 +140,10 @@ export default {
             action: null,
             form : new Form({}),
             headers: [
-                { text: 'CODIGO', value: 'Codigo', },
-                { text: 'DESCRIPCION', value: 'Descripcion' },
+                { text: 'CÓDIGO', value: 'Codigo', },
+                { text: 'DESCRIPCIÓN', value: 'Descripcion' },
                 { text: 'TOTAL', value: 'Total', align: 'right'  },
-                { text: '', value: 'actions', width: '50', align: 'center'  }
+                { text: 'SELECT', value: 'actions', width: '50', align: 'center'  }
             ],
 
             diagnostico: null,
@@ -159,18 +160,18 @@ export default {
         detalleHeaders() {
             if(this.IdPuntoCarga==5) {
                 return [
-                    { value: 'Codigo', text: 'Codigo' },
-                    { value: 'Nombre', text: 'Descripcion' },
-                    { value: 'SaldoFarm', text: 'Stock Farm', align: 'right' },
-                    { value: 'StockGeneral', text: 'Stock General', align: 'right' },
-                    { value: 'Cantidad', text: 'Cantidad', align: 'right' },
+                    { value: 'Codigo', text: 'Código', align: 'center' },
+                    { value: 'Nombre', text: 'Descripción' },
+                    { value: 'SaldoFarm', text: 'Stock Farm', align: 'center' },
+                    { value: 'StockGeneral', text: 'Stock General', align: 'center' },
+                    { value: 'Cantidad', text: 'Cantidad', align: 'center' },
                     { value: 'Precio', text: 'Precio', align: 'right' },
                 ]
             }else {
                 return [
-                    { value: 'Codigo', text: 'Codigo' },
-                    { value: 'Nombre', text: 'Descripcion' },
-                    { value: 'Cantidad', text: 'Cantidad', align: 'right' },
+                    { value: 'Codigo', text: 'Código', align: 'center' },
+                    { value: 'Nombre', text: 'Descripción' },
+                    { value: 'Cantidad', text: 'Cantidad', align: 'center' },
                     { value: 'Precio', text: 'Precio', align: 'right' },
                 ]
             }

@@ -21,7 +21,8 @@ class EscalaAtencionDetalleResource extends JsonResource
 
             'IdSubescala' => $this->IdSubescala,
             'nombreSubescala' => $this->subescala->Descripcion ?? null,
-
+            'ColorPuntaje' =>$this->rangos->Color ?? null,
+            'Rango' =>$this->rangos->Descripcion ?? null,
             'Comentario' => $this->Comentario,
             'Puntaje' => $this->Puntaje,
 

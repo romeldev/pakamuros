@@ -6,6 +6,8 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaFarm;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\AnatoPatologia\Models\Informes;
+use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\Refcon\Models\Contrareferencia;
 use Modules\Reporte\Models\CatpreGenerator;
 
@@ -49,5 +51,15 @@ class ReporteController extends Controller
     public function solicitudHosp(HospSolicitud $solicitud)
     {
         return $solicitud->reporteSolicitudHospPdf();
+    }
+
+    
+    public function solicitudAnato(Solicitudes $solicitude)
+    {
+        return $solicitude->reporteSolicitudAnatoPdf();
+    }
+    public function informesAnato(Informes $informe)
+    {
+        return $informe->reporteInformeAnatoPdf();
     }
 }

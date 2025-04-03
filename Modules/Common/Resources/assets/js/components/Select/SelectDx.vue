@@ -33,7 +33,7 @@
             <v-pagination class="mx-auto" dense
                 v-model="page"
                 :length="pageCount"
-                total-visible="7"
+                total-visible="6"
                 @input="getData(false)"
             ></v-pagination>
         </template>

@@ -1,26 +1,32 @@
 <template>
-    <v-dialog v-model="showModal" persistent :max-width="dialogWidth">
+    <v-dialog v-model="showModal" persistent scrollable :fullscreen="$vuetify.breakpoint.smAndDown" :max-width="dialogWidth">
       <v-card>
         <v-card-title>
-          <h6>Buscar paciente</h6>
+          <v-icon left>mdi-account-search</v-icon>
+                Buscar paciente
+                <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
         </v-card-title>
-        <v-card-text class="pb-0">
-          <v-row>
-            <v-col cols="5" class="py-0">
+        <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-3">
+          <v-row dense>
+            <v-col cols="12" sm="4" md="4">
               <v-select
-                dense
-                filled
-                label="Tipo Busqueda Paciente"
+                dense outlined
+                label="Filtro"
                 v-model="tipBusSelecPac"
                 :items="tiposBusquedasPac"
                 item-value="id"
                 item-text="nombre"
+                hide-details="auto"
                 persistent-hint
-                class="pr-4"
               ></v-select>
             </v-col>
-            <v-col cols="5" class="py-0">
-              <v-text-field
+            <v-col cols="10" sm="5" md="5">
+              <v-text-field outlined dense clearable
+                label="Buscar" hide-details="auto"
                 ref="paciente_input_buscar"
                 :error-messages="errors.IdPaciente"
                 :rules="reglaNull"
@@ -28,58 +34,45 @@
                 v-on:keyup.enter="getRecordsByFilter(true)"
               ></v-text-field>
             </v-col>
-            <v-col cols="2">
-              <v-btn
-                color="primary"
-                block
-                dark
-                class="align-content-end"
-                @click="getRecordsByFilter(true)"
+            <v-col cols="2" md="2" sm="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getRecordsByFilter(true)"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+            <v-col cols="12">
+              <v-data-table
+                :headers="headers"
+                :items="items" dense
+                :loading="loading"
+                loading-text="Consultando pacientes..."
+                class="elevation-2 rounded mt-2 mb-2"
+                disable-pagination disable-sort
+                :hide-default-footer="true"
               >
-                <span class="fa fa-search"></span>
-              </v-btn>
+                <template v-slot:[`item.ApellidosNombres`]="{ item }">
+                  {{ item.ApellidosNombres | capitalize}}
+                </template>
+                <template v-slot:item.actions="{ item }">
+                  <v-btn style="width: 24px; height: 24px;" fab dark color="primary"
+                    @click="addPaciente(item)"
+                  >
+                    <v-icon small>mdi-plus</v-icon>
+                  </v-btn>
+                </template>
+              </v-data-table>
             </v-col>
-          </v-row>
-
-          <v-data-table
-            :headers="headers"
-            :items="items"
-            :loading="loading"
-            loading-text="Consultando pacientes..."
-            class="elevation-1"
-            disable-pagination
-            :hide-default-footer="true"
-          >
-            <template v-slot:[`item.ApellidosNombres`]="{ item }">
-              {{ item.ApellidosNombres | capitalize}}
-            </template>
-            <template v-slot:item.actions="{ item }">
-              <v-btn
-                color="primary"
-                fab
-                x-small
-                dark
-                @click="addPaciente(item)"
-              >
-                <v-icon>mdi-plus</v-icon>
-              </v-btn>
-            </template>
-          </v-data-table>
-          <v-row>
-            <v-col cols="4" sm="3">
+            <v-col cols="12" sm="2">
               <v-select
                 v-model="pagination.per_page"
-                :items="pageSizes"
-                label="Elementos por página"
+                :items="pageSizes" dense outlined
+                label="Ítems por página" hide-details="auto"
                 @change="handlePageSizeChange"
               ></v-select>
             </v-col>
 
-            <v-col cols="12" sm="9">
+            <v-col cols="12" sm="10">
               <v-pagination
                 v-model="pagination.current_page"
                 :length="pagination.last_page"
-                total-visible="7"
+                total-visible="6" hide-details="auto"
                 next-icon="mdi-menu-right"
                 prev-icon="mdi-menu-left"
                 @input="handlePageChange"
@@ -87,11 +80,12 @@
               ></v-pagination>
             </v-col>
           </v-row>
+
         </v-card-text>
-        <v-card-actions>
+        <!-- <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="blue darken-1" text @click="close()"> Cerrar</v-btn>
-        </v-card-actions>
+        </v-card-actions> -->
       </v-card>
     </v-dialog>
 </template>
@@ -101,7 +95,7 @@ export default {
   props: {
     apiResource: { type: String, default: "common" },
     metaService: { type: String, default: "getPacientes" },
-    dialogWidth: { type: String, default: "80rem" },
+    dialogWidth: { type: String, default: "60rem" },
   },
   data: () => ({
     page: 1,
@@ -122,10 +116,10 @@ export default {
   mounted() {
     // Combo
     this.tiposBusquedasPac = [
-      { id: "NroHistoriaClinica", nombre: "N° Archivo" },
-      { id: "NroDocumento", nombre: "N° Historia Clínica" },
+      { id: "NroHistoriaClinica", nombre: "N° Archivo", },
+      { id: "NroDocumento", nombre: "N° Historia Clínica", },
       { id: "ApeNom", nombre: "Apellidos y nombres" },
-      { id: "IdPaciente", nombre: "ID de Paciente" },
+      { id: "IdPaciente", nombre: "ID", },
     ];
 
     // Opcion seleccionada del combo
@@ -135,14 +129,13 @@ export default {
     this.headers = [
       {
         text: "Id",
-        align: "start",
-        sortable: false,
+        align: "center",
         value: "IdPaciente",
       },
       { text: "Apellidos y Nombres", value: "ApellidosNombres" },
-      { text: "N° Historia Clínica", value: "NroDocumento" },
-      { text: "N° Archivo", value: "NroHistoriaClinica" },
-      { text: "", value: "actions", sortable: false, width: "5rem"},
+      { text: "N° Historia Clínica", value: "NroDocumento", align: 'center' },
+      { text: "N° Archivo", value: "NroHistoriaClinica", align: 'center' },
+      { text: "Acciones", value: "actions", width: "5rem", align: 'center'},
     ];
 
     this.footerProps = {

@@ -471,6 +471,9 @@ class Evolucion extends ModelBase {
 
         $deleted = $this->delete();
 
+        // ELIMINA FUNCIONES BIOLÓGICAS
+        $this->evolucionFuncionBiologica()->delete();
+
         return [
             'status' => true,
             'message' => 'Evolucion eliminada'
