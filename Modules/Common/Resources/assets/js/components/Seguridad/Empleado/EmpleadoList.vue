@@ -61,7 +61,7 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col>
-                <v-col cols="5" sm="4" md="2" class="mt-n3">
+                <v-col cols="auto" class="mt-n3 mr-2">
                     <v-switch dense inset
                         class="custom-checkbox"
                         true-value="1"

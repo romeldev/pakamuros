@@ -5,23 +5,24 @@
         persistent
     >
         <v-card>
-            <v-card-title class="pb-0">
+            <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text>
-                <v-tabs v-model="tab">
-                  <v-tab>Registro</v-tab>
-                  <v-tab  v-if="condicionMuerto">Diagnósticos de muerte fetal</v-tab>
+                <v-tabs v-model="tab" fixed-tabs active-class="active-tab">
+                  <v-tab class="rounded-tab-top">Registro</v-tab>
+                  <v-tab class="rounded-tab-top" v-if="condicionMuerto">Diagnósticos de muerte fetal</v-tab>
               </v-tabs>
               <v-tabs-items v-model="tab">
                 <v-tab-item>
-                <v-row class="px-2 py-4">
-                    <v-col cols="12" md="3" class="pr-0">
+                <v-row class="pt-3">
+                    <v-col cols="12" md="3">
                         <v-select
                             :items="meta.TipoCondicionRN"
                             v-model="form.IdCondicionRN"
@@ -33,7 +34,7 @@
                             :loading="loadingMeta"
                         ></v-select>
                     </v-col>
-                    <v-col cols="12" md="3" class="pr-0">
+                    <v-col cols="12" md="3">
                         <v-select
                             :items="meta.TiposSexo"
                             v-model="form.IdTipoSexo"
@@ -44,7 +45,7 @@
                             hide-details="auto"
                         ></v-select>
                     </v-col>
-                    <v-col cols="12" md="2" class="pr-0">
+                    <v-col cols="12" md="2">
                         <v-text-field
                             v-model="form.Peso"
                             label="Peso (gr.)"
@@ -54,7 +55,7 @@
                             hide-details="auto"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2" class="pr-0">
+                    <v-col cols="12" md="2">
                         <v-text-field
                             v-model="form.Talla"
                             label="Talla (cm.)"
@@ -75,7 +76,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- Fecha -->
-                    <v-col cols="12" md="4" class="pr-0">
+                    <v-col cols="12" md="4">
                         <v-text-field dense outlined
                             type="datetime-local"
                             label="Fecha Nac."
@@ -85,7 +86,7 @@
                             :error-messages="form.errors.get('FechaNacimiento')"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2" class="pr-0">
+                    <v-col cols="12" md="2">
                         <v-text-field dense outlined
                             label="Apgar 1"
                             v-model="form.apgar_1"
@@ -94,7 +95,7 @@
                             :error-messages="form.errors.get('apgar_1')"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2" class="pr-0">
+                    <v-col cols="12" md="2">
                         <v-text-field dense outlined
                             label="Apgar 5"
                             v-model="form.apgar_5"
@@ -103,7 +104,7 @@
                             :error-messages="form.errors.get('apgar_5')"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2" class="pr-0">
+                    <v-col cols="12" md="2">
                         <v-text-field dense outlined
                             label="N° Orden en Parto"
                             v-model="form.NroOrdenHijoEnParto"
@@ -121,7 +122,7 @@
                             :error-messages="form.errors.get('NroOrdenHijo')"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="4" class="pr-0">
+                    <v-col cols="12" md="4">
                         <v-text-field dense outlined
                             type="datetime-local"
                             label="Fecha Clamplaje"
@@ -131,7 +132,7 @@
                             :error-messages="form.errors.get('ClamplajeFecha')"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="3" class="pb-0 pr-0" >
+                    <v-col cols="12" md="3">
                         <v-select
                             :items="meta.TiposDocIdentidad"
                             v-model="form.IdDocIndentidad"
@@ -142,7 +143,7 @@
                             hide-details="auto"
                         ></v-select>
                     </v-col>
-                    <v-col cols="12" md="3" class="pb-0 pr-0">
+                    <v-col cols="12" md="3">
                         <v-text-field dense outlined
                             label="Nro Documento"
                             v-model="form.docIdentidad"
@@ -152,7 +153,7 @@
                         ></v-text-field>
                     </v-col>
                     
-                    <v-col cols="12" md="2" class="pb-0 pr-0">
+                    <v-col cols="12" md="2">
                         <div class="d-flex justify-space-between">
                             <v-btn color="primary" @click="onSubmit()" :loading="saving" class="mr-1" :disabled="action =='show' || tieneAlta">
                                 <v-icon v-if="action=='create'" >mdi-plus</v-icon>
@@ -440,6 +441,26 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+/* Color de la pestaña activa */
+.active-tab {
+    background-color: #2469a6 !important;  /* Azul primario (puedes cambiarlo) */
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+}
 
+/* Color de las pestañas inactivas */
+.custom-tab {
+    color: #757575 !important;  /* Gris estándar */
+}
+
+/* Barra inferior de la pestaña activa */
+.v-tabs-slider {
+    background-color: #b2e2ff !important;  /* Coincide con active-tab */
+}
+.rounded-tab-top {
+  border-top-left-radius: 5px !important;
+  border-top-right-radius: 5px !important;
+  /* margin: 0 2px !important; Espaciado entre pestañas */
+}
 </style>

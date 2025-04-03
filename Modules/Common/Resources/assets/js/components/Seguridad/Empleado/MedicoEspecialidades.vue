@@ -6,7 +6,7 @@
                     <v-autocomplete dense outlined
                         class="custom-autocomplete"
                         ref="autocomplete"
-                        :items="departamentos"
+                        :items="departamentosSort"
                         item-value="IdDepartamento"
                         item-text="Nombre"
                         label="Departamento"
@@ -80,7 +80,12 @@ export default {
     computed: {
         especialidades() {
             return this.formItem.Departamento?.especialidades || []
-        }
+        },
+        departamentosSort() {
+        return [...this.departamentos].sort((a, b) => 
+            a.Nombre.localeCompare(b.Nombre, 'es', { sensitivity: 'base' }) // Ordena ignorando mayúsculas/minúsculas y acentos
+        );
+    },
     },
 
     methods: {
@@ -112,6 +117,9 @@ export default {
             })
 
             this.formItem.Especialidad = null
+            
+            // Ordena alfabéticamente (A-Z)
+            this.form.Medico.Especialidades.sort((a, b) => a.Descripcion.localeCompare(b.Descripcion));
             this.$refs.autocomplete2.reset()
         },
     }

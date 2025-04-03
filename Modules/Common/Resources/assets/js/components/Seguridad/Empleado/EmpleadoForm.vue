@@ -246,9 +246,14 @@
                     </v-col>
                     <!-- Password -->
                     <v-col cols="12" sm="6">
-                        <v-text-field dense outlined
+                        <v-text-field
+                            dense
+                            outlined
                             label="Contraseña"
                             v-model="form.Password"
+                            :type="showPassword ? 'text' : 'password'"
+                            :append-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
+                            @click:append="showPassword = !showPassword"
                             hide-details="auto"
                             :error="form.errors.has('Password')"
                             :error-messages="form.errors.get('Password')"
@@ -372,6 +377,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            showPassword: false, // Inicialmente oculta
 
             form: new Form({
                 IdEmpleado: null,

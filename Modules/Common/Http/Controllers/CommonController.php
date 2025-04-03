@@ -434,7 +434,7 @@ class CommonController extends Controller
         $meta['tiposDestacados'] = TipoDestacado::displaySelect();
         $meta['tiposSexo'] = TipoSexoMaestro::displaySelect();
 
-        $meta['areas'] = EmpleadoLugarTrabajo::areas();
+        $meta['areas'] = EmpleadoLugarTrabajo::areas()->sortBy('Descripcion')->values();
         $meta['paises'] = Pais::orderBy('Nombre')->displaySelect();
         $meta['roles'] = Rol::where('Estado', true)->orderBy('Nombre')->displaySelect();
         $meta['cargos'] = TipoCargo::orderBy('Cargo')->displaySelect();
@@ -442,7 +442,7 @@ class CommonController extends Controller
             ->with(['Especialidades' => function ($query) {
                 $query->orderBy('Nombre');
             }])
-            ->orderBy('IdDepartamento')
+            ->orderBy('Nombre')
             ->get();
 
         $meta['catalogoEspecialidades'] = CatalogoEspecialidad::orderBy('Descripcion')->displaySelect();

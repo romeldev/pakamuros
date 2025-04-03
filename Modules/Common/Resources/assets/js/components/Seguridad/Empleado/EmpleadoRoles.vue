@@ -90,7 +90,9 @@ export default {
                 IdRol: item.Rol.value,
                 Descripcion: item.Rol.text,
             })
-
+            // Ordena alfabéticamente (A-Z)
+            this.form.Roles.sort((a, b) => a.Descripcion.localeCompare(b.Descripcion));
+            
             this.resetItemForm()
         },
     }

@@ -81,9 +81,9 @@
                     ></v-text-field>
                 </v-col>
                 <!-- SoloSinEgreso -->
-                <v-col cols="6" sm="4" md="2">
+                <v-col cols="auto">
                     <v-checkbox dense inset
-                        class="custom-checkbox mt-1"
+                        class="custom-checkbox mt-1 mr-2"
                         true-value="1"
                         false-value="0"
                         label="SOLO SIN ALTA"
