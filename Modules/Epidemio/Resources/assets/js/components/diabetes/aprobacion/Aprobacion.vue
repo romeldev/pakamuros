@@ -2,10 +2,10 @@
     <v-card outlined>
         <v-card-text>
             <v-row dense>
-                <v-col cols="6">
+                <v-col cols="12" sm="6">
                     <v-row dense>
                         <v-col cols="12">
-                            <v-autocomplete label="MEDICO TRATANTE" hide-details="auto" v-model="data.IdMedicoTratante"
+                            <v-autocomplete label="MÉDICO TRATANTE" hide-details="auto" v-model="data.IdMedicoTratante"
                                 :items="medicos" @change="changeMedico()"
                                 :error-messages="errors.get('IdMedicoTratante')" :readonly="readonly || busy" dense
                                 outlined />
@@ -15,15 +15,15 @@
                                 v-mask="'###############'" :error-messages="errors.get('CmpMedicoTratante')"
                                 :readonly="readonly || busy" dense outlined />
                         </v-col>
-                        <v-col cols="12">
-                            <v-switch class="ml-4 fix-switch" v-model="data.PuedeEnviar" inset color="success"
+                        <v-col cols="auto">
+                            <v-switch class="ml-2 mt-0" hide-details="auto" v-model="data.PuedeEnviar" dense inset color="success"
                                 :label="data.PuedeEnviar ? 'PUEDE ENVIAR A CDC' : 'NO ENVIAR'">
                             </v-switch>
                         </v-col>
                     </v-row>
                 </v-col>
 
-                <v-col cols="6">
+                <v-col cols="12" sm="6">
                     <v-row dense>
                         <v-col cols="12">
                             <v-autocomplete label="PROFESIONAL COMPLETO LA FICHA" hide-details="auto"
@@ -57,7 +57,7 @@
                 CONSULTAR DATOS DE CUENTA
             </v-btn>
             <v-spacer></v-spacer>
-            <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly || busy">
+            <v-btn color="purple" dark @click="onSave" :loading="busy" :disabled="readonly || busy">
                 Guardar
             </v-btn>
         </v-card-actions>

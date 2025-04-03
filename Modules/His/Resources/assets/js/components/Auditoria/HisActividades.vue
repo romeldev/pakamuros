@@ -40,17 +40,17 @@
                 </template>
 
                 <template v-slot:[`item.Lab1`]="{ item, index }" >
-                    {{ (item.Lab1?.Codigo == LAB_NUMERIC && item.Lab1.Estado == '1' )  ? item.LabsNumericos[0] : item.Lab1.Valor}}
+                    {{ (item.Lab1?.Codigo == LAB_NUMERIC && item.Lab1?.Estado == '1' )  ? item.LabsNumericos[0] : item.Lab1?.Valor}}
                     <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.Lab1`)"></error-message>
                 </template>
 
                 <template v-slot:[`item.Lab2`]="{ item, index }" >
-                    {{ (item.Lab2?.Codigo == LAB_NUMERIC && item.Lab2.Estado == '1')  ? item.LabsNumericos[1] : item.Lab2.Valor}}
+                    {{ (item.Lab2?.Codigo == LAB_NUMERIC && item.Lab2?.Estado == '1')  ? item.LabsNumericos[1] : item.Lab2?.Valor}}
                     <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.Lab2`)"></error-message>
                 </template>
 
                 <template v-slot:[`item.Lab3`]="{ item, index }" >
-                    {{ (item.Lab3?.Codigo == LAB_NUMERIC && item.Lab3.Estado == '1')  ? item.LabsNumericos[2] : item.Lab3.Valor}}
+                    {{ (item.Lab3?.Codigo == LAB_NUMERIC && item.Lab3?.Estado == '1')  ? item.LabsNumericos[2] : item.Lab3?.Valor}}
                     <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.Lab3`)"></error-message>
                 </template>
 

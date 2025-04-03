@@ -1,118 +1,123 @@
 <template>
-    <v-card outlined class="mt-5">
-        <v-card-title>
-            FORMATERÍA
+    <v-row>
+        <v-col cols="12">
+            <v-card outlined>
+            <v-card-title>
+                <v-icon left>mdi-file-multiple</v-icon>
+                <b>FORMATERÍA</b>
+                <v-btn class="indigo ml-3" rounded dark small @click="onPrint()" :loading="printing">
+                    <v-icon left small>mdi-printer</v-icon>
+                    IMPRIMIR
+                </v-btn>
 
-            <v-btn class="indigo ml-3" rounded dark small @click="onPrint()" :loading="printing">
-                <v-icon left small>mdi-printer</v-icon>
-                IMPRIMIR
-            </v-btn>
+                <v-spacer></v-spacer>
 
-            <v-spacer></v-spacer>
+                <v-btn color="info" rounded small
+                    @click="openFua()"
+                    v-if="atencion.IdFua"
+                >
+                    <v-icon left>mdi-grid</v-icon> FUA
+                </v-btn>
 
-            <v-btn color="info" rounded small
-                @click="openFua()"
-                v-if="atencion.IdFua"
-            >
-                <v-icon left>mdi-grid</v-icon> FUA
-            </v-btn>
+                <v-menu offset-y v-if="atencion.IdFua">
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn icon small v-bind="attrs" v-on="on"
+                            :loading="synchronizingFua"
+                            title="Sincronizar FUA"
+                            :disabled="!ateCeEditable"
+                        >
+                            <v-icon>mdi-update</v-icon>
+                        </v-btn>
+                    </template>
+                    <v-list dense class="py-0">
+                        <v-list-item @click="onSyncFua(atencion.IdFua, 'diagnosticos')">
+                            <v-list-item-title>
+                                Diágnosticos
+                            </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="onSyncFua(atencion.IdFua, 'farmacia')">
+                            <v-list-item-title>
+                                Farmacia
+                            </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="onSyncFua(atencion.IdFua, 'procedimientos')">
+                            <v-list-item-title>
+                                Procedimientos
+                            </v-list-item-title>
+                        </v-list-item>
+                    </v-list>
+                </v-menu>
 
-            <v-menu offset-y v-if="atencion.IdFua">
-                <template v-slot:activator="{ on, attrs }">
-                    <v-btn icon small v-bind="attrs" v-on="on"
-                        :loading="synchronizingFua"
-                        title="Sincronizar FUA"
-                        :disabled="!ateCeEditable"
-                    >
-                        <v-icon>mdi-update</v-icon>
-                    </v-btn>
-                </template>
-                <v-list dense class="py-0">
-                    <v-list-item @click="onSyncFua(atencion.IdFua, 'diagnosticos')">
-                        <v-list-item-title>
-                            Diágnosticos
-                        </v-list-item-title>
-                    </v-list-item>
-                    <v-list-item @click="onSyncFua(atencion.IdFua, 'farmacia')">
-                        <v-list-item-title>
-                            Farmacia
-                        </v-list-item-title>
-                    </v-list-item>
-                    <v-list-item @click="onSyncFua(atencion.IdFua, 'procedimientos')">
-                        <v-list-item-title>
-                            Procedimientos
-                        </v-list-item-title>
-                    </v-list-item>
-                </v-list>
-            </v-menu>
+            </v-card-title>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text>
+                <v-row>
+                    <v-col cols="12" sm="6">
+                        <v-autocomplete dense outlined clearable :items="printers" label="Impresora de Oficio"
+                            v-model="form.IdPrinterOficio" hide-details="auto" :error="form.errors.has('IdPrinterOficio')"
+                            :error-messages="form.errors.get('IdPrinterOficio')">
+                            <template v-slot:item="{ item }">
+                                <v-list-item-content>
+                                    <v-list-item-title>{{ item.Nombre }}</v-list-item-title>
+                                    <v-list-item-subtitle>{{ item.Conexion }}</v-list-item-subtitle>
+                                </v-list-item-content>
 
-        </v-card-title>
-        <v-card-text>
-            <v-row>
-                <v-col cols="12" sm="6">
-                    <v-autocomplete dense outlined :items="printers" label="Impresora de Oficio"
-                        v-model="form.IdPrinterOficio" hide-details="auto" :error="form.errors.has('IdPrinterOficio')"
-                        :error-messages="form.errors.get('IdPrinterOficio')">
-                        <template v-slot:item="{ item }">
-                            <v-list-item-content>
-                                <v-list-item-title>{{ item.Nombre }}</v-list-item-title>
-                                <v-list-item-subtitle>{{ item.Conexion }}</v-list-item-subtitle>
-                            </v-list-item-content>
+                                <v-list-item-action>
+                                    <v-chip x-small :color="item.Online ? 'success' : 'error'">
+                                        {{ item.OnlineStatus }}
+                                    </v-chip>
+                                </v-list-item-action>
+                            </template>
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-autocomplete dense outlined clearable :items="printers" label="Impresora de Tiket"
+                            v-model="form.IdPrinterTicket" hide-details="auto" :error="form.errors.has('IdPrinterTicket')"
+                            :error-messages="form.errors.get('IdPrinterTicket')">
+                            <template v-slot:item="{ item }">
+                                <v-list-item-content>
+                                    <v-list-item-title>{{ item.Nombre }}</v-list-item-title>
+                                    <v-list-item-subtitle>{{ item.Conexion }}</v-list-item-subtitle>
+                                </v-list-item-content>
 
-                            <v-list-item-action>
-                                <v-chip x-small :color="item.Online ? 'success' : 'error'">
-                                    {{ item.OnlineStatus }}
-                                </v-chip>
-                            </v-list-item-action>
-                        </template>
-                    </v-autocomplete>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-autocomplete dense outlined :items="printers" label="Impresora de Tiket"
-                        v-model="form.IdPrinterTicket" hide-details="auto" :error="form.errors.has('IdPrinterTicket')"
-                        :error-messages="form.errors.get('IdPrinterTicket')">
-                        <template v-slot:item="{ item }">
-                            <v-list-item-content>
-                                <v-list-item-title>{{ item.Nombre }}</v-list-item-title>
-                                <v-list-item-subtitle>{{ item.Conexion }}</v-list-item-subtitle>
-                            </v-list-item-content>
+                                <v-list-item-action>
+                                    <v-chip x-small :color="item.Online ? 'success' : 'error'">
+                                        {{ item.OnlineStatus }}
+                                    </v-chip>
+                                </v-list-item-action>
+                            </template>
+                        </v-autocomplete>
+                    </v-col>
 
-                            <v-list-item-action>
-                                <v-chip x-small :color="item.Online ? 'success' : 'error'">
-                                    {{ item.OnlineStatus }}
-                                </v-chip>
-                            </v-list-item-action>
-                        </template>
-                    </v-autocomplete>
-                </v-col>
+                    <v-col cols="12">
+                        <v-treeview :open="openLevel" v-model="form.Reportes" :items="reports" outlined class="elevation-2 rounded"
+                            :selection-type="selectionType" selectable :open-all="true" open-on-click return-object>
+                            <template v-slot:prepend="{ item }">
+                                <v-icon v-if="item.error" color="error" :title="item.error">
+                                    mdi-alert-octagram
+                                </v-icon>
+                                <v-icon v-if="item.success" color="success">
+                                    mdi-check
+                                </v-icon>
+                            </template>
+                            <template v-slot:append="{ item }">
+                                <v-icon v-if="item.error" color="error" title="DOWNLOAD FILE" @click="openNewTab(item)">
+                                    mdi-file-pdf-box
+                                </v-icon>
+                            </template>
+                        </v-treeview>
 
-                <v-col cols="12">
-                    <v-treeview :open="openLevel" v-model="form.Reportes" :items="reports"
-                        :selection-type="selectionType" selectable :open-all="true" open-on-click return-object>
-                        <template v-slot:prepend="{ item }">
-                            <v-icon v-if="item.error" color="error" :title="item.error">
-                                mdi-alert-octagram
-                            </v-icon>
-                            <v-icon v-if="item.success" color="success">
-                                mdi-check
-                            </v-icon>
-                        </template>
-                        <template v-slot:append="{ item }">
-                            <v-icon v-if="item.error" color="error" title="DOWNLOAD FILE" @click="openNewTab(item)">
-                                mdi-file-pdf-box
-                            </v-icon>
-                        </template>
-                    </v-treeview>
+                        <ErrorMessage v-if="form.errors.has('Reportes')" :message="form.errors.get('Reportes')" />
+                    </v-col>
 
-                    <ErrorMessage v-if="form.errors.has('Reportes')" :message="form.errors.get('Reportes')" />
-                </v-col>
-
-                <!-- <v-col cols="12">
-                    <pre>{{ form.Reportes }}</pre>
-                </v-col> -->
-            </v-row>
-        </v-card-text>
-    </v-card>
+                    <!-- <v-col cols="12">
+                        <pre>{{ form.Reportes }}</pre>
+                    </v-col> -->
+                </v-row>
+            </v-card-text>
+        </v-card>
+        </v-col>
+    </v-row>
 </template>
 
 <script>

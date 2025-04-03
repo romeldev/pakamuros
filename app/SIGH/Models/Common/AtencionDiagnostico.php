@@ -46,7 +46,23 @@ class AtencionDiagnostico extends ModelSIGH {
         'GrupoHIS' => 0,
         'SubGrupoHIS' => 0,
     ];
+    // Método para obtener los diagnósticos en formato DisplaySelect
+    public function scopeDisplaySelect($builder, $idAtencion = null)
+    {
+        // Filtrar por IdAtencion si se proporciona
+        if ($idAtencion) {
+            $builder->where('IdAtencion', $idAtencion);
+        }
 
+        return $builder->get()->transform(function ($item) {
+            // Concatenar CodigoCIE10 y Descripcion
+            $text = $item->diagnostico->CodigoCIE10 . ' - ' . $item->diagnostico->Descripcion ?? 'Sin descripción';
+            return [
+                'value' => $item->IdDiagnostico,
+                'text'  => $text, // Usar la descripción del diagnóstico
+            ];
+        });
+    }
     public function getIdOrdenAttribute()
     {
         return $this->idordenDx;

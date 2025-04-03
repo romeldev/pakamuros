@@ -8,6 +8,11 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Routing\Controller;
 use Modules\CentroQuirurgico\Http\Resources\AtencionPCQXResource;
 
+use App\SIGH\Models\Common\Atencion as AtencionCommon; // se agrego
+use Modules\ArchivoClinico\Http\Resources\AtencionShowResource; // se agrego
+
+
+
 class AtencionController extends Controller
 {
     public function show($id)
@@ -30,4 +35,41 @@ class AtencionController extends Controller
 
         return new AtencionPCQXResource($atencion);
     }
+    public function atencion(AtencionCommon $atencion)
+    {
+        $atencion->load([
+            'Estancias',
+            'Estancias.Servicio',
+            'Estancias.Diagnostico',
+            'Estancias.MedicoRecibe.Empleado',
+            'Estancias.MedicoEnvia.Empleado',
+            'Estancias.Cama',
+            'Estancias.Cama.ServicioPropietario',
+            'Estancias.Cama.ServicioUbicacionActual',
+            'Estancias.Cama.TipoCama',
+            'Estancias.Cama.EstadoCama',
+
+            'AtencionDiagnosticos',
+            'AtencionDiagnosticos.Diagnostico',
+            'AtencionDiagnosticos.SubClasificacionDx',
+            'AtencionDiagnosticos.OrdenDx',
+
+            'RecetasFarm',
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
+
+            'RecetasServ',
+            'RecetasServ.OrdenLab',
+            'RecetasServ.Estado',
+            'RecetasServ.PuntoCarga',
+            'RecetasServ.Detalles.Item',
+
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+            'atencionInterconsultas',
+        ]);
+        auditSIGH($atencion, 'C');
+        return new AtencionShowResource($atencion);
+    }
+
 }

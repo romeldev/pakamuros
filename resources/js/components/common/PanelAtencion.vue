@@ -31,7 +31,7 @@
                 </v-row>
             </slot>
         </v-card-subtitle>
-        <v-card-text class="pt-3 px-0">
+        <v-card-text class="pt-3">
             <slot name="body">
                 <router-view />
             </slot>

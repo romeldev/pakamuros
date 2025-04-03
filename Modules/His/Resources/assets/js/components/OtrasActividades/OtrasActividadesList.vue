@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon size="20" left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small color="primary" class="ml-3" 
+            <v-btn small color="primary" class="ml-1" 
                 icon
                 @click="clickCrud('create', null, null)"
                 v-if="!readMode /*&& Diagnosticos.length == 0*/"
@@ -52,22 +52,22 @@
                         </template>
                         <v-list dense>
                             <v-list-item @click="clickCrud('show', item, index )">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-eye</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-pencil</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon color="error">mdi-delete</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -94,12 +94,12 @@ export default {
             apiResource:  '/his/otra-actividad',
 
             headers: [
-                { text: 'Código', value: 'Codigo' },
+                { text: 'Código', value: 'Codigo', align: 'center' },
                 { text: 'Actividad', value: 'Actividad' },
-                { text: 'Tipo Dx', value: 'SubClasificacionDx' },
-                { text: 'Lab 1', value: 'HisLab' },
-                { text: 'Lab 2', value: 'HisLab2' },
-                { text: 'Lab 3', value: 'HisLab3' },
+                { text: 'Tipo Dx', value: 'SubClasificacionDx', align: 'center' },
+                { text: 'Lab 1', value: 'HisLab', align: 'center' },
+                { text: 'Lab 2', value: 'HisLab2', align: 'center' },
+                { text: 'Lab 3', value: 'HisLab3', align: 'center' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 

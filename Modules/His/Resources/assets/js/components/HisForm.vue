@@ -12,18 +12,16 @@
         {{ title }}
         <v-chip
           v-if="this.form.errors.has('message')"
-          class="ma-2"
-          color="orange"
-          text-color="white"
-          small
+          class="ml-2" color="orange" text-color="white" small
           >
           {{ this.form.errors.get('message')}}
         </v-chip>
         <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
+        <v-btn dark fab x-small color="error" @click="close()">
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
+      <v-divider class="ma-0 mb-2"></v-divider>
       <v-card-text class="pt-3" ref="form">        
         <v-row :loading="loading">
           <table style="width: 100%;margin: 10px;" border="1" v-if="item" >

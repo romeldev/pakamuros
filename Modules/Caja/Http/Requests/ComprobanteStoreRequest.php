@@ -79,7 +79,7 @@ class  ComprobanteStoreRequest extends FormRequest
         $validator->after(function ($validator) {
             $this->validateIdenDoc($validator);
             $IdReceta = $this->input('IdReceta');
-            // dd($IdReceta);
+            $IdOrdenPago = $this->input('IdOrdenPago');
             if (isset($IdReceta)) {
                 $receta = Receta::find($IdReceta);
                 if (!$receta) {
@@ -92,6 +92,8 @@ class  ComprobanteStoreRequest extends FormRequest
                 if ($receta->IdPuntoCarga != 5) {
                     $this->validateServicios($validator);
                 }
+            }elseif(isset($IdOrdenPago)){
+
             }
         });
     }
