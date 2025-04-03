@@ -36,47 +36,7 @@
 
                             <!-- LABS -->
                             <LabForm :meta="meta" :form="form" />
-                            <!--v-col cols="12" sm="5">
-                                <v-autocomplete dense outlined clearable
-                                    :items="meta.hisLab"
-                                    label="Lab 1"
-                                    v-model="form.IdHisLab"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdHisLab')"
-                                    :error-messages="form.errors.get('IdHisLab')"
-                                    :readonly="readonly"
-                                    :clearable="clearable"
-                                >
-                                </v-autocomplete>
-                            </v-col>
 
-                            <v-col cols="12" sm="5">
-                                <v-autocomplete dense outlined clearable
-                                    :items="meta.hisLab"
-                                    label="Lab 2"
-                                    v-model="form.IdHisLab2"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdHisLab2')"
-                                    :error-messages="form.errors.get('IdHisLab2')"
-                                    :readonly="readonly"
-                                    :clearable="clearable"
-                                >
-                                </v-autocomplete>
-                            </v-col>
-
-                            <v-col cols="12" sm="5">
-                                <v-autocomplete dense outlined clearable
-                                    :items="meta.hisLab"
-                                    label="Lab 3"
-                                    v-model="form.IdHisLab3"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdHisLab3')"
-                                    :error-messages="form.errors.get('IdHisLab3')"
-                                    :readonly="readonly"
-                                    :clearable="clearable"
-                                >
-                                </v-autocomplete>
-                            </v-col-->
                         </v-row>
                     </v-col>
                 </v-row>
