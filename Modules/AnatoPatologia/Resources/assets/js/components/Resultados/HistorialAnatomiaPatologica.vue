@@ -1,6 +1,6 @@
 <template>
     <div>
-        <v-btn icon small @click="open()" title="VER SOLICITUDES E INFORMES">
+        <v-btn class="hover-underline" icon @click="open()" title="HISTORIAL DE ANATOMÍA PATOLÓGICA">
             <v-icon size="26" color="white">mdi-microscope</v-icon>
         </v-btn>
 
@@ -9,10 +9,10 @@
                 <v-card-title>
                     <v-icon left v-if="icon">{{icon}}</v-icon>
                     {{ title }}<!-- - {{ Atencion.IdAtencion }} -->
-                     <v-chip v-if="paciente.EsPediatricoEscala || paciente.EsAdultoEscala"
+                     <!-- <v-chip v-if="paciente.EsPediatricoEscala || paciente.EsAdultoEscala"
                         class="ma-2" small color="cyan" text-color="white" >
-                        <!-- {{ paciente.EsPediatricoEscala ? 'Paciente Pediátrico' : 'Paciente Adulto' }}--> {{ paciente.ApellidosNombres }} ({{ paciente.edadEscalaTexto }}) 
-                    </v-chip> 
+                        <-- {{ paciente.EsPediatricoEscala ? 'Paciente Pediátrico' : 'Paciente Adulto' }}-- {{ paciente.ApellidosNombres }} ({{ paciente.edadEscalaTexto }}) 
+                    </v-chip>  -->
                     <v-spacer></v-spacer>
                     <v-btn dark fab x-small absolute right color="error" style="right: 20px;top: 16px;" @click="dialog = false">
                         <v-icon>mdi-close</v-icon>
@@ -71,7 +71,7 @@
                         </v-timeline-item>
                     </v-timeline>
 
-                    <v-alert v-else type="info" class="mt-4">
+                    <v-alert v-else type="error" class="mt-6">
                         No hay datos de historial disponibles.
                     </v-alert>
                 </v-card-text>
@@ -91,7 +91,7 @@ export default {
     data() {
         return {
             icon: 'mdi-ruler',
-            title: 'HISTORIAL DE S/R',
+            title: 'HISTORIAL DE ANATOMÍA PATOLÓGICA',
 
             dialog: false,
             saving: false,
@@ -230,5 +230,11 @@ export default {
 
     .v-expansion-panel-header {
     font-weight: bold; /* Negrita para el encabezado del panel */
+    }
+    .hover-underline:hover {
+        text-decoration: underline;
+        text-decoration-color: #f0f8ff;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
     }
 </style>

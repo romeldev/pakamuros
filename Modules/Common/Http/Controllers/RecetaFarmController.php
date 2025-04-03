@@ -118,10 +118,16 @@ class RecetaFarmController extends Controller
     public function prescripcion(Request $request, RecetaFarm $recetaFarm)
     {
         $receta = $recetaFarm;
-        //dd($receta->IdTipoRecetaAtencion);
-        $esSolicitud = $receta->IdTipoRecetaAtencion == Receta::RECETA_SOLICITUD_DISPOSITIVOS;
-        $view = view($esSolicitud ? 'common::reports.receta.solicitud-dispositivos-medicos' : 
-                                    'common::reports.receta.medicamentos', compact('receta'))->render();
+
+        $template = 'common::reports.receta.medicamentos';
+
+        if($receta->IdTipoRecetaAtencion == Receta::RECETA_SOLICITUD_DISPOSITIVOS) 
+            $template = 'common::reports.receta.solicitud-dispositivos-medicos';
+        
+        if($receta->IdTipoRecetaAtencion == Receta::RECETA_DOSIS_UNITARIA) 
+            $template = 'common::reports.receta.dosis-unitaria';
+
+        $view = view($template, compact('receta'))->render();
 
         if($request->format=='html'){
             return $view;
@@ -132,7 +138,7 @@ class RecetaFarmController extends Controller
             'margin-top' => 5,
             'margin-left' => 5,
             'margin-right' => 5,
-            'page-size' => $esSolicitud ? 'A5' : 'A4'
+            'page-size' => $receta->IdTipoRecetaAtencion == Receta::RECETA_SOLICITUD_DISPOSITIVOS ? 'A5' : 'A4'
         ]);
 
         return $pdf->inline();

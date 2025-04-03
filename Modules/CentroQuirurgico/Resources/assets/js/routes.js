@@ -42,6 +42,7 @@ export default [
                 path: "cirujano",
                 name: "cqx.atencion.cirujano",
                 component: require('./views/atencion/cirujano.vue').default,
+                props: true
             },
             {
                 path: "enfermeria",

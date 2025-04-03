@@ -41,7 +41,9 @@ class SOPSolicitud extends Model
         'factor_rh',
         'observacion',
         'consecuencias_no_trat',
-        'estado_id'
+        'estado_id',
+        'EstadoProgramacion',
+        'MotivoDenegado'
         // 'complicaciones',
     ];
 
@@ -65,6 +67,8 @@ class SOPSolicitud extends Model
         'hemoglobina'       => 'object',
         'grupo_sanguineo'   => 'object',
         'factor_rh'         => 'object',
+        'EstadoProgramacion' => 'integer',
+
     ];
 
     public function getTipoCirugiaAttribute()
@@ -157,6 +161,7 @@ class SOPSolicitud extends Model
         return $this->belongsToMany(Diagnostico::class, $database . '.dbo.cqx_diagnostico_solicitud_sala_operacion', 'solicitud_id', 'diagnostico_id');
     }
 
+
     public function complicacionesMany()
     {
         return $this->belongsToMany(Complicacion::class, 'cqx_complicacion_solicitud_sala_operacion', 'solicitud_id', 'complicacion_id');
@@ -248,6 +253,7 @@ class SOPSolicitud extends Model
         $this->observacion = $data['Observacion'];
         $this->consecuencias_no_trat = $data['ConsecuenciasNoTrat'];
         $this->estado_id = $data['EstadoId'] ?? 1;
+        $this->EstadoProgramacion = $data['EstadoProgramacion'] ?? 0;
         $this->save();
         //
         $callDiag = function ($item) {

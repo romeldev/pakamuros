@@ -21,6 +21,7 @@ use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Carbon\Carbon;
 use Modules\Laboratorio\Models\v1\Examen;
 use Modules\Laboratorio\Models\v1\Orden;
+use Modules\Log\Models\AffiliationReniec;
 
 class Paciente extends ModelSIGH
 {
@@ -141,6 +142,8 @@ class Paciente extends ModelSIGH
         'FechaUltimaMenstruacion' => 'date',
         'FechaProbableParto' => 'date',
     ];
+
+
 
     public function scopeDisplaySelect($builder)
     {
@@ -543,6 +546,11 @@ class Paciente extends ModelSIGH
     public function historia()
     {
         return $this->belongsTo(HistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica')->withDefault();
+    }
+
+    public function affiliationReniec()
+    {
+        return $this->belongsTo(AffiliationReniec::class, 'IdPaciente', 'patient_id')->withDefault();
     }
 
     public function tipoNumeracion()

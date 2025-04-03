@@ -10,7 +10,7 @@
                 @select="handleBuscarServicio"
                 :close-after-select="false"
                 v-if="!readonly"
-            />
+            /> 
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table
@@ -72,7 +72,7 @@ export default {
     props: {
         title: {
             type: String,
-            default: 'CIRUGÍAS'
+            default: 'CIRUGÍAS REALIZADAS'
         },
 
         form: {

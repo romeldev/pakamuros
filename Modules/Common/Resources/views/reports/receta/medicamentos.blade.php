@@ -44,13 +44,6 @@
     $diagnosticos = $receta->Detalles->pluck('Diagnostico')->unique('Codigo')->values();
     ($headerPage = \App\Helpers\PDFHelper::getDatosEncabezadoPdf());
 
-    $esDosisUnitaria = $receta->IdTipoRecetaAtencion == App\SIGH\Models\Common\Receta::RECETA_DOSIS_UNITARIA;
-
-    if($esDosisUnitaria){
-        $prescripciones = $receta->Evolucion->PrescripcionItems ?? [];
-    }
-
-
 @endphp
     <div class="row">
         <div class="col-xs-7">
@@ -79,11 +72,6 @@
                         <div class="col-xs-12 text-bold text-center">
                             RECETA ÚNICA ESTANDARIZADA
                         </div>
-                        @if ($esDosisUnitaria)
-                            <div class="col-xs-12 text-bold text-center">
-                                DOSIS UNITARIA
-                            </div>
-                        @endif
                         <div class="col-xs-12 text-bold text-center">
                             <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
                         </div>
@@ -120,9 +108,8 @@
                                         {{-- <td class="th-center">MEDICAMENTO O DISPOSITIVO MEDICO</td> --}}
                                         <td class="th-center">CONCENTRACIÓN</td>
                                         <td class="th-center">FF</td>
-                                        @if (!$esDosisUnitaria)
-                                            <td class="th-center">CANT</td>
-                                        @endif
+                                        <td class="th-center">CANT</td>
+
                                         
                                     </tr>
                                 </thead>
@@ -135,10 +122,7 @@
                                             <td class="text-left">{{ $detalle->Item->Denominacion }}</td>
                                             <td>{{ $detalle->Item->Concentracion }}</td>
                                             <td>{{ $detalle->Item->FormaFarmaceutica }}</td>
-                                            @if (!$esDosisUnitaria)
-                                                <td>{{ $detalle->CantidadPedida }}</td>
-                                            @endif
-                                            
+                                            <td>{{ $detalle->CantidadPedida }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -216,11 +200,6 @@
                         <div class="col-xs-12 text-bold text-center">
                             RECETA ÚNICA ESTANDARIZADA
                         </div>
-                        @if ($esDosisUnitaria)
-                            <div class="col-xs-12 text-bold text-center">
-                                DOSIS UNITARIA
-                            </div>
-                        @endif
                         <div class="col-xs-12 text-bold text-center" >
                             <span class="receta-codigo" >N° {{ $receta->idReceta }}</span>
                         </div>
@@ -240,26 +219,17 @@
                             RECETA RÁPIDA
                         </div>
                     @else
-                        @if ($esDosisUnitaria)
-                            <div class="text-bold mt-20">Indicaciones:</div>
-                            <ul class="list">
-                                @foreach ($prescripciones as $item)
-                                <li>{{ $item }}</li>
-                                @endforeach
-                            </ul>
-                        @else
-                            <div class="row mt-20">
-                                <div class="col-xs-12">
-                                    <span class="text-bold">Medicamentos: </span>
-                                    <ol style="padding-left: 14px;">
-                                        @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
-                                            <li>{{ $detalle->Indicacion }}</li>
-                                        @endforeach
-                                    </ol>
-                                </div>
+                        <div class="row mt-20">
+                            <div class="col-xs-12">
+                                <span class="text-bold">Medicamentos: </span>
+                                <ol style="padding-left: 14px;">
+                                    @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
+                                        <li>{{ $detalle->Indicacion }}</li>
+                                    @endforeach
+                                </ol>
                             </div>
-                        @endif
-
+                        </div>
+                        
                         <div class="row">
                             <div class="col-xs-12 text-center text-bold" style="margin-top: 50px">
                                 <span class="firma">

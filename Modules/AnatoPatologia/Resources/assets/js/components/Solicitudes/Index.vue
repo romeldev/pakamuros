@@ -11,6 +11,7 @@
             @click:crud="$refs.ResourceForm.open($event)"
             :IdAtencion="IdAtencion"
             :Atencion="Atencion"
+            :readMode="readMode"
         />
     </div>
 </template>

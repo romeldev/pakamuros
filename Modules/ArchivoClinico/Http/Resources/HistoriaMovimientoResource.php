@@ -16,7 +16,7 @@ class HistoriaMovimientoResource extends JsonResource
      */
     public function toArray($request)
     {   
-        $servicio_destino = Servicio::find($request->servicio_destino);
+        $servicio_destino = Servicio::find($request->IdServicioDestino);
         $destino  = [
             'IdServicio' => $servicio_destino->IdServicio,
             'Nombre' => $servicio_destino->Nombre

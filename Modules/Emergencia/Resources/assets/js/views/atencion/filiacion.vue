@@ -13,7 +13,7 @@
             <v-col cols="12" sm="6" md="5">
                 <FiliacionCama :atencion="atencion" :estanciaActual="estanciaActual" />
             </v-col>
-            <v-col cols="12" sm="6" md="5">
+            <v-col cols="12" sm="6" md="5" v-if="alta">
                 <FiliacionEgreso :alta="alta" />
             </v-col>
         </v-row>
