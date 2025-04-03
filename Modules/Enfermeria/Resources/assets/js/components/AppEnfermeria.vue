@@ -146,7 +146,8 @@ export default {
         },
 
         goAtencionMed() {
-            window.open(`/spa/emergencia/atencion/${this.atencion.IdAtencion}`, '_blank')
+            if(this.estancia?.Recibido) window.open(`/spa/emergencia/atencion/${this.atencion.IdAtencion}`, '_blank')
+            else this.$toast('info','El Paciente todavía no ha sido recibido en el servicio')
         },
     },
 }

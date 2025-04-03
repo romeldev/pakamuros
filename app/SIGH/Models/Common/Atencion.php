@@ -964,13 +964,19 @@ class Atencion extends ModelSIGH
 
     public function emerHosp()
     {
+        return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion')
+            ->orWhere('IdcuentaatencionH', $this->IdCuentaAtencion);
+    }
+    /*
+    public function emerHosp()
+    {
         if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
             return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionE', 'IdCuentaAtencion');
         }
         if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
             return $this->hasOne(AtencionEmerHosp::class, 'IdcuentaatencionH', 'IdCuentaAtencion');
         }
-    }
+    }*/
 
     public function solicitudesAnato()
     {
