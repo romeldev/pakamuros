@@ -235,7 +235,8 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            apiResource: '/sis/paquetes',
+            // apiResource: '/sis/paquetes',
+            apiResource: '/sis/v2/packages',
             loadingFuas: false,
 
             form: new Form({

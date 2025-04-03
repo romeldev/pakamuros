@@ -32,6 +32,7 @@ use Modules\Refcon\Models\Estab;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
 use Faker\Factory as Faker;
+use Modules\Common\Models\Empleado;
 use Modules\Firma\Models\Firma;
 use Modules\Firma\Services\FirmaPeruService;
 use Modules\Log\Events\NewExternalRequestApi;
@@ -58,8 +59,14 @@ use Modules\Refcon\Models\Maestro\TipoSexo;
 use Modules\Refcon\Models\Maestro\TipoTransporte;
 use Modules\Refcon\Models\Maestro\UnidadTiempo;
 use Modules\SIS\Services\AtencionBuilder;
+use Modules\SIS\Services\AtencionFrameBuilder;
+use Modules\SIS\Services\DiagnosticoFrameBuilder;
+use Modules\SIS\Services\MedicamentoFrameBuilder;
+use Modules\SIS\Services\InsumoFrameBuilder;
 use Modules\SIS\Services\PackageService;
-use Modules\SIS\Services\TramaAtencionBuilder;
+use Modules\SIS\Services\ProcedimientoFrameBuilder;
+use Modules\SIS\Services\ServicioAdicionalFrameBuilder;
+use Modules\SIS\Services\SmiFrameBuilder;
 
 class TestController extends Controller
 {
@@ -67,16 +74,44 @@ class TestController extends Controller
     {
         // Consultar una fua con medicamentos y procedimientos
         $fua = Fua::query()
-            ->whereHas('fuaMedicamentos')
+            ->whereHas('FuaDiagnosticos')
+            ->whereHas('FuaMedicamentos')
+            ->whereHas('FuaInsumos')
+            ->whereHas('FuaProcedimientos')
+            ->whereHas('FuaSmis')
+            ->whereHas('FuaServiciosAdicionales')
             // ->whereNotNull('VincUdrAuto')
             // ->whereNotNull('VincNroFua')
-            ->whereNotNull('AfiliacionGrupoPob')
+            // ->whereNotNull('AfiliacionGrupoPob')
             ->orderBy('FechaAtencion', 'desc')
             ->first();
 
+        // dd($fua); //219803
+
         // dd($fua->toArray());
-        $tramaAtencion = (new TramaAtencionBuilder())->build($fua);
+
+
+        $tramaAtencion = (new AtencionFrameBuilder())->build($fua, true, Empleado::find(auth()->id()));
         dd($tramaAtencion);
+
+        // $frameDiagnosticos = DiagnosticoFrameBuilder::collection($fua->FuaDiagnosticos);
+        // dd($frameDiagnosticos);
+
+        // $frameMedicamentos = MedicamentoFrameBuilder::collection($fua->FuaMedicamentos);
+        // dd($frameMedicamentos);
+
+        // $frameInsumos = InsumoFrameBuilder::collection($fua->FuaInsumos);
+        // dd($frameInsumos);
+
+        // $frameProcedimientos = ProcedimientoFrameBuilder::collection($fua->FuaProcedimientos);
+        // dd($frameProcedimientos);
+
+        // $frameSmis = SmiFrameBuilder::collection($fua->FuaSmis);
+        // dd($frameSmis);
+
+        // $frameServiciosAdicionales = ServicioAdicionalFrameBuilder::collection($fua->FuaServiciosAdicionales);
+        // dd($frameServiciosAdicionales);
+
 
 
 

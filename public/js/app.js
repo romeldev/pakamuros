@@ -206250,7 +206250,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       dialog: false,
       saving: false,
       loading: false,
-      apiResource: '/sis/paquetes',
+      // apiResource: '/sis/paquetes',
+      apiResource: '/sis/v2/packages',
       loadingFuas: false,
       form: new Form({
         IdPaquete: null,

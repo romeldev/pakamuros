@@ -1,13 +1,8 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
-
+Route::prefix('sis/v2')->group(function() {
+    Route::post('packages', 'PackageController@store');
+    Route::delete('packages/{package}', 'PackageController@destroy');
+    Route::post('packages/{package}/send', 'PackageController@send');
+    Route::post('packages/{package}/check', 'PackageController@check');
+});

@@ -5,7 +5,7 @@ namespace Modules\SISPRO\Models;
 use App\Models\ModelSISPRO;
 use App\Services\OpenClinic;
 use App\Services\ServicioSoasis;
-use App\SIGH\Models\Common\Empleado;
+use Modules\Common\Models\Empleado;
 use Modules\SISPRO\Models\Maestra\EstadoPaquete;
 use Modules\SISPRO\Models\Maestra\EstadoEnvio;
 use Modules\SISPRO\Models\Maestra\PasoSemaforo;
@@ -116,6 +116,11 @@ class Paquete extends ModelSISPRO {
     public function estadoEnvio()
     {
         return $this->belongsTo(EstadoEnvio::class, 'IdEstadoEnvio', 'IdEstado');
+    }
+
+    public function digitador()
+    {
+        return $this->belongsTo(Empleado::class, 'IdDigitador', 'IdEmpleado');
     }
 
     public function resumen()
@@ -453,7 +458,7 @@ class Paquete extends ModelSISPRO {
         $password = param('SOASIS.PASSWORD_ZIP');
 
         // $res = zipped($tmpFolder, $this->filepath, $password);
-        
+
         $res = zipped($tmpFolder, $this->filepathGenerados, $password);
 
         $this->eliminarCarpeta($tmpFolder);
@@ -639,7 +644,7 @@ class Paquete extends ModelSISPRO {
 
         $this->actualizaEstadoFuasObservados();
     }
-    
+
     public function guardarRespuestaConsultaOld($data)
     {
         $pasoId = $data['pasoDescripcion']? explode('.', $data['pasoDescripcion'])[0]?? null: null;

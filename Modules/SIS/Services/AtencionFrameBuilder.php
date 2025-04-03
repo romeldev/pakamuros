@@ -3,27 +3,40 @@
 namespace Modules\SIS\Services;
 
 use Modules\Common\Models\Empleado;
-use Modules\SIS\Contracts\TramaBuilderInterface;
 use Modules\SISPRO\Models\Fua;
 
-class TramaAtencionBuilder implements TramaBuilderInterface
+// Obligatorio: S=SI, N=NO, C=CONDICIONAL
+class AtencionFrameBuilder extends AbstractFrameBuilder
 {
-    public function build(Fua $fua): array
+
+    protected string $appVersion;
+    protected string $puntoDigitacion;
+
+    public function __construct()
     {
+        $this->appVersion = env('APP_VERSION', '1.0.0');
+        $this->puntoDigitacion = param('SIS.PTO_DIGITACION');
+    }
+
+    public function build(object $fua, bool $toString = true, object $digitador)
+    {
+        if (!$fua instanceof Fua) {
+            throw new \InvalidArgumentException("Expected instance of " . Fua::class);
+        }
+
+        if (!$digitador instanceof Empleado) {
+            throw new \InvalidArgumentException("Expected instance of " . Empleado::class);
+        }
+
         $data = [];
 
-        $digitador = Empleado::find(auth()->id());
-        $appVersion = env('APP_VERSION', '1.0.0');
-        $puntoDigitacion = parametro(304);
-
-
-        // Obligatorio: S=SI, N=NO, C=CONDICIONAL
+        $categoriaIpressParts = explode('-', $fua->Ipress->Categoria->Nombre);
 
         // 1. Identificador único de la atención (S)
         $data[1] = $fua->IdFua;
 
         // 2. RENAES de la IPRESS que realiza la atención (S)
-        $data[2] = $fua->Ipress->CodigoSusalud;
+        $data[2] = str_pad($fua->IpressRenaes, 8, '0', STR_PAD_LEFT);
 
         // 3. Lote del FUA de la atención (S)
         $data[3] = $fua->Lote;
@@ -32,16 +45,16 @@ class TramaAtencionBuilder implements TramaBuilderInterface
         $data[4] = $fua->Correlativo;
 
         // 5. Categoría de la IPRESS que realiza la atención (S)
-        $data[5] = null; // TODO: IMPLEMET!!
+        $data[5] = $categoriaIpressParts[1] ?? null; // TODO: IMPLEMET!!
 
         // 6. Nivel de la IPRESS que realiza la atención (S)
-        $data[6] = null; // TODO: IMPLEMET!!
+        $data[6] = $categoriaIpressParts[0] ?? null; // TODO: IMPLEMET!!
 
         // 7. Punto de digitación (N)
-        $data[7] = $puntoDigitacion;
+        $data[7] = $this->puntoDigitacion;
 
         // 8. Componente del asegurado (N)
-        $data[8] = 1; // VERIFY ALLWAYS 1
+        $data[8] = 1; // VERIFY ALLWAYS 1 = Subsidiado
 
         // 9. DISA del formato del asegurado SIS (C)
         $data[9] = $fua->AfiliacionDisa;
@@ -224,7 +237,7 @@ class TramaAtencionBuilder implements TramaBuilderInterface
         $data[67] = $fua->ObservacionFormat;
 
         // 68. Versión del aplicativo con el que se registró la atención (N)
-        $data[68] = $appVersion;
+        $data[68] = $this->appVersion;
 
         // 69. Código de autorización emitido por el módulo SITEDS, asociado a este FUA (N)
         $data[69] = null;
@@ -241,7 +254,6 @@ class TramaAtencionBuilder implements TramaBuilderInterface
         // 73. Casa materna (N)
         $data[73] = null; // NOT IMPLEMENT
 
-
-        return $data;
+        return $toString ? implode('|', $data) : $data;
     }
 }
