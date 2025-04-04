@@ -130,6 +130,7 @@ Route::prefix('cqx')->group(function () {
     Route::get('reporte-cirujano/{reporteCirujano}/report', 'ReporteCirujanoController@report');
 
 
+    //Route::get('/atenciones/{atencion}', [AtencionController::class, 'show']);
     Route::get('/atenciones/{atencion}', [AtencionController::class, 'show']);
 
 

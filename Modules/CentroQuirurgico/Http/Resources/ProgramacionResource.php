@@ -16,6 +16,7 @@ class ProgramacionResource extends JsonResource
     {
         return [
             'IdProgramacion' => $this->IdProgramacion,
+            'IdResponsable' => $this->IdResponsable,
             'IdAtencion' => $this->Atencion->IdAtencion,
             'IdCuenta' => $this->Atencion->IdCuenta,
             'FechaProg' => $this->FechaProg,

@@ -112,6 +112,8 @@ class CommonController extends Controller
     }
 
 
+
+
     private function getPacienteDatosAdicionales($request)
     {
         //create callback
@@ -273,6 +275,9 @@ class CommonController extends Controller
         $data = $query->paginate($itemsPerPage);
         return \Modules\CentroQuirurgico\Http\Resources\ServicioResource::collection($data);
     }
+
+ 
+
 
     private function getAtenciones(Request $request)
     {

@@ -1,8 +1,5 @@
 <template>
     <v-card outlined>
-        <!--       <v-card-title  class="cqx white--text align-center " dark>
-            {{ title }}
-        </v-card-title> -->
         <v-card-title class="pa-4 rounded-lg custom-sheet" elevation="15"
             style="background: linear-gradient(145deg, #4a8a62, #6fc18d); box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.4), inset 0px 2px 4px rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3);">
             <v-row align="center">
@@ -26,7 +23,7 @@
                                     style="background-color: #E0E0E0; font-family: Roboto, sans-serif;">
                                     PRE OPERATORIO
                                 </v-sheet>
-                                <v-divider class="mt-2"></v-divider> <!-- Línea separadora -->
+                                <v-divider class="mt-2"></v-divider>
                             </v-col>
                             <v-col cols="12 " class="pt-0">
                                 <PreOperatoerio :form="form" :IdCuenta="atencion.IdCuenta" formKey="Diagnosticos" />
@@ -36,7 +33,6 @@
                             <v-col cols="12" class="pt-0">
                                 <TriajeEvolucion :triaje="signosVitales" />
                             </v-col>
-
                         </v-row>
                     </v-sheet>
                 </v-col>
@@ -258,47 +254,33 @@
                                                                 </tr>
                                                             </tbody>
                                                         </v-col>
-                                                              <!-- Observaciones -->
-                                                         <v-col cols="12" >
+                                                        <!-- Observaciones -->
+                                                        <v-col cols="12">
                                                             <v-textarea dense outlined rows="2" label="Observaciones"
                                                                 v-model="form.Observaciones" hide-details="auto"
                                                                 :error="form.errors.has('Observaciones')"
                                                                 :error-messages="form.errors.get('Observaciones')"
                                                                 class="custom-textarea"></v-textarea>
-                                                        </v-col> 
-                                                        <!-- <v-col cols="12" sm="6">
+                                                        </v-col>
+                                                        <!-- Switch de "Tiene muestra quirúrgica" -->
+                                                        <v-col cols="12">
                                                             <v-switch dense class="v-custom-switch"
                                                                 label="Tiene muestra quirúrgica"
                                                                 v-model="form.TieneMuestraQuirurgica"
                                                                 hide-details="auto"
                                                                 :error="form.errors.has('TieneMuestraQuirurgica')"
                                                                 :error-messages="form.errors.get('TieneMuestraQuirurgica')"></v-switch>
-                                                        </v-col> -->
-                                                        <!-- <template>
-                                                            <div> -->
-                                                                <!-- Switch de "Tiene muestra quirúrgica" -->
-                                                                <v-col cols="12" >
-                                                                    <v-switch dense class="v-custom-switch"
-                                                                        label="Tiene muestra quirúrgica"
-                                                                        v-model="form.TieneMuestraQuirurgica"
-                                                                        hide-details="auto"
-                                                                        :error="form.errors.has('TieneMuestraQuirurgica')"
-                                                                        :error-messages="form.errors.get('TieneMuestraQuirurgica')"></v-switch>
-                                                                </v-col>
-                                                                <v-col cols="12" >
-
-                                                                <AnatomiaPatologica ref="AnatomiaPatologica" :readonly="readonly"
-                                                                    :Atencion="atencion"
-                                                                    :IdAtencion="atencion.IdAtencion"
-                                                                    :IdPaciente="atencion.IdPaciente"
-                                                                    :IdServicio="atencion.IdServicioIngreso"
-                                                                    :IdMedico="atencion.IdMedicoIngreso"
-                                                                    :Diagnosticos="diagnosticos" :readMode="readonly"
-                                                                    v-if="form.TieneMuestraQuirurgica" />
-                                                                </v-col>
-                                                            <!-- </div>
-                                                        </template> -->
-                                                  
+                                                        </v-col>
+                                                        <v-col cols="12">
+                                                            <AnatomiaPatologica ref="AnatomiaPatologica"
+                                                                :readonly="readonly" :Atencion="atencion"
+                                                                :IdAtencion="atencion.IdAtencion"
+                                                                :IdPaciente="atencion.IdPaciente"
+                                                                :IdServicio="atencion.IdServicioIngreso"
+                                                                :IdMedico="atencion.IdMedicoIngreso"
+                                                                :Diagnosticos="diagnosticos" :readMode="readonly"
+                                                                v-if="form.TieneMuestraQuirurgica" />
+                                                        </v-col>
                                                     </v-row>
                                                 </v-col>
                                             </v-row>

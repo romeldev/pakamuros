@@ -157,7 +157,7 @@ export default {
                 items.push({
                     IdItem: obs.IdItem,
                     Descripcion: obs.Descripcion,
-                    Respuesta: obs.Valor && obs.Valor.trim() !== "" ? obs.Valor : "NO",
+                    Respuesta: obs.Valor && obs.Valor.trim() !== "" ? obs.Valor : "",
                     Original: 1
                 });
             });

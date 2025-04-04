@@ -156,15 +156,13 @@ export default {
                 { IdItem: "salida_observaciones_3", Descripcion: "Si hay problemas para corregir en algún instrumento", Valor: this.form.salida_observaciones_3 },
                 { IdItem: "salida_observaciones_4", Descripcion: "El cirujano, anestesiólogo y enfermera revisa los temas claves para la recuperación y manejo posterior de estos pacientes", Valor: this.form.salida_observaciones_4 },
 
-
-
             ];
 
             observaciones.forEach(obs => {
                 items.push({
                     IdItem: obs.IdItem,
                     Descripcion: obs.Descripcion,
-                    Respuesta: obs.Valor && obs.Valor.trim() !== "" ? obs.Valor : "NO",
+                    Respuesta: obs.Valor && obs.Valor.trim() !== "" ? obs.Valor : "",
                     Original: 1
                 });
             });

@@ -58,8 +58,49 @@ class AtencionPCQXResource extends JsonResource
                 'Sexo' => $this->Paciente->Sexo->Descripcion,
                 'Telefono' => $this->Paciente->Telefono,
             ],
+            'ProgramacionCqx' => [
+                'IdProgramacion' => $this->ProgramacionCqx->IdProgramacion,
+                'Diagnosticos' => $this->ProgramacionCqx->ProgramacionDiagnosticos->map(function ($programacionDiagnostico) {
+                    return [
+                        'Codigo' => $programacionDiagnostico->Diagnostico->Codigo,
+                        'Descripcion' => $programacionDiagnostico->Diagnostico->Descripcion, 
+                    ];
+                }),
+
+                'Procedimientos' => $this->ProgramacionCqx->ProgramacionProcedimientos->map(function ($programacionProcedimiento) {
+                    return [
+                        'IdProducto' => $programacionProcedimiento->IdProducto,
+                        'Codigo' => $programacionProcedimiento->Procedimiento->Codigo,
+                        'Nombre' => $programacionProcedimiento->Procedimiento->Nombre,
+                        'IdDiagnostico' => $programacionProcedimiento->IdDiagnostico,
+                        'Tipo' => $programacionProcedimiento->Tipo,
+                    ];
+                }),
+        
+                'Cirujanos' => $this->ProgramacionCqx->ProgramacionProfesionales->where('Tipo', 'cirujano')->map(function($item) {
+                    return [
+                        'IdEmpleado' => $item->IdEmpleado,
+                        'ApellidosNombres' => $item->Profesional->ApellidosNombres,
+                    ];
+                })->toArray(),
+                'Anestesiologos' => $this->ProgramacionCqx->ProgramacionProfesionales->where('Tipo', 'anestesiologo')->map(function($item) {
+                    return [
+                        'IdEmpleado' => $item->IdEmpleado,
+                        'ApellidosNombres' => $item->Profesional->ApellidosNombres,
+                    ];
+                })->toArray(),
+                'Especialidad' => $this->ProgramacionCqx->Especialidad->Descripcion,
+                'TipoAnestesia' => $this->ProgramacionCqx->TipoAnestesia->Descripcion,
+                'Sala' => $this->ProgramacionCqx->Sala->Nombre,
+                'Tiempo' => $this->ProgramacionCqx->TiempoText,
+                'Observaciones' => $this->ProgramacionCqx->Observaciones,
+
+    
+            ],
+
 
             'Programacion' => new ProgramacionShowResource($this->ProgramacionCqx),
+
         ];
     }
 }

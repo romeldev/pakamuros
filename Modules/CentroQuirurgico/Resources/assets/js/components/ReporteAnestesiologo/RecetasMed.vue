@@ -17,7 +17,7 @@
                 </v-card-title>
 
                 <v-card-text class="pt-3 pa-0">
-                  
+
                     <!-- Contenido de las pestañas -->
                     <v-tabs-items v-model="tab">
                         <!-- Contenido Tab 1: Resumen -->
@@ -25,13 +25,16 @@
                             <v-card-text>
                                 <v-row dense>
                                     <v-col cols="12 ">
-                                        <Recetas :form="form" formKey="Recetas" />
-                                        <div class="red--text text-caption ml-3" v-if="form.errors.has('Recetas')"
-                                            v-html="form.errors.get('Recetas')"></div>
+                                        <Recetas ref="Recetas" :readonly="readonly" :atencion="atencion"
+                                            :diagnosticos="diagnosticos" :IdMedico="atencion.IdMedicoIngreso"
+                                            :IdServicio="atencion.IdServicioIngreso" :items="recetasFarm"
+                                            :IdFarmacia="_IdFarmacia" />
+                                            <!-- :IdFarmacia="8" /> -->
+
                                     </v-col>
                                 </v-row>
                             </v-card-text>
-                        </v-tab-item> 
+                        </v-tab-item>
                     </v-tabs-items>
                 </v-card-text>
             </v-card>
@@ -42,12 +45,15 @@
 <script>
 
 import { mapState, mapGetters } from 'vuex'
-import Recetas from  '../../views/atencion/recetas.vue'
+//import Recetas from  '../../views/atencion/recetas.vue'
+//import Recetas from '@moduleCE/components/Receta/Index.vue'
+import Recetas from '@moduleCommon/components/RecetaFarm/Index.vue'
+
+
 
 export default {
     components: {
         Recetas,
-        
    },
     data() {
         return {
@@ -59,14 +65,12 @@ export default {
             apiResource: '/cqx/signos-vitales',
             estanciasX: [],
             pdfUrl: null,
-            
             tabdos: 0,
             tabtres: 0,
             tab: 0, // Inicia en la primera pestaña
             isLoadingPdf: true,
 
             //  apiResource: '/enfermeria/signos-vitales',
-
             form: new Form({
                 IdSignoVital: null,
                 IdAtencion: null,
@@ -110,169 +114,22 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.cqx.atencion.atencion,
+      
+            atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.paciente,
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+            evoluciones: (state) => state.cqx.atencion.evoluciones,
+
         }),
-        ...mapGetters({
-            estancia: 'cqx/atencion/GET_ESTANCIA_ACTUAL',
-        }),
-
-
-   
-   
-        ...mapState({
-            triajeValoresNormales: state => state.repo.maestras.triajeValoresNormales,
-
-            atencion: (state) => state.cqx.atencion.data,
-            paciente: (state) => state.cqx.atencion.data.Paciente || {},
-            emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
-        }),
-        _estancias() {
-            if (this.emerHosp) {
-                this.estanciasX = this.estanciasX || []; // Si es undefined, lo inicializa como un array vacío
-                this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia);
-            }
-            return (this.estanciasX || []).filter(estancia => estancia.TieneSignos > 0);
+        evolucion() {
+            return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
         },
 
-
-        edadDias() {
-            let tipoEdad = this.ingreso.IdTipoEdad
-            let edad = this.isNull(this.ingreso.Edad) ? 0 : parseInt(this.ingreso.Edad)
-            if (isNaN(edad)) edad = 0
-
-            if (!this.isNull(tipoEdad)) {
-                if (tipoEdad == 1) { //anios
-                    return edad * 365
-                }
-                if (tipoEdad == 2) { //mes
-                    return edad * 30
-                }
-                if (tipoEdad == 3) { //dias
-                    return edad
-                }
-            }
-            return 0
+        diagnosticos() {
+            return this.evolucion.Diagnosticos || []
         },
-
-        _valoresNormales() {
-            const IdTipoSexo = parseInt(this.ingreso.IdTipoSexo)
-
-            const EdadDias300Anios = 300 * 365;
-
-            return this.triajeValoresNormales.filter(x => {
-                const EdadFinalEnDia = x.EdadFinalEnDia != null ? x.EdadFinalEnDia : EdadDias300Anios
-
-                const matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente)
-
-                const matchEdad = x.EdadInicialEnDia <= this.edadDias && this.edadDias <= EdadFinalEnDia
-
-                return matchSexo && matchEdad
-            })
-        },
-
-        loadingForm() {
-            return (this.loadingMeta || this.loading);
-        },
-        vnPS() { return this.getValorNormal(this.PS) },
-        vnPD() { return this.getValorNormal(this.PD) },
-        vnFR() { return this.getValorNormal(this.FR) },
-        vnFC() { return this.getValorNormal(this.FC) },
-        vnSAT() { return this.getValorNormal(this.SAT) },
-        vnPulso() { return this.getValorNormal(this.PULSO) },
-        vnTemp() { return this.getValorNormal(this.TEMP) },
     },
-
     methods: {
-        mostrarGraficaSV(estancia) {
-            let IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion
-            const timestamp = new Date().getTime(); // Genera un valor único
-
-            this.pdfUrl = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}&_=${timestamp}`
-
-            // const path = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}`
-            // window.open(path, '_blank')
-        },
-        async obtenerSignosVitales() {
-            // api get ruta backend
-            this.loadingMeta = true;
-            let IdAtencion = this.atencion.IdAtencion;
-            let IdEstancia = 0; // Puedes personalizarlo si es otro valor
-            const { data } = await this.form.get("/cqx/datos-signos", {
-                params: {
-                    IdAtencion: IdAtencion,
-                    IdEstancia: IdEstancia
-                }
-            });
-
-            console.log("datos", data)
-
-            if (data.signos_vitales) {
-
-                this.form.IdSignoVital = data.signos_vitales.IdSignoVital;
-                this.form.IdAtencion = data.signos_vitales.IdAtencion;
-
-                this.form.Peso = data.signos_vitales.Peso;
-                this.form.Talla = data.signos_vitales.Talla;
-                this.form.Pulso = data.signos_vitales.Pulso;
-                this.form.Sato2 = data.signos_vitales.Sato2;
-                this.form.Fc = data.signos_vitales.Fc;
-                this.form.Fr = data.signos_vitales.Fr;
-                this.form.Temp = data.signos_vitales.Temp;
-                this.form.Pab = data.signos_vitales.Pab;
-                this.form.PresionSistolica = data.signos_vitales.PresionSistolica;
-                this.form.Fecha = this.$moment(data.signos_vitales.Fecha).format('YYYY-MM-DDTHH:mm');
-
-            } 
-
-
-        },
-
-        rangeStr(vn) {
-            let range = this.rangeArr(vn)
-
-            if (range.length > 0) {
-                return '[' + range.join(' - ') + ' ]'
-            }
-            return ''
-        },
-
-        rangeArr(vn) {
-            let range = []
-            if (vn) {
-                range = [
-                    parseInt(vn.ValorNormalMinimo),
-                    parseInt(vn.ValorNormalMaximo),
-                ]
-            }
-            return range
-        },
-
-        getValorNormal(key) {
-            let range = []
-            let item = this._valoresNormales.find(x => x.IdTriajeVariable == key) || null
-            return item
-        },
-        // async open({action='create', item=null, index=null, ingreso}){ 
-        //     this.form.clear()
-        //     this.form.reset()
-        //     this.dialog = true
-        //     this.action = action
-        //     this.ingreso = ingreso
-        //     if(action==='create'){
-        //         this.form.IdAtencion = item.IdAtencion
-        //         this.form.Peso = item.Peso
-        //         this.form.Talla = item.Talla
-        //         this.form.Sato2 = item.Sato2
-        //         this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
-        //     }else{
-        //         const itemTmp = JSON.parse(JSON.stringify(item))
-        //         itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
-        //         this.form.fill(itemTmp)
-        //     }
-        // },
-
         open(params = {}) {
             const { action = 'create', item = null, index = null, ingreso } = params //Falta colocar la variable ingreso
             this.form.clear()
@@ -283,19 +140,11 @@ export default {
            // this.obtenerSignosVitales()
             if (action === 'create') {
                 this.form.IdAtencion = item.IdAtencion
-                this.form.Peso = item.Peso
-                this.form.Talla = item.Talla
-                this.form.Sato2 = item.Sato2
-                this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
             } else {
                 const itemTmp = JSON.parse(JSON.stringify(item))
-                itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
                 this.form.fill(itemTmp)
             }
-            
         },
-
-
 
         close() {
             this.form.clear()
@@ -309,6 +158,7 @@ export default {
 
    
     }
+    
 }
 </script>
 

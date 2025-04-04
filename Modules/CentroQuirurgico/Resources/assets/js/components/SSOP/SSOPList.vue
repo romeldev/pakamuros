@@ -36,6 +36,16 @@
                             v-model="filters.srv_origen_id" label="Consultorio Origen">
                         </v-autocomplete>
                     </v-col>
+                    <!-- <v-col cols="12" md="2">
+                        <v-autocomplete hide-details dense outlined clearable :items="tipo"
+                            v-model="filters.emergencia" label="Tipo">
+                        </v-autocomplete>
+                    </v-col> -->
+                    <v-col cols="12" md="2">
+                        <v-autocomplete hide-details dense outlined clearable :items="tipo" v-model="filters.emergencia"
+                            label="Tipo de Solicitud" @change="getData()" @keydown.enter="getData()">
+                        </v-autocomplete>
+                    </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio Qx" type="date" v-model="filters.fechaInicio" hide-details
                             dense outlined clearable @change="getData()" @keydown.enter="getData()">
@@ -94,19 +104,6 @@
                 <template slot="created_at" slot-scope="{ item }">
                     {{ $moment(item.created_at, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
-                <!-- <template slot="EstadoProgramacion" slot-scope="{ item }">
-                    <v-chip color="green" text-color="white" v-if="item.EstadoProgramacion === 1" small>
-                        Programado
-                    </v-chip>
-
-                    <v-chip color="error" text-color="white" v-else-if="item.EstadoProgramacion === 0" small>
-                        Sin Programar
-                    </v-chip>
-
-                    <v-chip color="warning" text-color="white" v-else small>
-                        Denegado
-                    </v-chip>
-                </template> -->
                 <template slot="EstadoProgramacion" slot-scope="{ item }">
                     <!-- Si está programado (1) -->
                     <v-chip color="green" text-color="white" v-if="item.EstadoProgramacion === 1" small>
@@ -119,14 +116,10 @@
                     </v-chip>
 
                     <!-- Si está denegado (null o -1) -->
-                    <v-chip color="warning" text-color="white" v-else small>
+                    <v-chip color="warning" text-color="white" v-else small :title="item.MotivoDenegado">
                         Denegado
                     </v-chip>
-                    
-                    
                 </template>
-
-
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -162,33 +155,6 @@
                                     ELIMINAR
                                 </v-list-item-title>
                             </v-list-item>
-                            <!-- <v-list-item v-if="barItem(item) && item.EstadoProgramacion !== 1"
-                                @click="$emit('click:crud', { action: 'programar', item: item })">
-                                <v-list-item-title class="primary--text">
-                                    <v-icon left x-small color="primary">mdi-calendar-clock</v-icon>
-                                    PROGRAMAR SOP
-                                </v-list-item-title>
-                            </v-list-item> -->
-                            <!-- <template>
-                                <v-list-item v-if="barItem(item) && item.EstadoProgramacion !== 1"
-                                    @click="goToRecibirPaciente(item)">
-                                    <v-list-item-title class="primary--text">
-                                        <v-icon left x-small color="primary">mdi-calendar-clock</v-icon>
-                                        PROGRAMAR SOP
-                                    </v-list-item-title>
-                                </v-list-item>
-                            </template>
-
-                             <v-list-item v-if="barItem(item) && item.EstadoProgramacion !== 1"
-                                @click="$emit('click:crud', { action: 'denegar', item: item })">
-                                <v-list-item-title class="error--text">
-                                    <v-icon left x-small color="error">mdi-block-helper</v-icon>
-                                    DENEGAR SOP
-                                </v-list-item-title>
-                            </v-list-item>  -->
-                            <!-- Condición para mostrar el ítem "Programar SOP" -->
-
-
                             <v-list-item
                                 v-if="abrir(item) && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1"
                                 @click="updateStatus(item, 1)">
@@ -206,9 +172,7 @@
                                     <v-icon left x-small color="error">mdi-block-helper</v-icon>
                                     DENEGAR SOP
                                 </v-list-item-title>
-                            </v-list-item> 
-                      
-
+                            </v-list-item>
                         </v-list>
                     </v-menu>
                 </template>
@@ -216,13 +180,10 @@
             <CModalPaciente ref="mdlPacienteRef" @selected="handlePaciente"></CModalPaciente>
         </v-card-text>
         <CModalPaciente ref="mdlPacienteRef" @selected="handlePaciente"></CModalPaciente>
-
         <!--   <ProgramacionForm ref="RecibirSolicitudSOP" @submited="handleRecibirSolicitudSOP" /> -->
         <MotivoDenegar ref="MotivoDenegar" />
-
     </v-card>
 </template>
-
 <script>
 import moment from 'moment';
 import { mapState, mapGetters } from "vuex";
@@ -230,8 +191,6 @@ import BtnFormato from '../BtnFormato.vue';
 /* import ProgramacionForm from '../Programacion/ProgramacionForm.vue'
  */import MotivoDenegar from './MotivoDenegar.vue'
 import CDataFilterSOP from './CDataFilterSOP.vue'
-
-
 export default {
     components: {
         BtnFormato,
@@ -239,7 +198,6 @@ export default {
  */        MotivoDenegar,
         CDataFilterSOP
     },
-
     data: () => ({
         icon: "gif-cita",
         title: "SOLICITUD SALA DE OPERACIÓN",
@@ -252,6 +210,7 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
             user_id: null,
             srv_origen_id: null,
+            emergencia: null,
             paciente_id: null,
             OrderBy: 'FechaEstimadaQxAsc',
             SeeMore: true,
@@ -277,6 +236,7 @@ export default {
         ...mapState({
             medicos: (state) => state.repo.maestras.medicos,
             servicios: (state) => state.repo.maestras.servicios,
+            tipo: (state) => state.repo.maestras.tipo,
         }),
         ...mapGetters({
             userId: "GET_USER_ID"
@@ -311,84 +271,18 @@ export default {
                 window.open(`/reporte/solicitud-sop/${item.id}`, '_blank')
             }
         },
-        //async updateStatus(item, newStatus) {
-           // item.EstadoProgramacion = newStatus;
-
-    
-         //   this.$emit('click:crud', { action: newStatus === 1 ? 'programar' : 'denegar', item: item });
-      //  },
-
-        // async updateStatus(item, newStatus) {
-        //     // Emitir el evento para abrir el formulario
-        //     this.$emit('click:crud', { action: newStatus === 1 ? 'programar' : 'denegar', item: item });
-
-        //     try {
-        //         // Realizar la actualización en el backend del estado antes de que el formulario se complete
-        //         const response = await axios.put(`/cqx/sop/solicitud/solicitudes/${item.id}/estado`, {
-        //             EstadoProgramacion: newStatus
-        //         });
-
-        //         if (response.status === 200) {
-        //             console.log('Estado actualizado correctamente en la base de datos');
-        //             item.EstadoProgramacion = newStatus; // Actualizar el estado localmente después de la respuesta del backend
-        //         } else {
-        //             console.error('Error al actualizar el estado en la base de datos');
-        //         }
-        //     } catch (error) {
-        //         console.error('Error al conectar con el servidor', error);
-        //     }
-
-        //     // Emitir el evento para abrir el formulario, sin esperar la respuesta
-        //     this.$emit('click:crud', { action: newStatus === 1 ? 'programar' : 'denegar', item: item });
-        // },
         async updateStatus(item, newStatus) {
-            item.EstadoProgramacion = newStatus;
             this.$emit('click:crud', { action: newStatus === 1 ? 'programar' : 'denegar', item: item });
-
-            try {
-                const response = await axios.put(`/cqx/sop/solicitud/solicitudes/${item.id}/estado`, {
-                    EstadoProgramacion: newStatus
-                });
-
-                if (response.status === 200) {
-                    console.log('Estado actualizado correctamente en la base de datos');
-                    item.EstadoProgramacion = newStatus; // Actualizar el estado localmente después de la respuesta del backend
-
-                } else {
-                    item.EstadoProgramacion = newStatus === 1 ? 0 : (newStatus === -1 ? null : 0);
-                    console.error('Error al actualizar el estado en la base de datos');
-                }
-            } catch (error) {
-                item.EstadoProgramacion = newStatus === 1 ? 0 : (newStatus === -1 ? null : 0);
-                console.error('Error al conectar con el servidor', error);
-            }
            
         },
-  
-
-
-
         abrir(item) {
             // Aquí decides si el ítem se puede programar o denegar
             return item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1;
         },
-
-    
-  
-
     
         goToRecibirPaciente(item) {
             this.$router.push({ name: 'cqx.programaciones', params: { itemId: item.IdSolicitudSop } })
-
-
         },
-
-
-
-        /*print(item, type) {
-            window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
-        },*/
-
         handlePaciente(paciente) {
             this.paciente = paciente;
             this.filters.paciente_id = paciente.IdPaciente;
@@ -397,7 +291,6 @@ export default {
             this.paciente = {};
             this.filters.paciente_id = null;
         },
-
         submited(item) {
             const data = this.$refs.dataTable.records
             const index = data.findIndex(x => x.id == item.id)

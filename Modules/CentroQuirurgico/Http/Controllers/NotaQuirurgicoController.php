@@ -15,19 +15,7 @@ use Modules\CentroQuirurgico\Http\Resources\NotaQuirurgicoResource;
 
 class NotaQuirurgicoController extends Controller
 {
-    // public function index(Request $request)
-    // {
-    //     $validator = Validator::make($request->all(), [
-    //         'IdAtencion' => 'required|integer',
-    //     ]);
-    //     if ($validator->fails()) return response()->json($validator->errors(), 422);
-    //     $data = NotaQuirurgico::whereIn('IdAtencion', [$request->IdAtencion,$request->IdEmerHosp])
-    //         ->with(['Responsable'])
-    //         ->orderBy('FechaApertura', 'desc')
-    //         ->get();
-
-    //     return NotaQuirurgicoResource::collection($data);
-    // }
+ 
     public function index(Request $request)
     {
         // Validate the request

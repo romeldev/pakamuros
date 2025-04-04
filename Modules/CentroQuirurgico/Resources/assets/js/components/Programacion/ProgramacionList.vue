@@ -24,7 +24,6 @@
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
-
             <v-row class="pa-3">
                 <!-- FechaInicio -->
                 <v-col cols="12" sm="6" md="3">
@@ -180,8 +179,8 @@
                             </v-list-item>
                         </v-list>
                     </v-menu>
-
-                    <v-btn @click="goAtencion(item)" icon color="cqx" title="Entrar en la atencion">
+                    <v-btn @click="goAtencion(item)" icon color="cqx" title="Entrar en la atencion"  v-if="!readMode"
+                    :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
                         <v-icon >mdi-play</v-icon>
                     </v-btn>
                 </template>
@@ -217,26 +216,18 @@ export default {
             loading: false,
 
             headers: [
-                //{ text: 'ID', value: 'IdProgramacion' },
                 { text: 'Cuenta', value: 'IdCuenta' },
                 { text: 'Fecha Cirugía', value: 'Fecha_estimada_qx' },
-                //{ text: 'Fecha', value: 'FechaProg' },
                 { text: 'Sala', value: 'Sala', width: 130},
-                //{ text: 'Tipo', value: 'TipoCirugia' },
-                //{ text: 'Orden', value: 'Orden' },
                 { text: 'Paciente', value: 'Paciente' },
-                //{ text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'N° Historia', value: 'NumeroHistoria' },
-                //{ text: 'Edad', value: 'Edad' },
                 { text: 'Diagnóstico', value: 'Diagnosticos' },
                 { text: 'Procedimiento', value: 'Procedimientos' },
-                // { text: 'Comorbilidad', value: 'Comorbilidades' },
                 { text: 'Especialidad', value: 'Especialidad' },
                 { text: 'T.Anestesia', value: 'TipoAnestesia' },
                 { text: 'Cirujano', value: 'Cirujanos' },
                 { text: 'Anestesiologo', value: 'Anestesiologos' },
-                { text: 'Observación', value: 'Observaciones' },
-                //{ text: 'Tiempo', value: 'TiempoHoras' },
+                { text: 'Observaciónn', value: 'Observaciones' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 

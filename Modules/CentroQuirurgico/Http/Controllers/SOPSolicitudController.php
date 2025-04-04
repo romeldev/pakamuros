@@ -48,8 +48,13 @@ class SOPSolicitudController extends Controller
             'atencion',
             'firma',
         ]);
+        if (isset($request->emergencia) && $request->emergencia !== '') {
+            $query->where('es_emergencia', $request->emergencia);
+        }
+
         isset($request->user_id) && $query->where('especialista_id', $request->user_id);
         isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
+        //isset($request->emergencia) && $query->where('emergencia', $request->tipo);
         isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
         isset($request->fechaInicio) && $query->whereDate('fecha_estimada_qx', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('fecha_estimada_qx', '<=', $request->fechaFin);
@@ -209,16 +214,9 @@ class SOPSolicitudController extends Controller
             // Buscar la solicitud por su ID
             $solicitud = SOPSolicitud::findOrFail($id);
 
-            // Verificar si el estado es "denegado" (puedes verificar EstadoProgramacion si es necesario)
-            if ($solicitud->EstadoProgramacion !== -1) {
-                return response()->json([
-                    'message' => 'El estado debe ser denegado para agregar un motivo.',
-                    'solicitud' => $solicitud
-                ], 400); // Retorna un código de error si el estado no es denegado
-            }
-
             // Actualizar el motivo de denegación
-            $solicitud->MotivoDenegado = $request->MotivoDenegado;
+            $solicitud->MotivoDenegado = $request->MotivoDenegado;            
+            $solicitud->EstadoProgramacion = '-1';
             $solicitud->save();  // Guardar el cambio en la base de datos
 
             return response()->json([
@@ -232,6 +230,17 @@ class SOPSolicitudController extends Controller
                 'error' => $e->getMessage()
             ], 500);
         }
+    }
+    public function tipo(Request $request)
+    {
+        // Devuelves una respuesta JSON con los tipos posibles de solicitud
+        return response()->json([
+            'items' => [
+                'CIRUGIA DIA/PROC',
+                'EMERGENCIA',
+                'ELECTIVA'
+            ]
+        ]);
     }
 
  
