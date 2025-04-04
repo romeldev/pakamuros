@@ -21,6 +21,7 @@ use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Emergencia\Models\FuncionBiologica;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use Modules\Enfermeria\Models\CampoSubEscala;
 use Modules\Enfermeria\Models\EscalaCrud;
@@ -28,6 +29,7 @@ use Modules\Enfermeria\Models\SubEscala;
 use Modules\Enfermeria\Models\ValorCampo;
 use Modules\Repo\Http\Resources\RepoDiagnosticoResource;
 use Modules\Repo\Http\Resources\RepoEspecialidadResource;
+use Modules\Repo\Http\Resources\RepoFuncionesBiologicasResource;
 use Modules\Repo\Http\Resources\RepoMedicoResource;
 use Modules\Repo\Http\Resources\RepoServicioResource;
 
@@ -99,6 +101,10 @@ class Repo extends ModelBase {
 
         $data['tiposCondicionPaciente'] = CondicionPaciente::all();
         $data['condicionesAlta'] = CondicionAlta::all();
+
+        $data['funcionesBiologicas'] = RepoFuncionesBiologicasResource::collection(FuncionBiologica::with(['Valores','Valores.Categoria'])->where('Activo',true)
+                                                        ->get());
+                                                        
 
         return $data;
     }

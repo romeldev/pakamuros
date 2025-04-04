@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\Evolucion;
 use Illuminate\Http\Request;
@@ -14,6 +15,7 @@ use Modules\Emergencia\Http\Resources\EvolucionInfoResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaDetalleResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaResource;
 use Modules\Emergencia\Http\Resources\EvolucionResource;
+use Modules\Emergencia\Models\FuncionBiologica;
 
 class EvolucionController extends Controller
 {
@@ -137,6 +139,7 @@ class EvolucionController extends Controller
         DB::beginTransaction();
         try {
             $data = $evolucion->deleteData();
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $evolucion->IdEvolucion, $evolucion->getTable(), deviceName(), $evolucion->toArray() );
             DB::commit();
             return response()->json(['data' => $data]);
         } catch (\Exception $e) {
@@ -193,6 +196,7 @@ class EvolucionController extends Controller
         $atencion = $evolucion->atencion;
         $ultimaEvolucion = $evolucion->atencion->UltimaEvolucion;
         $esUltimaEvolucion = $evolucion->IdEvolucion == $ultimaEvolucion->IdEvolucion;
+        $funcionesBiologicas = FuncionBiologica::where('Activo',True)->get();
 
         $evolucion->load([
             'EvolucionDiagnosticos.Diagnostico',
@@ -205,6 +209,8 @@ class EvolucionController extends Controller
             'RecetasDetallesFarm.Item',
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
+            'EvolucionFuncionBiologica.FuncionBiologica',
+            'EvolucionFuncionBiologica.FbValor',
         ]);
 
 
@@ -212,7 +218,7 @@ class EvolucionController extends Controller
 
         // dd($evolucion->toArray());
 
-        $view = view('emergencia::reports.evolucion', compact('title', 'atencion', 'evolucion','esUltimaEvolucion'))->render();
+        $view = view('emergencia::reports.evolucion', compact('title', 'atencion', 'evolucion','esUltimaEvolucion','funcionesBiologicas'))->render();
 
         if($request->format=='html') return $view;
         

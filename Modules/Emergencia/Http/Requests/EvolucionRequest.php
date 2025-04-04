@@ -53,12 +53,25 @@ class EvolucionRequest extends FormRequest
         }else {
             $rules['Subjetivo'] = 'required';
             $rules['Apreciacion'] = 'required';
+            $rules['EstadoEvolucion'] = 'required';
+            $rules['Pronostico'] = 'required';
         }
 
         //validar que almenos dos items del examen fisico esten llenos
         if($this->someOneEF()==0) {
             $rules['ExamenFisico'] = 'required';
         }
+
+        // validacion funciones biologicas
+        /*
+        $rules['FuncionesBiologicas'] = ['required', 'array'];
+        $rules['FuncionesBiologicas.Apetito']    = ['required'];
+        $rules['FuncionesBiologicas.Sed']        = ['required'];
+        $rules['FuncionesBiologicas.Orina']      = ['required', 'array', 'min:1'];
+        $rules['FuncionesBiologicas.Orina.*']    = ['required'];
+        $rules['FuncionesBiologicas.Deposicion'] = ['required', 'array', 'min:1'];  
+        $rules['FuncionesBiologicas.Deposicion.*'] = ['required'];
+        $rules['FuncionesBiologicas.Suenio']     = ['required'];*/
 
         return $rules;
     }
@@ -80,6 +93,12 @@ class EvolucionRequest extends FormRequest
     {
         return [
             'ExamenFisico.required' => 'Debe ingresar al menos dos items del examen fisico.',
+
+            'FuncionesBiologicas.Apetito.required' => 'El campo apetito es obligatorio.',
+            'FuncionesBiologicas.Sed.required' => 'El campo sed es obligatorio.',
+            'FuncionesBiologicas.Orina.required' => 'El campo orina es obligatorio.',
+            'FuncionesBiologicas.Deposicion.required' => 'El campo deposición es obligatorio.',
+            'FuncionesBiologicas.Suenio.required' => 'El campo sueño es obligatorio.',
         ];
     }
 }

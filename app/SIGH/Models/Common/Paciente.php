@@ -3,7 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\Services\ConsultaReniec;
+use App\Services\ReniecService;
 use App\SIGH\Models\Maestra\CentroPoblado;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\DocIdentidad;
@@ -19,9 +19,9 @@ use App\SIGH\Models\Maestra\Procedencia;
 use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Carbon\Carbon;
-use Modules\Emergencia\Http\Resources\BuscarPacienteResource;
 use Modules\Laboratorio\Models\v1\Examen;
 use Modules\Laboratorio\Models\v1\Orden;
+use Modules\Log\Models\AffiliationReniec;
 
 class Paciente extends ModelSIGH
 {
@@ -142,6 +142,8 @@ class Paciente extends ModelSIGH
         'FechaUltimaMenstruacion' => 'date',
         'FechaProbableParto' => 'date',
     ];
+
+
 
     public function scopeDisplaySelect($builder)
     {
@@ -278,7 +280,7 @@ class Paciente extends ModelSIGH
         $model->ApellidoPaterno = $data['apellido_paterno'];
         $model->ApellidoMaterno = $data['apellido_materno'];
 
-        $nombres = ConsultaReniec::decodeNombres($data['nombres']);
+        $nombres = ReniecService::decodeNombres($data['nombres']);
 
         $model->PrimerNombre = $nombres['primer_nombre'];
         $model->SegundoNombre = $nombres['segundo_nombre'];
@@ -302,24 +304,21 @@ class Paciente extends ModelSIGH
     }
 
     public static function fillFromMigrations($values){
-        //dd($values);
-        $datosPersonales = $values;//$values['datosPersonales'];
 
+        $datosPersonales = $values;
         $model = new self();
 
         $model->IdDocIdentidad = DocIdentidad::CARNET_EXT;
         $model->NroDocumento = $datosPersonales['NroDocumento'];
         $model->ApellidoPaterno = $datosPersonales['apepaterno'];
         $model->ApellidoMaterno = $datosPersonales['apematerno'];
-        $nombres = ConsultaReniec::decodeNombres($datosPersonales['nombres']);
+        $nombres = ReniecService::decodeNombres($datosPersonales['nombres']);
 
         $model->PrimerNombre = $nombres['primer_nombre'];
         $model->SegundoNombre = $nombres['segundo_nombre'];
         $model->TercerNombre = $nombres['tercer_nombre'];
 
         return $model;
-        //return BuscarPacienteResource::make($model);
-
     }
 
     public static function fillAllFromReniec($values){
@@ -506,7 +505,7 @@ class Paciente extends ModelSIGH
         return null;
     }
     public function getEdadYmdTextAttribute()
-    {   
+    {
         if (!$this->FechaNacimiento) return null;
         $diferencia = $this->FechaNacimiento->diff(now());
         return $diferencia->y.' años '.$diferencia->m.' meses '.$diferencia->d.' días';
@@ -547,6 +546,11 @@ class Paciente extends ModelSIGH
     public function historia()
     {
         return $this->belongsTo(HistoriaClinica::class, 'NroHistoriaClinica', 'NroHistoriaClinica')->withDefault();
+    }
+
+    public function affiliationReniec()
+    {
+        return $this->belongsTo(AffiliationReniec::class, 'IdPaciente', 'patient_id')->withDefault();
     }
 
     public function tipoNumeracion()

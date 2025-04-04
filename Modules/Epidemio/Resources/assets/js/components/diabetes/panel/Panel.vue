@@ -1,13 +1,13 @@
 <template>
-    <v-card flat>
+    <v-card tile class="elevation-0">
         <v-card-subtitle class="purple white--text" dark>
             <v-row no-gutters>
-                <v-col cols="12" class="d-flex">
-                    <v-btn icon small class="mr-2" dark title="Volver" @click="back()">
+                <v-col cols="auto" class="d-flex">
+                    <v-btn icon small class="mr-2 ml-n3" dark title="Volver" @click="back()">
                         <v-icon>mdi-arrow-left-bold</v-icon>
                     </v-btn>
 
-                    <v-chip class="mr-3" small color="white" label title="cuenta">
+                    <v-chip class="mr-2" small color="white" label title="N° Cuenta" style="min-width: 90px;">
                         <v-icon left>
                             mdi-cash
                         </v-icon>
@@ -26,13 +26,8 @@
                             mdi-face-woman
                         </v-icon>
                     </v-avatar>
-
-                    <span class="mr-3">{{ `${registro.Seguimiento.ApellidosNombres} - ${registro.Atencion.EdadText}`
-                        }}</span>
-
-                    <span class="mr-3">({{ registro.Atencion.TipoFinanciamiento }})</span>
-
-                    <span>({{ registro.Atencion.ServicioIngreso }})</span>
+                    <span class="ml-2">{{ `${registro.Seguimiento.ApellidosNombres} - ${registro.Atencion.EdadText}`
+                        }} ({{ registro.Atencion.TipoFinanciamiento }}) ({{ registro.Atencion.ServicioIngreso }})</span>
 
                     <v-spacer></v-spacer>
 
@@ -46,15 +41,15 @@
         </v-card-subtitle>
         <v-bottom-navigation dense v-model="btnNav" color="purple">
             <template v-for="(menu, key ) in menus">
-                <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`" @click="navigateTo(menu.path)"
+                <v-btn v-if="!$vuetify.breakpoint.xsOnly" :key="`btn-${key}`" @click="navigateTo(menu.path)"
                     :disabled="altered">
-                    <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
+                    <span v-if="!$vuetify.breakpoint.xsOnly">{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
                 </v-btn>
 
                 <v-tooltip :key="`tooltop-${key}`" bottom v-else>
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn v-bind="attrs" v-on="on" @click="navigateTo(menu.path)">
+                        <v-btn style="min-width: 40px;" v-bind="attrs" v-on="on" @click="navigateTo(menu.path)">
                             <v-icon>{{ menu.icon }}</v-icon>
                         </v-btn>
                     </template>
@@ -62,7 +57,7 @@
                 </v-tooltip>
             </template>
         </v-bottom-navigation>
-        <v-card-text class="pt-3">
+        <v-card-text>
             <router-view />
         </v-card-text>
     </v-card>
@@ -78,7 +73,7 @@ export default {
             { text: 'Resumen', path: 'epi.diabetes.resumen', icon: 'mdi-card-account-details-outline' },
             { text: 'Control', path: 'epi.diabetes.captacion', icon: 'mdi-clipboard-text-outline' },
             { text: 'Laboratorio', path: 'epi.diabetes.laboratorio', icon: 'mdi-flask-outline' },
-            { text: 'Comorbilidades', path: 'epi.diabetes.comorbilidades', icon: 'mdi-loupe' },
+            { text: 'Comorbilidad', path: 'epi.diabetes.comorbilidades', icon: 'mdi-loupe' },
             { text: 'Complicaciones', path: 'epi.diabetes.complicaciones', icon: 'mdi-alert-outline' },
             { text: 'Tratamiento', path: 'epi.diabetes.tratamiento', icon: 'mdi-pill' },
             { text: 'Aprobación', path: 'epi.diabetes.aprobacion', icon: 'mdi-check-circle-outline' },

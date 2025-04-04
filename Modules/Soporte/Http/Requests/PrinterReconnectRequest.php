@@ -10,8 +10,8 @@ class PrinterReconnectRequest extends FormRequest
     {
         return [
             'hostname' => 'required',
-            'user' => 'required',
-            'password' => 'required',
+            // 'user' => 'required',
+            // 'password' => 'required',
         ];
     }
 }

@@ -48,6 +48,7 @@ class EstadoCuentaController extends Controller
                                     }else $q->whereDate('FechaIngreso', '<=', $request->fechaHasta);
                                     
                                 })
+                                ->orderBy('IdCuentaAtencion', 'desc')
                                 ->paginate($request->itemsPerPage);
         return EstadoCuentaResource::collection($data);
     }

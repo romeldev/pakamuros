@@ -4,7 +4,7 @@
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
         </v-card-subtitle>
-        <!-- <v-divider class="ma-0"></v-divider> -->
+        <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row>
                 <v-col cols="12" sm="6">
@@ -25,8 +25,8 @@
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-row>
-                        <v-col cols="6">
-                            <v-text-field dense outlined label="Fecha Ultima Menstruación"
+                        <v-col cols="6" sm="12" md="6">
+                            <v-text-field dense outlined label="Fecha Última Menstruación"
                                 v-model="form.Gestante.FechaUltimaMenstruacion" hide-details="auto" type="date"
                                 :disabled="disabled" :error-messages="form.errors.get('Gestante.FechaUltimaMenstruacion')"
                                 :readonly="readonly">
@@ -36,7 +36,7 @@
                                 </template>
                             </v-text-field>
                         </v-col>
-                        <v-col cols="6">
+                        <v-col cols="6" sm="12" md="6">
                             <v-text-field dense outlined label="Fecha Probable Parto"
                                 v-model="form.Gestante.FechaProbableParto" hide-details="auto" type="date"
                                 :disabled="disabled" :error-messages="form.errors.get('Gestante.FechaProbableParto')"

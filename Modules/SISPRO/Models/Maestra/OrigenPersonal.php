@@ -14,7 +14,7 @@ class OrigenPersonal extends ModelSISPRO
     const ITINERANTE = 2;
     const PLAN_MAS_SALUD = 3;
     const ORFERTA_FLEXIBLE = 4;
-    const TELESALUD = 3;
+    const TELESALUD = 5;
 
     protected $fillable = [
         'Descripcion'

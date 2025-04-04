@@ -34,6 +34,8 @@ use Modules\SISPRO\Models\Paquete;
 use Faker\Factory as Faker;
 use Modules\Firma\Models\Firma;
 use Modules\Firma\Services\FirmaPeruService;
+use Modules\Log\Events\NewExternalRequestApi;
+use Modules\Log\Services\UpdateReniecService;
 use Modules\Reporte\Models\ReporteRecetaFarmacia;
 
 use Modules\Refcon\Models\Maestro\CalificacionReferencia;
@@ -62,7 +64,14 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        dd(FirmaPeruService::port());
+        $timeStart = microtime(true);
+
+        $service = new UpdateReniecService();
+        $service->updatePatientFromReniec(1, 10);
+
+        $duration = microtime(true) - $timeStart;
+        $duration = number_format($duration, 2);
+        dd($duration);
     }
 
     public function atencionesParaContrareferencias()
@@ -79,7 +88,7 @@ class TestController extends Controller
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', 2024)
 
-            
+
             // ->where('IdServicioIngreso', 160)
             // ->where('IdMedicoEgreso', 140) // ID medico oliva
             // ->get();
@@ -106,7 +115,7 @@ class TestController extends Controller
             // ->whereHas('RecetasServ', function($query)  use ($solLab) {
             //     $query->whereNotIn('IdPuntoCarga', [2, 3, 4, 20, 21, 22, 23]);
             // })
-            
+
             ->has('RecetasFarm')
             // ->whereHas('RecetasServ', function($query)  use ($solLab) {
             //     $query->whereIn('IdPuntoCarga', $solLab);

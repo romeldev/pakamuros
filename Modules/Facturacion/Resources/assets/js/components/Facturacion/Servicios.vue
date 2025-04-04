@@ -1,7 +1,7 @@
 <template>
     <v-container v-if="ordenes.length > 0">
-        <v-data-table class="mt-4"  :headers="headers" :items="ordenes" :loading="loading" 
-            :items-per-page="5" mobile-breakpoint="0" density="compact">
+        <v-data-table class="mt-2 rounded elevation-2"  dense :headers="headers" :items="ordenes" :loading="loading" disable-sort
+            :items-per-page="5" density="compact">
 
             <template v-slot:[`item.FechaCreacion`]="{ item }">
                 {{ $moment(item.FechaCreacion).format('DD/MM/YYYY HH:mm') }}
@@ -27,8 +27,8 @@
 
         </v-data-table>
 
-        <v-row class="justify-end">
-            <v-col cols="4" sm="3">
+        <v-row class="justify-end mt-2">
+            <v-col cols="6" sm="4" md="3">
                 <v-text-field
                     label="Total Seguros Servicio"
                     hide-details="auto"
@@ -39,7 +39,7 @@
                 >
                 </v-text-field>
             </v-col>
-            <v-col cols="4" sm="3">
+            <v-col cols="6" sm="4" md="3">
                 <v-text-field
                     label="Total a Pagar en Servicios"
                     hide-details="auto"
@@ -69,44 +69,44 @@ export default {
     data() {
         return {
             headers: [
-                { text: 'F. Atención', value:'FechaCreacion'},
-                { text: 'Puntos de Carga', value:'PuntoCarga.Descripcion'},
-                { text: 'N°Documnento', value:'NroComprobante'},
-                { text: 'Código', value:'Producto.Codigo'},
-                { text: 'Descripción',align: 'center', value:'Producto.Nombre', width: '250px'},
-                { text: 'Cantidad', value:'Cantidad'},
-                { text: 'Pr.Unit', value:'Precio'},
-                { text: 'SubTotal', value:'Total'},
-                { text: 'Can.SIS', value:'CantidadSis'},
-                { text: 'Pr.SIS', value:'PrecioSis'},
-                { text: 'Imp.SIS', value:'ImporteSis'},
-                { text: 'Can.SOAT', value:'CantidadSoat' },
-                { text: 'Pr.SOAT', value:'PrecioSoat'},
-                { text: 'Imp.SOAT', value:'ImporteSoat'},
-                { text: 'EsConvenio', value:'EsConvenio'},
-                { text: 'CantidadConv', value:'CantidadConv'},
-                { text: 'PrecioConv', value:'PrecioConv'},
-                { text: 'ImporteConv', value:'ImporteConv'},
+                { text: 'F. Atención', value:'FechaCreacion', align: 'center'},
+                { text: 'Punto Carga', value:'PuntoCarga.Descripcion', align: 'center'},
+                { text: 'N° Documento', value:'NroComprobante', align: 'center'},
+                { text: 'Código', value:'Producto.Codigo', align: 'center'},
+                { text: 'Descripción',align: 'center', value:'Producto.Nombre', width: '200px'},
+                { text: 'Cantidad', value:'Cantidad', align: 'center'},
+                { text: 'P. Unitario', value:'Precio', align: 'center'},
+                { text: 'SubTotal', value:'Total', align: 'center'},
+                { text: 'C. SIS', value:'CantidadSis', align: 'center'},
+                { text: 'P. SIS', value:'PrecioSis', align: 'center'},
+                { text: 'I. SIS', value:'ImporteSis', align: 'center'},
+                { text: 'C. SOAT', value:'CantidadSoat', align: 'center' },
+                { text: 'P. SOAT', value:'PrecioSoat', align: 'center'},
+                { text: 'I. SOAT', value:'ImporteSoat', align: 'center'},
+                { text: 'Convenio', value:'EsConvenio', align: 'center'},
+                { text: 'C. Convenio', value:'CantidadConv', align: 'center'},
+                { text: 'P. Convenio', value:'PrecioConv', align: 'center'},
+                { text: 'I. Convenio', value:'ImporteConv', align: 'center'},
                 //{ text: 'Imp.EXO'},*/
-                { text: 'Cant.Pagar', value:'CantPag'},
-                { text: 'Tot.Pagar', value:'TotalPag'},
+                { text: 'A Pagar', value:'CantPag', align: 'center'},
+                { text: 'Total Pagar', value:'TotalPag', align: 'center'},
                 //{ text: 'CantidadDevuelta'},
-                { text: 'Estado', value:'Estado.Descripcion'},
+                { text: 'Estado', value:'Estado.Descripcion', align: 'center'},
                 /*{ text: 'DocReembolso'},
                 { text: 'Serv.Internamiento'},*/
-                { text: 'N° Orden', value:'IdOrden'},
-                { text: 'N°Comprobante', value:'Comprobante'},
-                { text: 'Producto/Plan', value:'Financiamiento.Descripcion'},
+                { text: 'N° Orden', value:'IdOrden', align: 'center'},
+                { text: 'N° Comprobante', value:'Comprobante', align: 'center'},
+                { text: 'Producto/Plan', value:'Financiamiento.Descripcion', align: 'center'},
                 /*{ text: 'Descripción'},
                 { text: 'MovNumero'},
                 { text: 'MovTipo'},
                 { text: 'IdTipoConceptoFarmacia'},*/
-                { text: 'IdServicioDeEstancia', value:'Servicio.IdServicio'},
-                { text: 'ServicioDeEstancia', value:'Servicio.Nombre', width: '250px'},
+                // { text: 'IdServicioDeEstancia', value:'Servicio.IdServicio'},
+                { text: 'Servicio Estancia', value:'Servicio.Nombre', width: '200px'},
                 /*{ text: 'NroDocumento'},
                 { text: 'ComoSeTrabajaEnEstadoCuenta'},*/
-                { text: 'IdOrdenPago', value:'OrdenPago.idOrdenPago'},
-                { text: 'FechaDespacho', value:'FechaDespacho'},
+                // { text: 'IdOrdenPago', value:'OrdenPago.idOrdenPago'},
+                { text: 'Fecha Despacho', value:'FechaDespacho', align: 'center'},
                 /*{ text: 'CantidadEstancia'},
                 { text: 'PrecioEstancia'},*/
 

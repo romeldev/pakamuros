@@ -1,0 +1,70 @@
+<?php
+
+namespace Modules\CentroQuirurgico\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class RecetaQuirurgicoResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'IdReceta' => $this->idReceta,
+            'IdCuenta' => $this->idCuentaAtencion,
+            'IdServicio' => $this->idServicioReceta,
+            'IdMedico' => $this->idMedicoReceta,
+            'IdPuntoCarga' => $this->IdPuntoCarga,
+            'Fecha' => $this->FechaReceta,
+            'IdEstado' => $this->idEstado,
+            'IdAtencion' => $this->IdAtencion,
+            'SecuenciaEstancia' => $this->SecuenciaEstancia,
+            'IdEvolucion' => $this->IdEvolucion,
+
+            //RELACIONES
+            'Estado' => $this->Estado->Estado,
+            'EstadoColor' => $this->Estado->Color,
+            'PuntoCarga' => $this->PuntoCarga->Descripcion,
+            'RecetaInterna' => $this->RecetaInterna,
+
+            'Detalles' => $this->Detalles->map(function ($detalle) {
+                return [
+                    'IdItem' => $detalle->idItem,
+                    'Cantidad' => $detalle->CantidadPedida,
+                    'Precio' => $detalle->Precio,
+                    'IdEstadoDetalle' => $detalle->idEstadoDetalle,
+                    'IdFrecuencia' => $detalle->IdFrecuencia,
+                    'Frecuencia' => $detalle->FrecuenciaModel->Descripcion,
+                    'Observaciones' => $detalle->observaciones,
+                    'IdDiagnostico' => $detalle->idDiagnostico,
+
+                    'IdVia' => $detalle->IdViaAdministracion,
+                    'Via'   => $detalle->Via->Descripcion,
+                    'IdDosis' => $detalle->idDosisRecetada,
+                    'Hay' => (bool) $detalle->SaldoEnRegistroReceta,
+
+                    //RELACIONES
+                    'Nombre' => $detalle->Item->CodigoNombre,
+                    // 'CodigoDiagnostico' => $detalle->diagnostico->Codigo,
+                    // 'Diagnostico' => $detalle->diagnostico->Descripcion,
+
+                    'TipoProducto' => $detalle->Item->TipoProducto,
+                    // 'DosisUnitaria' => $detalle->DosisUnitaria,
+                    'DosisUnitaria' => is_string($detalle->DosisUnitaria)
+                        ? array_map('trim', explode(',', $detalle->DosisUnitaria))
+                        : ($detalle->DosisUnitaria ?? []),
+
+                    'UnidadMedida' => $detalle->UnidadMedida,
+                    'DuracionTratamiento' => $detalle->DuracionTratamiento,
+                    'Indicacion' => $detalle->IndicacionEvo
+                ];
+            }),
+
+        ];
+    }
+}

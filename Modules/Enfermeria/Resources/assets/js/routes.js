@@ -27,6 +27,11 @@ export default [
         component: require('@moduleEnfermeria/views/subescala').default,
     },
     {
+        path: "/spa/enfermeria/rangosubescala",
+        name: "enfermeria.rangosubescala",
+        component: require('@moduleEnfermeria/views/rangosubescala').default,
+    },
+    {
         path: "/spa/enfermeria/camposubescala",
         name: "enfermeria.camposubescala",
         component: require('@moduleEnfermeria/views/camposubescala').default,

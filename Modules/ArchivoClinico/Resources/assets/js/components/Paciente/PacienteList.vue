@@ -43,7 +43,7 @@
                         </v-col>
 
                         <!-- AppelidosNombres -->
-                        <v-col cols="10" sm="10" md="4">
+                        <v-col cols="10" sm="6" md="4">
                             <v-text-field dense outlined
                                 type="search" clearable
                                 label="Apellidos y Nombres"

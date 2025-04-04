@@ -5,60 +5,60 @@
                 <v-col cols="6">
                     <v-text-field :label="control ? 'Fecha Control' : 'Fecha Captación'" hide-details="auto"
                         v-model="data.FechaCaptacion" :error-messages="errors.get('FechaCaptacion')" type="date"
-                        :readonly="readonly || busy" dense outlined />
+                        :readonly="readonly || busy" dense outlined :clearable="!readonly"/>
                 </v-col>
                 <v-col cols="6">
                     <v-select label="Tipo caso" hide-details="auto" v-model="data.IdTipoCaso" :items="tiposCasos"
-                        :error-messages="errors.get('IdTipoCaso')" :readonly="readonly || busy" dense outlined />
+                        :error-messages="errors.get('IdTipoCaso')" :readonly="readonly || busy" dense outlined :clearable="!readonly"/>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="4" md="3">
                     <v-text-field label="Tiempo enfermedad años" hide-details="auto" v-model="data.TiempoEnfAnios"
                         v-mask="'##'" :error-messages="errors.get('TiempoEnfAnios')" :readonly="readonly || busy" dense
-                        outlined />
+                        outlined :clearable="!readonly"/>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="4" md="3">
                     <v-text-field label="Tiempo enfermedad meses" hide-details="auto" v-model="data.TiempoEnfMeses"
                         v-mask="'##'" :error-messages="errors.get('TiempoEnfMeses')" :readonly="readonly || busy" dense
-                        outlined />
+                        outlined :clearable="!readonly"/>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="4" md="3">
                     <v-select label="Tipo diabetes" hide-details="auto" v-model="data.IdTipoDiabetes"
                         :items="tiposDiabetes" @change="changeTipoDiabetes()"
-                        :error-messages="errors.get('IdTipoDiabetes')" :readonly="readonly || busy" dense outlined />
+                        :error-messages="errors.get('IdTipoDiabetes')" :readonly="readonly || busy" dense outlined :clearable="!readonly"/>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="4" md="3">
                     <v-text-field label="Otro tipo diabetes" hide-details="auto" v-model="data.OtroTipoDiabetes"
                         :disabled="data.IdTipoDiabetes != 7" :error-messages="errors.get('OtroTipoDiabetes')"
-                        :readonly="readonly || busy" dense outlined />
+                        :readonly="readonly || busy" dense outlined :clearable="!readonly"/>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="4" md="3">
                     <v-text-field label="Peso corporal" type="number" hide-details="auto" v-model="data.Peso"
-                        :error-messages="errors.get('Peso')" :readonly="readonly || busy" dense outlined suffix="Kg." />
+                        :error-messages="errors.get('Peso')" :readonly="readonly || busy" dense outlined suffix="Kg." :clearable="!readonly"/>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="4" md="3">
                     <v-text-field label="Talla" type="number" hide-details="auto" v-model="data.Talla"
                         :error-messages="errors.get('Talla')" :readonly="readonly || busy" dense outlined
-                        suffix="cm." />
+                        suffix="cm." :clearable="!readonly"/>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="6" sm="6" md="3">
                     <v-text-field label="Perímetro de cintura" hide-details="auto" v-model="data.PerimetroCintura"
                         :error-messages="errors.get('PerimetroCintura')" :readonly="readonly || busy" dense outlined
-                        suffix="cm." />
+                        suffix="cm." :clearable="!readonly"/>
                 </v-col>
-                <v-col cols="3">
-                    <v-text-field :label="`P.A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`" hide-details="auto"
+                <v-col cols="6" sm="6" md="3">
+                    <v-text-field :label="`P. A. ${rangeStr(vnPS)}/${rangeStr(vnPD)}`" hide-details="auto"
                         v-model="data.Presion" :error-messages="errors.get('Presion')" :readonly="readonly || busy"
-                        dense outlined />
+                        dense outlined :clearable="!readonly"/>
                 </v-col>
-                <v-col cols="6">
-                    <v-text-field label="N°Consultas por diabetes (Últimos 12 meses)" hide-details="auto"
+                <v-col cols="6" sm="6" md="6">
+                    <v-text-field label="N° Consultas por diabetes (Últimos 12 meses)" hide-details="auto"
                         v-model="data.NroConsultas" :error-messages="errors.get('NroConsultas')" v-mask="'###'"
-                        :readonly="readonly || busy" dense outlined />
+                        :readonly="readonly || busy" dense outlined :clearable="!readonly"/>
                 </v-col>
-                <v-col cols="6">
-                    <v-text-field label="N°Hospitalizaciones por diabetes (Últimos 12 meses)" hide-details="auto"
+                <v-col cols="6" sm="6" md="6">
+                    <v-text-field label="N° Hospitalizaciones por diabetes (Últimos 12 meses)" hide-details="auto"
                         v-model="data.NroHospi" :error-messages="errors.get('NroHospi')" v-mask="'###'"
-                        :readonly="readonly || busy" dense outlined />
+                        :readonly="readonly || busy" dense outlined :clearable="!readonly"/>
                 </v-col>
             </v-row>
 
@@ -69,7 +69,7 @@
                 CONSULTAR DATOS DE CUENTA
             </v-btn>
             <v-spacer></v-spacer>
-            <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly">
+            <v-btn color="purple" dark @click="onSave" :loading="busy" :disabled="readonly">
                 Guardar
             </v-btn>
         </v-card-actions>
@@ -210,7 +210,7 @@ export default {
                 this.busy = true
                 let params = this.data;
                 const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/captacion`, params)
-                this.data.fill(data);
+                this.data._fill(data);
                 this.$toast2('success', 'Datos de consulta guardados!')
                 this.$emit('success', this.data)
                 this.resetDataOriginal()
@@ -229,7 +229,7 @@ export default {
                 let params = { service: 'diabetesCaptacionByCuenta' }
                 params.params = { IdCuenta: this.idCuenta }
                 const { data } = await this.$fetchCommon('/epidemio/common', params);
-                this.data.fill(data);
+                this.data._fill(data);
             } catch (error) {
                 this.$toast2('error', error)
             } finally {

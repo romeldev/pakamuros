@@ -38,7 +38,7 @@ export default {
     props: {
         title: {
             type: String,
-            default: 'DIAGNÓSTICOS'
+            default: 'DIAGNÓSTICOS POST QUIRÚRGICOS'
         },
 
         form: {
