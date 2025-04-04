@@ -1,11 +1,11 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" width="1000" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
 
-                <BuscadorServMed class="ml-3"
+                <BuscadorServMed class="ml-3" style="margin-top: -4px;"
                     :TienePaquetes="true"
                     :IdFarmacia="IdFarmacia"
                     :IdServicio="IdServicio"
@@ -13,11 +13,11 @@
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
                     title="Farmacia"
-                    v-if="readonly==false"
+                    v-if="!readonly"
                     ref="BuscadorServMed"
                 />
 
-                <SelectorPaqueteFarmacia class="ml-3"
+                <SelectorPaqueteFarmacia class="ml-3" style="margin-top: -4px;"
                     ref="SelectorPaqueteFarmacia"
                     :IdPuntoCarga="5"
                     :IdFarmacia="8"
@@ -25,20 +25,21 @@
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     :diagnosticos="diagnosticos"
                     @click:select="handleSelectPack"
+                    v-if="!readonly"
                 />
 
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pa-0">
-
-                <v-row class="ma-0">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
                     <!-- Productos -->
                     <v-col cols="12">
                         <table class="table table-bordered table-sm" style="margin-bottom: 0px;">
-                            <thead>
+                            <thead style="background-color: #115884; color: white !important;">
                                 <tr class="text-center">
                                     <th width="50">DX</th>
                                     <th>MEDICAMENTOS</th>
@@ -52,7 +53,7 @@
                                     <th></th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody style="background-color: #f3faff;">
                                 <tr v-for="(item, index) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${index}`">
                                     <!-- DIAGNOSTICO -->
                                     <td>
@@ -183,22 +184,23 @@
                                     </td>
                                     <!-- actions -->
                                     <td class="text-center">
-                                        <v-btn @click="removeItem(item)" icon small tabindex="-1" v-if="!readonly">
-                                            <v-icon small>mdi-delete</v-icon>
+                                        <v-btn @click="removeItem(item)" icon class="mt-n1" x-small tabindex="-1" :disabled="readonly">
+                                            <v-icon color="error" small>mdi-delete</v-icon>
                                         </v-btn>
                                     </td>
                                 </tr>
                             </tbody>
                             <!-- INSUMOS -->
-                            <thead>
+                            <thead style="background-color: #115884; color: white !important;">
                                 <tr class="text-center">
                                     <th>DX</th>
                                     <th colspan="6">INSUMOS</th>
                                     <th>CANT</th>
                                     <th>HAY</th>
+                                    <th></th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody style="background-color: #f3faff;">
                                 <tr v-for="(item, key) in form.Detalles.filter(x => x.TipoProducto==1)" :key="`med-${key}`">
                                     <!-- DIAGNOSTICO -->
                                     <td>
@@ -244,8 +246,8 @@
                                     </td>
                                     <!-- actions -->
                                     <td class="text-center">
-                                        <v-btn @click="removeItem(item)" icon small tabindex="-1" v-if="!readonly">
-                                            <v-icon small>mdi-delete</v-icon>
+                                        <v-btn @click="removeItem(item)" icon class="mt-n1" x-small tabindex="-1" :disabled="readonly">
+                                            <v-icon color="error" small>mdi-delete</v-icon>
                                         </v-btn>
                                     </td>
                                 </tr>
@@ -293,11 +295,11 @@
                 <v-btn
                     @click="$emit('generaPrescripcion', form.data())"
                     v-if="form.IdReceta"
-                    text
+                    dark
                     color="info"
                 >
                     <v-icon left>mdi-book-open</v-icon>
-                    Prescripcion
+                    Prescripción
                 </v-btn>
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
@@ -310,7 +312,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='edit'"
-                >Modificar</v-btn>
+                >Actualizar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"

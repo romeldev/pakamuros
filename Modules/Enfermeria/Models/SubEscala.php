@@ -50,6 +50,11 @@ class SubEscala extends ModelBase {
     {
         return $this->hasMany(CampoSubEscala::class, 'IdSubEscala', 'IdCampo');
     }
+    // Relación con los rangos
+    public function rangos()
+    {
+        return $this->hasMany(SubEscalaRango::class, 'IdSubescala');
+    }
 
 }
 

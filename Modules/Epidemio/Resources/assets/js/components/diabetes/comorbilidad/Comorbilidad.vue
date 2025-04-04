@@ -34,7 +34,7 @@
                 <v-col cols="12" sm="6">
                     <v-row dense>
                         <v-col cols="12">
-                            <v-checkbox dense label="Enf. Tiroidea" hide-details="auto" class="custom-checkbox"
+                            <v-checkbox dense label="Enfermedad Tiroidea" hide-details="auto" class="custom-checkbox"
                                 :error-messages="errors.get('EnfTiroidea')" color="success" :false-value="0"
                                 :true-value="1" v-model="data.EnfTiroidea" />
                         </v-col>
@@ -60,7 +60,7 @@
                     </v-row>
                 </v-col>
                 <v-col cols="12">
-                    <v-text-field label="Otra" hide-details="auto" v-model="data.OtraComorbilidad"
+                    <v-text-field label="Otra Comorbilidad" hide-details="auto" v-model="data.OtraComorbilidad"
                         :error-messages="errors.get('OtraComorbilidad')" dense outlined />
                 </v-col>
             </v-row>
@@ -71,7 +71,7 @@
                 CONSULTAR DATOS DE CUENTA
             </v-btn>
             <v-spacer></v-spacer>
-            <v-btn color="purple" text @click="onSave" :loading="busy" :disabled="readonly || busy">
+            <v-btn color="purple" dark @click="onSave" :loading="busy" :disabled="readonly || busy">
                 Guardar
             </v-btn>
         </v-card-actions>

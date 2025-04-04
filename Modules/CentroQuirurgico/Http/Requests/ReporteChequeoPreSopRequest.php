@@ -25,10 +25,10 @@ class ReporteChequeoPreSopRequest extends FormRequest
     {
         $rules = [
             'IdProgramacion' => 'required',
-            'FechaRegistro' => 'required|date',
-            'DiagnosticosPreSop' => 'required|array|min:1',
-            'CirugiasPropuestas' => 'required|array|min:1',
-            'Paciente.IdPaciente' => 'required',
+            // 'FechaRegistro' => 'required|date',
+            // 'DiagnosticosPreSop' => 'required|array|min:1',
+            // 'CirugiasPropuestas' => 'required|array|min:1',
+            // 'Paciente.IdPaciente' => 'required',
             'Items' => 'required|array|min:1',
             'Items.*.Descripcion' => 'required',
             'Items.*.Respuesta' => 'required',

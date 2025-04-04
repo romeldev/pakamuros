@@ -8,7 +8,7 @@ class ReporteCirujanoDrenaje extends ModelBase
 {
     protected $table = 'cqx_reportes_cirujano_drenajes';
 
-    public $primaryKey = 'IdDetalle';
+    public $primaryKey = 'IdCirujanoDrenaje';
     
     public $timestamps = false;
     

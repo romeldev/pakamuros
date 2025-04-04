@@ -1,23 +1,25 @@
 <template>
-    <table>
-        <thead>
-            <tr>
-                <th class="text-center">DIENTE</th>
-                <th class="text-center">SECCIÓN</th>
-                <th>CONDICIÓN</th>
-            </tr>
-        </thead>
-        <tbody>
-            <template v-for="(item, key) in _dientes">
-                <tr v-for="(cond, mapKey) in item.condiciones" :key="`C${key}${mapKey}`">
-                    <td v-if="mapKey == 0" :rowspan="item.condiciones.length">{{ item.cuadrante }}{{ item.posicion }}
-                    </td>
-                    <td>{{ cond.seccion_nombre }}</td>
-                    <td>{{ cond.text }}</td>
+    <div style="overflow-x: auto;">
+        <table width="100%" class="table table-sm" style="min-width: 300px; border: none;">
+            <thead>
+                <tr>
+                    <th class="text-center">DIENTE</th>
+                    <th class="text-center">SECCIÓN</th>
+                    <th class="text-center">CONDICIÓN</th>
                 </tr>
-            </template>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                <template v-for="(item, key) in _dientes">
+                    <tr v-for="(cond, mapKey) in item.condiciones" :key="`C${key}${mapKey}`">
+                        <td style="border: solid 1px #115884" v-if="mapKey == 0" :rowspan="item.condiciones.length">{{ item.cuadrante }}{{ item.posicion }}
+                        </td>
+                        <td style="border: solid 1px #115884">{{ cond.seccion_nombre }}</td>
+                        <td style="border: solid 1px #115884">{{ cond.text }}</td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
 </template>
 
 <script>
@@ -48,27 +50,28 @@ export default {
 }
 </script>
 <style scoped>
-table {
+/* table {
     border-collapse: collapse;
     width: 100%;
-}
+} */
 
-th,
-td {
-    border: 1px solid #ddd;
+/* th, */
+/* td {
+    border: 1px solid #115884;
     padding: 2px;
     text-align: left;
-}
+} */
 
 th {
-    background-color: #f2f2f2;
+    background-color: #115884;
     position: sticky;
     top: 0;
+    color: white;
 }
 
-tr:nth-child(even) {
+/* tr:nth-child(even) {
     background-color: #f2f2f2;
-}
+} */
 
 tr:hover {
     background-color: #f2f2f2;
@@ -76,14 +79,6 @@ tr:hover {
 
 .text-center {
     text-align: center;
-}
-
-.matched {
-    background-color: #90CAF9 !important;
-}
-
-tr.matched>td {
-    background-color: #90CAF9 !important;
 }
 
 td {

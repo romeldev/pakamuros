@@ -180,7 +180,7 @@ export default {
 
             headers: [
                 // { text: 'C.Planilla', value: 'CodigoPlanilla' },
-                { text: 'N° Documento', value: 'NroDocumento', align: 'center' },
+                { text: 'N° Documento', value: 'NroDocumento', align: 'center', width: 120, },
                 { text: 'Nombre', value: 'ApellidosNombres' },
                 { text: 'Tipo Empleado', value: 'TipoEmpleado' },
                 { text: 'Condición Laboral', value: 'CondicionTrabajo', align: 'center' },

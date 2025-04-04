@@ -1,43 +1,46 @@
 <template>
-    <v-dialog v-model="dialog" scrollable persistent :width="dialogWith">
+    <v-dialog v-model="dialog" scrollable persistent :width="dialogWith" :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card>
-            <v-btn elevation="0" x-small @click="close()" color="error" title="Cerrar" fab right top absolute
-                class="btn-close" style="margin-top: 1.5rem;">
-                <v-icon color="white">mdi-close</v-icon>
-            </v-btn>
-            <v-card-text>
+            <v-card-title>
+                <template v-if="this.tab == 'tab-1'">
+                    <v-icon left>mdi-history</v-icon>
+                    HISTORIAL DE EVALUACIONES
+                </template>
+                <template v-else>
+                    <v-icon left>mdi-tooth-outline</v-icon>
+                    RESUMEN DE CONDICIÓN DENTAL
+                </template>
+                <v-spacer></v-spacer>
+                <v-btn x-small @click="close()" color="error" title="Cerrar" fab dark>
+                    <v-icon color="white">mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <spinner v-if="busy" />
                 <template v-else>
                     <v-tabs-items v-model="tab">
-                        <v-tab-item value="tab-1" class="pt-2">
+                        <v-tab-item value="tab-1">
                             <v-list rounded dense>
-                                <v-subheader> <v-icon>mdi-history</v-icon><strong>HISTORIAL DE
-                                        EVALUACIONES</strong></v-subheader>
+                                <!-- <v-subheader> <v-icon>mdi-history</v-icon><strong>HISTORIAL DE
+                                        EVALUACIONES</strong></v-subheader> -->
                                 <v-list-item-group color="primary">
-                                    <v-list-item v-for="(item, i) in items" :key="i" @click="clickItem(item)">
+                                    <v-list-item v-for="(item, i) in items" :key="i" @click="clickItem(item)" style="background-color: #d2ecff;">
                                         <v-list-item-icon>
                                             <v-icon>mdi-cursor-pointer</v-icon>
                                         </v-list-item-icon>
                                         <v-list-item-content>
                                             <v-list-item-title>
-                                                {{ item.Fecha }} -
-                                                <strong>CUENTA({{ item.CuentaId }})</strong>
+                                                <strong>FECHA:</strong> {{ item.Fecha }} -
+                                                <strong>CUENTA </strong> ({{ item.CuentaId }})
                                             </v-list-item-title>
                                         </v-list-item-content>
                                     </v-list-item>
                                 </v-list-item-group>
                             </v-list>
                         </v-tab-item>
-                        <v-tab-item value="tab-2" class="pt-2">
-                            <v-card>
-                                <v-card-title>
-                                    <v-btn small class="mr-2" @click="back()" :loading="busy" text color="error">
-                                        <v-icon left class="mr-1">
-                                            mdi-arrow-left-bold-box-outline
-                                        </v-icon>
-                                        Atrás
-                                    </v-btn>
-                                </v-card-title>
+                        <v-tab-item value="tab-2">
+                            <v-card class="elevation-0 mt-n4">
                                 <v-card-text>
                                     <v-row dense no-gutters align="center">
                                         <v-col cols="12" md="8">
@@ -52,6 +55,12 @@
                                     </v-row>
                                 </v-card-text>
                                 <v-card-actions>
+                                    <v-btn small @click="back()" :loading="busy" dark color="error">
+                                        <v-icon left>
+                                            mdi-arrow-left-bold-box-outline
+                                        </v-icon>
+                                        Atrás
+                                    </v-btn>
                                     <v-spacer></v-spacer>
                                     <v-btn small @click="addEvaluacion()" color="primary" :disabled="readonly">
                                         <v-icon>mdi-content-save-edit-outline</v-icon>
@@ -86,7 +95,7 @@ export default {
     }),
     computed: {
         dialogWith() {
-            return this.tab == 'tab-2' ? '90rem' : '25rem';
+            return this.tab == 'tab-2' ? '90rem' : '35rem';
         }
     },
     methods: {

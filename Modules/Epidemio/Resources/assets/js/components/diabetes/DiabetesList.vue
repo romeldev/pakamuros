@@ -4,7 +4,7 @@
             <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" clearable :crud="$can(permissions, 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12" sm="8" md="6">
                         <v-text-field dense outlined type="search" clearable label="Buscar filtro"
                             v-model="form.BuscarTexto" hide-details="auto" :error="form.errors.has('BuscarTexto')"
                             :error-messages="form.errors.get('BuscarTexto')" @search="getData()" class="input-prepend">
@@ -17,12 +17,12 @@
                             </template>
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="6" md="3">
+                    <v-col cols="12" sm="4" md="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="6" md="3">
+                    <v-col cols="12" sm="4" md="3">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
@@ -39,12 +39,12 @@
                         ></v-text-field>
                     </v-col> -->
 
-                    <v-col cols="12" sm="6" md="4">
+                    <v-col cols="12" sm="8" md="4">
                         <v-autocomplete dense outlined v-model="form.Medico" :items="meta.medicoregistra" label="Médico"
                             clearable hide-details="auto" @change="getData()"></v-autocomplete>
                     </v-col>
 
-                    <v-col cols="10" sm="6" md="3">
+                    <v-col cols="10" sm="4" md="3">
                         <v-select dense outlined label="Tipo" :items="['CAPTACIÓN', 'CONTROL']" v-model="form.EsControl"
                             hide-details="auto" clearable :error="form.errors.has('EsControl')"
                             :error-messages="form.errors.get('EsControl')" @change="getData()"></v-select>

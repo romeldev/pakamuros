@@ -1,23 +1,23 @@
 
 <template>
     <div>
-        <v-btn icon small @click="open()" title="LABORATORIO">
-            <v-icon color="#f0f8ff">mdi-flask</v-icon>
+        <v-btn icon class="hover-underline" @click="open()" title="HISTORIAL DE LABORATORIO">
+            <v-icon size="26" color="#f0f8ff">mdi-flask</v-icon>
             <!--v-icon left>mdi-history</v-icon-->
         </v-btn>
         <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
-            <v-card outlined>
+            <v-card outlined :loading="loading">
                 <v-card-title>
                     <v-icon left>mdi-timeline</v-icon>
-                    HISTORIAL LABORATORIO
+                    HISTORIAL DE LABORATORIO
                     <v-spacer></v-spacer>
                     <v-btn dark fab x-small color="error" @click="dialog = false">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </v-card-title>
                 <v-divider class="ma-0"></v-divider>
-                <v-card-text class="pl-0">
-                    <v-timeline align-top dense>
+                <v-card-text>
+                    <v-timeline class="ml-n10" align-top dense v-if="items.length > 0">
                         <v-timeline-item v-for="(item, index) in items" :key="item.Id || index" small>
                             <v-expansion-panels>
                                 <v-expansion-panel>
@@ -62,7 +62,7 @@
                                                         <div style="overflow-x: auto;">
                                                         <table width="100%" class="table table-sm mt-2" style="font-size: .78rem; min-width: 200px;">
                                                             <thead>
-                                                                <tr style="background-color: #f1f1f1">
+                                                                <tr style="background-color: #358bc6; color: white;">
                                                                     <th>DESCRIPCIÓN</th>
                                                                     <th>RESULTADO</th>
                                                                     <th>MEDIDA</th>
@@ -95,6 +95,10 @@
                             </v-expansion-panels>
                         </v-timeline-item>
                     </v-timeline>
+
+                    <v-alert v-else type="error" class="mt-6">
+                        No hay datos de historial disponibles.
+                    </v-alert>
                 </v-card-text>
             </v-card>
         </v-dialog>
@@ -176,5 +180,11 @@ export default {
 }
 .black--text {
     color: black !important;
+}
+.hover-underline:hover {
+    text-decoration: underline;
+    text-decoration-color: #f0f8ff;
+     text-decoration-thickness: 2px;
+     text-underline-offset: 4px;
 }
 </style>

@@ -40,14 +40,14 @@ class MovimientoHCResource extends JsonResource
             'Atencion' => $this->atencion,
             'EmpleadoTransporte' => [
                                         [
-                                        'value' => $this->empleadoTransporte->IdEmpleado,
-                                        'text' => $this->empleadoTransporte->ApellidosNombres,
+                                        'value' => optional($this->empleadoTransporte)->IdEmpleado,
+                                        'text' => optional($this->empleadoTransporte)->ApellidosNombres,
                                         ]
                                     ],
             'EmpleadoRecepcion' => [
                                         [
-                                        'value' => $this->empleadoRecepcion->IdEmpleado,
-                                        'text' => $this->empleadoRecepcion->ApellidosNombres,
+                                        'value' => optional($this->empleadoRecepcion)->IdEmpleado,
+                                        'text' => optional($this->empleadoRecepcion)->ApellidosNombres,
                                         ]
                                     ],
             'EmpleadoArchivo' =>$this->empleadoArchivo,

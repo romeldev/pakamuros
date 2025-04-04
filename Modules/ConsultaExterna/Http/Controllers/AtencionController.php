@@ -38,6 +38,7 @@ use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
+use Modules\ConsultaExterna\Models\TiempoAtencion;
 use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
 
 
@@ -168,6 +169,10 @@ class AtencionController extends Controller
             'odontoEvaluaciones',
         ]);
 
+        if(request()->ria) {
+            TiempoAtencion::registraInicio(TiempoAtencion::TIPO_RECURSO_ATENCION, $atencion->IdAtencion, auth()->id());
+        }
+
         return new AtencionShowResource($atencion);
     }
 
@@ -194,6 +199,9 @@ class AtencionController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $atencion->saveEgreso($request);
+
+            TiempoAtencion::registraFin(TiempoAtencion::TIPO_RECURSO_ATENCION, $atencion->IdAtencion, auth()->id());
+
             // return new EgresoResource($atencion);
             DB::connection('sigh')->commit();
             return new EgresoResource($atencion);
@@ -264,7 +272,7 @@ class AtencionController extends Controller
 
         return AtencionesLabResource::collection($ordenes);
     }
-    
+
     public function reporteHis(Request $request)
     {
         $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;

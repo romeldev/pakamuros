@@ -1,27 +1,25 @@
 <template>
-    <v-dialog v-model="dialog" scrollable persistent max-width="90rem" :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" scrollable persistent max-width="65rem" :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="form.busy">
-            <v-card-title>
-                <span class="headline">
-                    <v-icon left> {{ icon }} </v-icon> {{ title }}
-                </span>
-                <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuentaAtencion"
+            <v-card-title class="mt-n4 mb-n3">
+                <v-icon left> {{ icon }} </v-icon> {{ title }} &nbsp; &nbsp;
+                <AtencionField ref="atencionFieldRef" :clearable="!readonly" disabledSearched v-model="form.IdCuentaAtencion"
                     @handleItem="(item) => loadByCuenta(item.IdAtencion)" :readonly="readonly || !isCreate"
                     :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
                     :error="form.errors.has('IdCuentaAtencion')" :error-messages="form.errors.get('IdCuentaAtencion')"
                     @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
                 </AtencionField>
-                <v-switch class="ml-4 fix-switch" v-model="form.Seguimiento.EsControl" inset
+                <v-switch class="ml-4 fix-switch" v-model="form.Seguimiento.EsControl" inset dense :readonly="readonly"
                     :label="form.Seguimiento.EsControl ? 'CONTROL' : 'CAPTACIÓN'">
                 </v-switch>
                 <v-spacer></v-spacer>
-                <v-btn elevation="0" x-small @click="closeForm()" :disabled="form.busy" color="error" title="Cerrar" fab
-                    absolute right>
-                    <v-icon color="white">mdi-close</v-icon>
+                <v-btn dark fab x-small color="error" @click="closeForm()" :disabled="form.busy" title="Cerrar"
+                    absolute right style="right: 20px;top: 16px;">
+                    <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <hr class="my-0" />
-            <v-card-text>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <FiliacionSeguimiento @success="saved" :data="form.Seguimiento" :idCuenta="form.IdCuentaAtencion"
                     :readonly="readonly" ref="seguimientoRef" />
             </v-card-text>
