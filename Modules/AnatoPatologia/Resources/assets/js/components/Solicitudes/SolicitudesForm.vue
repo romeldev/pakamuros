@@ -57,7 +57,8 @@
                         ></v-text-field>
                     </v-col>
                     <!-- Servicio solciitdado -->
-                    <v-col cols="12" sm="12" md="12">
+                    
+                    <v-col cols="12" sm="12" md="12" v-if="$canItem('ProcesarSolicitud', 'Consultar')">
                         <v-autocomplete dense outlined
                             :items="meta.solicitudCE"
                             label="Solicitud a Realizar"
@@ -72,7 +73,12 @@
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
-                    <template v-if="this.form.IdProcedimiento != null">
+                    <v-col cols="12">
+                        <v-alert dense v-if="$canItem('ProcesarSolicitud', 'Consultar')" type="error" outlined class="mt-n2">
+                            'Solicitud a Realizar' SOLO REQUERIDO PARA ANATOMÍA PATOLÓGICA
+                        </v-alert>
+                    </v-col>
+                    <template v-if="[1, 2, 3, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
                         <v-col cols="12" sm="8">
                             <v-select dense outlined
                                 :items="meta.diagnosticosList"

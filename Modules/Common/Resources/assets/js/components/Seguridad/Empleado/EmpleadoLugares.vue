@@ -115,24 +115,39 @@ export default {
         },
 
         addItem() {
-            const item = this.formItem.data()
-            const itemFound = this.form.LugaresTrabajo.find(x => x.IdArea==item.Area.IdArea && x.IdSubArea==item.SubArea.IdSubArea )
-            if(itemFound) {
-                this.$toast('warning', `El lugar "${itemFound.SubArea} - ${itemFound.Area}" ya esta agregado.`)
-                this.formItem.SubArea = null
-                this.$refs.autocomplete2.reset()
-                return
+            const item = this.formItem.data();
+            const itemFound = this.form.LugaresTrabajo.find(
+                x => x.IdArea == item.Area.IdArea && x.IdSubArea == item.SubArea.IdSubArea
+            );
+
+            if (itemFound) {
+                this.$toast('warning', `El lugar "${itemFound.SubArea} - ${itemFound.Area}" ya está agregado.`);
+                this.formItem.SubArea = null;
+                this.$refs.autocomplete2.reset();
+                return;
             }
 
-            this.form.LugaresTrabajo.push({
+            const newItem = {
                 IdArea: item.Area.IdArea,
                 IdSubArea: item.SubArea.IdSubArea,
                 Area: item.Area.Descripcion,
                 SubArea: item.SubArea.Descripcion,
-            })
+            };
 
-            this.formItem.SubArea = null
-            this.$refs.autocomplete2.reset()
+            // Encontrar la posición correcta para mantener el orden
+            const insertIndex = this.form.LugaresTrabajo.findIndex(
+                x => x.Area.localeCompare(newItem.Area) > 0 || 
+                    (x.Area === newItem.Area && x.SubArea.localeCompare(newItem.SubArea) > 0)
+            );
+
+            if (insertIndex === -1) {
+                this.form.LugaresTrabajo.push(newItem); // Agrega al final si no hay coincidencia
+            } else {
+                this.form.LugaresTrabajo.splice(insertIndex, 0, newItem); // Inserta en la posición correcta
+            }
+
+            this.formItem.SubArea = null;
+            this.$refs.autocomplete2.reset();
         },
     }
 }

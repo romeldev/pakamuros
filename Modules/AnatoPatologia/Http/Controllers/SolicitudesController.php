@@ -302,7 +302,21 @@ class SolicitudesController extends Controller
         $pdf->setOption('margin-bottom', '30mm');
         $pdf->setOption('footer-left', $solicitude->atencionAnato->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
-        $pdf->loadHTML($view);
+            // Añade JavaScript para generar el código de barras
+        $script = "
+        <script src='https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js'></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                JsBarcode('#barcode', '".$solicitude->CodigoMuestra."', {
+                    format: 'CODE128',
+                    displayValue: false,
+                    width: 2,
+                    height: 60
+                });
+            });
+        </script>
+    ";
+    $pdf->loadHTML($view . $script);
         return $pdf->inline();
     }
     public function buscarPorCodigo(Request $request)
