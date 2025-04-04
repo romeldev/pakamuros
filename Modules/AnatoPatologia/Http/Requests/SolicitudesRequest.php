@@ -27,7 +27,7 @@ class SolicitudesRequest extends FormRequest
         $rules = [
 
             'IdTipoSolicitud' => 'required|integer',
-            'IdProcedimiento' => 'required|integer',
+            'IdProcedimiento' => 'nullable|integer',
             'IdDiagnostico' => 'required|integer',
             'Cantidad' => 'required|integer|min:1|max:10',
             'CodigoMuestra' => 'required|string|unique:sigh.AnatoSolicitudes,CodigoMuestra,'.$solicitud.',IdSolicitud',

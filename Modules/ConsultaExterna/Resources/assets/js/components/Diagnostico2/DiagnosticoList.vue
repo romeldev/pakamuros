@@ -26,10 +26,10 @@
                     :loading="loading"
                 >
                     <template v-slot:[`item.Codigo`]="{ item }" >
-                        <v-chip x-small class="success" outlined>{{ item.Codigo }}</v-chip>
+                        <v-chip x-small class="success" >{{ item.Codigo }}</v-chip>
                     </template>
                     <template v-slot:[`item.CodigoSis`]="{ item }" >
-                        <v-chip x-small class="info" outlined>{{ item.CodigoSis }}</v-chip>
+                        <v-chip x-small class="info" >{{ item.CodigoSis }}</v-chip>
                     </template>
                     <template v-slot:[`item.IdSubClasificacionDx`]="{ item, index }" >
                         <select

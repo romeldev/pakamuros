@@ -395,6 +395,19 @@
             </tr>
         </table>
     <br><br>
+    <!-- Añade esta sección para el código de barras -->
+    <br><br>
+    <div style="text-align: center;">
+        <h4>CÓDIGO DE MUESTRA</h4>
+        <div style="font-size: 18px; font-weight: bold; margin-bottom: 10px;">
+            {{ $solicitude->CodigoMuestra }}
+        </div>
+        <!-- Mostrar la imagen del código de barras generado en PHP -->
+        <img src="data:image/png;base64,{{ $barcodeImage }}" alt="Código de barras" style="width: 100%; max-width: 300px; height: auto;">
+        <div style="font-size: 12px; margin-top: 5px;">
+            Pakamuros Soft
+        </div>
+    </div>
     {{-- <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: 10px;" >
         <tr>
             <td style="text-align: center; vertical-align: bottom; border: 1px solid black;" height="180px">FIRMA Y SELLO DEL ASISTENTE RESPONSABLE</td>
