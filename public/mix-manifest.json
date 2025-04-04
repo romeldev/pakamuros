@@ -1,9 +1,13 @@
 {
 <<<<<<< HEAD
+<<<<<<< HEAD
     "/js/app.js": "/js/app.js?id=5d6417319af03336809e",
     "/css/app.css": "/css/app.css?id=da2b1025c842dbf6a983",
 =======
     "/js/app.js": "/js/app.js?id=a7025930afd8f348a67d",
+=======
+    "/js/app.js": "/js/app.js?id=13102a4a1d2822f5e896",
+>>>>>>> 281207f2b2ea85959b2306535a0d14f7a854e161
     "/css/app.css": "/css/app.css?id=1cb7f60aa0e2853631a4",
 >>>>>>> eb39834020945741065763a6ef83d15e5d5c405c
     "/css/style_pdf_print.css": "/css/style_pdf_print.css?id=43d475797e0e68afee6e",
