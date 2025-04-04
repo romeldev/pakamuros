@@ -402,8 +402,8 @@
         <div style="font-size: 18px; font-weight: bold; margin-bottom: 10px;">
             {{ $solicitude->CodigoMuestra }}
         </div>
-        <!-- El SVG se generará aquí -->
-        <svg id="barcode" style="width: 100%; max-width: 300px; height: auto;"></svg>
+        <!-- Mostrar la imagen del código de barras generado en PHP -->
+        <img src="data:image/png;base64,{{ $barcodeImage }}" alt="Código de barras" style="width: 100%; max-width: 300px; height: auto;">
         <div style="font-size: 12px; margin-top: 5px;">
             Pakamuros Soft
         </div>
