@@ -163,6 +163,11 @@
                                 </template>
                             </v-text-field>
                         </v-col>
+                        <v-col cols="4">
+                            <v-btn v-if="IdEvolucion" small @click="$refs.PrescripcionHistory.$refs.Floating.showFloating = true">Prescripción</v-btn>
+                            <v-btn v-if="IdEvolucion" small @click="$refs.RecetaHistory.$refs.Floating.showFloating = true">Receta</v-btn>
+                        </v-col>
+                        
                         <v-col cols="12" class="text-left">
                             <BuscadorServMed :TienePaquetes="true" :IdFarmacia="form.IdAlmacen" :IdPuntoCarga="5"
                                 :IdTipoFinanciamiento="form.IdTipoFinanciamiento" @click:row="handleBuscar"
@@ -274,8 +279,11 @@
             </v-row>
             <ConsultaReniec ref="ConsultaReniec" show-save-btn @success="handlePacienteExt" />
             <ConsultaFiliacionSis ref="ConsultaFiliacion" hide-button-accept @click:accept="handleConsultaFiliacion" />
+            <PrescripcionHistoryFloating ref="PrescripcionHistory" :IdEvolucion="IdEvolucion" :Cuenta="form.IdCuenta" />
+            <RecetaHistoryFloating ref="RecetaHistory"  :IdEvolucion="IdEvolucion" :Cuenta="form.IdCuenta" />
         </template>
     </CDataForm>
+    
 </template>
 
 <script>
@@ -286,8 +294,11 @@ import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
 import VSelectMed from "./VSelectMed.vue";
 import StockWarning from "./StockWarning.vue"
+import PrescripcionHistoryFloating from "../../../../../../Emergencia/Resources/assets/js/components/Prescripcion/PrescripcionHistoryFloating.vue";
+import RecetaHistoryFloating from "../../../../../../Common/Resources/assets/js/components/RecetaFarm/RecetaHistoryFloating.vue";
+
 export default {
-    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed, StockWarning },
+    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed, StockWarning,PrescripcionHistoryFloating,RecetaHistoryFloating },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO VENTAS",
@@ -335,7 +346,10 @@ export default {
             /*DETALLES*/
             Detalles: [],
             Total: 0,
+
+            esRecetaDosisUnitaria: false, //add
         }),
+        IdEvolucion: null, //add
     }),
     computed: {
         ...mapState({
@@ -390,7 +404,7 @@ export default {
                 // Detalles: this.form.TipoVenta == 'P' ? !(this.form.TipoVenta == 'P' && this.action == 'edit') : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
                 Detalles: this.form.TipoVenta == 'P' ?
                     !(this.action == 'edit' || this.isCreate)
-                    : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
+                    : (!this.form.esRecetaDosisUnitaria && (!this.isCreate || this.isNotNull(this.form.IdReceta))), // add esRecetaDosisUnitaria
             }
         },
         atencionErrorMessages() {
@@ -487,24 +501,27 @@ export default {
             }
             this.form.IdAlmacen = value;
         },
-        openForm(action = 'create', data) {
+        async openForm(action = 'create', data) {
+            this.IdEvolucion = null; //add
             this.form.IdAlmacen = this.idFarmVentaDefault;
             this.action = action;
             this.dialog = true;
             if (data) {
                 this.form.fillMatch(data);
                 if (data.EsPreventa) {
-                    this.findPreventa(data.IdPreVenta);
+                    await this.findPreventa(data.IdPreVenta);
                 }
                 else {
-                    this.findVenta(data.MovNumero);
+                    await this.findVenta(data.MovNumero);
                 }
             }
+            this.loadRecetaAndPrescripcion()
         },
         closeForm() {
             this.clearForm();
             this.dialog = false;
             this.tab = 'tab-1';
+            this.$refs.Prescripcion ? this.$refs.Prescripcion.showFloating = false : null
         },
         async submit() {
             try {
@@ -544,12 +561,14 @@ export default {
             let { data } = await this.form.get(`${this.apiUrl}/${movNumero}`);
             this.form.busy = false;
             this.form.fillMatch(data);
+            this.IdEvolucion = data.IdEvolucion         
         },
         async findPreventa(idPreventa) {
             this.form.busy = true;
             let { data } = await this.form.get(`/farmacia/preventa/${idPreventa}`);
             this.form.busy = false;
             this.form.fillMatch(data);
+            this.IdEvolucion = data.IdEvolucion
             //load Saldos
             this.form.Detalles.map(element => {
                 let saldo = element._Saldos.find(x => x.IdAlmacen == this.form.IdAlmacen)?.Cantidad || 0;
@@ -715,6 +734,7 @@ export default {
             return state;
         },
         async handleReceta(item) {
+            this.IdEvolucion = item.IdEvolucion //add
             this.clearReceta();
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', `La receta tiene estado ${item.Estado}`)
@@ -739,6 +759,7 @@ export default {
             this.form.FechaHoraPrescribe = this.$moment(item.Fecha, "YYYY-MM-DD HH:mm").format("YYYY-MM-DDTHH:mm");
             this.form.IdTipoReceta = 1;
             this.form.IdPrescriptor = item.IdMedico;
+            this.form.esRecetaDosisUnitaria = item.esRecetaDosisUnitaria // add
             this.form.Detalles = [];
             item.Detalles.forEach(x => {
                 let saldo = x.SaldosFarm.find(x => x.idAlmacen == this.form.IdAlmacen)?.cantidad || 0;
@@ -856,6 +877,7 @@ export default {
             if (this.isNull(this.form.IdReceta) || this.$refs.recetaFieldRef.searched) return;
             this.clearReceta();
             await this.$refs.recetaFieldRef.search()
+            this.loadRecetaAndPrescripcion()
         },
         async findPacienteExt() {
             if (this.isNull(this.form.DocIdentidadExt) && this.form.DocIdentidadExt.length != 8) return;
@@ -937,6 +959,13 @@ export default {
                 || this.form.errors.get(`Detalles.${idx}.Cantidad`)
                 || this.form.errors.get(`Detalles.${idx}.Precio`)
                 || this.form.errors.get(`Detalles.${idx}.Total`)
+        },
+
+        loadRecetaAndPrescripcion(){
+            if(this.IdEvolucion){
+                this.$refs.RecetaHistory.getData()
+                this.$refs.PrescripcionHistory.getData()
+            }
         },
     },
 }
