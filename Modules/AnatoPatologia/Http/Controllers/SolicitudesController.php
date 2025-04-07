@@ -45,6 +45,7 @@ class SolicitudesController extends Controller
             $solicitud = new Solicitudes();
             $solicitud->IdAtencion = $request->IdAtencion;
             $solicitud->CodigoMuestra = $request->CodigoMuestra;
+            $solicitud->Correlativo = $request->Correlativo;
             $solicitud->IdTipoSolicitud = $request->IdTipoSolicitud;
             $solicitud->IdProcedimiento = $request->IdProcedimiento;
             $solicitud->IdDiagnostico = $request->IdDiagnostico;
@@ -129,6 +130,7 @@ class SolicitudesController extends Controller
             // Actualizar solo los campos permitidos
             $solicitude->IdAtencion = $request->IdAtencion;
             $solicitude->CodigoMuestra = $request->CodigoMuestra;
+            $solicitude->Correlativo = $request->Correlativo;
             $solicitude->IdProcedimiento = $request->IdProcedimiento;
             $solicitude->IdDiagnostico = $request->IdDiagnostico;
             $solicitude->Cantidad = $request->Cantidad;

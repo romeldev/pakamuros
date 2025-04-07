@@ -169,7 +169,7 @@ export default {
                 IdRegimenLaboral: null,
                 // BuscarTexto: '44477551', // oliva
                 SoloMedicos: 0,
-                esActivo: '1'
+                esActivo: '0'
             }),
 
             filtros: [
