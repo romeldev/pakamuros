@@ -13,9 +13,9 @@
         <v-card-text>
             <v-row dense>
                 <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="4" lg="4">
                     <v-text-field dense outlined
-                        type="search"
+                        type="search" clearable
                         label="Buscar Filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
@@ -40,7 +40,7 @@
                     </v-text-field>
                 </v-col>
                 <!-- IdServicio -->
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="4" lg="3">
                     <v-autocomplete dense outlined clearable
                         :items="serviciosCE"
                         label="Consultorio"
@@ -52,7 +52,7 @@
                     ></v-autocomplete>
                 </v-col>
                 <!-- Fecha -->
-                <v-col cols="6" sm="4" md="4">
+                <v-col cols="6" sm="4" md="4" lg="3" class="custom-fecha">
                     <v-text-field dense clearable outlined
                         type="date"
                         label="Fecha"
@@ -64,7 +64,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- Orden -->
-                <v-col cols="6" sm="3" md="3">
+                <v-col cols="4" sm="3" md="3" lg="2" class="custom-width">
                     <v-select dense outlined
                         :items="['ASC', 'DESC']"
                         v-model="form.Orden"
@@ -75,7 +75,7 @@
                     ></v-select>
                 </v-col>
 
-                <v-col cols="2" sm="1" md="2">
+                <v-col cols="2" sm="1" md="1" lg="1">
                     <v-btn class="primary right" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" sm="12" md="12" class="mb-2">
@@ -206,12 +206,12 @@ export default {
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
-                { text: 'N° Historia', value: 'NroDocumento', align: 'center' },
+                { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Estado Atención', value: 'Estado', align: 'center' },
                 { text: 'Financiamiento', value: 'Plan', align: 'center' },
                 { text: 'Consultorio', value: 'ServicioIngreso' },
-                { text: 'Médico', value: 'MedicoIngreso' },
+                { text: 'Profesional de la Salud', value: 'MedicoIngreso' },
                 { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
@@ -260,6 +260,7 @@ export default {
             }
 
             // this.itemPlaying = item.IdAtencion
+            this.$store.commit('externa/atencion/SET_RIA', 1);
             const x = await this.$router.push({name: 'externa.atencion.index', params: {id: item.IdAtencion}})
         },
 
@@ -350,23 +351,19 @@ export default {
     .input-prepend >>> .v-input__prepend-outer {
         margin-top: 0px !important;
     }
-</style>
-<style>
-    .custom-table .v-data-table__wrapper {
-    max-height: calc(80vh - 100px); /* Ajusta la altura máxima de la tabla */
-    overflow-y: auto; /* Habilita el scroll solo para el cuerpo de la tabla */
-    }
 
-    .custom-table thead {
-    position: sticky;
-    top: 0;
-    background-color: white; /* Fondo para los encabezados */
-    z-index: 2; /* Asegura que los encabezados estén por encima del contenido */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Agrega sombra para mejorar la visibilidad */
-    }
-
-    .custom-table th {
-    padding: 10px; /* Ajuste de espacio interno para los encabezados */
-    text-align: center; /* Alineación de texto centrada en encabezados */
+    /* work with scoped */
+    /* /deep/ .v-input__prepend-outer {
+        margin-top: 0px !important;
+    } */
+     @media (min-width: 1264px) {  /* breakpoint lg de Vuetify */
+        .custom-width {
+            flex: 0 0 12.5%;  /* 1.5/12 = 12.5% */
+            max-width: 12.5%;
+        }
+        .custom-fecha {
+            flex: 0 0 20.80% !important;  /* 2.5/12 = 20.8333% */
+            max-width: 20.80% !important;
+        }
     }
 </style>

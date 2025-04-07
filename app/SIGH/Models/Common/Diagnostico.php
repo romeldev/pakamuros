@@ -41,6 +41,7 @@ class Diagnostico extends ModelSIGH {
         'ValidadoEdad',
         'CodigoSinPto',
         'IdTipoActividad',
+        'PerCapita'
     ];
 
     protected $casts = [
@@ -164,6 +165,7 @@ class Diagnostico extends ModelSIGH {
         $this->CodigoSis = $request->CodigoSis;
         $this->Validado = $request->Validado;
         $this->IdTipoActividad = $request->IdTipoActividad;
+        $this->PerCapita = $request->PerCapita;
         $this->save();
         // dd('dx', $this->toArray());
         return $this;

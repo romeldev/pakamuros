@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\Evolucion;
 use Illuminate\Http\Request;
@@ -138,6 +139,7 @@ class EvolucionController extends Controller
         DB::beginTransaction();
         try {
             $data = $evolucion->deleteData();
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $evolucion->IdEvolucion, $evolucion->getTable(), deviceName(), $evolucion->toArray() );
             DB::commit();
             return response()->json(['data' => $data]);
         } catch (\Exception $e) {

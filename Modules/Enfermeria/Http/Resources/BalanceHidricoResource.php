@@ -26,7 +26,7 @@ class BalanceHidricoResource extends JsonResource
             'FechaCierre'   => $this->FechaCierre ? $this->FechaCierre->format('d/m/Y H:i') : '',
             'UsuarioApertura' => $this->UsuarioApertura->ApellidosNombres,
             'UsuarioCierre' => $this->UsuarioCierre->ApellidosNombres,
-            'Estancia'  => $this->Estancia->Servicio->Nombre,
+            'Estancia'  => $this->Estancia->Servicio->Nombre ?? null,
 
         ];
     }

@@ -1,26 +1,26 @@
 <template>
-    <v-card width="1200" class="mx-auto" flat>
-        <v-row>
-            <v-col cols="12" sm="6">
+    <!-- <v-card width="1200" class="mx-auto" flat> -->
+        <v-row class="d-flex justify-center">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionIngreso :atencion="atencion"
                     :estanciaIngreso="estanciaIngreso"
                     :diagnosticos="diagnosticosIngreso"
                 />
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionPaciente :paciente="paciente || {}" />
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionCama :atencion="atencion" :estanciaActual="estanciaActual" />
             </v-col>
-            <v-col cols="12" sm="6">
-                <FiliacionEgreso :alta="alta" />
+            <v-col cols="12" sm="6" md="5" >
+                <FiliacionEgreso :alta="alta" v-if="alta" />
             </v-col>
             <v-col cols="12" sm="6">
                 <FiliacionConsentimiento :alta="alta" :atencion="atencion"/>
             </v-col>
         </v-row>
-    </v-card>
+    <!-- </v-card> -->
 </template>
 
 <script>

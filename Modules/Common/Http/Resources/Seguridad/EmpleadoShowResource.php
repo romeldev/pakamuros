@@ -58,7 +58,8 @@ class EmpleadoShowResource extends JsonResource
                 'IdColegioHis' => $this->Medico->idColegioHIS,
                 'Egresado' => $this->Medico->egresado,
                 'IdEspecialidad' => $this->Medico->IdEspecialidad,
-                'Especialidades' => $this->Medico->Especialidades->map(function($item) {
+                'Especialidades' => $this->Medico->Especialidades->sortBy('Nombre') // Ordena por el campo 'Nombre' (A-Z)
+                ->values()->map(function($item) {
                     return [
                         "IdEspecialidad" => $item->IdEspecialidad,
                         "Descripcion" => $item->Nombre,
@@ -66,21 +67,34 @@ class EmpleadoShowResource extends JsonResource
                 }),
             ],
 
-            'Roles' => $this->Roles->map(function($item) {
+            'Roles' => $this->Roles->sortBy(function($item) {
+                return strtolower($item->Nombre); // Ordena case-insensitive
+            })
+            ->values()->map(function($item) {
                 return [
                     "IdRol" => $item->IdRol,
                     "Descripcion" => $item->Nombre,
                 ];
             }),
 
-            'Cargos' => $this->Cargos->map(function($item) {
+            'Cargos' => $this->Cargos->sortBy(function($item) {
+                return strtolower($item->Cargo); // Ordena case-insensitive
+            })
+            ->values()->map(function($item) {
                 return [
                     "IdCargo" => $item->idTipoCargo,
                     "Descripcion" => $item->Cargo,
                 ];
             }),
 
-            'LugaresTrabajo' => $this->LugaresTrabajo->map(function($item) {
+            'LugaresTrabajo' => $this->LugaresTrabajo->sortBy(function ($item) {
+                // Ordena primero por Area->Descripcion y luego por SubArea->Descripcion
+                return [
+                    strtolower($item->Area->Descripcion ?? ''), // Ignora mayúsculas/minúsculas
+                    strtolower($item->SubArea->Descripcion ?? ''), // Segundo criterio
+                ];
+            })
+            ->values()->map(function($item) {
                 return [
                     "IdArea" => $item->idLaboraArea,
                     "IdSubArea" => $item->idLaboraArea,

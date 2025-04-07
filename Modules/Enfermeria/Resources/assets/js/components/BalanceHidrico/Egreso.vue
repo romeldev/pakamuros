@@ -722,7 +722,8 @@ export default {
                     Peso: this.balance.Peso,
                     Tipo: tipo,
                     Sc: this.balance.Sc,
-                    Turno: turno
+                    Turno: turno,
+                    EsPediatrico: this.paciente.EsPediatrico,
                 }
                 let ruta = action == 'create' ? 'save' : 'delete';
                 const {data} = await axios.get("/enfermeria/parametroBh/"+ruta,{params})

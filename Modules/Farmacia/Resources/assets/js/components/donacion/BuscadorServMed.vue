@@ -51,7 +51,7 @@
 
                     <v-data-table dense v-if="searchBy == 'Paquete'" :headers="paqueteHeaders" :items="items"
                         :loading="loading" item-key="Codigo" @click:row="clickRow" disable-sort disable-filter
-                        disable-pagination hide-default-footer mobile-breakpoint="0" show-expand single-expand
+                        disable-pagination hide-default-footer  show-expand single-expand
                         :expanded.sync="expanded">
                         <template v-slot:[`item.Precio`]="{ item }">
                             {{ item.Detalles.length > 0 ? item.Detalles.reduce((a, b) => a +
@@ -62,7 +62,7 @@
                             <td :colspan="headers.length" class="table-detail">
                                 <v-data-table dense :headers="productoHeaders" :items="item.Detalles" :loading="loading"
                                     item-key="Codigo" disable-sort disable-filter disable-pagination hide-default-footer
-                                    mobile-breakpoint="0">
+                                    >
                                     <template v-slot:[`item.Codigo`]="{ item }">
                                         {{ item.Producto.Codigo }}
                                     </template>
@@ -85,7 +85,7 @@
 
                 </v-card-text>
                 <v-card-actions>
-                    <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="7"
+                    <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="6"
                         @input="getData(false)"></v-pagination>
                 </v-card-actions>
             </v-card>
@@ -150,16 +150,16 @@ export default {
         productoHeaders() {
             if (this.IdPuntoCarga == 5) {
                 return [
-                    { value: 'Codigo', text: 'Codigo' },
-                    { value: 'Nombre', text: 'Descripcion' },
-                    { value: 'SaldoFarm', text: 'Stock Farm', align: 'right' },
-                    { value: 'StockGeneral', text: 'Stock General', align: 'right' },
+                    { value: 'Codigo', text: 'Código', align: 'center' },
+                    { value: 'Nombre', text: 'Descripción' },
+                    { value: 'SaldoFarm', text: 'Stock Farm', align: 'center' },
+                    { value: 'StockGeneral', text: 'Stock General', align: 'center' },
                     { value: 'Precio', text: 'Precio', align: 'right' },
                 ]
             } else {
                 return [
-                    { value: 'Codigo', text: 'Codigo' },
-                    { value: 'Nombre', text: 'Descripcion' },
+                    { value: 'Codigo', text: 'Código', align: 'center' },
+                    { value: 'Nombre', text: 'Descripción' },
                     { value: 'Precio', text: 'Precio', align: 'right' },
                 ]
             }
@@ -167,9 +167,9 @@ export default {
 
         paqueteHeaders() {
             return [
-                { value: 'Codigo', text: 'Codigo' },
-                { value: 'Descripcion', text: 'Descripcion' },
-                { value: 'Precio', text: 'PrecioTotal', align: 'right' },
+                { value: 'Codigo', text: 'Código', align: 'center' },
+                { value: 'Descripcion', text: 'Descripción' },
+                { value: 'Precio', text: 'Precio Total', align: 'right' },
             ]
         },
     },

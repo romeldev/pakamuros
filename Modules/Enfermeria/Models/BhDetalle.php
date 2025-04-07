@@ -44,6 +44,10 @@ class BhDetalle extends ModelBase {
         return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado');
     }
 
+    public function balance(){
+        return $this->belongsTo(BalanceHidrico::class, 'IdBalanceHidrico', 'IdBalanceHidrico');
+    }
+
     public function getTurnoNumericAttribute(){
         switch ($this->Turno) {
             case 'M':
@@ -124,9 +128,14 @@ class BhDetalle extends ModelBase {
         }
 
         if($request->IdParametro == BalanceHidricoParametro::BASALES){
-            if($request->EsPediatrico){
-                if($peso < 10) $valor =  ($peso * 33)/4;
-                else if($peso > 10 && $peso <= 50) $valor = ($request->Sc * 400)/4; 
+
+            if($request->EsPediatrico == 'true'){
+                if($peso < 10){
+                    $valor =  ($peso * 33) / 4;
+                } 
+                else if($peso > 10 && $peso <= 50){
+                    $valor = ($request->Sc * 400)/4; 
+                } 
             }else{
                 $valor = ($peso * 12)/4;
             }

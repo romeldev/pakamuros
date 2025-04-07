@@ -86,7 +86,7 @@ class  ComprobanteStoreRequest extends FormRequest
                     $validator->errors()->add('IdReceta', 'La receta no existe en el sistema');
                 }
                 $comprobante = CajaComprobantePago::where('IdReceta', $IdReceta)->first();
-                if ($comprobante->EsValido) {
+                if (optional($comprobante)->EsValido) {
                     $validator->errors()->add('IdReceta', 'La receta ya fue facturada: ' . $comprobante->ComprobanteFMT);
                 }
                 if ($receta->IdPuntoCarga != 5) {

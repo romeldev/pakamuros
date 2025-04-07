@@ -2,7 +2,7 @@
     <div>
         <v-card outlined>
             <v-card-subtitle class="d-flex py-2">
-                <v-icon left>{{ icon }}</v-icon>
+                <v-icon size="20" left>{{icon}}</v-icon>
                 <b class="mt-1">{{ title }}</b>
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
@@ -11,7 +11,7 @@
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             type="datetime-local"
-                            label="Fecha"
+                            label="Fecha" :clearable="!readonly"
                             v-model="form.FechaHoraEgreso"
                             hide-details="auto"
                             :error="form.errors.has('FechaHoraEgreso')"
@@ -22,7 +22,7 @@
                     <v-col cols="12" sm="6">
                         <v-select dense outlined
                             :items="_destinos"
-                            label="Destino"
+                            label="Destino" :clearable="!readonly"
                             v-model="form.IdDestinoAtencion"
                             hide-details="auto"
                             :error="form.errors.has('IdDestinoAtencion')"
@@ -34,8 +34,8 @@
                    
                     <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion === 60 || form.IdDestinoAtencion === 91">  
                         <v-text-field dense outlined
-                            type="date"
-                            label="Proxima Cita"
+                            type="date" :clearable="!readonly"
+                            label="Próxima Cita"
                             v-model="form.ProximaCita"
                             hide-details="auto"
                             :error="form.errors.has('ProximaCita')"
@@ -45,7 +45,7 @@
                     </v-col>
                     <!-- <v-col cols="12" sm="6">
                         <v-select dense outlined
-                            :clearable="!form.IdReferencia"
+                            :clea rable="!form.IdReferencia"
                             :items="tiposReferencia"
                             label="Tipo de referencia"
                             v-model="form.IdTipoReferencia"
@@ -81,7 +81,7 @@
                             :items="_condicionesAlta"
                             label="Condición del paciente"
                             v-model="form.IdCondicionAlta"
-                            hide-details="auto"
+                            hide-details="auto" :clearable="!readonly"
                             :error="form.errors.has('IdCondicionAlta')"
                             :error-messages="form.errors.get('IdCondicionAlta')"
                             :readonly="readonly"
@@ -89,8 +89,8 @@
                     </v-col>
                     <v-col cols="12">
                         <v-textarea
-                            dense outlined
-                            rows="2"
+                            dense outlined :clearable="!readonly"
+                            rows="2" auto-grow
                             label="Observaciones"
                             v-model="form.Observaciones"
                             hide-details="auto"
@@ -124,7 +124,7 @@
             </v-card-actions>
     
             <v-card-actions v-if="form.IdDestinoAtencion == 11">
-                <v-btn text outlined color="primary" @click="openHospForm()" :loading="saving" >
+                <v-btn dark color="error" @click="openHospForm()" :loading="saving" >
                     HOSPITALIZAR
                 </v-btn>
             </v-card-actions>

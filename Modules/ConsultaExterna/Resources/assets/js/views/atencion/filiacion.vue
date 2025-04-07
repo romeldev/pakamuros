@@ -20,7 +20,7 @@
                     ATENCION
                 </v-btn> -->
 
-                <v-btn color="info" @click="openFua()" v-if="atencion.IdFua">
+                <v-btn color="info" class="ml-2" @click="openFua()" v-if="atencion.IdFua">
                     <v-icon left>mdi-format-line-style</v-icon>
                     FUA
                 </v-btn>

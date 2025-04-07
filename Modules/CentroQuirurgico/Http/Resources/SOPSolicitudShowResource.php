@@ -89,6 +89,9 @@ class SOPSolicitudShowResource extends JsonResource
             'FechaEstimadaQ'        => $this->fecha_estimada_qx->format('d/m/Y'),
             'IdUsuario'             => $this->usuario_id,
 
+          
+
+
             // /** BEGIN PACIENTE**/
             // 'paciente_text'         => $paciente->FullName,
             // 'tipoDocIdentidad'      => needle($paciente->TipoDocIdentidad)->Descripcion,

@@ -42,229 +42,143 @@
             </div>
           </v-col>
           <v-col cols="8 pt-0 pl-1" v-if="action == 'create'">
-              <fieldset class="border">
-                  <legend class="w-auto">
-                      <label class="text-subtitle-2">Filtros</label>
-                  </legend>
-                  <v-row class="row-2">
-                      <v-col class="d-flex pt-1 pb-0" cols="12" md="4">
-                          <v-text-field
-                            ref="nroArchivo"
-                            @keyup.enter="getDataCitasAsignadas()"
-                            @input = "handleInputHc()"
-                            v-model="form.hc"
-                            type="number"
-                            label="N° Archivo"
-                            hide-details="auto"
-                            :error=" hcmsg ? hcmsg: form.errors.has('hc')"
-                            dense
-                            :readonly="action !='create'"
-                            outlined
-                          >
-                          </v-text-field>
-                      </v-col>
-                      <v-col class="d-flex pb-0 pt-1" cols="12" md="6">
-                        <v-text-field
-                            v-if="form.IdMotivo == '7'"
-                            v-model="origen"
-                            label="Servicio Origen"
-                            placeholder="Servicio Origen"
-                            dense
-                            readonly
-                            outlined
-                          >
-                          </v-text-field>
-
-                      </v-col>
-                      <v-col class="d-flex pt-1 pb-0 ml-auto" cols="12" md="2">
-                        <v-btn class="mx-2" fab dark x-small color="primary" @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
-                            <v-icon dark >
-                                mdi-magnify
-                            </v-icon>
-                        </v-btn>
-                      </v-col>
-                  </v-row>
-                  <!-- Segunda Fila -->
-                  <v-row class="row-2 mb-1" v-if="filtroDestino">
-                      <v-col class="d-flex pt-1 pr-0" cols="12" md="8">
-                          <v-autocomplete dense outlined
-                              clearable
-                              :loading="loadingMeta"
-                              :items="meta.servicios"
-                              type="search"
-                              label="Servicio Destino"
-                              placeholder="Servicio Destino"
-                              v-model="form.servicio_destino"
-                              hide-details
-                              :disabled="readonly"
-                              :error=" servicioDestinomsg ? servicioDestinomsg : form.errors.has('servicio_destino')"
-                              :error-messages="form.errors.get('servicio_destino')"
-                              @change="selectServicioDestino()"
-                              @keyup.enter="getDataCitasAsignadas()"
-                          ></v-autocomplete>
-                      </v-col>
-                      <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
-                          <v-select dense outlined
-                              clearable
-                              :items="turnos"
-                              type="search"
-                              label="Turno"
-                              placeholder="Turno"
-                              v-model="form.turno"
-                              hide-details
-                              :disabled="readonly"
-                              :error="form.errors.has('turno')"
-                              :error-messages="form.errors.get('turno')"
-                          ></v-select>
-                      </v-col>
-                  </v-row>
-                  <!-- tercera fila-->
-                  <v-row v-if="filtroFecha">
-                    <v-col class="d-flex pt-1 pr-0" cols="12" md="3">
-                        <v-select dense outlined
-                            clearable
-                            :items="operadorFiltro"
-                            type="search"
-                            label="Operador"
-                            placeholder="Operador"
-                            v-model="form.operadorFiltro"
-                            hide-details
-                            :disabled="readonly"
-                            :error="form.errors.has('operadorFiltro')"
-                            :error-messages="form.errors.get('operadorFiltro')"
-                        ></v-select>
-                    </v-col>
-                    <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
-                      <v-text-field dense outlined clearable
-                        v-model="form.fecha"
-                        label="Fecha"
-                        :error="form.errors.has('fecha')"
+            <fieldset class="border">
+              <legend class="w-auto">
+                  <label class="text-subtitle-2">Filtros</label>
+              </legend>
+              <v-row class="row-2">
+                  <v-col class="d-flex pt-1 pb-0" cols="12" md="4">
+                      <v-text-field dense outlined
+                        ref="nroArchivo"
                         @keyup.enter="getDataCitasAsignadas()"
-                        type="date">
+                        @input = "handleInputHc()"
+                        v-model="form.Hc"
+                        type="number"
+                        label="N° Archivo"
+                        hide-details="auto"
+                        :error="form.errors.has('Hc')"
+                        :readonly="action !='create'" 
+                      ></v-text-field>
+                  </v-col>
+                  <v-col class="d-flex pb-0 pt-1" cols="12" md="6">
+                    <v-text-field dense outlined
+                        v-if="form.IdMotivo == '7'"
+                        v-model="origen"
+                        label="Servicio Origen"
+                        placeholder="Servicio Origen"
+                        readonly
+                      >
+                      </v-text-field>
 
-                      </v-text-field>
-                    </v-col>
-                    <v-col class="d-flex pb-0 pt-1 pr-0" cols="12" md="4" v-if="form.operadorFiltro == 'entre'">
-                      <v-text-field dense outlined clearable
-                        v-model="form.fecha_hasta"
-                        label="Hasta"
-                        @keyup.enter="getDataCitasAsignadas()"
-                        type="date">
-                      </v-text-field>
-                    </v-col>
-                  </v-row>
-              </fieldset>
+                  </v-col>
+                  <v-col class="d-flex pt-1 pb-0 ml-auto" cols="12" md="2">
+                    <v-btn class="mx-2" fab dark x-small color="primary" @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
+                        <v-icon dark >
+                            mdi-magnify
+                        </v-icon>
+                    </v-btn>
+                  </v-col>
+              </v-row>
+              <!-- Segunda Fila -->
+              <v-row class="row-2 mb-1">
+                  <v-col class="d-flex pt-1 pr-0" cols="12" md="8">
+                      <v-autocomplete dense outlined
+                          clearable
+                          :loading="loadingMeta"
+                          :items="meta.servicios"
+                          label="Servicio Destino"
+                          placeholder="Servicio Destino"
+                          v-model="form.IdServicioDestino"
+                          hide-details
+                          :disabled="readonly"
+                          :error="form.errors.has('IdServicioDestino')"
+                          :error-messages="form.errors.get('IdServicioDestino')"
+                          @change="selectServicioDestino()"
+                          @keyup.enter="getDataCitasAsignadas()"
+                      ></v-autocomplete>
+                  </v-col>
+                  <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
+                      <v-select dense outlined
+                          clearable
+                          :items="turnos"
+                          label="Turno"
+                          placeholder="Turno"
+                          v-model="form.Turno"
+                          hide-details
+                          :disabled="readonly"
+                          :error="form.errors.has('Turno')"
+                          :error-messages="form.errors.get('Turno')"
+                      ></v-select>
+                  </v-col>
+              </v-row>
+              <!-- tercera fila-->
+              <v-row v-if="!esGenerico">
+                <v-col class="d-flex pt-1 pr-0" cols="12" md="3">
+                    <v-select dense outlined
+                        clearable
+                        :items="operadorFiltro"
+                        label="Operador"
+                        placeholder="Operador"
+                        v-model="form.operadorFiltro"
+                        hide-details
+                        :disabled="readonly"
+                        :error="form.errors.has('operadorFiltro')"
+                        :error-messages="form.errors.get('operadorFiltro')"
+                    ></v-select>
+                </v-col>
+                <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
+                  <v-text-field dense outlined clearable
+                    v-model="form.Fecha"
+                    label="Fecha"
+                    :error="form.errors.has('Fecha')"
+                    @keyup.enter="getDataCitasAsignadas()"
+                    type="date"
+                  ></v-text-field>
+                </v-col>
+                <v-col class="d-flex pb-0 pt-1 pr-0" cols="12" md="4" v-if="form.operadorFiltro == 'entre'">
+                  <v-text-field dense outlined clearable
+                    v-model="form.FechaHasta"
+                    label="Hasta"
+                    @keyup.enter="getDataCitasAsignadas()"
+                    type="date">
+                  </v-text-field>
+                </v-col>
+              </v-row>
+            </fieldset>
           </v-col>
         </v-row>
         <v-row>
           <v-col cols="12" md="12">
-              <v-tabs
-                  v-model="tab"
-                  background-color="blue-grey darken-3"
-                  dark
-                  align-tabs="center"
-                  >
-                  <v-tab>Historias</v-tab>
-                  <v-tab>Datos Complementarios</v-tab>
-              </v-tabs>
-              <v-tabs-items v-model="tab" v-if="items.length>0">
-                  <v-tab-item>
-                      <v-data-table dense :headers="headers" :items="items"  density="compact"
-                          v-if="action=='create'"
-                      >
-                        <template v-slot:item="{ item }">
-                          <tr :class="mostrarMensaje(item) == '' ?? 'fila-invalida'">
-                            <td>
-                              <input type="checkbox" v-if="mostrarMensaje(item) == '' ??  'disabled' " v-model="item.isSelected">
-                              <v-tooltip v-if="mostrarMensaje(item) != '' " top >
-                                <template v-slot:activator="{ on, attrs }">
-                                  <v-btn icon v-bind="attrs" v-on="on" style="margin-left:-10px">
-                                    <v-icon>mdi-alert </v-icon>
-                                  </v-btn>
-                                </template>
-                                <span>{{mostrarMensaje(item)}}</span>
-                              </v-tooltip>
-                            </td>
-                            <td>{{ item.NroArchivo }}</td>
-                            <td class="text-truncate">
-                              {{ item.PacienteNombre }}
-                            </td>
-                            <td>{{ item.FormaPago?.Descripcion ?? ''}}</td>
-                            <td class="text-truncate">
-                              {{ item.FechaSolicitud ? $moment(item.FechaSolicitud,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') : ''}}
-                            </td>
-                            <td class="text-truncate">
-                              {{ $moment(item.FechaCita,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') }}
-                            </td>
-                            <td :class="item.UltimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">
-                              {{ item.UltimoMovimiento?.destino?.Nombre ?? 'ARCHIVO CLINICO' }}
-                            </td>
-                            <td class="text-truncate">
-                              {{ item.Servicio.Nombre }}
-                            </td>
-                            <td>
-                              <v-text-field clearable hide-details="auto" dense
-                                v-model="item.ObservacionItem"
-                              ></v-text-field>
-                            </td>
-                          </tr>
-                        </template>
-                      </v-data-table>
-                      <!-- tabla para editar y eliminar-->
-                      <v-data-table dense class="mt-4" :headers="headers" :items="items"
-                          no-data-text="No hay resultados disponibles"
-                          v-if="action != 'create' "
-                      >
-                        <template v-slot:item="{ item }">
-                          <tr>
-                              <td></td>
-                              <td>{{ item.Paciente.NroHistoriaClinica }}</td>
-                              <td class="text-truncate">
-                                {{ item.PacienteNombre }}
-                              </td>
-                              <td>{{ item.Atencion?.forma_pago?.Descripcion ?? '' }}</td>
-                              <td class="text-truncate">{{item.FechaCita}}</td>
-                              <td class="text-truncate"> {{ item.FechaSolicitud }}</td>
-                              <td class="text-truncate">{{ item.Origen.Nombre}}</td>
-                              <td class="text-truncate">{{ item.Destino.Nombre }}</td>
-                              <td >{{ item.Observacion  }}</td>
-                          </tr>
-                        </template>
-                      </v-data-table>
+            <v-tabs
+                v-model="tab"
+                background-color="blue-grey darken-3"
+                dark
+                align-tabs="center"
+                >
+                <v-tab>Historias</v-tab>
+                <v-tab>Datos Complementarios</v-tab>
+            </v-tabs>
+            <v-tabs-items v-model="tab" v-show="items.length > 0" >
+              <v-tab-item>
+                <!-- Historias -->
+                <Historias ref="Historias" 
+                  :form="form" 
+                  :items="items"
+                  :IdServicioArchivo="IdServicioArchivo" 
+                  :action="action" 
+                />
 
-                  </v-tab-item>
-                  <v-tab-item>
-                    <v-container class="mt-3">
-                      <v-row justify="space-between" >
-                        <v-col  cols="12" md="4" >
-                            <v-text-field dense outlined placeholder="Responsable de Salida"
-                              v-model="empleadoArchivo"
-                              readonly
-                              label="Responsable de Salida"
-                            ></v-text-field>
-                        </v-col>
-                        <v-col  cols="12" md="4" >
-                          <BuscadorEmpleado @selected="selected"
-                                              label="Responsable de Transporte"
-                                              opcional="T"
-                                              :empleado="empleadosTransporte" />
-                        </v-col>
-                        <v-col  cols="12" md="4" >
-                          <BuscadorEmpleado @selected="selected"
-                                              label="Responsable de Recepción"
-                                              opcional="R"
-                                              :empleado="empleadosRecepcion" />
-                        </v-col>
-                        <v-col  cols="12" md="6" class="pt-0">
-                            <v-text-field
-                              v-model="form.Observacion"
-                              label="Oservación"
-                            ></v-text-field>
-                        </v-col>
-                      </v-row>
-                    </v-container>
-                  </v-tab-item>
-              </v-tabs-items>
+              </v-tab-item>
+              <v-tab-item>
+                <!-- DATOS COMPLEMENTARIOS -->
+                <DatosComplementarios 
+                  :form="form"
+                  :empleadoArchivo="empleadoArchivo"
+                  :empleadosTransporte="empleadosTransporte"
+                  :empleadosRecepcion="empleadosRecepcion"
+                />
+              </v-tab-item>
+            </v-tabs-items>
 
           </v-col>
         </v-row>
@@ -276,7 +190,6 @@
           @click="onSubmit()"
           v-if="action == 'create' && items.length  >0"
           :loading="saving"
-          :disabled="loadingForm"
           >Guardar</v-btn
         >
         <v-btn
@@ -284,7 +197,6 @@
           @click="onSubmit()"
           v-if="action == 'edit'"
           :loading="saving"
-          :disabled="loadingForm"
           >Actualizar</v-btn
         >
         <v-btn
@@ -292,7 +204,6 @@
           @click="onSubmit()"
           v-if="action == 'delete'"
           :loading="saving"
-          :disabled="loadingForm"
           >Eliminar</v-btn
         >
       </v-card-actions>
@@ -302,41 +213,30 @@
 
 <script>
 import { mapActions } from "vuex";
-import BuscadorEmpleado from "./BuscadorEmpleado.vue";
+
+import Historias from "./Historias.vue";
+import DatosComplementarios from "./DatosComplementarios.vue";
 
 export default {
   components:{
-    BuscadorEmpleado
+    Historias,
+    DatosComplementarios,
   },
 
   data() {
     return {
-      ApiFilter : { // url de acuerdo al IdMotivo
-        1 : '/archivoclinico/cita-asignada-list',
-        2 : '/archivoclinico/cita-asignada-list',
-        3 : '/archivoclinico/cita-asignada-list',
-        9 : '/archivoclinico/devolucion-hc',
-      },
-      noGenerico : { // IdMotivos
-        1 : true,
-        2 : true,
-        3 : true,
-        7 : true,
-        9 : true
-      },
+      noGenerico: [1,2,3,7,9], // IdMotivos
       apiResource: '/archivoclinico/movimiento-hc',
       icon: "mdi-folder-move",
       title: "Registro - Movimiento Historia Clínica",
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,
       tab: 0,
       items: [],
       IdServicioArchivo: null,
       empleadosTransporte: [],
       empleadosRecepcion: [],
-      //message: null,
       transferencia: null,
       operadorFiltro: [
           { value : 'ninguno',    text : 'Ninguno'},
@@ -352,29 +252,22 @@ export default {
       ],
 
       empleadoArchivo : null,
-      empleadoTransportemsg: null,
-      empleadoRecepcionmsg: null,
-      hcmsg: null,
-      servicioDestinomsg: null,
       origen : null,
 
-      filtroDestino: true,
-      filtroFecha: true,
       form: new Form({
         IdMovimiento: null,
         IdEmpleadoArchivo: null,
         IdEmpleadoTransporte: null,
         IdEmpleadoRecepcion: null,
         IdMotivo: 1,
-        hc: null,
+        Hc: null,
         operadorFiltro: '=',
-        servicio_destino: null,
-        fecha:  Moment().format("YYYY-MM-DD"),
-        fecha_hasta:  Moment().format("YYYY-MM-DD"),
-        turno: 'X',
+        IdServicioDestino: null,
+        Fecha:  Moment().format("YYYY-MM-DD"),
+        FechaHasta:  Moment().format("YYYY-MM-DD"),
+        Turno: 'X',
         Observacion: null,
-        //empleadoTransporte: null,
-        //empleadoRecepcion: null,
+        Historias: null,
       }),
       meta: {
           motivoMovimiento: [],
@@ -384,30 +277,23 @@ export default {
       loadingMeta: false,
       loadedMeta: false,
       action: null,
-
-      headers: [
-          { text: '', value: '', align: 'center' },
-          { text: 'Nro Archivo'},
-          { text: 'Apellidos y Nombre'},
-          { text: 'Forma Pago'},
-          { text: 'Fecha. Solicitud'},
-          { text: 'Fecha Requerida' },
-          { text: 'Servicio Origen'},
-          { text: 'Servicio Destino'},
-          { text: 'Observaciones'},
-      ],
-      //selectedItems: [],
     };
   },
 
   computed: {
+
     readonly(){
-      if (this.action == "create") {
-        return false;
-      }else {
-        return this.action == "edit" ? false : true;
-      }
+      if (this.action == "create") return false
+      else return this.action == "edit" ? false : true
     },
+
+    apiUrl(){
+      return this.form.IdMotivo == 9 ? '/archivoclinico/devolucion-hc' : '/archivoclinico/cita-asignada-list'
+    },
+
+    esGenerico(){
+      return !this.noGenerico.includes(this.form.IdMotivo)
+    }
   },
 
   methods: {
@@ -416,19 +302,8 @@ export default {
           fetchCommon: "archivo/config/FETCH_TO_COMMON",
       }),
 
-    selected(IdEmpleado, opcional){
-
-      if (IdEmpleado) {
-        opcional == 'T' ? this.form.IdEmpleadoTransporte = IdEmpleado : this.form.IdEmpleadoRecepcion = IdEmpleado
-      }else{
-        opcional == 'T' ? this.form.IdEmpleadoTransporte = null : this.form.IdEmpleadoRecepcion = null
-      }
-
-    },
-
     async open({ action = "create", item = null}) {
 
-      this.filtroFecha = this.noGenerico[this.form.IdMotivo] ? true : false // para ocultar ciertos formularios
       this.items = [];
       this.form.clear();
       this.form.reset();
@@ -479,45 +354,34 @@ export default {
 
 
     async onSubmit() {
-      if (this.action != "delete") { // verificamos datos complementarios
-        if (!this.form.IdEmpleadoTransporte || !this.form.IdEmpleadoRecepcion){
-          this.$toast("info", 'Seleccionar Responsables');
-          !this.form.IdEmpleadoTransporte ? (this.empleadoTransportemsg = 'Seleccionar responsable') : (this.empleadoTransportemsg = null);
-          !this.form.IdEmpleadoRecepcion ? (this.empleadoRecepcionmsg = 'Seleccionar responsable') : (this.empleadoRecepcionmsg = null);
-          this.tab = 1;
-          return;
-        }else{
-          this.empleadoTransportemsg = null;
-          this.empleadoRecepcionmsg = null
-        }
-      }
-
       try {
+
         this.saving = true;
         this.form.clear();
+
         if (this.action == "create") {
+
           // validamos si existe item seleccionados
-          const elementosSeleccionados = this.items.filter(item => item.isSelected);
-          if(elementosSeleccionados.length == 0) {
-            this.$toast("info", 'Sin registros seleccionados');
-            this.tab = 0;
-            return;
-          }
-          const res = await axios.post(this.apiResource, {
-            historias: { ...elementosSeleccionados },
-            formData: { ...this.form }
-          });
+          const {isValid, elementosSeleccionados} = this.validaItemsSeleccionados()
+          if(!isValid) return
+
+          this.form.Historias = elementosSeleccionados
+          const res = await this.form.submit('POST', this.apiResource);
+
           if (res.data.message) {
             this.$toast("success", `Se registraron ${res.data.cant} historias!!`);
-            this.form.hc = null;
+            this.form.Hc = null
             this.items = []
-            this.tab = 0;
+            this.tab = 0
             this.$emit("submited", {
               action: this.action,
               item: this.form.data(),
               index: this.index,
             });
+            this.form.Observacion = null
           }
+          this.$refs.nroArchivo.focus();
+
         } else if (this.action == "edit") {
           const {data} = await this.form.submit('PUT', `${this.apiResource}/${this.form.IdMovimiento}`)
           this.$toast("success", "Movimiento actualizado!");
@@ -537,11 +401,11 @@ export default {
           });
           this.closeForm();
         }
-        this.$refs.nroArchivo.focus();
-        //this.closeForm();
+
       } catch (error) {
-        if (error.response && error.response.status != 422) {
-          this.$toast("error", error.message);
+        this.$toast("error", error.message);
+        if(error.response && error.response.data && error.response.data.errors){
+          this.errorTab(error.response.data.errors)
         }
       } finally {
         this.saving = false;
@@ -549,17 +413,16 @@ export default {
     },
 
     selectMotivo(){
-      this.filtroFecha = this.noGenerico[this.form.IdMotivo] ? true : false
       this.items = []
       this.clearTransferencia()
     },
 
     selectServicioDestino(){
-      this.form.IdMotivo == '7' ? '' : ( this.filtroFecha ? (this.form.hc = null) : '')
+      this.form.IdMotivo == '7' ? '' : ( !this.esGenerico ? (this.form.Hc = null) : '')
     },
 
     handleInputHc(){
-      this.form.servicio_destino  = null
+      this.form.IdServicioDestino  = null
       this.origen                 = null
     },
 
@@ -576,14 +439,14 @@ export default {
         Servicio: {}
       };
       // validamos el ingreso de datos
-      if (!this.form.hc || !this.origen) {
-        this.hcmsg = true
-        this.$toast("info", 'Seleccione Historia Clínica')
+      if (!this.form.Hc || !this.origen) {
+        this.form.errors.set('Hc', 'Seleccione N° Archivo');
+        this.$toast("info", 'Seleccione N° Archivo')
         return false
       }
 
-      if (!this.form.servicio_destino) {
-        this.servicioDestinomsg = true
+      if (!this.form.IdServicioDestino) {
+        this.form.errors.set('IdServicioDestino','Seleccione Servicio de Destino')
         this.$toast("info", 'Seleccione Servicio de Destino')
         return false
       }
@@ -601,8 +464,8 @@ export default {
       aux.PacienteNombre    = this.transferencia.PacienteNombre
       aux.FormaPago         = null
       aux.UltimoMovimiento  = this.transferencia.ultimo_movimiento
-      const elementoEncontrado  = this.meta.servicios.find(item => item.value === this.form.servicio_destino)
-      aux.IdServicio            = this.form.servicio_destino
+      const elementoEncontrado  = this.meta.servicios.find(item => item.value === this.form.IdServicioDestino)
+      aux.IdServicio            = this.form.IdServicioDestino
       aux.Servicio.Nombre       = elementoEncontrado.text
       aux.isSelected            = true
       this.items.push(aux);
@@ -611,11 +474,10 @@ export default {
     },
 
     clearTransferencia(){
-      this.form.servicio_destino  = null
+      this.form.IdServicioDestino = null
       this.origen                 = null
-      this.form.hc                = null
-      this.hcmsg                  = null
-      this.servicioDestinomsg     = null
+      this.form.Hc                = null
+      this.form.errors.clear();
     },
 
     closeForm(){
@@ -647,9 +509,8 @@ export default {
         const params = {
           ...this.form.data(),
         };
-        const esGenerico = this.noGenerico[this.form.IdMotivo] ? false : true
 
-        if (esGenerico) {
+        if (this.esGenerico) {
           const { data } = await this.form.get(`/archivoclinico/movimiento-generico`,{ params,})
           this.items = data.data;
           return false
@@ -657,7 +518,7 @@ export default {
 
         if (this.form.IdMotivo == '7') { // si es transferencia de servicios
           this.origen = null
-          const { data } = await this.form.get("/archivoclinico/hc-last?hc="+this.form.hc);
+          const { data } = await this.form.get("/archivoclinico/hc-last?Hc="+this.form.Hc);
 
           if(data){
             this.origen = data.ultimo_movimiento?.destino?.Nombre ?? 'ARCHIVO CLÍNICO'
@@ -668,16 +529,14 @@ export default {
         }
 
         this.loading = true;
-        const { data } = await this.form.get(this.ApiFilter[this.form.IdMotivo], {
+        const { data } = await this.form.get(this.apiUrl, {
           params,
         });
         this.items = data.data
 
         if(this.items.length == 1){
-          const resp = this.mostrarMensaje(this.items[0])
-          if(resp === ''){
-            this.items[0].isSelected = true
-          }
+          const resp = this.$refs.Historias.mostrarMensaje(this.items[0])
+          if(resp === '') this.items[0].isSelected = true
         }
 
         if (this.items.length == 0)this.$toast("info", 'Sin resultados');
@@ -692,30 +551,28 @@ export default {
       }
     },
 
-    mostrarMensaje(item){
-      let message = '';
-      // devolucion de archivo
-      if(this.form.IdMotivo == '9'){
-        item.UltimoMovimiento.IdServicioDestino == this.IdServicioArchivo  ? message = 'La Hc ya está en el Archivo' : ''
-        return message;
+    validaItemsSeleccionados(){
+      let isValid = true
+      const elementosSeleccionados = this.items.filter(item => item.isSelected);
+      if(elementosSeleccionados.length == 0) {
+        this.$toast("info", 'Sin registros seleccionados')
+        this.tab = 0
+        isValid = false
       }
-      // transferencia entre servicios no hay filtro
-      if(this.form.IdMotivo == '7') return message;
+      return {isValid, elementosSeleccionados}
+    },
 
-      if (item.UltimoMovimiento && item.UltimoMovimiento?.IdServicioDestino != this.IdServicioArchivo ) {
-        message = `La HC salió el día ${ Moment(item.UltimoMovimiento.FechaMovimiento).format("DD-MM-YYYY")} al  servicio ${item.UltimoMovimiento.destino.Nombre} `;
-      }
-
-      if (item.FormaPago) {
-        if (item.FormaPago.GeneraPago == 1 && this.form.IdMotivo == '1') { // SOLO SE FILTRA PAGO SI ES POR CE
-          if(item.Servicio.CostoCeroCE == 'S')return message; // si servicio no tiene costo
-          if(!item.FacturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';
-          else if (item.OrdenServicio.IdEstadoFacturacion != 4 && item.MontoPago > 0) message += ' Falta realizar pago';
+    errorTab(validationErrors){
+      for (const [field, messages] of Object.entries(validationErrors)) {
+        if(field == 'IdEmpleadoTransporte' || field == 'IdEmpleadoRecepcion'){
+          this.tab = 1
+          return
+        }else{
+          this.tab = 0
         }
       }
+    },
 
-      return message;
-    }
   },
 
 };

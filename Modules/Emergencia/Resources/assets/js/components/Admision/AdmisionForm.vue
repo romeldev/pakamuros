@@ -605,7 +605,8 @@ export default {
             },
 
             showBtnFua: false,
-            
+
+            TIPO_FINANCIAMIENTO_SIS: 2
         }
     },
 
@@ -1118,7 +1119,9 @@ export default {
                 this.form.fill(admision)
 
                 // consultar filiacion por IdPaciente
-                this.consultaFiliacionSis(admision.IdPaciente)
+                if(admision.IdTipoFinanciamiento == this.TIPO_FINANCIAMIENTO_SIS){ // si la cuenta de origen es Sis
+                    this.consultaFiliacionSis(admision.IdPaciente)
+                }
                 this.cuentaOrigenEncontrada = true
                 
                 // if(!admision.IdPaciente) {

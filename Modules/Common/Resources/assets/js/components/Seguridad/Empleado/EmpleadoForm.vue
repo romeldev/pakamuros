@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="960" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -9,9 +9,9 @@
                     <v-icon >mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0"></v-divider>
-            <v-card-text>
-                <v-row class="mt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
 
                     <v-col cols="12">
                         <v-row>
@@ -34,7 +34,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdTipoDocumento')"
                                             :error-messages="form.errors.get('IdTipoDocumento')"
-                                            :readonly="readonly"
+                                            :readonly="readonly || identidadConsultada"
                                         ></v-select>
                                     </v-col>
                                     <!-- NroDocumento -->
@@ -50,6 +50,7 @@
                                             @keyup.enter="consultaIdentidad()"
                                             :loading="loadingIdentidad"
                                             :append-icon="action=='create' || action=='edit'? 'mdi-magnify': null"
+                                            @keypress="onlyNumber($event)"
                                         ></v-text-field>
                                     </v-col>
                                     <!-- DNI -->
@@ -60,8 +61,9 @@
                                             hide-details="auto"
                                             :error="form.errors.has('Dni')"
                                             :error-messages="form.errors.get('Dni')"
-                                            :readonly="readonly"
+                                            :readonly="readonly || identidadConsultada"
                                             :clearable="clearable"
+                                            @keypress="onlyNumber($event)"
                                         ></v-text-field>
                                     </v-col>
                                     <!-- CodigoPlanilla -->
@@ -72,7 +74,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('CodigoPlanilla')"
                                             :error-messages="form.errors.get('CodigoPlanilla')"
-                                            :readonly="readonly"
+                                            :readonly="readonly || identidadConsultada"
                                         ></v-text-field>
                                     </v-col> -->
                                      <!-- Nombres -->
@@ -83,7 +85,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('Nombres')"
                                             :error-messages="form.errors.get('Nombres')"
-                                            :readonly="readonly"
+                                            :readonly="readonly || identidadConsultada"
                                             :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
@@ -95,7 +97,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('ApellidoPaterno')"
                                             :error-messages="form.errors.get('ApellidoPaterno')"
-                                            :readonly="readonly"
+                                            :readonly="readonly || identidadConsultada"
                                             :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
@@ -107,7 +109,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('ApellidoMaterno')"
                                             :error-messages="form.errors.get('ApellidoMaterno')"
-                                            :readonly="readonly"
+                                            :readonly="readonly || identidadConsultada"
                                             :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
@@ -124,7 +126,7 @@
                             hide-details="auto"
                             :error="form.errors.has('pais')"
                             :error-messages="form.errors.get('pais')"
-                            :readonly="readonly"
+                            :readonly="readonly || identidadConsultada"
                             :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
@@ -162,7 +164,7 @@
                             hide-details="auto"
                             :error="form.errors.has('IdTipoSexo')"
                             :error-messages="form.errors.get('IdTipoSexo')"
-                            :readonly="readonly"
+                            :readonly="readonly || identidadConsultada"
                             :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
@@ -175,7 +177,7 @@
                             hide-details="auto"
                             :error="form.errors.has('FechaNacimiento')"
                             :error-messages="form.errors.get('FechaNacimiento')"
-                            :readonly="readonly"
+                            :readonly="readonly || identidadConsultada"
                             :clearable="clearable"
                         ></v-text-field>
                     </v-col>
@@ -208,7 +210,7 @@
                     <!-- regimen -->
                     <v-col cols="12" sm="6" md="4">
                         <v-autocomplete dense outlined
-                            label="Regimen Laboral" clearable
+                            label="Regimen Laboral"
                             :items="meta.RegimenLaboral"
                             v-model="form.IdRegimenLaboral"
                             hide-details="auto"
@@ -221,7 +223,7 @@
                     </v-col>
                     <!-- IdCondicionTrabajo -->
                     <v-col cols="12" sm="6" md="4">
-                        <v-select dense outlined clearbale
+                        <v-select dense outlined
                             :items="filteredCondiciones"
                             label="Condición Laboral"
                             v-model="form.IdCondicionTrabajo"
@@ -233,7 +235,7 @@
                         ></v-select>
                     </v-col>
                     <!-- Usuario -->
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="6" md="4">
                         <v-text-field dense outlined
                             label="Usuario"
                             v-model="form.Usuario"
@@ -245,16 +247,36 @@
                         ></v-text-field>
                     </v-col>
                     <!-- Password -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense outlined
+                    <v-col cols="12" sm="6" md="4">
+                        <v-text-field
+                            dense
+                            outlined
                             label="Contraseña"
                             v-model="form.Password"
+                            :type="showPassword ? 'text' : 'password'"
+                            :append-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
+                            @click:append="showPassword = !showPassword"
                             hide-details="auto"
                             :error="form.errors.has('Password')"
                             :error-messages="form.errors.get('Password')"
                             :readonly="readonly"
                             :clearable="clearable"
                         ></v-text-field>
+                    </v-col>
+                    <v-col cols="auto" class="d-flex justify-center align-center">
+                        <span class="mr-4">¿Es P. de la Salud?</span>
+                        <v-radio-group
+                            v-model="form.EsMedico"
+                            :error="form.errors.has('EsMedico')"
+                            :error-messages="form.errors.get('EsMedico')"
+                            :readonly="readonly"
+                            :disabled="form.Medico.IdMedico ? true : false"
+                            row dense hide-details="auto"
+                            class="custom-checkbox mt-n1"
+                        >
+                            <v-radio label="Sí" :value="true" ></v-radio>
+                            <v-radio class="ml-n2" label="No" :value="false" ></v-radio>
+                        </v-radio-group>
                     </v-col>
 
                     <v-col cols="12">
@@ -267,7 +289,7 @@
                                 <v-tab>Roles</v-tab>
                                 <v-tab>Cargos</v-tab>
                                 <v-tab>Lugares. T</v-tab>
-                                <v-tab>Prof. de la Salud</v-tab>
+                                <v-tab v-if="form.EsMedico == true">Prof. de la Salud</v-tab>
                             </v-tabs>
 
                             <v-tabs-items v-model="tab">
@@ -295,7 +317,7 @@
                                         :readonly="readonly"
                                     />
                                 </v-tab-item>
-                                <v-tab-item eager>
+                                <v-tab-item eager v-if="form.EsMedico == true">
                                     <EmpleadoMedico
                                         :form="form"
                                         ref="EmpleadoMedico"
@@ -304,6 +326,7 @@
                                         :colegios="meta.hisColegios"
                                         :departamentos="meta.departamentos"
                                         :especialidades="meta.catalogoEspecialidades"
+                                        :show-switch="false"
                                     />
                                 </v-tab-item>
                             </v-tabs-items>
@@ -372,6 +395,8 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            showPassword: false, // Inicialmente oculta
+            identidadConsultada: false,
 
             form: new Form({
                 IdEmpleado: null,
@@ -405,7 +430,7 @@ export default {
                 paises: [],
 
 
-                EsMedico: false,
+                EsMedico: null,
                 Medico: {
                     IdMedico: null,
                     Colegiatura: null,
@@ -454,11 +479,17 @@ export default {
             return !['create', 'edit'].includes(this.action)
         },
         clearable() {
-            return ['create', 'edit'].includes(this.action)
+            return ['create', 'edit'].includes(this.action) && !this.identidadConsultada
         },
     },
 
     methods: {
+        onlyNumber(event) {
+            const charCode = event.which ? event.which : event.keyCode;
+            if (charCode < 48 || charCode > 57) {
+            event.preventDefault(); // Evita la entrada si no es un número (0-9)
+            }
+        },
         async consultaIdentidad() {
             if( (this.action=='create' || this.action=='edit') && (!this.form.IdTipoDocumento || !this.form.NroDocumento)) return
             try {
@@ -472,9 +503,11 @@ export default {
                 if(!data.success) {
                     if(data.message.includes('Error: 5114')){
                         this.$toast('warning', 'No se encontraron resultados')
+                        this.identidadConsultada = false;
                         return
                     }
                     this.$toast('warning', data.message)
+                    this.identidadConsultada = false;
                     return
                 }
 
@@ -498,12 +531,14 @@ export default {
                         this.form.Usuario = data.data.NroDocumento
                         this.form.CodigoPlanilla = data.data.NroDocumento
                     }
+                    this.identidadConsultada = true;
                 }else {
                     this.$toast('warning', data.message)
                 }
             } catch (error) {
                 console.error(error.messsage)
                 this.$toast('error', "Ocurrio un error al consultar los datos")
+                this.identidadConsultada = false;
             } finally {
                 this.loadingIdentidad = false
             }
@@ -621,6 +656,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+  .custom-checkbox >>> .v-label {
+      margin-bottom: 0 !important;
+  }
 </style>

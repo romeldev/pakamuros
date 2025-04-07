@@ -1,7 +1,7 @@
 <template>
     <v-row>
         <!-- Interconsultas -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <Interconsultas
                 :readonly="!this.ateCeEditable"
                 :IdAtencion="atencion.IdAtencion"
@@ -16,7 +16,7 @@
             />
         </v-col>
         <!-- DestinoAtencion -->
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="12" md="6">
             <DestinoAtencion
                 :readonly="!this.ateCeEditable"
                 :Atencion="atencion"
