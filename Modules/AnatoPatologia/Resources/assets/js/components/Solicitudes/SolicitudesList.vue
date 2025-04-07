@@ -142,9 +142,35 @@
                                 </v-row>
                                 <v-card-actions class="mt-2 mb-n2">
                                     <v-spacer></v-spacer>
-                                    <v-btn @click="imprimirCodigo" class="primary">
-                                        <v-icon>mdi-printer</v-icon>Imprimir
-                                    </v-btn>
+                                    <v-tooltip bottom>
+                                        <template v-slot:activator="{ on, attrs }">
+                                            <v-btn 
+                                            @click="imprimirCodigoTicket" 
+                                            text 
+                                            class="mr-2" 
+                                            v-bind="attrs"
+                                            v-on="on"
+                                            >
+                                            <v-avatar size="60" tile>
+                                                <img src="/anato/ticket2.png" alt="Imprimir ticket">
+                                            </v-avatar>
+                                            </v-btn>
+                                        </template>
+                                        <span>Imprimir en ticketera</span>
+                                    </v-tooltip>
+                                    <v-tooltip bottom>
+                                        <template v-slot:activator="{ on, attrs }">
+                                            <v-btn 
+                                            @click="imprimirCodigo" 
+                                            class="primary" 
+                                            v-bind="attrs"
+                                            v-on="on"
+                                            >
+                                            <v-icon>mdi-printer</v-icon>IMPRIMIR
+                                            </v-btn>
+                                        </template>
+                                        <span>Imprimir en A4</span>
+                                    </v-tooltip>
                                 </v-card-actions>
                             </v-card-text>
                         </v-card>
@@ -265,6 +291,8 @@ export default {
             // Obtén el contenido del modal
             const printContent = this.$refs.barcode.outerHTML;
             const CodigoMuestra = this.itemSeleccionado.CodigoMuestra;
+            const Correlativo = this.itemSeleccionado.Correlativo;
+            const Paciente = this.itemSeleccionado.nombrePaciente;
             // Crea una nueva ventana
             const printWindow = window.open('', '_blank');
 
@@ -277,7 +305,7 @@ export default {
                             body { text-align: center; }
                             svg { max-width 30%; width: 30%; height: auto; }
                             .footer-text {
-                                font-size: 18px; /* Tamaño de letra */
+                                font-size: 12px; /* Tamaño de letra */
                                 font-family: 'Courier New', Courier, monospace; /* Tipo de letra */
                                 color: #333; /* Color de texto */
                                 font-weight: bold; /* Negrita */
@@ -285,9 +313,48 @@ export default {
                         </style>
                     </head>
                     <body>
-                        <div class="footer-text">${CodigoMuestra}</div><br>
+                        <div class="footer-text">${CodigoMuestra} - ${Correlativo}</div><br>
                         <div style="margin-top: -20px;">${printContent}</div><br>
-                        <div style="margin-top: -20px;" class="footer-text">Pakamuros Soft</div>
+                        <div style="margin-top: -20px;" class="footer-text">${Paciente}</div>
+                    </body>
+                </html>
+            `);
+
+            // Cierra el documento para finalizar la carga &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            printWindow.document.close();
+
+            // Envía a imprimir
+            printWindow.print();
+        },
+        imprimirCodigoTicket() {
+            // Obtén el contenido del modal
+            const printContent = this.$refs.barcode.outerHTML;
+            const CodigoMuestra = this.itemSeleccionado.CodigoMuestra;
+            const Correlativo = this.itemSeleccionado.Correlativo;
+            const Paciente = this.itemSeleccionado.nombrePaciente;
+            // Crea una nueva ventana
+            const printWindow = window.open('', '_blank');
+
+            // Escribe el contenido en la nueva ventana
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Imprimir Código de Barras</title>
+                        <style>
+                            body { text-align: center; }
+                            svg { max-width 100%; width: 100%; height: auto; }
+                            .footer-text {
+                                font-size: 20px; /* Tamaño de letra */
+                                font-family: 'Courier New', Courier, monospace; /* Tipo de letra */
+                                color: #333; /* Color de texto */
+                                font-weight: bold; /* Negrita */
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="footer-text">${CodigoMuestra} - ${Correlativo}</div><br>
+                        <div style="margin-top: -20px;">${printContent}</div><br>
+                        <div style="margin-top: -20px;" class="footer-text">${Paciente}</div>
                     </body>
                 </html>
             `);
