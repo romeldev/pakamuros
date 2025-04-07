@@ -56,9 +56,10 @@ class NotaReporteController extends Controller
             ->where('AtencionesEstanciaHospitalaria.IdAtencion', $atencion->IdAtencion)
             ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
             ->first();
-        $tiposeguro = Estancia::select('ff.descripcion','AtencionesEstanciaHospitalaria.IdCama')
+        $tiposeguro = Estancia::select('ff.descripcion','AtencionesEstanciaHospitalaria.IdCama', 'ca.Codigo')
             ->join('Atenciones as ate', 'AtencionesEstanciaHospitalaria.IdAtencion', '=', 'ate.IdAtencion')
             ->join('FuentesFinanciamiento as ff', 'ate.IdFuenteFinanciamiento', '=', 'ff.IdFuenteFinanciamiento')
+            ->join('camas as ca', 'ca.IdCama', '=', 'AtencionesEstanciaHospitalaria.IdCama')
             // ->join('UPServicios as us', 'us.IdUPS', '=', 'e.IdUps')
             ->where('AtencionesEstanciaHospitalaria.IdAtencion', $atencion->IdAtencion)
             ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
@@ -77,7 +78,9 @@ class NotaReporteController extends Controller
         $pdf->setOption('margin-bottom', '50mm');
         $pdf->setOption('footer-html', view('enfermeria::reports.solicitudInsumo.notaEnfermeria', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'))->render());
         // $pdf->setOption('header-html', view('reports.common.header')->render());
-        $pdf->setOption('header-html', view('enfermeria::reports.solicitudInsumo.headerViP')->render());
+        //$pdf->setOption('header-html', view('enfermeria::reports.solicitudInsumo.headerViP')->render());
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+
 
        
         $pdf->loadHTML($view);
@@ -142,14 +145,6 @@ class NotaReporteController extends Controller
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '10mm');
         $pdf->setOption('margin-bottom', '20mm');
-        // $pdf->setOption('footer-html', view('enfermeria::reports.solicitudInsumo.notaVistaPrevia', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'))->render());
-        // $pdf->setOption('header-html', view('reports.common.header')->render());
-        // $pdf->setOption('header-html', view('enfermeria::reports.solicitudInsumo.headerViP')->render());
-
-
-
-        // Añadir marca de agua
-        // $watermarkHtml = '<div style="width: 100%; height: 100%; position: fixed; top: 0; left: 0; text-align: center; font-size: 100px; color: rgba(0, 0, 0, 0.1); transform: rotate(-45deg); z-index: -1;">VISTA PREVIA</div>';
         $watermarkHtml = '<div style="width: 100%; height: 100%; position: fixed; top: 0; left: 0; display: flex; justify-content: center; align-items: center; text-align: center; font-size: 100px; color: rgba(0, 0, 0, 0.1); transform: rotate(-45deg); z-index: -1000;">VISTA PREVIA</div>';
         $view->with('watermark', $watermarkHtml);
 

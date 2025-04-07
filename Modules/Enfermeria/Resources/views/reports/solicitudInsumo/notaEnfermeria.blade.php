@@ -122,28 +122,17 @@
              list($fechaCierre, $horaCierre) = explode(" ",$notaenfermeria->FechaCierre);
              $horaApertura = substr($horaApertura, 0, 5);
             $horaCierre = substr($horaCierre, 0, 5);
-        @endphp
+            $filiacion = $atencion->DatosAdicionales->SisFiliacion;
 
+        @endphp
                 <table>
-                    <tr>
-                        <th class="datos-generales" style="text-transform: uppercase;">Upss</th>
-                        <th class="datos-generales" style="text-transform: uppercase;">Servicio</th>
-                        <th class="datos-generales" style="text-transform: uppercase;">Nº de Cama</th>
-                        <th class="datos-generales" style="text-transform: uppercase;">Tipo de seguro</th>
-                        <th class="datos-generales" style="text-transform: uppercase;">Nº de seguro</th>
-                        <th class="datos-generales" style="text-transform: uppercase;">Firma y sello del profesional de enfermería</th>
-                    </tr>
-                    <tr>
-                        <td class="items-desc"  >{{ $servicios !== null ? ucwords(strtolower($servicios->descripcion)) : '' }}</td>
-                        {{-- <td class="items-desc" >{{ $ups !== null ? ucwords(strtolower($ups->descripcion)) : '' }}</td> --}}
-                        <td class="items-desc" >{{ $ups !== null ? ucwords(strtolower($ups->Nombre)) : '' }}</td>
-                        <td class="items-desc" > {{ $tiposeguro !== null ? ucwords(strtolower($tiposeguro->IdCama)) : '' }}</td>
-                        <td class="items-desc" >{{ $tiposeguro !== null ? ucwords(strtolower($tiposeguro->descripcion)) : '' }}</td>
-                        <td class="items-desc" >{{ $numeroseguro !== null ? ucwords(strtolower($numeroseguro->DocumentoNumero)) : '' }}</td>
-                        <td class="items-desc"  >
-                            {{ $notaenfermeria !== null ? ucwords(strtolower($notaenfermeria->ApellidoPaterno . ' ' . $notaenfermeria->ApellidoMaterno . ' ' . $notaenfermeria->Nombres)) : '' }}
-                        </td>
-                    </tr>
+                    <td class="items-desc" style="height: 90px; width: 30%;" colspan="8">
+                        {{ $notaenfermeria !== null ? ucwords(strtolower($notaenfermeria->ApellidoPaterno . ' ' . $notaenfermeria->ApellidoMaterno . ' ' . $notaenfermeria->Nombres)) : '' }}
+                    </td>
+                    <td colspan="4" style="text-align: center; vertical-align: bottom;">
+                        <div style="border-top: 2px solid black; width: 80%; margin: 0 auto;"></div>
+                        <span style="display: block; margin-top: 5px; font-weight: bold;">FIRMA Y SELLO</span>
+                    </td>
                 </table>
                     <br><br><br>    
                 <div class="datos-generales"><strong>FECHA DE CIERRE:</strong> {{$fechaCierre . ' ' . $horaCierre }}</div>

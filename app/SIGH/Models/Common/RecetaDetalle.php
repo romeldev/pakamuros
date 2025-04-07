@@ -6,6 +6,7 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
 use Awobaz\Compoships\Compoships;
+use Modules\Common\Models\UnidadMedidaDosis;
 
 class RecetaDetalle extends ModelSIGH {
 
@@ -44,6 +45,7 @@ class RecetaDetalle extends ModelSIGH {
         'DosisUnitaria',
         'UnidadMedida',
         'DosisUnidad',
+        'IdUnidadMedidaDoisis',
     ];
 
     protected $casts = [
@@ -58,6 +60,7 @@ class RecetaDetalle extends ModelSIGH {
         'CantidadPedida' => 'integer',
         'Precio' => 'float',
         'Total' => 'float',
+        'IdUnidadMedidaDoisis' => 'integer',
     ];
 
     public function getIdEstadoAttribute()
@@ -82,5 +85,10 @@ class RecetaDetalle extends ModelSIGH {
     public function producto()
     {
         return $this->belongsTo(CatalogoServicio::class, 'idItem', 'IdProducto')->withDefault();
+    }
+
+    public function unidadMedidaDosis()
+    {
+        return $this->belongsTo(UnidadMedidaDosis::class, 'IdUnidadMedidaDoisis', 'Id');
     }
 }

@@ -59,14 +59,15 @@ class RecetaDetalleFarm extends RecetaDetalle {
         )->where('TipoRecurso', 'RecetaDetalleFarm');
     }
 
-    public function getIndicacionAttribute()
+    public function getIndicacionAttribute() // usa denominacion del producto
     {
         $indicacion = null;
         if($this->TipoProducto == 0){
             $item = $this->Item;
+            $plural = $this->DosisUnitaria > 1 ? 'S' : '';
             $frecuencia = $this->observaciones;
             $indicacion = $item->Denominacion;
-            $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}";
+            $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}{$plural}";
             $indicacion .= " {$frecuencia}";
 
             if($this->IdViaAdministracion){
@@ -81,16 +82,17 @@ class RecetaDetalleFarm extends RecetaDetalle {
         return $indicacion;
     }
 
-    public function getIndicacion2Attribute()
+    public function getIndicacion2Attribute() // usa nombre del producto
     {
         $indicacion = null;
         if($this->TipoProducto == 0){
             $item = $this->Item;
+            $plural = $this->DosisUnitaria > 1 ? 'S' : '';
             $frecuencia = $this->observaciones;
             // $indicacion = $item->Denominacion;
             $indicacion = trim($item->Nombre).', ';
 
-            $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}";
+            $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}{$plural}";
             $indicacion .= " {$frecuencia}";
 
             if($this->IdViaAdministracion){
@@ -105,16 +107,17 @@ class RecetaDetalleFarm extends RecetaDetalle {
         return $indicacion;
     }
 
-    public function getIndicacionEvoAttribute()
+    public function getIndicacionEvoAttribute() // para autocompletado inbdicaciones emergencia
     {
         $indicacion = null;
         $receta = $this->Receta;
         if($receta->TipoProducto == 0){
             $item = $this->Item;
-            if (!$receta->RecetaInterna) {
+            if ($receta->IdTipoRecetaAtencion <> Receta::RECETA_RAPIDA) {
                 $frecuencia = $this->observaciones;
+                $plural = $this->DosisUnitaria > 1 ? 'S' : '';
                 $indicacion = $item->Nombre;
-                $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}";
+                $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}{$plural}";
                 $indicacion .= " {$frecuencia}";
 
                 if($this->IdViaAdministracion){

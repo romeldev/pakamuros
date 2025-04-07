@@ -79,6 +79,10 @@
             </v-data-table>
         </v-card-text>
 
+        <v-floating>
+            <span>sdfsfsfsdfsf</span>
+        </v-floating>
+
     </v-card>
 </template>
 

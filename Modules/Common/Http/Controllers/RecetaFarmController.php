@@ -4,6 +4,8 @@ namespace Modules\Common\Http\Controllers;
 
 use App\Services\Jasper;
 use App\Services\TicketGenerator;
+use App\SIGH\Models\Common\Auditoria;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
 use App\SIGH\Models\Common\RecetaDetalleItem;
 use App\SIGH\Models\Common\RecetaFarm;
@@ -83,6 +85,7 @@ class RecetaFarmController extends Controller
         try {
             $recetaFarm->removeData();
             // return response()->json(['deleted' => true]);
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $recetaFarm->idReceta, 'RecetaCabecera', deviceName(), $recetaFarm->toArray() );
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => true]);
         } catch (\Exception $e) {
@@ -115,7 +118,16 @@ class RecetaFarmController extends Controller
     public function prescripcion(Request $request, RecetaFarm $recetaFarm)
     {
         $receta = $recetaFarm;
-        $view = view('common::reports.receta.medicamentos', compact('receta'))->render();
+
+        $template = 'common::reports.receta.medicamentos';
+
+        if($receta->IdTipoRecetaAtencion == Receta::RECETA_SOLICITUD_DISPOSITIVOS) 
+            $template = 'common::reports.receta.solicitud-dispositivos-medicos';
+        
+        if($receta->IdTipoRecetaAtencion == Receta::RECETA_DOSIS_UNITARIA) 
+            $template = 'common::reports.receta.dosis-unitaria';
+
+        $view = view($template, compact('receta'))->render();
 
         if($request->format=='html'){
             return $view;
@@ -126,6 +138,7 @@ class RecetaFarmController extends Controller
             'margin-top' => 5,
             'margin-left' => 5,
             'margin-right' => 5,
+            'page-size' => $receta->IdTipoRecetaAtencion == Receta::RECETA_SOLICITUD_DISPOSITIVOS ? 'A5' : 'A4'
         ]);
 
         return $pdf->inline();

@@ -23,7 +23,7 @@
                 <v-btn value="procesamientosmicro" :color="tab === 'procesamientosmicro' ? '#df61e1' : ''" :style="{ color: tab === 'procesamientosmicro' ? 'white' : 'black' }">
                     <!-- <v-icon :style="{ color: tab === 'procesamientosmicro' ? 'white' : 'black' }">mdi-file-sign</v-icon> -->
                     <v-avatar size="24" tile class="elevation-4 mr-1 rounded">
-                                <img src="/anato/mIcro.png">
+                                <img src="/anato/micro.png">
                             </v-avatar>
                     <span class="hidden-xs-only">MICROSCOPÍA</span>
                 </v-btn>

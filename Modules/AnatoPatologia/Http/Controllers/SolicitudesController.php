@@ -17,6 +17,7 @@ use Modules\AnatoPatologia\Models\ExamenCitologia;
 use Modules\AnatoPatologia\Models\Informes;
 use Modules\AnatoPatologia\Models\Solicitudes;
 
+use Picqer\Barcode\BarcodeGeneratorPNG;
 class SolicitudesController extends Controller
 {
     public function index(Request $request)
@@ -292,7 +293,19 @@ class SolicitudesController extends Controller
     }
     public function solicitud(Solicitudes $solicitude, Request $request)
     {
-        $view = view('anatopatologia::reports.solicitudes.solicitud', compact('solicitude'))->render();
+            // Generar el código de barras como imagen base64
+        $generator = new BarcodeGeneratorPNG();
+        $barcodeImage = base64_encode($generator->getBarcode(
+            $solicitude->CodigoMuestra,
+            $generator::TYPE_CODE_128,
+            2,  // Ancho de barras
+            60,  // Altura
+            [0, 0, 0], // Color negro (RGB)
+        ));
+        $view = view('anatopatologia::reports.solicitudes.solicitud', [
+            'solicitude' => $solicitude,
+            'barcodeImage' => $barcodeImage,
+        ])->render();
         if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
@@ -302,7 +315,21 @@ class SolicitudesController extends Controller
         $pdf->setOption('margin-bottom', '30mm');
         $pdf->setOption('footer-left', $solicitude->atencionAnato->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
-        $pdf->loadHTML($view);
+            // Añade JavaScript para generar el código de barras
+    //     $script = "
+    //     <script src='https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js'></script>
+    //     <script>
+    //         document.addEventListener('DOMContentLoaded', function() {
+    //             JsBarcode('#barcode', '".$solicitude->CodigoMuestra."', {
+    //                 format: 'CODE128',
+    //                 displayValue: false,
+    //                 width: 2,
+    //                 height: 60
+    //             });
+    //         });
+    //     </script>
+    // ";
+    $pdf->loadHTML($view);
         return $pdf->inline();
     }
     public function buscarPorCodigo(Request $request)

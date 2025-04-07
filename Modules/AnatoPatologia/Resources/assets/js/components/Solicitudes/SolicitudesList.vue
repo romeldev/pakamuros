@@ -71,7 +71,8 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.Estado == 0 && String(item.IdUsuario) === String($user().IdEmpleado)" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="item.Estado == 0" @click="clickCrud('edit', item, index )">
+                                         <!-- && String(item.IdUsuario) === String($user().IdEmpleado) -->
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar

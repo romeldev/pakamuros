@@ -50,6 +50,7 @@
       
         .datos-generales td {
             font-weight: normal;
+            background-color: #c1bcbc;
         }
 
         .datos-generales .row {
@@ -126,34 +127,27 @@
         }
   
         .items-desc {
-            /* font-family: 'Verdana', sans-serif; */
             margin-bottom: 20px;
             font-size: 16px;
             text-align: left;
+            text-transform: uppercase;
 
             /* Reduce font size */
         }
         th.items-desc {
-            /* font-family: 'Verdana', sans-serif; */
             text-transform: uppercase;
-            
-            /* margin-bottom: 20px; */
             padding: 3px;
             font-size: 13px;
             background-color: #ffffff;
-            /* Reduce font size */
+            
         }
         td.items-desc {
-            /* font-family: 'Verdana', sans-serif; */
             font-family:'Verdana', sans-serif;
-            /* text-transform: uppercase; */
             border: 1px solid rgb(90, 88, 88);
             background-color: #ffffff;
-            
-            /* margin-bottom: 20px; ancho del renglon*/
             padding: 3px;
             font-size: 14px;
-            /* Reduce font size */
+            
         }
         .hora {
             width: 5%;
@@ -227,46 +221,69 @@
     [$fechaCierre, $horaCierre] = explode(' ', $notaenfermeria->FechaCierre);
     $horaApertura = substr($horaApertura, 0, 5);
     $horaCierre = substr($horaCierre, 0, 5);
+    $filiacion = $atencion->DatosAdicionales->SisFiliacion;
+
+
 @endphp
-<body>
-    <div class="datos-generales">
-        <strong> DATOS GENERALES</strong>
-        <br><br>
-        <div class="row">
-            <div><strong>PACIENTE:</strong> {{ strtoupper($atencion->paciente->ApellidosNombres) }}</div>
-            <div><strong>EDAD:</strong> {{ strtoupper($edad) }}</div>
-            <div><strong>SEXO:</strong> {{ strtoupper($sexopaciente->sexo->Descripcion) }}</div>
-            <div><strong>N° H.C:</strong> {{ strtoupper($atencion->paciente->NroDocumento) }}</div>
-            <div><strong>N° ARCHIVO:</strong> {{ strtoupper($atencion->paciente->NroHistoriaClinica) }}</div>
-            <div><strong>N° Atención:</strong> {{ strtoupper($atencion->IdAtencion) }}</div>
-        </div>
-    </div>
-</body>
+
+<table>
+    <tr>
+        <th class="datos-generales" colspan="4">APELLIDO PATERNO</th>
+        <th class="datos-generales" colspan="2">APELLIDO MATERNO</th>
+        <th class="datos-generales" colspan="4" >NOMBRES(S)</th>
+        <th class="datos-generales" >EDAD</th>
+        <th class="datos-generales" >SEXO</th>
+    </tr>
+    <tr>
+        <td class="items-desc" style="text-align: center;" colspan="4" >{{ strtoupper($atencion->paciente->ApellidoPaterno) }}</td>
+        <td class="items-desc" style="text-align: center;" colspan="2" >{{ strtoupper($atencion->paciente->ApellidoMaterno) }}</td>
+        <td class="items-desc"  style="text-align: center;" colspan="4">{{ strtoupper($atencion->paciente->Nombres) }}</td>
+        <td class="items-desc"  style="text-align: center;" >{{ strtoupper($edad) }}</td>
+        <td class="items-desc" style="text-align: center;" >{{ strtoupper($sexopaciente->sexo->Descripcion) }}</td>
+    
+    </tr>
+    <tr>
+        <th class="datos-generales "  colspan="3">N° ATENCIÓN</th>
+        <th class="datos-generales "  colspan="1" >UPSS</th>
+        <th class="datos-generales" >SERVICIO</th>
+        <th class="datos-generales" colspan="2">CAMA N°</th>
+        <th class="datos-generales" colspan="4">TiPO DE SEGURO</th>
+        <th class="datos-generales" >Nº DE SEGURO</th>
+    </tr>
+    <tr>
+        <td class="items-desc" style="text-align: center;" colspan="3">{{ strtoupper($atencion->IdAtencion) }}</td>
+        <td class="items-desc" style="text-align: center;" colspan="1" >{{ $servicios !== null ? ucwords(strtolower($servicios->descripcion)) : '' }}</td>
+        <td class="items-desc"  style="text-align: center;">{{ $ups !== null ? ucwords(strtolower($ups->Nombre)) : '' }}</td>
+        <td class="items-desc"  style="text-align: center;"colspan="2"> {{ $tiposeguro !== null ? ucwords(strtolower($tiposeguro->Codigo)) : '' }}</td>
+        <td class="items-desc"  style="text-align: center;"colspan="4">{{ $tiposeguro !== null ? ucwords(strtolower($tiposeguro->descripcion)) : '' }}</td>
+        <td class="items-desc" style="text-align: center;"  >{{ $filiacion->CodigoAsegurado }}</td>
+    </tr>
+
+</table>
+
 
 <br>
 <table>
     <tr>
-        <th class="fecha" style="text-transform: uppercase;">Fecha</th>
-        <th class="hora"style="text-transform: uppercase;">Hora</th>
-        <th class="items-nota" colspan="4" style="text-transform: uppercase;"></th>
-        
+        <th class="datos-generales">FECHA</th>
+        <th class="datos-generales">HORA</th>
+        <th class="datos-generales"colspan="4" ></th>
     </tr>
     <tr>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc"style="text-transform: uppercase;"></th>
-        <th class="items-desc" colspan="4" style="text-transform: uppercase;">S (Datos Subjetivos)</th>
-        
+        <th class="items-desc" ></th>
+        <th class="items-desc"></th>
+        <th class="items-desc" colspan="4" >S (DATOS SUBJETIVOS)</th>
     </tr>
     <tr>
         
         <td class="fecha">{{ $fechaApertura }}</td>
         <td class="hora">{{ $horaApertura }}</td>
-        <td class="items-desc" colspan="4">{{ $notaenfermeria->DatosSubjetivos }}</td>
+        <td  class="items-desc" colspan="4">{{ $notaenfermeria->DatosSubjetivos }}</td>
     </tr>
     <tr>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" colspan="4" style="text-transform: uppercase;">O (Datos Objetivos)</th>
+        <th class="items-desc" ></th>
+        <th class="items-desc" ></th>
+        <th class="items-desc" colspan="4" >O (DATOS OBJETIVOS)</th>
     </tr>
     <tr>
         <td class="fecha">{{ $fechaApertura }}</td>
@@ -274,10 +291,10 @@
         <td class="items-desc" colspan="4">{{ $notaenfermeria->DatosObjetivos }}</td>
     </tr>
     <tr>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" colspan="4" style="text-transform: uppercase;">A (Análisis - Diagnósticos de
-            Enfermería)</th>
+        <th class="items-desc" ></th>
+        <th class="items-desc" ></th>
+        <th class="items-desc" colspan="4" >A (ANÁLISIS - DIAGNÓSTICOS DE
+            ENFERMERÍA)</th>
     </tr>
 
     @foreach ($notaenfermeria->notasDiagnosticos as $item)
@@ -292,9 +309,9 @@
         </tr>
     @endforeach
     <tr>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" colspan="4" style="text-transform: uppercase;">P (Plan de Cuidados)</th>
+        <th class="items-desc" ></th>
+        <th class="items-desc" ></th>
+        <th class="items-desc" colspan="4" >P (PLAN DE CUIDADOS)</th>
     </tr>
     @foreach ($notaenfermeria->notasPlanes as $item)
         @php
@@ -315,9 +332,9 @@
     });
     @endphp
     <tr>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc"colspan="4" style="text-transform: uppercase;">I (Intervenciones)</th>
+        <th class="items-desc" ></th>
+        <th class="items-desc" ></th>
+        <th class="items-desc"colspan="4" >I (INTERVENCIONES)</th>
     </tr>
     {{-- @foreach ($notaenfermeria->notasIntervencion as $item) --}}
     @foreach ($intervencionesOrdenadas as $item)
@@ -339,14 +356,13 @@
         });
     @endphp
     <tr>
-        <th class="items-desc"style="text-transform: uppercase;"></th>
-        <th class="items-desc" style="text-transform: uppercase;"></th>
-        <th class="items-desc" colspan="4" style="text-transform: uppercase;">E (Evaluación de las intervenciones
-            ejecutadas)</th>
+        <th class="items-desc"></th>
+        <th class="items-desc" ></th>
+        <th class="items-desc" colspan="4" >E (EVALUACIÓN DE LAS INTERVENCIONES
+            EJECUTADAS)</th>
     </tr>
     {{-- @foreach ($notaenfermeria->notasEvaluacion as $item) --}}
     @foreach ($intervencionesOrdenadas as $item)
-
         @php
             [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
             $horaRegistro = substr($horaRegistro, 0, 5);
@@ -357,9 +373,6 @@
             <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
         </tr>
     @endforeach
-
 </table>
-
 </body>
-
 </html>
