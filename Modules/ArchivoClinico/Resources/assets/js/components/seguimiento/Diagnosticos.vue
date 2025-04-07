@@ -24,7 +24,7 @@
                     </v-list-item-subtitle><br>
 
                 <v-list-item-content class="pt-0" v-for="(evo, index) in item.Evoluciones" :key="evo.IdEvolucion">
-                  <v-list-item-title class="pb-1"> <strong>Evolución {{ index }} </strong></v-list-item-title>
+                  <v-list-item-title class="pb-1"> <strong>Evolución {{ index }}</strong> [{{ evo.Servicio }} - {{ evo.Fecha }}] </v-list-item-title>
                     <v-list-item-subtitle v-for="(dx, index) in evo.Diagnosticos" :key="index" >
                         <b>{{ dx.CIE10 }}:</b> {{ dx.Diagnostico }}  | {{ dx.SubClasificacion }}
                     </v-list-item-subtitle>

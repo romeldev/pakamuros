@@ -7,6 +7,7 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\User;
@@ -44,6 +45,7 @@ class FarmPreVenta extends ModelSIGH
         'IdFactDocIdent',
         'DocIdentidadExt',
         'PacienteExt',
+        'IdReceta',
     ];
 
     protected $casts = [
@@ -62,6 +64,7 @@ class FarmPreVenta extends ModelSIGH
         'idEstadoPreventa' => 'integer',
         'FechaHoraPrescribe' => 'datetime',
         'FechaCreacion' => 'date',
+        'IdReceta' => 'integer',
     ];
 
     public function detalles()
@@ -149,6 +152,11 @@ class FarmPreVenta extends ModelSIGH
         return $this->hasOneThrough(RecetaFarm::class, Venta::class, 'idPreVenta', 'IdReceta', 'idPreventa', 'idReceta');
     }
 
+    public function recetaFarm()
+    {
+        return $this->belongsTo(RecetaFarm::class, 'IdReceta', 'idReceta');
+    }
+
     public static function storePreVenta($request): FarmPreVenta
     {
         $detalles = $request->Detalles;
@@ -216,6 +224,7 @@ class FarmPreVenta extends ModelSIGH
             $this->HoraCreacion = Carbon::now()->format('H:i');
         }
         $action = isset($this->idPreventa) ? 'M' : 'A';
+        $this->IdReceta = $request->IdReceta;
 
         $this->save();
         auditSIGH($this, $action);

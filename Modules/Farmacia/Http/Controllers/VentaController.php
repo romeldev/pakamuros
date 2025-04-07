@@ -59,6 +59,7 @@ class VentaController extends Controller
             "Movimiento.Empleado",
             "Movimiento.Estado",
             "TipoFinanciamiento",
+            "Receta.Evolucion",
             "MovDetalles.Bien" => function ($q) use ($idAlmacen) {
                 $q->with(['Saldos' => function ($q) use ($idAlmacen) {
                     $q->where('cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
