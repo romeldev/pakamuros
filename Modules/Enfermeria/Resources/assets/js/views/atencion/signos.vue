@@ -86,6 +86,8 @@ export default {
     },
 
     mounted(){
+        //console.log('log::'+JSON.stringify(this.emerHosp))
+        
         this.estanciasX = structuredClone(this.estancias)
     },
 

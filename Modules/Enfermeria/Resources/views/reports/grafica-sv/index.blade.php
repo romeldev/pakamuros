@@ -44,8 +44,8 @@
                 else $sato[] = ['Sato2' => ''];
             }
         }
-
-        $fechaIngreso = $atencion->FechaIngreso;
+        
+        $fechaIngreso = $atencion->EmerHosp ? $atencion->EmerHosp->AtencionE->FechaIngreso : $atencion->FechaIngreso;
         $fechaDesocupacion  = $estancia->FechaDesocupacion ?? now();
         
         $diasTranscurridos = function($fecha) use($sv, $fechaIngreso, $fechaDesocupacion){
