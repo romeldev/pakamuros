@@ -16,7 +16,7 @@
             <v-col cols="12" sm="6" md="5" >
                 <FiliacionEgreso :alta="alta" v-if="alta" />
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" md="5">
                 <FiliacionConsentimiento :alta="alta" :atencion="atencion"/>
             </v-col>
         </v-row>
