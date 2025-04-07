@@ -121,6 +121,8 @@ export default {
         IdServicio: { type: Number },
         title: { type: String, default: 'Producto' },
         hideStockZero: { type: Boolean, default: false },
+        
+        IdTipoRecetaAtencion: { type: Number },
     },
 
     data: () => ({
@@ -202,7 +204,7 @@ export default {
 
     methods: {
         handleKeyDown(event) {
-            console.log(event);
+            //console.log(event);
         },
 
         focusOnSearch() {
@@ -267,6 +269,7 @@ export default {
                     hideStockZero: this.hideStockZero,
                     IdFarmacia: this.IdFarmacia,
                     IdServicio: this.IdServicio,
+                    IdTipoRecetaAtencion: this.IdTipoRecetaAtencion
                 }
 
                 const { data } = await this.form.get(url, { params })

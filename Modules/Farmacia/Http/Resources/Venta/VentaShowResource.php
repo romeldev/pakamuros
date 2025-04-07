@@ -15,7 +15,7 @@ class VentaShowResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdReceta'              => $this->idReceta,
+            'IdReceta'              => $this->idPreVenta ? $this->Preventa->IdReceta :  $this->idReceta,
             'TipoVenta'             => $this->tipoVenta,
             'Despachado'            => true,
             'MovNumero'             => $this->movNumero,
@@ -53,6 +53,7 @@ class VentaShowResource extends JsonResource
             'EsPreventa'            => false,
             'IdDiagnostico'         => $this->idDiagnostico,
             'Diagnostico'           => optional($this->Diagnostico)->Descripcion,
+            'IdEvolucion'           => $this->idPreVenta ? ($this->Preventa->RecetaFarm->IdEvolucion ?? null) :  $this->Receta->IdEvolucion ?? null,
         ];
     }
 

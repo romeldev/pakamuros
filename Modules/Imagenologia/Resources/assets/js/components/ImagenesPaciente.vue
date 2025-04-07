@@ -23,7 +23,7 @@
                 <v-divider class="ma-0"></v-divider>
                 <v-card-text>
                     <!-- <v-skeleton-loader v-if="form.busy" type="list-item-three-line" :loading="form.busy" /> -->
-                    <v-timeline v-if="items.length > 0" align-top dense class="ml-n10">
+                    <v-timeline v-if="items && items.length > 0" align-top dense class="ml-n10">
                         <v-timeline-item v-for="(patient, key) in items" :key="key" small color='teal lighten-3'>
                             <v-expansion-panels>
                                 <v-expansion-panel class="ml-n5">
@@ -139,7 +139,8 @@ export default {
                 this.items = data.data;
                 this.host = data.host;
             } catch (error) {
-                this.$toast2('error', error)
+                console.error(error);
+                // this.$toast2('error', error)
             } finally {
                 this.form.busy = false;
             }

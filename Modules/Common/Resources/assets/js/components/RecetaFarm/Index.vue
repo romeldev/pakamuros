@@ -16,6 +16,11 @@
             :loading="loading"
 
             :evoluciones="evoluciones"
+
+            :tiposReceta="TiposReceta"
+            :byTypeReceta="byTypeReceta"
+            :IdTipoRecetaAtencion="IdTipoRecetaAtencion"
+            :title="title"
         />
 
         <ResourceForm ref="ResourceForm"
@@ -25,7 +30,9 @@
             @generaTicket="$refs.ResourceList.generaTicket($event)"
             @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)"
             :IdServicio="IdServicio"
-            :IdFarmacia="IdFarmacia" 
+            :IdFarmacia="IdFarmacia"
+
+            :tiposReceta="TiposReceta"
         />
     </div>
 </template>
@@ -52,6 +59,11 @@ export default {
         IdFarmacia: { type: Number },
 
         evoluciones: { type: Array, default: () => [] },
+
+        byTypeReceta: { type: Boolean, default: false },
+        IdTipoRecetaAtencion: { type: Number},
+        title: { type:String }
+
     },
 
     components: {
@@ -59,10 +71,40 @@ export default {
         ResourceList,
     },
 
+    data() {
+        return {
+            TiposReceta: null,
+            loadedMeta: false
+        }
+    },
+    
+    async created(){
+        if (this.byTypeReceta || this.IdTipoRecetaAtencion) await this.getMeta()
+        
+    },
+
     methods: {
         getData() {
             this.$refs.ResourceList.getData()
-        }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = {
+                    service: "getMetaTipoRecetaAtencion",
+                    IdServicio: this.IdServicio
+                };
+                const { data } = await axios.get("/common", { params });
+                this.TiposReceta = data;
+                this.loadedMeta = true;
+                
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
     }
 }
 </script>

@@ -4,8 +4,10 @@ namespace Modules\Enfermeria\Http\Resources;
 
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\EstanciaResource;
+use Modules\Emergencia\Http\Resources\EvolucionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 
 class AtencionShowResource extends JsonResource
@@ -102,6 +104,8 @@ class AtencionShowResource extends JsonResource
                     'SecuenciaEstancia' => $evolucion->SecuenciaEstancia,
                     'Medico' => $evolucion->Medico->Empleado->ApellidosNombres,
                     'Prescripcion' => $evolucion->Prescripcion,
+                    'RecetasFarm' =>  RecetaFarmResource::collection($evolucion->RecetasFarm),
+                    'Diagnosticos' => EvolucionDiagnosticoResource::collection($evolucion->EvolucionDiagnosticos),
                 ];
             })->sortByDesc('IdEvolucion')->values()->all(),
 
