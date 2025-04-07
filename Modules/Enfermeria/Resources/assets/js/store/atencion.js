@@ -24,7 +24,6 @@ export default {
 
         GET_ESTANCIA_ACTUAL: (state) => {
             const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion)
-                                                .sort((a, b) => b.Secuencia - a.Secuencia)
             return estancias.at(0) ||{}
             //return [...state.estancias].sort((a, b) => b.Secuencia - a.Secuencia).at(0) || {}
         },

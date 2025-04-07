@@ -138,8 +138,8 @@ export default {
 
     mounted(){
         this.IdEvolucion = this.evolucionActual.IdEvolucion        
-        const index = this.estancias.findIndex(estancia => estancia.IdAtencion == this.evolucion.IdAtencion && estancia.Secuencia == this.evolucion.SecuenciaEstancia)        
-        this.expanded =   index 
+        const index = this.estancias.findIndex(estancia => estancia.IdEstancia == this.estanciaActual.IdEstancia)        
+        this.expanded =   index   
     
     },
 
@@ -166,6 +166,7 @@ export default {
 
         ...mapGetters({
             evolucionActual: 'enfermeria/atencion/GET_EVOLUCION_ACTUAL',
+            estanciaActual: 'enfermeria/atencion/GET_ESTANCIA_ACTUAL',
         }),
 
         items() {
@@ -181,7 +182,7 @@ export default {
 
         readMode(){
             if( this.atencion.TieneAlta)return false
-            if(this.evoluciones.length == 0) return false
+            if(this.items.find(estancia => estancia.IdEstancia == this.estanciaActual.IdEstancia).evoluciones.length == 0) return false
             return this.IdEvolucion == this.evolucionActual.IdEvolucion
         },
 
@@ -193,6 +194,12 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+.v-expansion-panel-header {
+    min-height: 34px;
+}
+::v-deep .v-expansion-panel-content__wrap {
+    padding: 0px !important;
+}
 
 </style>
