@@ -30,23 +30,18 @@ export default {
         },
 
         GET_EVOLUCION_ACTUAL: (state) => {
-            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion)
-            console.log('evoluciones:::'+JSON.stringify(evoluciones))
-            
+            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion) 
             return evoluciones.at(0) ||{}
-            //return state.evoluciones.at(0) ||{}
         },
 
         GET_EVOLUCION_CERO: (state) => {
             const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion);
             return evoluciones.at(-1) ||{}
-            //return state.evoluciones.at(-1) ||{}
         },
 
         GET_ESTANCIA_INGRESO: (state) => {
             const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion);
             return estancias.at(-1) ||{}
-            //return state.estancias.at(-1) ||{}
         }
     },
 

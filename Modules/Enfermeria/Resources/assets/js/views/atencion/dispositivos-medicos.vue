@@ -10,9 +10,9 @@
                 <v-divider class="ma-0"></v-divider>
 
                 <v-list dense class="pa-0 overflow-y-auto" :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '35vh' : '50vh' }">
-                    <v-expansion-panels flat multiple v-model="expandedServices">
+                    <v-expansion-panels flat v-model="expanded">
                         <template v-for="estancia in items">
-                        <v-expansion-panel :key="`panel-${estancia.IdEstancia}`" :value="estancia.IdEstancia">
+                        <v-expansion-panel :key="`panel-${estancia.IdEstancia}`">
                             <v-expansion-panel-header class="py-0 px-0">
                             <v-subheader class="pl-0 d-flex align-center">
                                 <v-icon small class="mr-2"></v-icon>
@@ -131,24 +131,16 @@ export default {
             IdEvolucion: null,
 
             DISPOSITIVOSMEDICOS: 4,
-            panelActive: null,
-            expandedServices: [0],
+            expanded: null,
             
         }
     },
 
     mounted(){
         this.IdEvolucion = this.evolucionActual.IdEvolucion        
-        const estancia = this.estancias.find(estancia => estancia.IdAtencion == this.evolucion.IdAtencion && estancia.Secuencia == this.evolucion.SecuenciaEstancia)
-        
-        if(estancia){
-            this.expandedServices.push(estancia.IdEstancia) 
-        }
-
-        console.log('=>>>'+this.expandedServices);
-        
-        
-        
+        const index = this.estancias.findIndex(estancia => estancia.IdAtencion == this.evolucion.IdAtencion && estancia.Secuencia == this.evolucion.SecuenciaEstancia)        
+        this.expanded =   index 
+    
     },
 
     computed: {
@@ -191,7 +183,8 @@ export default {
             if( this.atencion.TieneAlta)return false
             if(this.evoluciones.length == 0) return false
             return this.IdEvolucion == this.evolucionActual.IdEvolucion
-        }
+        },
+
     },
 
     methods:{
