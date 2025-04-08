@@ -33,4 +33,18 @@ class CamaMovimiento extends ModelSIGH {
     {
         return $this->belongsTo(Cama::class, 'idCama', 'IdCama');
     }
+
+    public static function saveMovimiento(Cama $cama, $tipo = 'O'){
+        //dd($cama->IdCama);
+        CamaMovimiento::create(
+            [
+                'idCama' => $cama->IdCama,
+                'idServicio' => $cama->IdServicioUbicacionActual,
+                'FechaIngreso' => $tipo == 'O' ? now() : null,
+                'FechaSalida'  => $tipo == 'D' ? now() : null,
+            ]
+            
+        );
+
+    }
 }

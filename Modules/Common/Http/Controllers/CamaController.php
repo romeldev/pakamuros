@@ -4,6 +4,7 @@ namespace Modules\Common\Http\Controllers;
 
 use App\Events\GenericEvent;
 use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\CamaMovimiento;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Maestra\EstadoAtencion;
@@ -69,6 +70,7 @@ class CamaController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            CamaMovimiento::saveMovimiento($cama, 'D');
             $cama->IdEstadoCama = Cama::ESTADO_DISPONIBLE;
             $cama->IdPaciente = null;
             $cama->IdEstancia = null;
@@ -149,6 +151,7 @@ class CamaController extends Controller
 
             // Ocupar la cama seleccionada
             $cama = Cama::find($request->IdCama);
+            CamaMovimiento::saveMovimiento($cama, 'O'); // REGISTRAR MOVIMIENTO
             $cama->IdEstadoCama = Cama::ESTADO_OCUPADA;
             $cama->IdPaciente = $estancia->Atencion->IdPaciente;
             $cama->IdEstancia = $estancia->IdEstancia;
