@@ -204,7 +204,8 @@ export default {
             this.dialog = true
             this.cama = cama
 
-            const servicio = this.servicios.find(x => x.IdServicio === cama.IdServicioPropietario)
+            const servicio = this.servicios.find(x => x.IdServicio === cama.IdServicioActual)
+            //const servicio = this.servicios.find(x => x.IdServicio === cama.IdServicioPropietario)
             if(servicio) {
                 this.form.IdTipoServicio = servicio.IdTipoServicio
                 this.form.IdServicio = servicio.IdServicio

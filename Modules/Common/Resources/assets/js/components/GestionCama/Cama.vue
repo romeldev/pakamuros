@@ -2,7 +2,14 @@
     <v-card outlined :color="cama.Color || ''">
         <v-card-subtitle class="d-flex py-2">
             <span class="font-weight-bold text-uppercase">{{ `${cama.Tipo} ${cama.Codigo}` }}</span>
-            <span>Prestamo</span>
+            <v-tooltip top  v-if="esPrestamo">
+                <template v-slot:activator="{ on, attrs }">
+                    <v-chip x-small v-bind="attrs" v-on="on" class="ma-1" >
+                        Préstamo
+                    </v-chip>
+                </template>
+                <span>{{ cama.ServicioPropietario }}</span>
+            </v-tooltip>
             <v-spacer></v-spacer>
             
 
@@ -107,6 +114,12 @@ export default {
             type: Object,
             defaul: () => ({}),
         },
+    },
+
+    computed:{
+        esPrestamo(){
+            return this.cama.IdServicioPropietario != this.cama.IdServicioActual
+        }
     },
 
     methods: {

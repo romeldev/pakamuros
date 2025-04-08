@@ -47,14 +47,14 @@ export default {
 
     computed: {
         _title() {
-            return this.cama ? `${this.cama.Tipo.Descripcion} ${this.cama.Codigo}` : this.title
+            return this.cama ? `${this.cama.Tipo} ${this.cama.Codigo}` : this.title
         }
     },
 
     methods: {
         async open(item) {
             this.dialog = true
-            this.cama = item
+            this.cama = item            
         },
 
         close() {
