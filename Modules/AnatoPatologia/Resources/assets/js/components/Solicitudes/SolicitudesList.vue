@@ -344,7 +344,7 @@ export default {
                             body { text-align: center; }
                             svg { max-width 100%; width: 100%; height: auto; }
                             .footer-text {
-                                font-size: 20px; /* Tamaño de letra */
+                                font-size: 30px; /* Tamaño de letra */
                                 font-family: 'Courier New', Courier, monospace; /* Tipo de letra */
                                 color: #333; /* Color de texto */
                                 font-weight: bold; /* Negrita */
@@ -353,8 +353,8 @@ export default {
                     </head>
                     <body>
                         <div class="footer-text">${CodigoMuestra} - ${Correlativo}</div><br>
-                        <div style="margin-top: -20px;">${printContent}</div><br>
-                        <div style="margin-top: -20px;" class="footer-text">${Paciente}</div>
+                        <div style="margin-top: -25px;">${printContent}</div><br>
+                        <div style="margin-top: -25px;" class="footer-text">${Paciente}</div>
                     </body>
                 </html>
             `);
