@@ -28,6 +28,8 @@ class DocIdentidad extends ModelSIGH {
         'IdDocIdentidad' => 'integer',
         'CodigoSIS' => 'integer',
         'CodigoRefcon' => 'string',
+
+        
         'CodigoHIS' => 'integer',
     ];
 

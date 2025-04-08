@@ -101,6 +101,12 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/ups','UpsDepartamentoHospitalController')
     ->parameters(['ups' => 'UpsDepartamentoHospital']);
 
+    Route::apiResource('/gestioncamas','GestionCamasController')
+    ->parameters(['gestioncamas' => 'gestioncama']);
+
+    Route::apiResource('/camasprestamo','GestionCamasPrestamoController')
+    ->parameters(['camasprestamo' => 'camasprestamo']);
+
     Route::apiResource('/departamento','DepartamentoHospitalController')
     ->parameters(['departamento' => 'UpsDepartamentoHospital']);
 

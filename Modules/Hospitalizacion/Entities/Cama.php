@@ -2,9 +2,12 @@
 
 namespace Modules\Hospitalizacion\Entities;
 
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Servicio;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Modules\Enfermeria\Models\TipoCama;
 
 class Cama extends Model
 {
@@ -50,6 +53,19 @@ class Cama extends Model
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+    }
+    
+    public function pacienteCamas()
+    {
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+    }
+    public function servicioCamas()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioUbicacionActual', 'IdServicio');
+    }
+    public function tipocama()
+    {
+        return $this->belongsTo(TipoCama::class, 'IdTiposCama', 'IdTipoCama');
     }
 
     public function cama_movimientos()

@@ -9,6 +9,7 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use Modules\Common\Models\ServicioCatalogo;
 use Modules\Common\Models\Ups;
+use Modules\Common\Models\UpsHis;
 
 class Especialidad extends ModelSIGH {
 
@@ -24,7 +25,8 @@ class Especialidad extends ModelSIGH {
         'TiempoPromedioAtencion',
         'IdServicioCatalogo',
         'Piso',
-        'IdUps'
+        'IdUps',
+        'IdUpsHis',
     ];
 
     protected $casts = [
@@ -33,6 +35,7 @@ class Especialidad extends ModelSIGH {
         'IdTipoServicio2' => 'integer',
         'IdServicioCatalogo' => 'integer',
         'IdUps' => 'integer',
+        'IdUpsHis' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -81,5 +84,9 @@ class Especialidad extends ModelSIGH {
 
     public function ups(){
         return $this->belongsTo(Ups::class, 'IdUps');
+    }
+
+    public function upsHis(){
+        return $this->belongsTo(UpsHis::class, 'IdUpsHis', 'Id');
     }
 }

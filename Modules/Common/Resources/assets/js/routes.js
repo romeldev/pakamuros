@@ -26,7 +26,16 @@ export default [
         name: "common.ups",
         component: require('./views/ups.vue').default,
     },
-
+    {
+        path: "/spa/common/gestioncamas",
+        name: "common.camas",
+        component: require('./views/camas.vue').default,
+    },
+    {
+        path: "/spa/common/camasprestamo",
+        name: "common.camasprestamo",
+        component: require('./views/camasprestamo.vue').default,
+    },
 
     {
         path: "/spa/common/servicio",

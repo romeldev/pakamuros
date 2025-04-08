@@ -121,6 +121,7 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RegimenLaboral;
 use Modules\Common\Models\RptIndicador;
+use Modules\Common\Models\ServicioC;
 use Modules\Common\Models\TipoRecetaAtencion;
 use Modules\Common\Models\TiposDocHIS;
 use Modules\Common\Models\TiposDocSIS;
@@ -132,6 +133,9 @@ use Modules\Refcon\Models\Maestro\Profesion AS ProfesionRefcon;
 use Modules\Refcon\Models\TipoDocumento as ModelsTipoDocumento;
 
 use Modules\Common\Models\UpsHis;
+use Modules\Enfermeria\Models\EstadoCama as ModelsEstadoCama;
+use Modules\Enfermeria\Models\TipoCama as ModelsTipoCama;
+use Modules\Enfermeria\Models\TipoCondicionOcupacion;
 use Modules\His\Models\HisFinanciador;
 use Modules\His\Models\HisTipoActividad;
 
@@ -422,6 +426,22 @@ class CommonController extends Controller
         $meta['ups'] = UpsRenaes::orderBy('Descripcion')->displaySelect();
 
         return response()->json($meta);
+    }
+
+    private function getMetaCamasForm(Request $request)
+    {
+        $data['tiposcama'] = ModelsTipoCama::orderBy('Descripcion')->displaySelect();
+        $data['estadoscama'] = ModelsEstadoCama::orderBy('Descripcion')->displaySelect();
+        $data['condicionOcupacion'] = TipoCondicionOcupacion::orderBy('Descripcion')->displaySelect();
+        $data['serviciosGeneral'] = TipoServicio::orderBy('Descripcion')->displaySelect();
+        $servGeneral = $this->form->IdServicioGeneral ?? null; 
+        $data['serviciosList'] = ServicioC::orderBy('Nombre')->displaySelect2($servGeneral);
+
+        $data['serviciosGeneral2'] = TipoServicio::orderBy('Descripcion')->displaySelect();
+        $servActual = $this->form->IdServicioGeneral2 ?? null; 
+        $data['serviciosList2'] = ServicioC::orderBy('Nombre')->displaySelect3($servActual);
+
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaEmpleadoForm(Request $request)
