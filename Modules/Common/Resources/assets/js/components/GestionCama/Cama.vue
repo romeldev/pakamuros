@@ -2,6 +2,7 @@
     <v-card outlined :color="cama.Color || ''">
         <v-card-subtitle class="d-flex py-2">
             <span class="font-weight-bold text-uppercase">{{ `${cama.Tipo} ${cama.Codigo}` }}</span>
+            <span>Prestamo</span>
             <v-spacer></v-spacer>
             
 
@@ -98,6 +99,8 @@
 </template>
 
 <script>
+import { padEnd } from 'lodash'
+
 export default {
     props: {
         cama: {
