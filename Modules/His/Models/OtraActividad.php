@@ -21,7 +21,8 @@ class OtraActividad extends ModelBase
         "IdHisLab2",
         "IdHisLab3",
         "IdResponsable",
-        "FechaRegistro"
+        "FechaRegistro",
+        "ValorNumericoLabs",
     ];
 
     public $casts = [
@@ -61,6 +62,10 @@ class OtraActividad extends ModelBase
         return $this->belongsTo(SubClasificacionDx::class, 'IdSubclasificacionDx', 'IdSubclasificacionDx')->withDefault();
     }
 
+    public function getLabsNumericosAttribute(){
+        return explode(';', $this->ValorNumericoLabs);
+    }
+
     public function saveData($request){
         $this->IdAtencion   = $request->IdAtencion;
         $this->IdProducto   = $request->IdProducto;
@@ -70,11 +75,16 @@ class OtraActividad extends ModelBase
         $this->IdHisLab3    = $request->IdHisLab3;
         $this->IdResponsable= auth()->id();
         $this->FechaRegistro= now();
+        $this->ValorNumericoLabs = $this->getValorNumericoLabs($request);
         $this->save();
         return $this;
     }
 
-    
+    private function getValorNumericoLabs($request){
+        if($request->LabNumeric || $request->Lab2Numeric || $request->Lab3Numeric){
+            return implode(';', [$request->LabNumeric, $request->Lab2Numeric, $request->Lab3Numeric]);
+        }
+        return null;
 
-
+    }
 }
