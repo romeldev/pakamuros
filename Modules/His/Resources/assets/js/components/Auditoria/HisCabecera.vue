@@ -292,7 +292,7 @@
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-select dense outlined
+                            <v-autocomplete dense outlined
                                 :items="meta.paises"
                                 label="País"
                                 v-model="form.PersonalAtiende.IdPais"
@@ -300,10 +300,10 @@
                                 :error="form.errors.has('PersonalAtiende.IdPais')"
                                 :error-messages="form.errors.get('PersonalAtiende.IdPais')"
                                 :readonly="readonly"
-                            ></v-select>
+                            ></v-autocomplete>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-select dense outlined
+                            <v-autocomplete dense outlined
                                 :items="meta.profesiones"
                                 label="Profesión"
                                 v-model="form.PersonalAtiende.IdProfesion"
@@ -311,10 +311,10 @@
                                 :error="form.errors.has('PersonalAtiende.IdProfesion')"
                                 :error-messages="form.errors.get('PersonalAtiende.IdProfesion')"
                                 :readonly="readonly"
-                            ></v-select>
+                            ></v-autocomplete>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-select dense outlined
+                            <v-autocomplete dense outlined
                                 :items="meta.condicionesEmpleado"
                                 label="Condición"
                                 v-model="form.PersonalAtiende.IdCondicion"
@@ -322,7 +322,7 @@
                                 :error="form.errors.has('PersonalAtiende.IdCondicion')"
                                 :error-messages="form.errors.get('PersonalAtiende.IdCondicion')"
                                 :readonly="readonly"
-                            ></v-select>
+                            ></v-autocomplete>
                         </v-col>
                     </v-row>
                 </v-card-text>

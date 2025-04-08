@@ -5,6 +5,8 @@ namespace Modules\ConsultaExterna\Http\Requests;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Modules\ConsultaExterna\Models\HisLab;
 
 class AtencionDiagnosticoRequest extends FormRequest
 {
@@ -25,13 +27,15 @@ class AtencionDiagnosticoRequest extends FormRequest
     {
         //$id = 'NULL';
         $id = ($model = $this->route('atencionDiagnostico'))? $model->IdAtencionDiagnostico : 'NULL';
-
         $rules = [
             'IdAtencion' => 'required|integer',
             'IdDiagnostico' => "required|integer|unique:sigh.AtencionesDiagnosticos,IdDiagnostico,$id,IdAtencionDiagnostico,IdAtencion,$this->IdAtencion",
             'IdClasificacionDx' => 'required|integer',
             'IdSubClasificacionDx' => 'required|integer',
             //'IdHisLab'    => 'required'
+            'LabNumeric'   => $this->getLabValidation('IdHisLab'),
+            'Lab2Numeric'  => $this->getLabValidation('IdHisLab2'),
+            'Lab3Numeric'  => $this->getLabValidation('IdHisLab3'),
         ];
 
         return $rules;
@@ -49,5 +53,17 @@ class AtencionDiagnosticoRequest extends FormRequest
                 }
             });
         }
+    }
+
+    private function getLabValidation($labField)
+    {
+        return [
+            'nullable',
+            Rule::requiredIf(function () use ($labField) {
+                $hisLab = $this->{$labField} ? HisLab::find($this->{$labField}) : null;
+                return $hisLab && $hisLab->Codigo == 999999;
+            }),
+            'numeric'
+        ];
     }
 }

@@ -17,6 +17,8 @@ class HisLab extends ModelSIGH
         "Estado"
     ];
 
+    CONST LAB_COD_NUMERIC = 999999;
+
     public $casts = [
         'Codigo' => 'integer',
         'Id' => 'integer'

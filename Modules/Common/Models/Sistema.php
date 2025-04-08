@@ -183,8 +183,10 @@ class Sistema extends ModelSIGH {
     {
         $this->updateValue('HISMINSA.LISTARPERIODOS', $request->ListarPeriodos);
         $this->updateValue('HISMINSA.CONSULTARPERIODO', $request->ConsultarPeriodo);
-        $this->updateValue('HISMINSA.ACTUALIZARPAQUETE', $request->ActualizarPaquete);
-        $this->updateValue('HISMINSA.ELIMINARDX', $request->EliminarDx);
+        $this->updateValue('HISMINSA.REGISTRARATENCION', $request->RegistrarAtencion);
+        $this->updateValue('HISMINSA.ELIMINARATENCION', $request->EliminarAtencion);
+        $this->updateValue('HISMINSA.USERNAME', $request->Username);
+        $this->updateValue('HISMINSA.IPCLIENT', $request->IpClient);
     }
     
     public function saveFirma($request)
@@ -318,8 +320,10 @@ class Sistema extends ModelSIGH {
         return (object)[
             'ListarPeriodos' => $this->getValue('HISMINSA.LISTARPERIODOS'),
             'ConsultarPeriodo' => $this->getValue('HISMINSA.CONSULTARPERIODO'),
-            'ActualizarPaquete' => $this->getValue('HISMINSA.ACTUALIZARPAQUETE'),
-            'EliminarDx' => $this->getValue('HISMINSA.ELIMINARDX'),
+            'RegistrarAtencion' => $this->getValue('HISMINSA.REGISTRARATENCION'),
+            'EliminarAtencion' => $this->getValue('HISMINSA.ELIMINARATENCION'),
+            'Username' => $this->getValue('HISMINSA.USERNAME'),
+            'IpClient' => $this->getValue('HISMINSA.IPCLIENT'),
         ];
     }
 

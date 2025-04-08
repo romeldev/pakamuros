@@ -39,18 +39,21 @@
                     </input>
                 </template>
 
-                <!--template v-slot:[`item.IdHisLab`]="{ item }" >
-                    {{ getValorHis(item.IdHisLab) }}
+                <template v-slot:[`item.Lab1`]="{ item, index }" >
+                    {{ (item.Lab1?.Codigo == LAB_NUMERIC && item.Lab1?.Estado == '1' )  ? item.LabsNumericos[0] : item.Lab1?.Valor}}
+                    <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.Lab1`)"></error-message>
                 </template>
 
-                <template v-slot:[`item.IdHisLab2`]="{ item }" >
-                    {{ getValorHis(item.IdHisLab2) }}
+                <template v-slot:[`item.Lab2`]="{ item, index }" >
+                    {{ (item.Lab2?.Codigo == LAB_NUMERIC && item.Lab2?.Estado == '1')  ? item.LabsNumericos[1] : item.Lab2?.Valor}}
+                    <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.Lab2`)"></error-message>
                 </template>
 
-                <template v-slot:[`item.IdHisLab3`]="{ item }" >
-                    {{ getValorHis(item.IdHisLab3) }}
-                </template-->
-                
+                <template v-slot:[`item.Lab3`]="{ item, index }" >
+                    {{ (item.Lab3?.Codigo == LAB_NUMERIC && item.Lab3?.Estado == '1')  ? item.LabsNumericos[2] : item.Lab3?.Valor}}
+                    <error-message class="ml-2" :message="form.errors.get(`Actividades.${index}.Lab3`)"></error-message>
+                </template>
+
                 <template v-slot:[`item.Actions`]="{ item, index }">
                     <v-btn small icon v-if="!readonly">
                         <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
@@ -101,9 +104,9 @@ export default {
                 { text: 'Codigo', value: 'Codigo', width: 100, align: 'center' },
                 { text: 'Actividad', value: 'Descripcion' },
                 { text: 'Tipo Dx', value: 'TipoDx', width: 100, align: 'center' },
-                { text: 'Lab 01', value: 'Lab1.Valor', width: 100, align: 'center' },
-                { text: 'Lab 02', value: 'Lab2.Valor', width: 100, align: 'center' },
-                { text: 'Lab 03', value: 'Lab3.Valor', width: 100, align: 'center' },
+                { text: 'Lab 01', value: 'Lab1', width: 100, align: 'center' },
+                { text: 'Lab 02', value: 'Lab2', width: 100, align: 'center' },
+                { text: 'Lab 03', value: 'Lab3', width: 100, align: 'center' },
                 { text: '', value: 'Actions', width: 60, align: 'center' },
             ],
 
@@ -111,6 +114,7 @@ export default {
                 hisLab: [],
                 TiposActividad: []
             },
+            LAB_NUMERIC: 999999,
         }
     },
 
@@ -156,15 +160,19 @@ export default {
             })
         },
 
-        selected(data){            
+        selected(data){
+
             const actividad = this.items.find(item => item.Codigo === data.Codigo)
             if(actividad) {
                 this.$toast('warning', `La actividad ${actividad.Descripcion} ya esta agregada.`)
                 return
             }
+
+            const LabsNumericos =  [data?.LabNumeric,data?.Lab2Numeric,data?.Lab3Numeric]
             this.items.push({
                 Orden: this.items.length +1,
                 TipoItem: data.TipoItem,
+                TipoAct: data.TipoAct,
                 Codigo: data.Codigo,
                 Descripcion: data.Descripcion,
                 TipoDx: data.TipoDx,
@@ -174,6 +182,8 @@ export default {
                 Lab2: this.getLab(data.IdHisLab2),
                 IdHisLab3: data.IdHisLab3,
                 Lab3: this.getLab(data.IdHisLab3),
+                LabsNumericos: LabsNumericos,
+                ValorNumericoLabs: LabsNumericos.join(";"),
             })
             
         },

@@ -28,9 +28,23 @@
                     <template v-slot:[`item.Codigo`]="{ item }" >
                         <v-chip x-small class="success" >{{ item.Codigo }}</v-chip>
                     </template>
+
                     <template v-slot:[`item.CodigoSis`]="{ item }" >
                         <v-chip x-small class="info" >{{ item.CodigoSis }}</v-chip>
                     </template>
+
+                    <template v-slot:[`item.HisLab`]="{ item }" >
+                        {{ (item.HisLab.Codigo == LAB_NUMERIC && item.HisLab.Estado == '1')  ? item.LabNumeric : item.HisLab.Valor}}
+                    </template>
+
+                    <template v-slot:[`item.HisLab2`]="{ item }" >
+                        {{ (item.HisLab2.Codigo == LAB_NUMERIC && item.HisLab2.Estado == '1')  ? item.Lab2Numeric : item.HisLab2.Valor}}
+                    </template>
+
+                    <template v-slot:[`item.HisLab3`]="{ item }" >
+                        {{ (item.HisLab3.Codigo == LAB_NUMERIC && item.HisLab3.Estado == '1')  ? item.Lab3Numeric : item.HisLab3.Valor}}
+                    </template>
+
                     <template v-slot:[`item.IdSubClasificacionDx`]="{ item, index }" >
                         <select
                             v-model="item.IdSubClasificacionDx"
@@ -135,6 +149,7 @@ export default {
             deleting: -1,
 
             updating: [],
+            LAB_NUMERIC:999999,
         }
     },
 
@@ -163,9 +178,9 @@ export default {
             ];
             if (this.HisProgramas) {
                 headers.push(
-                    { text: 'Lab 1', value: 'HisLab.Valor', width: 80, align: 'center' },
-                    { text: 'Lab 2', value: 'HisLab2.Valor', width: 80, align: 'center' },
-                    { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' }
+                    { text: 'Lab 1', value: 'HisLab', width: 80, align: 'center' },
+                    { text: 'Lab 2', value: 'HisLab2', width: 80, align: 'center' },
+                    { text: 'Lab 3', value: 'HisLab3', width: 80, align: 'center' }
                 );
             }
             headers.push(
