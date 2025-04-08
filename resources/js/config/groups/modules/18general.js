@@ -61,6 +61,22 @@ export default {
             clave:"CatalogoEspecialidades",
         },
         {
+            icon: "mdi-bed",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Gestión Camas",
+            to: { name: "common.camas" },
+            clave: "CamasHospitalizacion",
+        },
+        {
+            icon: "mdi-bed-clock",
+            // icon: "mdi-checkbox-blank-circle-outline",
+            // icon: "mdi-check-bold",
+            title: "Préstamo Camas",
+            to: { name: "common.camasprestamo" },
+            clave: "CamasHospitalizacion",
+        },
+        {
             icon: "mdi-format-paragraph",
             title: "Parámetros",
             to: { name: "general.parametros" },
