@@ -116,39 +116,50 @@ export default {
 
         addItem() {
             const item = this.formItem.data();
-            const itemFound = this.form.LugaresTrabajo.find(
-                x => x.IdArea == item.Area.IdArea && x.IdSubArea == item.SubArea.IdSubArea
-            );
+            
+            // Verificación segura antes de comparar
+            if (!item.Especialidad || !item.Especialidad.Nombre) {
+                this.$toast('error', 'Especialidad no válida');
+                return;
+            }
 
-            if (itemFound) {
-                this.$toast('warning', `El lugar "${itemFound.SubArea} - ${itemFound.Area}" ya está agregado.`);
-                this.formItem.SubArea = null;
+            const itemFound = this.form.Medico.Especialidades.find(x => 
+                x.IdEspecialidad === item.Especialidad.IdEspecialidad
+            );
+            
+            if(itemFound) {
+                this.$toast('warning', `La especialidad "${itemFound.Descripcion}" ya está agregada.`);
+                this.formItem.Especialidad = null;
                 this.$refs.autocomplete2.reset();
                 return;
             }
 
-            const newItem = {
-                IdArea: item.Area.IdArea,
-                IdSubArea: item.SubArea.IdSubArea,
-                Area: item.Area.Descripcion,
-                SubArea: item.SubArea.Descripcion,
-            };
+            this.form.Medico.Especialidades.push({
+                IdDepartamento: item.Departamento?.IdDepartamento || null,
+                Departamento: item.Departamento?.Nombre || 'Sin departamento',
+                IdEspecialidad: item.Especialidad.IdEspecialidad,
+                Descripcion: item.Especialidad.Nombre,
+            });
 
-            // Encontrar la posición correcta para mantener el orden
-            const insertIndex = this.form.LugaresTrabajo.findIndex(
-                x => x.Area.localeCompare(newItem.Area) > 0 || 
-                    (x.Area === newItem.Area && x.SubArea.localeCompare(newItem.SubArea) > 0)
-            );
-
-            if (insertIndex === -1) {
-                this.form.LugaresTrabajo.push(newItem); // Agrega al final si no hay coincidencia
-            } else {
-                this.form.LugaresTrabajo.splice(insertIndex, 0, newItem); // Inserta en la posición correcta
-            }
-
-            this.formItem.SubArea = null;
+            this.formItem.Especialidad = null;
+            
+            // Ordenación segura con localeCompare
+            this.form.Medico.Especialidades.sort((a, b) => {
+                // Primero por departamento (manejo de valores nulos)
+                const departamentoA = a.Departamento?.toString()?.toLowerCase() || '';
+                const departamentoB = b.Departamento?.toString()?.toLowerCase() || '';
+                
+                // Luego por especialidad
+                const especialidadA = a.Descripcion?.toString()?.toLowerCase() || '';
+                const especialidadB = b.Descripcion?.toString()?.toLowerCase() || '';
+                
+                // Comparación segura
+                return departamentoA.localeCompare(departamentoB, 'es', { sensitivity: 'base' }) || 
+                    especialidadA.localeCompare(especialidadB, 'es', { sensitivity: 'base' });
+            });
+            
             this.$refs.autocomplete2.reset();
-        },
+        }
     }
 }
 </script>

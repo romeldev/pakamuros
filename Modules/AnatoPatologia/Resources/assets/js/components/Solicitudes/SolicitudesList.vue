@@ -55,6 +55,20 @@
                                 {{ chipLabel(item.Estado) }}
                             </v-chip>
                         </template>
+                        <template v-slot:[`item.nombreUsuario`]="{ item }">
+                            <div class="d-flex justify-center align-center">
+                                <v-tooltip bottom>
+                                    <template v-slot:activator="{ on, attrs }">
+                                    <div v-bind="attrs" v-on="on" class="d-flex align-center">
+                                        <v-avatar size="24" tile class="rounded">
+                                        <img src="/anato/medico.png" alt="Avatar usuario">
+                                        </v-avatar>
+                                    </div>
+                                    </template>
+                                    <span>{{ item.nombreUsuario }}</span>
+                                </v-tooltip>
+                            </div>
+                        </template>
                         <template v-slot:[`item.actions`]="{ item, index }" >
                             <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
@@ -167,12 +181,12 @@ export default {
             headers: [
                 // { text: 'ID', value: 'IdSolicitud', align: 'center' },
                 // { text: 'Tipo Solicitud', value: 'nombreSolicitud' },
-                { text: 'Código Muestra/Tipo Solicitud', value: 'CodigoMuestra', align: 'center' },
-                { text: 'Firma', value: 'Firma', align: 'center' },
+                { text: 'Código Muestra/Tipo Solicitud', value: 'CodigoMuestra', align: 'center', width: '280px' },
+                { text: 'Firma', value: 'Firma', align: 'center', width: '60px' },
                 // { text: 'N° Cuenta', value: 'IdAtencion', align: 'center' },
-                { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center' },
+                { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center', width: '110px' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                // { text: 'Usuario Solicitud', value: 'nombreUsuario' },
+                { text: 'Usuario Solicitud', value: 'nombreUsuario', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 

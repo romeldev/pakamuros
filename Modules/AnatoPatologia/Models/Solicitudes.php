@@ -31,6 +31,7 @@ class Solicitudes extends ModelSIGH
         'Cantidad',
         'IdAtencion',
         'Estado',
+        'Correlativo',
         'FechaRegistro',
         'IdUsuario',
     ];
