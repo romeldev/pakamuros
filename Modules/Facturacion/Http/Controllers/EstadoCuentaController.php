@@ -39,14 +39,11 @@ class EstadoCuentaController extends Controller
                                         $q->where('IdPaciente', $IdPaciente);
                                     });
                                 })
-                                ->when(($request->fechaDesde || $request->fechaHasta), function($q) use ($request) {
-                                    if ($request->fechaDesde && $request->fechaHasta) {
-                                        $q->whereDate('FechaIngreso', '>=', $request->fechaDesde)
-                                        ->whereDate('FechaIngreso', '<=', $request->fechaHasta);
-                                    }else if($request->desde){
-                                        $q->whereDate('FechaIngreso', '>=', $request->fechaDesde);
-                                    }else $q->whereDate('FechaIngreso', '<=', $request->fechaHasta);
-                                    
+                                ->when($request->fechaDesde, function($q, $value){
+                                    $q->whereDate('FechaIngreso', '>=', $value);
+                                })
+                                ->when($request->fechaHasta, function($q, $value){
+                                    $q->whereDate('FechaIngreso', '<=', $value);
                                 })
                                 ->orderBy('IdCuentaAtencion', 'desc')
                                 ->paginate($request->itemsPerPage);
