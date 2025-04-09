@@ -8,7 +8,11 @@
       <v-card :loading="visualizacionLoading">
         <v-card-title>
           <v-icon left>mdi-bed</v-icon>
-          CAMAS POR SERVICIO PROPIETARIO
+          CAMAS 
+          <v-chip class="ml-2" color="primary" text-color="white" small>
+            <v-icon left size="24">mdi-bed</v-icon>
+            Total: {{ totalCamas }}
+          </v-chip>
           <v-text-field
             v-model="search" rounded outlined dense
             append-icon="mdi-magnify"
@@ -58,10 +62,24 @@
                         <div class="caption">
                         {{ servicio.TotalCamas }} {{ servicio.TotalCamas == 1 ? 'cama' : 'camas' }}
                         </div>
+                        <div class="mb-n2">
+                          <v-chip :color="getAvailabilityColor(servicio.CamasDisponibles, servicio.TotalCamas)" text-color="white" hide-details small>
+                            <!-- <v-icon left size="24">mdi-bed</v-icon> -->
+                            DISPONIBLES: {{ servicio.CamasDisponibles }}
+                          </v-chip>
+                        </div>
+                        <!-- <div class="mb-n2">
+                          <v-progress-linear
+                            :value="(servicio.CamasDisponibles / servicio.TotalCamas) * 100"
+                            height="10"
+                            :color="getProgressColor(servicio.CamasDisponibles, servicio.TotalCamas)"
+                            rounded
+                          ></v-progress-linear>
+                        </div> -->
                     </div>
                   </v-card-title>
                   <v-divider></v-divider>
-                  <v-card-actions class="pa-2">
+                  <v-card-actions class="mt-n4">
                     <v-btn x-small color="primary">
                         Detalles
                     </v-btn>
@@ -97,6 +115,12 @@ export default {
         servicio.NombreServicio.toLowerCase().includes(this.search.toLowerCase()) ||
         servicio.IdServicioPropietario.toString().includes(this.search)
       );
+    },
+    totalCamas() {
+      // Asegurando que TotalCamas sea tratado como número
+      return this.servicios.reduce((total, servicio) => {
+        return total + parseInt(servicio.TotalCamas, 10);
+      }, 0);
     }
   },
   methods: {
@@ -111,6 +135,18 @@ export default {
       } finally {
         this.visualizacionLoading = false;
       }
+    },
+    getAvailabilityColor(disponibles, total) {
+      if (total === 0) return 'grey'; // Por si acaso hay división por cero
+      const porcentaje = (disponibles / total) * 100;
+      
+      if (porcentaje === 0) return 'error'; // Rojo (0%)
+      if (porcentaje < 20) return 'warning'; // Naranja (<20%)
+      return 'success'; // Verde (>=20%)
+    },
+    // Mantén tu método existente para la barra de progreso
+    getProgressColor(disponibles, total) {
+      return this.getAvailabilityColor(disponibles, total);
     },
     
     getColorByCamas(total) {
