@@ -191,12 +191,14 @@ export default {
 
         _serviciosYCamas() {
             // let IdServicios = this.items.flatMap(cama => [cama.IdServicioPropietario, cama.IdServicioActual]);
-            let IdServicios = this.items.flatMap(cama => cama.IdServicioPropietario);
+            //let IdServicios = this.items.flatMap(cama => cama.IdServicioPropietario);
+            let IdServicios = this.items.flatMap(cama => cama.IdServicioActual);
 
             let servicios = [...new Set(IdServicios)].map(IdServicio => {
                 let servicio =  this.meta.servicios.find(x => x.IdServicio === IdServicio)
                 if(servicio) {
-                    let camas = this.items.filter(cama => cama.IdServicioPropietario === IdServicio)
+                    //let camas = this.items.filter(cama => cama.IdServicioPropietario === IdServicio)
+                    let camas = this.items.filter(cama => cama.IdServicioActual === IdServicio)
                     servicio.Camas = camas
                     return servicio
                 }else {

@@ -49,7 +49,13 @@ class MovimientoHCController extends Controller
                                     ->when($request->pacienteId, function($q, $value){
                                         $q->where('IdPaciente','=', $value);
                                     })
-                                    ->when(($request->desde || $request->hasta), function($q) use ($request) {
+                                    ->when($request->desde, function($q, $value){
+                                        $q->whereDate('FechaMovimiento', '>=', $value);
+                                    })
+                                    ->when($request->hasta, function($q, $value){
+                                        $q->whereDate('FechaMovimiento', '<=', $value);
+                                    })
+                                    /*->when(($request->desde || $request->hasta), function($q) use ($request) {
                                         if ($request->desde && $request->hasta) {
                                             $q->whereDate('FechaMovimiento', '>=', $request->desde)
                                             ->whereDate('FechaMovimiento', '<=', $request->hasta);
@@ -57,7 +63,7 @@ class MovimientoHCController extends Controller
                                             $q->whereDate('FechaMovimiento', '>=', $request->desde);
                                         }else $q->whereDate('FechaMovimiento', '<=', $request->hasta);
                                         
-                                    })
+                                    })*/
                                     ->orderByDesc('IdMovimiento')->paginate($request->itemsPerPage);
 
        return MovimientoHCResource::collection($data);

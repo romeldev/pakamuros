@@ -4,6 +4,7 @@ namespace Modules\Common\Http\Controllers;
 
 use App\Events\GenericEvent;
 use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\CamaMovimiento;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Maestra\EstadoAtencion;
@@ -28,12 +29,14 @@ class CamaController extends Controller
             'Atencion.UltimaEstancia',
         ])
         ->when($request->IdTipoServicio, function($q, $value) {
-            $q->whereHas('ServicioPropietario', function($q) use ($value) {
+            $q->whereHas('ServicioUbicacionActual', function($q) use ($value) {
+            //$q->whereHas('ServicioPropietario', function($q) use ($value) {
                 $q->where('IdTipoServicio', $value);
             });
         })
         ->when($request->IdServicio, function($q, $value) {
-            $q->where('IdServicioPropietario', $value);
+            //$q->where('IdServicioPropietario', $value);
+            $q->where('IdServicioUbicacionActual', $value);
         })
         ->when($request->BuscarPor=='Cama' && $request->BuscarTexto, function($q) use ($request) {
             $q->where('Codigo', $request->BuscarTexto);
