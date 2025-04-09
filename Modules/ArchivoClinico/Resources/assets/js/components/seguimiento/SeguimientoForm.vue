@@ -95,15 +95,6 @@
                                                 hide-details="auto"
                                     />
                                 </v-col>
-                                
-                                <!--v-col cols="12" class="pb-0">
-                                    <v-text-field dense outlined
-                                                label="N Padres"
-                                                :readonly="true"
-                                                v-model="Paciente.Padres"
-                                                hide-details="auto"
-                                    />
-                                </v-col-->
 
                                 <v-col cols="6" sm="4" md="3">
                                     <v-text-field dense outlined
@@ -123,22 +114,6 @@
                                     />
                                 </v-col>
 
-                                <!--v-col cols="4" class="pb-0 pr-0">
-                                    <v-text-field dense outlined
-                                                label="Factor RH"
-                                                :readonly="true"
-                                                v-model="Paciente.FactorRh"
-                                                hide-details="auto"
-                                    />
-                                </v-col>
-                                <v-col cols="4" class="pb-0">
-                                    <v-text-field dense outlined
-                                                label="Grupo Sanguíneo"
-                                                :readonly="true"
-                                                v-model="Paciente.GrupoSanguineo"
-                                                hide-details="auto"
-                                    />
-                                </v-col-->
                                 <v-col cols="12">
                                     <v-textarea
                                         :readonly="true"
@@ -165,7 +140,7 @@
                         </v-card-text>
                     </v-card>
                     </v-col>
-                    <v-col cols="12" v-if="atenciones.length>0">
+                    <v-col cols="12">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
                                 <b>HISTORIA INDIVIDUAL RESUMIDA DEL ESTABLECIMIENTO</b>
@@ -174,7 +149,7 @@
                             <v-card-text>
                                 <v-row>
                                     <v-col cols="12" class="mb-2">
-                                        <v-data-table v-if="atenciones.length>0" :headers="headersAtenciones" 
+                                        <v-data-table :headers="headersAtenciones" 
                                             :items="atenciones" class="elevation-2 rounded" disable-filtering :loading="loading"
                                             disable-pagination hide-default-footer density="compact" disable-sort >
 
@@ -215,7 +190,7 @@
                                             </template>
                                         </v-data-table>
                                     </v-col>
-                                    <v-col cols="12" sm="2" md="2">
+                                    <v-col cols="12" sm="2" md="2" v-if="atenciones.length >0">
                                         <v-select dense outlined
                                             v-model="itemsPerPage"
                                             :items="[10, 15, 25, 50]"
@@ -224,7 +199,7 @@
                                             @change="getData()"
                                         ></v-select>
                                     </v-col>
-                                    <v-col cols="12" sm="10" md="10">
+                                    <v-col cols="12" sm="10" md="10" v-if="atenciones.length >0">
                                         <v-pagination
                                             v-model="page"
                                             :length="pageCount"
@@ -311,7 +286,6 @@
     </v-card>
 </template>
 <script>
-import CBuscadorPaciente from '../../../../../../../resources/js/components/common/CBuscadorPaciente.vue';
 import EstadoCuenta from '@moduleFact/components/Facturacion/EstadoCuentaForm.vue';
 import Diagnosticos from './Diagnosticos.vue';
 
@@ -331,6 +305,7 @@ export default {
                 NroArchivo: null,
             }),
             Paciente: {
+                IdPaciente: null,
                 ApellidosNombre: null,
                 Domicilio: null,
                 Sexo: null,
@@ -352,19 +327,8 @@ export default {
 
             },
             motivoModal: false,
-      parsedMotivo: null,
+            parsedMotivo: null,
             motivoEmerHospi: null,
-            headers: [
-                
-                { text: "Apellido Paterno", value: "ApellidoPaterno" },
-                { text: "Apellido Materno", value: "ApellidoMaterno" },
-                { text: "Nombres", value: "Nombres" },
-                { text: "N° Archivo", value: "NroArchivo" },
-                { text: "Fecha Nac", value: "FechaNacimiento" },
-                { text: "Tipo Numeración", value: "TipoNumeracion" },
-                { text: "Nro Documento", value: "NroDocumento" },
-                //{ text: "IdDocIdentidad", value: "IdDocIdentidad"},
-            ],
 
             headersAtenciones: [
                 { text: "Fecha Ingreso", value: "FechaHoraIngreso", align: 'center' },
@@ -378,9 +342,10 @@ export default {
             ],
 
             atenciones: [],
-            itemsPerPage: 10,
-            pageCount: 0,
             page: 1,
+            pageCount: 0,
+            itemsPerPage: 10,
+            pageOptions: [10, 25, 50, 100],
 
         };
     },
@@ -467,46 +432,50 @@ computed: {
     },
 
     async getData(resetPage = true) {
-        if (resetPage) this.page = 1;
+
+        if (resetPage){
+            this.clear()
+            this.page = 1
+            await this.getPaciente()
+        }
+        if(!this.Paciente.IdPaciente) return 
         try {
             this.loading = true;
-            this.clear(); // Si realmente necesitas limpiar antes de cargar
-            
+
             const params = {
-                ...this.form.data(),
+                IdPaciente : this.Paciente.IdPaciente,
                 itemsPerPage: this.itemsPerPage,
                 page: this.page,
             };
-
-            // Usar axios directamente como en CajaCaja
             const { data } = await axios.get('/archivoclinico/seguimiento', { params });
-
-            // Estructura de respuesta consistente
-            if (data.Paciente) {
-                this.Paciente = data.Paciente
-                this.atenciones = data.Atenciones
-                
-                // Manejo de paginación como en CajaCaja
-                this.pageCount = data.Atenciones?.length === 0 ? 0 : (data.meta?.last_page || 1);
-                
-                // Si no hay resultados pero la estructura es diferente
-                if (data.Atenciones?.length === 0) {
-                    this.$toast('info', 'Sin resultados');
-                }
-            } else {
-                this.$toast('info', 'Sin resultados');
-                this.Paciente = null;
-                this.atenciones = [];
-                this.pageCount = 0;
-            }
+            if(data.data.length == 0) this.$toast('info', 'Paciente sin atenciones!!');
+            this.atenciones = data.data
+            this.totalItems = data.meta.total;
+            this.pageCount = data.meta.last_page;
         } catch (error) {
-            // Manejo de error consistente
             const errorMessage = error.response?.data?.message || error.message;
             this.$toast('error', errorMessage);
         } finally {
             this.loading = false;
         }
+    },
+
+    async getPaciente(){
+        try {
+            this.limpiarPaciente()
+            const params = {
+                ...this.form.data()
+            }
+            const { data} = await this.form.get("/archivoclinico/seguimiento/paciente",{ params })
+            if(data) 
+                this.Paciente = data.data
+            else this.$toast('info', 'Paciente no encontrado!!');
+        } catch (error) {
+            const message = error.response?.data?.message || error.message;
+            this.$toast('error', message);
+        }
     }
+
    
   },
 }
