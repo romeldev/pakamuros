@@ -137,6 +137,7 @@ use Modules\Common\Models\UpsHis;
 use Modules\Enfermeria\Models\EstadoCama as ModelsEstadoCama;
 use Modules\Enfermeria\Models\TipoCama as ModelsTipoCama;
 use Modules\Enfermeria\Models\TipoCondicionOcupacion;
+use Modules\His\Models\HisCondicion;
 use Modules\His\Models\HisFinanciador;
 use Modules\His\Models\HisTipoActividad;
 
@@ -195,6 +196,7 @@ class CommonController extends Controller
     {
         // Obtener y formatear los tipos de comprobante, ordenados por descripción
         $data['TipoRegimen'] = RegimenLaboral::displaySelect();
+        $data['CondicionesHis'] = HisCondicion::where('Estado','1')->DisplaySelect();
 
         // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);
