@@ -7,19 +7,69 @@
                 @click="clickCrud()">
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
+            <v-spacer></v-spacer>
+            <CamaHistorial @filter-by-service="handleServiceFilter" ref="CamaHistorial"/>
         </v-card-title>
         <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="10" sm="6" md="5">
+                <!-- <v-col cols="10" sm="6" md="3">
                     <v-text-field dense outlined
                         label="Código"
                         v-model="form.Codigo"
                         hide-details clearable
                         @keyup.enter="getData()"
                     ></v-text-field>
+                </v-col> -->
+                <v-col cols="12" sm="6" md="4" lg="3">
+                    <v-autocomplete dense outlined
+                        :items="meta.servicios"
+                        label="Servicio Origen"
+                        v-model="form.IdServicioPropietario"
+                        hide-details="auto"
+                        :loading="loadingMeta"
+                        :error="form.errors.has('IdServicioPropietario')"
+                        :error-messages="form.errors.get('IdServicioPropietario')"
+                        clearable
+                    ></v-autocomplete>
                 </v-col>
-                <v-col cols="2" sm="2" md="2">
+                <v-col cols="12" sm="6" md="4" lg="3">
+                    <v-autocomplete dense outlined
+                        :items="meta.servicios"
+                        label="Servicio Actual"
+                        v-model="form.IdServicioUbicacionActual"
+                        hide-details="auto"
+                        :loading="loadingMeta"
+                        :error="form.errors.has('IdServicioUbicacionActual')"
+                        :error-messages="form.errors.get('IdServicioUbicacionActual')"
+                        clearable
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="12" sm="6" md="4" lg="3">
+                    <v-autocomplete dense outlined
+                        :items="meta.estados"
+                        label="Estado Cama"
+                        v-model="form.IdEstadoCama"
+                        hide-details="auto"
+                        :loading="loadingMeta"
+                        :error="form.errors.has('IdEstadoCama')"
+                        :error-messages="form.errors.get('IdEstadoCama')"
+                        clearable
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="10" sm="5" md="4" lg="2">
+                    <v-autocomplete dense outlined
+                        :items="meta.tiposcamas"
+                        label="Tipo de Cama"
+                        v-model="form.IdTiposCama"
+                        hide-details="auto"
+                        :loading="loadingMeta"
+                        :error="form.errors.has('IdTiposCama')"
+                        :error-messages="form.errors.get('IdTiposCama')"
+                        clearable
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="2" sm="1" md="1">
                     <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mt-2 mb-2">
@@ -56,11 +106,11 @@
                                             <v-icon small left>mdi-eye</v-icon>
                                             <v-list-item-title>Ver</v-list-item-title>
                                         </v-list-item>
-                                        <v-list-item @click="clickCrud('edit', item, index)">
+                                        <v-list-item v-if="item.IdServicioPropietario == item.IdServicioUbicacionActual && item.IdEstadoCama != 3" @click="clickCrud('edit', item, index)">
                                             <v-icon class="success--text" small left>mdi-pencil</v-icon>
                                             <v-list-item-title class="success--text">Editar</v-list-item-title>
                                         </v-list-item>
-                                        <v-list-item @click="clickCrud('delete', item, index)">
+                                        <v-list-item v-if="item.IdServicioPropietario == item.IdServicioUbicacionActual && item.IdEstadoCama != 3" @click="clickCrud('delete', item, index)">
                                             <v-icon class="error--text" small left>mdi-delete</v-icon>
                                             <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                                         </v-list-item>
@@ -92,8 +142,11 @@
 </template>
 
 <script>
-
+import CamaHistorial from './CamaHistorial.vue'
 export default {
+    components: {
+        CamaHistorial,
+    },
     data() {
         return {
             icon: 'mdi-bed',
@@ -101,9 +154,10 @@ export default {
             apiResource: '/common/gestioncamas', //referencia a mi Routes/web.php
             loading: false,
             headers: [
-                { text: 'ID', value: 'IdCama', width: 80, align: 'center' },
+                // { text: 'ID', value: 'IdCama', width: 80, align: 'center' },
                 { text: 'Código', value: 'Codigo', align: 'center' },
                 { text: 'Paciente', value: 'pacienteCama' },
+                { text: 'Tipo Cama', value: 'TipoCama', align: 'center' },
                 { text: 'Servicio Origen', value: 'ServProp' },
                 { text: 'Estado Cama', value: 'EstadoCama', align: 'center' },
                 { text: 'Servicio Actual', value: 'ServActual' },
@@ -111,19 +165,28 @@ export default {
             ],
             form: new Form({
                 IdCama: null,
-                Codigo: null,
+                IdServicioPropietario: null,
+                IdServicioUbicacionActual: null,
+                IdEstadoCama: null,
+                IdTiposCama: null,
             }),
             items: [],
+            meta: {
+                servicios: [],
+                estados: [],
+                tiposcamas: [],                
+            },
                 itemsPerPage: 10,
                 pageCount: 0,
                 page: 1,
 
-            // loadedMeta: false,
-            // loadingMeta: false,
+            loadedMeta: false,
+            loadingMeta: false,
         };
     },
     mounted() {
         this.getData()
+        this.getMeta();
     },
 
     methods: {
@@ -148,6 +211,29 @@ export default {
               this.loading = false
           }
         },
+         async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaServiciosList',
+                }
+                const {data} = await this.form.get('/common', {params})
+                this.meta = data.data
+                this.loadedMeta = true
+
+                console.log(this.meta)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los meta datos')
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+        handleServiceFilter(serviceId) {
+      // Aplicar filtro a tu listado principal
+      this.filters.IdServicioPropietario = serviceId;
+      this.getData();
+    },
       setColorEstado(item)
         {
             if(item.Estado) {

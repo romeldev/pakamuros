@@ -19,12 +19,15 @@ class GestionCamasPrestamoController extends Controller
     {
         $data = GestionCama::query()
             ->where('IdEstadoCama', 1) 
-            ->when($request->Codigo, function ($query, $value) {
-                return $query->where('Codigo', 'like', "%$value%");
+            ->when($request->IdServicioPropietario, function($q, $value){
+                $q->where("IdServicioPropietario", $value);
             })
-            // ->when($request->IdEstadoCama == 1, function ($query) {
-            //     return $query->where('IdEstadoCama', 1); // Filtra solo activos
-            // })
+            ->when($request->IdServicioUbicacionActual, function($q, $value){
+                $q->where("IdServicioUbicacionActual", $value);
+            })
+            ->when($request->IdTiposCama, function($q, $value){
+                $q->where("IdTiposCama", $value);
+            })
             ->orderBy('IdCama', 'desc') //kldfjkldfkldf
             ->paginate($request->itemsPerPage?? 10);
 

@@ -21,9 +21,18 @@ class GestionCamasController extends Controller
             ->when($request->Codigo, function ($query, $value) {
                 return $query->where('Codigo', 'like', "%$value%");
             })
-            // ->when($request->Estado == true, function ($query) {
-            //     return $query->where('Estado', true); // Filtra solo activos
-            // })
+            ->when($request->IdEstadoCama, function($q, $value){
+                $q->where("IdEstadoCama", $value);
+            })
+            ->when($request->IdTiposCama, function($q, $value){
+                $q->where("IdTiposCama", $value);
+            })
+            ->when($request->IdServicioPropietario, function($q, $value){
+                $q->where("IdServicioPropietario", $value);
+            })
+            ->when($request->IdServicioUbicacionActual, function($q, $value){
+                $q->where("IdServicioUbicacionActual", $value);
+            })
             ->orderBy('IdPaciente', 'desc') //kldfjkldfkldf
             ->paginate($request->itemsPerPage?? 10);
 
@@ -77,6 +86,34 @@ class GestionCamasController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function camasPorServicio(Request $request)
+    {
+        $query = GestionCama::with('servicioCamasProp:IdServicio,Nombre,IdTipoServicio', 
+                            'servicioCamasProp.tipoServicio:IdTipoServicio,Descripcion')
+            ->select('IdServicioPropietario')
+            ->selectRaw('COUNT(*) as TotalCamas')
+            ->groupBy('IdServicioPropietario')
+            ->orderBy('TotalCamas', 'DESC');
+        
+        // Aplicar filtros si es necesario
+        $query->when($request->IdEstadoCama, function($q, $value) {
+            $q->where("IdEstadoCama", $value);
+        });
+        
+        // Obtener resultados y mapear para incluir el nombre
+        $resultados = $query->get()->map(function($item) {
+            return [
+                'IdServicioPropietario' => $item->IdServicioPropietario,
+                'TotalCamas' => $item->TotalCamas,
+                'NombreServicio' => $item->servicioCamasProp ? $item->servicioCamasProp->Nombre : 'Servicio no encontrado',
+                'TipoServicio' => $item->servicioCamasProp && $item->servicioCamasProp->tipoServicio 
+                ? $item->servicioCamasProp->tipoServicio->Descripcion : 'Tipo no especificado'
+            ];
+        });
+        
+        return $resultados;
     }
 
 }

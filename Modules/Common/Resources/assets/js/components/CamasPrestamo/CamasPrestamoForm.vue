@@ -1,7 +1,7 @@
 <template>
     <v-dialog
       v-model="dialog"
-      width="800"
+      width="850"
       scrollable
       persistent
       :fullscreen="$vuetify.breakpoint.xsOnly"
@@ -147,8 +147,8 @@ export default {
             { text: 'ID Cama', value: 'IdCama', align: 'center' },
             { text: 'Código', value: 'Codigo', align: 'center' },
             { text: 'Código Físico', value: 'CodigoFisico', align: 'center' },
-            { text: 'Serv. Propietario', value: 'ServProp', align: 'center' },
-            { text: 'Serv. Actual', value: 'ServActual', align: 'center' },
+            { text: 'Servicio Propietario', value: 'ServProp', align: 'center' },
+            { text: 'Servicio Actual', value: 'ServActual', align: 'center' },
             { text: 'Tipo de Cama', value: 'TipoCama', align: 'center' },
             { text: 'Estado Cama', value: 'EstadoCama', align: 'center' },
         ],
@@ -184,6 +184,7 @@ export default {
         if (action !== 'create') {
 
             const itemTemp = JSON.parse(JSON.stringify(item))
+            itemTemp.IdServicioGeneral = null;
             this.form.fill(itemTemp)
             }
 

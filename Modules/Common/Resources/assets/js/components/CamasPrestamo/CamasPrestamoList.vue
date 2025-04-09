@@ -11,15 +11,43 @@
         <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text>
             <v-row dense>
-                <v-col cols="10" sm="6" md="5">
-                    <v-text-field dense outlined
-                        label="Código"
-                        v-model="form.Codigo"
-                        hide-details clearable
-                        @keyup.enter="getData()"
-                    ></v-text-field>
+                <v-col cols="12" sm="6" md="4">
+                    <v-autocomplete dense outlined
+                        :items="meta.servicios"
+                        label="Servicio Origen"
+                        v-model="form.IdServicioPropietario"
+                        hide-details="auto"
+                        :loading="loadingMeta"
+                        :error="form.errors.has('IdServicioPropietario')"
+                        :error-messages="form.errors.get('IdServicioPropietario')"
+                        clearable
+                    ></v-autocomplete>
                 </v-col>
-                <v-col cols="2" sm="2" md="2">
+                <v-col cols="12" sm="6" md="4">
+                    <v-autocomplete dense outlined
+                        :items="meta.servicios"
+                        label="Servicio Actual"
+                        v-model="form.IdServicioUbicacionActual"
+                        hide-details="auto"
+                        :loading="loadingMeta"
+                        :error="form.errors.has('IdServicioUbicacionActual')"
+                        :error-messages="form.errors.get('IdServicioUbicacionActual')"
+                        clearable
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="10" sm="6" md="3">
+                    <v-autocomplete dense outlined
+                        :items="meta.tiposcamas"
+                        label="Tipo de Cama"
+                        v-model="form.IdTiposCama"
+                        hide-details="auto"
+                        :loading="loadingMeta"
+                        :error="form.errors.has('IdTiposCama')"
+                        :error-messages="form.errors.get('IdTiposCama')"
+                        clearable
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="2" sm="1" md="1">
                     <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12" class="mt-2 mb-2">
@@ -103,7 +131,7 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdCama', width: 80, align: 'center' },
                 { text: 'Código', value: 'Codigo', align: 'center' },
-                // { text: 'Paciente', value: 'pacienteCama' },
+                { text: 'Tipo Cama', value: 'TipoCama', align: 'center'  },
                 { text: 'Servicio Origen', value: 'ServProp' },
                 { text: 'Estado Cama', value: 'EstadoCama', align: 'center' },
                 { text: 'Servicio Actual', value: 'ServActual' },
@@ -111,19 +139,28 @@ export default {
             ],
             form: new Form({
                 IdCama: null,
-                Codigo: null,
+                
+                IdTiposCama: null,
+                IdServicioPropietario: null,
+                IdServicioUbicacionActual: null,
             }),
+             meta: {
+                servicios: [],
+                estados: [],
+                tiposcamas: [],
+            },
             items: [],
                 itemsPerPage: 10,
                 pageCount: 0,
                 page: 1,
 
-            // loadedMeta: false,
-            // loadingMeta: false,
+            loadedMeta: false,
+            loadingMeta: false,
         };
     },
     mounted() {
         this.getData()
+        this.getMeta();
     },
 
     methods: {
@@ -147,6 +184,24 @@ export default {
           } finally {
               this.loading = false
           }
+        },
+                 async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaServiciosList',
+                }
+                const {data} = await this.form.get('/common', {params})
+                this.meta = data.data
+                this.loadedMeta = true
+
+                console.log(this.meta)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los meta datos')
+            } finally {
+                this.loadingMeta = false
+            }
         },
       setColorEstado(item)
         {

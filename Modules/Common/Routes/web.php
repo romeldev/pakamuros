@@ -103,6 +103,7 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('/gestioncamas','GestionCamasController')
     ->parameters(['gestioncamas' => 'gestioncama']);
+    Route::get('/camas-por-servicio', 'GestionCamasController@camasPorServicio');
 
     Route::apiResource('/camasprestamo','GestionCamasPrestamoController')
     ->parameters(['camasprestamo' => 'camasprestamo']);

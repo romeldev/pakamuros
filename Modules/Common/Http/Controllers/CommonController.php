@@ -81,6 +81,7 @@ use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use App\Models\Configuracion\FactCatalogoServicios;
+use App\Models\Servicio as AppModelsServicio;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Modules\Facturacion\Models\PartidaPresupuestal;
 use Modules\Common\Models\Servicio as ModelsServicio;
@@ -440,6 +441,13 @@ class CommonController extends Controller
         $data['serviciosGeneral2'] = TipoServicio::orderBy('Descripcion')->displaySelect();
         $servActual = $this->form->IdServicioGeneral2 ?? null; 
         $data['serviciosList2'] = ServicioC::orderBy('Nombre')->displaySelect3($servActual);
+
+        return response()->json(['data' => $data]);
+    }
+    private function getMetaServiciosList(Request $request){
+        $data['servicios'] = AppModelsServicio::orderBy('Nombre')->displaySelect();
+        $data['estados'] = ModelsEstadoCama::orderBy('Descripcion')->displaySelect();
+        $data['tiposcamas'] = ModelsTipoCama::orderBy('Descripcion')->displaySelect();
 
         return response()->json(['data' => $data]);
     }
