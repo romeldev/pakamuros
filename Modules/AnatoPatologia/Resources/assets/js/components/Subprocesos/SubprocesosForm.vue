@@ -128,7 +128,7 @@
                                     v-model="form.detallesSub.DescripcionPrelectura" hide-details="auto"
                                     :error="form.errors.has('detallesSub.DescripcionPrelectura')" auto-grow
                                     :error-messages="form.errors.get('detallesSub.DescripcionPrelectura')"
-                                    :readonly="readonly || this.form.detallesSub.UsuarioPrelectura != null" :clearable="clearable"
+                                    :readonly="readonly || this.form.detallesSub.UsuarioPrelectura != null" :clearable="!readonly"
                                 ></v-textarea>
                             </v-col>
                             <!-- <v-col cols="12" sm="6" v-if="action != 'create'">

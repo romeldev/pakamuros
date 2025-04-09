@@ -98,8 +98,8 @@
                                         v-model="form.detallesMicro.Descripcion" hide-details="auto"
                                         :error="form.errors.has('detallesMicro.Descripcion')" auto-grow
                                         :error-messages="form.errors.get('detallesMicro.Descripcion')"
-                                        :readonly="readonly"
-                                        :clearable="clearable"
+                                        :readonly="readonly" hint="Usa **texto** para negritas"
+                                        :clearable="clearable" persistent-hint
                                     ></v-textarea>
                                 </v-col>
                             

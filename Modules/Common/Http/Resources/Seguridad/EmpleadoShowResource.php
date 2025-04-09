@@ -63,6 +63,7 @@ class EmpleadoShowResource extends JsonResource
                     return [
                         "IdEspecialidad" => $item->IdEspecialidad,
                         "Descripcion" => $item->Nombre,
+                        "Departamento" => $item->departamento->Nombre ?? null,
                     ];
                 }),
             ],

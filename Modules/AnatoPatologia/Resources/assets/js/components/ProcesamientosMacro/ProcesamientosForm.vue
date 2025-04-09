@@ -72,8 +72,8 @@
                                     v-model="form.detallesInf.Descripcion" hide-details="auto"
                                     :error="form.errors.has('detallesInf.Descripcion')" auto-grow
                                     :error-messages="form.errors.get('detallesInf.Descripcion')"
-                                    :readonly="readonly"
-                                    :clearable="clearable"
+                                    :readonly="readonly" hint="Usa **texto** para negritas"
+                                    :clearable="clearable" persistent-hint
                                 ></v-textarea>
                             </v-col>
                             <template v-if="action != 'create'">

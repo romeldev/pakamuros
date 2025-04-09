@@ -43,6 +43,15 @@ class AtencionProcedimientoResource extends JsonResource
             'HisLab' => $this->HisLab,
             'HisLab2' => $this->HisLab2,
             'HisLab3' => $this->HisLab3,
+
+            'LabNumeric' => $this->getValorNumeric(1),
+            'Lab2Numeric' => $this->getValorNumeric(2),
+            'Lab3Numeric' => $this->getValorNumeric(3),
         ];
+    }
+
+    private function getValorNumeric($num){
+        $array = explode(';', $this->ValorNumericoLabs);
+        return $array[$num-1] ?? null;
     }
 }
