@@ -172,7 +172,10 @@ class ReporteController extends Controller
                                 'estancias.servicio:IdServicio,Nombre',
                                 'estancias.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10',
                                 'estancias.medicoEnvia.empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
-                                'estancias.medicoRecibe.empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres'
+                                'estancias.medicoRecibe.empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
+                                'fua',
+                                'paciente.ultimoMovimiento.destino:IdServicio,Nombre',
+                                'paciente.ultimoMovimiento.empleadoArchivo:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
                             ])
                     ->where('idEstadoAtencion','!=',0)
                     ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($q){
@@ -220,8 +223,13 @@ class ReporteController extends Controller
                         }
                     })
                     //->where('EsPacienteExterno', '<>', 1)
-                    
-                    ->when(($request->fecha_desde || $request->fecha_hasta), function($q) use ($request, $parametroFecha) {
+                    ->when($request->fecha_desde, function($q, $value) use ($parametroFecha){
+                        $q->whereDate($parametroFecha, '>=', $value);
+                    })
+                    ->when($request->fecha_hasta, function($q, $value) use ($parametroFecha){
+                        $q->whereDate($parametroFecha, '<=', $value);
+                    });
+                    /*->when(($request->fecha_desde || $request->fecha_hasta), function($q) use ($request, $parametroFecha) {
                         if ($request->fecha_desde && $request->fecha_hasta) {
                             $q->whereDate($parametroFecha, '>=', $request->fecha_desde)
                             ->whereDate($parametroFecha, '<=', $request->fecha_hasta);
@@ -229,7 +237,7 @@ class ReporteController extends Controller
                             $q->whereDate($parametroFecha, '>=', $request->fecha_desde);
                         }else $q->whereDate($parametroFecha, '<=', $request->fecha_hasta);
                         
-                    });
+                    });*/
                     
         return $data;
 
