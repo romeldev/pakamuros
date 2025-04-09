@@ -82,7 +82,7 @@
                             :clearable="clearable"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12" sm="6" md="5">
                         <v-autocomplete dense outlined
                             :items="meta.serviciosGeneral"
                             label="Tipo Servicio Prop"
@@ -96,7 +96,7 @@
                             @change="servicioProp"
                         ></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12" sm="6" md="7">
                         <v-autocomplete dense outlined
                             :items="serviciosFiltrados"
                             label="Servicio Propietario"
@@ -109,7 +109,7 @@
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12" sm="6" md="5">
                         <v-autocomplete dense outlined
                             :items="meta.serviciosGeneral2"
                             label="Tipo Servicio Actual"
@@ -123,7 +123,7 @@
                             @change="servicioActual"
                         ></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12" sm="6" md="7">
                         <v-autocomplete dense outlined
                             :items="serviciosFiltrados2"
                             label="Servicio Actual"
@@ -147,6 +147,15 @@
                     :readonly="readonly"
                     :error="form.errors.has('EsVirtual')"
                     :error-messages="form.errors.get('EsVirtual')" 
+                ></v-checkbox>
+                <v-checkbox
+                    v-model="form.Estado"
+                    label="Estado"
+                    dense hide-details
+                    class="custom-checkbox ml-2"
+                    :readonly="readonly"
+                    :error="form.errors.has('Estado')"
+                    :error-messages="form.errors.get('Estado')" 
                 ></v-checkbox>
                 <v-spacer></v-spacer>
                 <v-btn
