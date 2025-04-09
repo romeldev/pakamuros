@@ -94,6 +94,7 @@ class GestionCamasController extends Controller
                             'servicioCamasProp.tipoServicio:IdTipoServicio,Descripcion')
             ->select('IdServicioPropietario')
             ->selectRaw('COUNT(*) as TotalCamas')
+            ->selectRaw('SUM(CASE WHEN IdEstadoCama = 1 THEN 1 ELSE 0 END) as CamasDisponibles')
             ->groupBy('IdServicioPropietario')
             ->orderBy('TotalCamas', 'DESC');
         
@@ -107,6 +108,7 @@ class GestionCamasController extends Controller
             return [
                 'IdServicioPropietario' => $item->IdServicioPropietario,
                 'TotalCamas' => $item->TotalCamas,
+                'CamasDisponibles' => $item->CamasDisponibles,
                 'NombreServicio' => $item->servicioCamasProp ? $item->servicioCamasProp->Nombre : 'Servicio no encontrado',
                 'TipoServicio' => $item->servicioCamasProp && $item->servicioCamasProp->tipoServicio 
                 ? $item->servicioCamasProp->tipoServicio->Descripcion : 'Tipo no especificado'
