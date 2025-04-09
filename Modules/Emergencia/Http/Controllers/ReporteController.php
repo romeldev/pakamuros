@@ -229,16 +229,6 @@ class ReporteController extends Controller
                     ->when($request->fecha_hasta, function($q, $value) use ($parametroFecha){
                         $q->whereDate($parametroFecha, '<=', $value);
                     });
-                    /*->when(($request->fecha_desde || $request->fecha_hasta), function($q) use ($request, $parametroFecha) {
-                        if ($request->fecha_desde && $request->fecha_hasta) {
-                            $q->whereDate($parametroFecha, '>=', $request->fecha_desde)
-                            ->whereDate($parametroFecha, '<=', $request->fecha_hasta);
-                        }else if($request->desde){
-                            $q->whereDate($parametroFecha, '>=', $request->fecha_desde);
-                        }else $q->whereDate($parametroFecha, '<=', $request->fecha_hasta);
-                        
-                    });*/
-                    
         return $data;
 
     }
@@ -329,15 +319,11 @@ class ReporteController extends Controller
                                     ', [$value]);
                                 });
                             })
-                            ->when(($request->FechaDesde || $request->FechaHasta), function ($q) use ($request) {
-                                if ($request->FechaDesde && $request->FechaHasta) {
-                                    $q->whereDate('FechaRegistro', '>=', $request->FechaDesde)
-                                        ->whereDate('FechaRegistro', '<=', $request->FechaHasta);
-                                } elseif ($request->FechaDesde) {
-                                    $q->whereDate('FechaRegistro', '>=', $request->FechaDesde);
-                                } else {
-                                    $q->whereDate('FechaRegistro', '<=', $request->FechaHasta);
-                                }
+                            ->when($request->FechaDesde, function($q, $value){
+                                $q->whereDate('FechaRegistro', '>=', $value);
+                            })
+                            ->when($request->FechaHasta, function($q, $value){
+                                $q->whereDate('FechaRegistro', '<=', $value);
                             });
                                 
                     

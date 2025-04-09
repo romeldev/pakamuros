@@ -55,15 +55,6 @@ class MovimientoHCController extends Controller
                                     ->when($request->hasta, function($q, $value){
                                         $q->whereDate('FechaMovimiento', '<=', $value);
                                     })
-                                    /*->when(($request->desde || $request->hasta), function($q) use ($request) {
-                                        if ($request->desde && $request->hasta) {
-                                            $q->whereDate('FechaMovimiento', '>=', $request->desde)
-                                            ->whereDate('FechaMovimiento', '<=', $request->hasta);
-                                        }else if($request->desde){
-                                            $q->whereDate('FechaMovimiento', '>=', $request->desde);
-                                        }else $q->whereDate('FechaMovimiento', '<=', $request->hasta);
-                                        
-                                    })*/
                                     ->orderByDesc('IdMovimiento')->paginate($request->itemsPerPage);
 
        return MovimientoHCResource::collection($data);
