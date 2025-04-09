@@ -57,7 +57,7 @@ class MicroscopiaRequest extends FormRequest
             // Reglas para DetalleCitologia
             $rules['detallesMicro.Diagnosticos'] = 'min:1|required|array';
 
-            $rules['detallesMicro.Descripcion'] = 'required|string|min:10|max:1000';
+            $rules['detallesMicro.Descripcion'] = 'required|string|min:10|max:3000';
         }
 
         return $rules;

@@ -175,7 +175,7 @@
             </tr>
             <tr>
                 <td colspan="3" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                    &nbsp;{{ $informe->informeMicro->Descripcion }}
+                    &nbsp;{!! $formattedMicro !!}
                 </td>
             </tr>
                 <tr>
@@ -185,7 +185,7 @@
                 </tr>
                 <tr>
                     <td colspan="3" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                        &nbsp;{{ $informe->informeMacro->Descripcion }}
+                        &nbsp;{!! $formattedMacro !!}
                     </td>
                 </tr>
         </table>

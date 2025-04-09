@@ -6,12 +6,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class OtraActividadResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  \Illuminate\Http\Request
-     * @return array
-     */
+
     public function toArray($request)
     {
         return [
@@ -31,6 +26,15 @@ class OtraActividadResource extends JsonResource
             'HisLab3' => $this->HisLab3,
             'SubClasificacionDx' => $this->SubClasificacionDx->Descripcion,
 
+            'LabNumeric' => $this->getValorNumeric(1),
+            'Lab2Numeric' => $this->getValorNumeric(2),
+            'Lab3Numeric' => $this->getValorNumeric(3),
+
         ];
+    }
+
+    private function getValorNumeric($num){
+        $array = explode(';', $this->ValorNumericoLabs);
+        return $array[$num-1] ?? null;
     }
 }
