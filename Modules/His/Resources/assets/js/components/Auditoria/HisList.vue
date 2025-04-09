@@ -158,6 +158,12 @@
                     <v-chip x-small dark
                         :color="item.Estado.Color"
                     >{{item.Estado.Descripcion}}</v-chip>
+
+                    <v-btn icon small @click="$refs.ViewTrama.open(item.Id)" v-if="item.Estado.Id == '2'">
+                        <span class="mdi mdi-code-json"></span>
+                    </v-btn>
+                    
+
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -183,24 +189,35 @@
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
+
                             <v-list-item @click="clickCrud('edit', item, index)" v-if="auditorModificar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
+
                             <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa)">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete-actividad', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-folder-remove</v-icon>
-                                    Eliminar Actividad
+
+                            <v-list-item @click="clickCrud('delete-send', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
+                                <v-list-item-title class="error--text">
+                                    <v-icon left color="error">mdi-folder-remove</v-icon>
+                                    Eliminar Envío a HISMINSA
                                 </v-list-item-title>
                             </v-list-item>
+
+                            <!--v-list-item @click="clickCrud('update-send', item, index)" v-if="auditorEliminar && item.Estado.Id == estadoEnviado && item.IdCitaMinsa">
+                                <v-list-item-title>
+                                    <v-icon left>mdi mdi-folder-edit</v-icon>
+                                    Modificar Envío a His
+                                </v-list-item-title>
+                            </v-list-item-->
+
                         </v-list>
                     </v-menu>
 
@@ -228,6 +245,7 @@
         <ListarPeriodosHis ref="ListarPeriodos" />
         <ConsultarPeriodoHis ref="ConsultarPeriodo" />
         <SeleccionarAtencion ref="SeleccionarAtencion" @selected="clickCrud('create', $event, null, meta )" />
+        <ViewTrama ref="ViewTrama" />
         <v-overlay :value="isSending" relative>
             <div>
                 <v-progress-circular indeterminate size="40" color="primary"></v-progress-circular>
@@ -242,13 +260,14 @@ import { mapState } from 'vuex'
 import ConsultarPeriodoHis from '../Common/ConsultarPeriodoHis.vue';
 import ListarPeriodosHis from '../Common/ListarPeriodosHis.vue';
 import SeleccionarAtencion from './SeleccionarAtencion.vue';
-
+import ViewTrama from './ViewTrama.vue';
 
 export default {
     components: {
         ListarPeriodosHis,
         ConsultarPeriodoHis,
         SeleccionarAtencion,
+        ViewTrama
     },
 
     data() {
@@ -441,7 +460,7 @@ export default {
         },
 
         sendConfirm(item){
-            const message = `Está seguro de realizar el envío a HISMINSA ?`
+            const message = `Está seguro de realizar el envío a HISMINSA?`
                 this.$store.dispatch("SHOW_CONFIRM", {
                     title: "",
                     message: message,
@@ -456,10 +475,13 @@ export default {
             try {
                 this.isSending = true
                 const { data } = await axios.post(`${this.apiResource}/${item.Id}/send`)
-                if(data.estado == 'OK'){
+                if(data.codigo == '0000' && data.estado == '2' && data.idCita /* && data.mensaje==''*/){
                     this.$toast("success", 'Envío exitoso, cita generada:'+data.idCita);
                     this.updateItem({action: 'edit', item: data.His})
-                }else this.$toast("error", data.message);
+                }else{
+                    this.$toast("info", data.mensaje)
+                    //console.log(JSON.stringify(data))
+                } 
 
             } catch (error) {
                 if(error.response && error.response.status == 422){
@@ -467,7 +489,6 @@ export default {
                     this.$toast('error', errors.message[0])
                 }else this.$toast('error', error)
             } finally {
-                this.form.busy = false
                 this.isSending = false
             }
         },

@@ -15,18 +15,17 @@ class HisProcedimiento extends ModelBase
     protected $fillable = [
         "IdHis",
         "Codigo",
-        //"IdSubclasificacionDx",
         "TipoDx",
         "Orden",
         "IdHisLab",
         "IdHisLab2",
         "IdHisLab3",
         "TipoItem",
+        "ValorNumericoLabs",
     ];
 
     public $casts = [
         'IdHis'     => 'integer',
-        //'IdSubclasificacionDx' => 'integer',
         'Orden'     => 'integer',
         'IdHisLab'  => 'integer',
         'IdHisLab2' => 'integer',
@@ -54,7 +53,8 @@ class HisProcedimiento extends ModelBase
         return $this->belongsTo(HisLab::class, 'IdHisLab3', 'Id')->withDefault();
     }
 
-    
-
+    public function getLabsNumericosAttribute(){
+        return explode(';', $this->ValorNumericoLabs);
+    }
 
 }

@@ -72,7 +72,10 @@
     <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
         <tr>
             <td width="80%" colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d3b4fc;" height="35px">
-                <h2>{{$solicitude->solicitudAnato->Descripcion}}</h2>
+                <h2>{{$solicitude->solicitudAnato->Descripcion}} 
+                    @if($solicitude->Correlativo != null) [{{ $solicitude->Correlativo }}]
+                    @endif
+                </h2>
             </td>
             <td width="20%" colspan="1" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d3b4fc;">Fecha: <br>
                 <span style="font-size: 14px;"><b>{{$fechaFormateada}}</b></span>
@@ -404,8 +407,11 @@
         </div>
         <!-- Mostrar la imagen del código de barras generado en PHP -->
         <img src="data:image/png;base64,{{ $barcodeImage }}" alt="Código de barras" style="width: 100%; max-width: 300px; height: auto;">
-        <div style="font-size: 12px; margin-top: 5px;">
-            Pakamuros Soft
+        <div style="font-size: 10px; margin-top: 5px;">
+            {{ $nombreCompleto }} 
+            @if ($solicitude->Correlativo != null)
+                - {{ $solicitude->Correlativo }}
+            @endif 
         </div>
     </div>
     {{-- <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: 10px;" >

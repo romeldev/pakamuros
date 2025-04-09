@@ -3,7 +3,6 @@
 namespace Modules\His\Models;
 
 use App\Models\ModelBase;
-use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -211,7 +210,7 @@ class HisAtencion extends ModelBase
 
     public function atencion()
     {
-        return $this->belongsTo(Atencion::class, 'IdAtencion','IdAtencion'); 
+        return $this->belongsTo(AtencionHis::class, 'IdAtencion','IdAtencion'); 
     }
 
     public function servicio()
@@ -234,9 +233,9 @@ class HisAtencion extends ModelBase
         return $this->belongsTo(HisTipoDocumento::class,'IdTipoDoc','IdDocHis');
     }
 
-    public function respuesta(){
+    /*public function respuesta(){
         return $this->hasOne(HisRespuesta::class, 'Id', 'Id')->withDefault();
-    }
+    }*/
 
     public function getActividadesAttribute()
     {   
@@ -248,12 +247,15 @@ class HisAtencion extends ModelBase
                 'IdHisLab'      => $dx->IdHisLab,
                 'IdHisLab2'     => $dx->IdHisLab2,
                 'IdHisLab3'     => $dx->IdHisLab3,
-                'Lab1'          => $dx->HisLab,
-                'Lab2'          => $dx->HisLab2,
-                'Lab3'          => $dx->HisLab3,
+                'Lab1'          => AtencionHis::Lab($dx->HisLab, $dx->LabsNumericos[0] ?? null),
+                'Lab2'          => AtencionHis::Lab($dx->HisLab2, $dx->LabsNumericos[1] ?? null),
+                'Lab3'          => AtencionHis::Lab($dx->HisLab3, $dx->LabsNumericos[2] ?? null),
                 'Codigo'        => $dx->Codigo,
                 'TipoItem'      => $dx->TipoItem,
                 'CodigoLote'    => $dx->CodigoLote,
+                'LabsNumericos' => $dx->LabsNumericos,
+                'ValorNumericoLabs' => $dx->ValorNumericoLabs,
+                'TipoAct'       => 'DX',
             ];
         })->concat($this->Procedimientos->map(function($procedimiento){
             return (Object)[
@@ -263,12 +265,15 @@ class HisAtencion extends ModelBase
                 'IdHisLab'      => $procedimiento->IdHisLab,
                 'IdHisLab2'     => $procedimiento->IdHisLab2,
                 'IdHisLab3'     => $procedimiento->IdHisLab3,
-                'Lab1'          => $procedimiento->HisLab,
-                'Lab2'          => $procedimiento->HisLab2,
-                'Lab3'          => $procedimiento->HisLab3,
+                'Lab1'          => AtencionHis::Lab($procedimiento->HisLab, $procedimiento->LabsNumericos[0] ?? null),
+                'Lab2'          => AtencionHis::Lab($procedimiento->HisLab2, $procedimiento->LabsNumericos[1] ?? null),
+                'Lab3'          => AtencionHis::Lab($procedimiento->HisLab3, $procedimiento->LabsNumericos[2] ?? null),
                 'Codigo'        => $procedimiento->Codigo,
                 'TipoItem'      => $procedimiento->TipoItem,
                 'CodigoLote'    => $procedimiento->CodigoLote,
+                'LabsNumericos' => $procedimiento->LabsNumericos,
+                'ValorNumericoLabs' => $procedimiento->ValorNumericoLabs,
+                'TipoAct'       => 'PRO',
             ];
         }))
         ->sortBy('Orden')
@@ -470,7 +475,7 @@ class HisAtencion extends ModelBase
         $arCp = [];
         foreach ($data as $key => $actividad) {
             $tipo = $actividad['TipoAct'] ?? 'X';
-            if( /*in_array($actividad['TipoItem'], ['CX','EX']) ||*/ $tipo =='DX'){
+            if($tipo =='DX'){
                 $cx['IdHis'] = $this->Id;
                 $cx['Codigo'] = $actividad['Codigo'];
                 //$cx['CodigoLote'] = $actividad['CodigoLote'];
@@ -480,9 +485,10 @@ class HisAtencion extends ModelBase
                 $cx['IdHisLab2'] = $actividad['IdHisLab2'];
                 $cx['IdHisLab3'] = $actividad['IdHisLab3'];
                 $cx['TipoItem'] = $actividad['TipoItem'];
+                $cx['ValorNumericoLabs'] = $actividad['ValorNumericoLabs'];
                 array_push($arCx, new HisDiagnostico($cx));
             }
-            if(/*in_array($actividad['TipoItem'], ['CP','PL']) ||*/ $tipo == 'PRO'){
+            if($tipo == 'PRO'){
                 $cp['IdHis'] = $this->Id;
                 $cp['Codigo'] = $actividad['Codigo'];
                 //$cp['CodigoLote'] = $actividad['CodigoLote'];
@@ -492,6 +498,7 @@ class HisAtencion extends ModelBase
                 $cp['IdHisLab2'] = $actividad['IdHisLab2'];
                 $cp['IdHisLab3'] = $actividad['IdHisLab3'];
                 $cp['TipoItem'] = $actividad['TipoItem'];
+                $cp['ValorNumericoLabs'] = $actividad['ValorNumericoLabs'];
                 array_push($arCp, new HisProcedimiento($cp));
 
             }

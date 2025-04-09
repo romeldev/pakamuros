@@ -48,7 +48,23 @@ class ResultadosController extends Controller
 
     public function informe(Informes $informe, Request $request)
     {
-        $view = view('anatopatologia::reports.resultados.informe', compact('informe'))->render();
+        \Log::info('Datos de InformeMacro:', [
+            'exists' => $informe->informeMacro()->exists(),
+            'Descripcion' => optional($informe->informeMacro)->Descripcion
+        ]);
+        \Log::info('Datos de InformeMicro:', [
+            'exists' => $informe->informeMicro()->exists(),
+            'Descripcion' => optional($informe->informeMicro)->Descripcion
+        ]);
+        $DescripcionMacro = $this->formatTextForPDF(
+            optional($informe->informeMacro)->Descripcion ?? ''
+        );
+        $DescripcionMicro = $this->formatTextForPDF(
+            optional($informe->informeMicro)->Descripcion ?? ''
+        );
+
+        $view = view('anatopatologia::reports.resultados.informe', array_merge(compact('informe'), [
+            'formattedMacro' => $DescripcionMacro, 'formattedMicro' => $DescripcionMicro]))->render();
         if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
@@ -60,6 +76,23 @@ class ResultadosController extends Controller
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
+    }
+    protected function formatTextForPDF($text)
+    {
+        if (empty(trim($text ?? ''))) {
+            return '<span style="color: #999;">No especificado</span>';
+        }
+    
+        // Primero escapamos todo el HTML para seguridad
+        $text = e($text);
+        
+        // Luego convertimos **texto** a <strong>texto</strong>
+        $text = preg_replace('/\*\*(.*?)\*\*/', '<strong>$1</strong>', $text);
+        
+        // Convertimos saltos de línea a <br>
+        $text = nl2br($text);
+        
+        return $text;
     }
 
 }
