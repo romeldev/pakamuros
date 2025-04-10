@@ -31,6 +31,11 @@ class Fua extends ModelSISPRO {
 
     public $timestamps = false;
 
+    const ESTADO_ENVIO_PENDIENTE = 'PENDIENTE';
+    const ESTADO_ENVIO_PROCESANDO = 'PROCESANDO';
+    const ESTADO_ENVIO_OBSERVADO = 'OBSERVADO';
+    const ESTADO_ENVIO_ACEPTADO = 'ACEPTADO';
+
     protected $fillable = [
         'IdAtencion',
         'IdPaquete',
@@ -127,6 +132,9 @@ class Fua extends ModelSISPRO {
         'VincNroFua',
 
         'IdResponsableFinal',
+
+        'EstadoEnvio', // new
+        'IdPaqueteActual', // new
     ];
 
     protected $casts = [
@@ -177,6 +185,9 @@ class Fua extends ModelSISPRO {
         'IdResponsableFinal' => 'integer',
 
         'AfiliacionGrupoPob' => 'string',
+
+        'EstadoEnvio' => 'string',
+        'IdPaqueteActual' => 'integer',
     ];
 
     public function getTituloAttribute()
@@ -271,6 +282,15 @@ class Fua extends ModelSISPRO {
         return $this->hasOne(Paquete::class, 'IdPaquete', 'IdPaquete')->withDefault();
     }
 
+    public function paqueteActual()
+    {
+        return $this->belongsTo(Paquete::class, 'IdPaqueteActual', 'IdPaquete')->withDefault();
+    }
+
+    public function paquetes() {
+        return $this->hasManyThrough(Paquete::class, PaqueteFua::class, 'IdFua', 'IdPaquete', 'IdFua', 'IdPaquete');
+    }
+
     public function iiee()
     {
         return $this->belongsTo(Iiee::class, 'CodigoIE', 'Codigo')->withDefault();
@@ -297,6 +317,10 @@ class Fua extends ModelSISPRO {
     }
 
     public function adicional()
+    {
+        return $this->hasOne(FuaAdicional::class, 'IdFua', 'IdFua')->withDefault();
+    }
+    public function fuaAdicional()
     {
         return $this->hasOne(FuaAdicional::class, 'IdFua', 'IdFua')->withDefault();
     }
@@ -405,6 +429,16 @@ class Fua extends ModelSISPRO {
         if($this->Correlativo){
             return implode('-', [
                 str_pad($this->IpressRenaes, 8, '0', STR_PAD_LEFT),
+                $this->Lote,
+                $this->Correlativo,
+            ]);
+        }
+        return null;
+    }
+    public function getLoteCorrelativoAttribute()
+    {
+        if($this->Correlativo){
+            return implode('-', [
                 $this->Lote,
                 $this->Correlativo,
             ]);

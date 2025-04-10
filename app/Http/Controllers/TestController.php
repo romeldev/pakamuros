@@ -58,6 +58,8 @@ use Modules\Refcon\Models\Maestro\TipoSeguro;
 use Modules\Refcon\Models\Maestro\TipoSexo;
 use Modules\Refcon\Models\Maestro\TipoTransporte;
 use Modules\Refcon\Models\Maestro\UnidadTiempo;
+use Modules\SIS\Jobs\CheckPackageStatusJob;
+use Modules\SIS\Models\PackageProcess;
 use Modules\SIS\Services\AtencionBuilder;
 use Modules\SIS\Services\AtencionFrameBuilder;
 use Modules\SIS\Services\DiagnosticoFrameBuilder;
@@ -66,12 +68,18 @@ use Modules\SIS\Services\InsumoFrameBuilder;
 use Modules\SIS\Services\PackageService;
 use Modules\SIS\Services\ProcedimientoFrameBuilder;
 use Modules\SIS\Services\ServicioAdicionalFrameBuilder;
+use Modules\SIS\Services\SetisisPackageService;
 use Modules\SIS\Services\SmiFrameBuilder;
 
 class TestController extends Controller
 {
-    public function index(Request $request, PackageService $service)
+    public function index(Request $request, SetisisPackageService $setisisService)
     {
+
+
+        $job = CheckPackageStatusJob::dispatch(12075);
+        dd($job);
+
         // Consultar una fua con medicamentos y procedimientos
         $fua = Fua::query()
             ->whereHas('FuaDiagnosticos')
@@ -80,19 +88,13 @@ class TestController extends Controller
             ->whereHas('FuaProcedimientos')
             ->whereHas('FuaSmis')
             ->whereHas('FuaServiciosAdicionales')
-            // ->whereNotNull('VincUdrAuto')
-            // ->whereNotNull('VincNroFua')
-            // ->whereNotNull('AfiliacionGrupoPob')
             ->orderBy('FechaAtencion', 'desc')
             ->first();
-
-        // dd($fua); //219803
-
         // dd($fua->toArray());
 
 
-        $tramaAtencion = (new AtencionFrameBuilder())->build($fua, true, Empleado::find(auth()->id()));
-        dd($tramaAtencion);
+        // $tramaAtencion = (new AtencionFrameBuilder())->build($fua, true, Empleado::find(auth()->id()));
+        // dd($tramaAtencion);
 
         // $frameDiagnosticos = DiagnosticoFrameBuilder::collection($fua->FuaDiagnosticos);
         // dd($frameDiagnosticos);
@@ -114,14 +116,9 @@ class TestController extends Controller
 
 
 
-
-        $passwordDev = "PilotoFUAE123";
-
-        // eviar un paquete
-        // $path = "C:\\Users\\romel\\Documentos\SETISIS\\0000460720250490001.zip";
-        // $path = "C:\\Users\\romel\\Documentos\\SETISIS\\examples\dev\\0000421020250300073.zip";
-        $path = "C:\\Users\\romel\\Documentos\\SETISIS\\examples\dev\\0000421020250400002\\0000421020250400002.zip";
-        $result = $service->send($path);
+        $paquete = Paquete::where('Nombre', '0000421020250400019.zip')->first();
+        // $result = $setisisService->send( $paquete->getFilePath() );
+        $result = $setisisService->check( $paquete->getNameWithoutExtension() );
         dd($result);
 
         // consultar paquete

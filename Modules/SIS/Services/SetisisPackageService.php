@@ -3,16 +3,19 @@
 namespace Modules\SIS\Services;
 
 use Illuminate\Support\Facades\Http;
-use Modules\SIS\Contracts\PackageApiServiceInterface;
 use Illuminate\Support\Facades\File;
+use Modules\SIS\Contracts\ApiPackageServiceInterface;
 
-class PackageApiService implements PackageApiServiceInterface
+class SetisisPackageService implements ApiPackageServiceInterface
 {
     protected AuthService $auth;
+
+    protected string $apiBaseUrl;
 
     public function __construct(AuthService $auth)
     {
         $this->auth = $auth;
+        $this->apiBaseUrl = 'https://desarrollo7.sis.gob.pe/setisis';
     }
 
 	public function send(string $path): array
@@ -26,17 +29,17 @@ class PackageApiService implements PackageApiServiceInterface
 
         $response = Http::withToken($token)
             ->attach('archivoZip', $contents, $filename)
-            ->post("https://desarrollo7.sis.gob.pe/setisis/paquetecarga/v1/");
+            ->post("{$this->apiBaseUrl}/paquetecarga/v1/");
 
         return $response->json();
     }
 
-    public function check(string $packageId): array
+    public function check(string $name): array
     {
         $token = $this->auth->authenticate();
 
         $response = Http::withToken($token)
-            ->get("https://desarrollo7.sis.gob.pe/setisis/paqueteconsulta/v1/{$packageId}");
+            ->get("{$this->apiBaseUrl}/paqueteconsulta/v1/{$name}");
 
         return $response->json();
     }

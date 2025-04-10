@@ -27,7 +27,7 @@ class DiagnosticoFrameBuilder extends AbstractDetailFrameBuilder
         $data[4] = $detail->TipoIE;
 
         // 5. Tipo de diagnóstico (S)
-        $data[5] = $detail->TipoDPR;
+        $data[5] = $detail->CodigoDPR;
 
         return $toString ? implode('|', $data) : $data;
     }

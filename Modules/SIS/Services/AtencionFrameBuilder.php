@@ -4,6 +4,7 @@ namespace Modules\SIS\Services;
 
 use Modules\Common\Models\Empleado;
 use Modules\SISPRO\Models\Fua;
+use Modules\SISPRO\Models\Maestra\CategoriaEess;
 
 // Obligatorio: S=SI, N=NO, C=CONDICIONAL
 class AtencionFrameBuilder extends AbstractFrameBuilder
@@ -11,11 +12,22 @@ class AtencionFrameBuilder extends AbstractFrameBuilder
 
     protected string $appVersion;
     protected string $puntoDigitacion;
+    protected string $categoriaIpress;
+    protected string $nivelIpress;
 
     public function __construct()
     {
         $this->appVersion = env('APP_VERSION', '1.0.0');
         $this->puntoDigitacion = param('SIS.PTO_DIGITACION');
+
+        $categoria = CategoriaEess::where('Abreviatura', param('DATOS_GENERALES.CATEGORIA'))->first();
+
+        if(!$categoria) {
+            throw new \Exception("Categoria del establecimiento no configurado.");
+        }
+
+        $this->categoriaIpress = $categoria->IdCategoriaEess;
+        $this->nivelIpress = $categoria->Nivel;
     }
 
     public function build(object $fua, bool $toString = true, object $digitador)
@@ -30,8 +42,6 @@ class AtencionFrameBuilder extends AbstractFrameBuilder
 
         $data = [];
 
-        $categoriaIpressParts = explode('-', $fua->Ipress->Categoria->Nombre);
-
         // 1. Identificador único de la atención (S)
         $data[1] = $fua->IdFua;
 
@@ -45,10 +55,10 @@ class AtencionFrameBuilder extends AbstractFrameBuilder
         $data[4] = $fua->Correlativo;
 
         // 5. Categoría de la IPRESS que realiza la atención (S)
-        $data[5] = $categoriaIpressParts[1] ?? null; // TODO: IMPLEMET!!
+        $data[5] = $this->categoriaIpress;
 
         // 6. Nivel de la IPRESS que realiza la atención (S)
-        $data[6] = $categoriaIpressParts[0] ?? null; // TODO: IMPLEMET!!
+        $data[6] = $this->nivelIpress;
 
         // 7. Punto de digitación (N)
         $data[7] = $this->puntoDigitacion;
@@ -87,7 +97,7 @@ class AtencionFrameBuilder extends AbstractFrameBuilder
         $data[18] = $fua->NumeroDocumento;
 
         // 19. Apellido paterno del asegurado (N)
-        $data[19] = $fua->NumeroDocumento;
+        $data[19] = $fua->ApellidoPaterno;
 
         // 20. Apellido materno del asegurado (N)
         $data[20] = $fua->ApellidoMaterno;
@@ -152,11 +162,11 @@ class AtencionFrameBuilder extends AbstractFrameBuilder
 
         // 40. RENAES de la IPRESS a la que se refiere/contrarefiere (C)
         $data[40] = $fua->DestinoRefRenaes
-            ? str_pad($this->DestinoRefRenaes, '10', '0', STR_PAD_LEFT): null;
+            ? str_pad($fua->DestinoRefRenaes, '10', '0', STR_PAD_LEFT): null;
 
 
         // 41. Número de hoja de referencia/contrareferencia (C)
-        $data[41] = $fua->OrigenRefNumero;
+        $data[41] = $fua->DestinoRefNumero;
 
         // 42. Fecha de parto o fecha probable de parto (C)
         $data[42] = $fua->FechaParto? $fua->FechaParto->format('d/m/Y') : null;

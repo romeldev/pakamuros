@@ -2,7 +2,7 @@
 
 namespace Modules\SIS\Contracts;
 
-interface PackageApiServiceInterface
+interface ApiPackageServiceInterface
 {
     public function send(string $path): array;
 

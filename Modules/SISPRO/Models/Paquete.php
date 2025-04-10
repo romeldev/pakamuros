@@ -10,6 +10,7 @@ use Modules\SISPRO\Models\Maestra\EstadoPaquete;
 use Modules\SISPRO\Models\Maestra\EstadoEnvio;
 use Modules\SISPRO\Models\Maestra\PasoSemaforo;
 use Modules\OpenClinic\Models\SisTrama;
+use Modules\SIS\Models\PackageProcess;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 
 class Paquete extends ModelSISPRO {
@@ -59,6 +60,7 @@ class Paquete extends ModelSISPRO {
         'RespuestaEnvio',
         'RespuestaConsulta',
         'Nota',
+        'Archivo', // new
     ];
 
     protected $casts = [
@@ -73,6 +75,7 @@ class Paquete extends ModelSISPRO {
 
         'RespuestaEnvio' => 'array',
         'RespuestaConsulta' => 'array',
+        'Archivo' => 'string',
     ];
 
     public function getPathAttribute()
@@ -83,6 +86,23 @@ class Paquete extends ModelSISPRO {
         return $folder.'/'.$this->Nombre;
     }
 
+    public function getFilePath(): ?string
+    {
+        if($this->Archivo) {
+            $path = storage_path($this->Archivo);
+            if(file_exists($path)) {
+                return realpath($path);
+            }
+        }
+
+        return null;
+    }
+
+    public function getNameWithoutExtension(): ?string
+    {
+        return explode('.', $this->Nombre)[0] ?? null;
+    }
+
     public function sisTrama()
     {
         return $this->hasOne(SisTrama::class, 'SIS_NOMBRE_PAQUETE', 'Nombre')->withDefault();
@@ -91,6 +111,11 @@ class Paquete extends ModelSISPRO {
     public function getAnioMesAttribute()
     {
         return $this->Anio.'-'.$this->Mes;
+    }
+
+    public function packageProcess()
+    {
+        return $this->hasOne(PackageProcess::class, 'IdPackage', 'IdPaquete')->withDefault();
     }
 
     public function periodo()

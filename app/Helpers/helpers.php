@@ -63,8 +63,6 @@ function zipped($input, $output, $password)
 
     $comando = "{$bin} --action=zipped --input=$input --output=$output --password=$password";
 
-    dd($comando);
-
     exec($comando, $salida, $resultado);
 
     $res = $resultado === 0 && isset($salida[0]) ? json_decode($salida[0]) : null;

@@ -7,6 +7,7 @@ use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 use Modules\SISPRO\Models\Maestra\EstadoPaquete;
 use Modules\SISPRO\Models\Paquete;
+use Modules\SISPRO\Models\PaqueteFua;
 use Modules\SISPRO\Models\Periodo;
 
 class PackageService implements PackageInterface
@@ -21,15 +22,18 @@ class PackageService implements PackageInterface
 
     protected string $appVersion;
 
-    public function __construct()
+    protected SetisisPackageService $apiPackageService;
+
+    public function __construct(SetisisPackageService $apiPackageService)
     {
+        $this->apiPackageService = $apiPackageService;
         $this->versionTrama = '0310';
         $this->codigoRenaes = $this->loadCodigoRenaes();
         $this->appName = config('app.name');
         $this->appVersion = config('app.version');
     }
 
-    public function loadCodigoRenaes()
+    private function loadCodigoRenaes()
     {
         $codigo = param('DATOS_GENERALES.COD RENAES');
 
@@ -40,15 +44,86 @@ class PackageService implements PackageInterface
         return str_pad($codigo, 8, '0', STR_PAD_LEFT);
     }
 
-    public function destroy(int $id)
-	{
-		// Implement the destroy logic here
-	}
+    public function download(int $idPackage)
+    {
+        $this->paquete = Paquete::find($idPackage);
 
-	public function compress()
-	{
-		// Implement the compress logic here
-	}
+        if(!$this->paquete) {
+            throw new \Exception("Package with id {$idPackage} not found");
+        }
+
+        $filepath = storage_path($this->paquete->Archivo);
+
+        if(!file_exists($filepath)) {
+            throw new \Exception("File {$filepath} not found");
+        }
+
+        $content = file_get_contents($filepath);
+        $contentType = mime_content_type($filepath);
+        $packageName = $this->paquete->Nombre;
+
+        return response($content, 200)
+            ->header('Content-Type', $contentType)
+            ->header('Content-Disposition', 'attachment; filename="'.$packageName.'"');
+    }
+
+    public function delete(int $idPackage): bool
+    {
+        $this->paquete = Paquete::find($idPackage);
+
+        if(!$this->paquete) {
+            throw new \Exception("Package with id {$idPackage} not found");
+        }
+
+        // SET STATUS CLOSED FOR ALL FUAS OF PACKAGE
+        $idFuas = PaqueteFua::where('IdPaquete', $this->paquete->IdPaquete)->pluck('IdFua')->toArray();
+        $this->unpackFuas($idFuas);
+
+        // UNLINK FUAS
+        $this->paquete->Fuas()->detach();
+
+        // DELETE SUMMARY
+        $this->paquete->Resumen()->delete();
+
+        // DELETE COMPRESS ARCHIVE
+        $this->deleteCompress();
+
+        return $this->paquete->delete();
+    }
+
+
+    // Configura al fua al estado anterior antes de ser empaquetado
+    private function unpackFuas(array $idFuas)
+    {
+        $fuas = Fua::whereIn('IdFua', $idFuas)->with('Paquetes')->get();
+        foreach($fuas as $fua) {
+            $lastPackage = $fua->Paquetes
+                ->where('IdPaquete', '<>', $this->paquete->IdPaquete)
+                ->sortByDesc('IdPaquete')
+                ->first();
+
+            $fua->IdEstado = EstadoFua::CERRADO;
+            $fua->EstadoEnvio = Fua::ESTADO_ENVIO_PENDIENTE;
+            $fua->IdPaqueteActual = $lastPackage? $lastPackage->IdPaquete : null;
+            $fua->save();
+        }
+    }
+
+    public function deleteCompress()
+    {
+        // DELETE PATH
+        $archivePath = storage_path($this->paquete->Archivo);
+
+        if(file_exists($archivePath)) {
+            unlink($archivePath);
+        }else {
+            // verificar si existe en la carpeta de pendietes del arfsis
+            $archivePathArfsis = storage_path('app/packages'.'/'.$this->paquete->Nombre);
+            if(file_exists($archivePathArfsis)) {
+                unlink($archivePathArfsis);
+            }
+        }
+    }
 
 	public function create(object $data): Paquete
 	{
@@ -58,9 +133,9 @@ class PackageService implements PackageInterface
 
         $this->paquete = new Paquete();
         $this->paquete->IdEstado = EstadoPaquete::REGISTRADO;
-        $this->paquete->IdPeriodo = $data->IdPeriodo;
-        $this->paquete->Anio = $data->Anio;
-        $this->paquete->Mes = $data->Mes;
+        $this->paquete->IdPeriodo = $periodo->IdPeriodo;
+        $this->paquete->Anio = $periodo->Anio;
+        $this->paquete->Mes = $periodo->Mes;
         $this->paquete->Correlativo = $correlativo;
         $this->paquete->Nombre = $nombre.'.zip';
         $this->paquete->FechaRegistro = now();
@@ -69,21 +144,81 @@ class PackageService implements PackageInterface
         $this->paquete->save();
         // dd('paquete', $this->paquete->toArray());
 
-        $this->savePaqueteFuas($this->getIdFuas($data));
+        $this->savePaqueteFuas($data->Fuas);
 
         $this->saveResumen();
 
         $this->saveCompress();
 
-        return $package;
+        return $this->paquete;
 	}
 
-    private function savePaqueteFuas(array $idFuas)
+    public function update(object $data, int $idPackage): Paquete
     {
-        $this->paquete->fuas()->sync($idFuas);
+        $this->paquete = Paquete::find($idPackage);
+
+        if(!$this->paquete) {
+            throw new \Exception("Package with id {$idPackage} not found");
+        }
+
+        $periodo = Periodo::find($data->IdPeriodo);
+        $correlativo = $data->Correlativo;
+
+        $this->paquete->IdPeriodo = $periodo->IdPeriodo;
+        $this->paquete->Anio = $periodo->Anio;
+        $this->paquete->Mes = $periodo->Mes;
+        $this->paquete->Correlativo = $correlativo;
+        $this->paquete->Nota = $data->Nota;
+        $this->paquete->save();
+
+        $this->savePaqueteFuas($data->Fuas);
+
+        $this->saveResumen();
+
+        $this->deleteCompress(); // elimina el zip anterior
+        $this->saveCompress();
+
+        return $this->paquete;
+    }
+
+    private function savePaqueteFuas(array $array)
+    {
+        $idFuas = collect($array)->pluck('id')->toArray();
+
+        $fuas = Fua::with([
+            // 'FuaAdicional',
+            'FuaDiagnosticos',
+            'FuaInsumos',
+            'FuaMedicamentos',
+            'FuaProcedimientos',
+            'FuaSmis',
+            'FuaServiciosAdicionales',
+            'FuaResponsable'
+        ])->whereIn('IdFua', $idFuas)->get();
+
+        $details = $fuas->mapWithKeys(function ($fua) {
+            return [
+                $fua->IdFua => [
+                    'Payload' => json_encode($fua->toArray())
+                ]
+            ];
+        })->toArray();
+
+        $beforeFuas = $this->paquete->Fuas()->pluck('Fuas.IdFua')->toArray();
+
+
+        $this->paquete->fuas()->sync($details);
         Fua::whereIn('IdFua', $idFuas)->update([
-            'IdEstado' => EstadoFua::EMPAQUETADO
+            'IdEstado' => EstadoFua::EMPAQUETADO,
+            'EstadoEnvio' => Fua::ESTADO_ENVIO_PENDIENTE,
+            'IdPaqueteActual' => $this->paquete->IdPaquete
         ]);
+
+        // desempaquetar fuas eliminados
+        $deletesFuas = array_diff($beforeFuas, $idFuas);
+        if(count($deletesFuas) > 0) {
+            $this->unpackFuas($deletesFuas);
+        }
     }
 
     private function saveResumen()
@@ -201,26 +336,29 @@ class PackageService implements PackageInterface
         // GENERATE COMPRESS ARCHIVE
         $password = param('SOASIS.PASSWORD_ZIP');
         $packageFolder = storage_path('app/packages');
-        $packageFolderTmp = storage_path('app/packages_tmp');
-        // $packageFolder = "C:\\Users\\romel\\Desktop\\pk_store\\packages";
-        // $packageFolderTmp = "C:\\Users\\romel\\Desktop\\pk_store\\packages_tmp";
+        $packageFolderTmp = storage_path('app/packages/tmp');
         if(!file_exists($packageFolder)) mkdir($packageFolder, 0777, true);
         if(!file_exists($packageFolderTmp)) mkdir($packageFolderTmp, 0777, true);
 
         // GENERATE PACKAGE FOLDER
-        $packageFolder = $this->generatePackageFolder($packageFolderTmp, $frames);
+        $tmpFolder = $this->generatePackageFolder($packageFolderTmp, $frames);
 
         // COMPRESS PACKAGE FOLDER
-        $res = zipped($packageFolder, $packageFolder, $password);
+        $filePath = $packageFolder.'/'.$this->paquete->Nombre;
+        $res = zipped($tmpFolder, $filePath, $password);
+        $this->deleteFolder($tmpFolder);
 
-        dd($res);
+        $res = (array) $res;
+        $succes = $res['success']?? false;
 
+        if(!$succes) {
+            throw new \Exception($res['message']?? 'Error (res=null) al generar el zip', 1);
+        }
 
+        $this->paquete->Archivo = 'app/packages/'.$this->paquete->Nombre;
+        $this->paquete->save();
 
-        $res = zipped($tmpFolder, $this->filepathGenerados, $password);
-
-
-
+        return true;
     }
 
 
@@ -262,30 +400,24 @@ class PackageService implements PackageInterface
         ]);
     }
 
-    private function getIdFuas(object $data) : array
-    {
-        $ids = [];
-        if($data->PaqueteAuto){
-            $ids = collect($data->Fuas)->pluck('IdFua')->toArray();
-        }else {
-            $ids = $this->parseTextIdsToFuaIds($data->FuasManuales);
+    function deleteFolder($carpeta) {
+        if (is_dir($carpeta)) {
+            $archivos = scandir($carpeta);
+            foreach ($archivos as $archivo) {
+                if ($archivo != "." && $archivo != "..") {
+                    $ruta = $carpeta . '/' . $archivo;
+                    if (is_dir($ruta)) {
+                        $this->eliminarCarpeta($ruta); // Recursivamente elimina subdirectorios
+                    } else {
+                        unlink($ruta); // Elimina archivos en la carpeta
+                    }
+                }
+            }
+            rmdir($carpeta); // Elimina la carpeta una vez que está vacía
+            // echo "Carpeta eliminada con éxito.";
+        } else {
+            // echo "La carpeta no existe.";
         }
-
-        return $ids;
-    }
-
-    private function parseTextIdsToFuaIds($text) : array
-    {
-        $lines = collect(explode("\n", $text))->filter(function($line) {
-            $value = trim($line);
-            return $value !== '' && ctype_digit($value);
-        })->unique()->toArray();
-
-        $fuas = Fua::whereIn('IdFua', $lines)->get();
-
-        $IdFuas = $fuas->pluck('IdFua')->toArray();
-
-        return $IdFuas;
     }
 
 }

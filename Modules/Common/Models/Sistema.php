@@ -64,6 +64,7 @@ class Sistema extends ModelSIGH {
         $this->updateValue('DATOS_GENERALES.DIRECCION', $request->Direccion);
         $this->updateValue('DATOS_GENERALES.TELEFONO', $request->Telefono);
         $this->updateValue('DATOS_GENERALES.CODIGO', $request->Codigo);
+        $this->updateValue('DATOS_GENERALES.CATEGORIA', $request->Categoria);
         $this->updateValue('DATOS_GENERALES.RUC_EESS', $request->Ruc);
     }
 
@@ -186,7 +187,7 @@ class Sistema extends ModelSIGH {
         $this->updateValue('HISMINSA.ACTUALIZARPAQUETE', $request->ActualizarPaquete);
         $this->updateValue('HISMINSA.ELIMINARDX', $request->EliminarDx);
     }
-    
+
     public function saveFirma($request)
     {
         $this->updateValue('FIRMA.CLIENT_ID', $request->ClientId);
@@ -211,6 +212,7 @@ class Sistema extends ModelSIGH {
             'Direccion' => $this->getValue('DATOS_GENERALES.DIRECCION'),
             'Telefono' => $this->getValue('DATOS_GENERALES.TELEFONO'),
             'Codigo' => $this->getValue('DATOS_GENERALES.CODIGO'),
+            'Categoria' => $this->getValue('DATOS_GENERALES.CATEGORIA'),
             'Ruc' => $this->getValue('DATOS_GENERALES.RUC_EESS'),
             'NombreAnio' => $this->getValue('DATOS_GENERALES.NOMBRE_ANIO'),
         ];

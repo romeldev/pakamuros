@@ -18,7 +18,7 @@ class InsumoFrameBuilder extends AbstractDetailFrameBuilder
         $data[1] = $detail->IdFua;
 
         // 2. Código del insumo (S)
-        $data[2] = $detail->IdFua;
+        $data[2] = $detail->Codigo;
 
         // 3. Correlativo del diagnóstico al que pertenece (S)
         $data[3] = $detail->NumeroDx;
