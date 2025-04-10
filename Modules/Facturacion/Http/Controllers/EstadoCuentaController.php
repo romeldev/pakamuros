@@ -21,32 +21,45 @@ class EstadoCuentaController extends Controller
 
     public function index(Request $request)
     {   
-        $tipoServicio       = $request->tipoServicio;
-        $IdPaciente         = $request->pacienteId;
-        if ($tipoServicio == 'CE') $IdTipoServicio = array(TipoServicio::CONSULTA_EXTERNA);
-        if ($tipoServicio == 'H') $IdTipoServicio = array(TipoServicio::HOSPITALIZACION);
-        if ($tipoServicio == 'E') $IdTipoServicio = array(TipoServicio::EMERGENCIA,TipoServicio::EMERGENCIA_OBS);
 
-        $data = Atencion::with(['cuenta:IdCuentaAtencion,IdEstado',
-                                'cuenta.estado:IdEstado,Descripcion',
-                                'tipoFinanciamiento:IdTipoFinanciamiento,Descripcion',
-                                'servicioIngreso:IdServicio,Nombre',
-                                'fuenteFinanciamiento:IdFuenteFinanciamiento,Descripcion',
-                                'paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroDocumento,NroHistoriaClinica,FechaNacimiento'])
-                                ->whereIn('IdTipoServicio',$IdTipoServicio)
-                                ->when($IdPaciente, function($q) use($IdPaciente){
-                                    $q->whereHas('paciente', function($q)use($IdPaciente){
-                                        $q->where('IdPaciente', $IdPaciente);
+        $data = Atencion::with(['Cuenta:IdCuentaAtencion,IdEstado',
+                                'Cuenta.Estado',
+                                'Estado',
+                                'TipoFinanciamiento:IdTipoFinanciamiento,Descripcion',
+                                'ServicioIngreso:IdServicio,Nombre',
+                                'FuenteFinanciamiento:IdFuenteFinanciamiento,Descripcion',
+                                'Paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroDocumento,NroHistoriaClinica,FechaNacimiento'])
+                                ->when($request->IdTipoServicio, function($q, $value){
+                                    $q->where('IdTipoServicio', $value);
+                                })
+                                ->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function ($query) use ($request) {
+                                    return $query->where('IdCuentaAtencion', $request->BuscarTexto);
+                                })
+                                ->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
+                                    return $query->whereHas('Paciente', function ($query) use ($request) {
+                                        return $query->where('NroDocumento', $request->BuscarTexto);
                                     });
                                 })
-                                ->when($request->fechaDesde, function($q, $value){
-                                    $q->whereDate('FechaIngreso', '>=', $value);
+                                ->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
+                                    return $query->whereHas('Paciente', function ($query) use ($request) {
+                                        return $query->where('NroHistoriaClinica', $request->BuscarTexto);
+                                    });
                                 })
-                                ->when($request->fechaHasta, function($q, $value){
-                                    $q->whereDate('FechaIngreso', '<=', $value);
+                                ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
+                                    return $query->whereHas('Paciente', function ($query) use ($request) {
+                                        $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
+                                        return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
+                                    });
+                                })
+                                ->when($request->FechaDesde, function($q, $value){
+                                    $q->where('FechaIngreso', '>=', $value);
+                                })
+                                ->when($request->FechaHasta, function($q, $value){
+                                    $q->where('FechaIngreso', '<=', $value);
                                 })
                                 ->orderBy('IdCuentaAtencion', 'desc')
                                 ->paginate($request->itemsPerPage);
+
         return EstadoCuentaResource::collection($data);
     }
 

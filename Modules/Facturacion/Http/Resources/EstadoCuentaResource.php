@@ -7,12 +7,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class EstadoCuentaResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return array
-     */
+
     public function toArray($request)
     {   
         return [
@@ -25,26 +20,24 @@ class EstadoCuentaResource extends JsonResource
             'HoraEgreso'        => $this->HoraEgreso,
 
             //paciente
-            'ApellidoPaterno'   => $this->paciente->ApellidoPaterno,
-            'ApellidoMaterno'   => $this->paciente->ApellidoMaterno,
-            'PrimerNombre'      => $this->paciente->PrimerNombre,
-            'SegundoNombre'     => $this->paciente->SegundoNombre,
+            'ApellidoPaterno'   => $this->Paciente->ApellidoPaterno,
+            'ApellidoMaterno'   => $this->Paciente->ApellidoMaterno,
+            'PrimerNombre'      => $this->Paciente->PrimerNombre,
+            'SegundoNombre'     => $this->Paciente->SegundoNombre,
             'ApeNombres'        => $this->Paciente->ApellidosNombres,
-            'NroDocumento'      => $this->paciente->NroDocumento,
-            'NroArchivo'        => $this->paciente->NroHistoriaClinica,
-            'FechaNacimiento'   => $this->paciente->FechaNacimiento ? Carbon::parse($this->paciente->FechaNacimiento)->format('d/m/Y') : '',
+            'NroDocumento'      => $this->Paciente->NroDocumento,
+            'NroArchivo'        => $this->Paciente->NroHistoriaClinica,
+            'FechaNacimiento'   => $this->Paciente->FechaNacimiento ? Carbon::parse($this->Paciente->FechaNacimiento)->format('d/m/Y') : '',
 
-            //cuenta
-            'CuentaEstado'  => $this->cuenta->estado->Descripcion,
+            'EstadoCuenta'  => $this->Cuenta->Estado,
+            'EstadoAtencion'=> $this->Estado,
 
             //tipo financiamiento == producto plan
-            'TipoFinanciamiento'    => $this->tipoFinanciamiento->Descripcion,
+            'TipoFinanciamiento'    => $this->TipoFinanciamiento->Descripcion,
 
-            //fuente financiamiento
-            'FuenteFinanciamiento'  => $this->fuenteFinanciamiento->Descripcion,
+            'FuenteFinanciamiento'  => $this->FuenteFinanciamiento->Descripcion,
 
-            // servicio ingreso
-            'ServicioIngreso'   => $this->servicioIngreso->Nombre,
+            'ServicioIngreso'   => $this->ServicioIngreso->Nombre,
 
         ];
     }
