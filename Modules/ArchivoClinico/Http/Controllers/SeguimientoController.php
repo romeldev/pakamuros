@@ -41,7 +41,17 @@ class SeguimientoController extends Controller
     public function getPaciente(Request $request){
 
         $data = Paciente::with(['datosAdicionales','tipoNumeracion'])
-                                ->when($request->PacienteId, function($q, $value){
+                                ->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
+                                    return $query->where('NroDocumento', $request->BuscarTexto);
+                                })
+                                ->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
+                                    return $query->where('NroHistoriaClinica', $request->BuscarTexto);
+                                })
+                                ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
+                                    $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
+                                    return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
+                                })
+                                /*->when($request->PacienteId, function($q, $value){
                                     $q->where('IdPaciente', $value);
                                 })
                                 ->when($request->NroHistoria, function($q, $value){
@@ -49,7 +59,7 @@ class SeguimientoController extends Controller
                                 })
                                 ->when($request->NroArchivo, function($q, $value){
                                     $q->where('NroHistoriaClinica', $value);
-                                })
+                                })*/
                                 ->whereIn('IdTipoNumeracion',[1,2,3])
                                 ->first();
 
