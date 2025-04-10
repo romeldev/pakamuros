@@ -229,11 +229,15 @@ export default {
 
         },
 
-
+        puedeModificar(){
+            return this.$canItem('EstadoCuenta', 'Modificar')
+        }
     },
 
     methods: {
         async accionCuenta(tipo){
+
+            if(!this.puedeModificar)return
 
             const message = this.messageAlert[tipo]
             this.$store.dispatch("SHOW_CONFIRM", {
@@ -265,6 +269,9 @@ export default {
         },
 
         accionCambiarFuente(){
+
+            if(!this.puedeModificar)return
+
             const message = 'Esta seguro de realizar el cambio de fuente de financiamiento?'
             this.$store.dispatch("SHOW_CONFIRM", {
                 title: "",
