@@ -17,33 +17,47 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row dense>
-                <!--v-col cols="12" sm="2">
+                <!-- BuscarTexto / BuscarPor -->
+                <v-col cols="12" sm="6" md="4" lg="4">
                     <v-text-field dense outlined
-                        type="number"
-                        placeholder="ID"
-                        label="ID"
-                        v-model="form.IdFuenteFinanciamiento"
-                        hide-details
+                        type="search" clearable
+                        label="Buscar Filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
                         @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col-->
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 150px;">
+                                <v-select dense outlined
+                                    :items="filtros"
+                                    label="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field>
+                </v-col>
+                
                 <v-col cols="12" sm="5" md="2">
                     <v-select dense outlined
                         clearable
-                        :items="tipoServicio"
+                        :items="_servicios"
                         label="Tipo Servicio"
-                        v-model="form.tipoServicio"
+                        v-model="form.IdTipoServicio"
                         hide-details
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="12" sm="7" md="3">
-                    <CBuscadorPaciente 
-                    @selected="selected"
-                    />
-                </v-col>
-                <v-col cols="12" sm="4" md="3">
-                    <v-text-field v-model="form.fechaDesde" type="date" clearable
+
+                <v-col cols="12" sm="4" md="2">
+                    <v-text-field v-model="form.FechaDesde" type="date" clearable
                         value-format="yyyy-MM-dd" 
                         format="dd/MM/yyyy" 
                         label="Fecha Ingreso Inicio" 
@@ -52,8 +66,8 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="10" sm="4" md="3">
-                    <v-text-field v-model="form.fechaHasta" type="date" clearable
+                <v-col cols="10" sm="4" md="2">
+                    <v-text-field v-model="form.FechaHasta" type="date" clearable
                         value-format="yyyy-MM-dd" 
                         format="dd/MM/yyyy" 
                         label="Fecha Fin" 
@@ -68,13 +82,26 @@
                 <v-col cols="12">
                     <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                         hide-default-footer :items-per-page="itemsPerPage" class="rounded elevation-2 mt-2 mb-2" density="compact">
+
+                        <template v-slot:[`item.EstadoCuenta`]="{ item }" >
+                            <v-chip x-small dark
+                                :color="item.EstadoCuenta.Color"
+                            >{{item.EstadoCuenta.Descripcion}}</v-chip>
+                        </template>
+
+                        <template v-slot:[`item.EstadoAtencion`]="{ item }" >
+                            <v-chip x-small dark
+                                :color="item.EstadoAtencion.Color"
+                            >{{item.EstadoAtencion.Descripcion}}</v-chip>
+                        </template>
+
                         <template v-slot:[`item.actions`]="{ item }">
                             <template>
-                                    <v-btn icon small @click="clickView(item.IdCuentaAtencion)">
-                                        <!--v-icon small>mdi-cog</v-icon-->
-                                        <v-icon size="24" color="success">mdi-eye</v-icon>
-                                    </v-btn>
-                                </template>
+                                <v-btn icon small @click="clickView(item.IdCuentaAtencion)">
+                                    <!--v-icon small>mdi-cog</v-icon-->
+                                    <v-icon size="24" color="success">mdi-eye</v-icon>
+                                </v-btn>
+                            </template>
 
                         </template>
 
@@ -93,8 +120,7 @@
     </v-card>
 </template>
 <script>
-import CBuscadorPaciente from '../../../../../../../resources/js/components/common/CBuscadorPaciente.vue';
-
+import { mapState } from 'vuex'
 export default {
     data() {
         return {
@@ -102,44 +128,41 @@ export default {
             title: "Estado de Cuenta",
             loading: false,
             form: new Form({
-                
-                pacienteId: null,
-                tipoServicio: 'H',
+                IdTipoServicio: null,
+                BuscarPor: 'NroCuenta',
+                BuscarTexto: null,
                
-                fechaDesde: Moment().format("YYYY-MM-DD"),
-                fechaHasta: Moment().format("YYYY-MM-DD"),       
+                FechaDesde: Moment().format("YYYY-MM-DD"),
+                FechaHasta: Moment().format("YYYY-MM-DD"),       
             }),
             meta: {
                 tipoFinanciador: [],       
                 tipoConcepto:[],
             },
 
+            filtros: [
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia Clínica', value: 'NroDocumento' },
+                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+                { text: 'Apellidos', value: 'ApellidosNombres' },
+            ],
+
             headers: [
                 { text: "N° Cuenta", value: "IdCuentaAtencion", align: "center" },
-                // { text: "Apellido Paterno", value: "ApellidoPaterno" },
-                // { text: "Apellido Materno", value: "ApellidoMaterno" },
-                // { text: "Primer Nombre", value: "PrimerNombre" },
+                { text: "Fecha Ingreso", value: "FechaIngreso", align: "center" },
                 { text: "Paciente", value: "ApeNombres" },
                 { text: "N° Archivo", value: "NroArchivo", align: "center" },
-                { text: "F. Financiamiento", value: "FuenteFinanciamiento", align: "center" },
-                { text: "Estado Plan", value: "CuentaEstado", align: "center" },
+                { text: "N° Historia Clínica", value: "NroDocumento", align: "center" },
+                { text: "Financiamiento", value: "FuenteFinanciamiento", align: "center" },
+                { text: "Estado Cuenta", value: "EstadoCuenta", align: "center" },
+                { text: 'Estado Atención', value: 'EstadoAtencion', align: 'center' },
+                
                 { text: "Consultorio Ingreso", value: "ServicioIngreso" },
-                // { text: "Producto Plan", value: "TipoFinanciamiento", align: "center" },
-                { text: "Fecha Ingreso", value: "FechaIngreso", align: "center" },
+                
                 { text: "Fecha Egreso", value: "FechaEgreso", align: "center" },
                 { text: "Fecha Nac", value: "FechaNacimiento", align: "center" },
                 { text: "Edad", value: "Edad", align: "center" },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
-            ],
-
-            tipoServicio: [
-            { text: "Hospitalizados", value: "H" },
-            { text: "Emergencia", value: "E" },
-            { text: "Consulta Externa", value: "CE" },
-            /*{ text: "PreVentas Servicios", value: "PVS" },
-            { text: "Exoneraciones en Farmacia", value: "EF" },
-            { text: "Pacientes Externos", value: "PE" },*/
-
             ],
 
             items: [],
@@ -152,41 +175,56 @@ export default {
     mounted() {
         this.getData()
     },
-  methods: {
-    selected(pacienteId){
-        this.form.pacienteId = pacienteId
-    },
-    clickView(cuenta=null) {
-        this.$emit('click:view', {cuenta})
-    },
 
-    async getData(resetPage=true) {
-        if(resetPage) this.page = 1
-        try {
+    computed: {
+        ...mapState({
+            tiposServicios: state => state.repo.maestras.tiposServicios,
+        }),
 
-            this.loading = true;
-            const params = {
-            ...this.form.data(),
-            page: this.page,
-            itemsPerPage: this.itemsPerPage,
-            };
-            const { data } = await this.form.get("/facturacion/estado-cuenta", {
-            params,
-            });
-            this.items = data.data;
-            this.totalItems = data.meta.total;        
-            this.pageCount = data.meta.last_page;
-        
-        } catch (error) {
-            this.$toast("error", error.message);
-        } finally {
-            this.loading = false;
-        }
+        _servicios() {
+            return this.tiposServicios.filter(servicio => [1,2,3].includes(servicio.IdTipoServicio))
+        },
+
     },
+    
+    methods: {
+        selected(pacienteId){
+            this.form.pacienteId = pacienteId
+        },
+        clickView(cuenta=null) {
+            this.$emit('click:view', {cuenta})
+        },
+
+        async getData(resetPage=true) {
+            if(resetPage) this.page = 1
+            try {
+
+                this.loading = true;
+                const params = {
+                ...this.form.data(),
+                page: this.page,
+                itemsPerPage: this.itemsPerPage,
+                };
+                const { data } = await this.form.get("/facturacion/estado-cuenta", {
+                params,
+                });
+                this.items = data.data;
+                this.totalItems = data.meta.total;        
+                this.pageCount = data.meta.last_page;
+            
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loading = false;
+            }
+        },
 
   },
 }
 
 </script>
 <style scoped>
+.input-prepend >>> .v-input__prepend-outer {
+    margin-top: 0px !important;
+}
 </style>
