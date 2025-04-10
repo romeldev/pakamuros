@@ -318,11 +318,6 @@ export default {
             this.atenciones = []
         },
 
-        onRowDblClick(item){
-            console.log(item)
-            
-        },
-
         viewHistoria(item){
             if(item.IdTipoServicio == 1){
                 window.open(`/externa/reportes/${item.IdAtencion}/formato`, '_blank')

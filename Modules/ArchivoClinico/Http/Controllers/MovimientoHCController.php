@@ -36,26 +36,30 @@ class MovimientoHCController extends Controller
                                             'empleadoTransporte:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
                                             'empleadoRecepcion:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres'
                                             ])
-                                    ->when($request->nroHistoria, function($q, $value){
-                                        $q->whereHas('paciente', function ($q) use ($value) {
-                                            $q->where('NroDocumento','=', $value);
+                                    ->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
+                                        return $query->whereHas('paciente', function ($query) use ($request) {
+                                            return $query->where('NroDocumento', $request->BuscarTexto);
                                         });
                                     })
-                                    ->when($request->nroArchivo, function($q, $value){
-                                        $q->whereHas('paciente', function ($q) use ($value) {
-                                            $q->where('NroHistoriaClinica','=', $value);
+                                    ->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
+                                        return $query->whereHas('paciente', function ($query) use ($request) {
+                                            return $query->where('NroHistoriaClinica', $request->BuscarTexto);
                                         });
                                     })
-                                    ->when($request->pacienteId, function($q, $value){
-                                        $q->where('IdPaciente','=', $value);
+                                    ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
+                                        return $query->whereHas('paciente', function ($query) use ($request) {
+                                            $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
+                                            return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
+                                        });
                                     })
-                                    ->when($request->desde, function($q, $value){
+                                    ->when($request->Desde, function($q, $value){
                                         $q->whereDate('FechaMovimiento', '>=', $value);
                                     })
-                                    ->when($request->hasta, function($q, $value){
+                                    ->when($request->Hasta, function($q, $value){
                                         $q->whereDate('FechaMovimiento', '<=', $value);
                                     })
-                                    ->orderByDesc('IdMovimiento')->paginate($request->itemsPerPage);
+                                    ->orderByDesc('IdMovimiento')
+                                    ->paginate($request->itemsPerPage);
 
        return MovimientoHCResource::collection($data);
     }
