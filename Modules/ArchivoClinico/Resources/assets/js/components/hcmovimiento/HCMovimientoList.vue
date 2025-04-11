@@ -173,8 +173,8 @@ export default {
         };
     },
     mounted() {
-    this.getData();
-  },
+        this.getData();
+    },
     methods: {
         clickCrud(action='create', item=null,) {
                 this.$emit('click:crud', {action, item})
@@ -221,7 +221,7 @@ export default {
 
 </script>
 <style scoped>
-.input-prepend >>> .v-input__prepend-outer {
-    margin-top: 0px !important;
-}
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 </style>

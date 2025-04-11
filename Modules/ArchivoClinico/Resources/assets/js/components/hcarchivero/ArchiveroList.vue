@@ -14,46 +14,41 @@
         </v-card-title>
         <v-card-text class="px-0 py-0">
             <v-row class="pa-3">
-                <v-col cols="12" sm="2">
+                <v-col cols="12" sm="8" md="5">
                     <v-text-field dense outlined
-                        type="number"
-                        placeholder="DNI"
-                        label="DNI"
-                        v-model="form.DNI"
-                        hide-details
+                        type="search" clearable
+                        label="Buscar filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
                         @keyup.enter="getData()"
-                    ></v-text-field>
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 200px;">
+                                <v-select dense outlined
+                                    :items="filtros"
+                                    label="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="3">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Apellido Paterno"
-                        label="Apellido Paterno"
-                        v-model="form.ApellidoPaterno"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
+                <v-col cols="2" sm="1" md="1" class="text-left">
+                    <v-btn fab small 
+                        class="primary" 
+                        @click="getData()"
+                    >
+                        <v-icon>mdi-magnify</v-icon>
+                    </v-btn>
                 </v-col>
-                <v-col cols="12" sm="3">
-                    <v-text-field  dense outlined
-                        clearable
-                        type="search"
-                        label="Apellido Materno"
-                        placeholder="Apellido Materno"
-                        v-model="form.ApellidoMaterno"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field >
-                </v-col>
-                <v-col cols="12" sm="3">
-                    <v-text-field dense outlined
-                        label="Nombres"
-                        clearable
-                        placeholder="Nombres"
-                        v-model="form.Nombres"
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
+
             </v-row>
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
@@ -96,13 +91,15 @@ export default {
             title: "Gestión Archivero",
             loading: false,
             form: new Form({
-                DNI: null,
-                ApellidoPaterno: null,
-                ApellidoMaterno: null,
-                Nombres: null,
+                BuscarPor: 'NroDocumento',
+                BuscarTexto: null,
             }),
+            filtros: [
+                { text: 'N° Documento', value: 'NroDocumento' },
+                { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+            ],
             headers: [
-                { text: "DNI", value: "empleado.DNI" },
+                { text: "Nro Documento", value: "empleado.DNI" },
                 { text: "Apellido Paterno", value: "empleado.ApellidoPaterno" },
                 { text: "Apellido Materno", value: "empleado.ApellidoMaterno" },
                 { text: "Nombres", value: "empleado.Nombres" },
@@ -117,36 +114,39 @@ export default {
         };
     },
     mounted() {
-    this.getData();
-  },
-  methods: {
-    clickCrud(action='create', item=null) {
+        this.getData();
+    },
+    methods: {
+
+        clickCrud(action='create', item=null) {
             this.$emit('click:crud', {action, item})
         },
-    async getData(resetPage=true) {
-        if(resetPage) this.page = 1
-     try {
-        this.loading = true;
-        this.form.clear();
-        const params = {
-          ...this.form.data(),
-          page: this.page,
-          itemsPerPage: this.itemsPerPage,
-        };
-        const { data } = await this.form.get("/archivoclinico/archivero-hc", {
-          params,
-        });
-        this.items = data.data;
-        this.totalItems = data.meta.total;        
-        this.pageCount = data.meta.last_page;
+
+        async getData(resetPage=true) {
+            if(resetPage) this.page = 1
+            try {
+                this.loading = true;
+                this.form.clear();
+                const params = {
+                ...this.form.data(),
+                page: this.page,
+                itemsPerPage: this.itemsPerPage,
+                };
+                const { data } = await this.form.get("/archivoclinico/archivero-hc", {
+                params,
+                });
+                this.items = data.data;
+                this.totalItems = data.meta.total;        
+                this.pageCount = data.meta.last_page;
+                
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loading = false;
+            }
+        },
         
-      } catch (error) {
-        this.$toast("error", error.message);
-      } finally {
-        this.loading = false;
-      }
-    },
-    updateItem({action, item}){
+        updateItem({action, item}){
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdEmpleado==item.IdEmpleado)
                 this.items.splice(index, 1, item)                                
@@ -161,9 +161,12 @@ export default {
             }
         },
    
-  },
+    },
 }
 
 </script>
 <style scoped>
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 </style>
