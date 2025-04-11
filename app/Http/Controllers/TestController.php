@@ -63,6 +63,13 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+        $atencionFull = Atencion::query()
+            ->where('IdTipoServicio', 1)
+            ->has('AtencionDiagnosticos', '>', 3)
+            ->has('RecetasFarm', '>', 2)
+            ->first();
+        dd($atencionFull->toArray());
+
 
         dd('crear relacion polimorfica de pacientes y sync_resource');
         $pacientes = Paciente::orderBy('IdPaciente', 'desc')->where('IdDocIdentidad', 1)->limit(20)->get();

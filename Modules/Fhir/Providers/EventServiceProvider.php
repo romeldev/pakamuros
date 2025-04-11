@@ -26,8 +26,8 @@ class EventServiceProvider extends ServiceProvider
     {
         parent::boot();
 
-        \Modules\Common\Models\Empleado::observe(\Modules\Fhir\Observers\EmpleadoObserver::class);
-        \App\SIGH\Models\Common\Paciente::observe(\Modules\Fhir\Observers\PacienteObserver::class);
+        // \Modules\Common\Models\Empleado::observe(\Modules\Fhir\Observers\EmpleadoObserver::class);
+        // \App\SIGH\Models\Common\Paciente::observe(\Modules\Fhir\Observers\PacienteObserver::class);
     }
 
     // public function shouldDiscoverEvents()
