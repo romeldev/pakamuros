@@ -30,6 +30,8 @@ Route::prefix('anatopatologia')->group(function() {
     ]);
     Route::post('/informes/{id}/revertirInforme', 'InformesController@revertirInforme');
     
+    Route::get('/reportes/solicitudes', 'ResultadosController@listInformes');
+    Route::get('excel/', 'ResultadosController@excel');
 
     Route::apiResource('subprocesos', 'SubprocesosController')->parameters([
         'subprocesos' => 'subproceso'

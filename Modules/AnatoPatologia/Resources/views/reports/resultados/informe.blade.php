@@ -249,6 +249,7 @@
                         &nbsp;<b>INTERPRETACIÓN:</b>
                     </td>
                 </tr>
+                @if ($informe->informeCervico->Negativo == 1)
                 <tr>
                     <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
                         &nbsp;<b>NEGATIVO PARA LESIÓN INTRAEPITELEAL O MALIGNIDAD:
@@ -258,6 +259,14 @@
                         </b>
                     </td>
                 </tr>
+                @else
+                <tr>
+                    <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
+                        &nbsp;{{ $informe->informeCervico->anormalidad->Descripcion }}
+                    </td>
+                </tr>
+                @endif
+                
                 @if (($informe->informeCervico && $informe->informeCervico->detalleOrganismos->count() > 0) || ($informe->informeCervico && $informe->informeCervico->detallesCambiosCel->count() > 0))
                     <tr>
                         <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
@@ -296,31 +305,20 @@
                             </td>
                         </tr>
                     @endfor
-                @else
+                @endif
+                @if ($informe->informeCervico->OtrosHallazgos != null)
                     <tr>
-                        <td colspan="2" style="vertical-align: middle; border: 1px solid black; padding-left: 5px" height="35px">
-                            No hay DATOS registrados.
+                        <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
+                            &nbsp;<b>OTROS HALLAZGOS:</b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
+                            &nbsp;{{ $informe->informeCervico->OtrosHallazgos }}
                         </td>
                     </tr>
                 @endif
-                <tr>
-                    <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
-                        &nbsp;<b>ANORMALIDADES DE CELULAS EPITELIALES:</b>@if ($informe->informeCervico->IdAnatoAnormalidades == 12) &nbsp;<b>(OTROS HALLAZGOS)</b> @endif
-                    </td>
-                </tr>
-                @if ($informe->informeCervico->IdAnatoAnormalidades != 12)
-                <tr>
-                    <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                        &nbsp;{{ $informe->informeCervico->anormalidad->Descripcion }}
-                    </td>
-                </tr>
-                @else
-                <tr>
-                    <td colspan="2" style="vertical-align: middle; border: 1px solid black;" height="40px">
-                        &nbsp;{{ $informe->informeCervico->OtrosHallazgos }}
-                    </td>
-                </tr>
-                @endif
+                
             @endif
         </table>
     @endif

@@ -2,7 +2,7 @@
     <v-dialog
         v-model="dialog"
         scrollable
-        width="900"
+        width="800"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -58,7 +58,7 @@
                     </v-col>
                     <!-- Servicio solciitdado -->
                     
-                    <v-col cols="12" sm="8" md="8" v-if="$canItem('ProcesarSolicitud', 'Consultar')">
+                    <v-col cols="12" sm="12" md="12" v-if="$canItem('ProcesarSolicitud', 'Consultar')">
                         <v-autocomplete dense outlined
                             :items="meta.solicitudCE"
                             label="Solicitud a Realizar"
@@ -66,9 +66,26 @@
                             hide-details="auto"
                             item-text="text"
                             item-value="value"
+                            background-color="red lighten-5"
                             :loading="loadingMeta"
                             :error="form.errors.has('IdProcedimiento')"
                             :error-messages="form.errors.get('IdProcedimiento')"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        ></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" sm="8" md="8" v-if="$canItem('ProcesarSolicitud', 'Consultar') && this.form.IdTipoSolicitud == 1">
+                        <v-autocomplete dense outlined
+                            :items="meta.biopsiapieza"
+                            label="Tipo Quirúrgica"
+                            v-model="form.IdBiopsiaPieza"
+                            hide-details="auto"
+                            item-text="text"
+                            item-value="value"
+                            background-color="red lighten-5"
+                            :loading="loadingMeta"
+                            :error="form.errors.has('IdBiopsiaPieza')"
+                            :error-messages="form.errors.get('IdBiopsiaPieza')"
                             :clearable="clearable"
                             :readonly="readonly"
                         ></v-autocomplete>
@@ -81,6 +98,7 @@
                             :prefix="baseCorrelativo"
                             v-model="numeroCorrelativo"
                             hide-details="auto"
+                            background-color="red lighten-4"
                             @input="correlativoCompleto"
                             :error="form.errors.has('Correlativo')"
                             :error-messages="form.errors.get('Correlativo')"
@@ -386,7 +404,7 @@
             </v-card-text>
 
             <v-card-actions>
-                <div style="width: 150px;" class="mr-1">
+                <div style="width: 150px;" class="mr-1" v-if="this.Atencion.IdServicioIngreso != 324">
                     <v-select
                         v-model="form.Estado"
                         :items="estados"
@@ -397,10 +415,22 @@
                         outlined  dense hide-details
                     ></v-select>
                 </div>
-
                 <!-- item-text="text" -->
                         <!-- item-value="value" -->
                 <span><v-icon :color="iconColor">mdi-circle</v-icon></span>
+                <div style="width: 280px;" class="ml-1" v-if="this.Atencion.IdServicioIngreso == 324">
+                    <v-autocomplete dense outlined
+                        :items="meta.medicos"
+                        label="P. de la Salud Solicitante"
+                        v-model="form.IdUsuario"
+                        hide-details="auto"
+                        :loading="loadingMeta"
+                        :error="form.errors.has('IdUsuario')"
+                        :error-messages="form.errors.get('IdUsuario')"
+                        :clearable="action =='create'"
+                        :readonly="action !='create'"
+                    ></v-autocomplete>
+                </div>
                 <v-spacer></v-spacer>
                 <v-btn color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
                     Crear
@@ -448,11 +478,13 @@ export default {
             form: new Form({
                 IdSolicitud: null,
                 IdAtencion: this.IdAtencion || null,
+                IdServicioIngreso: this.Atencion.IdServicioIngreso || null,
                 IdUsuario: null,
                 CodigoMuestra: null,
                 Correlativo: null,
                 IdTipoSolicitud: null,
                 IdProcedimiento: null,
+                IdBiopsiaPieza: null,
                 Cantidad: null,
                 IdDiagnostico: null,
                 IdTipoExamen: null,
@@ -482,6 +514,7 @@ export default {
                 tipoExamenes: [],
                 diagnosticosList: [],
                 solicitudCE: [],
+                biopsiapieza: [],
             },
 
             paciente: {},
