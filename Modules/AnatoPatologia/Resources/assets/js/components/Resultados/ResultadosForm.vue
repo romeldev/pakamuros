@@ -190,7 +190,6 @@
                                                             :error-messages="form.errors.get('detallesCervico.Negativo')"
                                                             :loading="loadingMeta"
                                                             :readonly="readonly"
-                                                            @change="clearAnormalidades"
                                                         ></v-checkbox>
                                                     </v-col>
                                                     <!-- <v-col cols="12" sm="12" md="12">

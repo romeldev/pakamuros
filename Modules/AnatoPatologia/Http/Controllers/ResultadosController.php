@@ -171,6 +171,13 @@ class ResultadosController extends Controller
                 'TipoPieza' => $item->solicitudes->IdTipoSolicitud == 1 
                             ? ($item->solicitudes->biopsiaPieza->Descripcion ?? null) 
                             : ($item->solicitudes->solicitudAnato->Descripcion ?? null),
+                'CIE10' => isset($item->informeMicro)
+                            ? $item->informeMicro->diagnosticosInf->pluck('Codigo')->implode(', ')
+                            : null,
+                
+                'Diagnostico' => isset($item->informeMicro)
+                            ? $item->informeMicro->diagnosticosInf->pluck('Descripcion')->implode(', ')
+                            : null,
             ];
         });
     

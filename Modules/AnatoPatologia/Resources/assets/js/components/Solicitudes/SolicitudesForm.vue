@@ -58,7 +58,7 @@
                     </v-col>
                     <!-- Servicio solciitdado -->
                     
-                    <v-col cols="12" sm="12" md="12" v-if="$canItem('ProcesarSolicitud', 'Consultar')">
+                    <v-col cols="12" sm="8" md="8" v-if="$canItem('ProcesarSolicitud', 'Consultar')">
                         <v-autocomplete dense outlined
                             :items="meta.solicitudCE"
                             label="Solicitud a Realizar"
@@ -70,22 +70,6 @@
                             :loading="loadingMeta"
                             :error="form.errors.has('IdProcedimiento')"
                             :error-messages="form.errors.get('IdProcedimiento')"
-                            :clearable="clearable"
-                            :readonly="readonly"
-                        ></v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" sm="8" md="8" v-if="$canItem('ProcesarSolicitud', 'Consultar') && this.form.IdTipoSolicitud == 1">
-                        <v-autocomplete dense outlined
-                            :items="meta.biopsiapieza"
-                            label="Tipo Quirúrgica"
-                            v-model="form.IdBiopsiaPieza"
-                            hide-details="auto"
-                            item-text="text"
-                            item-value="value"
-                            background-color="red lighten-5"
-                            :loading="loadingMeta"
-                            :error="form.errors.has('IdBiopsiaPieza')"
-                            :error-messages="form.errors.get('IdBiopsiaPieza')"
                             :clearable="clearable"
                             :readonly="readonly"
                         ></v-autocomplete>
@@ -105,6 +89,22 @@
                             :readonly="readonly || this.form.IdTipoSolicitud == null"
                             @keypress="onlyNumber($event)"
                         ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="12" md="12" v-if="$canItem('ProcesarSolicitud', 'Consultar') && this.form.IdTipoSolicitud == 1">
+                        <v-autocomplete dense outlined
+                            :items="meta.biopsiapieza"
+                            label="Tipo Quirúrgica"
+                            v-model="form.IdBiopsiaPieza"
+                            hide-details="auto"
+                            item-text="text"
+                            item-value="value"
+                            background-color="red lighten-5"
+                            :loading="loadingMeta"
+                            :error="form.errors.has('IdBiopsiaPieza')"
+                            :error-messages="form.errors.get('IdBiopsiaPieza')"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        ></v-autocomplete>
                     </v-col>
                     <v-col cols="12">
                         <v-alert dense v-if="$canItem('ProcesarSolicitud', 'Consultar')" type="error" outlined class="mt-n2">

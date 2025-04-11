@@ -42,6 +42,15 @@
         $usuarioSolicitante = $informe->solicitudes->usuario->ApellidosNombres;
         $usuarioInforme = $informe->usuarioFin->ApellidosNombres;
         $serv = $informe->solicitudes->atencionAnato->IdTipoServicio;
+        $consultorio = $informe->solicitudes->atencionAnato->IdServicioIngreso;
+        $datosAdicionales = $informe->solicitudes->atencionAnato->datosAdicionales;
+        $estabOrigen = null;
+
+        if ($datosAdicionales->IdEstablecimientoOrigen) {
+            $estabOrigen = $datosAdicionales->establecimientoOrigen->CodigoNombre;
+        } elseif ($datosAdicionales->IdEstablecimientoNoMinsaOrigen) {
+            $estabOrigen = $datosAdicionales->establecimientoNoMinsaOrigen->CodigoNombre;
+        }
         
         if ($serv != 1) {
             $servActual = $informe->solicitudes->atencionAnato->estanciaActual->servicio->Nombre;
@@ -100,22 +109,38 @@
             <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>N° HISTORIA CLÍNICA:</b>&nbsp;{{ $paciente->NumeroHistoria }}</td>
             <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>{{ strtoupper($tipoSeguro) }}:</b>&nbsp;{{ $codSeguro ?: 'S/N' }}</td>
         </tr>
-        <tr>
-            <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
-                &nbsp;<b>MÉDICO SOLICITANTE:</b>&nbsp;{{ $usuarioSolicitante }}
-            </td>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
-                &nbsp;<b>FECHA DE RECEPCIÓN:</b>&nbsp;{{ $fechaFormateada }}
-            </td>
-        </tr>
-        <tr>
-            <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
-                &nbsp;<b>MÉDICO EMITE INFORME:</b>&nbsp;{{ $usuarioInforme }}
-            </td>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
-                &nbsp;<b>PROCEDENCIA:</b>&nbsp;{{ $servActual }}
-            </td>
-        </tr>
+        @if ($consultorio != 324)
+            <tr>
+                <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>MÉDICO SOLICITANTE:</b>&nbsp;{{ $usuarioSolicitante }}
+                </td>
+                <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>FECHA DE RECEPCIÓN:</b>&nbsp;{{ $fechaFormateada }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>MÉDICO EMITE INFORME:</b>&nbsp;{{ $usuarioInforme }}
+                </td>
+                <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>PROCEDENCIA:</b>&nbsp;{{ $servActual }}
+                </td>
+            </tr>
+            @else
+            <tr>
+                <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>MÉDICO EMITE INFORME:</b>&nbsp;{{ $usuarioInforme }}
+                </td>
+                <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>FECHA DE RECEPCIÓN:</b>&nbsp;{{ $fechaFormateada }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="6" style="vertical-align: middle; border: 1px solid black;">
+                    &nbsp;<b>PROCEDENCIA:</b>&nbsp;{{ $estabOrigen }}
+                </td>
+            </tr>
+        @endif
     </table>
     <br>
     <table style="margin-bottom: 0px; border: 1px solid black; border-collapse: collapse; background-color: #d3b4fc;" width="100%">

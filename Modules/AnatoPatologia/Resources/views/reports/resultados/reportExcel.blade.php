@@ -21,6 +21,8 @@
                 <td style="border: 1px solid #000000; text-align: center; height: 35px; width: 12px; white-space: normal; word-wrap: break-word;">TIPO SOLICITUD</td>
                 <td style="border: 1px solid #000000; text-align: center; height: 35px; width: 30px; white-space: normal; word-wrap: break-word;">TIPO PIEZA</td>
                 <td style="border: 1px solid #000000; text-align: center; height: 35px; width: 10px; white-space: normal; word-wrap: break-word;">CANTIDAD</td>
+                <td style="border: 1px solid #000000; text-align: center; height: 35px; width: 10px; white-space: normal; word-wrap: break-word;">CIE 10</td>
+                <td style="border: 1px solid #000000; text-align: center; height: 35px; width: 50px; white-space: normal; word-wrap: break-word;">DIAGNÓSTICO</td>
                 <td style="border: 1px solid #000000; text-align: center; height: 35px; width: 35px; white-space: normal; word-wrap: break-word;">C. ORIGEN</td>
                 <td style="border: 1px solid #000000; text-align: center; height: 35px; width: 35px; white-space: normal; word-wrap: break-word;">P. DE LA SALUD</td>
             </tr>
@@ -34,6 +36,8 @@
                     <td style="border: 1px solid #000000; text-align: center; height: 30px; white-space: normal; word-wrap: break-word;">{{ $item['Solicitud'] }}</td>
                     <td style="border: 1px solid #000000; text-align: center; height: 30px; white-space: normal; word-wrap: break-word;">{{ $item['TipoPieza'] }}</td>
                     <td style="border: 1px solid #000000; text-align: center; height: 30px; white-space: normal; word-wrap: break-word;">{{ $item['Cantidad'] }}</td>
+                    <td style="border: 1px solid #000000; text-align: center; height: 30px; white-space: normal; word-wrap: break-word;">{{ $item['CIE10'] }}</td>
+                    <td style="border: 1px solid #000000;                     height: 30px; white-space: normal; word-wrap: break-word;">{{ $item['Diagnostico'] }}</td>
                     <td style="border: 1px solid #000000;                     height: 30px; white-space: normal; word-wrap: break-word;">{{ $item['ServicioOrigen'] }}</td>
                     <td style="border: 1px solid #000000;                     height: 30px; white-space: normal; word-wrap: break-word;">{{ $item['UsuarioFinaliza'] }}</td>
                 </tr>
