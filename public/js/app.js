@@ -396469,7 +396469,24 @@ var render = function render() {
           attrs: {
             small: ""
           }
-        }, [_vm._v("mdi-zip-box")])], 1), _vm._v(" "), _vm.$canItem("SisPaquetes", "Consultar") || _vm.$canItem("SisPaquetes", "Modificar") || _vm.$canItem("SisPaquetes", "Eliminar") ? _c("v-menu", {
+        }, [_vm._v("mdi-zip-box")])], 1), _vm._v(" "), _c("v-btn", {
+          attrs: {
+            small: "",
+            icon: "",
+            title: "Detalle",
+            color: "info",
+            loading: _vm.donwloading.includes(item.IdPaquete)
+          },
+          on: {
+            click: function click($event) {
+              return _vm.$refs.PackageInfo.open(item.IdPaquete);
+            }
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            small: ""
+          }
+        }, [_vm._v("mdi-information-outline")])], 1), _vm._v(" "), _vm.$canItem("SisPaquetes", "Consultar") || _vm.$canItem("SisPaquetes", "Modificar") || _vm.$canItem("SisPaquetes", "Eliminar") ? _c("v-menu", {
           attrs: {
             "offset-y": ""
           },

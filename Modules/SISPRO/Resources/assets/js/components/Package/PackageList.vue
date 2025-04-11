@@ -74,6 +74,14 @@
                             >
                                 <v-icon small>mdi-zip-box</v-icon>
                             </v-btn>
+                            <v-btn @click="$refs.PackageInfo.open(item.IdPaquete)" small
+                                icon
+                                title="Detalle"
+                                color="info"
+                                :loading="donwloading.includes(item.IdPaquete)"
+                            >
+                                <v-icon small>mdi-information-outline</v-icon>
+                            </v-btn>
 
                             <v-menu offset-y v-if="$canItem('SisPaquetes', 'Consultar') || $canItem('SisPaquetes', 'Modificar') || $canItem('SisPaquetes', 'Eliminar')">
                                 <template v-slot:activator="{ on, attrs }">
@@ -128,6 +136,7 @@
                 </v-col>
             </v-row>
         </v-card-text>
+
 
         <PackageInfo ref="PackageInfo" />
     </v-card>
