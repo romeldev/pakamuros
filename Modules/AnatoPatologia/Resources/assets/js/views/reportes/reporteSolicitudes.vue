@@ -175,6 +175,7 @@ export default {
                 { text: 'N° Archivo', value: 'NroArchivo', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Tipo Solicitud', value: 'nombreSolicitud', align: 'center', width: '280px' },
+                { text: 'Dx', value: 'Dx' },
                 { text: 'Consultorio Origen', value: 'ServicioOrigen'},
                 { text: 'Fecha Solicitud', value: 'FechaSolicitud', align: 'center', width: '110px' },
                 { text: 'Usuario Solicitud', value: 'UsuarioSolicitud' },
