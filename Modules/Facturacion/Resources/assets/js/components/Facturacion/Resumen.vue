@@ -134,7 +134,7 @@
                 </v-col>
                 <v-col cols="12" sm="6" md="12"> 
                   <v-autocomplete
-                    label="Nuevo Producto/Plan"
+                    label="Nuevo Tipo Financiamiento"
                     hide-details="auto"
                     dense
                     outlined
@@ -150,11 +150,11 @@
                         Cambia a otra "Fuente Financiamiento/IAFA"
                     </v-btn-->
                     <button type="button" 
-                        style="color: black; background-color: #ffb046" 
+                        style="color: #ffffff; background-color: #fb8c00" 
                         class="btn btn-warning"
                         :disabled="saving"
                         @click="accionCambiarFuente()"
-                    ><b>Cambia a otra "Fuente Financiamiento/IAFA"</b></button>
+                    >Cambia a otra "Fuente Financiamiento/IAFA"</button>
                 </v-col>
                 </v-row>
               </v-card-text>
@@ -229,11 +229,15 @@ export default {
 
         },
 
-
+        puedeModificar(){
+            return this.$canItem('EstadoCuenta', 'Modificar')
+        }
     },
 
     methods: {
         async accionCuenta(tipo){
+
+            if(!this.puedeModificar)return
 
             const message = this.messageAlert[tipo]
             this.$store.dispatch("SHOW_CONFIRM", {
@@ -265,6 +269,9 @@ export default {
         },
 
         accionCambiarFuente(){
+
+            if(!this.puedeModificar)return
+
             const message = 'Esta seguro de realizar el cambio de fuente de financiamiento?'
             this.$store.dispatch("SHOW_CONFIRM", {
                 title: "",
