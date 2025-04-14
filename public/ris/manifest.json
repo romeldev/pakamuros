@@ -1,6 +1,6 @@
 {
-  "name": "egui Template PWA",
-  "short_name": "egui-template-pwa",
+  "name": "Pakamuros visor PWA",
+  "short_name": "pkm-pwa",
   "icons": [
     {
       "src": "./assets/icon-256.png",
