@@ -111,6 +111,7 @@ export default {
             state.diagnosticos = value
             state.diagnosticosLoaded = true
         },
+ 
         //agregado
         SET_RECETAS_FARM: (state, value) => {
             state.recetasFarm = value
@@ -170,8 +171,15 @@ export default {
                     const RecetasFarm = atencion.RecetasFarm
                     delete atencion.RecetasFarm
 
-                    const diagnosticos = atencion.diagnosticos
+                    const diagnosticos = atencion.Diagnosticos
+                    // const datadiagnostico = atencion.diagnosticos[0].codigo;
                     delete atencion.diagnosticos
+
+                    const evoluciones = atencion.Evoluciones
+                    // const datadiagnostico = atencion.diagnosticos[0].codigo;
+                    delete atencion.evoluciones
+
+                    console.log('atencion==========>',atencion)
 
                     const reporteCirujano = programacion.ReporteCirujano
                     delete programacion.ReporteCirujano
@@ -184,9 +192,11 @@ export default {
                     commit('SET_REPORTE_ANESTESIOLOGO', reporteAnestesiologo)
                     commit('SET_REPORTE_CIRUJANO', reporteCirujano)
                     commit('SET_REPORTE_ENFERMERIA', reporteEnfermeria)
+                    commit('SET_EVOLUCIONES', evoluciones)
+                    // commit('SET_EVOLUCIONES', data.Evoluciones) 
                     commit('SET_DIAGNOSTICOS', diagnosticos)
                     commit('SET_PROGRAMACION', programacion)
-                    commit('SET_PROGRAMACION', programacion)
+                  //  commit('SET_PROGRAMACION', programacion)
                     commit('SET_DATA', atencion)
                     commit('SET_RECETAS_FARM', RecetasFarm)
                     resolve(data.data)

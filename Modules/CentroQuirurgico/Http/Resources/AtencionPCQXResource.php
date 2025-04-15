@@ -5,8 +5,9 @@ namespace Modules\CentroQuirurgico\Http\Resources;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Common\Http\Resources\RecetaFarmResource;
-use Modules\ArchivoClinico\Http\Resources\AtencionShowResource;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
+use Modules\Emergencia\Http\Resources\EvolucionInfoResource;
+use Modules\ArchivoClinico\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 
 
@@ -20,6 +21,8 @@ class AtencionPCQXResource extends JsonResource
      */
     public function toArray($request)
     {
+        $ultimaEstancia = $this->Estancias->sortByDesc('Secuencia')->first();
+
         return [
             // ATENCION
             'IdAtencion' => $this->IdAtencion,
@@ -44,6 +47,7 @@ class AtencionPCQXResource extends JsonResource
 
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
             'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm), //se agrego
+            'Evoluciones' => EvolucionInfoResource::collection($this->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
          //   'ReporteAnestesiologo' =>  ReporteAnestesiologoResource::collection($this->ReporteAnestesiologo), //se agrego
             
 
@@ -97,6 +101,8 @@ class AtencionPCQXResource extends JsonResource
 
     
             ],
+      
+            'IdEstancia' => optional($this->Estancias->sortByDesc('Secuencia')->first())->IdEstanciaHospitalaria,
 
 
             'Programacion' => new ProgramacionShowResource($this->ProgramacionCqx),

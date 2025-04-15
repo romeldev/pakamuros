@@ -25,11 +25,12 @@
                             <v-card-text>
                                 <v-row dense>
                                     <v-col cols="12 ">
-                                        <Recetas ref="Recetas" :readonly="readonly" :atencion="atencion"
+                                        <Recetas ref="Recetas" :form="form" :IdCuenta="atencion.IdCuenta" :readonly="readonly" :atencion="atencion"
                                             :diagnosticos="diagnosticos" :IdMedico="atencion.IdMedicoIngreso"
                                             :IdServicio="atencion.IdServicioIngreso" :items="recetasFarm"
-                                            :IdFarmacia="_IdFarmacia" />
-                                            <!-- :IdFarmacia="8" /> -->
+                                            :IdFarmacia="8"
+                                           />
+                                            <!--   :IdFarmacia="_IdFarmacia" /> -->
 
                                     </v-col>
                                 </v-row>
@@ -45,13 +46,19 @@
 <script>
 
 import { mapState, mapGetters } from 'vuex'
-//import Recetas from  '../../views/atencion/recetas.vue'
+import Recetas from  '../../views/atencion/recetas.vue'
 //import Recetas from '@moduleCE/components/Receta/Index.vue'
-import Recetas from '@moduleCommon/components/RecetaFarm/Index.vue'
+//import Recetas from '@moduleCommon/components/RecetaFarm/Index.vue'
 
 
 
 export default {
+    props: {
+    IdCuenta: {
+      type: [String, Number],
+      required: true,
+    },
+  },
     components: {
         Recetas,
    },
@@ -62,30 +69,21 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            apiResource: '/cqx/signos-vitales',
+           // apiResource: '/cqx/signos-vitales',
             estanciasX: [],
             pdfUrl: null,
             tabdos: 0,
             tabtres: 0,
             tab: 0, // Inicia en la primera pestaña
             isLoadingPdf: true,
+            readonly: false, // o true dependiendo de tu lógica
+            recetasFarm: [],  // se agrgo
+            IdFarmacia: null, 
 
             //  apiResource: '/enfermeria/signos-vitales',
             form: new Form({
-                IdSignoVital: null,
                 IdAtencion: null,
-                Temp: null,
-                Peso: null,
-                Talla: null,
-                Pulso: null,
-                Sato2: null,
-                Fc: null,
-                Fr: null,
-                PresionSistolica: null,
-                PresionDiastolica: null,
-                Fecha: null,
-                IdEstancia: null,
-                Pab: null,
+              
             }),
 
 
@@ -95,20 +93,11 @@ export default {
 
             ingreso: {},
 
-            PESO: 1,    //no
-            TALLA: 2,   //no
-            PS: 4,
-            PD: 5,
-            TEMP: 6,
-            FC: 7,
-            FR: 8,
-            PULSO: 9,
-            SAT: 10,
         }
     },
     mounted() {
-        this.mostrarGraficaSV()
-        this.obtenerSignosVitales()
+      
+       
 
     },
 
@@ -145,6 +134,7 @@ export default {
                 this.form.fill(itemTmp)
             }
         },
+        
 
         close() {
             this.form.clear()

@@ -36,15 +36,10 @@
                             v-model="filters.srv_origen_id" label="Consultorio Origen">
                         </v-autocomplete>
                     </v-col>
-                    <!-- <v-col cols="12" md="2">
-                        <v-autocomplete hide-details dense outlined clearable :items="tipo"
-                            v-model="filters.emergencia" label="Tipo">
-                        </v-autocomplete>
-                    </v-col> -->
+            
                     <v-col cols="12" md="2">
-                        <v-autocomplete hide-details dense outlined clearable :items="tipo" v-model="filters.emergencia"
-                            label="Tipo de Solicitud" @change="getData()" @keydown.enter="getData()">
-                        </v-autocomplete>
+                        <v-autocomplete hide-details dense outlined v-model="filters.emergencia" :items="tipo" label="Tipo de Solicitud"
+                            item-text="tipoSolicitud" item-value="tipoSolicitud" clearable></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio Qx" type="date" v-model="filters.fechaInicio" hide-details
@@ -204,6 +199,8 @@ export default {
         permissions: "CqxSalaOp",
         apiResource: "/cqx/sop/solicitud",
         headers: [],
+        tipo: [],
+
        // item: null, // guardar el item seleccionado, si es necesario
         filters: {
             fechaInicio: moment().format('YYYY-MM-DD'),
@@ -243,6 +240,7 @@ export default {
         }),
     },
     created() {
+        this.getTipos();
         if (this.inArray(this.medicos, this.userId, 'IdEmpleado')) {
             this.filters.user_id = this.userId;
         }
@@ -261,6 +259,19 @@ export default {
         ];
     },
     methods: {
+        async getTipos() {
+            try {
+                const params = {
+                    emergencia: this.filters.emergencia === 'EMERGENCIA' ? 1 :
+                        this.filters.emergencia === 'ELECTIVA' ? 0 : null
+                };
+                const response = await axios.get('/cqx/sop/solicitud/tiposolicitud', { params });
+                this.tipo = response.data.items;
+            } catch (error) {
+                console.error('Error al obtener los tipos de solicitud:', error);
+            }
+        },
+
         getData() {
             this.$refs.dataTable.getRecords();
         },
@@ -273,6 +284,7 @@ export default {
         },
         async updateStatus(item, newStatus) {
             this.$emit('click:crud', { action: newStatus === 1 ? 'programar' : 'denegar', item: item });
+            this.getData()
            
         },
         abrir(item) {
@@ -297,6 +309,8 @@ export default {
             if (index >= 0) {
                 let updatedItem = { ...item }
                 this.$refs.dataTable.records.splice(index, 1, updatedItem)
+                this.getData()
+
             }
             else this.$toast('error', 'No se encontró registro')
         }

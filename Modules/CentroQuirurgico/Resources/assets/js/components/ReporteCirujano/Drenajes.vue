@@ -7,12 +7,12 @@
 
             <v-spacer></v-spacer>
             <v-row align="center" class="d-flex">
-                <v-col cols="6" sm="7" class="d-flex justify-end align-center">
+                <v-col cols="6" sm="6" class="d-flex justify-end align-center">
                     <v-switch dense class="v-custom-switch" label="NO/SI" hide-details="auto"
                      v-model="switchActivo" style="max-width: 200px;"></v-switch>
                 </v-col>
-                <v-col cols="6" sm="5">
-                    <div style="width: 200px;">
+                <v-col cols="6" sm="6">
+                    <div >
                         <v-select dense outlined rounded :items="tiposDrenaje" placeholder="Buscar..."
                             hide-details="auto" append-icon="mdi-magnify" @change="handleBuscarServicio"
                             ref="selectTipoDrenaje" return-object  :disabled="!switchActivo"></v-select>

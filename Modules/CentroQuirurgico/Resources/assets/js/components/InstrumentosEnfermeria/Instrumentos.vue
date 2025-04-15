@@ -16,12 +16,6 @@
                         'input-invalid': form.errors.has(`${formKey}.${index}.Observaciones`)
                     }" :readonly="readonly" />
                 </template>
-                <!-- <template v-slot:[`item.Contenido`]="{ item }">
-                    <div v-html="getContenidoWithLineBreaks(item)"></div>
-                </template>
-                <template v-slot:[`item.CantidadPiezas`]="{ item }">
-                    <div v-html="getCantidadPiezasWithLineBreaks(item)"></div>
-                </template> -->
                 <template v-slot:[`item.Contenido`]="{ item }">
                     <div>
                         <div v-for="(line, index) in getContenidoWithLineBreaks(item)" :key="'contenido-' + index">

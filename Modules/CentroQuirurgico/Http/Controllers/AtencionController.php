@@ -40,7 +40,8 @@ class AtencionController extends Controller
     public function show($id)
     {
         $atencion = Atencion::where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
-         //   ->where('IdTipoServicio', TipoServicio::HOSPITALIZACION)
+         // ->where('IdTipoServicio', TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION)
+       // ->where('IdTipoServicio',TipoServicio::HOSPITALIZACION)
             ->has('ProgramacionCqx')
             ->findOrFail($id);
         return new AtencionPCQXResource($atencion);

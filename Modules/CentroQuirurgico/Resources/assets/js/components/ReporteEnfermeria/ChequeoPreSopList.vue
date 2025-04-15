@@ -74,6 +74,10 @@ export default {
         IdAtencion: { type: Number },
         Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
+        IdCuenta: {
+            type: [String, Number],
+            required: true,
+        },
     },
 
     components: {
@@ -156,19 +160,21 @@ export default {
         },
 
         async getData() {
-            console.log("get data" )
             try {
-                this.loading = true
-                const params = {}
-                const { data } = await this.form.get(this.apiResource, { params })
-                this.items = data.data
-                this.itemsLoaded = true
+                this.loading = true;
+                const { data } = await axios.get(this.apiResource, {
+                    params: { BuscarTexto: this.IdCuenta },
+                });
 
+                console.log('Datos de Anestesiologo:', data.data.ChequeoPreSop); // Verifica los datos
+
+                // Asigna directamente el array Anestesiologo
+                this.items = data.data.ChequeoPreSop || []; // 👈 Usa el array existente o uno vacío
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', error.message)
+                console.error('Error cargando datos:', error);
+                this.$toast('error', error.message);
             } finally {
-                this.loading = false
+                this.loading = false;
             }
         },
 

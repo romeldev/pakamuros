@@ -24,16 +24,47 @@ class ReporteCirujanoResource extends JsonResource
             'TieneMuestraQuirurgica' => $this->TieneMuestraQuirurgica,
             'SolicitudPatologica' => $this->SolicitudPatologica,
             'Observaciones' => $this->Observaciones,
+            'FechaApertura'=> $this->FechaApertura,
+            'Estado'=> $this->Estado,
             
-            'InicioAnestesia' => $this->Programacion->ReporteAnestesiologo->InicioAnestesia,
-            'FinAnestesia' => $this->Programacion->ReporteAnestesiologo->FinAnestesia,
-            'InicioCirugia' => $this->Programacion->ReporteAnestesiologo->InicioCirugia,
-            'FinCirugia' => $this->Programacion->ReporteAnestesiologo->FinCirugia,
+            // 'InicioAnestesia' => $this->Programacion->ReporteAnestesiologo->InicioAnestesia,
+            // 'FinAnestesia' => $this->Programacion->ReporteAnestesiologo->FinAnestesia,
+            // 'InicioCirugia' => $this->Programacion->ReporteAnestesiologo->InicioCirugia,
+            // 'FinCirugia' => $this->Programacion->ReporteAnestesiologo->FinCirugia,
 
-            'Cirujanos' => $this->Cirujanos->pluck('ApellidosNombres')->implode(', '),
-            'Anestesiologos' => $this->Anestesiologos->pluck('ApellidosNombres')->implode(', '),
-            'Enfermeras' => $this->Enfermeras->pluck('ApellidosNombres')->implode(', '),
-            'Tecnicos' => $this->Tecnicos->pluck('ApellidosNombres')->implode(', '),
+            // 'Cirujanos' => $this->Cirujanos->pluck('ApellidosNombres')->implode(', '),
+            'Cirujanos' => $this->Cirujanos->map(function ($cirujano) {
+                return [
+                    'ApellidosNombres' => $cirujano->ApellidosNombres,
+                    'Rol' => $cirujano->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
+                    'IdEmpleado' => $cirujano-> IdEmpleado, 
+                ];
+            })->toArray(),
+            'Enfermeras' => $this->Enfermeras->map(function ($enfermera) {
+                return [
+                    'ApellidoPaterno' => $enfermera->ApellidoPaterno,
+                    'Rol' => $enfermera->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
+                    'IdEmpleado' => $enfermera-> IdEmpleado, 
+                ];
+            })->toArray(),
+            'Tecnicos' => $this->Tecnicos->map(function ($tecnico) {
+                return [
+                    'ApellidoPaterno' => $tecnico->ApellidoPaterno,
+                    'Rol' => $tecnico->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
+                    'IdEmpleado' => $tecnico-> IdEmpleado, 
+                ];
+            })->toArray(),
+
+            'Anestesiologos' => $this->AnestesiologosReporte->map(function ($anestesio) {
+                return [
+                    'ApellidosNombres' => $anestesio->ApellidosNombres,
+                    'Rol' => $anestesio->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
+                    'IdEmpleado' => $anestesio-> IdEmpleado, 
+                ];
+            })->toArray(),
+            //'Anestesiologos' => $this->Anestesiologos->pluck('ApellidosNombres')->implode(', '),
+         //   'Enfermeras' => $this->Enfermeras->pluck('ApellidosNombres')->implode(', '),
+           // 'Tecnicos' => $this->Tecnicos->pluck('ApellidosNombres')->implode(', '),
 
             'Diagnosticos' => $this->ReporteCirujanoDiagnosticos->map(function($item) {
                 return [

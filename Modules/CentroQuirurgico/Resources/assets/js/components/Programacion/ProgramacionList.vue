@@ -179,8 +179,11 @@
                             </v-list-item>
                         </v-list>
                     </v-menu>
-                    <v-btn @click="goAtencion(item)" icon color="cqx" title="Entrar en la atencion"  v-if="!readMode"
+                    <!-- <v-btn @click="goAtencion(item)" icon color="cqx" title="Entrar en la atencion"  v-if="!readMode"
                     :disabled="String(item.IdResponsable) !== String($user().IdEmpleado)">
+                        <v-icon >mdi-play</v-icon>
+                    </v-btn> -->
+                    <v-btn @click="goAtencion(item)" icon color="cqx" title="Entrar en la atencion"  >
                         <v-icon >mdi-play</v-icon>
                     </v-btn>
                 </template>

@@ -82,14 +82,26 @@ class Programacion extends ModelBase
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    // public function reporteCirujano()
+    // {
+    //     return $this->hasOne(ReporteCirujano::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+    // }
     public function reporteCirujano()
     {
-        return $this->hasOne(ReporteCirujano::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+        return $this->hasMany(ReporteCirujano::class, 'IdProgramacion', 'IdProgramacion');
     }
 
+    // public function reporteAnestesiologo()
+    // {
+    //     return $this->hasOne(ReporteAnestesiologo::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+    // }
     public function reporteAnestesiologo()
     {
-        return $this->hasOne(ReporteAnestesiologo::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+        return $this->hasMany(ReporteAnestesiologo::class, 'IdProgramacion', 'IdProgramacion');
+    }
+    public function reporteChequePreSop()
+    {
+        return $this->hasMany(ReporteChequeoPreSop::class, 'IdProgramacion', 'IdProgramacion');
     }
     public function reporteEnfermeria()
     {

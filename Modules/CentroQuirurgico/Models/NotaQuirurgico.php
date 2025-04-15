@@ -108,6 +108,8 @@ class NotaQuirurgico extends ModelBase
     if (!$this->IdNota) {
         $this->IdAtencion = $request->IdAtencion;
 
+        /*
+
         // Verificar si el IdReporteAnestesiologo está presente en la petición
         if (!$request->IdReporteAnestesiologo) {
             // Intentamos encontrar un Reporte Anestesiológico basado en la atención
@@ -128,6 +130,12 @@ class NotaQuirurgico extends ModelBase
         } else {
             $this->IdReporteAnestesiologo = $request->IdReporteAnestesiologo;
         }
+
+        */
+
+
+        
+        $this->IdReporteAnestesiologo = isset($request->IdReporteAnestesiologo) ?  $request->IdReporteAnestesiologo : null;
 
         // Asignamos otros campos
         $this->IdResponsable = auth()->id();

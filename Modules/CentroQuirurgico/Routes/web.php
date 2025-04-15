@@ -29,6 +29,8 @@ Route::prefix('cqx')->group(function () {
             Route::get('print/{solicitud}', 'SOPSolicitudController@print');
             Route::put('solicitudes/{id}/estado', 'SOPSolicitudController@updateStatus');
             Route::post('motivo/{id}/agregar-motivo', 'SOPSolicitudController@agregarMotivo');
+            Route::get('tiposolicitud',  'SOPSolicitudController@tipo');
+
           //  Route::post('actualizar_motivo/{id}', 'SOPSolicitudController@updatemotivo');
         //  Route::post('/atenciones/{atencion}/agregar-motivo', 'SOPSolicitudController@agregarMotivo');
 
@@ -118,12 +120,24 @@ Route::prefix('cqx')->group(function () {
     Route::get('reporte-cirujano/{reporteCirujano}/report', 'ReporteCirujanoController@report');
     Route::get('reporte-cirujano/{reporteCirujano}/generate', 'ReporteCirujanoController@generate');
     Route::get('reporte-cirujano/{reporteCirujano}/documento', 'ReporteCirujanoController@documento');
+    Route::get('ultima-fecha', 'ReporteCirujanoController@ultimafecha');
+    Route::post('guardar-profesionalescirujanos', 'ReporteCirujanoController@profesionales');
+    Route::post('guardar-datoscirujano', 'ReporteCirujanoController@datosCirujano');
+
+    
+
 
     Route::apiResource('reporte-anestesiologo', 'ReporteAnestesiologoController')->parameters([
         'reporte-anestesiologo' => 'reporteAnestesiologo'
     ]);
+    
 
     Route::post('reporte-anestesiologo', 'ReporteAnestesiologoController@store');
+    Route::post('guardar-fechas', 'ReporteAnestesiologoController@guardarfechas');
+    Route::post('guardar-profesionales', 'ReporteAnestesiologoController@profesionales');
+    Route::post('guardar-datos', 'ReporteAnestesiologoController@datos');
+    Route::post('eliminar-profesional', 'ReporteAnestesiologoController@eliminarProfesional');
+
 
     Route::put('reporte-anestesiologo/{reporteAnestesiologo}', 'ReporteAnestesiologoController@update');
     Route::get('reporte-anestesiologo/{reporteAnestesiologo}/report', 'ReporteAnestesiologoController@report');
@@ -137,6 +151,9 @@ Route::prefix('cqx')->group(function () {
     Route::apiResource('/reportes-chequeos-pre-sop', 'ReporteChequeoPreSopController')->parameters([
         'reportes-chequeos-pre-sop' => 'reporteChequeoPreSop'
     ]);
+    Route::post('/guardar-detalle', 'ReporteChequeoPreSopController@guardarDetalleLVCS');//se agrego
+    Route::get('reporte-lvcs/{idReporte}/detalle/{tipoDetalle}', [ReporteChequeoPreSopController::class, 'getDetalleLVCS']);
+
 
     Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ReporteChequeoPreSopController::class, 'reporte']);
     Route::get('/search/insumos', 'ReporteChequeoPreSopController@insumos');
