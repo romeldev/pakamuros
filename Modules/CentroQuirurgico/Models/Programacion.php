@@ -6,6 +6,8 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\VEmpleado;
 use Modules\Common\Models\CatalogoEspecialidad;
+use Modules\Common\Models\Empleado as ModelsEmpleado;
+
 
 class Programacion extends ModelBase
 {
@@ -27,7 +29,8 @@ class Programacion extends ModelBase
         'TiempoHoras',
         'Observaciones',
         'Orden',
-        'RecibidoSolicitudSOP'
+        'RecibidoSolicitudSOP',
+        'IdResponsable'
     ];
 
     protected $casts = [
@@ -41,6 +44,7 @@ class Programacion extends ModelBase
         'IdSala' => 'integer',
         'Orden' => 'integer',
         'RecibidoSolicitudSOP' => 'integer',
+        'IdResponsable' => 'integer',
     ];
 
     public function getTiempoTextAttribute()
@@ -68,20 +72,36 @@ class Programacion extends ModelBase
     {
         return $this->belongsTo(SOPSolicitud::class, 'IdSolicitudSop', 'id')->withDefault();
     }
+    public function responsable()
+    {
+        return $this->belongsTo(ModelsEmpleado::class, 'IdResponsable', 'IdEmpleado')->withDefault();
+    }
 
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    // public function reporteCirujano()
+    // {
+    //     return $this->hasOne(ReporteCirujano::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+    // }
     public function reporteCirujano()
     {
-        return $this->hasOne(ReporteCirujano::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+        return $this->hasMany(ReporteCirujano::class, 'IdProgramacion', 'IdProgramacion');
     }
 
+    // public function reporteAnestesiologo()
+    // {
+    //     return $this->hasOne(ReporteAnestesiologo::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+    // }
     public function reporteAnestesiologo()
     {
-        return $this->hasOne(ReporteAnestesiologo::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+        return $this->hasMany(ReporteAnestesiologo::class, 'IdProgramacion', 'IdProgramacion');
+    }
+    public function reporteChequePreSop()
+    {
+        return $this->hasMany(ReporteChequeoPreSop::class, 'IdProgramacion', 'IdProgramacion');
     }
     public function reporteEnfermeria()
     {
@@ -172,6 +192,7 @@ class Programacion extends ModelBase
         $this->TiempoHoras = $request->TiempoHoras;
         $this->Observaciones = $request->Observaciones;
         $this->RecibidoSolicitudSOP = 1;
+        $this->IdResponsable = auth()->id();
         $this->save();
 
         $this->saveDiagnosticos($request->Diagnosticos);

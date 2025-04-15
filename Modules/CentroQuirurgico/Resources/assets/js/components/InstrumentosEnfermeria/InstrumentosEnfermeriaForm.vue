@@ -36,7 +36,7 @@
                     Generar
                 </v-btn>
                 <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving"
-                    :disabled="loadingForm">Actualizar</v-btn>
+                    :disabled="loadingForm">Modificar</v-btn>
                 <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
                     :disabled="loadingForm">Eliminar</v-btn>
 

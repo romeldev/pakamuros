@@ -26,20 +26,14 @@ class InstrumentoEnfermeriaController extends Controller
         return InstrumentoEnfermeriaResource::collection($data);
     }
 
-
-
     public function store(Request $request)
     {
-        // Crear el registro en la tabla principal
         $instrumento = InstrumentoEnfermeria::create([
             'IdProgramacion' => $request->IdProgramacion,
-            'FechaRegistro' => $request->FechaCreacion ?? now(), // Usar fecha actual si viene null
+            'FechaRegistro' => $request->FechaCreacion ?? now(),
         ]);
-
-
         if (is_array($request->Equipos) && count($request->Equipos) > 0) {
             foreach ($request->Equipos as $equipo) {
-                // Asegurarse de que 'CantidadPiezas', 'Contenido' e 'IdProcedencia' tienen el mismo número de elementos
                 $cantidadPiezas = $equipo['CantidadPiezas'] ?? [];
                 $contenido = $equipo['Contenido'] ?? [];
                 $count = count($cantidadPiezas);
@@ -49,8 +43,8 @@ class InstrumentoEnfermeriaController extends Controller
                             'IdInstrumentoEnfermeria' => $instrumento->IdInstrumentoEnfermeria,
                             'Procedencia' => $equipo['Descripcion'] ?? null,
                             'IdSetEquipoRopa' => $equipo['IdSetEquipoRopa'] ?? null,
-                            'Cantidad' => $cantidadPiezas[$i], // Guardar un valor individual para cada iteración
-                            'Contenido' => $contenido[$i], // Guardar un valor individual para cada iteración
+                            'Cantidad' => $cantidadPiezas[$i],
+                            'Contenido' => $contenido[$i],
                             'Nombre' => $equipo['Nombre'] ?? null,
                             'TotalPiezas' => $equipo['TotalPiezas'] ?? null,
                             'Observaciones' => $equipo['Observaciones'] ?? null,
@@ -65,7 +59,6 @@ class InstrumentoEnfermeriaController extends Controller
 
         if (is_array($request->Instrumentos) && count($request->Instrumentos) > 0) {
             foreach ($request->Instrumentos as $instrumentoData) {
-                // Asegurarse de que 'CantidadPiezas', 'Contenido' e 'IdProcedencia' tienen el mismo número de elementos
                 $cantidadPiezas = $instrumentoData['CantidadPiezas'] ?? [];
                 $contenido = $instrumentoData['Contenido'] ?? [];
                 $count = count($cantidadPiezas);
@@ -74,8 +67,8 @@ class InstrumentoEnfermeriaController extends Controller
                         SetMaterialesDetalles::create([
                             'IdInstrumentoEnfermeria' => $instrumento->IdInstrumentoEnfermeria,
                             'IdSetMateriales' => $instrumentoData['IdSetMateriales'] ?? null,
-                            'Cantidad' => $cantidadPiezas[$i], // Guardar un valor individual para cada iteración
-                            'Contenido' => $contenido[$i], // Guardar un valor individual para cada iteración
+                            'Cantidad' => $cantidadPiezas[$i],
+                            'Contenido' => $contenido[$i],
                             'Nombre' => $instrumentoData['Nombre'] ?? null,
                             'TotalPiezas' => $instrumentoData['TotalPiezas'] ?? null,
                             'Observaciones' => $instrumentoData['Observaciones'] ?? null,
@@ -89,7 +82,6 @@ class InstrumentoEnfermeriaController extends Controller
         }
         if (is_array($request->Insumos) && count($request->Insumos) > 0) {
             foreach ($request->Insumos as $insumoData) {
-                // Asegurarse de que 'CantidadPiezas', 'Contenido' e 'IdProcedencia' tienen el mismo número de elementos
                 $cantidadUsada = $insumoData['CantidadUsada'] ?? [];
                 $contenido = $insumoData['Contenido'] ?? [];
                 $count = count($cantidadUsada);
@@ -99,8 +91,8 @@ class InstrumentoEnfermeriaController extends Controller
                             'IdInstrumentoEnfermeria' => $instrumento->IdInstrumentoEnfermeria,
                             'IdReceta' => $insumoData['IdReceta'] ?? null,
                             'IdProgramacion' => $request->IdProgramacion,
-                            'CantidadUsada' => $cantidadUsada[$i], // Guardar un valor individual para cada iteración
-                            'Contenido' => $contenido[$i], // Guardar un valor individual para cada iteración
+                            'CantidadUsada' => $cantidadUsada[$i],
+                            'Contenido' => $contenido[$i],
                             'Observaciones' => $insumoData['Observaciones'] ?? null,
                             'FechaCreacion' => now(),
                         ]);
@@ -110,73 +102,85 @@ class InstrumentoEnfermeriaController extends Controller
                 }
             }
         }
-
-
-
-
-        // // Guardar Insumos
-        // if (is_array($request->Insumos) && count($request->Insumos) > 0) {
-        //     foreach ($request->Insumos as $insumo) {
-        //         AdmiMecEnfermeria::create([
-        //             'IdInstrumentoEnfermeria' => $instrumento->IdInstrumentoEnfermeria,
-        //             'IdProgramacion' => $request->IdProgramacion,
-        //             'IdReceta' => $insumo['IdReceta'] ?? null,
-        //             'CantidadUsada' => $insumo['Cantidad'] ?? null,
-        //             'Observaciones' => $insumo['Observaciones'] ?? null,
-        //             'FechaCreacion' => now(),
-        //         ]);
-        //     }
-        // }
-
-        // Responder con éxito
         return response()->json(['message' => 'Registro guardado con éxito'], 201);
     }
-
-
-    public function show(InstrumentoEnfermeria $instrumentoEnfermeria)
-    {
-        $instrumentoEnfermeria->load('detalle'); // Cargar detalles explícitamente
-        return new InstrumentoEnfermeriaResource($instrumentoEnfermeria);
-    }
- 
     public function update(Request $request, InstrumentoEnfermeria $instrumentoEnfermeria)
     {
         DB::connection()->beginTransaction();
         try {
-            // Actualizar los datos principales
+            // Actualiza los datos principales
             $instrumentoEnfermeria->update([
                 'IdProgramacion' => $request->IdProgramacion,
                 'FechaRegistro' => $request->FechaCreacion ?? now(),
             ]);
     
-            // Eliminar detalles anteriores
-            $instrumentoEnfermeria->detalle()->delete();
+            // Elimina detalles previos
+            $instrumentoEnfermeria->detalle()->delete();          // Materiales
+            $instrumentoEnfermeria->detalleSetRopa()->delete();   // Equipos
+            $instrumentoEnfermeria->detalleMedic()->delete();     // Insumos
     
-            // Insertar nuevos detalles (Equipos)
+            // === Insertar nuevos detalles: EQUIPOS (ropa) ===
             if (is_array($request->Equipos)) {
                 foreach ($request->Equipos as $equipo) {
-                    $instrumentoEnfermeria->detalle()->create([
-                        'IdProgramacion' => $request->IdProgramacion,
-                        'IdInstrumento' => $equipo['IdInstrumento'] ?? null,
-                        'IdTipoInstrumento' => $equipo['IdTipoInstrumento'] ?? null,
-                        'Cantidad' => $equipo['Cantidad'] ?? null,
-                        'Observaciones' => $equipo['Observaciones'] ?? null,
-                        'FechaCreacion' => now(),
-                    ]);
+                    $cantidadPiezas = is_array($equipo['CantidadPiezas'] ?? null) ? $equipo['CantidadPiezas'] : [];
+                    $contenido = is_array($equipo['Contenido'] ?? null) ? $equipo['Contenido'] : [];
+    
+                    if (count($contenido) === count($cantidadPiezas)) {
+                        for ($i = 0; $i < count($cantidadPiezas); $i++) {
+                            $instrumentoEnfermeria->detalleSetRopa()->create([
+                                'IdSetEquipoRopa' => $equipo['IdSetEquipoRopa'] ?? null,
+                                'Cantidad' => $cantidadPiezas[$i],
+                                'Contenido' => $contenido[$i],
+                                'Nombre' => $equipo['Nombre'] ?? null,
+                                'TotalPiezas' => $equipo['TotalPiezas'] ?? null,
+                                'Observaciones' => $equipo['Observaciones'] ?? null,
+                                'FechaCreacion' => now(),
+                            ]);
+                        }
+                    }
                 }
             }
     
-            // Insertar nuevos detalles (Instrumentos)
+            // === Insertar nuevos detalles: INSTRUMENTOS (materiales) ===
             if (is_array($request->Instrumentos)) {
                 foreach ($request->Instrumentos as $instrumentoData) {
-                    $instrumentoEnfermeria->detalle()->create([
-                        'IdProgramacion' => $request->IdProgramacion,
-                        'IdInstrumento' => $instrumentoData['IdInstrumento'] ?? null,
-                        'IdTipoInstrumento' => $instrumentoData['IdTipoInstrumento'] ?? null,
-                        'Cantidad' => $instrumentoData['Cantidad'] ?? null,
-                        'Observaciones' => $instrumentoData['Observaciones'] ?? null,
-                        'FechaCreacion' => now(),
-                    ]);
+                    $cantidadPiezas = is_array($instrumentoData['CantidadPiezas'] ?? null) ? $instrumentoData['CantidadPiezas'] : [];
+                    $contenido = is_array($instrumentoData['Contenido'] ?? null) ? $instrumentoData['Contenido'] : [];
+    
+                    if (count($contenido) === count($cantidadPiezas)) {
+                        for ($i = 0; $i < count($cantidadPiezas); $i++) {
+                            $instrumentoEnfermeria->detalle()->create([
+                                'IdSetMateriales' => $instrumentoData['IdSetMateriales'] ?? null,
+                                'Cantidad' => $cantidadPiezas[$i],
+                                'Contenido' => $contenido[$i],
+                                'Nombre' => $instrumentoData['Nombre'] ?? null,
+                                'TotalPiezas' => $instrumentoData['TotalPiezas'] ?? null,
+                                'Observaciones' => $instrumentoData['Observaciones'] ?? null,
+                                'FechaCreacion' => now(),
+                            ]);
+                        }
+                    }
+                }
+            }
+    
+            // === Insertar nuevos detalles: INSUMOS ===
+            if (is_array($request->Insumos)) {
+                foreach ($request->Insumos as $insumoData) {
+                    $cantidadUsada = is_array($insumoData['CantidadUsada'] ?? null) ? $insumoData['CantidadUsada'] : [];
+                    $contenido = is_array($insumoData['Contenido'] ?? null) ? $insumoData['Contenido'] : [];
+    
+                    if (count($contenido) === count($cantidadUsada)) {
+                        for ($i = 0; $i < count($cantidadUsada); $i++) {
+                            $instrumentoEnfermeria->detalleMedic()->create([
+                                'IdReceta' => $insumoData['IdReceta'] ?? null,
+                                'IdProgramacion' => $request->IdProgramacion,
+                                'CantidadUsada' => $cantidadUsada[$i],
+                                'Contenido' => $contenido[$i],
+                                'Observaciones' => $insumoData['Observaciones'] ?? null,
+                                'FechaCreacion' => now(),
+                            ]);
+                        }
+                    }
                 }
             }
     
@@ -187,20 +191,14 @@ class InstrumentoEnfermeriaController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
-    
 
-    // public function destroy(InstrumentoEnfermeria $instrumentoEnfermeria)
-    // {
-    //     DB::connection()->beginTransaction();
-    //     try {
-    //         $deleted = $instrumentoEnfermeria->deleteData();
-    //         DB::connection()->commit();
-    //         return response()->json(['deleted' => $deleted]);
-    //     } catch (\Exception $e) {
-    //         DB::connection()->rollBack();
-    //         return response()->json($e->getMessage(), 500);
-    //     }
-    // }
+    public function show(InstrumentoEnfermeria $instrumentoEnfermeria)
+    {
+        $instrumentoEnfermeria->load('detalle'); // Cargar detalles explícitamente
+        return new InstrumentoEnfermeriaResource($instrumentoEnfermeria);
+    }
+
+
     public function destroy(InstrumentoEnfermeria $instrumentoEnfermeria)
     {
         DB::connection()->beginTransaction();

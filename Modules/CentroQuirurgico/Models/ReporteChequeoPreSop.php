@@ -13,10 +13,8 @@ class ReporteChequeoPreSop extends Reporte
             $this->FechaCreacion = now()->format('Y');
             $this->IdUsuario = auth()->id();
         }
-
         $this->IdProgramacion = $request->IdProgramacion;
         $this->Tipo = $request->Tipo;
-       
         $this->Contenido = [
             'FechaRegistro' => $request->FechaRegistro,
             'DiagnosticosPreSop' => $request->DiagnosticosPreSop,

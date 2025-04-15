@@ -17,7 +17,7 @@ class CreateCqxInstrumentoEnfermeriaTable extends Migration
             $table->id('IdInstrumentoEnfermeria');
             $table->foreignId('IdAtencion')->nullable();
             $table->dateTime('FechaRegistro')->nullable();
-            
+
 
         });
     }
@@ -29,6 +29,6 @@ class CreateCqxInstrumentoEnfermeriaTable extends Migration
      */
     public function down()
     {
-        Schema::dropIFfExists('cqx_InstrumentoEnfermeria');
+        Schema::dropIfExists('cqx_InstrumentoEnfermeria');
     }
 }

@@ -1,8 +1,8 @@
 <template>
 
 
-    <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
+    <v-card class="elevation-0">
+        <!-- <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
@@ -12,11 +12,21 @@
                     <v-icon  left>mdi-plus</v-icon> Nuevo
                 </v-btn>
             </template>
-        </v-card-subtitle>
+        </v-card-subtitle> -->
+        <v-card-title>
+            <v-icon left color="refcon">{{ icon }}</v-icon>
+            <b>{{ title }}</b>
+            <v-btn small icon color="primary" class="ml-1" @click="clickCrud('create')">
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
+            <v-spacer></v-spacer>
+        </v-card-title>
+        <v-divider class="ma-0"></v-divider>
 
-        <v-card-text class="pa-0">
-            <v-data-table :headers="headers" dense :items="items" :items-per-page="5" density="compact" item-key="name"
-                class="elevation-1">
+
+        <v-card-text >
+            <v-data-table :headers="headers"  :items="items" disable-filtering disable-sort hide-default-footer 
+            :loading="loading"  class="elevation-2 rounded mb-2 mt-2">
                 <template v-slot:[`item.FechaApertura`]="{ item }">
 
                     {{ formatFecha(item.FechaApertura) }}
@@ -115,7 +125,7 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdNota' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
-                { text: 'Responsable', value: 'Usuario' },
+            //    { text: 'Responsable', value: 'Usuario' },
                // { text: 'Estado', value: 'Estado' },
               //  { text: 'Fecha Cierre', value: 'FechaCierre' },
               //  { text: 'Servicio', value: 'NombreServicio' },

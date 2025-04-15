@@ -19,13 +19,13 @@
 
                         <v-tabs-items v-model="tab" class="pa-3">
                             <v-tab-item>
-                                <CirugiaSeguraEntrada :form="form" @updateItems="updateItems" />
+                                <CirugiaSeguraEntrada :form="form" :action="action" @updateItems="updateItems" />
                             </v-tab-item>
                             <v-tab-item>
-                                <CirugiaSeguraPausa :form="form" @updateItems="updateItems" />
+                                <CirugiaSeguraPausa :form="form" :action="action"   @updateItems="updateItems" />
                             </v-tab-item>
                             <v-tab-item>
-                                <CirugiaSeguraSalida :form="form" @updateItems="updateItems" />
+                                <CirugiaSeguraSalida :form="form" :action="action"  @updateItems="updateItems"   @close="close" />
                             </v-tab-item>
                         </v-tabs-items>
                     </v-col>
@@ -33,18 +33,16 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer />
-                <v-btn text class="cqx" v-if="action == 'create'" @click="onSave()" :loading="saving">
+                <!-- <v-btn text class="cqx" v-if="action == 'create'" @click="onSave()" :loading="saving">
                     Guardar
                 </v-btn>
                 <v-btn text class="success" v-if="action == 'edit'" @click="onSave()" :loading="saving">
                     Modificar
                 </v-btn>
-           <!--      <v-btn text class="success" v-if="action == 'edit'" @click="onSubmit()" :loading="saving">
-                    Modificar
-                </v-btn> -->
+          
                 <v-btn text class="error" v-if="action == 'delete'" @click="onSubmit()" :loading="saving">
                     Eliminar
-                </v-btn>
+                </v-btn> -->
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -79,7 +77,6 @@ export default {
                 DiagnosticosPreSop: [],
                 CirugiasPropuestas: [],
                 Paciente: {},
-                Items: [] // Aquí se almacenan todas las respuestas
             }),
 
             tab: 0,
@@ -99,8 +96,8 @@ export default {
         async open({ action, id, atencion }) {
             this.dialog = true;
             this.action = action;
-
             if (action === 'create') {
+                console.log("formulario",this.form)
                 this.form.IdProgramacion = atencion.Programacion.IdProgramacion;
                 this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD\THH:mm');
                 this.form.Paciente = { ...atencion.Paciente };
@@ -136,8 +133,6 @@ export default {
             });
 
             console.log("✅ Items después de actualizar:", this.form.Items); // Depuración
-
-            // 🔴 Elimina las entradas individuales del `form` para evitar que se envíen duplicadas
             items.forEach(item => {
                 if (this.form[item.IdItem] !== undefined) {
                     delete this.form[item.IdItem];
@@ -166,12 +161,29 @@ export default {
             }
         },
 
+        // async onSave() {
+        //     this.form.IdProgramacion = this.programacion.IdProgramacion;
+        //     this.form.Tipo = 'LVCS';
+        //     try {
+        //         this.saving = true;
+        //         console.log("🚀 Payload a enviar:", this.form);
+        //         const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST');
+        //         const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdReporte}`;
+        //         const { data } = await this.form.submit(method, url);
+        //         this.$store.commit('cqx/atencion/SET_REPORTE_ENFERMERIA', data.data);
+
+        //         this.$toast('success', 'Reporte guardado correctamente');
+        //         this.$emit('submited', { action: this.action, item: data.data });
+        //         this.close();
+        //     } catch (error) {
+        //         console.error(" Error en onSave:", error);
+        //     } finally {
+        //         this.saving = false;
+        //     }
+        // },
         async onSave() {
-
-
             this.form.IdProgramacion = this.programacion.IdProgramacion;
             this.form.Tipo = 'LVCS';
-
             try {
                 this.saving = true;
                 console.log("🚀 Payload a enviar:", this.form);
@@ -180,8 +192,11 @@ export default {
                 const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdReporte}`;
 
                 const { data } = await this.form.submit(method, url);
-                this.$store.commit('cqx/atencion/SET_REPORTE_ENFERMERIA', data.data);
 
+                // ✅ Guardar el IdReporte para usarlo en los formularios hijos
+                localStorage.setItem('IdReporteLVCS', data.data.IdReporte);
+
+                this.$store.commit('cqx/atencion/SET_REPORTE_ENFERMERIA', data.data);
                 this.$toast('success', 'Reporte guardado correctamente');
                 this.$emit('submited', { action: this.action, item: data.data });
                 this.close();
@@ -190,7 +205,8 @@ export default {
             } finally {
                 this.saving = false;
             }
-        },
+        }
+
     }
 };
 </script>
