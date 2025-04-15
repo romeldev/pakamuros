@@ -14,11 +14,12 @@ class CreateCqxDetalleDosisTable extends Migration
      */
     public function up()
     {
+        Schema::dropIfExists('cqx_DetalleDosis');
         Schema::create('cqx_DetalleDosis', function (Blueprint $table) {
             $table->id('IdDetalleDOsis');
             $table->foreignId('IdReceta')->nullable();
             $table->foreignId('idRecetaDetalleUlima')->nullable();
-            $table->decimal('Dosis',11,2)->nullable();
+            $table->decimal('Dosis', 11, 2)->nullable();
             $table->date('FechaRegistro')->default(DB::raw('GETDATE()'));
             $table->Integer('Estado')->nullable()->default(1);
             $table->Integer('IdItem')->nullable()->default(1);
@@ -34,6 +35,6 @@ class CreateCqxDetalleDosisTable extends Migration
      */
     public function down()
     {
-        Schema::dropIFfExists('cqx_DetalleDosis');
+        Schema::dropIfExists('cqx_DetalleDosis');
     }
 }
