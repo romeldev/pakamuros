@@ -141,7 +141,8 @@ export default {
             this.dialog = true;
             if (action === 'denegar') {
                 this.form.id = item.id;  // Asignar el ID de la solicitud
-                this.form.MotivoDenegado = item.MotivoDenegado || '';  // Asignar el motivo si ya existe
+                this.form.MotivoDenegado = item.MotivoDenegado || '';  // Asignar el motivo si ya exist
+
                 console.log('Formulario abierto en modo de denegación con item:', item);
             }
         },
@@ -164,6 +165,7 @@ export default {
             this.form.clear()
             this.form.reset()
         },
+
         
         async onSave() {
             this.saving = true;  // Indicamos que estamos guardando
@@ -180,6 +182,7 @@ export default {
 
                 if (response.status === 200) {
                     console.log('Motivo de denegación guardado correctamente');
+
                     this.$emit('submited');  // Emitir el evento de que el formulario fue enviado
                     this.close();
                    // this.$refs.motivoDenegarRef?.close();  // Cerrar el formulario

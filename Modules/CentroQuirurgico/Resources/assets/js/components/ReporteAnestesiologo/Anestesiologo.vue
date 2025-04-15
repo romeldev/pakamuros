@@ -66,7 +66,7 @@ export default {
   props: {
       title: {
           type: String,
-          default: 'ANESTESIOLOGS'
+          default: 'ANESTESIOLOGO'
       },
 
       form: {
@@ -90,7 +90,7 @@ export default {
 
           headers: [
               { text: 'Nombre', value: 'ApellidosNombres' },
-              { text: 'Rol', value: 'Rol',  width: '100px' },
+              { text: 'Rol', value: 'Rol', width: 50 },
               { text: '', value: 'actions', width: 50 }
           ],
           tiposR: [
@@ -139,14 +139,49 @@ export default {
           })
       },
 
+    //   removeItem(item) {
+    //       const index = this.items.findIndex(x => x.IdEmpleado === item.IdEmpleado)
+    //       this.items.splice(index, 1)
+    //   },
       removeItem(item) {
-          const index = this.items.findIndex(x => x.IdEmpleado === item.IdEmpleado)
-          this.items.splice(index, 1)
-      },
+          console.log('Item:', item);  // Verifica que el objeto tiene la propiedad IdEmpleado
+          console.log('Items antes de eliminar:', this.items);  // Verifica la lista completa de items
+
+          const index = this.items.findIndex(x => x.IdEmpleado === item.IdEmpleado);
+          console.log('Índice encontrado:', index);  // Verifica el índice que se encuentra
+
+          if (index !== -1) {
+              this.items.splice(index, 1);
+              const data = {
+                  IdReporteAnestesiologo: this.form.IdReporteAnestesiologo, // Asegúrate de que este ID esté presente
+                  IdEmpleado: item.IdEmpleado, // El ID del anestesiologo que deseas eliminar
+                  Rol: item.Rol, // El ID del anestesiologo que deseas eliminar
+              };
+
+              console.log('Datos enviados al backend:', data);  // Verifica los datos que se enviarán
+
+              axios.post('/cqx/eliminar-profesional', data)
+                  .then(response => {
+                      this.$toast.success('Anestesiologo eliminado correctamente');
+                  })
+                  .catch(error => {
+                      this.$toast.error('Hubo un error al eliminar el anestesiologo');
+                      console.error(error);
+                  });
+          } else {
+              console.log('No se encontró el IdEmpleado en la lista.');
+          }
+      }
   }
 }
 </script>
 
-<style>
+<style scoped>
+    .input-cell {
+        /* width: 100% !important; */
+
+        background-color: #D7D7D7 !important;
+    }
+
 
 </style>

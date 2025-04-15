@@ -25,7 +25,8 @@ class DetalleDosis extends ModelBase {
         'Estado',
         'IdItem',
         'idRecetaDetalleUlima',
-        'IdVia'
+        'IdVia',
+        'HoraRegistro'
         
     ];
 

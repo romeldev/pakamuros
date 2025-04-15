@@ -18,6 +18,7 @@ class Reporte extends ModelBase
         'Contenido',
         'IdUsuario',
         'FechaCreacion',
+        'Estado'
     ];
 
     protected $casts = [
@@ -28,6 +29,10 @@ class Reporte extends ModelBase
     public function programacion()
     {
         return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');
+    }
+    public function detalleLVCS()
+    {
+        return $this->hasMany(ReporteDetalleLVCS::class, 'IdReporte', 'IdReporte');
     }
 
 }

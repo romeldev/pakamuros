@@ -5,8 +5,9 @@ namespace Modules\CentroQuirurgico\Http\Resources;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Common\Http\Resources\RecetaFarmResource;
-use Modules\ArchivoClinico\Http\Resources\AtencionShowResource;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
+use Modules\Emergencia\Http\Resources\EvolucionInfoResource;
+use Modules\ArchivoClinico\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 
 
@@ -20,6 +21,8 @@ class AtencionPCQXResource extends JsonResource
      */
     public function toArray($request)
     {
+        $ultimaEstancia = $this->Estancias->sortByDesc('Secuencia')->first();
+
         return [
             // ATENCION
             'IdAtencion' => $this->IdAtencion,
@@ -44,6 +47,7 @@ class AtencionPCQXResource extends JsonResource
 
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
             'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm), //se agrego
+            'Evoluciones' => EvolucionInfoResource::collection($this->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
          //   'ReporteAnestesiologo' =>  ReporteAnestesiologoResource::collection($this->ReporteAnestesiologo), //se agrego
             
 
@@ -58,8 +62,51 @@ class AtencionPCQXResource extends JsonResource
                 'Sexo' => $this->Paciente->Sexo->Descripcion,
                 'Telefono' => $this->Paciente->Telefono,
             ],
+            'ProgramacionCqx' => [
+                'IdProgramacion' => $this->ProgramacionCqx->IdProgramacion,
+                'Diagnosticos' => $this->ProgramacionCqx->ProgramacionDiagnosticos->map(function ($programacionDiagnostico) {
+                    return [
+                        'Codigo' => $programacionDiagnostico->Diagnostico->Codigo,
+                        'Descripcion' => $programacionDiagnostico->Diagnostico->Descripcion, 
+                    ];
+                }),
+
+                'Procedimientos' => $this->ProgramacionCqx->ProgramacionProcedimientos->map(function ($programacionProcedimiento) {
+                    return [
+                        'IdProducto' => $programacionProcedimiento->IdProducto,
+                        'Codigo' => $programacionProcedimiento->Procedimiento->Codigo,
+                        'Nombre' => $programacionProcedimiento->Procedimiento->Nombre,
+                        'IdDiagnostico' => $programacionProcedimiento->IdDiagnostico,
+                        'Tipo' => $programacionProcedimiento->Tipo,
+                    ];
+                }),
+        
+                'Cirujanos' => $this->ProgramacionCqx->ProgramacionProfesionales->where('Tipo', 'cirujano')->map(function($item) {
+                    return [
+                        'IdEmpleado' => $item->IdEmpleado,
+                        'ApellidosNombres' => $item->Profesional->ApellidosNombres,
+                    ];
+                })->toArray(),
+                'Anestesiologos' => $this->ProgramacionCqx->ProgramacionProfesionales->where('Tipo', 'anestesiologo')->map(function($item) {
+                    return [
+                        'IdEmpleado' => $item->IdEmpleado,
+                        'ApellidosNombres' => $item->Profesional->ApellidosNombres,
+                    ];
+                })->toArray(),
+                'Especialidad' => $this->ProgramacionCqx->Especialidad->Descripcion,
+                'TipoAnestesia' => $this->ProgramacionCqx->TipoAnestesia->Descripcion,
+                'Sala' => $this->ProgramacionCqx->Sala->Nombre,
+                'Tiempo' => $this->ProgramacionCqx->TiempoText,
+                'Observaciones' => $this->ProgramacionCqx->Observaciones,
+
+    
+            ],
+      
+            'IdEstancia' => optional($this->Estancias->sortByDesc('Secuencia')->first())->IdEstanciaHospitalaria,
+
 
             'Programacion' => new ProgramacionShowResource($this->ProgramacionCqx),
+
         ];
     }
 }

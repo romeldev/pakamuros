@@ -62,7 +62,6 @@
                     </v-textarea>
                 </v-col>
                 <v-col cols="12">
-
                 </v-col>
             </template>
             <template v-if="item.IdItem === 'entrada_9'">
@@ -77,16 +76,53 @@
                 </v-col>
             </template>
         </v-row>
+        
+        <v-row justify="end" class="mt-4">
+            <div class="d-flex justify-end">
+                <v-btn class="cqx" @click="onSave()" :loading="saving">Guardar</v-btn>
+            </div>
+        </v-row>
+        <v-card-actions>
+            <v-spacer></v-spacer>
+            <!-- <v-btn text class="cqx" @click="onSave()" :loading="saving">
+                <v-icon left>fa-lock-open</v-icon>
+                Guardar
+            </v-btn> -->
+            <!-- Botón guardar alineado a la derecha -->
+
+        </v-card-actions>
     </v-row>
 </template>
 
 <script>
+import { mapState } from 'vuex';
+
 export default {
     props: {
         form: {
             type: Object,
             required: true
+        },
+        action: {
+            type: String,
+            required: true
+        },
+        idprogramacion: {
+            type: Number,
+            required: true
         }
+    },
+    data() {
+        return {
+            apiResource: '/cqx/guardar-detalle',
+            saving: false,
+
+            form: new Form({
+                IdProgramacion: null,
+            }),
+
+        };
+
     },
     computed: {
         entradaItems() {
@@ -101,6 +137,18 @@ export default {
                 { IdItem: "entrada_8", Descripcion: "Dificultad en la vía respiratoria riesgo de aspiración?" },
                 { IdItem: "entrada_9", Descripcion: "Riesgo de pérdida de más de 500 ml de sangre (7/kg en niños) " },
             ];
+        },
+        ...mapState({
+            programacion: state => state.cqx.atencion.programacion
+        }),
+
+    },
+    // mounted() {
+    //     console.log("📌 IdProgramacion recibido:", this.form);
+    // },
+    async mounted() {
+        if (this.action === 'edit') {
+            await this.cargarDetalleLVCS();
         }
     },
     watch: {
@@ -112,6 +160,51 @@ export default {
         }
     },
     methods: {
+
+        async onSave() {
+            this.form.IdProgramacion = this.programacion.IdProgramacion;
+            this.form.Tipo = 'LVCS';
+            this.form.TipoDetalle = 'Entrada';
+            this.form.Items = this.generarItems();
+
+
+            try {
+                this.saving = true;
+                const method = 'POST';
+                const url = `${this.apiResource}`;
+
+                const { data } = await this.form.submit(method, url);
+
+                //  Guardar IdReporte del padre retornado
+                const idReporte = data.data.IdReporte;
+                if (idReporte) {
+                    localStorage.setItem('IdReporteLVCS', idReporte);
+                }
+
+                this.$store.commit('cqx/atencion/SET_REPORTE_ENFERMERIA', data.data);
+                this.$toast('success', 'Entrada guardada correctamente');
+                this.$emit('submited', { action: this.action, item: data.data });
+                this.close();
+            } catch (error) {
+                console.error(" Error en onSave:", error);
+            } finally {
+                this.saving = false;
+            }
+        },
+        async cargarDetalleLVCS() {
+            const idReporte = localStorage.getItem('IdReporteLVCS'); // O desde Vuex si lo guardaste ahí
+            const tipo = 'Entrada'; // o 'Pausa', 'Salida' según el componente
+
+            try {
+                const { data } = await axios.get(`/cqx/reporte-lvcs/${idReporte}/detalle/${tipo}`);
+
+                // Guardar datos en el form
+                this.updateLocalForm(data.data.Contenido);
+            } catch (error) {
+                console.error(" No se pudo cargar el detalle LVCS:", error);
+                this.$toast('error', 'No se pudo cargar la información para editar.');
+            }
+        },
 
         updateLocalForm(newForm) {
             this.entradaItems.forEach(item => {
@@ -157,14 +250,40 @@ export default {
                 items.push({
                     IdItem: obs.IdItem,
                     Descripcion: obs.Descripcion,
-                    Respuesta: obs.Valor && obs.Valor.trim() !== "" ? obs.Valor : "NO",
+                    Respuesta: obs.Valor && obs.Valor.trim() !== "" ? obs.Valor : "",
                     Original: 1
                 });
             });
 
             console.log("🚀 Items enviados desde Entrada:", items); // Depuración
-            this.$emit('updateItems', items);
-        }
+            // this.$emit('updateItems', items);
+        },
+        generarItems() {
+            const items = this.entradaItems.map(item => ({
+                IdItem: item.IdItem,
+                Descripcion: item.Descripcion,
+                Respuesta: this.form[item.IdItem] || "NO",
+                Original: 1
+            }));
+
+            const observaciones = [
+                { IdItem: "entrada_observaciones", Descripcion: "Observaciones (Consentimiento informado)", Valor: this.form.entrada_observaciones },
+                { IdItem: "entrada_observaciones_2", Descripcion: "Observaciones (Oximetro colocado)", Valor: this.form.entrada_observaciones_2 },
+                { IdItem: "entrada_observaciones_3", Descripcion: "Observaciones (Alergias)", Valor: this.form.entrada_observaciones_3 },
+                { IdItem: "entrada_observaciones_4", Descripcion: "Observaciones (Pérdida de sangre)", Valor: this.form.entrada_observaciones_4 }
+            ];
+
+            observaciones.forEach(obs => {
+                items.push({
+                    IdItem: obs.IdItem,
+                    Descripcion: obs.Descripcion,
+                    Respuesta: obs.Valor?.trim() || "",
+                    Original: 1
+                });
+            });
+
+            return items;
+        },
 
     }
 }

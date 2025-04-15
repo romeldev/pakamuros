@@ -16,14 +16,15 @@ class CreateCqxSetMaterialesDetallesTable extends Migration
         Schema::create('cqx_SetMaterialesDetalles', function (Blueprint $table) {
             $table->id('IdSetMaterialesDetalles');
             $table->foreignId('IdSetMateriales');
-            $table->foreignId('IdInstrumento');
-            $table->foreignId('IdTipoInstrumento');
             $table->Integer('Cantidad')->nullable();
             $table->string('Contenido')->nullable();
             $table->string('Observaciones')->nullable();
             $table->string('Nombre')->nullable();
             $table->Integer('TotalPiezas')->nullable();
             $table->dateTime('FechaCreacion')->nullable();
+            $table->foreignId('IdInstrumentoEnfermeria')->nullable();
+            //$table->foreignId('IdInstrumento');
+          //  $table->foreignId('IdTipoInstrumento');
 
         });
     }
