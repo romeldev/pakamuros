@@ -347,7 +347,7 @@ export default {
 
     methods: {
         async obtenerUltimaFecha() {
-            console.log('Obteniendo última fecha...');
+         //   console.log('Obteniendo última fecha...');
 
             try {
                 const response = await axios.get('/cqx/ultima-fecha');
@@ -376,7 +376,7 @@ export default {
                     this.form.InicioCirugia = itemTmp.InicioCirugia;
                     this.form.FinCirugia = itemTmp.FinCirugia;
 
-                    console.log('Fechas asignadas:', itemTmp);
+                   // console.log('Fechas asignadas:', itemTmp);
                 } else {
                     this.$toast.error('No se encontró registro válido');
                 }
@@ -390,7 +390,7 @@ export default {
 
         getdatafechas() {
             const datosGuardados = localStorage.getItem('datosCirugia');
-            console.log('Datos recuperados:', datosGuardados);
+           // console.log('Datos recuperados:', datosGuardados);
             if (datosGuardados) {
                 const datos = JSON.parse(datosGuardados);
                 this.form.InicioAnestesia = datos.InicioAnestesia;
@@ -444,7 +444,7 @@ export default {
             if (!this.loadedMeta) this.getMeta()
 
 
-            console.log('action', action)
+          //  console.log('action', action)
 
             if (action === 'create') {
                 // this.form.IdAtencion = item.IdAtencion
@@ -452,7 +452,7 @@ export default {
 
             } else {
                 const itemTmp = JSON.parse(JSON.stringify(item))
-                console.log("Datos del item a editar:", itemTmp)
+               // console.log("Datos del item a editar:", itemTmp)
                 itemTmp.InicioAnestesia = this.$moment(itemTmp.InicioAnestesia).format('YYYY-MM-DDTHH:mm')
                 itemTmp.FinAnestesia = this.$moment(itemTmp.FinAnestesia).format('YYYY-MM-DDTHH:mm')
                 itemTmp.InicioCirugia = this.$moment(itemTmp.InicioCirugia).format('YYYY-MM-DDTHH:mm')

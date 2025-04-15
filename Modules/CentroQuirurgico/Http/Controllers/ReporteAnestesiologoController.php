@@ -27,63 +27,6 @@ use Modules\CentroQuirurgico\Http\Resources\ProgramacionAnestesiolgoResource;
 class ReporteAnestesiologoController extends Controller
 {
 
-    // public function index(Request $request)
-    // {
-    //     if (!$request->has('BuscarTexto')) {
-    //         return response()->json(['error' => 'El número de atención es requerido'], 400);
-    //     }
-    //     //  Busca la programación que tiene ese número de atención
-    //     $data = Programacion::where('IdAtencion', $request->BuscarTexto)
-    //         ->with('Especialidad', 'Diagnosticos', 'Procedimientos', 'Atencion.Estancias.Servicio') // Carga la relación Especialidad
-    //         ->get();
-
-    //     //  Verifica qué datos está devolviendo antes de enviar la respuesta
-    //     if ($data->isEmpty()) {
-    //         return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
-    //     }
-    //     return response()->json($data);
-    // }
-
-
-
-    // public function index(Request $request)
-    // {
-    //     if (!$request->has('BuscarTexto')) {
-    //         return response()->json(['error' => 'El ID de atención es requerido'], 400);
-    //     }
-    //     $data = ReporteAnestesiologo::whereHas('Programacion', function ($query) use ($request) {
-    //         $query->where('IdAtencion', $request->BuscarTexto);
-    //     })
-    //     ->with('Programacion')  
-    //     ->get();
-    //     if ($data->isEmpty()) {
-    //         return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
-    //     }
-    //     return ReporteAnestesiologoResource::collection($data);
-    // }
-    //     public function index(Request $request)
-    // {
-    //     if (!$request->has('BuscarTexto')) {
-    //         return response()->json(['error' => 'El ID de atención es requerido'], 400);
-    //     }
-
-    //     // 1. Primero busca la Programación relacionada al IdAtencion
-    //     $programacion = Programacion::where('IdAtencion', $request->BuscarTexto)->first();
-
-    //     if (!$programacion) {
-    //         return response()->json(['error' => 'No se encontró la programación para esa atención'], 404);
-    //     }
-
-    //     // 2. Busca el ReporteAnestesiologo relacionado (si existe)
-    //     $reporteAnestesiologo = ReporteAnestesiologo::where('IdProgramacion', $programacion->IdProgramacion)
-    //         ->first();
-
-    //     // 3. Devuelve una respuesta estructurada con ambos datos
-    //     return response()->json([
-    //         'programacion' => $programacion,
-    //         'reporte_anestesiologo' => $reporteAnestesiologo,
-    //     ]);
-    // }
     public function index(Request $request)
     {
         if (!$request->has('BuscarTexto')) {
@@ -102,11 +45,6 @@ class ReporteAnestesiologoController extends Controller
         // Retorna usando un Resource (ej: ProgramacionResource)
         return new ProgramacionAnestesiolgoResource($programacion);
     }
-
-
-
-
-
 
     public function store(ReporteAnestesiologoRequest $request)
     {
@@ -176,7 +114,6 @@ class ReporteAnestesiologoController extends Controller
         //dd($reporteAnestesiologo->notasQuirurgicas);
         $view = view('centroquirurgico::reports.reporte-anestesiologo', compact('reporteAnestesiologo'))->render();
         if ($request->format == 'html') return $view;
-
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
         $pdf->setOption('margin-left', '15mm');
@@ -189,25 +126,14 @@ class ReporteAnestesiologoController extends Controller
         return $pdf->inline();
     }
 
-
-
-
-
-
     public function obtenerSignosVitales(Request $request)
     {
-
         $atencion = Atencion::find($request->IdAtencion);
-        $estancia = Estancia::find($request->IdEstancia); // agregado
-
-
-
+        $estancia = Estancia::find($request->IdEstancia); 
         $signos_vitales = DB::table('cqx_signos_vitales')
             ->where('IdAtencion', $request->IdAtencion)
             ->orderBy('FechaCreacion', 'Desc')
             ->first();
-
-
 
         return response()->json([
             'atencion' => $atencion,
@@ -215,7 +141,6 @@ class ReporteAnestesiologoController extends Controller
             'signos_vitales' => $signos_vitales
         ]);
     }
-
 
 
     public function graficaSv(Request $request)
@@ -229,7 +154,6 @@ class ReporteAnestesiologoController extends Controller
         if (!$hojaGrafica || !$atencion || !$estancia) {
             return response()->json(['error' => 'Datos incompletos: hoja, atención o estancia no encontrados.'], 404);
         }
-    
 
         $recetaGeneralId = DB::table('cqx_RecetasGeneral')
             ->where('IdAtencion', $request->IdAtencion)
@@ -242,16 +166,9 @@ class ReporteAnestesiologoController extends Controller
             return response()->json(['mensaje' => 'No hay registro de monitoreo (Signos vitales y Medicamentos).'], 404);
         }
 
-
         // Cargar el modelo RecetaGeneral usando Route Model Binding
         $recetaData = RecetaGeneral::with('cabecerasReceta.detalles.detallesDosis', 'cabecerasReceta.detalles.detallesDosis.item')
             ->where('IdAtencion', $request->IdAtencion)->get();
-
-
-        // Convertir a Resource igual que en show()
-
-        // Para verificar si los datos se cargaron correctamente
-        // dd($recetaData);
 
         $hojas = $hojaGrafica->calDatosPorHoja($request->IdEstancia);
 
@@ -259,7 +176,7 @@ class ReporteAnestesiologoController extends Controller
             return response()->json(['error' => 'No hay datos de signos vitales para esta estancia.'], 404);
         }
 
-       // dd($hojas);
+        // dd($hojas);
 
         $views = [];
         foreach ($hojas as $nroHoja => $datosPorHoja) {
@@ -271,7 +188,7 @@ class ReporteAnestesiologoController extends Controller
                 'datasets' => $datasets,
                 'atencion' => $atencion,
                 'estancia' => $estancia,
-                'recetaData' => $recetaData, // Pasamos el Resource convertido a array al Blade
+                'recetaData' => $recetaData, 
             ])->render();
         }
 
@@ -350,7 +267,7 @@ class ReporteAnestesiologoController extends Controller
                     }
                     return [];
                 })->toArray();
-                    $reporteAnestesiologo->Profesionales()->syncWithoutDetaching($detalles);
+                $reporteAnestesiologo->Profesionales()->syncWithoutDetaching($detalles);
             }
             DB::commit();
             $reporteAnestesiologo->load(['AnestesiologoProfesionales.Profesional']);
@@ -362,7 +279,7 @@ class ReporteAnestesiologoController extends Controller
     }
     public function eliminarProfesional(Request $request)
     {
-       // dd($request->all()); // Esto debería mostrar tanto "IdReporteAnestesiologo" como "IdEmpleado"
+        // dd($request->all()); // Esto debería mostrar tanto "IdReporteAnestesiologo" como "IdEmpleado"
         DB::beginTransaction();
         try {
             $reporteAnestesiologo = ReporteAnestesiologo::where('IdReporteAnestesiologo', $request->IdReporteAnestesiologo)->first();
@@ -381,5 +298,4 @@ class ReporteAnestesiologoController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
-    
 }

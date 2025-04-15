@@ -341,7 +341,7 @@ export default {
 
         async obtengoNombreServicio(id) {
             try {
-                console.log('Solicitando nombre del servicio para ID:', id);
+               // console.log('Solicitando nombre del servicio para ID:', id);
                 const response = await axios.get(`/enfermeria/get_nombre_servicio/${id}`);
                 console.log('Respuesta del servidor:', response.data);
 

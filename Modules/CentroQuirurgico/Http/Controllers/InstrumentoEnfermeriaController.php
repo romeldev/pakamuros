@@ -26,8 +26,6 @@ class InstrumentoEnfermeriaController extends Controller
         return InstrumentoEnfermeriaResource::collection($data);
     }
 
-
-
     public function store(Request $request)
     {
         $instrumento = InstrumentoEnfermeria::create([
@@ -193,9 +191,6 @@ class InstrumentoEnfermeriaController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
-    
-
-
 
     public function show(InstrumentoEnfermeria $instrumentoEnfermeria)
     {
@@ -203,71 +198,7 @@ class InstrumentoEnfermeriaController extends Controller
         return new InstrumentoEnfermeriaResource($instrumentoEnfermeria);
     }
 
-    // public function update(Request $request, InstrumentoEnfermeria $instrumentoEnfermeria)
-    // {
-    //     DB::connection()->beginTransaction();
-    //     try {
-    //         // Actualizar los datos principales
-    //         $instrumentoEnfermeria->update([
-    //             'IdProgramacion' => $request->IdProgramacion,
-    //             'FechaRegistro' => $request->FechaCreacion ?? now(),
-    //         ]);
 
-    //         // Eliminar detalles anteriores
-    //         $instrumentoEnfermeria->detalle()->delete();
-
-    //         // Insertar nuevos detalles (Equipos)
-    //         if (is_array($request->Equipos)) {
-    //             foreach ($request->Equipos as $equipo) {
-    //                 $instrumentoEnfermeria->detalle()->create([
-    //                     'IdProgramacion' => $request->IdProgramacion,
-    //                     'IdInstrumento' => $equipo['IdInstrumento'] ?? null,
-    //                     'IdTipoInstrumento' => $equipo['IdTipoInstrumento'] ?? null,
-    //                     'Cantidad' => $equipo['Cantidad'] ?? null,
-    //                     'Observaciones' => $equipo['Observaciones'] ?? null,
-    //                     'FechaCreacion' => now(),
-    //                 ]);
-    //             }
-    //         }
-
-    //         // Insertar nuevos detalles (Instrumentos)
-    //         if (is_array($request->Instrumentos)) {
-    //             foreach ($request->Instrumentos as $instrumentoData) {
-    //                 $instrumentoEnfermeria->detalle()->create([
-    //                     'IdProgramacion' => $request->IdProgramacion,
-    //                     'IdInstrumento' => $instrumentoData['IdInstrumento'] ?? null,
-    //                     'IdTipoInstrumento' => $instrumentoData['IdTipoInstrumento'] ?? null,
-    //                     'Cantidad' => $instrumentoData['Cantidad'] ?? null,
-    //                     'Observaciones' => $instrumentoData['Observaciones'] ?? null,
-    //                     'FechaCreacion' => now(),
-    //                 ]);
-    //             }
-    //         }
-
-    //         DB::connection()->commit();
-    //         return response()->json(['message' => 'Registro actualizado con éxito'], 200);
-    //     } catch (\Exception $e) {
-    //         DB::connection()->rollBack();
-    //         return response()->json(['error' => $e->getMessage()], 500);
-    //     }
-    // }
-
-    
-
-    
-
-    // public function destroy(InstrumentoEnfermeria $instrumentoEnfermeria)
-    // {
-    //     DB::connection()->beginTransaction();
-    //     try {
-    //         $deleted = $instrumentoEnfermeria->deleteData();
-    //         DB::connection()->commit();
-    //         return response()->json(['deleted' => $deleted]);
-    //     } catch (\Exception $e) {
-    //         DB::connection()->rollBack();
-    //         return response()->json($e->getMessage(), 500);
-    //     }
-    // }
     public function destroy(InstrumentoEnfermeria $instrumentoEnfermeria)
     {
         DB::connection()->beginTransaction();

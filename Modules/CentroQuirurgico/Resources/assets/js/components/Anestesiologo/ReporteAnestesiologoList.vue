@@ -127,7 +127,7 @@ export default {
         }),
     },
     mounted() {
-    console.log("IdProgramacion actual:", this.IdProgramacion); // 👈 Verificar antes de llamar a getData()
+   // console.log("IdProgramacion actual:", this.IdProgramacion); // 👈 Verificar antes de llamar a getData()
     this.getData();
   },
     methods: {
@@ -141,7 +141,7 @@ export default {
             window.open(url, '_blank');
         },
         clickCrud(action='create', item=null, index=null){
-            console.log("item",item)
+           // console.log("item",item)
             this.$emit('click:crud', {action, item, index})
         },
         async getData() {
@@ -151,7 +151,7 @@ export default {
                     params: { BuscarTexto: this.IdCuenta },
                 });
 
-                console.log('Datos de Anestesiologo:', data.data.Anestesiologo); // Verifica los datos
+           //     console.log('Datos de Anestesiologo:', data.data.Anestesiologo); // Verifica los datos
 
                 // Asigna directamente el array Anestesiologo
                 this.items = data.data.Anestesiologo || []; // 👈 Usa el array existente o uno vacío
@@ -164,7 +164,7 @@ export default {
         },
 
         updateItem({action, item}){
-            console.log("action",action)
+           // console.log("action",action)
             if(action=='create'){
                 // this.items.unshift(item)
                 this.getData()

@@ -19,62 +19,23 @@ use Modules\CentroQuirurgico\Http\Resources\ProgramacionCirujanoResource;
 
 class ReporteCirujanoController extends Controller
 {
-    // public function index(Request $request)
-    // {
-    //     $data = ReporteCirujano::query()
-    //         ->with([
-    //             'Atencion.Paciente',
-    //             'Sala',
-    //             'Especialidad',
-    //             'TipoAnestesia',
-    //             'Diagnosticos',
-    //             'Procedimientos',
-    //             'Cirujanos',
-    //             'Anestesiologos',
-    //             'Programacion'
-    //         ])
-    //         ->orderBy('IdSala')
-    //         ->orderBy('IdReporteCirujano')
-    //         ->paginate($request->itemsPerPage?? 10);
 
-    //     return ReporteCirujanoResource::collection($data);
-    // }
-    // public function index(Request $request)
-    // {
-    //     if (!$request->has('BuscarTexto')) {
-    //         return response()->json(['error' => 'El número de atención es requerido'], 400);
-    //     }
-
-    //     $data = Programacion::where('IdAtencion', $request->BuscarTexto)
-    //         ->with('Especialidad', 'Diagnosticos', 'Procedimientos', 'Atencion.Estancias.Servicio', 'reporteAnestesiologo')
-    //         ->get();
-
-    //     if ($data->isEmpty()) {
-    //         return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
-    //     }
-
-    //     return response()->json($data);
-    // }
     public function index(Request $request)
-{
-    if (!$request->has('BuscarTexto')) {
-        return response()->json(['error' => 'El ID de atención es requerido'], 400);
+    {
+        if (!$request->has('BuscarTexto')) {
+            return response()->json(['error' => 'El ID de atención es requerido'], 400);
+        }
+
+        // Busca Programacion donde IdAtencion coincida y carga la relación 'atencion'
+        $programacion = Programacion::where('IdAtencion', $request->BuscarTexto)
+            ->with('atencion')
+            ->first(); // Usamos first() porque es hasOne (solo debería haber uno)
+
+        if (!$programacion) {
+            return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
+        }
+        return new ProgramacionCirujanoResource($programacion);
     }
-
-    // Busca Programacion donde IdAtencion coincida y carga la relación 'atencion'
-    $programacion = Programacion::where('IdAtencion', $request->BuscarTexto)
-        ->with('atencion')  
-        ->first(); // Usamos first() porque es hasOne (solo debería haber uno)
-
-    if (!$programacion) {
-        return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
-    }
-
-    // Retorna usando un Resource (ej: ProgramacionResource)
-    return new ProgramacionCirujanoResource($programacion);
-}
-
-
 
 
     public function store(ReporteCirujanoRequest $request)
@@ -97,7 +58,6 @@ class ReporteCirujanoController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
-
 
     public function update(ReporteCirujanoRequest $request, ReporteCirujano $reporteCirujano)
     {
@@ -148,9 +108,6 @@ class ReporteCirujanoController extends Controller
     {
         $reporteCirujano->load('reporteCirujanoDrenajes','cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos');
        // dd($reporteCirujano->reporteCirujanoDrenajes);
-
-
-
         $view = view('centroquirurgico::reports.reporte-cirujano', compact('reporteCirujano'))->render();
         if ($request->format == 'html') return $view;
 
@@ -165,8 +122,6 @@ class ReporteCirujanoController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
-
-
 
     public function generate(ReporteCirujano $reporteCirujano)
     {
@@ -198,53 +153,17 @@ class ReporteCirujanoController extends Controller
     public function ultimafecha()
 
     {
-        // Obtener el último registro de ReporteAnestesiologo
-
         $ReporteAnestesiologo = ReporteAnestesiologo::orderBy('IdReporteAnestesiologo', 'desc')->first();
-
-     //   dd($ReporteAnestesiologo);
-        // Actualizar las fechas si el registro existe
         if ($ReporteAnestesiologo) {
-
-            // Retornar las fechas del último registro
             return response()->json([
                 'msje' => "Registro actualizado",
                 'data' =>  $ReporteAnestesiologo,
             ]);
         }
-
         return response()->json([
             'msje' => 'No se encontró el registro',
         ]);
     }
-    // public function ultimafecha(Request $request)
-    // {
-    //     // Obtener el IdProgramacion de los parámetros de la solicitud
-    //     $idProgramacion = $request->input('IdProgramacion');
-    
-    //     if (!$idProgramacion) {
-    //         return response()->json([
-    //             'msje' => 'Se requiere el IdProgramacion',
-    //         ], 400);
-    //     }
-    
-    //     // Obtener el último registro de ReporteAnestesiologo para esa programación específica
-    //     $ReporteAnestesiologo = ReporteAnestesiologo::where('IdProgramacion', $idProgramacion)
-    //         ->orderBy('IdReporteAnestesiologo', 'desc') // Ordenar por el último registro
-    //         ->first();
-    
-    //     if ($ReporteAnestesiologo) {
-    //         return response()->json([
-    //             'msje' => 'Registro actualizado',
-    //             'data' => $ReporteAnestesiologo,
-    //         ]);
-    //     }
-    
-    //     return response()->json([
-    //         'msje' => 'No se encontró el registro para esa programación',
-    //     ], 404);
-    // }
-    
 
     public function Profesionales(Request $request)
     {

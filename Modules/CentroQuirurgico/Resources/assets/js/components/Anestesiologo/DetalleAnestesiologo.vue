@@ -404,7 +404,7 @@ export default {
                 this.$toast('success', 'Fechas Registradas!')
                 this.$emit('submited', {action: this.action, item: data.data, index: this.index })
 
-                console.log('response', response);
+               // console.log('response', response);
             } catch (error) {
                 this.$toast.error('Hubo un error al guardar las fechas');
                 console.error(error);
@@ -434,7 +434,7 @@ export default {
                 });
                 this.$toast('success', 'Anestesiologo guardado correctamente.!')
                 this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                console.log('response', response); // Ver la respuesta del servidor
+               // console.log('response', response); // Ver la respuesta del servidor
             } catch (error) {
                 this.$toast.error('Hubo un error al guardar los anestesiologos.');
                 console.error(error);
@@ -463,7 +463,7 @@ export default {
                 });
                 this.$toast('success', 'Datos guardado correctamente.!')
                 this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                console.log('response', response);
+              //  console.log('response', response);
             } catch (error) {
                 this.$toast.error('Hubo un error al guardar las fechas');
                 console.error(error);
@@ -502,7 +502,7 @@ export default {
             } else {
                 //   this.validarbtnvereditar = false
             }
-            console.log('valores==>', this.form)
+           // console.log('valores==>', this.form)
 
             const itemTmp = { ...item };
 
@@ -602,16 +602,16 @@ export default {
                 const { data } = await this.form.submit(method, url)
                 // return
                 if (this.action == 'create') {
-                    console.log("1")
+                  //  console.log("1")
                     this.$toast('success', 'Signos Vitales Registrados!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                 } else if (this.action == 'edit') {
-                    console.log("2")
+                 //   console.log("2")
 
                     this.$toast('success', 'Signos Vitales Actualizados!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                 } else if (this.action == 'delete') {
-                    console.log("3")
+                  //  console.log("3")
                     this.$toast('info', 'Signos Vitales Eliminados!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index })
                 }
