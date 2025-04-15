@@ -93,7 +93,7 @@ class RecetaFarmRequest extends FormRequest
     public function validarAlta($validator){
         if($this->IdCuenta){
             $atencion = Atencion::where('IdCuentaAtencion', $this->IdCuenta)->first();
-            if(!optional($atencion)->FechaEgreso) $validator->errors()->add('message', 'El Paciente tiene alta');
+            if(optional($atencion)->FechaEgreso) $validator->errors()->add('message', 'El Paciente tiene alta');
         }
 
     }
