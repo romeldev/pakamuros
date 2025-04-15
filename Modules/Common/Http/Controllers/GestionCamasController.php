@@ -117,5 +117,40 @@ class GestionCamasController extends Controller
         
         return $resultados;
     }
-
+    public function detalleCamasPorServicio($idServicio)
+    {
+        try {
+            $camas = GestionCama::with([
+                'servicioCamas:IdServicio,Nombre',
+                'estado_cama:IdEstadoCama,Descripcion',
+                'tipocama:IdTipoCama,Descripcion',
+                // 'ultimoMovimiento'
+            ])
+            ->where('IdServicioPropietario', $idServicio)
+            ->orderBy('IdEstadoCama')
+            ->get()
+            ->map(function ($cama) {
+                return [
+                    'IdCama' => $cama->IdCama,
+                    // 'Numero' => $cama->NumeroCama,
+                    'ServicioActual' => optional($cama->servicioCamas)->Nombre,
+                    'Estado' => optional($cama->estado_cama)->Descripcion ?? 'SIN ESTADO',
+                    'TipoCama' => optional($cama->tipocama)->Descripcion,
+                    // 'UltimoMovimiento' => optional($cama->ultimoMovimiento)->only([
+                    //     'FechaMovimiento', 
+                    //     'TipoMovimiento', 
+                    //     'Observaciones'
+                    // ])
+                ];
+            });
+    
+            return response()->json($camas);
+    
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Error al obtener camas: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }

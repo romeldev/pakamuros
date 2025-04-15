@@ -8,7 +8,7 @@
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
             <v-spacer></v-spacer>
-            <CamaHistorial @filter-by-service="handleServiceFilter" ref="CamaHistorial"/>
+            <CamaHistorial @filtro="handleServiceFilter" ref="CamaHistorial"/>
         </v-card-title>
         <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text>
