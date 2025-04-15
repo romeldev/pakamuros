@@ -17,6 +17,7 @@ use App\SIGH\Models\Maestra\DocIdentidad;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Http\Resources\EmpleadoReniecResource;
+use App\SIGH\Models\Common\Auditoria;
 
 class EmpleadoController extends Controller
 {
@@ -41,9 +42,9 @@ class EmpleadoController extends Controller
             ->when($request->esActivo === '1', function ($q) {
                 $q->where('esActivo', true); // Filtrar registros activos
             })
-            ->when($request->esActivo === '0', function ($q) {
-                $q->where('esActivo', false); // Filtrar registros inactivos
-            })
+            // ->when($request->esActivo === '0', function ($q) {
+            //     $q->where('esActivo', false); // Filtrar registros inactivos
+            // })
             ->where('IdEmpleado','<>',738)
             ->orderBy('ApellidoPaterno')
             ->orderBy('ApellidoMaterno')
@@ -59,6 +60,7 @@ class EmpleadoController extends Controller
         try {
             $empleado = (new Empleado())->saveData($request);
             // return new EmpleadoResource($empleado);
+            Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $empleado->IdEmpleado, 'Empleados', deviceName(), $empleado->load(['roles','cargos'])->toArray() );
             DB::connection('sigh')->commit();
             return new EmpleadoResource($empleado);
         } catch (\Exception $e) {
@@ -73,6 +75,7 @@ class EmpleadoController extends Controller
         try {
             $empleado->saveData($request);
             // return new EmpleadoResource($empleado);
+            Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $empleado->IdEmpleado, 'Empleados', deviceName(), $empleado->load(['roles','cargos'])->toArray() );
             DB::connection('sigh')->commit();
             return new EmpleadoResource($empleado);
         } catch (\Exception $e) {
@@ -90,6 +93,7 @@ class EmpleadoController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $empleado->IdEmpleado, 'Empleados', deviceName(), $empleado->load(['roles','cargos'])->toArray() );
             $deleted = $empleado->deleteData($request);
             // return response()->json(['deleted' => $deleted]);
             DB::connection('sigh')->commit();

@@ -90,7 +90,9 @@ export default {
                 IdCargo: item.Cargo.value,
                 Descripcion: item.Cargo.text,
             })
-
+            // Ordena alfabéticamente (A-Z)
+            this.form.Cargos.sort((a, b) => a.Descripcion.localeCompare(b.Descripcion));
+            
             this.resetItemForm()
         },
     }

@@ -33,13 +33,13 @@ class InformesRequest extends FormRequest
 
         if ($tipoSolicitud == 3) {
             // Reglas para DetalleCervical
-            $rules['detallesInf.Descripcion'] = 'nullable|string|min:10|max:255';
+            $rules['detallesInf.Descripcion'] = 'nullable|string|min:10|max:3000';
         }
 
         if (in_array($tipoSolicitud, [1, 2, 4, 5, 6])) {
             // Reglas para DetalleCitologia
 
-            $rules['detallesInf.Descripcion'] = 'required|string|min:10|max:255';
+            $rules['detallesInf.Descripcion'] = 'required|string|min:10|max:3000';
         }
 
         return $rules;

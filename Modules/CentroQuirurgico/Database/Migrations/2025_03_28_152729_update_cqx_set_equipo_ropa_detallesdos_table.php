@@ -14,7 +14,7 @@ class UpdateCqxSetEquipoRopaDetallesdosTable extends Migration
     public function up()
     {
         Schema::table('cqx_SetEquipoRopaDetalles', function (Blueprint $table) {
-            $table->dropColumn('IdSetMateriales'); // 
+            $table->dropColumn('IdSetMateriales'); //
             $table->foreignId('IdSetEquipoRopa')->nullable();
         });
     }
@@ -27,8 +27,8 @@ class UpdateCqxSetEquipoRopaDetallesdosTable extends Migration
     public function down()
     {
         Schema::table('cqx_SetEquipoRopaDetalles', function (Blueprint $table) {
-            $table->dropColumn('IdSetMateriales'); 
-            $table->foreignId('IdSetEquipoRopa')->nullable(); 
+            $table->dropColumn('IdSetMateriales');
+            $table->foreignId('IdSetEquipoRopa')->nullable();
         });
     }
 }

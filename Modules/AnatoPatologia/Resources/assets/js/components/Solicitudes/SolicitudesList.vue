@@ -6,7 +6,7 @@
             <!-- <v-spacer></v-spacer> -->
             <v-btn rounded class="ml-1" small icon color="primary"
                 @click="clickCrud('create')"
-                v-if="!readMode && !$route.query.IdSolicitud"
+                v-if="(!readMode && !$route.query.IdSolicitud)"
                 :disabled="!itemsLoaded">
             <!--  && !tieneAlta -->
                 <v-icon>mdi-plus</v-icon>
@@ -25,7 +25,7 @@
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
-            <v-data-table dense
+            <v-data-table dense v-if="items.length > 0"
                         :headers="headers"
                         :items="items"
                         disable-filtering
@@ -34,8 +34,8 @@
                         :loading="loading"
                     >
                         <template v-slot:[`item.CodigoMuestra`]="{ item }">
-                            <v-chip small dark class="success" @click="abrirModal(item)">{{ item.CodigoMuestra }}</v-chip>
-
+                            <v-chip x-small dark :color="chipColor(item.Estado)" @click="abrirModal(item)">{{ item.CodigoMuestra }}</v-chip>
+                            <div>{{ item.nombreSolicitud }}</div>
                             <!-- <v-icon color="firma" v-if="item.Firma.EstaFirmado" >mdi-seal-variant</v-icon> -->
                                        
                         </template>
@@ -51,9 +51,23 @@
                             />   <!-- @submited="submited"   -->
                         </template>
                         <template v-slot:[`item.Estado`]="{ item }">
-                            <v-chip small dark :color="chipColor(item.Estado)">
+                            <v-chip x-small outlined :color="chipColor(item.Estado)">
                                 {{ chipLabel(item.Estado) }}
                             </v-chip>
+                        </template>
+                        <template v-slot:[`item.nombreUsuario`]="{ item }">
+                            <div class="d-flex justify-center align-center">
+                                <v-tooltip bottom>
+                                    <template v-slot:activator="{ on, attrs }">
+                                    <div v-bind="attrs" v-on="on" class="d-flex align-center">
+                                        <v-avatar size="24" tile class="rounded">
+                                        <img src="/anato/medico.png" alt="Avatar usuario">
+                                        </v-avatar>
+                                    </div>
+                                    </template>
+                                    <span>{{ item.nombreUsuario }}</span>
+                                </v-tooltip>
+                            </div>
                         </template>
                         <template v-slot:[`item.actions`]="{ item, index }" >
                             <v-menu offset-y>
@@ -71,7 +85,8 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item v-if="item.Estado == 0 && String(item.IdUsuario) === String($user().IdEmpleado)" @click="clickCrud('edit', item, index )">
+                                    <v-list-item v-if="item.Estado == 0 || (item.Estado != 0 && $canItem('ProcesarSolicitud', 'Consultar') && item.Correlativo == null)" @click="clickCrud('edit', item, index )">
+                                         <!-- && String(item.IdUsuario) === String($user().IdEmpleado) -->
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
@@ -127,9 +142,35 @@
                                 </v-row>
                                 <v-card-actions class="mt-2 mb-n2">
                                     <v-spacer></v-spacer>
-                                    <v-btn @click="imprimirCodigo" class="primary">
-                                        <v-icon>mdi-printer</v-icon>Imprimir
-                                    </v-btn>
+                                    <v-tooltip bottom>
+                                        <template v-slot:activator="{ on, attrs }">
+                                            <v-btn 
+                                            @click="imprimirCodigoTicket" 
+                                            text 
+                                            class="mr-2" 
+                                            v-bind="attrs"
+                                            v-on="on"
+                                            >
+                                            <v-avatar size="60" tile>
+                                                <img src="/anato/ticket2.png" alt="Imprimir ticket">
+                                            </v-avatar>
+                                            </v-btn>
+                                        </template>
+                                        <span>Imprimir en ticketera</span>
+                                    </v-tooltip>
+                                    <v-tooltip bottom>
+                                        <template v-slot:activator="{ on, attrs }">
+                                            <v-btn 
+                                            @click="imprimirCodigo" 
+                                            class="primary" 
+                                            v-bind="attrs"
+                                            v-on="on"
+                                            >
+                                            <v-icon>mdi-printer</v-icon>IMPRIMIR
+                                            </v-btn>
+                                        </template>
+                                        <span>Imprimir en A4</span>
+                                    </v-tooltip>
                                 </v-card-actions>
                             </v-card-text>
                         </v-card>
@@ -164,14 +205,14 @@ export default {
             formularioAbierto: false,
 
             headers: [
-                { text: 'ID', value: 'IdSolicitud', align: 'center' },
-                { text: 'Tipo Solicitud', value: 'nombreSolicitud' },
-                { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
-                { text: 'Firma', value: 'Firma', align: 'center' },
+                // { text: 'ID', value: 'IdSolicitud', align: 'center' },
+                // { text: 'Tipo Solicitud', value: 'nombreSolicitud' },
+                { text: 'Código Muestra/Tipo Solicitud', value: 'CodigoMuestra', align: 'center', width: '280px' },
+                { text: 'Firma', value: 'Firma', align: 'center', width: '60px' },
                 // { text: 'N° Cuenta', value: 'IdAtencion', align: 'center' },
-                { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center' },
+                { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center', width: '110px' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Usuario Solicitud', value: 'nombreUsuario' },
+                { text: 'Usuario Solicitud', value: 'nombreUsuario', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
@@ -240,7 +281,7 @@ export default {
         },
         chipLabel(estado) {
             const etiquetas = {
-                0: "Pendiente",
+                0: "Solicitado",
                 1: "En Proceso",
                 2: "Finalizado"
             };
@@ -250,6 +291,8 @@ export default {
             // Obtén el contenido del modal
             const printContent = this.$refs.barcode.outerHTML;
             const CodigoMuestra = this.itemSeleccionado.CodigoMuestra;
+            const Correlativo = this.itemSeleccionado.Correlativo;
+            const Paciente = this.itemSeleccionado.nombrePaciente;
             // Crea una nueva ventana
             const printWindow = window.open('', '_blank');
 
@@ -262,7 +305,7 @@ export default {
                             body { text-align: center; }
                             svg { max-width 30%; width: 30%; height: auto; }
                             .footer-text {
-                                font-size: 18px; /* Tamaño de letra */
+                                font-size: 12px; /* Tamaño de letra */
                                 font-family: 'Courier New', Courier, monospace; /* Tipo de letra */
                                 color: #333; /* Color de texto */
                                 font-weight: bold; /* Negrita */
@@ -270,9 +313,48 @@ export default {
                         </style>
                     </head>
                     <body>
-                        <div class="footer-text">${CodigoMuestra}</div><br>
+                        <div class="footer-text">${CodigoMuestra} - ${Correlativo}</div><br>
                         <div style="margin-top: -20px;">${printContent}</div><br>
-                        <div style="margin-top: -20px;" class="footer-text">Pakamuros Soft</div>
+                        <div style="margin-top: -20px;" class="footer-text">${Paciente}</div>
+                    </body>
+                </html>
+            `);
+
+            // Cierra el documento para finalizar la carga &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            printWindow.document.close();
+
+            // Envía a imprimir
+            printWindow.print();
+        },
+        imprimirCodigoTicket() {
+            // Obtén el contenido del modal
+            const printContent = this.$refs.barcode.outerHTML;
+            const CodigoMuestra = this.itemSeleccionado.CodigoMuestra;
+            const Correlativo = this.itemSeleccionado.Correlativo;
+            const Paciente = this.itemSeleccionado.nombrePaciente;
+            // Crea una nueva ventana
+            const printWindow = window.open('', '_blank');
+
+            // Escribe el contenido en la nueva ventana
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Imprimir Código de Barras</title>
+                        <style>
+                            body { text-align: center; }
+                            svg { max-width 100%; width: 100%; height: auto; }
+                            .footer-text {
+                                font-size: 30px; /* Tamaño de letra */
+                                font-family: 'Courier New', Courier, monospace; /* Tipo de letra */
+                                color: #333; /* Color de texto */
+                                font-weight: bold; /* Negrita */
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="footer-text">${CodigoMuestra} - ${Correlativo}</div><br>
+                        <div style="margin-top: -25px;">${printContent}</div><br>
+                        <div style="margin-top: -25px;" class="footer-text">${Paciente}</div>
                     </body>
                 </html>
             `);

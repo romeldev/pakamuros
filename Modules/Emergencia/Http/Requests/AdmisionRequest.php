@@ -39,7 +39,7 @@ class AdmisionRequest extends FormRequest
         }
 
         //if( in_array($this->IdOrigenAtencion, $refOrigenes) ){
-        if( $origenAtencion->Codigo === 'R' ){
+        if( optional($origenAtencion)->Codigo === 'R' ){
             $rules['IdTipoReferenciaOrigen'] = 'required';
             $rules['NroReferenciaOrigen'] = ['required'];
             $rules['IdEstablecimientoOrigen'] = 'required';

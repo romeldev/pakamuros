@@ -1,3 +1,4 @@
+import { validaEsRecibido } from "./guard/validate";
 export default [
     {
         path: "/spa/emergencia/orden_medica",
@@ -34,6 +35,7 @@ export default [
     {
         path: "/spa/emergencia/atencion/:id",
         component: require('./views/atencion/index.vue').default,
+        beforeEnter: validaEsRecibido,
         children: [
             {
                 path: "",

@@ -90,7 +90,7 @@ class RecetaFarm extends Receta
     }
 
     public function saveData($request)
-    {//dd($this->RecetaInterna); 
+    { 
         if (!$this->idReceta) {
             $diasVigencia = parametro(356) ?? 0;
             $this->FechaReceta = now();
@@ -104,12 +104,14 @@ class RecetaFarm extends Receta
             $this->IdAtencion = $request->IdAtencion;
             $this->SecuenciaEstancia = $request->SecuenciaEstancia;
             $this->IdEvolucion = $request->IdEvolucion;
-            $this->RecetaInterna = $request->RecetaInterna ?? false;
+            $this->IdUsuarioCrea = userId();
+            //$this->RecetaInterna = $request->RecetaInterna ?? false;
             
         } else {
-            $this->RecetaInterna = $request->RecetaInterna ?? false;   
+            //$this->RecetaInterna = $request->RecetaInterna ?? false;   
             // $this->detalles()->delete();
         }
+        $this->IdTipoRecetaAtencion = $request->IdTipoRecetaAtencion;
         $this->save();
         // $this->saveDetalles($request->Detalles);
 
@@ -135,9 +137,10 @@ class RecetaFarm extends Receta
                     'observaciones' => $row['Observaciones'],
 
                     // new
-                    'IdFrecuencia' => !$request->RecetaInterna ? $row['IdFrecuencia'] : 8,
+                    'IdFrecuencia' => $this->IdTipoRecetaAtencion <> Receta::RECETA_RAPIDA ? $row['IdFrecuencia'] : 8,
                     'DosisUnitaria' => $tipoProducto == 0 ? $row['DosisUnitaria'] : null,
                     'UnidadMedida' => $tipoProducto == 0 ? $row['UnidadMedida'] : null,
+                    'IdUnidadMedidaDosis' => ($tipoProducto == 0 && $this->IdTipoRecetaAtencion <> Receta::RECETA_RAPIDA) ? $row['IdUnidadMedidaDosis'] : null,
                     'DuracionTratamiento' => $tipoProducto == 0 ? $row['DuracionTratamiento'] : null,
                 ]
             ];
@@ -192,12 +195,20 @@ class RecetaFarm extends Receta
         foreach ($detalles as $detalle) {
             $farmDetalle = $farmDetalles->where('idItem', $detalle['IdProducto'])->first();
             if ($farmDetalle) {
+                $data = [
+                    'idEstadoDetalle' => 1,
+                    'CantidadDespachada' => $detalle['Cantidad']
+                ];
+                if ($this->IdTipoRecetaAtencion == Receta::RECETA_DOSIS_UNITARIA) {
+                    $data['CantidadPedida'] = $detalle['Cantidad'];
+                }
                 RecetaDetalle::where('idReceta', $farmDetalle->idReceta)
                     ->where('idItem', $farmDetalle->idItem)
-                    ->update([
+                    ->update($data);
+                    /*->update([
                         'idEstadoDetalle' => 1,
                         'CantidadDespachada' => $detalle['Cantidad'],
-                    ]);
+                    ]);*/
                 $many[] = new RecetaDetalleItem([
                     'idItem' => $detalle['IdProducto'],
                     'CantidadDespachada' => $detalle['Cantidad'],
@@ -217,7 +228,12 @@ class RecetaFarm extends Receta
         $receta->idEstado = Receta::ESTADO_REGISTRO;
         $receta->save();
         $receta->detallesItem()->delete();
-        $receta->detalles()->update(['CantidadDespachada' => 0]);
+        $data = ['CantidadDespachada' => 0];
+        if ($receta->IdTipoRecetaAtencion == Receta::RECETA_DOSIS_UNITARIA) {
+            $data['CantidadPedida'] = 0;
+        }
+        $receta->detalles()->update($data);
+        //$receta->detalles()->update(['CantidadDespachada' => 0]);
         return $receta;
     }
 }

@@ -2,18 +2,19 @@
     <v-dialog
         v-model="dialog"
         scrollable width="420"
-        persistent
+        persistent :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card :loading="loadingMeta">
             <v-card-title>
                 <v-icon left>{{ icon }}</v-icon>
                 <span>{{ title }}</span>
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text v-if="atencion && !loadingMeta">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3" v-if="atencion && !loadingMeta">
                 <v-alert
                     outlined
                     type="info"

@@ -115,25 +115,51 @@ export default {
         },
 
         addItem() {
-            const item = this.formItem.data()
-            const itemFound = this.form.LugaresTrabajo.find(x => x.IdArea==item.Area.IdArea && x.IdSubArea==item.SubArea.IdSubArea )
-            if(itemFound) {
-                this.$toast('warning', `El lugar "${itemFound.SubArea} - ${itemFound.Area}" ya esta agregado.`)
-                this.formItem.SubArea = null
-                this.$refs.autocomplete2.reset()
-                return
+            const item = this.formItem.data();
+            
+            // Verificación segura antes de comparar
+            if (!item.Especialidad || !item.Especialidad.Nombre) {
+                this.$toast('error', 'Especialidad no válida');
+                return;
             }
 
-            this.form.LugaresTrabajo.push({
-                IdArea: item.Area.IdArea,
-                IdSubArea: item.SubArea.IdSubArea,
-                Area: item.Area.Descripcion,
-                SubArea: item.SubArea.Descripcion,
-            })
+            const itemFound = this.form.Medico.Especialidades.find(x => 
+                x.IdEspecialidad === item.Especialidad.IdEspecialidad
+            );
+            
+            if(itemFound) {
+                this.$toast('warning', `La especialidad "${itemFound.Descripcion}" ya está agregada.`);
+                this.formItem.Especialidad = null;
+                this.$refs.autocomplete2.reset();
+                return;
+            }
 
-            this.formItem.SubArea = null
-            this.$refs.autocomplete2.reset()
-        },
+            this.form.Medico.Especialidades.push({
+                IdDepartamento: item.Departamento?.IdDepartamento || null,
+                Departamento: item.Departamento?.Nombre || 'Sin departamento',
+                IdEspecialidad: item.Especialidad.IdEspecialidad,
+                Descripcion: item.Especialidad.Nombre,
+            });
+
+            this.formItem.Especialidad = null;
+            
+            // Ordenación segura con localeCompare
+            this.form.Medico.Especialidades.sort((a, b) => {
+                // Primero por departamento (manejo de valores nulos)
+                const departamentoA = a.Departamento?.toString()?.toLowerCase() || '';
+                const departamentoB = b.Departamento?.toString()?.toLowerCase() || '';
+                
+                // Luego por especialidad
+                const especialidadA = a.Descripcion?.toString()?.toLowerCase() || '';
+                const especialidadB = b.Descripcion?.toString()?.toLowerCase() || '';
+                
+                // Comparación segura
+                return departamentoA.localeCompare(departamentoB, 'es', { sensitivity: 'base' }) || 
+                    especialidadA.localeCompare(especialidadB, 'es', { sensitivity: 'base' });
+            });
+            
+            this.$refs.autocomplete2.reset();
+        }
     }
 }
 </script>

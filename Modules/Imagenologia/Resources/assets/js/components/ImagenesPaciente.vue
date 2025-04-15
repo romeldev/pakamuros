@@ -1,9 +1,10 @@
 <template>
     <div>
-        <v-btn icon class="mr-2" title="Historial Imagenologia" @click="open()" small>
-            <v-avatar size="28">
+        <v-btn icon class="hover-underline" title="HISTORIAL DE IMAGENOLOGÍA" @click="open()">
+            <!-- <v-avatar size="28">
                 <img src="/img/icon/radiografia.svg">
-            </v-avatar>
+            </v-avatar> -->
+            <v-icon size="26" color="#f0f8ff">mdi-folder-multiple-image</v-icon>
         </v-btn>
 
         <!-- <v-btn icon small @click="open()" title="Imagenes">
@@ -21,8 +22,8 @@
                 </v-card-title>
                 <v-divider class="ma-0"></v-divider>
                 <v-card-text>
-                    <v-skeleton-loader v-if="form.busy" type="list-item-three-line" :loading="form.busy" />
-                    <v-timeline v-else align-top dense class="ml-n10">
+                    <!-- <v-skeleton-loader v-if="form.busy" type="list-item-three-line" :loading="form.busy" /> -->
+                    <v-timeline v-if="items && items.length > 0" align-top dense class="ml-n10">
                         <v-timeline-item v-for="(patient, key) in items" :key="key" small color='teal lighten-3'>
                             <v-expansion-panels>
                                 <v-expansion-panel class="ml-n5">
@@ -67,6 +68,9 @@
                             </v-expansion-panels>
                         </v-timeline-item>
                     </v-timeline>
+                    <v-alert v-else type="error" class="mt-6">
+                        No hay datos de historial disponibles.
+                    </v-alert>
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
@@ -85,8 +89,8 @@ export default {
         DocPaciente: { type: String, required: true },
     },
     data: () => ({
-        icon: 'mdi-table',
-        title: 'ESTUDIOS REALIZADOS',
+        icon: 'mdi-folder-multiple-image',
+        title: 'HISTORIAL DE IMAGENOLOGÍA',
         dialog: false,
         items: new Array(),
         host: null,
@@ -135,7 +139,8 @@ export default {
                 this.items = data.data;
                 this.host = data.host;
             } catch (error) {
-                this.$toast2('error', error)
+                console.error(error);
+                // this.$toast2('error', error)
             } finally {
                 this.form.busy = false;
             }
@@ -188,5 +193,11 @@ export default {
 tr:hover#item {
     cursor: pointer;
     background-color: #fdf7ec;
+}
+.hover-underline:hover {
+    text-decoration: underline;
+    text-decoration-color: #f0f8ff;
+     text-decoration-thickness: 2px;
+     text-underline-offset: 4px;
 }
 </style>

@@ -68,6 +68,8 @@ use App\SIGH\Models\Maestra\InterconsultaMotivo;
 use Modules\Common\Models\DepartamentoHospital;
 use Modules\Emergencia\Http\Resources\SelectEspecialidadMedicosResource;
 use Modules\Programacion\Models\Consultorio;
+use Modules\Emergencia\Http\Resources\PrescripcionAtencionResource;
+use Modules\Emergencia\Http\Resources\RecetaAtencionResource;
 
 class CommonController extends Controller
 {
@@ -592,6 +594,26 @@ class CommonController extends Controller
         $data['tiposAtencion'] = Triaje::tiposAtencion();
         return response()->json($data);
 
+    }
+
+    public function getHistorialPrescripcionCuenta($request){
+        $cuenta = $request->cuenta;
+        $data = Atencion::with(['Evoluciones'])
+                            ->where('IdCuentaAtencion',$cuenta)
+                            ->first();
+        return response()->json(new PrescripcionAtencionResource($data));
+    }
+
+    public function getHistorialRecetaCuenta($request){
+        $cuenta = $request->cuenta;
+        $data = Atencion::with(['Evoluciones.RecetasFarm',
+                                'Evoluciones.RecetasFarm.Estado',
+                                'Evoluciones.RecetasFarm.PuntoCarga',
+                                'Evoluciones.RecetasFarm.Detalles.Item',
+                            ])
+                            ->where('IdCuentaAtencion',$cuenta)
+                            ->first();
+        return response()->json(new RecetaAtencionResource($data));
     }
 
 }

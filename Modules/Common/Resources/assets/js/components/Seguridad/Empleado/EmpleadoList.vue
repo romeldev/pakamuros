@@ -61,7 +61,7 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col>
-                <v-col cols="5" sm="4" md="2" class="mt-n3">
+                <v-col cols="auto" class="mt-n3 mr-2">
                     <v-switch dense inset
                         class="custom-checkbox"
                         true-value="1"
@@ -169,7 +169,7 @@ export default {
                 IdRegimenLaboral: null,
                 // BuscarTexto: '44477551', // oliva
                 SoloMedicos: 0,
-                esActivo: '1'
+                esActivo: '0'
             }),
 
             filtros: [

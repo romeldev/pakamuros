@@ -147,9 +147,9 @@
                   <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'P' ? 'X' : '' }}</td>
                   <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'D' ? 'X' : '' }}</td>
                   <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'R' ? 'X' : ''}}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab1 }}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab2 }}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
+                  <td class="text-center" style="width: 30px;">{{ det.Lab1?.Valor }}</td>
+                  <td class="text-center" style="width: 30px;">{{ det.Lab2?.Valor }}</td>
+                  <td class="text-center" style="width: 30px;">{{ det.Lab3?.Valor }}</td>
                   <td :class="[!det.Codigo ? 'custom-row': '' , 'text-center']" style="width: 60px;">{{ det.Codigo }}</td>
                   <td :class="[!det.TipoItem ? 'custom-row': '' , 'text-center']" style="width: 60px;">
                     <v-chip v-if="det.TipoItem" class="ma-2" x-small>{{ det.TipoItem }}</v-chip>
@@ -232,7 +232,8 @@ export default {
 
       loading: false,
 
-      isSending: false
+      isSending: false,
+      LAB_NUMERIC: 999999,
 
     };
   },

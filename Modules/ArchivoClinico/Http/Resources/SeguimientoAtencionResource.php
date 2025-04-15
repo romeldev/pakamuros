@@ -20,9 +20,11 @@ class SeguimientoAtencionResource extends JsonResource
         if(in_array($this->IdTipoServicio, [TipoServicio::HOSPITALIZACION, TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS])){
             $diagnosticoIngreso = SeguimientoDiagnosticosResource::collection($this->AtencionDiagnosticosIngreso);
             $diagnosticoEgreso = SeguimientoDiagnosticosResource::collection($this->AtencionDiagnosticosEgreso);
-            $evoluciones = $this->Evoluciones->map(function($evo){
+            $evoluciones = $this->Evoluciones->sortBy('IdEvolucion')->map(function($evo){
                 return [
                     'IdEvolucion' => $evo->IdEvolucion,
+                    'Servicio' => $evo->Servicio->Nombre ?? null,
+                    'Fecha'    => $evo->Fecha ? $evo->Fecha->format('d/m/Y H:i') : null,
                     'Diagnosticos' => SeguimientoDiagnosticosResource::collection($evo->evolucionDiagnosticos)
                 ];
             });

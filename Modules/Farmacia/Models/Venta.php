@@ -118,7 +118,7 @@ class Venta extends ModelSIGH
 
     public function receta(): BelongsTo
     {
-        return $this->belongsTo(RecetaFarm::class, 'idReceta', 'IdReceta');
+        return $this->belongsTo(RecetaFarm::class, 'idReceta', 'idReceta');
     }
 
     public function ordenBien()
