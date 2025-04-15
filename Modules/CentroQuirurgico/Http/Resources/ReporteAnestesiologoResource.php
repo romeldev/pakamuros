@@ -14,6 +14,8 @@ class ReporteAnestesiologoResource extends JsonResource
      */
     public function toArray($request)
     {
+        $ultimaEstancia = $this->Programacion->Atencion->Estancias->sortByDesc('Secuencia')->first();
+
 
         return [
             'IdReporteAnestesiologo' => $this->IdReporteAnestesiologo,
@@ -38,11 +40,40 @@ class ReporteAnestesiologoResource extends JsonResource
             'Balance' => $this->Balance,
             'TratamientoSOP' => $this->TratamientoSOP,
             'ComplicacionesSOP' => $this->ComplicacionesSOP,
-            'Cirujanos' => $this->Cirujanos->pluck('ApellidosNombres')->implode(', '),
-            'Anestesiologos' => $this->Anestesiologos->pluck('ApellidosNombres')->implode(', '),
-            'Enfermeras' => $this->Enfermeras->pluck('ApellidosNombres')->implode(', '),
-            'Tecnicos' => $this->Tecnicos->pluck('ApellidosNombres')->implode(', '),
-
+            'FechaApertura'=> $this->FechaApertura,
+            'Estado'=> $this->Estado,
+            'Cirujanos' => $this->Cirujanos->map(function ($cirujano) {
+                return [
+                    'ApellidosNombres' => $cirujano->ApellidosNombres,
+                    // 'Rol' => $anestesio->Rol ?? 'Cirujano',  // Agregar Rol si es necesario
+                ];
+            })->toArray(),
+            'Anestesiologos' => $this->Anestesiologos->map(function ($anestesio) {
+                return [
+                    'ApellidosNombres' => $anestesio->ApellidosNombres,
+                    'Rol' => $anestesio->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
+                    'IdEmpleado' => $anestesio-> IdEmpleado, 
+                ];
+            })->toArray(),
+            'Enfermeras' => $this->Enfermeras->map(function($enfermero) {
+                return [
+                    'ApellidoPaterno' => $enfermero->ApellidoPaterno,
+                    //'Rol' => $tecnico->Rol ?? 'tecnico',  // Agregar rol si lo deseas
+                ];
+            })->toArray(),
+            'Tecnicos' => $this->Tecnicos->map(function($tecnico) {
+                return [
+                    'ApellidoPaterno' => $tecnico->ApellidoPaterno,
+                    //'Rol' => $tecnico->Rol ?? 'tecnico',  // Agregar rol si lo deseas
+                ];
+            })->toArray(),
+            'Especialidad' => $this->Programacion->Especialidad->Descripcion?? null,
+            'Estancias' => $this->Programacion->Atencion->Estancias->map(function($estancia) {
+                return [
+                    'IdEstancia' => $estancia->IdEstanciaHospitalaria,
+                    'Servicio' => $estancia->Servicio->Nombre,
+                ];
+            }),
             'Diagnosticos' => $this->AnestesiologoDiagnosticos->map(function ($item) {
                 return [
                     'IdDiagnostico' => $item->IdDiagnostico,
@@ -59,16 +90,25 @@ class ReporteAnestesiologoResource extends JsonResource
                     'Tipo' => $item->Tipo,
                 ];
             }),
+            'DiagnosticosProgramacion' => $this->Programacion->ProgramacionDiagnosticos->map(function ($programacionDiagnostico) {
+                return [
+                    'Codigo' => $programacionDiagnostico->Diagnostico->Codigo,
+                    'Descripcion' => $programacionDiagnostico->Diagnostico->Descripcion, 
+                ];
+            }),
+            'ProcedimientosProgramacion' => $this->Programacion->ProgramacionProcedimientos->map(function ($programacionProcedimiento) {
+                return [
+                    'IdProducto' => $programacionProcedimiento->IdProducto,
+                    'Codigo' => $programacionProcedimiento->Procedimiento->Codigo,
+                    'Nombre' => $programacionProcedimiento->Procedimiento->Nombre,
+                    'IdDiagnostico' => $programacionProcedimiento->IdDiagnostico,
+                    'Tipo' => $programacionProcedimiento->Tipo,
+                ];
+            }),
+  
+            'Programacion' => new ProgramacionShowResource($this->Programacion),
+
             
-     
-
-           // 'especialidad' => $this->Programacion->Especialidad->Nombre ?? 'Sin Especialidad', // 👈 Aquí agregamos la Especialidad
-           // 'Programacion' => new ProgramacionResource($this->Programacion),
-
-
-     
-    
-          //  'Especialidad' => $this->Programacion->Especialidad->Descripcion,
 
          //   'IdDocumento' => $this->Documento->IdDocumento,
            // 'TieneFirmas' => $this->Documento->TieneFirmas,

@@ -421,10 +421,10 @@ export default {
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Signos Vitales Registrados!')
+                    this.$toast('success', 'Nota de Ingreso Registrada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Signos Vitales Actualizados!')
+                    this.$toast('success', 'Nota de Ingreso  Actualizada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'delete'){
                     await axios.get(`/cqx/eliminar-nota/${this.idnota}`)

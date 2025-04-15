@@ -1,47 +1,51 @@
 <?php
+
 namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\VEmpleado;
 use Modules\Firma\Traits\Documentable;
-use App\SIGH\Models\Common\RecetaGeneral;
+use Modules\CentroQuirurgico\Models\RecetaGeneral;
+
 
 class ReporteAnestesiologo extends ModelBase
 {
     //use Documentable;
-    
+
     protected $table = 'cqx_reportes_anestesiologo';
 
     public $primaryKey = 'IdReporteAnestesiologo';
-    
+
     public $timestamps = false;
 
     public $reportView = 'centroquirurgico::reports.reporte-anestesiologo';
 
     protected $fillable = [
         'IdProgramacion',
-        'InicioAnestesia', 
+        'InicioAnestesia',
         'FinAnestesia',
-        'InicioCirugia', 
-        'FinCirugia', 
-        'UltimoAnestEnSala', 
-        'IdUltimoAnestesiologo', 
-        'IdTipoAnestesiaAplicada', 
-        'OtraAnestesiaAplicada', 
-        'Induccion', 
-        'Mantenimiento', 
-        'RecuperacionPostAnestesica', 
-        'CondicionAbandonarSop', 
-        'Indicaciones', 
-        'IdDestinoPaciente', 
-         //'NotaAnestesioloho',
+        'InicioCirugia',
+        'FinCirugia',
+        'UltimoAnestEnSala',
+        'IdUltimoAnestesiologo',
+        'IdTipoAnestesiaAplicada',
+        'OtraAnestesiaAplicada',
+        'Induccion',
+        'Mantenimiento',
+        'RecuperacionPostAnestesica',
+        'CondicionAbandonarSop',
+        'Indicaciones',
+        'IdDestinoPaciente',
+        //'NotaAnestesioloho',
         'IdServicioDestino',
         'OtroDestinoPaciente',
         'Grafica',
-        'Balance', 
+        'Balance',
         'TratamientoSOP',
-        'ComplicacionesSOP', 
+        'ComplicacionesSOP',
+        'FechaApertura',
+        'Estado'
     ];
 
     protected $casts = [
@@ -50,11 +54,14 @@ class ReporteAnestesiologo extends ModelBase
         'FinAnestesia' => 'datetime',
         'InicioCirugia' => 'datetime',
         'FinCirugia' => 'datetime',
+        'FechaApertura' => 'datetime',
         'UltimoAnestEnSala' => 'boolean',
         'IdUltimoAnestesiologo' => 'integer',
         'IdTipoAnestesiaAplicada' => 'integer',
         'IdDestinoPaciente' => 'integer',
         'IdServicioDestino' => 'integer',
+        'Estado' => 'integer',
+
     ];
 
     public function programacion()
@@ -64,6 +71,10 @@ class ReporteAnestesiologo extends ModelBase
     public function receta()
     {
         return $this->belongsTo(RecetaGeneral::class, 'IdProgramacion', 'IdProgramacion');
+    }
+    public function tipoAnestesia()
+    {
+        return $this->belongsTo(TipoAnestesia::class, 'IdTipoAnestesiaAplicada', 'IdTipoAnestesia');
     }
 
     public function destinoPaciente()
@@ -102,9 +113,15 @@ class ReporteAnestesiologo extends ModelBase
         return $this->profesionales()->where('Tipo', AnestesiologoProfesional::TIPO_CIRUJANO);
     }
 
+    // public function anestesiologos()
+    // {
+    //     return $this->profesionales()->where('Tipo', AnestesiologoProfesional::TIPO_ANESTESIOLOGO);
+    // }
     public function anestesiologos()
     {
-        return $this->profesionales()->where('Tipo', AnestesiologoProfesional::TIPO_ANESTESIOLOGO);
+        return $this->profesionales()
+            ->where('Tipo', AnestesiologoProfesional::TIPO_ANESTESIOLOGO)
+            ->withPivot('Rol'); // Esto te permitirá acceder al campo 'Rol' en el pivote
     }
     public function enfermeras()
     {
@@ -135,9 +152,9 @@ class ReporteAnestesiologo extends ModelBase
         return $this->hasMany(AnestesiologoProfesional::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
     }
     public function notasQuirurgicas()
-{
-    return $this->hasMany(NotaQuirurgico::class, 'IdReporteAnestesiologo');
-}
+    {
+        return $this->hasMany(NotaQuirurgico::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
+    }
 
 
 
@@ -165,13 +182,19 @@ class ReporteAnestesiologo extends ModelBase
         $this->Balance = $request->Balance;
         $this->TratamientoSOP = $request->TratamientoSOP;
         $this->ComplicacionesSOP = $request->ComplicacionesSOP;
+        $this->FechaApertura= now();
+        $this->Estado = 0;
         $this->save();
+
+        $idreporteanastesiologo = $this->IdReporteAnestesiologo;
+        NotaQuirurgico::whereNull('IdReporteAnestesiologo')
+                        ->update(['IdReporteAnestesiologo' => $idreporteanastesiologo]);
 
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveProcedimientos($request->Procedimientos);
-        $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos,$request->Enfermeras,$request->Tecnicos, $request->Circulante,$request->Instumentista,$request->Principal,$request->Asistente);
+        $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos, $request->Enfermeras, $request->Tecnicos, $request->Circulante, $request->Instumentista, $request->Principal, $request->Asistente);
 
-        
+
 
 
         // dd('reporteAnestesiologo', $this->toArray());
@@ -199,7 +222,7 @@ class ReporteAnestesiologo extends ModelBase
     {
         // Initialize an empty array to hold all professionals
         $data = [];
-    
+
         // Define professional types in an associative array to avoid redundancy
         $professionalTypes = [
             AnestesiologoProfesional::TIPO_CIRUJANO => $dataCirujanos,
@@ -209,7 +232,7 @@ class ReporteAnestesiologo extends ModelBase
             // AnestesiologoProfesional::ROL_CIRCULANTE => $dataCirculante,
             // AnestesiologoProfesional::ROL_INSTRUMENTISTA => $dataInstrumentista,
         ];
-    
+
         // Loop through each professional type and append to the $data array
         foreach ($professionalTypes as $type => $dataSet) {
             // Ensure that $dataSet is an array and not null or invalid
@@ -220,29 +243,41 @@ class ReporteAnestesiologo extends ModelBase
                         $data[$row['IdEmpleado']] = [
                             'Tipo' => $type,
                             'Rol' => $row['Rol'],
-                           
+
                         ];
                     }
                 }
             }
         }
-    
+
         // Sync the professionals with the given data
         $this->Profesionales()->sync($data);
     }
 
 
 
+    // public function saveProfesionales($data, $tipo)
+    // {
+    //     $detalles = collect($data)->mapWithKeys(function ($row) use($tipo) {
+    //         return [
+    //             $row['IdEmpleado'] => [
+    //                 'Tipo' => $tipo,
+    //             ]
+    //         ];
+    //     })->toArray();
+
+    //     $this->Profesionales()->sync($detalles);
+    // }
     public function saveProfesionales($data, $tipo)
     {
-        $detalles = collect($data)->mapWithKeys(function ($row) use($tipo) {
+        $detalles = collect($data)->mapWithKeys(function ($row) use ($tipo) {
             return [
                 $row['IdEmpleado'] => [
                     'Tipo' => $tipo,
+                    'Rol' => $row['Rol'] 
                 ]
             ];
         })->toArray();
-
         $this->Profesionales()->sync($detalles);
     }
 
@@ -254,13 +289,13 @@ class ReporteAnestesiologo extends ModelBase
 
     public function calcReport($IdProgramacion)
     {
-        
+
         $programacion = Programacion::find($IdProgramacion);
 
 
         $diagnosticos = collect([]);
 
-        foreach($programacion->programacionDiagnosticos as $item) {
+        foreach ($programacion->programacionDiagnosticos as $item) {
             $diagnosticos->push(new ReporteAcDiagnostico([
                 'IdDiagnostico' => $item->IdDiagnostico,
                 'Contexto' => 'pre-sop',
@@ -273,7 +308,7 @@ class ReporteAnestesiologo extends ModelBase
 
         $cirugias = collect([]);
 
-        foreach($programacion->programacionProcedimientos as $item) {
+        foreach ($programacion->programacionProcedimientos as $item) {
             $cirugias->push(new ReporteAcCirugia([
                 'IdProducto' => $item->IdProducto,
                 'IdDiagnostico' => $item->IdDiagnostico,

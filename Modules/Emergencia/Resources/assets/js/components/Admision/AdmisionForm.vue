@@ -623,7 +623,7 @@ export default {
         }),
 
         _tiposServicios() {
-            return this.tiposServicios.filter( x => [2, 3].includes(x.IdTipoServicio))
+            return this.tiposServicios.filter( x => [1, 2, 3].includes(x.IdTipoServicio))
         },
 
         _origenesAtencion() {
@@ -631,6 +631,8 @@ export default {
                 return this.origenesAtencion.filter( x => x.IdTipoServicio === 2)
             }else if(this.form.IdTipoServicio === 3) {
                 return this.origenesAtencion.filter( x => x.TipoServicioHosp == 1)
+            }else if(this.form.IdTipoServicio === 1) {
+                return this.origenesAtencion.filter( x => x.IdTipoServicio == 1)
             }else {
                 return []
             }

@@ -3,9 +3,10 @@
 namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
-use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
 use Awobaz\Compoships\Compoships;
+use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 
 class RecetaCabeceraUltima extends ModelBase
 {

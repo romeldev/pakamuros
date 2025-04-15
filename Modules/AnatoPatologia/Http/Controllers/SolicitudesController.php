@@ -47,12 +47,18 @@ class SolicitudesController extends Controller
             $solicitud->CodigoMuestra = $request->CodigoMuestra;
             $solicitud->Correlativo = $request->Correlativo;
             $solicitud->IdTipoSolicitud = $request->IdTipoSolicitud;
+            $solicitud->IdBiopsiaPieza = $request->IdBiopsiaPieza;
             $solicitud->IdProcedimiento = $request->IdProcedimiento;
             $solicitud->IdDiagnostico = $request->IdDiagnostico;
             $solicitud->Cantidad = $request->Cantidad;
             $solicitud->Estado = $request->Estado;
             $solicitud->FechaRegistro = now()->format('Y-m-d H:i');
-            $solicitud->IdUsuario = auth()->id();
+            $idServicio = $request->IdServicioIngreso;
+            if ($idServicio == 324) {
+                $solicitud->IdUsuario = $request->IdUsuario;
+            } else {
+                $solicitud->IdUsuario = auth()->id();
+            }
             $solicitud->save();
 
             $a = Auditoria::Agregar(
@@ -132,6 +138,7 @@ class SolicitudesController extends Controller
             $solicitude->CodigoMuestra = $request->CodigoMuestra;
             $solicitude->Correlativo = $request->Correlativo;
             $solicitude->IdProcedimiento = $request->IdProcedimiento;
+            $solicitude->IdBiopsiaPieza = $request->IdBiopsiaPieza;
             $solicitude->IdDiagnostico = $request->IdDiagnostico;
             $solicitude->Cantidad = $request->Cantidad;
             $solicitude->Estado = $request->Estado;

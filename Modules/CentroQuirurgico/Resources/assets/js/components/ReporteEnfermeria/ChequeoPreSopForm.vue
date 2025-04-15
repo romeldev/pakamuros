@@ -53,21 +53,32 @@
                         </v-card>
                     </v-col>
                 </v-row>
+                <v-row justify="end" class="mt-4">
+                    <div class="d-flex justify-end">
+                        <v-btn class="cqx"  v-if="action == 'create'" @click="onSave()" :loading="saving">Guardar</v-btn>
+                    </div>
+                </v-row>
+                <v-row justify="end" class="mt-4">
+                    <div class="d-flex justify-end">
+                        <v-btn class="success"   v-if="action == 'edit'" @click="onSave()"  :loading="saving">Modificar</v-btn>
+                    </div>
+                </v-row>
             </v-card-text>
             <v-card-actions>
                 <!-- <v-spacer /> -->
-                <v-btn text class="cqx" v-if="action == 'create'" @click="onSave()" :loading="saving">
+
+                <!-- <v-btn text class="cqx" v-if="action == 'create'" @click="onSave()" :loading="saving">
                     Guardar
-                </v-btn>
+                </v-btn> -->
 
                 <!-- <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
                     :disabled="loadingForm">Guardar</v-btn> -->
                 <!-- <v-btn text class="cqx" v-if="action=='create'" @click="onSubmit()" :loading="saving">
                     Generar
                 </v-btn> -->
-                <v-btn text class="success" v-if="action == 'edit'" @click="onSave()" :loading="saving">
+                <!-- <v-btn text class="success" v-if="action == 'edit'" @click="onSave()" :loading="saving">
                     Modificar
-                </v-btn>
+                </v-btn> -->
 
             </v-card-actions>
         </v-card>
@@ -164,12 +175,13 @@ export default {
         toggleRespuesta(item) {
             item.Respuesta = item.Respuesta === 'SI' ? 'NO' : 'SI';
         },
+
         // addItem() {
-        //     const nextIndex = this.form.Items.length; // Obtener la posición siguiente
-        //     if (nextIndex < this.items.length) { // Evitar sobrepasar la lista
+        //     if (this.form.Items.length < this.items.length) {
+        //         const nextItem = this.items[this.form.Items.length];
         //         this.form.Items.push({
-        //             IdItem: this.items[nextIndex].value,
-        //             Descripcion: this.items[nextIndex].text,
+        //             IdItem: nextItem.value,
+        //             Descripcion: nextItem.text,
         //             Observacion: null,
         //             Respuesta: 'NO',
         //             Original: 0,
@@ -178,6 +190,7 @@ export default {
         // },
         addItem() {
             if (this.form.Items.length < this.items.length) {
+                // Añadir ítems predefinidos
                 const nextItem = this.items[this.form.Items.length];
                 this.form.Items.push({
                     IdItem: nextItem.value,
@@ -186,8 +199,18 @@ export default {
                     Respuesta: 'NO',
                     Original: 0,
                 });
+            } else {
+                // Añadir ítem personalizado en blanco
+                this.form.Items.push({
+                    IdItem: null, // O podrías generar un ID temporal si lo necesitas
+                    Descripcion: '', // Campo libre para el usuario
+                    Observacion: null,
+                    Respuesta: 'NO',
+                    Original: 0,
+                });
             }
         },
+
         removeItem(index) {
             this.form.Items.splice(index, 1)
         },

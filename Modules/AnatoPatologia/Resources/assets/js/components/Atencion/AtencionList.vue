@@ -45,9 +45,9 @@
 
                 <!-- IdServicio -->
                 <v-col cols="6" sm="6" md="4">
-                    <v-select dense outlined clearable :items="_servicios" label="Consultorio"
+                    <v-autocomplete dense outlined clearable :items="_servicios" label="Consultorio"
                         v-model="form.IdServicio" hide-details="auto" :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')" @change="getData()"></v-select>
+                        :error-messages="form.errors.get('IdServicio')" @change="getData()"></v-autocomplete>
                 </v-col>
 
                    <!-- Fecha -->

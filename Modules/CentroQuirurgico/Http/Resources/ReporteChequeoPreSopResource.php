@@ -4,6 +4,7 @@ namespace Modules\CentroQuirurgico\Http\Resources;
 
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\CentroQuirurgico\Http\Resources\ReporteDetalleLVCSResource;
 
 class ReporteChequeoPreSopResource extends JsonResource
 {
@@ -24,6 +25,8 @@ class ReporteChequeoPreSopResource extends JsonResource
             'CirugiasPropuestas' => $this->Contenido['CirugiasPropuestas'],
             'Paciente' => $this->Contenido['Paciente'],
             'Items' => $this->Contenido['Items'],
+            'DetallesLVCS' => ReporteDetalleLVCSResource::collection($this->whenLoaded('detalleLVCS')),
+
         ];
     }
 }

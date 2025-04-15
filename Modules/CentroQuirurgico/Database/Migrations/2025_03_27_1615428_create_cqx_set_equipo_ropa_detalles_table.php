@@ -15,17 +15,19 @@ class CreateCqxSetEquipoRopaDetallesTable extends Migration
     {
         Schema::create('cqx_SetEquipoRopaDetalles', function (Blueprint $table) {
             $table->id('IdSetEquipoRopaDetalles');
-            $table->foreignId('IdSetMateriales');
+          //  $table->foreignId('IdSetMateriales');
             $table->foreignId('IdInstrumentoEnfermeria');
-            $table->foreignId('IdInstrumento');
-            $table->foreignId('IdProcedencia');
-            $table->foreignId('IdTipoInstrumento');
             $table->Integer('Cantidad')->nullable();
             $table->string('Contenido')->nullable();
             $table->string('Observaciones')->nullable();
             $table->string('Nombre')->nullable();
             $table->Integer('TotalPiezas')->nullable();
             $table->dateTime('FechaCreacion')->nullable();
+            $table->foreignId('IdSetEquipoRopa')->nullable();
+            $table->string('Procedencia')->nullable();
+           // $table->foreignId('IdInstrumento');
+         //   $table->foreignId('IdProcedencia');
+           // $table->foreignId('IdTipoInstrumento');
 
         });
     }

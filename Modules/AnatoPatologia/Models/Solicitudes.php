@@ -34,6 +34,7 @@ class Solicitudes extends ModelSIGH
         'Correlativo',
         'FechaRegistro',
         'IdUsuario',
+        'IdBiopsiaPieza'
     ];
 
     protected $casts = [
@@ -42,6 +43,8 @@ class Solicitudes extends ModelSIGH
         'FechaRegistro' => 'datetime',
         'IdProcedimiento' => 'integer',
         'IdDiagnostico' => 'integer',
+        'IdBiopsiaPieza' => 'integer',
+        'IdUsuario' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -62,6 +65,7 @@ class Solicitudes extends ModelSIGH
         $this->IdAtencion = $request->IdAtencion;
         $this->FechaRegistro = $request->FechaRegistro;
         $this->IdUsuario = $request->IdUsuario;
+        $this->IdBiopsiaPieza = $request->IdBiopsiaPieza;
 
         $this->save();
 
@@ -82,6 +86,10 @@ class Solicitudes extends ModelSIGH
     public function solicitudAnato()
     {                                                   //actual            pk de la otra tabla
         return $this->belongsTo(TipoSolicitud::class, 'IdTipoSolicitud', 'IdTipoSolicitud');
+    }
+    public function biopsiaPieza()
+    {                                                   //actual            pk de la otra tabla
+        return $this->belongsTo(TipoBiopsiaPieza::class, 'IdBiopsiaPieza', 'IdBiopsiaPieza');
     }
     public function usuario()
     {

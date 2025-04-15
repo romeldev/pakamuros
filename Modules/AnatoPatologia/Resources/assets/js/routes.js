@@ -4,6 +4,11 @@ export default [
         name: "anatopatologia.atenciones",
         component: require('@moduleAnatoPato/views/atenciones').default,
     },
+    {
+        path: "/spa/anatopatologia/reportes/solicitudes",
+        name: "reporte-solicitudes",
+        component: require('./views/reportes/reporteSolicitudes').default,
+    },
     // ANTENCION
     {
         path: "/spa/anatopatologia/atencion/:id",

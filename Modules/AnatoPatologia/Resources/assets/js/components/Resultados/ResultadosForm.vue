@@ -181,6 +181,58 @@
                                         <v-divider class="ma-0"></v-divider>
                                         <v-card-text>
                                             <v-row>
+                                                    <v-col cols="12" sm="10" md="8" class="mb-2">
+                                                        <v-checkbox dense
+                                                            label="Negativo para lesión Intraepiteleal o malignidad"
+                                                            v-model="form.detallesCervico.Negativo"
+                                                            hide-details="auto" class="custom-checkbox"
+                                                            :error="form.errors.has('detallesCervico.Negativo')"
+                                                            :error-messages="form.errors.get('detallesCervico.Negativo')"
+                                                            :loading="loadingMeta"
+                                                            :readonly="readonly"
+                                                        ></v-checkbox>
+                                                    </v-col>
+                                                    <!-- <v-col cols="12" sm="12" md="12">
+                                                        <v-card>
+                                                            <v-card-subtitle class="d-flex py-2">
+                                                                <v-icon left :size="20">mdi-alert</v-icon>
+                                                                <b>Anormalidades de células epiteliales</b>
+                                                            </v-card-subtitle>
+                                                            <v-divider class="ma-0"></v-divider>
+                                                            <v-card-text>
+                                                                <v-row>
+                                                                        
+                                                                        
+                                                                </v-row>
+                                                            </v-card-text>
+                                                        </v-card>
+                                                    </v-col> -->
+                                                    <v-col cols="12" sm="12" v-if="form.detallesCervico.Negativo != 1">
+                                                        <v-autocomplete
+                                                            dense outlined
+                                                            label="Anormalidades"
+                                                            v-model="form.detallesCervico.IdAnatoAnormalidades"
+                                                            :items="meta.anormalidadesMeta"
+                                                            hide-details="auto"
+                                                            item-text="text"
+                                                            item-value="value"
+                                                            :error="form.errors.has('detallesCervico.IdAnatoAnormalidades')"
+                                                            :error-messages="form.errors.get('detallesCervico.IdAnatoAnormalidades')"
+                                                            :loading="loadingMeta"
+                                                            :readonly="readonly"
+                                                            :clearable="clearable"
+                                                        ></v-autocomplete>
+                                                    </v-col>
+                                                    <!-- Otros Hallazgos -->
+                                                    <v-col cols="12">
+                                                        <v-textarea dense outlined rows="1" label="Otros Hallazgos"
+                                                            v-model="form.detallesCervico.OtrosHallazgos" hide-details="auto"
+                                                            :error="form.errors.has('detallesCervico.OtrosHallazgos')" auto-grow
+                                                            :error-messages="form.errors.get('detallesCervico.OtrosHallazgos')"
+                                                            :readonly="readonly"
+                                                            :clearable="clearable"
+                                                        ></v-textarea>
+                                                    </v-col>
                                                     <v-col cols="12" sm="6" md="6">
                                                         <!-- <v-card>
                                                              <v-card-subtitle class="d-flex py-2">
@@ -240,57 +292,6 @@
                                                                 </v-row>
                                                             <!-- </v-card-text>
                                                         </v-card> -->
-                                                    </v-col>
-                                                    <v-col cols="12" sm="10" md="8" class="mb-2">
-                                                        <v-checkbox dense
-                                                            label="Negativo para lesión Intraepiteleal o malignidad"
-                                                            v-model="form.detallesCervico.Negativo"
-                                                            hide-details="auto" class="custom-checkbox"
-                                                            :error="form.errors.has('detallesCervico.Negativo')"
-                                                            :error-messages="form.errors.get('detallesCervico.Negativo')"
-                                                            :loading="loadingMeta"
-                                                            :readonly="readonly"
-                                                        ></v-checkbox>
-                                                    </v-col>
-                                                    <v-col cols="12" sm="12" md="12">
-                                                        <v-card>
-                                                            <v-card-subtitle class="d-flex py-2">
-                                                                <v-icon left :size="20">mdi-alert</v-icon>
-                                                                <b>Anormalidades de células epiteliales</b>
-                                                            </v-card-subtitle>
-                                                            <v-divider class="ma-0"></v-divider>
-                                                            <v-card-text>
-                                                                <v-row>
-                                                                        <v-col cols="12" sm="12">
-                                                                            <v-autocomplete
-                                                                                dense outlined
-                                                                                label="Anormalidades"
-                                                                                v-model="form.detallesCervico.IdAnatoAnormalidades"
-                                                                                :items="meta.anormalidadesMeta"
-                                                                                hide-details="auto"
-                                                                                item-text="text"
-                                                                                item-value="value"
-                                                                                @change="limpiarAnormalidades"
-                                                                                :error="form.errors.has('detallesCervico.IdAnatoAnormalidades')"
-                                                                                :error-messages="form.errors.get('detallesCervico.IdAnatoAnormalidades')"
-                                                                                :loading="loadingMeta"
-                                                                                :readonly="readonly"
-                                                                                :clearable="clearable"
-                                                                            ></v-autocomplete>
-                                                                        </v-col>
-                                                                        <!-- Otros Hallazgos -->
-                                                                        <v-col cols="12" v-if="form.detallesCervico.IdAnatoAnormalidades==12">
-                                                                            <v-textarea dense outlined rows="1" label="Otros Hallazgos"
-                                                                                v-model="form.detallesCervico.OtrosHallazgos" hide-details="auto"
-                                                                                :error="form.errors.has('detallesCervico.OtrosHallazgos')" auto-grow
-                                                                                :error-messages="form.errors.get('detallesCervico.OtrosHallazgos')"
-                                                                                :readonly="readonly"
-                                                                                :clearable="clearable"
-                                                                            ></v-textarea>
-                                                                        </v-col>
-                                                                </v-row>
-                                                            </v-card-text>
-                                                        </v-card>
                                                     </v-col>
                                             </v-row>
                                         </v-card-text>
