@@ -22,7 +22,7 @@ class SolicitudesResource extends JsonResource
             'IdProcedimiento' => $this->IdProcedimiento,
             'IdBiopsiaPieza' => $this->IdBiopsiaPieza,
             'IdUsuario' => $this->IdUsuario,
-            'IdDiagnostico' => $this->IdDiagnostico,
+            'IdDiagnostico' => $this->IdDiagnostico ?? null,
             'Cantidad' => $this->Cantidad,
             'CodigoMuestra' => $this->CodigoMuestra,
             'Correlativo' => $this->Correlativo ?? null,
