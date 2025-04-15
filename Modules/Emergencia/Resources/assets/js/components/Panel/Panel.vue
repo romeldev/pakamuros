@@ -33,7 +33,7 @@
                     </span> -->
 
                     <v-spacer/>
-                    <HistorialAnato :IdAtencion="atencion.IdAtencion" ref="HistorialAnato" />
+                    <HistorialAnato :IdAtencion="atencion.IdAtencion" :paciente="paciente" ref="HistorialAnato" />
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
                     <ImagenesPaciente :DocPaciente="paciente.NroDocumento" ref="imagenes" />
