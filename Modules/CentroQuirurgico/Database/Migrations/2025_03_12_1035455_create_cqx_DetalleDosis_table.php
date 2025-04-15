@@ -14,7 +14,7 @@ class CreateCqxDetalleDosisTable extends Migration
      */
     public function up()
     {
-        Schema::dropIFfExists('cqx_DetalleDosis');
+        Schema::dropIfExists('cqx_DetalleDosis');
         Schema::create('cqx_DetalleDosis', function (Blueprint $table) {
             $table->id('IdDetalleDOsis');
             $table->foreignId('IdReceta')->nullable();
@@ -35,6 +35,6 @@ class CreateCqxDetalleDosisTable extends Migration
      */
     public function down()
     {
-        Schema::dropIFfExists('cqx_DetalleDosis');
+        Schema::dropIfExists('cqx_DetalleDosis');
     }
 }
