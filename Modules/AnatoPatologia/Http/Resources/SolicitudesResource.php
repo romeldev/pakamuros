@@ -50,6 +50,7 @@ class SolicitudesResource extends JsonResource
                 'ResulColposcopia' => $this->detalleCervical->ResulColposcopia ?? null,
                 'Hallazgos' => $this->detalleCervical->Hallazgos ?? null,
             ] : (in_array($this->IdTipoSolicitud, [4, 5]) ? [
+                'DatosMuestraCito' => $this->detalleCitologia->DatosMuestraCito ?? null,
                 'TiempoEnf' => $this->detalleCitologia->TiempoEnf ?? null,
                 'SintPrincipal' => $this->detalleCitologia->SintPrincipal ?? null,
                 'RelatoEnf' => $this->detalleCitologia->RelatoEnf ?? null,
