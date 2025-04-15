@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\FactCatalogoServiciosHosp;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Modules\AnatoPatologia\Models\Anormalidades;
@@ -14,6 +15,7 @@ use Modules\AnatoPatologia\Models\CambiosCelulares;
 use Modules\AnatoPatologia\Models\MetodoEvaluacion;
 use Modules\AnatoPatologia\Models\Organismos;
 use Modules\AnatoPatologia\Models\OrigenMuestra;
+use Modules\AnatoPatologia\Models\TipoBiopsiaPieza;
 use Modules\AnatoPatologia\Models\TipoExamen;
 use Modules\AnatoPatologia\Models\TipoSolicitud;
 use Modules\Common\Models\FactCatalogoServiciosPtos;
@@ -29,10 +31,16 @@ class CommonController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
-
+    public function getMetaTipoSolicitudesForm(Request $request)
+    {
+        $data['tipoSolicitudes'] = TipoSolicitud::DisplaySelect();
+        return response()->json($data);
+    }
     public function getMetaTipoSolicitudForm(Request $request)
     {
         $data['tipoSolicitudes'] = TipoSolicitud::DisplaySelect();
+        $data['biopsiapieza'] = TipoBiopsiaPieza::DisplaySelect();
+        $data['medicos'] = Medico::DisplaySelect();
         $data['tipoExamenes'] = TipoExamen::DisplaySelect();
 
         // Obtener el IdAtencion de los parámetros de consulta

@@ -26,7 +26,7 @@
                     <img src="/img/icon/doctor.png">
                 </v-avatar>
             </v-btn> -->
-
+            <HistorialAnato :IdAtencion="atencion.IdAtencion" :paciente="paciente" :Atencion="atencion" ref="HistorialAnato" />
         </v-app-bar>
         <v-card-text style="overflow-y: auto; height: calc(100% - 24px);">
             <router-view />
@@ -36,7 +36,11 @@
 
 <script>
 import { mapState, mapGetters } from 'vuex'
+import HistorialAnato from '../Resultados/HistorialAnatomiaPatologica.vue';
 export default {
+    components: {
+        HistorialAnato,
+    },
     data: () => ({
         drawer: false,
         group: null,

@@ -52,10 +52,10 @@ class EstadoCuentaController extends Controller
                                     });
                                 })
                                 ->when($request->FechaDesde, function($q, $value){
-                                    $q->where('FechaIngreso', '>=', $value);
+                                    $q->whereDate('FechaIngreso', '>=', $value);
                                 })
                                 ->when($request->FechaHasta, function($q, $value){
-                                    $q->where('FechaIngreso', '<=', $value);
+                                    $q->whereDate('FechaIngreso', '<=', $value);
                                 })
                                 ->orderBy('IdCuentaAtencion', 'desc')
                                 ->paginate($request->itemsPerPage);

@@ -43,7 +43,7 @@
                         
                     </template>
                     <v-spacer></v-spacer>
-                    <HistorialAnato :IdAtencion="atencion.IdAtencion" :Atencion="atencion" ref="HistorialAnato" />
+                    <HistorialAnato :IdAtencion="atencion.IdAtencion" :paciente="paciente" :Atencion="atencion" ref="HistorialAnato" />
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
                     <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
                     <ImagenesPaciente :DocPaciente="paciente.NroDocumento" ref="imagenes" />
