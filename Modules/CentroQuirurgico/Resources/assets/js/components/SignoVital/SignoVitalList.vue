@@ -34,6 +34,7 @@
                 :loading="loading">
                 <template v-slot:[`item.Fecha`]="{ item }">
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
+                    
                 </template> 
 
                 <template v-slot:[`item.actions`]="{ item, index }">
@@ -242,7 +243,8 @@ export default {
                 } catch (error) {
                     this.$toast('error', error.message);
                 }
-            }, 900000); //
+            }, 60000); //
+            // }, 900000); //
         },
         iniciarCronometro() {
             this.intervaloReloj = setInterval(() => {

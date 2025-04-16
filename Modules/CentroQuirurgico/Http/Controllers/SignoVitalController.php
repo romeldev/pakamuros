@@ -153,7 +153,8 @@ class SignoVitalController extends Controller
             if ($ultimoRegistro) {
                 // Duplicar el registro sin copiar la fecha original
                 $nuevoRegistro = $ultimoRegistro->replicate();
-                $nuevoRegistro->Fecha = now(); // Asignar solo la hora actual en vez de duplicar la anterior
+               // $nuevoRegistro->Fecha = now();
+               $nuevoRegistro->Fecha = now(); 
                 $nuevoRegistro->save();
             }
 

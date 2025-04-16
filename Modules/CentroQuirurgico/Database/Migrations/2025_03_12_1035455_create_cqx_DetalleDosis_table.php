@@ -26,7 +26,6 @@ class CreateCqxDetalleDosisTable extends Migration
             $table->time('HoraRegistro')->nullable();
         });
     }
-
     /**
      * Reverse the migrations.
      *

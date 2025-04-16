@@ -112246,7 +112246,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var _this4 = this;
       this.timer = setInterval(function () {
         _this4.agregarColumnaDosis();
-      }, 900000); //  15 minuto
+      }, 60000); //  15 minuto
+      // }, 900000); //  15 minuto
     },
     finalizar: function finalizar() {
       this.modoEdicion = false; // Desactiva la edición
@@ -127028,7 +127029,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _context3.stop();
           }
         }, _callee3, null, [[0, 8]]);
-      })), 900000); //
+      })), 60000); //
+      // }, 900000); //
     },
     iniciarCronometro: function iniciarCronometro() {
       var _this4 = this;
@@ -306426,7 +306428,7 @@ var render = function render() {
       key: "item.Fecha",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n                " + _vm._s(_vm._f("moment")(item.Fecha, "DD/MM/YYYY HH:mm A")) + "\n            ")];
+        return [_vm._v("\n                " + _vm._s(_vm._f("moment")(item.Fecha, "DD/MM/YYYY HH:mm A")) + "\n                \n            ")];
       }
     }, {
       key: "item.actions",

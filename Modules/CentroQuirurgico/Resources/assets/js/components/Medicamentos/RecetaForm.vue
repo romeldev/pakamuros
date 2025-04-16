@@ -319,7 +319,8 @@ export default {
         iniciarCronometro() {
             this.timer = setInterval(() => {
                 this.agregarColumnaDosis();
-            }, 900000); //  15 minuto
+            }, 60000); //  15 minuto
+            // }, 900000); //  15 minuto
         },
         finalizar() {
             this.modoEdicion = false; // Desactiva la edición

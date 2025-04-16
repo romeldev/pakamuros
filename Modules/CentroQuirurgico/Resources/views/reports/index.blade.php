@@ -1322,8 +1322,8 @@
                     <td colspan="30" class="cell-break bg-grey"></td>
                 </tr>
 
-
-                {{-- <tr>
+{{-- 
+                 <tr>
                     <td class="cell" colspan="14">Medicamentos</td>
                     <td class="cell" colspan="3">Vía</td>
                     <td class="cell" colspan="13">Dosis</td>
@@ -1368,7 +1368,7 @@
                             </tr>
                         @endforeach
                     @endforeach
-                @endforeach
+                @endforeach --}}
                  
 
 
@@ -1386,7 +1386,7 @@
                 <td class="cell" colspan="3"></td>
                 <td class="cell" colspan="3"></td>
                 <td class="cell" colspan="3"></td>
-            </tr> --}}
+            </tr>
                 <!-- break -->
                 {{-- <tr><td colspan="30" class="cell-break bg-grey"></td></tr> --}}
 
@@ -1494,6 +1494,16 @@
                 <td class="cell" colspan="3">{{ $pesosTallas[6]['Talla']?? null }}</td>
             </tr> --}}
             </table>
+
+
+            <hr>
+            <div style="margin-top: 350px;"></div>
+            @include('centroquirurgico::reports.medicamentos', [
+                'datos' => $recetaData
+            ])
+
+
+
         </div>
     </div>
 </body>
