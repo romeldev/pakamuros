@@ -261,7 +261,7 @@ export default {
     }),
 
     _servicios(){
-      return this.servicios.filter(servicio => servicio.IdTipoServicio == 1 && this.consultoriosProgramacion.includes(servicio.value))
+      return this.servicios.filter(servicio => servicio.IdTipoServicio == 1 && this.consultoriosProgramacion?.includes(servicio.value))
     },
 
     _medicos(){

@@ -73,6 +73,7 @@ class CommonController extends Controller
                             ->whereTime('HoraInicio', '<=', $fechaFin->format('H:i'))
                             ->pluck('IdServicio')
                             ->unique()
+                            ->values()
                             ->toArray();
                  
         return response()->json($data);
