@@ -10,12 +10,6 @@
                                 <v-icon left small>{{ icon }}</v-icon>
                                 ATENCIONES HISEADAS
                             </v-chip>
-                            <!-- <v-btn text small class="font-weight-bold font-custom control-label"
-                                :color="isVisible ? 'error' : 'primary'"
-                                @click="toggleVisibility"
-                                dark>
-                                <strong>{{ isVisible ? '- ' : '+ ' }}</strong>Filtros
-                            </v-btn> -->
                         </v-col>
                     </v-row>
                 </legend>
@@ -25,13 +19,12 @@
                         <v-autocomplete
                         outlined
                         dense clearable
-                        :items="meta.medicos"
+                        :items="_medicos"
                         v-model="form.IdMedico"
                         label="Profesional de la Salud"
                         hide-details="auto"
                         :error="form.errors.has('IdMedico')"
                         :error-messages="form.errors.get('IdMedico')"
-                        :loading="loadingMeta"
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdServicio -->
@@ -39,7 +32,7 @@
                         <v-autocomplete
                         outlined
                         dense clearable
-                        :items="meta.servicios"
+                        :items="_servicios"
                         v-model="form.IdServicio"
                         label="Consultorio CE"
                         hide-details="auto"
@@ -92,25 +85,6 @@
                                 <v-icon>mdi-magnify</v-icon>
                             </v-btn>
                     </v-col>
-                    <!--v-col class="col-md-2 col-lg-2 py-0">
-                        <v-checkbox label="Agregar Procedimientos"
-                                hide-details="auto"
-                                v-model="form.procedimientos">
-                        </v-checkbox>
-                    </v-col>
-                    <v-col class="col-md-2 col-lg-2 py-0">
-                        <v-checkbox label="Agregar Órdenes Médicas"
-                                    hide-details="auto"
-                                    v-model="form.ordenes">
-                        </v-checkbox>
-                    </v-col>
-                    <v-col class="col-md-2 col-lg-2 py-0">
-                        <v-checkbox label="Agregar Triaje"
-                                hide-details="auto"
-                                v-model="form.triaje">
-                        </v-checkbox>
-                    </v-col-->
-
                 </v-row>
             </fieldset>
         </v-card-subtitle>
@@ -172,7 +146,7 @@
 </template>
 
 <script>
-//import { mapState } from "vuex";
+import { mapState } from "vuex";
 export default {
   data() {
     return {
@@ -215,13 +189,42 @@ export default {
       loadingMeta: false,
       loadedMeta: false,
       loading: false,
+
+      consultoriosProgramacion: []
     };
   },
 
-  async mounted() {
-    await this.getMeta();
-    this.autoSelectMedico();
-    this.autoSelectTurno();
+  watch:{
+    'form.IdMedico': {
+      handler: 'getConsultoriosMedico',
+      immediate: true
+    },
+    'form.FechaInicio': 'getConsultoriosMedico',
+    'form.FechaFin': 'getConsultoriosMedico'
+  },
+
+  created() {
+    this.autoSelectMedico()
+    this.autoSelectTurno()
+  },
+
+  computed:{
+
+    ...mapState({
+      medicos: state => state.repo.maestras.medicos,
+      servicios: state => state.repo.maestras.servicios,
+    }),
+
+    _servicios(){
+      return this.servicios.filter(servicio => servicio.IdTipoServicio == 1 && this.consultoriosProgramacion.includes(servicio.value))
+    },
+
+    _medicos(){
+      const IdMedico = this.$user().medico?.IdMedico
+      if(IdMedico)return this.medicos.filter(medico => medico.value == IdMedico)
+      return this.medicos
+    }
+
   },
 
   methods: {
@@ -248,10 +251,7 @@ export default {
 
     autoSelectMedico() {
       const IdMedico = this.$user().medico?.IdMedico
-      if(IdMedico) {
-        this.meta.medicos = this.meta.medicos.filter(medico => medico.value == IdMedico)
-        this.form.IdMedico = IdMedico
-      }
+      if(IdMedico) this.form.IdMedico = IdMedico
     },
 
     autoSelectTurno() {
@@ -339,6 +339,30 @@ export default {
           this.getData()
       }
     },
+
+    async getConsultoriosMedico(){
+      try {
+
+        this.form.IdServicio = null
+        this.consultoriosProgramacion = []
+        this.loadingMeta = true
+        const params = {
+          'service' : "getConsultoriosMedico",
+          'IdMedico' : this.form.IdMedico,
+          'FechaInicio' : this.form.FechaInicio,
+          'FechaFin' : this.form.FechaFin
+        }
+
+        const { data } = await axios.get("/his/common", { params })
+        this.consultoriosProgramacion = data
+        
+      } catch (error) {
+        this.$toast("error", error.message);
+      } finally{
+        this.loadingMeta = false
+      }
+      
+    }
 
   },
 };
