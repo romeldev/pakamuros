@@ -23,6 +23,9 @@
                         <div class="red--text text-caption ml-3" v-if="form.errors.has('PreOperatoerio')"
                             v-html="form.errors.get('PreOperatoerio')"></div>
                     </v-col>
+                    <v-col cols="12" class="pt-0">
+                        <TriajeEvolucion :triaje="signosVitales" />
+                    </v-col>
                     <!-- <v-col cols="12 " class="pt-0">
                         <ChequeoPreSopList ref="ChequeoPreSopList" @click:crud="handleCrudClick" />
                     </v-col> -->
@@ -54,7 +57,8 @@
                             <v-card-text>
                                 <v-row dense>
                                     <v-col cols="12 " class="pt-0">
-                                        <ChequeoPreSopList ref="ChequeoPreSopList" @click:crud="handleCrudClick" />
+                                        <ChequeoPreSopList :form="form" :IdCuenta="atencion.IdCuenta"
+                                            ref="ChequeoPreSopList" @click:crud="handleCrudClick" />
                                     </v-col>
                                 </v-row>
                             </v-card-text>
@@ -139,10 +143,11 @@ import CirugiaSeguraForm from '../../components/ReporteEnfermeria/CirugiaSeguraF
 import PreOperatoerio from './PreOperatorio.vue'
  import InstrumentosEnfermeria from '../InstrumentosEnfermeria/InstrumentosEnfermeriaForm.vue'
  import InstrumentosEnfermeriaList from '../InstrumentosEnfermeria/Index.vue'
+ import TriajeEvolucion from '../../../../../../Emergencia/Resources/assets/js/components/Evolucion/TriajeEvolucion.vue'
 
 
 
-import { mapState } from 'vuex';
+import { mapState,mapGetters } from 'vuex';
 import { ref } from 'vue';
 export default {
     props: {
@@ -159,7 +164,9 @@ export default {
         PreOperatoerio,
         InstrumentosEnfermeria,
         ChequeoPreSopList,
-        InstrumentosEnfermeriaList
+        InstrumentosEnfermeriaList,
+        TriajeEvolucion,
+
 
     },
     data() {
@@ -190,12 +197,19 @@ export default {
             atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+            evoluciones: (state) => state.cqx.atencion.evoluciones,
             readonly() {
                 return ['delete', 'show'].includes(this.action)
             }
-
-
         }),
+        ...mapGetters({
+            evolucionActual: 'cqx/atencion/GET_EVOLUCION_ACTUAL',
+        }),
+
+        signosVitales() {
+            console.log("🔁 Usando evolución actual:", this.evolucionActual);
+            return this.evolucionActual?.SignoVital || null;
+        },
 
 
     },

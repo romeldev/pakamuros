@@ -6,7 +6,7 @@
             </span>
 
             <v-spacer></v-spacer>
-            <div style="width: 300px" v-if="!readonly">
+            <!-- <div style="width: 300px" v-if="!readonly">
                 <v-autocomplete dense outlined rounded
                     :items="medicos"
                     placeholder="Buscar..."
@@ -14,12 +14,13 @@
                     @change="handleBuscar"
                     ref="buscar"
                     return-object
+                    :disabled="true"
                 >
                     <template #append>
                         <v-icon>mdi-magnify</v-icon>
                     </template>
                 </v-autocomplete>
-            </div>
+            </div> -->
 
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -33,6 +34,22 @@
                 disable-pagination
                 hide-default-footer
             >
+            <template v-slot:[`item.Cirujanos`]="{ item }">
+                    <div v-if="item.Cirujanos && item.Cirujanos.length > 0">
+                        <div v-for="(proc, i) in item.Cirujanos" :key="i">
+                            {{ proc.ApellidosNombres }}
+                        </div>
+                    </div>
+                    <div v-else></div>
+                </template>
+                <template v-slot:[`item.CirujanossRol`]="{ item }">
+                    <div v-if="item.Cirujanos && item.Cirujanos.length">
+                        <div v-for="(anest, i) in item.Cirujanos" :key="i">
+                            {{ anest.Rol }}
+                        </div>
+                    </div>
+                    <div v-else>—</div>
+                </template>
             <template v-slot:[`item.Rol`]="{ item, index }" >
                     <select v-model="item.Rol"
                         :class="{
@@ -49,11 +66,11 @@
                         </option>
                     </select>
                 </template>
-                <template v-slot:[`item.actions`]="{ item }" >
+                <!-- <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon small @click="removeItem(item)" v-if="!readonly">
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
-                </template>
+                </template> -->
             </v-data-table>
         </v-card-text>
     </v-card>
@@ -64,6 +81,10 @@ import { mapState } from  'vuex'
 
 export default {
     props: {
+        IdCuenta: {
+            type: [String, Number],
+            required: true,
+        },
         title: {
             type: String,
             default: 'CIRUJANOS'
@@ -87,10 +108,14 @@ export default {
 
     data() {
         return {
+            apiResource: '/cqx/reporte-anestesiologo',
+            loading: false,
+            items: [],
+
 
             headers: [
-                { text: 'Nombre', value: 'ApellidosNombres' },
-                { text: 'Rol', value: 'Rol',  width: '100px' },
+            { text: 'Nombres', value: 'Cirujanos', width: '250px' },
+            { text: 'Rol', value: 'CirujanossRol', width: 50 },
                 { text: '', value: 'actions', width: 50 }
             ],
             tiposR: [
@@ -110,8 +135,29 @@ export default {
             medicos: state => state.repo.maestras.medicos,
         })
     },
+    mounted() {
+    console.log("IdProgramacion actual:", this.IdProgramacion); // 👈 Verificar antes de llamar a getData()
+    this.getData();
+  },
 
     methods: {
+        async getData() {
+      try {
+        this.loading = true;
+        const { data } = await axios.get(this.apiResource, {
+          params: {
+            BuscarTexto: this.IdCuenta,
+          },
+        });
+        console.log('Datos recibidos:', data);
+        this.items = [data.data]; 
+      } catch (error) {
+        console.error('Error cargando datos:', error);
+        this.$toast('error', error.message);
+      } finally {
+        this.loading = false;
+      }
+    },
         handleBuscar(data) {
             this.addItem(data)
         },
@@ -147,6 +193,12 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+    .input-cell {
+        /* width: 100% !important; */
+
+        background-color: #D7D7D7 !important;
+    }
+
 
 </style>

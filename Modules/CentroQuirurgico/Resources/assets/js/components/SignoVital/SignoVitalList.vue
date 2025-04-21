@@ -119,10 +119,10 @@ export default {
                 { text: 'Usuario', value: 'Usuario' },
                 { text: 'EKG', value: 'Ekg' },
                 { text: 'T. Respiración', value: 'IdTipoRespiracion' }, //ESPONT, ASIST, CONTR
-                { text: 'PAM', value: 'Pam' },//(PRESIOON SISTOLICA + 2(P.D)/3)
-                { text: 'CO2', value: 'Co2' },
-                { text: 'PVC', value: 'Pvc' },
-                { text: 'BISS', value: 'Biss' },
+                // { text: 'PAM', value: 'Pam' },//(PRESIOON SISTOLICA + 2(P.D)/3)
+                // { text: 'CO2', value: 'Co2' },
+                // { text: 'PVC', value: 'Pvc' },
+                // { text: 'BISS', value: 'Biss' },
 
                 // { text: 'Evolucion', value: 'IdEvolucion' },
                 { text: '', value: 'actions' },

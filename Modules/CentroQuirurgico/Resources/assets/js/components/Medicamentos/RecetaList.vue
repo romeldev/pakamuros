@@ -182,6 +182,7 @@ export default {
                         IdCuenta: this.atencion.IdCuenta,
                         IdAtencion: this.atencion.IdAtencion,
                         IdReceta: this.IdReceta,
+                        IdEstancia: this.atencion.IdEstancia,
                         Detalles: [],
                     };
                    

@@ -4,7 +4,7 @@
         <SSOPList @click:crud="handleCrudClick" ref="listRef" />
         <SSOPForm ref="formRef" @submited="$refs.listRef?.getData()" />
         <ProgramacionSSOPForm ref="programacionRef" @submited="$refs.listRef?.getData()" />
-        <MotivoDenegar ref="motivoDenegarRef" @save="$refs.listRef?.getData()" />
+        <MotivoDenegar ref="motivoDenegarRef" @submited="$refs.listRef?.getData()" />
     </div>
 </template>
 
@@ -21,22 +21,6 @@ export default {
         MotivoDenegar
     },
     methods:{
-        // handleCrudClick(event){
-        //     const {action,item}=event;
-        //     console.log('eventf',event)
-
-        //     if(action==='programar'){
-
-               
-        //          this.$refs.programacionRef?.open({ action: 'create', item: item })
-
-
-        //     }else{
-               
-        //         this.$refs.formRef?.openForm(item) 
-
-        //     }
-        // }
         handleCrudClick(event) {
             const { action, item } = event;
             console.log('Evento recibido:', event);

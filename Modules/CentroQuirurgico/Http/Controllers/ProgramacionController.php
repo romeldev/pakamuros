@@ -18,6 +18,7 @@ use Modules\CentroQuirurgico\Http\Resources\ProgramacionShowResource;
 use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
 
+
 class ProgramacionController extends Controller
 {
 
@@ -129,8 +130,23 @@ class ProgramacionController extends Controller
     public function destroy(Programacion $programacion)
     {
         DB::beginTransaction();
+
         try {
+         
+
+            $IdSolicitudSop = $programacion->IdSolicitudSop;
+
             $deleted = $programacion->deleteData();
+            
+            if($deleted){
+
+                DB::table('cqx_solicitud_sala_operaciones')
+                ->where('id',$IdSolicitudSop)
+                ->update(['EstadoProgramacion'=>0]);
+
+            }
+            
+            
             // return response()->json(['deleted' => $deleted]);
             DB::commit();
             return response()->json(['deleted' => $deleted]);

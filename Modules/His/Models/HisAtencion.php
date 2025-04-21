@@ -432,7 +432,7 @@ class HisAtencion extends ModelBase
         $this->EstadoRegistro = "A";
         $this->IdEstablecimiento = $this->Establecimiento->IdEstablecimiento;
         $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
-
+        $this->IdUps    = $this->Servicio->Especialidad->IdUpsHis ?? null;
         $this->save();
 
         $this->saveActividades($request->Actividades);

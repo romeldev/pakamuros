@@ -2,27 +2,24 @@
 
 namespace Modules\Enfermeria\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use Modules\Emergencia\Models\TriajeVariable;
 
 class SignoVitalRequest extends FormRequest
 {
-    /**
-     * Determina si el usuario tiene autorización
-     * @return bool
-     */
+    public $atencion;
+
     public function authorize()
     {
         return true;
     }
 
-    /**
-     *  Reglas de validación que se aplicaran al request
-     * @return array
-     */
+
     public function rules()
-    {
+    {   
+        $this->atencion = Atencion::find($this->IdAtencion);
         $rules = [
             // SIGNOS VITALES
             'IdAtencion' => ['required'],
@@ -48,7 +45,7 @@ class SignoVitalRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-
+                $this->validarAlta($validator);
             });
         }
     }
@@ -116,6 +113,12 @@ class SignoVitalRequest extends FormRequest
             }
         }
         return $rules;
+    }
+
+    public function validarAlta($validator){
+        if($this->atencion->FechaEgreso){
+            $validator->errors()->add('message', 'El Paciente tiene alta');
+        }
     }
 
 

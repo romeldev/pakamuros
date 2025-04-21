@@ -46,12 +46,12 @@
                                         </v-list-item-title>
                                     </v-list-item>
                                     <!-- falta mofificar -->
-                                    <v-list-item v-if="editar(item) && 
-                                        ((item.IdTipoSolicitud != 3 && ((item.detallesMicro.UsuarioMicro == null) || 
+                                    <v-list-item v-if="editar(item)" 
+                                        @click="clickCrud('edit', item, index )">
+                                        <!-- && ((item.IdTipoSolicitud != 3 && ((item.detallesMicro.UsuarioMicro == null) || 
                                         String(item.detallesMicro.UsuarioMicro) === String($user().IdEmpleado))) || 
                                         (item.IdTipoSolicitud == 3 && ((item.detallesCervico.UserCervico == null) || 
-                                        String(item.detallesCervico.UserCervico) === String($user().IdEmpleado))))" 
-                                        @click="clickCrud('edit', item, index )">
+                                        String(item.detallesCervico.UserCervico) === String($user().IdEmpleado)))) -->
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar
