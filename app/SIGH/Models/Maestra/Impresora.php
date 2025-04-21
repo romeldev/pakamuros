@@ -132,7 +132,6 @@ class Impresora extends ModelBase
     public static function fetch()
     {
         $res = Http::get(config('printserver.url') . '/print/list');
-        dd($res->json());
         if ($res->ok() && $res->status() == 200) {
             return  $res->json();
         } else {
