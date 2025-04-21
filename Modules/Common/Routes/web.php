@@ -104,6 +104,11 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/gestioncamas','GestionCamasController')
     ->parameters(['gestioncamas' => 'gestioncama']);
     Route::get('/camas-por-servicio', 'GestionCamasController@camasPorServicio');
+    Route::post('/gestioncamas/generarCorte', 'GestionCamasController@generarCorte');
+    Route::apiResource('/cortecama','CorteCamaController')
+    ->parameters(['cortecama' => 'cortecama']);
+    Route::get('cortecama/excel/{cortecama}/generar-excel', 'CorteCamaController@excel');
+    Route::get('cortecama/pdf/{cortecama}/generar-pdf', 'CorteCamaController@generarPdf');
 
     Route::get('/camas-detalle/{idServicio}', 'GestionCamasController@detalleCamasPorServicio');
 

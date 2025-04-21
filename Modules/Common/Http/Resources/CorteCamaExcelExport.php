@@ -1,0 +1,80 @@
+<?php
+
+namespace Modules\Common\Http\Resources;
+
+use Maatwebsite\Excel\Concerns\FromView;
+use Illuminate\Contracts\View\View;
+use Maatwebsite\Excel\Concerns\WithStyles;
+use Maatwebsite\Excel\Events\AfterSheet;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use Maatwebsite\Excel\Concerns\WithEvents;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
+
+class CorteCamaExcelExport implements FromView, WithStyles, WithEvents
+{
+    protected $view;
+
+    public function __construct($view)
+    {
+        $this->view = $view;
+    }
+
+    public function view(): View
+    {
+        return $this->view;
+    }
+
+    // Aplica estilos y filtros
+    public function styles(Worksheet $sheet)
+    {
+        // Aplica filtros automáticos a los encabezados (A1:H1)
+        $sheet->setAutoFilter('C5:H5');
+        $sheet->getRowDimension(5)->setRowHeight(30);
+        // Estilo para los encabezados
+        $sheet->getStyle('A5:H5')->applyFromArray([
+            'font' => [
+                'bold' => true,
+                'color' => ['rgb' => '000000'],
+                'size'  => 11, // Tamaño 12px (en Excel se usa "pt")
+                'name'  => 'Arial', // Fuente (opcional)
+            ],
+            'fill' => [
+                'fillType' => Fill::FILL_SOLID,
+                'startColor' => ['rgb' => '90d7f8'],
+            ],
+            'alignment' => [
+                'horizontal' => Alignment::HORIZONTAL_CENTER,
+                'vertical'   => Alignment::VERTICAL_CENTER, // Centrado vertical
+            ],
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => Border::BORDER_THIN,
+                    'color' => ['rgb' => '000000'],
+                ],
+            ],
+        ]);
+
+        // Ajusta el ancho de las columnas
+        $sheet->getColumnDimension('A')->setWidth(10);
+        $sheet->getColumnDimension('B')->setWidth(15);
+        $sheet->getColumnDimension('C')->setWidth(15);
+        $sheet->getColumnDimension('D')->setWidth(40);
+        $sheet->getColumnDimension('E')->setWidth(40);
+        $sheet->getColumnDimension('F')->setWidth(30);
+        $sheet->getColumnDimension('G')->setWidth(35);
+        $sheet->getColumnDimension('H')->setWidth(25);
+    }
+
+    // Eventos para asegurar que los filtros se apliquen correctamente
+    public function registerEvents(): array
+    {
+        return [
+            AfterSheet::class => function(AfterSheet $event) {
+                // Congelar la fila de encabezados para que sea visible al desplazarse
+                $event->sheet->freezePane('A6');
+            },
+        ];
+    }
+}

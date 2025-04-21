@@ -1,0 +1,54 @@
+<table>
+    <!-- Encabezado con resumen -->
+    <tr>
+        <th colspan="8" style="text-align: center; font-weight: bold; font-size: 16px;">
+            CORTE DE CAMAS - {{ $resumen['fecha_corte'] }}
+        </th>
+    </tr>
+    <tr>
+        <th colspan="8" style="text-align: center;">
+            Realizado por: {{ $resumen['usuario_corte'] }}
+        </th>
+    </tr>
+    <tr>
+        <td colspan="8" style="text-align: center;">
+            <strong>RESUMEN:&nbsp;</strong> 
+            Total Camas: {{ $resumen['total_camas'] }} | 
+            Disponibles: {{ $resumen['camas_disponibles'] }} | 
+            Ocupadas: {{ $resumen['camas_ocupadas'] }} |
+            Reservadas: {{ $resumen['camas_reservadas'] }} | 
+            Necesita Limpieza: {{ $resumen['camas_limpieza'] }} | 
+            Necesita Reparación: {{ $resumen['camas_reparacion'] }} |
+            No Disponible: {{ $resumen['camas_no_disponible'] }}
+        </td>
+    </tr>
+    <tr>
+        <td colspan="8">&nbsp;</td>
+    </tr>
+    
+    <!-- Encabezados de columnas -->
+    <tr style="background-color: #f2f2f2; font-weight: bold; height: 30px; background-color:#90d7f8 ">
+        <th style="text-align: center; width: 10px;">ID Cama</th>
+        <th style="text-align: center; width: 15px;">Código Cama</th>
+        <th style="text-align: center; width: 15px;">Estado</th>
+        <th style="text-align: center; width: 40px;">Servicio Propietario</th>
+        <th style="text-align: center; width: 40px;">Servicio Ubicación</th>
+        <th style="text-align: center; width: 30px;">Especialidad</th>
+        <th style="text-align: center; width: 35px;">Departamento</th>
+        <th style="text-align: center; width: 25px;">Tipo Servicio</th>
+    </tr>
+    
+    <!-- Datos -->
+    @foreach($data as $item)
+    <tr>
+        <td style="text-align: center;">{{ $item['IdCama'] }}</td>
+        <td style="text-align: center;">{{ $item['CodigoCama'] }}</td>
+        <td style="text-align: center;">{{ $item['Estado'] }}</td>
+        <td style="text-align: center;">{{ $item['ServicioPropietario'] }}</td>
+        <td style="text-align: center;">{{ $item['ServicioUbicacion'] }}</td>
+        <td style="text-align: center;">{{ $item['Especialidad'] }}</td>
+        <td style="text-align: center;">{{ $item['Departamento'] }}</td>
+        <td style="text-align: center;">{{ $item['TipoServicio'] }}</td>
+    </tr>
+    @endforeach
+</table>

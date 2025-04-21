@@ -8,6 +8,19 @@
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
             <v-spacer></v-spacer>
+                <v-btn
+                    color="success" small
+                    :loading="loading"
+                    :disabled="loading"
+                    @click="generarCorte"
+                >   <v-icon small left>mdi-content-cut</v-icon>
+                    Generar Corte
+                    <template v-slot:loader>
+                        <span class="custom-loader">
+                            <v-icon light>mdi-cached</v-icon>
+                        </span>
+                    </template>
+                </v-btn>
             <CamaHistorial @filtro="handleServiceFilter" ref="CamaHistorial"/>
         </v-card-title>
         <v-divider class="ma-0 mb-2"></v-divider>
@@ -90,6 +103,11 @@
                               {{ (item.EstadoCama)}}
                             </v-chip>
                         </template>
+                        <template v-slot:[`item.TipoCama`]="{ item }">
+                            <v-chip rounded color="primary" dark small>
+                                {{ item.TipoCama }}
+                            </v-chip>
+                        </template>
                         <template v-slot:[`item.actions`]="{ item, index }" >
                                 <v-menu offset-y>
                                     <template v-slot:activator="{ on, attrs }">
@@ -154,7 +172,7 @@ export default {
             apiResource: '/common/gestioncamas', //referencia a mi Routes/web.php
             loading: false,
             headers: [
-                // { text: 'ID', value: 'IdCama', width: 80, align: 'center' },
+                { text: 'ID', value: 'IdCama', width: 80, align: 'center' },
                 { text: 'Código', value: 'Codigo', align: 'center' },
                 { text: 'Paciente', value: 'pacienteCama' },
                 { text: 'Tipo Cama', value: 'TipoCama', align: 'center' },
@@ -192,6 +210,18 @@ export default {
     methods: {
         clickCrud(action = 'create', item = null) {
           this.$emit('click:crud', { action, item })
+        },
+        async generarCorte() {
+            this.loading = true;
+            try {
+                const response = await axios.post('/common/gestioncamas/generarCorte');
+                this.$toast('success', response.data.message || 'Corte generado con éxito');
+            } catch (error) {
+                const errorMessage = error.response?.data?.message || 'Error al generar el corte';
+                this.$toast.error(errorMessage);
+            } finally {
+                this.loading = false;
+            }
         },
         async getData(resetPage = true) {
           if (resetPage) this.page = 1
@@ -267,3 +297,12 @@ export default {
     } //revisado
   };
 </script>
+<style scoped>
+    .custom-loader {
+    animation: loader 1s infinite linear;
+    }
+    @keyframes loader {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+    }
+</style>

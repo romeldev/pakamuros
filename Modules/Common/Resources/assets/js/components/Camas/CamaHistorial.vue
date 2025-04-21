@@ -61,10 +61,16 @@
                         <div class="caption">
                         {{ servicio.TotalCamas }} {{ servicio.TotalCamas == 1 ? 'cama' : 'camas' }}
                         </div>
-                        <div class="mb-n2">
-                          <v-chip :color="getAvailabilityColor(servicio.CamasDisponibles, servicio.TotalCamas)" text-color="white" hide-details small>
+                        <div class="mb-0">
+                          <v-chip color="success" text-color="white" hide-details small>
                             <!-- <v-icon left size="24">mdi-bed</v-icon> -->
-                            DISPONIBLES: {{ servicio.CamasDisponibles }}
+                            Disponibles: {{ servicio.CamasDisponibles }}
+                          </v-chip>
+                        </div>
+                        <div class="mb-n4">
+                          <v-chip color="error" text-color="white" hide-details small>
+                            <!-- <v-icon left size="24">mdi-bed</v-icon> -->
+                            Ocupadas: {{ servicio.CamasOcupadas }}
                           </v-chip>
                         </div>
                         <!-- <div class="mb-n2">

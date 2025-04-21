@@ -19,7 +19,11 @@ export default [
         name: "common.seguridad.auditoria",
         component: require('./views/seguridad/auditoria.vue').default,
     },
-
+    {
+        path: "/spa/common/cortecama",
+        name: "cortecama",
+        component: require('./views/report/cortecama').default,
+    },
 
     {
         path: "/spa/common/ups",

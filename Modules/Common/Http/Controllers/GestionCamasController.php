@@ -10,6 +10,8 @@ use Modules\Common\Http\Requests\GestionCamaRequest;
 // use Modules\Common\Http\Requests\CondicionTrabajoRequest;
 // use Modules\Common\Http\Resources\CondicionTrabajoResource;
 use Modules\Common\Http\Resources\GestionCamaResource;
+use Modules\Common\Models\CorteCama;
+use Modules\Common\Models\CorteCamaDetalle;
 use Modules\Common\Models\GestionCama;
 use Modules\Hospitalizacion\Entities\Cama;
 
@@ -95,8 +97,9 @@ class GestionCamasController extends Controller
             ->select('IdServicioPropietario')
             ->selectRaw('COUNT(*) as TotalCamas')
             ->selectRaw('SUM(CASE WHEN IdEstadoCama = 1 THEN 1 ELSE 0 END) as CamasDisponibles')
+            ->selectRaw('SUM(CASE WHEN IdEstadoCama = 3 THEN 1 ELSE 0 END) as CamasOcupadas')
             ->groupBy('IdServicioPropietario')
-            ->orderBy('TotalCamas', 'DESC');
+            ->orderBy('IdServicioPropietario', 'asc');
         
         // Aplicar filtros si es necesario
         $query->when($request->IdEstadoCama, function($q, $value) {
@@ -109,6 +112,7 @@ class GestionCamasController extends Controller
                 'IdServicioPropietario' => $item->IdServicioPropietario,
                 'TotalCamas' => $item->TotalCamas,
                 'CamasDisponibles' => $item->CamasDisponibles,
+                'CamasOcupadas' => $item->CamasOcupadas,
                 'NombreServicio' => $item->servicioCamasProp ? $item->servicioCamasProp->Nombre : 'Servicio no encontrado',
                 'TipoServicio' => $item->servicioCamasProp && $item->servicioCamasProp->tipoServicio 
                 ? $item->servicioCamasProp->tipoServicio->Descripcion : 'Tipo no especificado'
@@ -151,6 +155,50 @@ class GestionCamasController extends Controller
                 'success' => false,
                 'error' => 'Error al obtener camas: ' . $e->getMessage()
             ], 500);
+        }
+    }
+    public function movimientos($id)
+    {
+        $cama = GestionCama::with(['cama_movimientos' => function($query) {
+            $query->orderBy('FechaIngreso', 'desc');
+        }])->findOrFail($id);
+
+        return response()->json($cama->cama_movimientos);
+    }
+    
+    public function generarCorte(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $fecha = now();
+
+            $corte = CorteCama::create([
+                'FechaCorte' => $fecha,
+                'IdUsuarioCorte' => auth()->id(), // Asegúrate de que el usuario esté autenticado
+            ]);
+
+            $camas = DB::connection('sigh')->table('camas')->select([
+                'IdCama',
+                'IdEstadoCama',
+                'IdServicioPropietario',
+                'IdServicioUbicacionActual'
+            ])->get();
+
+            foreach ($camas as $cama) {
+                CorteCamaDetalle::create([
+                    'IdCorteCama' => $corte->IdCorteCama,
+                    'IdCama' => $cama->IdCama,
+                    'IdEstadoCama' => $cama->IdEstadoCama,
+                    'IdServicioPropietario' => $cama->IdServicioPropietario,
+                    'IdServicioUbicacionActual' => $cama->IdServicioUbicacionActual,
+                ]);
+            }
+
+            DB::connection('sigh')->commit();
+            return response()->json(['message' => 'Corte creado con éxito'], 201);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json(['error' => 'Error al crear el Corte', 'message' => $e->getMessage()], 500);
         }
     }
 }
