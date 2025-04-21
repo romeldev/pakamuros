@@ -40,7 +40,7 @@ class AtencionHistorialResource extends JsonResource
             $procesos[] = [
                 'nombre' => 'Solicitud',
                 'fecha' => $solicitud->FechaSolicitud,
-                'usuario' => optional($solicitud->usuario)->NombreCompleto,
+                'usuario' => optional($solicitud->usuario)->ApellidosNombres ?? null,
             ];
         }
 
@@ -52,7 +52,7 @@ class AtencionHistorialResource extends JsonResource
                 $procesos[] = [
                     'nombre' => 'Solicitud',
                     'fecha' => $informe->FechaRecepcion ? $informe->FechaRecepcion->format('Y-m-d H:i') : null,
-                    'usuario' => optional($informe->usuario)->ApellidosNombres ?? null,
+                    'usuario' => optional($informe->solicitudes->usuario)->ApellidosNombres ?? null,
                 ];
             }
 
