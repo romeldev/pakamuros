@@ -18,13 +18,12 @@
                     <v-autocomplete
                     outlined
                     dense clearable
-                    :items="meta.medicos"
+                    :items="_medicos"
                     v-model="form.IdMedico"
                     label="Profesional de la Salud"
                     hide-details="auto"
                     :error="form.errors.has('IdMedico')"
                     :error-messages="form.errors.get('IdMedico')"
-                    :loading="loadingMeta"
                     ></v-autocomplete>
                 </v-col>
                 <!-- IdServicio -->
@@ -32,7 +31,7 @@
                     <v-autocomplete
                     outlined
                     dense clearable
-                    :items="meta.servicios"
+                    :items="_servicios"
                     v-model="form.IdServicio"
                     label="Consultorio CE"
                     hide-details="auto"
@@ -81,10 +80,12 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="2" sm="2" md="2">
-                        <v-btn color="primary" small fab @click="getData()">
-                                <v-icon>mdi-magnify</v-icon>
-                            </v-btn>
-                    </v-col>
+                  <v-btn color="primary" small fab
+                    :disabled="loadingMeta" 
+                    @click="getData()">
+                          <v-icon>mdi-magnify</v-icon>
+                  </v-btn>
+                </v-col>
             </v-row>
         </fieldset>
     </v-card-subtitle>
@@ -193,7 +194,8 @@
 </template>
 
 <script>
-//import { mapState } from "vuex";
+import { mapState } from "vuex";
+
 export default {
   data() {
     return {
@@ -215,9 +217,6 @@ export default {
         IdMedico: null,
         IdServicio: null,
         Turno: null,
-        procedimientos: false,
-        ordenes: false,
-        triaje: true,
         FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
         FechaFin: this.$moment().format("YYYY-MM-DD 13:59"),
       }),
@@ -235,17 +234,41 @@ export default {
       isSending: false,
       LAB_NUMERIC: 999999,
 
+      consultoriosProgramacion: []
+
     };
   },
 
+  watch:{
+    'form.IdMedico': {
+      handler: 'getConsultoriosMedico',
+      immediate: true
+    },
+    'form.FechaInicio': 'getConsultoriosMedico',
+    'form.FechaFin': 'getConsultoriosMedico'
+  },
 
-  async mounted() {
-    await this.getMeta();
-    this.autoSelectMedico();
-    this.autoSelectTurno();
+
+  created() {
+    this.autoSelectMedico()
+    this.autoSelectTurno()
   },
 
   computed:{
+    ...mapState({
+      medicos: state => state.repo.maestras.medicos,
+      servicios: state => state.repo.maestras.servicios,
+    }),
+
+    _servicios(){
+      return this.servicios.filter(servicio => servicio.IdTipoServicio == 1 && this.consultoriosProgramacion?.includes(servicio.value))
+    },
+
+    _medicos(){
+      const IdMedico = this.$user().medico?.IdMedico
+      if(IdMedico)return this.medicos.filter(medico => medico.value == IdMedico)
+      return this.medicos
+    }
 
   },
 
@@ -254,25 +277,6 @@ export default {
     async updateAtencion(idAtencion){
       await this.getDataAtencion(idAtencion);
     },
-
-    /*onFieldChange(event,idAtencion, detalle){
-      clearTimeout(this.timeoutId);
-      this.timeoutId = setTimeout(() => {
-        this.updateDescripcion(event.target.value, idAtencion, detalle)
-      }, 500); 
-    },
-
-    updateDescripcion(newDescripcion,idAtencion, detalle){
-
-      const orden = detalle.Orden
-      const atencion = this.items.find(item => item.IdAtencion === idAtencion);
-      if (!atencion) return;
-      const index = atencion.Detalles.findIndex(detalle => detalle.Orden === orden);
-      if(index !== -1){
-        atencion.Detalles[index].Descripcion = newDescripcion
-      }
-
-    },*/
 
     handleAccion(accion, idAtencion, detalle){
 
@@ -350,10 +354,8 @@ export default {
 
     autoSelectMedico() {
       const IdMedico = this.$user().medico?.IdMedico
-      if(IdMedico) {
-        this.meta.medicos = this.meta.medicos.filter(medico => medico.value == IdMedico)
-        this.form.IdMedico = IdMedico
-      }
+      if(IdMedico) this.form.IdMedico = IdMedico
+
     },
 
     autoSelectTurno() {
@@ -384,24 +386,9 @@ export default {
         `Turno=${this.form.Turno}`,
         `FechaFin=${this.form.FechaFin}`,
         `FechaInicio=${this.form.FechaInicio}`,
+        `Triaje=true`,
       ].join("&");
       window.open(`/his/reporte/pdf?${params}`, "_blank");
-    },
-
-    async getMeta() {
-      try {
-        this.loadingMeta = true;
-        const params = {
-          service: "getMetaReporteHis",
-        };
-        const { data } = await this.form.get("/externa/common", { params });
-        this.meta = data;
-        this.loadedMeta = true;
-      } catch (error) {
-        this.$toast("error", error.message);
-      } finally {
-        this.loadingMeta = false;
-      }
     },
 
     async getData(){
@@ -439,6 +426,30 @@ export default {
       } finally {
         //this.loadingMeta = false;
       }
+    },
+
+    async getConsultoriosMedico(){
+      try {
+
+        this.form.IdServicio = null
+        this.consultoriosProgramacion = []
+        this.loadingMeta = true
+        const params = {
+          'service' : "getConsultoriosMedico",
+          'IdMedico' : this.form.IdMedico,
+          'FechaInicio' : this.form.FechaInicio,
+          'FechaFin' : this.form.FechaFin
+        }
+
+        const { data } = await axios.get("/his/common", { params })
+        this.consultoriosProgramacion = data
+        
+      } catch (error) {
+        this.$toast("error", error.message);
+      } finally{
+        this.loadingMeta = false
+      }
+      
     }
   },
 };
