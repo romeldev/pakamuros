@@ -9,10 +9,52 @@
                 </v-card-subtitle>
                 <v-divider class="ma-0"></v-divider>
 
-                <v-list dense class="pa-0">
+                <v-list dense class="pa-0 overflow-y-auto" :style="{ 'max-height': $vuetify.breakpoint.smAndDown ? '35vh' : '50vh' }">
+                    <v-expansion-panels flat v-model="expanded">
+                        <template v-for="estancia in items">
+                        <v-expansion-panel :key="`panel-${estancia.IdEstancia}`">
+                            <v-expansion-panel-header class="py-0 px-0">
+                            <v-subheader class="pl-0 d-flex align-center">
+                                <v-icon small class="mr-2"></v-icon>
+                                <b>{{ estancia.Servicio }}</b>
+                            </v-subheader>
+                            </v-expansion-panel-header>
+                            <v-expansion-panel-content class="pt-0">
+                            <v-list-item-group v-model="IdEvolucion" active-class="primary lighten-4">
+                                <template v-for="evolucion in estancia.evoluciones">
+                                    <v-card :key="`card-${evolucion.IdEvolucion}`" tile flat>
+                                        <v-list-item
+                                            :key="evolucion.IdEvolucion"
+                                            :value="evolucion.IdEvolucion"
+                                            style="text-decoration: none;"
+                                        >
+                                            <v-list-item-content>
+                                                <v-list-item-title class="d-flex">
+                                                    {{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                                                    <v-spacer></v-spacer>
+                                                </v-list-item-title>
+                                                <v-list-item-subtitle class="text--primary">
+                                                    ID: {{ evolucion.IdEvolucion }}
+                                                </v-list-item-subtitle>
+                                                <v-list-item-subtitle>
+                                                    {{ evolucion.Medico }}
+                                                </v-list-item-subtitle>
+                                            </v-list-item-content>
+                                        </v-list-item>
+                                    </v-card>
+                                    <v-divider :key="`div2-${evolucion.IdEvolucion}`" class="ma-0"></v-divider>
+                                </template>
+                            </v-list-item-group>
+                            </v-expansion-panel-content>
+                        </v-expansion-panel>
+                        </template>
+                    </v-expansion-panels>
+                </v-list>
+
+                <!-- <v-list dense class="pa-0">
                     <v-list-item-group v-model="IdEvolucion" active-class="primary lighten-4">
                         <template v-for="estancia in items">
-                        <v-subheader :key="`sh-${estancia.IdEstancia}-${estancia.Secuencia}`">
+                        <v-subheader :key="`panel-${estancia.IdEstancia}`">
                             {{ estancia.Servicio }}
                         </v-subheader>
                         <v-divider :key="`divider-${estancia.IdEstancia}-${estancia.Secuencia}`" class="ma-0"></v-divider>
@@ -42,7 +84,7 @@
                         </template>
                         </template>
                     </v-list-item-group>
-                    </v-list>
+                </v-list> -->
             </v-card>
         </v-col>
 
@@ -89,12 +131,16 @@ export default {
             IdEvolucion: null,
 
             DISPOSITIVOSMEDICOS: 4,
+            expanded: null,
             
         }
     },
 
     mounted(){
-        this.IdEvolucion = this.evolucionActual.IdEvolucion
+        this.IdEvolucion = this.evolucionActual.IdEvolucion        
+        const index = this.estancias.findIndex(estancia => estancia.IdEstancia == this.estanciaActual.IdEstancia)        
+        this.expanded =   index   
+    
     },
 
     computed: {
@@ -120,6 +166,7 @@ export default {
 
         ...mapGetters({
             evolucionActual: 'enfermeria/atencion/GET_EVOLUCION_ACTUAL',
+            estanciaActual: 'enfermeria/atencion/GET_ESTANCIA_ACTUAL',
         }),
 
         items() {
@@ -127,7 +174,7 @@ export default {
             return this.estancias.map(estancia => {
                 return {
                     ...estancia,
-                    evoluciones: this.evoluciones.filter(x => x.SecuenciaEstancia == estancia.Secuencia /*&& x.IdAtencion == estancia.IdAtencion*/)
+                    evoluciones: this.evoluciones.filter(x => x.SecuenciaEstancia == estancia.Secuencia && x.IdAtencion == estancia.IdAtencion)
                 }
             })
 
@@ -135,9 +182,10 @@ export default {
 
         readMode(){
             if( this.atencion.TieneAlta)return false
-            if(this.evoluciones.length == 0) return false
+            if(this.items.find(estancia => estancia.IdEstancia == this.estanciaActual.IdEstancia).evoluciones.length == 0) return false
             return this.IdEvolucion == this.evolucionActual.IdEvolucion
-        }
+        },
+
     },
 
     methods:{
@@ -146,6 +194,12 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+.v-expansion-panel-header {
+    min-height: 34px;
+}
+::v-deep .v-expansion-panel-content__wrap {
+    padding: 0px !important;
+}
 
 </style>
