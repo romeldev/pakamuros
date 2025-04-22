@@ -9,10 +9,10 @@ class RefconService implements RefconServiceInterface
 {
     protected $real;
 
-    private $ipcliente; //'190.119.93.164'
-    private $username; //'USR_00004210'
-    private $password;// 'demo@2025@';
-    private $url; //'https://dservicios.minsa.gob.pe/mcs-servicios-refcon'
+    private $ipcliente;
+    private $username;
+    private $password;
+    private $url;
 
     //private $urlContra = 'https://pidesalud.minsa.gob.pe/mcs-sihce-refcon/refcon/integracion/v1.0/contrareferencia/saveContrareferencia';   // PROD
     //private $urlContra =                     'https://dservicios.minsa.gob.pe/mcs-servicios-refcon/servicio/v1.0.0/saveContrareferencia'; // DEMO    
@@ -40,7 +40,7 @@ class RefconService implements RefconServiceInterface
 
     public function consultaReferencia($data)
     {
-        $slug = 'servicio/v1.0.0/consultaReferencia';
+        $slug = 'servicio/v1.0.0/consultaReferencia5';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
         

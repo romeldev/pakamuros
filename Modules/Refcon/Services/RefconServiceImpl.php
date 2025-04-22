@@ -36,7 +36,7 @@ class RefconServiceImpl
         
     }
 
-	public function consultaReferencia($codEstab, $tipoDocumento, $nroDocumento)
+	public function consultaReferencia($codEstab, $tipoDocumento, $nroDocumento, $pagina, $limite)
 	{   
         try {
 
@@ -44,9 +44,12 @@ class RefconServiceImpl
                 'establecimientoDestino' => ltrim($codEstab,'0'),
                 'tipodocumento' => $tipoDocumento,
                 'numerodocumento' => $nroDocumento,
+                'limite' => $limite,
+                'pagina' => $pagina
             ];
 
             $res = $this->refconService->consultaReferencia($data);
+
             $success = $res['codigo'] == '0000';
 
             ExternalApiStat::create([
@@ -64,7 +67,12 @@ class RefconServiceImpl
                 'success' => $success,
                 'code' => $res['codigo'],
                 'message' => $res['mensaje'],
-                'data' => $success ? $this->collectionConsultas($res['datos']) : $res['datos'],
+                'data' => $success ? $this->collectionConsultas($res['datos']['datos']) : $res['datos'],
+                'paginate' =>[
+                    "paginas" => $res['datos']["paginas"] ?? 1,
+                    "porPagina" => $res['datos']["porPagina"] ?? 3,
+                    "total" => $res['datos']["total"] ?? null,
+                ]
             ];
 
         } catch (\Exception $e) {
@@ -83,7 +91,7 @@ class RefconServiceImpl
 	{
 		$consultas = new Collection();
 		foreach ($data as $item) {
-			$consulta = ConsultaRefcon::fillFromApi($item);
+			$consulta = ConsultaRefcon::fillFromApi($item['data']);
 			$consultas->push($consulta);
 		}
 		return $consultas;

@@ -123,6 +123,8 @@ class RefconController extends Controller
                 $request->CodigoEstab,
                 $request->IdTipoDocumento,
                 $request->NumeroDocumento,
+                $request->pagina,
+                $request->limite
             );
 
             if($res['success']){
