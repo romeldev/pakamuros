@@ -20,16 +20,12 @@ class ServicioRefcon
 
 	protected $urlInterop;
 
-	protected $password;
-
 	function __construct()
 	{
-		$this->ipClient = '190.119.93.164'; //param('REFCON.IP_CLIENT');
-		$this->username = 'USR_00004210'; //param('REFCON.USERNAME');
-		$this->password = 'demo@2025@';
-
-		$this->urlIntegra = 'https://dservicios.minsa.gob.pe/mcs-servicios-refcon'; //param('REFCON.URL_INTEGRA');
-		$this->urlInterop = 'https://dservicios.minsa.gob.pe/mcs-servicios-refcon'; //param('REFCON.URL_INTEROP');
+		$this->ipClient = param('REFCON.IP_CLIENT');
+		$this->username = param('REFCON.USERNAME');
+		$this->urlIntegra = param('REFCON.URL_INTEGRA');
+		$this->urlInterop = param('REFCON.URL_INTEROP');
 	}
 
 	public function http($method, $url, $params=[])
@@ -37,7 +33,6 @@ class ServicioRefcon
 		return Http::withHeaders([
 			'ipclient' => $this->ipClient,
 			'username' => $this->username,
-			'password' => $this->password,
 			'Content-Type' => 'application/json',
 		])->{$method}($url, $params);
 	}
@@ -142,17 +137,14 @@ class ServicioRefcon
 		// 	'NroDocumento' => $NroDocumento,
 		// ]);
 
-		//$slug = 'refcon/integracion/v1.0/referencia/consultaReferenciaPaciente';
-		$slug = 'servicio/v1.0.0/consultaReferencia';
+		$slug = 'refcon/integracion/v1.0/referencia/consultaReferenciaPaciente';
 
 		$url = $this->urlIntegra.'/'.$slug;
 
 		$body = [
 			'establecimientoDestino' => fill($CodEstabDestino, '0', 8),
 			'numerodocumento' => $NroDocumento,
-			'tipodocumento' => $IdTipoDocumento,
-			'pagina' => '1',
-			'limite' => '3'
+			'tipodocumento' => $IdTipoDocumento
 		];
 
 		try {
@@ -160,9 +152,9 @@ class ServicioRefcon
 
 			if($res->status()==200){
 				$data = $res->json();
-				$codigo = $data['codigo'];
+				$codigo = $data['codRespuesta'];
 				$message = $this->getError('consultaReferencia', $codigo);
-				$data = $data['datos'] ?? '';
+				$data = $data['referencia'];
 				$success = $codigo==='0000';
 
                 ExternalApiStat::create([
@@ -417,7 +409,6 @@ class ServicioRefcon
 			[ 'Codigo' => '1002', 'Descripcion' => 'Ingresar numero documento del paciente' ],
 			[ 'Codigo' => '1003', 'Descripcion' => 'Ingresar el establecimiento de destino' ],
 			[ 'Codigo' => '9000', 'Descripcion' => 'Error del servicio' ],
-			[ 'Codigo' => '6000', 'Descripcion' => 'Error de validacion de campos requeridos, formatos y valores' ],
 		];
 	}
 
@@ -459,7 +450,7 @@ class ServicioRefcon
 			['Codigo' => '0126', 'Descripcion' =>	"No ha ingresado el valor de 'idprofesion' del personal del establecimiento." ],
 			['Codigo' => '0127', 'Descripcion' =>	"No ha ingresado el valor de 'idsexo' del personal del establecimiento." ],
 			['Codigo' => '0128', 'Descripcion' =>	"El valor de 'resumeanamnesis' de la cita debe ser mayor o igual a 30 caracteres." ],
-			['Codigo' => '1029', 'Descripcion' =>	"El valor de 'resumeexfisico' de la cita debe ser mayor o igual a 30 caracteres." ],
+			['Codigo' => '0129', 'Descripcion' =>	"El valor de 'resumeexfisico' de la cita debe ser mayor o igual a 30 caracteres." ],
 			['Codigo' => '0130', 'Descripcion' =>	"No ha ingresado el valor 'id_financiador' de la cita." ],
 			['Codigo' => '0131', 'Descripcion' =>	"No ha ingresado el valor de 'num_afil' de la cita cuando el id_financiador = 2." ],
 			['Codigo' => '0132', 'Descripcion' =>	"No ha ingresado el valor de 'temperatura'." ],

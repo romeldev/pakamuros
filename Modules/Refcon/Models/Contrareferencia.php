@@ -8,7 +8,7 @@ use Modules\Refcon\Models\Maestro\Estado;
 use Modules\Refcon\Services\RefconService;
 use Modules\Reporte\Traits\ReporteHojaContrareferencia;
 use App\SIGH\Models\Maestra\TipoReferencia;
-
+use Modules\Refcon\Services\RefconServiceImpl;
 
 class Contrareferencia extends Solicitud {
 
@@ -157,7 +157,7 @@ class Contrareferencia extends Solicitud {
             'idTipoTransporte' => $CodigoTransporte,
             'idestabDestino' => (string) (int) $this->CodigoIpressDestino,
             'idestabOrigen' => (string) (int) $this->CodigoIpressOrigen,
-            'idreferencia' => $this->IdReferenciaOrigen,
+            'idreferencia' => (String) $this->IdReferenciaOrigen,
             'idupsOrigen' => $this->CodigoUpssOrigen,
             'idupsdestino' => $this->CodigoUpssDestino,
             'recomendacion' => $this->Recomendaciones,
@@ -237,7 +237,8 @@ class Contrareferencia extends Solicitud {
     {
         // dd('listo para enviar');
         $trama = $this->buildTramaJson();
-        $service = new RefconService(true);
+        //$service = new RefconService(true);
+        $service = new RefconServiceImpl();
         $data = $service->saveContrareferencia($trama);
 
         // dd('para');

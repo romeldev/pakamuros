@@ -225,7 +225,7 @@ export default {
                 const {data} = await this.form.get(this.apiResource, {params})
 
                 if(data.success){
-                    this.$toast('success', data.message)
+                    this.$toast('success', data.message ?? 'Operación correcta')
                     this.referencias = data.data
                 }else {
                     this.$toast('warning', data.message)

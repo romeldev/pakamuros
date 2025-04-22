@@ -134,6 +134,7 @@ class Sistema extends ModelSIGH {
         $this->updateValue('REFCON.USERNAME', $request->Username);
         $this->updateValue('REFCON.URL_INTEROP', $request->UrlInterop);
         $this->updateValue('REFCON.URL_INTEGRA', $request->UrlIntegra);
+        $this->updateValue('REFCON.PASSWORD', $request->Password);
     }
 
     public function savePkCenter($request)
@@ -263,6 +264,7 @@ class Sistema extends ModelSIGH {
             'Username' => $this->getValue('REFCON.USERNAME'),
             'UrlInterop' => $this->getValue('REFCON.URL_INTEROP'),
             'UrlIntegra' => $this->getValue('REFCON.URL_INTEGRA'),
+            'Password' => $this->getValue('REFCON.PASSWORD'),
         ];
     }
 

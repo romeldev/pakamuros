@@ -4,27 +4,26 @@ namespace Modules\Refcon\Services;
 
 use Modules\Refcon\Contracts\RefconServiceInterface;
 use Illuminate\Support\Facades\Http;
-use Modules\Log\Models\ExternalApiStat;
-
-use Illuminate\Database\Eloquent\Collection;
-use Modules\Refcon\Models\ConsultaRefcon;
 
 class RefconService implements RefconServiceInterface
 {
     protected $real;
 
-    private $ipcliente = '190.119.93.164';
-    private $username = 'USR_00004210';
-    private $password = 'demo@2025@';
+    private $ipcliente; //'190.119.93.164'
+    private $username; //'USR_00004210'
+    private $password;// 'demo@2025@';
+    private $url; //'https://dservicios.minsa.gob.pe/mcs-servicios-refcon'
 
     //private $urlContra = 'https://pidesalud.minsa.gob.pe/mcs-sihce-refcon/refcon/integracion/v1.0/contrareferencia/saveContrareferencia';   // PROD
-    private $urlContra =                     'https://dservicios.minsa.gob.pe/mcs-servicios-refcon/servicio/v1.0.0/saveContrareferencia'; // DEMO
-
-    private $url = 'https://dservicios.minsa.gob.pe/mcs-servicios-refcon';
+    //private $urlContra =                     'https://dservicios.minsa.gob.pe/mcs-servicios-refcon/servicio/v1.0.0/saveContrareferencia'; // DEMO    
 
     public function __construct($real=true)
     {
         $this->real = $real;
+        $this->ipcliente = param('REFCON.IP_CLIENT');
+        $this->username = param('REFCON.USERNAME');
+        $this->password = param('REFCON.PASSWORD');
+        $this->url = param('REFCON.URL_INTEGRA');
 
         if(!$this->real) $this->configFakeServices();
     }
@@ -32,7 +31,7 @@ class RefconService implements RefconServiceInterface
 
 	public function saveContrareferencia($data): array
 	{   
-        $slug = 'servicio/v1.0.0/consultaReferencia';
+        $slug = 'servicio/v1.0.0/saveContrareferencia';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
       
@@ -41,58 +40,12 @@ class RefconService implements RefconServiceInterface
 
     public function consultaReferencia($data)
     {
-        $slug = 'servicio/v1.0.0/saveContrareferencia';
+        $slug = 'servicio/v1.0.0/consultaReferencia';
         $url = $this->url.'/'.$slug;
-
-        try {
-            $res = $this->http('post', $url, $data);
-            if($res->status()==200){
-				$data = $res->json();
-				$codigo = $data['codigo'];
-				$message = $data['message'];
-				$data = $data['datos'] ?? '';
-				$success = $codigo==='0000';
-
-                ExternalApiStat::create([
-                    'service_name' => 'refcon',
-                    'query_type' => 'search_reference',
-                    'document_number' => $NroDocumento,
-                    'search_params' => $body,
-                    'was_successful' => $success,
-                    'response_code' => $codigo,
-                    'error_message' => $success ? null : $message,
-                    'requested_at' => now(),
-                ]);
-
-				if($success) $data = $this->collectionConsultas($data);
-
-				return [
-					'success' => $success,
-					'code' => $codigo,
-					'message' => $message,
-					'data' => $data,
-				];
-			}else{
-				return [
-					'success' => false,
-					'code' => $res->status(),
-					'message' => 'Error ['.$res->status().']: \n'.$res->body(),
-				];
-			}
-        } catch (\Exception $e) {
-            return [
-				'success' => false,
-				'code' => $e->getCode(),
-				'message' => 'Exception '.$e->getMessage()
-			];
-        }
+        $res = $this->http('post', $url, $data);
         
-      
         return $res;
     }
-
-
-
 
     public function http($method, $url, $payload)
     {
@@ -147,17 +100,6 @@ class RefconService implements RefconServiceInterface
 
         return compact('success', 'message', 'data');
     }
-
-
-    public function collectionConsultas($data)
-	{
-		$consultas = new Collection();
-		foreach ($data as $item) {
-			$consulta = ConsultaRefcon::fillFromApi($item);
-			$consultas->push($consulta);
-		}
-		return $consultas;
-	}
 
 
     public function  configFakeServices()
