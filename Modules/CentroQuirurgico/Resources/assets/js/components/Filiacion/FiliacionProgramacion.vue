@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined>
+    <v-card outlined >
         <v-simple-table dense>
             <template v-slot:default>
                 <thead>
@@ -28,7 +28,7 @@
                         <td>
                             <ul class="custom-li">
                                 <li v-for="(procedimiento, key) in programacionCqx.Procedimientos" :key="key">
-                                    <b>{{procedimiento.Codigo}}:</b> {{procedimiento.Nombre}}
+                                    <b>{{ procedimiento.Codigo }}:</b> {{ procedimiento.Nombre }}
                                 </li>
                             </ul>
                         </td>
@@ -43,12 +43,12 @@
                             </ul>
                         </td>
                     </tr>
-                  <tr>
+                    <tr>
                         <th>Anestesiologo</th>
                         <td>
                             <ul class="custom-li">
                                 <li v-for="(anestesiologo, key) in programacionCqx.Anestesiologos" :key="key">
-                                    {{anestesiologo.ApellidosNombres}}
+                                    {{ anestesiologo.ApellidosNombres }}
                                 </li>
                             </ul>
                         </td>
@@ -57,7 +57,7 @@
                         <th>Especialidad</th>
                         <td>{{ programacionCqx.Especialidad }}</td>
                     </tr>
-                     <tr>
+                    <tr>
                         <th>Tipo Anestesia</th>
                         <td>{{ programacionCqx.TipoAnestesia }}</td>
                     </tr>
@@ -72,7 +72,7 @@
                     <tr>
                         <th>Observaciones</th>
                         <td>{{ programacionCqx.Observaciones }}</td>
-                    </tr> 
+                    </tr>
 
                 </tbody>
             </template>
@@ -85,11 +85,7 @@ import { mapState } from 'vuex';
 
 export default {
     props: {
-        programacion: {
-            type: Object,
-            required: true,
-        },
-            atencion: {
+        atencion: {
             type: Object,
             required: true,
         },
@@ -98,26 +94,51 @@ export default {
     data() {
         return {
             title: 'III.- PROGRAMACIÓN',
+
         }
     },
-    
+    mounted() {
+        // this.obtenercuentaexterna()
+        this.$nextTick(() => {
+            console.log('🟦 Estado atencion desde mapState Filiacion Programacion:', this.atencion);
+
+        })
+
+
+    },
+
     computed: {
-     
         programacionCqx() {
-            return this.atencion.ProgramacionCqx || {}
+            
+
+            if(this.atencion.AtencionPrevia === null){
+                 return this.atencion.ProgramacionCqx || {};
+
+            }
+     
+            return this.atencion.AtencionPrevia.ProgramacionCqx || {};  
+
+            // Si no, usa la que viene del store
+
         }
 
-    }
+    },
+    methods: {
 
-    
+
+    },
+
+
+
+
 
 }
 </script>
 
 <style scoped>
-    .custom-li {
-        padding-left: 0px;
-        margin-bottom: 0;
-        list-style-type: none;
-    }
+.custom-li {
+    padding-left: 0px;
+    margin-bottom: 0;
+    list-style-type: none;
+}
 </style>

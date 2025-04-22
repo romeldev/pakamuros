@@ -70,14 +70,13 @@ import { mapState } from 'vuex'
 
 export default {
     props: {
-        atencion: { type: Object, default: () => { } },
-        IdAtencion: { type: Number },
-        Atencion: { type: Object },
-        readMode: { type: Boolean, default: false },
-        IdCuenta: {
-            type: [String, Number],
-            required: true,
-        },
+
+        IdProgramacion: {
+            type: Number,
+            required: true
+        }
+
+
     },
 
     components: {
@@ -93,7 +92,7 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdReporte' },
-                { text: 'IdProgramacion', value: 'IdProgramacion' },
+                { text: 'Id Programación', value: 'IdProgramacion' },
                 { text: 'Tipo', value: 'Tipo' },
                 { text: 'Acciones', value: 'actions' },
 
@@ -106,8 +105,11 @@ export default {
     },
 
     mounted() {
-        this.getData()
-        console.log('66666--->')
+        // this.getMeta()
+        console.log("🧩 Mounted hijo ReporteAnestesiologoList");
+        console.log("👉 IdProgramacion:", this.IdProgramacion);
+        this.getData();
+       // this.getData()
     },
     computed: {
         ...mapState({
@@ -158,15 +160,13 @@ export default {
             console.log("hola fecha");
             return moment(fecha).format('DD/MM/YYYY HH:mm');
         },
-
         async getData() {
+          //  console.log("hola lista reporte")
             try {
                 this.loading = true;
                 const { data } = await axios.get(this.apiResource, {
-                    params: { BuscarTexto: this.IdCuenta },
+                    params: { IdProgramacion:this.IdProgramacion },
                 });
-
-                console.log('Datos de Anestesiologo:', data.data.ChequeoPreSop); // Verifica los datos
 
                 // Asigna directamente el array Anestesiologo
                 this.items = data.data.ChequeoPreSop || []; // 👈 Usa el array existente o uno vacío

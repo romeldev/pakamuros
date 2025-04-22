@@ -12,48 +12,48 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <!-- <v-col cols="12"> -->
-                <v-data-table :headers="headers" :items="items" disable-filtering disable-sort hide-default-footer
-                    :loading="loading" class="elevation-2 rounded mb-2 mt-2">
-                    <template v-slot:[`item.FechaApertura`]="{ item }">
+            <v-data-table :headers="headers" :items="items" disable-filtering disable-sort hide-default-footer
+                :loading="loading" class="elevation-2 rounded mb-2 mt-2">
+                <template v-slot:[`item.FechaApertura`]="{ item }">
                     {{ item.FechaApertura | moment('DD/MM/YYYY HH:mm A') }}
-                </template> 
-                    <template v-slot:[`item.actions`]="{ item, index }">
-                        <v-menu offset-y>
-                            <template v-slot:activator="{ on, attrs }">
-                                <v-btn icon small v-bind="attrs" v-on="on">
-                                    <v-icon small>mdi-cog</v-icon>
-                                </v-btn>
-                            </template>
-                            <v-list dense>
-                                <v-list-item @click="clickCrud('show', item, index)">
-                                    <v-list-item-icon>
-                                        <v-icon>mdi-eye</v-icon>
-                                    </v-list-item-icon>
-                                    <v-list-item-title>Ver</v-list-item-title>
-                                </v-list-item>
-                                <v-list-item @click="clickCrud('edit', item, index)">
-                                    <v-list-item-icon>
-                                        <v-icon>mdi-pencil</v-icon>
-                                    </v-list-item-icon>
-                                    <v-list-item-title>Registrar</v-list-item-title>
-                                </v-list-item>
-                                <v-list-item @click="goReport(item)">
-                                    <v-list-item-icon>
-                                        <v-icon>mdi-eye</v-icon>
-                                    </v-list-item-icon>
-                                    <v-list-item-title>Reporte</v-list-item-title>
-                                </v-list-item>
-                                <!-- <v-btn color="green" dark @click="goReport()" v-if="form.IdReporteAnestesiologo">Documento</v-btn> -->
-                                <!-- <v-list-item @click="clickCrud('delete', item, index)">
+                </template>
+                <template v-slot:[`item.actions`]="{ item, index }">
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small v-bind="attrs" v-on="on">
+                                <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list dense>
+                            <v-list-item @click="clickCrud('show', item, index)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-eye</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item, index)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-pencil</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Registrar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="goReport(item)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-eye</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Reporte</v-list-item-title>
+                            </v-list-item>
+                            <!-- <v-btn color="green" dark @click="goReport()" v-if="form.IdReporteAnestesiologo">Documento</v-btn> -->
+                            <!-- <v-list-item @click="clickCrud('delete', item, index)">
                                     <v-list-item-icon>
                                         <v-icon color="error">mdi-delete</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-title>Eliminar</v-list-item-title>
                                 </v-list-item> -->
-                            </v-list>
-                        </v-menu>
-                    </template>
-                </v-data-table>
+                        </v-list>
+                    </v-menu>
+                </template>
+            </v-data-table>
             <!-- </v-col> -->
         </v-card-text>
     </v-card>
@@ -64,14 +64,13 @@ import { mapState, mapGetters } from 'vuex'
 
 export default {
     props: {
-        atencion: { type: Object, default: () => { } },
-       // IdAtencion: { type: Number },
-        Atencion: { type: Object },
-        readMode: { type: Boolean, default: false },
-        IdCuenta: {
-            type: [String, Number],
-            required: true,
-        },
+  
+        IdProgramacion:{
+            type: Number,
+            required:true
+        }
+
+  
     },
     data() {
         return {
@@ -81,14 +80,14 @@ export default {
             loading: false,
             headers: [
                 { text: 'ID', value: 'IdReporteAnestesiologo' },
-                { text: 'Id Programacion', value: 'IdProgramacion' },
+                { text: 'Id Programación', value: 'IdProgramacion' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
                 { text: '', value: 'actions' },
             ],
             form: new Form({
                 IdReporteAnestesiologo: null,
                 IdProgramacion: null,
-              //  IdAtencion: null,
+                //  IdAtencion: null,
             }),
 
             items: [],
@@ -107,8 +106,11 @@ export default {
     },
 
     mounted() {
-        this.getMeta()
-        this.getData()
+        // this.getMeta()
+        console.log("🧩 Mounted hijo ReporteAnestesiologoList");
+        console.log("👉 IdProgramacion:", this.IdProgramacion);
+        this.getData();
+       // this.getData()
     },
     computed: {
         ...mapState({
@@ -118,7 +120,7 @@ export default {
             tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
             destinosPaciente: state => state.cqx.meta.destinosPaciente,
             servicios: state => state.repo.maestras.servicios,
-            evoluciones: (state) => state.emergencia.atencion.evoluciones || [], 
+            evoluciones: (state) => state.emergencia.atencion.evoluciones || [],
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             readonly() {
@@ -126,10 +128,7 @@ export default {
             }
         }),
     },
-    mounted() {
-   // console.log("IdProgramacion actual:", this.IdProgramacion); // 👈 Verificar antes de llamar a getData()
-    this.getData();
-  },
+ 
     methods: {
         goReport(item) {
             if (!item || !item.IdReporteAnestesiologo) {
@@ -140,18 +139,19 @@ export default {
             const url = `${this.apiResource}/${item.IdReporteAnestesiologo}/report`;
             window.open(url, '_blank');
         },
-        clickCrud(action='create', item=null, index=null){
-           // console.log("item",item)
-            this.$emit('click:crud', {action, item, index})
+        clickCrud(action = 'create', item = null, index = null) {
+            // console.log("item",item)
+            this.$emit('click:crud', { action, item, index })
         },
         async getData() {
+          //  console.log("hola lista reporte")
             try {
                 this.loading = true;
                 const { data } = await axios.get(this.apiResource, {
-                    params: { BuscarTexto: this.IdCuenta },
+                    params: { IdProgramacion:this.IdProgramacion },
                 });
 
-           //     console.log('Datos de Anestesiologo:', data.data.Anestesiologo); // Verifica los datos
+                //     console.log('Datos de Anestesiologo:', data.data.Anestesiologo); // Verifica los datos
 
                 // Asigna directamente el array Anestesiologo
                 this.items = data.data.Anestesiologo || []; // 👈 Usa el array existente o uno vacío
@@ -163,34 +163,35 @@ export default {
             }
         },
 
-        updateItem({action, item}){
-           // console.log("action",action)
-            if(action=='create'){
+        updateItem({ action, item }) {
+            // console.log("action",action)
+            if (action == 'create') {
                 // this.items.unshift(item)
                 this.getData()
-            } else if(action=='delete'){
+            } else if (action == 'delete') {
                 this.getData()
-            } else if(action=='edit'){
+            } else if (action == 'edit') {
                 // const foundIndex = this.items.findIndex(x => x.IdReporteAnestesiologo == item.IdReporteAnestesiologo)
                 // this.items.splice(foundIndex, 1, item)
                 this.getData()
             }
         },
- 
-        openForm(action='create', item=null, index=null) {
-            if(action=='create') {
+
+        openForm(action = 'create', item = null, index = null) {
+            if (action == 'create') {
                 item = {
-                    IdEvolucion: this.IdEvolucion
+                     
                 }
+                console.log('itemlist',item)
             }
-            this.$emit('click:crud',{action, item, index})
+            this.$emit('click:crud', { action, item, index })
         },
     }
 }
 </script>
 
 <style scoped>
-    .input-prepend >>> .v-input__prepend-outer {
-        margin-top: 0px !important;
-    }
+.input-prepend>>>.v-input__prepend-outer {
+    margin-top: 0px !important;
+}
 </style>

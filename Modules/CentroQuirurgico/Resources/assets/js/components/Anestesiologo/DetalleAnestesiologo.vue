@@ -522,6 +522,8 @@ export default {
                 ? this.$moment(itemTmp.FinCirugia).format('YYYY-MM-DDTHH:mm')
                 : null;
 
+         
+            console.log('formpadreanestesiologo',this.form)
 
             Object.assign(this.form, itemTmp);
             // ahora sí con fechas en el formato correcto

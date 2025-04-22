@@ -64,14 +64,10 @@ import { mapState, mapGetters } from 'vuex'
 
 export default {
     props: {
-        atencion: { type: Object, default: () => { } },
-       // IdAtencion: { type: Number },
-        Atencion: { type: Object },
-        readMode: { type: Boolean, default: false },
-        IdCuenta: {
-            type: [String, Number],
-            required: true,
-        },
+        IdProgramacion: {
+            type: Number,
+            required: true
+        }
     },
     data() {
         return {
@@ -81,7 +77,7 @@ export default {
             loading: false,
             headers: [
                 { text: 'ID', value: 'IdReporteCirujano' },
-                { text: 'Id Programacion', value: 'IdProgramacion' },
+                { text: 'Id Programación', value: 'IdProgramacion' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
                // { text: 'Fecha Apertura', value: 'FechaApertura' },
                 { text: '', value: 'actions' },
@@ -108,8 +104,11 @@ export default {
     },
 
     mounted() {
-        this.getMeta()
-        this.getData()
+        // this.getMeta()
+        console.log("🧩 Mounted hijo ReporteCirujanoList");
+        console.log("👉 IdProgramacion:", this.IdProgramacion);
+        this.getData();
+       // this.getData()
     },
     computed: {
         ...mapState({
@@ -127,10 +126,10 @@ export default {
             }
         }),
     },
-    mounted() {
-    console.log("IdProgramacion actual:", this.IdProgramacion); // 👈 Verificar antes de llamar a getData()
-    this.getData();
-  },
+//     mounted() {
+//     console.log("IdProgramacion actual:", this.IdProgramacion); // 👈 Verificar antes de llamar a getData()
+//     this.getData();
+//   },
     methods: {
         goReport(item) {
             if (!item || !item.IdReporteCirujano) {
@@ -146,15 +145,12 @@ export default {
             this.$emit('click:crud', {action, item, index})
         },
         async getData() {
+          //  console.log("hola lista reporte")
             try {
                 this.loading = true;
                 const { data } = await axios.get(this.apiResource, {
-                    params: { BuscarTexto: this.IdCuenta },
+                    params: { IdProgramacion:this.IdProgramacion },
                 });
-
-                console.log('Datos de Cirujano:', data.data.Cirujano); // Verifica los datos
-
-                // Asigna directamente el array Anestesiologo
                 this.items = data.data.Cirujano || []; // 👈 Usa el array existente o uno vacío
             } catch (error) {
                 console.error('Error cargando datos:', error);
@@ -178,13 +174,14 @@ export default {
             }
         },
  
-        openForm(action='create', item=null, index=null) {
-            if(action=='create') {
+        openForm(action = 'create', item = null, index = null) {
+            if (action == 'create') {
                 item = {
-                    IdEvolucion: this.IdEvolucion
+                     
                 }
+                console.log('itemlist',item)
             }
-            this.$emit('click:crud',{action, item, index})
+            this.$emit('click:crud', { action, item, index })
         },
     }
 }

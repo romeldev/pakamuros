@@ -141,7 +141,7 @@ export default {
 
     mounted() {
         this.getData()
-        console.log('66666--->')
+        
     },
     computed:{
         ...mapState({
@@ -226,8 +226,7 @@ export default {
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
 
                 }
-                console.log('IdAtencion:', this.IdAtencion);
-                console.log('IdEmerHosp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
+                 
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
                 this.itemsLoaded = true

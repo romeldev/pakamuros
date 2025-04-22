@@ -9,7 +9,7 @@
                     <span class="text-h6 font-weight-bold">REPORTE ANESTESIOLÓGICO</span>
                 </v-col>
                 <v-col cols="1" class="d-flex justify-end">
-                    <Recetas ref="Recetas" :form="form" :IdCuenta="atencion.IdCuenta" formKey="Recetas"/>
+                    <Recetas ref="Recetas" :form="form" :IdCuenta="atencion.IdCuenta" formKey="Recetas" />
                     <!-- <SignoVital ref="SignoVital" /> -->
                     <Monitoreo ref="Monitoreo" />
                 </v-col>
@@ -31,7 +31,11 @@
                                 <v-divider class="mt-2"></v-divider>
                             </v-col>
                             <v-col cols="12 " class="pt-0">
-                                <PreOperatoerio :form="form" :IdCuenta="atencion.IdCuenta" formKey="PreOperatoerio" />
+                                <!-- <PreOperatoerio :form="form" :IdCuenta="atencion.IdCuenta" :programacionCqx="programacionCqx" formKey="PreOperatoerio" /> -->
+
+                                <PreOperatoerio v-if="programacionCqx" :form="form" :IdCuenta="atencion.IdCuenta"
+                                    :programacionCqx="programacionCqx" formKey="PreOperatoerio" />
+
                                 <div class="red--text text-caption ml-3" v-if="form.errors.has('PreOperatoerio')"
                                     v-html="form.errors.get('PreOperatoerio')"></div>
                             </v-col>
@@ -94,7 +98,9 @@
                                                     <NotaIngreso formKey="NotaIngreso" />
                                                 </v-col>
                                                 <v-col cols="12" sm="6">
-                                                    <ReporteAnestesiologoList formKey="ReporteAnestesiologoList" />
+                                                    <ReporteAnestesiologoList v-if="programacionCqx"
+                                                        :programacionCqx="programacionCqx"
+                                                        formKey="ReporteAnestesiologoList" />
                                                 </v-col>
                                             </v-row>
                                         </v-card-text>
@@ -127,11 +133,11 @@ import { watch } from "vue";
 
 export default {
     props: {
-
-        programacion: {
+        atencion: {
             type: Object,
             required: true,
         },
+
 
     },
     components: {
@@ -141,7 +147,7 @@ export default {
         Monitoreo,
         ReporteAnestesiologoList,
         NotaIngreso
-        
+
 
     },
 
@@ -154,6 +160,7 @@ export default {
             tabdos: 0,
             tabtres: 0,
             tab: 0, // Inicia en la primera pestaña
+            programacionCqx: null,
 
             form: new Form({
                 IdReporteAnestesiologo: null,
@@ -163,8 +170,17 @@ export default {
         }
     },
     mounted() {
-  console.log("🆔 IdEvolucion:", this.IdEvolucion);
-},
+        //   console.log("🆔 atencion:", this.atencion);
+
+        this.$nextTick(() => {
+            console.log('anestesiologopadre', this.atencion);
+            if(this.atencion.AtencionPrevia === null){
+                  this.programacionCqx = this.atencion.ProgramacionCqx
+            }
+             this.programacionCqx = this.atencion.AtencionPrevia.ProgramacionCqx
+            console.log('🌐 Evaluando programacionCqx:', this.programacionCqx); // <--- esto lo fuerza
+        });
+    },
     computed: {
         ...mapState({
             reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
@@ -185,20 +201,21 @@ export default {
             }
 
         }),
+
         evolucion() {
-             return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
+            return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
         },
 
         diagnosticos() {
             return this.evolucion.Diagnosticos || []
         },
-     
+
         ...mapGetters({
             evolucionActual: 'cqx/atencion/GET_EVOLUCION_ACTUAL',
         }),
 
         signosVitales() {
-            console.log("🔁 Usando evolución actual:", this.evolucionActual);
+         //   console.log("🔁 Usando evolución actual:", this.evolucionActual);
             return this.evolucionActual?.SignoVital || null;
         },
 
@@ -213,7 +230,7 @@ export default {
             }
             return (this.estanciasX || []).filter(estancia => estancia.TieneSignos > 0);
         },
-     
+
     },
 
     watch: {
@@ -241,19 +258,11 @@ export default {
 
 
     methods: {
-        // goReport() {
-        //     const url = `${this.apiResource}/${this.form.IdReporteAnestesiologo}/report`
-        //     window.open(url, '_blank')
-        // },
+
         goReport() {
             const url = `${this.apiResource}/${this.form.IdReporteAnestesiologo}/report`
             window.open(url, '_blank')
         },
-        // generatePDF(item) {
-        //     const url = `/cqx/pdf/escalaDownton`
-        //     window.open(url, '_blank');
-        // },
-
 
         changeUltimoAnestEnSala(value) {
             if (value === true) {
@@ -269,11 +278,6 @@ export default {
                     this.$toast('warning', 'No se encontro su usuario en el listado de médicos')
                 }
             }
-        },
-        goGraficaSV(estancia) {
-            let IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion
-            const path = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}`
-            window.open(path, '_blank')
         },
 
         navigateTo(name) {

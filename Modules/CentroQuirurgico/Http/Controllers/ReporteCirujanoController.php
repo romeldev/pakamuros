@@ -20,21 +20,30 @@ use Modules\CentroQuirurgico\Http\Resources\ProgramacionCirujanoResource;
 class ReporteCirujanoController extends Controller
 {
 
+    // public function index(Request $request)
+    // {
+    //     if (!$request->has('BuscarTexto')) {
+    //         return response()->json(['error' => 'El ID de atención es requerido'], 400);
+    //     }
+
+    //     // Busca Programacion donde IdAtencion coincida y carga la relación 'atencion'
+    //     $programacion = Programacion::where('IdAtencion', $request->BuscarTexto)
+    //         ->with('atencion')
+    //         ->first(); // Usamos first() porque es hasOne (solo debería haber uno)
+
+    //     if (!$programacion) {
+    //         return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
+    //     }
+    //     return new ProgramacionCirujanoResource($programacion);
+    // }
     public function index(Request $request)
     {
-        if (!$request->has('BuscarTexto')) {
-            return response()->json(['error' => 'El ID de atención es requerido'], 400);
-        }
-
-        // Busca Programacion donde IdAtencion coincida y carga la relación 'atencion'
-        $programacion = Programacion::where('IdAtencion', $request->BuscarTexto)
-            ->with('atencion')
-            ->first(); // Usamos first() porque es hasOne (solo debería haber uno)
-
-        if (!$programacion) {
-            return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
-        }
-        return new ProgramacionCirujanoResource($programacion);
+         $cirujanos  = ReporteCirujano::where('IdProgramacion',$request->IdProgramacion)->get();
+         return response()->json([
+            'data' => [
+                'Cirujano' => ReporteCirujanoResource::collection($cirujanos)
+            ]
+        ]);
     }
 
 

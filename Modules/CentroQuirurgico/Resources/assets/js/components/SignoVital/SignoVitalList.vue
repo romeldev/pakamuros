@@ -10,7 +10,7 @@
 
 
             <v-spacer></v-spacer>
-            
+
             <v-btn small icon color="success" class="ml-1" @click="iniciarDuplicacion" v-if="!duplicacionActiva">
                 <v-icon>mdi-play</v-icon>
             </v-btn>
@@ -22,8 +22,7 @@
                 <v-icon left>mdi-timer</v-icon>
                 {{ tiempoTranscurrido }}
             </v-chip>
-            <Grafica ref="Grafica"    :IdAtencion="IdAtencion"
-            :Atencion="Atencion"/>
+            <Grafica ref="Grafica" :IdAtencion="IdAtencion" :Atencion="Atencion" />
 
             <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')">
                 <v-icon small left>mdi-plus</v-icon> Nuevo
@@ -32,10 +31,13 @@
         <v-card-text class="pa-0">
             <v-data-table dense :headers="headers" :items="_sortedItems" disable-filtering disable-sort
                 :loading="loading">
-                <template v-slot:[`item.Fecha`]="{ item }">
+                <!-- <template v-slot:[`item.Fecha`]="{ item }">
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
                     
-                </template> 
+                </template>  -->
+                <template v-slot:[`item.Fecha`]="{ item }">
+                    {{ item.Fecha | moment('YYYY-MM-DD HH:mm:ss') }}
+                </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }">
                     <v-menu offset-y>
@@ -107,6 +109,7 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdSignoVital' },
                 { text: 'F.Registro', value: 'Fecha' },
+                //{ text: 'F.Registro', value: 'FechaCreacion' },
                 { text: 'Temp', value: 'Temp' },
                 { text: 'Presion', value: 'Presion' },
                 { text: 'Pulso', value: 'Pulso' },

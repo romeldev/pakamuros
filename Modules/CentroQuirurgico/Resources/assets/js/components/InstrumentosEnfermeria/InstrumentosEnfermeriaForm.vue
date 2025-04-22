@@ -31,10 +31,8 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer />
-                <v-btn text class="cqx" v-if="action == 'create'" @click="onSubmit()" :loading="saving"
-                    :disabled="loadingForm">
-                    Generar
-                </v-btn>
+                <v-btn text class="cqx"  @click="onSubmit()" v-if="action == 'create'" :loading="saving"
+                    :disabled="loadingForm">Generar</v-btn>
                 <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving"
                     :disabled="loadingForm">Modificar</v-btn>
                 <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
@@ -55,6 +53,14 @@ import { mapState, mapGetters } from 'vuex'
 
 
 export default {
+    props: {
+        IdAtencion: { type: Number },
+        readMode: { type: Boolean, default: false },
+        IdProgramacion: {
+            type: Number,
+            required: true
+        },
+    },
     components: {
         Instrumentos,
         Insumos,
@@ -108,6 +114,9 @@ export default {
 
         }),
 
+    },
+    mounted() {
+        const id = this.$route.params.id; 
     },
 
     methods: {
@@ -199,14 +208,17 @@ export default {
                 this.saving = true;
                 this.form.clear();
                 // Asigna IdProgramacion antes de enviar la solicitud
-                this.form.IdProgramacion = this.programacion.IdProgramacion;
+               // this.form.IdProgramacion = this.programacion.IdProgramacion;
+               this.form.IdProgramacion = this.IdProgramacion
+
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST');
                 const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdInstrumentoEnfermeria}`;
                 const { data } = await this.form.submit(method, url);
 
                 if (this.action == 'create') {
                     this.$toast('success', 'Chequeo SOP registrado!');
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.index });
+                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index });
+                  //  this.$emit('submited', { action: this.action, item: data.data, index: this.index });
                 } else if (this.action == 'edit') {
                     this.$toast('success', 'Chequeo SOP actualizado!');
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index });
@@ -214,7 +226,6 @@ export default {
                     this.$toast('info', 'Chequeo SOP eliminado!');
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index });
                 }
-                // Si el método es POST, guardar el reporte del cirujano
                 if (method === 'POST') {
                     this.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data);
                     // this.$toast('success', 'Reporte Cirujano guardado correctamente');
@@ -229,7 +240,9 @@ export default {
         },
 
         async onSave() {
-            this.form.IdProgramacion = this.programacion.IdProgramacion
+         //   this.form.IdProgramacion = this.programacion.IdProgramacion
+         this.form.IdProgramacion = this.IdProgramacion
+
             try {
                 this.saving = true
                 const { data } = await this.form.post(`${this.apiResource}`)

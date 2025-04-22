@@ -90,15 +90,14 @@ import { mapState } from 'vuex'
 
 export default {
     props: {
-        atencion: { type: Object, default: () => { } },
         IdAtencion: { type: Number },
-        Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
-  /*       programacion: {
-            type: Object,
-            required: true,
-        }, */
+        IdProgramacion: {
+            type: Number,
+            required: true
+        },
     },
+
     data() {
         return {
             title: 'CHEQUEO PRE SOP',
@@ -171,6 +170,9 @@ export default {
 
         }),
     },
+    mounted() {
+        const id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
+    },
     methods: {
         toggleRespuesta(item) {
             item.Respuesta = item.Respuesta === 'SI' ? 'NO' : 'SI';
@@ -223,7 +225,8 @@ export default {
             this.action = action
 
             if (action == 'create') {
-                this.form.IdProgramacion = atencion.Programacion.IdProgramacion
+               // this.form.IdProgramacion = atencion.Programacion.IdProgramacion
+               this.form.IdProgramacion = this.IdProgramacion
                 this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD\THH:mm')
 
                 this.form.Items = this.items.map(item => {
@@ -270,7 +273,9 @@ export default {
         async onSave() {
 
             console.log("action", this.action)
-            this.form.IdProgramacion = this.programacion.IdProgramacion;
+            this.form.IdProgramacion = this.IdProgramacion
+
+       //     this.form.IdProgramacion = this.programacion.IdProgramacion;
             this.form.Tipo = 'chequeo-pre-sop';
             
 

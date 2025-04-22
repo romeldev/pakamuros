@@ -100,9 +100,20 @@ export default {
           ]
       }
   },
+  created() {
+  console.log('🧪 Computed items al crear:', this.items)
+},
+  mounted(){
+    console.log('ItemsAnestesiologo:', this.items)
 
+    
+  },
   computed: {
       items() {
+        console.log('form',this.form)
+        console.log('formkey',this.formKey)
+        console.log('form-key',this.form[this.formKey])
+
           return this.form[this.formKey]
       },
 
@@ -127,7 +138,10 @@ export default {
           }
 
           //verificar que el cirujano no este asignado como anestesiologo
-          const foundCirujano = this.form.Anestesiologos.find(i => i.IdEmpleado === item.IdEmpleado)
+        //   const foundCirujano = this.form.anestesiologos.find(i => i.IdEmpleado === item.IdEmpleado)
+          const foundCirujano = (this.form.anestesiologos || []).find(i => i.IdEmpleado === item.IdEmpleado)
+
+
           if(foundCirujano) {
               this.$toast('warning', `El profesional seleccionado ${item.text} ya ha sido asignado como anestesiologo`)
               return

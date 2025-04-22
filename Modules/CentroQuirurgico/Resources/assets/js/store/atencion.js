@@ -162,6 +162,7 @@ export default {
             return new Promise((resolve, reject) => {
                 axios.get(`/cqx/atenciones/${IdAtencion}`)
                 .then( ({data}) => {
+                    console.log('🛰️ Ejecutando fetchData con ID:', IdAtencion); // 👈 esto
 
                     const atencion = data.data
 
@@ -179,8 +180,7 @@ export default {
                     // const datadiagnostico = atencion.diagnosticos[0].codigo;
                     delete atencion.evoluciones
 
-                    console.log('atencion==========>',atencion)
-
+ 
                     const reporteCirujano = programacion.ReporteCirujano
                     delete programacion.ReporteCirujano
 

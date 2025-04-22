@@ -436,7 +436,7 @@ export default {
                 if (this.action == 'create') {
 
                     const idAtencion = this.form.IdAtencion;
-                    console.log('idAtencion', idAtencion)
+                    //console.log('idAtencion', idAtencion)
                     //return
                     const response = await axios.get(`/enfermeria/obtenerultimafecha_apertura/${idAtencion}`);
                     const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);

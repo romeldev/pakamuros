@@ -102,9 +102,9 @@ export default {
     props: {
         IdAtencion: { type: Number },
         readMode: { type: Boolean, default: false },
-        programacion: {
-            type: Object,
-            required: true,
+        IdProgramacion: {
+            type: Number,
+            required: true
         },
     },
 
@@ -331,7 +331,7 @@ export default {
                 let apellidoMaterno = rpta.ApellidoMaterno || '';
 
                 let nombrepaciente = primerNombre + ' ' + apellidoMaterno;
-                console.log('nombrepaciente===>', nombrepaciente);
+               // console.log('nombrepaciente===>', nombrepaciente);
                 this.paciente = nombrepaciente;
             })
                 .catch(error => {
@@ -341,12 +341,10 @@ export default {
 
         async obtengoNombreServicio(id) {
             try {
-               // console.log('Solicitando nombre del servicio para ID:', id);
                 const response = await axios.get(`/enfermeria/get_nombre_servicio/${id}`);
-                console.log('Respuesta del servidor:', response.data);
-
+ 
                 if (response.data && response.data.Nombre) {
-                    console.log('Nombre del servicio obtenido:', response.data.Nombre);
+                   // console.log('Nombre del servicio obtenido:', response.data.Nombre);
                     this.servicio = response.data.Nombre;
                 } else {
                     console.warn('No se encontró el nombre del servicio.');
@@ -489,7 +487,7 @@ export default {
         //     this.meta.enfermeros = data;
         // },
         async onSave() {
-            this.form.IdProgramacion = this.programacion.IdProgramacion
+            this.form.IdProgramacion = this.IdProgramacion
             try {
                 this.saving = true
                 const { data } = await this.form.post(`${this.apiResource}`)

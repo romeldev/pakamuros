@@ -52,10 +52,13 @@
 import { mapState } from 'vuex'
 export default {
     props: {
-        atencion: { type: Object, default: () => { } },
-        IdAtencion: { type: Number },
-        Atencion: { type: Object },
-        readMode: { type: Boolean, default: false },
+
+        IdProgramacion: {
+            type: Number,
+            required: true
+        }
+
+
     },
 
     components: {
@@ -73,7 +76,7 @@ export default {
 
             headers: [
                 { text: 'Id', value: 'IdInstrumentoEnfermeria' },
-                { text: 'IdProgramacion', value: 'IdProgramacion' },
+                { text: 'Id Programación', value: 'IdProgramacion' },
                // { text: 'FechaRegistro', value: 'FechaRegistro' },
                 { text: '', value: 'actions' },
             ],
@@ -86,7 +89,11 @@ export default {
     },
 
     mounted() {
-        this.getData()
+        // this.getMeta()
+        console.log("🧩 Mounted hijo ReporteAnestesiologoList");
+        console.log("👉 IdProgramación:", this.IdProgramacion);
+        this.getData();
+       // this.getData()
     },
     computed: {
         ...mapState({
@@ -111,17 +118,19 @@ export default {
         },
 
         async getData() {
+          //  console.log("hola lista reporte")
             try {
                 this.loading = true;
-                const params = {};
-                console.log("Realizando petición a:", this.apiResource);
-                console.log("Parámetros enviados:", params);
-                const { data } = await this.form.get(this.apiResource, { params });
-                console.log("Datos recibidos:", data); // Verifica la estructura de la respuesta
-                this.items = data.data; // ¿La propiedad 'data' es correcta?
-                this.itemsLoaded = true;
+                const { data } = await axios.get(this.apiResource, {
+                    params: { IdProgramacion:this.IdProgramacion },
+                });
+
+                 console.log('Datos de InstrumentoEnfermeria:', data.data.InstrumentoEnfermeria); // Verifica los datos
+
+                // Asigna directamente el array Anestesiologo
+                this.items = data.data.InstrumentoEnfermeria || []; // 👈 Usa el array existente o uno vacío
             } catch (error) {
-                console.error(error.message);
+                console.error('Error cargando datos:', error);
                 this.$toast('error', error.message);
             } finally {
                 this.loading = false;
@@ -135,20 +144,34 @@ export default {
             this.$emit('click:crud', { action, item, index })
         },
 
-        updateItem({ action, item, index }) {
+        // updateItem({ action, item, index }) {
+        //     if (action == 'create') {
+        //         this.items.unshift(item)
+        //         this.$emit('submited', { item: item, action: action })
+        //         this.getData()
+        //     } else if (action == 'delete') {
+        //         const foundIndex = this.items.findIndex(x => x.IdInstrumentoEnfermeria == item.IdInstrumentoEnfermeria)
+        //         this.items.splice(foundIndex, 1)
+        //         this.$emit('submited', { item: item, action: action })
+        //     } else if (action == 'edit') {
+        //         const foundIndex = this.items.findIndex(x => x.IdInstrumentoEnfermeria == item.IdInstrumentoEnfermeria)
+        //         this.items.splice(foundIndex, 1, item)
+        //     }
+        // },
+        updateItem({ action, item }) {
+            // console.log("action",action)
             if (action == 'create') {
-                this.items.unshift(item)
-                this.$emit('submited', { item: item, action: action })
+                // this.items.unshift(item)
                 this.getData()
             } else if (action == 'delete') {
-                const foundIndex = this.items.findIndex(x => x.IdInstrumentoEnfermeria == item.IdInstrumentoEnfermeria)
-                this.items.splice(foundIndex, 1)
-                this.$emit('submited', { item: item, action: action })
+                this.getData()
             } else if (action == 'edit') {
-                const foundIndex = this.items.findIndex(x => x.IdInstrumentoEnfermeria == item.IdInstrumentoEnfermeria)
-                this.items.splice(foundIndex, 1, item)
+                // const foundIndex = this.items.findIndex(x => x.IdReporteAnestesiologo == item.IdReporteAnestesiologo)
+                // this.items.splice(foundIndex, 1, item)
+                this.getData()
             }
         },
+
     }
 }
 </script>

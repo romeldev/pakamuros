@@ -16,15 +16,17 @@ class ReporteChequeoPreSopResource extends JsonResource
      */
     public function toArray($request)
     {
+        $contenido = $this->Contenido ?? [];
+
         return [
             'IdReporte' => $this->IdReporte,
             'IdProgramacion' => $this->IdProgramacion,
             'Tipo' => $this->Tipo,
-            'FechaRegistro' => $this->Contenido['FechaRegistro'],
-            'DiagnosticosPreSop' => $this->Contenido['DiagnosticosPreSop'],
-            'CirugiasPropuestas' => $this->Contenido['CirugiasPropuestas'],
-            'Paciente' => $this->Contenido['Paciente'],
-            'Items' => $this->Contenido['Items'],
+            'FechaRegistro' => $contenido['FechaRegistro'] ?? null,
+            'DiagnosticosPreSop' => $contenido['DiagnosticosPreSop'] ?? [],
+            'CirugiasPropuestas' => $contenido['CirugiasPropuestas'] ?? [],
+            'Paciente' => $contenido['Paciente'] ?? [],
+            'Items' => $contenido['Items'] ?? [],
             'DetallesLVCS' => ReporteDetalleLVCSResource::collection($this->whenLoaded('detalleLVCS')),
 
         ];

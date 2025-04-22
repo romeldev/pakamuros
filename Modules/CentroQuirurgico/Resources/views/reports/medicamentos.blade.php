@@ -42,14 +42,14 @@
 
         @php
             // Limitar a un máximo de 24 dosis
-            $maxDosis = min($maxDosis, 24);
+            $maxDosis = min($maxDosis, 23);
         @endphp
 
         {{-- Tabla nueva para mostrar medicamentos y dosis --}}
         <table class="table table-bordered" style="margin-bottom: 30px;">
             <thead>
                 <tr style="background-color: #007bff; color: white;">
-                    <th colspan="{{ 17 + $maxDosis }}">Receta ID: {{ $cabecera->IdReceta }}</th>
+                    <th colspan="{{ 17 + $maxDosis }}">MEDICAMENTOS SUMINISTRADOS (RECETA ID: {{ $cabecera->IdReceta }})</th>
                 </tr>
                 <tr>
                     <th colspan="14">Medicamento</th>

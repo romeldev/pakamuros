@@ -33,7 +33,7 @@
                     <v-col cols="12">
                         <strong>Anestesologo(a) de turno:</strong>
                         <span class="patient-text">
-                            {{ empleado }}{{ idReporteAnestesiologo}}
+                            {{ empleado }}{{ idReporteAnestesiologo }}
 
                         </span>
                     </v-col>
@@ -102,9 +102,9 @@ export default {
     props: {
         IdAtencion: { type: Number },
         readMode: { type: Boolean, default: false },
-        programacion: {
-            type: Object,
-            required: true,
+        IdProgramacion: {
+            type: Number,
+            required: true
         },
     },
 
@@ -134,7 +134,7 @@ export default {
                 FechaApertura: this.getTodayDate(),
                 FechaCierre: this.getTodayDate(),
                 IdResponsablee: null,
-              
+
                 IdAtencion: null,
                 IdReporteAnestesiologo: null,
                 CierreFinal: false,
@@ -183,7 +183,7 @@ export default {
     },
 
     mounted() {
-        // Llama al método cuando el componente se monte
+         // Llama al método cuando el componente se monte
         const id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
         // console.log('ID obtenido de la ruta:', id); // Verifica el ID en la consola
         this.obtengonombrepaciente(id);
@@ -199,6 +199,7 @@ export default {
         },
         clickCrud(action = 'create', item = null, index = null) {
             if (action == 'create') {
+                console.log('itemp', item)
                 item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort((a, b) => b.IdNota - a.IdNota)[0] || {
                     IdAtencion: this.IdAtencion,
                     //se agrego
@@ -222,7 +223,7 @@ export default {
             return `${year}-${month}-${day}`;
         },
 
-    
+
         async getData() {
             try {
                 this.loading = true
@@ -272,9 +273,9 @@ export default {
             const dia = ('0' + fechaObj.getDate()).slice(-2);
             return `${año}-${mes}-${dia}`;
         },
-   
 
-        async open({ action = 'create', item = null, index = null, mensaje = null,ingreso }) {
+
+        async open({ action = 'create', item = null, index = null, mensaje = null, ingreso }) {
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -309,12 +310,12 @@ export default {
                 this.form.IdServicio = item.IdServicio
                 this.form.IdResponsablee = item.IdResponsablee;
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
-               // this.title = 'NOTA DE INGRESO - ' 
+                // this.title = 'NOTA DE INGRESO - ' 
                 console.log('item', item)
             }
 
             else if (action === 'cerrarnota') {
-              //  this.title = 'NOTA DE INGRESO - ' + this.paciente
+                //  this.title = 'NOTA DE INGRESO - ' + this.paciente
                 this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
                 this.IdResponsablee = item.IdResponsablee
@@ -327,7 +328,7 @@ export default {
             else {
                 //action eliminar
                 this.idnota = item.IdNota
-              //  this.title = 'NOTA DE INGRESO - ' 
+                //  this.title = 'NOTA DE INGRESO - ' 
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
                 console.log("fecha", this.convertirFecha(item.FechaApertura))
@@ -338,7 +339,7 @@ export default {
             }
         },
 
-    
+
         async obtengonombrepaciente(id) {
             axios.get(`/enfermeria/get_nombre_paciente/${id}`).then(response => {
                 let rpta = response.data[0].paciente;
@@ -346,7 +347,7 @@ export default {
                 let apellidoMaterno = rpta.ApellidoMaterno || '';
 
                 let nombrepaciente = primerNombre + ' ' + apellidoMaterno;
-                console.log('nombrepaciente===>', nombrepaciente);
+              //  console.log('nombrepaciente===>', nombrepaciente);
                 this.paciente = nombrepaciente;
             })
                 .catch(error => {
@@ -356,12 +357,10 @@ export default {
 
         async obtengoNombreServicio(id) {
             try {
-                console.log('Solicitando nombre del servicio para ID:', id);
                 const response = await axios.get(`/enfermeria/get_nombre_servicio/${id}`);
-                console.log('Respuesta del servidor:', response.data);
+
 
                 if (response.data && response.data.Nombre) {
-                    console.log('Nombre del servicio obtenido:', response.data.Nombre);
                     this.servicio = response.data.Nombre;
                 } else {
                     console.warn('No se encontró el nombre del servicio.');
@@ -389,7 +388,7 @@ export default {
         },
         async obtenerIdReporteAnestesiologo(idAtencion) {
             try {
-               // const response = await axios.get(`/cqx/get_id_reporte_anestesiologo/${idAtencion}`);
+                // const response = await axios.get(`/cqx/get_id_reporte_anestesiologo/${idAtencion}`);
                 const response = await axios.get('/cqx/get_id_reporte_anestesiologo/${idAtencion}`');
                 if (response.data && response.data.idReporteAnestesiologo) {
                     this.idReporteAnestesiologo = response.data.idReporteAnestesiologo;
@@ -417,25 +416,25 @@ export default {
                 this.saving = true
                 this.form.clear()
 
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdNota}`
+                const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
+                const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdNota}`
                 const { data } = await this.form.submit(method, url)
                 // return
-                if( this.action== 'create'){
+                if (this.action == 'create') {
                     this.$toast('success', 'Signos Vitales Registrados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                }else if( this.action== 'edit'){
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.index })
+                } else if (this.action == 'edit') {
                     this.$toast('success', 'Signos Vitales Actualizados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                }else if( this.action== 'delete'){
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.index })
+                } else if (this.action == 'delete') {
                     await axios.get(`/cqx/eliminar-nota/${this.idnota}`)
-                            .then(response => {
-                                this.$toast('success', response.data.message)
-                                this.$emit('submited', { action: this.action, item: response.data, index: this.index })
-                            })
-                        this.close()
+                        .then(response => {
+                            this.$toast('success', response.data.message)
+                            this.$emit('submited', { action: this.action, item: response.data, index: this.index })
+                        })
+                    this.close()
 
-                    
+
                 }
 
                 this.$emit('submited', { item: data.data })
@@ -506,13 +505,15 @@ export default {
             this.meta.enfermeros = data;
         },
         async onSave() {
-            this.form.IdProgramacion = this.programacion.IdProgramacion
+            this.form.IdProgramacion = this.IdProgramacion
+   
+ 
             try {
                 this.saving = true
                 const { data } = await this.form.post(`${this.apiResource}`)
                 this.$store.commit('cqx/atencion/SET_REPORTE_ANESTESIOLOGO', data.data)
                 this.$toast('success', 'Reporte anestesiólogo guardado correctamente');
-                this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                this.$emit('submited', { action: this.action, item: data.data, index: this.index })
 
 
                 //guardo en ls

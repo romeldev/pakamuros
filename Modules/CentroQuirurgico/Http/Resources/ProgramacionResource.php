@@ -19,6 +19,7 @@ class ProgramacionResource extends JsonResource
             'IdResponsable' => $this->IdResponsable,
             'IdAtencion' => $this->Atencion->IdAtencion,
             'IdCuenta' => $this->Atencion->IdCuenta,
+            'IdTipoServicio' => $this->Atencion->IdTipoServicio,
             'FechaProg' => $this->FechaProg,
             'Sala' => $this->Sala->Nombre,
             'Orden' => $this->Orden,

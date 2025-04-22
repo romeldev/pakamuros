@@ -19,12 +19,22 @@ use Modules\CentroQuirurgico\Http\Resources\InstrumentoEnfermeriaResource;
 
 class InstrumentoEnfermeriaController extends Controller
 {
+    // public function index(Request $request)
+    // {
+    //     $data = InstrumentoEnfermeria::paginate($request->itemsPerPage ?? 5);
+    
+    //     return InstrumentoEnfermeriaResource::collection($data);
+    // }
     public function index(Request $request)
     {
-        $data = InstrumentoEnfermeria::paginate($request->itemsPerPage ?? 5);
-    
-        return InstrumentoEnfermeriaResource::collection($data);
+         $instrumento  = InstrumentoEnfermeria::where('IdProgramacion',$request->IdProgramacion)->get();
+         return response()->json([
+            'data' => [
+                'InstrumentoEnfermeria' => InstrumentoEnfermeriaResource::collection($instrumento)
+            ]
+        ]);
     }
+
 
     public function store(Request $request)
     {

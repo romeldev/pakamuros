@@ -217,8 +217,8 @@ export default {
 
                 }
                 // Agregar el console.log aquí para ver los valores de IdAtencion
-                console.log('IdAtencionnn:', this.IdAtencion);
-                console.log('IdEmerHospnn:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
+                // console.log('IdAtencionnn:', this.IdAtencion);
+                // console.log('IdEmerHospnn:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
                 this.itemsLoaded = true
@@ -345,7 +345,7 @@ export default {
                 let apellidoMaterno = rpta.ApellidoMaterno || '';
 
                 let nombrepaciente = primerNombre + ' ' + apellidoMaterno;
-                console.log('nombrepaciente===>', nombrepaciente);
+              //  console.log('nombrepaciente===>', nombrepaciente);
                 this.paciente = nombrepaciente;
             })
                 .catch(error => {
@@ -355,12 +355,10 @@ export default {
 
         async obtengoNombreServicio(id) {
             try {
-                console.log('Solicitando nombre del servicio para ID:', id);
                 const response = await axios.get(`/enfermeria/get_nombre_servicio/${id}`);
-                console.log('Respuesta del servidor:', response.data);
-
+ 
                 if (response.data && response.data.Nombre) {
-                    console.log('Nombre del servicio obtenido:', response.data.Nombre);
+                //    console.log('Nombre del servicio obtenido:', response.data.Nombre);
                     this.servicio = response.data.Nombre;
                 } else {
                     console.warn('No se encontró el nombre del servicio.');

@@ -26,9 +26,11 @@
                                 <v-divider class="mt-2"></v-divider>
                             </v-col>
                             <v-col cols="12 " class="pt-0">
-                                <PreOperatoerio :form="form" :IdCuenta="atencion.IdCuenta" formKey="Diagnosticos" />
-                                <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
-                                    v-html="form.errors.get('Diagnosticos')"></div>
+                                <PreOperatoerio v-if="programacionCqx" :form="form" :IdCuenta="atencion.IdCuenta"
+                                :programacionCqx="programacionCqx" formKey="PreOperatoerio" />
+                                <div class="red--text text-caption ml-3" v-if="form.errors.has('PreOperatoerio')"
+                                v-html="form.errors.get('PreOperatoerio')"></div>
+                         
                             </v-col>
                             <v-col cols="12" class="pt-0">
                                 <TriajeEvolucion :triaje="signosVitales" />
@@ -68,10 +70,9 @@
                                             <v-row dense>
                                                 <v-row>
                                                     <v-col cols="12 " class="pt-0 mb-4">
-                                                        <Cirujano formKey="Cirujano" />
-                                                        <div class="red--text text-caption ml-3"
-                                                            v-if="form.errors.has('Cirujano')"
-                                                            v-html="form.errors.get('ReporteAnestesiologoList')"></div>
+                                                        <Cirujano v-if="programacionCqx"
+                                                        :programacionCqx="programacionCqx" formKey="Cirujano" />
+                                             
                                                     </v-col>
                                                 </v-row>
                                             </v-row>
@@ -123,6 +124,14 @@ import Cirujano from '../Cirujano/Index.vue'
 
 import { mapState, mapGetters } from 'vuex'
 export default {
+    props: {
+        atencion: {
+            type: Object,
+            required: true,
+        },
+
+
+    },
     components: {
         PreOperatoerio,
         TriajeEvolucion,
@@ -138,6 +147,8 @@ export default {
             tabdos: 0,
             tabtres: 0,
             tab: 0, // Inicia en la primera pestaña
+            programacionCqx: null,
+
 
             form: new Form({
 
@@ -150,10 +161,30 @@ export default {
             generating: false,
         }
     },
+    mounted() {
+        this.$nextTick(() => {
+            console.log('cirujanopadre', this.atencion);
+            if (this.atencion?.AtencionPrevia === null) {
+                this.programacionCqx = this.atencion.ProgramacionCqx;
+            } else if (this.atencion?.AtencionPrevia?.ProgramacionCqx) {
+                this.programacionCqx = this.atencion.AtencionPrevia.ProgramacionCqx;
+            }
+            console.log('🌐 Evaluando programacionCqx:', this.programacionCqx);
+            // console.log('📅 Fecha Inicio:', this.programacionCqx?.InicioAnestesia);
+            // console.log('📅 Fecha Fin:', this.programacionCqx?.FinAnestesia);
+            // console.log('📅 Fecha Fin:', this.programacionCqx?.InicioCirujia);
+            // console.log('📅 Fecha Fin:', this.programacionCqx?.FinCirujia);
+            // this.getdatafechas();
+        });
+    },
+
+      // mounted() {
+    //     this.getdatafechas();
+    // } 
 
     computed: {
         ...mapState({
-            programacion: state => state.cqx.atencion.programacion,
+
             reporteCirujano: state => state.cqx.atencion.reporteCirujano,
 
             tiposRecuentoGasas: state => state.cqx.meta.tiposRecuentoGasas,
@@ -163,6 +194,9 @@ export default {
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
+            readonly() {
+                return ['delete', 'show'].includes(this.action)
+            }
 
         }),
         ...mapGetters({
@@ -170,7 +204,7 @@ export default {
         }),
 
         signosVitales() {
-            console.log("🔁 Usando evolución actual:", this.evolucionActual);
+          //  console.log("🔁 Usando evolución actual:", this.evolucionActual);
             return this.evolucionActual?.SignoVital || null;
         },
 
@@ -190,6 +224,7 @@ export default {
             },
         }
     },
+
 
     methods: {
         getdatafechas(){
@@ -267,9 +302,7 @@ export default {
         }
     },
 
-    mounted() {
-        this.getdatafechas();
-    } 
+  
 }
 </script>
 
