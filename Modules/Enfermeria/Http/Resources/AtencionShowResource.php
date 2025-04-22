@@ -4,10 +4,8 @@ namespace Modules\Enfermeria\Http\Resources;
 
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\EstanciaResource;
-use Modules\Emergencia\Http\Resources\EvolucionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 
 class AtencionShowResource extends JsonResource
@@ -95,19 +93,7 @@ class AtencionShowResource extends JsonResource
 
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
 
-            'Evoluciones' => $this->Evoluciones->map(function ($evolucion) {
-                return [
-                    'IdEvolucion' => $evolucion->IdEvolucion,
-                    'IdServicio' => $evolucion->IdServicio,
-                    'IdMedico' => $evolucion->IdMedico,
-                    'Fecha' => $evolucion->Fecha,
-                    'SecuenciaEstancia' => $evolucion->SecuenciaEstancia,
-                    'Medico' => $evolucion->Medico->Empleado->ApellidosNombres,
-                    'Prescripcion' => $evolucion->Prescripcion,
-                    'RecetasFarm' =>  RecetaFarmResource::collection($evolucion->RecetasFarm),
-                    'Diagnosticos' => EvolucionDiagnosticoResource::collection($evolucion->EvolucionDiagnosticos),
-                ];
-            })->sortByDesc('IdEvolucion')->values()->all(),
+            'Evoluciones' => EvolucionInfoResource::collection($this->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
 
             'EstanciaActual' => [
                 'Secuencia' => $this->EstanciaActual->Secuencia,
@@ -121,7 +107,7 @@ class AtencionShowResource extends JsonResource
             'EmerHosp' => $emerHosp ? [
                 'Atencion' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']),
                 'Estancias' => EstanciaResource::collection($emerHosp->Estancias->sortByDesc('Secuencia')),
-                //'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
+                'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
             ] : null
         ];
     }

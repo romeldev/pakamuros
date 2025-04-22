@@ -9,18 +9,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
-use App\SIGH\Models\Common\Estancia;
 use Illuminate\Support\Facades\Auth;
 use Modules\Enfermeria\Models\NotaPlan;
 use Illuminate\Support\Facades\Validator;
-use Modules\Enfermeria\Models\SignoVital;
 use Modules\Enfermeria\Models\NotaEnfermeria;
 use Modules\Enfermeria\Models\NotaEvaluacion;
 use Modules\Enfermeria\Models\NotaDiagnostico;
 use Modules\Enfermeria\Models\NotaIntervencion;
-use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
-use Modules\Enfermeria\Http\Requests\SignoVitalRequest;
-use Modules\Enfermeria\Http\Resources\SignoVitalResource;
+use Modules\Enfermeria\Http\Requests\NotaEnfermeria2Request;
 use Modules\Enfermeria\Http\Requests\NotaEnfermeriaRequest;
 use Modules\Enfermeria\Http\Resources\NotaEnfermeriaResource;
 
@@ -42,7 +38,7 @@ class NotaEnfermeriaController extends Controller
         return NotaEnfermeriaResource::collection($data);
     }
 
-    public function store(Request  $request)
+    public function store(NotaEnfermeria2Request  $request)
     {
         // Log::info('Fecha Apertura: ' . $request);
         DB::connection()->beginTransaction();

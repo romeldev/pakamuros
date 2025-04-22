@@ -175,6 +175,24 @@
     @endif
     @if ($tipoSoli == 4 || $tipoSoli == 5)
         <table style="width: 100%; border-collapse: collapse; margin-top: -1px;">
+            @if ($solicitude->detalleCitologia->DatosMuestraCito != null)
+            <tr>
+                <td colspan="2" style="vertical-align: top; width: 100%; padding: 0px;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <th style="text-align: center; border: 1px solid black; padding: 5px; background-color: #d8d8d8;">
+                                <b><h4>DATOS DE LA MUESTRA</h4></b>
+                            </th>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align: middle; border: 1px solid black;" height="20px">
+                                &nbsp;{{ $solicitude->detalleCitologia->DatosMuestraCito }}
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            @endif
             <tr>
                 <!-- Celda para la Tabla 1 -->
                 <td style="vertical-align: top; width: 50%; padding: 0px;">

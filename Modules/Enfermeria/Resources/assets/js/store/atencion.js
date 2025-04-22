@@ -23,19 +23,24 @@ export default {
         GET_APPNAME: (state) => state.appname,
 
         GET_ESTANCIA_ACTUAL: (state) => {
-            return [...state.estancias].sort((a, b) => b.Secuencia - a.Secuencia).at(0) || {}
+            const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion)
+            return estancias.at(0) ||{}
+            //return [...state.estancias].sort((a, b) => b.Secuencia - a.Secuencia).at(0) || {}
         },
 
         GET_EVOLUCION_ACTUAL: (state) => {
-            return state.evoluciones.at(0) ||{}
+            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion) 
+            return evoluciones.at(0) ||{}
         },
 
         GET_EVOLUCION_CERO: (state) => {
-            return state.evoluciones.at(-1) ||{}
+            const evoluciones = state.evoluciones.filter(evo => evo.IdAtencion === state.IdAtencion);
+            return evoluciones.at(-1) ||{}
         },
 
         GET_ESTANCIA_INGRESO: (state) => {
-            return state.estancias.at(-1) ||{}
+            const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion);
+            return estancias.at(-1) ||{}
         }
     },
 
@@ -68,6 +73,19 @@ export default {
         SET_DIAGNOSTICOS: (state, value) => {
             state.diagnosticos = value
             state.diagnosticosLoaded = true
+        },
+
+        SET_EMER_HOSP: (state, value) => {
+            state.emerHospi = value
+            if(state.emerHospi?.Estancias){
+                state.estancias.push(...state.emerHospi.Estancias)
+                state.estancias.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia)
+            }
+            if(state.emerHospi?.Evoluciones){
+                state.evoluciones.push(...state.emerHospi.Evoluciones)
+                state.evoluciones.sort((a, b) => b.IdAtencion - a.IdAtencion || b.IdEvolucion - a.IdEvolucion)
+            } 
+            
         },
 
         RESET_STATE: (state) => {
@@ -118,6 +136,7 @@ export default {
                 commit('SET_ESTANCIAS', data.Estancias)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
                 commit('SET_EVOLUCIONES', data.Evoluciones)
+                commit('SET_EMER_HOSP', data.EmerHosp);
             })
         },
 

@@ -279,6 +279,15 @@
                         </tr>
                     </tbody>
                 </table>
+
+                <v-alert dense outlined 
+                    type="error"
+                    class="m-0" 
+                    v-if="this.form.errors.has('message')" 
+                    icon="mdi-alert">
+                    {{ this.form.errors.get('message') }}
+                </v-alert>
+                
             </v-card-text>
             <v-card-actions class="d-flex">
 
