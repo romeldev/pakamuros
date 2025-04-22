@@ -8,7 +8,7 @@
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
             <v-spacer></v-spacer>
-                <v-btn
+                <v-btn class="mr-1"
                     color="success" small
                     :loading="loading"
                     :disabled="loading"
@@ -104,9 +104,19 @@
                             </v-chip>
                         </template>
                         <template v-slot:[`item.TipoCama`]="{ item }">
-                            <v-chip rounded color="primary" dark small>
+                        <v-tooltip top>
+                            <template v-slot:activator="{ on, attrs }">
+                            <v-chip rounded color="primary" dark small 
+                                @click.stop="camaHistorialModal.open(item)"
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                <v-icon small left>mdi-history</v-icon>
                                 {{ item.TipoCama }}
                             </v-chip>
+                            </template>
+                            <span>Historial de Movimientos</span>
+                        </v-tooltip>
                         </template>
                         <template v-slot:[`item.actions`]="{ item, index }" >
                                 <v-menu offset-y>
@@ -156,14 +166,17 @@
                 </v-col>
             </v-row>
         </v-card-text>
+        <cama-historial-modal ref="camaHistorialModal" />
     </v-card>
 </template>
 
 <script>
 import CamaHistorial from './CamaHistorial.vue'
+import CamaHistorialModal from './HistorialMovimientos.vue'
 export default {
     components: {
         CamaHistorial,
+        CamaHistorialModal
     },
     data() {
         return {
@@ -205,6 +218,7 @@ export default {
     mounted() {
         this.getData()
         this.getMeta();
+        this.camaHistorialModal = this.$refs.camaHistorialModal
     },
 
     methods: {

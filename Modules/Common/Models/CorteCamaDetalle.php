@@ -18,6 +18,7 @@ class CorteCamaDetalle extends ModelSIGH
     protected $fillable = [
         'IdCorteCama',
         'IdCama',
+        'EsAislado',
         'IdEstadoCama',
         'IdServicioPropietario',
         'IdServicioUbicacionActual',

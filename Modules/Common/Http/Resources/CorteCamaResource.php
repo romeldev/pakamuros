@@ -25,6 +25,7 @@ class CorteCamaResource extends JsonResource
             'camasLimpieza' => $this->detallesCorte->where('IdEstadoCama', 4)->count(),
             'camasReparacion' => $this->detallesCorte->where('IdEstadoCama', 5)->count(),
             'camasNoDisponible' => $this->detallesCorte->where('IdEstadoCama', 6)->count(),
+            // 'EsAislado' => $this->detallesCorte->EsAislado,
 
         ];
     }

@@ -6,7 +6,6 @@ use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
-use Modules\AnatoPatologia\Http\Resources\SolicitudesExcelExport;
 use Modules\Common\Http\Requests\CorteCamaRequest;
 use Modules\Common\Http\Resources\CorteCamaExcelExport;
 use Modules\Common\Http\Resources\CorteCamaResource;
@@ -25,32 +24,32 @@ class CorteCamaController extends Controller
         return CorteCamaResource::collection($data);
     }
 
-    public function store(CorteCamaRequest $request)
-    {
-        DB::beginTransaction();
-        try {
-            $cortecama = (new CorteCama())->saveData($request);
-            // return new CondicionTrabajoResource($cortecama);
-            DB::commit();
-            return new CorteCamaResource($cortecama);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
+    // public function store(CorteCamaRequest $request)
+    // {
+    //     DB::beginTransaction();
+    //     try {
+    //         $cortecama = (new CorteCama())->saveData($request);
+    //         // return new CondicionTrabajoResource($cortecama);
+    //         DB::commit();
+    //         return new CorteCamaResource($cortecama);
+    //     } catch (\Exception $e) {
+    //         DB::rollBack();
+    //         return response()->json($e->getMessage(), 500);
+    //     }
+    // }
 
-    public function update(CorteCamaRequest $request, CorteCama $cortecama)
-    {
-        DB::beginTransaction();
-        try{
-            $cortecama->saveData($request);
-            DB::commit();
-            return new CorteCamaResource($cortecama);
-        }catch(\Exception $e){
-            DB::rollBack();
-            return response()->json($e->getMessage(),500);
-        }
-    }
+    // public function update(CorteCamaRequest $request, CorteCama $cortecama)
+    // {
+    //     DB::beginTransaction();
+    //     try{
+    //         $cortecama->saveData($request);
+    //         DB::commit();
+    //         return new CorteCamaResource($cortecama);
+    //     }catch(\Exception $e){
+    //         DB::rollBack();
+    //         return response()->json($e->getMessage(),500);
+    //     }
+    // }
 
     public function show(CorteCama $cortecama)
     {
@@ -91,6 +90,8 @@ class CorteCamaController extends Controller
                 'IdCama' => $item->IdCama,
                 'CodigoCama' => optional($item->cama)->Codigo ?? 'N/A',
                 'Estado' => optional($item->estadoCama)->Descripcion ?? 'N/A',
+                'TipoCama' => optional($item->cama->tipocama)->Descripcion ?? 'N/A',
+                'EsAislado' => $item->EsAislado === 1 ? 'SI' : 'NO',
                 'ServicioPropietario' => optional($item->servicioCamasProp)->Nombre ?? 'N/A',
                 'ServicioUbicacion' => optional($item->servicioCamas)->Nombre ?? 'N/A',
                 'Especialidad' => optional($item->servicioCamas->especialidad)->Nombre ?? 'N/A',

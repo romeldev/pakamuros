@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use Carbon\Carbon;
 use Modules\Common\Models\CondicionTrabajo;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
@@ -11,7 +12,9 @@ use Modules\Common\Http\Requests\GestionCamaRequest;
 // use Modules\Common\Http\Resources\CondicionTrabajoResource;
 use Modules\Common\Http\Resources\GestionCamaResource;
 use Modules\Common\Models\GestionCama;
+use Modules\Enfermeria\Models\CamaMovimiento;
 use Modules\Hospitalizacion\Entities\Cama;
+use Modules\Hospitalizacion\Entities\CamaMovimiento as EntitiesCamaMovimiento;
 
 class GestionCamasPrestamoController extends Controller
 {
@@ -51,15 +54,47 @@ class GestionCamasPrestamoController extends Controller
     public function update(Request $request, $id)
     {
         try {
+            DB::beginTransaction();
             $cama = Cama::findOrFail($id);
-            $updatedCama = Cama::modificar($request->all(), $id);
+            $data = $request->all();
+            
+            if(isset($data["IdServicioNuevo"]) && ($cama->IdServicioUbicacionActual != $data["IdServicioNuevo"])) {
+                // Formato ISO-8601 compatible con SQL Server
+                $horaActualizacion = Carbon::now()->toIso8601String();
+                
+                // Actualización directa con parámetros bindeados
+                $camaMovimientoAnterior = $cama->cama_movimientos->first();
+                if($camaMovimientoAnterior) {
+                    DB::update("
+                        UPDATE sigh.dbo.camasMovimientos 
+                        SET FechaSalida = CONVERT(DATETIME2, ?) 
+                        WHERE idMovimiento = ?
+                    ", [$horaActualizacion, $camaMovimientoAnterior->idMovimiento]);
+                }
+                
+                // Nuevo movimiento con formato explícito
+                $dataMovimiento = [
+                    "idCama" => $cama->IdCama,
+                    "idServicio" => $data["IdServicioNuevo"],
+                    "FechaIngreso" => DB::raw("CONVERT(DATETIME2, '".Carbon::now()->format('Y-m-d H:i:s.v')."')"),
+                    "FechaSalida" => null
+                ];
+                
+                DB::table('sigh.dbo.camasMovimientos')->insert($dataMovimiento);
+                
+                $data["IdServicioUbicacionActual"] = $data["IdServicioNuevo"];
+            }
+            
+            $cama->update($data);
+            DB::commit();
             
             return response()->json([
                 'success' => true,
-                'data' => new GestionCamaResource($updatedCama)
+                'data' => new GestionCamaResource($cama)
             ]);
             
         } catch (\Exception $e) {
+            DB::rollBack();
             return response()->json([
                 'success' => false,
                 'message' => 'Error al actualizar la cama',
@@ -68,7 +103,6 @@ class GestionCamasPrestamoController extends Controller
             ], 500);
         }
     }
-
 
     public function show(Cama $gestioncama)
     {

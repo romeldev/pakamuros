@@ -17,7 +17,7 @@
           rounded outlined dense
           append-icon="mdi-magnify"
           label="Buscar cama"
-          hide-details
+          hide-details clearable
           class="shrink ml-2"
         ></v-text-field>
         
@@ -98,21 +98,29 @@
         ></v-pagination>
       </v-card-actions>
     </v-card>
+    <historial-movimientos ref="historialModal" />
   </v-dialog>
 </template>
 
 <script>
+import HistorialMovimientos from './HistorialMovimientos.vue';
     export default {
-    props: {
-        servicio: {
-        type: Object,
-        required: true
-        },
-        value: {
-        type: Boolean,
-        default: false
-        }
-    },
+      components: {
+        HistorialMovimientos
+      },
+      props: {
+          servicio: {
+            type: Object,
+            required: true,
+            validator: (value) => {
+              return value.IdServicioPropietario && value.NombreServicio;
+            }
+          },
+          value: {
+            type: Boolean,
+            default: false
+          }
+      },
     data() {
         return {
         dialog: this.value,
@@ -160,17 +168,20 @@
         }
     },
     methods: {
+            abrirHistorial(cama) {
+            this.$refs.historialModal.open(cama);
+          },
         async loadCamas() {
-        this.loading = true;
-        try {
-            const { data } = await axios.get(`/common/camas-detalle/${this.servicio.IdServicioPropietario}`);
-            this.camas = data;
-            this.paginaActual = 1;
-        } catch (error) {
-            this.$toast('error', 'Error al cargar camas: ' + error.message);
-        } finally {
-            this.loading = false;
-        }
+          this.loading = true;
+          try {
+              const { data } = await axios.get(`/common/camas-detalle/${this.servicio.IdServicioPropietario}`);
+              this.camas = data;
+              this.paginaActual = 1;
+          } catch (error) {
+              this.$toast('error', 'Error al cargar camas: ' + error.message);
+          } finally {
+              this.loading = false;
+          }
         },
         getEstadoColor(estado) {
         const map = {
@@ -186,9 +197,9 @@
         getColorByCamas(total) {
         return 'light-blue';
         },
-        abrirHistorial(cama) {
-        this.$emit('show-history', cama);
-        },
+        // abrirHistorial(cama) {
+        // this.$emit('show-history', cama);
+        // },
         closeDialog() {
         this.dialog = false;
         }

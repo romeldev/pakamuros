@@ -136,18 +136,31 @@
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-checkbox
+                            v-model="form.EsVirtual"
+                            label="¿Es Cama Virtual?"
+                            dense hide-details
+                            class="custom-checkbox"
+                            :readonly="readonly"
+                            :error="form.errors.has('EsVirtual')"
+                            :error-messages="form.errors.get('EsVirtual')" 
+                        ></v-checkbox>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-checkbox
+                            v-model="form.EsAislado"
+                            label="¿Es Cama Aislada?"
+                            dense hide-details
+                            class="custom-checkbox"
+                            :readonly="readonly"
+                            :error="form.errors.has('EsAislado')"
+                            :error-messages="form.errors.get('EsAislado')" 
+                        ></v-checkbox>
+                    </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-checkbox
-                    v-model="form.EsVirtual"
-                    label="¿Es Cama Virtual?"
-                    dense hide-details
-                    class="custom-checkbox"
-                    :readonly="readonly"
-                    :error="form.errors.has('EsVirtual')"
-                    :error-messages="form.errors.get('EsVirtual')" 
-                ></v-checkbox>
                 <v-checkbox
                     v-model="form.Estado"
                     label="Estado"
@@ -203,9 +216,10 @@ export default {
             IdCama: null,
             Codigo: null,
             IdTiposCama: null,
-            IdEstadoCama: null,
+            IdEstadoCama: 1,
             IdCondicionOcupacion: null,
             EsVirtual: false,
+            EsAislado: false,
             IdServicioPropietario: null,
             IdServicioUbicacionActual: null,
             CodigoFisico: null,

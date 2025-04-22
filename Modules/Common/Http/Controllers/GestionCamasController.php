@@ -92,8 +92,11 @@ class GestionCamasController extends Controller
 
     public function camasPorServicio(Request $request)
     {
-        $query = GestionCama::with('servicioCamasProp:IdServicio,Nombre,IdTipoServicio', 
-                            'servicioCamasProp.tipoServicio:IdTipoServicio,Descripcion')
+        $query = GestionCama::with([
+                'servicioCamasProp:IdServicio,Nombre,IdTipoServicio,IdEspecialidad', 
+                'servicioCamasProp.tipoServicio:IdTipoServicio,Descripcion',
+                'servicioCamasProp.especialidad:IdEspecialidad,Nombre'
+            ])
             ->select('IdServicioPropietario')
             ->selectRaw('COUNT(*) as TotalCamas')
             ->selectRaw('SUM(CASE WHEN IdEstadoCama = 1 THEN 1 ELSE 0 END) as CamasDisponibles')
@@ -101,12 +104,6 @@ class GestionCamasController extends Controller
             ->groupBy('IdServicioPropietario')
             ->orderBy('IdServicioPropietario', 'asc');
         
-        // Aplicar filtros si es necesario
-        $query->when($request->IdEstadoCama, function($q, $value) {
-            $q->where("IdEstadoCama", $value);
-        });
-        
-        // Obtener resultados y mapear para incluir el nombre
         $resultados = $query->get()->map(function($item) {
             return [
                 'IdServicioPropietario' => $item->IdServicioPropietario,
@@ -115,11 +112,27 @@ class GestionCamasController extends Controller
                 'CamasOcupadas' => $item->CamasOcupadas,
                 'NombreServicio' => $item->servicioCamasProp ? $item->servicioCamasProp->Nombre : 'Servicio no encontrado',
                 'TipoServicio' => $item->servicioCamasProp && $item->servicioCamasProp->tipoServicio 
-                ? $item->servicioCamasProp->tipoServicio->Descripcion : 'Tipo no especificado'
+                    ? $item->servicioCamasProp->tipoServicio->Descripcion : 'Tipo no especificado',
+                'Especialidad' => $item->servicioCamasProp && $item->servicioCamasProp->especialidad 
+                    ? $item->servicioCamasProp->especialidad->Nombre : 'Sin especialidad',
+                'IdEspecialidad' => $item->servicioCamasProp && $item->servicioCamasProp->especialidad 
+                    ? $item->servicioCamasProp->especialidad->IdEspecialidad : null
             ];
         });
         
-        return $resultados;
+        // Agrupar por especialidad
+        $agrupado = $resultados->groupBy('IdEspecialidad')->map(function($servicios, $idEspecialidad) {
+            $primero = $servicios->first();
+            return [
+                'IdEspecialidad' => $idEspecialidad,
+                'NombreEspecialidad' => $primero['Especialidad'],
+                'TotalServicios' => $servicios->count(),
+                'TotalCamasEspecialidad' => $servicios->sum('TotalCamas'),
+                'Servicios' => $servicios
+            ];
+        })->values();
+        
+        return $agrupado;
     }
     public function detalleCamasPorServicio($idServicio)
     {
@@ -181,7 +194,8 @@ class GestionCamasController extends Controller
                 'IdCama',
                 'IdEstadoCama',
                 'IdServicioPropietario',
-                'IdServicioUbicacionActual'
+                'IdServicioUbicacionActual',
+                'EsAislado'
             ])->get();
 
             foreach ($camas as $cama) {
@@ -189,6 +203,7 @@ class GestionCamasController extends Controller
                     'IdCorteCama' => $corte->IdCorteCama,
                     'IdCama' => $cama->IdCama,
                     'IdEstadoCama' => $cama->IdEstadoCama,
+                    'EsAislado' => $cama->EsAislado,
                     'IdServicioPropietario' => $cama->IdServicioPropietario,
                     'IdServicioUbicacionActual' => $cama->IdServicioUbicacionActual,
                 ]);
@@ -200,5 +215,39 @@ class GestionCamasController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json(['error' => 'Error al crear el Corte', 'message' => $e->getMessage()], 500);
         }
+    }
+
+    public function historialDetallado($idCama)
+    {
+        $cama = GestionCama::with([
+            'servicioCamasProp',
+            'servicioCamas',
+            'estado_cama',
+            'pacienteCamas',
+            'cama_movimientos' => function($query) {
+                $query->with(['servicio'])
+                     ->orderBy('FechaIngreso', 'desc');
+            }
+        ])->findOrFail($idCama);
+    
+        // Transformación para el frontend
+        $movimientosFormateados = $cama->cama_movimientos->map(function($mov) {
+            return [
+                'idMovimiento' => $mov->idMovimiento,
+                'idServicio' => $mov->idServicio,
+                'servicio' => $mov->servicio ? [
+                    'IdServicio' => $mov->servicio->IdServicio,
+                    'Nombre' => $mov->servicio->Nombre
+                ] : null,
+                'FechaIngreso' => $mov->FechaIngreso,
+                'FechaSalida' => $mov->FechaSalida,
+            ];
+        });
+    
+        return response()->json([
+            'cama' => new GestionCamaResource($cama),
+            'movimientos' => $movimientosFormateados, // Enviar array plano
+            'success' => true
+        ]);
     }
 }

@@ -29,6 +29,7 @@ class GestionCama extends ModelSIGH
         "Y",
         "CodigoFisico",
         "EsVirtual",
+        "EsAislado",
         "Estado"
     ];
 
@@ -41,6 +42,7 @@ class GestionCama extends ModelSIGH
         'IdEstadoCama' => 'integer',
         'IdTiposCama' => 'integer',
         'Estado' => 'boolean',
+        'EsAislado' => 'boolean',
     ];
 
     public $timestamps = false; // Si no estás usando timestamps
@@ -51,8 +53,6 @@ class GestionCama extends ModelSIGH
             return [
                 'value' => $item->IdCama,
                 'text'  => $item->Codigo,
-
-
             ];
         });
     }
@@ -72,6 +72,7 @@ class GestionCama extends ModelSIGH
         $this->CodigoFisico = $request->CodigoFisico;
         $this->EsVirtual = $request->EsVirtual;
         $this->Estado = $request->Estado;
+        $this->EsAislado = $request->EsAislado;
 
         // Guarda el modelo (esto maneja tanto la creación como la actualización)
         $this->save();

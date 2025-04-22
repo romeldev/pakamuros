@@ -1,17 +1,17 @@
 <table>
     <!-- Encabezado con resumen -->
     <tr>
-        <th colspan="8" style="text-align: center; font-weight: bold; font-size: 16px;">
+        <th colspan="10" style="text-align: center; font-weight: bold; font-size: 16px;">
             CORTE DE CAMAS - {{ $resumen['fecha_corte'] }}
         </th>
     </tr>
     <tr>
-        <th colspan="8" style="text-align: center;">
+        <th colspan="10" style="text-align: center;">
             Realizado por: {{ $resumen['usuario_corte'] }}
         </th>
     </tr>
     <tr>
-        <td colspan="8" style="text-align: center;">
+        <td colspan="10" style="text-align: center;">
             <strong>RESUMEN:&nbsp;</strong> 
             Total Camas: {{ $resumen['total_camas'] }} | 
             Disponibles: {{ $resumen['camas_disponibles'] }} | 
@@ -23,19 +23,21 @@
         </td>
     </tr>
     <tr>
-        <td colspan="8">&nbsp;</td>
+        <td colspan="10">&nbsp;</td>
     </tr>
     
     <!-- Encabezados de columnas -->
     <tr style="background-color: #f2f2f2; font-weight: bold; height: 30px; background-color:#90d7f8 ">
-        <th style="text-align: center; width: 10px;">ID Cama</th>
-        <th style="text-align: center; width: 15px;">Código Cama</th>
-        <th style="text-align: center; width: 15px;">Estado</th>
-        <th style="text-align: center; width: 40px;">Servicio Propietario</th>
-        <th style="text-align: center; width: 40px;">Servicio Ubicación</th>
-        <th style="text-align: center; width: 30px;">Especialidad</th>
-        <th style="text-align: center; width: 35px;">Departamento</th>
-        <th style="text-align: center; width: 25px;">Tipo Servicio</th>
+        <th style="text-align: center; width: 10px; white-space: normal; word-wrap: break-word;">ID Cama</th>
+        <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Código Cama</th>
+        <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Estado</th>
+        <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Tipo Cama</th>
+        <th style="text-align: center; width: 40px; white-space: normal; word-wrap: break-word;">Servicio Propietario</th>
+        <th style="text-align: center; width: 40px; white-space: normal; word-wrap: break-word;">Servicio Ubicación</th>
+        <th style="text-align: center; width: 30px; white-space: normal; word-wrap: break-word;">Especialidad</th>
+        <th style="text-align: center; width: 35px; white-space: normal; word-wrap: break-word;">Departamento</th>
+        <th style="text-align: center; width: 25px; white-space: normal; word-wrap: break-word;">Tipo Servicio</th>
+        <th style="text-align: center; width: 15px; white-space: normal; word-wrap: break-word;">Es Aislado</th>
     </tr>
     
     <!-- Datos -->
@@ -44,11 +46,13 @@
         <td style="text-align: center;">{{ $item['IdCama'] }}</td>
         <td style="text-align: center;">{{ $item['CodigoCama'] }}</td>
         <td style="text-align: center;">{{ $item['Estado'] }}</td>
+        <td style="text-align: center;">{{ $item['TipoCama'] }}</td>
         <td style="text-align: center;">{{ $item['ServicioPropietario'] }}</td>
         <td style="text-align: center;">{{ $item['ServicioUbicacion'] }}</td>
         <td style="text-align: center;">{{ $item['Especialidad'] }}</td>
         <td style="text-align: center;">{{ $item['Departamento'] }}</td>
         <td style="text-align: center;">{{ $item['TipoServicio'] }}</td>
+        <td style="text-align: center;">{{ $item['EsAislado'] == 1 ? 'SI' : 'NO' }}</td>
     </tr>
     @endforeach
 </table>

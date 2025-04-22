@@ -29,15 +29,15 @@ class CorteCamaExcelExport implements FromView, WithStyles, WithEvents
     // Aplica estilos y filtros
     public function styles(Worksheet $sheet)
     {
-        // Aplica filtros automáticos a los encabezados (A1:H1)
-        $sheet->setAutoFilter('C5:H5');
+        // Aplica filtros automáticos a los encabezados (C5:J5)
+        $sheet->setAutoFilter('C5:J5');
         $sheet->getRowDimension(5)->setRowHeight(30);
         // Estilo para los encabezados
-        $sheet->getStyle('A5:H5')->applyFromArray([
+        $sheet->getStyle('A5:J5')->applyFromArray([
             'font' => [
                 'bold' => true,
                 'color' => ['rgb' => '000000'],
-                'size'  => 11, // Tamaño 12px (en Excel se usa "pt")
+                'size'  => 10.5, // Tamaño 12px (en Excel se usa "pt")
                 'name'  => 'Arial', // Fuente (opcional)
             ],
             'fill' => [
@@ -57,14 +57,16 @@ class CorteCamaExcelExport implements FromView, WithStyles, WithEvents
         ]);
 
         // Ajusta el ancho de las columnas
-        $sheet->getColumnDimension('A')->setWidth(10);
-        $sheet->getColumnDimension('B')->setWidth(15);
+        $sheet->getColumnDimension('A')->setWidth(8);
+        $sheet->getColumnDimension('B')->setWidth(10);
         $sheet->getColumnDimension('C')->setWidth(15);
-        $sheet->getColumnDimension('D')->setWidth(40);
+        $sheet->getColumnDimension('D')->setWidth(15); //TIPO CAMA
         $sheet->getColumnDimension('E')->setWidth(40);
-        $sheet->getColumnDimension('F')->setWidth(30);
-        $sheet->getColumnDimension('G')->setWidth(35);
-        $sheet->getColumnDimension('H')->setWidth(25);
+        $sheet->getColumnDimension('F')->setWidth(40);
+        $sheet->getColumnDimension('G')->setWidth(30);
+        $sheet->getColumnDimension('H')->setWidth(35);
+        $sheet->getColumnDimension('I')->setWidth(25);
+        $sheet->getColumnDimension('J')->setWidth(10);
     }
 
     // Eventos para asegurar que los filtros se apliquen correctamente

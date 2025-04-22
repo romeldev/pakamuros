@@ -33,6 +33,7 @@ class GestionCamaRequest extends FormRequest
             'CodigoFisico' => 'required|string',
             'EsVirtual' => 'required|boolean',
             'Estado' => 'required|integer',
+            'EsAislado' => 'required|boolean',
         ];
 
         return $rules;
