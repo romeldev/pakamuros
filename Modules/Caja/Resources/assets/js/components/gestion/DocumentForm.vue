@@ -62,6 +62,9 @@
                                 <v-select v-model="form.idTipoFinanciamiento" :items="meta['tipos_financiamientos']"
                                     :disabled="disables.tipFinanciamientoId" label="Producto/Plan" dense hide-details>
                                 </v-select>
+                                <!-- <v-select v-model="form.idTipoFinanciamiento" :items="meta['tipos_financiamientos']"
+                                    :disabled="disables.tipFinanciamientoId" label="Producto/Plan" dense hide-details>
+                                </v-select> -->
                             </v-col>
                             <v-col cols="12" md="6">
                                 <v-text-field @keyup.enter="searchReceta" v-model="params.receta"
@@ -120,7 +123,7 @@
                                             @click="receptorEsPaciente = !receptorEsPaciente">
                                             <v-icon>
                                                 {{ receptorEsPaciente ? 'mdi-checkbox-marked-outline' :
-        'mdi-checkbox-blank-outline' }}
+                                                    'mdi-checkbox-blank-outline' }}
                                             </v-icon>
                                             <strong> PACIENTE REALIZA PAGO
                                             </strong>
@@ -184,6 +187,13 @@
                     <v-col cols="12" md="6">
                         <v-row>
                             <v-col cols="10">
+                                <VSelectServicio v-model="SrvSelected.text" ref="servicioRef"
+                                    :itemTextFn="item => `[S/.${item.PrecioUnitario}] - ${item.text}`"
+                                    :addParams="srvParams" @click:clear="clearServicio()"
+                                    @click:item="handleServicio($event)" :search="isNull(SrvSelected.IdProducto)">
+                                </VSelectServicio>
+                            </v-col>
+                            <!-- <v-col cols="10">
                                 <v-autocomplete v-model="servicioSelected" :disabled="disables.items" :items="servicios"
                                     ref="servicioRef" label="Servicios" hide-details="auto" dense>
                                     <template #item="{ item }">
@@ -195,8 +205,11 @@
                                             </v-list-item-title>
                                         </v-list-item-content>
                                     </template>
+                                    <template #append-item>
+
+                                    </template>
                                 </v-autocomplete>
-                            </v-col>
+                            </v-col> -->
                             <v-col cols="2">
                                 <v-text-field append-outer-icon="mdi-plus-circle-outline"
                                     @click:append-outer="addService" @keydown.enter="addService"
@@ -310,6 +323,7 @@
 import ModalOrdenesPendientes from "./Pendientes/ModalOrdenesPendientes";
 import RecetasPendientes from "./Pendientes/RecetasPendientes";
 import CuentaConsumos from "./Pendientes/CuentaConsumos";
+import ErrorMsg from "@/components/common/fields/ErrorsMsg";
 import { mapGetters, mapActions } from "vuex";
 export default {
     props: {
@@ -322,12 +336,15 @@ export default {
     components: {
         ModalOrdenesPendientes,
         RecetasPendientes,
-        CuentaConsumos
+        CuentaConsumos,
+        ErrorMsg
     },
     data: () => ({
         showModal: false,
         cantidadDefault: 1,
-        servicioSelected: null,
+        SrvSelected: {
+            text: null
+        },
         loadingPerson: false,
         receptorEsPaciente: false,
         form: new Form({
@@ -393,13 +410,19 @@ export default {
     computed: {
         ...mapGetters({
             meta: "caja/config/GET_CRUD_COMPROBANTE",
-            servicesRaw: "caja/config/GET_SERVICIOS",
+            // servicesRaw: "caja/config/GET_SERVICIOS",
             rawDocuments: "caja/opening/GET_DOCUMENTOS",
             idTipoComprobanteDefault: "caja/opening/GET_ID_TIPO_COMPROBANTE",
             idGestionCaja: "caja/opening/GET_ID_GESTION_CAJA",
             idTurno: "caja/opening/GET_ID_TURNO",
             idCaja: "caja/opening/GET_ID_CAJA",
         }),
+        srvParams() {
+            return {
+                ptsCarga: "2,21,22,20,23",
+                IdTipoFinanciamiento: this.form.idTipoFinanciamiento,
+            };
+        },
         documentosPaciente() {
             if (!this.meta?.tipos_documento) return [];
             return this.meta['tipos_documento'].filter(x => x.value != "6");
@@ -446,24 +469,24 @@ export default {
                 (x) => x.IdTipoComprobante == this.form.IdTipoComprobante
             ) || {};
         },
-        servicios() {
-            //filter selected
-            let filtered = this.servicesRaw.filter(
-                (x) => !this.form.detalles.find((y) => y.IdProducto == x.IdProducto)
-            );
-            if (this.params.ptoCargaId != 0) {
-                filtered = filtered.filter(
-                    (x) => x.puntos.includes(this.params.ptoCargaId)
-                );
-            }
-            return filtered.map((x) => {
-                return {
-                    value: x.IdProducto,
-                    PrecioUnitario: x.PrecioUnitario,
-                    text: `(${x.Codigo}) ${x.Nombre}`,
-                };
-            });
-        },
+        // servicios() {
+        //     //filter selected
+        //     let filtered = this.servicesRaw.filter(
+        //         (x) => !this.form.detalles.find((y) => y.IdProducto == x.IdProducto)
+        //     );
+        //     if (this.params.ptoCargaId != 0) {
+        //         filtered = filtered.filter(
+        //             (x) => x.puntos.includes(this.params.ptoCargaId)
+        //         );
+        //     }
+        //     return filtered.map((x) => {
+        //         return {
+        //             value: x.IdProducto,
+        //             PrecioUnitario: x.PrecioUnitario,
+        //             text: `(${x.Codigo}) ${x.Nombre}`,
+        //         };
+        //     });
+        // },
         disables() {
             let base = {
                 ptoCarga: true,
@@ -490,6 +513,7 @@ export default {
                     base.nroDoc = false;
                     base.cuenta = false;
                     base.ServSocial = this.form.Exoneraciones > 0 ? false : true;
+                    base.tipFinanciamientoId = false;
                     break;
                 case 2:
                     base.orden = false;
@@ -582,7 +606,7 @@ export default {
             this.showModal = true;
             this.fetchComprobanteCRUD();
             this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
-            this.fetchServicios();
+            // this.fetchServicios();
             //this.$nextTick(() => {});
         },
         clearAll() {
@@ -595,6 +619,7 @@ export default {
             this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
             // this.$refs.nroCuentaRef.limpiarInput();
             this.receptorEsPaciente = false;
+            this.SrvSelected = { text: null };
         },
         close() {
             this.clearAll();
@@ -710,6 +735,7 @@ export default {
             }
         },
         async verificarSerieDocumento() {
+            this.form.busy = true;
             let params = {
                 serie: this.comprobante.NroSerie,
                 numero: this.comprobante.NroDocumento,
@@ -731,8 +757,10 @@ export default {
                         })
                     },
                 });
+                this.form.busy = false;
                 return false;
             } else {
+                this.form.busy = false;
                 return true;
             }
         },
@@ -746,7 +774,7 @@ export default {
                 this.form.Total = data.Total;
                 this.form.Efectivo = data.Total;
                 this.form.Exoneraciones = data.ImporteExonerado;
-                this.form.detalles = data.detalles;
+                this.form.detalles = data.detalles.map((x) => Object.assign(x, { IdTipoFinanciamiento: this.form.idTipoFinanciamiento }));
                 this.form.idFarmacia = data.IdAlmacen;
             });
         },
@@ -760,7 +788,7 @@ export default {
                 this.form.Total = data.Total;
                 this.form.Efectivo = data.Total;
                 this.form.Exoneraciones = data.ImporteExonerado;
-                this.form.detalles = data.detalles;
+                this.form.detalles = data.detalles.map((x) => Object.assign(x, { IdTipoFinanciamiento: this.form.idTipoFinanciamiento }));
             });
         },
         load_receta_data(data) {
@@ -898,6 +926,7 @@ export default {
             }
             this.form.detalles = item.Detalles.map((x) => {
                 return {
+                    IdTipoFinanciamiento: this.form.idTipoFinanciamiento,
                     IdProducto: x.IdProducto,
                     Codigo: x.Codigo,
                     Nombre: x.NombreItem,
@@ -909,11 +938,10 @@ export default {
             });
         },
         addService() {
-            let service = this.servicesRaw.find(
-                (x) => x.IdProducto == this.servicioSelected
-            );
+            let service = this.SrvSelected;
             let cantidad = this.cantidadDefault || 1;
             let addService = {
+                IdTipoFinanciamiento: this.form.idTipoFinanciamiento,
                 IdProducto: service.IdProducto,
                 Codigo: service.Codigo,
                 Nombre: service.Nombre,
@@ -923,7 +951,8 @@ export default {
             };
             this.form.detalles.push(addService);
             this.cantidadDefault = 1;
-            this.servicioSelected = null;
+            // this.servicioSelectedId = null;
+            this.SrvSelected = { text: null };
             this.$refs.servicioRef.focus();
         },
         removeService(item, index) {
@@ -1009,6 +1038,13 @@ export default {
             this.clearAll();
             this.params.tipoOpeId = temp;
             this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
+        },
+        clearServicio() {
+            this.SrvSelected = { text: null };
+        },
+        handleServicio(item) {
+            this.SrvSelected = item;
+            this.SrvSelected.text = `[S/.${item.PrecioUnitario}] - ${item.text}`;
         },
     },
 };

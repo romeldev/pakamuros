@@ -66,6 +66,11 @@ class CatalogoServicio extends ModelSIGH {
         return $this->attributes['Codigo'] . ' - ' . $this->attributes['Nombre'];
     }
 
+    public function getTextAttribute()
+    {
+        return "({$this->Codigo}) {$this->Nombre}";
+    }
+
     public function grupo()
     {
         return $this->belongsTo(CatalogoServicioGrupo::class, 'IdServicioGrupo', 'IdServicioGrupo')->withDefault();
@@ -89,6 +94,11 @@ class CatalogoServicio extends ModelSIGH {
     public function puntos()
     {
         return $this->hasMany(CatalogoServicioPto::class, 'idProducto', 'IdProducto');
+    }
+
+    public function puntosCargaPivot()
+    {
+        return $this->hasMany(CatalogoServicioPto::class, 'idProducto');
     }
 
     public function tipoActividad()
