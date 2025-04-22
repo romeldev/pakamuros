@@ -419,7 +419,7 @@ export default {
         }),
         srvParams() {
             return {
-                ptsCarga: "2,21,22,20,23",
+                ptsCarga: "2,21,22,20,23,99",
                 IdTipoFinanciamiento: this.form.idTipoFinanciamiento,
             };
         },
