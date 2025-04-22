@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\Evolucion;
+use App\SIGH\Models\Common\EvolucionDiagnostico;
 use App\SIGH\Models\Common\FactCatalogoServiciosHosp;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaServ;
@@ -35,6 +37,37 @@ class CommonController extends Controller
     {
         $data['tipoSolicitudes'] = TipoSolicitud::DisplaySelect();
         return response()->json($data);
+    }
+    private function getDiagnosticosList($idAtencion)
+    {
+        // 1. Diagnósticos de AtencionDiagnostico
+        $atencion = AtencionDiagnostico::where('IdAtencion', $idAtencion)
+            ->with('diagnostico') // asegúrate de que tenga esta relación
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'value' => $item->IdDiagnostico,
+                    'text' => ($item->diagnostico->CodigoCIE10 ?? '') . ' - ' . ($item->diagnostico->Descripcion ?? 'Sin descripción'),
+                    'source' => 'Atención',
+                ];
+            });
+    
+        // 2. Diagnósticos desde Evolucion -> EvolucionDiagnostico
+        $evolucionDiagnosticos = Evolucion::where('IdAtencion', $idAtencion)
+            ->with(['evolucionDiagnosticos.diagnostico']) // asegúrate de tener esta relación también
+            ->get()
+            ->flatMap(function ($evolucion) {
+                return $evolucion->evolucionDiagnosticos->map(function ($diag) {
+                    return [
+                        'value' => $diag->IdDiagnostico,
+                        'text' => ($diag->diagnostico->CodigoCIE10 ?? '') . ' - ' . ($diag->diagnostico->Descripcion ?? 'Sin descripción'),
+                        'source' => 'Evolución',
+                    ];
+                });
+            });
+    
+        // 3. Unir ambos y quitar duplicados por `value`
+        return $atencion->merge($evolucionDiagnosticos)->unique('value')->values();
     }
     public function getMetaTipoSolicitudForm(Request $request)
     {
@@ -66,7 +99,8 @@ class CommonController extends Controller
         //     });
         // });
         // Obtener los diagnósticos de la atención usando el scope DisplaySelect
-        $data['diagnosticosList'] = AtencionDiagnostico::DisplaySelect($idAtencion);
+        // $data['diagnosticosList'] = AtencionDiagnostico::DisplaySelect($idAtencion);
+        $data['diagnosticosList'] = $this->getDiagnosticosList($idAtencion);
         $data['solicitudCE'] = FactCatalogoServiciosPtos::DisplaySelect();
 
 
