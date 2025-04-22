@@ -40,7 +40,7 @@ class RefconService implements RefconServiceInterface
 
     public function consultaReferencia($data)
     {
-        $slug = 'servicio/v1.0.0/consultaReferencia5';
+        $slug = 'servicio/v1.0.0/consultaReferencia';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
         

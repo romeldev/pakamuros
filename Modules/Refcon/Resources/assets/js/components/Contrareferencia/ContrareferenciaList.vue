@@ -312,12 +312,11 @@ export default {
 
         getErrors(data){
             if(Array.isArray(data) &&
-            data.every(e => typeof e === 'object' && e !== null)){
-                const items = data.map(e => `<li>${e.error}</li>`).join('')
-                return `<ul>${items}</ul>`
+                data.every(e => typeof e === 'object' && e !== null)){
+                    const items = data.map(e => `<li>${e.error}</li>`).join('')
+                    return `<ul>${items}</ul>`
             }
             return data
-
         }
     }
 }
