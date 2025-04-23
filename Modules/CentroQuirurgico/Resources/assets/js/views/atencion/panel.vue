@@ -18,7 +18,12 @@
 
                     <span class="mr-3">({{ atencion.FuenteFinanciamiento }})</span>
 
-                    <span>({{ atencion.ServicioIngreso }})</span>
+                    <!-- <span>({{ atencion.ServicioIngreso }})</span> -->
+                    <span>({{ atencion.ServicioEgreso }})</span>
+                    <v-alert v-if="!atencion.Recibido" type="error" dense outlined border="left" class="my-2">
+                        El paciente debe ser recibido antes de ingresar a la sección de anestesiólogo, cirujano y
+                        enfermería.
+                    </v-alert>
 
 
                     <v-spacer></v-spacer>
@@ -32,22 +37,29 @@
                 </v-col>
             </v-row>
         </v-card-subtitle>
+        <!-- 
+        <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`" @click="navigateTo(menu.path)">
+                    <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
+                    <v-icon>{{ menu.icon }}</v-icon>
+                </v-btn> -->
 
         <v-bottom-navigation dense v-model="btnNav" color="cqx">
             <template v-for="(menu, key) in menus">
-                <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`" @click="navigateTo(menu.path)">
+                <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
+                    :disabled="!is_recibido && ['cqx.atencion.anestesiologo', 'cqx.atencion.cirujano', 'cqx.atencion.enfermeria'].includes(menu.path)"
+                    @click="navigateTo(menu.path)">
                     <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
                 </v-btn>
 
-                <v-tooltip :key="`tooltop-${key}`" bottom v-else>
+                <!-- <v-tooltip :key="`tooltop-${key}`" bottom v-else>
                     <template v-slot:activator="{ on, attrs }">
                         <v-btn v-bind="attrs" v-on="on" @click="navigateTo(menu.path)">
                             <v-icon>{{ menu.icon }}</v-icon>
                         </v-btn>
                     </template>
-                    <span>{{ menu.text }}</span>
-                </v-tooltip>
+<span>{{ menu.text }}</span>
+</v-tooltip> -->
             </template>
         </v-bottom-navigation>
 
@@ -72,7 +84,7 @@ import Recetas from '../../../../../../ConsultaExterna/Resources/assets/js/compo
 
 
 export default {
-  
+
     components: {
 
         //   SignoVital,
@@ -85,7 +97,8 @@ export default {
             drawer: false,
             group: null,
             estanciasX: [],
-            IdCuenta:null,
+            IdCuenta: null,
+            is_recibido: null,
 
             menus: [
                 { text: 'Filiación', path: 'cqx.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
@@ -101,14 +114,29 @@ export default {
 
     mounted() {
         const id = this.$route.params.id;
-         
-        
+
+
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
         this.estanciasX = structuredClone(this.estancias)
     },
 
     methods: {
+        // async cargarAtencion() {
+        //     const IdAtencion = this.$route.params.id;
+
+        //     if (!IdAtencion) return;
+
+        //     try {
+        //         await this.$store.dispatch('cqx/atencion/fetchData', IdAtencion);
+        //         console.log("atencionpanel:", this.atencion);
+
+        //         this.IdCuenta = IdAtencion;
+
+        //     } catch (error) {
+        //         console.error('❌ Error al cargar atención:', error.message);
+        //     }
+        // },
         async cargarAtencion() {
             const IdAtencion = this.$route.params.id;
 
@@ -116,11 +144,16 @@ export default {
 
             try {
                 await this.$store.dispatch('cqx/atencion/fetchData', IdAtencion);
+                console.log("atencionpanel:", this.atencion);
+
                 this.IdCuenta = IdAtencion;
+                this.is_recibido = this.atencion.Recibido
+
             } catch (error) {
                 console.error('❌ Error al cargar atención:', error.message);
             }
         },
+
         navigateTo(path) {
             // Obtén la ruta actual
             const currentRoute = this.$router.currentRoute
@@ -131,7 +164,7 @@ export default {
             }
         },
 
-        
+
 
     },
 
@@ -158,7 +191,7 @@ export default {
         '$route.params.id': {
             immediate: true,
             handler(newId) {
-             //   console.log(' cambio de ID detectado:', newId)
+                //   console.log(' cambio de ID detectado:', newId)
                 this.cargarAtencion();
             }
         },

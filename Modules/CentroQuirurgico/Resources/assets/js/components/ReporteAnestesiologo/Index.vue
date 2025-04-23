@@ -51,12 +51,12 @@
                         <v-row align="center">
                             <v-card-text class="pt-3 pa-0">
                                 <!-- Diagnóstico Pre SOP BFE3CE -->
-                                <v-col cols="12" sm="12">
+                                <!-- <v-col cols="12" sm="12">
                                     <v-sheet class="pa-2 rounded-md text-h6" elevation="2"
                                         style="background-color: #fff7b1; font-family: Roboto, sans-serif;">
                                         POST OPERATORIO
                                     </v-sheet>
-                                </v-col>
+                                </v-col> -->
                                 <v-col cols="12" sm="12">
                                     <v-tabs v-model="tab" background-color="#fff7b1" dark class="pa-0">
                                         <!-- Tab 1:  -->
@@ -67,7 +67,7 @@
                                         </v-tab> -->
                                         <v-tab>
                                             <div class="d-flex align-center">
-                                                <span class="grey--text">Reporte Anestesiología</span>
+                                                <span class="text-h6 font-weight-bold" style="color: black;"> POST OPERATORIO</span>
                                             </div>
                                         </v-tab>
                                     </v-tabs>

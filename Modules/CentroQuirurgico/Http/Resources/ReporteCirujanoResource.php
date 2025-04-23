@@ -55,13 +55,26 @@ class ReporteCirujanoResource extends JsonResource
                 ];
             })->toArray(),
 
-            'Anestesiologos' => $this->AnestesiologosReporte->map(function ($anestesio) {
-                return [
-                    'ApellidosNombres' => $anestesio->ApellidosNombres,
-                    'Rol' => $anestesio->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
-                    'IdEmpleado' => $anestesio-> IdEmpleado, 
-                ];
-            })->toArray(),
+            // 'Anestesiologos' => $this->AnestesiologosReporte->map(function ($anestesio) {
+            //     return [
+            //         'ApellidosNombres' => $anestesio->ApellidosNombres,
+            //         'Rol' => $anestesio->pivot->Rol,  // Accediendo al campo 'Rol' desde el pivote
+            //         'IdEmpleado' => $anestesio-> IdEmpleado, 
+            //     ];
+            // })->toArray(),
+            'Anestesiologos' => $this->programacion && $this->programacion->reporteAnestesiologo
+                ? $this->programacion->reporteAnestesiologo->flatMap(function ($reporte) {
+                    return $reporte->anestesiologos->map(function ($anestesio) {
+                        return [
+                            'ApellidosNombres' => $anestesio->ApellidosNombres,
+                            'Rol' => $anestesio->pivot->Rol,
+                            'IdEmpleado' => $anestesio->IdEmpleado,
+                        ];
+                    });
+                })->values()->toArray()
+                : [],
+
+        
             //'Anestesiologos' => $this->Anestesiologos->pluck('ApellidosNombres')->implode(', '),
          //   'Enfermeras' => $this->Enfermeras->pluck('ApellidosNombres')->implode(', '),
            // 'Tecnicos' => $this->Tecnicos->pluck('ApellidosNombres')->implode(', '),

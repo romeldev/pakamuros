@@ -19,21 +19,21 @@
                             <v-card-text class="pt-3 pa-0">
 
                                 <v-col cols="12" sm="12">
-                                    <v-tabs v-model="tab" background-color="#fff7b1" dark class="pa-0">
+                                    <v-tabs v-model="tab" background-color="#BFE3CE" dark class="pa-0">
                                         <!-- Tab 1:  -->
                                         <v-tab>
                                             <div class="d-flex align-center">
-                                                <span class="grey--text">Fechas</span>
+                                                <span class="text-body-2 font-weight-bold" style="color: black;">Fechas</span>
                                             </div>
                                         </v-tab>
                                         <v-tab>
                                             <div class="d-flex align-center">
-                                                <span class="grey--text">Profesionales de la Salud</span>
+                                                <span class="text-body-2 font-weight-bold" style="color: black;">Profesionales de la Salud</span>
                                             </div>
                                         </v-tab>
                                         <v-tab>
                                             <div class="d-flex align-center">
-                                                <span class="grey--text">Diagnósticos/Cirujías </span>
+                                                <span class="text-body-2 font-weight-bold" style="color: black;">Diagnósticos/Cirugías </span>
                                             </div>
                                         </v-tab>
                                         <!-- <v-tab>
@@ -105,14 +105,25 @@
                                                                 v-if="form.errors.has('Cirujanos')"
                                                                 v-html="form.errors.get('Cirujanos')"></div>
                                                         </v-col>
-                                                        <v-col cols="12 " sm="6">
+                                                        <!-- <v-col cols="12 " sm="6">
                                                             <Anestesiologos :form="form" :IdCuenta="atencion.IdCuenta"
                                                                 formKey="Anestesiologos" />
                                                             <div class="red--text text-caption ml-3"
                                                                 v-if="form.errors.has('Anestesiologos')"
                                                                 v-html="form.errors.get('Anestesiologos')">
                                                             </div>
-                                                        </v-col> 
+                                                        </v-col>  -->
+                                                        <v-col cols="12" sm="6">
+                                                            <Anestesiologos :form="form" :IdCuenta="atencion.IdCuenta"
+                                                                :IdProgramacion="atencion.IdProgramacion"
+                                                                :Anestesiologos="form.Anestesiologos"
+                                                                formKey="Anestesiologos" />
+                                                            <div class="red--text text-caption ml-3"
+                                                                v-if="form.errors.has('Anestesiologos')"
+                                                                v-html="form.errors.get('Anestesiologos')">
+                                                            </div>
+                                                        </v-col>
+
                                                         <!-- <v-col cols="12" sm="6">
                                                             <v-card outlined>
                                                                 <v-card-title class="font-weight-bold">

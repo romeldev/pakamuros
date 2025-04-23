@@ -295,9 +295,11 @@ class ProgramacionController extends Controller
             ->where('IdTipoServicio', 3) 
             ->orderBy('FechaIngreso','desc')
             ->first();
-          
-        // Retorna la respuesta con la atención hospitalaria encontrada o la consulta externa
-        return response()->json([
+
+            // return new AtencionPCQXResource($hospitalizacion);
+
+ 
+         return response()->json([
             'IdAtencionFinal' => $hospitalizacion ? $hospitalizacion->IdAtencion : $atencionConsulta->IdAtencion,
         ]);
 

@@ -151,7 +151,7 @@ export default {
                     params: { IdProgramacion:this.IdProgramacion },
                 });
 
-                //     console.log('Datos de Anestesiologo:', data.data.Anestesiologo); // Verifica los datos
+                     console.log('Datos de Anestesiologoooooo:', data.data.Anestesiologo); // Verifica los datos
 
                 // Asigna directamente el array Anestesiologo
                 this.items = data.data.Anestesiologo || []; // 👈 Usa el array existente o uno vacío

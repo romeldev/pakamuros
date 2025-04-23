@@ -72,7 +72,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-document-multiple',
-            title: 'REPORTE CIRUJÍA',
+            title: 'REPORTE CIRUGÍA',
             apiResource: '/cqx/reporte-cirujano',
             loading: false,
             headers: [

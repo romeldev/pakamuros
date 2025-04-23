@@ -23,6 +23,10 @@ class AtencionPCQXResource extends JsonResource
     public function toArray($request)
     {
         $ultimaEstancia = $this->Estancias->sortByDesc('Secuencia')->first();
+
+        // $ultimaEstanciaa = $this->ProgramacionCqx->Atencion->Estancias->sortByDesc('Secuencia')->first(),
+
+
         $previa = Atencion::obtenerAtencionPreviaConProgramacion($this->IdAtencion);
         if ($previa) {
             $previa->loadMissing([
@@ -35,13 +39,16 @@ class AtencionPCQXResource extends JsonResource
                 'programacionCqx.sala',
             ]);
         }
+        
+
         return [
             // ATENCION
             'IdAtencion' => $this->IdAtencion,
             'IdCuenta' => $this->IdCuenta,
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
             'IdServicioIngreso' => $this->IdServicioIngreso,
-            'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            //'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'ServicioEgreso' => $this->ServicioEgreso->Nombre,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
             'IdEmpleadoMedicoIngreso' => $this->MedicoIngreso->Empleado->IdEmpleado,
@@ -54,6 +61,9 @@ class AtencionPCQXResource extends JsonResource
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
             'IdTipoServicio' => $this->IdTipoServicio,
+            'Recibido' =>   $this->EstanciaActual->LlegoAlServicio,
+           // 'Recibido' => $ultimaEstancia,
+
 
             'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab ?: Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ?: Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
@@ -61,6 +71,7 @@ class AtencionPCQXResource extends JsonResource
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
             'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm), //se agrego
             'Evoluciones' => EvolucionInfoResource::collection($this->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
+
             //   'ReporteAnestesiologo' =>  ReporteAnestesiologoResource::collection($this->ReporteAnestesiologo), //se agrego
 
 
@@ -76,6 +87,7 @@ class AtencionPCQXResource extends JsonResource
                 'Telefono' => $this->Paciente->Telefono,
             ],
             'ProgramacionCqx' => [
+
                 'IdProgramacion' => $this->ProgramacionCqx->IdProgramacion,
                 'Diagnosticos' => $this->ProgramacionCqx->ProgramacionDiagnosticos->map(function ($programacionDiagnostico) {
                     return [
@@ -111,11 +123,14 @@ class AtencionPCQXResource extends JsonResource
                 'Sala' => $this->ProgramacionCqx->Sala->Nombre,
                 'Tiempo' => $this->ProgramacionCqx->TiempoText,
                 'Observaciones' => $this->ProgramacionCqx->Observaciones,
+               // 'Estancia' => optional($this->ProgramacionCqx->Atencion->Estancias->sortByDesc('Secuencia')->first())->IdEstanciaHospitalaria,
+
 
 
             ],
 
             'IdEstancia' => optional($this->Estancias->sortByDesc('Secuencia')->first())->IdEstanciaHospitalaria,
+         //   'Estancia' => optional($this->Estancias->sortByDesc('Secuencia')->first())->Servicio->Nombre,
 
 
             'Programacion' => new ProgramacionShowResource($this->ProgramacionCqx),
@@ -126,6 +141,7 @@ class AtencionPCQXResource extends JsonResource
                 'IdTipoServicio' => $previa->IdTipoServicio,
                 'TipoServicio' => $previa->IdTipoServicio == 1 ? 'Consulta Externa' : 'Emergencia',
                 'ServicioIngreso' => optional($previa->ServicioIngreso)->Nombre,
+              
                 'ProgramacionCqx' => $previa->programacionCqx ? [
                     'IdProgramacion' => $previa->programacionCqx->IdProgramacion,
                     'Diagnosticos' => $previa->programacionCqx->ProgramacionDiagnosticos->map(function ($programacionDiagnostico) {
@@ -161,6 +177,10 @@ class AtencionPCQXResource extends JsonResource
                     'Sala' => optional($previa->programacionCqx->Sala)->Nombre,
                     'Tiempo' => $previa->programacionCqx->TiempoText,
                     'Observaciones' => $previa->programacionCqx->Observaciones,
+                     'Estancia' => optional($this->ProgramacionCqx->Atencion->Estancias->sortByDesc('Secuencia')->first())->Servicio->Nombre,
+                  
+
+
                 ] : null,
             ] : null,
 

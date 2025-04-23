@@ -107,7 +107,8 @@ export default {
     data() {
         return {
             menu: false,
-            apiResource: '/cqx/search/insumos',
+           // apiResource: '/cqx/search/insumos',
+            apiResource: '/cqx/search/recetas',
 
             form: new Form({
                 search: null,
@@ -144,22 +145,59 @@ export default {
         },
         
     },
+    mounted() {
+    console.log("Datos de la atenciónnnnn:", this.atencion);
+},
     
     computed: {
         ...mapState({
-            programacion: state => state.cqx.atencion.programacion,
+            reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
+            //  programacion: state => state.cqx.atencion.programacion,
             reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+            medicos: state => state.repo.maestras.medicos,
 
-            tiposRecuentoGasas: state => state.cqx.meta.tiposRecuentoGasas,
-            tiposDrenaje: state => state.cqx.meta.tiposDrenaje,
+            tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
+            destinosPaciente: state => state.cqx.meta.destinosPaciente,
+            servicios: state => state.repo.maestras.servicios,
+            evoluciones: (state) => state.cqx.atencion.evoluciones,
 
-          //  atencion: state => state.cqx.atencion.data,
-
+            atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
-            evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
+            readonly() {
+                return ['delete', 'show'].includes(this.action)
+            }
 
         }),
+
+        evolucion() {
+            return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
+        },
+
+        diagnosticos() {
+            return this.evolucion.Diagnosticos || []
+        },
+
+        ...mapGetters({
+            evolucionActual: 'cqx/atencion/GET_EVOLUCION_ACTUAL',
+        }),
+
+        signosVitales() {
+         //   console.log("🔁 Usando evolución actual:", this.evolucionActual);
+            return this.evolucionActual?.SignoVital || null;
+        },
+
+
+        serviciosHos() {
+            return this.servicios.filter(x => x.IdTipoServicio == 3)
+        },
+        _estancias() {
+            if (this.emerHosp) {
+                this.estanciasX = this.estanciasX || []; // Si es undefined, lo inicializa como un array vacío
+                this.estanciasX.sort((a, b) => b.IdEstancia - a.IdEstancia || b.Secuencia - a.Secuencia);
+            }
+            return (this.estanciasX || []).filter(estancia => estancia.TieneSignos > 0);
+        },
 
     },
 
@@ -201,28 +239,70 @@ export default {
             this.canFetch = false
         },
 
-        async getData(resetPage=true) {
-            if(this.canFetch==false) return this.canFetch=true
+        // async getData(resetPage=true) {
+        //     if(this.canFetch==false) return this.canFetch=true
 
-            if(resetPage) this.page = 1
+        //     if(resetPage) this.page = 1
 
-            try {
-                this.loading = true
-                this.form.clear()
-                const params = {
-                    ...this.form.data(),
-                    page: this.page,
-                }
+        //     try {
+        //         this.loading = true
+        //         this.form.clear()
+        //         const params = {
+        //             ...this.form.data(),
+        //             page: this.page,
+        //         }
 
-                const {data} = await this.form.get(`${this.apiResource}`, {params})
-                this.items = data.data
-                this.pageCount = data.meta.last_page
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
-        },
+        //         const {data} = await this.form.get(`${this.apiResource}`, {params})
+        //         this.items = data.data
+        //         this.pageCount = data.meta.last_page
+        //     } catch (error) {
+        //         this.$toast('error', error.message)
+        //     } finally {
+        //         this.loading = false
+        //     }
+        // },
+        async getData(resetPage = true) {
+    if (this.canFetch === false) return this.canFetch = true;
+
+    if (resetPage) this.page = 1;
+
+    try {
+        this.loading = true;
+
+        // Asegúrate de que el IdAtencion esté disponible
+        const IdAtencion = this.atencion?.IdAtencion;  // Obtiene el IdAtencion de la atención
+
+        // Verifica si el IdAtencion está definido
+        if (!IdAtencion) {
+            console.error("IdAtencion no encontrado");
+            return;
+        }
+
+        // Configura los parámetros de la solicitud
+        const params = {
+            ...this.form.data(),  // Agrega cualquier otro dato del formulario
+            IdAtencion: IdAtencion,  // Asegúrate de que el IdAtencion se pase correctamente
+            page: this.page,  // Añade la página actual para la paginación
+        };
+
+        console.log("Parametros enviados: ", params);  // Revisa en consola los parámetros que se están enviando
+
+        // Realiza la solicitud con los parámetros
+        const { data } = await this.form.get(`${this.apiResource}`, { params });
+
+        // Asigna los datos obtenidos
+        this.items = data.data;
+        this.pageCount = data.meta.last_page;
+
+    } catch (error) {
+        console.error("Error al obtener los datos de las recetas:", error.message);
+        this.$toast('error', error.message);
+    } finally {
+        this.loading = false;
+    }
+}
+
+
     }
 }
 </script>

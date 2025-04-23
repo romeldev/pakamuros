@@ -228,13 +228,15 @@ export default {
             return lines.join('<br>')
         }, 
         async goAtencion(item) {
-  
+            
+            console.log("item",item)
 
+            
                 try {
                     const { data } = await axios.get(`/cqx/programaciones/buscar/hospitalizaciones/${item.IdAtencion}`);
 
                     console.log("datanavegacion", data);
-
+                    
                     if (data && data.IdAtencionFinal) {
                         this.$router.push({
                             name: 'cqx.atencion.index',

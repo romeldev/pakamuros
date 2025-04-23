@@ -238,17 +238,36 @@ class ReporteChequeoPreSopController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
         return SetMaterialQuirurgicoResource::collection($data);
     }
-    public function recetas(Request $request)
-    {
-        $data = RecetaFarm::query()
-            ->when($request->search, function ($q, $value) {
-                $q->where('idReceta', 'like', "%{$value}%")
-                    ->orWhere('idCuentaAtencion', 'like', "%{$value}%");
-            })
-            ->paginate($request->itemsPerPage ?? 10);
+    // public function recetas(Request $request)
+    // {
+    //     $data = RecetaFarm::query()
+    //         ->when($request->search, function ($q, $value) {
+    //             $q->where('idReceta', 'like', "%{$value}%")
+    //                 ->orWhere('idCuentaAtencion', 'like', "%{$value}%");
+    //         })
+    //         ->paginate($request->itemsPerPage ?? 10);
 
-        return RecetaFarmResource::collection($data);
-    }
+    //     return RecetaFarmResource::collection($data);
+    // }
+    public function recetas(Request $request)
+{
+    $data = RecetaFarm::query()
+        ->when($request->search, function ($q, $value) {
+            $q->where('idReceta', 'like', "%{$value}%")
+                ->orWhere('idCuentaAtencion', 'like', "%{$value}%");
+        })
+        ->when($request->IdAtencion, function ($q, $IdAtencion) {
+            $q->where('idCuentaAtencion', $IdAtencion); // Filtrando por IdAtencion
+        })
+        ->paginate($request->itemsPerPage ?? 10);
+
+    return RecetaFarmResource::collection($data);
+}
+
+
+
+
+
     public function enfermeros(Request $request)
     {
         $data = Empleado::query()

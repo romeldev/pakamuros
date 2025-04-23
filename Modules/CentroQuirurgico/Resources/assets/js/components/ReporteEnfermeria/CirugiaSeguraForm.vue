@@ -19,13 +19,13 @@
 
                         <v-tabs-items v-model="tab" class="pa-3">
                             <v-tab-item>
-                                <CirugiaSeguraEntrada :form="form" :action="action"  />
+                                <CirugiaSeguraEntrada :item="item" :action="action" :key="`entrada-${item?.IdReporte || 'nuevo'}`"                                />
                             </v-tab-item>
                             <v-tab-item>
-                                <CirugiaSeguraPausa :form="form" :action="action"    />
+                                <CirugiaSeguraPausa :item="item" :action="action"   :key="`pausa-${item?.IdReporte || 'nuevo'}`"   />
                             </v-tab-item>
                             <v-tab-item>
-                                <CirugiaSeguraSalida :form="form" :action="action"     @close="close" />
+                                <CirugiaSeguraSalida :item="item" :action="action"  :key="`salida-${item?.IdReporte || 'nuevo'}`"  @close="close" />
                             </v-tab-item>
                         </v-tabs-items>
                     </v-col>
@@ -59,17 +59,7 @@ export default {
             action: null,
             loading: false,
             apiResource: '/cqx/reportes-chequeos-pre-sop',
-
-            form: new Form({
-                IdReporte: null,
-                IdProgramacion: null,
-                Tipo: "chequeo-pre-sop",
-                FechaRegistro: null,
-                DiagnosticosPreSop: [],
-                CirugiasPropuestas: [],
-                Paciente: {},
-            }),
-
+            item: {},  
             tab: 0,
         };
     },
@@ -94,11 +84,14 @@ export default {
         async open({ action, item, index }) {
             this.dialog = true;
             this.action = action;
-            if (action === 'create') {
+            if (action === 'edit') {
+                console.log('cirugiaitem',item)
+                // this.form.IdReporte=item.IdReporte
+                this.item = item; // enviar todo el objeto al hijo
 
             } else {
-                console.log('cirugiaitem',item)
-                this.form.IdReporte=item.IdReporte
+          
+
                 
             }
         },

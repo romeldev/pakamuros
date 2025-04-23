@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" max-width="700" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" max-width="600" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card outlined :loading="loading">
             <v-card-title>
                 {{ title }}
@@ -55,7 +55,7 @@ export default {
 
     data() {
         return {
-            title: 'LVCS',
+            title: 'LISTA DE VERIFICACIÓN DE CIRUGÍA SEGURA',
             dialog: false,
             saving: false,
             loading: false,

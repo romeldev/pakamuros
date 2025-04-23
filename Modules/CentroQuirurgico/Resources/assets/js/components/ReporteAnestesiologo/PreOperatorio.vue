@@ -23,11 +23,11 @@
           </div>
           <div v-else>Sin Procedimientos</div>
         </template>
-        <template v-slot:[`item.Estancias`]="{ item }">
+        <!-- <template v-slot:[`item.Estancia`]="{ item }">
           <ul style="list-style-type: none; padding: 0;">
-            <li v-for="estancia in item.Estancias" :key="estancia">{{ estancia }}</li>
+            <li v-for="estancia in item.Estancia" :key="estancia">{{ estancia }}</li>
           </ul>
-        </template>
+        </template> -->
         <!-- Cirujanos -->
         <template v-slot:[`item.Cirujanos`]="{ item }">
           {{ item.Cirujanos }}
@@ -87,7 +87,7 @@ export default {
         { text: 'Diagnósticos', value: 'Diagnosticos', width: '250px' },
         { text: 'Procedimientos', value: 'Procedimientos', width: '350px' },
         { text: 'Especialidad', value: 'Especialidad', width: '250px' },
-        { text: 'Estancia', value: 'Estancias', width: '250px' },
+        { text: 'Estancia', value: 'Estancia', width: '250px' },
         { text: 'Tratamiento para SOP', value: 'TratamientoSOP', width: '250px' },
         { text: 'Complicacion para SOP', value: 'ComplicacionesSOP', width: '250px' },
 

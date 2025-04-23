@@ -66,7 +66,7 @@ export default {
   props: {
       title: {
           type: String,
-          default: 'ANESTESIOLOGO'
+          default: 'ANESTESIÓLOGOS'
       },
 
       form: {

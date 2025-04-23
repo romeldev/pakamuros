@@ -77,7 +77,7 @@
           { text: 'Diagnósticos', value: 'Diagnosticos', width: '250px' },
           { text: 'Procedimientos', value: 'Procedimientos', width: '350px' },
           { text: 'Especialidad', value: 'Especialidad', width: '250px' },
-        { text: 'Estancia', value: 'Estancias', width: '250px' },
+        { text: 'Estancia', value: 'Estancia', width: '250px' },
         { text: 'Tratamiento para SOP', value: 'TratamientoSOP', width: '250px' },
         { text: 'Complicacion para SOP', value: 'ComplicacionesSOP', width: '250px' },
         ],
@@ -108,7 +108,7 @@
     },
   
     mounted() {
-      console.log('programacionpreoperatorio', this.programacionCqx)
+      console.log('programacionCqxwwwwwwwwwwww', this.programacionCqx)
       if (this.programacionCqx) {
         this.items = [this.programacionCqx]  // 👈 se mete como un solo item
       }
