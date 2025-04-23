@@ -1,0 +1,13 @@
+{
+    "name": "Obstetricia",
+    "alias": "obstetricia",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Obstetricia\\Providers\\ObstetriciaServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
