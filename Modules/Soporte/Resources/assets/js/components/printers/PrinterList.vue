@@ -58,7 +58,7 @@
         </v-card-subtitle>
         <v-card-text>
             <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch :filters="form"
-                queryActions>
+                queryActions >
                 <template #index="{ index }">
                     {{ index + 1 }}
                 </template>
@@ -116,6 +116,8 @@ export default {
             { text: "Driver", value: "driver", align: 'center'},
             { text: "Port", value: "port", align: 'center'},
             { text: "Estado", value: "online_status", align: 'center'},
+            { text: "Registro", value: "UsuarioRegistro", align: 'center'},
+            { text: "Actualizo", value: "UsuarioActualizo", align: 'center'},
             { text: "Acciones", value: "actions", width: "4rem", align: 'center' },
         ];
     },
