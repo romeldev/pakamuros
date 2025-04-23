@@ -98,18 +98,37 @@ class SeleccionController extends Controller
     }
 
     private function getRecords($request)
-    {
-        $query = Solicitud::with(['estadoExamenFisico', 'preCalificacion'])
-            ->orderBy("fechaSolicitud", "DESC")
-            ->orderBy("horaSolicitud", "DESC");
-        isset($request->fechaInicio) && $query->whereDate('fechaSolicitud', '>=', $request->fechaInicio);
-        isset($request->fechaFin) && $query->whereDate('fechaSolicitud', '<=', $request->fechaFin);
-        isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {
-            $q->where('NroHistoriaClinica', $request->hc);
-        });
-        isset($request->nroDocumento) && $query->whereHas('postulante', function ($q) use ($request) {
-            $q->where('NroDocumento', $request->nroDocumento);
-        });
+    {   
+        $model = $request->TipoBusqueda == 'Paciente' ? 'paciente' : 'postulante';
+
+        $query = Solicitud::with(['estadoExamenFisico', 'preCalificacion', $model])
+                ->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request, $model) {
+                    $query->whereHas($model, function ($query) use ($request) {
+                        $query->where('NroDocumento', $request->BuscarTexto);
+                    });
+                })
+                /*->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
+                    $query->whereHas('postulante', function ($query) use ($request) {
+                        $query->where('NroHistoriaClinica', $request->BuscarTexto);
+                    });
+                })*/
+                ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request, $model) {
+                    $query->whereHas($model, function ($query) use ($request, $model) {
+                        $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
+                        if($model == 'paciente')
+                            $query->whereRaw("CONCAT(postulante.ApellidoPaterno, postulante.ApellidoMaterno, postulante.Nombre) like '%$ApellidosNombres%'");
+                        else
+                        $query->whereRaw("CONCAT(paciente.ApellidoPaterno, paciente.ApellidoMaterno, paciente.PrimerNombre) like '%$ApellidosNombres%'");
+                    });
+                })
+                ->when($request->fechaInicio, function($query, $value){
+                    $query->whereDate('fechaSolicitud','>=', $value);
+                })
+                ->when($request->fechaFin, function($query, $value){
+                    $query->whereDate('fechaSolicitud', '<=', $value);
+                })
+                ->orderBy("fechaSolicitud", "DESC")
+                ->orderBy("horaSolicitud", "DESC");
         return $query;
     }
 }
