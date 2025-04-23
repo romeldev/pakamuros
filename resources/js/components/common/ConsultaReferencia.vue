@@ -251,6 +251,7 @@ export default {
                     this.$toast('warning', data.message)
                 }
             } catch (error) {
+                this.referencias = []
                 this.$toast('error', error.message)
             } finally {
                 this.loading = false
