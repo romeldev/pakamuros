@@ -3,9 +3,15 @@
         <v-card-title>
             <v-row dense>
                 <v-col cols="12" md="3">
-                    <v-text-field label="ID Paciente" v-model="form.patient_id" hide-details="auto" dense outlined
+                    <v-text-field label="Doc Paciente" v-model="form.patient_id" hide-details="auto" dense outlined
                         clearable @keydown.enter="getData()" :loading="form.busy"
                         :error-messages="form.errors.get('patient_id')">
+                    </v-text-field>
+                </v-col>
+                <v-col cols="12" md="3">
+                    <v-text-field label="Nombre Paciente" v-model="form.patient_name" hide-details="auto" dense outlined
+                        clearable @keydown.enter="getData()" :loading="form.busy"
+                        :error-messages="form.errors.get('patient_name')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" md="3">
@@ -65,66 +71,6 @@
                     </template>
                 </template>
             </v-data-table>
-            <!-- <table width="100%">
-                <thead>
-                    <tr>
-                        <th width="5%"></th>
-                        <th width="10%">Id Paciente</th>
-                        <th width="15%">Paciente</th>
-                        <th width="10%">F.Nacimiento</th>
-                        <th width="10%">Modalidad</th>
-                        <th width="10%">F.Estudio</th>
-                        <th width="20%">Descripción de Estudio</th>
-                        <th width="15%">Descripción Series</th>
-                        <th width="5%"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <template v-for="(patient, idx) in items">
-                        <tr v-for="(study, si) in patient.studies" :key="si">
-                            <td>
-                                <v-checkbox dense class="custom-checkbox" v-model="study.checked" hide-details="auto">
-                                </v-checkbox>
-                            </td>
-                            <td>{{ patient.id }}</td>
-                            <td>
-                                <v-avatar color="white" size="25" title="Femenino" v-if="patient.sex == 'F'">
-                                    <v-icon dark color="pink">
-                                        mdi-face-woman
-                                    </v-icon>
-                                </v-avatar>
-                                <v-avatar color="white" size="25" title="Masculino" v-else>
-                                    <v-icon dark color="blue">
-                                        mdi-face-man
-                                    </v-icon>
-                                </v-avatar>
-                                {{ patient.name }}
-                            </td>
-                            <td>{{ patient.birth_date }}</td>
-                            <td>{{ study.modality }}</td>
-                            <td>
-                                {{ $moment(study.datetime, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY") }}
-                            </td>
-                            <td>{{ study.description }}</td>
-                            <td>{{Object.values(study.series).map((x) => x.description).join(", ")}}</td>
-                            <td>
-                                <template v-if="study.loaded">
-                                    <template v-if="Array.isArray(study.file_paths)">
-                                        <v-btn icon small v-for="(file, i) in study.file_paths" :key="i"
-                                            @click="openReport(file)">
-                                            <v-icon color="error">mdi-file-pdf-box</v-icon>
-                                        </v-btn>
-                                    </template>
-                                </template>
-                                <template v-else>
-                                    <VueIcon icon="gif-servidor" left></VueIcon>
-                                    <div v-show="false">{{ load_reports(study) }}</div>
-                                </template>
-                            </td>
-                        </tr>
-                    </template>
-                </tbody>
-            </table> -->
         </v-card-text>
     </v-card>
 </template>
@@ -143,6 +89,7 @@ export default {
         host: null,
         form: new Form({
             patient_id: null,
+            patient_name: null,
             study_id: null,
             study_uid: null,
             study_modality: null,
@@ -150,7 +97,7 @@ export default {
             date_end: moment().format("YYYY-MM-DD"),
         }),
         headers: [
-            { text: 'ID Paciente', value: 'patient_id' },
+            { text: 'Doc Paciente', value: 'patient_id' },
             { text: 'Paciente', value: 'patient_name' },
             { text: 'F.Nacimiento', value: 'patient_birth_date' },
             { text: 'Modalidad', value: 'modality' },
