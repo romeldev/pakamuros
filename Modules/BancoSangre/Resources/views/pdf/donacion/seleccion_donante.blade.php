@@ -6,71 +6,74 @@
         $post_paciente = $solicitud->postulante;
         $examPreDon = optional($solicitud->examenPreDonacion);
     @endphp
+    <div class="text-center">
+        <div style="font-size: 16px;" class="text-bold">FORMATO DE SELECCIÓN DEL POSTULANTE</div>
+    </div>
 
     {{-- Cabecera del reporte --}}
-    <table width="100%">
+
+    <table border="0" width="100%">
         <tr>
-            <td colspan="5" class="title text-center"> <strong>FORMATO DE SELECCIÓN DEL POSTULANTE </strong></td>
-        </tr>
-        <tr>
-            <td colspan="5">PACIENTE: {{ needle($solicitud->paciente)->ApellidosNombres }}</td>
-        </tr>
-        <tr>
-            <td rowspan="3" width="10%">
-                FECHA: <br>
-                (dd/mm/aa)
+            <td width="50%">
+                <table class="table table-condensed">
+                    <tr>
+                        <td class="text-bold" width="40%">Paciente:</td>
+                        <td>{{ needle($solicitud->paciente)->ApellidosNombres }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold" width="40%">Tipo Donante:</td>
+                        <td>{{ strtoupper($solicitud->tipoDonante->nombre) }}</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="text-bold">N° Postulante:</td>
+                        <td>{{ str_pad($solicitud->codigoPostulante, 7, '0', STR_PAD_LEFT) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Código Donante:</td>
+                        <td>{{ str_pad($solicitud->codigoDonante, 7, '0', STR_PAD_LEFT) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">{{ optional($post_paciente->TipoDocIdentidad)->Descripcion }}:</td>
+                        <td>{{ $post_paciente->NroDocumento }}</td>
+                    </tr>
+                    
+                </table>
             </td>
-            <td rowspan="3" width="15%" class="border-box text-center">
-                <strong>{{ dateFormat($solicitud->fechaSolicitud, 'd/m/Y') }}</strong>
-            </td>
-            <td width="30%" class="pl-2">
-                N° POSTULANTE:
-            </td>
-            <td>
-                {{ str_pad($solicitud->codigoPostulante, 7, '0', STR_PAD_LEFT) }}
-            </td>
-            <td>
-                HEMATOCRITO: {{ $examPreDon->hematocrito }}
-            </td>
-        </tr>
-        <tr>
-            <td width="30%" class="pl-2">
-                CÓDIGO DONANTE:
-            </td>
-            <td>
-                <strong style="font-size: 15">{{ str_pad($solicitud->codigoDonante, 7, '0', STR_PAD_LEFT) }}</strong>
-            </td>
-            <td>
-                HEMOGLOBINA: {{ $examPreDon->hemoglobina }}
-            </td>
-        </tr>
-        <tr>
-            <td width="30%" class="pl-2">
-                {{ optional($post_paciente->TipoDocIdentidad)->Descripcion }}:
-            </td>
-            <td>
-                {{ $post_paciente->NroDocumento }}
-            </td>
-            <td>
-                G.S Y R.H FENOTIPO:
-                {{ implode(' ', [$examPreDon->grupo_sanguineo, $examPreDon->factor_rh, optional(optional($examPreDon)->fenotipo)->nombre]) }}
-            </td>
-        </tr>
-        <tr>
-            <td class="pt-2" width="10%">
-                TIPO DONANTE:
-            </td>
-            <td class="pt-2" colspan="2">
-                <strong>{{ strtoupper($solicitud->tipoDonante->nombre) }}</strong>
-            </td>
-            <td class="pt-2">
-                TOMO PRUEBA:
-            </td>
-            <td class="pt-2">
-                {{ optional(optional($examPreDon)->tomoPrueba)->FullName }}
+            <td width="50%">
+                <table class="table table-condensed">
+                    <tr>
+                        <td class="text-bold">Fecha:</td>
+                        <td>{{ dateFormat($solicitud->fechaSolicitud, 'd/m/Y') }}</td>
+                        <!--td rowspan="3" class="text-bold">
+                            FECHA: <br>
+                            (dd/mm/aa)
+                        </td>
+                        <td rowspan="3" width="15%" class="border-box text-center">
+                            <strong>{{ dateFormat($solicitud->fechaSolicitud, 'd/m/Y') }}</strong>
+                        </td-->
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Hematocrito:</td>
+                        <td>{{ $examPreDon->hematocrito }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Hemoglobina:</td>
+                        <td>{{ $examPreDon->hemoglobina }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">G.S Y R.H Fenotipo:</td>
+                        <td>{{ implode(' ', [$examPreDon->grupo_sanguineo, $examPreDon->factor_rh, optional(optional($examPreDon)->fenotipo)->nombre]) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Tomo Prueba:</td>
+                        <td>{{ optional(optional($examPreDon)->tomoPrueba)->FullName }}</td>
+                    </tr>
+                </table>
             </td>
         </tr>
     </table>
+
 
     {{-- DATOS PERSONALES --}}
     @php
@@ -78,111 +81,87 @@
         $provincia = $distrito ? $distrito->provincia : null;
         $departamento = $provincia ? $provincia->departamento : null;
     @endphp
-    <table width="100%">
+    <hr style="margin: 2px">
+    <div class="text-bold" style="font-size: 12px;">1. DATOS PERSONALES</div>
+    
+    <table border="0" width="100%">
         <tr>
-            <td colspan="6" class="border-top"><strong>1. DATOS PERSONALES</strong></td>
-        </tr>
-        <tr>
-            <td>APELLIDOS: </td>
-            <td colspan="5">{{ $post_paciente->ApellidoPaterno . ' ' . $post_paciente->ApellidoMaterno }}</td>
-        </tr>
-        <tr>
-            <td>NOMBRES: </td>
-            <td colspan="2">{{ $post_paciente->Nombres }}</td>
-            <td>SEXO: </td>
-            <td colspan="2">{{ $post_paciente->tipoSexo->Descripcion }}</td>
-        </tr>
-        <tr>
-            <td>EDAD:</td>
-            <td colspan="2">{{ $solicitud->edad_postulante_anos }} AÑOS</td>
-            <td>ESTADO CIVIL: </td>
-            <td colspan="2">{{ needle($post_paciente->TipoEstadoCivil)->Descripcion }}</td>
-        </tr>
-        <tr>
-            <td>LUGAR NACIMIENTO: </td>
-            <td colspan="2">{{ needle($post_paciente->DistritoNacimiento)->Nombre }}</td>
-            <td>PROCEDENCIA: </td>
-            <td colspan="2">{{ needle($post_paciente->DistritoProcedencia)->Nombre }}</td>
-        </tr>
-        <tr>
-            <td>DIRECCIÓN DOMICILIO: </td>
-            <td colspan="5">{{ $post_paciente->DireccionDomicilio }}</td>
-        </tr>
-        <tr>
-            <td width="15%">
-                DISTRITO:
+            <td width="50%">
+                <table class="table table-condensed">
+                    <tr>
+                        <td class="text-bold" width="40%">Apellidos:</td>
+                        <td>{{ $post_paciente->ApellidoPaterno . ' ' . $post_paciente->ApellidoMaterno }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold" width="40%">Nombres:</td>
+                        <td>{{ $post_paciente->Nombres }}</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="text-bold">Edad:</td>
+                        <td>{{ $solicitud->edad_postulante_anos }} AÑOS</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Procedencia:</td>
+                        <td>{{ needle($post_paciente->DistritoProcedencia)->Nombre }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Lugar Nac.:</td>
+                        <td>{{ needle($post_paciente->DistritoNacimiento)->Nombre }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Departamento:</td>
+                        <td>{{ needle($departamento)->Nombre }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Provincia:</td>
+                        <td>{{ needle($provincia)->Nombre }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Distrito:</td>
+                        <td>{{ needle($distrito)->Nombre }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Dirección Domicilio:</td>
+                        <td>{{ $post_paciente->DireccionDomicilio }}</td>
+                    </tr>
+                    
+                </table>
             </td>
-            <td>
-                {{ needle($distrito)->Nombre }}
-            </td>
-            <td width="15%">
-                PROVINCIA:
-            </td>
-            <td>
-                {{ needle($provincia)->Nombre }}
-            </td>
-            <td width="15%">
-                DEPARTAMENTO:
-            </td>
-            <td>
-                {{ needle($departamento)->Nombre }}
-            </td>
-        </tr>
-        <tr>
-            <td width="15%">
-                OCUPACIÓN:
-            </td>
-            <td>
-                {{ needle($post_paciente->TipoOcupacion)->descripcion }}
-            </td>
-            <td width="15%">
-                TELÉFONO:
-            </td>
-            <td>
-                {{ $post_paciente->Telefono }}
-            </td>
-            <td width="15%">
-                CELULAR:
-            </td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td width="15%">
-                E-MAIL:
-            </td>
-            <td>
-                {{ $post_paciente->Email }}
-            </td>
-            <td width="15%">
-                LUGAR TRABAJO:
-            </td>
-            <td colspan="3">
+            <td width="50%">
+                <table class="table table-condensed">
+                    <tr>
+                        <td class="text-bold">Sexo:</td>
+                        <td>{{ $post_paciente->tipoSexo->Descripcion }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Estado Civil:</td>
+                        <td>{{ needle($post_paciente->TipoEstadoCivil)->Descripcion }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Ocupación:</td>
+                        <td>{{ needle($post_paciente->TipoOcupacion)->descripcion }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Telefono:</td>
+                        <td>{{ $post_paciente->Telefono }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Celular:</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Lugar Trabajo:</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">E-mail:</td>
+                        <td>{{ $post_paciente->Email }}</td>
+                    </tr>
+                    
+                </table>
             </td>
         </tr>
-        @foreach (needle($solicitud->postulante)->viajes as $viaje)
-            <tr>
-                <td width="15%">
-                    VIAJE:
-                </td>
-                <td>
-                    {{ $viaje->lugar }}
-                </td>
-                <td width="15%">
-                    PERMANENCIA:
-                </td>
-                <td>
-                    {{ $viaje->valorPermanencia . ' ' . $viaje->permanencia->nombre }}
-                </td>
-                <td width="15%">
-                    FECHA:
-                </td>
-                <td>
-                    {{ dateFormat($viaje->fechaViaje, 'd/m/Y') }}
-                </td>
-            </tr>
-        @endforeach
     </table>
 
     {{-- EXAMEN FISICO --}}
@@ -190,12 +169,69 @@
         $examenFisico = $solicitud->examenFisico;
     @endphp
     @if ($examenFisico)
-        <table width="100%">
+    <hr style="margin: 2px">
+    <div class="text-bold" style="font-size: 12px;">2. EXAMEN FISICO</div>
+    <table border="0" width="100%">
+        <tr>
+            <td width="50%">
+                <table class="table table-condensed">
+                    <tr>
+                        <td class="text-bold" width="40%">Peso:</td>
+                        <td>{{ $examenFisico->peso }} Kg.</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold" width="40%">Talla:</td>
+                        <td>{{ $examenFisico->talla }} mt.</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="text-bold">Presión Arterial:</td>
+                        <td>{{ $examenFisico->presion_sistolica }} / {{ $examenFisico->presion_diastolica }} mmHg</td>
+                    </tr>
+                    
+                    
+                </table>
+            </td>
+            <td width="50%">
+                <table class="table table-condensed">
+                    <tr>
+                        <td class="text-bold">Frec. Card. :</td>
+                        <td>{{ $examenFisico->frec_cardiaca }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Temperatura:</td>
+                        <td>{{ $examenFisico->temperatura }} °C</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">INSPECCION BRAZOS (ACCESO VENOSO)</td>
+                        <td>{{ $examenFisico->accesoVenoso->nombre ?? null }}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        @if ($examenFisico->EstadoexamenfisicoId == 3)
             <tr>
-                <td colspan="8" class="border-top">
-                    <strong>2. EXAMEN FISICO</strong>
-                </td>
+                <td colspan="8" class="border-top">EN CASO EL POSTULANTE NO CALIFIQUE HASTA ESTE PUNTO, SE DA POR
+                    FINALIZADO EL PROCESO DE
+                    SELECCIÓN. FIRMANDO EL POSTULANTE EN SEÑAL DE ACEPTACIÓN: (PRE-EXTRACCIÓN)</td>
             </tr>
+            <tr>
+                <td colspan="8" class="height-45"></td>
+            </tr>
+            <tr>
+                <td colspan="3" class="border-top dotted text-center">FIRMA DEL ENTREVISTADOR</td>
+                <td></td>
+                <td colspan="4" class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
+            </tr>
+            <tr>
+                <td colspan="3" class="text-center">{{ $examenFisico->especialistaEvalua->FullName ?? null }}
+                </td>
+                <td></td>
+                <td colspan="4" class="text-center">{{ $post_paciente->FullName }}</td>
+            </tr>
+        @endif
+    </table>
+        <table width="100%">
             <tr>
                 <td width="15%">PESO:</td>
                 <td>{{ $examenFisico->peso }} Kg.</td>
