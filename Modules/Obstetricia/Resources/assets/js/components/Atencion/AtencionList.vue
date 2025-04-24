@@ -94,7 +94,7 @@
                         </template>
                         <template v-slot:[`item.actions`]="{ item }">
                             <v-btn x-small rounded outlined color="info"
-                                @click="$router.push({ name: 'enfermeria.atencion.index', params: { id: item.IdAtencion } })">
+                                @click="$router.push({ name: 'obstetricia.atencion.index', params: { id: item.IdAtencion } })">
                                 Atención
                             </v-btn>
 
@@ -189,11 +189,11 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ATENCIONES - ENFERMERÍA',
+            title: 'ATENCIONES - OBSTETRICIA',
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
-         //   apiResource: '/enfermeria/atenciones',
+            apiResource: '/obstetricia/atenciones',
 
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
@@ -293,6 +293,8 @@ export default {
                 }
                 const { data } = await this.form.get(this.apiResource, { params })
                 console.log("hola mundo")
+                console.log("✅ Datos recibidos desde la API:", data) // 👈 Este te muestra todo
+
                 this.items = data.data
                 this.pageCount = data.meta.last_page
             } catch (error) {

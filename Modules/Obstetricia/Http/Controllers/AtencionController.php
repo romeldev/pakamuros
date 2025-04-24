@@ -7,8 +7,8 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
-use Modules\Enfermeria\Http\Resources\AtencionShowResource;
-use Modules\Enfermeria\Http\Resources\AtencionResource;
+use Modules\Obstetricia\Http\Resources\AtencionShowResource;
+use Modules\Obstetricia\Http\Resources\AtencionResource;
 
 class AtencionController extends Controller
 {

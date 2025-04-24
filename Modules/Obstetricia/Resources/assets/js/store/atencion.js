@@ -91,7 +91,7 @@ export default {
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
-            // state.atencionLoaded = false
+            state.atencionLoaded = false
 
             state.estancias = []
             state.estanciasLoaded = false
@@ -131,6 +131,8 @@ export default {
                 url: `/obstetricia/atenciones/${IdAtencion}`,
                 method: 'GET',
             }).then( data => {
+                console.log('👉 fetchAtencion resultado:', !!data ? 'Sí hay datos' : 'No hay datos');
+
                 commit('SET_ATENCION', data)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_ESTANCIAS', data.Estancias)
