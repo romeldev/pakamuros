@@ -264,7 +264,7 @@ class AtencionController extends Controller
 
         return AtencionesLabResource::collection($ordenes);
     }
-    
+
     public function reporteHis(Request $request)
     {
         $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;

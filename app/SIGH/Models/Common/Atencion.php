@@ -66,6 +66,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
+use Modules\Fhir\Models\FhirEntity;
 
 class Atencion extends ModelSIGH
 {
@@ -231,7 +232,7 @@ class Atencion extends ModelSIGH
     }
 
     public function getEdadYmdTextAttribute()
-    {   
+    {
         if (!$this->paciente->FechaNacimiento || !$this->FechaIngreso) return null;
         $diferencia = $this->paciente->FechaNacimiento->diff($this->FechaIngreso);
         return $diferencia->y.' años '.$diferencia->m.' meses '.$diferencia->d.' días';
@@ -246,6 +247,14 @@ class Atencion extends ModelSIGH
         ]);
     }
 
+
+    public function FhirEntity()
+    {
+        return $this->hasOne(FhirEntity::class, 'entity_id', 'IdAtencion')
+                ->where('entity_type', 'Atencion')
+                ->withDefault();
+    }
+
     //    public function examen()
     //     {
     //         return $this->belongsTo(Examen::class, 'IdAtencion', 'id_atencion');
@@ -254,8 +263,6 @@ class Atencion extends ModelSIGH
     {
         return $this->belongsTo(Orden::class, 'id_atencion', 'IdAtencion');
     }
-
-
 
     public function contrareferencia()
     {

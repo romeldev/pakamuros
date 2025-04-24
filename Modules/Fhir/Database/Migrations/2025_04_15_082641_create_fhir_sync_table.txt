@@ -1,0 +1,43 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateFhirSyncTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::connection('sigh')->create('fhir_sync', function (Blueprint $table) {
+            $table->id();
+            $table->string('operation', 50)->nullable();
+            $table->string('resource', 50)->nullable();
+            $table->string('type', 50)->nullable();
+            $table->string('fhir_id', 64)->nullable();
+            $table->text('payload')->nullable();
+            $table->integer('attempt_count')->nullable();
+            $table->timestamp('attempted_at')->nullable();
+            $table->string('status', 50)->nullable();
+            $table->text('error')->nullable();
+            $table->text('response')->nullable();
+
+            $table->timestamp('created_at')->nullable();
+            $table->timestamp('updated_at')->nullable();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::connection('sigh')->dropIfExists('fhir_sync');
+    }
+}

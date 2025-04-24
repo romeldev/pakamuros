@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateFhirSyncEntityTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::connection('sigh')->create('fhir_sync_entity', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('sync_id')->constrained('fhir_sync');
+            $table->foreignId('entity_id')->constrained('fhir_entity');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::connection('sigh')->dropIfExists('fhir_sync_entity');
+    }
+}

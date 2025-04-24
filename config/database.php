@@ -34,6 +34,11 @@ return [
     */
 
     'connections' => [
+        'prometheus' => [
+            'driver' => 'sqlite',
+            'database' => database_path('prometheus.sqlite'),
+            'prefix' => '',
+        ],
 
         'sqlite' => [
             'driver' => 'sqlite',
