@@ -6,7 +6,7 @@
         $post_paciente = $solicitud->postulante;
         $examPreDon = optional($solicitud->examenPreDonacion);
     @endphp
-    <div class="text-center">
+    <div class="text-center mb-2">
         <div style="font-size: 16px;" class="text-bold">FORMATO DE SELECCIÓN DEL POSTULANTE</div>
     </div>
 
@@ -45,13 +45,6 @@
                     <tr>
                         <td class="text-bold">Fecha:</td>
                         <td>{{ dateFormat($solicitud->fechaSolicitud, 'd/m/Y') }}</td>
-                        <!--td rowspan="3" class="text-bold">
-                            FECHA: <br>
-                            (dd/mm/aa)
-                        </td>
-                        <td rowspan="3" width="15%" class="border-box text-center">
-                            <strong>{{ dateFormat($solicitud->fechaSolicitud, 'd/m/Y') }}</strong>
-                        </td-->
                     </tr>
                     <tr>
                         <td class="text-bold">Hematocrito:</td>
@@ -81,8 +74,8 @@
         $provincia = $distrito ? $distrito->provincia : null;
         $departamento = $provincia ? $provincia->departamento : null;
     @endphp
-    <hr style="margin: 2px">
-    <div class="text-bold" style="font-size: 12px;">1. DATOS PERSONALES</div>
+    <hr>
+    <div class="text-bold sub-title">1. DATOS PERSONALES</div>
     
     <table border="0" width="100%">
         <tr>
@@ -169,112 +162,80 @@
         $examenFisico = $solicitud->examenFisico;
     @endphp
     @if ($examenFisico)
-    <hr style="margin: 2px">
-    <div class="text-bold" style="font-size: 12px;">2. EXAMEN FISICO</div>
-    <table border="0" width="100%">
-        <tr>
-            <td width="50%">
-                <table class="table table-condensed">
-                    <tr>
-                        <td class="text-bold" width="40%">Peso:</td>
-                        <td>{{ $examenFisico->peso }} Kg.</td>
-                    </tr>
-                    <tr>
-                        <td class="text-bold" width="40%">Talla:</td>
-                        <td>{{ $examenFisico->talla }} mt.</td>
-                    </tr>
-                    
-                    <tr>
-                        <td class="text-bold">Presión Arterial:</td>
-                        <td>{{ $examenFisico->presion_sistolica }} / {{ $examenFisico->presion_diastolica }} mmHg</td>
-                    </tr>
-                    
-                    
-                </table>
-            </td>
-            <td width="50%">
-                <table class="table table-condensed">
-                    <tr>
-                        <td class="text-bold">Frec. Card. :</td>
-                        <td>{{ $examenFisico->frec_cardiaca }}</td>
-                    </tr>
-                    <tr>
-                        <td class="text-bold">Temperatura:</td>
-                        <td>{{ $examenFisico->temperatura }} °C</td>
-                    </tr>
-                    <tr>
-                        <td class="text-bold">INSPECCION BRAZOS (ACCESO VENOSO)</td>
-                        <td>{{ $examenFisico->accesoVenoso->nombre ?? null }}</td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        @if ($examenFisico->EstadoexamenfisicoId == 3)
+        <hr>
+        <div class="text-bold sub-title">2. EXAMEN FÍSICO</div>
+        <table border="0" width="100%">
             <tr>
-                <td colspan="8" class="border-top">EN CASO EL POSTULANTE NO CALIFIQUE HASTA ESTE PUNTO, SE DA POR
-                    FINALIZADO EL PROCESO DE
-                    SELECCIÓN. FIRMANDO EL POSTULANTE EN SEÑAL DE ACEPTACIÓN: (PRE-EXTRACCIÓN)</td>
-            </tr>
-            <tr>
-                <td colspan="8" class="height-45"></td>
-            </tr>
-            <tr>
-                <td colspan="3" class="border-top dotted text-center">FIRMA DEL ENTREVISTADOR</td>
-                <td></td>
-                <td colspan="4" class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
-            </tr>
-            <tr>
-                <td colspan="3" class="text-center">{{ $examenFisico->especialistaEvalua->FullName ?? null }}
+                <td width="50%">
+                    <table class="table table-condensed">
+                        <tr>
+                            <td class="text-bold" width="40%">Peso:</td>
+                            <td>{{ $examenFisico->peso }} Kg.</td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold" width="40%">Talla:</td>
+                            <td>{{ $examenFisico->talla }} mt.</td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="text-bold">Presión Arterial:</td>
+                            <td>{{ $examenFisico->presion_sistolica }} / {{ $examenFisico->presion_diastolica }} mmHg</td>
+                        </tr>
+                        
+                        
+                    </table>
                 </td>
-                <td></td>
-                <td colspan="4" class="text-center">{{ $post_paciente->FullName }}</td>
-            </tr>
-        @endif
-    </table>
-        <table width="100%">
-            <tr>
-                <td width="15%">PESO:</td>
-                <td>{{ $examenFisico->peso }} Kg.</td>
-                <td>TALLA:</td>
-                <td>{{ $examenFisico->talla }} mt.</td>
-                <td>PRESIÓN ARTERIAL:</td>
-                <td>{{ $examenFisico->presion_sistolica }} / {{ $examenFisico->presion_diastolica }} mmHg</td>
-            </tr>
-            <tr>
-                <td width="15%">FREC. CARD. :</td>
-                <td>{{ $examenFisico->frec_cardiaca }}</td>
-                <td>TEMPERATURA:</td>
-                <td>{{ $examenFisico->temperatura }} °C</td>
-                <td>INSPECCION BRAZOS (ACCESO VENOSO)</td>
-                <td colspan="3">{{ $examenFisico->accesoVenoso->nombre ?? null }}</td>
+                <td width="50%">
+                    <table class="table table-condensed">
+                        <tr>
+                            <td class="text-bold">Frec. Card. :</td>
+                            <td>{{ $examenFisico->frec_cardiaca }}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold">Temperatura:</td>
+                            <td>{{ $examenFisico->temperatura }} °C</td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold">INSPECCION BRAZOS (ACCESO VENOSO)</td>
+                            <td>{{ $examenFisico->accesoVenoso->nombre ?? null }}</td>
+                        </tr>
+                    </table>
+                </td>
             </tr>
             <tr>
-                <td width="15%">Observaciones:</td>
-                <td colspan="7">{{ $examenFisico->observacion }}</td>
+                <td class="text-bold" width="70%">Observaciones:</td>
+                <td colspan="30">{{ $examenFisico->observacion }}</td>
             </tr>
             @if ($examenFisico->EstadoexamenfisicoId == 3)
                 <tr>
-                    <td colspan="8" class="border-top">EN CASO EL POSTULANTE NO CALIFIQUE HASTA ESTE PUNTO, SE DA POR
+                    <td colspan="2" class="border-top">EN CASO EL POSTULANTE NO CALIFIQUE HASTA ESTE PUNTO, SE DA POR
                         FINALIZADO EL PROCESO DE
                         SELECCIÓN. FIRMANDO EL POSTULANTE EN SEÑAL DE ACEPTACIÓN: (PRE-EXTRACCIÓN)</td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="height-45"></td>
-                </tr>
-                <tr>
-                    <td colspan="3" class="border-top dotted text-center">FIRMA DEL ENTREVISTADOR</td>
-                    <td></td>
-                    <td colspan="4" class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
-                </tr>
-                <tr>
-                    <td colspan="3" class="text-center">{{ $examenFisico->especialistaEvalua->FullName ?? null }}
+                    <td colspan="2">
+                        <table  border="0" width="100%">
+                            <tr>
+                                <td colspan="4" class="height-45"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="border-top dotted text-center">FIRMA DEL ENTREVISTADOR</td>
+                                <td ></td>
+                                <td class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="text-center">{{ $examenFisico->especialistaEvalua->FullName ?? null }}
+                                </td>
+                                <td></td>
+                                <td class="text-center">{{ $post_paciente->FullName }}</td>
+                            </tr>
+                        </table>
                     </td>
-                    <td></td>
-                    <td colspan="4" class="text-center">{{ $post_paciente->FullName }}</td>
                 </tr>
             @endif
         </table>
     @endif
+
     {{-- Cuestionario examinador --}}
     @php
         $request = new \Illuminate\Http\Request();
@@ -298,81 +259,84 @@
 
     {{-- PRECALIFICACIÓN --}}
     @if ($solicitud->precalificacionDetalle)
-        <table width="100%" class="tbl-breaker">
+        <hr>
+        <div class="text-bold sub-title">PRE-CALIFICACIÓN</div>
+        <table border="0" width="100%" class="tbl-breaker">
             <tr>
-                <td colspan="4" class="border-top">
-                    <strong>PRE-CALIFICACIÓN</strong>
-                </td>
+                <td colspan="2" class="text-center" style="font-size: 12px"><strong>{{ $solicitud->precalificacion->nombre }}</strong></td>
             </tr>
             <tr>
-                <td class="text-center" colspan="4">
-                    <strong>{{ $solicitud->precalificacion->nombre }}</strong>
+                <td width="50%">
+                    <table class="table table-condensed">
+                        @if ($solicitud->precalificacion_id == 3)
+                            <tr>
+                                <td class="text-bold" width="40%">Tiempo:</td>
+                                <td>
+                                    {{ $solicitud->precalificacionDetalle->permanencia->nombre }}
+                                    {{ $solicitud->precalificacionDetalle->tiempo }}
+                                </td>
+                            </tr>
+                        @endif
+                        @if ($solicitud->precalificacion_id != 2)
+                            <tr>
+                                <td class="text-bold" width="40%">Motivo:</td>
+                                <td>{{ $solicitud->precalificacionDetalle->motivo }}</td>
+                            </tr>
+                        @endif
+                        
+                    </table>
+                </td>
+                <td width="50%">
+                    <table class="table table-condensed">
+                        @if ($solicitud->precalificacion_id == 3)
+                            <tr>
+                                <td class="text-bold">Fecha que puede retomar:</td>
+                                <td>{{ $solicitud->precalificacionDetalle->fecha_habilitacion }}</td>
+                            </tr>
+                        @endif
+                    </table>
                 </td>
             </tr>
-            @if ($solicitud->precalificacion_id == 3)
-                <tr>
-                    <td width="15%">
-                        TIEMPO:
-                    </td>
-                    <td>
-                        {{ $solicitud->precalificacionDetalle->permanencia->nombre }}
-                        {{ $solicitud->precalificacionDetalle->tiempo }}
-                    </td>
 
-                    <td width="15%">
-                        FECHA QUE PUEDE RETOMAR:
-                    </td>
-                    <td>
-                        {{ $solicitud->precalificacionDetalle->fecha_habilitacion }}
-                    </td>
-                </tr>
-            @endif
-            </tr>
-            @if ($solicitud->precalificacion_id != 2)
-                <tr>
-                    <td width="15%">
-                        MOTIVO:
-                    </td>
-                    <td colspan="3">
-                        {{ $solicitud->precalificacionDetalle->motivo }}
-                    </td>
-                </tr>
-            @endif
             @if (in_array($solicitud->precalificacion_id, [3, 4]))
                 <tr>
-                    <td colspan="4">EN CASO SE DETERMINE QUE EL POSTULANTE NO CALIFIQUE, SE DA POR FINALIZADO EL
+                    <td colspan="2">EN CASO SE DETERMINE QUE EL POSTULANTE NO CALIFIQUE, SE DA POR FINALIZADO EL
                         PROCESO. FIRMANDO
                         EN SEÑAL DE ACEPTACIÓN</td>
                 </tr>
-
                 <tr>
-                    <td colspan="4" class="height-45"></td>
-                </tr>
-                <tr>
-                    <td colspan="4" class="height-45"></td>
-                </tr>
-                <tr>
-                    <td class="border-top dotted text-center" colspan="2">FIRMA Y SELLO DEL ENTREVISTADOR</td>
-                    <td></td>
-                    <td class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
-                </tr>
-                <tr>
-                    <td class="text-center" colspan="2">{{ optional($solicitud->especialistaValida)->FullName }}
+                    <td colspan="2">
+                        <table  border="0" width="100%">
+                            <tr>
+                                <td colspan="4" class="height-45"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="border-top dotted text-center">FIRMA DEL ENTREVISTADOR</td>
+                                <td ></td>
+                                <td class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="text-center">{{ optional($solicitud->especialistaValida)->FullName }}
+                                </td>
+                                <td></td>
+                                <td class="text-center">{{ $post_paciente->FullName }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center" colspan="2"></td>
+                                <td></td>
+                                <td class="text-center"><strong>(PRE-EXTRACCIÓN)</strong></td>
+                            </tr>
+                        </table>
                     </td>
-                    <td></td>
-                    <td class="text-center">{{ $post_paciente->FullName }}</td>
-                </tr>
-                <tr>
-                    <td class="text-center" colspan="2"></td>
-                    <td></td>
-                    <td class="text-center"><strong>(PRE-EXTRACCIÓN)</strong></td>
                 </tr>
             @endif
+
             <tr>
                 <td> <strong>OBSERVACIONES:</strong></td>
-                <td colspan="3"> </td>
+                <td> </td>
             </tr>
         </table>
+
     @endif
     @if ($solicitud->precalificacion_id == 2)
         <table width="100%" class="tbl-unbreaker">
@@ -433,5 +397,13 @@
     td {
         font-size: 9px;
         /*padding-left: 0.5rem !important;*/
+    }
+    
+    .sub-title{
+        font-size: 11px;
+    }
+    
+    hr{
+        margin: 2px;
     }
 </style>

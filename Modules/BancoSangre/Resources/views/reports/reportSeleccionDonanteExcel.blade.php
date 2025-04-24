@@ -30,6 +30,8 @@
                 <th><strong>Diferido</strong></th>
                 <th><strong>Exámen Físico</strong></th>
                 <th><strong>Precalificación</strong></th>
+                <th><strong>Historia Clínica Paciente</strong></th>
+
             </tr>
         </thead>
         <tbody>
@@ -47,6 +49,7 @@
                     <td>{{ $Solicitud->diferido ? $Solicitud->motivo_diferido : '' }}</td>
                     <td>{{ $Solicitud->estadoExamenFisico->nombre }}</td>
                     <td>{{ $Solicitud->preCalificacion->nombre }}</td>
+                    <td>{{ $Solicitud->paciente->NroDocumento ?? '' }}</td>
                 </tr>
 
             @endforeach

@@ -103,24 +103,19 @@ class SeleccionController extends Controller
     {   
         $model = $request->TipoBusqueda == 'Paciente' ? 'paciente' : 'postulante';
 
-        $query = Solicitud::with(['estadoExamenFisico', 'preCalificacion', $model])
+        $query = Solicitud::with(['estadoExamenFisico', 'preCalificacion', 'paciente', 'postulante'])
                 ->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request, $model) {
                     $query->whereHas($model, function ($query) use ($request) {
                         $query->where('NroDocumento', $request->BuscarTexto);
                     });
                 })
-                /*->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
-                    $query->whereHas('postulante', function ($query) use ($request) {
-                        $query->where('NroHistoriaClinica', $request->BuscarTexto);
-                    });
-                })*/
                 ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request, $model) {
                     $query->whereHas($model, function ($query) use ($request, $model) {
                         $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
-                        if($model == 'paciente')
-                            $query->whereRaw("CONCAT(postulante.ApellidoPaterno, postulante.ApellidoMaterno, postulante.Nombre) like '%$ApellidosNombres%'");
+                        if($model == 'postulante')
+                            $query->whereRaw("CONCAT(bs_postulantes.ApellidoPaterno, bs_postulantes.ApellidoMaterno, bs_postulantes.Nombres) like '%$ApellidosNombres%'");
                         else
-                        $query->whereRaw("CONCAT(paciente.ApellidoPaterno, paciente.ApellidoMaterno, paciente.PrimerNombre) like '%$ApellidosNombres%'");
+                        $query->whereRaw("CONCAT(pacientes.ApellidoPaterno, pacientes.ApellidoMaterno, pacientes.PrimerNombre) like '%$ApellidosNombres%'");
                     });
                 })
                 ->when($request->fechaInicio, function($query, $value){

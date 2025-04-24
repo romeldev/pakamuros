@@ -226,6 +226,16 @@ export default {
             { text: 'Por Postulante', value: 'Postulante' },
         ],
     }),
+
+    watch:{
+        'form.TipoBusqueda'(newVal) {
+            const filtro = this.filtros.find(f => f.value === 'NroDocumento');
+            if(newVal == 'Paciente'){
+                filtro.text = "N° Historia Clínica"
+            } else filtro.text = "N° Documento"
+        }
+    },
+    
     created() {
         // let temp = this.loadQueryFilter(this.form);
         // this.form = temp
