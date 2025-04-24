@@ -107,7 +107,7 @@
                                 </div>
                             </v-card-text>
                             <!-- PAGINACIÓN -->
-                            <v-col cols="12" class="p-0">
+                            <!--v-col cols="12" class="p-0">
                                 <v-pagination
                                     v-model="page"
                                     :length="pageCount"
@@ -115,7 +115,7 @@
                                     @input="getData()"
                                     class="my-4"
                                 ></v-pagination>
-                            </v-col>
+                            </v-col-->
                         </v-card>
                         
                     </v-col>
@@ -243,9 +243,9 @@ export default {
                 const {data} = await this.form.get(this.apiResource, {params})
 
                 if(data.success){
-                    this.$toast('success', data.message)
+                    this.$toast('success', data.message ?? 'Consulta exitosa')
                     this.referencias = data.data
-                    this.pageCount = data.paginate.paginas
+                    //this.pageCount = data.paginate.paginas
                 }else {
                     this.referencias = []
                     this.$toast('warning', data.message)
