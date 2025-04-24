@@ -58,6 +58,12 @@
                 <v-col cols="12" class="mb-2 mt-2">
                     <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                         hide-default-footer :items-per-page="itemsPerPage" class="elevation-2 rounded" density="compact">
+
+                        <template v-slot:[`item.esActivo`]="{ item }" >
+                            <v-icon small v-if="item.esActivo" color="success">mdi-check</v-icon>
+                            <v-icon small v-else color="error">mdi-cancel</v-icon>
+                        </template>
+
                         <template v-slot:[`item.actions`]="{ item }">
                             <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
@@ -137,6 +143,7 @@ export default {
                 { text: "Tipo Financiador", value: "tipoFinanciador.nombre", align: "center" },
                 { text: "Tipo Concepto", value: "tipoConceptoFarmacia.Concepto" },
                 { text: "Área Tramita Seguro", value: "areaTramitaSeguros.Descripcion", align: "center" },
+                { text: "Activo", value: "esActivo", align: "center" },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],
 
