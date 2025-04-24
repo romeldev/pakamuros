@@ -14,25 +14,19 @@
                     <th width="80px" v-for="(item, index) in funcionesBiologicas" :key="index">{{ item.Descripcion }}</th>
                 </tr>
                 <tr class="text-center"  style="height: 30px;">
-                    <td v-for="(item, index) in funcionesBiologicas" :key="index" v-html="getByFuncion(item.Value)">
+                    <td v-for="(item, index) in funcionesBiologicas" :key="index">
+                        <span v-html="getByFuncion(item.Value)"></span>
+                        <ErrorMessage style="margin: 5px;" :message="form.errors.get('FuncionesBiologicas.'+item.Value)" />
                     </td>
                 </tr>
             </table>
-            <div v-if="Object.keys(form.errors.all()).some(key => key.startsWith('FuncionesBiologicas.'))">
-                <ul>
-                    <li v-for="(errors, field) in form.errors.all()" :key="field" v-if="field.startsWith('FuncionesBiologicas.')">
-                        <ErrorMessage :message="errors[0]" />
-                    </li>
-                </ul>
-            </div>
-            <!--ErrorMessage :message="form.errors.get('FuncionesBiologicas.Orina')" /-->
         </v-row>
         <FuncionBiologicaForm ref="FuncionBiologicaForm" @submited="handleFuncionBiologicaForm" />
     </div>
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
+import { mapState } from 'vuex'
 import FuncionBiologicaForm from './FuncionBiologicaForm.vue';
 export default {
     props: {

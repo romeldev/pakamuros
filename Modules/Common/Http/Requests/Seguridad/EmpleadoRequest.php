@@ -32,8 +32,8 @@ class EmpleadoRequest extends FormRequest
             'ApellidoPaterno' => "required",
             'ApellidoMaterno' => "required",
             'Nombres' => "required",
-            'Telefono' => "nullable|digits_between:6,15",
-            'Correo' => "nullable|email",
+            'Telefono' => "required|digits_between:6,15",
+            'Correo' => "required|email",
             'FechaNacimiento' => "required|date",
             'IdTipoEmpleado' => "required|integer",
             'IdCondicionTrabajo' => "required|integer",
@@ -41,6 +41,8 @@ class EmpleadoRequest extends FormRequest
             'Usuario' => "required",
             'IdProfesion' => "nullable|integer",
             'IdTipoSexo' => 'required|integer',
+            'pais' => 'required|integer',
+            'EsMedico' => 'required|boolean',
         ];
 
         if($this->EsMedico) {

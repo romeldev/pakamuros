@@ -1,115 +1,130 @@
 <template>
     <div>
-        <v-toolbar dense class="fixed-bar" elevation="0">
+        <!-- <v-toolbar dense class="fixed-bar" elevation="0">
             <v-btn small class="mr-2" @click="back()" :loading="form.busy" text color="error">
                 <v-icon left color="error" class="mr-1">
                     mdi-arrow-left-bold-box-outline
                 </v-icon>
                 <strong>Atrás</strong>
             </v-btn>
-        </v-toolbar>
+        </v-toolbar> -->
         <v-card elevation="0">
             <v-card-title>
-                <fieldset class="border-none">
-                    <legend class="full-width">
-                        <v-btn class="font-weight-bold font-custom control-label" small text readonly>
-                            <v-icon left> mdi-format-list-checkbox </v-icon>
-                            <strong> DATOS DE SELECCIÓN
-                            </strong>
-                        </v-btn>
-                    </legend>
-                    <v-row>
-                        <v-col cols="4" md="2">
-                            <v-text-field dense outlined type="date" label="Fecha" hide-details="auto"
-                                :max="form.FechaSolicitud" v-model="form.FechaSolicitud"
-                                :error-messages="form.errors.get('FechaSolicitud')" :readonly="readonly">
-                            </v-text-field>
-                        </v-col>
-                        <v-col cols="4" md="2">
-                            <v-text-field dense outlined type="time" v-model="form.HoraSolicitud" label="Hora"
-                                hide-details="auto" :error-messages="form.errors.get('HoraSolicitud')" :readonly="readonly">
-                            </v-text-field>
-                        </v-col>
-                        <v-col cols="4" md="2">
-                            <v-select v-model="form.TipoDonanteId" :items="meta.tipos_donante" dense outlined
-                                label="Tipo Donante" hide-details="auto" :error="form.errors.has('TipoDonanteId')"
-                                :error-messages="form.errors.get('TipoDonanteId')" :readonly="readonly"
-                                @change="clearPaciente()">
-                            </v-select>
-                        </v-col>
-                        <v-col cols="4" md="2">
-                            <v-text-field dense outlined disabled v-model="form.CodigoPostulante" label="Codigo Postulante"
-                                hide-details="auto" :error-messages="form.errors.get('CodigoPostulante')">
-                            </v-text-field>
-                        </v-col>
-                        <v-col cols="4" md="2">
-                            <v-text-field dense outlined disabled v-model="form.CodigoDonante" label="Codigo Donante"
-                                hide-details="auto" :error-messages="form.errors.get('CodigoDonante')">
-                            </v-text-field>
-                        </v-col>
-                        <v-col cols="12" md="6" v-if="req_paciente">
-                            <v-text-field dense outlined hide-details="auto" v-model="form.PacienteGalenhos"
-                                label="Paciente" append-icon="mdi-account-search-outline" clearable
-                                :error-messages="form.errors.get('IdPacienteGalenhos')" clear-icon="mdi-close-circle"
-                                :readonly="readonly" @click:append="$refs.don_mdl_pac.openModal()"
-                                @click:clear="clearPaciente()" v-on:keyup.enter="$refs.don_mdl_pac.openModal()">
-                            </v-text-field>
-                        </v-col>
-                    </v-row>
-                </fieldset>
+                <v-icon left>mdi-hand-coin</v-icon>
+                SELECCIÓN DE DONANTE
+                <v-spacer></v-spacer>
+                <v-btn dark fab x-small color="error" @click="back()" :loading="form.busy">
+                    <v-icon >mdi-close</v-icon>
+                </v-btn>
             </v-card-title>
-            <v-card-title class="pt-1">
-                <v-tabs v-model="tab" dense next-icon="mdi-arrow-right-bold-box-outline"
-                    prev-icon="mdi-arrow-left-bold-box-outline" show-arrows>
-                    <v-tab href="#tab-1">
-                        <v-icon left> mdi-card-account-details-outline </v-icon>
-                        DATOS PERSONALES
-                    </v-tab>
-                    <v-tab href="#tab-2" :disabled="!show.labo || itemAltered">
-                        <v-icon left> mdi-biohazard </v-icon>
-                        PRUEBAS PRE-DONANCIÓN
-                    </v-tab>
-                    <v-tab href="#tab-3" :disabled="!show.labo || itemAltered">
-                        <v-icon left> mdi-heart-pulse </v-icon>
-                        EXAMEN FISICO
-                    </v-tab>
-                    <v-tab href="#tab-4" :disabled="!show.cuestionario || itemAltered">
-                        <v-icon left> mdi-order-bool-ascending-variant </v-icon>
-                        CUESTIONARIO
-                    </v-tab>
-                    <v-tab href="#tab-5" :disabled="!show.cuestionario || itemAltered">
-                        <v-icon left> mdi-checkbox-multiple-outline </v-icon>
-                        PRECALIFICACIÓN
-                    </v-tab>
-                </v-tabs>
-            </v-card-title>
-            <v-card-text>
-                <v-tabs-items v-model="tab">
-                    <v-tab-item value="tab-1">
-                        <PostulanteForm eager ref="postulanteRef" :idSolicitud="form.id" v-model="form.PostulanteId"
-                            :action="(form.id && form.PostulanteId) ? 'update' : 'create'" />
-                    </v-tab-item>
-                    <v-tab-item value="tab-2">
-                        <ExamenPreDonacion eager ref="examenLabRef" :idSolicitud="form.id"
-                            v-model="form.ExamenPreDonacionId" @submit="submitPreDonacion" />
-                    </v-tab-item>
-                    <v-tab-item value="tab-3">
-                        <ExamenFisicoForm eager ref="examenFisicoRef" :idSolicitud="form.id" v-model="form.ExamenFisicoId"
-                            @submit="submitExamenFisico" />
-                    </v-tab-item>
-                    <v-tab-item value="tab-4">
-                        <CuestionarioExaminadorForm eager ref="cuestionarioRef" :idSolicitud="form.id" />
-                    </v-tab-item>
-                    <v-tab-item value="tab-5">
-                        <PrecalificacionForm eager ref="PrecalificacionRef" :idSolicitud="form.id"
-                            v-model="form.PreCalificacionDetalleId" @submit="submitPreCalificacion" />
-                    </v-tab-item>
-                </v-tabs-items>
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="12">
+                        <v-card outlined>
+                            <v-card-subtitle class="d-flex py-2">
+                                <v-icon size="20" left>mdi-form-select</v-icon>
+                                <b>DATOS DE SELECCIÓN</b>
+                            </v-card-subtitle>
+                            <v-divider class="ma-0"></v-divider>
+                            <v-card-text>
+                                <v-row dense>
+                                    <v-col cols="6" sm="4" md="3">
+                                        <v-text-field dense outlined type="date" label="Fecha" hide-details="auto"
+                                            :max="form.FechaSolicitud" v-model="form.FechaSolicitud" :clearable="!readonly"
+                                            :error-messages="form.errors.get('FechaSolicitud')" :readonly="readonly">
+                                        </v-text-field>
+                                    </v-col>
+                                    <v-col cols="6" sm="4" md="3">
+                                        <v-text-field dense outlined type="time" v-model="form.HoraSolicitud" label="Hora" :clearable="!readonly"
+                                            hide-details="auto" :error-messages="form.errors.get('HoraSolicitud')" :readonly="readonly">
+                                        </v-text-field>
+                                    </v-col>
+                                    <v-col cols="12" sm="4" md="3">
+                                        <v-select v-model="form.TipoDonanteId" :items="meta.tipos_donante" dense outlined
+                                            label="Tipo Donante" hide-details="auto" :error="form.errors.has('TipoDonanteId')"
+                                            :error-messages="form.errors.get('TipoDonanteId')" :readonly="readonly" :clearable="!readonly"
+                                            @change="clearPaciente()">
+                                        </v-select>
+                                    </v-col>
+                                    <v-col cols="6" sm="4" md="3">
+                                        <v-text-field dense outlined disabled v-model="form.CodigoPostulante" label="Codigo Postulante"
+                                            hide-details="auto" :error-messages="form.errors.get('CodigoPostulante')">
+                                        </v-text-field>
+                                    </v-col>
+                                    <v-col cols="6" sm="4" md="3">
+                                        <v-text-field dense outlined disabled v-model="form.CodigoDonante" label="Codigo Donante"
+                                            hide-details="auto" :error-messages="form.errors.get('CodigoDonante')">
+                                        </v-text-field>
+                                    </v-col>
+                                    <v-col cols="12" sm="4" md="6" v-if="req_paciente">
+                                        <v-text-field dense outlined hide-details="auto" v-model="form.PacienteGalenhos"
+                                            label="Paciente" append-icon="mdi-account-search-outline" :clearable="!readonly"
+                                            :error-messages="form.errors.get('IdPacienteGalenhos')" clear-icon="mdi-close-circle"
+                                            :readonly="readonly" @click:append="$refs.don_mdl_pac.openModal()"
+                                            @click:clear="clearPaciente()" v-on:keyup.enter="$refs.don_mdl_pac.openModal()">
+                                        </v-text-field>
+                                    </v-col>
+                                </v-row>
+                            </v-card-text>
+                        </v-card>
+                    </v-col>
+                </v-row>
+                <v-row>
+                    <v-col cols="12">
+                        <v-tabs v-model="tab" dense next-icon="mdi-arrow-right-bold-box-outline"
+                            prev-icon="mdi-arrow-left-bold-box-outline" show-arrows class="elevation-2">
+                            <v-tab href="#tab-1">
+                                <v-icon left> mdi-card-account-details-outline </v-icon>
+                                DATOS PERSONALES
+                            </v-tab>
+                            <v-tab href="#tab-2" :disabled="!show.labo || itemAltered">
+                                <v-icon left> mdi-biohazard </v-icon>
+                                PRUEBAS PRE-DONACIÓN
+                            </v-tab>
+                            <v-tab href="#tab-3" :disabled="!show.labo || itemAltered">
+                                <v-icon left> mdi-heart-pulse </v-icon>
+                                EXAMEN FÍSICO
+                            </v-tab>
+                            <v-tab href="#tab-4" :disabled="!show.cuestionario || itemAltered">
+                                <v-icon left> mdi-order-bool-ascending-variant </v-icon>
+                                CUESTIONARIO
+                            </v-tab>
+                            <v-tab href="#tab-5" :disabled="!show.cuestionario || itemAltered">
+                                <v-icon left> mdi-checkbox-multiple-outline </v-icon>
+                                PRECALIFICACIÓN
+                            </v-tab>
+                        </v-tabs>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-tabs-items v-model="tab" class="pa-n2 mt-n5" flat>
+                            <v-tab-item value="tab-1">
+                                <PostulanteForm eager ref="postulanteRef" :idSolicitud="form.id" v-model="form.PostulanteId"
+                                    :action="(form.id && form.PostulanteId) ? 'update' : 'create'" />
+                            </v-tab-item>
+                            <v-tab-item value="tab-2">
+                                <ExamenPreDonacion eager ref="examenLabRef" :idSolicitud="form.id"
+                                    v-model="form.ExamenPreDonacionId" @submit="submitPreDonacion" />
+                            </v-tab-item>
+                            <v-tab-item value="tab-3">
+                                <ExamenFisicoForm eager ref="examenFisicoRef" :idSolicitud="form.id" v-model="form.ExamenFisicoId"
+                                    @submit="submitExamenFisico" />
+                            </v-tab-item>
+                            <v-tab-item value="tab-4">
+                                <CuestionarioExaminadorForm eager ref="cuestionarioRef" :idSolicitud="form.id" />
+                            </v-tab-item>
+                            <v-tab-item value="tab-5">
+                                <PrecalificacionForm eager ref="PrecalificacionRef" :idSolicitud="form.id"
+                                    v-model="form.PreCalificacionDetalleId" @submit="submitPreCalificacion" />
+                            </v-tab-item>
+                        </v-tabs-items>
+                    </v-col>
+                </v-row>
             </v-card-text>
             <c-modal-paciente ref="don_mdl_pac" @selected="cargarPaciente($event)"></c-modal-paciente>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="primary" block x-large @click="saveItems()"> GUARDAR</v-btn>
+                <v-btn color="primary" block large @click="saveItems()"> GUARDAR</v-btn>
             </v-card-actions>
         </v-card>
     </div>

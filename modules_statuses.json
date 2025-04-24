@@ -35,6 +35,12 @@
     "Pkcenter": true,
     "Libreria": true,
     "Firma": true,
+<<<<<<< HEAD
     "Log": true,
     "Fhir": true
 }
+=======
+    "AnatoPatologia": true,
+    "Log": true
+}
+>>>>>>> b17eccd6c636bbed4f8d84041d2b296a5238ad23

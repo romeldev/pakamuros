@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\FactIdenDoc;
 
 class  ComprobanteStoreRequest extends FormRequest
@@ -77,20 +78,23 @@ class  ComprobanteStoreRequest extends FormRequest
     {
         $validator->after(function ($validator) {
             $this->validateIdenDoc($validator);
+            // $this->validateTipoFinanciamientoDetalles($validator);
             $IdReceta = $this->input('IdReceta');
-            // dd($IdReceta);
+            $IdOrdenPago = $this->input('IdOrdenPago');
             if (isset($IdReceta)) {
                 $receta = Receta::find($IdReceta);
                 if (!$receta) {
                     $validator->errors()->add('IdReceta', 'La receta no existe en el sistema');
                 }
-                if ($receta->idEstado != 1) {
-                    $validator->errors()->add('IdReceta', 'La receta tiene estado distinto a registrado');
+                $comprobante = CajaComprobantePago::where('IdReceta', $IdReceta)->first();
+                if (optional($comprobante)->EsValido) {
+                    $validator->errors()->add('IdReceta', 'La receta ya fue facturada: ' . $comprobante->ComprobanteFMT);
                 }
                 if ($receta->IdPuntoCarga != 5) {
                     $this->validateServicios($validator);
-                } else {
                 }
+            }elseif(isset($IdOrdenPago)){
+
             }
         });
     }
@@ -128,7 +132,7 @@ class  ComprobanteStoreRequest extends FormRequest
                 $validator->errors()->add('detalles.' . $key . '.Codigo', 'El item no existe en el sistema');
             } else if (!$item->Precios->count()) {
                 $validator->errors()->add('detalles. ' . $key . '.PrecioUnitario', 'El item no tiene precio registrado en el sistema');
-            } else if ($detalle['Precio'] - $item->Precios->first()->PrecioUnitario != 0) {
+            } else if (($detalle['PrecioUnitario'] ?? $detalle['Precio']) - $item->Precios->first()->PrecioUnitario != 0) {
                 $validator->errors()->add('detalles.' . $key . '.PrecioUnitario', 'El precio del item no coincide con el financiamiento de la cuenta');
             }
         }
@@ -141,6 +145,17 @@ class  ComprobanteStoreRequest extends FormRequest
         $cuenta = Atencion::where('IdCuentaAtencion', $this->input('IdCuentaAtencion'))->first();
         if (!$cuenta) return;
         $IdTipoFinanciamiento = $cuenta->IdTipoFinanciamiento;
+    }
+
+    public function validateTipoFinanciamientoDetalles($validator)
+    {
+        $detalles = $this->input('detalles');
+        $cuenta = Atencion::where('IdCuentaAtencion', $this->input('IdCuentaAtencion'))->first();
+        if (!$cuenta) return;
+        foreach ($detalles as $key => $item) {
+            if ($item['IdTipoFinanciamiento'] == $cuenta->IdTipoFinanciamiento) continue;
+            $validator->errors()->add('detalles.' . $key . '.Codigo', 'Financiamiento no coincide con el de la cuenta');
+        }
     }
 
     public function attributes()

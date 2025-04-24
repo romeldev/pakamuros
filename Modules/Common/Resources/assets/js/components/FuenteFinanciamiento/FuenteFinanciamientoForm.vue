@@ -151,6 +151,17 @@
                     </v-select>
                   </v-col >
 
+                  <v-col cols="12">
+                    <v-switch dense inset
+                        class="custom-checkbox m-0 ml-2"
+                        label="Activo"
+                        v-model="form.esActivo"
+                        hide-details="auto"
+                        :error="form.errors.has('esActivo')"
+                        :error-messages="form.errors.get('esActivo')"
+                    ></v-switch>
+                </v-col>
+
                   <!-- TARIFARIO  -->
                   <v-col cols="12" sm="12" md="12">
                       <v-card outlined>
@@ -278,6 +289,7 @@ export default {
         codigo: null,
         tarifas: [],
         modificaTarifario: false,
+        esActivo: true,
       }),
       meta: {
 

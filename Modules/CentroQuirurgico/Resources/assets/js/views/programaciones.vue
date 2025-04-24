@@ -9,6 +9,14 @@ export default {
     components: {
         Programacion,
     },
+    // computed: {
+    //     ...mapState({
+    //         atencion: (state) => state.cqx.atencion.data,
+    //         paciente: (state) => state.cqx.atencion.data.Paciente || {},
+    //         emerHosp: (state) => state.cqx.atencion.data.EmerHosp,
+    //     }),
+    // },
+
 }
 </script>
 

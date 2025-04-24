@@ -42,8 +42,7 @@
     $logoHospital = logoHospital('base64');
 
     $diagnosticos = $receta->Detalles->pluck('Diagnostico')->unique('Codigo')->values();
-    ($headerPage = \App\Helpers\PDFHelper::getDatosEncabezadoPdf())
-
+    ($headerPage = \App\Helpers\PDFHelper::getDatosEncabezadoPdf());
 
 @endphp
     <div class="row">
@@ -110,6 +109,8 @@
                                         <td class="th-center">CONCENTRACIÓN</td>
                                         <td class="th-center">FF</td>
                                         <td class="th-center">CANT</td>
+
+                                        
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -212,7 +213,7 @@
                             <b>Paciente:</b> {{$paciente->ApellidosNombres }}
                         </div>
                     </div>
-                    @if ($receta->RecetaInterna)
+                    @if ($receta->IdTipoRecetaAtencion == App\SIGH\Models\Common\Receta::RECETA_RAPIDA)
                         <br><br>
                         <div class="col-xs-12 text-bold text-center">
                             RECETA RÁPIDA
@@ -228,7 +229,7 @@
                                 </ol>
                             </div>
                         </div>
-
+                        
                         <div class="row">
                             <div class="col-xs-12 text-center text-bold" style="margin-top: 50px">
                                 <span class="firma">

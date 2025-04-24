@@ -11,10 +11,10 @@ use App\Http\Resources\Buscar\DiagnosticosResource;
 use App\Http\Resources\Buscar\EmpleadoMedicoResource;
 use App\Http\Resources\Buscar\EstablecimientoNoMinsaRequest;
 use App\Http\Resources\Buscar\EstablecimientoRequest;
-use App\Http\Resources\Buscar\IEOldResource;
 use App\Http\Resources\Buscar\IEResource;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteServ;
@@ -27,8 +27,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Models\Consultorio;
 use Modules\Facturacion\Models\FuenteFinanciamiento;
-use Modules\Facturacion\Models\TipoFinanciamiento;
-use Modules\SIS\Models\InstitucionEducativa;
 use Modules\SISPRO\Models\Maestra\Iiee;
 
 class BuscarV2Controller extends Controller
@@ -120,6 +118,9 @@ class BuscarV2Controller extends Controller
         $buscarSinStock = param('RECETA.SIN_STOCK')==='1';
 
         $data = CatalogoBienInsumo::query()
+        ->when($request->IdTipoRecetaAtencion == Receta::RECETA_SOLICITUD_DISPOSITIVOS, function($query, $value){
+            $query->where('TipoProducto','<>', 0);
+        })
         ->when($request->search, function($query, $search) {
             if(is_numeric($search)){
                 return $query->where('Codigo', $search);
@@ -391,28 +392,6 @@ class BuscarV2Controller extends Controller
         return IEResource::collection($data);
     }
 
-    public function iesOld(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'SearchBy' => 'required',
-        ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
-
-
-        $data = InstitucionEducativa::query()
-        ->when($request->SearchBy=='Nombre' && $request->SearchText, function($q) use($request) {
-            return $q->where('IEQW_V_NOMBREIE', 'like', "%$request->SearchText%");
-        })
-        ->when($request->SearchBy=='Codigo' && $request->SearchText, function($q) use($request) {
-            return $q->where('IEQW_V_CODIGOCOLEGIO', $request->SearchText);
-        })
-        ->whereNotNull('IEQW_V_NOMBREIE')
-        ->orderBy('IEQW_V_NOMBREIE')
-        ->paginate($request->itemsPerPage?? 10)
-        ;
-
-        return IEOldResource::collection($data);
-    }
 
     public function ipress(Request $request)
     {

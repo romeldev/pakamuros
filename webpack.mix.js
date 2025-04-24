@@ -34,6 +34,7 @@ mix.webpackConfig({
             '@moduleCommon': path.resolve(__dirname, 'Modules/Common/Resources/assets/js'),
             '@moduleSIS': path.resolve(__dirname, 'Modules/SISPRO/Resources/assets/js'),
             '@moduleReh': path.resolve(__dirname, 'Modules/Rehabilitacion/Resources/assets/js'),
+            '@moduleAnatoPato': path.resolve(__dirname, 'Modules/AnatoPatologia/Resources/assets/js'),
             '@moduleArchivo': path.resolve(__dirname, 'Modules/ArchivoClinico/Resources/assets/js'),
             '@moduleFact': path.resolve(__dirname, 'Modules/Facturacion/Resources/assets/js'),
             '@moduleGeneral': path.resolve(__dirname, 'Modules/General/Resources/assets/js'),

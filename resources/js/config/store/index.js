@@ -14,6 +14,7 @@ import { log } from './log';
 //import { odontoMod } from '@moduleCE/plugins/store';
 import { caja } from "@moduleCaja/store";
 import { emergencia } from '@moduleEmer/store/index';
+import anatopatologia from '@moduleAnatoPato/store/index';
 import enfermeria from '@moduleEnfermeria/store/index';
 import externa from '@moduleCE/store/index';
 import ceStore from "@moduleCE/store";
@@ -71,6 +72,7 @@ export default new Vuex.Store({
         ceStore,
         externa,
         emergencia,
+        anatopatologia,
         enfermeria,
         repo,
         printserver,

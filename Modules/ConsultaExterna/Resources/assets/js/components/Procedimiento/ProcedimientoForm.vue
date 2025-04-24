@@ -1,22 +1,24 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="920" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>                
             </v-card-title>
-            <v-card-text>
-                <v-row class="mt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
                     <!-- IdProducto -->
                     <v-col cols="12" sm="12">
                         <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
                             :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
                             ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                            :IdPuntoCarga="IdPuntoCarga" />
+                            :IdPuntoCarga="IdPuntoCarga" 
+                            :readonly="readonly" :clearable="clearable"/>
                     </v-col>
 
                     <!-- IdDiagnostico -->
@@ -26,7 +28,7 @@
                             v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
                             @change="selectDx(diagnosticos, $event)"
-                            >
+                            :readonly="readonly" :clearable="clearable">
                         </v-select>
                     </v-col>
 
@@ -38,7 +40,8 @@
                             v-model="form.IdSubclasificacionDx"
                             hide-details="auto" 
                             :error="form.errors.has('IdSubclasificacionDx')"
-                            :error-messages="form.errors.get('IdSubclasificacionDx')">
+                            :error-messages="form.errors.get('IdSubclasificacionDx')"
+                            :readonly="readonly" :clearable="clearable">
                         </v-select>
                     </v-col>
 
@@ -47,7 +50,8 @@
                         <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
-                            :error-messages="form.errors.get('CantidadSolicitada')"></v-text-field>
+                            :error-messages="form.errors.get('CantidadSolicitada')"
+                            :readonly="readonly" :clearable="clearable"></v-text-field>
                     </v-col>
 
                     <!-- CantidadEjecutada -->
@@ -55,60 +59,27 @@
                         <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"
-                            :error-messages="form.errors.get('CantidadEjecutada')"></v-text-field>
+                            :error-messages="form.errors.get('CantidadEjecutada')"
+                            :readonly="readonly" :clearable="clearable"></v-text-field>
                     </v-col>
-                     <!-- campo lab 1 -->
-                     <v-col cols="12" sm="4" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
-                            :items="meta.hisLab"
-                            label="Lab 1"
-                            v-model="form.IdHisLab"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab')"
-                            :error-messages="form.errors.get('IdHisLab')"
-                        >
-                        </v-autocomplete>
-                    </v-col>
-
-                    <!-- campo lab 2 -->
-                    <v-col cols="12" sm="4" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
-                            :items="meta.hisLab"
-                            label="Lab 2"
-                            v-model="form.IdHisLab2"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab2')"
-                            :error-messages="form.errors.get('IdHisLab2')"
-                        >
-                        </v-autocomplete>
-                    </v-col>
-
-                    <!-- campo lab 3 -->
-                    <v-col cols="12" sm="4" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
-                            :items="meta.hisLab"
-                            label="Lab 3"
-                            v-model="form.IdHisLab3"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab3')"
-                            :error-messages="form.errors.get('IdHisLab3')"
-                        >
-                        </v-autocomplete>
-                    </v-col>
+                    <!-- LABS -->
+                    <LabForm :meta="meta" :form="form" v-if="HisProgramas"/>
 
                     <!-- Resultado -->
                     <v-col cols="12">
                         <v-text-field dense outlined type="text" min="1" label="Resultado"
                             v-model="form.Resultado" hide-details="auto" maxlength="50"
                             :error="form.errors.has('Resultado')"
-                            :error-messages="form.errors.get('Resultado')"></v-text-field>
+                            :error-messages="form.errors.get('Resultado')"
+                            :readonly="readonly" :clearable="clearable"></v-text-field>
                     </v-col>
 
                     <!-- Observacion -->
                     <v-col cols="12">
-                        <v-textarea dense outlined rows="2" :items="diagnosticos" label="Observación"
+                        <v-textarea dense outlined rows="2" auto-grow :items="diagnosticos" label="Observación"
                             v-model="form.Observacion" hide-details="auto" :error="form.errors.has('Observacion')"
-                            :error-messages="form.errors.get('Observacion')"></v-textarea>
+                            :error-messages="form.errors.get('Observacion')"
+                            :readonly="readonly" :clearable="clearable"></v-textarea>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -118,7 +89,7 @@
                 <v-spacer></v-spacer>
                 <v-btn color="primary" @click="onSubmit()" :loading="saving" v-if="action == 'create'">Agregar</v-btn>
 
-                <v-btn color="success" @click="onSubmit()" :loading="saving" v-if="action == 'edit'">Modificar</v-btn>
+                <v-btn color="success" @click="onSubmit()" :loading="saving" v-if="action == 'edit'">Actualizar</v-btn>
 
                 <v-btn color="error" @click="onSubmit()" :loading="saving" v-if="action == 'delete'">Eliminar</v-btn>
             </v-card-actions>
@@ -128,6 +99,7 @@
 
 <script>
 import SelectProcedimiento from './SelectProcedimiento.vue'
+import LabForm from './LabForm.vue'
 
 export default {
     props: {
@@ -140,7 +112,7 @@ export default {
     },
 
     components: {
-        SelectProcedimiento,
+        SelectProcedimiento,LabForm
     },
 
     data() {
@@ -167,6 +139,10 @@ export default {
                 IdHisLab: null,
                 IdHisLab2: null,
                 IdHisLab3: null,
+
+                LabNumeric: null,
+                Lab2Numeric: null,
+                Lab3Numeric: null,
             }),
 
             action: null,
@@ -178,6 +154,15 @@ export default {
 
     created(){
         this.getMeta()
+    },
+
+    computed: {
+        readonly() {
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
     methods: {

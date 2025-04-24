@@ -1,75 +1,42 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12">
                         <v-row>
                             <!-- Fecha -->
-                            <v-col cols="12" sm="12">
+                            <v-col cols="12" sm="9">
                                 <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
                                     :error="form.errors.has('IdProducto')" 
                                     :error-messages="form.errors.get('IdProducto')"
-                                    ref="SelectProcedimiento" 
+                                    ref="SelectProcedimiento" :readonly="readonly"
                                 />
                             </v-col>
                             <!-- tipo diagnostico -->
-                            <v-col cols="12" sm="2">
+                            <v-col cols="12" sm="3">
                                 <v-select dense outlined 
                                     :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
-                                    label="Tipo Dx"
+                                    label="Tipo Dx" :readonly="readonly"
                                     v-model="form.IdSubclasificacionDx"
                                     hide-details="auto" 
                                     :error="form.errors.has('IdSubclasificacionDx')"
                                     :error-messages="form.errors.get('IdSubclasificacionDx')">
                                 </v-select>
                             </v-col>
-                             <!-- campo lab 1 -->
-                            <v-col cols="12" sm="5">
-                                <v-autocomplete dense outlined clearable
-                                    :items="meta.hisLab"
-                                    label="Lab 1"
-                                    v-model="form.IdHisLab"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdHisLab')"
-                                    :error-messages="form.errors.get('IdHisLab')"
-                                >
-                                </v-autocomplete>
-                            </v-col>
 
-                            <!-- campo lab 2 -->
-                            <v-col cols="12" sm="5">
-                                <v-autocomplete dense outlined clearable
-                                    :items="meta.hisLab"
-                                    label="Lab 2"
-                                    v-model="form.IdHisLab2"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdHisLab2')"
-                                    :error-messages="form.errors.get('IdHisLab2')"
-                                >
-                                </v-autocomplete>
-                            </v-col>
+                            <!-- LABS -->
+                            <LabForm :meta="meta" :form="form" />
 
-                            <!-- campo lab 3 -->
-                            <v-col cols="12" sm="5">
-                                <v-autocomplete dense outlined clearable
-                                    :items="meta.hisLab"
-                                    label="Lab 3"
-                                    v-model="form.IdHisLab3"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdHisLab3')"
-                                    :error-messages="form.errors.get('IdHisLab3')"
-                                >
-                                </v-autocomplete>
-                            </v-col>
                         </v-row>
                     </v-col>
                 </v-row>
@@ -99,6 +66,7 @@
 
 <script>
 import SelectProcedimiento from './SelectProcedimiento.vue'
+import LabForm from '../../../../../../ConsultaExterna/Resources/assets/js/components/Diagnostico2/LabForm.vue'
 
 export default {
     props: {
@@ -108,7 +76,7 @@ export default {
         SubClasificacionesDx: { type: Array, default: () => [] },
     },
     components:{
-        SelectProcedimiento,
+        SelectProcedimiento,LabForm
     },
 
     data() {
@@ -129,6 +97,10 @@ export default {
                 IdHisLab: null,
                 IdHisLab2: null,
                 IdHisLab3: null,
+
+                LabNumeric: null,
+                Lab2Numeric: null,
+                Lab3Numeric: null,
             }),
 
             index: null,
@@ -153,6 +125,14 @@ export default {
     mounted() {
         this.getMeta()
         //console.log('diagnosticos::'+JSON.stringify(this.Diagnosticos));
+    },
+    computed: {
+        readonly() {
+            return ['delete', 'show'].includes(this.action);
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action);
+        },
     },
 
     methods: {

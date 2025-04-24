@@ -4,17 +4,17 @@
             <template v-slot:default>
                 <thead>
                     <tr>
-                        <th class="text-center" colspan="2">
+                        <th class="text-center" style="background-color: #115884; color: white !important;" colspan="2">
                             {{ title }}
                         </th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="100">Cuenta</th>
+                        <th width="130">N° Cuenta</th>
                         <td>
                             {{ atencion.IdCuenta }}
-                            <v-chip class="ml-3" x-small dark
+                            <v-chip class="ml-2" x-small dark
                                 :color="atencion.EstadoCuentaColor"
                             >{{atencion.EstadoCuenta}}</v-chip>
                         </td>
@@ -37,12 +37,12 @@
                     </tr>
 
                     <tr>
-                        <th>Fecha</th>
+                        <th>Fecha Ingreso</th>
                         <td>{{ atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm a') }}</td>
                     </tr>
 
                     <tr>
-                        <th>Médico</th>
+                        <th>P. de la Salud</th>
                         <td>{{ atencion.MedicoIngreso }}</td>
                     </tr>
 

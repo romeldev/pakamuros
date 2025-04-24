@@ -27,6 +27,7 @@ export default new Vuetify({
                 hospitalizacion: '#20A187',
                 // enfermeria: '#F5A8C4',
                 enfermeria: '#19c3d5',
+                anatoPato: '#c39cf5',
                 cqx: '#2CBDB7',
                 refcon: '#016F94',
                 firma: '#FCB32C',

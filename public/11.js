@@ -96,11 +96,12 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     this.RespHeaders = [{
       value: "respuesta",
-      text: "Descripcion"
+      text: "Descripción"
     }, {
       value: "actions",
-      text: "",
-      width: "2rem"
+      text: "Acciones",
+      width: "2rem",
+      align: 'center'
     }];
   },
   methods: {
@@ -165,7 +166,7 @@ var render = function render() {
             dark: "",
             "x-small": ""
           }
-        }, "v-btn", attrs, false), on), [_vm._v("\n                RESPONDER\n            ")])];
+        }, "v-btn", attrs, false), on), [_vm._v("\n                    RESPONDER\n                ")])];
       }
     }]),
     model: {
@@ -175,14 +176,53 @@ var render = function render() {
       },
       expression: "dialog"
     }
-  }, [_vm._v(" "), _c("v-card", [_c("v-card-title", [_vm._v("\n                " + _vm._s(_vm.value.pregunta) + "\n                "), _c("b", [_vm._v(_vm._s(_vm.value.repregunta))])]), _vm._v(" "), _c("v-card-title", [_c("v-text-field", {
+  }, [_vm._v(" "), _c("v-card", [_c("v-card-title", [_c("v-icon", {
     attrs: {
-      solo: "",
-      "single-line": "",
+      left: ""
+    }
+  }, [_vm._v("mdi-forum")]), _vm._v("\n                    RESPONDER LA PREGUNTA\n                    "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      dark: "",
+      fab: "",
+      "x-small": "",
+      color: "error"
+    },
+    on: {
+      click: function click($event) {
+        _vm.dialog = false;
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  }), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3"
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    staticClass: "d-flex justify-center",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("h5", {
+    staticClass: "text-center",
+    staticStyle: {
+      color: "black"
+    }
+  }, [_vm._v(_vm._s(_vm.value.pregunta) + "\n                            "), _c("b", [_vm._v(_vm._s(_vm.value.repregunta))])])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
       "hide-details": "",
       clearable: "",
       label: "Respuesta",
-      "append-outer-icon": "mdi-plus-circle-outline"
+      outlined: "",
+      dense: "",
+      "append-outer-icon": "mdi-plus-circle",
+      "append-outer-icon-color": "primary"
     },
     on: {
       "click:append-outer": function clickAppendOuter($event) {
@@ -200,16 +240,18 @@ var render = function render() {
       },
       expression: "newRespuesta"
     }
-  })], 1), _vm._v(" "), _c("v-card-text", [_c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-12"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
   }, [_c("v-data-table", {
+    staticClass: "elevation-2 rounded",
     attrs: {
       dense: "",
       headers: _vm.RespHeaders,
       items: _vm.value.respuestasRePregunta,
       loading: _vm.loading,
+      "disable-sort": "",
       "loading-text": "Cargando...",
       "footer-props": {
         "items-per-page-options": [5]
@@ -222,7 +264,8 @@ var render = function render() {
         var item = _ref2.item;
         return [_c("v-btn", {
           attrs: {
-            icon: ""
+            icon: "",
+            "x-small": ""
           },
           on: {
             click: function click($event) {
@@ -231,22 +274,13 @@ var render = function render() {
           }
         }, [_c("v-icon", {
           attrs: {
-            color: "error"
+            color: "error",
+            small: ""
           }
-        }, [_vm._v("mdi-minus-circle-outline")])], 1)];
+        }, [_vm._v("mdi-delete")])], 1)];
       }
     }])
-  })], 1)])]), _vm._v(" "), _c("v-divider"), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "error",
-      text: ""
-    },
-    on: {
-      click: function click($event) {
-        _vm.dialog = false;
-      }
-    }
-  }, [_vm._v(" Cerrar ")])], 1)], 1)], 1)], 1);
+  })], 1)], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

@@ -31,7 +31,7 @@
                         <v-autocomplete dense outlined
                             label="Apetito"
                             v-model="form.Apetito"
-                            :items="getFuncionBiologica(1)" 
+                            :items="getFuncionBiologica('Apetito')" 
                             hide-details="auto"
                             :error="form.errors.has(form.Apetito)"
                             :error-messages="form.errors.get(form.Apetito)"
@@ -45,7 +45,7 @@
                         <v-autocomplete dense outlined
                             label="Sed"
                             v-model="form.Sed"
-                            :items="getFuncionBiologica(2)" 
+                            :items="getFuncionBiologica('Sed')" 
                             hide-details="auto"
                             :error="form.errors.has(form.Sed)"
                             :error-messages="form.errors.get(form.Sed)"
@@ -59,12 +59,13 @@
                         <v-autocomplete dense outlined multiple
                             label="Orina"
                             v-model="form.Orina"
-                            :items="getFuncionBiologica(3)" 
+                            :items="getFuncionBiologica('Orina')" 
                             hide-details="auto"
                             :error="form.errors.has(form.Orina)"
                             :error-messages="form.errors.get(form.Orina)"
                             :clearable="clearable"
                             :readonly="readonly"
+                            @change="handleSelection('Orina')"
                         ></v-autocomplete>
                     </v-col>
 
@@ -73,12 +74,13 @@
                         <v-autocomplete dense outlined multiple
                             label="Deposición"
                             v-model="form.Deposicion"
-                            :items="getFuncionBiologica(4)" 
+                            :items="getFuncionBiologica('Deposicion')" 
                             hide-details="auto"
                             :error="form.errors.has(form.Deposicion)"
                             :error-messages="form.errors.get(form.Deposicion)"
                             :clearable="clearable"
                             :readonly="readonly"
+                            @change="handleSelection('Deposicion')"
                         ></v-autocomplete>
                     </v-col>
 
@@ -87,7 +89,7 @@
                         <v-autocomplete dense outlined
                             label="Sueño"
                             v-model="form.Suenio"
-                            :items="getFuncionBiologica(5)" 
+                            :items="getFuncionBiologica('Suenio')" 
                             hide-details="auto"
                             :error="form.errors.has(form.Suenio)"
                             :error-messages="form.errors.get(form.Suenio)"
@@ -170,17 +172,6 @@ export default {
             this.action = action
             this.form.fill(JSON.parse(JSON.stringify(item)));
             
-            
-            if(action==='create'){
-                /*this.form.IdAtencion = item.IdAtencion
-                this.form.Peso = item.Peso
-                this.form.Talla = item.Talla
-                this.form.Sato2 = item.Sato2*/
-            }else{
-                /*const itemTmp = JSON.parse(JSON.stringify(item))
-                itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
-                this.form.fill(itemTmp)*/
-            }
         },
 
         close(){
@@ -207,9 +198,9 @@ export default {
             }
         },
 
-        getFuncionBiologica(Id)
+        getFuncionBiologica(field)
         {
-            const data = this.funcionesBiologicas.find(e => e.Id == Id)
+            const data = this.funcionesBiologicas.find(e => e.Value == field)
             return this.valores(data.Valores)
         },
 
@@ -240,6 +231,20 @@ export default {
             }
             return items
         },
+
+         handleSelection(field) {
+            const selectedMap = new Map();
+            this.form[field] = this.form[field].filter(Id => {              
+                const selectedItem = this.getFuncionBiologica(field).find(item => item.value === Id);
+                if (!selectedItem) return false;
+
+                if (!selectedMap.has(selectedItem.group)) {
+                    selectedMap.set(selectedItem.group, Id);
+                    return true;
+                }
+                return false;
+            });
+        }
     }
 }
 </script>

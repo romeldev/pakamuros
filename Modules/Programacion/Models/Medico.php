@@ -34,6 +34,20 @@ class Medico extends ModelSIGH
             ];
         });
     }
+    public function scopeActivosDisplaySelect($builder)
+    {
+        return $builder->with('Empleado')
+                ->whereHas('Empleado', function ($query) {
+                    $query->where('esActivo', true);
+                })
+                ->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdMedico,
+                'text'  => $item->DatoMedico,     
+                'MedicoEspecialidad'=>$item->MedicoEspecialidad,           
+            ];
+        });
+    }
 
     public function scopeDisplaySelectHis($builder)
     {

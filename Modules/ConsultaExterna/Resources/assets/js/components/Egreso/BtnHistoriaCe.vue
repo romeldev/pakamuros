@@ -43,9 +43,10 @@
                 </template>
                 <v-list dense class="py-0">
                     <v-list-item @click="onReport">
-                        <v-list-item-title>
-                            Reporte
-                        </v-list-item-title>
+                        <v-list-item-title class="primary--text">
+                                            <v-icon small class="primary--text" left>mdi-file</v-icon>
+                                            Reporte
+                                        </v-list-item-title>
                     </v-list-item>
                     <!-- <v-list-item @click="onAnular" v-if="_isSigned">
                         <v-list-item-title>

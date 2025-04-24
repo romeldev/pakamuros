@@ -6,7 +6,7 @@
                     <v-autocomplete dense outlined
                         class="custom-autocomplete"
                         ref="autocomplete"
-                        :items="departamentos"
+                        :items="departamentosSort"
                         item-value="IdDepartamento"
                         item-text="Nombre"
                         label="Departamento"
@@ -71,8 +71,9 @@ export default {
             }),
 
             headers: [
-                { text: 'Descripción', value: 'Descripcion' },
-                { text: 'Acciones', value: 'actions', width: 80, align: 'center'}
+                { text: 'Departamento', value: 'Departamento', width: '40%' },
+                { text: 'Especialidad', value: 'Descripcion', width: '40%' },
+                { text: 'Acciones', value: 'actions', width: '20%', align: 'center' }
             ]
         }
     },
@@ -80,13 +81,28 @@ export default {
     computed: {
         especialidades() {
             return this.formItem.Departamento?.especialidades || []
-        }
+        },
+        departamentosSort() {
+        return [...this.departamentos].sort((a, b) => 
+            a.Nombre.localeCompare(b.Nombre, 'es', { sensitivity: 'base' }) // Ordena ignorando mayúsculas/minúsculas y acentos
+        );
+    },
     },
 
     methods: {
         removeItem(item) {
-            const index = this.form.Medico.Especialidades.findIndex(x => x.IdRol==item.IdRol)
-            this.form.Medico.Especialidades.splice(index, 1)
+            // Verificar si el item existe en el array
+            const index = this.form.Medico.Especialidades.findIndex(x => 
+                x.IdEspecialidad === item.IdEspecialidad && 
+                x.IdDepartamento === item.IdDepartamento
+            );
+            
+            if (index !== -1) {
+                this.form.Medico.Especialidades.splice(index, 1);
+                this.$toast('success', 'Especialidad eliminada correctamente');
+            } else {
+                this.$toast('error', 'No se encontró la especialidad para eliminar');
+            }
         },
 
         resetItemForm() {
@@ -97,23 +113,35 @@ export default {
         },
 
         addItem() {
-            const item = this.formItem.data()
-            const itemFound = this.form.Medico.Especialidades.find(x => x.IdEspecialidad==item.Especialidad.IdEspecialidad)
+            const item = this.formItem.data();
+            const itemFound = this.form.Medico.Especialidades.find(x => 
+                x.IdEspecialidad === item.Especialidad.IdEspecialidad
+            );
+            
             if(itemFound) {
-                this.$toast('warning', `La especialidad "${itemFound.Descripcion}" ya esta agregado.`)
-                this.formItem.Especialidad = null
-                this.$refs.autocomplete2.reset()
-                return
+                this.$toast('warning', `La especialidad "${itemFound.Descripcion}" ya está agregada.`);
+                this.formItem.Especialidad = null;
+                this.$refs.autocomplete2.reset();
+                return;
             }
 
             this.form.Medico.Especialidades.push({
+                IdDepartamento: item.Departamento.IdDepartamento,
+                Departamento: item.Departamento.Nombre, // Agregamos el nombre del departamento
                 IdEspecialidad: item.Especialidad.IdEspecialidad,
                 Descripcion: item.Especialidad.Nombre,
-            })
+            });
 
-            this.formItem.Especialidad = null
-            this.$refs.autocomplete2.reset()
-        },
+            this.formItem.Especialidad = null;
+            
+            // Ordena primero por departamento y luego por especialidad
+            this.form.Medico.Especialidades.sort((a, b) => {
+                const deptCompare = a.Departamento.localeCompare(b.Departamento);
+                return deptCompare !== 0 ? deptCompare : a.Descripcion.localeCompare(b.Descripcion);
+            });
+            
+            this.$refs.autocomplete2.reset();
+        }
     }
 }
 </script>

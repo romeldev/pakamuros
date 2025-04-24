@@ -1,8 +1,8 @@
 <template>
     <v-container v-if="consolidado.length > 0" class="text-center">
         <span style="display: inline-block;">Resumen por Punto de Carga</span>
-        <v-data-table class="mt-0"  :headers="headers" :items="consolidado" :items-per-page="5"
-            mobile-breakpoint="0" density="compact">
+        <v-data-table class="mt-2 rounded elevation-2" dense disable-sort :headers="headers" :items="consolidado" :items-per-page="5"
+            density="compact">
 
             <template v-slot:[`item.Fecha`]="{ item }">
                 {{ $moment(item.Fecha).format('DD/MM/YYYY HH:mm') }}
@@ -14,8 +14,8 @@
 
         </v-data-table>
    
-        <v-row class="justify-end">
-            <v-col cols="4" sm="3">
+        <v-row class="justify-end mt-2">
+            <v-col cols="6" sm="4" md="3">
                 <v-text-field
                     label="Saldo Final"
                     hide-details="auto"
@@ -44,12 +44,12 @@ export default {
     data() {
         return {
             headers: [
-                { text: 'Puntos de Carga', value:'PuntoCarga'},
-                { text: 'Fecha', value:'Fecha'},
-                { text: 'N°Documnento', value:'NroDocumento'},
-                { text: 'NombreServicio', value:'NombreServicio', width: '250px'}, //
-                { text: 'Importe', value:'Importe'},
-                { text: 'Receta', value:'Receta'},
+                { text: 'Punto Carga', value:'PuntoCarga', align: 'center'},
+                { text: 'Fecha', value:'Fecha', align: 'center'},
+                { text: 'N° Documento', value:'NroDocumento', align: 'center'},
+                { text: 'Nombre Servicio', value:'NombreServicio', width: '200px'}, //
+                { text: 'Importe', value:'Importe', align: 'center'},
+                { text: 'Receta', value:'Receta', align: 'center'},
 
             ],
 

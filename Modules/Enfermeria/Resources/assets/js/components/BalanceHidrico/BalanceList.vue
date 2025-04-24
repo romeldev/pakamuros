@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon size="20" left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary"
@@ -17,7 +17,6 @@
                 :headers="headers"
                 :items="_sortedItems"
                 disable-filtering
-                disable-pagination
                 disable-sort
                 :loading="loading"
             >
@@ -79,6 +78,10 @@
                 </template>
             </v-data-table>
         </v-card-text>
+
+        <v-floating>
+            <span>sdfsfsfsdfsf</span>
+        </v-floating>
 
     </v-card>
 </template>

@@ -1304,7 +1304,14 @@ var render = function render() {
         }, [_vm._v("mdi-arrow-down-drop-circle-outline")])], 1)];
       }
     }])
-  }, [_vm._v(" "), _c("v-list", [_c("v-list-item", {
+  }, [_vm._v(" "), _c("v-list", [_vm.$vuetify.breakpoint.smAndDown ? _c("v-list-item", [_c("v-list-item-action", [_c("v-icon", {
+    staticClass: "success--text",
+    attrs: {
+      light: ""
+    }
+  }, [_vm._v("mdi-account-circle")])], 1), _vm._v(" "), _c("v-list-item-title", {
+    staticClass: "success--text"
+  }, [_vm._v(_vm._s(_vm.title))])], 1) : _vm._e(), _vm._v(" "), _c("v-list-item", {
     on: {
       click: function click($event) {
         _vm.showPassForm = true;

@@ -36,6 +36,7 @@ use Modules\Fhir\Observers\PacienteObserver;
 use Modules\Firma\Models\Firma;
 use Modules\Firma\Services\FirmaPeruService;
 use Modules\Log\Events\NewExternalRequestApi;
+use Modules\Log\Services\UpdateReniecService;
 use Modules\Reporte\Models\ReporteRecetaFarmacia;
 
 use Modules\Refcon\Models\Maestro\CalificacionReferencia;
@@ -70,6 +71,7 @@ class TestController extends Controller
             ->first();
         dd($atencionFull->toArray());
 
+        $timeStart = microtime(true);
 
         dd('crear relacion polimorfica de pacientes y sync_resource');
         $pacientes = Paciente::orderBy('IdPaciente', 'desc')->where('IdDocIdentidad', 1)->limit(20)->get();

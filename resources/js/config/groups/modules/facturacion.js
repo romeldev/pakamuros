@@ -1,7 +1,7 @@
 export default {
     icon: "mdi-television-guide",
     clave: "FE",
-    title: "Facturacion",
+    title: "Facturación",
     items: [
         {
             icon: "mdi-clipboard-account",

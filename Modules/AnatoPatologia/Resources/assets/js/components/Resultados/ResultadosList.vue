@@ -1,0 +1,261 @@
+<template>
+    <v-card outlined>
+        <v-card-subtitle class="d-flex py-2">
+            <v-icon left :size="20">{{icon}}</v-icon>
+            <b class="mt-1">{{ title }}</b>
+            <v-spacer></v-spacer>
+            <!-- <v-btn rounded class="ml-3" x-small color="primary"
+                @click="clickCrud('create')"
+                v-if="tieneAlta"
+                :disabled="!itemsLoaded">
+             && !tieneAlta
+                <v-icon small>mdi-plus</v-icon>&nbsp;Nuevo
+            </v-btn>-->
+            <!-- <HistorialAnato :IdAtencion="IdAtencion" :Atencion="Atencion" ref="HistorialAnato"/> -->
+            <Historial :IdAtencion="IdAtencion" :Atencion="Atencion" ref="Historial"/>
+        </v-card-subtitle>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-text class="pa-0">
+            <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        disable-filtering
+                        disable-pagination
+                        disable-sort
+                        :loading="loading"
+                    >   <template v-slot:[`item.CodigoMuestra`]="{ item }">
+                            <v-chip small color="#a4f5ff">{{ item.CodigoMuestra }}</v-chip>
+                        </template>
+                        <template v-slot:[`item.Firma`]="{ item }">
+                            <v-icon color="firma" v-if="item.Estado == 2 && item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
+                            <BtnFormato 
+                                title="Firmar Solicitud"
+                                :item="item"
+                                tipoReporte="SOLICITUD_ANATO"
+                                pageSize="A4"
+                                url="#"
+                                
+                            />   <!-- @submited="submited"   -->
+                        </template>
+                        <template v-slot:[`item.EstadoPro`]="{ item }">
+                            <v-chip small dark :color="chipColor(item.EstadoPro)">
+                                {{ chipLabel(item.EstadoPro) }}
+                            </v-chip>
+                        </template>
+                        <template v-slot:[`item.actions`]="{ item, index }" >
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on">
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list class="py-0" dense>
+                                    <v-list-item @click="clickCrud('show', item, index )">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('edit', item, index )">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="item.EstadoPro == 2" @click="revertirResultado(item.IdInforme)">
+                                        <v-list-item-title class="warning--text">
+                                            <v-icon small class="warning--text" left>mdi-arrow-left-top-bold</v-icon>
+                                            Revertir
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="item.EstadoPro == 2" @click="generateInforme(item)">
+                                        <v-list-item-title class="primary--text">
+                                            <v-icon small class="primary--text" left>mdi-printer</v-icon>
+                                            Imprimir
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item v-if="item.EstadoPro == 1" @click="clickCrud('delete', item, index )">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+                        </template>
+                    </v-data-table>
+            </v-card-text>
+    </v-card>
+</template>
+
+<script>
+import HistorialAnato from './HistorialAnatomiaPatologica.vue'
+import Historial from './HistorialSolicitudes.vue'
+import { EventBus } from '../../Eventos/eventBus.js';
+import BtnFormato from '../Atencion/BtnFormato.vue';
+
+export default {
+    props: {
+        readonly: { type: Boolean },
+        IdAtencion: { type: Number },
+        Atencion: { type: Object },
+        readMode: { type: Boolean, default: false },
+    },
+    components: {
+        BtnFormato,
+        Historial,
+        HistorialAnato,
+    },
+    data() {
+        return {
+            icon: 'mdi-file-sign',
+            title: 'RESULTADOS - SOLICITUDES',
+            apiResource: '/anatopatologia/resultados',
+            loading: false,
+
+            headers: [
+                { text: 'ID', value: 'IdInforme', align: 'center' },
+                { text: 'Nombre Solicitud', value: 'nombreSolicitud'},
+                { text: 'Código Muestra', value: 'CodigoMuestra', align: 'center' },
+                { text: 'Firma', value: 'Firma', align: 'center' },
+                { text: 'Fecha Finalización', value: 'FechaFinaliza', align: 'center' },
+                { text: 'Estado', value: 'EstadoPro', align: 'center' },
+                { text: 'Usuario Finaliza', value: 'UsuarioFinaliza' },
+                { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
+            ],
+
+            form: new Form({
+            }),
+
+            items: [],
+            itemsLoaded: false,
+        }
+    },
+    mounted() {
+        this.getData()
+        // this.fetchInformes(); // Cargar los resultados al montar el componente
+    },
+    created() {
+        // Escuchar el evento 'solicitud-procesada' de Solicitudes a Procesamientos
+        EventBus.$on('solicitud-procesada', this.actualizarVista);
+        // Escuchar el evento 'informe-revertido' de Procesamientos a Solicitudes
+        EventBus.$on('informe-revertido', this.actualizarVista);
+
+        // Escuchar el evento 'informe-revertido' de Procesamientos a Resultados
+        EventBus.$on('informe-finalizado', this.actualizarVista);
+    },
+    computed:{
+        paciente(){
+            return this.Atencion.Paciente
+        },
+        tieneAlta(){
+            return this.Atencion.TieneAlta
+        },
+    },
+    methods: {
+
+        clickCrud(action='create', item=null){
+            this.$emit('click:crud',{action, item})
+        },
+        chipColor(estado) {
+            const colores = {
+                0: "primary",  // Pendiente → Azul
+                1: "orange",   // En Proceso → Naranja
+                2: "green"     // Finalizado → Verde
+            };
+            return colores[estado] ?? "cyan"; // Si es null u otro valor, color warning
+        },
+        actualizarVista() {
+            this.getData(); // Actualizar la vista
+        },
+        chipLabel(estado) {
+            const etiquetas = {
+                0: "Pendiente",
+                1: "En Proceso",
+                2: "Finalizado"
+            };
+            return etiquetas[estado] ?? "Sin estado"; // Si es null, mostrar "Sin estado"
+        },
+        async getData() {
+            try {
+                this.loading = true
+                const params = {
+                    ...this.form.data(),
+                    IdAtencion: this.IdAtencion,
+                }
+                const {data} = await axios.get(`${this.apiResource}`, {params})
+                this.items = data.data
+                this.itemsLoaded = true
+
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        },
+
+        updateItem({action, item}){
+            if(action=='edit'){
+                const index = this.items.findIndex(x => x.IdInforme==item.IdInforme)
+                // this.items.splice(index, 1, item)
+                this.getData()
+            } else if(action=='delete'){
+                const index = this.items.findIndex(x => x.IdInforme==item)
+                this.items.splice(index, 1)
+                this.getData()
+            }else{
+                //this.items.unshift(item)
+                //this.items.push(item)
+                this.getData()
+            }
+        },
+        async revertirResultado(id) {
+            try {
+                this.loading = true; // Activar el estado de carga
+
+                // Usar this.apiResource para construir la URL
+                const response = await axios.post(`${this.apiResource}/${id}/revertirResultado`);
+
+                if (response.data.message) {
+                    // Mostrar mensaje de éxito
+                    this.$toast('warning', response.data.message);
+
+                    // Actualizar la lista de solicitudes
+                    // await this.getData(); // Recargar los datos
+                }
+                this.getData()
+
+                EventBus.$emit('revertir-resultado'); // Emitir el evento
+
+            } catch (error) {
+                // Mostrar mensaje de error
+                console.error(error.message);
+                this.$toast('error', error.response?.data?.message || 'Error al revertir el resultado');
+            } finally {
+                this.loading = false; // Desactivar el estado de carga
+            }
+        },
+        generateInforme(item) {
+            const url = `/anatopatologia/resultados/${item.IdInforme}/informe`
+            window.open(url, '_blank');
+        },
+
+    },
+    beforeDestroy() {
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('solicitud-procesada', this.actualizarVista);
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('informe-revertido', this.actualizarVista);
+
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('informe-finalizado', this.actualizarVista);
+    }
+}
+</script>
+
+<style scoped>
+
+</style>

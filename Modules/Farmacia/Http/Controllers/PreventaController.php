@@ -39,6 +39,7 @@ class PreventaController extends Controller
             "atencion",
             "movimientoVenta",
             "tipoFinanciamiento",
+            'RecetaFarm.Evolucion', //add
             "detalles.bien" => function ($q) use ($IdFarmacias) {
                 $q->with(['saldos' => function ($query) use ($IdFarmacias) {
                     return $query->where('cantidad', '>=', 0)->whereHas('almacen', function ($query) use ($IdFarmacias) {

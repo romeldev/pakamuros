@@ -398,6 +398,7 @@ class DocumentController extends Controller
             $new->Descuento = 0;
             $new->Total = $SubTotal;
             $new->IdUsuarioCreacion = $IdUser;
+            $new->IdTipoFinanciamiento = $row['IdTipoFinanciamiento'];
             $news->push($new);
         }
         return $news;

@@ -332,7 +332,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -354,7 +356,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -376,7 +380,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -398,7 +404,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -420,7 +428,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -442,7 +452,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "6",
+      sm: "4",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -464,7 +476,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "6",
+      sm: "6",
+      md: "3"
     }
   }, [_c("v-select", {
     attrs: {
@@ -486,7 +500,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "6",
+      sm: "6",
+      md: "3"
     }
   }, [_c("v-select", {
     attrs: {
@@ -516,6 +532,7 @@ var render = function render() {
       outlined: "",
       "hide-details": "auto",
       rows: "3",
+      "auto-grow": "",
       label: "Observaciones",
       "error-messages": _vm.form.errors.get("Observacion")
     },

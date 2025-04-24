@@ -1,8 +1,9 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <CDataFilter v-model="filters.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable crud @click:create="$emit('click:crud', {})">
+            <!-- @click:create="$emit('click:crud', {})" -->
+            <CDataFilterSOP v-model="filters.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
+                @click:clean="clearForm()" filter clearable crud @click:crud="$emit('click:crud', $event)">
                 <template #body.append>
 
                     <!--v-col cols="12" md="2">
@@ -14,14 +15,13 @@
                     </v-col-->
                     <v-col cols="12" md="4">
                         <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
-                            v-model="filters.BuscarTexto" hide-details="auto" 
-                            @keyup.enter="getData()">
+                            v-model="filters.BuscarTexto" hide-details="auto" @keyup.enter="getData()">
                             <template #prepend>
 
                                 <v-select dense outlined
                                     style="min-width: 200px; height: 40px; margin-bottom: 16px; transform: translateY(-8px);"
-                                    :items="filtros" placeholder="Filtro" v-model="filters.BuscarPor" hide-details="auto"
-                                    @search="getData()"></v-select>
+                                    :items="filtros" placeholder="Filtro" v-model="filters.BuscarPor"
+                                    hide-details="auto" @search="getData()"></v-select>
 
                             </template>
                         </v-text-field>
@@ -36,9 +36,14 @@
                             v-model="filters.srv_origen_id" label="Consultorio Origen">
                         </v-autocomplete>
                     </v-col>
+            
                     <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Inicio Qx" type="date" v-model="filters.fechaInicio" hide-details dense
-                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        <v-autocomplete hide-details dense outlined v-model="filters.emergencia" :items="tipo" label="Tipo de Solicitud"
+                            item-text="tipoSolicitud" item-value="tipoSolicitud" clearable></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Inicio Qx" type="date" v-model="filters.fechaInicio" hide-details
+                            dense outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -53,22 +58,17 @@
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>
-            </CDataFilter>
+            </CDataFilterSOP>
         </v-card-title>
         <v-card-text>
             <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="filters">
                 <template slot="IdCuentaAtencion" slot-scope="{ item }">
                     <div class="d-flex">
-                    {{ item.IdCuentaAtencion }}
-                        <v-icon color="firma" v-if="item.Firma.EstaFirmado" >mdi-seal-variant</v-icon>
-                        <BtnFormato title="Firmar Solicitud"
-                            :item="item"
-                            tipoReporte="SOLICITUD_SOP"
-                            pageSize="A5"
-                            url="solicitud-sop"
-                            @submited=submited
-                        />
+                        {{ item.IdCuentaAtencion }}
+                        <v-icon color="firma" v-if="item.Firma.EstaFirmado">mdi-seal-variant</v-icon>
+                        <BtnFormato title="Firmar Solicitud" :item="item" tipoReporte="SOLICITUD_SOP" pageSize="A5"
+                            url="solicitud-sop" @submited=submited />
                     </div>
                 </template>
                 <template slot="paciente_text" slot-scope="{ item }">
@@ -98,6 +98,22 @@
                 </template>
                 <template slot="created_at" slot-scope="{ item }">
                     {{ $moment(item.created_at, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
+                </template>
+                <template slot="EstadoProgramacion" slot-scope="{ item }">
+                    <!-- Si está programado (1) -->
+                    <v-chip color="green" text-color="white" v-if="item.EstadoProgramacion === 1" small>
+                        Programado
+                    </v-chip>
+
+                    <!-- Si está sin programar (0) -->
+                    <v-chip color="error" text-color="white" v-else-if="item.EstadoProgramacion === 0" small>
+                        Sin Programar
+                    </v-chip>
+
+                    <!-- Si está denegado (null o -1) -->
+                    <v-chip color="warning" text-color="white" v-else small :title="item.MotivoDenegado">
+                        Denegado
+                    </v-chip>
                 </template>
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
@@ -134,6 +150,24 @@
                                     ELIMINAR
                                 </v-list-item-title>
                             </v-list-item>
+                            <v-list-item
+                                v-if="abrir(item) && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1"
+                                @click="updateStatus(item, 1)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon left x-small color="primary">mdi-calendar-clock</v-icon>
+                                    PROGRAMAR SOP
+                                </v-list-item-title>
+                            </v-list-item>
+
+                            <!-- Condición para mostrar el ítem "Denegar SOP" -->
+                            <v-list-item
+                                v-if="abrir(item) && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1"
+                                @click="updateStatus(item, -1)">
+                                <v-list-item-title class="error--text">
+                                    <v-icon left x-small color="error">mdi-block-helper</v-icon>
+                                    DENEGAR SOP
+                                </v-list-item-title>
+                            </v-list-item>
                         </v-list>
                     </v-menu>
                 </template>
@@ -141,29 +175,39 @@
             <CModalPaciente ref="mdlPacienteRef" @selected="handlePaciente"></CModalPaciente>
         </v-card-text>
         <CModalPaciente ref="mdlPacienteRef" @selected="handlePaciente"></CModalPaciente>
+        <!--   <ProgramacionForm ref="RecibirSolicitudSOP" @submited="handleRecibirSolicitudSOP" /> -->
+        <MotivoDenegar ref="MotivoDenegar" />
     </v-card>
 </template>
-
 <script>
 import moment from 'moment';
 import { mapState, mapGetters } from "vuex";
 import BtnFormato from '../BtnFormato.vue';
+/* import ProgramacionForm from '../Programacion/ProgramacionForm.vue'
+ */import MotivoDenegar from './MotivoDenegar.vue'
+import CDataFilterSOP from './CDataFilterSOP.vue'
 export default {
-    components:{
+    components: {
         BtnFormato,
+/*         ProgramacionForm,
+ */        MotivoDenegar,
+        CDataFilterSOP
     },
-
     data: () => ({
         icon: "gif-cita",
         title: "SOLICITUD SALA DE OPERACIÓN",
         permissions: "CqxSalaOp",
         apiResource: "/cqx/sop/solicitud",
         headers: [],
+        tipo: [],
+
+       // item: null, // guardar el item seleccionado, si es necesario
         filters: {
             fechaInicio: moment().format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
             user_id: null,
             srv_origen_id: null,
+            emergencia: null,
             paciente_id: null,
             OrderBy: 'FechaEstimadaQxAsc',
             SeeMore: true,
@@ -189,12 +233,14 @@ export default {
         ...mapState({
             medicos: (state) => state.repo.maestras.medicos,
             servicios: (state) => state.repo.maestras.servicios,
+            tipo: (state) => state.repo.maestras.tipo,
         }),
         ...mapGetters({
             userId: "GET_USER_ID"
         }),
     },
     created() {
+        this.getTipos();
         if (this.inArray(this.medicos, this.userId, 'IdEmpleado')) {
             this.filters.user_id = this.userId;
         }
@@ -205,6 +251,7 @@ export default {
             { text: "Consultorio Origen", value: "servicio_text", },
             { text: "Tipo", value: "tipoSolicitud", },
             { text: "Cirujano", value: "especialista_text", },
+            { text: 'Programar', value: 'EstadoProgramacion' },
             { text: "Fecha Cirugía", value: "fecha_estimada_qx", },
             { text: "Fecha Registro", value: "created_at", },
             // { text: "Estado", value: "estado", },
@@ -212,21 +259,42 @@ export default {
         ];
     },
     methods: {
+        async getTipos() {
+            try {
+                const params = {
+                    emergencia: this.filters.emergencia === 'EMERGENCIA' ? 1 :
+                        this.filters.emergencia === 'ELECTIVA' ? 0 : null
+                };
+                const response = await axios.get('/cqx/sop/solicitud/tiposolicitud', { params });
+                this.tipo = response.data.items;
+            } catch (error) {
+                console.error('Error al obtener los tipos de solicitud:', error);
+            }
+        },
+
         getData() {
             this.$refs.dataTable.getRecords();
         },
-        print(item, type=null) {           
-            if (type != null){
-                window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");    
-            }else{
+        print(item, type = null) {
+            if (type != null) {
+                window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
+            } else {
                 window.open(`/reporte/solicitud-sop/${item.id}`, '_blank')
-            } 
+            }
         },
-        
-        /*print(item, type) {
-            window.open(`${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
-        },*/
-
+        async updateStatus(item, newStatus) {
+            this.$emit('click:crud', { action: newStatus === 1 ? 'programar' : 'denegar', item: item });
+            this.getData()
+           
+        },
+        abrir(item) {
+            // Aquí decides si el ítem se puede programar o denegar
+            return item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1;
+        },
+    
+        goToRecibirPaciente(item) {
+            this.$router.push({ name: 'cqx.programaciones', params: { itemId: item.IdSolicitudSop } })
+        },
         handlePaciente(paciente) {
             this.paciente = paciente;
             this.filters.paciente_id = paciente.IdPaciente;
@@ -235,15 +303,16 @@ export default {
             this.paciente = {};
             this.filters.paciente_id = null;
         },
-
-        submited(item){
+        submited(item) {
             const data = this.$refs.dataTable.records
-            const index = data.findIndex(x => x.id==item.id)
-            if(index >=0 ){
+            const index = data.findIndex(x => x.id == item.id)
+            if (index >= 0) {
                 let updatedItem = { ...item }
                 this.$refs.dataTable.records.splice(index, 1, updatedItem)
-            } 
-            else this.$toast('error', 'No se encontró registro') 
+                this.getData()
+
+            }
+            else this.$toast('error', 'No se encontró registro')
         }
     }
 }
