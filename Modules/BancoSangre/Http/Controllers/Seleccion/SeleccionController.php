@@ -2,9 +2,11 @@
 
 namespace Modules\BancoSangre\Http\Controllers\Seleccion;
 
+use App\Exports\BancoSangreSeleccionDonanteExport;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 use Modules\BancoSangre\Events\SolicitudDonacionEvent;
 use Modules\BancoSangre\Http\Requests\SolicitudReq;
 use Modules\BancoSangre\Http\Resources\Seleccion\BSSolicitudListResource;
@@ -130,5 +132,15 @@ class SeleccionController extends Controller
                 ->orderBy("fechaSolicitud", "DESC")
                 ->orderBy("horaSolicitud", "DESC");
         return $query;
+    }
+
+    public function exportExcel(Request $request){
+
+        $records = $this->getRecords($request)->get();
+        $view =  view('bancosangre::reports.reportSeleccionDonanteExcel', ['Solicitudes' => $records, 
+                                                                        'FechaInicio'=> $request->fechaInicio, 
+                                                                        'FechaFin'=> $request->fechaFin]);
+        return Excel::download(new BancoSangreSeleccionDonanteExport ($view), 'SeleccionDonantes.xlsx');
+
     }
 }

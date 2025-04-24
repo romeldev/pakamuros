@@ -29,7 +29,7 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
         Route::apiResource('examen-fisico', 'ExamenFisicoController')->only(['store', 'show', 'update'])->parameters(['examen-fisico' => 'examenFisico']);
         Route::apiResource('cuestionario-examinador', 'CuestionarioExaminadorController')->only(['store', 'show', 'update'])->parameters(['cuestionario-examinador' => 'solicitud']);
         Route::apiResource('precalificacion', 'PreCalificacionController')->only(['store', 'show', 'update']);
-        Route::get('export-excel/', 'ReporteController@excel');
+        Route::get('export-excel/', 'SeleccionController@exportExcel');
 
         // Route::prefix('seleccion')->group(function () {
 
