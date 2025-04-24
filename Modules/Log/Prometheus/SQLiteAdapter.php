@@ -12,8 +12,8 @@ class SQLiteAdapter implements Adapter
 
     public function __construct()
     {
-        // Usamos la conexión 'prometheus' definida en config/database.php
-        $this->connection = DB::connection('prometheus');
+        // $this->connection = DB::connection('prometheus');
+        $this->connection = DB::connection();
         $this->initializeSchema();
     }
 
@@ -23,10 +23,11 @@ class SQLiteAdapter implements Adapter
             $this->connection->getSchemaBuilder()->create('metrics', function ($table) {
                 $table->string('name');
                 $table->text('labels')->nullable();
+                $table->string('labels_hash', 64);
                 $table->double('value');
                 $table->string('type')->default('counter');
                 $table->timestamps();
-                $table->primary(['name', 'labels']);
+                $table->unique(['name', 'labels_hash']);
             });
         }
     }
