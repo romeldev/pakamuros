@@ -11,6 +11,12 @@
 |
 */
 
+
+
 Route::prefix('log')->group(function() {
     Route::get('/', 'LogController@index');
+
+
+    Route::get('/metrics', 'MetricsController@index');
+    Route::get('/metrics/test', 'MetricsController@test');
 });
