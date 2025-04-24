@@ -268,13 +268,15 @@ export default {
             try {
                 this.sending.push(IdSolicitud)
                 const {data} = await axios.post(`${this.apiResource}/${IdSolicitud}/send`)
-                const envio = data.data
+                const envio = data.send
+                const contraReferencia = data.contrareferencia
                 if(envio.success) {
                     this.$toast('success', envio.message)
-                    const index = this.items.findIndex(x => x.IdSolicitud == envio.solicitud.IdSolicitud)
-                    this.items.splice(index, 1, envio.solicitud)
+                    const index = this.items.findIndex(x => x.IdSolicitud == contraReferencia.IdSolicitud)
+                    this.items.splice(index, 1, contraReferencia)
                 }else {
-                    this.$toast('error', envio.message)
+                    const error = this.getErrors(envio.data ?? '')
+                    this.$toast('warning', envio.message+'<br>'+error)
                 }
             } catch (error) {
                 console.error(error.message)
@@ -307,6 +309,15 @@ export default {
         onReport(id) {
             window.open(`/reporte/hoja-contrareferencia/${id}`, '_blank')
         },
+
+        getErrors(data){
+            if(Array.isArray(data) &&
+                data.every(e => typeof e === 'object' && e !== null)){
+                    const items = data.map(e => `<li>${e.error}</li>`).join('')
+                    return `<ul>${items}</ul>`
+            }
+            return data
+        }
     }
 }
 </script>

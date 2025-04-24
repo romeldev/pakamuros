@@ -106,7 +106,18 @@
                                     </v-btn>
                                 </div>
                             </v-card-text>
+                            <!-- PAGINACIÓN -->
+                            <!--v-col cols="12" class="p-0">
+                                <v-pagination
+                                    v-model="page"
+                                    :length="pageCount"
+                                    total-visible="7"
+                                    @input="getData()"
+                                    class="my-4"
+                                ></v-pagination>
+                            </v-col-->
                         </v-card>
+                        
                     </v-col>
 
                 </v-row>
@@ -155,6 +166,10 @@ export default {
             referencias: [],
 
             blockNumeroDocumento: false,
+
+            page: 1,
+            pageCount: 0,
+            itemsPerPage: 3,
         }
     },
 
@@ -218,19 +233,25 @@ export default {
         async getData() {
             try {
                 this.loading = true
-                this.referencias = []
+                //this.referencias = []
                 const params = {
-                    ...this.form.data()
+                    ...this.form.data(),
+                    pagina: this.page,
+                    limite: this.itemsPerPage,
+
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
 
                 if(data.success){
-                    this.$toast('success', data.message)
+                    this.$toast('success', data.message ?? 'Consulta exitosa')
                     this.referencias = data.data
+                    //this.pageCount = data.paginate.paginas
                 }else {
+                    this.referencias = []
                     this.$toast('warning', data.message)
                 }
             } catch (error) {
+                this.referencias = []
                 this.$toast('error', error.message)
             } finally {
                 this.loading = false
