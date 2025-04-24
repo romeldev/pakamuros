@@ -182,6 +182,15 @@
 
 <!-- ----------------------------------------------------------------------------- -->
                     <template v-if="[4, 5].includes(this.form.IdTipoSolicitud)">
+                        <v-col cols="12">
+                                <v-textarea dense outlined rows="2" label="Datos de Muestra"
+                                    v-model="form.detalles.DatosMuestraCito" hide-details="auto"
+                                    :error="form.errors.has('detalles.DatosMuestraCito')" auto-grow
+                                    :error-messages="form.errors.get('detalles.DatosMuestraCito')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                ></v-textarea>
+                        </v-col>
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
                                 label="Tiempo de Enfermedad"
@@ -740,8 +749,13 @@ export default {
         },
         onlyNumber(event) {
             const charCode = event.which ? event.which : event.keyCode;
-            if (charCode < 48 || charCode > 57) {
-            event.preventDefault(); // Evita la entrada si no es un número (0-9)
+
+            // Permitir números (0-9) y guion (-)
+            if (
+                (charCode < 48 || charCode > 57) && // no es número
+                charCode !== 45 // no es guion (-)
+            ) {
+                event.preventDefault();
             }
         },
         cambiarSoli() {

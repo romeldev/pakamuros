@@ -42,7 +42,7 @@
                                 <v-timeline dense class="ml-n9 mt-n4">
                                     <v-timeline-item
                                         v-for="(solicitud, index) in atencion.solicitudes"
-                                        :key="solicitud.IdSolicitud + index"
+                                        :key="`${atencion.IdAtencion}-${solicitud.IdSolicitud}-${index}`"
                                         small
                                         color="primary"
                                     >

@@ -22,7 +22,7 @@ class SolicitudesResource extends JsonResource
             'IdProcedimiento' => $this->IdProcedimiento,
             'IdBiopsiaPieza' => $this->IdBiopsiaPieza,
             'IdUsuario' => $this->IdUsuario,
-            'IdDiagnostico' => $this->IdDiagnostico,
+            'IdDiagnostico' => $this->IdDiagnostico ?? null,
             'Cantidad' => $this->Cantidad,
             'CodigoMuestra' => $this->CodigoMuestra,
             'Correlativo' => $this->Correlativo ?? null,
@@ -50,6 +50,7 @@ class SolicitudesResource extends JsonResource
                 'ResulColposcopia' => $this->detalleCervical->ResulColposcopia ?? null,
                 'Hallazgos' => $this->detalleCervical->Hallazgos ?? null,
             ] : (in_array($this->IdTipoSolicitud, [4, 5]) ? [
+                'DatosMuestraCito' => $this->detalleCitologia->DatosMuestraCito ?? null,
                 'TiempoEnf' => $this->detalleCitologia->TiempoEnf ?? null,
                 'SintPrincipal' => $this->detalleCitologia->SintPrincipal ?? null,
                 'RelatoEnf' => $this->detalleCitologia->RelatoEnf ?? null,

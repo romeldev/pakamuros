@@ -46,7 +46,7 @@ class FuenteFinanciamiento extends ModelSIGH {
         'idAreaTramitaSeguros' => 'integer',
         'EsUsadoEnCaja' => 'integer',
         'idTipoFinanciador' => 'integer',
-        'esActivo' => 'integer',
+        'esActivo' => 'boolean',
         'CodigoHIS' => 'integer',
     ];
 
@@ -134,6 +134,7 @@ class FuenteFinanciamiento extends ModelSIGH {
         $this->CodigoHIS                    = $request->CodigoHIS;
         $this->idTipoFinanciador            = $request->idTipoFinanciador;
         $this->codigo                       = $request->codigo;
+        $this->esActivo                     = $request->esActivo ?? true;
         $this->save();
 
         return $this;

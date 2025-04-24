@@ -19,6 +19,7 @@ class DetalleDosisResource extends JsonResource
             'idRecetaDetalleUlima' => $this->idRecetaDetalleUlima,
             'Dosis' => $this->Dosis,
             'FechaRegistro' => $this->FechaRegistro,
+            'HoraRegistro' => $this->HoraRegistro,
             'Estado' => $this->Estado,
             'IdItem' => $this->IdItem,
         ];

@@ -7,8 +7,8 @@ $edad = date('Y-m-d', strtotime($atencion->Paciente->FechaNacimiento));
 
 $reporteCirujano = $programacion->ReporteCirujano;
 
-$diagnosticosPostSop = $reporteCirujano->ReporteCirujanoDiagnosticos;
-$cirugiasRealizadas = $reporteCirujano->ReporteCirujanoProcedimientos;
+//$diagnosticosPostSop = $reporteCirujano->ReporteCirujanoDiagnosticos;
+//$cirugiasRealizadas = $reporteCirujano->ReporteCirujanoProcedimientos;
 
 $diagnosticosPreSop = $programacion->ProgramacionDiagnosticos;
 $cirugiasPropuestas = $programacion->ProgramacionProcedimientos;

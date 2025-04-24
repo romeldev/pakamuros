@@ -14,17 +14,20 @@
                         <th>Diagnósticos</th>
                         <td>
                             <ul class="custom-li">
-                                <li v-for="(diagnostico, key) in programacion.Diagnosticos" :key="key">
-                                    <b>{{diagnostico.Codigo}}:</b> {{diagnostico.Descripcion}}
+                                <li v-for="(diagnostico, key) in programacionCqx.Diagnosticos" :key="key">
+                                    <b>{{ diagnostico.Codigo }}:</b> {{ diagnostico.Descripcion }}
                                 </li>
                             </ul>
+                            <p v-if="programacionCqx.Diagnosticos && programacionCqx.Diagnosticos.length === 0">
+                                No hay diagnósticos disponibles.
+                            </p>
                         </td>
                     </tr>
                     <tr>
                         <th>Procedimientos</th>
                         <td>
                             <ul class="custom-li">
-                                <li v-for="(procedimiento, key) in programacion.Procedimientos" :key="key">
+                                <li v-for="(procedimiento, key) in programacionCqx.Procedimientos" :key="key">
                                     <b>{{procedimiento.Codigo}}:</b> {{procedimiento.Nombre}}
                                 </li>
                             </ul>
@@ -34,17 +37,17 @@
                         <th>Cirujano</th>
                         <td>
                             <ul class="custom-li">
-                                <li v-for="(cirujano, key) in programacion.Cirujanos" :key="key">
-                                    {{cirujano.ApellidosNombres}}
+                                <li v-for="(cirujano, key) in programacionCqx.Cirujanos" :key="key">
+                                    {{ cirujano.ApellidosNombres }}
                                 </li>
                             </ul>
                         </td>
                     </tr>
-                    <tr>
+                  <tr>
                         <th>Anestesiologo</th>
                         <td>
                             <ul class="custom-li">
-                                <li v-for="(anestesiologo, key) in programacion.Anestesiologos" :key="key">
+                                <li v-for="(anestesiologo, key) in programacionCqx.Anestesiologos" :key="key">
                                     {{anestesiologo.ApellidosNombres}}
                                 </li>
                             </ul>
@@ -52,25 +55,25 @@
                     </tr>
                     <tr>
                         <th>Especialidad</th>
-                        <td>{{ programacion.Especialidad }}</td>
+                        <td>{{ programacionCqx.Especialidad }}</td>
                     </tr>
-                    <tr>
+                     <tr>
                         <th>Tipo Anestesia</th>
-                        <td>{{ programacion.TipoAnestesia }}</td>
+                        <td>{{ programacionCqx.TipoAnestesia }}</td>
                     </tr>
                     <tr>
                         <th>Sala</th>
-                        <td>{{ programacion.Sala }}</td>
+                        <td>{{ programacionCqx.Sala }}</td>
                     </tr>
                     <tr>
                         <th>Tiempo</th>
-                        <td>{{ programacion.Tiempo }}</td>
+                        <td>{{ programacionCqx.Tiempo }}</td>
                     </tr>
                     <tr>
                         <th>Observaciones</th>
-                        <td>{{ programacion.Observaciones }}</td>
-                    </tr>
-                 
+                        <td>{{ programacionCqx.Observaciones }}</td>
+                    </tr> 
+
                 </tbody>
             </template>
         </v-simple-table>
@@ -78,9 +81,15 @@
 </template>
 
 <script>
+import { mapState } from 'vuex';
+
 export default {
     props: {
         programacion: {
+            type: Object,
+            required: true,
+        },
+            atencion: {
             type: Object,
             required: true,
         },
@@ -91,6 +100,17 @@ export default {
             title: 'III.- PROGRAMACIÓN',
         }
     },
+    
+    computed: {
+     
+        programacionCqx() {
+            return this.atencion.ProgramacionCqx || {}
+        }
+
+    }
+
+    
+
 }
 </script>
 

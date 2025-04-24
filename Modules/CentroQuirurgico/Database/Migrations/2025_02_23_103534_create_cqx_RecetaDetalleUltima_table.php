@@ -21,7 +21,7 @@ class CreateCqxRecetaDetalleUltimaTable extends Migration
             $table->Integer('IdItem')->nullable()->default(1);
             $table->dateTime('FechaRegistro')->nullable();
             $table->Integer('Estado')->nullable()->default(1);
-            
+
 
         });
     }
@@ -33,6 +33,6 @@ class CreateCqxRecetaDetalleUltimaTable extends Migration
      */
     public function down()
     {
-        Schema::dropIFfExists('cqx_RecetaDetalleUltima');
+        Schema::dropIfExists('cqx_RecetaDetalleUltima');
     }
 }

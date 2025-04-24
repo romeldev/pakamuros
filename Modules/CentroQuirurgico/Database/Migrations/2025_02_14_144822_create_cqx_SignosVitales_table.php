@@ -32,11 +32,15 @@ class CreateCqxSignosVitalesTable extends Migration
             $table->string('Temp')->nullable(); // 
             $table->string('Ekg', 50)->nullable(); // Si almacena texto
             $table->foreignId('IdTipoRespiracion')->nullable();
-            $table->tinyInteger('Pam')->nullable(); // Presión Arterial Media
+            $table->decimal('Pam',5,2)->nullable(); // Nivel de CO2
+          //  $table->tinyInteger('Pam')->nullable(); // Presión Arterial Media
             $table->decimal('Sc',5,2)->nullable(); // Nivel de CO2
-            $table->decimal('Pvc', 5, 2)->nullable(); // Presión Venosa Central
-            $table->tinyInteger('Biss')->nullable(); // Índice Bispectral (0-100)
-            $table->decimal('Co2', 5, 2)->nullable(); // Presión Venosa Central
+            $table->string('Pvc', 50)->nullable(); // Si almacena texto
+            $table->string('Biss', 50)->nullable(); // Si almacena texto
+            $table->string('Co2', 50)->nullable(); // Si almacena texto
+          //  $table->decimal('Pvc', 5, 2)->nullable(); // Presión Venosa Central
+           // $table->tinyInteger('Biss')->nullable(); // Índice Bispectral (0-100)
+          //  $table->decimal('Co2', 5, 2)->nullable(); // Presión Venosa Central
             $table->boolean('EnProceso')->default(false);
 
 
