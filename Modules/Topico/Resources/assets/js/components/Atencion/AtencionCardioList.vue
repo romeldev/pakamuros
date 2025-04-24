@@ -95,7 +95,7 @@
                         </template>
                         <template v-slot:[`item.actions`]="{ item }">
                             <v-btn x-small rounded outlined color="info"
-                                @click="$router.push({ name: 'anatopatologia.atencion.index', params: { id: item.IdAtencion } })">
+                                @click="$router.push({ name: 'topico.atencion.index', params: { id: item.IdAtencion } })">
                                 Atención
                             </v-btn>
 
@@ -105,6 +105,26 @@
                                         <v-icon small>mdi-cog</v-icon>
                                     </v-btn>
                                 </template>
+                                <v-list dense>
+                                    <v-list-item @click="clickCrud('show', item)">
+                                        <v-list-item-title>
+                                                    <v-icon small left>mdi-eye</v-icon>
+                                                    Ver
+                                                </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item)">
+                                        <v-list-item-title class="success--text">
+                                                    <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                                    Editar
+                                                </v-list-item-title>
+                                    </v-list-item>
+                                    <!-- <v-list-item @click="clickCrud('delete', item)">
+                                        <v-list-item-title class="error--text">
+                                                    <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                                    Eliminar
+                                                </v-list-item-title>
+                                    </v-list-item> 
+                                </v-list>
                             </v-menu> -->
 
                         </template>
@@ -138,7 +158,7 @@ export default {
             pageCount: 0,
             itemsPerPage: 10,
             codigoBarras: null,
-            apiResource: '/topico/cardiologia',
+            apiResource: '/topico/cardiologia/atenciones',
 
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
@@ -163,17 +183,14 @@ export default {
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion', align: 'center' },
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'Fecha Nacimiento', value: 'FechaNac', align: 'center' },
-                { text: 'Tipo Paciente', value: 'TipoPaciente', align: 'center' },
+                // { text: 'Fecha Nacimiento', value: 'FechaNac', align: 'center' },
+                // { text: 'Tipo Paciente', value: 'TipoPaciente', align: 'center' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica', align: 'center' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento', align: 'center' },
                 { text: 'Consultorio Actual', value: 'ServicioActual' },
-                { text: 'Llegó al Consultorio', value: 'LlegoAlServicio', align: 'center' },
-                // { text: 'Pago Consulta', value: 'text' },
-                // { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
-                // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
+                // { text: 'Llegó al Consultorio', value: 'LlegoAlServicio', align: 'center' },
                 { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
-                { text: 'Tipo Financiamiento', value: 'Plan', align: 'center' },
+                // { text: 'Tipo Financiamiento', value: 'Plan', align: 'center' },
                 // { text: 'Usuario', value: 'text' },
                 { text: 'Acciones', value: 'actions', align: 'center' },
             ],

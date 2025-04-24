@@ -7,7 +7,7 @@
 
 <script>
 import ResourceList from '../components/Atencion/AtencionCardioList.vue'
-import ResourceForm from '../components/Atencion/AtencionForm.vue'
+import ResourceForm from '../components/Ecocardiograma/EcocardiogramaForm.vue'
 
 export default {
     components: {

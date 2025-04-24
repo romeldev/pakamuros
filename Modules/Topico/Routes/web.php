@@ -15,6 +15,10 @@ Route::prefix('topico')->group(function() {
     Route::get('/', 'TopicoController@index');
     Route::get('common', 'CommonController@index');
 
-    Route::apiResource('cardiologia', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
+    Route::apiResource('cardiologia/atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
+
+    Route::apiResource('cardiologia/ecocardiograma', 'EcocardiogramaController')->parameters([
+        'ecocardiograma' => 'ecocardiograma'
+    ]);
 
 });

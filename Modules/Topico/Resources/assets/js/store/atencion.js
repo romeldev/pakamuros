@@ -110,7 +110,7 @@ export default {
         fetchAtencion({ dispatch, commit }, IdAtencion) {
             commit('SET_ID_ATENCION', IdAtencion)
             return dispatch('fetch', {
-                url: `/anatopatologia/atenciones/${IdAtencion}`,
+                url: `/topico/cardiologia/atenciones/${IdAtencion}`,
                 method: 'GET',
             }).then( data => {
                 commit('SET_ATENCION', data)

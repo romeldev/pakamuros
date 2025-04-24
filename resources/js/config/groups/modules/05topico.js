@@ -7,7 +7,7 @@ export default {
             // icon: "mdi-file-document-arrow-right",
             icon: "mdi-heart-cog",
             title: "Cardiología",
-            to: { name: "topico.cardiologia" },
+            to: { name: "topico.atenciones" },
             clave: "ProcesarSolicitud",
         },
     ],
