@@ -6,7 +6,10 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\Evolucion;
+use App\SIGH\Models\Common\EvolucionDiagnostico;
 use App\SIGH\Models\Common\FactCatalogoServiciosHosp;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Modules\AnatoPatologia\Models\Anormalidades;
@@ -14,6 +17,7 @@ use Modules\AnatoPatologia\Models\CambiosCelulares;
 use Modules\AnatoPatologia\Models\MetodoEvaluacion;
 use Modules\AnatoPatologia\Models\Organismos;
 use Modules\AnatoPatologia\Models\OrigenMuestra;
+use Modules\AnatoPatologia\Models\TipoBiopsiaPieza;
 use Modules\AnatoPatologia\Models\TipoExamen;
 use Modules\AnatoPatologia\Models\TipoSolicitud;
 use Modules\Common\Models\FactCatalogoServiciosPtos;
@@ -29,10 +33,47 @@ class CommonController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
-
+    public function getMetaTipoSolicitudesForm(Request $request)
+    {
+        $data['tipoSolicitudes'] = TipoSolicitud::DisplaySelect();
+        return response()->json($data);
+    }
+    private function getDiagnosticosList($idAtencion)
+    {
+        // 1. Diagnósticos de AtencionDiagnostico
+        $atencion = AtencionDiagnostico::where('IdAtencion', $idAtencion)
+            ->with('diagnostico') // asegúrate de que tenga esta relación
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'value' => $item->IdDiagnostico,
+                    'text' => ($item->diagnostico->CodigoCIE10 ?? '') . ' - ' . ($item->diagnostico->Descripcion ?? 'Sin descripción'),
+                    'source' => 'Atención',
+                ];
+            });
+    
+        // 2. Diagnósticos desde Evolucion -> EvolucionDiagnostico
+        $evolucionDiagnosticos = Evolucion::where('IdAtencion', $idAtencion)
+            ->with(['evolucionDiagnosticos.diagnostico']) // asegúrate de tener esta relación también
+            ->get()
+            ->flatMap(function ($evolucion) {
+                return $evolucion->evolucionDiagnosticos->map(function ($diag) {
+                    return [
+                        'value' => $diag->IdDiagnostico,
+                        'text' => ($diag->diagnostico->CodigoCIE10 ?? '') . ' - ' . ($diag->diagnostico->Descripcion ?? 'Sin descripción'),
+                        'source' => 'Evolución',
+                    ];
+                });
+            });
+    
+        // 3. Unir ambos y quitar duplicados por `value`
+        return $atencion->merge($evolucionDiagnosticos)->unique('value')->values();
+    }
     public function getMetaTipoSolicitudForm(Request $request)
     {
         $data['tipoSolicitudes'] = TipoSolicitud::DisplaySelect();
+        $data['biopsiapieza'] = TipoBiopsiaPieza::DisplaySelect();
+        $data['medicos'] = Medico::DisplaySelect();
         $data['tipoExamenes'] = TipoExamen::DisplaySelect();
 
         // Obtener el IdAtencion de los parámetros de consulta
@@ -58,7 +99,8 @@ class CommonController extends Controller
         //     });
         // });
         // Obtener los diagnósticos de la atención usando el scope DisplaySelect
-        $data['diagnosticosList'] = AtencionDiagnostico::DisplaySelect($idAtencion);
+        // $data['diagnosticosList'] = AtencionDiagnostico::DisplaySelect($idAtencion);
+        $data['diagnosticosList'] = $this->getDiagnosticosList($idAtencion);
         $data['solicitudCE'] = FactCatalogoServiciosPtos::DisplaySelect();
 
 

@@ -26,38 +26,38 @@ class ReporteAnestesiologoRequest extends FormRequest
         $rules = [
             'IdProgramacion' => 'required|integer',
             
-            'InicioAnestesia' => 'required|date',
-            'FinAnestesia' => 'required|date|after:InicioAnestesia',
-            'InicioCirugia' => 'required|date|afterOrEqual:FinAnestesia',
-            'FinCirugia' => 'required|date|after:InicioCirugia',
+            // 'InicioAnestesia' => 'required|date',
+            // 'FinAnestesia' => 'required|date|after:InicioAnestesia',
+            // 'InicioCirugia' => 'required|date|afterOrEqual:FinAnestesia',
+            // 'FinCirugia' => 'required|date|after:InicioCirugia',
 
-            'UltimoAnestEnSala' => 'required|boolean',
+       //     'UltimoAnestEnSala' => 'required|boolean',
            /*  'IdUltimoAnestesiologo' => 'required|integer', */
           /*   'IdTipoAnestesiaAplicada' => 'required|integer', */
-            'OtraAnestesiaAplicada' => 'nullable',
+          //  'OtraAnestesiaAplicada' => 'nullable',
             
-            'Induccion' => 'required',
-            'Mantenimiento' => 'required',
-            'RecuperacionPostAnestesica' => 'required',
-            'CondicionAbandonarSop' => 'required',
-            'Indicaciones' => 'required',
-            'IdDestinoPaciente' => 'required|integer',
+            // 'Induccion' => 'required',
+            // 'Mantenimiento' => 'required',
+            // 'RecuperacionPostAnestesica' => 'required',
+            // 'CondicionAbandonarSop' => 'required',
+            // 'Indicaciones' => 'required',
+            // 'IdDestinoPaciente' => 'required|integer',
 
             'Grafica' => 'nullable',
           /*   'Balance' => 'integer', */
         ];
 
-        if($this->IdTipoRecuentoGasa == 2) {
-            $rules['RecuentoGasasObservacion'] = 'required';
-        }
+        // if($this->IdTipoRecuentoGasa == 2) {
+        //     $rules['RecuentoGasasObservacion'] = 'required';
+        // }
 
-        if($this->IdDestinoPaciente == 4) {
-            $rules['IdServicioDestino'] = 'required|integer';
-        }
+        // if($this->IdDestinoPaciente == 4) {
+        //     $rules['IdServicioDestino'] = 'required|integer';
+        // }
 
-        if($this->IdDestinoPaciente == 5) {
-            $rules['OtroDestinoPaciente'] = 'required';
-        }
+        // if($this->IdDestinoPaciente == 5) {
+        //     $rules['OtroDestinoPaciente'] = 'required';
+        // }
 
         return $rules;
     }

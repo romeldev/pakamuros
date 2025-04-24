@@ -264,7 +264,7 @@
                         ></v-text-field>
                     </v-col>
                     <v-col cols="auto" class="d-flex justify-center align-center">
-                        <span class="mr-4">¿Es P. de la Salud?</span>
+                        <span class="mr-2">¿Es Prof. de la Salud?</span>
                         <v-radio-group
                             v-model="form.EsMedico"
                             :error="form.errors.has('EsMedico')"

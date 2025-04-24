@@ -26,8 +26,11 @@ class SolicitudesRequest extends FormRequest
 
         $rules = [
 
+            'IdServicioIngreso' => 'nullable|integer',
             'IdTipoSolicitud' => 'required|integer',
             'IdProcedimiento' => 'nullable|integer',
+            'Correlativo' => 'nullable|string|unique:sigh.AnatoSolicitudes,Correlativo,'.$solicitud.',IdSolicitud',
+            'IdBiopsiaPieza' => 'nullable|integer',
             'IdDiagnostico' => 'required|integer',
             'Cantidad' => 'required|integer|min:1|max:10',
             'CodigoMuestra' => 'required|string|unique:sigh.AnatoSolicitudes,CodigoMuestra,'.$solicitud.',IdSolicitud',
@@ -58,6 +61,7 @@ class SolicitudesRequest extends FormRequest
             $rules['detalles.TiempoEnf'] = 'required|string|min:4|max:255';
             $rules['detalles.SintPrincipal'] = 'required|string|min:10|max:255';
             $rules['detalles.RelatoEnf'] = 'required|string|min:10|max:255';
+            $rules['detalles.DatosMuestraCito'] = 'required|string|min:10|max:255';
 
             // Reglas para los exámenes de citología
             $rules['detalles.Examenes'] = 'min:1|required|array';
@@ -94,6 +98,27 @@ class SolicitudesRequest extends FormRequest
                 if (empty($data['Hallazgos'])) {
                     $validator->errors()->add('detalles.Hallazgos', 'El campo Hallazgos es obligatorio');
                 }
+            }
+        });
+        $tipoSolicitud = $this->input('IdTipoSolicitud');
+        $correlativo = $this->input('Correlativo');
+        $idServicio = $this->input('IdServicioIngreso');
+
+        $validator->after(function ($validator) use ($tipoSolicitud, $correlativo, $idServicio) {
+            // Si hay Correlativo, IdProcedimiento es requerido
+            if (!is_null($correlativo)) {
+                if (is_null($this->input('IdProcedimiento'))) {
+                    $validator->errors()->add('IdProcedimiento', 'Este campo es obligatorio cuando hay Correlativo.');
+                }
+
+                // Si además el tipo de solicitud es 1, IdBiopsiaPieza también es requerido
+                if ((int)$tipoSolicitud === 1 && is_null($this->input('IdBiopsiaPieza'))) {
+                    $validator->errors()->add('IdBiopsiaPieza', 'Este campo es obligatorio cuando hay Correlativo y el tipo de solicitud es 1.');
+                }
+            }
+            // Si IdServicioIngreso es 324, IdUsuario es requerido
+            if ((int)$idServicio === 324 && is_null($this->input('IdUsuario'))) {
+                $validator->errors()->add('IdUsuario', 'Este campo es obligatorio para Anatomía Patológica');
             }
         });
     }

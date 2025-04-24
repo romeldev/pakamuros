@@ -72,7 +72,10 @@
     <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
         <tr>
             <td width="80%" colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d3b4fc;" height="35px">
-                <h2>{{$solicitude->solicitudAnato->Descripcion}}</h2>
+                <h2>{{$solicitude->solicitudAnato->Descripcion}} 
+                    @if($solicitude->Correlativo != null) [{{ $solicitude->Correlativo }}]
+                    @endif
+                </h2>
             </td>
             <td width="20%" colspan="1" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #d3b4fc;">Fecha: <br>
                 <span style="font-size: 14px;"><b>{{$fechaFormateada}}</b></span>
@@ -172,6 +175,24 @@
     @endif
     @if ($tipoSoli == 4 || $tipoSoli == 5)
         <table style="width: 100%; border-collapse: collapse; margin-top: -1px;">
+            @if ($solicitude->detalleCitologia->DatosMuestraCito != null)
+            <tr>
+                <td colspan="2" style="vertical-align: top; width: 100%; padding: 0px;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <th style="text-align: center; border: 1px solid black; padding: 5px; background-color: #d8d8d8;">
+                                <b><h4>DATOS DE LA MUESTRA</h4></b>
+                            </th>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align: middle; border: 1px solid black;" height="20px">
+                                &nbsp;{{ $solicitude->detalleCitologia->DatosMuestraCito }}
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            @endif
             <tr>
                 <!-- Celda para la Tabla 1 -->
                 <td style="vertical-align: top; width: 50%; padding: 0px;">
@@ -404,8 +425,11 @@
         </div>
         <!-- Mostrar la imagen del código de barras generado en PHP -->
         <img src="data:image/png;base64,{{ $barcodeImage }}" alt="Código de barras" style="width: 100%; max-width: 300px; height: auto;">
-        <div style="font-size: 12px; margin-top: 5px;">
-            Pakamuros Soft
+        <div style="font-size: 10px; margin-top: 5px;">
+            {{ $nombreCompleto }} 
+            @if ($solicitude->Correlativo != null)
+                - {{ $solicitude->Correlativo }}
+            @endif 
         </div>
     </div>
     {{-- <table width="40%" style="border: 1px solid black; border-collapse: collapse; margin-left: 250px; margin-top: 10px;" >

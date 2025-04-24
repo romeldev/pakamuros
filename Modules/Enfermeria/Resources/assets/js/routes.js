@@ -103,11 +103,11 @@ export default [
                 name: "enfermeria.atencion.escala-detalle",
                 component: require('@moduleEnfermeria/views/atencion/escala-detalle').default,
             },
-            {
+            /*{
                 path: "dispositivos-medicos",
                 name: "enfermeria.atencion.dispositivos-medicos",
                 component: require('@moduleEnfermeria/views/atencion/dispositivos-medicos').default,
-            },
+            },*/
             /*{
                 path: "evoluciones/:IdEvolucion",
                 component: require('./views/evolucion/index.vue').default,

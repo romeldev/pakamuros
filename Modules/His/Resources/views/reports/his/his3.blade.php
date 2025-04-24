@@ -35,8 +35,8 @@
         
 
 
-        $PC = '';
-        $Pab = '';
+        $PC = $Triaje->TriajePerimCefalico ?? '';
+        $Pab = $Triaje->TriajePab ?? '';;
         $P_Pa = '';
         $Peso = $Triaje->TriajePeso ?? '';
         $Talla = $Triaje->TriajeTalla ?? '';

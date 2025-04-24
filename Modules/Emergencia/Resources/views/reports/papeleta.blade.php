@@ -7,8 +7,8 @@
     <title>Papeleta</title>
 
     {{-- importar hce.css --}}
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-    {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
+    {!! cssInLine('css/oficio.css') !!}
 
     <style>
         .firma {
@@ -27,6 +27,13 @@
         $filiacion = $atencion->DatosAdicionales->SisFiliacion;
 
         $diagnosticosEgreso = $atencion->AtencionDiagnosticosEgreso;
+
+        $esHospi = $atencion->IdTipoServicio == App\SIGH\Models\Maestra\TipoServicio::HOSPITALIZACION;
+
+        $atencionEmergencia = null;
+        if ($esHospi) {
+            $atencionEmergencia = $atencion->EmerHosp->AtencionE ?? null;
+        }
     @endphp
 
     {{-- TITULO --}}
@@ -46,7 +53,7 @@
                     </tr>
                     <tr>
                         <td class="text-bold">F.Ingreso:</td>
-                        <td>{{ $atencion->FechaHoraIngreso->format('d/m/Y H:i') }}</td>
+                        <td>{{ $atencionEmergencia ? $atencionEmergencia->FechaHoraIngreso->format('d/m/Y H:i') :  $atencion->FechaHoraIngreso->format('d/m/Y H:i') }}</td>
                     </tr>
                     <tr>
                         <td class="text-bold">Servicio:</td>

@@ -45,13 +45,20 @@ class SolicitudesController extends Controller
             $solicitud = new Solicitudes();
             $solicitud->IdAtencion = $request->IdAtencion;
             $solicitud->CodigoMuestra = $request->CodigoMuestra;
+            $solicitud->Correlativo = $request->Correlativo;
             $solicitud->IdTipoSolicitud = $request->IdTipoSolicitud;
+            $solicitud->IdBiopsiaPieza = $request->IdBiopsiaPieza;
             $solicitud->IdProcedimiento = $request->IdProcedimiento;
             $solicitud->IdDiagnostico = $request->IdDiagnostico;
             $solicitud->Cantidad = $request->Cantidad;
             $solicitud->Estado = $request->Estado;
             $solicitud->FechaRegistro = now()->format('Y-m-d H:i');
-            $solicitud->IdUsuario = auth()->id();
+            $idServicio = $request->IdServicioIngreso;
+            if ($idServicio == 324) {
+                $solicitud->IdUsuario = $request->IdUsuario;
+            } else {
+                $solicitud->IdUsuario = auth()->id();
+            }
             $solicitud->save();
 
             $a = Auditoria::Agregar(
@@ -88,6 +95,7 @@ class SolicitudesController extends Controller
                 $detalleCitologia->TiempoEnf = $detalles['TiempoEnf'] ?? null;
                 $detalleCitologia->SintPrincipal = $detalles['SintPrincipal'] ?? null;
                 $detalleCitologia->RelatoEnf = $detalles['RelatoEnf'] ?? null;
+                $detalleCitologia->DatosMuestraCito = $detalles['DatosMuestraCito'] ?? null;
                 $detalleCitologia->save();
 
                 // 4️⃣ Guardar los exámenes asociados en `ExamenesCitologia`
@@ -129,7 +137,9 @@ class SolicitudesController extends Controller
             // Actualizar solo los campos permitidos
             $solicitude->IdAtencion = $request->IdAtencion;
             $solicitude->CodigoMuestra = $request->CodigoMuestra;
+            $solicitude->Correlativo = $request->Correlativo;
             $solicitude->IdProcedimiento = $request->IdProcedimiento;
+            $solicitude->IdBiopsiaPieza = $request->IdBiopsiaPieza;
             $solicitude->IdDiagnostico = $request->IdDiagnostico;
             $solicitude->Cantidad = $request->Cantidad;
             $solicitude->Estado = $request->Estado;
@@ -175,6 +185,7 @@ class SolicitudesController extends Controller
                     $detalleCitologia->TiempoEnf = $detalles['TiempoEnf'] ?? null;
                     $detalleCitologia->SintPrincipal = $detalles['SintPrincipal'] ?? null;
                     $detalleCitologia->RelatoEnf = $detalles['RelatoEnf'] ?? null;
+                    $detalleCitologia->DatosMuestraCito = $detalles['DatosMuestraCito'] ?? null;
                     $detalleCitologia->save();
 
                     // Sincronizar exámenes

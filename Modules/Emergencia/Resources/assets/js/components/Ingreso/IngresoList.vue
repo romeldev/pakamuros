@@ -32,8 +32,8 @@
                             ></v-text-field>
                         </v-col> -->
                         <!-- IdServicioTriaje -->
-                        <v-col cols="12" sm="8" md="4">
-                            <v-select dense outlined clearable
+                        <v-col cols="12" sm="6" md="4" lg="3">
+                            <v-select dense outlined
                                 :items="serviciosTriaje"
                                 label="Triaje"
                                 v-model="form.IdServicioTriaje"
@@ -45,7 +45,7 @@
                         </v-col>
 
                         <!-- IdTriaje -->
-                        <v-col cols="6" sm="4" md="4">
+                        <v-col cols="6" sm="6" md="4" lg="3">
                             <v-text-field dense outlined clearable
                                 type="search"
                                 label="Código Triaje"
@@ -57,7 +57,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- Fecha -->
-                        <v-col cols="6" sm="6" md="4">
+                        <v-col cols="6" sm="6" md="4" lg="3">
                             <v-text-field dense clearable outlined
                                 type="date"
                                 label="Fecha"
@@ -69,7 +69,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- NroDocumento -->
-                        <v-col cols="12" sm="6" md="4">
+                        <v-col cols="12" sm="6" md="4" lg="3">
                             <v-text-field dense outlined clearable
                                 type="search"
                                 label="N° Documento"
@@ -81,7 +81,7 @@
                             ></v-text-field>
                         </v-col>
                         <!-- ApellidosNombres -->
-                        <v-col cols="10" sm="6" md="4">
+                        <v-col cols="10" sm="6" md="4" lg="3">
                             <v-text-field dense outlined clearable
                                 type="search"
                                 label="Paciente"
@@ -92,7 +92,7 @@
                                 @search="getData()"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="2" sm="2" md="2" class="text-left">
+                        <v-col cols="2" sm="1" md="1" lg="1" class="text-left">
                             <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                         </v-col>
                         <v-col cols="12" class="mt-2 mb-2">
@@ -166,14 +166,14 @@
 
                                 <template v-slot:[`item.actions`]="{ item, index }" >
 
-                                    <v-btn x-small
+                                    <v-btn x-small class="mb-1 mt-1"
                                         @click="clickCrudSignosVitales(item, index )"
                                         rounded outlined
                                         :color="item.IdSigno? 'pink': 'grey'"
                                         block
                                     >
                                         <v-icon small left>mdi-heart-pulse</v-icon>
-                                        Signos.V
+                                        Signos V.
                                     </v-btn>
 
                                     <v-btn x-small
@@ -281,11 +281,11 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdIngreso', align: 'center' },
-                { text: 'Fecha', value: 'FechaRegistro', align: 'center' },
-                { text: 'Triaje', value: 'ServicioTriaje' },
-                { text: 'Paciente', value: 'Paciente' },
+                { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center' },
+                { text: 'Servicio Triaje', value: 'ServicioTriaje', align: 'center' },
+                { text: 'DNI/Paciente', value: 'Paciente' },
                 // { text: 'Servicio Atención', value: 'TriajeServicio' },
-                { text: 'Cuenta', value: 'IdCuenta', align: 'center' },
+                { text: 'N° Cuenta', value: 'IdCuenta', align: 'center' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },

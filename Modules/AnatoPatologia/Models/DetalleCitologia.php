@@ -22,7 +22,8 @@ class DetalleCitologia extends ModelSIGH
         'IdSolicitud',
         'TiempoEnf',
         'SintPrincipal',
-        'RelatoEnf'
+        'RelatoEnf',
+        'DatosMuestraCito'
 
     ];
 

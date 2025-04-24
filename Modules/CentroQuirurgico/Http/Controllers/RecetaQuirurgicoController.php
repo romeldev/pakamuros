@@ -24,28 +24,11 @@ use Modules\Common\Http\Resources\RecetasShowResource;
 
 class RecetaQuirurgicoController extends Controller
 {
-    // public function index()
-    // {
-    //     try {
-    //         $recetas = RecetaGeneral::with(['atencion', 'detalles']) // Cargar relaciones si es necesario
-    //             ->orderBy('IdRecetaGeneral')
-    //             ->get();
-
-    //         return RecetaGeneralResource::collection($recetas);
-    //     } catch (\Exception $e) {
-    //         return response()->json([
-    //             'error' => 'Error al obtener las recetas',
-    //             'details' => $e->getMessage()
-    //         ], 500);
-    //     }
-    // }
-    public function index()
+    public function index(Request $request)
     {
-
-      //  dd('listar recetas');
         try {
-            $recetas = RecetaGeneral::orderBy('IdRecetaGeneral')->get(); // Sin relaciones
-             //dd('listar recetas');
+            $recetas = RecetaGeneral::where('IdAtencion', $request->IdAtencion)
+                ->orderBy('IdRecetaGeneral')->get(); // Sin relaciones
 
             return RecetaGeneralResource::collection($recetas);
         } catch (\Exception $e) {
@@ -55,34 +38,25 @@ class RecetaQuirurgicoController extends Controller
             ], 500);
         }
     }
-    
-    
-    
+
     public function store(Request $request)
     {
-       // dd($request->all()); // Verifica la estructura exacta que estás recibiendo
-
+        // dd($request->all()); // Verifica la estructura exacta que estás recibiendo
         $receta = RecetaGeneral::create([
             'IdAtencion' => $request->IdAtencion,
             'FechaRegistro' => $request->Fecha
         ]);
-        // ---> 01
-
-
-        // Guardar los detalles de la receta
         foreach ($request->Detalles as $detalle) {
             $recetaDetalle = RecetaCabeceraUltima::create([
                 'IdRecetaGeneral' => $receta->IdRecetaGeneral,
                 'IdReceta' => $detalle['IdReceta'],
                 //   'DosisUnitaria' => $detalle['DosisUnitaria']
             ]);
-
-
             // Guardar los detalles de la dosis
             if (isset($detalle['Detalles'])) {
                 foreach ($detalle['Detalles'] as $dosis) {
 
- 
+
                     $recetaDetalleUltima = RecetaDetalleUltima::create([
                         'idRecetaDetalleUlima' => $recetaDetalle->id,
                         'DosisUnitaria' => array_sum($dosis['DosisUnitaria']),
@@ -92,33 +66,23 @@ class RecetaQuirurgicoController extends Controller
                         'IdRecetaCabeceraUltima' => $recetaDetalle->id
                     ]);
 
-                    // foreach ($dosis['DosisUnitaria'] as $key => $value) {
-    
-                    //     DetalleDosis::create([
-                    //         'IdDetalleDOsis' => $recetaDetalle->id,
-
-                    //             'Dosis' => $value,
-                    //             'IdItem' => $dosis['IdItem'],
-                    //     ]);
                     foreach ($dosis['DosisUnitaria'] as $key => $value) {
                         DetalleDosis::create([
                             'Dosis' => $value,
                             'IdItem' => $dosis['IdItem'],
-                            'idRecetaDetalleUlima' => $recetaDetalleUltima->id, // Asignar la clave foránea
-                            'FechaRegistro' => $request->Fecha,
-                            'Estado' => 1, // Asignar un estado por defecto si es necesario
-                            'IdVia' => $dosis['IdVia'] ?? null, // Asignar IdVia si está presente
+                            'idRecetaDetalleUlima' => $recetaDetalleUltima->id, 
+                            'HoraRegistro' => $dosis['HorasDosis'][$key] ?? null,
+                            'Estado' => 1, 
+                            'IdVia' => $dosis['IdVia'] ?? null,
                         ]);
                     }
-
-                     
                 }
             }
         }
-    
+
         return response()->json(['message' => 'Receta guardada con éxito'], 201);
     }
-    
+
 
     // public function update(RecetaFarmRequest $request, RecetaFarm $recetaFarm)
     // {
@@ -134,11 +98,13 @@ class RecetaQuirurgicoController extends Controller
     //     }
     // }
 
-    public function show(RecetaGeneral $recetaQuirurgico)
+    public function show(RecetaGeneral $recetaQuirurgico, Request $request)
     {
-         $recetaQuirurgico->load('CabecerasReceta.detalles.detallesDosis');
-    //DD("HOLA");
-       // dd($recetaQuirurgico->toArray()); // Verifica si "detallesDosis" aparece en la salida
+
+
+        $recetaQuirurgico->load('CabecerasReceta.detalles.detallesDosis');
+        //DD("HOLA");
+        // dd($recetaQuirurgico->toArray()); // Verifica si "detallesDosis" aparece en la salida
         return new RecetaGeneralResource($recetaQuirurgico);
     }
     // public function destroy(RecetaFarm $recetaFarm)

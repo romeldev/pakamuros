@@ -18,7 +18,7 @@ class CreateCqxRecetaCabeceraUltimaTable extends Migration
             $table->foreignId('IdReceta')->nullable();
             $table->foreignId('IdRecetaGeneral')->nullable();
             $table->dateTime('FechaRegistro')->nullable();
-            
+
 
         });
     }
@@ -30,6 +30,6 @@ class CreateCqxRecetaCabeceraUltimaTable extends Migration
      */
     public function down()
     {
-        Schema::dropIFfExists('cqx_RecetaCabeceraUltima');
+        Schema::dropIfExists('cqx_RecetaCabeceraUltima');
     }
 }

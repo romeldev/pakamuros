@@ -2,7 +2,7 @@
     <v-dialog
         v-model="dialog"
         scrollable
-        width="750"
+        width="800"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
@@ -58,7 +58,7 @@
                     </v-col>
                     <!-- Servicio solciitdado -->
                     
-                    <v-col cols="12" sm="12" md="12" v-if="$canItem('ProcesarSolicitud', 'Consultar')">
+                    <v-col cols="12" sm="8" md="8" v-if="$canItem('ProcesarSolicitud', 'Consultar')">
                         <v-autocomplete dense outlined
                             :items="meta.solicitudCE"
                             label="Solicitud a Realizar"
@@ -66,6 +66,7 @@
                             hide-details="auto"
                             item-text="text"
                             item-value="value"
+                            background-color="red lighten-5"
                             :loading="loadingMeta"
                             :error="form.errors.has('IdProcedimiento')"
                             :error-messages="form.errors.get('IdProcedimiento')"
@@ -73,9 +74,41 @@
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
+                    <!-- Correlativo -->
+                    <v-col cols="12" sm="4" md="4" v-if="$canItem('ProcesarSolicitud', 'Consultar')">
+                        <!-- <span>{{ baseCorrelativo }}</span> -->
+                        <v-text-field dense outlined
+                            label="Correlativo"
+                            :prefix="baseCorrelativo"
+                            v-model="numeroCorrelativo"
+                            hide-details="auto"
+                            background-color="red lighten-4"
+                            @input="correlativoCompleto"
+                            :error="form.errors.has('Correlativo')"
+                            :error-messages="form.errors.get('Correlativo')"
+                            :readonly="readonly || this.form.IdTipoSolicitud == null"
+                            @keypress="onlyNumber($event)"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="12" md="12" v-if="$canItem('ProcesarSolicitud', 'Consultar') && this.form.IdTipoSolicitud == 1">
+                        <v-autocomplete dense outlined
+                            :items="meta.biopsiapieza"
+                            label="Tipo Quirúrgica"
+                            v-model="form.IdBiopsiaPieza"
+                            hide-details="auto"
+                            item-text="text"
+                            item-value="value"
+                            background-color="red lighten-5"
+                            :loading="loadingMeta"
+                            :error="form.errors.has('IdBiopsiaPieza')"
+                            :error-messages="form.errors.get('IdBiopsiaPieza')"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                        ></v-autocomplete>
+                    </v-col>
                     <v-col cols="12">
                         <v-alert dense v-if="$canItem('ProcesarSolicitud', 'Consultar')" type="error" outlined class="mt-n2">
-                            'Solicitud a Realizar' SOLO REQUERIDO PARA ANATOMÍA PATOLÓGICA
+                            LOS CAMPOS SUPERIORES SON REQUERIDOS PARA ANATOMÍA PATOLÓGICA
                         </v-alert>
                     </v-col>
                     <template v-if="[1, 2, 3, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
@@ -149,6 +182,15 @@
 
 <!-- ----------------------------------------------------------------------------- -->
                     <template v-if="[4, 5].includes(this.form.IdTipoSolicitud)">
+                        <v-col cols="12">
+                                <v-textarea dense outlined rows="2" label="Datos de Muestra"
+                                    v-model="form.detalles.DatosMuestraCito" hide-details="auto"
+                                    :error="form.errors.has('detalles.DatosMuestraCito')" auto-grow
+                                    :error-messages="form.errors.get('detalles.DatosMuestraCito')"
+                                    :readonly="readonly"
+                                    :clearable="clearable"
+                                ></v-textarea>
+                        </v-col>
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
                                 label="Tiempo de Enfermedad"
@@ -371,7 +413,7 @@
             </v-card-text>
 
             <v-card-actions>
-                <div style="width: 150px;" class="mr-1">
+                <div style="width: 150px;" class="mr-1" v-if="this.Atencion.IdServicioIngreso != 324">
                     <v-select
                         v-model="form.Estado"
                         :items="estados"
@@ -382,10 +424,22 @@
                         outlined  dense hide-details
                     ></v-select>
                 </div>
-
                 <!-- item-text="text" -->
                         <!-- item-value="value" -->
                 <span><v-icon :color="iconColor">mdi-circle</v-icon></span>
+                <div style="width: 280px;" class="ml-1" v-if="this.Atencion.IdServicioIngreso == 324">
+                    <v-autocomplete dense outlined
+                        :items="meta.medicos"
+                        label="P. de la Salud Solicitante"
+                        v-model="form.IdUsuario"
+                        hide-details="auto"
+                        :loading="loadingMeta"
+                        :error="form.errors.has('IdUsuario')"
+                        :error-messages="form.errors.get('IdUsuario')"
+                        :clearable="action =='create'"
+                        :readonly="action !='create'"
+                    ></v-autocomplete>
+                </div>
                 <v-spacer></v-spacer>
                 <v-btn color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
                     Crear
@@ -427,14 +481,19 @@ export default {
             saving: false,
             puntoCarga: null, // Almacena el punto de carga seleccionado
             loading: false,
+            baseCorrelativo: '', // Almacena "25PQ", "24CG", etc.
+            numeroCorrelativo: "", // Solo el número (ej: "1")
             codigoBarras: '', // Almacena el código escaneado
             form: new Form({
                 IdSolicitud: null,
                 IdAtencion: this.IdAtencion || null,
+                IdServicioIngreso: this.Atencion.IdServicioIngreso || null,
                 IdUsuario: null,
                 CodigoMuestra: null,
+                Correlativo: null,
                 IdTipoSolicitud: null,
                 IdProcedimiento: null,
+                IdBiopsiaPieza: null,
                 Cantidad: null,
                 IdDiagnostico: null,
                 IdTipoExamen: null,
@@ -464,6 +523,7 @@ export default {
                 tipoExamenes: [],
                 diagnosticosList: [],
                 solicitudCE: [],
+                biopsiapieza: [],
             },
 
             paciente: {},
@@ -558,6 +618,13 @@ export default {
                 console.log('Datos del item antes de llenar el formulario:', itemTmp);
                 this.form.fill(itemTmp);
                 console.log('Formulario después de cargar los datos en open:', this.form);
+                // Procesar el correlativo si existe
+                if (itemTmp.Correlativo) {
+                    this.procesarCorrelativo(itemTmp.Correlativo);
+                } else {
+                    // Si no tiene correlativo, generamos el prefijo base
+                    this.actualizarPrefijoSegunTipo();
+                }
             } else {
                 if (item) {
                     this.form.IdPuntoCarga = item.value; // Asignar el IdPuntoCarga
@@ -565,12 +632,78 @@ export default {
                 }
                 this.form.IdAtencion = this.IdAtencion || null;
                 this.form.IdSolicitud = null;
+
+                this.actualizarPrefijoSegunTipo();
             }
         },
+        procesarCorrelativo(correlativoCompleto) {
+            if (!correlativoCompleto || correlativoCompleto.length < 3) {
+                this.baseCorrelativo = '';
+                this.numeroCorrelativo = '';
+                this.form.Correlativo = '';
+                return;
+            }
 
+            // Extraer los primeros 2 dígitos (año)
+            const año = correlativoCompleto.substring(0, 2);
+            const resto = correlativoCompleto.substring(2);
+            
+            // Prefijos conocidos ordenados de más largo a más corto
+            const prefijosConocidos = ['PQ', 'CG', 'C', 'E', 'B', 'RL'];
+            
+            let prefijoEncontrado = '';
+            let numero = '';
+            
+            // Buscar coincidencia con los prefijos conocidos
+            for (const prefijo of prefijosConocidos) {
+                if (resto.startsWith(prefijo)) {
+                    prefijoEncontrado = prefijo;
+                    numero = resto.substring(prefijo.length);
+                    break;
+                }
+            }
+            
+            // Si no encontramos prefijo conocido, asumimos que todo es número
+            if (!prefijoEncontrado) {
+                numero = resto;
+            }
+            
+            // Actualizar las variables reactivas
+            this.baseCorrelativo = año + prefijoEncontrado;
+            this.numeroCorrelativo = numero;
+            this.form.Correlativo = correlativoCompleto;
+            
+            console.log('Correlativo procesado:', {
+                original: correlativoCompleto,
+                año: año,
+                prefijo: prefijoEncontrado,
+                numero: numero,
+                baseCorrelativo: this.baseCorrelativo,
+                numeroCorrelativo: this.numeroCorrelativo
+            });
+        },
+        actualizarPrefijoSegunTipo() {
+            const prefijos = {
+                1: 'PQ',
+                2: 'CG',
+                3: 'C',
+                4: 'E',
+                5: 'B',
+                6: 'RL'
+            };
+            
+            const año = String(new Date().getFullYear()).slice(-2);
+            const prefijo = this.form.IdTipoSolicitud ? prefijos[this.form.IdTipoSolicitud] : '';
+            
+            this.baseCorrelativo = año + (prefijo || '');
+            this.numeroCorrelativo = '';
+            this.form.Correlativo = '';
+        },
         close() {
             this.form.clear()
             this.form.reset()
+            this.baseCorrelativo = '';
+            this.numeroCorrelativo = '';
             this.dialog = false
             this.$emit('cerrado');
         },
@@ -605,6 +738,25 @@ export default {
         removeDetalle(item) {
             this.form.detalles.Examenes = this.form.detalles.Examenes.filter(e => e.IdTipoExamen !== item.IdTipoExamen);
             this.$toast('warning', 'Examen eliminado')
+        },
+        correlativoCompleto() {
+            // Concatena automáticamente: baseCorrelativo + número
+            if (this.baseCorrelativo && this.numeroCorrelativo) {
+                this.form.Correlativo = this.baseCorrelativo + this.numeroCorrelativo;
+            } else {
+                this.form.Correlativo = "";
+            }
+        },
+        onlyNumber(event) {
+            const charCode = event.which ? event.which : event.keyCode;
+
+            // Permitir números (0-9) y guion (-)
+            if (
+                (charCode < 48 || charCode > 57) && // no es número
+                charCode !== 45 // no es guion (-)
+            ) {
+                event.preventDefault();
+            }
         },
         cambiarSoli() {
             // Verifica si el campo detalles existe antes de modificarlo
@@ -644,6 +796,13 @@ export default {
 
                 // Obtener los dos últimos dígitos del año
                 const año = String(fechaHora.getFullYear()).slice(-2); // Año (YY)
+
+                // 2. Actualizamos la variable baseCorrelativo (para el span)
+                this.baseCorrelativo = prefijo ? `${año}${prefijo}` : '';
+
+                // 3. Si hay un valor en el input, actualizamos form.Correlativo
+                this.numeroCorrelativo = "";
+                this.form.Correlativo = "";
 
                 // Formatear mes, día, hora, minutos y segundos
                 const mes = String(fechaHora.getMonth() + 1).padStart(2, '0'); // Mes (MM)

@@ -6,13 +6,15 @@
                     <FiliacionIngreso :atencion="atencion" />
                 </v-col>
                 <v-col cols="12">
-                    <FiliacionPaciente :atencion="atencion"/>
+                    <FiliacionPaciente :atencion="atencion" />
                 </v-col>
             </v-row>
         </v-col>
-        <v-col cols="12" sm="6">
-            <FiliacionProgramacion :programacion="programacion"/>
-        </v-col>
+         <v-col cols="12" sm="6">
+            <FiliacionProgramacion :atencion="atencion" :programacion="programacion"/>
+        </v-col> 
+    
+        
     </v-row>
 </template>
 
@@ -35,7 +37,10 @@ export default {
             atencion: state => state.cqx.atencion.data,
             programacion: state => state.cqx.atencion.programacion,
         })
-    }
+    },
+    
+    
+
 }
 </script>
 

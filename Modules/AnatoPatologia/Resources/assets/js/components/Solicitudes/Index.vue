@@ -59,7 +59,7 @@ export default {
                     if (solicitud) {
                         console.log('Datos de la solicitud obtenidos:', solicitud);
                         this.$refs.ResourceForm.open({
-                            action: 'show',
+                            action: 'edit',
                             item: solicitud // Asegurar que no incluya un nivel extra de "data"
                         });
                     } else {

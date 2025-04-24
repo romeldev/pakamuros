@@ -155,31 +155,34 @@
                     v-if="action === 'delete'"
                     :disabled="loading"
                 >Eliminar</v-btn>
+
                 <v-btn color="success"
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action === 'edit'"
                     :disabled="loading"
                 >Actualizar</v-btn>
+
                 <v-btn color="primary"
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action === 'create'"
                     :disabled="loading"
                 >Guardar</v-btn>
-                <v-btn color="primary"
-                    @click="deleteActividades()"
+
+                <v-btn color="error"
+                    @click="deleteSend()"
                     :loading="saving"
-                    v-if="action === 'delete-actividad'"
+                    v-if="action === 'delete-send'"
                     :disabled="loading"
-                >Eliminar actividades enviadas a HISMINSA</v-btn>
-    
-                <v-chip label dark
-                    color="#00609A"
-                    v-if="action === 'preview'"
-                >
-                    Solo vista previa
-                </v-chip>
+                >Eliminar envío a HISMINSA</v-btn>
+
+                <!--v-btn color="primary"
+                    @click="deleteSend()"
+                    :loading="saving"
+                    v-if="action === 'update-send'"
+                    :disabled="loading"
+                >Modificar envío a HISMINSA</v-btn-->
             </v-card-actions>
         </v-card>
 
@@ -471,8 +474,27 @@ export default {
             }
         },
 
-        deleteActividades(){ // por construir
-
+        async deleteSend(){
+            try {
+                this.loading = true
+                this.loadingMeta = true
+                const params = {
+                    Id: this.form.Id,
+                    IdCitaMinsa: this.form.IdCitaMinsa,
+                }
+                const {data} = await axios.post(`/his/HISMINSA/delete`, params)
+                if(data.codigo == '0000' && data.mensaje==''){
+                    this.$toast("success", 'Envío eliminado exitosamente, cita generada:'+data.idCita);
+                    this.$emit('submited', {action: 'edit', item: data.His })
+                    this.close()
+                }else this.$toast("info", data.mensaje);
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos meta')
+            } finally {
+                this.loadingMeta = false
+                this.loading = false
+            }
         },
 
         errorTab(validationErrors){

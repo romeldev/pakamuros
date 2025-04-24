@@ -40,6 +40,15 @@ class AtencionDiagnosticoResource extends JsonResource
 
             'SubClasificacionDx' => $this->SubClasificacionDx->Descripcion,
             'OrdenDx' => $this->OrdenDx->Descripcion,
+
+            'LabNumeric' => $this->getValorNumeric(1),
+            'Lab2Numeric' => $this->getValorNumeric(2),
+            'Lab3Numeric' => $this->getValorNumeric(3),
         ];
+    }
+
+    private function getValorNumeric($num){
+        $array = explode(';', $this->ValorNumericoLabs);
+        return $array[$num-1] ?? null;
     }
 }

@@ -31,26 +31,46 @@
                     ></v-text-field>
                 </v-col>
 
-                <!-- password -->
                 <v-col cols="12" sm="6" md="6">
                     <v-text-field dense outlined
-                        label="Actualizar Paquete"
-                        v-model="form.ActualizarPaquete"
+                        label="Registrar Atención"
+                        v-model="form.RegistrarAtencion"
                         hide-details="auto"
-                        :error="form.errors.has('ActualizarPaquete')"
-                        :error-messages="form.errors.get('ActualizarPaquete')"
+                        :error="form.errors.has('RegistrarAtencion')"
+                        :error-messages="form.errors.get('RegistrarAtencion')"
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
 
-                <!-- ip -->
                 <v-col cols="12" sm="6" md="6">
                     <v-text-field dense outlined
-                        label="Eliminar Diagnóstico"
-                        v-model="form.EliminarDx"
+                        label="Eliminar Atención"
+                        v-model="form.EliminarAtencion"
                         hide-details="auto"
-                        :error="form.errors.has('EliminarDx')"
-                        :error-messages="form.errors.get('EliminarDx')"
+                        :error="form.errors.has('EliminarAtencion')"
+                        :error-messages="form.errors.get('EliminarAtencion')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+
+                <v-col cols="12" sm="6" md="6">
+                    <v-text-field dense outlined
+                        label="Username"
+                        v-model="form.Username"
+                        hide-details="auto"
+                        :error="form.errors.has('Username')"
+                        :error-messages="form.errors.get('Username')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+
+                <v-col cols="12" sm="6" md="6">
+                    <v-text-field dense outlined
+                        label="Ip Client"
+                        v-model="form.IpClient"
+                        hide-details="auto"
+                        :error="form.errors.has('IpClient')"
+                        :error-messages="form.errors.get('IpClient')"
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
@@ -84,8 +104,10 @@ export default {
             form: new Form({
                 ListarPeriodos: null,
                 ConsultarPeriodo: null,
-                ActualizarPaquete: null,
-                EliminarDx: null,
+                RegistrarAtencion: null,
+                EliminarAtencion: null,
+                Username: null,
+                IpClient: null,
             })
         }
     },

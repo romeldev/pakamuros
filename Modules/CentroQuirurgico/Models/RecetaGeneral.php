@@ -3,11 +3,14 @@
 namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
-use App\SIGH\Models\Emergencia\RelacionAgresorVictima;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
-use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
 use Awobaz\Compoships\Compoships;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Modules\CentroQuirurgico\Models\Programacion;
+use App\SIGH\Models\Emergencia\RelacionAgresorVictima;
+use Modules\CentroQuirurgico\Models\RecetaDetalleUltima;
+use Modules\CentroQuirurgico\Models\RecetaCabeceraUltima;
 
 class RecetaGeneral extends ModelBase {
 
