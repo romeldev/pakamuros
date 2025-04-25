@@ -6,8 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Interconsulta</title>
 
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-    {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
+    {!! cssInLine('css/oficio.css') !!}
 
     <style>
         .firma {

@@ -35,6 +35,7 @@ use Faker\Factory as Faker;
 use Modules\Firma\Models\Firma;
 use Modules\Firma\Services\FirmaPeruService;
 use Modules\Log\Events\NewExternalRequestApi;
+use Modules\Log\Services\ServiceNotifier;
 use Modules\Log\Services\UpdateReniecService;
 use Modules\Reporte\Models\ReporteRecetaFarmacia;
 
@@ -63,68 +64,8 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $serviceName = 'reniec';
-        // $counter = collectorRegistry()->getOrRegisterCounter(
-        //     'external',
-        //     'service_errors_total',
-        //     'Errores en servicios externos',
-        //     ['service']
-        // );
-        // $counter->inc([$serviceName]);
-
-        // dd('falla reniec registrada');
-
-        $duration = 0.1234;
-        $method = 'GET';
-        $route = '/api/v1/atencion';
-        $status = 200;
-        $normalizedRoute = preg_replace('/\{[^}]+\}/', '{id}', $route);
-
-
-        // Histograma de duración
-        $histogram = collectorRegistry()->getOrRegisterHistogram(
-            'http',
-            'request_duration_seconds',
-            'Duración de la solicitud HTTP en segundos',
-            ['method', 'route', 'status'],
-            [0.1, 0.25, 0.5, 1, 1.5, 2, 3, 5, 10] // buckets (sistemas pesados)
-            // [0.005, 0.01, 0.025, 0.05, 0.1, 0.3, 0.5, 1, 2.5, 5] // buckets
-        );
-        $histogram->observe($duration, [$method, $normalizedRoute, (string) $status]);
-
-        dd('histoograma registrado');
-
-
-
-        // curl -X POST "https://api.telegram.org/bot<YOUR_BOT_TOKEN>/sendMessage" \
-        // -H "Content-Type: application/json" \
-        // -d '{
-        //     "chat_id": "-1002429763824",
-        //     "text": "🚨 *Prueba de alerta Telegram desde Prometheus* 🚨",
-        //     "parse_mode": "Markdown"
-        // }'
-
-        // $botToken = '7912837483:AAFgATWskG10DlihWXjSHcAnUOpbjL1usq0';
-        // $chatId = "-1002429763824";
-        // $message = "🚨 *Prueba de alerta Telegram desde Prometheus* 🚨";
-        // $url = "https://api.telegram.org/bot{$botToken}/sendMessage";
-
-        // $data = [
-        //     'chat_id' => $chatId,
-        //     'text' => $message,
-        //     'parse_mode' => 'Markdown'
-        // ];
-
-        // $response = \Http::post($url, $data);
-        // if ($response->successful()) {
-        //     return response()->json(['status' => 'success', 'message' => 'Mensaje enviado correctamente']);
-        // } else {
-        //     return response()->json(['status' => 'error', 'message' => 'Error al enviar el mensaje']);
-        // }
-
-
-
-
+        $serviceNotifier = new ServiceNotifier('DEVELOPER');
+        $serviceNotifier->notifyError(" mensaje de prueba DT:" . now()->format('U'));
     }
 
     public function atencionesParaContrareferencias()
