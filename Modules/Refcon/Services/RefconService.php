@@ -9,27 +9,43 @@ class RefconService implements RefconServiceInterface
 {
     protected $real;
 
-    private $ipcliente = '190.119.93.164';
-    private $username = 'USR_00004210';
-    private $password = 'demo@2025@';
+    private $ipcliente;
+    private $username;
+    private $password;
+    private $url;
 
-    private $urlContra = 'https://pidesalud.minsa.gob.pe/mcs-sihce-refcon/refcon/integracion/v1.0/contrareferencia/saveContrareferencia';   // PROD
-    // private $urlContra =                     'https://dservicios.minsa.gob.pe/mcs-servicios-refcon/servicio/v1.0.0/saveContrareferencia'; // DEMO
+    //private $urlContra = 'https://pidesalud.minsa.gob.pe/mcs-sihce-refcon/refcon/integracion/v1.0/contrareferencia/saveContrareferencia';   // PROD
+    //private $urlContra =                     'https://dservicios.minsa.gob.pe/mcs-servicios-refcon/servicio/v1.0.0/saveContrareferencia'; // DEMO    
 
     public function __construct($real=true)
     {
         $this->real = $real;
+        $this->ipcliente = param('REFCON.IP_CLIENT');
+        $this->username = param('REFCON.USERNAME');
+        $this->password = param('REFCON.PASSWORD');
+        $this->url = param('REFCON.URL_INTEGRA');
 
         if(!$this->real) $this->configFakeServices();
     }
 
 
 	public function saveContrareferencia($data): array
-	{
-        $res = $this->http('post', $this->urlContra, $data);
+	{   
+        $slug = 'servicio/v1.0.0/saveContrareferencia';
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, $data);
       
         return $res;
 	}
+
+    public function consultaReferencia($data)
+    {
+        $slug = 'servicio/v1.0.0/consultaReferencia';
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, $data);
+        
+        return $res;
+    }
 
     public function http($method, $url, $payload)
     {
@@ -84,7 +100,6 @@ class RefconService implements RefconServiceInterface
 
         return compact('success', 'message', 'data');
     }
-
 
 
     public function  configFakeServices()

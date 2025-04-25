@@ -109,6 +109,7 @@ class ContrareferenciaController extends Controller
         DB::beginTransaction();
         try {
             $send = $contrareferencia->enviar();
+            //dd($send);
             $data = [
                 'send' => $send,
                 'contrareferencia' => new AtencionContrareferenciaResource($contrareferencia),
