@@ -23,7 +23,7 @@ class MetricsController extends Controller
         $registry = new CollectorRegistry(new SQLServerAdapter());
 
         // oficial samples
-        $counter = $registry->getOrRegisterCounter('test', 'some_counter', 'it increases', ['type']);
+        $counter = $registry->getOrRegisterCounter('sis', 'ws', '', ['type']);
         $counter->incBy(3, ['blue']);
 
         $gauge = $registry->getOrRegisterGauge('test', 'some_gauge', 'it sets', ['type']);

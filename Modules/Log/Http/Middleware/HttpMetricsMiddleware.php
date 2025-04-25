@@ -12,7 +12,11 @@ class HttpMetricsMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
+        $start = microtime(true);
+
         $response = $next($request);
+
+        $duration = microtime(true) - $start;
 
         $status = $response->getStatusCode();
         $method = $request->getMethod();
@@ -35,6 +39,17 @@ class HttpMetricsMiddleware
             $normalizedRoute,
             (string) $status
         ]);
+
+
+        // Histograma de duración
+        $histogram = collectorRegistry()->getOrRegisterHistogram(
+            'http',
+            'request_duration_seconds',
+            'Duración de la solicitud HTTP en segundos',
+            ['method', 'route', 'status'],
+            [0.1, 0.25, 0.5, 1, 1.5, 2, 3, 5, 10]  // buckets
+        );
+        $histogram->observe($duration, [$method, $normalizedRoute, (string) $status]);
 
         return $response;
     }
