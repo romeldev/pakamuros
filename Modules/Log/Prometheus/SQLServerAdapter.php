@@ -135,7 +135,54 @@ class SQLServerAdapter implements Adapter
 
     public function updateHistogram(array $data): void
     {
-        // Implementación opcional si planeas usar histogramas
+        $labelsArray = array_combine($data['labelNames'], $data['labelValues']);
+        $labelsJson = json_encode($labelsArray);
+        $labelsHash = hash('sha256', $labelsJson);
+        $baseName = $data['name'];
+        $observedValue = $data['value'];
+        $buckets = $data['buckets'] ?? [];
+
+        // 1. Actualizar todos los buckets <= value
+        foreach ($buckets as $bucket) {
+            if ($observedValue <= $bucket) {
+                $bucketLabels = array_merge($labelsArray, ['le' => (string)$bucket]);
+                $this->updateMetric([
+                    'name' => $baseName . '_bucket',
+                    'labelNames' => array_keys($bucketLabels),
+                    'labelValues' => array_values($bucketLabels),
+                    'value' => 1,
+                    'type' => 'histogram',
+                ], true);
+            }
+        }
+
+        // 2. Siempre actualizar bucket +Inf
+        $infLabels = array_merge($labelsArray, ['le' => '+Inf']);
+        $this->updateMetric([
+            'name' => $baseName . '_bucket',
+            'labelNames' => array_keys($infLabels),
+            'labelValues' => array_values($infLabels),
+            'value' => 1,
+            'type' => 'histogram',
+        ], true);
+
+        // 3. Actualizar _count
+        $this->updateMetric([
+            'name' => $baseName . '_count',
+            'labelNames' => array_keys($labelsArray),
+            'labelValues' => array_values($labelsArray),
+            'value' => 1,
+            'type' => 'histogram',
+        ], true);
+
+        // 4. Actualizar _sum
+        $this->updateMetric([
+            'name' => $baseName . '_sum',
+            'labelNames' => array_keys($labelsArray),
+            'labelValues' => array_values($labelsArray),
+            'value' => $observedValue,
+            'type' => 'histogram',
+        ], true);
     }
 
     public function wipeStorage(): void
