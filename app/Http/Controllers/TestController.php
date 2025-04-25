@@ -35,6 +35,7 @@ use Faker\Factory as Faker;
 use Modules\Firma\Models\Firma;
 use Modules\Firma\Services\FirmaPeruService;
 use Modules\Log\Events\NewExternalRequestApi;
+use Modules\Log\Services\ServiceNotifier;
 use Modules\Log\Services\UpdateReniecService;
 use Modules\Reporte\Models\ReporteRecetaFarmacia;
 
@@ -63,6 +64,14 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+        $serviceNotifier = new ServiceNotifier('reniec');
+        $serviceNotifier->notifyError('Sin respuesta');
+        // $serviceNotifier->notifyRecovery();
+
+
+        dd('noticado');
+
+
         // $serviceName = 'reniec';
         // $counter = collectorRegistry()->getOrRegisterCounter(
         //     'external',
