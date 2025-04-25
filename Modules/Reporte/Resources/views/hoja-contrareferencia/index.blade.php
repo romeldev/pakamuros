@@ -7,7 +7,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>CONTRAREFERENCIA</title>
 
-    <link rel="stylesheet" href="{{ asset('build/css/refcon.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('build/css/refcon.css') }}"> --}}
+    {!! cssInLine('build/css/refcon.css') !!}
 </head>
 
 <body>

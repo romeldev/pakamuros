@@ -2,9 +2,11 @@
 
 namespace Modules\BancoSangre\Http\Controllers\Seleccion;
 
+use App\Exports\BancoSangreSeleccionDonanteExport;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
 use Modules\BancoSangre\Events\SolicitudDonacionEvent;
 use Modules\BancoSangre\Http\Requests\SolicitudReq;
 use Modules\BancoSangre\Http\Resources\Seleccion\BSSolicitudListResource;
@@ -98,18 +100,42 @@ class SeleccionController extends Controller
     }
 
     private function getRecords($request)
-    {
-        $query = Solicitud::with(['estadoExamenFisico', 'preCalificacion'])
-            ->orderBy("fechaSolicitud", "DESC")
-            ->orderBy("horaSolicitud", "DESC");
-        isset($request->fechaInicio) && $query->whereDate('fechaSolicitud', '>=', $request->fechaInicio);
-        isset($request->fechaFin) && $query->whereDate('fechaSolicitud', '<=', $request->fechaFin);
-        isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {
-            $q->where('NroHistoriaClinica', $request->hc);
-        });
-        isset($request->nroDocumento) && $query->whereHas('postulante', function ($q) use ($request) {
-            $q->where('NroDocumento', $request->nroDocumento);
-        });
+    {   
+        $model = $request->TipoBusqueda == 'Paciente' ? 'paciente' : 'postulante';
+
+        $query = Solicitud::with(['estadoExamenFisico', 'preCalificacion', 'paciente', 'postulante'])
+                ->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request, $model) {
+                    $query->whereHas($model, function ($query) use ($request) {
+                        $query->where('NroDocumento', $request->BuscarTexto);
+                    });
+                })
+                ->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request, $model) {
+                    $query->whereHas($model, function ($query) use ($request, $model) {
+                        $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
+                        if($model == 'postulante')
+                            $query->whereRaw("CONCAT(bs_postulantes.ApellidoPaterno, bs_postulantes.ApellidoMaterno, bs_postulantes.Nombres) like '%$ApellidosNombres%'");
+                        else
+                        $query->whereRaw("CONCAT(pacientes.ApellidoPaterno, pacientes.ApellidoMaterno, pacientes.PrimerNombre) like '%$ApellidosNombres%'");
+                    });
+                })
+                ->when($request->fechaInicio, function($query, $value){
+                    $query->whereDate('fechaSolicitud','>=', $value);
+                })
+                ->when($request->fechaFin, function($query, $value){
+                    $query->whereDate('fechaSolicitud', '<=', $value);
+                })
+                ->orderBy("fechaSolicitud", "DESC")
+                ->orderBy("horaSolicitud", "DESC");
         return $query;
+    }
+
+    public function exportExcel(Request $request){
+
+        $records = $this->getRecords($request)->get();
+        $view =  view('bancosangre::reports.reportSeleccionDonanteExcel', ['Solicitudes' => $records, 
+                                                                        'FechaInicio'=> $request->fechaInicio, 
+                                                                        'FechaFin'=> $request->fechaFin]);
+        return Excel::download(new BancoSangreSeleccionDonanteExport ($view), 'SeleccionDonantes.xlsx');
+
     }
 }
