@@ -173,6 +173,10 @@ export default {
                 study.busy = false;
             }
         },
+        openReport(file) {
+            let url = "/imagenologia/common?service=showReport&hash=" + file;
+            window.open(url, '_blank');
+        },
         openImages() {
             let hash = this.studies_select.map((item) => item.hash);
             console.log(hash);
