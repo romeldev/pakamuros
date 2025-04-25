@@ -109,7 +109,7 @@ class ConsultaSis {
                 <soap:Body>
                     <ConsultarAfiliadoFuaE xmlns="http://sis.gob.pe/">
                         <intOpcion>'.$opcion.'</intOpcion>
-                        <strAutorizacion>'.$session.'x</strAutorizacion>
+                        <strAutorizacion>'.$session.'</strAutorizacion>
                         <strDni>'.$this->dni.'</strDni>
                         <strTipoDocumento>'.$tipoDocumento.'</strTipoDocumento>
                         <strNroDocumento>'.$nroDocumento.'</strNroDocumento>
