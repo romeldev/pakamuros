@@ -109,7 +109,7 @@ class ConsultaSis {
                 <soap:Body>
                     <ConsultarAfiliadoFuaE xmlns="http://sis.gob.pe/">
                         <intOpcion>'.$opcion.'</intOpcion>
-                        <strAutorizacion>'.$session.'</strAutorizacion>
+                        <strAutorizacion>'.$session.'x</strAutorizacion>
                         <strDni>'.$this->dni.'</strDni>
                         <strTipoDocumento>'.$tipoDocumento.'</strTipoDocumento>
                         <strNroDocumento>'.$nroDocumento.'</strNroDocumento>
@@ -131,6 +131,7 @@ class ConsultaSis {
             $response = $this->fetch($this->url, $body, $headers);
             $httpCode = $response['status'];
 
+
             Auditoria::AgregarV(auth()->id(), Auditoria::CONSULTAR, 2, 'CONSULTA_SIS', NULL, deviceName(), $nroDocumento);
 
             if($httpCode===200){
@@ -140,8 +141,8 @@ class ConsultaSis {
 
                 $data = (array) $xml->Body->ConsultarAfiliadoFuaEResponse->ConsultarAfiliadoFuaEResult?? null;
 
-                $dataCode = $data['IdError'];
-                $dataResult = $data['Resultado'];
+                $dataCode = $data['IdError'] ?? '-1';
+                $dataResult = $data['Resultado'] ?? 'SIN DATOS';
 
                 if($dataCode==='0') {
                     $res['success'] = true;
