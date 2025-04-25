@@ -185,7 +185,8 @@ class ConsultaSis {
                 $serviceNotifier->notifyError("sin respuesta (HTTP_CODE: {$httpCode})");
             }
         } catch (\Exception $e) {
-            $serviceNotifier->notifyError("sin respuesta (CODE: {$e->getCode()})");
+            // $serviceNotifier->notifyError("sin respuesta (CODE: {$e->getCode()})");
+            $serviceNotifier->notifyError(substr($e->getMessage(), 0, 255));
 
             return [
                 'success' => false,
