@@ -55,12 +55,12 @@ class RefconServiceImpl
                 'code' => $res['codigo'],
                 'message' => $res['mensaje'],
                 //'data' => $success ? $this->collectionConsultas($res['datos']['datos']) : $res['datos'],
-                'data' => $success ? $this->collectionConsultas($res['datos']) : $res['datos'],
-                /*'paginate' =>[
+                'data' => $success ? $this->collectionConsultas($res['datos']['datos'] ?? $res['datos']) : $res['datos']['datos'] ?? $res['datos'] ,
+                'paginate' =>[
                     "paginas" => $res['datos']["paginas"] ?? 1,
                     "porPagina" => $res['datos']["porPagina"] ?? 3,
                     "total" => $res['datos']["total"] ?? null,
-                ]*/
+                ]
             ];
 
         } catch (\Exception $e) {
@@ -76,11 +76,11 @@ class RefconServiceImpl
 
 
     public function collectionConsultas($data)
-	{
+	{//dd($data);
 		$consultas = new Collection();
-		foreach ($data as $item) {
+		foreach ($data as $item) {//dd($item);
 			//$consulta = ConsultaRefcon::fillFromApi($item['data']);
-            $consulta = ConsultaRefcon::fillFromApi($item);
+            $consulta = ConsultaRefcon::fillFromApi($item['data'] ?? $item);
 			$consultas->push($consulta);
 		}
 		return $consultas;
