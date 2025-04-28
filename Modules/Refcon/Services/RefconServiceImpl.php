@@ -35,7 +35,7 @@ class RefconServiceImpl
         
     }
 
-	public function consultaReferencia($codEstab, $tipoDocumento, $nroDocumento, $pagina, $limite)
+	public function consultaReferencia($codEstab, $tipoDocumento, $nroDocumento, $pagina=1, $limite=100)
 	{   
         try {
 

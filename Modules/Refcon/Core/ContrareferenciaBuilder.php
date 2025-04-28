@@ -18,6 +18,7 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Refcon\Models\Maestro\TipoAtencion;
 use Modules\Refcon\Models\Maestro\TipoEnvio;
 use Modules\Refcon\Models\Maestro\TipoRegistro;
+use Modules\Refcon\Services\RefconServiceImpl;
 
 class ContrareferenciaBuilder
 {
@@ -210,7 +211,7 @@ class ContrareferenciaBuilder
         $NroDocumento = $this->atencion->Paciente->NroDocumento;
         $IdTipoDocumento = $this->atencion->Paciente->DocIdentidad->CodigoRefcon;
 
-        $consultaReferencias = (new ServicioRefcon())->consultaReferenciaPaciente($CodigoEstab, $IdTipoDocumento, $NroDocumento);
+        $consultaReferencias = (new RefconServiceImpl())->consultaReferencia($CodigoEstab, $IdTipoDocumento, $NroDocumento);
         $referenciasOrigen = collect($consultaReferencias['data']?? []);
 
 
