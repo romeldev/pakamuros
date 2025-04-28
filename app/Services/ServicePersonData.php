@@ -17,7 +17,7 @@ class ServicePersonData
         $client = new Client(['base_uri' => $url, 'verify' => false]);
         $parameters = [
             'http_errors' => false,
-            'connect_timeout' => 5,
+            'connect_timeout' => 15,
             'headers' => [
                 'Authorization' => 'Bearer ' . $token,
                 'Accept' => 'application/json',

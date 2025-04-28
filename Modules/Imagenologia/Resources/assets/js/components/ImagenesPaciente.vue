@@ -95,7 +95,7 @@ export default {
         items: new Array(),
         host: null,
         form: new Form({
-            IdPaciente: null,
+            patient_id: null,
             Nombre: null,
         }),
         studies_select: [],
@@ -120,7 +120,7 @@ export default {
         },
         async open(nombre = null) {
             this.dialog = true;
-            this.form.IdPaciente = this.DocPaciente;
+            this.form.patient_id = this.DocPaciente;
             this.form.Nombre = nombre;
             this.fetchMeta();
         },
@@ -133,7 +133,7 @@ export default {
                 this.form.busy = true;
                 let params = {};
                 params.service = "getEstudiosRealizados";
-                params.params = { IdPaciente: this.form.IdPaciente };
+                params.params = { patient_id: this.form.patient_id };
                 params.params.Nombre = this.form.Nombre;
                 let { data } = await this.$fetchCommon('/imagenologia/common', params);
                 this.items = data.data;

@@ -20,6 +20,14 @@ use Illuminate\Support\Facades\Storage;
 use Jenssegers\Agent\Agent;
 
 
+
+if (!function_exists('CollectorRegistry')) {
+    function collectorRegistry(): \Prometheus\CollectorRegistry
+    {
+        return new \Prometheus\CollectorRegistry(new \Modules\Log\Prometheus\SQLServerAdapter());
+    }
+}
+
 if (!function_exists('path')) {
     function path(...$params)
     {

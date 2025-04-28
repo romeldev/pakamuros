@@ -1,7 +1,7 @@
 <template>
     <VSelectPaginate v-model="valueCmp" :top="top" :add-params="addParams" item-value="product_view"
-        :readonly="readonly" :outlined="outlined" @click:item="$emit('click:item', $event)" ref="menu"
-        @click:clear="$emit('click:clear')" api="/common" :search="search" service="vSelectServicios"
+        :itemTextFn="itemTextFn" :readonly="readonly" :outlined="outlined" @click:item="$emit('click:item', $event)"
+        ref="menu" @click:clear="$emit('click:clear')" api="/common" :search="search" service="vSelectServicios"
         :error-messages="errorMessages" :background-color="backgroundColor">
         <template #prepend v-if="create">
             <v-tooltip bottom>
@@ -27,6 +27,7 @@ export default {
     model: { prop: "value", event: "input" },
     props: {
         value: { type: String, default: null },
+        itemTextFn: { type: Function },
         top: { type: Boolean, default: false },
         outlined: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },

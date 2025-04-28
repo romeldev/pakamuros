@@ -21,7 +21,7 @@
                     </tr>
 
                     <tr>
-                        <th>Fuente Financiamiento</th>
+                        <th>Financiamiento</th>
                         <td>
                             {{ atencion.FuenteFinanciamiento }}
                             <span

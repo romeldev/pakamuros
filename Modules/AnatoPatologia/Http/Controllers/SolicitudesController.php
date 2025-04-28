@@ -95,6 +95,7 @@ class SolicitudesController extends Controller
                 $detalleCitologia->TiempoEnf = $detalles['TiempoEnf'] ?? null;
                 $detalleCitologia->SintPrincipal = $detalles['SintPrincipal'] ?? null;
                 $detalleCitologia->RelatoEnf = $detalles['RelatoEnf'] ?? null;
+                $detalleCitologia->DatosMuestraCito = $detalles['DatosMuestraCito'] ?? null;
                 $detalleCitologia->save();
 
                 // 4️⃣ Guardar los exámenes asociados en `ExamenesCitologia`
@@ -184,6 +185,7 @@ class SolicitudesController extends Controller
                     $detalleCitologia->TiempoEnf = $detalles['TiempoEnf'] ?? null;
                     $detalleCitologia->SintPrincipal = $detalles['SintPrincipal'] ?? null;
                     $detalleCitologia->RelatoEnf = $detalles['RelatoEnf'] ?? null;
+                    $detalleCitologia->DatosMuestraCito = $detalles['DatosMuestraCito'] ?? null;
                     $detalleCitologia->save();
 
                     // Sincronizar exámenes
