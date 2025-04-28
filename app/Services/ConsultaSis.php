@@ -131,6 +131,7 @@ class ConsultaSis {
             $response = $this->fetch($this->url, $body, $headers);
             $httpCode = $response['status'];
 
+
             Auditoria::AgregarV(auth()->id(), Auditoria::CONSULTAR, 2, 'CONSULTA_SIS', NULL, deviceName(), $nroDocumento);
 
             if($httpCode===200){
@@ -140,8 +141,8 @@ class ConsultaSis {
 
                 $data = (array) $xml->Body->ConsultarAfiliadoFuaEResponse->ConsultarAfiliadoFuaEResult?? null;
 
-                $dataCode = $data['IdError'];
-                $dataResult = $data['Resultado'];
+                $dataCode = $data['IdError'] ?? '-1';
+                $dataResult = $data['Resultado'] ?? 'SIN DATOS';
 
                 if($dataCode==='0') {
                     $res['success'] = true;
@@ -185,7 +186,8 @@ class ConsultaSis {
                 $serviceNotifier->notifyError("sin respuesta (HTTP_CODE: {$httpCode})");
             }
         } catch (\Exception $e) {
-            $serviceNotifier->notifyError("sin respuesta (CODE: {$e->getCode()})");
+            // $serviceNotifier->notifyError("sin respuesta (CODE: {$e->getCode()})");
+            $serviceNotifier->notifyError(substr($e->getMessage(), 0, 255));
 
             return [
                 'success' => false,
