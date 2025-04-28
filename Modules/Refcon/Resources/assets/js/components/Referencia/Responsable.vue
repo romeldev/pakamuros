@@ -6,10 +6,10 @@
             <v-select dense outlined
                 :items="_tiposDocumento"
                 label="Tipo"
-                v-model="form[formKey].IdTipoDocumento"
+                v-model="form[formKey].CodigoDocumento"
                 hide-details="auto"
-                :error="form.errors.has(`${formKey}.IdTipoDocumento`)"
-                :error-messages="form.errors.get(`${formKey}.IdTipoDocumento`)"
+                :error="form.errors.has(`${formKey}.CodigoDocumento`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoDocumento`)"
             ></v-select>
         </v-col>
         <!-- ResponsableReferencia.NroDocumento -->
@@ -42,10 +42,10 @@
             <v-autocomplete dense outlined clearable
                 :items="meta.profesiones"
                 label="Profesion"
-                v-model="form[formKey].IdProfesion"
+                v-model="form[formKey].CodigoProfesion"
                 hide-details="auto"
-                :error="form.errors.has(`${formKey}.IdProfesion`)"
-                :error-messages="form.errors.get(`${formKey}.IdProfesion`)"
+                :error="form.errors.has(`${formKey}.CodigoProfesion`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoProfesion`)"
                 @change="changeProfesion"
             ></v-autocomplete>
         </v-col>
@@ -53,11 +53,11 @@
         <v-col cols="12">
             <v-select dense outlined
                 :items="meta.colegios"
-                :label="`Colegio ${form[formKey].IdColegio||''}`"
-                v-model="form[formKey].IdColegio"
+                :label="`Colegio ${form[formKey].CodigoColegio||''}`"
+                v-model="form[formKey].CodigoColegio"
                 hide-details="auto"
-                :error="form.errors.has(`${formKey}.IdColegio`)"
-                :error-messages="form.errors.get(`${formKey}.IdColegio`)"
+                :error="form.errors.has(`${formKey}.CodigoColegio`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoColegio`)"
             ></v-select>
         </v-col>
         <!-- IdTipoSexo -->
@@ -65,10 +65,10 @@
             <v-select dense outlined
                 :items="meta.tiposSexo"
                 label="Sexo"
-                v-model="form[formKey].IdTipoSexo"
+                v-model="form[formKey].CodigoSexo"
                 hide-details="auto"
-                :error="form.errors.has(`${formKey}.IdTipoSexo`)"
-                :error-messages="form.errors.get(`${formKey}.IdTipoSexo`)"
+                :error="form.errors.has(`${formKey}.CodigoSexo`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoSexo`)"
             ></v-select>
         </v-col>
         <!-- FechaNacimiento -->

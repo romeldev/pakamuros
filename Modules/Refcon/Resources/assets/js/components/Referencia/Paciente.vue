@@ -12,10 +12,10 @@
                     <v-select dense outlined
                         :items="_tiposDocumento"
                         label="Documento"
-                        v-model="form.Paciente.IdTipoDocumento"
+                        v-model="form.Paciente.CodigoDocumento"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.IdTipoDocumento')"
-                        :error-messages="form.errors.get('Paciente.IdTipoDocumento')"
+                        :error="form.errors.has('Paciente.CodigoDocumento')"
+                        :error-messages="form.errors.get('Paciente.CodigoDocumento')"
                     ></v-select>
                 </v-col>
                 <!-- Paciente.NroDocumento -->

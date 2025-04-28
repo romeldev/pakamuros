@@ -196,7 +196,7 @@ export default {
 
                 Paciente: {
                     IdPaciente: null,
-                    IdTipoDocumento: 1,
+                    CodigoDocumento: 1,
                     NroDocumento: null,
                     NroHistoria: null,
                     ApellidoMaterno: null,
@@ -229,6 +229,10 @@ export default {
                     Presion: null,
                     FrecuenciaCardiaca: null,
                     FrecuenciaRespiratoria: null,
+
+                    CodigoFinanciador: null,
+                    NroSeguro: null,
+                    FechaVenceSeguro: null,
                 },
 
                 Diagnosticos: [],
@@ -262,7 +266,7 @@ export default {
                 DescServicioDestino: null,
 
                 ResponsableReferencia: {
-                    IdTipoDocumento: 1,
+                    CodigoDocumento: 1,
                     NroDocumento: null,
                     ApellidoPaterno: null,
                     ApellidoMaterno: null,
@@ -275,7 +279,7 @@ export default {
                     IdEmpleado: null,
                 },
                 ResponsableEstab: {
-                    IdTipoDocumento: 1,
+                    CodigoDocumento: 1,
                     NroDocumento: null,
                     ApellidoPaterno: null,
                     ApellidoMaterno: null,
@@ -288,7 +292,7 @@ export default {
                     IdEmpleado: null,
                 },
                 ResponsableAcompania: {
-                    IdTipoDocumento: 1,
+                    CodigoDocumento: 1,
                     NroDocumento: null,
                     ApellidoPaterno: null,
                     ApellidoMaterno: null,
