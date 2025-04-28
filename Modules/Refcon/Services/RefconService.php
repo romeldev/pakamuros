@@ -4,6 +4,7 @@ namespace Modules\Refcon\Services;
 
 use Modules\Refcon\Contracts\RefconServiceInterface;
 use Illuminate\Support\Facades\Http;
+use Modules\Log\Models\ExternalApiStat;
 
 class RefconService implements RefconServiceInterface
 {
@@ -43,6 +44,7 @@ class RefconService implements RefconServiceInterface
         $slug = 'servicio/v1.0.0/consultaReferencia';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
+        $this->saveApiStat($data, $res);
         
         return $res;
     }
@@ -99,6 +101,21 @@ class RefconService implements RefconServiceInterface
         }
 
         return compact('success', 'message', 'data');
+    }
+
+    public function saveApiStat($data, $res){
+
+        $success = $res['codigo'] == '0000';
+        ExternalApiStat::create([
+            'service_name' => 'refcon',
+            'query_type' => 'search_reference',
+            'document_number' => $data['numerodocumento'],
+            'search_params' => $data,
+            'was_successful' => $success,
+            'response_code' => $res['codigo'],
+            'error_message' => $success ? null : $res['mensaje'],
+            'requested_at' => now(),
+        ]);
     }
 
 

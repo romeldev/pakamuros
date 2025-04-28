@@ -3,7 +3,6 @@
 namespace Modules\Refcon\Services;
 
 use Illuminate\Database\Eloquent\Collection;
-use Modules\Log\Models\ExternalApiStat;
 use Modules\Refcon\Models\ConsultaRefcon;
 
 class RefconServiceImpl
@@ -49,19 +48,7 @@ class RefconServiceImpl
             ];
 
             $res = $this->refconService->consultaReferencia($data);
-
             $success = $res['codigo'] == '0000';
-
-            ExternalApiStat::create([
-                'service_name' => 'refcon',
-                'query_type' => 'search_reference',
-                'document_number' => $nroDocumento,
-                'search_params' => $data,
-                'was_successful' => $success,
-                'response_code' => $res['codigo'],
-                'error_message' => $success ? null : $res['mensaje'],
-                'requested_at' => now(),
-            ]);
 
             return [
                 'success' => $success,
