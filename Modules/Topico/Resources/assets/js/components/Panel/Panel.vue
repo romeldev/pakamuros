@@ -4,18 +4,30 @@
     <!-- <v-card outlined flat class="mx-auto"> -->
         <!-- <v-system-bar color="deep-purple darken-3"></v-system-bar> -->
         <v-app-bar
-            color="anatoPato accent-0"
+            color="topico accent-0"
             dark
         >
-            <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/topico/cardiologia/atenciones')">
+            <v-btn icon small class="mr-2" dark title="Volver a ATENCIONES" @click="$router.push('/spa/topico/atenciones')">
                 <v-icon>mdi-arrow-left-bold</v-icon>
             </v-btn>
 
             <!-- <v-toolbar-title>ENFERMERIA</v-toolbar-title> -->
 
-            <v-chip small label color="#693ba2" class="font-weight-bold;" style="color: white; font-weight: bold;">{{ atencion.IdCuenta }}</v-chip>
+            <v-chip small label color="#9c816d" class="font-weight-bold; mr-2" style="color: white; font-weight: bold;">{{ atencion.IdCuenta }}</v-chip>
 
-            <span class="ml-3 font-weight-bold">{{ descripcionPaciente }}</span>
+            <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
+                        <v-icon dark color="blue">
+                            <!-- mdi-gender-male -->
+                            mdi-face-man
+                        </v-icon>
+                    </v-avatar>
+                    <v-avatar color="white" size="28" title="Femenino" v-else>
+                        <v-icon dark color="pink">
+                            <!-- mdi-gender-female -->
+                            mdi-face-woman
+                        </v-icon>
+                    </v-avatar>
+            <span class="ml-2 font-weight-bold">{{ apellidosNombres }} - {{ atencion.EdadText }} ({{atencion.TipoFinanciamiento }}) ({{atencion.ServicioIngreso }}) </span>
 
             <v-spacer></v-spacer>
 
@@ -27,6 +39,27 @@
                 </v-avatar>
             </v-btn> -->
         </v-app-bar>
+        <v-bottom-navigation v-model="group" color="primary" dense>
+            <template v-for="(menu, key) in menus">
+                <v-btn v-if="!$vuetify.breakpoint.xsOnly" :key="`btn-${key}`"
+                    @click="goTo(menu.path)">
+                    <span>{{ menu.text }}</span>
+                    <v-icon>{{ menu.icon }}</v-icon>
+                </v-btn>
+
+                <v-tooltip v-else :key="`tooltip-${key}`" bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn style="min-width: 40px;"
+                            v-bind="attrs"
+                            v-on="on"
+                            @click="goTo(menu.path)">
+                            <v-icon>{{ menu.icon }}</v-icon>
+                        </v-btn>
+                    </template>
+                    <span>{{ menu.text }}</span>
+                </v-tooltip>
+            </template>
+        </v-bottom-navigation>
         <v-card-text style="overflow-y: auto; height: calc(100% - 24px);">
             <router-view />
         </v-card-text>
@@ -41,9 +74,12 @@ export default {
         group: null,
 
         menus: [
-            { text: 'ECOCARDIOGRAMA', path: 'topico.atencion.ecocardiograma', icon: 'mdi-file-document-arrow-right' },
-            { text: 'NOTAS ENFERMERIA', path: 'topico.atencion.procesamientos', icon: 'mdi-tools' },
-            { text: 'BALANCE HIDRICO', path: 'topico.atencion.resultados', icon: 'mdi-file-sign' },
+            // { text: 'ECOCARDIOGRAMA', path: 'topico.atencion.ecocardiograma', icon: 'mdi-file-document-arrow-right' },
+            { text: 'Filiación', path: 'topico.atencion.filiacion', icon: 'mdi-account-file-text' },
+            { text: 'Consulta', path: 'topico.atencion.consulta', icon: 'mdi-file-sign' },
+            { text: 'Procedimientos', path: 'topico.atencion.procedimientos', icon: 'mdi-tools' },
+            { text: 'Diagnósticos', path: 'topico.atencion.diagnosticos', icon: 'mdi-loupe' },
+            { text: 'Egreso', path: 'topico.atencion.egreso', icon: 'mdi-door-open' },
         ],
     }),
 
@@ -53,42 +89,45 @@ export default {
         },
     },
 
-    computed: {
+        computed: {
         ...mapState({
+            canNavCe: (state) => state.topico.atencion.canNavCe,
             atencion: (state) => state.topico.atencion.atencion,
             paciente: (state) => state.topico.atencion.paciente,
-        }),
-
-        ...mapGetters({
-            estancia: 'topico/atencion/GET_ESTANCIA_ACTUAL',
+            atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
         }),
 
 
-        descripcionPaciente() {
-            let descripcion = '';
-            if (this.paciente.ApellidosNombres) descripcion += this.paciente.ApellidosNombres;
-            if (this.paciente.FechaNacimiento) descripcion += ` (${this.edadEnAnios(this.paciente.FechaNacimiento)})`;
-
-            if(this.estancia.Secuencia>=0){
-                descripcion += ` - ${this.estancia.Servicio}`
-            }else if (this.atencion && this.atencion.ServicioIngreso) {
-                // Si no hay estancia, usamos el servicio de ingreso de la atención
-                descripcion += ` - ${this.atencion.ServicioIngreso}`;
+        apellidosNombres() {
+            let text = this.paciente.ApellidoPaterno
+            if(this.paciente.ApellidoMaterno) {
+                text += ` ${this.paciente.ApellidoMaterno}`
             }
-            return descripcion
+            if(this.paciente.PrimerNombre) {
+                text += ` ${this.paciente.PrimerNombre}`
+            }
+            if(this.paciente.SegundoNombre) {
+                text += ` ${this.paciente.SegundoNombre}`
+            }
+            return text
         },
 
-        _sizeBarMain() {
-            return this.$vuetify.breakpoint.smAndDown? 56: 64
+        tieneAlta() {
+            return this.atencion.FechaHoraEgreso!=null
         },
 
-        _sizeBarEnf() {
-            return this.$vuetify.breakpoint.smAndDown? 56: 64
+        fechaActualIgualFechaIngreso() {
+            return this.$moment().format('DD/MM/YYYY') == this.$moment(this.atencion.FechaHoraIngreso).format('DD/MM/YYYY')
         },
 
-        _heightCard() {
-            return `height: calc(100vh - ${this._sizeBarMain}px - ${this._sizeBarEnf}px)`
+        ateEditable() {
+            return 'se puede editar'
         }
+    },
+    watch: {
+        group () {
+            this.drawer = false
+        },
     },
 
     methods: {
@@ -98,6 +137,11 @@ export default {
             let edad = hoy.diff(nacimiento, 'years');
             return edad + ' años';
         },
+        goTo(pathName) {
+            if (this.$route.name !== pathName) {
+                this.$router.push({ name: pathName });
+            }
+        }
 
         // goAtencionMed() {
         //     window.open(`/spa/emergencia/atencion/${this.atencion.IdAtencion}`, '_blank')

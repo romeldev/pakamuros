@@ -16,12 +16,12 @@ class EcocardiogramaController extends Controller
     {
         $data = Solicitudes::query()
             // ->where('Estado', 0)
-            ->when($request->IdEcocardiograma, function ($query) use ($request) {
-                return $query->where('IdEcocardiograma', $request->IdEcocardiograma);
-            })
-            ->when(!$request->IdEcocardiograma && $request->IdAtencion, function ($query) use ($request) {
-                return $query->where('IdAtencion', $request->IdAtencion);
-            })
+            // ->when($request->IdEcocardiograma, function ($query) use ($request) {
+            //     return $query->where('IdEcocardiograma', $request->IdEcocardiograma);
+            // })
+            // ->when(!$request->IdEcocardiograma && $request->IdAtencion, function ($query) use ($request) {
+            //     return $query->where('IdAtencion', $request->IdAtencion);
+            // })
             ->orderBy('Estado', 'asc')
             ->paginate($request->itemsPerPage ?? 10);
 

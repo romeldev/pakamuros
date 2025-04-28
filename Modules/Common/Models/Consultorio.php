@@ -55,6 +55,7 @@ class Consultorio  extends ModelSIGH
         'IdsFarmacia',
         'RupturaAdscripcion',
         'GeneraRecetaDU',
+        'TopicoAmbulatorio'
     ];
 
     protected $casts = [
@@ -89,6 +90,7 @@ class Consultorio  extends ModelSIGH
         'HisProgramas' => 'boolean',
         'RupturaAdscripcion' => 'boolean',
         'GeneraRecetaDU' => 'boolean',
+        'TopicoAmbulatorio' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -169,6 +171,7 @@ class Consultorio  extends ModelSIGH
         $this->IdsFarmacia = $this->getFarmacias($request->Farmacias);
         $this->RupturaAdscripcion = $request->RupturaAdscripcion;
         $this->GeneraRecetaDU = $request->GeneraRecetaDU;
+        $this->TopicoAmbulatorio = $request->TopicoAmbulatorio;
         $this->save();
 
         $this->saveServicios($request);

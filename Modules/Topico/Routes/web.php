@@ -15,10 +15,28 @@ Route::prefix('topico')->group(function() {
     Route::get('/', 'TopicoController@index');
     Route::get('common', 'CommonController@index');
 
-    Route::apiResource('cardiologia/atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
+    Route::apiResource('atenciones', 'AtencionTopicoController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
 
-    Route::apiResource('cardiologia/ecocardiograma', 'EcocardiogramaController')->parameters([
+    Route::apiResource('ecocardiograma', 'EcocardiogramaController')->parameters([
         'ecocardiograma' => 'ecocardiograma'
     ]);
+
+    // Route::apiResource('atenciones', 'AtencionTopicoController')->only(['index', 'show'])->parameters(['atenciones' => 'atencionTopico']);
+
+    Route::apiResource('procedimiento-topico', 'ProcedimientoTopicoController')->parameters([
+        'procedimiento-topico' => 'topicoprocedimiento'
+    ]);
+    Route::put('atenciones/{atencion}/sincronizaLab', 'AtencionTopicoController@updateSincronizaLab') ;
+
+    Route::apiResource('diagnostico-topico', 'DiagnosticoTopicoController')->parameters([
+        'diagnostico-topico' => 'topicodiagnostico'
+    ]);
+    Route::put('diagnostico-topico/{topicodiagnostico}/sub-clasificacion', 'DiagnosticoTopicoController@updateSubClasificacion');
+
+
+    Route::patch('atenciones/{atencion}/consulta', 'AtencionTopicoController@saveConsulta');
+    Route::get('atenciones/{atencion}/consulta', 'AtencionTopicoController@getConsulta');
+    Route::put('atenciones/{atencion}/egreso', 'AtencionTopicoController@saveEgreso');
+    Route::delete('atenciones/{atencion}/egreso', 'AtencionTopicoController@deleteEgreso');
 
 });

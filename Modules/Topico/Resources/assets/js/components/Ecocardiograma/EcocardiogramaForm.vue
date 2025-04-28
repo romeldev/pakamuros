@@ -78,7 +78,7 @@ export default {
         return {
             icon: 'mdi-heart-cog',
             title: 'ECOCARDIOGRAMA',
-            apiResource: '/topico/cardiologia/ecocardiograma',
+            apiResource: '/topico/ecocardiograma',
             dialog: false,
             saving: false,
             loading: false,

@@ -1,14 +1,21 @@
 export default {
     icon: "mdi-wrench",
-    clave: "AP",
+    clave: "KX",
     title: "Tópico de Procedimientos",
     items: [
         {
             // icon: "mdi-file-document-arrow-right",
-            icon: "mdi-heart-cog",
-            title: "Cardiología",
+            icon: "mdi-home-thermometer",
+            title: "Tópico",
             to: { name: "topico.atenciones" },
-            clave: "ProcesarSolicitud",
+            clave: "AtencionesCE",
+        },
+        {
+            // icon: "mdi-file-document-arrow-right",
+            icon: "mdi-heart-cog",
+            title: "Ecocardiograma",
+            to: { name: "topico.ecocardiograma" },
+            clave: "AtencionesCE",
         },
     ],
 };

@@ -157,8 +157,9 @@ export default {
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
+            page: 1,
             codigoBarras: null,
-            apiResource: '/topico/cardiologia/atenciones',
+            apiResource: '/topico/atenciones',
 
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
@@ -168,7 +169,7 @@ export default {
                 BuscarTexto: null,
                 IdServicio: null,
                 // SoloSinEgreso: '1',
-                page: 1,
+
             }),
 
             filtros: [

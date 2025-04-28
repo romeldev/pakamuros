@@ -6,14 +6,29 @@
       <svg class="interactive-overlay" viewBox="0 0 965 1280" xmlns="http://www.w3.org/2000/svg">
         <!-- Grupos de zonas con estilos personalizados -->
         <g v-for="(zone, index) in zones" :key="zone.id">
-          <!-- Múltiples polígonos para la misma zona -->
+          <!-- Para zonas que usan paths -->
+          <template v-if="zone.usePath">
+            <path
+              v-for="(path, pathIndex) in zone.paths"
+              :key="`${zone.id}-path-${pathIndex}`"
+              :d="path.d"
+              :fill-rule="path.fillRule || 'nonzero'"
+              class="zone"
+              :class="[`zone-${zone.id}`, { 'active': hoveredZone === zone.id }]"
+              @click="openModal(zone, $event)"
+              @mouseover="hoveredZone = zone.id"
+              @mouseout="hoveredZone = null"
+            />
+          </template>
+          
+          <!-- Para zonas que usan polígonos (mantener compatibilidad) -->
           <polygon
             v-for="(polygon, polyIndex) in zone.polygons"
             :key="`${zone.id}-${polyIndex}`"
             :points="polygon.coords"
             class="zone"
             :class="[`zone-${zone.id}`, { 'active': hoveredZone === zone.id }]"
-            @click="openModal(zone)"
+            @click="openModal(zone, $event)"
             @mouseover="hoveredZone = zone.id"
             @mouseout="hoveredZone = null"
           />
@@ -49,7 +64,7 @@ export default {
           borderColor: "#4c1fca",
           polygons: [
             {
-              coords: "146,133, 156,310, 160,393, 161,412, 160,480, 155,495, 160,503, 162,510, 164,525, 172,536, 180,540, 183,542, 186,545, 195,548, 205,549, 215,550, 225,550, 255,542, 275,530, 287,515, 293,500, 295,496, 291,472, 290,440, 287,410, 285,380, 265,139, 260,130, 250,120, 240,114, 230,111, 220,109, 205,108, 195,109, 185,111, 175,113, 160,120"
+              coords: "146,133, 156,310, 160,393, 161,412, 160,480, 157,495, 160,503, 162,510, 164,525, 172,536, 180,540, 183,542, 186,545, 195,548, 205,549, 215,550, 225,550, 255,542, 275,530, 287,515, 293,500, 295,496, 291,472, 290,440, 287,410, 285,380, 265,139, 260,130, 250,120, 240,114, 230,111, 220,109, 205,108, 195,109, 185,111, 175,113, 160,120"
             },
           ]
         },
@@ -67,6 +82,38 @@ export default {
             },
           ]
         },
+
+        {
+          id: "auricula-derecha",
+          title: "Aurícula Derecha",
+          description: "Información sobre la aurícula derecha...",
+          borderColor: "#02c5b2",
+          usePath: true,
+          paths: [
+            {
+              // Path combinado que excluye realmente el área interior
+              d: "M168,533 L168,555 L166,590 L163,625 L158,650 L151,680 L145,710 L144,716 L144,734 L144,752 L146,780 L151,810 L160,840 L178,880 L201,915 L214,932 L230,949 L243,961 L245,964 L243,950 L245,940 L252,925 L260,915 L275,904 L295,895 L315,891 L335,893 L354,898 L337,872 L333,860 L332,842 L333,825 L341,801 L350,789 L360,783 L370,780 L377,780 L373,764 L374,745 L375,705 L380,630 L348,590 L321,550 L311,530 L298,496 L292,510 L281,525 L265,537 L245,547 L230,550 L225,551 L205,551 L195,549 L178,541 Z M250,686 L220,697 L205,709 L192,725 L188,737 L185,743 L184,750 L184,760 L190,775 L200,786 L212,792 L225,794 L238,792 L250,790 L270,780 L286,766 L297,745 L299,742 L300,734 L301,720 L299,712 L295,700 L288,693 L270,685 Z",
+              fillRule: "nonzero",
+              // Añade esta propiedad para la interactividad
+              style: "pointer-events: none"
+            },
+          ],
+          // Path adicional solo para la parte interactiva
+          excludeFromInteraction: "M168,533 L168,555 L166,590 L163,625 L158,650 L151,680 L145,710 L144,716 L144,734 L144,752 L146,780 L151,810 L160,840 L178,880 L201,915 L214,932 L230,949 L243,961 L245,964 L243,950 L245,940 L252,925 L260,915 L275,904 L295,895 L315,891 L335,893 L354,898 L337,872 L333,860 L332,842 L333,825 L341,801 L350,789 L360,783 L370,780 L377,780 L373,764 L374,745 L375,705 L380,630 L348,590 L321,550 L311,530 L298,496 L292,510 L281,525 L265,537 L245,547 L230,550 L225,551 L205,551 L195,549 L178,541 Z",
+          
+        },
+        {
+          id: "ventriculo-derecho",
+          title: "Ventrículo Derecho",
+          description: "Información sobre la Ventrículo Derecho...",
+          borderColor: "#3ede4a",
+          polygons: [
+            {
+              coords: "252,972, 274,990, 309,1013, 339,1028, 369,1041, 450,1070, 495,1082, 540,1093, 590,1103, 630,1109, 660,1110, 680,1110, 694,1106, 700,1100, 700,1096, 699,1090, 697,1085, 695,1081, 680,1059, 650,1024, 625,995, 599,960, 590,945, 578, 920, 563,880, 551,845, 542,825, 505,780, 500,790, 492,800, 480,806, 465,810, 444,811, 446,876, 436,876, 434,810, 415,809, 398,803, 388,796, 386,800, 380,803, 367,813, 359,830, 356,850, 358,865, 363,882, 385,922, 370,919, 350,915, 330,914, 314,919, 300,925, 285,936, 275,948, 270,956, 268,964, 263, 970, 255,972"
+            },
+          ]
+        },
+
         {
           id: "arteria-pulmonar-derecha",
           title: "Arteria Pulmonar Derecha",
@@ -114,19 +161,75 @@ export default {
     }
   },
   methods: {
-    openModal(zone) {
-            // Emite el evento con la información de la zona clickeada
-            this.$emit('heart-part-click', {
-                id: zone.id,
-                title: zone.title
-            });
-            
-            // Opcional: puedes mantener el modal existente si lo necesitas
-            this.modal = {
-                show: true,
-                content: zone
-            };
+    openModal(zone, event) {
+      // Verificar si el evento existe
+      if (!event) {
+        this.$emit('heart-part-click', {
+          id: zone.id,
+          title: zone.title
+        });
+        this.modal = {
+          show: true,
+          content: zone
+        };
+        return;
+      }
+
+      // Solo para la aurícula derecha verificamos la posición del click
+      if (zone.id === "auricula-derecha") {
+        try {
+          // Obtener las coordenadas del click relativo al SVG
+          const svg = event.currentTarget.closest('svg');
+          const point = svg.createSVGPoint();
+          point.x = event.clientX;
+          point.y = event.clientY;
+          const svgPoint = point.matrixTransform(svg.getScreenCTM().inverse());
+          
+          // Coordenadas aproximadas del área a excluir (vena cava inferior)
+          const excludedArea = [
+            [250, 686], [220, 697], [205, 709], [192, 725], [188, 737],
+            [185, 743], [184, 750], [184, 760], [190, 775], [200, 786],
+            [212, 792], [225, 794], [238, 792], [250, 790], [270, 780],
+            [286, 766], [297, 745], [299, 742], [300, 734], [301, 720],
+            [299, 712], [295, 700], [288, 693], [270, 685]
+          ];
+          
+          // Verificar si el punto está dentro del área excluida
+          if (this.isPointInPolygon(svgPoint.x, svgPoint.y, excludedArea)) {
+            return; // No hacer nada si el click fue en la vena cava
+          }
+        } catch (error) {
+          console.error("Error procesando coordenadas:", error);
+          // Continuar con el modal si hay error en el cálculo
         }
+      }
+      
+      // Emitir el evento si no está en área excluida
+      this.$emit('heart-part-click', {
+        id: zone.id,
+        title: zone.title
+      });
+      
+      // Abrir el modal
+      this.modal = {
+        show: true,
+        content: zone
+      };
+    },
+
+    // Función auxiliar para detectar si un punto está dentro de un polígono
+    isPointInPolygon(x, y, polygon) {
+      let inside = false;
+      for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+        const xi = polygon[i][0], yi = polygon[i][1];
+        const xj = polygon[j][0], yj = polygon[j][1];
+        
+        const intersect = ((yi > y) !== (yj > y))
+          && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
   }
 }
 </script>
@@ -193,7 +296,21 @@ export default {
   fill: rgba(61, 43, 126, 0.425);
   stroke: #4c1fca;
 }
-
+.zone-auricula-derecha:hover,
+.zone-auricula-derecha.active {
+  fill: rgba(3, 121, 129, 0.425);
+  stroke: #02c5b2;
+}
+/* Añade esto a tus estilos existentes */
+.zone-auricula-derecha {
+  fill-rule: evenodd;
+  stroke-linejoin: round;
+}
+.zone-ventriculo-derecho:hover,
+.zone-ventriculo-derecho.active {
+  fill: rgba(1, 70, 5, 0.425);
+  stroke: #3ede4a;
+}
 /* Estilo para zonas con múltiples polígonos 
 .zone:hover ~ .zone {
   fill-opacity: 0.5; /* Hace más transparente los polígonos secundarios
