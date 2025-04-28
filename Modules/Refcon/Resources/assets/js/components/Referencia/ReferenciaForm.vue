@@ -250,9 +250,12 @@ export default {
                 CodigoTipoAtencion: "R", //R
                 CodigoTipoEnvio: "R", //R
                 FechaRegistro: null,
-                IdEstabOrigen: null,
+                CodigoIpressOrigen: null,
+                CodigoUpssOrigen: null,
+
+                //IdEstabOrigen: null,
                 IdEstabDestino: null,
-                IdServicioOrigen: null,
+                //IdServicioOrigen: null,
                 IdServicioDestino: null,
                 IdEspecialidad: null,
                 IdMotivoReferencia: null,
@@ -264,6 +267,8 @@ export default {
                 DescEstabDestino: null,
                 DescServicioOrigen: null,
                 DescServicioDestino: null,
+
+                UpssOrigenDescripcion: null,
 
                 ResponsableReferencia: {
                     CodigoDocumento: 1,
