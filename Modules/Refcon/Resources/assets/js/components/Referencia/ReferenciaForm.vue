@@ -205,8 +205,8 @@ export default {
                     IdTipoSexo: null,
                     FechaNacimiento: null,
                     Direccion: null,
-                    IdDistritoActual: null,
-                    IdDistritoReniec: null,
+                    UbigeoActual: null,
+                    UbigeoReniec: null,
                     Celular: null,
 
                     IdSiaSis: null,
@@ -215,8 +215,8 @@ export default {
                     NroSeguro: null,        //num_afil
                     FechaVencimiento: null, //fecha_vencimiento_sis
 
-                    DescDistritoActual: null,
-                    DescDistritoReniec: null,
+                    UbigeoActualDescripcion: null,
+                    UbigeoReniecDescripcion: null,
                 },
 
                 Cita: {
@@ -246,10 +246,10 @@ export default {
 
                 // propios
                 IdReferencia: null,
-                IdTipoRegistro: 4, // SIHCE  Externos
-                IdTipoAtencion: 1, //R
-                IdTipoEnvio: 1, //R
-                FechaHora: null,
+                CodigoTipoRegistro: "4", // SIHCE  Externos
+                CodigoTipoAtencion: "R", //R
+                CodigoTipoEnvio: "R", //R
+                FechaRegistro: null,
                 IdEstabOrigen: null,
                 IdEstabDestino: null,
                 IdServicioOrigen: null,
@@ -278,7 +278,7 @@ export default {
                     FechaNacimiento: null,
                     IdEmpleado: null,
                 },
-                ResponsableEstab: {
+                ResponsableEstablecimiento: {
                     CodigoDocumento: 1,
                     NroDocumento: null,
                     ApellidoPaterno: null,
@@ -311,17 +311,20 @@ export default {
             action: null,
 
             meta: {
-                tiposDocumento: [],
+                financiadores: [],
+                seguros: [],
+                documentos: [],
                 especialidades: [],
-                motivosReferencia: [],
-                condicionesPaciente: [],
-                tiposTransporte: [],
-                profesiones: [],
-                tiposSexo: [],
-                aseguradoras: [],
-                tiposSeguro: [],
-                unidadesTiempo: [],
+                motivos: [],
+                calificaciones: [],
+                condiciones: [],
+                transportes: [],
+                sexos: [],
+                tiposRegistro: [],
+                unidades: [],
+                tiposDx: [],
                 colegios: [],
+                profesiones: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -426,7 +429,7 @@ export default {
             try {
                 this.searching = true
                 const {data} = await this.formSearch.get(`/refcon/referencias/buscar/cuenta?NumeroCuenta=${this.formSearch.NumeroCuenta}`)
-                this.form.fill(data.data)
+                this.form.fill(data.data)                
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al buscar la cuenta.')

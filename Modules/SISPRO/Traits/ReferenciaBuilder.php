@@ -8,12 +8,17 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Refcon\Models\Maestro\TipoDx;
 use Modules\Refcon\Models\ReferenciaCita;
 use Modules\Refcon\Models\ReferenciaDiagnostico;
 use Modules\Refcon\Models\ReferenciaPaciente;
 use Modules\Refcon\Models\ReferenciaResponsable;
 use Modules\Refcon\Models\ReferenciaTratamiento;
 use Modules\Refcon\Models\SolicitudCita;
+use Modules\Refcon\Models\SolicitudDiagnostico;
+use Modules\Refcon\Models\SolicitudPaciente;
+use Modules\Refcon\Models\SolicitudResponsable;
+use Modules\Refcon\Models\SolicitudTratamiento;
 
 trait ReferenciaBuilder
 {
@@ -21,22 +26,29 @@ trait ReferenciaBuilder
     {
         $this->IdAtencion = $IdAtencion;
 
-        $estabOrigen = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
-        $this->IdEstabOrigen = $estabOrigen->IdEstablecimiento;
+        $ipressOrigen = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
+        $CodigoUpssOrigen = $this->atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? '220000'
+            : ($this->atencion->IdTipoServicio==TipoServicio::EMERGENCIA? '230000'
+            : ($this->atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION? '240000': null));
+
+        //$this->IdEstabOrigen = $estabOrigen->IdEstablecimiento;
+        $this->CodigoIpressOrigen = $ipressOrigen? $ipressOrigen->CodigoSusalud : null;
+        $this->CodigoUpssOrigen = $CodigoUpssOrigen;
         // $this->FechaHora = $this->Atencion->FechaHoraIngreso;
         $this->FechaHora = now();
-        $this->IdTipoRegistro = 4; // 4 = SIHCE  Externos
-        $this->IdTipoAtencion = 1; // 1 = Referencia, 2 = Contrareferencia
-        $this->IdTipoEnvio = 1; // 1 = Referencia, 2 = Contrareferencia
+        $this->CodigoTipoRegistro = "4"; // 4 = SIHCE  Externos
+        $this->CodigoTipoAtencion = "R"; // 1 = Referencia, 2 = Contrareferencia
+        $this->CodigoTipoEnvio = "R"; // 1 = Referencia, 2 = Contrareferencia
+        
 
-        if($this->Atencion->IdTipoServicio === TipoServicio::CONSULTA_EXTERNA){
+        /*if($this->Atencion->IdTipoServicio === TipoServicio::CONSULTA_EXTERNA){
             $this->IdServicioOrigen = '220000';
             $this->DescServicioOrigen = 'CONSULTA EXTERNA';
-        }
+        }*/
 
-        if($this->Atencion->DatosAdicionales->IdTipoReferenciaDestino === TipoReferencia::MINSA){
+        /*if($this->Atencion->DatosAdicionales->IdTipoReferenciaDestino === TipoReferencia::MINSA){
             $this->IdEstabDestino = $estabOrigen->IdEstablecimiento = $this->Atencion->DatosAdicionales->IdEstablecimientoDestino;
-        }
+        }*/
 
         $this->buildCita();
 
@@ -103,7 +115,7 @@ trait ReferenciaBuilder
 
     public function buildTratamientos()
     {
-        $items = [];
+        /*$items = [];
 
         $this->Atencion->load([
             'RecetasFarm.Detalles.Item',
@@ -129,30 +141,69 @@ trait ReferenciaBuilder
             }
         }
 
-        $this->setRelation('ReferenciaTratamientos', collect($items));
+        $this->setRelation('ReferenciaTratamientos', collect($items));*/
+        $recetas = $this->atencion->RecetasFarm;
+
+        $detalles = $recetas->pluck('Detalles')->flatten()->where('Item.TipoProducto', 0)->values();
+
+        $diagnosticos = $this->SolicitudDiagnosticos;
+
+        $data = $detalles->map(function($detalle, $key) use($diagnosticos) {
+
+            $codigoDx = trim($detalle->Diagnostico->codigoCIEsinPto);
+            $solicitudDx = $diagnosticos->where('Codigo', $codigoDx)->first();
+            $numeroDx = $solicitudDx? $solicitudDx->NumeroDx : null;
+
+            return new SolicitudTratamiento([
+                'Numero' => ($key+1),
+                'Codigo' => $detalle->Item->Codigo,
+                'Cantidad' => $detalle->CantidadPedida,
+                // 'Frecuencia' => $detalle->Frecuencia,
+                'Periodo' => null,
+                'CodigoUnidad' => null,
+                'CodigoDx' => $codigoDx,
+                'NumeroDx' => $numeroDx,
+            ]);
+        });
+
+
+        $this->setRelation('SolicitudTratamientos', $data);
     }
 
     public function buildDiagnosticos()
     {
-        $items = [];
+        //$items = [];
 
-        $this->Atencion->load([
+        /*$this->Atencion->load([
             'AtencionDiagnosticos.Diagnostico',
             'AtencionDiagnosticos.SubClasificacionDx'
-        ]);
+        ]);*/
 
-        foreach($this->Atencion->AtencionDiagnosticos as $dx)
+        $data = $this->Atencion->AtencionDiagnosticos->map(function($item, $key){
+            $tipoDx = TipoDx::find($item->SubClasificacionDx->Codigo);
+            return new SolicitudDiagnostico([
+                'Codigo' => trim($item->Diagnostico->codigoCIEsinPto),
+                'NumeroDx' => $key+1,
+                'CodigoTipoDx' => $tipoDx? $tipoDx->Codigo : null,
+            ]);
+        });
+
+
+        /*foreach($this->Atencion->AtencionDiagnosticos as $dx)
         {
             $CodTipoDx = $dx->SubClasificacionDx->Codigo;
             $IdTipoDx = $CodTipoDx=='D'? 1: ($CodTipoDx=='P'? 2: ($CodTipoDx=='R'? 3: null));
 
-            $items[] = new ReferenciaDiagnostico([
-                'Codigo' => trim($dx->Diagnostico->codigoCIEsinPto),
-                'IdTipoDx' => $IdTipoDx,
+            $items[] = new SolicitudDiagnostico([
+                'Codigo' => trim($item->Diagnostico->codigoCIEsinPto),
+                'NumeroDx' => $key+1,
+                'CodigoTipoDx' => $tipoDx? $tipoDx->Codigo : null,
             ]);
-        }
+        }*/
 
-        $this->setRelation('ReferenciaDiagnosticos', collect($items));
+        //$this->setRelation('ReferenciaDiagnosticos', collect($items));
+        //dd($data);
+        $this->setRelation('SolicitudDiagnosticos', $data);
     }
 
     public function buildResponsables()
@@ -161,56 +212,72 @@ trait ReferenciaBuilder
 
         $attrs = [
             'IdEmpleado' => $empleado->IdEmpleado,
-            'IdTipoDocumento' => $empleado->idTipoDocumento,
-            'NroDocumento' => $empleado->NroDocumento,
+            'CodigoDocumento' => $empleado->TipoDocumento->CodigoRefcon,
+            'NroDocumento' => trim($empleado->NroDocumento),
             'ApellidoPaterno' => $empleado->ApellidoPaterno,
             'ApellidoMaterno' => $empleado->ApellidoMaterno,
             'Nombres' => $empleado->Nombres,
-            'IdTipoSexo' => $empleado->IdTipoSexo,
-            'FechaNacimiento' => $empleado->FechaNacimiento,
-            'IdProfesion' => $empleado->Medico->Especialidad->IdEspecialidadRefcon,
-            'IdColegio' => $empleado->Medico->Colegio->IdColegio,
+            'CodigoProfesion' => $empleado->Medico->Especialidad->ProfesionRefcon->Codigo,
+            'CodigoColegio' => $empleado->Medico->Especialidad->ProfesionRefcon->CodigoColegio,
+            'CodigoSexo' => $empleado->IdTipoSexo==1? 'M' : ($empleado->IdTipoSexo==2? 'F': null),
+            'FechaNacimiento' => $empleado->FechaNacimiento,    
         ];
 
-        $responsableReferencia = new ReferenciaResponsable($attrs);
-        $responsableReferencia->Tipo = ReferenciaResponsable::TIPO_REFERENCIA;
+        //$responsableReferencia = new ReferenciaResponsable($attrs);SolicitudResponsable
+        $responsableReferencia = new SolicitudResponsable($attrs);
+        $responsableReferencia->Tipo = SolicitudResponsable::TIPO_REFERENCIA;
         $this->setRelation('ResponsableReferencia', $responsableReferencia);
 
-        $responsableEstab = new ReferenciaResponsable($attrs);
-        $responsableEstab->Tipo = ReferenciaResponsable::TIPO_ESTABL;
-        $this->setRelation('ResponsableEstab', $responsableEstab);
+        $responsableEstab = new SolicitudResponsable($attrs);
+        $responsableEstab->Tipo = SolicitudResponsable::TIPO_ESTABLECIMIENTO;
+        $this->setRelation('ResponsableEstablecimiento', $responsableEstab);
     }
 
     public function buildPaciente()
     {
         $paciente = $this->Atencion->Paciente;
-        $filiacion = $this->Atencion->DatosAdicionales->SisFiliacion->idSiasis? $this->Atencion->DatosAdicionales->SisFiliacion: null;
-        $pacienteReniec =   $this->getPacienteReniec($paciente->NroDocumento);
+        //$filiacion = $this->Atencion->DatosAdicionales->SisFiliacion->idSiasis? $this->Atencion->DatosAdicionales->SisFiliacion: null;
+        //$pacienteReniec =   $this->getPacienteReniec($paciente->NroDocumento);
 
-        $referenciaPaciente = new ReferenciaPaciente();
+        //$referenciaPaciente = new ReferenciaPaciente();
+        $solicitudPaciente = new SolicitudPaciente();
 
-        $referenciaPaciente->IdReferencia = null;
-        $referenciaPaciente->IdPaciente = $paciente->IdPaciente;
-        $referenciaPaciente->IdTipoDocumento = $paciente->IdDocIdentidad;
-        $referenciaPaciente->NroDocumento = $paciente->NroDocumento;
-        $referenciaPaciente->NroHistoria = $paciente->NumeroHistoria;
-        $referenciaPaciente->ApellidoMaterno = $paciente->ApellidoMaterno;
-        $referenciaPaciente->ApellidoPaterno = $paciente->ApellidoPaterno;
-        $referenciaPaciente->Nombres = $paciente->Nombres;
-        $referenciaPaciente->IdTipoSexo = $paciente->IdTipoSexo;
-        $referenciaPaciente->FechaNacimiento = $paciente->FechaNacimiento;
-        $referenciaPaciente->Direccion = $paciente->DireccionDomicilio;
+        //$solicitudPaciente->IdReferencia = null;
+        /*$solicitudPaciente->IdPaciente = $paciente->IdPaciente;
+        $solicitudPaciente->IdTipoDocumento = $paciente->IdDocIdentidad;
+        $solicitudPaciente->NroDocumento = $paciente->NroDocumento;
+        $solicitudPaciente->NroHistoria = $paciente->NumeroHistoria;
+        $solicitudPaciente->ApellidoMaterno = $paciente->ApellidoMaterno;
+        $solicitudPaciente->ApellidoPaterno = $paciente->ApellidoPaterno;
+        $solicitudPaciente->Nombres = $paciente->Nombres;
+        $solicitudPaciente->IdTipoSexo = $paciente->IdTipoSexo;
+        $solicitudPaciente->FechaNacimiento = $paciente->FechaNacimiento;
+        $solicitudPaciente->Direccion = $paciente->DireccionDomicilio;
 
-        $referenciaPaciente->IdDistritoActual = $paciente->DistritoDomicilio->IdDistrito;
-        $referenciaPaciente->IdDistritoReniec = $pacienteReniec? $pacienteReniec->DistritoDomicilio->IdDistrito: null;
-        $referenciaPaciente->Celular = $paciente->Telefono;
+        $solicitudPaciente->IdDistritoActual = $paciente->DistritoDomicilio->IdDistrito;
+        $solicitudPaciente->IdDistritoReniec = $pacienteReniec? $pacienteReniec->DistritoDomicilio->IdDistrito: null;
+        $solicitudPaciente->Celular = $paciente->Telefono;
 
-        $referenciaPaciente->IdSiaSis = $filiacion? $filiacion->idSiasis: null;
-        $referenciaPaciente->IdFinanciador = $filiacion? 2: null;
-        $referenciaPaciente->NroSeguro = $filiacion? $filiacion->NroAfiliacion: null;
-        $referenciaPaciente->IdTipoSeguro = $filiacion? ($filiacion->Payload? $filiacion->Payload['TipoSeguro']: null) : null;
-        $referenciaPaciente->FechaVencimiento = $filiacion? $filiacion->FechaCaducidad: null;
-        $this->setRelation('Paciente', $referenciaPaciente);
+        $solicitudPaciente->IdSiaSis = $filiacion? $filiacion->idSiasis: null;
+        $solicitudPaciente->IdFinanciador = $filiacion? 2: null;
+        $solicitudPaciente->NroSeguro = $filiacion? $filiacion->NroAfiliacion: null;
+        $solicitudPaciente->IdTipoSeguro = $filiacion? ($filiacion->Payload? $filiacion->Payload['TipoSeguro']: null) : null;
+        $solicitudPaciente->FechaVencimiento = $filiacion? $filiacion->FechaCaducidad: null;*/
+
+        $solicitudPaciente->IdPaciente = $paciente->IdPaciente;
+        $solicitudPaciente->CodigoDocumento = $paciente->DocIdentidad->CodigoRefcon;
+        $solicitudPaciente->NroDocumento = $paciente->NroDocumento;
+        $solicitudPaciente->NroHistoria = $paciente->NroHistoriaClinica;
+        $solicitudPaciente->ApellidoMaterno = $paciente->ApellidoMaterno;
+        $solicitudPaciente->ApellidoPaterno = $paciente->ApellidoPaterno;
+        $solicitudPaciente->Nombres = $paciente->Nombres;
+        $solicitudPaciente->CodigoSexo = $paciente->IdTipoSexo==1? 'M' : ($paciente->IdTipoSexo==2? 'F': null);
+        $solicitudPaciente->FechaNacimiento = $paciente->FechaNacimiento;
+        $solicitudPaciente->Direccion = $paciente->DireccionDomicilio;
+        $solicitudPaciente->UbigeoActual = $paciente->DistritoDomicilio->CodigoReniec;
+        $solicitudPaciente->UbigeoReniec = $paciente->DistritoProcedencia->CodigoReniec;
+        $solicitudPaciente->Celular = $paciente->Telefono;
+        $this->setRelation('SolicitudPaciente', $solicitudPaciente);
     }
 
     public function getPacienteReniec($NroDocumento)

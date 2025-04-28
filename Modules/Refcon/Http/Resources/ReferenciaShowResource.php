@@ -15,7 +15,7 @@ class ReferenciaShowResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdReferencia' => $this->IdReferencia,
+            /*'IdReferencia' => $this->IdReferencia,
             'IdAtencion' => $this->IdAtencion,
             'IdCuenta' => $this->Atencion->IdCuenta,
             'IdEstabOrigen' => $this->IdEstabOrigen,
@@ -75,7 +75,42 @@ class ReferenciaShowResource extends JsonResource
             'ResponsableEstab' => new ResponsableReferenciaResource($this->ResponsableEstab),
             'ResponsableAcompania' => new ResponsableReferenciaResource($this->ResponsableAcompania),
 
-            'Estado' => $this->EstadoReferencia,
+            'Estado' => $this->EstadoReferencia,*/
+
+            'IdSolicitud' => $this->IdSolicitud,
+            'IdAtencion' => $this->IdAtencion,
+            'IdCuenta' => $this->Atencion->IdCuenta,
+            'CodigoTipoRegistro' => $this->CodigoTipoRegistro,
+            'CodigoTipoAtencion' => $this->CodigoTipoAtencion,
+            'CodigoTipoEnvio' => $this->CodigoTipoEnvio,
+            'FechaRegistro' => $this->FechaRegistro,
+            'CodigoIpressOrigen' => $this->CodigoIpressOrigen,
+            'CodigoUpssOrigen' => $this->CodigoUpssOrigen,
+            'CodigoCondicion' => $this->CodigoCondicion,
+            'CodigoMotivo' => $this->CodigoMotivo,
+            'CodigoCalificacion' => $this->CodigoCalificacion,
+            'CalificacionDescripcion' => $this->CalificacionDescripcion,
+            'Recomendaciones' => $this->Recomendaciones,
+            'NotasObs' => $this->NotasObs,
+
+            'IdReferenciaOrigen'  => $this->IdReferenciaOrigen,
+            'NroReferenciaOrigen'  => $this->NroReferenciaOrigen,
+            'CodigoIpressDestino'  => $this->CodigoIpressDestino,
+            'CodigoUpssDestino'  => $this->CodigoUpssDestino,
+            'CodigoEspecialidad'  => $this->CodigoEspecialidad,
+
+            'IpressDestinoDescripcion' => $this->IpressDestino->Nombre,
+            'UpssDestinoDescripcion' => $this->UpssDestino->Descripcion,
+            'UpssOrigenDescripcion' => $this->UpssOrigen->Descripcion,
+
+            "Cita" => new SolicitudCitaResource($this->SolicitudCita),
+            "ResponsableReferencia" => new ResponsableSolicitudResource($this->ResponsableReferencia),
+            'ResponsableEstablecimiento' => new ResponsableSolicitudResource($this->ResponsableEstablecimiento),
+            'ResponsableAcompania' => new ResponsableSolicitudResource($this->ResponsableAcompania),
+            "Paciente" => new SolicitudPacienteResource($this->SolicitudPaciente),
+            "Diagnosticos" => SolicitudDiagnosticoResource::collection($this->SolicitudDiagnosticos),
+            "Tratamientos" => SolicitudTratamientoResource::collection($this->SolicitudTratamientos),
+            "Transportes" => $this->SolicitudTransportes->pluck('CodigoTransporte'),
         ];
     }
 }

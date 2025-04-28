@@ -14,7 +14,7 @@
                             <v-select dense outlined
                                 :items="meta.tiposRegistro"
                                 label="Registro"
-                                v-model="form.IdTipoRegistro"
+                                v-model="form.CodigoTipoRegistro"
                                 hide-details="auto"
                                 :error="form.errors.has('IdTipoRegistro')"
                                 :error-messages="form.errors.get('IdTipoRegistro')"
@@ -35,26 +35,28 @@
                         <!-- IdServicioOrigen -->
                         <v-col cols="12">
                             <v-text-field dense outlined
-                                label="Servicio de origen"
-                                v-model="form.DescServicioOrigen"
+                                :label="`Servicio de origen ${form.CodigoUpssOrigen? `(${form.CodigoUpssOrigen})`: ''}`"
+                                v-model="form.UpssOrigenDescripcion"
                                 hide-details="auto"
-                                :error="form.errors.has('IdServicioOrigen')"
-                                :error-messages="form.errors.get('IdServicioOrigen')"
-                                :append-icon="form.IdEstabOrigen? 'mdi-magnify': null"
+                                :error="form.errors.has('CodigoUpssOrigen')"
+                                :error-messages="form.errors.get('CodigoUpssOrigen')"
+                                :append-icon="!!form.CodigoIpressOrigen? 'mdi-magnify': null"
                                 @click:append="openBuscarServicios('Origen')"
-                                readonly
+                                :disabled="readonly"
+                                :clearable="clearable"
                             ></v-text-field>
                         </v-col>
 
                         <!-- IdEstabDestino -->
                         <v-col cols="12">
                             <v-text-field dense outlined
-                                label="Establecimiento destino"
-                                v-model="form.DescEstabDestino"
+                                :label="`Estab. destino ${form.CodigoIpressDestino? `(${form.CodigoIpressDestino})`: ''}`"
+                                v-model="form.IpressDestinoDescripcion"
                                 hide-details="auto"
-                                :error="form.errors.has('IdEstabDestino')"
-                                :error-messages="form.errors.get('IdEstabDestino')"
-                                readonly
+                                :error="form.errors.has('CodigoIpressDestino')"
+                                :error-messages="form.errors.get('CodigoIpressDestino')"
+                                :disabled="readonly"
+                                :clearable="clearable"
                                 append-icon="mdi-magnify"
                                 @click:append="openBuscarEstab('Destino')"
                             ></v-text-field>
@@ -149,7 +151,7 @@
                             <Responsable
                                 :form="form"
                                 :meta="meta"
-                                formKey="ResponsableEstab"
+                                formKey="ResponsableEstablecimiento"
                                 title="PERSONAL DEL ESTABLECIMIENTO"
                             />
                         </v-col>

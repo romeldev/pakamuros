@@ -24,7 +24,25 @@ class Referencia extends Solicitud {
         });
     }
 
-    public function solicitudResponsable()
+    public function responsableReferencia()
+    {
+        return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
+            ->where('Tipo', SolicitudResponsable::TIPO_REFERENCIA)
+            ->withDefault([
+                'Tipo' => SolicitudResponsable::TIPO_REFERENCIA,
+            ]);
+    }
+
+    public function responsableEstablecimiento()
+    {
+        return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
+            ->where('Tipo', SolicitudResponsable::TIPO_REFERENCIA)
+            ->withDefault([
+                'Tipo' => SolicitudResponsable::TIPO_REFERENCIA,
+            ]);
+    }
+
+    public function responsableAcompania()
     {
         return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
             ->where('Tipo', SolicitudResponsable::TIPO_REFERENCIA)

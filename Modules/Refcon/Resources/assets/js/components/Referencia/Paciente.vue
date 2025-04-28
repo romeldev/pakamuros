@@ -10,7 +10,7 @@
                 <!-- Paciente.IdTipoDocumento -->
                 <v-col cols="12" sm="6">
                     <v-select dense outlined
-                        :items="_tiposDocumento"
+                        :items="meta.documentos"
                         label="Documento"
                         v-model="form.Paciente.CodigoDocumento"
                         hide-details="auto"
@@ -86,7 +86,7 @@
                 <!-- Paciente.IdTipoSexo -->
                 <v-col cols="12" sm="6">
                     <v-select dense outlined
-                        :items="meta.tiposSexo"
+                        :items="meta.sexos"
                         label="Sexo"
                         v-model="form.Paciente.IdTipoSexo"
                         hide-details="auto"
@@ -124,7 +124,7 @@
                 <!-- Paciente.IdTipoSeguro -->
                 <v-col cols="12">
                     <v-select dense outlined
-                        :items="_tiposSeguro"
+                        :items="meta.seguros"
                         label="Tipo seguro"
                         v-model="form.Paciente.IdTipoSeguro"
                         hide-details="auto"
@@ -163,30 +163,28 @@
                         :error-messages="form.errors.get('Paciente.Direccion')"
                     ></v-text-field>
                 </v-col>
-                <!-- Paciente.IdDistritoActual -->
-                <v-col cols="12" sm="6">
+                 <!-- Paciente.UbigeoActual -->
+                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Ubigeo Actual"
-                        v-model="form.Paciente.DescDistritoActual"
+                        :label="`Ubigeo Actual ${form.Paciente.UbigeoActual? `(${form.Paciente.UbigeoActual})` : ''}`"
+                        v-model="form.Paciente.UbigeoActualDescripcion"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.IdDistritoActual')"
-                        :error-messages="form.errors.get('Paciente.IdDistritoActual')"
+                        :error="form.errors.has('Paciente.UbigeoActual')"
+                        :error-messages="form.errors.get('Paciente.UbigeoActual')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarDistrito('Actual')"
-                        readonly
                     ></v-text-field>
                 </v-col>
-                <!-- Paciente.IdDistritoReniec -->
+                <!-- Paciente.UbigeoReniec -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
-                        label="Ubigeo Reniec"
-                        v-model="form.Paciente.DescDistritoReniec"
+                        :label="`Ubigeo Reniec ${form.Paciente.UbigeoReniec? `(${form.Paciente.UbigeoReniec})` : ''}`"
+                        v-model="form.Paciente.UbigeoReniecDescripcion"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.IdDistritoReniec')"
-                        :error-messages="form.errors.get('Paciente.IdDistritoReniec')"
+                        :error="form.errors.has('Paciente.UbigeoReniec')"
+                        :error-messages="form.errors.get('Paciente.UbigeoReniec')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarDistrito('Reniec')"
-                        readonly
                     ></v-text-field>
                 </v-col>
             </v-row>
@@ -217,7 +215,7 @@ export default {
     },
 
     computed: {
-        _tiposDocumento() {
+        /*_tiposDocumento() {
             return this.meta.tiposDocumento.map(x => {
                 return {
                     value: x.value,
@@ -233,11 +231,11 @@ export default {
                     text: `${x.value} - ${x.text}`
                 }
             })
-        },
+        },*/
 
-        _tiposSeguro() {
+        /*_tiposSeguro() {
             return this.meta.tiposSeguro.filter(x => x.IdFinanciador === this.form.Paciente.IdFinanciador)
-        }
+        }*/
     },
 
     methods: {

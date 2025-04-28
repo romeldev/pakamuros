@@ -4,7 +4,7 @@
         <!-- ResponsableReferencia.IdTipoDocumento -->
         <v-col cols="12" sm="6">
             <v-select dense outlined
-                :items="_tiposDocumento"
+                :items="meta.documentos"
                 label="Tipo"
                 v-model="form[formKey].CodigoDocumento"
                 hide-details="auto"
@@ -103,14 +103,14 @@ export default {
     },
 
     computed: {
-        _tiposDocumento() {
+        /*_tiposDocumento() {
             return this.meta.tiposDocumento.map(x => {
                 return {
                     value: x.value,
                     text: `${x.value} - ${x.text}`
                 }
             })
-        },
+        },*/
 
         _fullname() {
             let value = ''
