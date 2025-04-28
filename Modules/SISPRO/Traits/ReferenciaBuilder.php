@@ -13,6 +13,7 @@ use Modules\Refcon\Models\ReferenciaDiagnostico;
 use Modules\Refcon\Models\ReferenciaPaciente;
 use Modules\Refcon\Models\ReferenciaResponsable;
 use Modules\Refcon\Models\ReferenciaTratamiento;
+use Modules\Refcon\Models\SolicitudCita;
 
 trait ReferenciaBuilder
 {
@@ -86,17 +87,18 @@ trait ReferenciaBuilder
         $examen = trim($examen);
 
 
-        $referenciaCita = new ReferenciaCita();
-        $referenciaCita->ResumenAnamnesis = $anamnesis;
-        $referenciaCita->ResumenExamenFisico = $examen;
-        $referenciaCita->Temperatura = $atencionCe->TriajeTemperatura;
-        $referenciaCita->Peso = $atencionCe->TriajePeso;
-        $referenciaCita->Talla = $atencionCe->TriajeTalla? $atencionCe->TriajeTalla/100: null;
-        $referenciaCita->Presion = $atencionCe->TriajePresion;
-        $referenciaCita->FrecuenciaCardiaca = $atencionCe->TriajeFrecCardiaca;
-        $referenciaCita->FrecuenciaRespiratoria = $atencionCe->TriajeFrecRespiratoria;
-
-        $this->setRelation('Cita', $referenciaCita);
+        //$referenciaCita = new ReferenciaCita();
+        $solicitudCita = new SolicitudCita();
+        $solicitudCita->ResumenAnamnesis = $anamnesis;
+        $solicitudCita->ResumenExamenFisico = $examen;
+        $solicitudCita->Temperatura = $atencionCe->TriajeTemperatura;
+        $solicitudCita->Peso = $atencionCe->TriajePeso;
+        $solicitudCita->Talla = $atencionCe->TriajeTalla? $atencionCe->TriajeTalla/100: null;
+        $solicitudCita->Presion = $atencionCe->TriajePresion;
+        $solicitudCita->FrecuenciaCardiaca = $atencionCe->TriajeFrecCardiaca;
+        $solicitudCita->FrecuenciaRespiratoria = $atencionCe->TriajeFrecRespiratoria;
+        
+        $this->setRelation('SolicitudCita', $solicitudCita);
     }
 
     public function buildTratamientos()

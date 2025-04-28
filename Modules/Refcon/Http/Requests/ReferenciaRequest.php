@@ -85,16 +85,23 @@ class ReferenciaRequest extends FormRequest
             'IdServicioOrigen' => 'required|string|size:6',
             'IdServicioDestino' => 'required|string|size:6',
             'FechaHora' => 'required|date',
-            'IdTipoAtencion' => 'required|integer|exists:RefTiposAtencion,IdTipoAtencion',
-            'IdTipoEnvio' => 'required|integer|exists:RefTiposEnvio,IdTipoEnvio',
-            'IdTipoRegistro' => 'required|integer|exists:RefTiposRegistro,IdTipoRegistro',
-            'IdEspecialidad' => 'required|integer|exists:RefEspecialidades,IdEspecialidad',
-            'IdCondicionPaciente' => 'required|integer|exists:RefCondicionesPaciente,IdCondicionPaciente',
-            'IdMotivoReferencia' => 'required|integer|exists:RefMotivosReferencia,IdMotivoReferencia',
-            'DetalleMotivo' => 'required',
-            'Transportes' => 'required|array|min:1',
-            'Transportes.*' => 'required|integer|exists:RefTiposTransporte,IdTipoTransporte',
-            'Notas' => 'nullable|string|max:1500',
+            //'IdTipoAtencion' => 'required|integer|exists:RefTiposAtencion,IdTipoAtencion',
+            //'IdTipoEnvio' => 'required|integer|exists:RefTiposEnvio,IdTipoEnvio',
+            //'IdTipoRegistro' => 'required|integer|exists:RefTiposRegistro,IdTipoRegistro',
+            //'IdEspecialidad' => 'required|integer|exists:RefEspecialidades,IdEspecialidad',
+            //'IdCondicionPaciente' => 'required|integer|exists:RefCondicionesPaciente,IdCondicionPaciente',
+
+            'CodigoTipoAtencion' => 'required|string|in:R,C',
+            'CodigoTipoEnvio' => 'required|string|in:R,C',
+            'CodigoTipoRegistro' => 'required|string|exists:RefTiposRegistro,Codigo',
+            'CodigoEspecialidad' => 'required|string|exists:RefEspecialidades,Codigo',
+            'CodigoCondicion' => 'required|string|exists:RefCondiciones,Codigo',
+
+            //'IdMotivoReferencia' => 'required|integer|exists:RefMotivosReferencia,IdMotivoReferencia',
+            //'DetalleMotivo' => 'required',
+            'Transportes' => 'required|array|min:1|max:1',
+            'Transportes.*' => 'required|string|exists:RefTransportes,Codigo',
+            'NotasObs' => 'nullable|string|max:1500',
         ];
 
         // Tratamientos
