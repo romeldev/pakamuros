@@ -335,6 +335,7 @@ class PackageService implements PackageInterface
 
         // GENERATE COMPRESS ARCHIVE
         $password = param('SOASIS.PASSWORD_ZIP');
+        dd($password);
         $packageFolder = storage_path('app/packages');
         $packageFolderTmp = storage_path('app/packages/tmp');
         if(!file_exists($packageFolder)) mkdir($packageFolder, 0777, true);
