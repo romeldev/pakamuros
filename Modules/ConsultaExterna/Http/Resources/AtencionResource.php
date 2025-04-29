@@ -43,6 +43,7 @@ class AtencionResource extends JsonResource
             // RELACIONES
             'IdServicioIngreso' => $this->IdServicioIngreso,
             'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'GeneraOrdenTerapia' => $this->ServicioIngreso->GeneraOrdenTerapia ?? null,
    
             
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
