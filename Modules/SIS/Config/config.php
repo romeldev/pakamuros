@@ -1,5 +1,11 @@
 <?php
 
 return [
-    'name' => 'SIS'
+    'name' => 'SIS',
+
+    'setisis' => [
+        'url' => env('SETISIS_URL'),
+        'username' => env('SETISIS_USERNAME'),
+        'password' => env('SETISIS_PASSWORD'),
+    ],
 ];

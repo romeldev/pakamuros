@@ -9,9 +9,11 @@ class AuthService implements AuthServiceInterface
 {
 	public function authenticate(): ?string
 	{
-        $response = Http::post("https://desarrollo7.sis.gob.pe/setisis/auth/v1/", [
-            "usuario" => "00004210",
-            "clave" => "clave#S1S"
+        $url = config('sis.setisis.url');
+
+        $response = Http::post("{$url}/auth/v1/", [
+            "usuario" => config('sis.setisis.username'),
+            "clave" => config('sis.setisis.password')
         ]);
 
         if($response->status() == 200) {
