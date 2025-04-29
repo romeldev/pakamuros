@@ -4,7 +4,7 @@ namespace Modules\Log\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Log\Prometheus\SQLiteAdapter;
+use Modules\Log\Prometheus\SQLServerAdapter;
 use Prometheus\CollectorRegistry;
 use Prometheus\RenderTextFormat;
 
@@ -12,7 +12,7 @@ class MetricsController extends Controller
 {
     public function index(Request $request)
     {
-        $registry = new CollectorRegistry(new SQLiteAdapter());
+        $registry = new CollectorRegistry(new SQLServerAdapter());
         $renderer = new RenderTextFormat();
         return response($renderer->render($registry->getMetricFamilySamples()))
             ->header('Content-Type', RenderTextFormat::MIME_TYPE);
@@ -20,11 +20,10 @@ class MetricsController extends Controller
 
     public function test(Request $request)
     {
-        $registry = new CollectorRegistry(new SQLiteAdapter());
-
+        $registry = new CollectorRegistry(new SQLServerAdapter());
 
         // oficial samples
-        $counter = $registry->getOrRegisterCounter('test', 'some_counter', 'it increases', ['type']);
+        $counter = $registry->getOrRegisterCounter('sis', 'ws', '', ['type']);
         $counter->incBy(3, ['blue']);
 
         $gauge = $registry->getOrRegisterGauge('test', 'some_gauge', 'it sets', ['type']);
@@ -58,8 +57,6 @@ class MetricsController extends Controller
         $summary->observe(0.35, ['/home']);
         $summary->observe(0.91, ['/admin']);
         $summary->observe(0.20, ['/admin']);
-
-
 
 
         $gauge = $registry->getOrRegisterGauge('log', 'users_online', 'Usuarios activos', ['area']);

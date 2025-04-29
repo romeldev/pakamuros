@@ -23,8 +23,10 @@ class CommonController extends Controller
     {
         try {
             $pacienteId = $request->IdPaciente;
+            $params = $request->all();
+            $queryString = http_build_query($params);
             $url_srv = \Modules\Common\Models\Parametro::findKey('DICOM_SRV.UrlService');
-            $url = "$url_srv/api/dicom/records?show_pdfs=true&patient_id=$pacienteId";
+            $url = "$url_srv/api/dicom/records?$queryString";
             $response = Http::withHeaders([
                 'Accept' => 'application/json',
             ])->get($url);
