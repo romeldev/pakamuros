@@ -49,6 +49,14 @@ class RefconService implements RefconServiceInterface
         return $res;
     }
 
+    public function listadoUpsByEstab($IdEstab){
+        $slug = 'servicio/v1.0.0/listadoUps/'.$IdEstab;
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('get', $url, null);
+      
+        return $res;
+    }
+
     public function http($method, $url, $payload)
     {
         $response =  Http::withHeaders([

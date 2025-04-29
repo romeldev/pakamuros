@@ -74,11 +74,32 @@ class RefconServiceImpl
         
 	}
 
+    public function listadoUpsByEstab($IdEstab)
+    {  
+        try {
+            $res = $this->refconService->listadoUpsByEstab($IdEstab);
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'],
+                'data' => $res['datos'],
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        } 
+        
+    }
+
 
     public function collectionConsultas($data)
-	{//dd($data);
+	{
 		$consultas = new Collection();
-		foreach ($data as $item) {//dd($item);
+		foreach ($data as $item) {
 			//$consulta = ConsultaRefcon::fillFromApi($item['data']);
             $consulta = ConsultaRefcon::fillFromApi($item['data'] ?? $item);
 			$consultas->push($consulta);
