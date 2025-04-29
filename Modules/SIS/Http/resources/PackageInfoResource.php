@@ -35,6 +35,7 @@ class PackageInfoResource extends JsonResource
                 'Paciente' => $fua->ApellidosNombres,
                 'CodigoPrestacion' => $fua->CodigoPrestacion,
                 'Cuenta' => $fua->Atencion->IdCuenta,
+                'FechaAtencion' => $fua->FechaAtencion,
             ];
         });
     }

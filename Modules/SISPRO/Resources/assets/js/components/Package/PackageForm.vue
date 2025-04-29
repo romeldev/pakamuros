@@ -11,7 +11,7 @@
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn dark fab x-small color="error" @click="close()">
+                <v-btn icon @click="close()" tabindex="-1">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
@@ -88,6 +88,10 @@
                             :items="form.Fuas"
                             :readonly="readonly"
                             @onDelete="onDeleteFuas"
+                        />
+                        <error-message
+                            class="ml-3 mt-1"
+                            :message="form.errors.get('Fuas')"
                         />
                     </v-col>
                 </v-row>

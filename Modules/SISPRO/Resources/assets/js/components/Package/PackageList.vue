@@ -47,6 +47,10 @@
                         hide-default-footer
                         :loading="loading"
                     >
+                        <template v-slot:[`item.CheckStatus`]="{ item }" >
+                            <CheckStatus :value="item.CheckStatus" />
+                        </template>
+
                         <template v-slot:[`item.opciones`]="{ item }" >
                             <v-btn @click="onSend(item)" small
                                 icon
@@ -143,10 +147,12 @@
 </template>
 
 <script>
+import CheckStatus from './CheckStatus.vue'
 import PackageInfo from './PackageInfo.vue'
 export default {
     components: {
-        PackageInfo
+        PackageInfo,
+        CheckStatus,
     },
     data() {
         return {

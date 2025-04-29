@@ -1,5 +1,5 @@
 <template>
-    <v-card class="mx-auto" max-width="400">
+    <v-card class="mx-auto" max-width="400" outlined>
         <v-card-title class="white--text info">
             BUSCAR FUAS
             <v-spacer></v-spacer>
