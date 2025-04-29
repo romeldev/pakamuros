@@ -261,6 +261,9 @@ export default {
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
                 this.items.splice(foundIndex, 1, item)
+            } else if(action=='send'){
+                const index = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
+                if(index >= 0)this.items[index]['Estado'] = item.Estado;
             }
         },
 
@@ -271,9 +274,9 @@ export default {
                 const envio = data.send
                 const contraReferencia = data.contrareferencia
                 if(envio.success) {
-                    this.$toast('success', envio.message)
+                    this.$toast('success', envio.message ?? 'Registro satisfactorio')
                     const index = this.items.findIndex(x => x.IdSolicitud == contraReferencia.IdSolicitud)
-                    this.items.splice(index, 1, contraReferencia)
+                    if(index >= 0)this.items[index]['Estado'] = contraReferencia.Estado;
                 }else {
                     const error = this.getErrors(envio.data ?? '')
                     this.$toast('warning', envio.message+'<br>'+error)

@@ -565,19 +565,19 @@ export default {
                 const envio = data.send
                 if(data.contrareferencia.IsSent) {
                     this.$toast('success', 'Contrareferencia enviada!')
-                    this.$emit('submited', { action: 'edit', item: data.contrareferencia })
                 }else {
-                    const error = this.getErrors(envio.data ?? '')
+                    const error = this.getErrors(envio.data ?? 'Ocurrio en el envio de la contrareferencia!')
                     this.$toast('warning', envio.message+'<br>'+error)
                     //this.$toast('warning', 'Ocurrio en el envio de la contrareferencia!')
                 }
 
-                //this.$emit('submited', { action: 'send', item: data.contrareferencia })
+                this.$emit('submited', { action: 'send', item: data.contrareferencia })
                 this.close();
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.deleting = false
+                this.sending = false
             }
         },
 
@@ -616,7 +616,8 @@ export default {
             return data
         }
 
-    }
+
+    },
 
 }
 </script>
