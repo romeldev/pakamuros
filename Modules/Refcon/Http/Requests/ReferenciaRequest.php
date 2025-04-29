@@ -80,11 +80,16 @@ class ReferenciaRequest extends FormRequest
             'Diagnosticos.*.IdTipoDx' => 'required|integer|exists:RefTiposDx,IdTipoDx',
 
             // Datos de referencia
-            'IdEstabOrigen' => 'required|integer',
-            'IdEstabDestino' => 'required|integer',
-            'IdServicioOrigen' => 'required|string|size:6',
-            'IdServicioDestino' => 'required|string|size:6',
-            'FechaHora' => 'required|date',
+            
+            //'IdEstabOrigen' => 'required|integer',
+            //'IdEstabDestino' => 'required|integer',
+            //'IdServicioOrigen' => 'required|string|size:6',
+            //'IdServicioDestino' => 'required|string|size:6',
+            'CodigoIpressOrigen' => 'required|string|exists:sigh.Establecimientos,CodigoSusalud',
+            'CodigoIpressDestino' => 'required|string|exists:sigh.Establecimientos,CodigoSusalud',
+            'CodigoUpssOrigen' => 'required|string|size:6',
+            'CodigoUpssDestino' => 'required|string|size:6',
+            'FechaRegistro' => 'required|date',
             //'IdTipoAtencion' => 'required|integer|exists:RefTiposAtencion,IdTipoAtencion',
             //'IdTipoEnvio' => 'required|integer|exists:RefTiposEnvio,IdTipoEnvio',
             //'IdTipoRegistro' => 'required|integer|exists:RefTiposRegistro,IdTipoRegistro',

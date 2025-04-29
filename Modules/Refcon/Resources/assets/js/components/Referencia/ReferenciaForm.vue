@@ -244,6 +244,11 @@ export default {
                 IdCarteraServicio: null,
                 DescCarteraServicio: null,
 
+                // memory
+                IpressDestinoDescripcion: null,
+                UpssDestinoDescripcion: null,
+                UpssOrigenDescripcion: null,
+
                 // propios
                 IdReferencia: null,
                 CodigoTipoRegistro: "4", // SIHCE  Externos
@@ -253,13 +258,11 @@ export default {
                 CodigoIpressOrigen: null,
                 CodigoUpssOrigen: null,
 
-                //IdEstabOrigen: null,
-                IdEstabDestino: null,
-                //IdServicioOrigen: null,
-                IdServicioDestino: null,
+                CodigoIpressDestino: null,
+                CodigoUpssDestino: null,
                 IdEspecialidad: null,
-                IdMotivoReferencia: null,
-                DetalleMotivo: null,
+                CodigoMotivo: null,
+                MotivoDescripcion: null,
                 IdCondicionPaciente: null,
                 Transportes: [],
 

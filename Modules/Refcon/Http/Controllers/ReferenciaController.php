@@ -51,7 +51,7 @@ class ReferenciaController extends Controller
     }
 
     public function store(ReferenciaRequest $request)
-    {
+    {dd($request->all());
         DB::beginTransaction();
         try {
             $referencia = (new Referencia())->saveData($request);
