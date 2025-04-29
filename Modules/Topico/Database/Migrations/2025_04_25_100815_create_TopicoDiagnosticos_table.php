@@ -21,6 +21,9 @@ class CreateTopicoDiagnosticosTable extends Migration
             $table->unsignedBigInteger('IdDiagnostico');
             $table->unsignedBigInteger('IdSubclasificacionDx');
 
+            $table->unsignedBigInteger('IdDiagnosticoOrden');
+            $table->unsignedBigInteger('IdSubclasificacionDxOrden');
+
             $table->integer('labConfHIS')->nullable();
             $table->integer('GrupoHIS')->nullable();
             $table->integer('SubGrupoHIS')->nullable();

@@ -32,6 +32,9 @@ class DiagnosticoTopicoRequest extends FormRequest
             'IdDiagnostico' => "required|integer|unique:sigh.TopicoDiagnosticos,IdDiagnostico,$id,IdTopicoDiagnostico,IdAtencion,$this->IdAtencion",
             'IdClasificacionDx' => 'required|integer',
             'IdSubClasificacionDx' => 'required|integer',
+
+            'IdDiagnosticoOrden' => 'required|integer',
+            'IdSubClasificacionDxOrden' => 'required|integer',
             //'IdHisLab'    => 'required'
             'LabNumeric'   => $this->getLabValidation('IdHisLab'),
             'Lab2Numeric'  => $this->getLabValidation('IdHisLab2'),

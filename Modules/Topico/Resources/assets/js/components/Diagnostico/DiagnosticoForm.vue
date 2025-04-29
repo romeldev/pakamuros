@@ -39,6 +39,34 @@
                             :readonly="readonly"
                         ></v-select>
                     </v-col>
+
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined
+                            :items="items"
+                            label="Seleccione Diagnóstico"
+                            v-model="form.IdDiagnosticoOrden"
+                            hide-details="auto"
+                            :loading="loadingMeta"
+                            :error="form.errors.has('IdDiagnosticoOrden')"
+                            :error-messages="form.errors.get('IdDiagnosticoOrden')"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                            item-value="IdDiagnostico"
+                            :item-text="x => `${x.Codigo} - ${x.Diagnostico}`"
+                        ></v-autocomplete>
+                    </v-col>
+                    <!-- IdSubClasificacionDxOrden -->
+                    <v-col cols="12">
+                        <v-select dense outlined
+                            :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)"
+                            label="Tipo"
+                            v-model="form.IdSubClasificacionDxOrden"
+                            hide-details="auto"
+                            :error="form.errors.has('IdSubClasificacionDxOrden')"
+                            :error-messages="form.errors.get('IdSubClasificacionDxOrden')"
+                            :readonly="readonly"
+                        ></v-select>
+                    </v-col>
                     <!-- LABS -->
                     <LabForm :meta="meta" :form="form" v-if="HisProgramas"/>
                     
@@ -126,6 +154,8 @@ export default {
                 IdDiagnostico: null,
                 IdClasificacionDx: null,
                 IdSubClasificacionDx: null,
+                IdDiagnosticoOrden: null,
+                IdSubClasificacionDxOrden: 103,
                 IdHisLab: null,
                 IdHisLab2: null,
                 IdHisLab3: null,
@@ -146,6 +176,9 @@ export default {
 
             meta: {
                 hisLab: []
+            },
+            orden: {
+                diagnosticosList: [],
             },
             COD_LAB_NUMERICO: 999999
         }
@@ -270,6 +303,19 @@ export default {
                 const params = {service: "getMetaLabList"};
                 const { data } = await this.form.get("/externa/common", { params });
                 this.meta = data;
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
+
+        async getDxOrden() {
+            try {
+                this.loadingMeta = true;
+                const params = {service: "getMetaDiagnostico", IdAtencion: this.IdAtencion,};
+                const { data } = await this.form.get("/topico/common", { params });
+                this.orden = data;
             } catch (error) {
                 this.$toast("error", error.message);
             } finally {

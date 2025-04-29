@@ -23,6 +23,10 @@ class DiagnosticoTopico extends ModelSIGH {
         'IdClasificacionDx',
         'IdDiagnostico',
         'IdSubclasificacionDx',
+
+        'IdDiagnosticoOrden',
+        'IdSubclasificacionDxOrden',
+
         'labConfHIS',
         'GrupoHIS',
         'SubGrupoHIS',
@@ -38,6 +42,8 @@ class DiagnosticoTopico extends ModelSIGH {
         'IdClasificacionDx' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdSubclasificacionDx' => 'integer',
+        'IdDiagnosticoOrden' => 'integer',
+        'IdSubclasificacionDxOrden' => 'integer',
         'idordenDx' => 'integer',
         'IdHisLab' => 'integer',
         'IdHisLab2' => 'integer',
@@ -206,6 +212,8 @@ class DiagnosticoTopico extends ModelSIGH {
         if(!$request->IdTopicoDiagnostico){
             $this->IdDiagnostico = $request->IdDiagnostico;
         }
+        $this->IdDiagnosticoOrden = $request->IdDiagnosticoOrden;
+        $this->IdSubClasificacionDxOrden = $request->IdSubClasificacionDxOrden;
         $this->IdSubClasificacionDx = $request->IdSubClasificacionDx;
         $this->labConfHIS   = $request->labConfHIS;
         $this->IdHisLab     = $request->IdHisLab;

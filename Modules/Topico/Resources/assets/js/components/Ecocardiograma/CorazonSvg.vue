@@ -4,9 +4,15 @@
       <img src="/img/heart.png" width="450" class="original-svg" alt="Corazón interactivo">
       
       <svg class="interactive-overlay" viewBox="0 0 965 1280" xmlns="http://www.w3.org/2000/svg">
-        <!-- Grupos de zonas con estilos personalizados -->
+        <polygon
+          points="295,488 302,486 306,486 315,492 316,498 316,505 325,518 332,528 344,535 352,538 360,548 384,603 380,629 363,610 344,585 328,560 314,535 304,510"
+          stroke="#1e1d1d" 
+          stroke-width="5"
+          fill="#ff82cd"   
+        />
+        <!-- Grupos de zonas interactivas -->
         <g v-for="(zone, index) in zones" :key="zone.id">
-          <!-- Para zonas que usan paths -->
+          <!-- Zonas con paths -->
           <template v-if="zone.usePath">
             <path
               v-for="(path, pathIndex) in zone.paths"
@@ -16,24 +22,36 @@
               class="zone"
               :class="[`zone-${zone.id}`, { 'active': hoveredZone === zone.id }]"
               @click="openModal(zone, $event)"
-              @mouseover="hoveredZone = zone.id"
-              @mouseout="hoveredZone = null"
+              @mouseover="showTooltip(zone, $event)"
+              @mouseout="hideTooltip"
+              @mousemove="moveTooltip"
             />
           </template>
           
-          <!-- Para zonas que usan polígonos (mantener compatibilidad) -->
+          <!-- Zonas con polígonos -->
           <polygon
             v-for="(polygon, polyIndex) in zone.polygons"
+            v-else
             :key="`${zone.id}-${polyIndex}`"
             :points="polygon.coords"
             class="zone"
             :class="[`zone-${zone.id}`, { 'active': hoveredZone === zone.id }]"
             @click="openModal(zone, $event)"
-            @mouseover="hoveredZone = zone.id"
-            @mouseout="hoveredZone = null"
+            @mouseover="showTooltip(zone, $event)"
+            @mouseout="hideTooltip"
+            @mousemove="moveTooltip"
           />
         </g>
       </svg>
+
+      <!-- Tooltip personalizado -->
+      <div 
+        v-if="currentTooltip" 
+        class="custom-tooltip" 
+        :style="tooltipStyle"
+      >
+        {{ currentTooltip.title }}
+      </div>
     </div>
 
     <v-dialog v-model="modal.show" max-width="500">
@@ -52,6 +70,11 @@ export default {
   data() {
     return {
       hoveredZone: null,
+      currentTooltip: null,
+      tooltipStyle: {
+        left: '0px',
+        top: '0px'
+      },
       modal: {
         show: false,
         content: null
@@ -115,6 +138,30 @@ export default {
         },
 
         {
+          id: "septum-interarterial",
+          title: "Séptum Interarterial",
+          description: "Información sobre la Séptum Interarterial...",
+          borderColor: "#3ede4a",
+          polygons: [
+            {
+              coords: "295,488 302,486 306,486 315,492 316,498, 316,505 325,518 332,528 344,535 352,538 360,548     384,603   380,629 363,610 344,585 328,560 314,535 304,510"
+            },
+          ]
+        },
+
+        {
+          id: "septum-interventricular",
+          title: "Séptum Interventricular",
+          description: "Información sobre la Séptum Interventricular...",
+          borderColor: "#3ede4a",
+          polygons: [
+            {
+              coords: "503,745 504,775 524,800 542,823 549,835 569,890 583,925, 600,956 634,1000 669,1040 688,1064 698,1080 703,1094 778,1066, 770,1064 758,1055 744,1038 714,985 698,950 689,935 664,900 646,880 626,860 603,840 585,828 554,800 "
+            },
+          ]
+        },
+
+        {
           id: "arteria-pulmonar-derecha",
           title: "Arteria Pulmonar Derecha",
           description: "Información sobre la Arteria Pulmonar Derecha...",
@@ -161,6 +208,22 @@ export default {
     }
   },
   methods: {
+    showTooltip(zone, event) {
+      this.hoveredZone = zone.id;
+      this.currentTooltip = zone;
+      this.moveTooltip(event);
+    },
+    hideTooltip() {
+      this.hoveredZone = null;
+      this.currentTooltip = null;
+    },
+    moveTooltip(event) {
+      if (!this.currentTooltip) return;
+      this.tooltipStyle = {
+        left: `${event.clientX + 15}px`,
+        top: `${event.clientY + 15}px`
+      };
+    },
     openModal(zone, event) {
       // Verificar si el evento existe
       if (!event) {
@@ -237,7 +300,7 @@ export default {
 <style scoped>
 .svg-interactive-container {
   position: relative;
-  display: inline-block;
+  /* display: inline-block; */
   max-width: 100%;
 }
 
@@ -272,34 +335,34 @@ export default {
 /* Estilos dinámicos para cada zona */
 .zone-arteria-pulmonar-derecha:hover,
 .zone-arteria-pulmonar-derecha.active {
-  fill: rgba(129, 31, 167, 0.425);
-  stroke: #811fa7;
+  fill: rgba(140, 30, 160, 0.5);
+  stroke: #000000;
 }
 
 .zone-vena-pulmonar-derecha:hover,
 .zone-vena-pulmonar-derecha.active {
-  fill: rgba(112, 85, 30, 0.425);
-  stroke: #8b661a;
+  fill: rgba(140, 100, 20, 0.5);
+  stroke: #000000;
 }
 .zone-vena-pulmonar-izquierda:hover,
 .zone-vena-pulmonar-izquierda.active {
-  fill: rgba(112, 85, 30, 0.425);
-  stroke: #8b661a;
+  fill: rgba(140, 100, 20, 0.5);
+  stroke: #000000;
 }
 .zone-vena-cava-superior:hover,
 .zone-vena-cava-superior.active {
-  fill: rgba(61, 43, 126, 0.425);
-  stroke: #4c1fca;
+  fill: rgba(80, 30, 200, 0.5);
+  stroke: #000000;
 }
 .zone-vena-cava-inferior:hover,
 .zone-vena-cava-inferior.active {
-  fill: rgba(61, 43, 126, 0.425);
-  stroke: #4c1fca;
+  fill: rgba(80, 30, 200, 0.5);
+  stroke: #000000;
 }
 .zone-auricula-derecha:hover,
 .zone-auricula-derecha.active {
-  fill: rgba(3, 121, 129, 0.425);
-  stroke: #02c5b2;
+  fill: rgba(10, 200, 180, 0.5);
+  stroke: #000000;
 }
 /* Añade esto a tus estilos existentes */
 .zone-auricula-derecha {
@@ -308,11 +371,36 @@ export default {
 }
 .zone-ventriculo-derecho:hover,
 .zone-ventriculo-derecho.active {
-  fill: rgba(1, 70, 5, 0.425);
-  stroke: #3ede4a;
+  fill: rgba(50, 220, 70, 0.5);
+  stroke: #000000;
+}
+.zone-septum-interarterial:hover,
+.zone-septum-interarterial.active {
+  fill: rgba(205, 0, 50, 0.5);
+  stroke: #000000;
+}
+.zone-septum-interventricular:hover,
+.zone-septum-interventricular.active {
+  fill: rgb(205, 0, 50, 0.5);
+  /* stroke: #880425; */
+  stroke: #000000;
 }
 /* Estilo para zonas con múltiples polígonos 
 .zone:hover ~ .zone {
   fill-opacity: 0.5; /* Hace más transparente los polígonos secundarios
 } */
+ .custom-tooltip {
+  position: fixed;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 1000;
+  transform: translate(-90px, 10px);
+  max-width: 200px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
 </style>
