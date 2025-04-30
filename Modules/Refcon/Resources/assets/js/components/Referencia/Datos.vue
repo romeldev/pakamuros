@@ -21,15 +21,15 @@
                                 disabled
                             ></v-select>
                         </v-col>
-                        <!-- FechaHora -->
+                        <!-- FechaRegistro -->
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 type="datetime-local"
                                 label="Fecha y hora"
-                                v-model="form.FechaHora"
+                                v-model="form.FechaRegistro"
                                 hide-details="auto"
-                                :error="form.errors.has('FechaHora')"
-                                :error-messages="form.errors.get('FechaHora')"
+                                :error="form.errors.has('FechaRegistro')"
+                                :error-messages="form.errors.get('FechaRegistro')"
                             ></v-text-field>
                         </v-col>
                         <!-- IdServicioOrigen -->
@@ -73,12 +73,12 @@
                         <!-- IdEspecialidad -->
                         <v-col cols="12">
                             <v-autocomplete dense outlined
-                                :items="_especialidades"
+                                :items="meta.especialidades"
                                 label="Especialidad"
-                                v-model="form.IdEspecialidad"
+                                v-model="form.CodigoEspecialidad"
                                 hide-details="auto"
-                                :error="form.errors.has('IdEspecialidad')"
-                                :error-messages="form.errors.get('IdEspecialidad')"
+                                :error="form.errors.has('CodigoEspecialidad')"
+                                :error-messages="form.errors.get('CodigoEspecialidad')"
                             ></v-autocomplete>
                         </v-col>
                         <!-- IdMotivoReferencia -->
@@ -90,7 +90,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoMotivo')"
                                 :error-messages="form.errors.get('CodigoMotivo')"
-                                @change="changeMotivo"
+
                             ></v-autocomplete>
                         </v-col>
                         <!-- DetalleMotivo -->
@@ -136,7 +136,7 @@
                             <Responsable
                                 :form="form"
                                 :meta="meta"
-                                formKey="ResponsableReferencia"
+                                formKey="ResponsableSolicitud"
                                 title="RESPONSABLE DE LA REFERENCIA"
                             />
                         </v-col>
@@ -205,19 +205,16 @@ export default {
             })
         },
 
-        _especialidades() {
-            return this.meta.especialidades
-        },
     },
 
     methods: {
-        changeMotivo() {
-            const motivo = this.meta.motivosReferencia.find(x => x.value === this.form.IdMotivoReferencia)
+        /*changeMotivo() {
+            const motivo = this.meta.motivos.find(x => x.value === this.form.CodigoMotivo)
 
             if(motivo) {
-                this.form.DetalleMotivo = motivo.text
+                this.form.MotivoDescripcion = motivo.text
             }
-        },
+        },*/
 
         openBuscarEstab(context){
             this.contextBuscarEstab = context
@@ -233,12 +230,12 @@ export default {
 
         openBuscarServicios(context) {
             this.contextBuscarServicio = context
-            this.$refs.BuscarServicios.open(this.form[`IdEstab${context}`])
+            this.$refs.BuscarServicios.open(this.form[`CodigoIpress${context}`])
         },
 
         handleBuscarServicios(item) {
-            this.form[`IdServicio${this.contextBuscarServicio}`] = item.codUps
-            this.form[`DescServicio${this.contextBuscarServicio}`] = item.descripcion
+            this.form[`CodigoUpss${this.contextBuscarServicio}`] = item.codUps
+            this.form[`Upss${this.contextBuscarServicio}Descripcion`] = item.descripcion
         },
     }
 }

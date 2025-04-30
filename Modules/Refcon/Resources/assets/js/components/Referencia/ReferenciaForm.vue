@@ -13,14 +13,15 @@
                         {{  title  }}
                         <div style="width: 180px" class="ml-3">
                             <v-text-field outlined dense rounded
-                                placeholder="N° Cuenta"
-                                v-model="formSearch.NumeroCuenta"
+                                label="N° Cuenta"
+                                v-model="form.IdCuenta"
                                 hide-details="auto"
-                                :error="formSearch.errors.has(`NumeroCuenta`)"
-                                :error-messages="formSearch.errors.get(`NumeroCuenta`)"
+                                :error="form.errors.has(`IdCuenta`)"
+                                :error-messages="form.errors.get(`IdCuenta`)"
                                 append-icon="mdi-magnify"
                                 :loading="searching"
                                 :disabled="searching || form.IdAtencion!=null"
+                                @keyup.enter="form.IdSolicitud? null: buscarCuenta()"
                             >
                                 <template #append>
                                     <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
@@ -80,7 +81,7 @@
                     <v-tab-item value="anamnesis">
                         <Anamnesis :form="form" class="ma-2"/>
                     </v-tab-item>
-                    <v-tab-item value="diagnostico">
+                    <v-tab-item value="diagnostico-tratamiento">
                         <v-row class="ma-2">
                             <v-col cols="12">
                                 <Diagnosticos :form="form" :meta="meta" />
@@ -185,35 +186,24 @@ export default {
 
             IdCuenta: null,
 
-            formSearch: new Form({
-                // NumeroCuenta: '661853',
-                NumeroCuenta: '651166',
-            }),
-
             form: new Form({
                 IdAtencion: null,
                 IdCuenta: null,
 
                 Paciente: {
                     IdPaciente: null,
-                    CodigoDocumento: 1,
+                    CodigoDocumento: "1", // DNI
                     NroDocumento: null,
                     NroHistoria: null,
                     ApellidoMaterno: null,
                     ApellidoPaterno: null,
                     Nombres: null,
-                    IdTipoSexo: null,
+                    CodigoSexo: null,
                     FechaNacimiento: null,
                     Direccion: null,
                     UbigeoActual: null,
                     UbigeoReniec: null,
                     Celular: null,
-
-                    IdSiaSis: null,
-                    IdFinanciador: null,    //id_financiador
-                    IdTipoSeguro: null,
-                    NroSeguro: null,        //num_afil
-                    FechaVencimiento: null, //fecha_vencimiento_sis
 
                     UbigeoActualDescripcion: null,
                     UbigeoReniecDescripcion: null,
@@ -231,6 +221,7 @@ export default {
                     FrecuenciaRespiratoria: null,
 
                     CodigoFinanciador: null,
+                    CodigoSeguro: null,
                     NroSeguro: null,
                     FechaVenceSeguro: null,
                 },
@@ -238,7 +229,7 @@ export default {
                 Diagnosticos: [],
                 Tratamientos: [],
                 Procedimientos: [],
-                Notas: null,
+                NotasObs: null,
 
            
                 IdCarteraServicio: null,
@@ -250,7 +241,7 @@ export default {
                 UpssOrigenDescripcion: null,
 
                 // propios
-                IdReferencia: null,
+                IdSolicitud: null,
                 CodigoTipoRegistro: "4", // SIHCE  Externos
                 CodigoTipoAtencion: "R", //R
                 CodigoTipoEnvio: "R", //R
@@ -260,10 +251,10 @@ export default {
 
                 CodigoIpressDestino: null,
                 CodigoUpssDestino: null,
-                IdEspecialidad: null,
+                CodigoEspecialidad: null,
                 CodigoMotivo: null,
                 MotivoDescripcion: null,
-                IdCondicionPaciente: null,
+                CodigoCondicion: null,
                 Transportes: [],
 
                 DescEstabOrigen: null,
@@ -273,7 +264,7 @@ export default {
 
                 UpssOrigenDescripcion: null,
 
-                ResponsableReferencia: {
+                ResponsableSolicitud: {
                     CodigoDocumento: 1,
                     NroDocumento: null,
                     ApellidoPaterno: null,
@@ -342,7 +333,7 @@ export default {
                 { text: 'Datos', value: 'datos' },
                 // { text: 'General', value: 'general' },
                 { text: 'Anamnesis', value: 'anamnesis' },
-                { text: 'Diagnostico', value: 'diagnostico' },
+                { text: 'Diagnostico/Tratamiento', value: 'diagnostico-tratamiento' },
                 { text: 'Apoyo Dx', value: 'apoyo-dx' },
                 // { text: 'Anexos', value: 'anexos' },
                 { text: 'Notas', value: 'notas' },
@@ -356,26 +347,21 @@ export default {
         ...mapState({
             CodigoEstablecimiento: state => state.system.config.CodigoEstablecimiento,
             IdEstablecimiento: state => state.system.config.IdEstablecimiento,
-        })
+        }),
+
+        _miCodigoIpresSusalud() {
+            return this.CodigoEstablecimiento? this.CodigoEstablecimiento.padStart(8, '0'): null
+        },
     },
 
     methods: {
 
         hasErrors(tab) {
-            
-            
+
             if(tab=='paciente') {
                 const errors = this.form.errors
                 let props = Object.keys(this.form.Paciente).map( prop => `Paciente.${prop}`)
                 props.push('Paciente')
-                const hasAnyError = props.some( prop => errors.has(prop) )
-                return hasAnyError
-            }
-
-            if(tab=='anamnesis') {
-                const errors = this.form.errors
-                let props = Object.keys(this.form.Cita).map( prop => `Cita.${prop}`)
-                props.push('Cita')
                 const hasAnyError = props.some( prop => errors.has(prop) )
                 return hasAnyError
             }
@@ -387,9 +373,15 @@ export default {
                 return hasAnyErrorDiagnosticos || hasAnyErrorTratamientos
             }
 
-            if(tab=='notas') {
+            if(tab=='recomendaciones') {
                 const errors = this.form.errors.all()
-                const hasAnyError = Object.keys(errors).some( prop => prop.startsWith('Notas') )
+                const hasAnyError = Object.keys(errors).some( prop => prop.startsWith('Recomendaciones') )
+                return hasAnyError
+            }
+
+            if(tab=='notas-obs') {
+                const errors = this.form.errors.all()
+                const hasAnyError = Object.keys(errors).some( prop => prop.startsWith('NotasObs') )
                 return hasAnyError
             }
 
@@ -406,7 +398,7 @@ export default {
                     'IdServicioDestino',
                     'IdEspecialidad',
                     'IdMotivoReferencia',
-                    'IdCondicionPaciente',
+                    'IdCondicionPacienteCon',
                     'Transportes',
                 ]
 
@@ -418,7 +410,6 @@ export default {
             }
         },
 
-
         goReport() {
             const url = `/refcon/referencias/${this.form.IdReferencia}/reporte`
             window.open(url, '_blank')
@@ -428,19 +419,22 @@ export default {
         resetForm() {
             this.form.clear()
             this.form.reset()
-            this.formSearch.clear()
-            this.formSearch.reset()
-            this.formSearch.NumeroCuenta = null
         },
 
         async buscarCuenta() {
             try {
                 this.searching = true
-                const {data} = await this.formSearch.get(`/refcon/referencias/buscar/cuenta?NumeroCuenta=${this.formSearch.NumeroCuenta}`)
-                this.form.fill(data.data)                
+                const {data} = await axios.get(`/refcon/contrareferencias/buscar/cuenta?NroCuenta=${this.form.IdCuenta}`)
+                this.fillForm(data.data)
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al buscar la cuenta.')
+                if(error.response?.status === 422) {
+                    const errors = error.response.data.errors.NroCuenta
+                    const lis = errors.reduce((acc, item) => acc + `<li>${item}</li>`, '')
+                    this.$toast('error', `<ul>${lis}</ul>`)
+                }else {
+                    console.error(error.message)
+                    this.$toast('error', 'Ocurrió un error al buscar la cuenta.')
+                }
             } finally {
                 this.searching = false
             }
@@ -454,25 +448,35 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
 
             if(action==='create'){
-                this.form.IdEstabOrigen = this.IdEstablecimiento
-                this.form.FechaHora = this.$moment().format('YYYY-MM-DD HH:mm')
+                this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD HH:mm')
+                this.form.CodigoIpressOrigen = this._miCodigoIpresSusalud
+                if(item?.IdCuenta) {
+                    this.form.IdAtencion = item.IdAtencion
+                    this.form.IdCuenta = item.IdCuenta
+                    this.buscarCuenta()
+                }
             }else {
                 this.loading = true
-                const {data} = await axios.get(`${this.apiResource}/${item.IdReferencia}`)
+                const {data} = await axios.get(`${this.apiResource}/${item.IdSolicitud}`)
                 this.loading = false
-                this.form.fill(data.data)
-
-
-                this.formSearch.NumeroCuenta = this.form.IdCuenta
+                this.fillForm(data.data)
             }
+        },
+
+        fillForm(data) {
+            const itemTmp = data
+            itemTmp.FechaRegistro = itemTmp.FechaRegistro? this.$moment(itemTmp.FechaRegistro).format('YYYY-MM-DD\THH:mm'): null
+
+
+            itemTmp.Cita.FechaVenceSeguro = itemTmp.Cita.FechaVenceSeguro? this.$moment(itemTmp.Cita.FechaVenceSeguro).format('YYYY-MM-DD'): null
+
+
+            this.form.fill(itemTmp)
         },
 
         close() {
             this.form.clear()
             this.form.reset()
-            this.formSearch.clear()
-            this.formSearch.reset()
-            this.formSearch.NumeroCuenta = null
             this.dialog = false
         },
 
@@ -493,15 +497,13 @@ export default {
             }
         },
 
-        async onSubmit(enviar=false) {
+        async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
 
-                this.form.Enviar = enviar
-
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReferencia}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdSolicitud}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
@@ -510,9 +512,6 @@ export default {
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Referencia actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data })
-                }else if( this.action== 'delete'){
-                    this.$toast('info', 'Referencia eliminada!')
-                    this.$emit('submited', { action: this.action, item: this.form.data() })
                 }
                 this.close()
             } catch (error) {
@@ -521,6 +520,85 @@ export default {
                 this.saving = false
             }
         },
+
+        async onDelete(id) {
+            var deleted = false;
+            try {
+                this.deleting = true
+                this.form.clear()
+                const {data} = await axios.delete(`${this.apiResource}/${id}`)
+                this.$toast('info', 'Referencia eliminada!')
+                this.$emit('submited', { action: 'delete', item: { IdSolicitud:  id } })
+                this.close();
+                deleted = true;
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.deleting = false
+                return deleted;
+            }
+        },
+
+        async onSend(id) {
+            try {
+                this.sending = true
+                this.form.clear()
+                const {data} = await axios.post(`${this.apiResource}/${id}/send`)
+                const envio = data.send
+                if(data.contrareferencia.IsSent) {
+                    this.$toast('success', 'Contrareferencia enviada!')
+                }else {
+                    const error = this.getErrors(envio.data ?? 'Ocurrio en el envio de la contrareferencia!')
+                    this.$toast('warning', envio.message+'<br>'+error)
+                    //this.$toast('warning', 'Ocurrio en el envio de la contrareferencia!')
+                }
+
+                this.$emit('submited', { action: 'send', item: data.contrareferencia })
+                this.close();
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.deleting = false
+                this.sending = false
+            }
+        },
+
+        async onSign(id) {
+            const originUrl = window.location.origin
+            const config = {
+                onSignature: true, // Abre el formulario y se ejecuta la firma directamente
+                token: {
+                    meta: {
+                        docs: [
+                            { TipoReporte: 'CONTRAREFERENCIA', IdReporte: id, Source: `${originUrl}/reporte/hoja-contrareferencia/${id}` },
+                        ]
+                    },
+                    param: {
+                        // oneByOne: true, // true: Firmar un documento a la vez (cuando hay varios documentos)
+                        certificationSignature: true, // Unico firmante
+                        // para especificar la posicion de la firma visiblePosition debe ser false
+                        visiblePosition : true,
+                        positionx: 20,
+                        positiony: 800,
+                        // stampWordWrap: 60,
+                        signatureStyle: 2,
+                    }
+                }
+            }
+
+            this.$refs.FirmaDigital.open(config)
+        },
+
+        getErrors(data){
+            if(Array.isArray(data) &&
+                data.every(e => typeof e === 'object' && e !== null)){
+                    const items = data.map(e => `<li>${e.error}</li>`).join('')
+                    return `<ul>${items}</ul>`
+            }
+            return data
+        }
+
+       
     }
 }
 </script>

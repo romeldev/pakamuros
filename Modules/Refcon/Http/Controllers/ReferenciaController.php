@@ -21,37 +21,39 @@ class ReferenciaController extends Controller
     public function index(Request $request)
     {   
         $data = Referencia::query()
-            ->with([
-                'Atencion.Cuenta',
-                'EstabOrigen',
-                'EstabDestino',
-                'Especialidad',
-                'Estado',
-            ])
-            ->when($request->BuscarPor=='Numero' && $request->BuscarTexto, function($query) use ($request){
-                $query->where('Numero', $request->BuscarTexto);
-            })
-            ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use ($request){
-                $query->whereHas('Atencion', function($query) use ($request){
-                    $query->where('IdCuentaAtencion', $request->BuscarTexto);
-                });
-            })
-            ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use ($request){
-                $query->whereHas('Paciente', function($query) use ($request){
-                    $query->where('NroHistoria', $request->BuscarTexto);
-                });
-            })
-            ->when(trim($request->IdEstado)!=='', function($query) use ($request){
-                $query->where('IdEstado', $request->IdEstado);
-            })
-            ->orderBy('IdReferencia', 'desc')
-            ->paginate($request->itemsPerPage?? 10);
+        ->with([
+            'Atencion.Cuenta',
+            'IpressDestino',
+            'SolicitudPaciente',
+            'ResponsableSolicitud',
+            'Condicion',
+            'Calificacion',
+            'Estado',
+        ])
+        ->when($request->BuscarPor=='Numero' && $request->BuscarTexto, function($query) use ($request){
+            $query->where('Numero', $request->BuscarTexto);
+        })
+        ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use ($request){
+            $query->whereHas('Atencion', function($query) use ($request){
+                $query->where('IdCuentaAtencion', $request->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use ($request){
+            $query->whereHas('Paciente', function($query) use ($request){
+                $query->where('NroHistoria', $request->BuscarTexto);
+            });
+        })
+        ->when(trim($request->IdEstado)!=='', function($query) use ($request){
+            $query->where('IdEstado', $request->IdEstado);
+        })
+        ->orderBy('FechaRegistro', 'desc')
+        ->paginate($request->itemsPerPage?? 10);
 
         return ReferenciaResource::collection($data);
     }
 
     public function store(ReferenciaRequest $request)
-    {dd($request->all());
+    {//dd($request->all());
         DB::beginTransaction();
         try {
             $referencia = (new Referencia())->saveData($request);
@@ -162,7 +164,7 @@ class ReferenciaController extends Controller
         return $pdf->inline("REFERENCIA.pdf");
     }
 
-    public function enviar(Referencia $referencia)
+    public function send(Referencia $referencia)
     {
         DB::beginTransaction();
         try {

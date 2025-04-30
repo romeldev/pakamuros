@@ -30,7 +30,7 @@ class ReferenciaRequest extends FormRequest
             'Paciente.ApellidoPaterno' => 'required|string|max:150',
             'Paciente.ApellidoMaterno' => 'nullable|string|max:150',
             'Paciente.Nombres' => 'required|string|max:150',
-            'Paciente.IdTipoSexo' => 'required|integer|exists:RefTiposSexo,IdTipoSexo',
+            'Paciente.CodigoSexo' => 'required|string|in:M,F',
             'Paciente.FechaNacimiento' => 'required|date_format:Y-m-d',
             'Paciente.NroHistoria' => 'required|string|max:15',
             'Paciente.Direccion' => 'required|string|max:150',
@@ -39,26 +39,26 @@ class ReferenciaRequest extends FormRequest
             'Paciente.Celular' => 'nullable|string|size:9',
 
             // ResponsableReferencia
-            'ResponsableReferencia.CodigoDocumento' => 'required|integer|exists:RefDocumentos,Codigo',
-            'ResponsableReferencia.NroDocumento' => 'required|digits_between:8,15',
-            'ResponsableReferencia.ApellidoPaterno' => 'required|string|max:150',
-            'ResponsableReferencia.ApellidoMaterno' => 'required|string|max:150',
-            'ResponsableReferencia.Nombres' => 'required|string|max:150',
-            'ResponsableReferencia.FechaNacimiento' => 'required|date_format:Y-m-d',
-            'ResponsableReferencia.CodigoColegio' => 'required|string|exists:RefColegios,Codigo',
-            'ResponsableReferencia.CodigoProfesion' => 'required|string|exists:RefProfesiones,Codigo',
-            'ResponsableReferencia.CodigoSexo' => 'required|string|in:M,F',
+            'ResponsableSolicitud.CodigoDocumento' => 'required|integer|exists:RefDocumentos,Codigo',
+            'ResponsableSolicitud.NroDocumento' => 'required|digits_between:8,15',
+            'ResponsableSolicitud.ApellidoPaterno' => 'required|string|max:150',
+            'ResponsableSolicitud.ApellidoMaterno' => 'required|string|max:150',
+            'ResponsableSolicitud.Nombres' => 'required|string|max:150',
+            'ResponsableSolicitud.FechaNacimiento' => 'required|date_format:Y-m-d',
+            'ResponsableSolicitud.CodigoColegio' => 'required|string|exists:RefColegios,Codigo',
+            'ResponsableSolicitud.CodigoProfesion' => 'required|string|exists:RefProfesiones,Codigo',
+            'ResponsableSolicitud.CodigoSexo' => 'required|string|in:M,F',
 
             // ResponsableEstab
-            'ResponsableEstab.CodigoDocumento' => 'required|integer|exists:RefDocumentos,Codigo',
-            'ResponsableEstab.NroDocumento' => 'required|digits_between:8,15',
-            'ResponsableEstab.ApellidoPaterno' => 'required|string|max:150',
-            'ResponsableEstab.ApellidoMaterno' => 'required|string|max:150',
-            'ResponsableEstab.Nombres' => 'required|string|max:150',
-            'ResponsableEstab.FechaNacimiento' => 'required|date_format:Y-m-d',
-            'ResponsableEstab.CodigoColegio' => 'required|string|exists:RefColegios,Codigo',
-            'ResponsableEstab.CodigoProfesion' => 'required|string|exists:RefProfesiones,Codigo',
-            'ResponsableEstab.CodigoSexo' => 'required|string|in:M,F',
+            'ResponsableEstablecimiento.CodigoDocumento' => 'required|integer|exists:RefDocumentos,Codigo',
+            'ResponsableEstablecimiento.NroDocumento' => 'required|digits_between:8,15',
+            'ResponsableEstablecimiento.ApellidoPaterno' => 'required|string|max:150',
+            'ResponsableEstablecimiento.ApellidoMaterno' => 'required|string|max:150',
+            'ResponsableEstablecimiento.Nombres' => 'required|string|max:150',
+            'ResponsableEstablecimiento.FechaNacimiento' => 'required|date_format:Y-m-d',
+            'ResponsableEstablecimiento.CodigoColegio' => 'required|string|exists:RefColegios,Codigo',
+            'ResponsableEstablecimiento.CodigoProfesion' => 'required|string|exists:RefProfesiones,Codigo',
+            'ResponsableEstablecimiento.CodigoSexo' => 'required|string|in:M,F',
 
 
             // Cita
@@ -77,7 +77,7 @@ class ReferenciaRequest extends FormRequest
             // Diagnosticos
             'Diagnosticos' => 'required|array|min:1',
             'Diagnosticos.*.Codigo' => 'required|string|min:4',
-            'Diagnosticos.*.IdTipoDx' => 'required|integer|exists:RefTiposDx,IdTipoDx',
+            'Diagnosticos.*.CodigoTipoDx' => 'required|string|in:D,P,R',
 
             // Datos de referencia
             
@@ -102,8 +102,8 @@ class ReferenciaRequest extends FormRequest
             'CodigoEspecialidad' => 'required|string|exists:RefEspecialidades,Codigo',
             'CodigoCondicion' => 'required|string|exists:RefCondiciones,Codigo',
 
-            //'IdMotivoReferencia' => 'required|integer|exists:RefMotivosReferencia,IdMotivoReferencia',
-            //'DetalleMotivo' => 'required',
+            'CodigoMotivo' => 'required|integer|exists:RefMotivos,Codigo',
+            'MotivoDescripcion' => 'required|string|max:100',
             'Transportes' => 'required|array|min:1|max:1',
             'Transportes.*' => 'required|string|exists:RefTransportes,Codigo',
             'NotasObs' => 'nullable|string|max:1500',
@@ -114,8 +114,8 @@ class ReferenciaRequest extends FormRequest
         {
             $rules['Tratamientos'] = 'array';
             $rules['Tratamientos.*.Codigo'] = 'required|string|min:4|max:5';
-            $rules['Tratamientos.*.Cantidad'] = 'required|integer|lt:10';
-            $rules['Tratamientos.*.Frecuencia'] = 'required|string|max:20';
+            $rules['Tratamientos.*.Cantidad'] = 'required|integer|lt:100';
+            $rules['Tratamientos.*.Frecuencia'] = 'nullable|string|max:20';
             $rules['Tratamientos.*.Periodo'] = 'nullable|integer|lt:10';
             $rules['Tratamientos.*.UnidadTiempo'] = 'nullable|integer|exists:RefUnidadesTiempo,IdUnidadTiempo';
             $rules['Tratamientos.*.CodigoDx'] = 'required|string|min:4';
@@ -136,8 +136,8 @@ class ReferenciaRequest extends FormRequest
             $rules['ResponsableAcompania.ApellidoPaterno'] = 'required|string|max:150';
             $rules['ResponsableAcompania.ApellidoMaterno'] = 'required|string|max:150';
             $rules['ResponsableAcompania.Nombres'] = 'required|string|max:150';
-            $rules['ResponsableAcompania.CodigoProfesion'] = 'nullable|integer|exists:RefProfesiones,Codigo';
-            $rules['ResponsableAcompania.CodigoColegio'] = 'nullable|integer|exists:RefColegios,Codigo';
+            $rules['ResponsableAcompania.CodigoProfesion'] = 'required|string|exists:RefProfesiones,Codigo';
+            $rules['ResponsableAcompania.CodigoColegio'] = 'required|string|exists:RefColegios,Codigo';
             $rules['ResponsableAcompania.CodigoSexo'] = 'required|string|in:M,F';
             $rules['ResponsableAcompania.FechaNacimiento'] = 'required|date_format:Y-m-d';
         }
