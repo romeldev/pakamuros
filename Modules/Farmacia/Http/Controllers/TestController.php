@@ -71,6 +71,7 @@ class TestController extends Controller
             if ($res->status() !== 200) {
                 $json = $res->json();
                 if (isset($json['message']) && $json['message'] === 'Sin Resultados: No se encontraron resultados para su búsqueda, pruebe con otros valores.') {
+                    $reg_consultados[] = $row;
                     continue;
                 } else {
                     dd($json);
