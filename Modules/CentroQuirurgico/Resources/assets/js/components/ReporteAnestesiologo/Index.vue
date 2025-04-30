@@ -32,7 +32,6 @@
                             </v-col>
                             <v-col cols="12 " class="pt-0">
                                 <!-- <PreOperatoerio :form="form" :IdCuenta="atencion.IdCuenta" :programacionCqx="programacionCqx" formKey="PreOperatoerio" /> -->
-
                                 <PreOperatoerio v-if="programacionCqx" :form="form" :IdCuenta="atencion.IdCuenta"
                                     :programacionCqx="programacionCqx" formKey="PreOperatoerio" />
 
@@ -51,51 +50,23 @@
                         <v-row align="center">
                             <v-card-text class="pt-3 pa-0">
                                 <!-- Diagnóstico Pre SOP BFE3CE -->
-                                <!-- <v-col cols="12" sm="12">
-                                    <v-sheet class="pa-2 rounded-md text-h6" elevation="2"
-                                        style="background-color: #fff7b1; font-family: Roboto, sans-serif;">
-                                        POST OPERATORIO
-                                    </v-sheet>
-                                </v-col> -->
                                 <v-col cols="12" sm="12">
                                     <v-tabs v-model="tab" background-color="#fff7b1" dark class="pa-0">
-                                        <!-- Tab 1:  -->
-                                        <!-- <v-tab>
-                                            <div class="d-flex align-center">
-                                                <span class="grey--text">NOTA DE INGRESO</span>
-                                            </div>
-                                        </v-tab> -->
                                         <v-tab>
                                             <div class="d-flex align-center">
-                                                <span class="text-h6 font-weight-bold" style="color: black;"> POST OPERATORIO</span>
+                                                <span class="text-h6 font-weight-bold" style="color: black;"> POST
+                                                    OPERATORIO</span>
                                             </div>
                                         </v-tab>
                                     </v-tabs>
                                 </v-col>
                                 <!-- Contenido de las pestañas -->
                                 <v-tabs-items v-model="tab">
-                                    <!-- Contenido Tab 1: Resumen -->
-                                    <!-- <v-tab-item>
-                                        <v-card-text>
-                                            <v-row dense>
-                                                <v-row>
-                                                    <v-col cols="12 ">
-                                                            <NotaIngreso :form="form" formKey="NotaIngreso" />
-                                                            <div class="red--text text-caption ml-3"
-                                                                v-if="form.errors.has('NotaIngreso')"
-                                                                v-html="form.errors.get('NotaIngreso')"></div>
-                                                        </v-col>
-                                                </v-row>
-                                            </v-row>
-                                        </v-card-text>
-                                    </v-tab-item> -->
-                                    <!-- Contenido de las pestañas -->
-                                    <!-- Contenido Tab 1: Resumen -->
                                     <v-tab-item>
                                         <v-card-text>
                                             <v-row dense>
                                                 <v-col cols="12" sm="6">
-                                                    <NotaIngreso formKey="NotaIngreso" />
+                                                    <NotaIngreso ref="NotaIngreso" formKey="NotaIngreso" />
                                                 </v-col>
                                                 <v-col cols="12" sm="6">
                                                     <ReporteAnestesiologoList v-if="programacionCqx"
@@ -106,7 +77,6 @@
                                         </v-card-text>
                                     </v-tab-item>
                                 </v-tabs-items>
-
                             </v-card-text>
                         </v-row>
                     </v-sheet>
@@ -126,6 +96,8 @@ import Recetas from '../../components/ReporteAnestesiologo/RecetasMed.vue'
 import TriajeEvolucion from '../../../../../../Emergencia/Resources/assets/js/components/Evolucion/TriajeEvolucion.vue'
 import NotaIngreso from '../../views/atencion/notas.vue'
 //import NotaIngreso from '../NotaEnfermeria/NotaEnfermeriaList.vue'
+import Derivacion from '@moduleEmer/components/Estancia/Index.vue'
+
 
 import ReporteAnestesiologoList from '../Anestesiologo/Index.vue'
 import { mapState, mapGetters } from 'vuex'
@@ -137,8 +109,6 @@ export default {
             type: Object,
             required: true,
         },
-
-
     },
     components: {
         PreOperatoerio,
@@ -146,7 +116,8 @@ export default {
         TriajeEvolucion,
         Monitoreo,
         ReporteAnestesiologoList,
-        NotaIngreso
+        NotaIngreso,
+        Derivacion
 
 
     },
@@ -171,31 +142,28 @@ export default {
     },
     mounted() {
         //   console.log("🆔 atencion:", this.atencion);
-
         this.$nextTick(() => {
-            console.log('anestesiologopadre', this.atencion);
-            if(this.atencion.AtencionPrevia === null){
-                  this.programacionCqx = this.atencion.ProgramacionCqx
+            // console.log('anestesiologopadre', this.atencion);
+            if (this.atencion.AtencionPrevia === null) {
+                this.programacionCqx = this.atencion.ProgramacionCqx
             }
-             this.programacionCqx = this.atencion.AtencionPrevia.ProgramacionCqx
-            console.log('🌐 Evaluando programacionCqx:', this.programacionCqx); // <--- esto lo fuerza
+            this.programacionCqx = this.atencion.AtencionPrevia.ProgramacionCqx
+            //console.log(' Evaluando programacionCqx:', this.programacionCqx); // <--- esto lo fuerza
         });
     },
     computed: {
         ...mapState({
             reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
             //  programacion: state => state.cqx.atencion.programacion,
-            reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+            // reporteCirujano: state => state.cqx.atencion.reporteCirujano,
             medicos: state => state.repo.maestras.medicos,
-
             tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
             destinosPaciente: state => state.cqx.meta.destinosPaciente,
             servicios: state => state.repo.maestras.servicios,
             evoluciones: (state) => state.cqx.atencion.evoluciones,
-
-            atencion: (state) => state.cqx.atencion.data,
+            // atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
-            emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+            // emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             readonly() {
                 return ['delete', 'show'].includes(this.action)
             }
@@ -209,17 +177,14 @@ export default {
         diagnosticos() {
             return this.evolucion.Diagnosticos || []
         },
-
         ...mapGetters({
             evolucionActual: 'cqx/atencion/GET_EVOLUCION_ACTUAL',
         }),
 
         signosVitales() {
-         //   console.log("🔁 Usando evolución actual:", this.evolucionActual);
+            //   console.log("🔁 Usando evolución actual:", this.evolucionActual);
             return this.evolucionActual?.SignoVital || null;
         },
-
-
         serviciosHos() {
             return this.servicios.filter(x => x.IdTipoServicio == 3)
         },
@@ -234,22 +199,51 @@ export default {
     },
 
     watch: {
-        'reporteAnestesiologo': {
+        // 'reporteAnestesiologo': {
+        //     handler(value) {
+        //         if (value?.IdReporteAnestesiologo) {
+        //             let reporte = JSON.parse(JSON.stringify(value))
+        //             reporte.InicioAnestesia = this.$moment(reporte.InicioAnestesia).format('YYYY-MM-DDTHH:mm')
+        //             reporte.FinAnestesia = this.$moment(reporte.FinAnestesia).format('YYYY-MM-DDTHH:mm')
+        //             reporte.InicioCirugia = this.$moment(reporte.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+        //             reporte.FinCirugia = this.$moment(reporte.FinCirugia).format('YYYY-MM-DDTHH:mm')
+        //             this.form.fill(reporte)
+        //         } else {
+        //             this.form.reset()
+        //             this.form.IdProgramacion = this.programacion.IdProgramacion
+        //             this.form.InicioAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
+        //             this.form.FinAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
+        //             this.form.InicioCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
+        //             this.form.FinCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
+        //         }
+        //     },
+        //     immediate: true
+        // }
+        reporteAnestesiologo: {
             handler(value) {
                 if (value?.IdReporteAnestesiologo) {
-                    let reporte = JSON.parse(JSON.stringify(value))
-                    reporte.InicioAnestesia = this.$moment(reporte.InicioAnestesia).format('YYYY-MM-DDTHH:mm')
-                    reporte.FinAnestesia = this.$moment(reporte.FinAnestesia).format('YYYY-MM-DDTHH:mm')
-                    reporte.InicioCirugia = this.$moment(reporte.InicioCirugia).format('YYYY-MM-DDTHH:mm')
-                    reporte.FinCirugia = this.$moment(reporte.FinCirugia).format('YYYY-MM-DDTHH:mm')
-                    this.form.fill(reporte)
+                    let reporte = JSON.parse(JSON.stringify(value));
+                    reporte.InicioAnestesia = this.$moment(reporte.InicioAnestesia).format('YYYY-MM-DDTHH:mm');
+                    reporte.FinAnestesia = this.$moment(reporte.FinAnestesia).format('YYYY-MM-DDTHH:mm');
+                    reporte.InicioCirugia = this.$moment(reporte.InicioCirugia).format('YYYY-MM-DDTHH:mm');
+                    reporte.FinCirugia = this.$moment(reporte.FinCirugia).format('YYYY-MM-DDTHH:mm');
+                    this.form.fill(reporte);
                 } else {
-                    this.form.reset()
-                    this.form.IdProgramacion = this.programacion.IdProgramacion
-                    this.form.InicioAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
-                    this.form.FinAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
-                    this.form.InicioCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
-                    this.form.FinCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
+                    this.form.reset();
+
+                    // ✅ Verificamos que programacion exista antes de acceder
+                    if (this.programacion && this.programacion.IdProgramacion) {
+                        this.form.IdProgramacion = this.programacion.IdProgramacion;
+                    } else {
+                        console.warn('programacion no está definida aún');
+                        this.form.IdProgramacion = null; // o déjalo sin asignar
+                    }
+
+                    const now = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm');
+                    this.form.InicioAnestesia = now;
+                    this.form.FinAnestesia = now;
+                    this.form.InicioCirugia = now;
+                    this.form.FinCirugia = now;
                 }
             },
             immediate: true

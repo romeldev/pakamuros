@@ -42,10 +42,10 @@
         type: [String, Number],
         required: true,
       },
-      IdProgramacion: {
-        type: [String, Number],
-        required: true,
-      },
+      // IdProgramacion: {
+      //   type: [String, Number],
+      //   required: true,
+      // },
       Enfermeras: {  // Prop de Anestesiologos que recibe del padre
         type: Array,
         default: () => [],
@@ -70,7 +70,7 @@
     },
   
     mounted() {
-      console.log("Enfermeras recibidos en el componente hijo:", this.Cirujanos);
+      //console.log("Enfermeras recibidos en el componente hijo:", this.Cirujanos);
     }
   };
   </script>

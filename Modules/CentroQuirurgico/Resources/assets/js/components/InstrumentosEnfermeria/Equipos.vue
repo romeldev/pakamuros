@@ -60,7 +60,7 @@ export default {
     props: {
         title: {
             type: String,
-            default: 'I. EQUIPO ROPA'
+            default: 'III. EQUIPO ROPA'
         },
 
         form: {
@@ -99,14 +99,14 @@ export default {
 
     computed: {
         items() {
-            console.log('Datos recibidos para renderizar:', this.form[this.formKey]); // Verificar datos recibidos
+         //   console.log('Datos recibidos para renderizar:', this.form[this.formKey]); // Verificar datos recibidos
 
             return this.form[this.formKey]
         },
 
-        diagnosticos() {
-            return this.form.Diagnosticos
-        },
+        // diagnosticos() {
+        //     return this.form.Diagnosticos
+        // },
         getContenidoWithLineBreaks() {
             return function (item) {
                 return Array.isArray(item.Contenido) ? item.Contenido : item.Contenido.split('\n');
@@ -141,8 +141,8 @@ export default {
                 const setMaterial = response.data;
                 this.addItem(setMaterial);
             } catch (error) {
-                console.error('Error al obtener los detalles del set de materiales', error);
-                this.$toast('error', 'Error al obtener los detalles del set de materiales');
+              //  console.error('Error al obtener los detalles del set de materiales', error);
+             //   this.$toast('error', 'Error al obtener los detalles del set de materiales');
             } finally {
                 this.loading = false;
             }
@@ -170,8 +170,8 @@ export default {
                 // const instrumento = item.detalles
                 //     .map(detalle => detalle.IdProcedencia);
 
-                console.log(contenido);
-                console.log(cantidadpieszas);
+                // console.log(contenido);
+                // console.log(cantidadpieszas);
 
                 // Añadimos el item al arreglo de items
                 this.items.push({

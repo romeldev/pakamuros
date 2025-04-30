@@ -20,10 +20,15 @@
 
                     <!-- <span>({{ atencion.ServicioIngreso }})</span> -->
                     <span>({{ atencion.ServicioEgreso }})</span>
-                    <v-alert v-if="!atencion.Recibido" type="error" dense outlined border="left" class="my-2">
+                    <!-- <v-alert v-if="!atencion.Recibido" type="error" dense outlined border="left" class="my-2">
                         El paciente debe ser recibido antes de ingresar a la sección de anestesiólogo, cirujano y
                         enfermería.
-                    </v-alert>
+                    </v-alert> -->
+                    <v-spacer></v-spacer>
+                    <v-chip v-if="!atencion.Recibido"  class="custom-chip mr-3 blinking-chip" label color="warning" text-color="black">
+                        ⚠️ <span class="big-text">¡Debe recibir al paciente!</span>
+                    </v-chip>
+
 
 
                     <v-spacer></v-spacer>
@@ -144,13 +149,13 @@ export default {
 
             try {
                 await this.$store.dispatch('cqx/atencion/fetchData', IdAtencion);
-                console.log("atencionpanel:", this.atencion);
+               // console.log("atencionpanel:", this.atencion);
 
                 this.IdCuenta = IdAtencion;
                 this.is_recibido = this.atencion.Recibido
 
             } catch (error) {
-                console.error('❌ Error al cargar atención:', error.message);
+                console.error(' Error al cargar atención:', error.message);
             }
         },
 
@@ -202,7 +207,7 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
 .max-heigth {
     height: calc(100vh - 80px);
 }
@@ -233,6 +238,21 @@ export default {
     transform: translateY(-3px);
     box-shadow:
         0px 6px 12px rgba(187, 11, 11, 0.5),
+       
         inset 0px 2px 5px rgba(233, 71, 71, 0.3);
+}
+.blinking-chip {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.big-text {
+  font-size: 1.1rem; /* Puedes subir a 1.3rem o más si quieres */
+  font-weight: bold;
 }
 </style>

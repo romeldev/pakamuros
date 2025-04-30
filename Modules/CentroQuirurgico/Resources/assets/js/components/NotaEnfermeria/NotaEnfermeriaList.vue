@@ -173,7 +173,7 @@ export default {
         // },
         clickCrud(action='create', item=null, index=null){
             if(action=='create') {
-                console.log('aaa',item)
+              //  console.log('aaa',item)
                 item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion , 
                     IdServicio: this.ServicioIngreso
                 }
@@ -214,7 +214,7 @@ export default {
             if (!fecha) {
                 return '';
             }
-            console.log("hola fecha");
+          //  console.log("hola fecha");
             return moment(fecha).format('DD/MM/YYYY HH:mm');
         },
 

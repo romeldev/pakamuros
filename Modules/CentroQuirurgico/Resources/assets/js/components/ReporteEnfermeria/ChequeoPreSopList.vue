@@ -106,8 +106,8 @@ export default {
 
     mounted() {
         // this.getMeta()
-        console.log("🧩 Mounted hijo ReporteAnestesiologoList");
-        console.log("👉 IdProgramacion:", this.IdProgramacion);
+        // console.log("🧩 Mounted hijo ReporteAnestesiologoList");
+        // console.log("👉 IdProgramacion:", this.IdProgramacion);
         this.getData();
        // this.getData()
     },
@@ -132,20 +132,20 @@ export default {
 
             if (action == "edit") {
 
-                console.log("hola edit")
-                console.log("item", item)
+                // console.log("hola edit")
+                // console.log("item", item)
             }
 
 
             if (action == "show") {
-                console.log("hola edit")
-                console.log("item", item)
+                // console.log("hola edit")
+                // console.log("item", item)
 
             }
 
             if (action == "delete") {
-                console.log("hola edit")
-                console.log("item", item)
+                // console.log("hola edit")
+                // console.log("item", item)
 
             }
 
@@ -157,7 +157,7 @@ export default {
             if (!fecha) {
                 return '';
             }
-            console.log("hola fecha");
+           // console.log("hola fecha");
             return moment(fecha).format('DD/MM/YYYY HH:mm');
         },
         async getData() {

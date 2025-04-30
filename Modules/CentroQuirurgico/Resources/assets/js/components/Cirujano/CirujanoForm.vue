@@ -164,7 +164,7 @@ export default {
             evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
 
             atencion: (state) => state.cqx.atencion.data,
-            paciente: (state) => state.cqx.atencion.data.Paciente || {},
+          //  paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             readonly() {
                 return ['delete', 'show'].includes(this.action)
@@ -286,7 +286,7 @@ export default {
                 this.form.IdResponsablee = item.IdResponsablee;
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
 
-                console.log('item', item)
+               // console.log('item', item)
             }
             else if (action === 'cerrarnota') {
                 this.form.HoraApertura = horaActual;
@@ -303,7 +303,7 @@ export default {
                 this.FechaApertura = item.FechaApertura
                 this.form.IdServicio = item.IdServicio
                 this.form.IdReporteCirujano = item.IdReporteCirujano;
-                console.log('item', item)
+               // console.log('item', item)
             }
 
             else if (action === 'cerrarnota') {
@@ -311,7 +311,8 @@ export default {
                 this.FechaApertura = item.FechaCierre
                 this.form.IdReporteCirujano = item.IdReporteCirujano;
 
-                console.log('item---->', item)
+               // console.log('item---->', item)
+
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
             }
@@ -319,7 +320,7 @@ export default {
               //  this.title = 'NOTA DE INGRESO - ' 
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
-                console.log("fecha", this.convertirFecha(item.FechaApertura))
+               // console.log("fecha", this.convertirFecha(item.FechaApertura))
             }
         },
 

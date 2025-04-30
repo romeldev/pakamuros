@@ -56,10 +56,10 @@ class RecetaFarmResource extends JsonResource
                     // 'Diagnostico' => $detalle->diagnostico->Descripcion,
 
                     'TipoProducto' => $detalle->Item->TipoProducto,
-                    //  'DosisUnitaria' => $detalle->DosisUnitaria,
-                    'DosisUnitaria' => is_string($detalle->DosisUnitaria)
-                        ? array_map('trim', explode(',', $detalle->DosisUnitaria))
-                        : ($detalle->DosisUnitaria ?? []),
+                    'DosisUnitaria' => $detalle->DosisUnitaria,
+                    'DosisUnitariaAnestesiologo' => is_string($detalle->DosisUnitariaAnestesiologo)
+                        ? array_map('trim', explode(',', $detalle->DosisUnitariaAnestesiologo))
+                        : ($detalle->DosisUnitariaAnestesiologo ?? []),
 
                     'UnidadMedida' => $detalle->UnidadMedida,
                     'IdUnidadMedidaDosis' => $detalle->IdUnidadMedidaDosis,

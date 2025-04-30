@@ -99,16 +99,22 @@
                 </v-template>
                 <v-template v-else>
                     <v-row class="ma-0">
-                    
+
                         <v-col cols="12" v-if="recetaData">
-                            
+
                             <table class="table table-bordered table-sm" style="margin-bottom: 0px;">
                                 <thead>
                                     <tr class="text-center">
                                         <th>MEDICAMENTOS</th>
                                         <th width="100">VIA</th>
-                                        <th>DOSIS </th>
-                                        <th></th>
+
+                                        <th v-for="(dosis, index) in recetaData.Detalles[0]?.DetalleCabMed[0]?.DetalleDosis || []"
+                                            :key="'header-dosis-' + index">
+                                            DOSIS {{ index + 1 }}
+                                        </th>
+
+
+
                                     </tr>
                                 </thead>
                                 <tbody v-for="detalle in recetaData.Detalles" :key="detalle.id">
@@ -129,6 +135,15 @@
                                             {{ dosis.Dosis }}
                                         </td>
                                     </tr>
+                                    <tr class="text-center"
+                                        v-if="detalle.DetalleCabMed.length && detalle.DetalleCabMed[0].DetalleDosis">
+                                        <td colspan="2"><strong>Horas</strong></td>
+                                        <td v-for="(dosis, index) in detalle.DetalleCabMed[0].DetalleDosis"
+                                            :key="'hora-' + index">
+                                            {{ dosis.HoraRegistro.slice(0, 8) }}
+                                        </td>
+                                    </tr>
+
                                 </tbody>
                             </table>
                         </v-col>
@@ -152,7 +167,7 @@ import { mapState } from 'vuex'
 
 //import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
 // import BuscadorRecetaFarm from '../../../../../../../resources/js/components/common/BuscadorRecetaFarm.vue'
- import BuscadorRecetaFarm from './BuscadorRecetaFarm.vue'
+import BuscadorRecetaFarm from './BuscadorRecetaFarm.vue'
 export default {
     props: {
         atencion: { type: Object, default: () => { } },
@@ -163,16 +178,16 @@ export default {
     },
 
     components: {
-       // SelectorPaqueteFarmacia,
-       BuscadorRecetaFarm
-       
+        // SelectorPaqueteFarmacia,
+        BuscadorRecetaFarm
+
     },
 
     data() {
         return {
             icon: 'mdi-pill',
             title: 'RECETA - DETALLE',
-           // apiResource: '/common/receta-quirurgico',
+            // apiResource: '/common/receta-quirurgico',
             apiResource: '/cqx/receta-quirurgico',
             dialog: false,
             saving: false,
@@ -246,7 +261,7 @@ export default {
 
     mounted() {
         // Llamada a la API, pasando un objeto `item` con `IdRecetaGeneral`
-  
+
     },
 
 
@@ -303,8 +318,9 @@ export default {
         },
         iniciarCronometro() {
             this.timer = setInterval(() => {
-                this.agregarColumnaDosis(); 
-            }, 900000); //  15 minuto
+                this.agregarColumnaDosis();
+            }, 60000); //  15 minuto
+            // }, 900000); //  15 minuto
         },
         finalizar() {
             this.modoEdicion = false; // Desactiva la edición
@@ -351,7 +367,7 @@ export default {
 
             this.form.Detalles.forEach((receta, recetaIndex) => {
                 receta.Detalles.forEach((item, itemIndex) => {
-                    
+
 
                     if (!item.finalizado) {
                         // Asegurar que `DosisUnitaria` es un array y que tenga espacio suficiente
@@ -523,6 +539,7 @@ export default {
                 IdEstado: 1,
                 IdCuenta: null,
                 IdAtencion: null,
+                IdEstancia: null,
                 nombre: null,
                 IdVia: null,
                 Detalles: {
@@ -534,7 +551,7 @@ export default {
 
             if (action == "create") {
                 // Si item tiene un array `data`, asignamos todas las recetas a Detalles
-                console.log("Prueba crear==>",item.data);
+                console.log("Prueba crear==>", item.data);
                 this.form.fill({
                     ...item,
                     Detalles: Array.isArray(item.data) ? item.data : [], // Asignamos todas las recetas
@@ -542,14 +559,14 @@ export default {
             }
             else {
                 console.log("SHOWVER")
-                 console.log('item',item.IdRecetaGeneral)
+                console.log('item', item.IdRecetaGeneral)
                 this.form.fill({
                     ...item,
                     Detalles: Array.isArray(item.Detalles) ? item : [], // Asignamos todas las recetas
                 });
                 this.fetchRecetaData({ IdRecetaGeneral: item.IdRecetaGeneral })
- 
-                 
+
+
             }
 
 
@@ -581,6 +598,7 @@ export default {
                 // return
                 if (this.action == 'create') {
                     this.$toast('success', 'Solicitud Registrada!')
+                    this.mostrarGraficaSV()
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
 
                 } else if (this.action == 'edit') {
@@ -596,6 +614,23 @@ export default {
             } finally {
                 this.saving = false
             }
+        },
+        mostrarGraficaSV() {
+ 
+            let IdAtencion = this.form.IdAtencion
+            let IdEstancia = this.form.IdEstancia
+//989357 268872
+            // let IdAtencion = this.atencion.IdAtencion
+            // let IdEstancia = this.atencion.IdEstancia
+
+            // console.log('IdAtencion', IdAtencion)
+            // console.log('estanciaaa', this.atencion);
+
+            const timestamp = new Date().getTime(); // Genera un valor único
+
+            const url = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${IdEstancia}&_=${timestamp}`
+            window.open(url,'_blank')
+            
         },
 
         async getMeta() {

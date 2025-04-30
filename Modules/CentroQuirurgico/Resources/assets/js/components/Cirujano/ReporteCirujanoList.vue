@@ -105,8 +105,8 @@ export default {
 
     mounted() {
         // this.getMeta()
-        console.log("🧩 Mounted hijo ReporteCirujanoList");
-        console.log("👉 IdProgramacion:", this.IdProgramacion);
+        // console.log(" Mounted hijo ReporteCirujanoList");
+        // console.log(" IdProgramacion:", this.IdProgramacion);
         this.getData();
        // this.getData()
     },
@@ -141,7 +141,7 @@ export default {
             window.open(url, '_blank');
         },
         clickCrud(action='create', item=null, index=null){
-            console.log("item",item)
+          //  console.log("item",item)
             this.$emit('click:crud', {action, item, index})
         },
         async getData() {
@@ -161,7 +161,7 @@ export default {
         },
 
         updateItem({action, item}){
-            console.log("action",action)
+          //  console.log("action",action)
             if(action=='create'){
                 // this.items.unshift(item)
                 this.getData()
@@ -179,7 +179,7 @@ export default {
                 item = {
                      
                 }
-                console.log('itemlist',item)
+                //console.log('itemlist',item)
             }
             this.$emit('click:crud', { action, item, index })
         },

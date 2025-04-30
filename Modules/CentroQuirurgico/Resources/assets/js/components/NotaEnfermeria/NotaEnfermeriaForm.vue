@@ -289,7 +289,7 @@ export default {
                 this.form.IdResponsablee = item.IdResponsablee;
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
 
-                console.log('item', item)
+             //   console.log('item', item)
             }
             else if (action === 'cerrarnota') {
                 this.form.HoraApertura = horaActual;
@@ -309,7 +309,7 @@ export default {
                 this.form.IdResponsablee = item.IdResponsablee;
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
                 this.title = 'NOTA DE INGRESO - ' + this.paciente
-                console.log('item', item)
+             //   console.log('item', item)
             }
 
             else if (action === 'cerrarnota') {
@@ -319,7 +319,7 @@ export default {
                 this.IdResponsablee = item.IdResponsablee
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
 
-                console.log('item---->', item)
+               // console.log('item---->', item)
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
             }
@@ -329,7 +329,7 @@ export default {
                 this.title = 'NOTA DE INGRESO - ' + this.paciente
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
-                console.log("fecha", this.convertirFecha(item.FechaApertura))
+              //  console.log("fecha", this.convertirFecha(item.FechaApertura))
                 // this.form.FechaApertura = this.convertirFecha(item.FechaApertura)
                 // if (item) {
                 //     this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario

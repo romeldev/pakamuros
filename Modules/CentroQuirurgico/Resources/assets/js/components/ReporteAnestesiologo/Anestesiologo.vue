@@ -101,18 +101,18 @@ export default {
       }
   },
   created() {
-  console.log('🧪 Computed items al crear:', this.items)
+  //console.log('🧪 Computed items al crear:', this.items)
 },
   mounted(){
-    console.log('ItemsAnestesiologo:', this.items)
+    //console.log('ItemsAnestesiologo:', this.items)
 
     
   },
   computed: {
       items() {
-        console.log('form',this.form)
-        console.log('formkey',this.formKey)
-        console.log('form-key',this.form[this.formKey])
+        // console.log('form',this.form)
+        // console.log('formkey',this.formKey)
+        // console.log('form-key',this.form[this.formKey])
 
           return this.form[this.formKey]
       },
@@ -158,11 +158,11 @@ export default {
     //       this.items.splice(index, 1)
     //   },
       removeItem(item) {
-          console.log('Item:', item);  // Verifica que el objeto tiene la propiedad IdEmpleado
-          console.log('Items antes de eliminar:', this.items);  // Verifica la lista completa de items
+        //   console.log('Item:', item);  // Verifica que el objeto tiene la propiedad IdEmpleado
+        //   console.log('Items antes de eliminar:', this.items);  // Verifica la lista completa de items
 
           const index = this.items.findIndex(x => x.IdEmpleado === item.IdEmpleado);
-          console.log('Índice encontrado:', index);  // Verifica el índice que se encuentra
+          //console.log('Índice encontrado:', index);  // Verifica el índice que se encuentra
 
           if (index !== -1) {
               this.items.splice(index, 1);
@@ -172,7 +172,7 @@ export default {
                   Rol: item.Rol, // El ID del anestesiologo que deseas eliminar
               };
 
-              console.log('Datos enviados al backend:', data);  // Verifica los datos que se enviarán
+            //  console.log('Datos enviados al backend:', data);  // Verifica los datos que se enviarán
 
               axios.post('/cqx/eliminar-profesional', data)
                   .then(response => {
@@ -183,7 +183,7 @@ export default {
                       console.error(error);
                   });
           } else {
-              console.log('No se encontró el IdEmpleado en la lista.');
+             // console.log('No se encontró el IdEmpleado en la lista.');
           }
       }
   }

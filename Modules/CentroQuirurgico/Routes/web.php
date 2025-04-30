@@ -111,6 +111,12 @@ Route::prefix('cqx')->group(function () {
     Route::apiResource('programaciones', 'ProgramacionController')->parameters([
         'programaciones' => 'programacion'
     ]);
+    Route::apiResource('checklist', 'ChecklistController')->parameters([
+        'checklist' => 'checklist'
+    ]);
+    Route::apiResource('respuesta', 'RespuestaChecklistController')->parameters([
+        'respuesta' => 'respuesta'
+    ]);
 
 
     Route::apiResource('reporte-cirujano', 'ReporteCirujanoController')->parameters([

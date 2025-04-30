@@ -167,18 +167,18 @@ export default {
     mounted() {
         //   console.log("🆔 atencion:", this.atencion);
         this.$nextTick(() => {
-            console.log('enfermeriagopadre', this.atencion);
+           // console.log('enfermeriagopadre', this.atencion);
             if (this.atencion.AtencionPrevia === null) {
                 this.programacionCqx = this.atencion.ProgramacionCqx
             }
             this.programacionCqx = this.atencion.AtencionPrevia.ProgramacionCqx
-            console.log('🌐 Evaluando programacionCqx:', this.programacionCqx); // <--- esto lo fuerza
+          //  console.log('🌐 Evaluando programacionCqx:', this.programacionCqx); // <--- esto lo fuerza
         });
     },
 
     computed: {
         ...mapState({
-            atencion: (state) => state.cqx.atencion.data,
+          //  atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             evoluciones: (state) => state.cqx.atencion.evoluciones,
@@ -200,7 +200,7 @@ export default {
         //     this.btnActivo = !this.btnActivo; // Alterna el color del botón
         // },
         async handleCrudClick({ action, item }) {
-            console.log('Tipo', item.Tipo)
+          //  console.log('Tipo', item.Tipo)
 
             if (action === 'show' && item.Tipo === 'chequeo-pre-sop') {
                 this.$refs.ChequeoPreSopForm.open({ action: 'show', id: item?.IdReporte, atencion: this.atencion });
@@ -215,14 +215,14 @@ export default {
             }
 
             if (action === 'edit' && item.Tipo === 'LVCS') {
-                console.log('entrando a modal cirugia form')
-                console.log('IdReporte',item?.IdReporte)
+                // console.log('entrando a modal cirugia form')
+                // console.log('IdReporte',item?.IdReporte)
                 this.$refs.CirugiaSeguraForm.open({ action: 'edit', item: item, atencion: this.atencion });
             }
 
             if (action === 'delete') {
-                console.log("HOla")
-                console.log("item", item)
+                // console.log("HOla")
+                // console.log("item", item)
 
                 try {
                     this.saving = true;
@@ -240,12 +240,12 @@ export default {
             }
 
             if (action === 'show') {
-                console.log("Mostrando reporte:", item);
+               // console.log("Mostrando reporte:", item);
             }
         },
 
         openChequeoPreSop(action) {
-            console.log("Referencia de ChequeoPreSop:", this.$refs.ChequeoPreSopForm);
+           // console.log("Referencia de ChequeoPreSop:", this.$refs.ChequeoPreSopForm);
             if (this.$refs.ChequeoPreSopForm) {
                 if (action == 'create') {
                     this.$refs.ChequeoPreSopForm.open({ action: 'create', id: null, atencion: this.atencion });
@@ -257,8 +257,8 @@ export default {
             }
         },
         openLVCSForm(action) {
-            console.log("Referencia de LVCS:", this.$refs.LVCSForm);
-            console.log('action',action)
+            // console.log("Referencia de LVCS:", this.$refs.LVCSForm);
+            // console.log('action',action)
             if (this.$refs.LVCSForm) {
                 if (action == 'create') {
                     this.$refs.LVCSForm.open({ action: 'create', id: null, atencion: this.atencion });
@@ -278,7 +278,7 @@ export default {
         },
 
         refreshList(event) {
-            console.log("✅ Evento submited recibido en ReporteEnfermeria:", event);
+          //  console.log("✅ Evento submited recibido en ReporteEnfermeria:", event);
 
             if (this.$refs.ChequeoPreSopList) {
                 this.$refs.ChequeoPreSopList.getData(); // Recargar datos

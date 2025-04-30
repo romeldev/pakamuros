@@ -1,30 +1,45 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon left>{{ icon }}</v-icon>
             {{ title }}
 
             <!-- <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
                 <v-icon left>mdi-chart-line</v-icon> Grafica
             </v-btn> -->
-
-
             <v-spacer></v-spacer>
-
-            <v-btn small icon color="success" class="ml-1" @click="iniciarDuplicacion" v-if="!duplicacionActiva">
+            <!-- <v-btn small icon color="success" class="ml-1" @click="iniciarDuplicacion" v-if="!duplicacionActiva">
+                <v-icon>mdi-play</v-icon>
+            </v-btn> -->
+            <v-btn small icon color="success" class="ml-1" @click="iniciarDuplicacion"
+                v-if="mostrarDuplicacion && !duplicacionActiva">
                 <v-icon>mdi-play</v-icon>
             </v-btn>
-            <v-btn small icon color="error" class="ml-1" @click="finalizarDuplicacion" v-else>
+            <!-- <v-btn small icon color="error" class="ml-1" @click="finalizarDuplicacion" v-else>
+                <v-icon>mdi-stop</v-icon>
+            </v-btn> -->
+
+            <v-btn small icon color="error" class="ml-1" @click="finalizarDuplicacion"
+                v-if="mostrarDuplicacion && duplicacionActiva">
                 <v-icon>mdi-stop</v-icon>
             </v-btn>
+
             <!-- Cronómetro -->
-            <v-chip v-if="duplicacionActiva" class="ml-2" color="primary">
+            <!-- <v-chip v-if="duplicacionActiva" class="ml-2" color="primary">
+                <v-icon left>mdi-timer</v-icon>
+                {{ tiempoTranscurrido }}
+            </v-chip> -->
+
+            <v-chip v-if="mostrarDuplicacion && duplicacionActiva" class="ml-2" color="primary">
                 <v-icon left>mdi-timer</v-icon>
                 {{ tiempoTranscurrido }}
             </v-chip>
-            <Grafica ref="Grafica" :IdAtencion="IdAtencion" :Atencion="Atencion" />
-
-            <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')">
+            <!-- <Grafica ref="Grafica" :IdAtencion="IdAtencion" :Atencion="Atencion" /> -->
+             
+            <!-- <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')">
+                <v-icon small left>mdi-plus</v-icon> Nuevo
+            </v-btn> -->
+            <v-btn rounded class="ml-3" x-small color="primary" @click="activarDuplicacionYCrear">
                 <v-icon small left>mdi-plus</v-icon> Nuevo
             </v-btn>
         </v-card-subtitle>
@@ -33,12 +48,10 @@
                 :loading="loading">
                 <!-- <template v-slot:[`item.Fecha`]="{ item }">
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
-                    
-                </template>  -->
+                </template> -->
                 <template v-slot:[`item.Fecha`]="{ item }">
                     {{ item.Fecha | moment('YYYY-MM-DD HH:mm:ss') }}
                 </template>
-
                 <template v-slot:[`item.actions`]="{ item, index }">
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -47,20 +60,20 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="clickCrud('show', item, index )">
+                            <v-list-item @click="clickCrud('show', item, index)">
                                 <v-list-item-icon>
                                     <v-icon>mdi-eye</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode"
+                            <v-list-item @click="clickCrud('edit', item, index)" v-if="!readMode"
                                 :disabled="item.IdUsuario != $user().IdEmpleado">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode"
+                            <v-list-item @click="clickCrud('delete', item, index)" v-if="!readMode"
                                 :disabled="item.IdUsuario != $user().IdEmpleado">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
@@ -81,7 +94,7 @@
 //import SignosVitalesGrafica from './SignosVitalesGrafica.vue'
 import SignosVitalesGrafica from './SignosVitalesGrafica.vue'
 import Grafica from './Grafica.vue'
-import {mapState} from 'vuex'
+import { mapState } from 'vuex'
 export default {
     props: {
         atencion: { type: Object, default: () => { } },
@@ -104,6 +117,7 @@ export default {
             estanciasX: [],
             horaInicio: null,
             horaEjecucion: null,
+            mostrarDuplicacion: false, // NUEVO
 
 
             headers: [
@@ -141,7 +155,7 @@ export default {
             intervaloReloj: null, // Almacenar el intervalo del cronómetro
 
             form: new Form({
-              
+
             })
         }
     },
@@ -151,30 +165,23 @@ export default {
         // this.$nextTick(() => {
         //     this.$refs.SignosVitalesGrafica.open()
         // })
-
-
     },
-
-
     computed: {
         ...mapState({
-          //  atencion: (state) => state.cqx.atencion.data,
-
-          //  atencion: (state) => state.cqx.atencion.atencion,
+            //  atencion: (state) => state.cqx.atencion.data,
+            //  atencion: (state) => state.cqx.atencion.atencion,
             estancia: (state) => state.cqx.atencion.atencion?.EstanciaActual || {},
             estancias: (state) => state.cqx.atencion.atencion.Estancias,
             emerHosp: (state) => state.cqx.atencion.atencion.EmerHosp,
         }),
 
-     
-   
         _sortedItems() {
             return this.items.slice().sort((a, b) => new Date(b.Fecha) - new Date(a.Fecha));
         },
-        tieneAlta(){
-           // return this.Atencion.TieneAlta
-           return this.Atencion?.TieneAlta ?? false; 
-           
+        tieneAlta() {
+            // return this.Atencion.TieneAlta
+            return this.Atencion?.TieneAlta ?? false;
+
         },
         _estancias() {
             if (this.emerHosp) {
@@ -187,31 +194,14 @@ export default {
     },
 
     methods: {
-
-        // async detenerDuplicacion() {
-        //     try {
-        //         this.saving = true;
-        //         const ultimoSignoVital = this.items
-        //             .filter(sv => sv.IdAtencion == this.IdAtencion)
-        //             .sort((a, b) => b.IdSignoVital - a.IdSignoVital)[0]; // Obtener el más reciente
-
-        //         if (!ultimoSignoVital) {
-        //             this.$toast("error", "No hay signos vitales registrados.");
-        //             return;
-        //         }
-
-        //         const { data } = await axios.post(`/cqx/detener-duplicacion/${ultimoSignoVital.IdSignoVital}`);
-        //         this.$toast("success", data.message);
-        //     } catch (error) {
-        //         this.$toast("error", error.response?.data?.message || "Error al iniciar duplicación");
-        //     } finally {
-        //         this.saving = false;
-        //     }
-        // },
+        activarDuplicacionYCrear() {
+            this.mostrarDuplicacion = true;
+            this.clickCrud('create'); // esto mantiene tu lógica original
+        },
 
         async iniciarDuplicacion() {
             try {
-                // Supongamos que quieres pasar un ID, por ejemplo, `ultimoSignoVital.IdSignoVital`
+                //this.duplicacionActiva = true;
                 const { data } = await axios.post(`/cqx/iniciar-duplicacion`);
                 this.duplicacionActiva = true;
                 this.tiempoInicio = new Date(); // Guardar el tiempo de inicio
@@ -221,10 +211,15 @@ export default {
                 this.getData();
             } catch (error) {
                 this.$toast('error', error.response?.data?.message || "Error al iniciar duplicación");
+                // Evitar que se muestren los controles si no hay datos que duplicar
+                this.duplicacionActiva = false;
+                this.mostrarDuplicacion = false; // <- ocultar los botones y cronómetro
             }
         },
         async finalizarDuplicacion() {
             try {
+                this.duplicacionActiva = false;
+
                 const { data } = await axios.post(`/cqx/detener-duplicacion`);
                 this.duplicacionActiva = false;
                 clearInterval(this.intervalo); // Detener el intervalo de duplicación
@@ -263,25 +258,22 @@ export default {
             return num.toString().padStart(2, '0'); // Formatear a dos dígitos
         },
 
-
-
-        clickCrud(action='create', item=null, index=null){
-            if(action=='create') {
-                item = [...this.items].filter(sv => sv.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
+        clickCrud(action = 'create', item = null, index = null) {
+            if (action == 'create') {
+                item = [...this.items].filter(sv => sv.IdAtencion == this.IdAtencion).sort((a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
                 // item = {
                 //     IdAtencion: this.IdAtencion,
                 //     Sato2: this.IdAtencion,
                 //     Talla: this.IdAtencion,
                 // }
             }
-
             const ingreso = {
                 IdTipoEdad: this.Atencion.IdTipoEdad,
                 Edad: this.Atencion.Edad,
                 IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
             }
 
-            this.$emit('click:crud', {action, item, index, ingreso})
+            this.$emit('click:crud', { action, item, index, ingreso })
         },
 
         async getData() {
@@ -290,13 +282,13 @@ export default {
                 const params = {
                     IdAtencion: this.IdAtencion,
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
-                    
+
                 }
-                console.log('IdAtencion:', this.IdAtencion);
-                console.log('IdEmerHosp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
-                const {data} = await this.form.get(this.apiResource, {params})
+                // console.log('IdAtencion:', this.IdAtencion);
+                // console.log('IdEmerHosp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
+                const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
-                this.itemsLoaded = true     
+                this.itemsLoaded = true
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -305,24 +297,24 @@ export default {
             }
         },
 
-        openForm(action='create', item=null, index=null) {
-            if(action=='create') {
+        openForm(action = 'create', item = null, index = null) {
+            if (action == 'create') {
                 item = {
                     IdEvolucion: this.IdEvolucion
                 }
             }
-            this.$emit('click:crud',{action, item, index})
+            this.$emit('click:crud', { action, item, index })
         },
 
-        updateItem({action, item, index}){
-            if(action=='create'){
+        updateItem({ action, item, index }) {
+            if (action == 'create') {
                 this.items.unshift(item)
-                this.$emit('submited', { item: item, action : action })
-            } else if(action=='delete'){
+                this.$emit('submited', { item: item, action: action })
+            } else if (action == 'delete') {
                 const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
                 this.items.splice(foundIndex, 1)
-                this.$emit('submited', { item: item, action : action })
-            } else if(action=='edit'){
+                this.$emit('submited', { item: item, action: action })
+            } else if (action == 'edit') {
                 const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
                 this.items.splice(foundIndex, 1, item)
             }
@@ -331,6 +323,4 @@ export default {
 }
 </script>
 
-<style>
-
-</style>
+<style></style>

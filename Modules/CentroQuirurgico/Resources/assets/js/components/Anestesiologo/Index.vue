@@ -16,6 +16,7 @@ import ResourceEdit from './DetalleAnestesiologo.vue'
  
 
 export default {
+
   props: {
 
     IdAtencion: { type: Number },
@@ -34,9 +35,14 @@ export default {
     ResourceList,
     ResourceEdit
   },
+  data() {
+    return {
+      submited: false // o el valor que desees por defecto
+    };
+  },
  
   mounted(){
-    console.log("hijo index anestesiologo",this.programacionCqx)
+   // console.log("hijo index anestesiologo",this.programacionCqx)
 
   },
   methods: {

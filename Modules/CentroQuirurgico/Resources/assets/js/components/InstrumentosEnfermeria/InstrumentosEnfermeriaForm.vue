@@ -13,31 +13,58 @@
             <v-card-text>
                 <v-row>
                     <v-col cols="12">
-                        <Instrumentos :form="form" formKey="Instrumentos" />
+                        <Instrumentos   ref="instrumentosRef"   :key="instrumentosKey"
+
+                        :form="form" :action="action" formKey="Instrumentos" />
                         <div class="red--text text-caption ml-3" v-if="form.errors.has('Instrumentos')"
                             v-html="form.errors.get('Instrumentos')"></div>
+                        <!-- <v-col cols="12">
+                            <v-text-field v-model="form.ObservacionInstrumentalQuirurgico"
+                                label="Observación Instrumental Quirúrgico" outlined dense />
+                        </v-col> -->
                     </v-col>
                     <v-col cols="12">
                         <Insumos :form="form" formKey="Insumos" />
                         <div class="red--text text-caption ml-3" v-if="form.errors.has('Insumos')"
                             v-html="form.errors.get('Insumos')"></div>
+                        <!-- <v-col cols="12">
+                            <v-text-field v-model="form.ObservacionInsumos" label="Observación Insumos" outlined
+                                dense />
+                        </v-col> -->
+
                     </v-col>
                     <v-col cols="12">
                         <Equipos :form="form" formKey="Equipos" />
                         <div class="red--text text-caption ml-3" v-if="form.errors.has('Equipos')"
                             v-html="form.errors.get('Equipos')"></div>
+                        <!-- <v-col cols="12">
+                            <v-text-field v-model="form.ObservacionRopa" label="Observación Ropa" outlined dense />
+                        </v-col> -->
+
+
                     </v-col>
+                    <v-col cols="12">
+                        <EquiposBiomedicos :form="form" formKey="Equipos" />
+                        <div class="red--text text-caption ml-3" v-if="form.errors.has('EquiposBiomedicos')"
+                            v-html="form.errors.get('EquiposBiomedicos')"></div>
+
+
+
+                    </v-col>
+<!-- 
+                    <v-col cols="12">
+                        <v-text-field v-model="form.ObservacionGeneral" label="Observación General" outlined dense />
+                    </v-col> -->
                 </v-row>
             </v-card-text>
             <v-card-actions>
                 <v-spacer />
-                <v-btn text class="cqx"  @click="onSubmit()" v-if="action == 'create'" :loading="saving"
+                <v-btn text class="cqx" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
                     :disabled="loadingForm">Generar</v-btn>
                 <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving"
                     :disabled="loadingForm">Modificar</v-btn>
                 <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
                     :disabled="loadingForm">Eliminar</v-btn>
-
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -48,6 +75,7 @@
 import Instrumentos from './Instrumentos.vue'
 import Insumos from './Insumos.vue'
 import Equipos from './Equipos.vue'
+import EquiposBiomedicos from './EquiposBiomedicos.vue'
 import { mapState, mapGetters } from 'vuex'
 
 
@@ -65,6 +93,7 @@ export default {
         Instrumentos,
         Insumos,
         Equipos,
+        EquiposBiomedicos
 
 
     },
@@ -76,6 +105,8 @@ export default {
             action: null,
             loading: false,
             apiResource: '/cqx/instrumento-enfermeria',
+            instrumentosKey: Date.now(), // <- clave para forzar montaje
+            loadingForm: false,
 
             form: new Form({
                 IdInstrumentoEnfermeria: null,
@@ -87,6 +118,10 @@ export default {
                 DetalleInstrumentos: [],
                 DetalleEquipoRopa: [],
                 DetalleMedic: [],
+                ObservacionInstrumentalQuirurgico: '',
+                ObservacionInsumos: '',
+                ObservacionRopa: '',
+                ObservacionGeneral: ''
 
 
             }),
@@ -107,7 +142,7 @@ export default {
             tiposRecuentoGasas: state => state.cqx.meta.tiposRecuentoGasas,
             tiposDrenaje: state => state.cqx.meta.tiposDrenaje,
 
-            atencion: (state) => state.cqx.atencion.data,
+          //  atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
@@ -116,69 +151,41 @@ export default {
 
     },
     mounted() {
-        const id = this.$route.params.id; 
+        const id = this.$route.params.id;
     },
 
     methods: {
         toggleRespuesta(item) {
             item.Respuesta = item.Respuesta === 'SI' ? 'NO' : 'SI';
         },
-
-        // async open({ action = 'create', item = null, index = null, ingreso }) {
-        //     console.log("🔹 Datos recibidos en open:", { action, item, index, ingreso });
-
-        //     this.form.clear();
-        //     console.log("✅ this.form.clear ejecutado");
-
-        //     this.form.reset();
-        //     console.log("✅ this.form.reset ejecutado");
-
-        //     this.dialog = true;
-        //     this.action = action;
-        //     this.ingreso = ingreso;
-        //     console.log("✅ Variables de estado asignadas");
-
-        //     if (action === 'create') {
-        //         this.form.fill(item);
-        //         this.form.IdProgramacion = item?.IdProgramacion || null;
-        //         console.log("✅ Datos asignados en modo CREATE:", this.form);
-        //     } else {
-        //         this.form.fill({
-        //             IdInstrumentoEnfermeria: item.IdInstrumentoEnfermeria,
-        //           //  IdProgramacion: item.IdProgramacion,
-        //             DetalleInstrumentos: item.DetalleInstrumentos || [],
-        //             DetalleEquipoRopa: item.DetalleEquipoRopa || [],
-        //             Instrumentos: item.Instrumentos || [],
-        //             Equipos: item.Equipos || [],
-        //             Insumos: item.DetalleMedic || [],
-        //         });
-
-        //         console.log("✅ Datos asignados en modo EDIT:", this.form);
-        //         console.log("🔍 Instrumentos cargados:", this.form.Instrumentos);
-        //         console.log("🔍 Equipos cargados:", this.form.Equipos);
-        //     }
-        // },
-             async open({ action = 'create', item = null, index = null, ingreso }) {
-            console.log("🔹 Datos recibidos en open:", { action, item, index, ingreso });
-
+        async open({ action = 'create', item = null, index = null, ingreso }) {
+            //  console.log("🔹 Datos recibidos en open:", { action, item, index, ingreso });
+            console.log("hola")
             this.form.clear();
-            console.log("✅ this.form.clear ejecutado");
+            // console.log(" this.form.clear ejecutado");
 
             this.form.reset();
-            console.log("✅ this.form.reset ejecutado");
+            //  console.log(" this.form.reset ejecutado");
 
             this.dialog = true;
             this.action = action;
             this.ingreso = ingreso;
-            console.log("✅ Variables de estado asignadas");
+            //  console.log(" Variables de estado asignadas");
 
             if (action === 'create') {
                 this.form.fill(item);
                 this.form.IdProgramacion = item?.IdProgramacion || null;
-                console.log("✅ Datos asignados en modo CREATE:", this.form);
+                // console.log(" Datos asignados en modo CREATE:", this.form);
+                // ✅ RESETEA manualmente los items de cada sección
+                this.form.Instrumentos = []
+                this.form.Equipos = []
+                this.form.Insumos = []
+
+                // 🔥 Notificar a los hijos si fuera necesario
+         
             } else {
 
-                console.log("itemsi",item.DetalleEquipoRopa)
+                // console.log("itemsi", item.DetalleEquipoRopa)
                 this.form.fill({
                     IdInstrumentoEnfermeria: item.IdInstrumentoEnfermeria,
                     Instrumentos: item.DetalleInstrumentos || [],
@@ -186,14 +193,13 @@ export default {
                     Insumos: item.DetalleMedic || [],
                 });
 
-                this.form.IdProgramacion = item?.IdProgramacion || null;
-                console.log("✅ Datos asignados en modo CREATE:", this.form);
-
-                console.log("🔍 Instrumentos en CREATE:", this.form.Instrumentos);
-                console.log("🔍 Equipos en CREATE:", this.form.Equipos);
+                this.form.IdProgramacion = item?.IdProgramacion || null; 
             }
+
+            this.instrumentosKey = Date.now();
+
         },
-  
+
 
 
         close() {
@@ -201,6 +207,9 @@ export default {
             this.form.clear()
             this.form.reset()
             this.action = null
+            this.instrumentosKey = Date.now();
+            this.$emit('submited', { action: this.action});
+
         },
 
         async onSubmit() {
@@ -208,8 +217,8 @@ export default {
                 this.saving = true;
                 this.form.clear();
                 // Asigna IdProgramacion antes de enviar la solicitud
-               // this.form.IdProgramacion = this.programacion.IdProgramacion;
-               this.form.IdProgramacion = this.IdProgramacion
+                // this.form.IdProgramacion = this.programacion.IdProgramacion;
+                this.form.IdProgramacion = this.IdProgramacion
 
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST');
                 const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdInstrumentoEnfermeria}`;
@@ -217,20 +226,24 @@ export default {
 
                 if (this.action == 'create') {
                     this.$toast('success', 'Chequeo SOP registrado!');
-                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index });
-                  //  this.$emit('submited', { action: this.action, item: data.data, index: this.index });
+                     this.$emit('submited', { action: this.action });
+
+
+                    //  this.$emit('submited', { action: this.action, item: data.data, index: this.index });
                 } else if (this.action == 'edit') {
                     this.$toast('success', 'Chequeo SOP actualizado!');
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.index });
+                    this.$emit('submited', { action: this.action });
                 } else if (this.action == 'delete') {
-                    this.$toast('info', 'Chequeo SOP eliminado!');
-                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index });
+                    this.$toast('info', 'Registro eliminado correctamente!');
+                    this.$emit('submited', { action: this.action});
                 }
                 if (method === 'POST') {
                     this.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data);
                     // this.$toast('success', 'Reporte Cirujano guardado correctamente');
                 }
-                this.$emit('submited', { item: data.data })
+                console.log("registrar")
+                console.log("action",this.action)
+                // this.$emit('submited', { action: this.action,item: data.data })
                 this.close();
             } catch (error) {
                 this.$toast('error', error.message);
@@ -240,8 +253,8 @@ export default {
         },
 
         async onSave() {
-         //   this.form.IdProgramacion = this.programacion.IdProgramacion
-         this.form.IdProgramacion = this.IdProgramacion
+            //   this.form.IdProgramacion = this.programacion.IdProgramacion
+            this.form.IdProgramacion = this.IdProgramacion
 
             try {
                 this.saving = true

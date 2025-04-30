@@ -42,10 +42,10 @@
         type: [String, Number],
         required: true,
       },
-      IdProgramacion: {
-        type: [String, Number],
-        required: true,
-      },
+      // IdProgramacion: {
+      //   type: [String, Number],
+      //   required: true,
+      // },
       ProcedimientosCirujanos: {  // Propiedad que recibe el array DiagnosticosCirujanos
         type: Array,
         default: () => [],
@@ -70,7 +70,7 @@
     },
   
     mounted() {
-      console.log("DIAGNÓSTICOS POST QUIRÚRGICOS recibidos en el componente hijo:", this.ProcedimientosCirujanos);
+    //  console.log("DIAGNÓSTICOS POST QUIRÚRGICOS recibidos en el componente hijo:", this.ProcedimientosCirujanos);
     }
   };
   </script>

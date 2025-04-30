@@ -45,7 +45,7 @@
                         :headers="headers"
                         :items="items"
                         :loading="loading"
-                        item-key="IdDiagnostico"
+                     
                         @click:row="onSelect"
 
                         disable-sort
@@ -146,7 +146,7 @@ export default {
         
     },
     mounted() {
-    console.log("Datos de la atenciónnnnn:", this.atencion);
+   // console.log("Datos de la atenciónnnnn:", this.atencion);
 },
     
     computed: {
@@ -159,9 +159,9 @@ export default {
             tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
             destinosPaciente: state => state.cqx.meta.destinosPaciente,
             servicios: state => state.repo.maestras.servicios,
-            evoluciones: (state) => state.cqx.atencion.evoluciones,
+          //  evoluciones: (state) => state.cqx.atencion.evoluciones,
 
-            atencion: (state) => state.cqx.atencion.data,
+           // atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             readonly() {
@@ -170,13 +170,13 @@ export default {
 
         }),
 
-        evolucion() {
-            return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
-        },
+        // evolucion() {
+        //     return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
+        // },
 
-        diagnosticos() {
-            return this.evolucion.Diagnosticos || []
-        },
+        // diagnosticos() {
+        //     return this.evolucion.Diagnosticos || []
+        // },
 
         ...mapGetters({
             evolucionActual: 'cqx/atencion/GET_EVOLUCION_ACTUAL',
@@ -285,7 +285,7 @@ export default {
             page: this.page,  // Añade la página actual para la paginación
         };
 
-        console.log("Parametros enviados: ", params);  // Revisa en consola los parámetros que se están enviando
+       // console.log("Parametros enviados: ", params);  // Revisa en consola los parámetros que se están enviando
 
         // Realiza la solicitud con los parámetros
         const { data } = await this.form.get(`${this.apiResource}`, { params });

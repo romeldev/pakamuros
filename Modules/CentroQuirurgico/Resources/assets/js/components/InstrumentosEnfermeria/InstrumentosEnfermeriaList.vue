@@ -3,9 +3,12 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
-            <!-- <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
-                <v-icon left>mdi-chart-line</v-icon> Grafica
-            </v-btn> -->
+            <!-- <v-card-title class="text-center">
+                <v-btn class="cqx btn-fixed" @click="clickCrud('create', null, null)" v-if="true">
+                    REGISTRO DE MATERIAL QUIRÚRGICO
+                </v-btn>
+            </v-card-title> -->
+
             <v-spacer></v-spacer>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -77,7 +80,7 @@ export default {
             headers: [
                 { text: 'Id', value: 'IdInstrumentoEnfermeria' },
                 { text: 'Id Programación', value: 'IdProgramacion' },
-               // { text: 'FechaRegistro', value: 'FechaRegistro' },
+                // { text: 'FechaRegistro', value: 'FechaRegistro' },
                 { text: '', value: 'actions' },
             ],
             items: [],
@@ -90,10 +93,10 @@ export default {
 
     mounted() {
         // this.getMeta()
-        console.log("🧩 Mounted hijo ReporteAnestesiologoList");
-        console.log("👉 IdProgramación:", this.IdProgramacion);
+        // console.log(" Mounted hijo ReporteAnestesiologoList");
+        // console.log(" IdProgramación:", this.IdProgramacion);
         this.getData();
-       // this.getData()
+        // this.getData()
     },
     computed: {
         ...mapState({
@@ -113,19 +116,19 @@ export default {
     methods: {
 
         clickCrud(action = 'create', item = null, index = null) {
-            console.log("✅ clickCrud ejecutado. Datos enviados:", { action, item, index });
+            //   console.log(" clickCrud ejecutado. Datos enviados:", { action, item, index });
             this.$emit('click:crud', { action, item, index });
         },
 
         async getData() {
-          //  console.log("hola lista reporte")
+            //  console.log("hola lista reporte")
             try {
                 this.loading = true;
                 const { data } = await axios.get(this.apiResource, {
-                    params: { IdProgramacion:this.IdProgramacion },
+                    params: { IdProgramacion: this.IdProgramacion },
                 });
 
-                 console.log('Datos de InstrumentoEnfermeria:', data.data.InstrumentoEnfermeria); // Verifica los datos
+                //  console.log('Datos de InstrumentoEnfermeria:', data.data.InstrumentoEnfermeria); // Verifica los datos
 
                 // Asigna directamente el array Anestesiologo
                 this.items = data.data.InstrumentoEnfermeria || []; // 👈 Usa el array existente o uno vacío
@@ -144,22 +147,9 @@ export default {
             this.$emit('click:crud', { action, item, index })
         },
 
-        // updateItem({ action, item, index }) {
-        //     if (action == 'create') {
-        //         this.items.unshift(item)
-        //         this.$emit('submited', { item: item, action: action })
-        //         this.getData()
-        //     } else if (action == 'delete') {
-        //         const foundIndex = this.items.findIndex(x => x.IdInstrumentoEnfermeria == item.IdInstrumentoEnfermeria)
-        //         this.items.splice(foundIndex, 1)
-        //         this.$emit('submited', { item: item, action: action })
-        //     } else if (action == 'edit') {
-        //         const foundIndex = this.items.findIndex(x => x.IdInstrumentoEnfermeria == item.IdInstrumentoEnfermeria)
-        //         this.items.splice(foundIndex, 1, item)
-        //     }
-        // },
-        updateItem({ action, item }) {
-            // console.log("action",action)
+
+        updateItem({ action }) {
+            console.log("actionlist", action)
             if (action == 'create') {
                 // this.items.unshift(item)
                 this.getData()

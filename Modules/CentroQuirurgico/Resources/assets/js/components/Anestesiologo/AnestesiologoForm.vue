@@ -126,6 +126,7 @@ export default {
             contenido: '',
             today: this.getTodayDate(),
 
+          
             // current: this.getCurrentTime(), // Variable para almacenar la hora actual
             form: new Form({
                 IdReporteAnestesiologo: null,
@@ -168,7 +169,7 @@ export default {
             evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
 
             atencion: (state) => state.cqx.atencion.data,
-            paciente: (state) => state.cqx.atencion.data.Paciente || {},
+            //paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             readonly() {
                 return ['delete', 'show'].includes(this.action)
@@ -183,7 +184,7 @@ export default {
     },
 
     mounted() {
-         // Llama al método cuando el componente se monte
+        // Llama al método cuando el componente se monte
         const id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
         // console.log('ID obtenido de la ruta:', id); // Verifica el ID en la consola
         this.obtengonombrepaciente(id);
@@ -199,7 +200,7 @@ export default {
         },
         clickCrud(action = 'create', item = null, index = null) {
             if (action == 'create') {
-                console.log('itemp', item)
+              //  console.log('itemp', item)
                 item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort((a, b) => b.IdNota - a.IdNota)[0] || {
                     IdAtencion: this.IdAtencion,
                     //se agrego
@@ -234,8 +235,8 @@ export default {
 
                 }
                 // Agregar el console.log aquí para ver los valores de IdAtencion
-                console.log('IdAtencionnn:', this.IdAtencion);
-                console.log('IdEmerHospnn:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
+                // console.log('IdAtencionnn:', this.IdAtencion);
+                // console.log('IdEmerHospnn:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
                 this.itemsLoaded = true
@@ -291,7 +292,7 @@ export default {
                 this.form.IdResponsablee = item.IdResponsablee;
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
 
-                console.log('item', item)
+              //  console.log('item', item)
             }
             else if (action === 'cerrarnota') {
                 this.form.HoraApertura = horaActual;
@@ -311,7 +312,7 @@ export default {
                 this.form.IdResponsablee = item.IdResponsablee;
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
                 // this.title = 'NOTA DE INGRESO - ' 
-                console.log('item', item)
+             //   console.log('item', item)
             }
 
             else if (action === 'cerrarnota') {
@@ -321,7 +322,8 @@ export default {
                 this.IdResponsablee = item.IdResponsablee
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
 
-                console.log('item---->', item)
+               // console.log('item---->', item)
+
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
             }
@@ -331,7 +333,8 @@ export default {
                 //  this.title = 'NOTA DE INGRESO - ' 
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
-                console.log("fecha", this.convertirFecha(item.FechaApertura))
+              //  console.log("fecha", this.convertirFecha(item.FechaApertura))
+
                 // this.form.FechaApertura = this.convertirFecha(item.FechaApertura)
                 // if (item) {
                 //     this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
@@ -347,7 +350,7 @@ export default {
                 let apellidoMaterno = rpta.ApellidoMaterno || '';
 
                 let nombrepaciente = primerNombre + ' ' + apellidoMaterno;
-              //  console.log('nombrepaciente===>', nombrepaciente);
+                //  console.log('nombrepaciente===>', nombrepaciente);
                 this.paciente = nombrepaciente;
             })
                 .catch(error => {
@@ -506,8 +509,8 @@ export default {
         },
         async onSave() {
             this.form.IdProgramacion = this.IdProgramacion
-   
- 
+
+
             try {
                 this.saving = true
                 const { data } = await this.form.post(`${this.apiResource}`)
@@ -528,9 +531,11 @@ export default {
 
 
 
-            } catch (error) {
-                console.error(error)
-            } finally {
+                } catch (error) {
+                    console.error(error)
+                }
+
+            finally {
                 this.saving = false
             }
         },

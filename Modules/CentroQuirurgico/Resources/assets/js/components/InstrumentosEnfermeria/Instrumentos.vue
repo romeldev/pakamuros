@@ -5,17 +5,20 @@
                 {{ title }}
             </div>
             <BuscarInstrumentoQuirurgicoDialog ref="BuscarInstrumentoQuirurgicoDialog" @select="handleBuscarServicio"
-                :close-after-select="false" v-if="!readonly" /> 
+                :close-after-select="false" v-if="!readonly" />
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense :headers="headers" :items="items" @click:row="handleRowClick" disable-filtering
                 disable-sort disable-pagination hide-default-footer>
-                <template v-slot:[`item.Observaciones`]="{ item, index }">
+                 <template v-slot:[`item.Observaciones`]="{ item, index }">
                     <input v-model="item.Observaciones" type="text" :class="{
                         'input-cell': true,
                         'input-invalid': form.errors.has(`${formKey}.${index}.Observaciones`)
                     }" :readonly="readonly" />
-                </template>
+                </template>  
+               
+
+
                 <template v-slot:[`item.Contenido`]="{ item }">
                     <div>
                         <div v-for="(line, index) in getContenidoWithLineBreaks(item)" :key="'contenido-' + index">
@@ -39,12 +42,22 @@
                     </v-btn>
                 </template>
             </v-data-table>
+
+
+
+            <v-simple-table dense>
+
+
+
+            </v-simple-table>
+
+
         </v-card-text>
     </v-card>
 </template>
 
 <script>
-import BuscarInstrumentoQuirurgicoDialog from  './BuscarInstrumentoQuirurgicoDialog.vue'
+import BuscarInstrumentoQuirurgicoDialog from './BuscarInstrumentoQuirurgicoDialog.vue'
 
 export default {
     components: {
@@ -89,12 +102,13 @@ export default {
 
     computed: {
         items() {
+            console.log('datos instrumental quirurgico',this.form[this.formKey])
             return this.form[this.formKey]
         },
 
-        diagnosticos() {
-            return this.form.Diagnosticos
-        },
+        // diagnosticos() {
+        //     return this.form.Diagnosticos
+        // },
         getContenidoWithLineBreaks() {
             return function (item) {
                 return Array.isArray(item.Contenido) ? item.Contenido : item.Contenido.split('\n');
@@ -132,18 +146,18 @@ export default {
         },
 
         handleRowClick(item) {
-            this.fetchSetMaterialDetails(item.IdSetMateriales); 
+            this.fetchSetMaterialDetails(item.IdSetMateriales);
         },
 
         async fetchSetMaterialDetails(IdSetMateriales) {
             try {
                 this.loading = true;
-                const response = await this.$axios.get(`/api/setMateriales/${IdSetMateriales}`); 
+                const response = await this.$axios.get(`/api/setMateriales/${IdSetMateriales}`);
                 const setMaterial = response.data;
                 this.addItem(setMaterial);
             } catch (error) {
-                console.error('Error al obtener los detalles del set de materiales', error);
-                this.$toast('error', 'Error al obtener los detalles del set de materiales');
+                //console.error('Error al obtener los detalles del set de materiales', error);
+                //    this.$toast('error', 'Error al obtener los detalles del set de materiales');
             } finally {
                 this.loading = false;
             }
@@ -166,8 +180,8 @@ export default {
                 const cantidadpieszas = item.detalles
                     .map(detalle => detalle.Cantidad);
 
-                console.log(contenido);
-                console.log(cantidadpieszas);
+                // console.log(contenido);
+                // console.log(cantidadpieszas);
 
                 // Añadimos el item al arreglo de items
                 this.items.push({
@@ -192,22 +206,22 @@ export default {
 }
 </script>
 <style scoped>
-    .input-cell {
-        width: 100% !important;
-        outline: 0 !important;
-        text-align-last:center !important;
-        background-color: #D7D7D7 !important;
-    }
+.input-cell {
+    width: 100% !important;
+    outline: 0 !important;
+    text-align-last: center !important;
+    background-color: #D7D7D7 !important;
+}
 
-    .input-cell:focus {
-        border: solid;
-        border-width: 1px !important;
-        border-color: #2B81D6 !important
-    }
+.input-cell:focus {
+    border: solid;
+    border-width: 1px !important;
+    border-color: #2B81D6 !important
+}
 
-    .input-invalid {
-        border: solid;
-        border-width: 1px !important;
-        border-color: red !important
-    }
+.input-invalid {
+    border: solid;
+    border-width: 1px !important;
+    border-color: red !important
+}
 </style>

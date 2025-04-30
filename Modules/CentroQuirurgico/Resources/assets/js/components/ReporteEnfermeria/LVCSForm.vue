@@ -83,7 +83,7 @@ export default {
         },
     },
     mounted() {
-       console.log('LVCS-IdProgramacion',this.IdProgramacion)
+     //  console.log('LVCS-IdProgramacion',this.IdProgramacion)
     },
     methods: {
         async open({ action, id, atencion }) {
@@ -118,7 +118,7 @@ export default {
  
         async onSave() {
 
-            console.log("action", this.action)
+          //  console.log("action", this.action)
 
             //     this.form.IdProgramacion = this.programacion.IdProgramacion;
             this.form.Tipo = 'LVCS';

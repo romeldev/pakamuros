@@ -12,12 +12,9 @@
        :readMode="readMode" />
     </div> -->
     <div>
-        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)" :IdAtencion="IdAtencion"
-            :IdProgramacion="programacionCqx.IdProgramacion" />
-        <ResourceEdit ref="ResourceEdit" @click:crud="handleCrud" @submited="$refs.ResourceList.updateItem($event)"
-            :IdProgramacion="programacionCqx.IdProgramacion" />
-        <ResourceList ref="ResourceList" @click:crud="handleCrud" :IdProgramacion="programacionCqx.IdProgramacion"
-            @submited="submited" :readMode="readMode" />
+        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)" :IdAtencion="IdAtencion" :IdProgramacion="programacionCqx.IdProgramacion" />
+        <ResourceEdit ref="ResourceEdit" @click:crud="handleCrud" @submited="$refs.ResourceList.updateItem($event)" :IdProgramacion="programacionCqx.IdProgramacion" />
+        <ResourceList ref="ResourceList" @click:crud="handleCrud" :IdProgramacion="programacionCqx.IdProgramacion" @submited="submited" :readMode="readMode" />
     </div>
 </template>
 
@@ -47,8 +44,13 @@ export default {
         ResourceList,
         ResourceEdit
     },
+    data() {
+    return {
+      submited: false // o el valor que desees por defecto
+    };
+  },
     mounted(){
-    console.log("hijo index cirujano",this.programacionCqx)
+   // console.log("hijo index cirujano",this.programacionCqx)
   },
     computed: {
         ...mapState({

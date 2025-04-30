@@ -85,7 +85,7 @@ export default {
             this.dialog = true;
             this.action = action;
             if (action === 'edit') {
-                console.log('cirugiaitem',item)
+               // console.log('cirugiaitem',item)
                 // this.form.IdReporte=item.IdReporte
                 this.item = item; // enviar todo el objeto al hijo
 

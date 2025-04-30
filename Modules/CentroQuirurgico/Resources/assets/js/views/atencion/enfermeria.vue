@@ -2,7 +2,7 @@
     <!-- <ReporteEnfermeria  :IdAtencion="atencion.IdAtencion" 
         :atencion="atencion" :programacion="programacion"
       /> -->
-      <ReporteEnfermeria  :programacion="programacion"
+      <ReporteEnfermeria  :programacion="programacion" :atencion="atencion"
       />
 </template>
 
@@ -16,7 +16,8 @@ export default {
     },
     computed: {
         ...mapState({
-            atencion: state => state.cqx.atencion.data,
+            atencion: (state) => state.cqx.atencion.data,
+
             programacion: state => state.cqx.atencion.programacion,
         })
     }

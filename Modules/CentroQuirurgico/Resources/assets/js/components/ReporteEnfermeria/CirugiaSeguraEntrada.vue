@@ -10,7 +10,7 @@
       </v-col>
 
       <v-col :cols="['entrada_8', 'entrada_9'].includes(item.IdItem) ? 12 : 6">
-        <v-radio-group v-model="item.Respuesta" row class="custom-radio-group">
+        <v-radio-group v-model="item.Respuesta" row class="custom-radio-group" >
           <v-radio :label="item.IdItem === 'entrada_8'
             ? 'Sí y equipamiento/ asistencia disponible'
             : item.IdItem === 'entrada_9'
@@ -25,7 +25,7 @@
       <!-- OBSERVACIONES -->
       <template v-if="item.IdItem === 'entrada_3'">
         <v-col cols="12">
-          <v-textarea dense outlined rows="1" v-model="observaciones.entrada_observaciones" hide-details="auto">
+          <v-textarea dense outlined rows="1" v-model="observaciones.entrada_observaciones" hide-details="auto" >
             <template v-slot:label><span>Observaciones</span></template>
           </v-textarea>
         </v-col>

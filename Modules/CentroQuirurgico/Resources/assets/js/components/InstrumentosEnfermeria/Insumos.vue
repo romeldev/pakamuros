@@ -111,16 +111,16 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.cqx.atencion.data,
+          //  atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
                 }),
         items() {
             return this.form[this.formKey]
         },
 
-        diagnosticos() {
-            return this.form.Diagnosticos
-        },
+        // diagnosticos() {
+        //     return this.form.Diagnosticos
+        // },
         getContenidoWithLineBreaks() {
             return function (item) {
                 return Array.isArray(item.Contenido) ? item.Contenido : item.Contenido.split('\n');
@@ -177,8 +177,8 @@ export default {
                 // const instrumento = item.detalles
                 //     .map(detalle => detalle.IdProcedencia);
 
-                console.log(contenido);
-                console.log(cantidadusada);
+                // console.log(contenido);
+                // console.log(cantidadusada);
 
                 // Añadimos el item al arreglo de items
                 this.items.push({

@@ -362,9 +362,9 @@ export default {
         IdAtencion: { type: Number },
         // Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
-        programacion: {
-            type: Object,
-            required: true,
+        IdProgramacion: {
+            type: Number,
+            required: true
         },
     },
     components: {
@@ -491,7 +491,7 @@ export default {
 
     methods: {
         async obtenerUltimaFecha() {
-            console.log('Obteniendo última fecha...');
+           // console.log('Obteniendo última fecha...');
      
 
             try {
@@ -516,7 +516,7 @@ export default {
                     this.form.FinAnestesia = itemTmp.FinAnestesia;
                     this.form.InicioCirugia = itemTmp.InicioCirugia;
                     this.form.FinCirugia = itemTmp.FinCirugia;
-                    console.log('Fechas asignadas:', itemTmp);
+                  //  console.log('Fechas asignadas:', itemTmp);
                 } else {
                     this.$toast.error('No se encontró registro válido');
                 }
@@ -584,7 +584,7 @@ export default {
             }
         },
         async saveProfesionales() {
-            console.log("IdReporteCirujano antes de enviar:", this.form.IdReporteCirujano);
+          //  console.log("IdReporteCirujano antes de enviar:", this.form.IdReporteCirujano);
 
             const validCirujanos = this.form.Cirujanos.filter(cirujano =>
                 cirujano.IdEmpleado && cirujano.Rol
@@ -601,7 +601,7 @@ export default {
                 Tecnicos: validTecnicos,  
                 IdReporteCirujano: this.form.IdReporteCirujano
             };
-            console.log("Datos a enviar cirujano:", data);
+           // console.log("Datos a enviar cirujano:", data);
 
             try {
                 const response = await axios.post('/cqx/guardar-profesionalescirujanos', data);
@@ -696,7 +696,7 @@ export default {
             this.form.IdReporteCirujano = item.IdReporteCirujano
             const itemTmp = { ...item };
             Object.assign(this.form, itemTmp);
-            console.log('Anestesiologos recibidos:', item.Anestesiologos)
+           // console.log('Anestesiologos recibidos:', item.Anestesiologos)
           //  this.form.Anestesiologos = item.Anestesiologos || []
         },
 

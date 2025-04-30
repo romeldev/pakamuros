@@ -1,6 +1,6 @@
 <template>
     <CResourceForm :icon="icon" :title="title" :dialogWidth="dialogWidth" :loading="form.busy" :saving="form.busy"
-        :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit" fullscreen>
+        :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit">
         <template v-slot:titleappend>
         </template>
         <template v-slot:body>
@@ -29,7 +29,16 @@
                             </v-tabs>
                             <v-tabs-items v-model="tab">
                                 <v-tab-item value="tab-1">
-                                    <DiagnosticoIntervencion :readonly="readonly" :form="form" :meta="meta" />
+                                    <Diagnosticos :form="form" formKey="Diagnosticos" :readonly="readonly" />
+                                    <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
+                                    v-html="form.errors.get('Diagnosticos')"></div>
+                                    <Intervenciones :form="form" formKey="Intervenciones" :readonly="readonly" />
+                                    <div class="red--text text-caption ml-3" v-if="form.errors.has('Intervenciones')"
+                                        v-html="form.errors.get('Intervenciones')"></div>
+                                    <TratamientosAlt :form="form" formKey="TratamientosAlt" :readonly="readonly" />
+                                    <div class="red--text text-caption ml-3" v-if="form.errors.has('TratamientosAlt')"
+                                        v-html="form.errors.get('TratamientosAlt')"></div>
+                                    <!-- <DiagnosticoIntervencion :readonly="readonly" :form="form" :meta="meta" /> -->
                                 </v-tab-item>
                                 <v-tab-item value="tab-2">
                                     <ComorbilidadComplicacion :readonly="readonly" :form="form" :meta="meta" />
@@ -115,6 +124,11 @@ import HistorialSSOP from "./components/HistorialSSOP.vue";
 import DatosGenerales from "./components/DatosGenerales.vue";
 import DiagnosticoIntervencion from "./components/DiagnosticoIntervencion.vue";
 import ComorbilidadComplicacion from "./components/ComorbilidadComplicacion.vue";
+import Diagnosticos from '../Programacion/Diagnosticos.vue'
+import Intervenciones from './components/Intervenciones.vue'
+import TratamientosAlt from './components/TratamientosAltertanativos.vue'
+
+
 export default {
     components: {
         ConsecuenciaNotratamForm,
@@ -122,6 +136,10 @@ export default {
         DatosGenerales,
         DiagnosticoIntervencion,
         ComorbilidadComplicacion,
+        Diagnosticos,
+        Intervenciones,
+        TratamientosAlt
+
     },
     data: () => ({
         icon: "mdi-clipboard-list",
@@ -167,8 +185,11 @@ export default {
             EdadText: null,
             AsistentesIds: [],
             Diagnosticos: [],
+            Procedimientos: [],
+            TratamientosAlt: [],
             Comorbilidades: [],
             Intervenciones: [],
+            TratamientosAlternativos: [],
             ConsecuenciasIds: [1],
             ComplicacionesIds: [],
             TratamientosAlt: [],
@@ -234,25 +255,32 @@ export default {
             fetchCQXCommon: "cqx/config/FETCH_TO_COMMON",
             fetchCommon: "FETCH_TO_COMMON",
         }),
-        async openForm({ action = 'create', item, hosp }) {
+        async openForm({ action = 'create', item }) {
             this.form.clear();
             this.form.reset();
             this.action = action;
             this.dialog = true;
-            if (item) {
+
+           // console.log('item',item)
+            if (item && Object.keys(item).length > 0) {
+              //  console.log('hola1')
+
                 this.$nextTick(() => {
                     this.find(item.id);
                     this.$refs.historialSSOP.fetchHistorico(item.atencion_id)
                 });
             }
-            if (hosp) {
-                // console.log(hosp);
-                this.$nextTick(() => {
-                    this.fetchAtencionData(hosp.AtencionId);
-                    this.form.innerAssignForm(hosp);
-                    this.$refs.historialSSOP.fetchHistorico(hosp.AtencionId)
-                });
-            }
+
+
+
+            // if (hosp) {
+            //     // console.log(hosp);
+            //     this.$nextTick(() => {
+            //         this.fetchAtencionData(hosp.AtencionId);
+            //         this.form.innerAssignForm(hosp);
+            //         this.$refs.historialSSOP.fetchHistorico(hosp.AtencionId)
+            //     });
+            // }
         },
         closeForm() {
             this.dialog = false;
@@ -302,9 +330,9 @@ export default {
         async submit(data) {
             try {
                 let action = this.action;
-                let msg_confirm = '¿Realmente desea crear el registro?';
+                // let msg_confirm = '¿Realmente desea crear el registro?';
 
-                if (action === "delete" && !confirm(msg_confirm)) return;
+                // if (action === "delete" && !confirm(msg_confirm)) return;
 
                 const { data } = await this.form.req(`/${this.apiResource}`, action);
 
@@ -317,7 +345,8 @@ export default {
                     Toastr.success("registro actualizado!");
                 }
                 if (action === "delete") {
-                    Toastr.success("registro eliminado!");
+                   // Toastr.success("registro eliminado!");
+                    this.$toast('info', this.isUpdate ? 'Registro eliminado exitosamente' : 'Registro eliminado exitosamente');
                     this.closeForm();
                 }
 

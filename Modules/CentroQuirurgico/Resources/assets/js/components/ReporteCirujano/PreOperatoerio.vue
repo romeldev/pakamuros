@@ -108,7 +108,7 @@
     },
   
     mounted() {
-      console.log('programacionCqxwwwwwwwwwwww', this.programacionCqx)
+     // console.log('programacionCqxwwwwwwwwwwww', this.programacionCqx)
       if (this.programacionCqx) {
         this.items = [this.programacionCqx]  // 👈 se mete como un solo item
       }

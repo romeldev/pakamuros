@@ -9,6 +9,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Modules\CentroQuirurgico\Models\Programacion;
@@ -277,38 +278,55 @@ class ProgramacionController extends Controller
         return (new ExportExcel($view))->download('PROG CENTRO QUIRÚRGICO.xlsx');
     }
 
+    // public function buscarCuentaHospitalizacion($idAtencion)
+    // {
+    //    //dd("hola");
+    //     // Encuentra la atención por su IdAtencion
+    //     $atencionConsulta = Atencion::where('IdAtencion', $idAtencion)->first();
+    //     // Verifica si la atención existe
+    //     if (!$atencionConsulta) {
+    //         return response()->json(['error' => 'Atención no encontrada'], 404);
+    //     }
+    //     // Realiza la consulta para buscar una hospitalización dentro de las 12 horas
+    //     $hospitalizacion = Atencion::where('IdPaciente', $atencionConsulta->IdPaciente)
+    //         ->where('IdTipoServicio', 3) 
+    //         ->orderBy('FechaIngreso','desc')
+    //         ->first();
+    //         // return new AtencionPCQXResource($hospitalizacion);
+    //      return response()->json([
+    //         'IdAtencionFinal' => $hospitalizacion ? $hospitalizacion->IdAtencion : $atencionConsulta->IdAtencion,
+    //     ]);
+
+    // }
     public function buscarCuentaHospitalizacion($idAtencion)
     {
-       //dd("hola");
-        // Encuentra la atención por su IdAtencion
+        // Buscar atención base
         $atencionConsulta = Atencion::where('IdAtencion', $idAtencion)->first();
-
-        // Verifica si la atención existe
+    
         if (!$atencionConsulta) {
             return response()->json(['error' => 'Atención no encontrada'], 404);
         }
-
- 
-
-        // Realiza la consulta para buscar una hospitalización dentro de las 12 horas
-        $hospitalizacion = Atencion::where('IdPaciente', $atencionConsulta->IdPaciente)
-            ->where('IdTipoServicio', 3) 
-            ->orderBy('FechaIngreso','desc')
-            ->first();
-
-            // return new AtencionPCQXResource($hospitalizacion);
-
- 
-         return response()->json([
-            'IdAtencionFinal' => $hospitalizacion ? $hospitalizacion->IdAtencion : $atencionConsulta->IdAtencion,
-        ]);
-
-    }
-
-
-
-
     
- 
-
+        // Buscar la hospitalización más reciente del paciente
+        $hospitalizacion = Atencion::where('IdPaciente', $atencionConsulta->IdPaciente)
+            ->where('IdTipoServicio', 3)
+            ->orderBy('FechaIngreso', 'desc')
+            ->first();
+    
+        if (!$hospitalizacion) {
+            return response()->json([
+                'IdAtencionFinal' => $atencionConsulta->IdAtencion,
+                'LlegoAlServicio' => null,
+            ]);
+        }
+    
+        // Usar la relación estanciaFinal para obtener solo la última
+        $estanciaFinal = $hospitalizacion->estanciaFinal;
+    
+        return response()->json([
+            'IdAtencionFinal' => $hospitalizacion->IdAtencion,
+            'LlegoAlServicio' => $estanciaFinal ? (bool) $estanciaFinal->LlegoAlServicio : false,
+        ]);
+    }
+    
 }

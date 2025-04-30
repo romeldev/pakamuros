@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Common\Http\Resources\RecetaFarmResource;
+use Modules\Emergencia\Http\Resources\EstanciaResource;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
 use Modules\Emergencia\Http\Resources\EvolucionInfoResource;
 use Modules\ArchivoClinico\Http\Resources\AtencionShowResource;
@@ -62,6 +63,9 @@ class AtencionPCQXResource extends JsonResource
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
             'IdTipoServicio' => $this->IdTipoServicio,
             'Recibido' =>   $this->EstanciaActual->LlegoAlServicio,
+            'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
+
+
            // 'Recibido' => $ultimaEstancia,
 
 

@@ -25,7 +25,6 @@ export default {
     props: {
 
         IdAtencion: { type: Number },
-        atencion: { type: Object },
         readMode: { type: Boolean, default: false },
 
         programacionCqx: {

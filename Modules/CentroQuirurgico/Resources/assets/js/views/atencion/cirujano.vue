@@ -1,5 +1,5 @@
 <template>
-    <ReporteCirujano :programacion="programacion"/>
+    <ReporteCirujano :programacion="programacion" :atencion="atencion"/>
 </template>
 
 <script>
@@ -12,7 +12,7 @@ export default {
     },
     computed: {
         ...mapState({
-            atencion: state => state.cqx.atencion.data,
+            atencion: (state) => state.cqx.atencion.data,
             programacion: state => state.cqx.atencion.programacion,
         })
     }
