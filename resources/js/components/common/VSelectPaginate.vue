@@ -31,7 +31,7 @@
                             <v-list-item v-for="(item, idx) in items" :key="idx" :ref="`item${idx}`" :id="`item${idx}`"
                                 :aria-selected="idx == selectedItem" @click="clickItem(item, idx)"
                                 :disabled="item.Disabled">
-                                {{ item[itemText] }}
+                                {{ itemTextFn ? itemTextFn(item) : item[itemText] }}
                             </v-list-item>
                         </v-list-item-group>
                     </slot>
@@ -52,6 +52,7 @@ export default {
     props: {
         label: { type: String },
         itemValue: { type: String },
+        itemTextFn: { type: Function },
         itemText: { type: String, default: 'text' },
         addParams: { type: Object },
         placeholder: { type: String },

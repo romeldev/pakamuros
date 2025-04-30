@@ -393,7 +393,7 @@
                             </ol>
                         </li>
                     @endif
-                    @if ($medicamentos->count())
+                    @if ($otrDetalles->count())
                         <li>
                             <div class="text-bold">Otros procedimientos</div>
                             <ol class="list-none">

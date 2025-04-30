@@ -10,12 +10,13 @@ use Illuminate\Http\Request;
 use Modules\Soporte\Http\Requests\PrinterReconnectRequest;
 use Modules\Soporte\Http\Requests\PrinterRequest;
 use Modules\Soporte\Http\Requests\SendPrintRequest;
+use Modules\Soporte\Http\Resources\PrinterListResources;
 
 class PrinterController extends Controller
 {
     public function print(Request $request)
     {
-        $reportes = collect($request->Reportes)->map(function($x) {
+        $reportes = collect($request->Reportes)->map(function ($x) {
             $x['url'] = url($x['url']);
             return $x;
         });
@@ -25,26 +26,26 @@ class PrinterController extends Controller
 
         $files = [];
 
-        if($tickets->count()){
+        if ($tickets->count()) {
             $printer = Impresora::find($request->IdPrinterTicket);
             foreach ($tickets as $ticket) {
-                $copies = 'copies='.($ticket['copies']?? 1);
+                $copies = 'copies=' . ($ticket['copies'] ?? 1);
                 $files[] = [
                     'url' => $ticket['url'],
                     'printer_name' => $printer->Conexion,
-                    'print_settings' =>  ['check-printer','scale=shrink' , $copies],
+                    'print_settings' =>  ['check-printer', 'scale=shrink', $copies],
                 ];
             }
         }
 
-        if($oficios->count()){
+        if ($oficios->count()) {
             $printer = Impresora::find($request->IdPrinterOficio);
             foreach ($oficios as $oficio) {
-                $copies = 'copies='.($oficio['copies']?? 1);
+                $copies = 'copies=' . ($oficio['copies'] ?? 1);
                 $files[] = [
                     'url' => $oficio['url'],
                     'printer_name' => $printer->Conexion,
-                    'print_settings' =>  ['check-printer','scale=shrink' , $copies],
+                    'print_settings' =>  ['check-printer', 'scale=shrink', $copies],
                 ];
             }
         }
@@ -56,7 +57,7 @@ class PrinterController extends Controller
 
     public function print0(Request $request)
     {
-        $reportes = collect($request->Reportes)->map(function($x) {
+        $reportes = collect($request->Reportes)->map(function ($x) {
             $x['url'] = url($x['url']);
             return $x;
         });
@@ -66,13 +67,13 @@ class PrinterController extends Controller
 
         // dd($tickets, $oficios);
 
-        if($tickets->count()){
+        if ($tickets->count()) {
             $printer = Impresora::find($request->IdPrinterTicket);
             $urls = $tickets->pluck('url')->values()->toArray();
             $data['tickets'] = $printer->send($urls);
         }
 
-        if($oficios->count()){
+        if ($oficios->count()) {
             $printer = Impresora::find($request->IdPrinterOficio);
             $urls = $oficios->pluck('url')->values()->toArray();
             $data['oficios'] = $printer->send($urls);
@@ -83,7 +84,7 @@ class PrinterController extends Controller
 
     public function printers()
     {
-        $data = Impresora::all()->map(function($printer) {
+        $data = Impresora::all()->map(function ($printer) {
             return [
                 'IdImpresora' => $printer->IdImpresora,
                 'Nombre' => $printer->Nombre,
@@ -102,14 +103,15 @@ class PrinterController extends Controller
         return response()->json($data);
     }
 
-    public function form(){
+    public function form()
+    {
         $data['printers'] = Impresora::fetch();
         return response()->json($data);
     }
 
     public function index(Request $request)
     {
-        $query = Impresora::OrderBy("Nombre");
+        $query = Impresora::with(['registro', 'actualizo'])->OrderBy("Nombre");
         isset($request->nombre) && $query->where('Nombre', 'like', "%$request->nombre%");
         isset($request->conexion) && $query->where('Conexion', 'like', "%$request->conexion%");
         $records = $query->get();
@@ -133,25 +135,32 @@ class PrinterController extends Controller
         isset($request->driver) && $records = $records->where('driver', $request->driver);
         isset($request->shared) && $records = $records->where('shared', $request->shared);
         isset($request->port) && $records = $records->where('port', $request->port);
-        $paginated = paginate($records, $request->per_page?? 10, $request->page?? 1);
+        $records = PrinterListResources::collection($records)->resolve();
+        // dd($records);
+        $paginated = paginate($records, $request->per_page ?? 10, $request->page ?? 1);
         return response()->json($paginated);
     }
 
     public function store(PrinterRequest $request)
     {
+        $request->merge(['UsuarioRegistroId' => auth()->id()]);
         $data = $request->all();
         $record = Impresora::create($data);
+        auditStore($record, 'REGISTRO');
         return response()->json($record);
     }
 
     public function update(PrinterRequest $request, Impresora $printer)
     {
+        $request->merge(['UsuarioActualizoId' => auth()->id()]);
         $data = $request->all();
         $printer->update($data);
+        auditStore($printer, 'ACTUALIZO');
         return response()->json($printer);
     }
 
-    public function destroy(Impresora $printer) {
+    public function destroy(Impresora $printer)
+    {
         $printer->delete();
         return response()->json('Ok');
     }
@@ -180,10 +189,10 @@ class PrinterController extends Controller
     public function ticketTest(Request $request)
     {
 
-        $user = User::where('session_id',$request->session)->first();
+        $user = User::where('session_id', $request->session)->first();
         $view = view('soporte::tickets.test', compact('user'))->render();
 
-        if($request->format=='html'){
+        if ($request->format == 'html') {
             return $view;
         }
         return TicketGenerator::make($view, 80, 90);
@@ -191,7 +200,7 @@ class PrinterController extends Controller
 
     public function reconnect(PrinterReconnectRequest $request)
     {
-        auditStore('Impresoras', 'Reconectar',0, $request->conexion);
+        auditStore('Impresoras', 'Reconectar', 0, $request->conexion);
         $resp = Impresora::reconnect($request->all());
         return response()->json($resp);
     }
@@ -201,7 +210,7 @@ class PrinterController extends Controller
         $data = $request->all();
         unset($data['password']);
         unset($data['printers']);
-        auditStore('Impresoras', 'SharedByHost',0, json_encode($data));
+        auditStore('Impresoras', 'SharedByHost', 0, json_encode($data));
         $resp = Impresora::sharedByHost($request->all());
         return response()->json($resp);
     }

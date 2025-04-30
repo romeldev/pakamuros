@@ -1,10 +1,7 @@
+<hr>
+<div class="sub-title"><strong>3. PROTOCOLO DE SELECCIÓN DEL DONANTE: </strong> PARA SER COMPLETADO CON APOYO DEL
+    EXAMINADOR</div>
 <table width="100%">
-    <tr>
-        <td colspan="3" class="border-top pt-2">
-            <strong>3. PROTOCOLO DE SELECCIÓN DEL DONANTE: </strong> PARA SER COMPLETADO CON APOYO DEL
-            EXAMINADOR
-        </td>
-    </tr>
     @foreach ($respuestas as $resp)
         @php
             $sexo_filter = $resp['tipo_sexo_id'] ? $resp['tipo_sexo_id'] == $post_paciente->IdTipoSexo : true;

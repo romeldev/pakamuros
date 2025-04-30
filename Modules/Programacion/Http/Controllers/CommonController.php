@@ -51,7 +51,7 @@ class CommonController extends Controller
         $data['upsDepartamentoHospitalOptions'] = UpsDepartamentoHospital::displaySelect();
         $data['departamentoOptions'] = DepartamentoHospital::displaySelect();
         $data['periodoOptions'] = PeriodoProgramacion::displaySelect();     
-        $data['medicoOptions'] = Medico::displaySelect();     
+        $data['medicoOptions'] = Medico::activosDisplaySelect();     
 
         return response()->json($data);
     }
@@ -60,7 +60,7 @@ class CommonController extends Controller
     {
         // $data['turnoOptions'] = Turno::displaySelect();
         $data['turnoOptions'] = Turno::where([['Estado', 1]])->DisplaySelect();
-        $data['medicoOptions'] = Medico::displaySelect();
+        $data['medicoOptions'] = Medico::activosDisplaySelect();
         $data['consultorioOptions'] = Consultorio::displaySelect();     
         return response()->json($data);
     }

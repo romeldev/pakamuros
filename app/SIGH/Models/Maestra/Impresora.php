@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Maestra;
 
 use App\Models\Auditoria;
 use App\Models\ModelBase;
+use App\User;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request;
 use Illuminate\Support\Facades\Http;
@@ -34,11 +35,23 @@ class Impresora extends ModelBase
         'TipoConexion',
         'Ancho',
         'Puntos',
+        'UsuarioRegistroId',
+        'UsuarioActualizoId',
     ];
 
     protected $casts = [
         'Puntos' => 'integer',
     ];
+
+    public function registro()
+    {
+        return $this->belongsTo(User::class, 'UsuarioRegistroId')->withDefault();
+    }
+
+    public function actualizo()
+    {
+        return $this->belongsTo(User::class, 'UsuarioActualizoId')->withDefault();
+    }
 
 
     public static function printMany($files)
