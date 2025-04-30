@@ -47,6 +47,7 @@
                         <EquiposBiomedicos :form="form" formKey="Equipos" />
                         <div class="red--text text-caption ml-3" v-if="form.errors.has('EquiposBiomedicos')"
                             v-html="form.errors.get('EquiposBiomedicos')"></div>
+
                     </v-col> -->
 <!-- 
                     <v-col cols="12">

@@ -293158,20 +293158,6 @@ var render = function render() {
     domProps: {
       innerHTML: _vm._s(_vm.form.errors.get("Equipos"))
     }
-  }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("EquiposBiomedicos", {
-    attrs: {
-      form: _vm.form,
-      formKey: "Equipos"
-    }
-  }), _vm._v(" "), _vm.form.errors.has("EquiposBiomedicos") ? _c("div", {
-    staticClass: "red--text text-caption ml-3",
-    domProps: {
-      innerHTML: _vm._s(_vm.form.errors.get("EquiposBiomedicos"))
-    }
   }) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     staticClass: "cqx",
     attrs: {
