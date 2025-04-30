@@ -18,8 +18,8 @@ class SOPSolicitudShowResource extends JsonResource
         $callDiag = function ($item) {
             return (object)[
                 'IdDiagnostico' => $item->IdDiagnostico,
-               // 'Codigo'        => $item->Codigo,
-                'Codigo'   => trim($item->CodigoCIE10),
+                'Codigo'        => $item->Codigo,
+            //    'Codigo'   => trim($item->CodigoCIE10),
                 'Descripcion'   => $item->Descripcion
             ];
         };
@@ -53,8 +53,7 @@ class SOPSolicitudShowResource extends JsonResource
                     'Codigo'        => $item->producto->Codigo,
                     'CodigoCIE10'   => $item->CodigoCIE10,
                     'tipo'          => $item->tipo,
-                   // 'Descripcion'   => $item->producto->Nombre,
-                     'Nombre'   => $item->producto->Nombre,
+                    'Descripcion'   => $item->producto->Nombre,
                 ];
             }),
             'TratamientosAlt'        => $this->tratamientos_alt->map(function ($item) {
@@ -63,8 +62,7 @@ class SOPSolicitudShowResource extends JsonResource
                     'Codigo'        => $item->Codigo,
                     'CodigoCIE10'   => $item->pivot->CodigoCIE10,
                     'tipo'          => $item->pivot->tipo,
-                   // 'Descripcion'   => $item->Nombre,
-                    'Nombre'   => $item->Nombre,
+                    'Descripcion'   => $item->Nombre,
                 ];
             }),
             'ComplicacionesIds'    => $this->complicacionesMany->pluck('id'),

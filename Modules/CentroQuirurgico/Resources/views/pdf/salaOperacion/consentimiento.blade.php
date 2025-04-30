@@ -5,7 +5,7 @@
         $solicitud = needle($solicitud);
         $establecimiento = establecimiento();
         $callbackFn = function ($item) {
-            return '(' . ($item->Codigo ?? $item->CodigoCIE10) . ') ' . $item->Descripcion;
+            return '(' . ($item->Codigo ?? $item->Descripcion) . ') ' . $item->Descripcion;
         };
         // dd($solicitud);
     @endphp

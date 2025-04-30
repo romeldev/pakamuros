@@ -241,8 +241,8 @@ export default {
                 } catch (error) {
                     this.$toast('error', error.message);
                 }
-            }, 60000); //
-            // }, 900000); //
+          //  }, 60000); //
+        }, 900000); //
         },
         iniciarCronometro() {
             this.intervaloReloj = setInterval(() => {
