@@ -43,7 +43,7 @@
             @foreach ($solicitud->Diagnosticos as $detalle)
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
-                    <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
+                    <td class="text-center">{{ $detalle->Descripcion }}</td>
                     <td>{{ $detalle->Descripcion }}</td>
                 </tr>
             @endforeach
@@ -68,7 +68,7 @@
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
                     <td class="text-center">{{ $detalle->Codigo }}</td>
-                    <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
+                    <td class="text-center">{{ $detalle->Descripcion }}</td>
                     <td class="text-center">{{ $detalle->tipo }}</td>
                     <td>{{ $detalle->Descripcion }}</td>
                 </tr>
@@ -89,7 +89,7 @@
                 @foreach ($solicitud->Comorbilidades as $detalle)
                     <tr>
                         <td class="text-center">{{ $loop->iteration }}</td>
-                        <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
+                        <td class="text-center">{{ $detalle->Descripcion }}</td>
                         <td>{{ $detalle->Descripcion }}</td>
                     </tr>
                 @endforeach
