@@ -431,6 +431,29 @@
                                                     :readonly="readonly"
                                                 ></v-checkbox>
                                             </v-col>
+                                            
+                                            
+
+
+
+
+
+
+
+
+
+
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Genera Orden Terapia"
+                                                    v-model="form.GeneraOrdenTerapia"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('GeneraOrdenTerapia')"
+                                                    :error-messages="form.errors.get('GeneraOrdenTerapia')"
+                                                    :readonly="readonly"
+                                                ></v-checkbox>
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -532,7 +555,7 @@ export default {
 
                 SincronizaLab:null,
 
-
+                GeneraOrdenTerapia: false,
                 ServiciosSis: [],
                 GeneraFuaEnBuzon: false,
                 GeneraOrden: false,

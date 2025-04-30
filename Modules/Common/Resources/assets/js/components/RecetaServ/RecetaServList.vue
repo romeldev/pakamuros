@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon size="20" left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
 
@@ -36,7 +36,7 @@
             </v-btn>
         </v-card-subtitle>
 
-        <v-card-text class="px-0 py-0">
+        <v-card-text class="px-0 py-0" v-if="items.length">
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -45,7 +45,34 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
+                show-expand 
+                item-key="IdReceta" 
             >
+            <template v-slot:expanded-item="{ headers, item }">
+                <td :colspan="headers.length" class="px-0">
+                    <v-list dense>
+                        <template v-for="(detalle, index) in item.Detalles">
+                            <v-list-item :key="index">
+                                <v-list-item-content dense>
+                                    <v-list-item-title>
+                                        {{ detalle.Nombre || `Producto #${detalle.IdProducto}` }}
+                                    </v-list-item-title>
+                                    <!-- <v-list-item-subtitle>
+                                        Cantidad: {{ detalle.Cantidad }} | 
+                                        Precio: S/{{ detalle.Precio.toFixed(2) }}
+                                    </v-list-item-subtitle> -->
+                                </v-list-item-content>
+                                <v-list-item-action>
+                                    <v-chip x-small outlined class="mr-2">
+                                        DX: {{ getDiagnosticoCode(detalle.IdDiagnostico) }}
+                                    </v-chip>
+                                </v-list-item-action>
+                            </v-list-item>
+                            <v-divider class="ma-0" v-if="index < item.Detalles.length - 1"></v-divider>
+                        </template>
+                    </v-list>
+                </td>
+            </template>
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
@@ -126,6 +153,7 @@ export default {
             }),
 
             headers: [
+                { text: '', value: 'data-table-expand' },
                 { text: 'Codigo', value: 'IdReceta' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
@@ -146,6 +174,11 @@ export default {
     },
 
     methods: {
+            getDiagnosticoCode(idDiagnostico) {
+                if (!idDiagnostico) return 'N/A';
+                const diagnostico = this.diagnosticos.find(d => d.IdDiagnostico === idDiagnostico);
+                return diagnostico?.Codigo || idDiagnostico; // Muestra el código o el ID si no existe
+            },
         clickCrud(action='create', item=null, index=null, puntoCarga) {
             if(action=='create'){
                 item = {
@@ -205,5 +238,9 @@ export default {
 }
 </script>
 
-<style scoped> 
+<style scoped>
+/* .v-data-table >>> .v-data-table__expanded__content { 
+    box-shadow: none !important;
+    background-color: #f5f5f5;  /* Fondo gris claro 
+}*/
 </style>

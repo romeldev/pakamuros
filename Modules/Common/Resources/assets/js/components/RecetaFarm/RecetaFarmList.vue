@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon size="20" left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
             <!-- Evo: {{IdEvolucion}} -->
@@ -28,7 +28,7 @@
             </v-btn>
         </v-card-subtitle>
 
-        <v-card-text class="px-0 py-0">
+        <v-card-text class="px-0 py-0" v-if="items.length">
             <v-data-table dense
                 :headers="headers"
                 :items="_items"
@@ -37,6 +37,8 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
+                show-expand 
+                item-key="IdReceta" 
             >   
                 <!--template v-slot:[`item.IdReceta`]="{ item}">
                     {{ item.IdReceta }}
@@ -50,6 +52,30 @@
                         {{ item.TipoRecetaAtencion }}
                     </v-chip>
                 </template-->
+                <template v-slot:expanded-item="{ headers, item }">
+                    <td :colspan="headers.length" class="px-0">
+                        <v-list dense>
+                            <template v-for="(detalle, index) in item.Detalles">
+                                <v-list-item :key="detalle.IdItem">
+                                    <v-list-item-content>
+                                        <v-list-item-title>
+                                            {{ detalle.Nombre }} ({{ detalle.Cantidad }} {{ detalle.UnidadMedida }})
+                                        </v-list-item-title>
+                                        <!-- <v-list-item-subtitle>
+                                            {{ detalle.Indicacion }}
+                                        </v-list-item-subtitle> -->
+                                    </v-list-item-content>
+                                    <v-list-item-action>
+                                        <v-chip x-small outlined>
+                                            DX: {{ diagnostico(detalle.IdDiagnostico)?.Codigo || 'N/A' }}
+                                        </v-chip>
+                                    </v-list-item-action>
+                                </v-list-item>
+                                <v-divider class="ma-0" v-if="index < item.Detalles.length - 1"></v-divider>
+                            </template>
+                        </v-list>
+                    </td>
+                </template>
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
@@ -157,6 +183,7 @@ export default {
             }),
 
             headers: [
+                { text: '', value: 'data-table-expand' },
                 { text: 'Codigo', value: 'IdReceta' },
                 { text: 'Tipo', value: 'TipoRecetaAtencion' },
                 { text: 'Fecha', value: 'Fecha' },
@@ -193,6 +220,9 @@ export default {
     },
 
     methods: {
+            diagnostico(id) {
+        return this.diagnosticos.find(x => x.IdDiagnostico == id) || {};
+    },
         clickCrud({action='create', item=null, index=null, idTipoRecetaAtencion=null}) {
             if(action=='create'){
                 item = {

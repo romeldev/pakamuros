@@ -71,6 +71,8 @@ class ConsultorioResource extends JsonResource
             }),
 
             'GeneraRecetaDU' => $this->GeneraRecetaDU,
+
+            'GeneraOrdenTerapia' => $this->GeneraOrdenTerapia,
         ];
     }
 

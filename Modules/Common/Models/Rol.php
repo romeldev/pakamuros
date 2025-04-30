@@ -32,7 +32,7 @@ class Rol extends ModelSIGH {
                 'text'  => $item->Nombre
             ];
         });
-    }
+    } 
 
     // tiene una relacion de muchos barItems a travez de la tabla RoleItems
     public function barItems()
@@ -46,7 +46,10 @@ class Rol extends ModelSIGH {
         ])
         ;
     }
-
+    public function empleados()
+    {
+        return $this->belongsToMany(Empleado::class, 'UsuariosRoles', 'IdRol', 'IdEmpleado', 'IdRol', 'IdEmpleado');
+    }
     public function permisos()
     {
         return $this->belongsToMany(Permiso::class, 'RolesPermisos', 'idRol', 'IdPermiso', 'IdRol', 'IdPermiso')
