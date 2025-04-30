@@ -113369,8 +113369,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var _this4 = this;
       this.timer = setInterval(function () {
         _this4.agregarColumnaDosis();
-      }, 60000); //  15 minuto
-      // }, 900000); //  15 minuto
+        // }, 60000); //  15 minuto
+      }, 900000); //  15 minuto
     },
     finalizar: function finalizar() {
       this.modoEdicion = false; // Desactiva la edición
@@ -127895,8 +127895,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _context3.stop();
           }
         }, _callee3, null, [[0, 8]]);
-      })), 60000); //
-      // }, 900000); //
+      })), 900000); //
     },
     iniciarCronometro: function iniciarCronometro() {
       var _this4 = this;
