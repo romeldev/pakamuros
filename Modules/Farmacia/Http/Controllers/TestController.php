@@ -43,9 +43,13 @@ class TestController extends Controller
 
     public function test()
     {
+        set_time_limit(0);
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
         $headers = [
             'User-Agent' => getUserAgent(),
         ];
+        $reg_consultados = cache()->get('reg_consultados') ?? [];
         $registros = SaldoDetallado::select('RegistroSanitario')
             ->whereNotNull('RegistroSanitario')
             ->whereNotIn('RegistroSanitario', [
@@ -53,26 +57,33 @@ class TestController extends Controller
                 "SINREG",
                 "SIN REG",
                 "S/R",
-                "RSAL4551110E",
-                "PMQ8153",
-                "NS0CS747923PE",
-                "MINSAE0018",
-                "MINSAE0017",
-                "L1001822ENAABLB",
-                "ISPEE0078",
-                "ISPEE0070",
-                "ISPEE0030",
             ])
             ->groupBy('RegistroSanitario')
             ->orderByDesc('RegistroSanitario')
             ->pluck('RegistroSanitario');
 
         $body = array_values($registros->toArray());
-        $url = "http://127.0.0.1:8080/api/scraper/digemid/products";
+        $url = "http://172.16.100.65/api/scraper/digemid/products";
+        foreach ($registros as $key => $row) {
+            //check if the row is already in reg_consultados
+            if (in_array($row, $reg_consultados)) continue;
+            $res = Http::withHeaders($headers)->get("$url/$row", $body);
+            if ($res->status() !== 200) {
+                $json = $res->json();
+                if (isset($json['message']) && $json['message'] === 'Sin Resultados: No se encontraron resultados para su búsqueda, pruebe con otros valores.') {
+                    continue;
+                } else {
+                    dd($json);
+                    break;
+                }
+            };
+            $reg_consultados[] = $row;
+        }
 
-        $res = Http::withHeaders($headers)->post($url, $body);
+        cache()->rememberForever('reg_consultados', function () use ($reg_consultados) {
+            return $reg_consultados;
+        });
 
-        dd($res->json(), $res->status(), $url, $body);
 
         return response()->json([
             'status' => 'ok',
