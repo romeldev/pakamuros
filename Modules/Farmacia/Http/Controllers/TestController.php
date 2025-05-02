@@ -72,7 +72,7 @@ class TestController extends Controller
             $res = Http::withHeaders($headers)->get("$url/$row", $body);
             if ($res->status() !== 200) {
                 $json = $res->json();
-                if (isset($json['message']) && $json['message'] === 'Sin Resultados: No se encontraron resultados para su búsqueda, pruebe con otros valores.') {
+                if (isset($json['message']) && $json['message'] === 'No se encontraron resultados') {
                     $reg_consultados[] = $row;
                     continue;
                 } else {
