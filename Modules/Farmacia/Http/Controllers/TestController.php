@@ -58,12 +58,14 @@ class TestController extends Controller
                 "SIN REG",
                 "S/R",
             ])
+            ->where('RegistroSanitario', 'like', 'DM%')
             ->groupBy('RegistroSanitario')
             ->orderByDesc('RegistroSanitario')
             ->pluck('RegistroSanitario');
 
         $body = array_values($registros->toArray());
-        $url = "http://172.16.100.65/api/scraper/digemid/products";
+        // $url = "http://172.16.100.65/api/scraper/digemid/products";
+        $url = "http://172.16.100.65/api/scraper/digemid/devices";
         foreach ($registros as $key => $row) {
             //check if the row is already in reg_consultados
             if (in_array($row, $reg_consultados)) continue;
