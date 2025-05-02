@@ -17,7 +17,7 @@
                         'input-invalid': form.errors.has(`${formKey}.${index}.CodigoCIE10`)
                     }" :disabled="readonly">
                         <option v-for="(dx, key) in diagnosticos" :key="key">
-                            {{ dx.Codigo }}
+                            {{ dx.CodigoCIE10 }}
                         </option>
                     </select>
                 </template>

@@ -155,15 +155,15 @@ export default {
         ...mapState({
             reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
             //  programacion: state => state.cqx.atencion.programacion,
-            // reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+             reporteCirujano: state => state.cqx.atencion.reporteCirujano,
             medicos: state => state.repo.maestras.medicos,
             tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
             destinosPaciente: state => state.cqx.meta.destinosPaciente,
             servicios: state => state.repo.maestras.servicios,
             evoluciones: (state) => state.cqx.atencion.evoluciones,
-            // atencion: (state) => state.cqx.atencion.data,
+             atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
-            // emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             readonly() {
                 return ['delete', 'show'].includes(this.action)
             }
@@ -199,55 +199,55 @@ export default {
     },
 
     watch: {
-        // 'reporteAnestesiologo': {
-        //     handler(value) {
-        //         if (value?.IdReporteAnestesiologo) {
-        //             let reporte = JSON.parse(JSON.stringify(value))
-        //             reporte.InicioAnestesia = this.$moment(reporte.InicioAnestesia).format('YYYY-MM-DDTHH:mm')
-        //             reporte.FinAnestesia = this.$moment(reporte.FinAnestesia).format('YYYY-MM-DDTHH:mm')
-        //             reporte.InicioCirugia = this.$moment(reporte.InicioCirugia).format('YYYY-MM-DDTHH:mm')
-        //             reporte.FinCirugia = this.$moment(reporte.FinCirugia).format('YYYY-MM-DDTHH:mm')
-        //             this.form.fill(reporte)
-        //         } else {
-        //             this.form.reset()
-        //             this.form.IdProgramacion = this.programacion.IdProgramacion
-        //             this.form.InicioAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
-        //             this.form.FinAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
-        //             this.form.InicioCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
-        //             this.form.FinCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
-        //         }
-        //     },
-        //     immediate: true
-        // }
-        reporteAnestesiologo: {
+        'reporteAnestesiologo': {
             handler(value) {
                 if (value?.IdReporteAnestesiologo) {
-                    let reporte = JSON.parse(JSON.stringify(value));
-                    reporte.InicioAnestesia = this.$moment(reporte.InicioAnestesia).format('YYYY-MM-DDTHH:mm');
-                    reporte.FinAnestesia = this.$moment(reporte.FinAnestesia).format('YYYY-MM-DDTHH:mm');
-                    reporte.InicioCirugia = this.$moment(reporte.InicioCirugia).format('YYYY-MM-DDTHH:mm');
-                    reporte.FinCirugia = this.$moment(reporte.FinCirugia).format('YYYY-MM-DDTHH:mm');
-                    this.form.fill(reporte);
+                    let reporte = JSON.parse(JSON.stringify(value))
+                    reporte.InicioAnestesia = this.$moment(reporte.InicioAnestesia).format('YYYY-MM-DDTHH:mm')
+                    reporte.FinAnestesia = this.$moment(reporte.FinAnestesia).format('YYYY-MM-DDTHH:mm')
+                    reporte.InicioCirugia = this.$moment(reporte.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+                    reporte.FinCirugia = this.$moment(reporte.FinCirugia).format('YYYY-MM-DDTHH:mm')
+                    this.form.fill(reporte)
                 } else {
-                    this.form.reset();
-
-                    // ✅ Verificamos que programacion exista antes de acceder
-                    if (this.programacion && this.programacion.IdProgramacion) {
-                        this.form.IdProgramacion = this.programacion.IdProgramacion;
-                    } else {
-                        console.warn('programacion no está definida aún');
-                        this.form.IdProgramacion = null; // o déjalo sin asignar
-                    }
-
-                    const now = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm');
-                    this.form.InicioAnestesia = now;
-                    this.form.FinAnestesia = now;
-                    this.form.InicioCirugia = now;
-                    this.form.FinCirugia = now;
+                    this.form.reset()
+                    this.form.IdProgramacion = this.programacion.IdProgramacion
+                    this.form.InicioAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
+                    this.form.FinAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
+                    this.form.InicioCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
+                    this.form.FinCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
                 }
             },
             immediate: true
         }
+        // reporteAnestesiologo: {
+        //     handler(value) {
+        //         if (value?.IdReporteAnestesiologo) {
+        //             let reporte = JSON.parse(JSON.stringify(value));
+        //             reporte.InicioAnestesia = this.$moment(reporte.InicioAnestesia).format('YYYY-MM-DDTHH:mm');
+        //             reporte.FinAnestesia = this.$moment(reporte.FinAnestesia).format('YYYY-MM-DDTHH:mm');
+        //             reporte.InicioCirugia = this.$moment(reporte.InicioCirugia).format('YYYY-MM-DDTHH:mm');
+        //             reporte.FinCirugia = this.$moment(reporte.FinCirugia).format('YYYY-MM-DDTHH:mm');
+        //             this.form.fill(reporte);
+        //         } else {
+        //             this.form.reset();
+
+        //             // ✅ Verificamos que programacion exista antes de acceder
+        //             if (this.programacion && this.programacion.IdProgramacion) {
+        //                 this.form.IdProgramacion = this.programacion.IdProgramacion;
+        //             } else {
+        //                 console.warn('programacion no está definida aún');
+        //                 this.form.IdProgramacion = null; // o déjalo sin asignar
+        //             }
+
+        //             const now = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm');
+        //             this.form.InicioAnestesia = now;
+        //             this.form.FinAnestesia = now;
+        //             this.form.InicioCirugia = now;
+        //             this.form.FinCirugia = now;
+        //         }
+        //     },
+        //     immediate: true
+        // }
     },
 
 

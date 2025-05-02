@@ -2,8 +2,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    {{-- <link rel="stylesheet" href="{{ asset('css/oficio.css') }}"> --}}
-    {!! cssInLine('css/oficio.css') !!}
+    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
 
 <body>
     @php
@@ -43,7 +42,7 @@
             @foreach ($solicitud->Diagnosticos as $detalle)
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
-                    <td class="text-center">{{ $detalle->Descripcion }}</td>
+                    <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
                     <td>{{ $detalle->Descripcion }}</td>
                 </tr>
             @endforeach
@@ -68,7 +67,7 @@
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
                     <td class="text-center">{{ $detalle->Codigo }}</td>
-                    <td class="text-center">{{ $detalle->Descripcion }}</td>
+                    <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
                     <td class="text-center">{{ $detalle->tipo }}</td>
                     <td>{{ $detalle->Descripcion }}</td>
                 </tr>
@@ -89,7 +88,7 @@
                 @foreach ($solicitud->Comorbilidades as $detalle)
                     <tr>
                         <td class="text-center">{{ $loop->iteration }}</td>
-                        <td class="text-center">{{ $detalle->Descripcion }}</td>
+                        <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
                         <td>{{ $detalle->Descripcion }}</td>
                     </tr>
                 @endforeach
