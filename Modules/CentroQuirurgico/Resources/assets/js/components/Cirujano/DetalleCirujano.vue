@@ -382,7 +382,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-document-multiple',
-            title: 'Reporte Cirujía',
+            title: 'Reporte Cirugía',
             dialog: false,
             saving: false,
             loading: false,

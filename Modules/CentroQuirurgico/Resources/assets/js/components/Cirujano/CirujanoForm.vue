@@ -117,7 +117,7 @@ export default {
             servicio: '',
             empleado: '',
             idReporteAnestesiologo: '',
-            title: 'REPORTE CIRUJÍA',
+            title: 'REPORTE CIRUGÍA',
             dialog: false,
             saving: false,
             loading: false,

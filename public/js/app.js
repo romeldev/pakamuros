@@ -18981,6 +18981,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue":
+/*!**************************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue ***!
+  \**************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Diagnosticos_vue_vue_type_template_id_4c22b48f___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Diagnosticos.vue?vue&type=template&id=4c22b48f& */ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=template&id=4c22b48f&");
+/* harmony import */ var _Diagnosticos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Diagnosticos.vue?vue&type=script&lang=js& */ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Diagnosticos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Diagnosticos_vue_vue_type_template_id_4c22b48f___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Diagnosticos_vue_vue_type_template_id_4c22b48f___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Diagnosticos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Diagnosticos.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Diagnosticos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=template&id=4c22b48f&":
+/*!*********************************************************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=template&id=4c22b48f& ***!
+  \*********************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Diagnosticos_vue_vue_type_template_id_4c22b48f___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Diagnosticos.vue?vue&type=template&id=4c22b48f& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=template&id=4c22b48f&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Diagnosticos_vue_vue_type_template_id_4c22b48f___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Diagnosticos_vue_vue_type_template_id_4c22b48f___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/HistorialSSOP.vue":
 /*!***************************************************************************************************!*\
   !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/HistorialSSOP.vue ***!
@@ -109580,7 +109649,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       servicio: '',
       empleado: '',
       idReporteAnestesiologo: '',
-      title: 'REPORTE CIRUJÍA',
+      title: 'REPORTE CIRUGÍA',
       dialog: false,
       saving: false,
       loading: false,
@@ -110171,7 +110240,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     return {
       icon: 'mdi-file-document-multiple',
-      title: 'Reporte Cirujía',
+      title: 'Reporte Cirugía',
       dialog: false,
       saving: false,
       loading: false,
@@ -119935,7 +120004,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return state.cqx.atencion.reporteAnestesiologo;
     },
     //  programacion: state => state.cqx.atencion.programacion,
-    // reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+    reporteCirujano: function reporteCirujano(state) {
+      return state.cqx.atencion.reporteCirujano;
+    },
     medicos: function medicos(state) {
       return state.repo.maestras.medicos;
     },
@@ -119951,11 +120022,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     evoluciones: function evoluciones(state) {
       return state.cqx.atencion.evoluciones;
     },
-    // atencion: (state) => state.cqx.atencion.data,
+    atencion: function atencion(state) {
+      return state.cqx.atencion.data;
+    },
     paciente: function paciente(state) {
       return state.cqx.atencion.data.Paciente || {};
     },
-    // emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+    emerHosp: function emerHosp(state) {
+      return state.enfermeria.atencion.atencion.EmerHosp;
+    },
     readonly: function readonly() {
       return ['delete', 'show'].includes(this.action);
     }
@@ -119995,27 +120070,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }),
   watch: {
-    // 'reporteAnestesiologo': {
-    //     handler(value) {
-    //         if (value?.IdReporteAnestesiologo) {
-    //             let reporte = JSON.parse(JSON.stringify(value))
-    //             reporte.InicioAnestesia = this.$moment(reporte.InicioAnestesia).format('YYYY-MM-DDTHH:mm')
-    //             reporte.FinAnestesia = this.$moment(reporte.FinAnestesia).format('YYYY-MM-DDTHH:mm')
-    //             reporte.InicioCirugia = this.$moment(reporte.InicioCirugia).format('YYYY-MM-DDTHH:mm')
-    //             reporte.FinCirugia = this.$moment(reporte.FinCirugia).format('YYYY-MM-DDTHH:mm')
-    //             this.form.fill(reporte)
-    //         } else {
-    //             this.form.reset()
-    //             this.form.IdProgramacion = this.programacion.IdProgramacion
-    //             this.form.InicioAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
-    //             this.form.FinAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
-    //             this.form.InicioCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
-    //             this.form.FinCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm')
-    //         }
-    //     },
-    //     immediate: true
-    // }
-    reporteAnestesiologo: {
+    'reporteAnestesiologo': {
       handler: function handler(value) {
         if (value !== null && value !== void 0 && value.IdReporteAnestesiologo) {
           var reporte = JSON.parse(JSON.stringify(value));
@@ -120026,25 +120081,46 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           this.form.fill(reporte);
         } else {
           this.form.reset();
-
-          // ✅ Verificamos que programacion exista antes de acceder
-          if (this.programacion && this.programacion.IdProgramacion) {
-            this.form.IdProgramacion = this.programacion.IdProgramacion;
-          } else {
-            console.warn('programacion no está definida aún');
-            this.form.IdProgramacion = null; // o déjalo sin asignar
-          }
-
-          var now = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm');
-          this.form.InicioAnestesia = now;
-          this.form.FinAnestesia = now;
-          this.form.InicioCirugia = now;
-          this.form.FinCirugia = now;
+          this.form.IdProgramacion = this.programacion.IdProgramacion;
+          this.form.InicioAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm');
+          this.form.FinAnestesia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm');
+          this.form.InicioCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm');
+          this.form.FinCirugia = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm');
         }
       },
       immediate: true
     }
+    // reporteAnestesiologo: {
+    //     handler(value) {
+    //         if (value?.IdReporteAnestesiologo) {
+    //             let reporte = JSON.parse(JSON.stringify(value));
+    //             reporte.InicioAnestesia = this.$moment(reporte.InicioAnestesia).format('YYYY-MM-DDTHH:mm');
+    //             reporte.FinAnestesia = this.$moment(reporte.FinAnestesia).format('YYYY-MM-DDTHH:mm');
+    //             reporte.InicioCirugia = this.$moment(reporte.InicioCirugia).format('YYYY-MM-DDTHH:mm');
+    //             reporte.FinCirugia = this.$moment(reporte.FinCirugia).format('YYYY-MM-DDTHH:mm');
+    //             this.form.fill(reporte);
+    //         } else {
+    //             this.form.reset();
+
+    //             // ✅ Verificamos que programacion exista antes de acceder
+    //             if (this.programacion && this.programacion.IdProgramacion) {
+    //                 this.form.IdProgramacion = this.programacion.IdProgramacion;
+    //             } else {
+    //                 console.warn('programacion no está definida aún');
+    //                 this.form.IdProgramacion = null; // o déjalo sin asignar
+    //             }
+
+    //             const now = this.$moment().startOf('hour').format('YYYY-MM-DDTHH:mm');
+    //             this.form.InicioAnestesia = now;
+    //             this.form.FinAnestesia = now;
+    //             this.form.InicioCirugia = now;
+    //             this.form.FinCirugia = now;
+    //         }
+    //     },
+    //     immediate: true
+    // }
   },
+
   methods: {
     goReport: function goReport() {
       var url = "".concat(this.apiResource, "/").concat(this.form.IdReporteAnestesiologo, "/report");
@@ -125357,7 +125433,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_DatosGenerales_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/DatosGenerales.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/DatosGenerales.vue");
 /* harmony import */ var _components_DiagnosticoIntervencion_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/DiagnosticoIntervencion.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/DiagnosticoIntervencion.vue");
 /* harmony import */ var _components_ComorbilidadComplicacion_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/ComorbilidadComplicacion.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/ComorbilidadComplicacion.vue");
-/* harmony import */ var _Programacion_Diagnosticos_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../Programacion/Diagnosticos.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Programacion/Diagnosticos.vue");
+/* harmony import */ var _components_Diagnosticos_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/Diagnosticos.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue");
 /* harmony import */ var _components_Intervenciones_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/Intervenciones.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Intervenciones.vue");
 /* harmony import */ var _components_TratamientosAltertanativos_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./components/TratamientosAltertanativos.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/TratamientosAltertanativos.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
@@ -125385,7 +125461,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     DatosGenerales: _components_DatosGenerales_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
     DiagnosticoIntervencion: _components_DiagnosticoIntervencion_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
     ComorbilidadComplicacion: _components_ComorbilidadComplicacion_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
-    Diagnosticos: _Programacion_Diagnosticos_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
+    Diagnosticos: _components_Diagnosticos_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
     Intervenciones: _components_Intervenciones_vue__WEBPACK_IMPORTED_MODULE_7__["default"],
     TratamientosAlt: _components_TratamientosAltertanativos_vue__WEBPACK_IMPORTED_MODULE_8__["default"]
   },
@@ -125537,11 +125613,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     openForm: function openForm(_ref) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _ref$action, action, item;
+        var _ref$action, action, item, hosp;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, item = _ref.item;
+              _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, item = _ref.item, hosp = _ref.hosp;
               _this.form.clear();
               _this.form.reset();
               _this.action = action;
@@ -125556,16 +125632,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   _this.$refs.historialSSOP.fetchHistorico(item.atencion_id);
                 });
               }
-
-              // if (hosp) {
-              //     // console.log(hosp);
-              //     this.$nextTick(() => {
-              //         this.fetchAtencionData(hosp.AtencionId);
-              //         this.form.innerAssignForm(hosp);
-              //         this.$refs.historialSSOP.fetchHistorico(hosp.AtencionId)
-              //     });
-              // }
-            case 6:
+              if (hosp) {
+                // console.log(hosp);
+                _this.$nextTick(function () {
+                  _this.fetchAtencionData(hosp.AtencionId);
+                  _this.form.innerAssignForm(hosp);
+                  _this.$refs.historialSSOP.fetchHistorico(hosp.AtencionId);
+                });
+              }
+            case 7:
             case "end":
               return _context.stop();
           }
@@ -126688,6 +126763,96 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.TratamientosAlt[index].Codigo = null;
       this.form.TratamientosAlt[index].CodigoCIE10 = null;
       this.form.TratamientosAlt[index].Descripcion = null;
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    title: {
+      type: String,
+      "default": 'DIAGNÓSTICOS'
+    },
+    form: {
+      type: Object,
+      required: true
+    },
+    formKey: {
+      type: String,
+      required: true
+    },
+    readonly: {
+      type: Boolean,
+      "default": false
+    }
+  },
+  data: function data() {
+    return {
+      headers: [{
+        text: 'Código',
+        value: 'CodigoCIE10',
+        width: 100
+      }, {
+        text: 'Descripción',
+        value: 'Descripcion'
+      }, {
+        text: '',
+        value: 'actions',
+        width: 50
+      }]
+    };
+  },
+  computed: {
+    items: function items() {
+      //   console.log('Items:', this.form[this.formKey])
+      return this.form[this.formKey];
+    }
+  },
+  methods: {
+    handleBuscarDiagnostico: function handleBuscarDiagnostico(data) {
+      this.addItem(data);
+    },
+    addItem: function addItem(item) {
+      var foundItem = this.items.find(function (i) {
+        return i.IdDiagnostico === item.IdDiagnostico;
+      });
+      if (foundItem) {
+        this.$toast('warning', "El diagn\xF3stico ".concat(item.CodigoCIE10, " ya ha sido agregado"));
+        return;
+      }
+      this.items.push({
+        IdDiagnostico: item.IdDiagnostico,
+        CodigoCIE10: item.CodigoCIE10,
+        Descripcion: item.Descripcion
+      });
+    },
+    removeItem: function removeItem(item) {
+      // valida que el diagnostico no se este usando en las cirugias
+      var procedimientos = this.form.Procedimientos.filter(function (i) {
+        return i.IdDiagnostico === item.IdDiagnostico;
+      });
+      if (procedimientos.length) {
+        var codigos = procedimientos.map(function (x) {
+          return x.CodigoCIE10;
+        }).join(', ');
+        this.$toast('warning', "El diagn\xF3stico ".concat(item.CodigoCIE10, " no puede ser eliminado porque est\xE1 siendo usado en los procedimientos (").concat(codigos, ")"));
+        return;
+      }
+      var index = this.items.findIndex(function (x) {
+        return x.IdDiagnostico === item.IdDiagnostico;
+      });
+      this.items.splice(index, 1);
     }
   }
 });
@@ -128672,10 +128837,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     ReporteAnestesiologo: _components_ReporteAnestesiologo_Index_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
-    //  atencion: state => state.cqx.atencion.data,
     atencion: function atencion(state) {
       return state.cqx.atencion.data;
     },
+    //  atencion: (state) => state.cqx.atencion.data,
     programacion: function programacion(state) {
       return state.cqx.atencion.programacion;
     }
@@ -300697,8 +300862,8 @@ var render = function render() {
     }
   }, [_vm._v("mdi-monitor-dashboard")])], 1), _vm._v(" "), _c("v-dialog", {
     attrs: {
-      "max-width": "40vw",
-      "max-height": "40vh",
+      "max-width": "70vw",
+      "max-height": "70vh",
       persistent: ""
     },
     model: {
@@ -305616,6 +305781,8 @@ var render = function render() {
           attrs: {
             value: "tab-1"
           }
+        }, [_c("div", {
+          staticClass: "mb-6"
         }, [_c("Diagnosticos", {
           attrs: {
             form: _vm.form,
@@ -305627,7 +305794,9 @@ var render = function render() {
           domProps: {
             innerHTML: _vm._s(_vm.form.errors.get("Diagnosticos"))
           }
-        }) : _vm._e(), _vm._v(" "), _c("Intervenciones", {
+        }) : _vm._e()], 1), _vm._v(" "), _c("div", {
+          staticClass: "mb-6"
+        }, [_c("Intervenciones", {
           attrs: {
             form: _vm.form,
             formKey: "Intervenciones",
@@ -305638,7 +305807,9 @@ var render = function render() {
           domProps: {
             innerHTML: _vm._s(_vm.form.errors.get("Intervenciones"))
           }
-        }) : _vm._e(), _vm._v(" "), _c("TratamientosAlt", {
+        }) : _vm._e()], 1), _vm._v(" "), _c("div", {
+          staticClass: "mb-6"
+        }, [_c("TratamientosAlt", {
           attrs: {
             form: _vm.form,
             formKey: "TratamientosAlt",
@@ -305649,7 +305820,7 @@ var render = function render() {
           domProps: {
             innerHTML: _vm._s(_vm.form.errors.get("TratamientosAlt"))
           }
-        }) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", {
+        }) : _vm._e()], 1)]), _vm._v(" "), _c("v-tab-item", {
           attrs: {
             value: "tab-2"
           }
@@ -305668,7 +305839,7 @@ var render = function render() {
             dense: "",
             outlined: "",
             "hide-details": "auto",
-            label: "CIRUJANO",
+            label: "Cirujano",
             items: _vm.meta.usuarios,
             "error-messages": _vm.form.errors.get("EspecialistaId")
           },
@@ -305688,7 +305859,7 @@ var render = function render() {
             dense: "",
             outlined: "",
             "hide-details": "auto",
-            label: "ASISTENTES",
+            label: "Asistentes",
             items: _vm.meta.usuarios,
             "error-messages": _vm.form.errors.get("AsistentesIds"),
             multiple: ""
@@ -305720,7 +305891,7 @@ var render = function render() {
             outlined: "",
             "hide-details": "auto",
             type: "number",
-            label: "TIEMPO OPER. (Hrs)",
+            label: "Tiempo Oper. (Hrs)",
             "error-messages": _vm.form.errors.get("TiempoOperatorio")
           },
           model: {
@@ -305738,7 +305909,7 @@ var render = function render() {
           attrs: {
             dense: "",
             outlined: "",
-            label: "HEMOGLOBINA",
+            label: "Hemoglobina",
             hint: _vm.form.Hemoglobina.FechaCreacion,
             "persistent-hint": "",
             "hide-details": "auto",
@@ -305762,7 +305933,7 @@ var render = function render() {
           attrs: {
             dense: "",
             outlined: "",
-            label: "GRUPO SANGUINEO",
+            label: "Grupo sanguíneo",
             hint: _vm.form.GrupoSanguineo.FechaCreacion,
             "persistent-hint": "",
             "hide-details": "auto",
@@ -305786,7 +305957,7 @@ var render = function render() {
           attrs: {
             dense: "",
             outlined: "",
-            label: "FACTOR RH",
+            label: "Factor RH",
             hint: _vm.form.FactorRH.FechaCreacion,
             "persistent-hint": "",
             "hide-details": "auto",
@@ -305811,7 +305982,7 @@ var render = function render() {
             dense: "",
             outlined: "",
             "hide-details": "auto",
-            label: "OBSERVACIONES",
+            label: "Observaciones",
             rows: "4",
             "error-messages": _vm.form.errors.get("Observacion")
           },
@@ -306838,14 +307009,14 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      sm: "9"
+      sm: "7"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       "hide-details": "auto",
-      label: "APELLIDOS Y NOMBRES (PACIENTE)",
+      label: "Apellidos y nombres (Paciente)",
       readonly: ""
     },
     model: {
@@ -306884,7 +307055,7 @@ var render = function render() {
       outlined: "",
       readonly: "",
       "hide-details": "auto",
-      label: "EDAD",
+      label: "Edad",
       error: _vm.form.errors.has("edad"),
       "error-messages": _vm.form.errors.get("Edad")
     },
@@ -306935,7 +307106,7 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      sm: "3"
+      sm: "2"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -306955,28 +307126,28 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      sm: "3"
     }
-  }, [_c("v-autocomplete", {
+  }, [_c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       "hide-details": "auto",
-      label: "Consultorio Origen",
-      readonly: _vm.readonly,
-      items: _vm.servicios,
-      "error-messages": _vm.form.errors.get("ServicioId")
+      type: "date",
+      label: "Fecha (Cirugía)",
+      "error-messages": _vm.form.errors.get("FechaEstimadaQx"),
+      disabled: _vm.form.EsEmergencia
     },
     model: {
-      value: _vm.form.ServicioId,
+      value: _vm.form.FechaEstimadaQx,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "ServicioId", $$v);
+        _vm.$set(_vm.form, "FechaEstimadaQx", $$v);
       },
-      expression: "form.ServicioId"
+      expression: "form.FechaEstimadaQx"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      sm: "6"
+      sm: "7"
     }
   }, [_c("v-radio-group", {
     staticClass: "mt-1",
@@ -306994,41 +307165,41 @@ var render = function render() {
   }, [_c("v-radio", {
     staticClass: "fix_radio",
     attrs: {
-      label: "CIRUGIA DIA/PROCEDIMIENTO",
+      label: "Cirugía día/Procedimiento",
       value: null
     }
   }), _vm._v(" "), _c("v-radio", {
     staticClass: "fix_radio",
     attrs: {
-      label: "EMERGENCIA",
+      label: "Emergencia",
       value: true
     }
   }), _vm._v(" "), _c("v-radio", {
     staticClass: "fix_radio",
     attrs: {
-      label: "ELECTIVA",
+      label: "Electiva",
       value: false
     }
   })], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      sm: "3"
+      cols: "5"
     }
-  }, [_c("v-text-field", {
+  }, [_c("v-autocomplete", {
     attrs: {
       dense: "",
       outlined: "",
       "hide-details": "auto",
-      type: "date",
-      label: "FECHA (CIRUGÍA)",
-      "error-messages": _vm.form.errors.get("FechaEstimadaQx"),
-      disabled: _vm.form.EsEmergencia
+      label: "Consultorio Origen",
+      readonly: _vm.readonly,
+      items: _vm.servicios,
+      "error-messages": _vm.form.errors.get("ServicioId")
     },
     model: {
-      value: _vm.form.FechaEstimadaQx,
+      value: _vm.form.ServicioId,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "FechaEstimadaQx", $$v);
+        _vm.$set(_vm.form, "ServicioId", $$v);
       },
-      expression: "form.FechaEstimadaQx"
+      expression: "form.ServicioId"
     }
   })], 1)], 1)], 1)], 1);
 };
@@ -307483,6 +307654,77 @@ render._withStripped = true;
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=template&id=4c22b48f&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/Diagnosticos.vue?vue&type=template&id=4c22b48f& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2"
+  }, [_c("span", {
+    staticClass: "font-weight-bold mr-3"
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")]), _vm._v(" "), !_vm.readonly ? _c("BuscarDiagnosticoDialog", {
+    ref: "BuscarDiagnosticoDialog",
+    attrs: {
+      "close-after-select": false
+    },
+    on: {
+      select: _vm.handleBuscarDiagnostico
+    }
+  }) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pa-0"
+  }, [_c("v-data-table", {
+    attrs: {
+      dense: "",
+      headers: _vm.headers,
+      items: _vm.items,
+      "disable-filtering": "",
+      "disable-sort": "",
+      "disable-pagination": "",
+      "hide-default-footer": ""
+    },
+    scopedSlots: _vm._u([{
+      key: "item.actions",
+      fn: function fn(_ref) {
+        var item = _ref.item;
+        return [!_vm.readonly ? _c("v-btn", {
+          attrs: {
+            icon: "",
+            small: ""
+          },
+          on: {
+            click: function click($event) {
+              return _vm.removeItem(item);
+            }
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            small: ""
+          }
+        }, [_vm._v("mdi-delete")])], 1) : _vm._e()];
+      }
+    }], null, true)
+  })], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/HistorialSSOP.vue?vue&type=template&id=dcc4ce48&":
 /*!**********************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/CentroQuirurgico/Resources/assets/js/components/SSOP/components/HistorialSSOP.vue?vue&type=template&id=dcc4ce48& ***!
@@ -307632,7 +307874,7 @@ var render = function render() {
         }, _vm._l(_vm.diagnosticos, function (dx, key) {
           return _c("option", {
             key: key
-          }, [_vm._v("\n                        " + _vm._s(dx.Codigo) + "\n                    ")]);
+          }, [_vm._v("\n                        " + _vm._s(dx.CodigoCIE10) + "\n                        \n                    ")]);
         }), 0)];
       }
     }, {
@@ -307778,7 +308020,7 @@ var render = function render() {
         }, _vm._l(_vm.diagnosticos, function (dx, key) {
           return _c("option", {
             key: key
-          }, [_vm._v("\n                        " + _vm._s(dx.Codigo) + "\n                    ")]);
+          }, [_vm._v("\n                        " + _vm._s(dx.CodigoCIE10) + "\n                    ")]);
         }), 0)];
       }
     }, {
@@ -309089,8 +309331,7 @@ var render = function render() {
     _c = _vm._self._c;
   return _c("ReporteAnestesiologo", {
     attrs: {
-      programacion: _vm.programacion,
-      atencion: _vm.atencion
+      programacion: _vm.programacion
     }
   });
 };
@@ -451173,22 +451414,14 @@ var render = function render() {
         var on = _ref.on,
           attrs = _ref.attrs;
         return [_c("v-btn", _vm._g(_vm._b({
-          staticStyle: {
-            "margin-top": "-4px"
-          },
           attrs: {
             color: "info",
             dark: "",
-            "hide-details": "",
             rounded: "",
             small: "",
             icon: ""
           }
-        }, "v-btn", attrs, false), on), [_c("v-icon", {
-          attrs: {
-            small: ""
-          }
-        }, [_vm._v("mdi-magnify")])], 1)];
+        }, "v-btn", attrs, false), on), [_c("v-icon", [_vm._v("mdi-magnify")])], 1)];
       }
     }]),
     model: {

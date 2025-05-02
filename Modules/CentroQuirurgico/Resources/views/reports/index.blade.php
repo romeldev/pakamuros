@@ -151,7 +151,8 @@
                 style="stroke:rgb(187, 0, 0);stroke-width:3"></line>
         </svg>
 
-        <div class="" style="overflow-x: auto">
+        {{-- <div class="" style="overflow-x: auto"> --}}
+            <div class="" >
             <table class="table ">
                 <!-- size -->
                 <tr class="tr-cell">
@@ -271,11 +272,9 @@
 
 
 
-                <!-- break -->
                 <tr>
                     <td colspan="30" class="cell-break"></td>
                 </tr>
-                <!-- FECHA -->
 
 
                 <tr>
