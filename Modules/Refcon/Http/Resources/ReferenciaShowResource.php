@@ -49,6 +49,7 @@ class ReferenciaShowResource extends JsonResource
             "Paciente" => new SolicitudPacienteResource($this->SolicitudPaciente),
             "Diagnosticos" => SolicitudDiagnosticoResource::collection($this->SolicitudDiagnosticos),
             "Tratamientos" => SolicitudTratamientoResource::collection($this->SolicitudTratamientos),
+            "Procedimientos" => SolicitudProcedimientoResource::collection($this->SolicitudProcedimientos),
             "Transportes" => $this->SolicitudTransportes->pluck('CodigoTransporte'),
         ];
     }

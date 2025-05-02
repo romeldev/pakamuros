@@ -424,7 +424,7 @@ export default {
         async buscarCuenta() {
             try {
                 this.searching = true
-                const {data} = await axios.get(`/refcon/contrareferencias/buscar/cuenta?NroCuenta=${this.form.IdCuenta}`)
+                const {data} = await axios.get(`/refcon/referencias/buscar/cuenta?NroCuenta=${this.form.IdCuenta}`)
                 this.fillForm(data.data)
             } catch (error) {
                 if(error.response?.status === 422) {
@@ -471,7 +471,7 @@ export default {
             itemTmp.Cita.FechaVenceSeguro = itemTmp.Cita.FechaVenceSeguro? this.$moment(itemTmp.Cita.FechaVenceSeguro).format('YYYY-MM-DD'): null
 
 
-            this.form.fill(itemTmp)
+            this.form.fill(itemTmp)   
         },
 
         close() {
@@ -512,6 +512,11 @@ export default {
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Referencia actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data })
+                }
+                else if( this.action== 'delete'){
+                    this.$toast('success', 'Referencia eliminada!')
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
+                    
                 }
                 this.close()
             } catch (error) {

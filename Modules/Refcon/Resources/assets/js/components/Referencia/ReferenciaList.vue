@@ -253,10 +253,11 @@ export default {
 
         updateItem({action, item}){
             if(action=='create'){
-                // this.items.unshift(item)
-                this.getData()
+                this.items.unshift(item)
+                //this.getData()
             } else if(action=='delete'){
-                this.getData()
+                const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
+                this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
                 this.items.splice(foundIndex, 1, item)
@@ -309,7 +310,7 @@ export default {
         },
 
         onReport(id) {
-            window.open(`/reporte/hoja-contrareferencia/${id}`, '_blank')
+            window.open(`/reporte/hoja-referencia/${id}`, '_blank')
         },
 
         getErrors(data){

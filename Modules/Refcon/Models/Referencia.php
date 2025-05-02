@@ -6,11 +6,16 @@ use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\ConsultaExterna\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Almacen\Models\EstadoSolicitud;
 use Modules\Common\Models\Ups;
 use Modules\Refcon\Models\Maestro\Estado;
+use Modules\Refcon\Services\RefconServiceImpl;
 use Modules\Refcon\Services\Reporter;
+use Modules\Reporte\Traits\ReporteHojaReferencia;
 
 class Referencia extends Solicitud {
+
+    use ReporteHojaReferencia;
 
     public $timestamps = false;
 
@@ -37,19 +42,25 @@ class Referencia extends Solicitud {
     public function responsableEstablecimiento()
     {
         return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
-            ->where('Tipo', SolicitudResponsable::TIPO_REFERENCIA)
+            ->where('Tipo', SolicitudResponsable::TIPO_ESTABLECIMIENTO)
             ->withDefault([
-                'Tipo' => SolicitudResponsable::TIPO_REFERENCIA,
+                'Tipo' => SolicitudResponsable::TIPO_ESTABLECIMIENTO,
             ]);
     }
 
     public function responsableAcompania()
     {
         return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
-            ->where('Tipo', SolicitudResponsable::TIPO_REFERENCIA)
+            ->where('Tipo', SolicitudResponsable::TIPO_ACOMPANIA)
             ->withDefault([
-                'Tipo' => SolicitudResponsable::TIPO_REFERENCIA,
+                'Tipo' => SolicitudResponsable::TIPO_ACOMPANIA,
             ]);
+    }
+
+    public function deleteData()
+    {
+        $this->delete();
+        return true;
     }
 
     public function saveData($request)
@@ -85,11 +96,13 @@ class Referencia extends Solicitud {
         $this->saveTransportes($request->Transportes);
         $this->saveCita($request->Cita);
         $this->savePaciente($request->Paciente);
-        $this->saveResponsable($request->ResponsableSolicitud, 'responsableSolicitud');
-        $this->saveResponsable($request->ResponsableEstablecimiento, 'responsableEstablecimiento');
-        $this->saveResponsable($request->ResponsableAcompania, 'responsableAcompania');
+        $this->saveResponsable($request->ResponsableSolicitud,  $this->ResponsableSolicitud);
+        $this->saveResponsable($request->ResponsableEstablecimiento, $this->ResponsableEstablecimiento);
+        $this->saveResponsable($request->ResponsableAcompania, $this->ResponsableAcompania);
+        $this->saveResponsableRegistro();
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveTratamientos($request->Tratamientos);
+        $this->saveProcedimientos($request->Procedimientos);
 
         // $this->load([
         //     'SolicitudResponsable',
@@ -100,176 +113,182 @@ class Referencia extends Solicitud {
         return $this;
     }
 
-    public function saveResponsable($data, $relacion)
+    public function saveResponsable($data, $modelo)
     {   
-        $responsable = $this->$relacion;
+        $modelo->IdEmpleado = $data['IdEmpleado'];
+        $modelo->CodigoDocumento = $data['CodigoDocumento'];
+        $modelo->NroDocumento = $data['NroDocumento'];
+        $modelo->ApellidoPaterno = $data['ApellidoPaterno'];
+        $modelo->ApellidoMaterno = $data['ApellidoMaterno'];
+        $modelo->Nombres = $data['Nombres'];
+        $modelo->CodigoProfesion = $data['CodigoProfesion'];
+        $modelo->CodigoColegio = $data['CodigoColegio'];
+        $modelo->CodigoSexo = $data['CodigoSexo'];
+        $modelo->FechaNacimiento = $data['FechaNacimiento'];
 
-        $responsable->IdEmpleado = $data['IdEmpleado'];
-        $responsable->CodigoDocumento = $data['CodigoDocumento'];
-        $responsable->NroDocumento = $data['NroDocumento'];
-        $responsable->ApellidoPaterno = $data['ApellidoPaterno'];
-        $responsable->ApellidoMaterno = $data['ApellidoMaterno'];
-        $responsable->Nombres = $data['Nombres'];
-        $responsable->CodigoProfesion = $data['CodigoProfesion'];
-        $responsable->CodigoColegio = $data['CodigoColegio'];
-        $responsable->CodigoSexo = $data['CodigoSexo'];
-        $responsable->FechaNacimiento = $data['FechaNacimiento'];
-        $responsable->save();
-        // dd('responsable', $this->solicitudResponsable->toArray());
+        if($modelo->IdEmpleado) $modelo->save();
+
     }
 
 
     public function buildTrama()
     {
         $data['cita'] = [
-            'fecha_vencimiento_sis' => $this->SolicitudCita->FechaVenceSeguro? $this->SolicitudCita->FechaVenceSeguro->format('Ymd') : null,
-            'id_financiador' => $this->SolicitudCita->CodigoFinanciador,
-            'num_afil' => $this->SolicitudCita->NroSeguro,
+            'fecha_vencimiento_sis' => (string) ($this->SolicitudCita->FechaVenceSeguro? $this->SolicitudCita->FechaVenceSeguro->format('Ymd') : null),
+            'id_financiador' => (string) $this->SolicitudCita->CodigoFinanciador,
+            'num_afil' => (string) $this->SolicitudCita->NroSeguro,
 
-            "frecuencia_cardiaca"  =>  $this->SolicitudCita->FrecuenciaCardiaca,
-            "frecuencia_respiratoria" =>  $this->SolicitudCita->FrecuenciaRespiratoria,
-            "peso" =>  $this->SolicitudCita->Peso,
-            "presion_arterial_diastolica" =>  $this->SolicitudCita->PresionDiastolica,
-            "presion_arterial_sistolica" =>  $this->SolicitudCita->PresionSistolica,
-            "resumeanamnesis" =>  $this->SolicitudCita->ResumenAnamnesis,
-            "resumeexfisico" =>  $this->SolicitudCita->ResumenExamenFisico,
-            "talla" => $this->SolicitudCita->Talla,
-            "temperatura" => $this->SolicitudCita->Temperatura,
+            "frecuencia_cardiaca"  =>  (string) $this->SolicitudCita->FrecuenciaCardiaca,
+            "frecuencia_respiratoria" =>  (string) $this->SolicitudCita->FrecuenciaRespiratoria,
+            "peso" =>  (string) $this->SolicitudCita->Peso,
+            "presion_arterial_diastolica" =>  (string) $this->SolicitudCita->PresionDiastolica,
+            "presion_arterial_sistolica" =>  (string) $this->SolicitudCita->PresionSistolica,
+            "resumeanamnesis" =>  (string) $this->SolicitudCita->ResumenAnamnesis,
+            "resumeexfisico" =>  (string) $this->SolicitudCita->ResumenExamenFisico,
+            "talla" => (string) $this->SolicitudCita->Talla,
+            "temperatura" => (string) $this->SolicitudCita->Temperatura,
         ];
 
         $CodigoTransporte = $this->SolicitudTransportes->pluck('CodigoTransporte')->toArray();
         $CodigoTransporte = count($CodigoTransporte)==1? $CodigoTransporte[0] : $CodigoTransporte;
 
         $data['datos_referencia'] = [
-            'codEspecialidad' => $this->Especialidad->Codigo,
-            'condicion' => $this->Condicion->Codigo,
-            'idCarteraServicio' => null,
-            'desc_cartera_servicio' => null,
-            'fechacontrareferencia' => $this->FechaRegistro->format('Ymd'),
-            'fgRegistro' => $this->CodigoTipoRegistro,
-            'horaContrareferencia' => $this->FechaRegistro->format('H:i:s'),
-            'idEnvio' => $this->CodigoTipoEnvio,
-            'idTipoAtencion' => $this->CodigoTipoAtencion,
-            'idTipoTransporte' => $CodigoTransporte,
+            'codEspecialidad' => (string) $this->Especialidad->Codigo,
+            'condicion' => (string) $this->Condicion->Codigo,
+            'idCarteraServicio' => (string) null,
+            'desc_cartera_servicio' => (string) null,
+            'fechaReferencia' => (string) $this->FechaRegistro->format('Ymd'),
+            'fgRegistro' => (string) $this->CodigoTipoRegistro,
+            'horaReferencia' => (string) $this->FechaRegistro->format('H:i:s'),
+            'idEnvio' => (string) $this->CodigoTipoEnvio,
+            'idTipoAtencion' => (string) $this->CodigoTipoAtencion,
+            'idTipoTransporte' => (string) $CodigoTransporte,
             'idestabDestino' => (string) (int) $this->CodigoIpressDestino,
             'idestabOrigen' => (string) (int) $this->CodigoIpressOrigen,
             'idreferencia' => (String) $this->IdReferenciaOrigen,
-            'idupsOrigen' => $this->CodigoUpssOrigen,
-            'idupsdestino' => $this->CodigoUpssDestino,
-            //
+            'idupsOrigen' => (string) $this->CodigoUpssOrigen,
+            'idupsdestino' => (string) $this->CodigoUpssDestino,
+
             'motivo_referencia' => [
-                "idmotivoref" => $this->CodigoMotivo,
-                "obsmotivoref" => $this->MotivoDesripcion,
+                "idmotivoref" => (string) $this->CodigoMotivo,
+                "obsmotivoref" => (string) $this->MotivoDesripcion,
             ],
-            'notasobs' => $this->NotasObs,
+            'notasobs' => (string) $this->NotasObs,
         ];
 
         $data['diagnostico'] = $this->SolicitudDiagnosticos->map(function($item, $key){
             return [
-                'diagnostico' => $item->Codigo,
-                'nro_diagnostico' => $item->NumeroDx,
-                'tipo_diagnostico' => $item->CodigoTipoDx,
+                'diagnostico' => (string) $item->Codigo,
+                'nro_diagnostico' => (string) $item->NumeroDx,
+                'tipo_diagnostico' => (string) $item->CodigoTipoDx,
             ];
         })->toArray();
         
         $data['paciente'] = [
-            'apelmatpac' =>  $this->SolicitudPaciente->ApellidoMaterno,
-            'apelpatpac' =>  $this->SolicitudPaciente->ApellidoPaterno,
-            'direccion' =>  $this->SolicitudPaciente->Direccion,
-            'fechnacpac' =>  $this->SolicitudPaciente->FechaNacimiento? $this->SolicitudPaciente->FechaNacimiento->format('Ymd'): null,
-            'idsexo' =>  $this->SolicitudPaciente->CodigoSexo,
-            'idtipodoc' =>  $this->SolicitudPaciente->CodigoDocumento,
-            'nombpac' =>  $this->SolicitudPaciente->Nombres,
-            'nrohis' =>  $this->SolicitudPaciente->NroHistoria,
-            'numdoc' =>  $this->SolicitudPaciente->NroDocumento,
-            'ubigeoactual' =>  $this->SolicitudPaciente->UbigeoActual,
-            'ubigeoreniec' =>  $this->SolicitudPaciente->UbigeoActual,
-            'celularpac' =>  $this->SolicitudPaciente->Celular,
-            'correopac' => null,
-            'telefonopac' => null,
+            'apelmatpac' =>  (string) $this->SolicitudPaciente->ApellidoMaterno,
+            'apelpatpac' =>  (string) $this->SolicitudPaciente->ApellidoPaterno,
+            'direccion' =>  (string) $this->SolicitudPaciente->Direccion,
+            'fechnacpac' =>  (string) ($this->SolicitudPaciente->FechaNacimiento? $this->SolicitudPaciente->FechaNacimiento->format('Ymd'): null),
+            'idsexo' =>  (string) $this->SolicitudPaciente->CodigoSexo,
+            'idtipodoc' =>  (string) $this->SolicitudPaciente->CodigoDocumento,
+            'nombpac' =>  (string) $this->SolicitudPaciente->Nombres,
+            'nrohis' =>  (string) $this->SolicitudPaciente->NroHistoria,
+            'numdoc' =>  (string) $this->SolicitudPaciente->NroDocumento,
+            'ubigeoactual' =>  (string) $this->SolicitudPaciente->UbigeoActual,
+            'ubigeoreniec' =>  (string) $this->SolicitudPaciente->UbigeoActual,
+            'celularpac' =>  (string) $this->SolicitudPaciente->Celular,
+            'correopac' => (string) null,
+            'telefonopac' => (string) null,
 
         ];
         
         $data['responsable_referencia'] = [
-            'apelmatrefiere' => $this->ResponsableSolicitud->ApellidoMaterno,
-            'apelpatrefiere' => $this->ResponsableSolicitud->ApellidoPaterno,
-            'fechanacrefiere' => $this->ResponsableSolicitud->FechaNacimiento? $this->ResponsableSolicitud->FechaNacimiento->format('Ymd'): null,
-            'idcolegioref' => $this->ResponsableSolicitud->CodigoColegio,
-            'idprofesionref' => $this->ResponsableSolicitud->CodigoProfesion,
-            'idsexorefiere' => $this->ResponsableSolicitud->CodigoSexo,
-            'idtipodocref' => $this->ResponsableSolicitud->CodigoDocumento,
-            'nombperrefiere' => $this->ResponsableSolicitud->Nombres,
-            'numdocref' => $this->ResponsableSolicitud->NroDocumento,
+            'apelmatrefiere' => (string) $this->ResponsableSolicitud->ApellidoMaterno,
+            'apelpatrefiere' => (string) $this->ResponsableSolicitud->ApellidoPaterno,
+            'fechanacrefiere' => (string) ($this->ResponsableSolicitud->FechaNacimiento? $this->ResponsableSolicitud->FechaNacimiento->format('Ymd'): null),
+            'idcolegioref' => (string) $this->ResponsableSolicitud->CodigoColegio,
+            'idprofesionref' => (string) $this->ResponsableSolicitud->CodigoProfesion,
+            'idsexorefiere' => (string) $this->ResponsableSolicitud->CodigoSexo,
+            'idtipodocref' => (string) $this->ResponsableSolicitud->CodigoDocumento,
+            'nombperrefiere' => (string) $this->ResponsableSolicitud->Nombres,
+            'numdocref' => (string) $this->ResponsableSolicitud->NroDocumento,
         ];
         
         $data['persona_establecimiento'] = [
-            'apelmata' => $this->ResponsableEstablecimiento->ApellidoMaterno,
-            'apelpata' => $this->ResponsableEstablecimiento->ApellidoPaterno,
-            'fechanac' => $this->ResponsableEstablecimiento->FechaNacimiento? $this->ResponsableSolicitud->FechaNacimiento->format('Ymd'): null,
-            'idcolegio' => $this->ResponsableEstablecimiento->CodigoColegio,
-            'idprofesion' => $this->ResponsableEstablecimiento->CodigoProfesion,
-            'idsexo' => $this->ResponsableEstablecimiento->CodigoSexo,
-            'idtipodoc' => $this->ResponsableEstablecimiento->CodigoDocumento,
-            'nombper' => $this->ResponsableEstablecimiento->Nombres,
-            'numdoc' => $this->ResponsableEstablecimiento->NroDocumento,
+            'apelmata' => (string) $this->ResponsableEstablecimiento->ApellidoMaterno,
+            'apelpata' => (string) $this->ResponsableEstablecimiento->ApellidoPaterno,
+            'fechanac' => (string) ($this->ResponsableEstablecimiento->FechaNacimiento? $this->ResponsableSolicitud->FechaNacimiento->format('Ymd'): null),
+            'idcolegio' => (string) $this->ResponsableEstablecimiento->CodigoColegio,
+            'idprofesion' => (string) $this->ResponsableEstablecimiento->CodigoProfesion,
+            'idsexo' => (string) $this->ResponsableEstablecimiento->CodigoSexo,
+            'idtipodoc' => (string) $this->ResponsableEstablecimiento->CodigoDocumento,
+            'nombper' => (string) $this->ResponsableEstablecimiento->Nombres,
+            'numdoc' => (string) $this->ResponsableEstablecimiento->NroDocumento,
         ];
         
         $data['personal_registra'] = [
-            'apellidoMaterno' => $this->ResponsableRegistro->ApellidoMaterno,
-            'apellidoPaterno' => $this->ResponsableRegistro->ApellidoPaterno,
-            'fechaNacimiento' => $this->ResponsableRegistro->FechaNacimiento? $this->ResponsableRegistro->FechaNacimiento->format('Ymd'): null,
-            'idcolegio' => $this->ResponsableRegistro->CodigoColegio,
-            'idprofesion' => $this->ResponsableRegistro->CodigoProfesion,
-            'nombres' => $this->ResponsableRegistro->Nombres,
-            'nroDocumento' => $this->ResponsableRegistro->NroDocumento,
-            'sexo' => $this->ResponsableRegistro->CodigoSexo,
-            'tipoDocumento' => $this->ResponsableRegistro->CodigoDocumento,
+            'apellidoMaterno' => (string) $this->ResponsableRegistro->ApellidoMaterno,
+            'apellidoPaterno' => (string) $this->ResponsableRegistro->ApellidoPaterno,
+            'fechaNacimiento' => (string) ($this->ResponsableRegistro->FechaNacimiento? $this->ResponsableRegistro->FechaNacimiento->format('Ymd'): null),
+            'idcolegio' => (string) $this->ResponsableRegistro->CodigoColegio,
+            'idprofesion' => (string) $this->ResponsableRegistro->CodigoProfesion,
+            'nombres' => (string) $this->ResponsableRegistro->Nombres,
+            'nroDocumento' => (string) $this->ResponsableRegistro->NroDocumento,
+            'sexo' => (string) $this->ResponsableRegistro->CodigoSexo,
+            'tipoDocumento' => (string) $this->ResponsableRegistro->CodigoDocumento,
         ];
         
         $data['persona_acompana'] = [
-            'apelmatacomp' => $this->ResponsableAcompania->ApellidoMaterno,
-            'apelpatacomp' => $this->ResponsableAcompania->ApellidoPaterno,
-            'fechanacacomp' => $this->ResponsableAcompania->FechaNacimiento? $this->ResponsableSolicitud->FechaNacimiento->format('Ymd'): null,
-            'idcolegioacomp' => $this->ResponsableAcompania->CodigoColegio,
-            'idprofesionacomp' => $this->ResponsableAcompania->CodigoProfesion,
-            'idsexoacomp' => $this->ResponsableAcompania->CodigoSexo,
-            'idtipodocacmop' => $this->ResponsableAcompania->CodigoDocumento,
-            'nombperacomp' => $this->ResponsableAcompania->Nombres,
-            'numdocacomp' => $this->ResponsableAcompania->NroDocumento,
+            'apelmatacomp' => (string) $this->ResponsableAcompania->ApellidoMaterno,
+            'apelpatacomp' => (string) $this->ResponsableAcompania->ApellidoPaterno,
+            'fechanacacomp' => (string) ($this->ResponsableAcompania->FechaNacimiento? $this->ResponsableSolicitud->FechaNacimiento->format('Ymd'): null),
+            'idcolegioacomp' => (string) $this->ResponsableAcompania->CodigoColegio,
+            'idprofesionacomp' => (string) $this->ResponsableAcompania->CodigoProfesion,
+            'idsexoacomp' => (string) $this->ResponsableAcompania->CodigoSexo,
+            'idtipodocacmop' => (string) $this->ResponsableAcompania->CodigoDocumento,
+            'nombperacomp' => (string) $this->ResponsableAcompania->Nombres,
+            'numdocacomp' => (string) $this->ResponsableAcompania->NroDocumento,
         ];
         
         $data['tratamiento'] = $this->SolicitudTratamientos->map(function($detalle){
             return [
-                'nro_tratamiento' => $detalle->Numero,
-                'cantidad' => $detalle->Cantidad,
-                'codigo_medicamento' => $detalle->Codigo,
-                'frecuencia' => $detalle->Frecuencia,
-                'periodo' => $detalle->Periodo,
-                'unidad_tiempo' => $detalle->CodigoUnidad,
-                'nro_diagnostico' => $detalle->NumeroDx,
+                'nro_tratamiento' => (int) $detalle->Numero,
+                'cantidad' => (int) $detalle->Cantidad,
+                'codigo_medicamento' => (string) $detalle->Codigo,
+                'frecuencia' => (string) $detalle->Frecuencia,
+                'periodo' => (int) $detalle->Periodo,
+                'unidad_tiempo' => (int) $detalle->CodigoUnidad,
+                'nro_diagnostico' => (int) $detalle->NumeroDx,
             ];
         })->toArray();
 
-        // dd($data);
+        $data['cpt'] = $this->SolicitudProcedimientos->isEmpty() ? (Object)[] : $this->SolicitudProcedimientos->values()->mapWithKeys(function($pro, $index){
+            return [(string) 'cpt_'.($index + 1) => $pro->Codigo];
+        })->toArray();
+
         return $data;
     }
 
     public function enviar()
     {
         $trama = $this->buildTrama();
-        dd($trama);
-        $servicio = new ServicioRefcon();
-        $res = $servicio->generarContrareferencia($trama);
+        //dd($trama);
+        $servicio = new RefconServiceImpl();
+        $data = $servicio->saveReferencia($trama);
 
-        if($res['success']){
-            $data = $res['data'];
-            $this->NroContrareferencia = $data['nro_contrareferencia'];
-            $this->ResEnvio = $res;
+        $numero =  $data['data']['nro_referencia'] ?? $data['data']['nroReferencia'] ?? null;
+
+        if($numero){
+            $idRefcon = $data['data']['idReferencia'] ?? $data['data']['idreferencia'] ?? null;
+            $this->IdRefcon = $idRefcon;
+            $this->Numero = $numero;
+            $this->ResEnvio = $data;
             $this->FechaEnvio = now();
-            $this->IdEstado = EstadoSolicitud::PENDIENTE;
+            $this->IdEstado = Estado::PENDIENTE;
             $this->save();
         }
-        return $res;
+
+        return $data;
     }
 
     public function generaReporte($format='inline')

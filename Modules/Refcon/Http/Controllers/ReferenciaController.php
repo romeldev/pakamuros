@@ -8,7 +8,8 @@ use App\SIGH\Models\Maestra\Establecimiento;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Refcon\Http\Requests\BuscarCuentaRequest;
+use Modules\ConsultaExterna\Http\Resources\AtencionReferenciaResource;
+use Modules\Refcon\Http\Requests\ReferenciaBuscarCuentaRequest;
 use Modules\Refcon\Http\Requests\ReferenciaRequest;
 use Modules\Refcon\Http\Resources\ConsultaReferenciaResource;
 use Modules\Refcon\Http\Resources\ReferenciaResource;
@@ -53,7 +54,7 @@ class ReferenciaController extends Controller
     }
 
     public function store(ReferenciaRequest $request)
-    {//dd($request->all());
+    {
         DB::beginTransaction();
         try {
             $referencia = (new Referencia())->saveData($request);
@@ -168,13 +169,15 @@ class ReferenciaController extends Controller
     {
         DB::beginTransaction();
         try {
-            $data = $referencia->enviar();
-            if($data['success']) {
-                $data['solicitud'] = new ReferenciaResource($referencia);
-            }   
-            // return response()->json(['data' => $data]);
+            $send = $referencia->enviar();
+            $data = [
+                'trama' => $referencia->buildTrama(),
+                'send' => $send,
+                'referencia' => new AtencionReferenciaResource($referencia),
+            ];
+
             DB::commit();
-            return response()->json(['data' => $data]);
+            return response()->json($data);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
@@ -205,9 +208,9 @@ class ReferenciaController extends Controller
         return response()->json($res);
     }
 
-    public function buscarCuenta(BuscarCuentaRequest $request)
+    public function buscarCuenta(ReferenciaBuscarCuentaRequest $request)
     {
-        $atencion = Atencion::where('IdCuentaAtencion', $request->NumeroCuenta)->first();
+        $atencion = Atencion::where('IdCuentaAtencion', $request->NroCuenta)->first();
         $referencia = new Referencia();
         $referencia->build($atencion->IdAtencion);
         return new ReferenciaShowResource($referencia);

@@ -11,6 +11,7 @@ use Modules\Refcon\Models\Maestro\TipoDx;
 use Modules\Refcon\Models\SolicitudCita;
 use Modules\Refcon\Models\SolicitudDiagnostico;
 use Modules\Refcon\Models\SolicitudPaciente;
+use Modules\Refcon\Models\SolicitudProcedimiento;
 use Modules\Refcon\Models\SolicitudResponsable;
 use Modules\Refcon\Models\SolicitudTratamiento;
 
@@ -44,6 +45,8 @@ trait ReferenciaBuilder
         $this->buildDiagnosticos();
 
         $this->buildTratamientos();
+
+        $this->buildProcedimientos();
 
 
         return $this;
@@ -157,7 +160,7 @@ trait ReferenciaBuilder
         //$responsableReferencia = new ReferenciaResponsable($attrs);SolicitudResponsable
         $responsableReferencia = new SolicitudResponsable($attrs);
         $responsableReferencia->Tipo = SolicitudResponsable::TIPO_REFERENCIA;
-        $this->setRelation('ResponsableReferencia', $responsableReferencia);
+        $this->setRelation('ResponsableSolicitud', $responsableReferencia);
 
         $responsableEstab = new SolicitudResponsable($attrs);
         $responsableEstab->Tipo = SolicitudResponsable::TIPO_ESTABLECIMIENTO;
@@ -184,6 +187,25 @@ trait ReferenciaBuilder
         $solicitudPaciente->UbigeoReniec = $paciente->DistritoProcedencia->CodigoReniec;
         $solicitudPaciente->Celular = $paciente->Telefono;
         $this->setRelation('SolicitudPaciente', $solicitudPaciente);
+    }
+
+    public function buildProcedimientos()
+    {   
+        $recetas = $this->atencion->recetasServ()
+                        ->whereHas('PuntoCarga', function ($q) {
+                            $q->whereIn('TipoPunto', ['I', 'L', 'P']);
+                        })
+                        ->get();
+        $detalles = $recetas->pluck('Detalles')->flatten()->values();
+        $data = $detalles->map(function($item, $key){
+            return new SolicitudProcedimiento([
+                'Codigo' => $item->Item->Codigo,
+                'Grupo' => $item->Receta->PuntoCarga->TipoPunto,
+            ]);
+        });
+        
+
+        $this->setRelation('SolicitudProcedimientos',$data);
     }
 
     public function getPacienteReniec($NroDocumento)

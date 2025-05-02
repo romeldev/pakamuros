@@ -126,7 +126,7 @@ class ReferenciaRequest extends FormRequest
         {
             $rules['Procedimientos'] = 'array';
             $rules['Procedimientos.*.Codigo'] = 'required|string|min:3|max:8';
-            $rules['Procedimientos.*.Grupo'] = 'required|in:P,I,L';
+            $rules['Procedimientos.*.Grupo'] = 'required|in:P,I,L,B';
         }
 
         // ResponsableAcompania

@@ -39,6 +39,15 @@ class RefconService implements RefconServiceInterface
         return $res;
 	}
 
+    public function saveReferencia($data): array
+	{   
+        $slug = 'servicio/v1.0.0/saveReferencia';
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, $data);
+      
+        return $res;
+	}
+
     public function consultaReferencia($data)
     {
         $slug = 'servicio/v1.0.0/consultaReferencia';
