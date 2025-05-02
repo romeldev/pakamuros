@@ -58,7 +58,7 @@ class TestController extends Controller
                 "SIN REG",
                 "S/R",
             ])
-            ->where('RegistroSanitario', 'like', 'DM%')
+            // ->where('RegistroSanitario', 'like', 'DM%')
             ->groupBy('RegistroSanitario')
             ->orderByDesc('RegistroSanitario')
             ->pluck('RegistroSanitario');
