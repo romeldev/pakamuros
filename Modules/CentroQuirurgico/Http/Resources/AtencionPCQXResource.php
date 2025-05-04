@@ -5,6 +5,7 @@ namespace Modules\CentroQuirurgico\Http\Resources;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Emergencia\Http\Resources\EstanciaResource;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
@@ -39,6 +40,14 @@ class AtencionPCQXResource extends JsonResource
                 'programacionCqx.tipoAnestesia',
                 'programacionCqx.sala',
             ]);
+        }
+
+ 
+        $programaciones=Programacion::where("IdAtencion",$this->IdAtencion)->get();
+
+        if(count($programaciones)>0){
+            $previa=null;
+            
         }
         
 
