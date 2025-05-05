@@ -72,7 +72,7 @@
                     </v-tabs-items>
                 </v-card-text>
                 <v-row align="center">
-                    <v-col cols="12" md="4" class="d-flex justify-center">
+                    <v-col cols="12" md="6" class="d-flex justify-center">
                         <v-card-title class="text-center">
                             <v-btn class="cqx btn-fixed" @click="openChequeoPreSop('create')" v-if="!IdReporte">
                                 CHEQUEO PRE OPERATORIO
@@ -85,7 +85,7 @@
                         <ChequeoPreSopForm v-if="programacionCqx" :form="form" :IdCuenta="atencion.IdCuenta"
                         :programacionCqx="programacionCqx"   :IdProgramacion="programacionCqx.IdProgramacion" ref="ChequeoPreSopForm" @submited="refreshList" />
                     </v-col>
-                    <v-col cols="12" md="4" class="d-flex justify-center">
+                    <!-- <v-col cols="12" md="4" class="d-flex justify-center">
                         <v-card-title class="text-center">
                             <v-btn class="cqx btn-fixed" @click="openMaterialQuirurgico()" v-if="true">
                                 REGISTRO DE MATERIAL QUIRÚRGICO
@@ -93,8 +93,8 @@
                         </v-card-title>
                         <InstrumentosEnfermeria v-if="programacionCqx" :form="form" :IdCuenta="atencion.IdCuenta"
                         :programacionCqx="programacionCqx"   :IdProgramacion="programacionCqx.IdProgramacion"  ref="InstrumentosEnfermeria" />
-                    </v-col>
-                    <v-col cols="12" md="4" class="d-flex justify-center">
+                    </v-col> -->
+                    <v-col cols="12" md="6" class="d-flex justify-center">
                         <v-card-title class="text-center">
 
                             <v-btn class="cqx btn-fixed" @click="openLVCSForm('create')" v-if="true">

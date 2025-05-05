@@ -57,7 +57,7 @@ class AtencionPCQXResource extends JsonResource
             'IdCuenta' => $this->IdCuenta,
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
             'IdServicioIngreso' => $this->IdServicioIngreso,
-            //'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'EstanciaIngreso' => $this->ServicioIngreso->Nombre,
             'ServicioEgreso' => $this->ServicioEgreso->Nombre,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
@@ -73,6 +73,8 @@ class AtencionPCQXResource extends JsonResource
             'IdTipoServicio' => $this->IdTipoServicio,
             'Recibido' =>   $this->EstanciaActual->LlegoAlServicio,
             'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
+            'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+
 
 
            // 'Recibido' => $ultimaEstancia,

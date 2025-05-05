@@ -107983,6 +107983,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       title: 'REPORTE ANESTESIOLOGÍA',
       apiResource: '/cqx/reporte-anestesiologo',
       loading: false,
+      controlestadoabierto: null,
+      controlestadocerrado: null,
       headers: [{
         text: 'ID',
         value: 'IdReporteAnestesiologo'
@@ -107992,6 +107994,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, {
         text: 'Fecha Apertura',
         value: 'FechaApertura'
+      }, {
+        text: 'Estado',
+        value: 'Estado'
       }, {
         text: '',
         value: 'actions'
@@ -108076,10 +108081,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         index: index
       });
     },
+    // async getData() {
+    //   //  console.log("hola lista reporte")
+    //     try {
+    //         this.loading = true;
+    //         const { data } = await axios.get(this.apiResource, {
+    //             params: { IdProgramacion:this.IdProgramacion },
+    //         });
+    //         // console.log('Datos de Anestesiologoooooo:', data.data.Anestesiologo); // Verifica los datos
+    //         this.items = data.data.Anestesiologo || []; 
+    //         console.error('Error cargando datos:', error);
+    //         this.$toast('error', error.message);
+    //     } finally {
+    //         this.loading = false;
+    //     }
+    // },
     getData: function getData() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$axios$get, data;
+        var _yield$axios$get, data, countAbierto, countCerrado;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -108098,22 +108118,37 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
               // Asigna directamente el array Anestesiologo
               _this.items = data.data.Anestesiologo || []; // 👈 Usa el array existente o uno vacío
-              _context.next = 13;
+
+              // Contamos los estados "abierto" y "cerrado"
+              countAbierto = 0;
+              countCerrado = 0; // Iteramos sobre los items para contar los estados
+              _this.items.forEach(function (item) {
+                if (item.Estado && item.Estado.toLowerCase() === "abierto") {
+                  countAbierto++;
+                } else if (item.Estado && item.Estado.toLowerCase() === "cerrado") {
+                  countCerrado++;
+                }
+              });
+
+              // Asignamos los valores de los contadores a las variables de control
+              _this.controlestadoabierto = countAbierto;
+              _this.controlestadocerrado = countCerrado;
+              _context.next = 18;
               break;
-            case 9:
-              _context.prev = 9;
+            case 14:
+              _context.prev = 14;
               _context.t0 = _context["catch"](0);
               console.error('Error cargando datos:', _context.t0);
               _this.$toast('error', _context.t0.message);
-            case 13:
-              _context.prev = 13;
+            case 18:
+              _context.prev = 18;
               _this.loading = false;
-              return _context.finish(13);
-            case 16:
+              return _context.finish(18);
+            case 21:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 9, 13, 16]]);
+        }, _callee, null, [[0, 14, 18, 21]]);
       }))();
     },
     updateItem: function updateItem(_ref) {
@@ -110936,6 +110971,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       title: 'REPORTE CIRUGÍA',
       apiResource: '/cqx/reporte-cirujano',
       loading: false,
+      controlestadoabierto: null,
+      controlestadocerrado: null,
       headers: [{
         text: 'ID',
         value: 'IdReporteCirujano'
@@ -110945,9 +110982,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, {
         text: 'Fecha Apertura',
         value: 'FechaApertura'
-      },
-      // { text: 'Fecha Apertura', value: 'FechaApertura' },
-      {
+      }, {
+        text: 'Estado',
+        value: 'Estado'
+      }, {
         text: '',
         value: 'actions'
       }],
@@ -111035,10 +111073,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         index: index
       });
     },
+    // async getData() {
+    //   //  console.log("hola lista reporte")
+    //     try {
+    //         this.loading = true;
+    //         const { data } = await axios.get(this.apiResource, {
+    //             params: { IdProgramacion:this.IdProgramacion },
+    //         });
+    //         this.items = data.data.Cirujano || []; // 👈 Usa el array existente o uno vacío
+    //     } catch (error) {
+    //         console.error('Error cargando datos:', error);
+    //         this.$toast('error', error.message);
+    //     } finally {
+    //         this.loading = false;
+    //     }
+    // },
     getData: function getData() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$axios$get, data;
+        var _yield$axios$get, data, countAbierto, countCerrado;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -111053,23 +111106,36 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 4:
               _yield$axios$get = _context.sent;
               data = _yield$axios$get.data;
-              _this.items = data.data.Cirujano || []; // 👈 Usa el array existente o uno vacío
-              _context.next = 13;
+              _this.items = data.data.Cirujano || [];
+              countAbierto = 0;
+              countCerrado = 0; // Iteramos sobre los items para contar los estados
+              _this.items.forEach(function (item) {
+                if (item.Estado && item.Estado.toLowerCase() === "abierto") {
+                  countAbierto++;
+                } else if (item.Estado && item.Estado.toLowerCase() === "cerrado") {
+                  countCerrado++;
+                }
+              });
+
+              // Asignamos los valores de los contadores a las variables de control
+              _this.controlestadoabierto = countAbierto;
+              _this.controlestadocerrado = countCerrado;
+              _context.next = 18;
               break;
-            case 9:
-              _context.prev = 9;
+            case 14:
+              _context.prev = 14;
               _context.t0 = _context["catch"](0);
               console.error('Error cargando datos:', _context.t0);
               _this.$toast('error', _context.t0.message);
-            case 13:
-              _context.prev = 13;
+            case 18:
+              _context.prev = 18;
               _this.loading = false;
-              return _context.finish(13);
-            case 16:
+              return _context.finish(18);
+            case 21:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 9, 13, 16]]);
+        }, _callee, null, [[0, 14, 18, 21]]);
       }))();
     },
     updateItem: function updateItem(_ref) {
@@ -111132,7 +111198,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   data: function data() {
     return {
-      title: 'I.- INGRESO',
+      title: 'I.- INFORMACIÓN - INGRESO',
       countdown: ''
     };
   },
@@ -111205,7 +111271,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      title: 'II.- PACIENTE'
+      title: 'II.- INFORMACIÓN - PACIENTE'
     };
   },
   computed: {
@@ -111237,7 +111303,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      title: 'III.- PROGRAMACIÓN'
+      title: 'III.- INFORMACIÓN - PROGRAMACIÓN'
     };
   },
   mounted: function mounted() {
@@ -288076,7 +288142,7 @@ var render = function render() {
       left: "",
       color: "refcon"
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _vm.$canItem("Contrareferencias", "Agregar") ? _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _vm.controlestadoabierto === 0 ? [_vm.$canItem("Contrareferencias", "Agregar") ? _c("v-btn", {
     staticClass: "ml-1",
     attrs: {
       small: "",
@@ -288088,7 +288154,7 @@ var render = function render() {
         return _vm.clickCrud();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-plus")])], 1) : _vm._e(), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
+  }, [_c("v-icon", [_vm._v("mdi-plus")])], 1) : _vm._e()] : _vm._e(), _vm._v(" "), _c("v-spacer")], 2), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
   }), _vm._v(" "), _c("v-card-text", [_c("v-data-table", {
     staticClass: "elevation-2 rounded mb-2 mt-2",
@@ -288136,7 +288202,7 @@ var render = function render() {
           attrs: {
             dense: ""
           }
-        }, [_c("v-list-item", {
+        }, [item.Estado === "Abierto" ? [_c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("show", item, index);
@@ -288154,7 +288220,7 @@ var render = function render() {
               return _vm.goReport(item);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1)], 1)], 1)];
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1)] : _vm._e()], 2)], 1)];
       }
     }], null, true)
   })], 1)], 1);
@@ -291993,7 +292059,7 @@ var render = function render() {
       left: "",
       color: "refcon"
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _vm.$canItem("Contrareferencias", "Agregar") ? _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _vm.controlestadoabierto === 0 ? [_vm.$canItem("Contrareferencias", "Agregar") ? _c("v-btn", {
     staticClass: "ml-1",
     attrs: {
       small: "",
@@ -292005,7 +292071,7 @@ var render = function render() {
         return _vm.clickCrud();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-plus")])], 1) : _vm._e(), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
+  }, [_c("v-icon", [_vm._v("mdi-plus")])], 1) : _vm._e()] : _vm._e(), _vm._v(" "), _c("v-spacer")], 2), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
   }), _vm._v(" "), _c("v-card-text", [_c("v-data-table", {
     staticClass: "elevation-2 rounded mb-2 mt-2",
@@ -292053,7 +292119,7 @@ var render = function render() {
           attrs: {
             dense: ""
           }
-        }, [_c("v-list-item", {
+        }, [item.Estado === "Abierto" ? [_c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("show", item, index);
@@ -292071,7 +292137,7 @@ var render = function render() {
               return _vm.goReport(item);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1)], 1)], 1)];
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1)] : _vm._e()], 2)], 1)];
       }
     }], null, true)
   })], 1)], 1);
@@ -292108,7 +292174,6 @@ var render = function render() {
     scopedSlots: _vm._u([{
       key: "default",
       fn: function fn() {
-        var _vm$condiciones$find, _vm$condiciones$find2;
         return [_c("thead", [_c("tr", [_c("th", {
           staticClass: "text-center",
           staticStyle: {
@@ -292122,7 +292187,7 @@ var render = function render() {
           attrs: {
             width: "100"
           }
-        }, [_vm._v("Cuenta")]), _vm._v(" "), _c("td", [_vm._v("\n                        " + _vm._s(_vm.atencion.IdCuenta) + "\n                        "), _c("v-chip", {
+        }, [_vm._v("N° Cuenta")]), _vm._v(" "), _c("td", [_vm._v("\n                        " + _vm._s(_vm.atencion.IdCuenta) + "\n                        "), _c("v-chip", {
           staticClass: "ml-3",
           attrs: {
             "x-small": "",
@@ -292133,7 +292198,7 @@ var render = function render() {
           domProps: {
             innerHTML: _vm._s(_vm.atencion.CodigoAsegurado)
           }
-        }) : _vm._e()])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Servicio")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.atencion.ServicioIngreso))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Fecha")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm._f("moment")(_vm.atencion.FechaHoraIngreso, "DD/MM/YYYY HH:mm a")))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Médico")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.atencion.MedicoIngreso))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("DX Ingreso")]), _vm._v(" "), _c("td", [_c("ul", {
+        }) : _vm._e()])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Consultorio")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.atencion.EstanciaIngreso))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Fecha Ingreso")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm._f("moment")(_vm.atencion.FechaHoraIngreso, "DD/MM/YYYY HH:mm a")))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("P. de la salud")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.atencion.MedicoIngreso))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Diagnósticos")]), _vm._v(" "), _c("td", [_c("ul", {
           staticStyle: {
             "padding-left": "0px",
             "margin-bottom": "0",
@@ -292143,21 +292208,7 @@ var render = function render() {
           return _c("li", {
             key: key
           }, [_c("b", [_vm._v(_vm._s(diagnostico.Codigo) + ":")]), _vm._v(" " + _vm._s(diagnostico.Diagnostico) + " - "), _c("i", [_vm._v("(" + _vm._s(diagnostico.SubClasificacionDx) + ")")])]);
-        }), 0)])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("DX Egreso")]), _vm._v(" "), _c("td", [_c("ul", {
-          staticStyle: {
-            "padding-left": "0px",
-            "margin-bottom": "0",
-            "list-style-type": "none"
-          }
-        }, _vm._l(_vm.diagnosticosEgreso, function (diagnostico, key) {
-          return _c("li", {
-            key: key
-          }, [_c("b", [_vm._v(_vm._s(diagnostico.Codigo) + ":")]), _vm._v(" " + _vm._s(diagnostico.Diagnostico) + " - "), _c("i", [_vm._v("(" + _vm._s(diagnostico.SubClasificacionDx) + ")")])]);
-        }), 0)])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Cond.Estab")]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$condiciones$find = _vm.condiciones.find(function (x) {
-          return x.value == _vm.atencion.IdTipoCondicionAlEstab;
-        })) === null || _vm$condiciones$find === void 0 ? void 0 : _vm$condiciones$find.text))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Cond.Servicio")]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$condiciones$find2 = _vm.condiciones.find(function (x) {
-          return x.value == _vm.atencion.IdTipoCondicionAlServicio;
-        })) === null || _vm$condiciones$find2 === void 0 ? void 0 : _vm$condiciones$find2.text))])])])];
+        }), 0)])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Motivo Emergencia")]), _vm._v(" "), _c("td")])])];
       },
       proxy: true
     }])
@@ -292255,31 +292306,27 @@ var render = function render() {
           attrs: {
             colspan: "2"
           }
-        }, [_vm._v("\n                        " + _vm._s(_vm.title) + "\n                    ")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("th", [_vm._v("Diagnósticos")]), _vm._v(" "), _c("td", [_c("ul", {
-          staticClass: "custom-li"
-        }, _vm._l(_vm.programacionCqx.Diagnosticos, function (diagnostico, key) {
-          return _c("li", {
+        }, [_vm._v("\n                        " + _vm._s(_vm.title) + "\n                    ")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("th", {
+          attrs: {
+            width: "100"
+          }
+        }, [_vm._v("Diagnósticos")]), _vm._v(" "), _c("td", [_vm.programacionCqx.Diagnosticos && _vm.programacionCqx.Diagnosticos.length > 0 ? _vm._l(_vm.programacionCqx.Diagnosticos, function (diagnostico, key) {
+          return _c("div", {
             key: key
-          }, [_c("b", [_vm._v(_vm._s(diagnostico.Codigo) + ":")]), _vm._v(" " + _vm._s(diagnostico.Descripcion) + "\n                            ")]);
-        }), 0), _vm._v(" "), _vm.programacionCqx.Diagnosticos && _vm.programacionCqx.Diagnosticos.length === 0 ? _c("p", [_vm._v("\n                            No hay diagnósticos disponibles.\n                        ")]) : _vm._e()])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Procedimientos")]), _vm._v(" "), _c("td", [_c("ul", {
-          staticClass: "custom-li"
-        }, _vm._l(_vm.programacionCqx.Procedimientos, function (procedimiento, key) {
-          return _c("li", {
+          }, [_c("b", [_vm._v(_vm._s(diagnostico.Codigo) + ":")]), _vm._v(" " + _vm._s(diagnostico.Descripcion)), _c("br")]);
+        }) : _c("p", [_vm._v("\n                            No hay diagnósticos disponibles.\n                        ")])], 2)]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Procedimientos")]), _vm._v(" "), _c("td", [_vm.programacionCqx.Procedimientos && _vm.programacionCqx.Procedimientos.length > 0 ? _vm._l(_vm.programacionCqx.Procedimientos, function (procedimiento, key) {
+          return _c("div", {
             key: key
-          }, [_c("b", [_vm._v(_vm._s(procedimiento.Codigo) + ":")]), _vm._v(" " + _vm._s(procedimiento.Nombre) + "\n                            ")]);
-        }), 0)])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Cirujano")]), _vm._v(" "), _c("td", [_c("ul", {
-          staticClass: "custom-li"
-        }, _vm._l(_vm.programacionCqx.Cirujanos, function (cirujano, key) {
-          return _c("li", {
+          }, [_c("b", [_vm._v(_vm._s(procedimiento.Codigo) + ":")]), _vm._v(" " + _vm._s(procedimiento.Nombre)), _c("br")]);
+        }) : _c("p", [_vm._v("\n                            No hay procedimientos disponibles.\n                        ")])], 2)]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Cirujano")]), _vm._v(" "), _c("td", [_vm.programacionCqx.Cirujanos && _vm.programacionCqx.Cirujanos.length > 0 ? _vm._l(_vm.programacionCqx.Cirujanos, function (cirujano, key) {
+          return _c("div", {
             key: key
-          }, [_vm._v("\n                                " + _vm._s(cirujano.ApellidosNombres) + "\n                            ")]);
-        }), 0)])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Anestesiologo")]), _vm._v(" "), _c("td", [_c("ul", {
-          staticClass: "custom-li"
-        }, _vm._l(_vm.programacionCqx.Anestesiologos, function (anestesiologo, key) {
-          return _c("li", {
+          }, [_vm._v("\n                                " + _vm._s(cirujano.ApellidosNombres)), _c("br")]);
+        }) : _c("p", [_vm._v("\n                            No hay cirujanos asignados.\n                        ")])], 2)]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Anestesiólogo")]), _vm._v(" "), _c("td", [_vm.programacionCqx.Anestesiologos && _vm.programacionCqx.Anestesiologos.length > 0 ? _vm._l(_vm.programacionCqx.Anestesiologos, function (anestesiologo, key) {
+          return _c("div", {
             key: key
-          }, [_vm._v("\n                                " + _vm._s(anestesiologo.ApellidosNombres) + "\n                            ")]);
-        }), 0)])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Especialidad")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.programacionCqx.Especialidad))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Tipo Anestesia")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.programacionCqx.TipoAnestesia))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Sala")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.programacionCqx.Sala))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Tiempo")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.programacionCqx.Tiempo))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Observaciones")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.programacionCqx.Observaciones))])])])];
+          }, [_vm._v("\n                                " + _vm._s(anestesiologo.ApellidosNombres)), _c("br")]);
+        }) : _c("p", [_vm._v("\n                            No hay anestesiólogos asignados.\n                        ")])], 2)]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Especialidad")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.programacionCqx.Especialidad))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Tipo Anestesia")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.programacionCqx.TipoAnestesia))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Sala")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.programacionCqx.Sala))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Tiempo")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.programacionCqx.Tiempo))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Observaciones")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.programacionCqx.Observaciones))])])])];
       },
       proxy: true
     }])
@@ -292766,15 +292813,7 @@ var render = function render() {
     staticClass: "d-flex align-center py-2"
   }, [_c("div", {
     staticClass: "flex-grow-1 text-center font-weight-bold"
-  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")]), _vm._v(" "), !_vm.readonly ? _c("BuscarEquipoquirurgicoDialog", {
-    ref: "BuscarEquipoquirurgicoDialog",
-    attrs: {
-      "close-after-select": false
-    },
-    on: {
-      select: _vm.handleBuscarServicio
-    }
-  }) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
   }, [_vm.items.length ? _c("div", {
     staticClass: "pa-1"
@@ -303530,7 +303569,7 @@ var render = function render() {
     staticClass: "d-flex justify-center",
     attrs: {
       cols: "12",
-      md: "4"
+      md: "6"
     }
   }, [_c("v-card-title", {
     staticClass: "text-center"
@@ -303563,30 +303602,7 @@ var render = function render() {
     staticClass: "d-flex justify-center",
     attrs: {
       cols: "12",
-      md: "4"
-    }
-  }, [_c("v-card-title", {
-    staticClass: "text-center"
-  }, [true ? _c("v-btn", {
-    staticClass: "cqx btn-fixed",
-    on: {
-      click: function click($event) {
-        return _vm.openMaterialQuirurgico();
-      }
-    }
-  }, [_vm._v("\n                            REGISTRO DE MATERIAL QUIRÚRGICO\n                        ")]) : undefined], 1), _vm._v(" "), _vm.programacionCqx ? _c("InstrumentosEnfermeria", {
-    ref: "InstrumentosEnfermeria",
-    attrs: {
-      form: _vm.form,
-      IdCuenta: _vm.atencion.IdCuenta,
-      programacionCqx: _vm.programacionCqx,
-      IdProgramacion: _vm.programacionCqx.IdProgramacion
-    }
-  }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "d-flex justify-center",
-    attrs: {
-      cols: "12",
-      md: "4"
+      md: "6"
     }
   }, [_c("v-card-title", {
     staticClass: "text-center"
@@ -309359,8 +309375,7 @@ var render = function render() {
       sm: "6",
       md: "5"
     }
-  }, [_c("FiliacionProgramacion", {
-    key: _vm.atencion.IdAtencion,
+  }, [_c("FiliacionPaciente", {
     attrs: {
       atencion: _vm.atencion
     }
@@ -309370,7 +309385,8 @@ var render = function render() {
       sm: "6",
       md: "5"
     }
-  }, [_c("FiliacionPaciente", {
+  }, [_c("FiliacionProgramacion", {
+    key: _vm.atencion.IdAtencion,
     attrs: {
       atencion: _vm.atencion
     }
@@ -309517,7 +309533,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("\n                            mdi-cash\n                        ")]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.atencion.IdCuenta))])], 1), _vm._v(" "), _c("span", {
+  }, [_vm._v("\n                        mdi-cash\n                    ")]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.atencion.IdCuenta))])], 1), _vm._v(" "), _c("span", {
     staticClass: "mr-3"
   }, [_vm._v(_vm._s(_vm.paciente.ApellidosNombres))]), _vm._v(" "), _c("span", {
     staticClass: "mr-3"
@@ -309528,7 +309544,7 @@ var render = function render() {
       color: "warning",
       "text-color": "black"
     }
-  }, [_vm._v("\n                        ⚠️ "), _c("span", {
+  }, [_vm._v("\n                    ⚠️ "), _c("span", {
     staticClass: "big-text"
   }, [_vm._v("¡Debe recibir al paciente!")])]) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     staticClass: "white--text",
@@ -309567,7 +309583,7 @@ var render = function render() {
       expression: "btnNav"
     }
   }, [_vm._l(_vm.menus, function (menu, key) {
-    return [!_vm.$vuetify.breakpoint.smAndDown ? _c("v-btn", {
+    return [_c("v-btn", {
       key: "btn-".concat(key),
       attrs: {
         disabled: !_vm.is_recibido && ["cqx.atencion.anestesiologo", "cqx.atencion.cirujano", "cqx.atencion.enfermeria"].includes(menu.path)
@@ -309577,7 +309593,7 @@ var render = function render() {
           return _vm.navigateTo(menu.path);
         }
       }
-    }, [!_vm.$vuetify.breakpoint.smAndDown ? _c("span", [_vm._v(_vm._s(menu.text))]) : _vm._e(), _vm._v(" "), _c("v-icon", [_vm._v(_vm._s(menu.icon))])], 1) : _vm._e()];
+    }, [_c("v-icon", [_vm._v(_vm._s(menu.icon))]), _vm._v(" "), !_vm.$vuetify.breakpoint.smAndDown ? _c("span", [_vm._v(_vm._s(menu.text))]) : _vm._e()], 1)];
   })], 2), _vm._v(" "), _c("v-card-text", {
     staticClass: "pt-3 px-3"
   }, [_c("router-view")], 1)], 1);
@@ -497336,7 +497352,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.custom-li[data-v-7f4d4976] {\r\n    padding-left: 0px;\r\n    margin-bottom: 0;\r\n    list-style-type: none;\n}\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-7f4d4976] {\r\n    background: #fff; /* Color de  124A71 fondo oscuro */\r\n    color: rgb(15, 14, 14) !important;\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-7f4d4976] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-7f4d4976]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-7f4d4976]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
+exports.push([module.i, "\n.theme--light.v-data-table .v-data-table__wrapper th[data-v-7f4d4976] {\r\n    background: #fff; /* Color de  124A71 fondo oscuro */\r\n    color: rgb(15, 14, 14) !important;\n}\r\n\r\n/* Estilo para el cuerpo de la tabla (por defecto) */\n.custom-table tbody td[data-v-7f4d4976] {\r\n    background: #ffffff; /* Fondo de las celdas del cuerpo */\r\n    color: #333333; /* Color del texto de las celdas */\n}\r\n\r\n/* Opcional: fondo alternativo para filas pares e impares */\n.custom-table tbody tr[data-v-7f4d4976]:nth-child(even) {\r\n    background: #f9f9f9; /* Fondo alternativo para las filas pares */\n}\n.custom-table tbody tr[data-v-7f4d4976]:nth-child(odd) {\r\n    background: #ffffff; /* Fondo alternativo para las filas impares */\n}\r\n", ""]);
 
 // exports
 
