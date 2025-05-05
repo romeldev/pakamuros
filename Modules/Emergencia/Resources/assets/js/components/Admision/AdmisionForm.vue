@@ -108,7 +108,7 @@
                                             </template>
                                         </v-text-field>
                                     </v-col>
-                                    
+
                                     <!-- IdOrigenAtencion -->
                                     <v-col cols="12">
                                         <v-select dense outlined
@@ -121,7 +121,7 @@
                                             @change="changeOrigenAtencion()"
                                         ></v-select>
                                     </v-col>
-                                    
+
                                     <!-- IdServicioIngreso -->
                                     <v-col cols="12">
                                         <v-autocomplete dense outlined
@@ -339,7 +339,7 @@
                                                 <v-text-field dense outlined
                                                     label="Numero"
                                                     v-model="form.NroReferenciaOrigen"
-                                                    hide-details="auto"                                                    
+                                                    hide-details="auto"
                                                     :error="form.errors.has('NroReferenciaOrigen')"
                                                     :error-messages="form.errors.get('NroReferenciaOrigen')"
                                                     :disabled="!form.IdTipoReferenciaOrigen"
@@ -608,7 +608,7 @@ export default {
 
     mounted() {
         // this.getMeta()
-        
+
     },
 
     computed: {
@@ -1063,7 +1063,7 @@ export default {
             try {
                 this.searchingTriajeIngreso = true
                 const { data } = await axios.get(`/emergencia/admisiones/buscar/triaje-ingreso?IdTriaje=${this.form.IdTriajeIngreso}`)
-                
+
                 let admision = data.data
                 admision.FechaHoraIngreso = this.$moment(admision.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
                 this.form.fill(admision)
@@ -1075,7 +1075,7 @@ export default {
 
                 this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
 
-                this.triajeIngresoEncontrado = true 
+                this.triajeIngresoEncontrado = true
             } catch (err) {
                 if(err.response.status===422) {
                     const errors = err.response.data.errors
@@ -1083,7 +1083,7 @@ export default {
                     Object.keys(errors).forEach(key => {
                         console.log(errors[key].forEach( x => messages.push(x)))
                     });
-                    this.$toast('warning', messages.join('<br>'), { position: 'toast-top-center' })              
+                    this.$toast('warning', messages.join('<br>'), { position: 'toast-top-center' })
                 }else {
                     this.$toast('error', 'Ocurrió un error al buscar el triaje')
                 }
@@ -1107,7 +1107,7 @@ export default {
             try {
                 this.searchingCuentaOrigen = true
                 const { data } = await axios.get(`/emergencia/admisiones/buscar/cuenta-origen?IdCuenta=${this.form.IdCuentaOrigen}`)
-                
+
                 let admision = data.data
                 admision.FechaHoraIngreso = this.$moment(admision.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
                 admision.FechaReferencia = admision.FechaReferencia? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD'): null;
@@ -1118,12 +1118,12 @@ export default {
                     this.consultaFiliacionSis(admision.IdPaciente)
                 }
                 this.cuentaOrigenEncontrada = true
-                
+
                 // if(!admision.IdPaciente) {
                 //     const payload = admision.PacientePayload
                 //     this.$refs.PacienteForm.open({action: 'create', item: null, payload})
                 // }
-                // this.triajeIngresoEncontrado = true 
+                // this.triajeIngresoEncontrado = true
             } catch (err) {
                 if(err.response.status===422) {
                     const errors = err.response.data.errors
@@ -1131,7 +1131,7 @@ export default {
                     Object.keys(errors).forEach(key => {
                         console.log(errors[key].forEach( x => messages.push(x)))
                     });
-                    this.$toast('warning', messages.join('<br>'), { position: 'toast-top-center' })              
+                    this.$toast('warning', messages.join('<br>'), { position: 'toast-top-center' })
                 }else {
                     this.$toast('error', 'Ocurrió un error al buscar la cuenta de origen')
                 }
@@ -1159,13 +1159,13 @@ export default {
             }
             const { data } = await axios.get(`/emergencia/admisiones/buscar/unico-ingreso`,{params})
             this.validarUnicoIngreso = data
-                
+
             } catch (error) {
                 this.$toast('error', error.message)
                 this.saving = false
             } finally{
             }
-            
+
         },
     }
 }
