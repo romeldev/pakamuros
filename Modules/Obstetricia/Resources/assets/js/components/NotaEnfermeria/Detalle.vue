@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="950" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="1000" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
@@ -34,7 +34,8 @@
                 </ul>
                 <div class="tab-content">
                     <div id="tab1" class="tab-pane fade show active">
-                        <v-card class="pa-3">
+                        <Anamnesis :form="form" class="ma-2"/>
+                        <!-- <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
                             <span class="font-weight-bold">S (Datos Subjetivos)</span>
                             <v-card-text>
@@ -55,11 +56,12 @@
                                     </div>
                                 </div>
                             </template>
-                        </v-card>
+                        </v-card> -->
                     </div>
 
                     <div id="tab2" class="tab-pane fade">
-                        <v-card class="pa-3">
+                        <Objetivos :form="form" class="ma-2"/>
+                        <!-- <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
                             <span class="font-weight-bold">O (Datos Objetivos)</span>
                             <v-card-text>
@@ -76,7 +78,7 @@
                                 <v-btn class="flash" color="primary"
                                     @click="addRegSanitario('objetivos')">Guardar</v-btn>
                             </div>
-                        </v-card>
+                        </v-card> -->
                     </div>
 
                     <div id="tab3" class="tab-pane fade">
@@ -315,8 +317,17 @@
 
 import { mapState } from 'vuex'
 import moment from "moment";
+import Anamnesis from './Anamnesis.vue'
+import Objetivos from './Objetivos.vue'
+
 
 export default {
+    components: {
+
+        Anamnesis,
+        Objetivos
+ 
+    },
     data() {
         return {
             icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',

@@ -2,23 +2,13 @@
     <v-dialog v-model="dialog" width="750" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
-                <v-icon left v-if="icon">{{icon}}</v-icon>
+                <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
-                <v-chip
-                    v-if="balance"
-                    small
-                    class="ma-2"
-                    color="primary"
-                    >
-                    {{ balance.FechaApertura}}
+                <v-chip v-if="balance" small class="ma-2" color="primary">
+                    {{ balance.FechaApertura }}
                 </v-chip>
-                <v-chip
-                    v-if="paciente.EsPediatrico || paciente.EsAdulto"
-                    class="ma-2"
-                    small
-                    color="cyan"
-                    text-color="white"
-                    >
+                <v-chip v-if="paciente.EsPediatrico || paciente.EsAdulto" class="ma-2" small color="cyan"
+                    text-color="white">
                     {{ paciente.EsPediatrico ? 'Paciente Pediátrico' : 'Paciente Adulto' }}
                 </v-chip>
                 <v-spacer></v-spacer>
@@ -39,80 +29,49 @@
                         {{ balance?.Estancia }}
                     </v-col>
                     <v-col cols="4" sm="5">
-                        <v-text-field dense outlined
-                            type="number"
-                            label="Peso" :clearable="clearable"
-                            v-model="form.Peso"
-                            hide-details="auto"
-                            :readonly="!!balance?.IdBalanceHidrico"
-                            :error="form.errors.has('Peso')"
-                            :error-messages="form.errors.get('Peso')"
-                        ></v-text-field>
+                        <v-text-field dense outlined type="number" label="Peso" :clearable="clearable"
+                            v-model="form.Peso" hide-details="auto" :readonly="!!balance?.IdBalanceHidrico"
+                            :error="form.errors.has('Peso')" :error-messages="form.errors.get('Peso')"></v-text-field>
                         <!--error-message class="ml-2" :message="this.form.errors.get('message')"></error-message-->
                     </v-col>
                     <v-col cols="4" v-if="paciente.EsPediatrico" sm="4">
-                        <v-text-field dense outlined
-                            type="number"
-                            label="Superficie Corporal"
-                            :readonly="true"
-                            v-model="form.Sc"
-                            hide-details="auto"
-                            :error="form.errors.has('Sc')"
-                            :error-messages="form.errors.get('Sc')"
-                        ></v-text-field>
+                        <v-text-field dense outlined type="number" label="Superficie Corporal" :readonly="true"
+                            v-model="form.Sc" hide-details="auto" :error="form.errors.has('Sc')"
+                            :error-messages="form.errors.get('Sc')"></v-text-field>
                     </v-col>
 
                     <v-col cols="4" sm="3">
-                        <v-btn
-                            color="primary"
-                            @click="aperturarBalance()"
-                            :loading="saving"
-                            v-if="(action == 'create' )"
-                        >Aperturar</v-btn>
+                        <v-btn color="primary" @click="aperturarBalance()" :loading="saving"
+                            v-if="(action == 'create')">Aperturar</v-btn>
                     </v-col>
                 </v-row>
-                <template v-if="action != 'create' ">
-                    <v-tabs
-                        v-model="tab"
-                        background-color="#0c3d5b" dark
-                        align-tabs="center"
-                    >
+                <template v-if="action != 'create'">
+                    <v-tabs v-model="tab" background-color="#0c3d5b" dark align-tabs="center">
                         <v-tab>INGRESOS</v-tab>
                         <v-tab>EGRESOS</v-tab>
                     </v-tabs>
                     <v-tabs-items v-model="tab">
                         <v-tab-item class="mt-3">
-                            <Ingreso v-if="info"
-                                ref="ingreso"
-                                @historial="$refs.historial.open($event)"
-                                @update:detalle="updateDetalle"
-                                :detalle="detalleIngreso"
-                                :atencion="Atencion"
-                                :balance="balance"
-                                :turnos="meta.Turnos"
-                                :action="action"/>
+                            <Ingreso v-if="info" ref="ingreso" @historial="$refs.historial.open($event)"
+                                @update:detalle="updateDetalle" :detalle="detalleIngreso" :atencion="Atencion"
+                                :balance="balance" :turnos="meta.Turnos" :action="action" />
                         </v-tab-item>
                         <v-tab-item class="mt-3">
-                            <Egreso v-if="info"
-                                ref="egreso"
-                                @historial="$refs.historial.open($event)"
-                                @update:detalle="updateDetalle"
-                                :detalle="detalleEgreso"
-                                :atencion="Atencion"
-                                :balance="balance"
-                                :turnos="meta.Turnos"
-                                :action="action" />
+                            <Egreso v-if="info" ref="egreso" @historial="$refs.historial.open($event)"
+                                @update:detalle="updateDetalle" :detalle="detalleEgreso" :atencion="Atencion"
+                                :balance="balance" :turnos="meta.Turnos" :action="action" />
                         </v-tab-item>
                     </v-tabs-items>
+                    <v-col class="text-center" v-if="info">
+                        <strong>Total Bance Anterior: </strong> <span v-if="totalBalanceAnterior >= 0">+</span>{{
+                        totalBalanceAnterior }}
+                    </v-col>
                     <v-col class="text-center" v-if="info">
                         <strong>Balance: </strong> <span v-if="totalBalance >= 0">+</span>{{ totalBalance }}
                     </v-col>
                 </template>
 
-                <v-alert dense outlined 
-                    type="error"
-                    class="m-0" 
-                    v-if="this.form.errors.has('message')" 
+                <v-alert dense outlined type="error" class="m-0" v-if="this.form.errors.has('message')"
                     icon="mdi-alert">
                     {{ this.form.errors.get('message') }}
                 </v-alert>
@@ -120,26 +79,14 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn
-                    color="primary"
-                    @click="confirmar()"
-                    :loading="saving"
-                    v-if="action == 'edit' && info"
-                >Cerrar Balance</v-btn>
+                <v-btn color="primary" @click="confirmar()" :loading="saving" v-if="action == 'edit' && info">Cerrar
+                    Balance</v-btn>
 
-                <v-btn
-                color="error"
-                @click="onSubmit()"
-                :loading="saving"
-                v-if="action == 'delete' && info"
-                >Eliminar</v-btn>
+                <v-btn color="error" @click="onSubmit()" :loading="saving"
+                    v-if="action == 'delete' && info">Eliminar</v-btn>
             </v-card-actions>
         </v-card>
-        <Historial
-            ref="historial"
-            :action="action"
-            @update:detalle="updateDetalle"
-         />
+        <Historial ref="historial" :action="action" @update:detalle="updateDetalle" />
     </v-dialog>
 </template>
 
@@ -166,12 +113,13 @@ export default {
             loading: false,
             apiResource: '/obstetricia/signos-vitales',
             items: [],
-            balance : null,
+            balance: null,
             detalleIngreso: [],
             detalleEgreso: [],
             action: null,
+            totalBalanceAnteriorIngreso: 0,
 
-            form:  new Form({
+            form: new Form({
                 Peso: null,
                 Sc: null,
                 IdAtencion: null,
@@ -179,7 +127,7 @@ export default {
                 message: null,
             }),
 
-            meta:{
+            meta: {
                 //ParametrosIngreso: [],
                 //ParametrosEgreso: [],
                 Turnos: [],
@@ -190,27 +138,41 @@ export default {
         }
     },
 
-    mounted(){
-
+    mounted() {
+        console.log("aerrrrrrrr", this.Atencion)
     },
 
     computed: {
         totalI() {
             return this.detalleIngreso.reduce((acc, item) => {
                 return acc + parseFloat(item.Total);
-                }, 0);
+            }, 0);
         },
         totalE() {
             return this.detalleEgreso.reduce((acc, item) => {
                 return acc + parseFloat(item.Total);
-                }, 0);
+            }, 0);
         },
 
-        totalBalance(){
-            return (this.totalI - this.totalE).toFixed(2)
+        // totalBalance(){
+        //     return ((this.totalI - this.totalE) +this.totalBalanceAnteriorIngreso).toFixed(2)
+        // },
+        totalBalance() {
+            const totalI = parseFloat(this.totalI) || 0;
+            const totalE = parseFloat(this.totalE) || 0;
+            const totalAnterior = parseFloat(this.totalBalanceAnteriorIngreso) || 0;
+
+            console.log('totalI',totalI)
+            console.log('totalE',totalE)
+            //console.log('totalAnterior',totalAnterior)
+            return (totalI - totalE + totalAnterior).toFixed(2);
         },
 
-        paciente(){
+
+        totalBalanceAnterior() {
+            return this.totalBalanceAnteriorIngreso
+        },
+        paciente() {
             return this.Atencion.Paciente
         },
         clearable() {
@@ -220,9 +182,9 @@ export default {
     },
 
     methods: {
-        async open({action, item=null}){
+        async open({ action, item = null }) {
 
-            if(!this.loadedMeta) this.getMeta()
+            if (!this.loadedMeta) this.getMeta()
             this.form.reset()
             this.info = false
             this.$set(this, 'detalleIngreso', [])
@@ -231,7 +193,7 @@ export default {
             this.balance = item
             this.action = action
 
-            if(action != 'create'){
+            if (action != 'create') {
                 this.form.fill(item)
 
                 await this.getData()
@@ -240,7 +202,7 @@ export default {
 
         },
 
-        close(){
+        close() {
             this.dialog = false
         },
 
@@ -250,7 +212,7 @@ export default {
                 const params = {
                     service: 'getMetaBalanceHidrico',
                 }
-                const {data} = await this.form.get('/obstetricia/common', {params})
+                const { data } = await this.form.get('/obstetricia/common', { params })
                 this.meta = data
             } catch (error) {
                 console.error(error.message)
@@ -266,10 +228,15 @@ export default {
                 this.loading = true
                 const params = {
                     IdBalanceHidrico: this.balance.IdBalanceHidrico,
+                    TipoServicio: this.Atencion.IdTipoServicio,
+                    IdAtencion: this.Atencion.IdAtencion,
                 }
-                const {data} = await this.form.get('/obstetricia/bHDetalle', {params})
+                const { data } = await this.form.get('/obstetricia/bHDetalle', { params })
                 this.detalleIngreso = data.Ingreso
-                this.detalleEgreso  = data.Egreso
+                this.detalleEgreso = data.Egreso
+
+                this.totalBalanceAnteriorIngreso = data.TotalBalanceAnteriorIngreso
+
 
             } catch (error) {
                 console.error(error.message)
@@ -282,19 +249,19 @@ export default {
 
         updateDetalle(newDetalle, tipo) {
 
-            if(tipo == 'I') this.$set(this, 'detalleIngreso', newDetalle)
+            if (tipo == 'I') this.$set(this, 'detalleIngreso', newDetalle)
             else this.$set(this, 'detalleEgreso', newDetalle)
 
         },
 
-        async onSubmit(){
+        async onSubmit() {
 
             try {
                 this.saving = true
                 this.form.clear()
 
                 if (this.action == 'delete') {
-                    const {data} = await this.form.delete(`/obstetricia/bHidrico/${this.balance.IdBalanceHidrico}`)
+                    const { data } = await this.form.delete(`/obstetricia/bHidrico/${this.balance.IdBalanceHidrico}`)
                     this.$toast("info", "Balance eliminado");
                     this.$emit("submited", {
                         action: this.action,
@@ -312,7 +279,7 @@ export default {
 
         },
 
-        async aperturarBalance(){
+        async aperturarBalance() {
 
             try {
                 this.saving = true
@@ -326,30 +293,30 @@ export default {
                     item: data.data,
                 });
                 this.action = 'edit'
-                this.$toast('success','Balance aperturado')
+                this.$toast('success', 'Balance aperturado')
 
             } catch (error) {
 
                 if (error.response && error.response.status != 422) {
                     this.$toast("error", error.message);
                 }
-            } finally{
+            } finally {
                 this.saving = false
             }
         },
 
-        confirmar(){
+        confirmar() {
             const message = `Una vez cerrado el balance, ya no podrá registrar datos ¿Desea continuar?`
-                this.$store.dispatch("SHOW_CONFIRM", {
-                    title: "",
-                    message: message,
-                    callback: () => {
-                        this.cerrarBalance();
-                    },
-                });
+            this.$store.dispatch("SHOW_CONFIRM", {
+                title: "",
+                message: message,
+                callback: () => {
+                    this.cerrarBalance();
+                },
+            });
         },
 
-        async cerrarBalance(){
+        async cerrarBalance() {
 
             try {
                 this.saving = true
@@ -360,10 +327,10 @@ export default {
                     action: 'edit',
                     item: data.data,
                 });
-                this.$toast('success','Balance cerrado.')
+                this.$toast('success', 'Balance cerrado.')
             } catch (error) {
                 this.$toast("error", error.message);
-            } finally{
+            } finally {
                 this.dialog = false
                 this.saving = false
             }
@@ -373,6 +340,4 @@ export default {
 }
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

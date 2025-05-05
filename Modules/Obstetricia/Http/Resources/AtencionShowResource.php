@@ -4,9 +4,10 @@ namespace Modules\Obstetricia\Http\Resources;
 
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\EstanciaResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
+use Modules\Enfermeria\Http\Resources\EvolucionInfoResource;
+use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
 
 class AtencionShowResource extends JsonResource
 {
@@ -93,7 +94,7 @@ class AtencionShowResource extends JsonResource
 
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
 
-           // 'Evoluciones' => EvolucionInfoResource::collection($this->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
+            'Evoluciones' => EvolucionInfoResource::collection($this->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
 
             'EstanciaActual' => [
                 'Secuencia' => $this->EstanciaActual->Secuencia,
@@ -107,7 +108,7 @@ class AtencionShowResource extends JsonResource
             'EmerHosp' => $emerHosp ? [
                 'Atencion' => $emerHosp->only(['IdAtencion','IdPaciente','FechaHoraIngreso','FechaHoraEgreso']),
                 'Estancias' => EstanciaResource::collection($emerHosp->Estancias->sortByDesc('Secuencia')),
-              //  'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
+               'Evoluciones' => EvolucionInfoResource::collection($emerHosp->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
             ] : null
         ];
     }

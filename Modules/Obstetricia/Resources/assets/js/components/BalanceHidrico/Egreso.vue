@@ -702,7 +702,9 @@ export default {
 
         colorTurno(codigo){
             const turno = this.turnos.find(turno => turno.Codigo == codigo)
-            return turno.Color
+            // return turno.Color
+            return turno ? turno.Color : ''
+
         },
 
         async handleBasales(IdParametro, turno=null){

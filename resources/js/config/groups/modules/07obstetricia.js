@@ -1,5 +1,5 @@
 export default {
-    icon: "mdi-baby-carriage",
+    icon: "mdi-human-pregnant",
     clave: "EN",
     title: "Obstetricia",
     items: [

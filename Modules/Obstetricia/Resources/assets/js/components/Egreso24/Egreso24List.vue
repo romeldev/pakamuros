@@ -120,7 +120,7 @@ export default {
     },
 
     mounted() {
-        this.getData()
+     
     },
 
     computed: {
@@ -174,7 +174,14 @@ export default {
                 this.items.splice(foundIndex, 1, item)
             }
         },
-    }
+    },
+    watch: {
+        IdAtencion(newVal) {
+            if (newVal) {
+                this.getData();
+            }
+        },
+    },
 }
 </script>
 

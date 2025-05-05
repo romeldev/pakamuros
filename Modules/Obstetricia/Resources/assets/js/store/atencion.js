@@ -22,10 +22,25 @@ export default {
     getters: {
         GET_APPNAME: (state) => state.appname,
 
+        // GET_ESTANCIA_ACTUAL: (state) => {
+        //     console.log('🧪 Getter - IdAtencion:', state.IdAtencion);
+        //     console.log('🧪 Getter - estancias:', state.estancias);
+        //     const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion)
+        //     return estancias.at(0) ||{}
+        //     //return [...state.estancias].sort((a, b) => b.Secuencia - a.Secuencia).at(0) || {}
+        // },
         GET_ESTANCIA_ACTUAL: (state) => {
-            const estancias = state.estancias.filter(estancia => estancia.IdAtencion === state.IdAtencion)
-            return estancias.at(0) ||{}
-            //return [...state.estancias].sort((a, b) => b.Secuencia - a.Secuencia).at(0) || {}
+            console.log('🧪 Getter - IdAtencion:', state.IdAtencion);
+            console.log('🧪 Getter - estancias:', state.estancias);
+        
+            if (!state.IdAtencion || !Array.isArray(state.estancias)) return {}
+        
+            const idAtencionStr = String(state.IdAtencion)
+            const estancias = state.estancias.filter(estancia =>
+                String(estancia.IdAtencion) === idAtencionStr
+            )
+        
+            return estancias.at(0) || {}
         },
 
         GET_EVOLUCION_ACTUAL: (state) => {
@@ -61,8 +76,9 @@ export default {
         },
 
         SET_ESTANCIAS: (state, value) => {
-            state.estancias = value
-            state.estanciasLoaded = true
+            console.log('🚀 Mutación SET_ESTANCIAS:', value);
+            state.estancias = [...value]; // crea un nuevo array
+            state.estanciasLoaded = true;
         },
 
         SET_EVOLUCIONES: (state, value) => {
@@ -125,22 +141,48 @@ export default {
             commit('RESET_STATE')
         },
 
+        // fetchAtencion({ dispatch, commit }, IdAtencion) {
+        //     commit('SET_ID_ATENCION', IdAtencion)
+        //     return dispatch('fetch', {
+        //         url: `/obstetricia/atenciones/${IdAtencion}`,
+        //         method: 'GET',
+        //     }).then( data => {
+        //         console.log('👉 fetchAtencion resultado:', data); // Aquí ves todos los datos
+        //         console.log('📋 Estancias recibidas:', data.Estancias); // 👈 Este es el log específico
+
+
+        //         commit('SET_ATENCION', data)
+        //         commit('SET_PACIENTE', data.Paciente)
+        //         commit('SET_ESTANCIAS', data.Estancias)
+        //         commit('SET_DIAGNOSTICOS', data.Diagnosticos)
+        //         commit('SET_EVOLUCIONES', data.Evoluciones)
+        //         commit('SET_EMER_HOSP', data.EmerHosp);
+        //     })
+        // },
         fetchAtencion({ dispatch, commit }, IdAtencion) {
             commit('SET_ID_ATENCION', IdAtencion)
+        
             return dispatch('fetch', {
                 url: `/obstetricia/atenciones/${IdAtencion}`,
                 method: 'GET',
-            }).then( data => {
-                console.log('👉 fetchAtencion resultado:', !!data ? 'Sí hay datos' : 'No hay datos');
-
+            }).then(data => {
+                console.log('👉 fetchAtencion resultado:', data);
+        
                 commit('SET_ATENCION', data)
                 commit('SET_PACIENTE', data.Paciente)
-                commit('SET_ESTANCIAS', data.Estancias)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
                 commit('SET_EVOLUCIONES', data.Evoluciones)
-                commit('SET_EMER_HOSP', data.EmerHosp);
+        
+                // primero los de emerg
+                if (data.EmerHosp) {
+                    commit('SET_EMER_HOSP', data.EmerHosp)
+                }
+        
+                // luego los principales
+                commit('SET_ESTANCIAS', data.Estancias)
             })
         },
+        
 
         getAtencion({dispatch, state}, IdAtencion) {
             if(state.atencionLoaded) {

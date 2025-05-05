@@ -63,7 +63,7 @@ export default {
     methods:{
 
         async open(data){
-
+            console.log("hola historial")
             this.dialog = true
             this.historial = data
         },
