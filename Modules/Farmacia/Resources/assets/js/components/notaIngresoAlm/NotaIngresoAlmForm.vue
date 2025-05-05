@@ -905,7 +905,7 @@ export default {
                 params.service = "findOrFetch";
                 params.params = { RegistroSanitario: item.RegistroSanitario };
                 let { data } = await this.$fetchCommon('/farmacia/common', params);
-                item.FechaVencimiento = data.FechaVencimiento;
+                // item.FechaVencimiento = data.FechaVencimiento;
                 item.FindRegSanitario = true;
                 item.Payload = data;
                 // this.$refs.json.open(item.Payload);
