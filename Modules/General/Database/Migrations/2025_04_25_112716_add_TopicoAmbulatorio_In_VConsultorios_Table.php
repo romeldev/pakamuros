@@ -49,6 +49,7 @@ class AddTopicoAmbulatorioInVConsultoriosTable extends Migration
             IdsFarmacia,
             RupturaAdscripcion,
             GeneraRecetaDU,
+            GeneraOrdenTerapia,
             TopicoAmbulatorio
         FROM
             dbo.Servicios'
@@ -95,7 +96,8 @@ class AddTopicoAmbulatorioInVConsultoriosTable extends Migration
             GeneraOrden,
             HisProgramas,
             IdsFarmacia,
-            GeneraRecetaDU
+            GeneraRecetaDU,
+            GeneraOrdenTerapia
         FROM
             dbo.Servicios'
         );

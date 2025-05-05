@@ -203,6 +203,19 @@ export default {
               coords: "620,481, 606,486, 599,495, 598,508, 600,512, 604,525, 612,538, 620,545, 636,560, 654,568, 651,550, 661,549, 664,574, 680,577, 690,577, 700,575, 706,569, 709,564, 711,550, 703,528, 695,519, 685,508, 675,500, 660,491, 645,485, 630,482, 625,481"
             }
           ]
+        },
+
+        // para valvulas -------------------------------------------------------------------  390,794 200,300
+        {
+          id: "valvula-tricuspide",
+          title: "Válvula Tricúspide",
+          description: "Estado de la Válvula Tricúspide...",
+          borderColor: "#8b661a",
+          polygons: [
+            {
+              coords: "250,967 261,971 268,964 274,950 292,927 315,915 335,911 355,912 386,918 375,900 366,885 361,872 358,860 357,844 361,825 368,810 380,801 386,798 389,795 387,790 379,779 368,780 355,785 342,800 334,820 332,835 333,850 337,866 347,885 357,899 340,893 320,889 300,892 280,900 262,912 251,927 244,945 244,958"
+            }
+          ]
         }
       ]
     }
@@ -385,6 +398,14 @@ export default {
   /* stroke: #880425; */
   stroke: #000000;
 }
+.zone-valvula-tricuspide:hover,
+.zone-valvula-tricuspide.active {
+  fill: rgba(0, 106, 205, 0.5);
+  /* stroke: #880425; */
+  stroke: #000000;
+}
+
+
 /* Estilo para zonas con múltiples polígonos 
 .zone:hover ~ .zone {
   fill-opacity: 0.5; /* Hace más transparente los polígonos secundarios
