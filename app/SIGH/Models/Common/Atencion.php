@@ -286,8 +286,7 @@ class Atencion extends ModelSIGH
             ->where('a2.IdAtencion', $idAtencionActual)
             ->whereIn('a1.IdTipoServicio', [1, 2])
             ->whereColumn('a1.FechaIngreso', '<=', 'a2.FechaIngreso')
-           ->whereRaw('DATEDIFF(HOUR, a1.FechaIngreso, a2.FechaIngreso) <= 336')
-
+           // ->whereRaw('DATEDIFF(HOUR, a1.FechaIngreso, a2.FechaIngreso) <= 12')
             // ->whereExists(function ($query) {
             //     $query->selectRaw(1)
             //         ->from('cqx_programaciones as p')

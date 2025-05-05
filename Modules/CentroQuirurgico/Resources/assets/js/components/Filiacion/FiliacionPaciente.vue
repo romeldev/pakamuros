@@ -55,7 +55,7 @@ export default {
 
     data() {
         return {
-            title: 'II.- PACIENTE',
+            title: 'II.- INFORMACIÓN - PACIENTE',
         }
     },
 

@@ -1,14 +1,19 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
-            {{ title }}
+            <!-- <v-icon left>{{ icon }}</v-icon> -->
+            <!-- {{ title }} -->
             <!-- <v-card-title class="text-center">
                 <v-btn class="cqx btn-fixed" @click="clickCrud('create', null, null)" v-if="true">
                     REGISTRO DE MATERIAL QUIRÚRGICO
                 </v-btn>
-            </v-card-title> -->
-
+            </v-card-title>  -->
+             <v-icon left>{{ icon }}</v-icon> 
+            {{ title }}
+                <v-btn small icon color="primary" class="ml-1"  @click="clickCrud('create', null, null)" v-if="true">
+                    <v-icon>mdi-plus</v-icon>
+                </v-btn>
+                <v-spacer></v-spacer>
             <v-spacer></v-spacer>
         </v-card-subtitle>
         <v-card-text class="pa-0">

@@ -41,7 +41,9 @@ class ReporteAnestesiologoResource extends JsonResource
             'TratamientoSOP' => $this->TratamientoSOP,
             'ComplicacionesSOP' => $this->ComplicacionesSOP,
             'FechaApertura'=> $this->FechaApertura,
-            'Estado'=> $this->Estado,
+            'Estado' => $this->Estado == 0 ? 'Abierto' : 'Cerrado' ,
+
+           // 'Estado'=> $this->Estado,
             // 'Cirujanos' => $this->Cirujanos->map(function ($cirujano) {
             //     return [
             //         'ApellidosNombres' => $cirujano->ApellidosNombres,

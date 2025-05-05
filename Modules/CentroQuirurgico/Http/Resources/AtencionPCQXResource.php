@@ -5,6 +5,7 @@ namespace Modules\CentroQuirurgico\Http\Resources;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Emergencia\Http\Resources\EstanciaResource;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
@@ -40,6 +41,14 @@ class AtencionPCQXResource extends JsonResource
                 'programacionCqx.sala',
             ]);
         }
+
+ 
+        $programaciones=Programacion::where("IdAtencion",$this->IdAtencion)->get();
+
+        if(count($programaciones)>0){
+            $previa=null;
+            
+        }
         
 
         return [
@@ -48,7 +57,7 @@ class AtencionPCQXResource extends JsonResource
             'IdCuenta' => $this->IdCuenta,
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
             'IdServicioIngreso' => $this->IdServicioIngreso,
-            //'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'EstanciaIngreso' => $this->ServicioIngreso->Nombre,
             'ServicioEgreso' => $this->ServicioEgreso->Nombre,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
@@ -64,6 +73,8 @@ class AtencionPCQXResource extends JsonResource
             'IdTipoServicio' => $this->IdTipoServicio,
             'Recibido' =>   $this->EstanciaActual->LlegoAlServicio,
             'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
+            'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+
 
 
            // 'Recibido' => $ultimaEstancia,
