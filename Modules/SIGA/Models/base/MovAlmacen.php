@@ -6,7 +6,7 @@ use Awobaz\Compoships\Compoships;
 use App\Traits\HasCompositePrimaryKey;
 use Illuminate\Database\Eloquent\Model;
 
-class MovimientoAlmacen extends Model
+class MovAlmacen extends Model
 {
     use HasCompositePrimaryKey, Compoships;
     protected $connection   = "siga";
@@ -19,6 +19,7 @@ class MovimientoAlmacen extends Model
     {
         $builder->where('estado','=','A');
     }
+
     public function almacen()
     {
         return $this->belongsTo(Almacen::class,  ['SEC_EJEC', 'ALMACEN','SEC_ALMACEN'],['sec_ejec', 'ALMACEN','SEC_ALMACEN']);

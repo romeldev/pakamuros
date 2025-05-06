@@ -866,12 +866,9 @@ export default {
             if (this.isNull(this.form.DocumentoOrigenNumero, true)) return;
             try {
                 this.form.busy = true;
-                let params = {
-                    service: 'findOrdenCompraItems',
-                    params: {
-                        NroOrden: this.form.DocumentoOrigenNumero,
-                    }
-                }
+                let params = {};
+                params.service = "findOrdenCompraItems";
+                params.params = { NroOrden: this.form.DocumentoOrigenNumero };
                 let { data } = await this.fetchCommon(params);
                 let res = await this.$refs.ordenCompraDetails.open(data);
                 this.form.Detalles = [];
