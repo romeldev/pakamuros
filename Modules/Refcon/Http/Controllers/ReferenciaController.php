@@ -58,16 +58,6 @@ class ReferenciaController extends Controller
         DB::beginTransaction();
         try {
             $referencia = (new Referencia())->saveData($request);
-
-            if($request->Enviar) {
-                $res = $referencia->enviar();
-                if($res['success']==false) {
-                    DB::rollBack();
-                    return response()->json($res, 5001);
-                }
-            }
-
-            // return new ReferenciaResource($referencia);
             DB::commit();
             return new ReferenciaResource($referencia);
         } catch (\Exception $e) {
@@ -97,7 +87,7 @@ class ReferenciaController extends Controller
 
     public function trama(Referencia $referencia)
     {
-        return response()->json($referencia->trama);
+        return response()->json($referencia->buildTrama());
     }
 
     public function destroy(Request $request, Referencia $referencia)
@@ -171,9 +161,8 @@ class ReferenciaController extends Controller
         try {
             $send = $referencia->enviar();
             $data = [
-                'trama' => $referencia->buildTrama(),
                 'send' => $send,
-                'referencia' => new AtencionReferenciaResource($referencia),
+                'referencia' => new ReferenciaResource($referencia),
             ];
 
             DB::commit();

@@ -163,7 +163,7 @@
         </tr>
         {{-- APELLIDO... --}}
         <tr>
-            <td rowspan="2" colspan="2">
+            <td rowspan="2" colspan="2" class="bg-yellow">
                 {{ $paciente->Documento->Descripcion }}
                 {{ $paciente->NroDocumento }}
             </td>
@@ -249,7 +249,7 @@
             <td colspan="2" class="text-center text-bold bg-yellow">EXÁMENES <br> AUXILIARES</td>
             <td colspan="14" style="height: 60px; vertical-align: top; padding:0">
                 <table class="tabla-simple">
-                    <tr class="text-bold" style="padding: 0; margin:0">
+                    <tr class="text-bold bg-gray" style="padding: 0; margin:0">
                         <td style="width: 33.33%; border:none; border-right: 1px solid;">PROCEDIMIENTOS</td>
                         <td style="width: 33.33%; border:none; border-right: 1px solid;">PRUEBAS DE LABORATORIO</td>
                         <td style="width: 33.33%; border:none">DIAGNÓSTICOS POR IMÁGENES</td>
@@ -345,7 +345,7 @@
         {{-- CONDICION PACIENTE --}}
         <tr>
             <td colspan="1" class="bg-gray text-bold text-center">CONDICIÓN <br> PACIENTE</td>
-            <td colspan="3" class="bg-gray text-bold">
+            <td colspan="3">
                 <label>
                     <input type="checkbox" {{ $codigoCondicion == 'E' ? 'checked' : ''}} style="margin: 0 !important">
                     <span>ESTABLE</span>
@@ -362,7 +362,7 @@
                 </label>
             </td>
             <td colspan="1" class="bg-gray text-bold text-center">TIPO DE <br>TRANSPORTE</td>
-            <td colspan="2" class="bg-gray text-bold">
+            <td colspan="2">
                 <label>
                     <input type="checkbox" {{ in_array('T', $transportes) ? 'checked' : ''}} style="margin: 0 !important">
                     <span>TERRESTRE</span>

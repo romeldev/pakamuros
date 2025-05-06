@@ -128,7 +128,7 @@
                                                     Ver
                                                 </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Contrareferencias', 'Modificar')">
+                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Contrareferencias', 'Modificar') && !item.IsSent">
                                         <v-list-item-title class="success--text">
                                                     <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                                     Editar
@@ -178,7 +178,7 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdSolicitud', align: 'center' },
-                { text: 'N°', value: 'NroContrareferencia', align: 'center' },
+                { text: 'N°', value: 'Numero', align: 'center' },
                 { text: 'N° Cuenta', value: 'IdCuenta', align: 'center' },
                 { text: 'F. Registro', value: 'Registro', align: 'center' },
                 // { text: 'Enviado', value: 'Enviado' },
@@ -262,8 +262,9 @@ export default {
                 const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
                 this.items.splice(foundIndex, 1, item)
             } else if(action=='send'){
-                const index = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
-                if(index >= 0)this.items[index]['Estado'] = item.Estado;
+                const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
+                this.items.splice(foundIndex, 1, item)
+                //if(index >= 0)this.items[index]['Estado'] = item.Estado;
             }
         },
 
@@ -276,7 +277,7 @@ export default {
                 if(envio.success) {
                     this.$toast('success', envio.message ?? 'Registro satisfactorio')
                     const index = this.items.findIndex(x => x.IdSolicitud == referencia.IdSolicitud)
-                    if(index >= 0)this.items[index]['Estado'] = referencia.Estado;
+                    this.items.splice(index, 1, referencia)
                 }else {
                     const error = this.getErrors(envio.data ?? '')
                     this.$toast('warning', envio.message+'<br>'+error)

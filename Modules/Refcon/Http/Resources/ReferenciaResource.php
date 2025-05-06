@@ -30,6 +30,8 @@ class ReferenciaResource extends JsonResource
             'Estado' => $this->Estado,
             'IdAtencion' => $this->Atencion->IdAtencion,
             'IdCuenta' => $this->Atencion->IdCuenta,
+            'IsSent' => $this->IsSent,
+            'Numero' => $this->Numero,
         ];
     }
 }

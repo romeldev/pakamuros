@@ -138,10 +138,10 @@ class ReferenciaRequest extends FormRequest
             $rules['ResponsableTutor.CodigoDocumento'] = 'required|integer|exists:RefDocumentos,Codigo';
             $rules['ResponsableTutor.NroDocumento'] = 'required|digits_between:8,15';
             $rules['ResponsableTutor.ApellidoPaterno'] = 'required|string|max:150';
-            $rules['ResponsableTutor.ApellidoMaterno'] = 'required|string|max:150';
+            //$rules['ResponsableTutor.ApellidoMaterno'] = 'required|string|max:150';
             $rules['ResponsableTutor.Nombres'] = 'required|string|max:150';
-            $rules['ResponsableTutor.CodigoSexo'] = 'required|string|in:M,F';
-            $rules['ResponsableTutor.FechaNacimiento'] = 'required|date_format:Y-m-d';
+            //$rules['ResponsableTutor.CodigoSexo'] = 'required|string|in:M,F';
+            //$rules['ResponsableTutor.FechaNacimiento'] = 'required|date_format:Y-m-d';
             $rules['ResponsableTutor.Celular'] = 'required';
         }
 

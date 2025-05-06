@@ -6,6 +6,7 @@ use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\ConsultaExterna\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Carbon\Carbon;
 use Modules\Almacen\Models\EstadoSolicitud;
 use Modules\Common\Models\Ups;
 use Modules\Refcon\Models\Maestro\Estado;
@@ -228,7 +229,7 @@ class Referencia extends Solicitud {
         $data['persona_establecimiento'] = [
             'apelmata' => (string) $this->ResponsableEstablecimiento->ApellidoMaterno,
             'apelpata' => (string) $this->ResponsableEstablecimiento->ApellidoPaterno,
-            'fechanac' => (string) ($this->ResponsableEstablecimiento->FechaNacimiento? $this->ResponsableSolicitud->FechaNacimiento->format('Ymd'): null),
+            'fechanac' => (string) ($this->ResponsableEstablecimiento->FechaNacimiento? $this->ResponsableEstablecimiento->FechaNacimiento->format('Ymd'): null),
             'idcolegio' => (string) $this->ResponsableEstablecimiento->CodigoColegio,
             'idprofesion' => (string) $this->ResponsableEstablecimiento->CodigoProfesion,
             'idsexo' => (string) $this->ResponsableEstablecimiento->CodigoSexo,
@@ -252,7 +253,7 @@ class Referencia extends Solicitud {
         $data['persona_acompana'] = [
             'apelmatacomp' => (string) $this->ResponsableAcompania->ApellidoMaterno,
             'apelpatacomp' => (string) $this->ResponsableAcompania->ApellidoPaterno,
-            'fechanacacomp' => (string) ($this->ResponsableAcompania->FechaNacimiento? $this->ResponsableSolicitud->FechaNacimiento->format('Ymd'): null),
+            'fechanacacomp' => (string) ($this->ResponsableAcompania->FechaNacimiento? $this->ResponsableAcompania->FechaNacimiento->format('Ymd'): null),
             'idcolegioacomp' => (string) $this->ResponsableAcompania->CodigoColegio,
             'idprofesionacomp' => (string) $this->ResponsableAcompania->CodigoProfesion,
             'idsexoacomp' => (string) $this->ResponsableAcompania->CodigoSexo,
@@ -260,6 +261,20 @@ class Referencia extends Solicitud {
             'nombperacomp' => (string) $this->ResponsableAcompania->Nombres,
             'numdocacomp' => '08771800', //(string) $this->ResponsableAcompania->NroDocumento,
         ];
+
+        if(Carbon::parse($this->SolicitudPaciente->FechaNacimiento->format('Y-m-d'))->age < 18){
+            $data['tutor'] = [
+                'apellido_materno' => (string) $this->ResponsableTutor->ApellidoMaterno,
+                'apellido_paterno' => (string) $this->ResponsableTutor->ApellidoPaterno,
+                'fecha_nacimiento' => "",//(string) ($this->ResponsableTutor->FechaNacimiento? $this->ResponsableTutor->FechaNacimiento->format('Ymd'): null),
+                'sexo' => "", //(string) $this->ResponsableTutor->CodigoSexo,
+                'tipo_documento' => (string) $this->ResponsableTutor->CodigoDocumento,
+                'nombres' => (string) $this->ResponsableTutor->Nombres,
+                'numero_documento' => (string) $this->ResponsableTutor->NroDocumento,
+                'celular' => (string) $this->ResponsableTutor->Celular,
+            ];
+
+        }
         
         $data['tratamiento'] = $this->SolicitudTratamientos->map(function($detalle){
             return [

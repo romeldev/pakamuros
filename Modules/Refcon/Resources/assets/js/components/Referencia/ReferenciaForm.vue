@@ -398,8 +398,10 @@ export default {
 
             if(tab=='datos') {
                 const errors = this.form.errors.all()
-                const hasAnyErrorRR = Object.keys(errors).some( prop => prop.startsWith('ResponsableReferencia') )
-                const hasAnyErrorRE = Object.keys(errors).some( prop => prop.startsWith('ResponsableEstab') )
+                const hasAnyErrorRS = Object.keys(errors).some( prop => prop.startsWith('ResponsableSolicitud') )
+                const hasAnyErrorRE = Object.keys(errors).some( prop => prop.startsWith('ResponsableEstablecimiento') )
+                const hasAnyErrorRT = Object.keys(errors).some( prop => prop.startsWith('ResponsableTutor') )
+                const hasAnyErrorRA = Object.keys(errors).some( prop => prop.startsWith('ResponsableAcompania') )
 
 
                 const otherFields = [
@@ -417,7 +419,7 @@ export default {
 
 
 
-                return hasAnyErrorRR || hasAnyErrorRE || hasAnyErrorOthers
+                return hasAnyErrorRS || hasAnyErrorRE || hasAnyErrorRT || hasAnyErrorRA || hasAnyErrorOthers
             }
         },
 
