@@ -19,6 +19,8 @@ class CorteCamaDetalle extends ModelSIGH
         'IdCorteCama',
         'IdCama',
         'EsAislado',
+        'ConOxigeno',
+        'ConVentilador',
         'IdEstadoCama',
         'IdServicioPropietario',
         'IdServicioUbicacionActual',

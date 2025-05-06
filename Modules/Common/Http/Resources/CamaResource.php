@@ -23,6 +23,10 @@ class CamaResource extends JsonResource
             'IdEstado' => $this->IdEstadoCama,
             'IdPaciente' => $this->IdPaciente,
 
+            //nuevos campos
+            'ConOxigeno' => $this->ConOxigeno,
+            'ConVentilador' => $this->ConVentilador,
+
             'Estado' => $this->EstadoCama->Descripcion,
             'Color' => $this->EstadoCama->Color,
             'Tipo' => $this->TipoCama->Descripcion,

@@ -24,6 +24,9 @@ class SaveRecibirEstanciaRequest extends FormRequest
         $rules = [
             'IdCama'=> 'required',
             'IdEstancia' => 'required',
+            'ConOxigeno' => ['required', 'boolean'],
+            'ConVentilador' => ['required', 'boolean'],
+
         ];
 
         return $rules;

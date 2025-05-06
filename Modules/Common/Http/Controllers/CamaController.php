@@ -76,6 +76,8 @@ class CamaController extends Controller
             $cama->IdPaciente = null;
             $cama->IdEstancia = null;
             $cama->IdAtencion = null;
+            $cama->ConOxigeno = null;  // Resetear oxígeno al desocupar
+            $cama->ConVentilador = null; // Resetear ventilador al desocupar
             $cama->save();
             $data = new CamaResource($cama);
             GenericEvent::dispatch('auth', 'cama-desocupar', $data);
@@ -146,6 +148,8 @@ class CamaController extends Controller
                 $cama->IdPaciente = null;
                 $cama->IdEstancia = null;
                 $cama->IdAtencion = null;
+                $cama->ConOxigeno = false;  // Resetear oxígeno al desocupar
+                $cama->ConVentilador = false; // Resetear ventilador al desocupar
                 $cama->save();
                 GenericEvent::dispatch('auth', 'cama-desocupar', new CamaResource($cama));
             }
@@ -156,6 +160,8 @@ class CamaController extends Controller
             $cama->IdPaciente = $estancia->Atencion->IdPaciente;
             $cama->IdEstancia = $estancia->IdEstancia;
             $cama->IdAtencion = $estancia->IdAtencion;
+            $cama->ConOxigeno = $request->ConOxigeno ?? false;      // Nuevo campo
+            $cama->ConVentilador = $request->ConVentilador ?? false; // Nuevo campo
             $cama->save();
             GenericEvent::dispatch('auth', 'cama-ocupar', new CamaResource($cama));
 

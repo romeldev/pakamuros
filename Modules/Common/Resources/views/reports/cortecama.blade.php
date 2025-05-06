@@ -22,17 +22,17 @@
     <table style="width: 100%; border-collapse: collapse; font-family: Arial, sans-serif;">
         <!-- Encabezado -->
         <tr>
-            <th colspan="5" style="text-align: center; padding: 10px; border: 1px solid #ddd; background-color: #000000; font-size: 16px; color: white;">
+            <th colspan="8" style="text-align: center; padding: 10px; border: 1px solid #ddd; background-color: #000000; font-size: 16px; color: white;">
                 CORTE DE CAMAS ({{ $cama->FechaCorte }})
             </th>
         </tr>
         <tr>
-            <td colspan="5" style="text-align: center; padding: 8px; border: 1px solid #ddd;">
+            <td colspan="8" style="text-align: center; padding: 8px; border: 1px solid #ddd;">
                 <strong>Realizado por:</strong> {{ $cama->usuarioCorte->ApellidosNombres ?? 'N/A' }}
             </td>
         </tr>
         <tr>
-            <td colspan="5" style="text-align: center; padding: 8px; border: 1px solid #ddd; background-color: #f8f9fa;">
+            <td colspan="8" style="text-align: center; padding: 8px; border: 1px solid #ddd; background-color: #f8f9fa;">
                 <strong>Resumen:</strong> 
                 Total Camas: {{ $total_camas }} | 
                 Disponibles: {{ $camas_disponibles }} | 
@@ -45,7 +45,7 @@
         </tr>
         
         <!-- Espaciado -->
-        <tr><td colspan="5" style="padding: 5px;"></td></tr>
+        <tr><td colspan="8" style="padding: 5px;"></td></tr>
         
         <!-- Encabezados de tabla -->
         <tr style="background-color: #e9ecef; font-weight: bold;">
@@ -54,6 +54,9 @@
             <th style="text-align: center; padding: 8px; border: 1px solid #ddd;">Estado</th>
             <th style="text-align: center; padding: 8px; border: 1px solid #ddd;">Servicio Propietario</th>
             <th style="text-align: center; padding: 8px; border: 1px solid #ddd;">Servicio Ubicación Actual</th>
+            <th style="text-align: center; padding: 8px; border: 1px solid #ddd;">Es Aislado</th>
+            <th style="text-align: center; padding: 8px; border: 1px solid #ddd;">Con Oxigeno</th>
+            <th style="text-align: center; padding: 8px; border: 1px solid #ddd;">Con Ventilador</th>
         </tr>
         
         <!-- Filas de datos -->
@@ -64,6 +67,10 @@
             <td style="text-align: center; padding: 8px; border: 1px solid #ddd;">{{ $detalle->estadocama->Descripcion ?? 'N/A' }}</td>
             <td style="padding: 8px; border: 1px solid #ddd;">{{ $detalle->servicioCamasProp->Nombre ?? 'N/A' }}</td>
             <td style="padding: 8px; border: 1px solid #ddd;">{{ $detalle->servicioCamas->Nombre ?? 'N/A' }}</td>
+
+            <td style="padding: 8px; border: 1px solid #ddd;">{{ $detalle->EsAislado ?? 'N/A' }}</td>
+            <td style="padding: 8px; border: 1px solid #ddd;">{{ $detalle->ConOxigeno ?? 'N/A' }}</td>
+            <td style="padding: 8px; border: 1px solid #ddd;">{{ $detalle->ConVentilador ?? 'N/A' }}</td>
         </tr>
         @endforeach
         

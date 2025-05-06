@@ -30,10 +30,10 @@ class CorteCamaExcelExport implements FromView, WithStyles, WithEvents
     public function styles(Worksheet $sheet)
     {
         // Aplica filtros automáticos a los encabezados (C5:J5)
-        $sheet->setAutoFilter('C5:J5');
+        $sheet->setAutoFilter('C5:L5');
         $sheet->getRowDimension(5)->setRowHeight(30);
         // Estilo para los encabezados
-        $sheet->getStyle('A5:J5')->applyFromArray([
+        $sheet->getStyle('A5:L5')->applyFromArray([
             'font' => [
                 'bold' => true,
                 'color' => ['rgb' => '000000'],
@@ -67,6 +67,8 @@ class CorteCamaExcelExport implements FromView, WithStyles, WithEvents
         $sheet->getColumnDimension('H')->setWidth(35);
         $sheet->getColumnDimension('I')->setWidth(25);
         $sheet->getColumnDimension('J')->setWidth(10);
+        $sheet->getColumnDimension('K')->setWidth(15);
+        $sheet->getColumnDimension('L')->setWidth(15);
     }
 
     // Eventos para asegurar que los filtros se apliquen correctamente

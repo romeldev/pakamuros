@@ -195,7 +195,9 @@ class GestionCamasController extends Controller
                 'IdEstadoCama',
                 'IdServicioPropietario',
                 'IdServicioUbicacionActual',
-                'EsAislado'
+                'EsAislado',
+                'ConOxigeno',
+                'ConVentilador',
             ])->get();
 
             foreach ($camas as $cama) {
@@ -204,6 +206,8 @@ class GestionCamasController extends Controller
                     'IdCama' => $cama->IdCama,
                     'IdEstadoCama' => $cama->IdEstadoCama,
                     'EsAislado' => $cama->EsAislado,
+                    'ConOxigeno' => $cama->ConOxigeno,
+                    'ConVentilador' => $cama->ConVentilador,
                     'IdServicioPropietario' => $cama->IdServicioPropietario,
                     'IdServicioUbicacionActual' => $cama->IdServicioUbicacionActual,
                 ]);

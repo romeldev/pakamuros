@@ -97,21 +97,51 @@
                                     hide-default-footer
                                 >   
                                     <template v-slot:[`item.ConOxigeno`]="{ item }">
-                                        <v-checkbox dense
-                                            v-model="item.ConOxigeno"
-                                            hide-details
-                                            class="mt-0 pt-0"
-                                            @change="updateOxigeno(item)"
-                                        ></v-checkbox>
+                                        <div class="d-flex justify-center">
+                                            <v-radio-group row dense
+                                                v-model="item.ConOxigeno" 
+                                                hide-details 
+                                                class="mt-0 pt-0"
+                                                :error="form.errors.has('ConOxigeno')"
+                                                :error-messages="form.errors.get('ConOxigeno')"
+                                                @change="updateOxigeno(item)"
+                                            >
+                                                <v-radio
+                                                    :value="true"
+                                                    label="Sí"
+                                                    color="primary"
+                                                ></v-radio>
+                                                <v-radio
+                                                    :value="false"
+                                                    label="No"
+                                                    color="primary"
+                                                ></v-radio>
+                                            </v-radio-group>
+                                        </div>
                                     </template>
 
                                     <template v-slot:[`item.ConVentilador`]="{ item }">
-                                        <v-checkbox dense
-                                            v-model="item.ConVentilador"
-                                            hide-details
-                                            class="mt-0 pt-0"
-                                            @change="updateVentilador(item)"
-                                        ></v-checkbox>
+                                        <div class="d-flex justify-center">
+                                            <v-radio-group 
+                                                v-model="item.ConVentilador" 
+                                                hide-details row dense
+                                                class="mt-0 pt-0"
+                                                :error="form.errors.has('ConVentilador')"
+                                                :error-messages="form.errors.get('ConVentilador')"
+                                                @change="updateVentilador(item)"
+                                            >
+                                                <v-radio
+                                                    :value="true"
+                                                    label="Sí"
+                                                    color="primary"
+                                                ></v-radio>
+                                                <v-radio
+                                                    :value="false"
+                                                    label="No"
+                                                    color="primary"
+                                                ></v-radio>
+                                            </v-radio-group>
+                                        </div>
                                     </template>
                                     <template v-slot:[`item.ApellidosNombres`]="{ item }" >
                                         {{ `${item.NumeroHistoria} - ${item.ApellidosNombres}` }}
