@@ -3,21 +3,6 @@
 use App\Http\Controllers\CondicionTrabajoController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
-/*
-DB::listen(function($e){
-    echo($e->sql);
-});*/
-
 Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index'])->middleware('watch.logs');
 
 Route::get('/test', 'TestController@index');

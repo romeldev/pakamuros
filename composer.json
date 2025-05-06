@@ -46,6 +46,7 @@
         "rap2hpoutre/laravel-log-viewer": "^2.3",
         "react/dns": "^1.4",
         "robgridley/zebra": "^2.0",
+        "romanzipp/laravel-queue-monitor": "^2.3",
         "setasign/fpdi": "^2.4",
         "smalot/pdfparser": "^2.11",
         "spatie/image": "^2.0",
