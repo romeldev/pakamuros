@@ -7,6 +7,7 @@ use Carbon\Carbon;
 
 use Illuminate\Support\Facades\Http;
 use Modules\Log\Models\ExternalApiStat;
+use Modules\Log\Services\ServiceNotifier;
 
 class ConsultaSis {
 
@@ -16,7 +17,6 @@ class ConsultaSis {
     public $url;
 
     public $pkCenterService;
-
 
     function __construct()
 	{
@@ -86,6 +86,8 @@ class ConsultaSis {
 
     public function consulta($opcion, $tipoDocumento=null, $nroDocumento=null, $disa=null, $tipoFormato=null, $nroContrato=null, $correlativo=null)
     {
+        $serviceNotifier = new ServiceNotifier('CONSULTA_SIS');
+
         // return $this->consultarSis($opcion, $tipoDocumento, $nroDocumento, $disa, $tipoFormato, $nroContrato, $correlativo);
         // return $res;
         $res = [
@@ -94,9 +96,11 @@ class ConsultaSis {
             'data' => null,
         ];
         $sessionRes = $this->getSession();
-		if($sessionRes['success']===false) return $sessionRes;
+		if($sessionRes['success']===false) {
+            $serviceNotifier->notifyError("credenciales de autenticación incorrectas");
+            return $sessionRes;
+        }
 		$session = $sessionRes['data']['session'];
-
 
         $body =
         '<?xml version="1.0" encoding="utf-8"?>
@@ -122,9 +126,11 @@ class ConsultaSis {
             "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
         ];
 
+
         try {
             $response = $this->fetch($this->url, $body, $headers);
             $httpCode = $response['status'];
+
 
             Auditoria::AgregarV(auth()->id(), Auditoria::CONSULTAR, 2, 'CONSULTA_SIS', NULL, deviceName(), $nroDocumento);
 
@@ -135,8 +141,8 @@ class ConsultaSis {
 
                 $data = (array) $xml->Body->ConsultarAfiliadoFuaEResponse->ConsultarAfiliadoFuaEResult?? null;
 
-                $dataCode = $data['IdError'];
-                $dataResult = $data['Resultado'];
+                $dataCode = $data['IdError'] ?? '-1';
+                $dataResult = $data['Resultado'] ?? 'SIN DATOS';
 
                 if($dataCode==='0') {
                     $res['success'] = true;
@@ -170,10 +176,19 @@ class ConsultaSis {
                     'requested_at' => now(),
                 ]);
 
+                if($dataCode==='10') {
+                    $serviceNotifier->notifyError("DNI autorizado no valido");
+                }else {
+                    $serviceNotifier->notifyRecovery();
+                }
             }else {
 				$res['message'] = "Error: HTTP_CODE ({$httpCode})";
+                $serviceNotifier->notifyError("sin respuesta (HTTP_CODE: {$httpCode})");
             }
         } catch (\Exception $e) {
+            // $serviceNotifier->notifyError("sin respuesta (CODE: {$e->getCode()})");
+            $serviceNotifier->notifyError(substr($e->getMessage(), 0, 255));
+
             return [
                 'success' => false,
                 'message' => $e->getMessage(),

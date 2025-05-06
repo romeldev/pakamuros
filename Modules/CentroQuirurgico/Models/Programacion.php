@@ -47,26 +47,46 @@ class Programacion extends ModelBase
         'IdResponsable' => 'integer',
     ];
 
+    // public function getTiempoTextAttribute()
+    // {
+    //     $parts = explode(':', $this->TiempoHoras);
+
+    //     $horas = (int) $parts[0]?? '00';
+
+    //     $minutos = (int) $parts[1]?? '00';
+
+    //     $value = "";
+
+    //     if($horas > 0) {
+    //         $value .= $horas . "H";
+    //     }
+
+    //     if($minutos > 0) {
+    //         $value .= $minutos . "M";
+    //     }
+
+    //     return $value;
+    // }
     public function getTiempoTextAttribute()
     {
-        $parts = explode(':', $this->TiempoHoras);
+        $parts = explode(':', $this->TiempoHoras ?? '00:00'); // Asegura valor base
 
-        $horas = (int) $parts[0]?? '00';
-
-        $minutos = (int) $parts[1]?? '00';
+        $horas = isset($parts[0]) ? (int) $parts[0] : 0;
+        $minutos = isset($parts[1]) ? (int) $parts[1] : 0;
 
         $value = "";
 
-        if($horas > 0) {
+        if ($horas > 0) {
             $value .= $horas . "H";
         }
 
-        if($minutos > 0) {
+        if ($minutos > 0) {
             $value .= $minutos . "M";
         }
 
         return $value;
     }
+
 
     public function solicitudSop()
     {

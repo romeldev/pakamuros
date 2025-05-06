@@ -50,6 +50,8 @@ class SOPSolicitudListResource extends JsonResource
             'RecibidoSolicitudSOP' => $this->Programacion->RecibidoSolicitudSOP ?? 0,
             'EstadoProgramacion' => $this->EstadoProgramacion ?? 0,
             'MotivoDenegado' =>  $this->MotivoDenegado,
+            'RespuestaCheckList' => RespuestaChecklistResource::make($this->respuestaChecklist) ?? [],
+ 
             'SolicitudSop'          => [
                 'IdSolicitudSop'    => $this->id,
                 //  'IdPaciente'        => $paciente->FullName,
