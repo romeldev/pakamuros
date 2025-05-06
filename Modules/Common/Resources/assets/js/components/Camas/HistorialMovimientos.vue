@@ -103,7 +103,9 @@
                                 <v-icon small left color="secondary">
                                 mdi-circle
                                 </v-icon>
-                                {{ movimiento.servicio.Nombre }}
+                                {{ movimiento.servicio ? movimiento.servicio.Nombre : 'Sin servicio' }} 
+                                <v-chip class="ml-1" small rounded color="success" v-if="camaData.ServProp == movimiento.servicio.Nombre">Devolución</v-chip> 
+                                <v-chip class="ml-1" small rounded color="warning" v-else>Préstamo</v-chip>
                             </v-card-title>
                             <v-card-text class="py-1">
                                 <v-row dense>
