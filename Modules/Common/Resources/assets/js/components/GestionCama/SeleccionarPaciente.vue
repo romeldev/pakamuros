@@ -95,7 +95,24 @@
                                     disable-sort
                                     class="elevation-2 rounded"
                                     hide-default-footer
-                                >
+                                >   
+                                    <template v-slot:[`item.ConOxigeno`]="{ item }">
+                                        <v-checkbox dense
+                                            v-model="item.ConOxigeno"
+                                            hide-details
+                                            class="mt-0 pt-0"
+                                            @change="updateOxigeno(item)"
+                                        ></v-checkbox>
+                                    </template>
+
+                                    <template v-slot:[`item.ConVentilador`]="{ item }">
+                                        <v-checkbox dense
+                                            v-model="item.ConVentilador"
+                                            hide-details
+                                            class="mt-0 pt-0"
+                                            @change="updateVentilador(item)"
+                                        ></v-checkbox>
+                                    </template>
                                     <template v-slot:[`item.ApellidosNombres`]="{ item }" >
                                         {{ `${item.NumeroHistoria} - ${item.ApellidosNombres}` }}
                                     </template>
@@ -153,6 +170,9 @@ export default {
                 Historia: null,
                 CambiarCama: 0,
 
+                ConOxigeno: null,
+                ConVentilador: null,
+
                 BuscarPor: 'Cuenta',
                 BuscarTexto: null,
             }),
@@ -173,12 +193,14 @@ export default {
             loadedMeta: false,
             loadingMeta: false,
 
-            headers: [
+            headers: [ 
                 { text: 'Seleccionar', value: 'actions', width: '60', align: 'center' },
                 { text: 'F. Registro', value: 'FechaRegistro', width: '150', align: 'center' },
                 { text: 'N° Cuenta', value: 'IdCuenta', width: '100', align: 'center' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
                 { text: 'Cama', value: 'Cama', align: 'center' },
+                { text: 'Con Oxígeno', value: 'ConOxigeno', width: '100', align: 'center' },
+                { text: 'Con Ventilador', value: 'ConVentilador', width: '100', align: 'center' }
             ],
 
             cama: null,
@@ -239,13 +261,20 @@ export default {
                 this.loading = false
             }
         },
-
+        updateOxigeno(item) {
+            this.form.ConOxigeno = item.ConOxigeno;
+        },
+        updateVentilador(item) {
+            this.form.ConVentilador = item.ConVentilador;
+        },
         async onSubmit(estancia) {
             try {
                 this.saving.push(estancia.IdEstancia)
                 const params = {
                     IdEstancia: estancia.IdEstancia,
                     IdCama: this.cama.IdCama,
+                    ConOxigeno: this.form.ConOxigeno,
+                    ConVentilador: this.form.ConVentilador
                 }
                 const { data } = await axios.post('/common/camas/recibir/estancias', params)
                 this.$emit('submited', data.data)
