@@ -33,7 +33,8 @@ class SOPSolicitudListResource extends JsonResource
             'es_emergencia'         => $this->es_emergencia,
             'estado_id'             => $this->estado_id,
             'estado'                => $this->estado,
-            'tipoSolicitud'         => $this->es_emergencia === null ? 'CIRUGIA DIA/PROC' : ($this->es_emergencia ? 'EMERGENCIA' : 'ELECTIVA'),
+           // 'tipoSolicitud'         => $this->es_emergencia === null ? 'CIRUGIA DIA/PROC' : ($this->es_emergencia ? 'EMERGENCIA' : 'ELECTIVA'),
+            'tipoSolicitud'         => $this->es_emergencia === null ? 'Cirugía día/procedimiento' : ($this->es_emergencia ? 'Emergencia' : 'Electiva'),
             'tipoDocIdentidad'      => needle($paciente->TipoDocIdentidad)->Descripcion,
             'NroDocumento'          => needle($paciente)->NroDocumento ?? 'S/N',
             /** END PACIENTE**/
