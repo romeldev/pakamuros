@@ -149,6 +149,15 @@
                                 title="PERSONAL DEL ESTABLECIMIENTO"
                             />
                         </v-col>
+                        <!-- TUTOR -->
+                        <v-col cols="12" v-if="esMenorEdad">
+                            <Responsable
+                                :form="form"
+                                :meta="meta"
+                                formKey="ResponsableTutor"
+                                title="TUTOR"
+                            />
+                        </v-col>
                         <!-- ResponsableAcompania -->
                         <v-col cols="12">
                             <Responsable
@@ -204,6 +213,20 @@ export default {
                 }
             })
         },
+
+        esMenorEdad() {
+            const hoy = new Date();
+            const nacimiento = new Date(this.form.Paciente.FechaNacimiento);
+
+            const edad = hoy.getFullYear() - nacimiento.getFullYear();
+            const mes = hoy.getMonth() - nacimiento.getMonth();
+            const dia = hoy.getDate() - nacimiento.getDate();
+            if (mes < 0 || (mes === 0 && dia < 0)) {
+                return edad - 1 < 18;
+            }
+
+            return edad < 18;
+        }
 
     },
 

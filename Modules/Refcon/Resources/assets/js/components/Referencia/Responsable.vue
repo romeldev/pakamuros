@@ -28,8 +28,60 @@
                 :clearable="clearable"
             ></v-text-field>
         </v-col>
-        <!-- _fullname -->
-        <v-col cols="12">
+       <!-- SOLO TUTOR -->
+        <template v-if="reriredTutor">
+            <v-col cols="12" sm="12" md="6">
+            <v-text-field dense outlined
+                label="Apellido Paterno"
+                v-model="form[formKey].ApellidoPaterno"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.ApellidoPaterno`)"
+                :error-messages="form.errors.get(`${formKey}.ApellidoPaterno`)"
+                :loading="searching"
+                :disabled="readonly"
+                :clearable="clearable"
+            ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="12" md="6">
+            <v-text-field dense outlined
+                label="Apellido Materno"
+                v-model="form[formKey].ApellidoMaterno"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.ApellidoMaterno`)"
+                :error-messages="form.errors.get(`${formKey}.ApellidoMaterno`)"
+                :loading="searching"
+                :disabled="readonly"
+                :clearable="clearable"
+            ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="12" md="6">
+            <v-text-field dense outlined
+                label="Nombres"
+                v-model="form[formKey].Nombres"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.Nombres`)"
+                :error-messages="form.errors.get(`${formKey}.Nombres`)"
+                :loading="searching"
+                :disabled="readonly"
+                :clearable="clearable"
+            ></v-text-field>
+        </v-col>
+        <v-col cols="12" sm="12" md="6">
+            <v-text-field dense outlined
+                label="Celular"
+                v-model="form[formKey].Celular"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.Celular`)"
+                :error-messages="form.errors.get(`${formKey}.Celular`)"
+                :loading="searching"
+                :disabled="readonly"
+                :clearable="clearable"
+            ></v-text-field>
+        </v-col>
+        </template>
+        
+         <!-- _fullname -->
+        <v-col cols="12" v-if="!reriredTutor">
             <v-text-field dense outlined
                 label="Personal"
                 :value="_fullname"
@@ -40,7 +92,7 @@
             ></v-text-field>
         </v-col>
         <!-- CodigoProfesion -->
-        <v-col cols="12">
+        <v-col cols="12" v-if="!reriredTutor">
             <v-autocomplete dense outlined clearable
                 :items="meta.profesiones"
                 :label="`Profesión ${form[formKey].CodigoProfesion? '('+form[formKey].CodigoProfesion+')': '' }`"
@@ -54,7 +106,7 @@
             ></v-autocomplete>
         </v-col>
         <!-- CodigoColegio -->
-        <v-col cols="12">
+        <v-col cols="12" v-if="!reriredTutor">
             <v-select dense outlined
                 :items="meta.colegios"
                 :label="`Colegio ${form[formKey].CodigoColegio? '('+form[formKey].CodigoColegio+')': '' }`"
@@ -121,7 +173,11 @@ export default {
             if(this.form[this.formKey].ApellidoMaterno) value += ` ${this.form[this.formKey].ApellidoMaterno}`
             if(this.form[this.formKey].Nombres) value += ` ${this.form[this.formKey].Nombres}`
             return value
-        }
+        },
+
+        reriredTutor(){
+            return this.formKey == 'ResponsableTutor'
+        },
     },
 
     methods: {

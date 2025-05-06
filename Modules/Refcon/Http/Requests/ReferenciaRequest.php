@@ -2,6 +2,7 @@
 
 namespace Modules\Refcon\Http\Requests;
 
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ReferenciaRequest extends FormRequest
@@ -81,20 +82,11 @@ class ReferenciaRequest extends FormRequest
 
             // Datos de referencia
             
-            //'IdEstabOrigen' => 'required|integer',
-            //'IdEstabDestino' => 'required|integer',
-            //'IdServicioOrigen' => 'required|string|size:6',
-            //'IdServicioDestino' => 'required|string|size:6',
             'CodigoIpressOrigen' => 'required|string|exists:sigh.Establecimientos,CodigoSusalud',
             'CodigoIpressDestino' => 'required|string|exists:sigh.Establecimientos,CodigoSusalud',
             'CodigoUpssOrigen' => 'required|string|size:6',
             'CodigoUpssDestino' => 'required|string|size:6',
             'FechaRegistro' => 'required|date',
-            //'IdTipoAtencion' => 'required|integer|exists:RefTiposAtencion,IdTipoAtencion',
-            //'IdTipoEnvio' => 'required|integer|exists:RefTiposEnvio,IdTipoEnvio',
-            //'IdTipoRegistro' => 'required|integer|exists:RefTiposRegistro,IdTipoRegistro',
-            //'IdEspecialidad' => 'required|integer|exists:RefEspecialidades,IdEspecialidad',
-            //'IdCondicionPaciente' => 'required|integer|exists:RefCondicionesPaciente,IdCondicionPaciente',
 
             'CodigoTipoAtencion' => 'required|string|in:R,C',
             'CodigoTipoEnvio' => 'required|string|in:R,C',
@@ -140,6 +132,17 @@ class ReferenciaRequest extends FormRequest
             $rules['ResponsableAcompania.CodigoColegio'] = 'required|string|exists:RefColegios,Codigo';
             $rules['ResponsableAcompania.CodigoSexo'] = 'required|string|in:M,F';
             $rules['ResponsableAcompania.FechaNacimiento'] = 'required|date_format:Y-m-d';
+        }
+
+        if(Carbon::parse($this->Paciente['FechaNacimiento'])->age < 18){
+            $rules['ResponsableTutor.CodigoDocumento'] = 'required|integer|exists:RefDocumentos,Codigo';
+            $rules['ResponsableTutor.NroDocumento'] = 'required|digits_between:8,15';
+            $rules['ResponsableTutor.ApellidoPaterno'] = 'required|string|max:150';
+            $rules['ResponsableTutor.ApellidoMaterno'] = 'required|string|max:150';
+            $rules['ResponsableTutor.Nombres'] = 'required|string|max:150';
+            $rules['ResponsableTutor.CodigoSexo'] = 'required|string|in:M,F';
+            $rules['ResponsableTutor.FechaNacimiento'] = 'required|date_format:Y-m-d';
+            $rules['ResponsableTutor.Celular'] = 'required';
         }
 
         return $rules;

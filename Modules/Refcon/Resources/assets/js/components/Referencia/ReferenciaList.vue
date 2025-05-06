@@ -272,18 +272,18 @@ export default {
                 this.sending.push(IdSolicitud)
                 const {data} = await axios.post(`${this.apiResource}/${IdSolicitud}/send`)
                 const envio = data.send
-                const contraReferencia = data.contrareferencia
+                const referencia = data.referencia
                 if(envio.success) {
                     this.$toast('success', envio.message ?? 'Registro satisfactorio')
-                    const index = this.items.findIndex(x => x.IdSolicitud == contraReferencia.IdSolicitud)
-                    if(index >= 0)this.items[index]['Estado'] = contraReferencia.Estado;
+                    const index = this.items.findIndex(x => x.IdSolicitud == referencia.IdSolicitud)
+                    if(index >= 0)this.items[index]['Estado'] = referencia.Estado;
                 }else {
                     const error = this.getErrors(envio.data ?? '')
                     this.$toast('warning', envio.message+'<br>'+error)
                 }
             } catch (error) {
                 console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al enviar la contrareferencia')
+                this.$toast('error', 'Ocurrió un error al enviar la referencia')
             } finally {
                 this.sending = this.sending.filter(x => x != IdSolicitud)
             }

@@ -12,7 +12,10 @@
     <style>
         .td-borde {
           border-right: 1px solid black;
-          border-bottom: 1px solid black;
+        }
+
+        .border-none {
+          border: none
         }
       
         .tabla-simple {
@@ -102,7 +105,7 @@
         </tr>
         {{-- 1. DATOS GENERALES --}}
         <tr>
-            <td colspan="16" class="bg-gray text-bold text-center">
+            <td colspan="16" class="bg-gray text-bold">
                 1. DATOS GENERALES
             </td>
         </tr>
@@ -115,25 +118,22 @@
             <td rowspan="2" class="bg-gray text-bold text-center">Hora</td>
             <td rowspan="2" class="text-center">{{ $referencia->FechaRegistro->format('h:i:s') }}</td>
 
-            <td colspan="3" class="text-center">ENTIDAD ASEGURADORA</td>
-            <td colspan="2" class="text-center">SIS</td>
+            <td colspan="3" class="text-center text-bold">ENTIDAD ASEGURADORA</td>
+            <td colspan="2" class="text-center">{{ $cita->Financiador->Descripcion }}</td>
 
-            <td colspan="3" class="text-center">NRO. HOJA REFERENCIA</td>
-            <td colspan="2" class="text-center">4210-03206</td>
-            <!--td colspan="4" rowspan="2" class="text-center"></td-->
-            <!--td colspan="3" rowspan="2" class="bg-gray text-bold text-center">N° HOJA DE REFERENCIA</td>
-            <td colspan="2" rowspan="2" class="text-center">{{ $referencia->NroReferenciaOrigen }}</td-->
+            <td colspan="3" class="text-center text-bold">NRO. HOJA REFERENCIA</td>
+            <td colspan="2" class="text-center text-bold">{{ $referencia->Numero }}</td>
         </tr>
         <tr>
             <td class="text-center">{{ $referencia->FechaRegistro->format('Y') }}</td>
             <td class="text-center">{{ $referencia->FechaRegistro->format('m') }}</td>
             <td class="text-center">{{ $referencia->FechaRegistro->format('d') }}</td>
 
-            <td colspan="3" class="text-center">CODIGO DEL ASEGURADO</td>
-            <td colspan="2" class="text-center">2-81765170</td>
+            <td colspan="3" class="text-center text-bold">CODIGO DEL ASEGURADO</td>
+            <td colspan="2" class="text-center">{{ $cita->NroSeguro }}</td>
 
-            <td colspan="3" class="text-center">NRO. HISTORIA CLÍNICA</td>
-            <td colspan="2" class="text-center">81765170</td>
+            <td colspan="3" class="text-center text-bold">NRO. HISTORIA CLÍNICA</td>
+            <td colspan="2" class="text-center">{{ $paciente->NroHistoria }}</td>
         </tr>
         {{-- Código IPRESS --}}
         <tr>
@@ -159,7 +159,7 @@
         <tr></tr>
         {{-- 2. IDENTIFICACIÓN DEL PACIENTE --}}
         <tr>
-            <td colspan="16" class="bg-gray text-bold text-center">2. IDENTIFICACIÓN DEL PACIENTE</td>
+            <td colspan="16" class="bg-gray text-bold">2. IDENTIFICACIÓN DEL PACIENTE</td>
         </tr>
         {{-- APELLIDO... --}}
         <tr>
@@ -210,7 +210,7 @@
 
         {{-- 3. RESUMEN DE HISTORIA CLÍNICA --}}
         <tr>
-            <td colspan="16" class="bg-gray text-bold text-center">3. RESUMEN DE HISTORIA CLÍNICA</td>
+            <td colspan="16" class="bg-gray text-bold">3. RESUMEN DE HISTORIA CLÍNICA</td>
         </tr>
         <tr>
             <td colspan="2" class="text-center text-bold bg-yellow">ANAMNESIS</td>
@@ -227,14 +227,14 @@
             <td colspan="14" class="td-border" style="height: 60px; vertical-align: top; padding:0;">
                 <table class="tabla-simple">
                     <tr>
-                        <td class="bg-yellow text-bold text-center td-borde">(T°)</td>
-                        <td class="td-borde">{{ $cita->Temperatura }}</td>
-                        <td class="bg-yellow text-bold text-center td-borde">(PA)</td>
-                        <td class="td-borde">{{ $cita->Presion }}</td>
-                        <td class="bg-yellow text-bold text-center td-borde">(FR)</td>
-                        <td class="td-borde">{{ $cita->FrecuenciaCardiaca }}</td>
-                        <td class="bg-yellow text-bold text-center td-borde">(FC)</td>
-                        <td class="td-borde">{{ $cita->FrecuenciaRespiratoria }}</td>
+                        <td style="border: none; border-bottom: 1px solid; border-right: 1px solid" class="bg-yellow text-bold text-center">(T°)</td>
+                        <td style="border: none; border-right: 1px solid">{{ $cita->Temperatura }}</td>
+                        <td style="border: none; border-right: 1px solid" class="bg-yellow text-bold text-center">(PA)</td>
+                        <td style="border: none; border-right: 1px solid">{{ $cita->Presion }}</td>
+                        <td style="border: none; border-right: 1px solid" class="bg-yellow text-bold text-center">(FR)</td>
+                        <td style="border: none; border-right: 1px solid">{{ $cita->FrecuenciaCardiaca }}</td>
+                        <td style="border: none; border-right: 1px solid" class="bg-yellow text-bold text-center">(FC)</td>
+                        <td style="border: none">{{ $cita->FrecuenciaRespiratoria }}</td>
                     </tr>
                     <tr>
                         <td colspan="9" style="border: none">
@@ -250,12 +250,12 @@
             <td colspan="14" style="height: 60px; vertical-align: top; padding:0">
                 <table class="tabla-simple">
                     <tr class="text-bold" style="padding: 0; margin:0">
-                        <td style="width: 33.33%;" class="td-borde">PROCEDIMIENTOS</td>
-                        <td style="width: 33.33%;" class="td-borde">PRUEBAS DE LABORATORIO</td>
-                        <td style="width: 33.33%;" class="td-borde">DIAGNÓSTICOS POR IMÁGENES</td>
+                        <td style="width: 33.33%; border:none; border-right: 1px solid;">PROCEDIMIENTOS</td>
+                        <td style="width: 33.33%; border:none; border-right: 1px solid;">PRUEBAS DE LABORATORIO</td>
+                        <td style="width: 33.33%; border:none">DIAGNÓSTICOS POR IMÁGENES</td>
                     </tr>
                     <tr>
-                        <td style="height: 60px">
+                        <td style="height: 60px; border:none; border-top: 1px solid; border-right: 1px solid">
                             @if ($procedimientos->count()>0)
                                 @foreach ($procedimientos as $pro)
                                     {{ $pro->Codigo}} {{ $pro->procedimiento->Nombre}}<br>
@@ -264,7 +264,7 @@
                                 <img src="{{ imgInline('build/img/refcon-no-content2.png') }}" height="100%" width="100%" alt="no-dx">
                             @endif
                         </td>
-                        <td>
+                        <td style="border:none; border-top: 1px solid; border-right: 1px solid">
                             @if ($laboratorio->count()>0)
                                 @foreach ($laboratorio as $lab)
                                     {{ $lab->Codigo}} {{ $lab->procedimiento->Nombre}}<br>
@@ -273,7 +273,7 @@
                                 <img src="{{ imgInline('build/img/refcon-no-content2.png') }}" height="100%" width="100%" alt="no-dx">
                             @endif
                         </td>
-                        <td>
+                        <td style="border:none; border-top: 1px solid">
                             @if ($imagenes->count()>0)
                                 @foreach ($imagenes as $imagen)
                                     {{ $imagen->Codigo}} {{ $imagen->procedimiento->Nombre}}<br>
@@ -324,7 +324,7 @@
         </tr>
         {{-- 4. DATOS DE LA CONTRAREFERENCIA --}}
         <tr>
-            <td colspan="16" class="bg-gray text-bold text-center">4. DATOS DE LA REFERENCIA</td>
+            <td colspan="16" class="bg-gray text-bold">4. DATOS DE LA REFERENCIA</td>
         </tr>
         {{-- MOTIVO... --}}
         <tr>
@@ -361,7 +361,7 @@
                     <span>GRAVE</span>
                 </label>
             </td>
-            <td colspan="2" class="bg-gray text-bold text-center">TIPO DE <br>TRANSPORTE</td>
+            <td colspan="1" class="bg-gray text-bold text-center">TIPO DE <br>TRANSPORTE</td>
             <td colspan="2" class="bg-gray text-bold">
                 <label>
                     <input type="checkbox" {{ in_array('T', $transportes) ? 'checked' : ''}} style="margin: 0 !important">
@@ -384,16 +384,16 @@
                 </label><br>
             </td>
             <td colspan="2" class="bg-gray text-bold text-center">CONDICIÓN DE LA <br>REFERENCIA</td>
-            <td colspan="6">
-                <ul>
-                    <li>FECHA EN QUE SERÁ ATENDIDO</li>
-                    <li>HORA EN QUE SERÁ ATENDIDO</li>
-                    <li>NOMBRE DE QUIÉN LO ATENDERÁ</li>
-                    <li>NOMBRE CON QUIÉN COORDINÓ</li>
-                    LA ATENCIÓN (ACEPTAR)</li>
-                    <li>NOMBRE QUIÉN SOORDINÓ LA REFERENCIA</li>
+            <td colspan="7">
+                
+                    <span class="margin:5px">FECHA EN QUE SERÁ ATENDIDO</span><br>
+                    <span>HORA EN QUE SERÁ ATENDIDO</span><br>
+                    <span>NOMBRE DE QUIÉN LO ATENDERÁ</span><br>
+                    <span>NOMBRE CON QUIÉN COORDINÓ<br>
+                    LA ATENCIÓN (ACEPTAR)</span><br>
+                    <span>NOMBRE QUIÉN SOORDINÓ LA REFERENCIA</span>
                     
-                <ul>
+                
             </td>
         </tr>
 

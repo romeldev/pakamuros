@@ -52,9 +52,9 @@
                 </div>
             </td>
             <td width="200px" style="text-align: right;">
-                <div class="numero">
-                    N° {{ $contrareferencia->Numero?? 'S/N' }}
-                </div>
+                <!--div class="numero">
+                    N° {{ $referencia->Numero?? 'S/N' }}
+                </div-->
             </td>
         </tr>
     </table>

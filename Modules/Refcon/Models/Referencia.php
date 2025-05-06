@@ -48,6 +48,15 @@ class Referencia extends Solicitud {
             ]);
     }
 
+    public function responsableTutor()
+    {
+        return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
+            ->where('Tipo', SolicitudResponsable::TIPO_TUTOR)
+            ->withDefault([
+                'Tipo' => SolicitudResponsable::TIPO_TUTOR,
+            ]);
+    }
+
     public function responsableAcompania()
     {
         return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
@@ -99,6 +108,7 @@ class Referencia extends Solicitud {
         $this->saveResponsable($request->ResponsableSolicitud,  $this->ResponsableSolicitud);
         $this->saveResponsable($request->ResponsableEstablecimiento, $this->ResponsableEstablecimiento);
         $this->saveResponsable($request->ResponsableAcompania, $this->ResponsableAcompania);
+        $this->saveResponsable($request->ResponsableTutor, $this->ResponsableTutor);
         $this->saveResponsableRegistro();
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveTratamientos($request->Tratamientos);
@@ -125,8 +135,9 @@ class Referencia extends Solicitud {
         $modelo->CodigoColegio = $data['CodigoColegio'];
         $modelo->CodigoSexo = $data['CodigoSexo'];
         $modelo->FechaNacimiento = $data['FechaNacimiento'];
+        $modelo->Celular = $data['Celular'] ?? null;
 
-        if($modelo->IdEmpleado) $modelo->save();
+        if($modelo->NroDocumento) $modelo->save();
 
     }
 
@@ -140,12 +151,12 @@ class Referencia extends Solicitud {
 
             "frecuencia_cardiaca"  =>  (string) $this->SolicitudCita->FrecuenciaCardiaca,
             "frecuencia_respiratoria" =>  (string) $this->SolicitudCita->FrecuenciaRespiratoria,
-            "peso" =>  (string) $this->SolicitudCita->Peso,
+            "peso" =>  number_format((float)$this->SolicitudCita->Peso, 2, '.', ''),
             "presion_arterial_diastolica" =>  (string) $this->SolicitudCita->PresionDiastolica,
             "presion_arterial_sistolica" =>  (string) $this->SolicitudCita->PresionSistolica,
             "resumeanamnesis" =>  (string) $this->SolicitudCita->ResumenAnamnesis,
             "resumeexfisico" =>  (string) $this->SolicitudCita->ResumenExamenFisico,
-            "talla" => (string) $this->SolicitudCita->Talla,
+            "talla" => number_format((float)$this->SolicitudCita->Talla, 2, '.', ''),
             "temperatura" => (string) $this->SolicitudCita->Temperatura,
         ];
 
@@ -211,7 +222,7 @@ class Referencia extends Solicitud {
             'idsexorefiere' => (string) $this->ResponsableSolicitud->CodigoSexo,
             'idtipodocref' => (string) $this->ResponsableSolicitud->CodigoDocumento,
             'nombperrefiere' => (string) $this->ResponsableSolicitud->Nombres,
-            'numdocref' => (string) $this->ResponsableSolicitud->NroDocumento,
+            'numdocref' => '08771800', //(string) $this->ResponsableSolicitud->NroDocumento,
         ];
         
         $data['persona_establecimiento'] = [
@@ -223,7 +234,7 @@ class Referencia extends Solicitud {
             'idsexo' => (string) $this->ResponsableEstablecimiento->CodigoSexo,
             'idtipodoc' => (string) $this->ResponsableEstablecimiento->CodigoDocumento,
             'nombper' => (string) $this->ResponsableEstablecimiento->Nombres,
-            'numdoc' => (string) $this->ResponsableEstablecimiento->NroDocumento,
+            'numdoc' => '08771800',//(string) $this->ResponsableEstablecimiento->NroDocumento,
         ];
         
         $data['personal_registra'] = [
@@ -233,7 +244,7 @@ class Referencia extends Solicitud {
             'idcolegio' => (string) $this->ResponsableRegistro->CodigoColegio,
             'idprofesion' => (string) $this->ResponsableRegistro->CodigoProfesion,
             'nombres' => (string) $this->ResponsableRegistro->Nombres,
-            'nroDocumento' => (string) $this->ResponsableRegistro->NroDocumento,
+            'nroDocumento' => '08771800', //(string) $this->ResponsableRegistro->NroDocumento,
             'sexo' => (string) $this->ResponsableRegistro->CodigoSexo,
             'tipoDocumento' => (string) $this->ResponsableRegistro->CodigoDocumento,
         ];
@@ -247,7 +258,7 @@ class Referencia extends Solicitud {
             'idsexoacomp' => (string) $this->ResponsableAcompania->CodigoSexo,
             'idtipodocacmop' => (string) $this->ResponsableAcompania->CodigoDocumento,
             'nombperacomp' => (string) $this->ResponsableAcompania->Nombres,
-            'numdocacomp' => (string) $this->ResponsableAcompania->NroDocumento,
+            'numdocacomp' => '08771800', //(string) $this->ResponsableAcompania->NroDocumento,
         ];
         
         $data['tratamiento'] = $this->SolicitudTratamientos->map(function($detalle){

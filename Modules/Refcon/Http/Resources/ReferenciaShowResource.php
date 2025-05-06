@@ -46,6 +46,7 @@ class ReferenciaShowResource extends JsonResource
             "ResponsableSolicitud" => new ResponsableSolicitudResource($this->ResponsableSolicitud),
             'ResponsableEstablecimiento' => new ResponsableSolicitudResource($this->ResponsableEstablecimiento),
             'ResponsableAcompania' => new ResponsableSolicitudResource($this->ResponsableAcompania),
+            'ResponsableTutor' => new ResponsableSolicitudResource($this->ResponsableTutor),
             "Paciente" => new SolicitudPacienteResource($this->SolicitudPaciente),
             "Diagnosticos" => SolicitudDiagnosticoResource::collection($this->SolicitudDiagnosticos),
             "Tratamientos" => SolicitudTratamientoResource::collection($this->SolicitudTratamientos),

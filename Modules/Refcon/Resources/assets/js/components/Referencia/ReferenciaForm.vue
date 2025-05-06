@@ -125,13 +125,13 @@
                 >
                     Guardar
                 </v-btn>
-                <v-btn color="primary"
+                <!--v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit(true)"
                     :loading="saving"
                 >
                     Guardar y Enviar
-                </v-btn>
+                </v-btn-->
                 <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
@@ -290,6 +290,17 @@ export default {
                     FechaNacimiento: null,
                     IdEmpleado: null,
                 },
+                ResponsableTutor: {
+                    CodigoDocumento: 1,
+                    NroDocumento: null,
+                    ApellidoPaterno: null,
+                    ApellidoMaterno: null,
+                    Nombres: null,
+                    IdSexo: null,
+                    FechaNacimiento: null,
+                    IdEmpleado: null,
+                    Celular: null,
+                },
                 ResponsableAcompania: {
                     CodigoDocumento: 1,
                     NroDocumento: null,
@@ -373,9 +384,9 @@ export default {
                 return hasAnyErrorDiagnosticos || hasAnyErrorTratamientos
             }
 
-            if(tab=='recomendaciones') {
+            if(tab=='anamnesis') {
                 const errors = this.form.errors.all()
-                const hasAnyError = Object.keys(errors).some( prop => prop.startsWith('Recomendaciones') )
+                const hasAnyError = Object.keys(errors).some( prop => prop.startsWith('Cita') )
                 return hasAnyError
             }
 
