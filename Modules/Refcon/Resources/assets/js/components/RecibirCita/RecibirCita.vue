@@ -39,8 +39,8 @@
                                 :label="`N° de referencia  ${form.NroReferenciaOrigen? '(ID: '+form.IdReferenciaOrigen+')': ''}`"
                                 v-model="form.NroReferenciaOrigen"
                                 hide-details="auto"
-                                :error="form.errors.has('NroReferenciaOrigen')"
-                                :error-messages="form.errors.get('NroReferenciaOrigen')"
+                                :error="form.errors.has('IdReferenciaOrigen')"
+                                :error-messages="form.errors.get('IdReferenciaOrigen')"
                             >
                                 <template #append>
                                     <v-icon v-if="!form.IdReferenciaOrigen" @click="openBuscarReferencia()">mdi-magnify</v-icon>
@@ -55,8 +55,8 @@
                             label="Consultorio"
                             v-model="form.IdServicio"
                             hide-details="auto"
-                            :error="form.errors.has('IdServicioIngreso')"
-                            :error-messages="form.errors.get('IdServicioIngreso')"
+                            :error="form.errors.has('IdServicio')"
+                            :error-messages="form.errors.get('IdServicio')"
                         ></v-autocomplete>
                     </v-col>
 
@@ -232,13 +232,13 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
         },
 
-        async getData(){
+        async onSubmit(){
             this.items = [];
             try {
-                this.loading = true
-                this.form.Pagina = this.page
-                this.form.Limite = this.paginate.porPagina
+                this.saving = true
                 const {data} = await this.form.post(`${this.apiResource}`)
+                console.log('=>>'+JSON.stringify(data))
+                
                 if(data.success){
                     this.items = data.data.datos
                     this.paginate = data.data?.paginate
@@ -250,7 +250,7 @@ export default {
             } catch (error) {
                 this.$toast('error', error)
             }finally{
-                this.loading = false
+                this.saving = false
             }
        },
 

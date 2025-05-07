@@ -79,6 +79,27 @@ class RefconServiceImpl
         
     }
 
+    public function recibirCita($data){
+
+        try {
+            $res = $this->refconService->recibirCita($data);
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'],
+                'data' => $res['datos'],
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        }
+
+    }
+
 	public function consultaReferencia($codEstab, $tipoDocumento, $nroDocumento, $pagina=1, $limite=10)
 	{   
         try {
