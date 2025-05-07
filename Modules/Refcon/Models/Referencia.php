@@ -298,7 +298,6 @@ class Referencia extends Solicitud {
     public function enviar()
     {
         $trama = $this->buildTrama();
-        //dd($trama);
         $servicio = new RefconServiceImpl();
         $data = $servicio->saveReferencia($trama);
 

@@ -108,4 +108,18 @@ class CommonController extends Controller
         });
         return response()->json(['data' => $data]);
     }
+
+    public function getMetaRecibirCitaForm()
+    {
+        $data['documentos'] = Documento::displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        $data['colegios'] = Colegio::displaySelect();
+        $data['profesiones'] = Profesion::with('Colegio')->get()->map(function($item){
+            return [
+                'value'  => $item->Codigo,
+                'text'  => $item->Descripcion,
+            ];
+        });
+        return response()->json(['data' => $data]);
+    }
 }

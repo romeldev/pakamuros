@@ -5,17 +5,18 @@ namespace Modules\Refcon\Http\Controllers;
 use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Establecimiento;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\ConsultaExterna\Http\Resources\AtencionReferenciaResource;
+use Modules\Refcon\Http\Requests\BandejaReferidoEnviadoRequest;
 use Modules\Refcon\Http\Requests\ReferenciaBuscarCuentaRequest;
 use Modules\Refcon\Http\Requests\ReferenciaRequest;
-use Modules\Refcon\Http\Resources\ConsultaReferenciaResource;
 use Modules\Refcon\Http\Resources\ReferenciaResource;
 use Modules\Refcon\Http\Resources\ReferenciaShowResource;
 use Modules\Refcon\Models\EstadoReferencia;
 use Modules\Refcon\Models\Referencia;
+use Modules\Refcon\Services\RefconServiceImpl;
 
 class ReferenciaController extends Controller
 {
@@ -205,7 +206,25 @@ class ReferenciaController extends Controller
         return new ReferenciaShowResource($referencia);
     }
 
-    public function consultaReferencia(Request $request)
+    public function bandejaEnviados(BandejaReferidoEnviadoRequest $request){
+
+        $data = [
+            'codUnicoOrigen' => $request->CodigoIpressOrigen,
+            'upsOrigen' => $request->CodigoUpsOrigen,
+            'fechaInicio' => Carbon::create($request->FechaInicio)->format('Ymd'),
+            'fechaFin' => Carbon::create($request->FechaFin)->format('Ymd'),
+            'limite' => $request->Limite,
+            'pagina' => $request->Pagina,
+
+        ];
+        $servicio = new RefconServiceImpl();
+
+        $res = $servicio->consultaBandejaReferidosEnviados($data);
+        return response()->json($res);
+
+    }
+
+    /*public function consultaReferencia(Request $request)
     {
         $servicioRefcon = new ServicioRefcon();
 
@@ -239,5 +258,5 @@ class ReferenciaController extends Controller
             }
             return response()->json($res);
         }
-    }
+    }*/
 }

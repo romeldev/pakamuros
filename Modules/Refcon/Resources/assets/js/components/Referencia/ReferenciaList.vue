@@ -11,6 +11,18 @@
             </v-btn>
 
             <v-spacer></v-spacer>
+            <v-btn small color="primary" rounded class="ml-3"
+                @click="$refs.RecibirCita.open()"
+            >
+                <v-icon left>mdi-calendar-clock-outline</v-icon>
+                Registra Cita
+            </v-btn>
+            <v-btn small color="primary" rounded class="ml-3"
+                @click="$refs.ReferidosEnviados.open()"
+            >
+                <v-icon left>mdi-inbox-arrow-up</v-icon>
+                Referidos Enviados
+            </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
@@ -164,11 +176,21 @@
                 </v-col>
             </v-row>
         </v-card-text>
+        <ReferidosEnviados ref="ReferidosEnviados" />
+        <RecibirCita ref="RecibirCita" />
     </v-card>
 </template>
 
 <script>
+import ReferidosEnviados from '../Bandeja/ReferidosEnviados.vue'
+import RecibirCita from '../RecibirCita/RecibirCita.vue'
+
 export default {
+    components:{
+        ReferidosEnviados,
+        RecibirCita
+    },
+
     data() {
         return {
             icon: 'mdi-table',

@@ -27,6 +27,8 @@ Route::prefix('refcon')->group(function() {
 
     // Route::get('/referencias/consulta/referencia', 'ReferenciaController@consultaReferencia');
 
+    //BANDEJAS
+    Route::post('/referencias/bandeja-enviados', 'ReferenciaController@bandejaEnviados');
 
     Route::get('/solicitud/{atencion}', 'ReferenciaController@solicitud');
 
