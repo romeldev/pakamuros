@@ -115,7 +115,7 @@ class RefconController extends Controller
 
     public function consultaReferencia(Request $request)
     {
-        $servicioRefcon = new ServicioRefcon();
+        //$servicioRefcon = new ServicioRefcon();
         $serviceRefconImpl = new RefconServiceImpl();
         
         if($request->TipoConsulta==='consultaReferenciaPaciente') {
@@ -144,7 +144,7 @@ class RefconController extends Controller
             return response()->json($res);
         }
 
-        if($request->TipoConsulta==='consultaReferencia') {
+        /*if($request->TipoConsulta==='consultaReferencia') {
 
             dd('aki');
             
@@ -160,6 +160,6 @@ class RefconController extends Controller
                 $res['data'] = ConsultaReferenciaResource::collection($data);
             }
             return response()->json($res);
-        }
+        }*/
     }
 }

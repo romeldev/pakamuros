@@ -243,10 +243,10 @@ class Contrareferencia extends Solicitud {
 
         // dd('para');
 
-        $numero =  $data['data']['nroContrareferencia'] ?? $data['nro_contrareferencia']?? $data['nroContrareferencia']?? null;
+        $numero =  $data['data']['nroreferencia'] ?? $data['data']['nroReferencia'] ?? $data['data']['nroContrareferencia'] ?? $data['nro_contrareferencia']?? $data['nroContrareferencia']?? null;
 
         if($numero){
-            $idRefcon = $data['data']['idReferencia'] ?? $data['idreferencia']?? $data['idReferencia']?? null;
+            $idRefcon = $data['data']['idreferencia'] ?? $data['data']['idReferencia'] ?? $data['idreferencia']?? $data['idReferencia']?? null;
             $this->IdRefcon = $idRefcon;
             $this->Numero = $numero;
             $this->ResEnvio = $data;

@@ -59,14 +59,14 @@ class RecetaQuirurgicoController extends Controller
 
                     $recetaDetalleUltima = RecetaDetalleUltima::create([
                         'idRecetaDetalleUlima' => $recetaDetalle->id,
-                        'DosisUnitaria' => array_sum($dosis['DosisUnitaria']),
+                        'DosisUnitaria' => array_sum($dosis['DosisUnitariaAnestesiologo']),
                         'IdReceta' => $detalle['IdReceta'],
                         'IdItem' => $dosis['IdItem'],
                         'FechaRegistro' => $request->Fecha,
                         'IdRecetaCabeceraUltima' => $recetaDetalle->id
                     ]);
 
-                    foreach ($dosis['DosisUnitaria'] as $key => $value) {
+                    foreach ($dosis['DosisUnitariaAnestesiologo'] as $key => $value) {
                         DetalleDosis::create([
                             'Dosis' => $value,
                             'IdItem' => $dosis['IdItem'],

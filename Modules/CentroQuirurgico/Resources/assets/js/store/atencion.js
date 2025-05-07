@@ -33,6 +33,8 @@ export default {
         reporteCirujano: null,
         reporteAnestesiologo: null,
         reporteEnfermeria: null,
+        estanciaActual: null,
+
     },
 
     getters: {
@@ -76,6 +78,9 @@ export default {
 
         SET_REPORTE_ANESTESIOLOGO: (state, value) => {
             state.reporteAnestesiologo = value
+        },
+        SET_ESTANCIA_ACTUAL: (state, value) => {
+            state.estanciaActual = value
         },
         SET_REPORTE_ENFERMERIA: (state, value) => {
             state.reporteEnfermeria = value
@@ -123,6 +128,8 @@ export default {
             state.recetasServ = value
             state.recetasServLoaded = true
         },
+   
+
 
         RESET_STATE: (state) => {
             state.IdAtencion = null
@@ -150,6 +157,9 @@ export default {
             state.recetasServ = [] // agregado
             state.recetasServLoaded = false // agregado
 
+            state.estanciaActual = null
+
+
         },
     },
 
@@ -162,6 +172,8 @@ export default {
             return new Promise((resolve, reject) => {
                 axios.get(`/cqx/atenciones/${IdAtencion}`)
                 .then( ({data}) => {
+                    // console.log('Datos de atencion recibidos:', data)
+                    // console.log(' Ejecutando fetchData con ID:', IdAtencion); //  esto
 
                     const atencion = data.data
 
@@ -179,8 +191,12 @@ export default {
                     // const datadiagnostico = atencion.diagnosticos[0].codigo;
                     delete atencion.evoluciones
 
-                    console.log('atencion==========>',atencion)
 
+
+                    const estanciaActual = atencion.EstanciaActual
+                    delete atencion.estanciaActual
+
+ 
                     const reporteCirujano = programacion.ReporteCirujano
                     delete programacion.ReporteCirujano
 
@@ -192,13 +208,16 @@ export default {
                     commit('SET_REPORTE_ANESTESIOLOGO', reporteAnestesiologo)
                     commit('SET_REPORTE_CIRUJANO', reporteCirujano)
                     commit('SET_REPORTE_ENFERMERIA', reporteEnfermeria)
-                    commit('SET_EVOLUCIONES', evoluciones)
+                   // commit('SET_EVOLUCIONES', evoluciones)
                     // commit('SET_EVOLUCIONES', data.Evoluciones) 
                     commit('SET_DIAGNOSTICOS', diagnosticos)
                     commit('SET_PROGRAMACION', programacion)
                   //  commit('SET_PROGRAMACION', programacion)
                     commit('SET_DATA', atencion)
                     commit('SET_RECETAS_FARM', RecetasFarm)
+                    commit('SET_ESTANCIA_ACTUAL', estanciaActual)
+                  //  console.log('Estancias recibidas:', evoluciones)
+                    commit('SET_EVOLUCIONES', evoluciones)
                     resolve(data.data)
                 }, error => {
                     console.error('Error fetching data', error.message)

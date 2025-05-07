@@ -141,7 +141,7 @@ export default {
 
     mounted() {
         this.getData()
-        console.log('66666--->')
+        
     },
     computed:{
         ...mapState({
@@ -173,7 +173,7 @@ export default {
         // },
         clickCrud(action='create', item=null, index=null){
             if(action=='create') {
-                console.log('aaa',item)
+              //  console.log('aaa',item)
                 item = [...this.items].filter(ne => ne.IdAtencion == this.IdAtencion).sort( (a, b) => b.IdNota - a.IdNota)[0] || { IdAtencion: this.IdAtencion , 
                     IdServicio: this.ServicioIngreso
                 }
@@ -214,7 +214,7 @@ export default {
             if (!fecha) {
                 return '';
             }
-            console.log("hola fecha");
+          //  console.log("hola fecha");
             return moment(fecha).format('DD/MM/YYYY HH:mm');
         },
 
@@ -226,8 +226,7 @@ export default {
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
 
                 }
-                console.log('IdAtencion:', this.IdAtencion);
-                console.log('IdEmerHosp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
+                 
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
                 this.itemsLoaded = true

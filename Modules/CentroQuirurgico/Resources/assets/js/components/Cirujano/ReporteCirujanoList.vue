@@ -3,10 +3,12 @@
         <v-card-title>
             <v-icon left color="refcon">{{ icon }}</v-icon>
             <b>{{ title }}</b>
+            <template v-if="controlestadoabierto === 0">
             <v-btn small icon color="primary" class="ml-1" @click="clickCrud()"
                 v-if="$canItem('Contrareferencias', 'Agregar')">
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
+        </template>
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
@@ -25,6 +27,7 @@
                                 </v-btn>
                             </template>
                             <v-list dense>
+                                <template v-if="item.Estado === 'Abierto'">
                                 <v-list-item @click="clickCrud('show', item, index)">
                                     <v-list-item-icon>
                                         <v-icon>mdi-eye</v-icon>
@@ -43,6 +46,7 @@
                                     </v-list-item-icon>
                                     <v-list-item-title>Reporte</v-list-item-title>
                                 </v-list-item>
+                            </template>
                                 <!-- <v-btn color="green" dark @click="goReport()" v-if="form.IdReporteCirujano">Documento</v-btn> -->
                                 <!-- <v-list-item @click="clickCrud('delete', item, index)">
                                     <v-list-item-icon>
@@ -64,26 +68,24 @@ import { mapState, mapGetters } from 'vuex'
 
 export default {
     props: {
-        atencion: { type: Object, default: () => { } },
-       // IdAtencion: { type: Number },
-        Atencion: { type: Object },
-        readMode: { type: Boolean, default: false },
-        IdCuenta: {
-            type: [String, Number],
-            required: true,
-        },
+        IdProgramacion: {
+            type: Number,
+            required: true
+        }
     },
     data() {
         return {
             icon: 'mdi-file-document-multiple',
-            title: 'REPORTE CIRUJÍA',
+            title: 'REPORTE CIRUGÍA',
             apiResource: '/cqx/reporte-cirujano',
             loading: false,
+            controlestadoabierto: null,
+            controlestadocerrado: null,
             headers: [
                 { text: 'ID', value: 'IdReporteCirujano' },
-                { text: 'Id Programacion', value: 'IdProgramacion' },
+                { text: 'Id Programación', value: 'IdProgramacion' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
-               // { text: 'Fecha Apertura', value: 'FechaApertura' },
+                { text: 'Estado', value: 'Estado' },
                 { text: '', value: 'actions' },
             ],
             form: new Form({
@@ -108,8 +110,11 @@ export default {
     },
 
     mounted() {
-        this.getMeta()
-        this.getData()
+        // this.getMeta()
+        // console.log(" Mounted hijo ReporteCirujanoList");
+        // console.log(" IdProgramacion:", this.IdProgramacion);
+        this.getData();
+       // this.getData()
     },
     computed: {
         ...mapState({
@@ -127,10 +132,10 @@ export default {
             }
         }),
     },
-    mounted() {
-    console.log("IdProgramacion actual:", this.IdProgramacion); // 👈 Verificar antes de llamar a getData()
-    this.getData();
-  },
+//     mounted() {
+//     console.log("IdProgramacion actual:", this.IdProgramacion); // 👈 Verificar antes de llamar a getData()
+//     this.getData();
+//   },
     methods: {
         goReport(item) {
             if (!item || !item.IdReporteCirujano) {
@@ -142,20 +147,47 @@ export default {
             window.open(url, '_blank');
         },
         clickCrud(action='create', item=null, index=null){
-            console.log("item",item)
+          //  console.log("item",item)
             this.$emit('click:crud', {action, item, index})
         },
+        // async getData() {
+        //   //  console.log("hola lista reporte")
+        //     try {
+        //         this.loading = true;
+        //         const { data } = await axios.get(this.apiResource, {
+        //             params: { IdProgramacion:this.IdProgramacion },
+        //         });
+        //         this.items = data.data.Cirujano || []; // 👈 Usa el array existente o uno vacío
+        //     } catch (error) {
+        //         console.error('Error cargando datos:', error);
+        //         this.$toast('error', error.message);
+        //     } finally {
+        //         this.loading = false;
+        //     }
+        // },
         async getData() {
+          //  console.log("hola lista reporte")
             try {
                 this.loading = true;
                 const { data } = await axios.get(this.apiResource, {
-                    params: { BuscarTexto: this.IdCuenta },
+                    params: { IdProgramacion:this.IdProgramacion },
+                });
+                this.items = data.data.Cirujano || []; 
+                let countAbierto = 0;
+                let countCerrado = 0;
+
+                // Iteramos sobre los items para contar los estados
+                this.items.forEach(item => {
+                    if (item.Estado && item.Estado.toLowerCase() === "abierto") {
+                        countAbierto++;
+                    } else if (item.Estado && item.Estado.toLowerCase() === "cerrado") {
+                        countCerrado++;
+                    }
                 });
 
-                console.log('Datos de Cirujano:', data.data.Cirujano); // Verifica los datos
-
-                // Asigna directamente el array Anestesiologo
-                this.items = data.data.Cirujano || []; // 👈 Usa el array existente o uno vacío
+                // Asignamos los valores de los contadores a las variables de control
+                this.controlestadoabierto = countAbierto;
+                this.controlestadocerrado = countCerrado;
             } catch (error) {
                 console.error('Error cargando datos:', error);
                 this.$toast('error', error.message);
@@ -165,7 +197,7 @@ export default {
         },
 
         updateItem({action, item}){
-            console.log("action",action)
+          //  console.log("action",action)
             if(action=='create'){
                 // this.items.unshift(item)
                 this.getData()
@@ -178,13 +210,14 @@ export default {
             }
         },
  
-        openForm(action='create', item=null, index=null) {
-            if(action=='create') {
+        openForm(action = 'create', item = null, index = null) {
+            if (action == 'create') {
                 item = {
-                    IdEvolucion: this.IdEvolucion
+                     
                 }
+                //console.log('itemlist',item)
             }
-            this.$emit('click:crud',{action, item, index})
+            this.$emit('click:crud', { action, item, index })
         },
     }
 }

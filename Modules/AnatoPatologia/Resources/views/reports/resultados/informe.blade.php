@@ -292,42 +292,64 @@
                 </tr>
                 @endif
                 
-                @if (($informe->informeCervico && $informe->informeCervico->detalleOrganismos->count() > 0) || ($informe->informeCervico && $informe->informeCervico->detallesCambiosCel->count() > 0))
-                    <tr>
-                        <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
-                            ORGANISMOS
-                        </th>
-                        <th style="text-align: center; vertical-align: middle; border: 1px solid black; padding: 5px; background-color: #f0f0f0;" height="25px">
-                            CAMBIOS CELULARES
-                        </th>
-                    </tr>    
+                @if ($informe->informeCervico && 
+                    ($informe->informeCervico->detalleOrganismos->count() > 0 || 
+                    $informe->informeCervico->detallesCambiosCel->count() > 0))
+                    
+                    {{-- Verificar si hay datos en ambas columnas --}}
                     @php
-                        // Obtener el número máximo de filas necesarias
+                        $showBothColumns = (
+                            $informe->informeCervico->detalleOrganismos->count() > 0 && 
+                            $informe->informeCervico->detallesCambiosCel->count() > 0
+                        );
+                    @endphp
+
+                    {{-- Cabecera de la tabla --}}
+                    <tr>
+                        @if ($showBothColumns)
+                            {{-- Caso 1: Ambos tienen datos --}}
+                            <th height="30px" style="width: 50%; text-align: center; border: 1px solid black; background-color: #f0f0f0;">ORGANISMOS</th>
+                            <th height="30px" style="width: 50%; text-align: center; border: 1px solid black; background-color: #f0f0f0;">CAMBIOS CELULARES</th>
+                        @else
+                            {{-- Caso 2 o 3: Solo una columna --}}
+                            <th colspan="2" height="30px" style="width: 100%; text-align: center; border: 1px solid black; background-color: #f0f0f0;">
+                                @if ($informe->informeCervico->detalleOrganismos->count() > 0)
+                                    ORGANISMOS
+                                @else
+                                    CAMBIOS CELULARES
+                                @endif
+                            </th>
+                        @endif
+                    </tr>
+
+                    {{-- Filas de datos --}}
+                    @php
                         $maxRows = max(
                             $informe->informeCervico->detalleOrganismos->count(),
                             $informe->informeCervico->detallesCambiosCel->count()
                         );
                     @endphp
-            
+
                     @for ($i = 0; $i < $maxRows; $i++)
                         <tr>
-                            <!-- Columna para Organismos -->
-                            <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                                @if (isset($informe->informeCervico->detalleOrganismos[$i]))
-                                    {{ $informe->informeCervico->detalleOrganismos[$i]->organismos->Descripcion }}
-                                @else
-                                    <!-- Si no hay datos, dejar vacío -->
-                                @endif
-                            </td>
-                
-                            <!-- Columna para Cambios Celulares -->
-                            <td style="text-align: center; vertical-align: middle; border: 1px solid black; padding-left: 5px" height="20px">
-                                @if (isset($informe->informeCervico->detallesCambiosCel[$i]))
-                                    {{ $informe->informeCervico->detallesCambiosCel[$i]->cambiosCelulares->Descripcion }}
-                                @else
-                                    <!-- Si no hay datos, dejar vacío -->
-                                @endif
-                            </td>
+                            @if ($showBothColumns)
+                                {{-- Caso 1: Ambos tienen datos --}}
+                                <td height="20px" style="width: 50%; vertical-align: middle; text-align: center; border: 1px solid black;">
+                                    {{ $informe->informeCervico->detalleOrganismos[$i]->organismos->Descripcion ?? '' }}
+                                </td>
+                                <td height="20px" style="width: 50%; vertical-align: middle; text-align: center; border: 1px solid black;">
+                                    {{ $informe->informeCervico->detallesCambiosCel[$i]->cambiosCelulares->Descripcion ?? '' }}
+                                </td>
+                            @else
+                                {{-- Caso 2 o 3: Solo una columna --}}
+                                <td height="20px" colspan="2" style="vertical-align: middle; width: 100%; text-align: center; border: 1px solid black;">
+                                    @if ($informe->informeCervico->detalleOrganismos->count() > 0)
+                                        {{ $informe->informeCervico->detalleOrganismos[$i]->organismos->Descripcion ?? '' }}
+                                    @else
+                                        {{ $informe->informeCervico->detallesCambiosCel[$i]->cambiosCelulares->Descripcion ?? '' }}
+                                    @endif
+                                </td>
+                            @endif
                         </tr>
                     @endfor
                 @endif

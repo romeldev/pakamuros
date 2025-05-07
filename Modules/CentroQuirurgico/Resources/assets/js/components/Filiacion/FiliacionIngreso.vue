@@ -1,17 +1,17 @@
 <template>
     <v-card outlined>
-        <v-simple-table dense>
+        <v-simple-table dense  class="theme--light.v-data-table">
             <template v-slot:default>
                 <thead>
                     <tr>
-                        <th class="text-center" colspan="2">
+                        <th class="text-center" style="background-color: #115884; color: white !important;" colspan="2">
                             {{ title }}
                         </th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="100">Cuenta</th>
+                        <th width="100">N° Cuenta</th>
                         <td>
                             {{ atencion.IdCuenta }}
                             <v-chip class="ml-3" x-small dark
@@ -32,22 +32,22 @@
                     </tr>
 
                     <tr>
-                        <th>Servicio</th>
-                        <td>{{ atencion.ServicioIngreso }}</td>
+                        <th>Consultorio</th>
+                        <td>{{ atencion.EstanciaIngreso }}</td> 
                     </tr>
 
                     <tr>
-                        <th>Fecha</th>
+                        <th>Fecha Ingreso</th>
                         <td>{{ atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm a') }}</td>
                     </tr>
 
                     <tr>
-                        <th>Médico</th>
+                        <th>P. de la salud</th>
                         <td>{{ atencion.MedicoIngreso }}</td>
                     </tr>
 
                     <tr>
-                        <th>DX Ingreso</th>
+                        <th>Diagnósticos</th>
                         <td>
                             <ul style="padding-left: 0px; margin-bottom: 0; list-style-type: none;">
                                 <li v-for="(diagnostico, key) in diagnosticosIngreso" :key="key">
@@ -57,6 +57,10 @@
                         </td>
                     </tr>
                     <tr>
+                        <th>Motivo Emergencia</th>
+                        <td></td>
+                    </tr>
+                    <!-- <tr>
                         <th>DX Egreso</th>
                         <td>
                             <ul style="padding-left: 0px; margin-bottom: 0; list-style-type: none;">
@@ -65,16 +69,16 @@
                                 </li>
                             </ul>
                         </td>
-                    </tr>
+                    </tr> -->
 
-                    <tr>
+                    <!-- <tr>
                         <th>Cond.Estab</th>
                         <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlEstab)?.text }}</td>
                     </tr>
                     <tr>
                         <th>Cond.Servicio</th>
                         <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlServicio)?.text }}</td>
-                    </tr>
+                    </tr> -->
 
                 </tbody>
             </template>
@@ -93,7 +97,7 @@ export default {
 
     data() {
         return {
-            title: 'I.- INGRESO',
+            title: 'I.- INFORMACIÓN - INGRESO',
 
             countdown: '',
         }
@@ -150,6 +154,25 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+.theme--light.v-data-table .v-data-table__wrapper th {
+    background: #fff; /* Color de  124A71 fondo oscuro */
+    color: rgb(15, 14, 14) !important;
+}
+
+/* Estilo para el cuerpo de la tabla (por defecto) */
+.custom-table tbody td {
+    background: #ffffff; /* Fondo de las celdas del cuerpo */
+    color: #333333; /* Color del texto de las celdas */
+}
+
+/* Opcional: fondo alternativo para filas pares e impares */
+.custom-table tbody tr:nth-child(even) {
+    background: #f9f9f9; /* Fondo alternativo para las filas pares */
+}
+
+.custom-table tbody tr:nth-child(odd) {
+    background: #ffffff; /* Fondo alternativo para las filas impares */
+}
 
 </style>

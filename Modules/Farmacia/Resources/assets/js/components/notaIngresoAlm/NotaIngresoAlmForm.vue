@@ -157,7 +157,7 @@
                                         @click="changeForaneo()" :readonly="readonly">
                                         <v-icon>
                                             {{ form.Foraneo ? 'mdi-checkbox-marked-outline' :
-        'mdi-checkbox-blank-outline' }}
+                                                'mdi-checkbox-blank-outline' }}
                                         </v-icon>
                                         Paciente Foráneo
                                     </v-btn>
@@ -270,6 +270,19 @@
                             </v-select>
                         </template>
 
+                        <template #RegistroSanitario="{ item }">
+                            <v-text-field dense hide-details="auto" :background-color="detailsColor"
+                                v-model="item.RegistroSanitario" @keyup.enter="searchRegistro(item)"
+                                :readonly="disableDetails || readonly">
+                                <template #append v-if="item.FindRegSanitario">
+                                    <v-btn icon @click="item.FindRegSanitario ? $refs.json.open(item.Payload) : null"
+                                        color="primary">
+                                        <v-icon color="primary">mdi-information-variant-circle-outline</v-icon>
+                                    </v-btn>
+                                </template>
+                            </v-text-field>
+                        </template>
+
                         <template #Lote="{ item }">
                             <v-text-field dense hide-details="auto" class="rm-inputline"
                                 :background-color="detailsColor" v-model="item.Lote"
@@ -281,13 +294,6 @@
                             <v-text-field dense hide-details="auto" class="rm-inputline"
                                 :background-color="detailsColor" v-model="item.FechaVencimiento"
                                 :readonly="disableDetails || readonly" type="date">
-                            </v-text-field>
-                        </template>
-
-                        <template #RegistroSanitario="{ item }">
-                            <v-text-field dense hide-details="auto" class="rm-inputline"
-                                :background-color="detailsColor" v-model="item.RegistroSanitario"
-                                :readonly="disableDetails || readonly">
                             </v-text-field>
                         </template>
 
@@ -312,6 +318,7 @@
                     </CSlimDataTable>
                 </v-col>
                 <OrdenCompraDetails ref="ordenCompraDetails" />
+                <JsonMsgDialog ref="json" title="DETALLE DE REGISTRO SANITARIO" />
             </v-row>
         </template>
         <template #prepend.actions>
@@ -414,9 +421,9 @@ export default {
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
                 { text: "Nombre Producto", value: "Nombre", sortable: true },
                 { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
-                { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
-                { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
                 { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "10rem" },
+                { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
+                { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
                 { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
                 { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
                 { text: "Precio", value: "Precio", sortable: false, "width": "5rem" },
@@ -859,12 +866,9 @@ export default {
             if (this.isNull(this.form.DocumentoOrigenNumero, true)) return;
             try {
                 this.form.busy = true;
-                let params = {
-                    service: 'findOrdenCompraItems',
-                    params: {
-                        NroOrden: this.form.DocumentoOrigenNumero,
-                    }
-                }
+                let params = {};
+                params.service = "findOrdenCompraItems";
+                params.params = { NroOrden: this.form.DocumentoOrigenNumero };
                 let { data } = await this.fetchCommon(params);
                 let res = await this.$refs.ordenCompraDetails.open(data);
                 this.form.Detalles = [];
@@ -874,7 +878,7 @@ export default {
                         const element = data[index];
                         let insumo = element.Bien.InsumoFarm;
                         let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(insumo.IdTipoSalidaBienInsumo, insumo.Nombre);
-                        this.form.Detalles.push({
+                        let temp = {
                             IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                             Nombre: insumo.Nombre,
                             Codigo: insumo.Codigo,
@@ -882,7 +886,18 @@ export default {
                             Precio: element.PrecUnitMoneda,
                             Cantidad: element.CantRecibida,
                             Total: element.PrecTotalMoneda,
-                        })
+                            FindRegSanitario: false,
+                        };
+                        if (element.MovAlmacenDetalle.Parts.length == 1) {
+                            let reg = element.MovAlmacenDetalle.Parts[0];
+                            temp.RegistroSanitario = reg.RS ?? null;
+                            temp.FechaVencimiento = reg.FV ? Moment(reg.FV, 'DD/MM/YYYY').format('YYYY-MM-DD') : null;
+                            temp.Lote = reg.Lote ?? null;
+                            if (temp.RegistroSanitario) {
+                                this.searchRegistro(temp);
+                            }
+                        }
+                        this.form.Detalles.push(temp)
                     }
                 }
             } catch (error) {
@@ -891,6 +906,41 @@ export default {
                 this.form.busy = false;
             }
         },
+        async searchRegistro(item) {
+            try {
+                let params = {};
+                params.service = "findOrFetch";
+                params.params = { RegistroSanitario: item.RegistroSanitario };
+                let { data } = await this.$fetchCommon('/farmacia/common', params);
+                // item.FechaVencimiento = data.FechaVencimiento;
+                item.FindRegSanitario = true;
+                item.Payload = data;
+                // this.$refs.json.open(item.Payload);
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        // async searchRegistro(item) {
+        //     try {
+        //         this.form.busy = true;
+        //         let resp = await fetch(`${this.meta.urlSrv}/scraper/digemid/find/${item.RegistroSanitario}`);
+        //         let data = await resp.json()
+        //         console.log(data);
+        //         if (data.length > 0) {
+        //             let temp = data[0];
+        //             item.FechaVencimiento = temp.expires_at;
+        //             item.Payload = temp.payload;
+        //             item.FindRegSanitario = true;
+        //             this.$refs.json.open(item.Payload);
+        //         }
+        //     } catch (error) {
+        //         this.$toast2('error', error);
+        //     } finally {
+        //         this.form.busy = false;
+        //     }
+        // },
         detailError(idx) {
             return this.form.errors.get(`Detalles.${idx}.Cantidad`)
                 || this.form.errors.get(`Detalles.${idx}.IdProducto`)

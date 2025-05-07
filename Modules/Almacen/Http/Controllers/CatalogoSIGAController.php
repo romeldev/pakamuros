@@ -12,7 +12,7 @@ use Modules\Almacen\Models\SIGA\FamiliaBien;
 use Modules\Almacen\Models\SIGA\GrupoBien;
 use Modules\Almacen\Models\SIGA\KardexAlmacen;
 use Modules\Almacen\Models\SIGA\KardexInventario;
-use Modules\Almacen\Models\SIGA\MovimientoAlmacen;
+use Modules\Almacen\Models\SIGA\MovAlmacen;
 
 class CatalogoSIGAController extends Controller
 {
@@ -111,7 +111,7 @@ class CatalogoSIGAController extends Controller
     }
     public function test()
     {
-        $mov = MovimientoAlmacen::with('almacen')->take(2)->get()->toArray();
+        $mov = MovAlmacen::with('almacen')->take(2)->get()->toArray();
         $kard = KardexAlmacen::with('almacen', 'bien')->take(2)->get()->toArray();
         $kard_invt = KardexInventario::take(2)->get()->toArray();
         $kard_invt = KardexInventario::take(2)->get()->toArray();
