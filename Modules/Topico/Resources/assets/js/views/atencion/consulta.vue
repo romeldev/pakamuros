@@ -2,7 +2,7 @@
     <div>
         <Consulta
             :atencion="atencion"
-            :readonly="!ateCeEditable"
+            :readonly="!ateTopicoEditable"
             :IdAtencion="atencion.IdAtencion"
         />
     </div>

@@ -22,7 +22,7 @@
                     </v-col>
 
                     <!-- IdDiagnostico -->
-                    <v-col cols="12" sm="6">
+                    <!-- <v-col cols="12" sm="6">
                         <v-select dense outlined item-value="IdDiagnostico"
                             :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" :items="diagnosticos" label="Diagnóstico"
                             v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
@@ -30,10 +30,18 @@
                             @change="selectDx(diagnosticos, $event)"
                             :readonly="readonly" :clearable="clearable">
                         </v-select>
+                    </v-col> -->
+                    <v-col cols="12" sm="12">
+                        <v-select dense outlined :items="diagnosticosList" label="Diagnóstico" item-text="text"
+                            item-value="value"
+                            v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
+                            :error-messages="form.errors.get('IdDiagnostico')"
+                            :readonly="readonly" :clearable="clearable">
+                        </v-select>
                     </v-col>
 
                     <!-- tipo diagnostico -->
-                    <v-col cols="12" v-if="HisProgramas" sm="2">
+                    <v-col cols="12" v-if="HisProgramas" sm="4">
                         <v-select dense outlined 
                             :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
                             label="Tipo"
@@ -46,7 +54,7 @@
                     </v-col>
 
                     <!-- CantidadSolicitada -->
-                    <v-col cols="12" :sm="HisProgramas ? 2 : 3">
+                    <v-col cols="12" :sm="HisProgramas ? 4 : 4">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
@@ -55,7 +63,7 @@
                     </v-col>
 
                     <!-- CantidadEjecutada -->
-                    <v-col cols="12" :sm="HisProgramas ? 2 : 3">
+                    <v-col cols="12" :sm="HisProgramas ? 4 : 4">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"
@@ -105,6 +113,7 @@ export default {
     props: {
         IdTipoFinanciamiento: { type: Number },
         IdPuntoCarga: { type: Number },
+        IdAtencion: { type: Number },
         diagnosticos: { type: Array, default: () => [] },
         IdClasificacionDx: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
@@ -123,6 +132,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            diagnosticosList: [],
 
             form: new Form({
                 IdTopicoProcedimiento: null,
@@ -147,13 +157,14 @@ export default {
 
             action: null,
             meta: {
-                hisLab: []
+                hisLab: [],
             }
         }
     },
 
     created(){
         this.getMeta()
+        this.getDx()
     },
 
     computed: {
@@ -231,6 +242,23 @@ export default {
                 const params = {service: "getMetaLabList"};
                 const { data } = await this.form.get("/externa/common", { params });
                 this.meta = data;
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                //this.loadingMeta = false;
+            }
+        },
+        async getDx() {
+            try {
+                const params = {service: "getMetaDiagnosticosList", IdAtencion: this.IdAtencion,};
+                const { data } = await this.form.get("/topico/common", { params });
+                    if (data.success && data.data?.diagnosticosList) {
+                        // Asignar directamente el array a items del select
+                        this.diagnosticosList = data.data.diagnosticosList;
+                    } else {
+                        this.$toast('error', 'No se encontraron diagnósticos');
+                        this.diagnosticosList = [];
+                    }
             } catch (error) {
                 this.$toast("error", error.message);
             } finally {

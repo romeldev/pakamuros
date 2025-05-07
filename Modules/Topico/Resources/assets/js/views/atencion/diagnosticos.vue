@@ -1,15 +1,30 @@
 <template>
     <div>
         <!-- Editable {{  ateCeEditable  }} -->
-        <Diagnosticos
-            :readonly="!ateCeEditable"
-            :IdAtencion="atencion.IdAtencion"
-            :IdClasificacionDx="1"
-            :items="diagnosticos"
-            :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
-            :OtrasActividades="OtrasActividades"
-            :HisProgramas="atencion.HisProgramas"
-        />
+        <v-row>
+            <v-col cols="12" sm="6">
+                <Recetas
+                    :readonly="!ateTopicoEditable"
+                    :IdAtencion="atencion.IdAtencion"
+                    :IdClasificacionDx="1"
+                    :items="diagnosticos"
+                    :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
+                    :OtrasActividades="OtrasActividades"
+                    :HisProgramas="atencion.HisProgramas"
+                />
+            </v-col>
+            <v-col cols="12" sm="6">
+                <Diagnosticos
+                    :readonly="!ateTopicoEditable"
+                    :IdAtencion="atencion.IdAtencion"
+                    :IdClasificacionDx="1"
+                    :items="diagnosticos"
+                    :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
+                    :OtrasActividades="OtrasActividades"
+                    :HisProgramas="atencion.HisProgramas"
+                />
+            </v-col>
+        </v-row>
     </div>
 </template>
 
@@ -17,10 +32,12 @@
 
 import { mapState } from 'vuex'
 import Diagnosticos from '../../components/Diagnostico/Index.vue'
+import Recetas from '../../components/Diagnostico/RecetasList.vue'
 
 export default {
     components: {
         Diagnosticos,
+        Recetas
     },
 
     computed: {

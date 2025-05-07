@@ -67,6 +67,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
+use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
 
 class Atencion extends ModelSIGH
@@ -621,6 +622,10 @@ class Atencion extends ModelSIGH
     public function atencionDiagnosticos(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
+    }
+    public function atencionDiagnosticosTopico(): HasMany
+    {
+        return $this->hasMany(DiagnosticoTopico::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function admisionDiagnosticos(): HasMany

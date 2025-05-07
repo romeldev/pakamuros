@@ -32,7 +32,8 @@ Route::prefix('topico')->group(function() {
         'diagnostico-topico' => 'topicodiagnostico'
     ]);
     Route::put('diagnostico-topico/{topicodiagnostico}/sub-clasificacion', 'DiagnosticoTopicoController@updateSubClasificacion');
-
+    Route::get('receta-topico', 'DiagnosticoTopicoController@buscarReceta');
+    Route::post('diagnostico-guardar', 'DiagnosticoTopicoController@store');
 
     Route::patch('atenciones/{atencion}/consulta', 'AtencionTopicoController@saveConsulta');
     Route::get('atenciones/{atencion}/consulta', 'AtencionTopicoController@getConsulta');

@@ -21,9 +21,6 @@ class DiagnosticoTopicoResource extends JsonResource
             'IdDiagnostico' => $this->IdDiagnostico,
             'IdSubClasificacionDx' => (int) $this->IdSubclasificacionDx,
 
-            'IdDiagnosticoOrden' => $this->IdDiagnosticoOrden,
-            'IdSubClasificacionDxOrden' => (int) $this->IdSubclasificacionDxOrden,
-
             'labConfHIS' => $this->labConfHIS,
 
             'IdHisLab' => $this->IdHisLab,

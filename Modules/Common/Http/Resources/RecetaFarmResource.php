@@ -44,6 +44,9 @@ class RecetaFarmResource extends JsonResource
                     'Frecuencia' => $detalle->FrecuenciaModel->Descripcion,
                     'Observaciones' => $detalle->observaciones,
                     'IdDiagnostico' => $detalle->idDiagnostico,
+                    //new
+                    'Dx' => $detalle->diagnostico->CodigoCIE10,
+                    'NombreDx' => $detalle->diagnostico->Descripcion,
 
                     'IdVia' => $detalle->IdViaAdministracion,
                     'Via'   => $detalle->Via->Descripcion,

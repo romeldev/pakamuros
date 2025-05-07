@@ -19,7 +19,7 @@ class CreateTopicoProcedimientosTable extends Migration
             $table->unsignedBigInteger('IdAtencion');
             $table->unsignedBigInteger('IdProducto');
             $table->unsignedBigInteger('IdDiagnostico');
-            $table->unsignedBigInteger('IdSubclasificacionDx');
+            $table->unsignedBigInteger('IdSubclasificacionDx')->nullable();;
 
             $table->integer('CantidadEjecutada');
             $table->integer('CantidadSolicitada');

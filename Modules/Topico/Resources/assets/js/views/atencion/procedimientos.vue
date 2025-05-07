@@ -2,7 +2,7 @@
     <v-row>
         <v-col cols="12">
             <Procedimientos
-                :readonly="!ateCeEditable"
+                :readonly="!ateTopicoEditable"
                 :IdAtencion="atencion.IdAtencion"
                 :diagnosticos="diagnosticos"
                 :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"

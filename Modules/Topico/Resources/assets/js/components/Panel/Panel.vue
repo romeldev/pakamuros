@@ -77,8 +77,9 @@ export default {
             // { text: 'ECOCARDIOGRAMA', path: 'topico.atencion.ecocardiograma', icon: 'mdi-file-document-arrow-right' },
             { text: 'Filiación', path: 'topico.atencion.filiacion', icon: 'mdi-account-file-text' },
             { text: 'Consulta', path: 'topico.atencion.consulta', icon: 'mdi-file-sign' },
-            { text: 'Procedimientos', path: 'topico.atencion.procedimientos', icon: 'mdi-tools' },
             { text: 'Diagnósticos', path: 'topico.atencion.diagnosticos', icon: 'mdi-loupe' },
+            { text: 'Procedimientos', path: 'topico.atencion.procedimientos', icon: 'mdi-tools' },
+            
             { text: 'Egreso', path: 'topico.atencion.egreso', icon: 'mdi-door-open' },
         ],
     }),

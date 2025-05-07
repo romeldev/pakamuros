@@ -2,9 +2,15 @@
 
 namespace Modules\Topico\Http\Controllers;
 
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\RecetaServ;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\Common\Http\Resources\RecetaFarmResource;
+use Modules\Common\Http\Resources\RecetaServResource;
+use Modules\Emergencia\Http\Resources\RecetaResource;
 use Modules\Topico\Http\Requests\DiagnosticoTopicoRequest;
 use Modules\Topico\Http\Resources\DiagnosticoTopicoResource;
 use Modules\Topico\Models\DiagnosticoTopico;
@@ -77,5 +83,39 @@ class DiagnosticoTopicoController extends Controller
             'IdSubclasificacionDx' => $request->IdSubClasificacionDx
         ]);
         return new DiagnosticoTopicoResource($topicodiagnostico);
+    }
+
+    public function buscarReceta(Request $request){
+
+        $numeroReceta = $request->input('IdReceta');
+    
+        // Buscar en ambos modelos
+        $recetaFarm = RecetaFarm::where('idReceta', $numeroReceta)->get();
+        $recetaServ = RecetaServ::where('idReceta', $numeroReceta)->get();
+
+        // Combinar resultados
+        $resultadosCombinados = $recetaFarm->merge($recetaServ);
+
+        if ($resultadosCombinados->isEmpty()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No se encontraron recetas con ese número',
+                'data' => null
+            ], 404);
+        }
+
+        // Transformar según el tipo de receta
+        $recetasTransformadas = $resultadosCombinados->map(function ($receta) {
+            if ($receta instanceof RecetaFarm) {
+                return new RecetaFarmResource($receta);
+            } else {
+                return new RecetaServResource($receta);
+            }
+        });
+
+        return response()->json([
+            'success' => true,
+            'data' => $recetasTransformadas
+        ]);
     }
 }

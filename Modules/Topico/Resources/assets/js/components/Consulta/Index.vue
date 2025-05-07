@@ -35,6 +35,7 @@ export default {
     props: {
         readonly: { type: Boolean },
         atencion: { type: Object },
+        IdAtencion: {type: Number}
     },
 
     data() {
@@ -80,7 +81,7 @@ export default {
                 console.log("Data real:", data);
 
                 this.form.IdMotivo = data.IdMotivo;
-                this.form.IdAtencion = data.IdAtencion;
+                this.form.IdAtencion = data.atencion.IdAtencion;
                 this.form.Motivo = data.Motivo;
 
                 console.log("Motivo cargado:", this.form.Motivo);

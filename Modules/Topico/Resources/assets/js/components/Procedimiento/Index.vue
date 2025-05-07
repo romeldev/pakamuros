@@ -9,6 +9,7 @@
             :IdClasificacionDx="IdClasificacionDx"
             :SubClasificacionesDx="SubClasificacionesDx"
             :HisProgramas="HisProgramas"
+            :IdAtencion="IdAtencion"
             class="pa-3"
         />
         <ResourceList ref="resourceList"

@@ -3,7 +3,7 @@
         <!-- DestinoAtencion -->
         <v-col cols="12" sm="12" md="12">
             <DestinoAtencion
-                :readonly="!this.ateCeEditable"
+                :readonly="!this.ateTopicoEditable"
                 :Atencion="atencion"
                 :Egreso="egreso"
                 @submited="handleDestinoAtencion"

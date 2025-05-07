@@ -113,6 +113,7 @@
 </template>
 
 <script>
+import { EventBus } from '../../Eventos/eventBus.js';
 export default {
     props: {
         readonly: { type: Boolean },
@@ -171,16 +172,16 @@ export default {
 
         headers() {
             const headers = [
-                { text: 'Código CIE10', value: 'Codigo', align: 'center', width: 120 },
-                { text: 'Código SIS', value: 'CodigoSis', align: 'center', width: 100 },
+                { text: 'Código CIE10', value: 'Codigo', align: 'center', width: 110 },
+                { text: 'Código SIS', value: 'CodigoSis', align: 'center', width: 95 },
                 { text: 'Descripción', value: 'Diagnostico' },
-                { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
+                { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 95, align: 'center' },
             ];
             if (this.HisProgramas) {
                 headers.push(
-                    { text: 'Lab 1', value: 'HisLab', width: 80, align: 'center' },
-                    { text: 'Lab 2', value: 'HisLab2', width: 80, align: 'center' },
-                    { text: 'Lab 3', value: 'HisLab3', width: 80, align: 'center' }
+                    { text: 'Lab 1', value: 'HisLab', width: 65, align: 'center' },
+                    { text: 'Lab 2', value: 'HisLab2', width: 65, align: 'center' },
+                    { text: 'Lab 3', value: 'HisLab3', width: 65, align: 'center' }
                 );
             }
             headers.push(
@@ -193,6 +194,10 @@ export default {
     mounted() {
         this.getData();
     },
+    created() {
+        // Escuchar el evento 'solicitud-procesada' de Solicitudes a Procesamientos
+        EventBus.$on('diagnostico-guardado', this.actualizarVista);
+    },
 
     methods: {
         clickCrud(action='create', item=null) {
@@ -203,7 +208,9 @@ export default {
             }
             this.$emit('click:crud', {action, item})
         },
-
+        actualizarVista() {
+            this.getData(); // Actualizar la vista
+        },
         async getData() {
             try {
                 this.loading = true
@@ -253,6 +260,10 @@ export default {
                 this.updating.splice(this.updating.indexOf(item.IdTopicoDiagnostico), 1)
             }
         }
+    },
+    beforeDestroy() {
+        // Limpiar el listener cuando el componente se destruye
+        EventBus.$off('diagnostico-guardado', this.actualizarVista);
     }
 }
 </script>
