@@ -499,6 +499,7 @@ class CommonController extends Controller
         $meta['config'] = [
             '282' => Parametro::findKey('FARMACIA.ES_CS'),
         ];
+        $meta['urlSrv'] = config('printserver.url');
         return response()->json($meta);
     }
 
@@ -1054,5 +1055,19 @@ class CommonController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
 
         return CatalogoPaqueteMedicamentoResource::collection($data);
+    }
+
+    private function findOrFetch(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'RegistroSanitario' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $registroSanitario = $request->RegistroSanitario;
+        $value = \Modules\Farmacia\Models\RegistroSanitario::findOrFetch($registroSanitario);
+        if (empty($value)) {
+            throw new \Exception("No se encontraron datos en la busqueda", 1);
+        }
+        return response()->json($value);
     }
 }

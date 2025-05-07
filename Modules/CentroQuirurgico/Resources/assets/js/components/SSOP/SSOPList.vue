@@ -6,13 +6,7 @@
                 @click:clean="clearForm()" filter clearable crud @click:crud="$emit('click:crud', $event)">
                 <template #body.append>
 
-                    <!--v-col cols="12" md="2">
-                        <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
-                            clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                            @click:append="$refs.mdlPacienteRef.openModal()" @click:clear="clearPaciente"
-                            v-on:keyup.enter="$refs.mdlPacienteRef.openModal()">
-                        </v-text-field>
-                    </v-col-->
+
                     <v-col cols="12" md="4">
                         <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
                             v-model="filters.BuscarTexto" hide-details="auto" @keyup.enter="getData()">
@@ -36,10 +30,11 @@
                             v-model="filters.srv_origen_id" label="Consultorio Origen">
                         </v-autocomplete>
                     </v-col>
-            
+
                     <v-col cols="12" md="2">
-                        <v-autocomplete hide-details dense outlined v-model="filters.emergencia" :items="tipo" label="Tipo de Solicitud"
-                            item-text="tipoSolicitud" item-value="tipoSolicitud" clearable></v-autocomplete>
+                        <v-autocomplete hide-details dense outlined v-model="filters.emergencia" :items="tipo"
+                            label="Tipo de Solicitud" item-text="tipoSolicitud" item-value="tipoSolicitud"
+                            clearable></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio Qx" type="date" v-model="filters.fechaInicio" hide-details
@@ -143,7 +138,8 @@
                                     GENERAR CONSENTIMIENTO
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="barItem('SalaOp', 'Eliminar') && !item.Firma?.IdDoc"
+                            <!-- <v-list-item v-if="barItem('SalaOp', 'Eliminar') && !item.Firma?.IdDoc" -->
+                                <v-list-item    v-if="barItem('SalaOp', 'Eliminar') && !item.Firma?.IdDoc && item.EstadoProgramacion !== 1"
                                 @click="$emit('click:crud', { action: 'delete', item: item })">
                                 <v-list-item-title class="error--text">
                                     <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>
@@ -166,6 +162,22 @@
                                 <v-list-item-title class="error--text">
                                     <v-icon left x-small color="error">mdi-block-helper</v-icon>
                                     DENEGAR SOP
+                                </v-list-item-title>
+                            </v-list-item>
+
+                            <!-- <v-list-item
+                                v-if="abrir(item) "
+                                @click="$emit('click:crud', { action: 'check-form', item: item })">
+                                <v-list-item-title class="error--text">
+                                    <v-icon left x-small color="error">mdi-block-helper</v-icon>
+                                    CHECK LIST
+                                </v-list-item-title>
+                            </v-list-item> -->
+                            <v-list-item v-if="abrir(item)"
+                                @click="$emit('click:crud', { action: 'check-form', item: item })">
+                                <v-list-item-title>
+                                    <v-icon left x-small color="primary">mdi-format-list-checks</v-icon>
+                                    CHECK LIST
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -233,7 +245,7 @@ export default {
         ...mapState({
             medicos: (state) => state.repo.maestras.medicos,
             servicios: (state) => state.repo.maestras.servicios,
-            tipo: (state) => state.repo.maestras.tipo,
+           // tipo: (state) => state.repo.maestras.tipo,
         }),
         ...mapGetters({
             userId: "GET_USER_ID"

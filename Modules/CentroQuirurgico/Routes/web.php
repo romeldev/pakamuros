@@ -56,6 +56,8 @@ Route::prefix('cqx')->group(function () {
     Route::get('/programaciones/buscar/cuentas', [ProgramacionController::class, 'buscarCuentas']);
     Route::get('/programaciones/buscar/solicitudes-sop', [ProgramacionController::class, 'buscarSolicitudesSop']);
     Route::get('/programaciones/generar/reporte', [ProgramacionController::class, 'generarReporte']);
+    Route::get('/programaciones/buscar/hospitalizaciones/{idAtencion}', [ProgramacionController::class, 'buscarCuentaHospitalizacion']);
+    Route::get('/programaciones/buscar/cuentasCE/{idAtencion}', [ProgramacionController::class, 'buscarCuentaCE']);
 
 
     // Route::post('detener-duplicacion/{id}', 'SignoVitalController@detenerDuplicacion');
@@ -109,6 +111,12 @@ Route::prefix('cqx')->group(function () {
     Route::apiResource('programaciones', 'ProgramacionController')->parameters([
         'programaciones' => 'programacion'
     ]);
+    Route::apiResource('checklist', 'ChecklistController')->parameters([
+        'checklist' => 'checklist'
+    ]);
+    Route::apiResource('respuesta', 'RespuestaChecklistController')->parameters([
+        'respuesta' => 'respuesta'
+    ]);
 
 
     Route::apiResource('reporte-cirujano', 'ReporteCirujanoController')->parameters([
@@ -151,7 +159,9 @@ Route::prefix('cqx')->group(function () {
     Route::apiResource('/reportes-chequeos-pre-sop', 'ReporteChequeoPreSopController')->parameters([
         'reportes-chequeos-pre-sop' => 'reporteChequeoPreSop'
     ]);
+    Route::post('/guardarLVCS', 'ReporteChequeoPreSopController@guardarLVCS');//se agrego
     Route::post('/guardar-detalle', 'ReporteChequeoPreSopController@guardarDetalleLVCS');//se agrego
+
     Route::get('reporte-lvcs/{idReporte}/detalle/{tipoDetalle}', [ReporteChequeoPreSopController::class, 'getDetalleLVCS']);
 
 

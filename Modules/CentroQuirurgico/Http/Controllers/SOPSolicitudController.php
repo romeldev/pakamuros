@@ -35,6 +35,7 @@ class SOPSolicitudController extends Controller
             'intervencionesPivot.producto',
             'intervencionesPivot.diagnostico',
             'atencion.fuenteFinanciamiento_sgh',
+            'respuestaChecklist'
         ])->findOrFail($id);
         return response()->json(new SOPSolicitudShowResource($solic));
     }

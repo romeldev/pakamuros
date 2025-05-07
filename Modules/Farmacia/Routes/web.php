@@ -135,5 +135,6 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::apiResource('regenerar', 'RegenerarController')->only(['index', 'store', 'show', 'update'])->parameters(['regenerar' => 'regenerar']);
         Route::get('fix-negativos', 'RegenerarController@fixNegativos');
         Route::get('fix-devoluciones', 'TestController@fix');
+        Route::get('test', 'TestController@test');
     });
 });

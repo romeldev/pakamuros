@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon left>{{ icon }}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary" @click="clickCrud('create')">
@@ -9,17 +9,9 @@
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
-            <v-data-table 
-                dense 
-                :headers="headers" 
-                :items="items" 
-                disable-sort 
-                disable-filtering 
-                :loading="loading" 
-                show-expand 
-                item-key="IdReceta" 
-                class="custom-table">
- 
+            <v-data-table dense :headers="headers" :items="items" disable-sort disable-filtering :loading="loading"
+                show-expand item-key="IdReceta" class="custom-table">
+
                 <template v-slot:[`item.Fecha`]="{ item }">
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
                 </template>
@@ -50,13 +42,13 @@
                                 </v-list-item-title>
                             </v-list-item> -->
 
-                            
+
 
 
                         </v-list>
                     </v-menu>
                 </template>
-                
+
 
             </v-data-table>
         </v-card-text>
@@ -77,7 +69,7 @@ export default {
         SecuenciaEstancia: { type: Number },
         IdEvolucion: { type: Number },
 
-       // items: { type: Array, default: () => [] },
+        // items: { type: Array, default: () => [] },
         //loading: { type: Boolean, default: false },
     },
 
@@ -98,12 +90,12 @@ export default {
                 IdReceta: null,
                 FechaRegistro: null,
                 Detalles: [] // La tabla necesita este campo para mostrar los datos
-                
+
             }),
             headers: [
                 { text: 'IdRecetaGeneral', value: 'IdRecetaGeneral' },
                 { text: 'Atencion', value: 'IdAtencion' },
-             //   { text: 'IdReceta', value: 'IdReceta' },
+                //   { text: 'IdReceta', value: 'IdReceta' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -175,9 +167,20 @@ export default {
                         }
                     });
 
+                    // 🔵 Filtramos solo los Detalles que tengan TipoProducto == "0"
+                    const dataFiltrada = response.data.data.map(receta => {
+                        return {
+                            ...receta,
+                            Detalles: receta.Detalles.filter(detalle => detalle.TipoProducto === "0")
+                        };
+                    });
+
+                    // 🔵 Segundo: eliminar las recetas que quedaron con Detalles vacíos
+                    const dataConDetalles = dataFiltrada.filter(receta => receta.Detalles.length > 0);
+
+
                     item = {
-                        ...response.data,
-                        //   IdReceta: null,
+                        data: dataConDetalles, 
                         Fecha: null,
                         IdCuenta: this.atencion.IdCuenta,
                         IdAtencion: this.atencion.IdAtencion,
@@ -185,14 +188,16 @@ export default {
                         IdEstancia: this.atencion.IdEstancia,
                         Detalles: [],
                     };
-                   
+
+                   // console.log('itemreceta', item)
+
                 } catch (error) {
                     console.error("Error obteniendo las recetas:", error.response?.data || error);
                     return;
                 }
             }
             else if (action === 'show') {
-                console.log("Item recibido en show:", item); // 🔹 Verificar qué llega
+              //  console.log("Item recibido en show:", item); // 🔹 Verificar qué llega
 
                 if (!item || !item.IdRecetaGeneral) {
                     console.error("Error: item o IdRecetaGeneral es undefined");
@@ -201,8 +206,8 @@ export default {
 
                 try {
                     const response = await axios.get(`/cqx/receta-quirurgico/${item.IdRecetaGeneral}`);
-                    console.log("Respuesta completa de la API:", response);
-                    console.log("response.data.data:", response.data.data);
+                    // console.log("Respuesta completa de la API:", response);
+                    // console.log("response.data.data:", response.data.data);
 
                     if (!response.data || !response.data.data) {
                         console.error("Error: La API no devolvió datos válidos.");
@@ -210,11 +215,11 @@ export default {
                     }
 
                     const recetaData = response.data.data;
-                    console.log("Datos a asignar:", recetaData);
+                  //  console.log("Datos a asignar:", recetaData);
 
                     this.form = recetaData;
 
-                    console.log("Form después de la asignación:", this.form);
+                   // console.log("Form después de la asignación:", this.form);
                 } catch (error) {
                     console.error("Error obteniendo la receta:", error.response?.data || error);
                     return;
@@ -226,24 +231,24 @@ export default {
             this.$emit('click:crud', { action, item, index });
         },
 
-        openForm(action='create', item=null, index=null) {
-            if(action=='create') {
+        openForm(action = 'create', item = null, index = null) {
+            if (action == 'create') {
                 item = {
                     IdEvolucion: this.IdEvolucion
                 }
             }
-            this.$emit('click:crud',{action, item, index})
+            this.$emit('click:crud', { action, item, index })
         },
 
         updateItem({ action, item, index }) {
             if (action == 'create') {
                 this.items.unshift(item)
-                this.$emit('submited', { item: item, action : action })
+                this.$emit('submited', { item: item, action: action })
                 this.getData()
             } else if (action == 'delete') {
                 const foundIndex = this.items.findIndex(x => x.IdRecetaGeneral == item.IdRecetaGeneral)
                 this.items.splice(foundIndex, 1)
-                this.$emit('submited', { item: item, action : action })
+                this.$emit('submited', { item: item, action: action })
             } else if (action == 'edit') {
                 const foundIndex = this.items.findIndex(x => x.IdRecetaGeneral == item.IdRecetaGeneral)
                 this.items.splice(foundIndex, 1, item)
@@ -259,7 +264,7 @@ export default {
                 }
                 const { data } = await this.form.get(`${this.apiResource}`, { params })
                 this.items = data.data
-               this.itemsLoaded = true     
+                this.itemsLoaded = true
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

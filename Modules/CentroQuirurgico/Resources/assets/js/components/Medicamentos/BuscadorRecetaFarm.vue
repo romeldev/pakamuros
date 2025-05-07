@@ -82,7 +82,7 @@ export default {
         }
     },
     mounted() {
-        console.log("Recetas en el BuscadorRecetaFarm:", this.recetas);
+       // console.log("Recetas en el BuscadorRecetaFarm:", this.recetas);
     },
 
     watch: {
@@ -172,7 +172,7 @@ export default {
 
                 const { data } = await this.form.get(`${this.apiResource}`, { params });
 
-                console.log("Datos recibidos:", data);
+               // console.log("Datos recibidos:", data);
 
                 // Transformar los datos correctamente
                 this.items = data.data.flatMap(item =>

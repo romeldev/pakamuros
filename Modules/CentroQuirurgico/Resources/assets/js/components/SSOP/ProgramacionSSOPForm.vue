@@ -308,7 +308,7 @@ export default {
                     EstadoProgramacion: '1'
                 });
 
-                console.log('Respuesta del servidor:', response.data); // Esto te mostrará la respuesta que envía el backend.
+             //   console.log('Respuesta del servidor:', response.data); // Esto te mostrará la respuesta que envía el backend.
             } catch (error) {
                 console.error('Error al conectar con el servidor', error.response ? error.response.data : error.message);
             }
