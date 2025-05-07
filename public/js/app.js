@@ -435429,11 +435429,109 @@ var render = function render() {
       dense: ""
     }
   }, [_c("v-col", {
-    staticClass: "pt-0",
     attrs: {
-      cols: "12 "
+      cols: "12",
+      md: "6"
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-container", {
+  }, [_c("strong", [_vm._v("Estado General y Sensorio:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("strong", [_vm._v("Piel y Mucosas:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("strong", [_vm._v("Boca:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("strong", [_vm._v("Adenopatías:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("strong", [_vm._v("Tiroides:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("strong", [_vm._v("Tórax:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("strong", [_vm._v("Mamas:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("strong", [_vm._v("Aparato Respiratorio:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("strong", [_vm._v("Aparato Cardiovascular:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("strong", [_vm._v("Aparato Urinario:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("strong", [_vm._v("Extremidades:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("strong", [_vm._v("Reflejos Osteotendinosos:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("strong", [_vm._v("RHA:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("strong", [_vm._v("AU:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("strong", [_vm._v("SPP:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("strong", [_vm._v("FCF:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("strong", [_vm._v("MF:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("strong", [_vm._v("Tono Uterino:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("strong", [_vm._v("DU:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("strong", [_vm._v("PF:")])]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("strong", [_vm._v("Genitales Externos:")])])], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-container", {
     attrs: {
       fluid: ""
     }
@@ -435573,7 +435671,7 @@ var render = function render() {
   }, [_c("v-select", {
     attrs: {
       items: ["Sí", "No"],
-      label: "Tapón Mucoso",
+      label: "Pérdida T. M.",
       dense: "",
       "hide-details": ""
     }

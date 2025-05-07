@@ -35,15 +35,79 @@
                                     <v-tabs-items v-model="tab">
                                         <!-- Contenido Tab 1: Fecha de Anestesiologia -->
                                         <v-tab-item>
-                                            <v-card-text>
-                                                <v-row dense>
-                                                    <v-col cols="12 " class="pt-0">
+    <v-card-text>
+      <v-row dense>
+        <!-- Estado General -->
+        <v-col cols="12" md="6">
+          <strong>Estado General y Sensorio:</strong>
+        </v-col>
+        <v-col cols="12" md="6">
+          <strong>Piel y Mucosas:</strong>
+        </v-col>
+        <v-col cols="12" md="6">
+          <strong>Boca:</strong>
+        </v-col>
 
+        <!-- Cabeza y cuello -->
+        <v-col cols="12" md="4">
+          <strong>Adenopatías:</strong>
+        </v-col>
+        <v-col cols="12" md="4">
+          <strong>Tiroides:</strong>
+        </v-col>
+        <v-col cols="12" md="4">
+          <strong>Tórax:</strong>
+        </v-col>
 
-                                                    </v-col>
-                                                </v-row>
-                                            </v-card-text>
-                                        </v-tab-item>
+        <!-- Mamas -->
+        <v-col cols="12">
+          <strong>Mamas:</strong>
+        </v-col>
+
+        <!-- Aparatos -->
+        <v-col cols="12" md="4">
+          <strong>Aparato Respiratorio:</strong>
+        </v-col>
+        <v-col cols="12" md="4">
+          <strong>Aparato Cardiovascular:</strong>
+        </v-col>
+        <v-col cols="12" md="4">
+          <strong>Aparato Urinario:</strong>
+        </v-col>
+
+        <!-- Extremidades -->
+        <v-col cols="12" md="6">
+          <strong>Extremidades:</strong>
+        </v-col>
+        <v-col cols="12" md="6">
+          <strong>Reflejos Osteotendinosos:</strong>
+        </v-col>
+
+        <!-- Abdomen -->
+        <v-col cols="12" md="2"><strong>RHA:</strong></v-col>
+        <v-col cols="12" md="2"><strong>AU:</strong></v-col>
+        <v-col cols="12" md="2"><strong>SPP:</strong></v-col>
+        <v-col cols="12" md="2"><strong>FCF:</strong></v-col>
+        <v-col cols="12" md="2"><strong>MF:</strong></v-col>
+
+        <!-- Tono Uterino -->
+        <v-col cols="12" md="4">
+          <strong>Tono Uterino:</strong>
+        </v-col>
+        <v-col cols="12" md="4">
+          <strong>DU:</strong>
+        </v-col>
+        <v-col cols="12" md="4">
+          <strong>PF:</strong>
+        </v-col>
+
+        <!-- Genitales Externos -->
+        <v-col cols="12">
+          <strong>Genitales Externos:</strong>
+        </v-col>
+      </v-row>
+    </v-card-text>
+  </v-tab-item>
                                         <v-tab-item>
                                             <v-card-text>
                                                 <v-container fluid>
@@ -110,7 +174,7 @@
                                                         <v-col cols="12">
                                                             <v-row>
                                                                 <v-col cols="3">
-                                                                    <v-select :items="['Sí', 'No']" label="Pérdida Tapón Mucoso"
+                                                                    <v-select :items="['Sí', 'No']" label="Pérdida T. M."
                                                                         dense hide-details />
                                                                 </v-col>
                                                                 <v-col cols="3">
