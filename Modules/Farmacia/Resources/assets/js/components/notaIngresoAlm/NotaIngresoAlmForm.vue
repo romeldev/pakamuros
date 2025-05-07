@@ -277,7 +277,7 @@
                                 <template #append v-if="item.FindRegSanitario">
                                     <v-btn icon @click="item.FindRegSanitario ? $refs.json.open(item.Payload) : null"
                                         color="primary">
-                                        <v-icon color="primary">mdi-magnify</v-icon>
+                                        <v-icon color="primary">mdi-information-variant-circle-outline</v-icon>
                                     </v-btn>
                                 </template>
                             </v-text-field>
@@ -878,7 +878,7 @@ export default {
                         const element = data[index];
                         let insumo = element.Bien.InsumoFarm;
                         let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(insumo.IdTipoSalidaBienInsumo, insumo.Nombre);
-                        this.form.Detalles.push({
+                        let temp = {
                             IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                             Nombre: insumo.Nombre,
                             Codigo: insumo.Codigo,
@@ -887,7 +887,17 @@ export default {
                             Cantidad: element.CantRecibida,
                             Total: element.PrecTotalMoneda,
                             FindRegSanitario: false,
-                        })
+                        };
+                        if (element.MovAlmacenDetalle.Parts.length == 1) {
+                            let reg = element.MovAlmacenDetalle.Parts[0];
+                            temp.RegistroSanitario = reg.RS ?? null;
+                            temp.FechaVencimiento = reg.FV ? Moment(reg.FV, 'DD/MM/YYYY').format('YYYY-MM-DD') : null;
+                            temp.Lote = reg.Lote ?? null;
+                            if (temp.RegistroSanitario) {
+                                this.searchRegistro(temp);
+                            }
+                        }
+                        this.form.Detalles.push(temp)
                     }
                 }
             } catch (error) {
