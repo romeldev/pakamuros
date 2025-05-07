@@ -75,6 +75,18 @@ class PackageService implements PackageInterface
             throw new \Exception("Package with id {$idPackage} not found");
         }
 
+        // ver si ya tiene un proceso de envio
+        if($this->paquete->packageProcess->IdPackageProcess) {
+            $estado = $this->paquete->packageProcess->SentResponse['estado'] ?? null;
+
+            if($this->paquete->packageProcess->SentAt && $estado !== 'error') {
+                throw new \Exception("Package with id {$idPackage} already sent");
+            }
+
+            $this->paquete->packageProcess->delete();
+        }
+
+
         // SET STATUS CLOSED FOR ALL FUAS OF PACKAGE
         $idFuas = PaqueteFua::where('IdPaquete', $this->paquete->IdPaquete)->pluck('IdFua')->toArray();
         $this->unpackFuas($idFuas);
@@ -85,10 +97,11 @@ class PackageService implements PackageInterface
         // DELETE SUMMARY
         $this->paquete->Resumen()->delete();
 
+        $deleted =  $this->paquete->delete();
         // DELETE COMPRESS ARCHIVE
         $this->deleteCompress();
 
-        return $this->paquete->delete();
+        return $deleted;
     }
 
 

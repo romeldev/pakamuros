@@ -22,6 +22,7 @@ class PackageResource extends JsonResource
             'SentStatus' => $this->PackageProcess->SentStatus,
             'CheckStatus' => $this->PackageProcess->CheckStatus,
             'Finished' => $this->PackageProcess->Finished,
+            'StatusProcessCode' => $this->PackageProcess->CheckResponse['data']['proceso']['codigo'] ?? null,
         ];
     }
 }

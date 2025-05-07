@@ -51,6 +51,10 @@
                             <CheckStatus :value="item.CheckStatus" />
                         </template>
 
+                        <template v-slot:[`item.Process`]="{ item }" >
+                            <PackageProcessStatus :code="item.StatusProcessCode" />
+                        </template>
+
                         <template v-slot:[`item.opciones`]="{ item }" >
                             <v-btn @click="onSend(item)" small
                                 icon
@@ -82,7 +86,6 @@
                                 icon
                                 title="Detalle"
                                 color="info"
-                                :loading="donwloading.includes(item.IdPaquete)"
                             >
                                 <v-icon small>mdi-information-outline</v-icon>
                             </v-btn>
@@ -149,10 +152,12 @@
 <script>
 import CheckStatus from './CheckStatus.vue'
 import PackageInfo from './PackageInfo.vue'
+import PackageProcessStatus from './PackageProcessStatus.vue'
 export default {
     components: {
         PackageInfo,
         CheckStatus,
+        PackageProcessStatus,
     },
     data() {
         return {
@@ -173,6 +178,7 @@ export default {
                 { text: 'ATENCIONES', value: 'Atenciones', align: 'center'},
                 { text: 'ENVIO', value: 'SentStatus', align: 'center', width: 150 },
                 { text: 'CONSULTA', value: 'CheckStatus', align: 'center', width: 150 },
+                { text: 'PROCESO', value: 'Process', align: 'center', width: 150 },
                 { text: 'OPCIONES', value: 'opciones', align: 'right', width: 200 },
             ],
 
@@ -284,8 +290,10 @@ export default {
                 this.checking.push(paquete.IdPaquete)
                 const {data} = await axios.post(`${this.apiResource}/${paquete.IdPaquete}/check`)
                 var item = this.items.find(x => x.IdPaquete == paquete.IdPaquete)
+                console.log(data.CheckResponse.data.proceso)
                 item.Finished = data.Finished
                 item.CheckStatus = data.CheckStatus
+                item.StatusProcessCode = data.CheckResponse?.data?.proceso?.codigo || null
             } catch (error) {
                 this.$toast('error', 'Error al consultar el paquete')
             } finally {

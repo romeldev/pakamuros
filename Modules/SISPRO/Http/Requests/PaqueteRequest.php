@@ -25,7 +25,7 @@ class PaqueteRequest extends FormRequest
         $rules = [
             'IdPeriodo' => 'required',
             'Correlativo' => 'nullable|digits:5',
-            'Fuas' => 'required|array|min:1',
+            'Fuas' => 'required|array|min:5',
         ];
 
         return $rules;
