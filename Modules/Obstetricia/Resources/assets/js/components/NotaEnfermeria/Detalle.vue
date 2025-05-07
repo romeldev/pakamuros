@@ -710,10 +710,10 @@ export default {
         async cerrarnotaobstetricia() {
             console.log('Holacerrar')
             console.log('DescripcionEvol:', this.form);
-            if (!this.form.DatosSubjetivos) {
-                this.$toast('error', 'Registrar Datos Subjetivos');
-                return;
-            }
+            // if (!this.form.DatosSubjetivos) {
+            //     this.$toast('error', 'Registrar Datos Subjetivos');
+            //     return;
+            // }
             this.$emit('click:crud', {
                 action: 'cerrarnota',
                 item: this.currentItem,

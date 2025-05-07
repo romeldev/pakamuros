@@ -226770,13 +226770,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 0:
               console.log('Holacerrar');
               console.log('DescripcionEvol:', _this6.form);
-              if (_this6.form.DatosSubjetivos) {
-                _context6.next = 5;
-                break;
-              }
-              _this6.$toast('error', 'Registrar Datos Subjetivos');
-              return _context6.abrupt("return");
-            case 5:
+              // if (!this.form.DatosSubjetivos) {
+              //     this.$toast('error', 'Registrar Datos Subjetivos');
+              //     return;
+              // }
               _this6.$emit('click:crud', {
                 action: 'cerrarnota',
                 item: _this6.currentItem,
@@ -226784,7 +226781,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 mensaje: 'Desea cerrar una nota de enfermería del paciente'
               });
               _this6.close();
-            case 7:
+            case 4:
             case "end":
               return _context6.stop();
           }
@@ -228921,6 +228918,18 @@ __webpack_require__.r(__webpack_exports__);
       tab: 0,
       // Inicia en la primera pestaña
       apiResource: '/obstetricia/notas-obstetricia',
+      f1: {
+        spp: '',
+        fcf: ''
+      },
+      f2: {
+        spp: '',
+        fcf: ''
+      },
+      f3: {
+        spp: '',
+        fcf: ''
+      },
       form: new Form({})
     };
   }
@@ -435029,7 +435038,7 @@ var render = function render() {
   }, [_c("v-card-title", {
     staticClass: "text-h6",
     staticStyle: {
-      "background-color": "#19c3d5",
+      "background-color": "#9E1B32",
       color: "#ffffff",
       padding: "10px"
     }
@@ -435433,339 +435442,773 @@ var render = function render() {
       cols: "12",
       md: "6"
     }
-  }, [_c("strong", [_vm._v("Estado General y Sensorio:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Estado General y Sensorio",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       md: "6"
     }
-  }, [_c("strong", [_vm._v("Piel y Mucosas:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Piel y Mucosas",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      md: "6"
+      md: "12"
     }
-  }, [_c("strong", [_vm._v("Boca:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Boca",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Cabeza y Cuello",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       md: "4"
     }
-  }, [_c("strong", [_vm._v("Adenopatías:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Adenopatías",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       md: "4"
     }
-  }, [_c("strong", [_vm._v("Tiroides:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Tiroides",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       md: "4"
     }
-  }, [_c("strong", [_vm._v("Tórax:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Tórax",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
-  }, [_c("strong", [_vm._v("Mamas:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
     attrs: {
-      cols: "12",
-      md: "4"
+      label: "Mamas",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
     }
-  }, [_c("strong", [_vm._v("Aparato Respiratorio:")])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      md: "4"
-    }
-  }, [_c("strong", [_vm._v("Aparato Cardiovascular:")])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      md: "4"
-    }
-  }, [_c("strong", [_vm._v("Aparato Urinario:")])]), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       md: "6"
     }
-  }, [_c("strong", [_vm._v("Extremidades:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Aparato Respiratorio",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       md: "6"
     }
-  }, [_c("strong", [_vm._v("Reflejos Osteotendinosos:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
     attrs: {
-      cols: "12",
-      md: "2"
+      label: "Aparato Cardiovascular",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
     }
-  }, [_c("strong", [_vm._v("RHA:")])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      md: "2"
-    }
-  }, [_c("strong", [_vm._v("AU:")])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      md: "2"
-    }
-  }, [_c("strong", [_vm._v("SPP:")])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      md: "2"
-    }
-  }, [_c("strong", [_vm._v("FCF:")])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      md: "2"
-    }
-  }, [_c("strong", [_vm._v("MF:")])]), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       md: "4"
     }
-  }, [_c("strong", [_vm._v("Tono Uterino:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Aparato Urinario",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       md: "4"
     }
-  }, [_c("strong", [_vm._v("DU:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "PPL:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       md: "4"
     }
-  }, [_c("strong", [_vm._v("PF:")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "PRU:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Extremidades",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Sin edema",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Edema",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Reflejos Osteotendinosos",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Abdomen",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "RHA",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "AU",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "SPP",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "FCF",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "MF",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Tono Uterino",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "DU",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "PF",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
-  }, [_c("strong", [_vm._v("Genitales Externos:")])])], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-container", {
+  }, [_c("v-text-field", {
     attrs: {
-      fluid: ""
+      label: "Genitales Externos",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
     }
-  }, [_c("v-row", {
+  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
     attrs: {
       dense: ""
     }
   }, [_c("v-col", {
     attrs: {
       cols: "12",
-      md: "6"
+      md: "12"
     }
   }, [_c("v-text-field", {
     attrs: {
-      label: "ESPECULOSCOPIA",
+      label: "Especuloscopía",
+      outlined: "",
       dense: "",
-      "hide-details": "",
-      readonly: ""
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Vagina",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      md: "6"
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
-      label: "VAGINA",
+      label: "Tamaño",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      md: "3"
     }
-  }, [_c("v-row", [_c("v-col", {
+  }, [_c("v-select", {
     attrs: {
-      cols: "3"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      label: "Tamaño (cm)",
-      dense: "",
-      "hide-details": ""
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "3"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
+      items: ["Central", "Posterior", "Anterior"],
       label: "Posición",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "12",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
       label: "Orificios",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "12",
+      md: "3"
     }
-  }, [_c("v-text-field", {
+  }, [_c("v-select", {
     attrs: {
+      items: ["Blanda", "Media", "Dura"],
       label: "Consistencia",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
-    }
-  }, [_c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "2"
+      cols: "6",
+      md: "2"
     }
   }, [_c("v-text-field", {
     attrs: {
       label: "Dilatación (cm)",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "6",
+      md: "2"
     }
   }, [_c("v-text-field", {
     attrs: {
       label: "Borramiento (%)",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "12",
+      md: "3"
     }
   }, [_c("v-text-field", {
     attrs: {
-      label: "Altura P.",
+      label: "Altura de Presentación",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "2"
+      cols: "12",
+      md: "3"
     }
-  }, [_c("v-text-field", {
+  }, [_c("v-select", {
     attrs: {
-      label: "Membranas O.",
+      items: ["Íntegras", "Rotas"],
+      label: "Membranas Ovulares",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "12",
+      md: "2"
     }
   }, [_c("v-text-field", {
     attrs: {
-      label: "Variedad P.",
+      label: "Variedad de Presentación",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
-    }
-  }, [_c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "3"
+      cols: "12",
+      md: "3"
     }
   }, [_c("v-select", {
     attrs: {
       items: ["Sí", "No"],
-      label: "Pérdida T. M.",
+      label: "Tapón Mucoso",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Procubito",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Prolapso",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
     }
   }, [_c("v-select", {
     attrs: {
       items: ["Sin pérdida", "Con mal olor", "Sin mal olor"],
       label: "Sangrado Vaginal",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "12",
+      md: "1"
     }
-  }, [_c("v-select", {
+  }, [_c("v-text-field", {
     attrs: {
-      items: ["Claro", "Meconial", "Fluido", "Espeso"],
-      label: "Líquido Amniótico",
+      label: "Claro",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "12",
+      md: "1"
     }
-  }, [_c("v-select", {
+  }, [_c("v-text-field", {
     attrs: {
-      items: ["Integra", "Rota"],
-      label: "Membranas",
+      label: "Meconail",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "1"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Meconail",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Sanguinolento",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Sin pérdida",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Con mal olor",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Sin mal olor",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
-  }, [_c("v-row", [_c("v-col", {
+  }, [_c("v-divider", {
+    staticClass: "my-2"
+  }), _vm._v(" "), _c("h3", {
+    staticClass: "text-subtitle-1"
+  }, [_vm._v("Pelvimetría")])], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "12",
+      md: "4"
     }
   }, [_c("v-select", {
     attrs: {
-      items: ["Superior", "Medio", "Inferior"],
-      label: "Pelvimetría",
+      items: ["Adecuado", "Estrecho", "Medio", "Inferior"],
+      label: "Plano",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "12",
+      md: "4"
     }
   }, [_c("v-select", {
     attrs: {
       items: ["Adecuado", "Contraído"],
       label: "Paredes Pélvicas",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      items: ["Adecuada", "Inadecuada"],
+      label: "Compatibilidad Feto-Pélvica",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
     }
   }, [_c("v-select", {
     attrs: {
       items: ["Ginecoide", "Androide", "Antropoide", "Platipeloide"],
       label: "Tipo de Pelvis",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "3"
+      cols: "12",
+      md: "4"
     }
   }, [_c("v-select", {
     attrs: {
       items: ["Sí", "No", "Dudosa"],
-      label: "Compatibilidad Feto-Pélvica",
+      label: "Compatibilidad",
+      outlined: "",
       dense: "",
       "hide-details": ""
     }
-  })], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
+  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
     attrs: {
       dense: ""
     }
   }, [_c("v-col", {
-    staticClass: "pt-0",
     attrs: {
-      cols: "12 "
+      cols: "12"
     }
-  })], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row")], 1)], 1)], 1)], 1);
+  }, [_c("h3", {
+    staticClass: "text-subtitle-1 font-weight-bold mb-2"
+  }, [_vm._v("EMBARAZO\n                                                        MÚLTIPLE")]), _vm._v(" "), _c("v-simple-table", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("thead", [_c("tr", [_c("th", {
+    staticClass: "text-left"
+  }, [_vm._v("FETOS")]), _vm._v(" "), _c("th", {
+    staticClass: "text-left"
+  }, [_vm._v("SPP")]), _vm._v(" "), _c("th", {
+    staticClass: "text-left"
+  }, [_vm._v("FCF")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("td", [_vm._v("F1")]), _vm._v(" "), _c("td", [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      "hide-details": "",
+      placeholder: "SPP"
+    },
+    model: {
+      value: _vm.f1.spp,
+      callback: function callback($$v) {
+        _vm.$set(_vm.f1, "spp", $$v);
+      },
+      expression: "f1.spp"
+    }
+  })], 1), _vm._v(" "), _c("td", [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      "hide-details": "",
+      placeholder: "FCF"
+    },
+    model: {
+      value: _vm.f1.fcf,
+      callback: function callback($$v) {
+        _vm.$set(_vm.f1, "fcf", $$v);
+      },
+      expression: "f1.fcf"
+    }
+  })], 1)]), _vm._v(" "), _c("tr", [_c("td", [_vm._v("F2")]), _vm._v(" "), _c("td", [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      "hide-details": "",
+      placeholder: "SPP"
+    },
+    model: {
+      value: _vm.f2.spp,
+      callback: function callback($$v) {
+        _vm.$set(_vm.f2, "spp", $$v);
+      },
+      expression: "f2.spp"
+    }
+  })], 1), _vm._v(" "), _c("td", [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      "hide-details": "",
+      placeholder: "FCF"
+    },
+    model: {
+      value: _vm.f2.fcf,
+      callback: function callback($$v) {
+        _vm.$set(_vm.f2, "fcf", $$v);
+      },
+      expression: "f2.fcf"
+    }
+  })], 1)]), _vm._v(" "), _c("tr", [_c("td", [_vm._v("F3")]), _vm._v(" "), _c("td", [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      "hide-details": "",
+      placeholder: "SPP"
+    },
+    model: {
+      value: _vm.f3.spp,
+      callback: function callback($$v) {
+        _vm.$set(_vm.f3, "spp", $$v);
+      },
+      expression: "f3.spp"
+    }
+  })], 1), _vm._v(" "), _c("td", [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      "hide-details": "",
+      placeholder: "FCF"
+    },
+    model: {
+      value: _vm.f3.fcf,
+      callback: function callback($$v) {
+        _vm.$set(_vm.f3, "fcf", $$v);
+      },
+      expression: "f3.fcf"
+    }
+  })], 1)])])])], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row")], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

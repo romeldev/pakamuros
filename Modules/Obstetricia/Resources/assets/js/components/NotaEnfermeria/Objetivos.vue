@@ -35,199 +35,320 @@
                                     <v-tabs-items v-model="tab">
                                         <!-- Contenido Tab 1: Fecha de Anestesiologia -->
                                         <v-tab-item>
-    <v-card-text>
-      <v-row dense>
-        <!-- Estado General -->
-        <v-col cols="12" md="6">
-          <strong>Estado General y Sensorio:</strong>
-        </v-col>
-        <v-col cols="12" md="6">
-          <strong>Piel y Mucosas:</strong>
-        </v-col>
-        <v-col cols="12" md="6">
-          <strong>Boca:</strong>
-        </v-col>
-
-        <!-- Cabeza y cuello -->
-        <v-col cols="12" md="4">
-          <strong>Adenopatías:</strong>
-        </v-col>
-        <v-col cols="12" md="4">
-          <strong>Tiroides:</strong>
-        </v-col>
-        <v-col cols="12" md="4">
-          <strong>Tórax:</strong>
-        </v-col>
-
-        <!-- Mamas -->
-        <v-col cols="12">
-          <strong>Mamas:</strong>
-        </v-col>
-
-        <!-- Aparatos -->
-        <v-col cols="12" md="4">
-          <strong>Aparato Respiratorio:</strong>
-        </v-col>
-        <v-col cols="12" md="4">
-          <strong>Aparato Cardiovascular:</strong>
-        </v-col>
-        <v-col cols="12" md="4">
-          <strong>Aparato Urinario:</strong>
-        </v-col>
-
-        <!-- Extremidades -->
-        <v-col cols="12" md="6">
-          <strong>Extremidades:</strong>
-        </v-col>
-        <v-col cols="12" md="6">
-          <strong>Reflejos Osteotendinosos:</strong>
-        </v-col>
-
-        <!-- Abdomen -->
-        <v-col cols="12" md="2"><strong>RHA:</strong></v-col>
-        <v-col cols="12" md="2"><strong>AU:</strong></v-col>
-        <v-col cols="12" md="2"><strong>SPP:</strong></v-col>
-        <v-col cols="12" md="2"><strong>FCF:</strong></v-col>
-        <v-col cols="12" md="2"><strong>MF:</strong></v-col>
-
-        <!-- Tono Uterino -->
-        <v-col cols="12" md="4">
-          <strong>Tono Uterino:</strong>
-        </v-col>
-        <v-col cols="12" md="4">
-          <strong>DU:</strong>
-        </v-col>
-        <v-col cols="12" md="4">
-          <strong>PF:</strong>
-        </v-col>
-
-        <!-- Genitales Externos -->
-        <v-col cols="12">
-          <strong>Genitales Externos:</strong>
-        </v-col>
-      </v-row>
-    </v-card-text>
-  </v-tab-item>
-                                        <v-tab-item>
                                             <v-card-text>
-                                                <v-container fluid>
-                                                    <v-row dense>
-                                                        <!-- ESPECULOSCOPIA -->
-                                                        <v-col cols="12" md="6">
-                                                            <v-text-field label="ESPECULOSCOPIA" dense hide-details
-                                                                readonly />
-                                                        </v-col>
+                                                <v-row dense>
+                                                    <!-- Estado General y Sensorio -->
+                                                    <v-col cols="12" md="6">
+                                                        <v-text-field label="Estado General y Sensorio" outlined dense
+                                                            hide-details />
+                                                    </v-col>
 
-                                                        <!-- VAGINA -->
-                                                        <v-col cols="12" md="6">
-                                                            <v-text-field label="VAGINA" dense hide-details />
-                                                        </v-col>
+                                                    <!-- Piel y Mucosas -->
+                                                    <v-col cols="12" md="6">
+                                                        <v-text-field label="Piel y Mucosas" outlined dense
+                                                            hide-details />
+                                                    </v-col>
 
-                                                        <!-- CÉRVIX -->
-                                                        <v-col cols="12">
-                                                            <v-row>
-                                                                <v-col cols="3">
-                                                                    <v-text-field label="Tamaño (cm)" dense
-                                                                        hide-details />
-                                                                </v-col>
-                                                                <v-col cols="3">
-                                                                    <v-text-field label="Posición" dense hide-details />
-                                                                </v-col>
-                                                                <v-col cols="3">
-                                                                    <v-text-field label="Orificios" dense
-                                                                        hide-details />
-                                                                </v-col>
-                                                                <v-col cols="3">
-                                                                    <v-text-field label="Consistencia" dense
-                                                                        hide-details />
-                                                                </v-col>
-                                                            </v-row>
-                                                        </v-col>
+                                                    <!-- Boca -->
+                                                    <v-col cols="12" md="12">
+                                                        <v-text-field label="Boca" outlined dense hide-details />
+                                                    </v-col>
+                                                        <!-- Cabeza y cuello -->
+                                                        <v-col cols="12" md="12">
+                                                        <v-text-field label="Cabeza y Cuello" outlined dense hide-details />
+                                                    </v-col>
 
-                                                        <!-- Dilatación / Borramiento -->
-                                                        <v-col cols="12">
-                                                            <v-row>
-                                                                <v-col cols="2">
-                                                                    <v-text-field label="Dilatación (cm)" dense
-                                                                        hide-details />
-                                                                </v-col>
-                                                                <v-col cols="3">
-                                                                    <v-text-field label="Borramiento (%)" dense
-                                                                        hide-details />
-                                                                </v-col>
-                                                                <v-col cols="2">
-                                                                    <v-text-field label="Altura P." dense
-                                                                        hide-details />
-                                                                </v-col>
-                                                                <v-col cols="2">
-                                                                    <v-text-field label="Membranas O." dense
-                                                                        hide-details />
-                                                                </v-col>
-                                                                <v-col cols="3">
-                                                                    <v-text-field label="Variedad P." dense
-                                                                        hide-details />
-                                                                </v-col>
-                                                            </v-row>
-                                                        </v-col>
+                                                    <!-- Cabeza y cuello -->
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="Adenopatías" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="Tiroides" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="Tórax" outlined dense hide-details />
+                                                    </v-col>
 
-                                                        <!-- Tapón mucoso / Sangrado vaginal -->
-                                                        <v-col cols="12">
-                                                            <v-row>
-                                                                <v-col cols="3">
-                                                                    <v-select :items="['Sí', 'No']" label="Pérdida T. M."
-                                                                        dense hide-details />
-                                                                </v-col>
-                                                                <v-col cols="3">
-                                                                    <v-select
-                                                                        :items="['Sin pérdida', 'Con mal olor', 'Sin mal olor']"
-                                                                        label="Sangrado Vaginal" dense hide-details />
-                                                                </v-col>
-                                                                <v-col cols="3">
-                                                                    <v-select
-                                                                        :items="['Claro', 'Meconial', 'Fluido', 'Espeso']"
-                                                                        label="Líquido Amniótico" dense hide-details />
-                                                                </v-col>
-                                                                <v-col cols="3">
-                                                                    <v-select :items="['Integra', 'Rota']"
-                                                                        label="Membranas" dense hide-details />
-                                                                </v-col>
-                                                            </v-row>
-                                                        </v-col>
+                                                    <!-- Mamas -->
+                                                    <v-col cols="12">
+                                                        <v-text-field label="Mamas" outlined dense hide-details />
+                                                    </v-col>
 
-                                                        <!-- Pelvimetría -->
-                                                        <v-col cols="12">
-                                                            <v-row>
-                                                                <v-col cols="3">
-                                                                    <v-select :items="['Superior', 'Medio', 'Inferior']"
-                                                                        label="Pelvimetría" dense hide-details />
-                                                                </v-col>
-                                                                <v-col cols="3">
-                                                                    <v-select :items="['Adecuado', 'Contraído']"
-                                                                        label="Paredes Pélvicas" dense hide-details />
-                                                                </v-col>
-                                                                <v-col cols="3">
-                                                                    <v-select
-                                                                        :items="['Ginecoide', 'Androide', 'Antropoide', 'Platipeloide']"
-                                                                        label="Tipo de Pelvis" dense hide-details />
-                                                                </v-col>
-                                                                <v-col cols="3">
-                                                                    <v-select :items="['Sí', 'No', 'Dudosa']"
-                                                                        label="Compatibilidad Feto-Pélvica" dense
-                                                                        hide-details />
-                                                                </v-col>
-                                                            </v-row>
-                                                        </v-col>
-                                                    </v-row>
-                                                </v-container>
+                                                    <!-- Aparatos -->
+                                                    <v-col cols="12" md="6">
+                                                        <v-text-field label="Aparato Respiratorio" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="6">
+                                                        <v-text-field label="Aparato Cardiovascular" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="Aparato Urinario" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="PPL:" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="PRU:" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+
+                                                    <!-- Extremidades -->
+                                                    <v-col cols="12" md="12">
+                                                        <v-text-field label="Extremidades" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="Sin edema" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="Edema" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="Reflejos Osteotendinosos" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="12">
+                                                        <v-text-field label="Abdomen" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+
+                                                    <!-- Abdomen -->
+                                                    <v-col cols="6" md="2">
+                                                        <v-text-field label="RHA" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="6" md="2">
+                                                        <v-text-field label="AU" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="6" md="2">
+                                                        <v-text-field label="SPP" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="6" md="3">
+                                                        <v-text-field label="FCF" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="6" md="3">
+                                                        <v-text-field label="MF" outlined dense hide-details />
+                                                    </v-col>
+
+                                                    <!-- Tono Uterino -->
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="Tono Uterino" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="DU" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-text-field label="PF" outlined dense hide-details />
+                                                    </v-col>
+
+                                                    <!-- Genitales Externos -->
+                                                    <v-col cols="12">
+                                                        <v-text-field label="Genitales Externos" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                </v-row>
                                             </v-card-text>
                                         </v-tab-item>
 
                                         <v-tab-item>
                                             <v-card-text>
                                                 <v-row dense>
-                                                    <v-col cols="12 " class="pt-0">
+                                                    <!-- Especuloscopía -->
+                                                    <v-col cols="12" md="12">
+                                                        <v-text-field label="Especuloscopía" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+
+                                                    <!-- Vagina -->
+                                                    <v-col cols="12">
+                                                        <v-text-field label="Vagina" outlined dense hide-details />
+                                                    </v-col>
+
+                                                    <!-- Cérvix -->
+                                                    <v-col cols="12" md="3">
+                                                        <v-text-field label="Tamaño" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="3">
+                                                        <v-select :items="['Central', 'Posterior', 'Anterior']"
+                                                            label="Posición" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="3">
+                                                        <v-text-field label="Orificios" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="3">
+                                                        <v-select :items="['Blanda', 'Media', 'Dura']"
+                                                            label="Consistencia" outlined dense hide-details />
+                                                    </v-col>
+
+                                                    <!-- Dilatación y Borramiento -->
+                                                    <v-col cols="6" md="2">
+                                                        <v-text-field label="Dilatación (cm)" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="6" md="2">
+                                                        <v-text-field label="Borramiento (%)" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+
+                                                    <!-- Altura y Presentación -->
+                                                    <v-col cols="12" md="3">
+                                                        <v-text-field label="Altura de Presentación" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                      <!-- Altura y Presentación -->
+                                                      <v-col cols="12" md="3">
+                                                        <v-select :items="['Íntegras', 'Rotas']"
+                                                            label="Membranas Ovulares" outlined dense hide-details />
+                                                    </v-col>
 
 
+                                                    <v-col cols="12" md="2">
+                                                        <v-text-field label="Variedad de Presentación" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+
+                                                    <!-- Tapón Mucoso, Prolapso -->
+                                                    <v-col cols="12" md="3">
+                                                        <v-select :items="['Sí', 'No']" label="Tapón Mucoso" outlined
+                                                            dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="3">
+                                                        <v-text-field label="Procubito" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="3">
+                                                        <v-text-field label="Prolapso" outlined dense hide-details />
+                                                    </v-col>
+                                                    <!-- Sangrado -->
+                                                    <v-col cols="12" md="3">
+                                                        <v-select
+                                                            :items="['Sin pérdida', 'Con mal olor', 'Sin mal olor']"
+                                                            label="Sangrado Vaginal" outlined dense hide-details />
+                                                    </v-col>
+
+                                                    <v-col cols="12" md="1">
+                                                        <v-text-field label="Claro" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="1">
+                                                        <v-text-field label="Meconail" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="1">
+                                                        <v-text-field label="Meconail" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="2">
+                                                        <v-text-field label="Sanguinolento" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="2">
+                                                        <v-text-field label="Sin pérdida" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="2">
+                                                        <v-text-field label="Con mal olor" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="2">
+                                                        <v-text-field label="Sin mal olor" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+
+
+
+
+                                                
+
+                                                    <!-- Pelvimetría -->
+                                                    <v-col cols="12">
+                                                        <v-divider class="my-2" />
+                                                        <h3 class="text-subtitle-1">Pelvimetría</h3>
+                                                    </v-col>
+
+                                                    <v-col cols="12" md="4">
+                                                        <v-select :items="['Adecuado', 'Estrecho', 'Medio', 'Inferior']"
+                                                            label="Plano" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-select :items="['Adecuado', 'Contraído']"
+                                                            label="Paredes Pélvicas" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-select :items="['Adecuada', 'Inadecuada']"
+                                                            label="Compatibilidad Feto-Pélvica" outlined dense
+                                                            hide-details />
+                                                    </v-col>
+
+                                                    <v-col cols="12" md="4">
+                                                        <v-select
+                                                            :items="['Ginecoide', 'Androide', 'Antropoide', 'Platipeloide']"
+                                                            label="Tipo de Pelvis" outlined dense hide-details />
+                                                    </v-col>
+                                                    <v-col cols="12" md="4">
+                                                        <v-select :items="['Sí', 'No', 'Dudosa']" label="Compatibilidad"
+                                                            outlined dense hide-details />
+                                                    </v-col>
+                                                </v-row>
+                                            </v-card-text>
+                                        </v-tab-item>
+
+                                        <v-tab-item>
+                                            <v-card-text>
+                                                <v-row dense>
+                                                    <v-col cols="12">
+                                                        <h3 class="text-subtitle-1 font-weight-bold mb-2">EMBARAZO
+                                                            MÚLTIPLE</h3>
+
+                                                        <v-simple-table dense>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th class="text-left">FETOS</th>
+                                                                    <th class="text-left">SPP</th>
+                                                                    <th class="text-left">FCF</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>F1</td>
+                                                                    <td>
+                                                                        <v-text-field v-model="f1.spp" dense outlined
+                                                                            hide-details placeholder="SPP" />
+                                                                    </td>
+                                                                    <td>
+                                                                        <v-text-field v-model="f1.fcf" dense outlined
+                                                                            hide-details placeholder="FCF" />
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>F2</td>
+                                                                    <td>
+                                                                        <v-text-field v-model="f2.spp" dense outlined
+                                                                            hide-details placeholder="SPP" />
+                                                                    </td>
+                                                                    <td>
+                                                                        <v-text-field v-model="f2.fcf" dense outlined
+                                                                            hide-details placeholder="FCF" />
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>F3</td>
+                                                                    <td>
+                                                                        <v-text-field v-model="f3.spp" dense outlined
+                                                                            hide-details placeholder="SPP" />
+                                                                    </td>
+                                                                    <td>
+                                                                        <v-text-field v-model="f3.fcf" dense outlined
+                                                                            hide-details placeholder="FCF" />
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </v-simple-table>
                                                     </v-col>
                                                 </v-row>
                                             </v-card-text>
@@ -263,10 +384,14 @@ export default {
             tabtres: 0,
             tab: 0, // Inicia en la primera pestaña
             apiResource: '/obstetricia/notas-obstetricia',
+            f1: { spp: '', fcf: '' },
+            f2: { spp: '', fcf: '' },
+            f3: { spp: '', fcf: '' },
 
             form: new Form({
 
             }),
+
 
         }
     },

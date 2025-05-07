@@ -41,7 +41,7 @@
                 </v-row>
 
                 <v-card outlined class="my-custom-card" v-if="action == 'cerrarnota'">
-                    <v-card-title class="text-h6" style="background-color: #19c3d5; color: #ffffff; padding: 10px;">
+                    <v-card-title class="text-h6" style="background-color: #9E1B32; color: #ffffff; padding: 10px;">
                         ¿Confirma el cierre de esta nota de obstetricia?
                     </v-card-title>
                     <v-card-text>
