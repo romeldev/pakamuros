@@ -50,14 +50,14 @@
                     </v-col>
                     <!-- IdServicioIngreso -->
                     <v-col cols="6">
-                        <v-select dense outlined
-                            :items="meta.servicios"
+                        <v-autocomplete dense outlined
+                            :items="servicios"
                             label="Consultorio"
                             v-model="form.IdServicio"
                             hide-details="auto"
                             :error="form.errors.has('IdServicioIngreso')"
                             :error-messages="form.errors.get('IdServicioIngreso')"
-                        ></v-select>
+                        ></v-autocomplete>
                     </v-col>
 
                     <v-col cols="6">
@@ -122,6 +122,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import Responsable from './Responsable.vue'
 
 export default {
@@ -139,11 +140,11 @@ export default {
         return {
             title: 'REGISTRAR CITA',
             icon: 'mdi-calendar-clock-outline',
-            apiResource: '/refcon/referencias/bandeja-enviados',
+            apiResource: '/refcon/integracion/recibir-cita',
 
             form : new Form({
                 IdCuenta: null,
-                IdReferenciaOrigen: null,
+                NroReferenciaOrigen: null,
                 IdReferenciaOrigen: null,
                 CodigoIpressOrigen: '4210',
                 IdServicio: null,
@@ -164,7 +165,7 @@ export default {
 
                 },
 
-                Registra: {
+                /*Registra: {
                     Nombres: null,
                     ApellidoMaterno: null,
                     ApellidoPaterno: null,
@@ -175,7 +176,7 @@ export default {
                     CodigoColegio: null,
                     CodigoProfesion: null
 
-                }
+                }*/
 
 
             }),
@@ -209,11 +210,18 @@ export default {
             dialog: false,
             loading: false,
             loadingMeta: false,
+            saving: false,
 
 
             searching: null,
             loadedMeta: false,
         }
+    },
+
+    computed:{
+        ...mapState({
+            servicios: state => state.repo.maestras.servicios,
+        }),
     },
 
     methods: {
@@ -245,15 +253,6 @@ export default {
                 this.loading = false
             }
        },
-
-        openBuscarServicios() {
-            this.$refs.BuscarServicios.open(this.form.CodigoIpressOrigen)
-        },
-
-        handleBuscarServicios(item) {
-            this.form.CodigoUpsOrigen = item.codUps
-            this.form.UpssOrigenDescripcion = item.descripcion
-        },
 
         async buscarCuenta() {
             try {

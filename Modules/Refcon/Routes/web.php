@@ -27,9 +27,6 @@ Route::prefix('refcon')->group(function() {
 
     // Route::get('/referencias/consulta/referencia', 'ReferenciaController@consultaReferencia');
 
-    //BANDEJAS
-    Route::post('/referencias/bandeja-enviados', 'ReferenciaController@bandejaEnviados');
-
     Route::get('/solicitud/{atencion}', 'ReferenciaController@solicitud');
 
     Route::apiResource('/contrareferencias', 'ContrareferenciaController');
@@ -37,4 +34,10 @@ Route::prefix('refcon')->group(function() {
     Route::get('/contrareferencias/{contrareferencia}/trama', 'ContrareferenciaController@trama');
     Route::get('/contrareferencias/buscar/cuenta', 'ContrareferenciaController@buscarCuenta');
     Route::get('/contrareferencias/buscar/referencia', 'ContrareferenciaController@buscarReferencia');
+
+
+    Route::group(['prefix' => 'integracion'], function () {
+        Route::post('/bandeja-enviados', 'RefconIntegracionController@bandejaEnviados');
+        Route::post('/recibir-cita', 'RefconIntegracionController@recibirCita');
+    });
 });

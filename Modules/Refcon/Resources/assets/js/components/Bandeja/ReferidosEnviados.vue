@@ -106,7 +106,7 @@ export default {
         return {
             title: 'BANDEJA REFERIDOS ENVIADOS',
             icon: 'mdi-inbox-arrow-up',
-            apiResource: '/refcon/referencias/bandeja-enviados',
+            apiResource: '/refcon/integracion/bandeja-enviados',
 
             form : new Form({
                 UpssOrigenDescripcion: null,
