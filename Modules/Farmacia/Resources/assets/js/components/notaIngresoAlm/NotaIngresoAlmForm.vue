@@ -893,6 +893,9 @@ export default {
                             temp.RegistroSanitario = reg.RS ?? null;
                             temp.FechaVencimiento = reg.FV ? Moment(reg.FV, 'DD/MM/YYYY').format('YYYY-MM-DD') : null;
                             temp.Lote = reg.Lote ?? null;
+                            if (temp.RegistroSanitario) {
+                                this.searchRegistro(temp);
+                            }
                         }
                         this.form.Detalles.push(temp)
                     }
