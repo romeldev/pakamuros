@@ -35,7 +35,7 @@ class RefconServiceImpl
         
     }
 
-	public function consultaReferencia($codEstab, $tipoDocumento, $nroDocumento, $pagina=1, $limite=100)
+	public function consultaReferencia($codEstab, $tipoDocumento, $nroDocumento, $pagina=1, $limite=10)
 	{   
         try {
 
@@ -54,12 +54,11 @@ class RefconServiceImpl
                 'success' => $success,
                 'code' => $res['codigo'],
                 'message' => $res['mensaje'],
-                //'data' => $success ? $this->collectionConsultas($res['datos']['datos']) : $res['datos'],
                 'data' => $success ? $this->collectionConsultas($res['datos']['datos'] ?? $res['datos']) : $res['datos']['datos'] ?? $res['datos'] ,
                 'paginate' =>[
-                    "paginas" => $res['datos']["paginas"] ?? 1,
-                    "porPagina" => $res['datos']["porPagina"] ?? 3,
-                    "total" => $res['datos']["total"] ?? null,
+                    "paginas" => $res['datos']["paginas"] ?? 0,
+                    "porPagina" => intval($res['datos']["porPagina"] ?? 10),
+                    "total" => $res['datos']["total"] ?? 0,
                 ]
             ];
 
@@ -100,7 +99,6 @@ class RefconServiceImpl
 	{
 		$consultas = new Collection();
 		foreach ($data as $item) {
-			//$consulta = ConsultaRefcon::fillFromApi($item['data']);
             $consulta = ConsultaRefcon::fillFromApi($item['data'] ?? $item);
 			$consultas->push($consulta);
 		}

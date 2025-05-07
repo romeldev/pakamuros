@@ -108,19 +108,29 @@
                             </v-card-text>
                             
                         </v-card>
-                        <!-- PAGINACIÓN -->
-                        <v-col cols="12" class="p-0" v-if="paginate.total > 0">
+                        
+                    </v-col>
+                    <!-- PAGINACIÓN -->
+                    <template  v-if="paginate.total > 0">
+                        <v-col cols="12" sm="3" md="3">
+                            <v-select dense outlined
+                                v-model="paginate.porPagina"
+                                :items="[3, 10, 25, 50, 100]"
+                                label="Por página"
+                                hide-details="auto"
+                                @change="getData()"
+                            ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="9" md="9">
                             <v-pagination
                                 v-model="page"
                                 :length="paginate.paginas"
                                 total-visible="7"
                                 @input="getData()"
-                                class="my-4"
                             ></v-pagination>
                         </v-col>
-                        
-                    </v-col>
-
+                    </template>
+                    
                 </v-row>
             </v-card-text>
         </v-card>
@@ -171,7 +181,7 @@ export default {
             page: 1,
             paginate: {
                 paginas: 0,
-                porPagina: 3,
+                porPagina: 10,
                 total: 0,
             }
             
@@ -254,6 +264,7 @@ export default {
                     this.paginate = data?.paginate
                 }else {
                     this.referencias = []
+                    this.paginate.total = 0
                     this.$toast('warning', data.message)
                 }
             } catch (error) {
