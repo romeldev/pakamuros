@@ -1,6 +1,6 @@
 <template>
     <v-row>
-        <v-card-subtitle style="width: 100%; margin-top: 26px;" class="font-weight-bold py-2">{{ title }}</v-card-subtitle>
+        <v-card-subtitle style="width: 100%; margin-top: 26px;" class="font-weight-bold mt-0 py-2">{{ title }}</v-card-subtitle>
         <!-- CodigoDocumento -->
         <v-col cols="12" sm="12" md="6">
             <v-select dense outlined

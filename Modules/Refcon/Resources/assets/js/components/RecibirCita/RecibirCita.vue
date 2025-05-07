@@ -100,14 +100,18 @@
                             />
                         </v-col>
 
-                    <v-col>
-                        <v-btn fab x-small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                    </v-col>
-                    
-
                 </v-row>
                
             </v-card-text>
+            <v-card-actions>
+                <v-spacer />
+                <v-btn color="primary"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Registrar
+                </v-btn>
+            </v-card-actions>
         </v-card>
         <ConsultaReferencia
             ref="ConsultaReferencia"
