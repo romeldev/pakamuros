@@ -220,12 +220,14 @@ class ReporteChequeoPreSopController extends Controller
     }
     public function equipos(Request $request)
     {
+      
         $data = SetEquipoRopa::query()
             ->when($request->search, function ($query, $value) {
                 $query->where('Nombre', 'like', "%{$value}%");
             })
             ->with('detalles.instrumentos')
             ->paginate($request->itemsPerPage ?? 10);
+            //dd($data);
         return SetEquipoRopaResource::collection($data);
     }
     public function instrumentos(Request $request)

@@ -292840,7 +292840,15 @@ var render = function render() {
     staticClass: "d-flex align-center py-2"
   }, [_c("div", {
     staticClass: "flex-grow-1 text-center font-weight-bold"
-  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", {
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")]), _vm._v(" "), !_vm.readonly ? _c("BuscarEquipoquirurgicoDialog", {
+    ref: "BuscarEquipoquirurgicoDialog",
+    attrs: {
+      "close-after-select": false
+    },
+    on: {
+      select: _vm.handleBuscarServicio
+    }
+  }) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
   }, [_vm.items.length ? _c("div", {
     staticClass: "pa-1"
