@@ -58,7 +58,7 @@ class CentroCosto extends Model
 
     public function movimientoAlmacen()
     {
-        return $this->hasMany(MovimientoAlmacen::class, ['ANO_EJE', 'SEC_EJEC', 'CENTRO_COSTO'], ['ANO_EJE', 'SEC_EJEC', 'CENTRO_COSTO']);
+        return $this->hasMany(MovAlmacen::class, ['ANO_EJE', 'SEC_EJEC', 'CENTRO_COSTO'], ['ANO_EJE', 'SEC_EJEC', 'CENTRO_COSTO']);
     }
     public function childCentroCosto()
     {

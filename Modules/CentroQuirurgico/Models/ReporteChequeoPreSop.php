@@ -3,6 +3,7 @@
 namespace Modules\CentroQuirurgico\Models;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class ReporteChequeoPreSop extends Reporte
 {
@@ -29,7 +30,14 @@ class ReporteChequeoPreSop extends Reporte
 
     public function deleteData()
     {
+
+        if ($this->Tipo === 'LVCS') {
+            DB::table('cqx_Reporte_Detalles_LVCS')
+            ->where('IdReporte', $this->IdReporte)
+            ->delete();
+        }
         $this->delete();
+        
         return;
     }
 

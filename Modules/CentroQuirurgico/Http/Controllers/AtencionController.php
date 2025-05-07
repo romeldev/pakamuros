@@ -37,17 +37,24 @@ class AtencionController extends Controller
 
     //     return new AtencionPCQXResource($atencion);
     // }
+    // public function show($id)
+    // {
+    //     $atencion = Atencion::where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+    //      // ->where('IdTipoServicio', TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION)
+    //     ->where('IdTipoServicio',TipoServicio::HOSPITALIZACION)
+    //         ->has('ProgramacionCqx')
+    //         ->findOrFail($id);
+    //     return new AtencionPCQXResource($atencion);
+    // }
     public function show($id)
     {
-        $atencion = Atencion::where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
-         // ->where('IdTipoServicio', TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION)
-       // ->where('IdTipoServicio',TipoServicio::HOSPITALIZACION)
-            ->has('ProgramacionCqx')
-            ->findOrFail($id);
+        // dd('hola show');
+        $atencion = Atencion::findOrFail($id); // Quita los filtros por ahora
+
         return new AtencionPCQXResource($atencion);
     }
-    
-   
+
+
 
     public function atencion(AtencionCommon $atencion)
     {
@@ -85,5 +92,4 @@ class AtencionController extends Controller
         auditSIGH($atencion, 'C');
         return new AtencionShowResource($atencion);
     }
-
 }

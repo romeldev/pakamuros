@@ -27,24 +27,35 @@ use Modules\CentroQuirurgico\Http\Resources\ProgramacionAnestesiolgoResource;
 class ReporteAnestesiologoController extends Controller
 {
 
-    public function index(Request $request)
+    // public function index(Request $request)
+    // {
+    //     if (!$request->has('BuscarTexto')) {
+    //         return response()->json(['error' => 'El ID de atención es requerido'], 400);
+    //     }
+
+    //     // Busca Programacion donde IdAtencion coincida y carga la relación 'atencion'
+    //     $programacion = Programacion::where('IdAtencion', $request->BuscarTexto)
+    //         ->with('atencion')
+    //         ->first(); // Usamos first() porque es hasOne (solo debería haber uno)
+
+    //     if (!$programacion) {
+    //         return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
+    //     }
+
+    //     // Retorna usando un Resource (ej: ProgramacionResource)
+    //     return new ProgramacionAnestesiolgoResource($programacion);
+    // }
+      public function index(Request $request)
     {
-        if (!$request->has('BuscarTexto')) {
-            return response()->json(['error' => 'El ID de atención es requerido'], 400);
-        }
-
-        // Busca Programacion donde IdAtencion coincida y carga la relación 'atencion'
-        $programacion = Programacion::where('IdAtencion', $request->BuscarTexto)
-            ->with('atencion')
-            ->first(); // Usamos first() porque es hasOne (solo debería haber uno)
-
-        if (!$programacion) {
-            return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
-        }
-
-        // Retorna usando un Resource (ej: ProgramacionResource)
-        return new ProgramacionAnestesiolgoResource($programacion);
+         $anestesiologos  = ReporteAnestesiologo::where('IdProgramacion',$request->IdProgramacion)->get();
+         return response()->json([
+            'data' => [
+                'Anestesiologo' => ReporteAnestesiologoResource::collection($anestesiologos)
+            ]
+        ]);
     }
+
+
 
     public function store(ReporteAnestesiologoRequest $request)
     {
@@ -249,6 +260,7 @@ class ReporteAnestesiologoController extends Controller
     public function Profesionales(Request $request)
     {
         DB::beginTransaction();
+
         try {
             $reporteAnestesiologo = ReporteAnestesiologo::where('IdReporteAnestesiologo', $request->IdReporteAnestesiologo)->first();
             if (!$reporteAnestesiologo) {
@@ -256,6 +268,8 @@ class ReporteAnestesiologoController extends Controller
             }
             if ($request->has('Anestesiologos') && !empty($request->Anestesiologos)) {
                 $anestesiologos = $request->Anestesiologos; // Un array de anestesiologos
+               // dd( $anestesiologos);
+
                 $detalles = collect($anestesiologos)->mapWithKeys(function ($row) {
                     if (isset($row['IdEmpleado']) && isset($row['Rol'])) {
                         return [

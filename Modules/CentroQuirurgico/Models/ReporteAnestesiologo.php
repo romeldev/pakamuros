@@ -161,6 +161,13 @@ class ReporteAnestesiologo extends ModelBase
 
     public function saveData($request)
     {
+        // $nota = NotaQuirurgico::where('IdAtencion', $request->IdAtencion)
+        //    // ->whereNull('IdReporteAnestesiologo')
+        //     ->first();
+
+        // if (!$nota) {
+        //     throw new \Exception('Debe registrar primero una Nota Quirúrgica antes de crear el Reporte Anestesiológico.');
+        // }
         $this->IdProgramacion = $request->IdProgramacion;
         $this->InicioAnestesia = $request->InicioAnestesia;
         $this->FinAnestesia = $request->FinAnestesia;
@@ -182,20 +189,16 @@ class ReporteAnestesiologo extends ModelBase
         $this->Balance = $request->Balance;
         $this->TratamientoSOP = $request->TratamientoSOP;
         $this->ComplicacionesSOP = $request->ComplicacionesSOP;
-        $this->FechaApertura= now();
+        $this->FechaApertura = now();
         $this->Estado = 0;
         $this->save();
 
         $idreporteanastesiologo = $this->IdReporteAnestesiologo;
         NotaQuirurgico::whereNull('IdReporteAnestesiologo')
-                        ->update(['IdReporteAnestesiologo' => $idreporteanastesiologo]);
-
+            ->update(['IdReporteAnestesiologo' => $idreporteanastesiologo]);
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveProcedimientos($request->Procedimientos);
         $this->saveCirujanosAnestesiologosEnfermerasTecnicos($request->Cirujanos, $request->Anestesiologos, $request->Enfermeras, $request->Tecnicos, $request->Circulante, $request->Instumentista, $request->Principal, $request->Asistente);
-
-
-
 
         // dd('reporteAnestesiologo', $this->toArray());
         return $this;
@@ -274,7 +277,7 @@ class ReporteAnestesiologo extends ModelBase
             return [
                 $row['IdEmpleado'] => [
                     'Tipo' => $tipo,
-                    'Rol' => $row['Rol'] 
+                    'Rol' => $row['Rol']
                 ]
             ];
         })->toArray();

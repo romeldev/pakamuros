@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\Almacen\Models\SIGA\Almacen;
 
-class MovimientoAlmacen extends Model
+class MovAlmacen extends Model
 {
     use HasCompositePrimaryKey, Compoships;
     protected $connection   = "siga";

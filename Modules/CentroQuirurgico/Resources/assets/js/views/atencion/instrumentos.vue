@@ -4,11 +4,9 @@
   
         <v-card-text>
             <InstrumentosEnfermeria 
-              
                 :programacion="programacion"
                 @submited="submited"
             />
-
             
         </v-card-text>
     </v-card>
@@ -28,16 +26,10 @@ export default {
 
     computed: {
         ...mapState({
-           // atencion: state => state.cqx.atencion.data,
-            atencion: (state) => state.cqx.atencion.data,
+            atencion: state => state.cqx.atencion.data,
             programacion: state => state.cqx.atencion.programacion,
-
-            paciente: (state) => state.cqx.atencion.data.Paciente || {},
-            emerHosp: (state) => state.cqx.atencion.data.EmerHosp,
-        }),
-
-     
-    },
+        })
+    }
 
  
 }

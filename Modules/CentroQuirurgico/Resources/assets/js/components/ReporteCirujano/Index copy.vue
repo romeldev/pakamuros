@@ -412,7 +412,7 @@ export default {
 
         }),
         signosVitales() {
-            console.log("Evoluciones en Centro Quirúrgico:", this.evoluciones); // <- Ver si hay datos
+          //  console.log("Evoluciones en Centro Quirúrgico:", this.evoluciones); // <- Ver si hay datos
             const evolucion = this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {};
             return evolucion.SignoVital;
         }
@@ -437,16 +437,16 @@ export default {
     methods: {
         getdatafechas(){
             const datosGuardados = localStorage.getItem('datosCirugia');
-            console.log('Datos recuperados:', datosGuardados);
+           // console.log('Datos recuperados:', datosGuardados);
             if (datosGuardados) {
                 const datos = JSON.parse(datosGuardados);
                 this.form.InicioAnestesia = datos.InicioAnestesia;
                 this.form.FinAnestesia = datos.FinAnestesia;
                 this.form.InicioCirugia = datos.InicioCirugia;
                 this.form.FinCirugia = datos.FinCirugia;
-                console.log('Datos recuperados:', datos);
+               // console.log('Datos recuperados:', datos);
             } else {
-                console.log('No hay datos guardados en localStorage.');
+               // console.log('No hay datos guardados en localStorage.');
             }
         },
         showFormulario() {

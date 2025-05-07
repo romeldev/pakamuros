@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class AddLockFactOrdenServicioPagosCajaComprobantesPago extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::connection("sigh")->table('FactOrdenServicioPagos', function (Blueprint $table) {
+            $table->dropForeign('FK_FactOrdenServicioPagos_CajaComprobantesPago');
+        });
+        Schema::connection("sigh")->table('CajaComprobantesPago', function (Blueprint $table) {
+            $table->foreign('IdOrdenPago', 'FK_CajaComprobantesPago_FactOrdenServicioPagos')
+                ->references('idOrdenPago')->on('FactOrdenServicioPagos');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::connection("sigh")->table('CajaComprobantesPago', function (Blueprint $table) {
+            $table->dropForeign('FK_CajaComprobantesPago_FactOrdenServicioPagos');
+        });
+        Schema::connection("sigh")->table('FactOrdenServicioPagos', function (Blueprint $table) {
+            $table->foreign('IdComprobantePago', 'FK_FactOrdenServicioPagos_CajaComprobantesPago')
+                ->references('idComprobantePago')->on('CajaComprobantesPago');
+        });
+    }
+}
