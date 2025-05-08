@@ -261,6 +261,9 @@ export default {
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
                 this.items.splice(foundIndex, 1, item)
+            } else if(action=='send'){
+                const index = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
+                if(index >= 0)this.items[index]['Estado'] = item.Estado;
             }
         },
 
@@ -268,13 +271,15 @@ export default {
             try {
                 this.sending.push(IdSolicitud)
                 const {data} = await axios.post(`${this.apiResource}/${IdSolicitud}/send`)
-                const envio = data.data
+                const envio = data.send
+                const contraReferencia = data.contrareferencia
                 if(envio.success) {
-                    this.$toast('success', envio.message)
-                    const index = this.items.findIndex(x => x.IdSolicitud == envio.solicitud.IdSolicitud)
-                    this.items.splice(index, 1, envio.solicitud)
+                    this.$toast('success', envio.message ?? 'Registro satisfactorio')
+                    const index = this.items.findIndex(x => x.IdSolicitud == contraReferencia.IdSolicitud)
+                    if(index >= 0)this.items[index]['Estado'] = contraReferencia.Estado;
                 }else {
-                    this.$toast('error', envio.message)
+                    const error = this.getErrors(envio.data ?? '')
+                    this.$toast('warning', envio.message+'<br>'+error)
                 }
             } catch (error) {
                 console.error(error.message)
@@ -307,6 +312,15 @@ export default {
         onReport(id) {
             window.open(`/reporte/hoja-contrareferencia/${id}`, '_blank')
         },
+
+        getErrors(data){
+            if(Array.isArray(data) &&
+                data.every(e => typeof e === 'object' && e !== null)){
+                    const items = data.map(e => `<li>${e.error}</li>`).join('')
+                    return `<ul>${items}</ul>`
+            }
+            return data
+        }
     }
 }
 </script>

@@ -499,6 +499,7 @@ class CommonController extends Controller
         $meta['config'] = [
             '282' => Parametro::findKey('FARMACIA.ES_CS'),
         ];
+        $meta['urlSrv'] = config('printserver.url');
         return response()->json($meta);
     }
 
@@ -891,15 +892,30 @@ class CommonController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
         $year = \Illuminate\Support\Carbon::now()->year;
+        $nroOrden = $request->NroOrden;
         $items = \Modules\SIGA\Models\base\OrdenItem::query()
-            ->with(['Bien.InsumoFarm', 'UnidadMedida'])
+            ->with([
+                'Bien.InsumoFarm',
+                'UnidadMedida',
+                'MovAlmacenDetalle' => function ($q) use ($year, $nroOrden) {
+                    $q->where('ANO_EJE',  $year)
+                        ->where('ALMACEN', '001')
+                        ->where('SEC_ALMACEN', '001')
+                        ->where('TIPO_MOVIMTO', 'I')
+                        ->where('TIPO_TRANSAC', '1')
+                        ->where('TIPO_PPTO', '1')
+                        ->where('SECUENCIA', '1')
+                        ->whereHas('Movimiento', function ($q) use ($nroOrden) {
+                            $q->where('NRO_ORDEN', $nroOrden);;
+                        });
+                },
+            ])
             ->where('ANO_EJE',  $year)
-            ->where('NRO_ORDEN', $request->NroOrden)
+            ->where('NRO_ORDEN', $nroOrden)
             ->IsBien()
             ->get();
 
         if ($items->isEmpty()) throw new \Exception("No se encontraron datos en la busqueda", 1);
-        // dd($items->toArray());
 
         return response()->json(\Modules\Farmacia\Http\Resources\OrdenCompraItemResource::collection($items));
     }
@@ -1054,5 +1070,49 @@ class CommonController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
 
         return CatalogoPaqueteMedicamentoResource::collection($data);
+    }
+
+    private function findOrFetch(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'RegistroSanitario' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $registroSanitario = $request->RegistroSanitario;
+        $value = \Modules\Farmacia\Models\RegistroSanitario::findOrFetch($registroSanitario);
+        if (empty($value)) {
+            throw new \Exception("No se encontraron datos en la busqueda", 1);
+        }
+        return response()->json($value);
+    }
+
+    private function findMovAlmacen(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'NroOrden' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $year = \Illuminate\Support\Carbon::now()->year;
+        $items = \Modules\SIGA\Models\base\MovAlmacenDetallado::query()
+            ->where('ANO_EJE',  $year)
+            ->where('ALMACEN', '001')
+            ->where('SEC_ALMACEN', '001')
+            ->where('TIPO_MOVIMTO', 'I')
+            ->where('TIPO_TRANSAC', '1')
+            ->where('TIPO_PPTO', '1')
+            ->where('SECUENCIA', '1')
+            // ->where('SEC_ITEM', 4)
+            ->whereHas('movimiento', function ($q) use ($request) {
+                $q->where('NRO_ORDEN', $request->NroOrden);
+            });
+
+        dd($items->get()->toArray());
+
+        return $items->toSql();
+
+
+        if ($items->isEmpty()) throw new \Exception("No se encontraron datos en la busqueda", 1);
+        // dd($items->toArray());
+        return $items;
     }
 }

@@ -4,8 +4,8 @@
             <div class="flex-grow-1 text-center font-weight-bold">
                 {{ title }}
             </div>
-             <BuscarEquipoquirurgicoDialog ref="BuscarEquipoquirurgicoDialog" @select="handleBuscarServicio"
-                :close-after-select="false" v-if="!readonly" /> 
+             <!-- <BuscarEquipoquirurgicoDialog ref="BuscarEquipoquirurgicoDialog" @select="handleBuscarServicio"
+                :close-after-select="false" v-if="!readonly" />  -->
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <div v-if="items.length" class="pa-1">
