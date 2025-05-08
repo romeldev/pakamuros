@@ -168,6 +168,8 @@ export default {
         //     }
         // },
         addItem(item) {
+            console.log('Item recibido:', item); // 👈 Esto imprimirá todo el objeto recibido
+
             const yaExiste = this.items.some(i =>
                 i.IdSetEquipoRopa === item.IdSetEquipoRopa && i.Nombre === item.Nombre
             );
@@ -191,6 +193,7 @@ export default {
                 });
             } else {
                 console.error('Detalles no encontrados o mal formateados', item.detalles);
+
             }
         },
 
