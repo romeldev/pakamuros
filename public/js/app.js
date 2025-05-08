@@ -181282,7 +181282,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         Usuario: null,
         Autorizacion: null,
         Webservice: null,
-        PasswordZip: null
+        PasswordZip: null,
+        SetisisUrl: null
       })
     };
   },
@@ -207396,8 +207397,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       apiResource: "/sis/v2/packages/search-fuas",
       loading: false,
       filtro: new Form({
-        FechaDesde: this.$moment('2025-03-10').format("YYYY-MM-DD"),
-        FechaHasta: this.$moment('2025-03-10').format("YYYY-MM-DD"),
+        FechaDesde: this.$moment('2025-04-10').format("YYYY-MM-DD"),
+        FechaHasta: this.$moment('2025-04-10').format("YYYY-MM-DD"),
         Prestacion: null,
         IdDigitador: null,
         Correlativo: null
@@ -361215,6 +361216,27 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "SITISIS URL",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("SetisisUrl"),
+      "error-messages": _vm.form.errors.get("SetisisUrl"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.SetisisUrl,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "SetisisUrl", $$v);
+      },
+      expression: "form.SetisisUrl"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
       cols: "12",
       sm: "6"
     }
@@ -455838,7 +455860,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.custom-switch[data-v-5b2878bf] .v-label {\n    margin-bottom: 0px !important;\n}\n\n", ""]);
+exports.push([module.i, "\n.custom-switch[data-v-5b2878bf] .v-label {\r\n    margin-bottom: 0px !important;\n}\r\n\r\n", ""]);
 
 // exports
 

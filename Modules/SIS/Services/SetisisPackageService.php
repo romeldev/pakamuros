@@ -15,7 +15,7 @@ class SetisisPackageService implements ApiPackageServiceInterface
     public function __construct(AuthService $auth)
     {
         $this->auth = $auth;
-        $this->apiBaseUrl = config('sis.setisis.url');
+        $this->apiBaseUrl = param('SOASIS.SETISIS_URL');
     }
 
 	public function send(string $path): array

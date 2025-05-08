@@ -127,6 +127,7 @@ class Sistema extends ModelSIGH {
         $this->updateValue('SOASIS.USUARIO', $request->Usuario);
         $this->updateValue('SOASIS.AUTORIZACION', $request->Autorizacion);
         $this->updateValue('SOASIS.PASSWORD_ZIP', $request->PasswordZip);
+        $this->updateValue('SOASIS.SETISIS_URL', $request->SetisisUrl);
     }
 
     public function saveRefcon($request)
@@ -253,6 +254,7 @@ class Sistema extends ModelSIGH {
             'Usuario' => $this->getValue('SOASIS.USUARIO'),
             'Autorizacion' => $this->getValue('SOASIS.AUTORIZACION'),
             'PasswordZip' => $this->getValue('SOASIS.PASSWORD_ZIP'),
+            'SetisisUrl' => $this->getValue('SOASIS.SETISIS_URL'),
         ];
     }
 

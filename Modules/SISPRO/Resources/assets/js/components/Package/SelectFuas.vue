@@ -180,8 +180,8 @@ export default {
 
             loading: false,
             filtro: new Form({
-                FechaDesde: this.$moment('2025-03-10').format("YYYY-MM-DD"),
-                FechaHasta: this.$moment('2025-03-10').format("YYYY-MM-DD"),
+                FechaDesde: this.$moment('2025-04-10').format("YYYY-MM-DD"),
+                FechaHasta: this.$moment('2025-04-10').format("YYYY-MM-DD"),
                 Prestacion: null,
                 IdDigitador: null,
                 Correlativo: null,

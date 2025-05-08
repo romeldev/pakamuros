@@ -28,12 +28,15 @@ class AuthService implements AuthServiceInterface
 
     public function fetchToken(): ? array
     {
-        $url = config('sis.setisis.url');
+        $url = param('SOASIS.SETISIS_URL');
+        $user = param('SOASIS.USUARIO');
+        $pass = param('SOASIS.AUTORIZACION');
 
         $response = Http::post("{$url}/auth/v1/", [
-            "usuario" => config('sis.setisis.username'),
-            "clave" => config('sis.setisis.password')
+            "usuario" => $user,
+            "clave" => $pass,
         ]);
+
 
         if($response->status() == 200) {
             return $response->json();
