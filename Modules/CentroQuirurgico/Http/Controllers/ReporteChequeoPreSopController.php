@@ -183,22 +183,41 @@ class ReporteChequeoPreSopController extends Controller
     // }
 
 
+    // public function reporte(Request $request, ReporteChequeoPreSop $reporteChequeoPreSop)
+    // {
+    //     $reporte = $reporteChequeoPreSop;
+
+    //     $view = view('centroquirurgico::reports.reporte-chequeo-pre-sop', compact('reporte'))->render();
+
+    //     if ($request->format == 'html') return $view;
+
+    //     $pdf = \App::make('snappy.pdf.wrapper');
+    //     $pdf->setOption('margin-left', '5mm');
+    //     $pdf->setOption('margin-right', '5mm');
+    //     $pdf->setOption('margin-bottom', '20');
+    //     $pdf->setOption('margin-top', '30mm');
+    //     $pdf->setOption('header-html', view('common::reports.partials.header')->render());
+    //     $pdf->loadHTML($view);
+    //     return $pdf->inline("Reporte Anestesiologo {$reporte->IdReporteAc}.pdf");
+    // }
     public function reporte(Request $request, ReporteChequeoPreSop $reporteChequeoPreSop)
     {
-        $reporte = $reporteChequeoPreSop;
+        $reporteChequeoPreSop->load(
+            'detalleLVCS'
+        );
+  //  dd($reporteChequeoPreSop->detalleLVCS);
 
-        $view = view('centroquirurgico::reports.reporte-chequeo-pre-sop', compact('reporte'))->render();
-
-        if ($request->format == 'html') return $view;
-
+        $view = view('centroquirurgico::reports.reporte-chequeo-pre-sop', compact('reporteChequeoPreSop'))->render();
+    if ($request->format == 'html') return $view;
         $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->setOption('margin-left', '5mm');
-        $pdf->setOption('margin-right', '5mm');
-        $pdf->setOption('margin-bottom', '20');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('header-html', view('common::reports.partials.header')->render());
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+       // $pdf->setOption('footer-left', $reporteChequeoPreSop->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
-        return $pdf->inline("Reporte Anestesiologo {$reporte->IdReporteAc}.pdf");
+        return $pdf->inline();
     }
 
     public function insumos()
@@ -228,6 +247,8 @@ class ReporteChequeoPreSopController extends Controller
             ->with('detalles.instrumentos')
             ->paginate($request->itemsPerPage ?? 10);
             //dd($data);
+          //  dd($data); // ← Aquí ves todo el contenido antes de pasarlo al resource
+
         return SetEquipoRopaResource::collection($data);
     }
     public function instrumentos(Request $request)

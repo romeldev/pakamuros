@@ -171,6 +171,8 @@ Route::prefix('cqx')->group(function () {
     Route::get('/search/instrumentos', 'ReporteChequeoPreSopController@instrumentos');//se agrego
     Route::get('/search/recetas', 'ReporteChequeoPreSopController@recetas');//se agrego
     Route::get('/search/enfermeros', 'ReporteChequeoPreSopController@enfermeros');//se agrego
+  // Route::get('reportes-chequeos-sop/{reporteChequeoPreSop}/report', 'ReporteChequeoPreSopController@report');
+
 
     Route::apiResource('/receta-quirurgico', 'RecetaQuirurgicoController');
 
