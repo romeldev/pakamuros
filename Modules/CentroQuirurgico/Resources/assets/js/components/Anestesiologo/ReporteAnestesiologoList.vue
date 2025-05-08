@@ -3,10 +3,12 @@
         <v-card-title>
             <v-icon left color="refcon">{{ icon }}</v-icon>
             <b>{{ title }}</b>
+            <template v-if="controlestadoabierto === 0">
             <v-btn small icon color="primary" class="ml-1" @click="clickCrud()"
                 v-if="$canItem('Contrareferencias', 'Agregar')">
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
+        </template>
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
@@ -25,6 +27,7 @@
                             </v-btn>
                         </template>
                         <v-list dense>
+                            <template v-if="item.Estado === 'Abierto'">
                             <v-list-item @click="clickCrud('show', item, index)">
                                 <v-list-item-icon>
                                     <v-icon>mdi-eye</v-icon>
@@ -43,6 +46,7 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Reporte</v-list-item-title>
                             </v-list-item>
+                        </template>
                             <!-- <v-btn color="green" dark @click="goReport()" v-if="form.IdReporteAnestesiologo">Documento</v-btn> -->
                             <!-- <v-list-item @click="clickCrud('delete', item, index)">
                                     <v-list-item-icon>
@@ -78,10 +82,13 @@ export default {
             title: 'REPORTE ANESTESIOLOGÍA',
             apiResource: '/cqx/reporte-anestesiologo',
             loading: false,
+            controlestadoabierto: null,
+            controlestadocerrado: null,
             headers: [
                 { text: 'ID', value: 'IdReporteAnestesiologo' },
                 { text: 'Id Programación', value: 'IdProgramacion' },
                 { text: 'Fecha Apertura', value: 'FechaApertura' },
+                { text: 'Estado', value: 'Estado' },
                 { text: '', value: 'actions' },
             ],
             form: new Form({
@@ -143,18 +150,52 @@ export default {
             // console.log("item",item)
             this.$emit('click:crud', { action, item, index })
         },
+        // async getData() {
+        //   //  console.log("hola lista reporte")
+        //     try {
+        //         this.loading = true;
+        //         const { data } = await axios.get(this.apiResource, {
+        //             params: { IdProgramacion:this.IdProgramacion },
+        //         });
+        //         // console.log('Datos de Anestesiologoooooo:', data.data.Anestesiologo); // Verifica los datos
+        //         this.items = data.data.Anestesiologo || []; 
+
+        //         console.error('Error cargando datos:', error);
+        //         this.$toast('error', error.message);
+        //     } finally {
+        //         this.loading = false;
+        //     }
+        // },
         async getData() {
-          //  console.log("hola lista reporte")
+            // console.log("hola lista reporte")
             try {
                 this.loading = true;
                 const { data } = await axios.get(this.apiResource, {
-                    params: { IdProgramacion:this.IdProgramacion },
+                    params: { IdProgramacion: this.IdProgramacion },
                 });
 
-                   //  console.log('Datos de Anestesiologoooooo:', data.data.Anestesiologo); // Verifica los datos
+                //  console.log('Datos de Anestesiologoooooo:', data.data.Anestesiologo); // Verifica los datos
 
                 // Asigna directamente el array Anestesiologo
                 this.items = data.data.Anestesiologo || []; // 👈 Usa el array existente o uno vacío
+
+                // Contamos los estados "abierto" y "cerrado"
+                let countAbierto = 0;
+                let countCerrado = 0;
+
+                // Iteramos sobre los items para contar los estados
+                this.items.forEach(item => {
+                    if (item.Estado && item.Estado.toLowerCase() === "abierto") {
+                        countAbierto++;
+                    } else if (item.Estado && item.Estado.toLowerCase() === "cerrado") {
+                        countCerrado++;
+                    }
+                });
+
+                // Asignamos los valores de los contadores a las variables de control
+                this.controlestadoabierto = countAbierto;
+                this.controlestadocerrado = countCerrado;
+
             } catch (error) {
                 console.error('Error cargando datos:', error);
                 this.$toast('error', error.message);
@@ -162,6 +203,8 @@ export default {
                 this.loading = false;
             }
         },
+
+
 
         updateItem({ action, item }) {
             // console.log("action",action)

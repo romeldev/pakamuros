@@ -246,6 +246,8 @@ class ReporteChequeoPreSopController extends Controller
                     ->orWhere('idCuentaAtencion', 'like', "%{$value}%");
             })
             ->paginate($request->itemsPerPage ?? 10);
+            dd($data); // 👈 Aquí se imprime y detiene la ejecución
+
 
         return RecetaFarmResource::collection($data);
     }

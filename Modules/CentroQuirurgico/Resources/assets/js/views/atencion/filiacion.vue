@@ -21,11 +21,12 @@
                 <FiliacionIngreso :atencion="atencion" />
             </v-col>
             <v-col cols="12" sm="6" md="5">
-                <FiliacionProgramacion :atencion="atencion" :key="atencion.IdAtencion"  />
-            </v-col>
-            <v-col cols="12" sm="6" md="5">
                 <FiliacionPaciente :atencion="atencion" />
             </v-col>
+            <v-col cols="12" sm="6" md="5">
+                <FiliacionProgramacion :atencion="atencion" :key="atencion.IdAtencion"  />
+            </v-col>
+           
             <v-col cols="12" sm="6" md="5">
               
             </v-col>

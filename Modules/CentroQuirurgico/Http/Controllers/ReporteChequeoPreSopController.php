@@ -46,8 +46,8 @@ class ReporteChequeoPreSopController extends Controller
     // }
     public function index(Request $request)
     {
-         $chequeopresop  = ReporteChequeoPreSop::with('detalleLVCS')->where('IdProgramacion',$request->IdProgramacion)->get();
-         return response()->json([
+        $chequeopresop  = ReporteChequeoPreSop::with('detalleLVCS')->where('IdProgramacion', $request->IdProgramacion)->get();
+        return response()->json([
             'data' => [
                 'ChequeoPreSop' => ReporteChequeoPreSopResource::collection($chequeopresop)
             ]
@@ -72,8 +72,8 @@ class ReporteChequeoPreSopController extends Controller
 
 
 
-    
-    public function guardarLVCS( Request $request)
+
+    public function guardarLVCS(Request $request)
     {
         //   dd('Datos recibidos:', $request->all()); // Ver qué datos llegan antes de la validación
         DB::beginTransaction();
@@ -83,14 +83,14 @@ class ReporteChequeoPreSopController extends Controller
             $reporteChequeoPreSop->Tipo = $request->Tipo;
             $reporteChequeoPreSop->FechaCreacion =  now();
             $reporteChequeoPreSop->save();
-        
+
             DB::commit();
-            
+
             return response()->json([
                 'message' => 'LVCS guardado correctamente',
                 'data' => $reporteChequeoPreSop
             ], 201); // 201 = Created
-            
+
 
         } catch (\Exception $e) {
             DB::rollBack();
@@ -115,7 +115,7 @@ class ReporteChequeoPreSopController extends Controller
     {
         DB::beginTransaction();
         try {
-            
+
             $reporteChequeoPreSop = ReporteChequeoPreSop::find($request->IdReporte);
             //  Crear el detalle
             (new ReporteDetalleLVCS())->saveData($request, $reporteChequeoPreSop->IdReporte);
@@ -183,22 +183,41 @@ class ReporteChequeoPreSopController extends Controller
     // }
 
 
+    // public function reporte(Request $request, ReporteChequeoPreSop $reporteChequeoPreSop)
+    // {
+    //     $reporte = $reporteChequeoPreSop;
+
+    //     $view = view('centroquirurgico::reports.reporte-chequeo-pre-sop', compact('reporte'))->render();
+
+    //     if ($request->format == 'html') return $view;
+
+    //     $pdf = \App::make('snappy.pdf.wrapper');
+    //     $pdf->setOption('margin-left', '5mm');
+    //     $pdf->setOption('margin-right', '5mm');
+    //     $pdf->setOption('margin-bottom', '20');
+    //     $pdf->setOption('margin-top', '30mm');
+    //     $pdf->setOption('header-html', view('common::reports.partials.header')->render());
+    //     $pdf->loadHTML($view);
+    //     return $pdf->inline("Reporte Anestesiologo {$reporte->IdReporteAc}.pdf");
+    // }
     public function reporte(Request $request, ReporteChequeoPreSop $reporteChequeoPreSop)
     {
-        $reporte = $reporteChequeoPreSop;
+        $reporteChequeoPreSop->load(
+            'detalleLVCS'
+        );
+  //  dd($reporteChequeoPreSop->detalleLVCS);
 
-        $view = view('centroquirurgico::reports.reporte-chequeo-pre-sop', compact('reporte'))->render();
-
-        if ($request->format == 'html') return $view;
-
+        $view = view('centroquirurgico::reports.reporte-chequeo-pre-sop', compact('reporteChequeoPreSop'))->render();
+    if ($request->format == 'html') return $view;
         $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->setOption('margin-left', '5mm');
-        $pdf->setOption('margin-right', '5mm');
-        $pdf->setOption('margin-bottom', '20');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('header-html', view('common::reports.partials.header')->render());
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+       // $pdf->setOption('footer-left', $reporteChequeoPreSop->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
-        return $pdf->inline("Reporte Anestesiologo {$reporte->IdReporteAc}.pdf");
+        return $pdf->inline();
     }
 
     public function insumos()
@@ -220,12 +239,16 @@ class ReporteChequeoPreSopController extends Controller
     }
     public function equipos(Request $request)
     {
+      
         $data = SetEquipoRopa::query()
             ->when($request->search, function ($query, $value) {
                 $query->where('Nombre', 'like', "%{$value}%");
             })
             ->with('detalles.instrumentos')
             ->paginate($request->itemsPerPage ?? 10);
+            //dd($data);
+          //  dd($data); // ← Aquí ves todo el contenido antes de pasarlo al resource
+
         return SetEquipoRopaResource::collection($data);
     }
     public function instrumentos(Request $request)
@@ -250,19 +273,19 @@ class ReporteChequeoPreSopController extends Controller
     //     return RecetaFarmResource::collection($data);
     // }
     public function recetas(Request $request)
-{
-    $data = RecetaFarm::query()
-        ->when($request->search, function ($q, $value) {
-            $q->where('idReceta', 'like', "%{$value}%")
-                ->orWhere('idCuentaAtencion', 'like', "%{$value}%");
-        })
-        ->when($request->IdAtencion, function ($q, $IdAtencion) {
-            $q->where('idCuentaAtencion', $IdAtencion); // Filtrando por IdAtencion
-        })
-        ->paginate($request->itemsPerPage ?? 10);
+    {
+        $data = RecetaFarm::query()
+            ->when($request->search, function ($q, $value) {
+                $q->where('idReceta', 'like', "%{$value}%")
+                    ->orWhere('idCuentaAtencion', 'like', "%{$value}%");
+            })
+            ->when($request->IdAtencion, function ($q, $IdAtencion) {
+                $q->where('idCuentaAtencion', $IdAtencion); // Filtrando por IdAtencion
+            })
+            ->paginate($request->itemsPerPage ?? 10);
 
-    return RecetaFarmResource::collection($data);
-}
+        return RecetaFarmResource::collection($data);
+    }
 
 
 

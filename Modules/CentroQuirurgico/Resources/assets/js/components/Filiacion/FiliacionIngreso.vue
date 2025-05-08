@@ -11,7 +11,7 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="100">Cuenta</th>
+                        <th width="100">N° Cuenta</th>
                         <td>
                             {{ atencion.IdCuenta }}
                             <v-chip class="ml-3" x-small dark
@@ -32,22 +32,22 @@
                     </tr>
 
                     <tr>
-                        <th>Servicio</th>
-                        <td>{{ atencion.ServicioIngreso }}</td>
+                        <th>Consultorio</th>
+                        <td>{{ atencion.EstanciaIngreso }}</td> 
                     </tr>
 
                     <tr>
-                        <th>Fecha</th>
+                        <th>Fecha Ingreso</th>
                         <td>{{ atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm a') }}</td>
                     </tr>
 
                     <tr>
-                        <th>Médico</th>
+                        <th>P. de la salud</th>
                         <td>{{ atencion.MedicoIngreso }}</td>
                     </tr>
 
                     <tr>
-                        <th>DX Ingreso</th>
+                        <th>Diagnósticos</th>
                         <td>
                             <ul style="padding-left: 0px; margin-bottom: 0; list-style-type: none;">
                                 <li v-for="(diagnostico, key) in diagnosticosIngreso" :key="key">
@@ -57,6 +57,10 @@
                         </td>
                     </tr>
                     <tr>
+                        <th>Motivo Emergencia</th>
+                        <td></td>
+                    </tr>
+                    <!-- <tr>
                         <th>DX Egreso</th>
                         <td>
                             <ul style="padding-left: 0px; margin-bottom: 0; list-style-type: none;">
@@ -65,16 +69,16 @@
                                 </li>
                             </ul>
                         </td>
-                    </tr>
+                    </tr> -->
 
-                    <tr>
+                    <!-- <tr>
                         <th>Cond.Estab</th>
                         <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlEstab)?.text }}</td>
                     </tr>
                     <tr>
                         <th>Cond.Servicio</th>
                         <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlServicio)?.text }}</td>
-                    </tr>
+                    </tr> -->
 
                 </tbody>
             </template>
@@ -93,7 +97,7 @@ export default {
 
     data() {
         return {
-            title: 'I.- INGRESO',
+            title: 'I.- INFORMACIÓN - INGRESO',
 
             countdown: '',
         }

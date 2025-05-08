@@ -48,7 +48,7 @@
                     <v-icon>{{ menu.icon }}</v-icon>
                 </v-btn> -->
 
-        <v-bottom-navigation dense v-model="btnNav" color="cqx">
+        <!-- <v-bottom-navigation dense v-model="btnNav" color="cqx">
             <template v-for="(menu, key) in menus">
                 <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
                     :disabled="!is_recibido && ['cqx.atencion.anestesiologo', 'cqx.atencion.cirujano', 'cqx.atencion.enfermeria'].includes(menu.path)"
@@ -56,15 +56,18 @@
                     <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
                 </v-btn>
+            </template>
+        </v-bottom-navigation> -->
 
-                <!-- <v-tooltip :key="`tooltop-${key}`" bottom v-else>
-                    <template v-slot:activator="{ on, attrs }">
-                        <v-btn v-bind="attrs" v-on="on" @click="navigateTo(menu.path)">
-                            <v-icon>{{ menu.icon }}</v-icon>
-                        </v-btn>
-                    </template>
-<span>{{ menu.text }}</span>
-</v-tooltip> -->
+        <v-bottom-navigation dense v-model="btnNav" color="cqx">
+            <template v-for="(menu, key) in menus">
+                <v-btn :key="`btn-${key}`"
+                    :disabled="!is_recibido && ['cqx.atencion.anestesiologo', 'cqx.atencion.cirujano', 'cqx.atencion.enfermeria'].includes(menu.path)"
+                    @click="navigateTo(menu.path)">
+                    <v-icon>{{ menu.icon }}</v-icon>
+                    <!-- Solo mostrar texto si no estamos en pantallas pequeñas -->
+                    <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
+                </v-btn>
             </template>
         </v-bottom-navigation>
 

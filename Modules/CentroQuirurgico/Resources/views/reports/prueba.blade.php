@@ -3,7 +3,7 @@
 
     @php
         $programacion = $reporteAnestesiologo->Programacion;
-        $diagnostico = $reporteAnestesiologo->anestesiologoDiagnosticos;
+        $diagnostico = $reporteAnestesiologo->reporteCirujanoDiagnosticos;
         $procedimiento = $reporteAnestesiologo->anestesiologoProcedimientos;
         $anestesia = $reporteAnestesiologo->tipoAnestesia;
         $cirujanos = $reporteAnestesiologo->cirujanos;
@@ -153,7 +153,7 @@
         
 
 
-         <tr >
+         <tr>
             <td colspan="2" class="bg-grey">DIAGNÓSTICO POST SOP:</td>
             <td colspan="6">
                 @foreach ($diagnostico as $detalle)
