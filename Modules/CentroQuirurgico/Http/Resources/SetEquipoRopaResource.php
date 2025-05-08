@@ -20,12 +20,12 @@ class SetEquipoRopaResource extends JsonResource
             'IdSetEquipoRopa' => $this->IdSetEquipoRopa,
             'Nombre' => $this->Nombre,
             'TotalPiezas' => $this->TotalPiezas,
-            // 'Descripcion' => optional(optional($detalle)->Procedencias)->Descripcion,
-            // 'IdProcedencia' => optional(optional($detalle)->Procedencias)->IdProcedencia,
-            // 'IdInstrumento' => optional(optional($detalle)->Procedencias)->IdInstrumento,
             'Descripcion' => optional(optional($detalle)->Procedencias)->Descripcion,
             'IdProcedencia' => optional(optional($detalle)->Procedencias)->IdProcedencia,
             'IdInstrumento' => optional(optional($detalle)->Procedencias)->IdInstrumento,
+            // 'Descripcion' => optional(optional($detalle)->Procedencias)->Descripcion,
+            // 'IdProcedencia' => optional(optional($detalle)->Procedencias)->IdProcedencia,
+            // 'IdInstrumento' => optional(optional($detalle)->Procedencias)->IdInstrumento,
 
             'detalles' => SetDetalleEquipoRopaResource::collection($this->detalles),
           

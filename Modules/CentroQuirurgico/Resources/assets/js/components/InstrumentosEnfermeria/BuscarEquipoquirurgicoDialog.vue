@@ -100,6 +100,8 @@ export default {
 
             form: new Form({
                 search: null,
+                IdProcedencia: null,
+
             }),
 
             loading: false,

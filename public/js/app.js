@@ -111555,7 +111555,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       menu: false,
       apiResource: '/cqx/search/equipos',
       form: new Form({
-        search: null
+        search: null,
+        IdProcedencia: null
       }),
       loading: false,
       items: [],
