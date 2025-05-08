@@ -38,6 +38,7 @@ Route::prefix('refcon')->group(function() {
 
     Route::group(['prefix' => 'integracion'], function () {
         Route::post('/bandeja-enviados', 'RefconIntegracionController@bandejaEnviados');
-        Route::post('/recibir-cita', 'RefconIntegracionController@recibirCita');
+        Route::post('/recibir-cita', 'RefconIntegracionController@sendRecibirCita');
+        Route::get('/recibir-cita/buscar/cuenta', 'RefconIntegracionController@buscarCuentaRecibirCita');
     });
 });

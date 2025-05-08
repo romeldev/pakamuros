@@ -18,12 +18,12 @@
                         :error-messages="form.errors.get(`IdCuenta`)"
                         append-icon="mdi-magnify"
                         :loading="searching"
-                        :disabled="searching || form.IdAtencion!=null"
-                        @keyup.enter="form.IdSolicitud? null: buscarCuenta()"
+                        :disabled="searching || form.IdCuenta!=null"
+                        @keyup.enter="buscarCuenta()"
                     >
                         <template #append>
-                            <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion">mdi-magnify</v-icon>
-                            <v-icon @click="resetForm()" v-if="form.IdAtencion">mdi-delete-empty-outline</v-icon>
+                            <v-icon @click="buscarCuenta()" v-if="!form.IdCuenta">mdi-magnify</v-icon>
+                            <v-icon @click="resetForm()" v-if="form.IdCuenta">mdi-delete-empty-outline</v-icon>
                         </template>
                     </v-text-field>
                 </div>
@@ -153,6 +153,7 @@ export default {
                 Turno: null,
 
                 Medico: {
+                    IdEmpleado: null,
                     Nombres: null,
                     ApellidoMaterno: null,
                     ApellidoPaterno: null,
@@ -237,10 +238,9 @@ export default {
             try {
                 this.saving = true
                 const {data} = await this.form.post(`${this.apiResource}`)
-                
                 if(data.success){
-                    this.items = data.data.datos
-                    this.paginate = data.data?.paginate
+                    this.resetForm()
+                    this.dialog = false
                 }
                 else{
                     const error = this.getErrors(data.data ?? '')
@@ -255,20 +255,20 @@ export default {
 
         async buscarCuenta() {
             try {
-                /*this.searching = true
-                const {data} = await axios.get(`/refcon/referencias/buscar/cuenta?NroCuenta=${this.form.IdCuenta}`)
-                this.fillForm(data.data)*/
+                this.searching = true
+                const {data} = await axios.get(`${this.apiResource}/buscar/cuenta?NroCuenta=${this.form.IdCuenta}`)                
+                this.form.fill(data)
             } catch (error) {
-                /*if(error.response?.status === 422) {
+                if(error.response?.status === 422) {
                     const errors = error.response.data.errors.NroCuenta
                     const lis = errors.reduce((acc, item) => acc + `<li>${item}</li>`, '')
                     this.$toast('error', `<ul>${lis}</ul>`)
                 }else {
                     console.error(error.message)
                     this.$toast('error', 'Ocurrió un error al buscar la cuenta.')
-                }*/
+                }
             } finally {
-                //this.searching = false
+                this.searching = false
             }
         },
 

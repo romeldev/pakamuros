@@ -10,7 +10,7 @@ use Modules\Refcon\Models\RecibirCita;
 use Modules\Refcon\Services\RefconServiceImpl;
 use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
-use Modules\Refcon\Http\Resources\RecibirCitaShowResource;
+use Illuminate\Support\Facades\DB;
 
 class RefconIntegracionController extends Controller
 {
@@ -32,19 +32,24 @@ class RefconIntegracionController extends Controller
 
     }
 
-    public function recibirCita(RecibirCitaRequest $request){
+    public function sendRecibirCita(RecibirCitaRequest $request){
 
-        $trama = (new RecibirCita())->trama($request);
-        $resp = (new RefconServiceImpl())->recibirCita($trama);
-
+        DB::beginTransaction();
+        try {
+            $res = (new RecibirCita())->enviar($request);
+            DB::commit();
+            return response()->json($res);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
 
     }
 
     public function buscarCuentaRecibirCita(Request $request){
         $atencion = Atencion::where('IdCuentaAtencion', $request->NroCuenta)->first();
-        $recibirCita = new RecibirCita();
-        $recibirCita->build($atencion);
-        return new RecibirCitaShowResource($recibirCita);
+        $recibirCita = (new RecibirCita())->build($atencion);
+        return response()->json($recibirCita);
     }
 
     

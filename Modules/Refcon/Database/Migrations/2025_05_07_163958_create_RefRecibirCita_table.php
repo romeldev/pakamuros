@@ -11,15 +11,16 @@ class CreateRefRecibirCitaTable extends Migration
     {
         Schema::create('RefRecibirCita', function (Blueprint $table) {
             $table->id('IdRecibirCita');
-            $table->foreignId('IdAtencion')->nullable();
+            $table->foreignId('IdCuenta')->nullable();
             $table->string('CodigoIpress', 8);
             $table->foreignId('IdReferencia');
+            $table->string('NroReferencia', 20)->nullable();
             $table->foreignId('IdServicio');
             $table->date('Fecha');
             $table->string('Hora', 5);
             $table->string('Turno', 1);
-            $table->foreignId('IdMedico');
-            $table->foreignId('IdEmpleado');
+            $table->foreignId('IdEmpleadoMedico');
+            $table->foreignId('IdEmpleadoRegistra');
             $table->text('Trama');
             $table->dateTime('FechaRegistro');
 
