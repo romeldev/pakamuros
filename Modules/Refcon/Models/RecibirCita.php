@@ -6,6 +6,8 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Medico;
 use Modules\Common\Models\Empleado;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\Establecimiento;
 use Carbon\Carbon;
 
 class RecibirCita extends ModelBase {
@@ -83,5 +85,34 @@ class RecibirCita extends ModelBase {
         ];
 
         return $trama;
+    }
+
+    public function build(Atencion $atencion){
+
+        $ipressOrigen = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
+
+        return [
+            'IdCuenta' => $atencion->IdCuenta,
+            'NroReferenciaOrigen' => null,
+            'IdReferenciaOrigen' => null,
+            'CodigoIpressOrigen' => $ipressOrigen? $ipressOrigen->CodigoSusalud : null,
+            'IdServicio' => null,
+            'Fecha' => null,
+            'Hora' => null,
+            'Turno' => null,
+            'Medico' => [
+                'Nombres' => null,
+                'ApellidoMaterno' => null,
+                'ApellidoPaterno' => null,
+                'FechaNacimiento' => null,
+                'NroDocumento' => null,
+                'CodigoSexo' => null,
+                'CodigoDocumento' => null,
+                'CodigoColegio' => null,
+                'CodigoProfesion' => null,
+            ]
+            ];
+        
+
     }
 }

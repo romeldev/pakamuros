@@ -8,6 +8,9 @@ use Modules\Refcon\Http\Requests\BandejaReferidoEnviadoRequest;
 use Modules\Refcon\Http\Requests\RecibirCitaRequest;
 use Modules\Refcon\Models\RecibirCita;
 use Modules\Refcon\Services\RefconServiceImpl;
+use App\SIGH\Models\Common\Atencion;
+use Illuminate\Http\Request;
+use Modules\Refcon\Http\Resources\RecibirCitaShowResource;
 
 class RefconIntegracionController extends Controller
 {
@@ -35,6 +38,13 @@ class RefconIntegracionController extends Controller
         $resp = (new RefconServiceImpl())->recibirCita($trama);
 
 
+    }
+
+    public function buscarCuentaRecibirCita(Request $request){
+        $atencion = Atencion::where('IdCuentaAtencion', $request->NroCuenta)->first();
+        $recibirCita = new RecibirCita();
+        $recibirCita->build($atencion);
+        return new RecibirCitaShowResource($recibirCita);
     }
 
     

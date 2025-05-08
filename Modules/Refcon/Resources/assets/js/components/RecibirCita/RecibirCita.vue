@@ -237,7 +237,6 @@ export default {
             try {
                 this.saving = true
                 const {data} = await this.form.post(`${this.apiResource}`)
-                console.log('=>>'+JSON.stringify(data))
                 
                 if(data.success){
                     this.items = data.data.datos
