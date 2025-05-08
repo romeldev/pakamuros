@@ -39,6 +39,7 @@ class FhirServiceProvider extends ServiceProvider
     {
         $this->app->register(RouteServiceProvider::class);
         $this->app->register(EventServiceProvider::class);
+        $this->app->register(ConsoleServiceProvider::class);
     }
 
     /**
