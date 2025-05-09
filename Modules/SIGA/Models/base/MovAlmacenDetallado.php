@@ -103,10 +103,10 @@ class MovAlmacenDetallado extends Model
     }
 
     public function detalles() {
-        return $this->belongsTo(
+        return $this->hasMany(
             MovAlmacenDetalladoLote::class,
             ['sec_ejec', 'ANO_EJE', 'ALMACEN', 'SEC_ALMACEN', 'TIPO_MOVIMTO', 'TIPO_TRANSAC', 'TIPO_PPTO', 'NRO_MOVIMTO', 'SECUENCIA', 'SEC_DETALLE'],
-            ['SEC_EJEC', 'ANO_EJE', 'ALMACEN', 'SEC_ALMACEN', 'TIPO_MOVIMTO', 'TIPO_TRANSAC', 'TIPO_PPTO', 'NRO_MOVIMTO', 'SECUENCIA', 'SEC_DETALLE'],
+            ['sec_ejec', 'ANO_EJE', 'ALMACEN', 'SEC_ALMACEN', 'TIPO_MOVIMTO', 'TIPO_TRANSAC', 'TIPO_PPTO', 'NRO_MOVIMTO', 'SECUENCIA', 'SEC_DETALLE'],
         );
     }
 }
