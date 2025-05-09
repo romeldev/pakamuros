@@ -12,5 +12,5 @@
 */
 
 Route::prefix('susalud')->group(function() {
-    Route::get('/', 'SusaludController@index');
+    Route::get('/test', 'SusaludController@test');
 });

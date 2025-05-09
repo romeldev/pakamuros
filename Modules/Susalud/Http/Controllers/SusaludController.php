@@ -2,78 +2,29 @@
 
 namespace Modules\Susalud\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Susalud\Services\EdiService;
 
 class SusaludController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    public function test(EdiService $service)
     {
-        return view('susalud::index');
+
+
+        $NM1 = "NM1*C9 * *FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*                    *  *   *CHERO                                                       ";
+
+        dd(explode('*', $NM1));
+
+        $respuesta = $this->datosAsegurado();
+        $data = $service->parse($respuesta);
+
+        return response()->json([
+            'data' => $data,
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
+    private function datosAsegurado()
     {
-        return view('susalud::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('susalud::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('susalud::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        return 'ISA*00*          *00*          *ZZ*00004210       *ZZ*SUSALUD        *250508*1505*|*00501*000000001*0*T*:~GS*HB*00004210       *SUSALUD        *20250508*150544  *032430886*X *00501       ~ST*270*69196241 *                                   ~BHT*0024*13~HL*1           *            *20*1~NM1*RGA*2*00004210                                                    *                                   *                         *          *          *  *                    *  *   *                                                            ~HL*2           *1           *21*1~NM1*PR *2*                                                            *                                   *                         *          *          *PI*20230089630         *  *   *                                                            ~HL*3           *2           *22*0~NM1*IL *1*FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*10236393904667085   *  *   *CHERO                                                       ~REF*DD *1                                                                               *                                                                                *4A :43122871            :   :                    :   :                    ~REF*CT *43122871                                                                        *                                                                                ~REF*ACC*CANCELADO                                                                       *                                                                                ~REF*BLT*1                                                                               *                                                                                ~REF*6P *7                                                                               *                                                                                ~REF*OZ *22                                                                              *                                                                                ~REF*18 *                                                                                *                                                                                ~REF*C6 *                                                                                *                                                                                ~REF*ACD*1                                                                               *                                                                                ~N2*                                                            *                                                            ~N4*                              *  *               *   *W *120901              *   ~DMG*D8 *19850803                           *1* *                    *  *   ~DTP*442*D8 *                                   ~DTP*276*D8 *20190701                           ~DTP*093*D8 *20200907                           ~DTP*349*D8 *                                   ~NM1*PR * *                                                            *                                   *                         *          *          *PI*20006               *  *   *                                                            ~NM1*C9 * *FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*                    *  *   *CHERO                                                       ~REF*DD *1                                                                               *                                                                                *A4 :43122871            :   :                    :   :                    ~REF*EI *                                                                                *                                                                                ~DMG*D8 *                                   * * *                    *  *PER~NM1*C9 *1*                                                            *JOHNNY ALFREDO                     *                         *          *          *  *                    *  *   *                                                            ~REF*DD *1                                                                               *                                                                                *   :43122871            :   :                    :   :                    ~DMG*   *                                   * * *                    *  *PER~NM1*IL *1*FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*6791343             *  *   *CHERO                                                       ~REF*DD *1                                                                               *                                                                                *4A :43122871            :   :                    :   :                    ~REF*CT *20230089630                                                                     *                                                                                ~REF*ACC*ACTIVO                                                                          *                                                                                ~REF*BLT*1                                                                               *                                                                                ~REF*6P *4                                                                               *                                                                                ~REF*OZ *1                                                                               *                                                                                ~REF*18 *                                                                                *                                                                                ~REF*C6 *                                                                                *                                                                                ~REF*ACD*1                                                                               *                                                                                ~N2*                                                            *                                                            ~N4*                              *  *               *   *W *120901              *   ~DMG*D8 *19850803                           *1* *                    *  *   ~DTP*442*D8 *                                   ~DTP*276*D8 *20220222                           ~DTP*093*D8 *                                   ~DTP*349*D8 *                                   ~NM1*PR * *                                                            *                                   *                         *          *          *PI*10002               *  *   *                                                            ~NM1*C9 * *FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*                    *  *   *CHERO                                                       ~REF*DD *1                                                                               *                                                                                *A4 :43122871            :   :                    :   :                    ~REF*EI *                                                                                *                                                                                ~DMG*D8 *                                   * * *                    *  *PER~NM1*C9 *8*                                                            *                                   *                         *          *          *  *                    *  *   *                                                            ~REF*DD *8                                                                               *                                                                                *   :20230089630         :   :                    :   :                    ~DMG*   *                                   * * *                    *  *PER~NM1*IL *1*FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*7245539             *  *   *CHERO                                                       ~REF*DD *1                                                                               *                                                                                *4A :43122871            :   :                    :   :                    ~REF*CT *20230089630                                                                     *                                                                                ~REF*ACC*ACTIVO                                                                          *                                                                                ~REF*BLT*1                                                                               *                                                                                ~REF*6P *5                                                                               *                                                                                ~REF*OZ *5                                                                               *                                                                                ~REF*18 *                                                                                *                                                                                ~REF*C6 *                                                                                *                                                                                ~REF*ACD*1                                                                               *                                                                                ~N2*                                                            *                                                            ~N4*                              *  *               *   *W *120901              *   ~DMG*D8 *19850803                           *1* *                    *  *   ~DTP*442*D8 *                                   ~DTP*276*D8 *20230714                           ~DTP*093*D8 *                                   ~DTP*349*D8 *                                   ~NM1*PR * *                                                            *                                   *                         *          *          *PI*10002               *  *   *                                                            ~NM1*C9 * *FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*                    *  *   *CHERO                                                       ~REF*DD *1                                                                               *                                                                                *A4 :43122871            :   :                    :   :                    ~REF*EI *                                                                                *                                                                                ~DMG*D8 *                                   * * *                    *  *PER~NM1*C9 *8*                                                            *                                   *                         *          *          *  *                    *  *   *                                                            ~REF*DD *8                                                                               *                                                                                *   :20230089630         :   :                    :   :                    ~DMG*   *                                   * * *                    *  *PER~SE*84        *69196241 ~GE*1     *032430886~IEA*1    *000000001~';
     }
 }

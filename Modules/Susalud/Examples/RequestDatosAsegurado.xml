@@ -1,0 +1,18 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+    <s:Header>
+        <Security xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+            <wsse:UsernameToken wsu:Id="SecurityToken-040c6d2f-5d4b-4e36-a01f-6bb071548ec9" xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+                <wsse:Username>usrsitedsclnt</wsse:Username>
+                <wsse:Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText">rLm2Ae8B/ow1Ye89nh2p1Vwt4AsdvyD+GFF3zmlF2Vc+R7INDfc/v2y6209sv/PQYRBMzIRJJ4ypV9FQJflaRbtLFlq3Vr2p1/WebaPG1VZQjY9bTA4sE5JvOx5dEnTyJ1tmCQt1D1a77Zp2BE/AmVNBvlUI+R/xD8pUbJiv5gk=|17ss56883ss48s5su6usaau99s54aul432us9l77a1s2u69u680l292luall67l3|FTYXs2L18kD7ipbxIrTPlgq+pwWIuU+4i/BxvdS17WB7TbIavD+c3vkHZMjP4G8p</wsse:Password>
+                <wsu:Created>2025-05-08T20:29:44Z</wsu:Created>
+            </wsse:UsernameToken>
+        </Security>
+    </s:Header>
+    <s:Body>
+        <busquedaDatosAsegurado xmlns="http://www.susalud.gob.pe/ServiceAcreditacion/" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+            <txNombre xmlns="">270_REGAFI</txNombre>
+            <coRemitente xmlns="">00004210</coRemitente>
+            <txPeticion xmlns="">ISA*00*          *00*          *ZZ*00004210       *ZZ*SUSALUD        *250508*1505*^*00501*000000001*0*P*: ~GS*HS*00004210*SUSALUD*20250508*150544*1*X*005010~ST*270*0001~BHT*ZZZZ*13~HL*1**20*1~NM1*PR*2******PI*20230089630~HL*2*1*21*1~NM1*1P*2******FI*SUSALUD~HL*3*2*22*0~NM1*IL*1* * ******** ~REF*DD*1**4A:43122871~SE**0001~GE*1*1~IEA*1*000000001~</txPeticion>
+        </busquedaDatosAsegurado>
+    </s:Body>
+</s:Envelope>
