@@ -36,5 +36,6 @@
     "Libreria": true,
     "Firma": true,
     "AnatoPatologia": true,
-    "Log": true
+    "Log": true,
+    "Susalud": true
 }

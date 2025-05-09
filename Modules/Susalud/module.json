@@ -1,0 +1,13 @@
+{
+    "name": "Susalud",
+    "alias": "susalud",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Susalud\\Providers\\SusaludServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
