@@ -233,10 +233,6 @@ class HisAtencion extends ModelBase
         return $this->belongsTo(HisTipoDocumento::class,'IdTipoDoc','IdDocHis');
     }
 
-    /*public function respuesta(){
-        return $this->hasOne(HisRespuesta::class, 'Id', 'Id')->withDefault();
-    }*/
-
     public function getActividadesAttribute()
     {   
         return $this->Diagnosticos->map(function($dx){
