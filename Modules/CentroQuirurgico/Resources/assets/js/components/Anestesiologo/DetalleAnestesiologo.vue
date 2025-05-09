@@ -252,6 +252,10 @@
                                                             <v-btn class="flash" color="primary"
                                                                 @click="addRegSanitario('datos')">Guardar</v-btn>
                                                         </div>
+                                                        <!-- <v-btn color="green" dark @click="goReport(form)"
+                                                            v-if="form.IdReporteAnestesiologo">
+                                                            Documento
+                                                        </v-btn> -->
                                                     </v-row>
                                                 </v-col>
                                             </v-row>
@@ -418,6 +422,17 @@ export default {
     },
 
     methods: {
+        goReport(item) {
+            console.log('Item recibido en goReport:', item); // Aquí inspeccionas el objeto completo
+
+            if (!item || !item.IdReporteAnestesiologo) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+
+            const url = `${this.apiResource}/${item.IdReporteAnestesiologo}/report`;
+            window.open(url, '_blank');
+        },
         navigateTo(path) {
 
             const programacion = this.formProgramacion;
@@ -577,17 +592,12 @@ export default {
             // this.currentItem = item;
             // this.currentIndex = index;
             // this.currentMessage = mensaje;
-
-          //  console.log("itemmmmmmmmmmmmmm", item)
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
             if (action === 'edit') {
-                // this.validarbtnvereditar = true
             }
-            // else {
-            // }
             const itemTmp = { ...item };
             itemTmp.InicioAnestesia = this.$moment(itemTmp.InicioAnestesia).isValid()
                 ? this.$moment(itemTmp.InicioAnestesia).format('YYYY-MM-DDTHH:mm')
@@ -604,7 +614,6 @@ export default {
             itemTmp.FinCirugia = this.$moment(itemTmp.FinCirugia).isValid()
                 ? this.$moment(itemTmp.FinCirugia).format('YYYY-MM-DDTHH:mm')
                 : null;
-            // console.log('formpadreanestesiologo', this.form)
             Object.assign(this.form, itemTmp);
             this.formProgramacion = JSON.parse(JSON.stringify(this.form))
 

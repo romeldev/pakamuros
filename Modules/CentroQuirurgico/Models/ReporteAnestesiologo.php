@@ -158,9 +158,6 @@ class ReporteAnestesiologo extends ModelBase
         return $this->hasMany(NotaQuirurgico::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
     }
 
-
-
-
     public function saveData($request)
     {
         // $nota = NotaQuirurgico::where('IdAtencion', $request->IdAtencion)
@@ -237,7 +234,6 @@ class ReporteAnestesiologo extends ModelBase
             // AnestesiologoProfesional::ROL_CIRCULANTE => $dataCirculante,
             // AnestesiologoProfesional::ROL_INSTRUMENTISTA => $dataInstrumentista,
         ];
-
         // Loop through each professional type and append to the $data array
         foreach ($professionalTypes as $type => $dataSet) {
             // Ensure that $dataSet is an array and not null or invalid
@@ -254,25 +250,9 @@ class ReporteAnestesiologo extends ModelBase
                 }
             }
         }
-
         // Sync the professionals with the given data
         $this->Profesionales()->sync($data);
     }
-
-
-
-    // public function saveProfesionales($data, $tipo)
-    // {
-    //     $detalles = collect($data)->mapWithKeys(function ($row) use($tipo) {
-    //         return [
-    //             $row['IdEmpleado'] => [
-    //                 'Tipo' => $tipo,
-    //             ]
-    //         ];
-    //     })->toArray();
-
-    //     $this->Profesionales()->sync($detalles);
-    // }
     public function saveProfesionales($data, $tipo)
     {
         $detalles = collect($data)->mapWithKeys(function ($row) use ($tipo) {
@@ -285,12 +265,6 @@ class ReporteAnestesiologo extends ModelBase
         })->toArray();
         $this->Profesionales()->sync($detalles);
     }
-
-
-
-
-
-
 
     public function calcReport($IdProgramacion)
     {
@@ -334,4 +308,5 @@ class ReporteAnestesiologo extends ModelBase
         $this->setRelation('ReporteCirugias', $cirugias);
         return $this;
     }
+ 
 }
