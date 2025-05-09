@@ -11,6 +11,7 @@ use Modules\Refcon\Services\RefconServiceImpl;
 use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\Refcon\Http\Resources\RecibirCitaShowResource;
 
 class RefconIntegracionController extends Controller
 {
@@ -48,8 +49,8 @@ class RefconIntegracionController extends Controller
 
     public function buscarCuentaRecibirCita(Request $request){
         $atencion = Atencion::where('IdCuentaAtencion', $request->NroCuenta)->first();
-        $recibirCita = (new RecibirCita())->build($atencion);
-        return response()->json($recibirCita);
+        $data =  new RecibirCitaShowResource($atencion);
+        return response()->json($data);
     }
 
     

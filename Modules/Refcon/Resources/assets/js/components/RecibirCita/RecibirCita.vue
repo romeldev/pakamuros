@@ -18,12 +18,11 @@
                         :error-messages="form.errors.get(`IdCuenta`)"
                         append-icon="mdi-magnify"
                         :loading="searching"
-                        :disabled="searching || form.IdCuenta!=null"
                         @keyup.enter="buscarCuenta()"
                     >
                         <template #append>
-                            <v-icon @click="buscarCuenta()" v-if="!form.IdCuenta">mdi-magnify</v-icon>
-                            <v-icon @click="resetForm()" v-if="form.IdCuenta">mdi-delete-empty-outline</v-icon>
+                            <v-icon @click="buscarCuenta()" v-if="!form.IdReferenciaOrigen">mdi-magnify</v-icon>
+                            <v-icon @click="resetForm()" v-if="form.IdReferenciaOrigen">mdi-delete-empty-outline</v-icon>
                         </template>
                     </v-text-field>
                 </div>
@@ -33,65 +32,31 @@
                 </v-btn>
             </v-card-title>
             <v-card-text>
-                <v-row class="mt-2">
-                    <v-col cols="12">
-                            <v-text-field dense outlined
-                                :label="`N° de referencia  ${form.NroReferenciaOrigen? '(ID: '+form.IdReferenciaOrigen+')': ''}`"
-                                v-model="form.NroReferenciaOrigen"
-                                hide-details="auto"
-                                :error="form.errors.has('IdReferenciaOrigen')"
-                                :error-messages="form.errors.get('IdReferenciaOrigen')"
-                            >
-                                <template #append>
-                                    <v-icon v-if="!form.IdReferenciaOrigen" @click="openBuscarReferencia()">mdi-magnify</v-icon>
-                                    <v-icon v-else @click="removeReferencia()" color="error">mdi-close</v-icon>
-                                </template>
-                            </v-text-field>
-                    </v-col>
-                    <!-- IdServicioIngreso -->
-                    <v-col cols="6">
-                        <v-autocomplete dense outlined
-                            :items="servicios"
-                            label="Consultorio"
-                            v-model="form.IdServicio"
-                            hide-details="auto"
-                            :error="form.errors.has('IdServicio')"
-                            :error-messages="form.errors.get('IdServicio')"
-                        ></v-autocomplete>
-                    </v-col>
-
-                    <v-col cols="6">
-                        <v-text-field dense outlined
-                            type="date"
-                            label="Fecha"
-                            v-model="form.Fecha"
-                            hide-details="auto"
-                            :error="form.errors.has('Fecha')"
-                            :error-messages="form.errors.get('Fecha')"
-                        ></v-text-field>
-                    </v-col>
-                    <!-- HoraInicio -->
-                    <v-col cols="6">
-                        <v-text-field dense outlined
-                            type="time"
-                            label="Hora Inicio"
-                            v-model="form.Hora"
-                            hide-details="auto"
-                            :error="form.errors.has('Hora')"
-                            :error-messages="form.errors.get('Hora')"
-                        ></v-text-field>
-                    </v-col>
-                    <v-col cols="6">
-                        <v-select dense outlined
-                            :items="turnos"
-                            label="Turno"
-                            v-model="form.Turno"
-                            hide-details="auto"
-                            :error="form.errors.has('Turno')"
-                            :error-messages="form.errors.get('Turno')"
-                        ></v-select>
-                    </v-col>
-                    <v-col cols="12">
+                <v-tabs
+                    background-color="blue lighten-5"
+                    v-model="tab"
+                >
+                    <v-tabs-slider color="blue lighten-1"></v-tabs-slider>
+                    <v-tab :href="`#cita`">
+                        <span :class="hasErrors('cita')? 'red--text': null">
+                            CITA
+                        </span>
+                    </v-tab>
+                    <v-tab :href="`#medico`">
+                        <span :class="hasErrors('medico')? 'red--text': null">
+                            MÉDICO
+                        </span>
+                    </v-tab>
+                </v-tabs>
+                <v-tabs-items v-model="tab">
+                    <v-tab-item value="cita">
+                        <Cita 
+                            :form="form"
+                            :meta="meta"
+                        />
+                    </v-tab-item>
+                    <v-tab-item value="medico">
+                        <v-col cols="12" class="mt-2">
                             <Responsable
                                 :form="form"
                                 :meta="meta"
@@ -99,8 +64,9 @@
                                 title="DATOS MEDICO"
                             />
                         </v-col>
-
-                </v-row>
+                    </v-tab-item>
+                </v-tabs-items>
+                
                
             </v-card-text>
             <v-card-actions>
@@ -113,17 +79,14 @@
                 </v-btn>
             </v-card-actions>
         </v-card>
-        <ConsultaReferencia
-            ref="ConsultaReferencia"
-            can-select
-            @click:select="handleConsultaReferencia"
-        />
+
     </v-dialog>
 </template>
 
 <script>
 import { mapState } from 'vuex'
 import Responsable from './Responsable.vue'
+import Cita from './Cita.vue'
 
 export default {
 
@@ -133,7 +96,8 @@ export default {
     },
 
     components:{
-        Responsable
+        Responsable,
+        Cita,
     },
 
     data() {
@@ -141,7 +105,7 @@ export default {
             title: 'REGISTRAR CITA',
             icon: 'mdi-calendar-clock-outline',
             apiResource: '/refcon/integracion/recibir-cita',
-
+            tab: 'cita',
             form : new Form({
                 IdCuenta: null,
                 NroReferenciaOrigen: null,
@@ -151,6 +115,11 @@ export default {
                 Fecha: null,
                 Hora: null,
                 Turno: null,
+                Paciente:{
+                    IdTipoDocumento: null,
+                    NroDocumento: null,
+                    Nombre: null,
+                },
 
                 Medico: {
                     IdEmpleado: null,
@@ -166,20 +135,6 @@ export default {
 
                 },
 
-                /*Registra: {
-                    Nombres: null,
-                    ApellidoMaterno: null,
-                    ApellidoPaterno: null,
-                    FechaNacimiento: null,
-                    NroDocumento: null,
-                    CodigoSexo: null,
-                    CodigoDocumento: null,
-                    CodigoColegio: null,
-                    CodigoProfesion: null
-
-                }*/
-
-
             }),
 
             items: [],
@@ -192,12 +147,6 @@ export default {
                 { text: 'Fecha Observado', value: 'FechaObservacion' },
                 { text: 'Observación', value: 'Observacion' },
                 
-            ],
-
-            turnos:[
-                {text:'Mañana', value:'M'},
-                {text:'Tarde', value:'T'},
-                {text:'Noche', value:'N'},
             ],
 
             meta:{
@@ -227,14 +176,17 @@ export default {
 
     methods: {
 
-        async open(){
-            this.items = []
+        async open({cuenta = null} = {}){
+            console.log('cuenta'+cuenta);
+            
+            this.resetForm()
+            this.form.IdCuenta = cuenta
             this.dialog = true
             if(!this.loadedMeta) await this.getMeta()
+            if(cuenta) this.buscarCuenta() 
         },
 
         async onSubmit(){
-            this.items = [];
             try {
                 this.saving = true
                 const {data} = await this.form.post(`${this.apiResource}`)
@@ -245,7 +197,7 @@ export default {
                 else{
                     const error = this.getErrors(data.data ?? '')
                     this.$toast('warning', data.message+'<br>'+error)
-                }              
+                }            
             } catch (error) {
                 this.$toast('error', error)
             }finally{
@@ -256,7 +208,7 @@ export default {
         async buscarCuenta() {
             try {
                 this.searching = true
-                const {data} = await axios.get(`${this.apiResource}/buscar/cuenta?NroCuenta=${this.form.IdCuenta}`)                
+                const {data} = await axios.get(`${this.apiResource}/buscar/cuenta?NroCuenta=${this.form.IdCuenta}`)            
                 this.form.fill(data)
             } catch (error) {
                 if(error.response?.status === 422) {
@@ -277,26 +229,22 @@ export default {
             this.form.reset()
         },
 
-        handleConsultaReferencia(data)
-        {
-            // datos generales
-            this.form.IdReferenciaOrigen = data.IdReferencia
-            this.form.NroReferenciaOrigen = data.NumeroReferencia
-
-        },
-
-        openBuscarReferencia() {
-            const payload = {
-                IdTipoDocumento: this.form?.Paciente?.IdTipoDocumento,
-                NumeroDocumento: this.form?.Paciente?.NroDocumento,
-                blockNumeroDocumento: false,
-            }
-            this.$refs.ConsultaReferencia.open(payload)
-        },
-
         removeReferencia(){
             this.form.IdReferenciaOrigen = null
             this.form.NroReferenciaOrigen = null
+        },
+        hasErrors(tab) {
+
+            if(tab=='medico') {
+                const errors = this.form.errors.all()
+                const hasAnyErrorMedico = Object.keys(errors).some( prop => prop.startsWith('Medico') )
+                return hasAnyErrorMedico
+            }
+            if(tab=='cita') {
+                const errors = this.form.errors.all()
+                const hasAnyErrorCita = Object.keys(errors).some( prop => !prop.startsWith('Medico') )
+                return hasAnyErrorCita
+            }
         },
 
         getErrors(data){

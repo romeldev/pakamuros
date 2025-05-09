@@ -18,7 +18,7 @@
             <td class="border-bottom">{{ cita.HoraFin }}</td>
             <td class="border-bottom">{{ cita.ApellidosNombres }}</td>
             <!--td class="border-bottom">{{ cita.NroHistoria }}</td-->
-            <td class="border-bottom">{{ cita.IdCuenta }}</td>
+            <td class="border-bottom" @click="$refs.RecibirCita.open({cuenta : cita.IdCuenta})">{{ cita.IdCuenta }}</td>
             <td class="border-bottom">{{ cita.TipoFinanciamiento }}</td>
             <td class="border-bottom">
                 {{ $moment(cita.FechaSolicitud).format('DD-MM-YYYY') + ' ' + cita.HoraSolicitud }}
@@ -30,14 +30,19 @@
                 </v-btn>
             </td>
         </tr>
+        <RecibirCita ref="RecibirCita" />
     </table>
 </template>
 
 <script>
+import RecibirCita from '../../../../../../Refcon/Resources/assets/js/components/RecibirCita/RecibirCita.vue';
 export default {
     props: {
         citas: { type: Array, default: () => [] },
         Cuenta: { type: String/Number, default: null },
+    },
+    components:{
+        RecibirCita
     },
 
     methods: {
