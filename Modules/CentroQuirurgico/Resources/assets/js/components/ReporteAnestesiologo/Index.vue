@@ -6,7 +6,7 @@
         <v-card-title class="pa-4 rounded-lg custom-sheet" elevation="15" style="background-color: #f0e47a;">
             <v-row align="center">
                 <v-col cols="11" class="text-center">
-                    <span class="text-h6 font-weight-bold">REPORTE ANESTESIOLÓGICO</span>
+                    <span class="text-h6 font-weight-bold">REPORTE ANESTESIÓLOGO</span>
                 </v-col>
                 <v-col cols="1" class="d-flex justify-end">
                     <Recetas ref="Recetas" :form="form" :IdCuenta="atencion.IdCuenta" formKey="Recetas" />

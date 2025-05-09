@@ -106710,10 +106710,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
               } else {
                 //action eliminar
-                _this3.idnota = item.IdNota;
+                //  this.idnota = item.IdNota
                 //  this.title = 'NOTA DE INGRESO - ' 
                 _this3.form.HoraApertura = horaActual;
                 _this3.form.HoraCierre = horaActual;
+                _this3.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
+
                 //  console.log("fecha", this.convertirFecha(item.FechaApertura))
 
                 // this.form.FechaApertura = this.convertirFecha(item.FechaApertura)
@@ -106867,73 +106869,55 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this8.saving = true;
               _this8.form.clear();
               method = _this8.action == 'edit' ? 'PUT' : _this8.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this8.apiResource) : "".concat(_this8.apiResource, "/").concat(_this8.form.IdNota);
+              url = method == 'POST' ? "".concat(_this8.apiResource) : "".concat(_this8.apiResource, "/").concat(_this8.form.IdReporteAnestesiologo);
               _context7.next = 7;
               return _this8.form.submit(method, url);
             case 7:
               _yield$_this8$form$su = _context7.sent;
               data = _yield$_this8$form$su.data;
-              if (!(_this8.action == 'create')) {
-                _context7.next = 14;
-                break;
-              }
-              _this8.$toast('success', 'Signos Vitales Registrados!');
-              _this8.$emit('submited', {
-                action: _this8.action,
-                item: data.data,
-                index: _this8.index
-              });
-              _context7.next = 23;
-              break;
-            case 14:
-              if (!(_this8.action == 'edit')) {
-                _context7.next = 19;
-                break;
-              }
-              _this8.$toast('success', 'Signos Vitales Actualizados!');
-              _this8.$emit('submited', {
-                action: _this8.action,
-                item: data.data,
-                index: _this8.index
-              });
-              _context7.next = 23;
-              break;
-            case 19:
-              if (!(_this8.action == 'delete')) {
-                _context7.next = 23;
-                break;
-              }
-              _context7.next = 22;
-              return axios.get("/cqx/eliminar-nota/".concat(_this8.idnota)).then(function (response) {
-                _this8.$toast('success', response.data.message);
+              // return
+              if (_this8.action == 'create') {
+                _this8.$toast('success', 'Reporte Registrados!');
                 _this8.$emit('submited', {
                   action: _this8.action,
-                  item: response.data,
+                  item: data.data,
                   index: _this8.index
                 });
-              });
-            case 22:
-              _this8.close();
-            case 23:
+              } else if (_this8.action == 'edit') {
+                _this8.$toast('success', 'Reporte Actualizados!');
+                _this8.$emit('submited', {
+                  action: _this8.action,
+                  item: data.data,
+                  index: _this8.index
+                });
+              } else if (_this8.action == 'delete') {
+                _this8.$toast('info', 'Registro Eliminados!');
+                _this8.$emit('submited', {
+                  action: _this8.action,
+                  item: _this8.form.data(),
+                  index: _this8.index
+                });
+                _this8.close();
+              }
               _this8.$emit('submited', {
                 item: data.data
               });
               _this8.close();
-              _context7.next = 30;
+              _context7.next = 17;
               break;
-            case 27:
-              _context7.prev = 27;
+            case 14:
+              _context7.prev = 14;
               _context7.t0 = _context7["catch"](0);
               _this8.$toast('error', _context7.t0.message);
-            case 30:
-              _context7.prev = 30;
+            case 17:
+              _context7.prev = 17;
               _this8.saving = false;
-              return _context7.finish(30);
-            case 33:
+              return _context7.finish(17);
+            case 20:
             case "end":
               return _context7.stop();
           }
-        }, _callee7, null, [[0, 27, 30, 33]]);
+        }, _callee7, null, [[0, 14, 17, 20]]);
       }))();
     },
     obtenghoraactual: function obtenghoraactual() {
@@ -107051,13 +107035,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _yield$_this11$form$p = _context10.sent;
               data = _yield$_this11$form$p.data;
               _this11.$store.commit('cqx/atencion/SET_REPORTE_ANESTESIOLOGO', data.data);
-              _this11.$toast('success', 'Reporte anestesiólogo guardado correctamente');
+              _this11.$toast('success', 'Reporte anestesiólogo registrado correctamente');
               _this11.$emit('submited', {
                 action: _this11.action,
                 item: data.data,
                 index: _this11.index
               });
-
               //guardo en ls
               datos = {
                 InicioAnestesia: _this11.form.InicioAnestesia,
@@ -107258,6 +107241,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   })),
   methods: {
+    goReport: function goReport(item) {
+      console.log('Item recibido en goReport:', item); // Aquí inspeccionas el objeto completo
+
+      if (!item || !item.IdReporteAnestesiologo) {
+        alert('ID del reporte no disponible');
+        return;
+      }
+      var url = "".concat(this.apiResource, "/").concat(item.IdReporteAnestesiologo, "/report");
+      window.open(url, '_blank');
+    },
     navigateTo: function navigateTo(path) {
       var programacion = this.formProgramacion;
 
@@ -107477,23 +107470,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               // this.currentItem = item;
               // this.currentIndex = index;
               // this.currentMessage = mensaje;
-
-              //  console.log("itemmmmmmmmmmmmmm", item)
               _this5.form.clear();
               _this5.form.reset();
               _this5.dialog = true;
               _this5.action = action;
-              if (action === 'edit') {
-                // this.validarbtnvereditar = true
-              }
-              // else {
-              // }
+              if (action === 'edit') {}
               itemTmp = _objectSpread({}, item);
               itemTmp.InicioAnestesia = _this5.$moment(itemTmp.InicioAnestesia).isValid() ? _this5.$moment(itemTmp.InicioAnestesia).format('YYYY-MM-DDTHH:mm') : null;
               itemTmp.FinAnestesia = _this5.$moment(itemTmp.FinAnestesia).isValid() ? _this5.$moment(itemTmp.FinAnestesia).format('YYYY-MM-DDTHH:mm') : null;
               itemTmp.InicioCirugia = _this5.$moment(itemTmp.InicioCirugia).isValid() ? _this5.$moment(itemTmp.InicioCirugia).format('YYYY-MM-DDTHH:mm') : null;
               itemTmp.FinCirugia = _this5.$moment(itemTmp.FinCirugia).isValid() ? _this5.$moment(itemTmp.FinCirugia).format('YYYY-MM-DDTHH:mm') : null;
-              // console.log('formpadreanestesiologo', this.form)
               Object.assign(_this5.form, itemTmp);
               _this5.formProgramacion = JSON.parse(JSON.stringify(_this5.form));
             case 13:
@@ -109889,9 +109875,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
               } else {
-                //  this.title = 'NOTA DE INGRESO - ' 
                 _this2.form.HoraApertura = horaActual;
                 _this2.form.HoraCierre = horaActual;
+                _this2.form.IdReporteCirujano = item.IdReporteCirujano;
+
                 // console.log("fecha", this.convertirFecha(item.FechaApertura))
               }
             case 10:
@@ -110041,73 +110028,54 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this7.saving = true;
               _this7.form.clear();
               method = _this7.action == 'edit' ? 'PUT' : _this7.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this7.apiResource) : "".concat(_this7.apiResource, "/").concat(_this7.form.IdNota);
+              url = method == 'POST' ? "".concat(_this7.apiResource) : "".concat(_this7.apiResource, "/").concat(_this7.form.IdReporteCirujano);
               _context6.next = 7;
               return _this7.form.submit(method, url);
             case 7:
               _yield$_this7$form$su = _context6.sent;
               data = _yield$_this7$form$su.data;
-              if (!(_this7.action == 'create')) {
-                _context6.next = 14;
-                break;
-              }
-              _this7.$toast('success', 'Signos Vitales Registrados!');
-              _this7.$emit('submited', {
-                action: _this7.action,
-                item: data.data,
-                index: _this7.index
-              });
-              _context6.next = 23;
-              break;
-            case 14:
-              if (!(_this7.action == 'edit')) {
-                _context6.next = 19;
-                break;
-              }
-              _this7.$toast('success', 'Signos Vitales Actualizados!');
-              _this7.$emit('submited', {
-                action: _this7.action,
-                item: data.data,
-                index: _this7.index
-              });
-              _context6.next = 23;
-              break;
-            case 19:
-              if (!(_this7.action == 'delete')) {
-                _context6.next = 23;
-                break;
-              }
-              _context6.next = 22;
-              return axios.get("/cqx/eliminar-nota/".concat(_this7.idnota)).then(function (response) {
-                _this7.$toast('success', response.data.message);
+              // return
+              if (_this7.action == 'create') {
+                _this7.$toast('success', 'Reporte Registrados!');
                 _this7.$emit('submited', {
                   action: _this7.action,
-                  item: response.data,
+                  item: data.data,
                   index: _this7.index
                 });
-              });
-            case 22:
-              _this7.close();
-            case 23:
+              } else if (_this7.action == 'edit') {
+                _this7.$toast('success', 'Reporte Actualizados!');
+                _this7.$emit('submited', {
+                  action: _this7.action,
+                  item: data.data,
+                  index: _this7.index
+                });
+              } else if (_this7.action == 'delete') {
+                _this7.$toast('info', 'Registro Eliminados!');
+                _this7.$emit('submited', {
+                  action: _this7.action,
+                  item: _this7.form.data(),
+                  index: _this7.index
+                });
+              }
               _this7.$emit('submited', {
                 item: data.data
               });
               _this7.close();
-              _context6.next = 30;
+              _context6.next = 17;
               break;
-            case 27:
-              _context6.prev = 27;
+            case 14:
+              _context6.prev = 14;
               _context6.t0 = _context6["catch"](0);
               _this7.$toast('error', _context6.t0.message);
-            case 30:
-              _context6.prev = 30;
+            case 17:
+              _context6.prev = 17;
               _this7.saving = false;
-              return _context6.finish(30);
-            case 33:
+              return _context6.finish(17);
+            case 20:
             case "end":
               return _context6.stop();
           }
-        }, _callee6, null, [[0, 27, 30, 33]]);
+        }, _callee6, null, [[0, 14, 17, 20]]);
       }))();
     },
     obtenghoraactual: function obtenghoraactual() {
@@ -110181,7 +110149,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _yield$_this8$form$po = _context7.sent;
               data = _yield$_this8$form$po.data;
               _this8.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data);
-              _this8.$toast('success', 'Reporte Cirujano guardado correctamente');
+              _this8.$toast('success', 'Reporte Cirujano registrado correctamente');
               _this8.$emit('submited', {
                 action: _this8.action,
                 item: data.data,
@@ -111490,7 +111458,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             _this.form.clear();
             params = _objectSpread(_objectSpread({}, _this.form.data()), {}, {
               page: _this.page
-            }); //console.log(" Parámetros enviados:", params);
+            });
             _context.next = 11;
             return _this.form.get("".concat(_this.apiResource), {
               params: params
@@ -111498,23 +111466,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           case 11:
             _yield$_this$form$get = _context.sent;
             data = _yield$_this$form$get.data;
+            console.log("📦 Respuesta de getData:", data); // <-- Aquí ves todo el resultado
+
             _this.items = data.data;
             _this.pageCount = data.meta.last_page;
-            _context.next = 20;
+            _context.next = 21;
             break;
-          case 17:
-            _context.prev = 17;
+          case 18:
+            _context.prev = 18;
             _context.t0 = _context["catch"](4);
             _this.$toast('error', _context.t0.message);
-          case 20:
-            _context.prev = 20;
+          case 21:
+            _context.prev = 21;
             _this.loading = false;
-            return _context.finish(20);
-          case 23:
+            return _context.finish(21);
+          case 24:
           case "end":
             return _context.stop();
         }
-      }, _callee, null, [[4, 17, 20, 23]]);
+      }, _callee, null, [[4, 18, 21, 24]]);
     }))();
   }
 }), _props$props$data$wat);
@@ -287383,7 +287353,7 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("strong", [_vm._v("Anestesologo(a) de turno:")]), _vm._v(" "), _c("span", {
+  }, [_c("strong", [_vm._v("Anestesiólogo(a) de turno:")]), _vm._v(" "), _c("span", {
     staticClass: "patient-text"
   }, [_vm._v("\n                        " + _vm._s(_vm.empleado) + _vm._s(_vm.idReporteAnestesiologo) + "\n\n                    ")])])], 1) : _vm._e(), _vm._v(" "), _vm.action == "cerrarnota" ? _c("v-card", {
     staticClass: "my-custom-card",
@@ -287417,7 +287387,7 @@ var render = function render() {
     }
   }, [_c("strong", {
     staticClass: "mr-2"
-  }, [_vm._v("Anestesiologo(a) de turno:")]), _vm._v(" "), _c("span", {
+  }, [_vm._v("Anestesiólogo(a) de turno:")]), _vm._v(" "), _c("span", {
     staticClass: "patient-text"
   }, [_vm._v(_vm._s(this.form.IdResponsablee) + " ")])]), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -288459,7 +288429,17 @@ var render = function render() {
               return _vm.goReport(item);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1)] : _vm._e()], 2)], 1)];
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-printer")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1), _vm._v(" "), _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("delete", item, index);
+            }
+          }
+        }, [_c("v-list-item-icon", [_c("v-icon", {
+          attrs: {
+            color: "error"
+          }
+        }, [_vm._v("mdi-delete")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Eliminar")])], 1)] : _vm._e()], 2)], 1)];
       }
     }], null, true)
   })], 1)], 1);
@@ -291521,7 +291501,7 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("strong", [_vm._v("Anestesologo(a) de turno:")]), _vm._v(" "), _c("span", {
+  }, [_c("strong", [_vm._v("Cirujano(a) de turno:")]), _vm._v(" "), _c("span", {
     staticClass: "patient-text"
   }, [_vm._v("\n                        " + _vm._s(_vm.empleado) + _vm._s(_vm.idReporteAnestesiologo) + "\n\n                    ")])])], 1) : _vm._e(), _vm._v(" "), _vm.action == "cerrarnota" ? _c("v-card", {
     staticClass: "my-custom-card",
@@ -291555,7 +291535,7 @@ var render = function render() {
     }
   }, [_c("strong", {
     staticClass: "mr-2"
-  }, [_vm._v("Anestesiologo(a) de turno:")]), _vm._v(" "), _c("span", {
+  }, [_vm._v("Cirujano(a) de turno:")]), _vm._v(" "), _c("span", {
     staticClass: "patient-text"
   }, [_vm._v(_vm._s(this.form.IdResponsablee) + " ")])]), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -292376,7 +292356,17 @@ var render = function render() {
               return _vm.goReport(item);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1)] : _vm._e()], 2)], 1)];
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-printer")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1), _vm._v(" "), _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("delete", item, index);
+            }
+          }
+        }, [_c("v-list-item-icon", [_c("v-icon", {
+          attrs: {
+            color: "error"
+          }
+        }, [_vm._v("mdi-delete")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Eliminar")])], 1)] : _vm._e()], 2)], 1)];
       }
     }], null, true)
   })], 1)], 1);
@@ -292668,7 +292658,7 @@ var render = function render() {
       "disable-filter": "",
       "disable-pagination": "",
       "hide-default-footer": "",
-      "hide-default-header": "false",
+      "hide-default-header": false,
       "fixed-header": "",
       height: "300px",
       "show-expand": "",
@@ -293052,7 +293042,15 @@ var render = function render() {
     staticClass: "d-flex align-center py-2"
   }, [_c("div", {
     staticClass: "flex-grow-1 text-center font-weight-bold"
-  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")])]), _vm._v(" "), _c("v-card-text", {
+  }, [_vm._v("\n            " + _vm._s(_vm.title) + "\n        ")]), _vm._v(" "), !_vm.readonly ? _c("BuscarEquipoquirurgicoDialog", {
+    ref: "BuscarEquipoquirurgicoDialog",
+    attrs: {
+      "close-after-select": false
+    },
+    on: {
+      select: _vm.handleBuscarServicio
+    }
+  }) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
   }, [_vm.items.length ? _c("div", {
     staticClass: "pa-1"
@@ -300853,7 +300851,7 @@ var render = function render() {
     }
   }, [_c("span", {
     staticClass: "text-h6 font-weight-bold"
-  }, [_vm._v("REPORTE ANESTESIOLÓGICO")])]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("REPORTE ANESTESIÓLOGO")])]), _vm._v(" "), _c("v-col", {
     staticClass: "d-flex justify-end",
     attrs: {
       cols: "1"
@@ -302971,7 +302969,7 @@ var render = function render() {
               return _vm.goReport(item);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1)]], 2)], 1)];
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-printer")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Reporte")])], 1)]], 2)], 1)];
       }
     }], null, true)
   })], 1)], 1);

@@ -31,7 +31,7 @@
                         </span>
                     </v-col>
                     <v-col cols="12">
-                        <strong>Anestesologo(a) de turno:</strong>
+                        <strong>Anestesiólogo(a) de turno:</strong>
                         <span class="patient-text">
                             {{ empleado }}{{ idReporteAnestesiologo }}
 
@@ -52,7 +52,7 @@
                                     <span class="patient-text">{{ paciente }}</span>
                                 </v-col>
                                 <v-col cols="12" class="d-flex align-center">
-                                    <strong class="mr-2">Anestesiologo(a) de turno:</strong>
+                                    <strong class="mr-2">Anestesiólogo(a) de turno:</strong>
                                     <span class="patient-text">{{ this.form.IdResponsablee }} </span>
                                 </v-col>
                                 <v-col cols="12">
@@ -329,10 +329,12 @@ export default {
             }
             else {
                 //action eliminar
-                this.idnota = item.IdNota
+              //  this.idnota = item.IdNota
                 //  this.title = 'NOTA DE INGRESO - ' 
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
+                this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
+
               //  console.log("fecha", this.convertirFecha(item.FechaApertura))
 
                 // this.form.FechaApertura = this.convertirFecha(item.FechaApertura)
@@ -420,24 +422,20 @@ export default {
                 this.form.clear()
 
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
-                const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdNota}`
+                const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdReporteAnestesiologo}`
                 const { data } = await this.form.submit(method, url)
                 // return
                 if (this.action == 'create') {
-                    this.$toast('success', 'Signos Vitales Registrados!')
+                    this.$toast('success', 'Reporte Registrados!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                 } else if (this.action == 'edit') {
-                    this.$toast('success', 'Signos Vitales Actualizados!')
+                    this.$toast('success', 'Reporte Actualizados!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                 } else if (this.action == 'delete') {
-                    await axios.get(`/cqx/eliminar-nota/${this.idnota}`)
-                        .then(response => {
-                            this.$toast('success', response.data.message)
-                            this.$emit('submited', { action: this.action, item: response.data, index: this.index })
-                        })
+                    this.$toast('info', 'Registro Eliminados!')
+                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                
                     this.close()
-
-
                 }
 
                 this.$emit('submited', { item: data.data })
@@ -509,16 +507,12 @@ export default {
         },
         async onSave() {
             this.form.IdProgramacion = this.IdProgramacion
-
-
             try {
                 this.saving = true
                 const { data } = await this.form.post(`${this.apiResource}`)
                 this.$store.commit('cqx/atencion/SET_REPORTE_ANESTESIOLOGO', data.data)
-                this.$toast('success', 'Reporte anestesiólogo guardado correctamente');
+                this.$toast('success', 'Reporte anestesiólogo registrado correctamente');
                 this.$emit('submited', { action: this.action, item: data.data, index: this.index })
-
-
                 //guardo en ls
                 const datos = {
                     InicioAnestesia: this.form.InicioAnestesia,
@@ -528,9 +522,6 @@ export default {
                 };
                 localStorage.setItem('datosCirugia', JSON.stringify(datos));
                 this.close(); // Llama a la función close() para cerrar el formulario/modal
-
-
-
                 } catch (error) {
                     console.error(error)
                 }

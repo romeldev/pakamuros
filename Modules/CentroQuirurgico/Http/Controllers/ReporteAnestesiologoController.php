@@ -7,15 +7,11 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Estancia;
-use Modules\Enfermeria\Models\Turno;
-
 use Barryvdh\Snappy\Facades\SnappyPdf;
 use App\SIGH\Models\Maestra\TipoServicio;
-
 use Modules\CentroQuirurgico\Models\HojaGrafica;
 use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\CentroQuirurgico\Models\RecetaGeneral;
-use Modules\Common\Http\Resources\RecetaGeneralResource;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
 use Modules\CentroQuirurgico\Models\AnestesiologoProfesional;
 use Modules\CentroQuirurgico\Http\Resources\ProgramacionResource;
@@ -27,24 +23,6 @@ use Modules\CentroQuirurgico\Http\Resources\ProgramacionAnestesiolgoResource;
 class ReporteAnestesiologoController extends Controller
 {
 
-    // public function index(Request $request)
-    // {
-    //     if (!$request->has('BuscarTexto')) {
-    //         return response()->json(['error' => 'El ID de atención es requerido'], 400);
-    //     }
-
-    //     // Busca Programacion donde IdAtencion coincida y carga la relación 'atencion'
-    //     $programacion = Programacion::where('IdAtencion', $request->BuscarTexto)
-    //         ->with('atencion')
-    //         ->first(); // Usamos first() porque es hasOne (solo debería haber uno)
-
-    //     if (!$programacion) {
-    //         return response()->json(['error' => 'No se encontraron registros para esa atención'], 404);
-    //     }
-
-    //     // Retorna usando un Resource (ej: ProgramacionResource)
-    //     return new ProgramacionAnestesiolgoResource($programacion);
-    // }
     public function index(Request $request)
     {
         $anestesiologos  = ReporteAnestesiologo::where('IdProgramacion', $request->IdProgramacion)->get();
@@ -54,8 +32,6 @@ class ReporteAnestesiologoController extends Controller
             ]
         ]);
     }
-
-
 
     public function store(ReporteAnestesiologoRequest $request)
     {
@@ -94,17 +70,20 @@ class ReporteAnestesiologoController extends Controller
 
     public function destroy(ReporteAnestesiologo $reporteAnestesiologo)
     {
-        DB::beginTransaction();
+        DB::connection()->beginTransaction();
         try {
-            $deleted = $reporteAnestesiologo->deleteData();
-            // return response()->json(['deleted' => $deleted]);
-            DB::commit();
+            $reporteAnestesiologo->AnestesiologoProfesionales()->delete();
+            $reporteAnestesiologo->AnestesiologoDiagnosticos()->delete();
+            $reporteAnestesiologo->AnestesiologoProcedimientos()->delete();
+            $deleted = $reporteAnestesiologo->delete();
+            DB::connection()->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
+
 
     // public function report(Request $request, ReporteAnestesiologo $reporteAnestesiologo)
     // {
@@ -121,14 +100,19 @@ class ReporteAnestesiologoController extends Controller
     public function report(Request $request, ReporteAnestesiologo $reporteAnestesiologo)
     {
         $reporteAnestesiologo->load(
-            'programacion.reporteCirujano.reporteCirujanoDiagnosticos',
+            'programacion.reporteCirujano.reporteCirujanoDiagnosticos.diagnostico',
+            'programacion.reporteCirujano.reporteCirujanoProcedimientos.procedimiento',
+            'programacion.reporteCirujano.cirujanos',
+            'programacion.reporteCirujano.anestesiologos',
+            'programacion.reporteCirujano.enfermeras',
+            'programacion.reporteCirujano.tecnicos',
             'anestesiologoProcedimientos',
             'tipoAnestesia',
             'cirujanos',
             'anestesiologos',
             'enfermeras',
             'tecnicos',
-            'notasQuirurgicas'
+            'notasQuirurgicas',
         );
         // $reporteAnestesiologo->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
         $view = view('centroquirurgico::reports.reporte-anestesiologo', compact('reporteAnestesiologo'))->render();
@@ -138,12 +122,11 @@ class ReporteAnestesiologoController extends Controller
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
         $pdf->setOption('margin-bottom', '30mm');
-        $pdf->setOption('footer-left', $reporteAnestesiologo->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        //$pdf->setOption('footer-left', $reporteAnestesiologo->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
-
 
     public function obtenerSignosVitales(Request $request)
     {
@@ -160,7 +143,6 @@ class ReporteAnestesiologoController extends Controller
             'signos_vitales' => $signos_vitales
         ]);
     }
-
 
     public function graficaSv(Request $request)
     {

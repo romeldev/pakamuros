@@ -42,10 +42,16 @@
                             </v-list-item>
                             <v-list-item @click="goReport(item)">
                                 <v-list-item-icon>
-                                    <v-icon>mdi-eye</v-icon>
+                                    <v-icon>mdi-printer</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Reporte</v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index)">
+                                    <v-list-item-icon>
+                                        <v-icon color="error">mdi-delete</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Eliminar</v-list-item-title>
+                                </v-list-item> 
                         </template>
                             <!-- <v-btn color="green" dark @click="goReport()" v-if="form.IdReporteAnestesiologo">Documento</v-btn> -->
                             <!-- <v-list-item @click="clickCrud('delete', item, index)">

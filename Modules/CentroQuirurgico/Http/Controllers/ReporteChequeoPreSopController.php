@@ -282,7 +282,9 @@ class ReporteChequeoPreSopController extends Controller
             ->when($request->IdAtencion, function ($q, $IdAtencion) {
                 $q->where('idCuentaAtencion', $IdAtencion); // Filtrando por IdAtencion
             })
+            
             ->paginate($request->itemsPerPage ?? 10);
+            
 
         return RecetaFarmResource::collection($data);
     }
