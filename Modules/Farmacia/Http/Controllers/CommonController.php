@@ -905,6 +905,7 @@ class CommonController extends Controller
                         ->where('TIPO_TRANSAC', '1')
                         ->where('TIPO_PPTO', '1')
                         ->where('SECUENCIA', '1')
+                        // ->with(['Detalles'])
                         ->whereHas('Movimiento', function ($q) use ($nroOrden) {
                             $q->where('NRO_ORDEN', $nroOrden);;
                         });
@@ -1093,7 +1094,8 @@ class CommonController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
         $year = \Illuminate\Support\Carbon::now()->year;
-        $items = \Modules\SIGA\Models\base\MovAlmacenDetallado::query()
+        $items = \Modules\SIGA\Models\base\MovAlmacenDetalladoLote::query()
+            ->with(['Movimiento'])
             ->where('ANO_EJE',  $year)
             ->where('ALMACEN', '001')
             ->where('SEC_ALMACEN', '001')
@@ -1101,16 +1103,14 @@ class CommonController extends Controller
             ->where('TIPO_TRANSAC', '1')
             ->where('TIPO_PPTO', '1')
             ->where('SECUENCIA', '1')
-            // ->where('SEC_ITEM', 4)
-            ->whereHas('movimiento', function ($q) use ($request) {
-                $q->where('NRO_ORDEN', $request->NroOrden);
-            });
+            ->orderBy('FECHA_REG', 'desc')
+            ->get();
+        // ->where('SEC_ITEM', 4)
+        // ->whereHas('movimiento', function ($q) use ($request) {
+        //     $q->where('NRO_ORDEN', $request->NroOrden);
+        // });
 
-        dd($items->get()->toArray());
-
-        return $items->toSql();
-
-
+        // dd($items->first()->toArray());
         if ($items->isEmpty()) throw new \Exception("No se encontraron datos en la busqueda", 1);
         // dd($items->toArray());
         return $items;

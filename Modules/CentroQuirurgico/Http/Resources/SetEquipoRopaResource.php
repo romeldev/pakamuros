@@ -15,7 +15,7 @@ class SetEquipoRopaResource extends JsonResource
     public function toArray($request)
     {
         $detalle = $this->Detalles->first();
-
+        //dd($detalle);
         return [
             'IdSetEquipoRopa' => $this->IdSetEquipoRopa,
             'Nombre' => $this->Nombre,
