@@ -14,13 +14,20 @@ class SetEquipoRopaResource extends JsonResource
      */
     public function toArray($request)
     {
+        $detalle = $this->Detalles->first();
+
         return [
             'IdSetEquipoRopa' => $this->IdSetEquipoRopa,
             'Nombre' => $this->Nombre,
             'TotalPiezas' => $this->TotalPiezas,
-            'Descripcion' => $this->Detalles->first()->Procedencias->Descripcion, 
-            'IdProcedencia' => $this->Detalles->first()->Procedencias->IdProcedencia, 
-            'IdInstrumento' => $this->Detalles->first()->Procedencias->IdInstrumento, 
+            'Descripcion' => optional(optional($detalle)->Procedencias)->Descripcion,
+            'IdProcedencia' => optional(optional($detalle)->Procedencias)->IdProcedencia,
+          //  'IdInstrumento' => optional(optional($detalle)->Procedencias)->IdInstrumento,
+            // 'Descripcion' => optional(optional($detalle)->Procedencias)->Descripcion,
+            // 'IdProcedencia' => optional(optional($detalle)->Procedencias)->IdProcedencia,
+            // 'IdInstrumento' => optional(optional($detalle)->Procedencias)->IdInstrumento,
+
+            
 
             'detalles' => SetDetalleEquipoRopaResource::collection($this->detalles),
           

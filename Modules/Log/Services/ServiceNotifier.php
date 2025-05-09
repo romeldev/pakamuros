@@ -45,7 +45,7 @@ class ServiceNotifier
         }
     }
 
-    protected function sendTelegramMessage(string $text, $parseMode = 'MarkdownV2'): void
+    public function sendTelegramMessage(string $text, $parseMode = 'MarkdownV2'): void
     {
         $url = "https://api.telegram.org/bot{$this->botToken}/sendMessage";
 

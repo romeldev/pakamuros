@@ -19,6 +19,7 @@ class Empleado extends ModelSIGH implements JWTSubject
     protected $table = 'sigh.dbo.Empleados';
 
     protected $primaryKey = 'IdEmpleado';
+    const ESTADO_HABILITADO = 1;
 
     protected $fillable = [
         'ApellidoPaterno',

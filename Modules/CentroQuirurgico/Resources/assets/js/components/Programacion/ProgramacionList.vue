@@ -3,10 +3,10 @@
         <v-card-title class="d-flex py-2">
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn x-small color="cqx" class="ml-3" @click="clickCrud()" v-if="$canItem('ProgramacionCqx', 'Agregar')"
-                rounded>
-                <v-icon left>mdi-plus</v-icon>
-                Nueva
+            <v-btn small icon color="primary" class="ml-1" @click="clickCrud()"
+                v-if="$canItem('ProgramacionCqx', 'Agregar')">
+                <v-icon>mdi-plus</v-icon>
+                <!-- <v-icon left>mdi-plus</v-icon> -->
             </v-btn>
 
             <v-spacer></v-spacer>
@@ -52,10 +52,13 @@
                     </v-text-field>
                 </v-col>
                 <!-- Buscar -->
-                <v-col cols="12" sm="6" md="3">
+                <!-- <v-col cols="12" sm="6" md="3">
                     <v-btn class="cqx" @click="getData()">
                         BUSCAR
                     </v-btn>
+                </v-col> -->
+                <v-col cols="2" sm="2" md="2" class="text-left">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
             </v-row>
             <v-data-table dense :headers="headers" :items="items" disable-filtering disable-pagination disable-sort
@@ -290,11 +293,11 @@ export default {
         //     }
         // },
         async goAtencion(item) {
-          //  console.log("item", item);
+            //  console.log("item", item);
 
             try {
                 const { data } = await axios.get(`/cqx/programaciones/buscar/hospitalizaciones/${item.IdAtencion}`);
-               // console.log("datanavegacion", data);
+                // console.log("datanavegacion", data);
 
                 if (data?.LlegoAlServicio) {
                     // ✅ Si llegó al servicio, redirige

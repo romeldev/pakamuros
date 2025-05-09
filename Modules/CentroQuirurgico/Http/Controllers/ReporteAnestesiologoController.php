@@ -45,10 +45,10 @@ class ReporteAnestesiologoController extends Controller
     //     // Retorna usando un Resource (ej: ProgramacionResource)
     //     return new ProgramacionAnestesiolgoResource($programacion);
     // }
-      public function index(Request $request)
+    public function index(Request $request)
     {
-         $anestesiologos  = ReporteAnestesiologo::where('IdProgramacion',$request->IdProgramacion)->get();
-         return response()->json([
+        $anestesiologos  = ReporteAnestesiologo::where('IdProgramacion', $request->IdProgramacion)->get();
+        return response()->json([
             'data' => [
                 'Anestesiologo' => ReporteAnestesiologoResource::collection($anestesiologos)
             ]
@@ -119,10 +119,18 @@ class ReporteAnestesiologoController extends Controller
     //     return $reporteAnestesiologo->makeDocumento($config);
     // }
     public function report(Request $request, ReporteAnestesiologo $reporteAnestesiologo)
-
     {
-        $reporteAnestesiologo->load('anestesiologoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
-        //dd($reporteAnestesiologo->notasQuirurgicas);
+        $reporteAnestesiologo->load(
+            'programacion.reporteCirujano.reporteCirujanoDiagnosticos',
+            'anestesiologoProcedimientos',
+            'tipoAnestesia',
+            'cirujanos',
+            'anestesiologos',
+            'enfermeras',
+            'tecnicos',
+            'notasQuirurgicas'
+        );
+        // $reporteAnestesiologo->load('programacion.reporteCirujano.reporteCirujanoDiagnosticos', 'anestesiologoProcedimientos', 'tipoAnestesia', 'cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos', 'notasQuirurgicas');
         $view = view('centroquirurgico::reports.reporte-anestesiologo', compact('reporteAnestesiologo'))->render();
         if ($request->format == 'html') return $view;
         $pdf = \App::make('snappy.pdf.wrapper');
@@ -132,15 +140,15 @@ class ReporteAnestesiologoController extends Controller
         $pdf->setOption('margin-bottom', '30mm');
         $pdf->setOption('footer-left', $reporteAnestesiologo->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
-
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
 
+
     public function obtenerSignosVitales(Request $request)
     {
         $atencion = Atencion::find($request->IdAtencion);
-        $estancia = Estancia::find($request->IdEstancia); 
+        $estancia = Estancia::find($request->IdEstancia);
         $signos_vitales = DB::table('cqx_signos_vitales')
             ->where('IdAtencion', $request->IdAtencion)
             ->orderBy('FechaCreacion', 'Desc')
@@ -199,7 +207,7 @@ class ReporteAnestesiologoController extends Controller
                 'datasets' => $datasets,
                 'atencion' => $atencion,
                 'estancia' => $estancia,
-                'recetaData' => $recetaData, 
+                'recetaData' => $recetaData,
             ])->render();
         }
 
@@ -268,7 +276,7 @@ class ReporteAnestesiologoController extends Controller
             }
             if ($request->has('Anestesiologos') && !empty($request->Anestesiologos)) {
                 $anestesiologos = $request->Anestesiologos; // Un array de anestesiologos
-               // dd( $anestesiologos);
+                // dd( $anestesiologos);
 
                 $detalles = collect($anestesiologos)->mapWithKeys(function ($row) {
                     if (isset($row['IdEmpleado']) && isset($row['Rol'])) {

@@ -701,7 +701,7 @@ export default {
                     let Cantidad = item.Cantidad - item.CantidadDevuelta;
                     if (Cantidad <= 0) continue;
                     let Total = Cantidad * item.Precio;
-                    Total = parseFloat(Total).toFixed(2);
+                    Total = parseFloat(Total).toFixed(4);
                     let CantidadMax = Cantidad;
                     let DocumentoNumero = venta.DocumentoNumero;
                     let FechaDocumento = venta.FechaDocumento;
@@ -828,7 +828,7 @@ export default {
                 item.Cantidad = item.CantidadMax;
             }
             let total = item.Cantidad * item.Precio;
-            item.Total = parseFloat(total).toFixed(2);
+            item.Total = parseFloat(total).toFixed(4);
             this.calcTotal();
         },
 
@@ -837,7 +837,7 @@ export default {
             this.form.Detalles.forEach(x => {
                 total += parseFloat(x.Total);
             });
-            this.form.Total = total.toFixed(2);
+            this.form.Total = total.toFixed(4);
         },
 
         removeDetail(index) {
@@ -890,9 +890,19 @@ export default {
                         };
                         if (element.MovAlmacenDetalle.Parts.length == 1) {
                             let reg = element.MovAlmacenDetalle.Parts[0];
-                            temp.RegistroSanitario = reg.RS ?? null;
-                            temp.FechaVencimiento = reg.FV ? Moment(reg.FV, 'DD/MM/YYYY').format('YYYY-MM-DD') : null;
+                            if (reg.FV){
+                                let date = reg.FV;
+                                let date_parts = reg.FV.split('/');
+                                console.log(date_parts);
+                                if (date_parts.length == 2){
+                                    date = Moment(`01/${date}`, 'DD/MM/YYYY').endOf('month').format('YYYY-MM-DD');
+                                }else{
+                                    date = Moment(date, 'DD/MM/YYYY').format('YYYY-MM-DD');
+                                }
+                                temp.FechaVencimiento = date;
+                            }
                             temp.Lote = reg.Lote ?? null;
+                            temp.RegistroSanitario = reg.RS ?? null;
                             if (temp.RegistroSanitario) {
                                 this.searchRegistro(temp);
                             }

@@ -90,6 +90,8 @@ class ReporteAnestesiologo extends ModelBase
     {
         return $this->hasMany(AnestesiologoDiagnostico::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
     }
+ 
+
     public function diagnosticos()
     {
         return $this->belongsToMany(CatalogoDiagnostico::class, AnestesiologoDiagnostico::class, 'IdReporteAnestesiologo', 'IdDiagnostico', 'IdReporteAnestesiologo', 'IdDiagnostico');

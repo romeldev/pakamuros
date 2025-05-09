@@ -83,7 +83,7 @@ class RefconService implements RefconServiceInterface
     }
 
     public function http($method, $url, $payload)
-    {
+    {     
         $response =  Http::withHeaders([
             'ipclient' => $this->ipcliente,
             'username' => $this->username,
@@ -93,9 +93,7 @@ class RefconService implements RefconServiceInterface
         $code = $response->status();
         $data = $response->json();
 
-        \Log::info("send_contra_code", [$code]);
-        \Log::info("send_contra_data", $data);
-        
+                
         if($code === 200) {
             return $data;
         }else {
