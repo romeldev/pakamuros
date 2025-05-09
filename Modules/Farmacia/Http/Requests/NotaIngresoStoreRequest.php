@@ -350,7 +350,7 @@ class NotaIngresoStoreRequest extends FormRequest
     public function validateRegistroSanitario($validator)
     {
         $detalles = $this->Detalles;
-        $nifValidar = \Modules\Common\Models\Parametro::findKey('FARMACIA.NIF_VALIDAR_REG_SANITARIO');
+        $nifValidar = \Modules\Common\Models\Parametro::findKey('FARMACIA.NI_VALIDAR_REG_SANITARIO');
         if ($nifValidar == 0) return;
         foreach ($detalles as $key => $detalle) {
             if (isset($detalle['RegistroSanitario'])) {
