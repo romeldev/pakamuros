@@ -21,10 +21,10 @@ class RefconService implements RefconServiceInterface
     public function __construct($real=true)
     {
         $this->real = $real;
-        $this->ipcliente = /*param('REFCON.IP_CLIENT'); //*/'190.119.93.164';
-        $this->username = /*param('REFCON.USERNAME'); //*/'USR_00004210';
-        $this->password = /*param('REFCON.PASSWORD'); //*/'demo@2025@';
-        $this->url = /*param('REFCON.URL_INTEGRA'); //*/'https://dservicios.minsa.gob.pe/mcs-servicios-refcon';
+        $this->ipcliente = param('REFCON.IP_CLIENT'); //*/'190.119.93.164';
+        $this->username = param('REFCON.USERNAME'); //*/'USR_00004210';
+        $this->password = param('REFCON.PASSWORD'); //*/'demo@2025@';
+        $this->url = param('REFCON.URL_INTEGRA'); //*/'https://dservicios.minsa.gob.pe/mcs-servicios-refcon';
 
         if(!$this->real) $this->configFakeServices();
     }
