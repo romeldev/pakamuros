@@ -90,6 +90,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import BuscarServicios from '../Referencia/BuscarServicios.vue'
 export default {
 
@@ -111,7 +112,7 @@ export default {
             form : new Form({
                 UpssOrigenDescripcion: null,
                 CodigoUpsOrigen: null,
-                CodigoIpressOrigen: '4210',
+                CodigoIpressOrigen: null,
                 FechaInicio: '2024-05-30',
                 FechaFin: '2024-07-31',
 
@@ -142,11 +143,18 @@ export default {
         }
     },
 
+    computed:{
+        ...mapState({
+            config: state => state.system.config,
+        }),
+    },
+
     methods: {
 
         async open(){
             this.items = []
             this.dialog = true
+            this.form.CodigoIpressOrigen = this.config.CodigoEstablecimiento.replace(/^0+/, '')
         },
 
         async getData(){

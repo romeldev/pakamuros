@@ -110,7 +110,7 @@ export default {
                 IdCuenta: null,
                 NroReferenciaOrigen: null,
                 IdReferenciaOrigen: null,
-                CodigoIpressOrigen: '4210',
+                CodigoIpressOrigen: null,
                 IdServicio: null,
                 Fecha: null,
                 Hora: null,
@@ -171,16 +171,16 @@ export default {
     computed:{
         ...mapState({
             servicios: state => state.repo.maestras.servicios,
+            config: state => state.system.config,
         }),
     },
 
     methods: {
 
         async open({cuenta = null} = {}){
-            console.log('cuenta'+cuenta);
-            
             this.resetForm()
             this.form.IdCuenta = cuenta
+            this.form.CodigoIpressOrigen = this.config.CodigoEstablecimiento.replace(/^0+/, '')
             this.dialog = true
             if(!this.loadedMeta) await this.getMeta()
             if(cuenta) this.buscarCuenta() 
