@@ -75,13 +75,13 @@ class OtraActividad extends ModelBase
         $this->IdHisLab3    = $request->IdHisLab3;
         $this->IdResponsable= auth()->id();
         $this->FechaRegistro= now();
-        $this->ValorNumericoLabs = $this->getValorNumericoLabs($request);
+        $this->ValorNumericoLabs = self::getValorNumericoLabs($request);
         $this->save();
         return $this;
     }
 
-    private function getValorNumericoLabs($request){
-        if($request->LabNumeric || $request->Lab2Numeric || $request->Lab3Numeric){
+    public static function getValorNumericoLabs($request){
+        if(isset($request->LabNumeric) || isset($request->Lab2Numeric) || isset($request->Lab3Numeric)){
             return implode(';', [$request->LabNumeric, $request->Lab2Numeric, $request->Lab3Numeric]);
         }
         return null;
