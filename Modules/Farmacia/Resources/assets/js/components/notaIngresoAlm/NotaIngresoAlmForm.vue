@@ -918,6 +918,7 @@ export default {
         },
         async searchRegistro(item) {
             try {
+                this.form.busy = true;
                 let params = {};
                 params.service = "findOrFetch";
                 params.params = { RegistroSanitario: item.RegistroSanitario };
