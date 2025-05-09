@@ -11,6 +11,7 @@ use Illuminate\Support\Arr;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\MovIngreso;
+use Modules\Farmacia\Models\RegistroSanitario;
 use Modules\Farmacia\Models\RelMod;
 use Modules\Farmacia\Models\TipoDocumento;
 
@@ -197,6 +198,9 @@ class NotaIngresoStoreRequest extends FormRequest
                 $validator->errors()->add('FechaRecepcion', 'La Fecha de Recepcion es requerida');
             }
         }
+
+        //VALIDATE REGISTRO SANITARIO
+        $this->validateRegistroSanitario($validator);
     }
 
     public function validateFarmDoc($validator)
@@ -282,7 +286,7 @@ class NotaIngresoStoreRequest extends FormRequest
         $docOri = TipoDocumento::find($this->DocumentoOrigenId);
         if (!$concepto || !$docOri) return;
         $esTransferenciaUE = $concepto->codigoMINSA == '09';
-        $codPuedenRepetir = ['03', '09', '13', '20'];//GR, FACT, OC, PC
+        $codPuedenRepetir = ['03', '09', '13', '20']; //GR, FACT, OC, PC
         if ($esTransferenciaUE && in_array($docOri->CodigoMINSA, $codPuedenRepetir)) return;
         $nroDocumento = (int)$this->DocumentoOrigenNumero;
         $mov = MovIngreso::query()
@@ -340,6 +344,23 @@ class NotaIngresoStoreRequest extends FormRequest
         }
         if (!empty($proveedor) && $proveedor->idProveedor != $this->IdProveedor) {
             $validator->errors()->add('Proveedor', 'El RUC no coincide con el proveedor seleccionado');
+        }
+    }
+
+    public function validateRegistroSanitario($validator)
+    {
+        $detalles = $this->Detalles;
+        $nifValidar = \Modules\Common\Models\Parametro::findKey('FARMACIA.NIF_VALIDAR_REG_SANITARIO');
+        if ($nifValidar == 0) return;
+        foreach ($detalles as $key => $detalle) {
+            if (isset($detalle['RegistroSanitario'])) {
+                $regSan = RegistroSanitario::firstWhere('RegistroSanitario', $detalle['RegistroSanitario']);
+                if (empty($regSan)) {
+                    $validator->errors()->add("Detalles.$key.RegistroSanitario", 'R.S. no valido');
+                } else if ($regSan->Vencido) {
+                    $validator->errors()->add("Detalles.$key.RegistroSanitario", "R.S. vencio {$regSan->FechaVencimiento->format('d-m-Y')}");
+                }
+            }
         }
     }
 }

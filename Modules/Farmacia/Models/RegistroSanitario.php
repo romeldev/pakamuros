@@ -37,8 +37,13 @@ class RegistroSanitario extends ModelSIGH
 
     protected $casts = [
         // 'FechaAutorizacion' => 'date',
-        // 'FechaVencimiento' => 'date',
+        'FechaVencimiento' => 'date',
     ];
+
+    public function getVencidoAttribute(): bool
+    {
+        return $this->FechaVencimiento ? $this->FechaVencimiento->isPast() : false;
+    }
 
 
     /**
