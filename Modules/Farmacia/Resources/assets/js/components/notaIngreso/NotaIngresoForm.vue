@@ -901,6 +901,7 @@ export default {
                 || this.form.errors.get(`Detalles.${idx}.IdTipoSalidaBienInsumo`)
                 || this.form.errors.get(`Detalles.${idx}.Cantidad`)
                 || this.form.errors.get(`Detalles.${idx}.FechaVencimiento`)
+                || this.form.errors.get(`Detalles.${idx}.RegistroSanitario`)
                 || this.form.errors.get(`Detalles.${idx}.Precio`)
                 || this.form.errors.get(`Detalles.${idx}.Total`)
         },
