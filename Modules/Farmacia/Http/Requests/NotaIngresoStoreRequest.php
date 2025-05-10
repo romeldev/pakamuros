@@ -173,6 +173,8 @@ class NotaIngresoStoreRequest extends FormRequest
                 $validator->errors()->add('IdTipoProceso', 'El Tipo de Proceso es requerido');
             }
             $this->validateRUC($validator);
+            //VALIDATE REGISTRO SANITARIO
+            $this->validateRegistroSanitario($validator);
         }
         /**ES DEVOLUCION PACIENTE*/
         $esDevolucionPac = $conceptRes['NiEsDevolucionPaciente'];
@@ -198,9 +200,6 @@ class NotaIngresoStoreRequest extends FormRequest
                 $validator->errors()->add('FechaRecepcion', 'La Fecha de Recepcion es requerida');
             }
         }
-
-        //VALIDATE REGISTRO SANITARIO
-        $this->validateRegistroSanitario($validator);
     }
 
     public function validateFarmDoc($validator)
