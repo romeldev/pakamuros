@@ -4,23 +4,25 @@ namespace Modules\Susalud\Http\Controllers;
 
 use Illuminate\Routing\Controller;
 use Modules\Susalud\Services\EdiService;
+use Modules\Susalud\X12\Segments\ISASegment;
 
 class SusaludController extends Controller
 {
     public function test(EdiService $service)
     {
+        // $respuesta = $this->datosAsegurado();
+
+        // $data = $service->parse($respuesta);
+
+        // return response()->json([
+        //     'data' => $data,
+        // ]);
+
+        $isaStr = "ISA*00*          *00*          *ZZ*00004210       *ZZ*SUSALUD        *250508*1505*|*00501*000000001*0*T*:~";
+        $isa = new ISASegment($isaStr);
 
 
-        $NM1 = "NM1*C9 * *FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*                    *  *   *CHERO                                                       ";
-
-        dd(explode('*', $NM1));
-
-        $respuesta = $this->datosAsegurado();
-        $data = $service->parse($respuesta);
-
-        return response()->json([
-            'data' => $data,
-        ]);
+        dd($isa->toEdiStr());
     }
 
     private function datosAsegurado()
