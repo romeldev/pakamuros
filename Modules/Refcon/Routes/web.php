@@ -8,6 +8,7 @@ Route::prefix('refcon')->group(function() {
     
     Route::post('buscar-paciente', 'RefconController@buscarPaciente');
     Route::get('buscar-responsable', 'RefconController@buscarResponsable');
+    Route::get('consulta-identidad', 'RefconController@consultaIdentidad');
     Route::get('buscar-diagnosticos', 'RefconController@buscarDiagnosticos');
     Route::get('buscar-medicamentos', 'RefconController@buscarMedicamentos');
     Route::get('buscar-procedimientos', 'RefconController@buscarProcedimientos');

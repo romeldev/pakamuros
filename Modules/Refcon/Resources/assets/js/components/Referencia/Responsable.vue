@@ -23,6 +23,7 @@
                 :error-messages="form.errors.get(`${formKey}.NroDocumento`)"
                 append-icon="mdi-magnify"
                 @click:append="buscarResponsable()"
+                @keyup.enter="buscarResponsable()"
                 :loading="searching"
                 :disabled="readonly"
                 :clearable="clearable"
@@ -199,33 +200,46 @@ export default {
                     CodigoDocumento: this.form[this.formKey].CodigoDocumento,
                     NroDocumento: this.form[this.formKey].NroDocumento,
                 }
-                const res = await axios.get('/refcon/buscar-responsable', {params})
+                const res = await axios.get(this.formKey == 'ResponsableTutor' ? '/refcon/consulta-identidad' : '/refcon/buscar-responsable', {params})
                 const data  = res.data.data
-                if(res) {
+                this.clearForm(this.form[this.formKey]);
+                if(data) {
                     this.form[this.formKey].IdEmpleado = data.IdEmpleado
                     this.form[this.formKey].CodigoDocumento = data.CodigoDocumento
                     this.form[this.formKey].NroDocumento = data.NroDocumento
                     this.form[this.formKey].ApellidoPaterno = data.ApellidoPaterno
                     this.form[this.formKey].ApellidoMaterno = data.ApellidoMaterno
                     this.form[this.formKey].Nombres = data.Nombres
-                    this.form[this.formKey].CodigoProfesion = data.CodigoProfesion
-                    this.form[this.formKey].CodigoColegio = data.CodigoColegio
-                    this.form[this.formKey].DescColegio = data.DescColegio
+                    this.form[this.formKey].CodigoProfesion = data?.CodigoProfesion
+                    this.form[this.formKey].CodigoColegio = data?.CodigoColegio
+                    this.form[this.formKey].DescColegio = data?.DescColegio
                     this.form[this.formKey].CodigoSexo = data.CodigoSexo
                     this.form[this.formKey].FechaNacimiento = data.FechaNacimiento
+                    this.form[this.formKey].Celular = null
                 }else {
-                    this.$toast('warning', data.message)
+                    this.$toast('warning', res.data?.message)
                 }
             } catch (error) {
                 if(error.response?.status === 404) {
                     this.$toast('warning', 'No se encontraron resultados')
-                }else {
+                }else if(error.response?.status === 422) {
+                    if(error.response.data.NroDocumento) this.form.errors.set(`${this.formKey}.NroDocumento`, error.response.data.NroDocumento)
+                    if(error.response.data.CodigoDocumento) this.form.errors.set(`${this.formKey}.CodigoDocumento`, error.response.data.CodigoDocumento)
+                    this.$toast('error', error.message)
+                }
+                else {
                     this.$toast('error', 'Ocurrió un error al buscar el responsable.')
                 }
             } finally {
                 this.searching = false
             }
-        }
+        },
+
+        clearForm(form) {
+            Object.keys(form).forEach(key => {
+                this.$set(form, key, null)
+            })
+        },
     }
 }
 </script>

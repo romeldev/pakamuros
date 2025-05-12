@@ -501,7 +501,7 @@ export default {
                 const {data} = await this.form.get('/common/seguridad/empleados/consulta/identidad', {params})
 
                 if(!data.success) {
-                    if(data.message.includes('Error: 5114')){
+                    if(data.message.includes('Code: 5114')){
                         this.$toast('warning', 'No se encontraron resultados')
                         this.identidadConsultada = false;
                         return
