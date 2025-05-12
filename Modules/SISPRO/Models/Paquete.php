@@ -61,6 +61,8 @@ class Paquete extends ModelSISPRO {
         'RespuestaConsulta',
         'Nota',
         'Archivo', // new
+
+        'Provider', // new -  ejm: SOASIS, ARFSISWEB, SETISIS
     ];
 
     protected $casts = [

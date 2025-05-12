@@ -29,8 +29,8 @@ class addColIdPaqueteActualToFuasTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sispro')->table('paquetes', function (Blueprint $table) {
-            if (Schema::connection('sispro')->hasColumn('paquetes', 'IdPaqueteActual')) {
+        Schema::connection('sispro')->table('fuas', function (Blueprint $table) {
+            if (Schema::connection('sispro')->hasColumn('fuas', 'IdPaqueteActual')) {
                 $table->dropColumn('IdPaqueteActual');
             }
         });

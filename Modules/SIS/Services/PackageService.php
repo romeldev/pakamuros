@@ -145,6 +145,7 @@ class PackageService implements PackageInterface
         $nombre = $this->generatePackageName($periodo, $correlativo);
 
         $this->paquete = new Paquete();
+        $this->paquete->Provider = 'SETISIS';
         $this->paquete->IdEstado = EstadoPaquete::REGISTRADO;
         $this->paquete->IdPeriodo = $periodo->IdPeriodo;
         $this->paquete->Anio = $periodo->Anio;

@@ -27,8 +27,8 @@ class AddColEstadoEnvioToFuasTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sispro')->table('paquetes', function (Blueprint $table) {
-            if (Schema::connection('sispro')->hasColumn('paquetes', 'EstadoEnvio')) {
+        Schema::connection('sispro')->table('fuas', function (Blueprint $table) {
+            if (Schema::connection('sispro')->hasColumn('fuas', 'EstadoEnvio')) {
                 $table->dropColumn('EstadoEnvio');
             }
         });

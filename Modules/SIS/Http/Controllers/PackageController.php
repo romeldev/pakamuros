@@ -24,7 +24,7 @@ class PackageController extends Controller
 {
     public function index(Request $request)
     {
-        $data = Paquete::query()
+        $data = Paquete::where('Provider', 'SETISIS')
             ->with([
                 'Resumen',
                 'PackageProcess'
