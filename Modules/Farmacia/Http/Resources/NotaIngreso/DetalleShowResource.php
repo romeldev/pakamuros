@@ -38,7 +38,7 @@ class DetalleShowResource extends JsonResource
             'BienesFinanciados' => $this->BienesFinanciados,
             'IdTipoSalidaBienInsumo'    => $this->IdTipoSalidaBienInsumo,
             'TipoSalidaBienInsumo'      => $this->tipoSalida->tipo,
-            'FindRegSanitario' => isset($regSanitario),
+            'FindRegSanitario' => isset($regSanitario->id),
             'Payload'    => $regSanitario
         ];
     }
