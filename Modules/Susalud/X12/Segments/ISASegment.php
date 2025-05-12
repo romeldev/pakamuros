@@ -2,30 +2,8 @@
 
 namespace Modules\Susalud\X12\Segments;
 
-class ISASegment
+class ISASegment extends BaseSegment
 {
-// | Pos | Campo | Longitud fija | Descripción breve                                                     |
-// | --- | ----- | ------------- | --------------------------------------------------------------------- |
-// | 01  | ISA01 | 2             | **Authorization Information Qualifier** (ej. `00` = sin autorización) |
-// | 02  | ISA02 | 10            | **Authorization Information** (espacios si no se usa)                 |
-// | 03  | ISA03 | 2             | **Security Information Qualifier** (ej. `00`)                         |
-// | 04  | ISA04 | 10            | **Security Information**                                              |
-// | 05  | ISA05 | 2             | **Interchange ID Qualifier (Sender)** (ej. `ZZ`)                      |
-// | 06  | ISA06 | 15            | **Interchange Sender ID**                                             |
-// | 07  | ISA07 | 2             | **Interchange ID Qualifier (Receiver)** (ej. `ZZ`)                    |
-// | 08  | ISA08 | 15            | **Interchange Receiver ID**                                           |
-// | 09  | ISA09 | 6             | **Date** (formato `YYMMDD`)                                           |
-// | 10  | ISA10 | 4             | **Time** (formato `HHMM`)                                             |
-// | 11  | ISA11 | 1             | **Repetition Separator** (ej. `^`)                                    |
-// | 12  | ISA12 | 5             | **Interchange Control Version** (ej. `00501`)                         |
-// | 13  | ISA13 | 9             | **Interchange Control Number** (único por envío)                      |
-// | 14  | ISA14 | 1             | **Acknowledgment Requested** (`0` = No, `1` = Sí)                     |
-// | 15  | ISA15 | 1             | **Usage Indicator** (`T` = Test, `P` = Production)                    |
-// | 16  | ISA16 | 1             | **Component Element Separator** (ej. `:`)                             |
-
-
-    private $delimiter = "*";
-    private $segmentTerminator = "~";
     private $segmentName = "ISA";
 
     private $authorizationQualifier;
@@ -47,7 +25,7 @@ class ISASegment
 
     public function __construct($data)
     {
-        $data = is_string($data) ? $this->parseFromEdiStr($data) : $data;
+        $data = is_string($data) ? $this->fromEdiStr($data) : $data;
 
         $this->authorizationQualifier       = $data['authorizationQualifier'] ?? null;
         $this->authorizationInfo            = $data['authorizationInfo'] ?? null;
@@ -67,19 +45,10 @@ class ISASegment
         $this->componentElementSeparator    = $data['componentElementSeparator'] ?? null;
     }
 
-    public function parseFromEdiStr(String $ediLine) :array
+    public function fromEdiStr(String $ediLine) :array
     {
-        // remove segment terminator
-        $ediLine = rtrim($ediLine, $this->segmentTerminator);
-
-        // split the string by the delimiter
-        $parts = explode($this->delimiter, $ediLine);
-
-        // validate the number of segments
-
-        if(count($parts) != 17 || $parts[0] !== $this->segmentName) {
-            throw new InvalidArgumentException("ISA line must have 16 fields after ISA code.");
-        }
+        $parts = $this->getPartsFromEdiStr($ediLine);
+        $this->validateEdiLine($this->segmentName, 16, $parts);
 
         $data = [
             'authorizationQualifier'       => trim($parts[1]),
@@ -103,7 +72,7 @@ class ISASegment
         return $data;
     }
 
-    public function toEdiStr()
+    public function toEdiStr() :string
     {
         return implode($this->delimiter, [
             $this->segmentName,

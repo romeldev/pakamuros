@@ -1,0 +1,50 @@
+[
+    {
+        "code": "AN",
+        "name": "Alphanumeric String",
+        "description": "Cualquier combinación de letras, números y caracteres especiales. Longitud variable.",
+        "example": "ABC-1234/XYZ"
+    },
+    {
+        "code": "ID",
+        "name": "Identifier",
+        "description": "Valor tomado de una lista predefinida de códigos válidos. No se permiten espacios.",
+        "example": "PI"
+    },
+    {
+        "code": "N0",
+        "name": "Numeric (Integer)",
+        "description": "Número entero sin decimales ni separadores. Solo dígitos.",
+        "example": "123456"
+    },
+    {
+        "code": "N2",
+        "name": "Numeric (2 implied decimals)",
+        "description": "Número entero que representa un valor con 2 decimales implícitos. Ej: '1234' = 12.34",
+        "example": "1234"
+    },
+    {
+        "code": "R",
+        "name": "Real Number",
+        "description": "Número con decimales explícitos. Puede incluir punto decimal, signo negativo.",
+        "example": "-150.75"
+    },
+    {
+        "code": "DT",
+        "name": "Date",
+        "description": "Fecha en formato fijo. Generalmente YYMMDD o CCYYMMDD dependiendo del campo.",
+        "example": "20250509"
+    },
+    {
+        "code": "TM",
+        "name": "Time",
+        "description": "Hora en formato HHMM, HHMMSS o HHMMSSdd (hora, minutos, segundos, décimas).",
+        "example": "1345"
+    },
+    {
+        "code": "B",
+        "name": "Binary",
+        "description": "Datos binarios, como imágenes o documentos codificados. Requiere longitud fija.",
+        "example": "(binary data)"
+    }
+]

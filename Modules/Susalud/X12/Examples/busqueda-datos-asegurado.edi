@@ -1,0 +1,87 @@
+ISA*00*          *00*          *ZZ*00004210       *ZZ*SUSALUD        *250508*1505*|*00501*000000001*0*T*:~
+GS*HB*00004210       *SUSALUD        *20250508*150544  *091640881*X *00501       ~
+ST*270*43109151 *                                   ~
+BHT*0024*13~
+HL*1           *            *20*1~
+NM1*RGA*2*00004210                                                    *                                   *                         *          *          *  *                    *  *   *                                                            ~
+HL*2           *1           *21*1~
+NM1*PR *2*                                                            *                                   *                         *          *          *PI*20230089630         *  *   *                                                            ~
+HL*3           *2           *22*0~
+NM1*IL *1*FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*10236393904667085   *  *   *CHERO                                                       ~
+REF*DD *1                                                                               *                                                                                *4A :43122871            :   :                    :   :                    ~
+REF*CT *43122871                                                                        *                                                                                ~
+REF*ACC*CANCELADO                                                                       *                                                                                ~
+REF*BLT*1                                                                               *                                                                                ~
+REF*6P *7                                                                               *                                                                                ~
+REF*OZ *22                                                                              *                                                                                ~
+REF*18 *                                                                                *                                                                                ~
+REF*C6 *                                                                                *                                                                                ~
+REF*ACD*1                                                                               *                                                                                ~
+N2*                                                            *                                                            ~
+N4*                              *  *               *   *W *120901              *   ~
+DMG*D8 *19850803                           *1* *                    *  *   ~
+DTP*442*D8 *                                   ~
+DTP*276*D8 *20190701                           ~
+DTP*093*D8 *20200907                           ~
+DTP*349*D8 *                                   ~
+NM1*PR * *                                                            *                                   *                         *          *          *PI*20006               *  *   *                                                            ~
+NM1*C9 * *FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*                    *  *   *CHERO                                                       ~
+REF*DD *1                                                                               *                                                                                *A4 :43122871            :   :                    :   :                    ~
+REF*EI *                                                                                *                                                                                ~
+DMG*D8 *                                   * * *                    *  *PER~
+NM1*C9 *1*                                                            *JOHNNY ALFREDO                     *                         *          *          *  *                    *  *   *                                                            ~
+REF*DD *1                                                                               *                                                                                *   :43122871            :   :                    :   :                    ~
+DMG*   *                                   * * *                    *  *PER~
+NM1*IL *1*FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*6791343             *  *   *CHERO                                                       ~
+REF*DD *1                                                                               *                                                                                *4A :43122871            :   :                    :   :                    ~
+REF*CT *20230089630                                                                     *                                                                                ~
+REF*ACC*ACTIVO                                                                          *                                                                                ~
+REF*BLT*1                                                                               *                                                                                ~
+REF*6P *4                                                                               *                                                                                ~
+REF*OZ *1                                                                               *                                                                                ~
+REF*18 *                                                                                *                                                                                ~
+REF*C6 *                                                                                *                                                                                ~
+REF*ACD*1                                                                               *                                                                                ~
+N2*                                                            *                                                            ~
+N4*                              *  *               *   *W *120901              *   ~
+DMG*D8 *19850803                           *1* *                    *  *   ~
+DTP*442*D8 *                                   ~
+DTP*276*D8 *20220222                           ~
+DTP*093*D8 *                                   ~
+DTP*349*D8 *                                   ~
+NM1*PR * *                                                            *                                   *                         *          *          *PI*10002               *  *   *                                                            ~
+NM1*C9 * *FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*                    *  *   *CHERO                                                       ~
+REF*DD *1                                                                               *                                                                                *A4 :43122871            :   :                    :   :                    ~
+REF*EI *                                                                                *                                                                                ~
+DMG*D8 *                                   * * *                    *  *PER~
+NM1*C9 *8*                                                            *                                   *                         *          *          *  *                    *  *   *                                                            ~
+REF*DD *8                                                                               *                                                                                *   :20230089630         :   :                    :   :                    ~
+DMG*   *                                   * * *                    *  *PER~
+NM1*IL *1*FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*7245539             *  *   *CHERO                                                       ~
+REF*DD *1                                                                               *                                                                                *4A :43122871            :   :                    :   :                    ~
+REF*CT *20230089630                                                                     *                                                                                ~
+REF*ACC*ACTIVO                                                                          *                                                                                ~
+REF*BLT*1                                                                               *                                                                                ~
+REF*6P *5                                                                               *                                                                                ~
+REF*OZ *5                                                                               *                                                                                ~
+REF*18 *                                                                                *                                                                                ~
+REF*C6 *                                                                                *                                                                                ~
+REF*ACD*1                                                                               *                                                                                ~
+N2*                                                            *                                                            ~
+N4*                              *  *               *   *W *120901              *   ~
+DMG*D8 *19850803                           *1* *                    *  *   ~
+DTP*442*D8 *                                   ~
+DTP*276*D8 *20230714                           ~
+DTP*093*D8 *                                   ~
+DTP*349*D8 *                                   ~
+NM1*PR * *                                                            *                                   *                         *          *          *PI*10002               *  *   *                                                            ~
+NM1*C9 * *FERNANDEZ                                                   *JOHNNY ALFREDO                     *                         *          *          *MI*                    *  *   *CHERO                                                       ~
+REF*DD *1                                                                               *                                                                                *A4 :43122871            :   :                    :   :                    ~
+REF*EI *                                                                                *                                                                                ~
+DMG*D8 *                                   * * *                    *  *PER~
+NM1*C9 *8*                                                            *                                   *                         *          *          *  *                    *  *   *                                                            ~
+REF*DD *8                                                                               *                                                                                *   :20230089630         :   :                    :   :                    ~
+DMG*   *                                   * * *                    *  *PER~
+SE*84        *43109151 ~
+GE*1     *091640881~
+IEA*1    *000000001~

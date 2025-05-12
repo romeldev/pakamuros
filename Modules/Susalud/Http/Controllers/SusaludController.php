@@ -4,25 +4,20 @@ namespace Modules\Susalud\Http\Controllers;
 
 use Illuminate\Routing\Controller;
 use Modules\Susalud\Services\EdiService;
+use Modules\Susalud\X12\Segments\GSSegment;
 use Modules\Susalud\X12\Segments\ISASegment;
 
 class SusaludController extends Controller
 {
     public function test(EdiService $service)
     {
-        // $respuesta = $this->datosAsegurado();
+        // $isaStr = "ISA*00*          *00*          *ZZ*00004210       *ZZ*SUSALUD        *250508*1505*|*00501*000000001*0*T*:~";
+        // $isa = new ISASegment($isaStr);
 
-        // $data = $service->parse($respuesta);
+        $gsStr = "GS*HB*00004210       *SUSALUD        *20250508*150544  *091640881*X *00501       ~";
+        $gs = new GSSegment($gsStr);
 
-        // return response()->json([
-        //     'data' => $data,
-        // ]);
-
-        $isaStr = "ISA*00*          *00*          *ZZ*00004210       *ZZ*SUSALUD        *250508*1505*|*00501*000000001*0*T*:~";
-        $isa = new ISASegment($isaStr);
-
-
-        dd($isa->toEdiStr());
+        dd($gs->toEdiStr());
     }
 
     private function datosAsegurado()
