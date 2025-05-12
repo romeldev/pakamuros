@@ -9,7 +9,6 @@
             <v-row>
                 <v-col cols="12">
                     <v-textarea dense outlined rows="3"
-                        placeholder="Escribir aqui..."
                         v-model="form.Observacion"
                         hide-details="auto"
                         :error="form.errors.has('Observacion')"
