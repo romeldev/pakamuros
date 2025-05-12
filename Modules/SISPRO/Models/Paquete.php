@@ -5,11 +5,12 @@ namespace Modules\SISPRO\Models;
 use App\Models\ModelSISPRO;
 use App\Services\OpenClinic;
 use App\Services\ServicioSoasis;
-use App\SIGH\Models\Common\Empleado;
+use Modules\Common\Models\Empleado;
 use Modules\SISPRO\Models\Maestra\EstadoPaquete;
 use Modules\SISPRO\Models\Maestra\EstadoEnvio;
 use Modules\SISPRO\Models\Maestra\PasoSemaforo;
 use Modules\OpenClinic\Models\SisTrama;
+use Modules\SIS\Models\PackageProcess;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 
 class Paquete extends ModelSISPRO {
@@ -59,6 +60,7 @@ class Paquete extends ModelSISPRO {
         'RespuestaEnvio',
         'RespuestaConsulta',
         'Nota',
+        'Archivo', // new
     ];
 
     protected $casts = [
@@ -73,6 +75,7 @@ class Paquete extends ModelSISPRO {
 
         'RespuestaEnvio' => 'array',
         'RespuestaConsulta' => 'array',
+        'Archivo' => 'string',
     ];
 
     public function getPathAttribute()
@@ -83,6 +86,23 @@ class Paquete extends ModelSISPRO {
         return $folder.'/'.$this->Nombre;
     }
 
+    public function getFilePath(): ?string
+    {
+        if($this->Archivo) {
+            $path = storage_path($this->Archivo);
+            if(file_exists($path)) {
+                return realpath($path);
+            }
+        }
+
+        return null;
+    }
+
+    public function getNameWithoutExtension(): ?string
+    {
+        return explode('.', $this->Nombre)[0] ?? null;
+    }
+
     public function sisTrama()
     {
         return $this->hasOne(SisTrama::class, 'SIS_NOMBRE_PAQUETE', 'Nombre')->withDefault();
@@ -91,6 +111,11 @@ class Paquete extends ModelSISPRO {
     public function getAnioMesAttribute()
     {
         return $this->Anio.'-'.$this->Mes;
+    }
+
+    public function packageProcess()
+    {
+        return $this->hasOne(PackageProcess::class, 'IdPackage', 'IdPaquete')->withDefault();
     }
 
     public function periodo()
@@ -116,6 +141,11 @@ class Paquete extends ModelSISPRO {
     public function estadoEnvio()
     {
         return $this->belongsTo(EstadoEnvio::class, 'IdEstadoEnvio', 'IdEstado');
+    }
+
+    public function digitador()
+    {
+        return $this->belongsTo(Empleado::class, 'IdDigitador', 'IdEmpleado');
     }
 
     public function resumen()
@@ -453,7 +483,7 @@ class Paquete extends ModelSISPRO {
         $password = param('SOASIS.PASSWORD_ZIP');
 
         // $res = zipped($tmpFolder, $this->filepath, $password);
-        
+
         $res = zipped($tmpFolder, $this->filepathGenerados, $password);
 
         $this->eliminarCarpeta($tmpFolder);
@@ -639,7 +669,7 @@ class Paquete extends ModelSISPRO {
 
         $this->actualizaEstadoFuasObservados();
     }
-    
+
     public function guardarRespuestaConsultaOld($data)
     {
         $pasoId = $data['pasoDescripcion']? explode('.', $data['pasoDescripcion'])[0]?? null: null;

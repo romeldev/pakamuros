@@ -29,6 +29,11 @@ class Resumen extends ModelSISPRO {
         'CantPRO',
         'CantSER',
         'CantNRN',
+
+        'CantTRA',  //new
+        'CantVIA',  //new
+        'CantOTRG', //new
+
         'NombreApp',
         'VersionApp',
         'VersionEnvio',
@@ -46,6 +51,9 @@ class Resumen extends ModelSISPRO {
         'CantPRO' => 'integer',
         'CantSER' => 'integer',
         'CantNRN' => 'integer',
+        'CantTRA' => 'integer',
+        'CantVIA' => 'integer',
+        'CantOTRG' => 'integer',
         'IdTipoDocEmisor' => 'integer',
     ];
 
