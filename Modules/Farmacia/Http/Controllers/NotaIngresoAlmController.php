@@ -50,7 +50,6 @@ class NotaIngresoAlmController extends Controller
 
     public function store(NotaIngresoStoreRequest $request)
     {
-        DD($request->all());
         DB::connection('sigh')->beginTransaction();
         try {
             $ingreso = NotaIngreso::store($request);
