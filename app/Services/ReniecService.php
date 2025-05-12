@@ -6,6 +6,7 @@ use GuzzleHttp\Client;
 use Modules\Common\Models\Parametro;
 use GuzzleHttp\Psr7\Request;
 use Modules\Log\Jobs\RegAuditReniec;
+use Modules\Log\Services\ServiceNotifier;
 
 class ReniecService
 {
@@ -33,6 +34,7 @@ class ReniecService
 
         $body = $this->buildSoapBody($document);
 
+        $serviceNotifier = new ServiceNotifier('CONSULTA_RENIEC');
 
         try {
             $request = new Request('POST', 'http://wsvmin.minsa.gob.pe/wsreniecmq/serviciomq.asmx', $headers, $body);
@@ -55,13 +57,20 @@ class ReniecService
                 }else {
                     $result['message'] = 'RENIEC Response Code: '.$resCode;
                 }
+
+                if($resCode == '9991') {
+                    $serviceNotifier->notifyError("credenciales de autenticación incorrectas");
+                }else {
+                    $serviceNotifier->notifyRecovery(); // notificar recuperacion
+                }
+
             }else {
                 $result['message'] = 'HTTP Status Code: '.$response->getStatusCode();
             }
         } catch (\Throwable $e) {
             $result['message'] = $e->getMessage();
+            $serviceNotifier->notifyError("sin respuesta (CODE: {$e->getCode()})");
         }
-
 
         return $result;
     }

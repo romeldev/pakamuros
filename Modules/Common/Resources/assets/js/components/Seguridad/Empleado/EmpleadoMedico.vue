@@ -1,8 +1,8 @@
 <template>
     <v-card outlined>
         <v-card-text>
-            <v-row>
-                <!-- EsMedico -->
+            <!--<v-row>
+                 EsMedico
                 <v-col cols="12" sm="7" md="5">
                     <v-switch dense outlined inset
                         label="Profesional de la salud"
@@ -12,9 +12,9 @@
                         :error-messages="form.errors.get('EsMedico')"
                         :readonly="readonly"
                         :disabled="form.Medico.IdMedico? true: false"
-                    ></v-switch>
+                    ></v-switch>    
                 </v-col>
-            </v-row>
+            </v-row> -->
             <v-row v-show="form.EsMedico">
                 <!-- IdColegioHis -->
                 <v-col cols="12" sm="12" md="6">
@@ -117,7 +117,10 @@ export default {
             type: Boolean,
             default: false
         },
-
+        showSwitch: {
+            type: Boolean,
+            default: true
+        },
         clearable: {
             type: Boolean,
             default: false

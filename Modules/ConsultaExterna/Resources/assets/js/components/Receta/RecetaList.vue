@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon size="20" left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small color="primary" class="ml-3"
+            <v-btn small color="primary" class="ml-1"
                 icon
                 @click="clickCrud('create', null, null)"
                 v-if="!readonly"
@@ -87,30 +87,30 @@
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list dense>
                             <v-list-item @click="clickCrud('show', item, index )">
                                 <v-list-item-title>
-                                    <v-icon left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="!readonly" :disabled="item.IdEstado!=1">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generaPrescripcion(item)">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-book-open-outline</v-icon>
-                                    Prescripción
-                                </v-list-item-title>
+                                <v-list-item-title class="primary--text">
+                                            <v-icon small class="primary--text" left>mdi-book-open-outline</v-icon>
+                                            Prescripción
+                                        </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readonly" :disabled="item.IdEstado!=1">
                                 <v-list-item-title class="error--text">
-                                    <v-icon left color="error">mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
                             </v-list-item>
                             <!-- <v-list-item @click="$showReport(`receta-medicamentos/${item.IdReceta}`)">
                                 <v-list-item-title>
@@ -161,11 +161,11 @@ export default {
             }),
 
             headers: [
-                { text: 'Codigo', value: 'IdReceta' },
-                { text: 'Fecha', value: 'Fecha' },
+                { text: 'Código', value: 'IdReceta' },
+                { text: 'Fecha Regsitro', value: 'Fecha' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 // { text: 'Punto', value: 'PuntoCarga' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             // items: [],

@@ -26,28 +26,30 @@ class ReporteCirujanoRequest extends FormRequest
     {
         $rules = [
             'IdProgramacion' => 'required',
-            'HallazgosQuirurgicos' => 'required',
-            'ProcedimientoQuirurgico' => 'required',
-            'IdTipoRecuentoGasa' => 'required',
-            'TieneMuestraQuirurgica' => 'required',
-            'Observaciones' => 'nullable',
+            'IdTipoRecuentoGasa' => 'nullable',
 
-            'Diagnosticos' => 'required|array|min:1',
-            'Diagnosticos.*.IdDiagnostico' => 'required',
+            // 'HallazgosQuirurgicos' => 'required',
+            // 'ProcedimientoQuirurgico' => 'required',
+            // 'IdTipoRecuentoGasa' => 'required',
+            // 'TieneMuestraQuirurgica' => 'required',
+            // 'Observaciones' => 'nullable',
 
-            'Procedimientos' => 'required|array|min:1',
-            'Procedimientos.*.IdProducto' => 'required',
-            'Procedimientos.*.IdDiagnostico' => 'required',
-            'Procedimientos.*.Tipo' => 'required',
+            // 'Diagnosticos' => 'required|array|min:1',
+            // 'Diagnosticos.*.IdDiagnostico' => 'required',
 
-            'Drenajes' => 'required|array|min:0',
-            'Drenajes.*.IdTipoDrenaje' => 'required',
-            'Drenajes.*.Cantidad' => 'required|integer|min:1',
+            // 'Procedimientos' => 'required|array|min:1',
+            // 'Procedimientos.*.IdProducto' => 'required',
+            // 'Procedimientos.*.IdDiagnostico' => 'required',
+            // 'Procedimientos.*.Tipo' => 'required',
+
+            // 'Drenajes' => 'required|array|min:0',
+            // 'Drenajes.*.IdTipoDrenaje' => 'required',
+            // 'Drenajes.*.Cantidad' => 'required|integer|min:1',
         ];
 
-        if($this->IdTipoRecuentoGasa == TipoRecuentoGasa::INCOMPLETO){
-            $rules['RecuentoGasasObservacion'] = 'required';
-        }
+        // if($this->IdTipoRecuentoGasa == TipoRecuentoGasa::INCOMPLETO){
+        //     $rules['RecuentoGasasObservacion'] = 'required';
+        // }
 
         return $rules;
     }

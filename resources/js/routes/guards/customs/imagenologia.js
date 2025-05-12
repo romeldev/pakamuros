@@ -1,6 +1,6 @@
 export default [
     {
-        to: { name: "imagenologia.test" },
+        to: { name: "img.test" },
         clave: "OrdenesPatologia",
         guard: "CAN",
     },

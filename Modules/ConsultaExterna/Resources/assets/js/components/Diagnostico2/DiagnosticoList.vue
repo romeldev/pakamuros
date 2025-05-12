@@ -2,9 +2,9 @@
     <div>
         <v-card outlined>
             <v-card-subtitle class="d-flex py-2">
-                <v-icon left>{{icon}}</v-icon>
+                <v-icon size="20" left>{{icon}}</v-icon>
                 <b class="mt-1">{{ title }}</b>
-                <v-btn small color="primary" class="ml-3"
+                <v-btn small color="primary" class="ml-1"
                     icon
                     @click="clickCrud('create', null)"
                     v-if="!readonly"
@@ -26,11 +26,25 @@
                     :loading="loading"
                 >
                     <template v-slot:[`item.Codigo`]="{ item }" >
-                        <v-chip x-small class="success" oulined>{{ item.Codigo }}</v-chip>
+                        <v-chip x-small class="success" >{{ item.Codigo }}</v-chip>
                     </template>
+
                     <template v-slot:[`item.CodigoSis`]="{ item }" >
-                        <v-chip x-small class="info" oulined>{{ item.CodigoSis }}</v-chip>
+                        <v-chip x-small class="info" >{{ item.CodigoSis }}</v-chip>
                     </template>
+
+                    <template v-slot:[`item.HisLab`]="{ item }" >
+                        {{ (item.HisLab.Codigo == LAB_NUMERIC && item.HisLab.Estado == '1')  ? item.LabNumeric : item.HisLab.Valor}}
+                    </template>
+
+                    <template v-slot:[`item.HisLab2`]="{ item }" >
+                        {{ (item.HisLab2.Codigo == LAB_NUMERIC && item.HisLab2.Estado == '1')  ? item.Lab2Numeric : item.HisLab2.Valor}}
+                    </template>
+
+                    <template v-slot:[`item.HisLab3`]="{ item }" >
+                        {{ (item.HisLab3.Codigo == LAB_NUMERIC && item.HisLab3.Estado == '1')  ? item.Lab3Numeric : item.HisLab3.Valor}}
+                    </template>
+
                     <template v-slot:[`item.IdSubClasificacionDx`]="{ item, index }" >
                         <select
                             v-model="item.IdSubClasificacionDx"
@@ -56,28 +70,40 @@
                             v-if="updating.includes(item.IdAtencionDiagnostico)"
                         ></v-progress-linear>
                     </template>
-                    <template v-slot:[`item.actions`]="{ item }" >
-                        <v-btn icon small
-                            v-if="!readonly && HisProgramas"
-                            @click="clickCrud('edit', item)"
-                        >
-                            <v-icon small>mdi-pencil</v-icon>
-                        </v-btn>
-                        <v-btn icon small
-                            v-if="!readonly"
-                            @click="clickCrud('delete', item)"
-                        >
-                            <v-icon small>mdi-delete</v-icon>
-                        </v-btn>
+                    <template v-slot:[`item.actions`]="{ item, index }" >
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon small
+                                        v-bind="attrs"
+                                        v-on="on"
+                                    >
+                                        <v-icon small>mdi-cog</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list class="py-0" dense>
+                                    <v-list-item @click="clickCrud('show', item, index )">
+                                        <v-list-item-title>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item, index )" v-if="!readonly && HisProgramas">
+                                        <v-list-item-title class="success--text">
+                                            <v-icon small class="success--text" left>mdi-pencil</v-icon>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="!readonly">
+                                        <v-list-item-title class="error--text">
+                                            <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
                     </template>
-                </v-data-table>
-
-
-                
+                </v-data-table> 
             </v-card-text>
-
-            
-
         </v-card>
 
         <v-alert dense outlined type="error" class="mt-5" v-if="diagnosticosSisDuplicados.length">
@@ -123,6 +149,7 @@ export default {
             deleting: -1,
 
             updating: [],
+            LAB_NUMERIC:999999,
         }
     },
 
@@ -144,20 +171,20 @@ export default {
 
         headers() {
             const headers = [
-                { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
-                { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
-                { text: 'Descripcion', value: 'Diagnostico' },
+                { text: 'Código CIE10', value: 'Codigo', align: 'center', width: 120 },
+                { text: 'Código SIS', value: 'CodigoSis', align: 'center', width: 100 },
+                { text: 'Descripción', value: 'Diagnostico' },
                 { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
             ];
             if (this.HisProgramas) {
                 headers.push(
-                    { text: 'Lab 1', value: 'HisLab.Valor', width: 80, align: 'center' },
-                    { text: 'Lab 2', value: 'HisLab2.Valor', width: 80, align: 'center' },
-                    { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' }
+                    { text: 'Lab 1', value: 'HisLab', width: 80, align: 'center' },
+                    { text: 'Lab 2', value: 'HisLab2', width: 80, align: 'center' },
+                    { text: 'Lab 3', value: 'HisLab3', width: 80, align: 'center' }
                 );
             }
             headers.push(
-                { text: '', value: 'actions', width: 100, align: 'center' }
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' }
             );
             return headers;
         }

@@ -69,7 +69,7 @@
                             </v-col>
 
                             <!-- IdEstado -->
-                            <v-col cols="6" sm="12" md="6">
+                            <v-col cols="6" sm="12" md="5">
                                 <v-checkbox dense outlined
                                     label="Habilitado" class="custom-checkbox"
                                     v-model="form.IdEstado"
@@ -80,7 +80,7 @@
                                 ></v-checkbox>
                             </v-col>
                             <!-- EsCpt -->
-                            <v-col cols="6" sm="12" md="6">
+                            <v-col cols="6" sm="12" md="7">
                                 <v-select dense outlined
                                     :items="tiposProducto"
                                     label="Tipo" :clearable="clearable"
@@ -562,5 +562,8 @@ export default {
         border: solid;
         border-width: 1px !important;
         border-color: red !important
+    }
+        .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
     }
 </style>

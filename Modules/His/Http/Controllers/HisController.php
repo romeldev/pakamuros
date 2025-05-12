@@ -3,7 +3,6 @@
 namespace Modules\His\Http\Controllers;
 
 use App\Models\Authorization\Rol;
-use App\Services\ServicioHisMinsa;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\EstadoAtencion;
@@ -20,12 +19,11 @@ use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\His\Http\Requests\HisDestroyRequest;
 use Modules\His\Http\Requests\HisRequest;
-use Modules\His\Http\Requests\HisSendRequest;
 use Modules\His\Http\Resources\ActividadResource;
 use Modules\His\Http\Resources\BuscarAtencionResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
-use Modules\His\Models\HisSend;
+use Modules\His\Models\AtencionHis;
 
 class HisController extends Controller
 {
@@ -163,7 +161,7 @@ class HisController extends Controller
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
 
-        $atenciones = Atencion::with(['HisAtencion'])->where('Atenciones.IdServicioIngreso', $IdServicio)
+        $atenciones = AtencionHis::with(['HisAtencion'])->where('Atenciones.IdServicioIngreso', $IdServicio)
             ->where('Atenciones.idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->whereNotNull('Atenciones.FechaEgreso')
             ->where('Atenciones.IdMedicoIngreso', $IdMedico)
@@ -205,7 +203,7 @@ class HisController extends Controller
 
     public function atencion(Request $request){
 
-        $atencion = Atencion::where('IdAtencion',$request->idAtencion)
+        $atencion = AtencionHis::where('IdAtencion',$request->idAtencion)
             ->with([
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',
@@ -335,46 +333,6 @@ class HisController extends Controller
         return new DetalleHisResource($his);
     }
 
-    public function send(HisSendRequest $request, HisSend $his){
-        try {
-            //$periodo = ServicioHisMinsa::consultarPeriodo($his->FechaIngreso->format('Ymd'));
-            //if($periodo['message'] == '1'){
-                $trama = $his->sendHis();
-                $resp = ServicioHisMinsa::actualizarPaquete($trama);
-                $response = $his->saveResponse($resp, $trama);  
-                return response()->json($response);
-            /*}else if($periodo['message'] == '0'){
-                return response()->json(['estado' => 'ERROR', 'message' => 'Periodo no esta habilitado']);
-            }*/
-            
-        } catch (\Exception $e) {
-            return response()->json($e->getMessage(), 500);
-        }
-    }
-
-    public function listarPeriodos(){
-        try {
-            $data = ServicioHisMinsa::listarPeriodos();
-            return response()->json($data);
-        } catch (\Exception $e) {
-            return response()->json($e->getMessage(),500);
-        }
-    }
-
-    public function consultarPeriodo(Request $request){
-        $request->validate([
-            'Fecha' => 'required|date'
-        ]);
-
-        try {
-            $fecha = Carbon::create($request->Fecha);
-            $data = ServicioHisMinsa::consultarPeriodo($fecha->format('Ymd'));
-            return response()->json($data);
-        } catch (\Exception $e) {
-            return response()->json($e->getMessage(),500);
-        }
-
-    }
 
     public function buscarAtenciones(Request $request){
 

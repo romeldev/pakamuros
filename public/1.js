@@ -289,28 +289,33 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       historicoHeaders: [{
         text: "F. Solicitud",
         sortable: false,
-        value: "FechaSolicitud"
+        value: "FechaSolicitud",
+        align: 'center'
       }, {
-        text: "Tip. Don.",
+        text: "Tipo Donante",
         sortable: false,
-        value: "TipoDonante"
+        value: "TipoDonante",
+        align: 'center'
       }, {
         text: "Diferido",
         sortable: false,
         value: "MotivoDiferido"
       }, {
-        text: "Exam. Fisico",
+        text: "Exam. Físico",
         sortable: false,
-        value: "EstadoExamenFisico"
+        value: "EstadoExamenFisico",
+        align: 'center'
       }, {
         text: "Precalificación",
         sortable: false,
-        value: "Precalificacion"
+        value: "Precalificacion",
+        align: 'center'
       }, {
-        text: "",
+        text: "Acciones",
         sortable: false,
         value: "actions",
-        width: "0.5rem"
+        width: "0.5rem",
+        align: 'center'
       }]
     };
   },
@@ -890,17 +895,21 @@ __webpack_require__.r(__webpack_exports__);
     return {
       viajesHeader: [{
         value: "Lugar",
-        text: "Lugar"
+        text: "Lugar",
+        align: 'center'
       }, {
         value: "Permanencia",
-        text: "Permanencia"
+        text: "Permanencia",
+        align: 'center'
       }, {
         value: "FechaViaje",
-        text: "Fecha"
+        text: "Fecha",
+        align: 'center'
       }, {
         value: "action",
-        text: "",
-        width: "1rem"
+        text: "Acciones",
+        width: "1rem",
+        align: 'center'
       }]
     };
   },
@@ -943,8 +952,10 @@ var render = function render() {
     }
   }, [_c("v-col", {
     attrs: {
-      cols: "7",
-      md: "8"
+      cols: "12",
+      sm: "12",
+      md: "7",
+      lg: "8"
     }
   }, [_c("v-row", {
     attrs: {
@@ -953,7 +964,7 @@ var render = function render() {
   }, [_c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-select", {
     attrs: {
@@ -975,7 +986,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -1010,7 +1021,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -1032,7 +1043,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -1054,7 +1065,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -1076,7 +1087,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-select", {
     attrs: {
@@ -1099,7 +1110,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -1127,7 +1138,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -1150,7 +1161,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-select", {
     attrs: {
@@ -1173,7 +1184,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -1196,14 +1207,14 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
       outlined: "",
       loading: _vm.form.busy,
-      label: "Telefono*",
+      label: "Teléfono*",
       clearable: "",
       "hide-details": "auto",
       "error-messages": _vm.form.errors.get("Telefono")
@@ -1218,7 +1229,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "6",
-      md: "3"
+      md: "4"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -1241,7 +1252,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      md: "12"
+      md: "8"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -1262,8 +1273,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "3"
+      cols: "6",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -1290,8 +1302,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "3"
+      cols: "6",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -1318,8 +1331,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "3"
+      cols: "6",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -1346,8 +1360,9 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      md: "3"
+      cols: "6",
+      sm: "6",
+      md: "4"
     }
   }, [_c("v-autocomplete", {
     attrs: {
@@ -1390,8 +1405,10 @@ var render = function render() {
     }
   })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "5",
-      md: "4"
+      cols: "12",
+      sm: "12",
+      md: "5",
+      lg: "4"
     }
   }, [_vm.historico.length > 0 ? _c("CSlimDataTable", {
     attrs: {
@@ -1401,9 +1418,15 @@ var render = function render() {
     scopedSlots: _vm._u([{
       key: "top",
       fn: function fn() {
-        return [_c("strong", {
-          staticClass: "ml-5"
-        }, [_vm._v("HISTORICO POSTULANTE")])];
+        return [_c("v-icon", {
+          staticClass: "ml-2 mt-2 mb-1",
+          attrs: {
+            size: "20",
+            left: ""
+          }
+        }, [_vm._v("mdi-account-details")]), _vm._v(" "), _c("strong", {
+          staticClass: "mt-1"
+        }, [_vm._v("HISTÓRICO POSTULANTE")])];
       },
       proxy: true
     }, {
@@ -1454,9 +1477,13 @@ var render = function render() {
               return _vm.openSolicitud(item.Id);
             }
           }
-        }, [_c("v-icon", [_vm._v("mdi-eye")])], 1)];
+        }, [_c("v-icon", {
+          attrs: {
+            color: "success"
+          }
+        }, [_vm._v("mdi-eye")])], 1)];
       }
-    }], null, false, 2619926047)
+    }], null, false, 3292637668)
   }) : _vm._e(), _vm._v(" "), _c("ViajesList", {
     model: {
       value: _vm.form.Viajes,
@@ -1490,7 +1517,7 @@ var render = function render() {
       outlined: "",
       type: "warning"
     }
-  }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante tiene una donación reciente "), _c("strong", [_vm._v("(" + _vm._s(_vm.form.Info.FechaUltimaDonacion) + ")")]), _vm._v(", no puede donar hasta que pasen\n                    "), _c("strong", [_vm._v(_vm._s(_vm.diasHabilitacion - _vm.diasUltimaDonacion) + " días")])]) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
+  }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante tiene una donación reciente "), _c("strong", [_vm._v("(" + _vm._s(_vm.form.Info.FechaUltimaDonacion) + ")")]), _vm._v(", podrá donar después de\n                    "), _c("strong", [_vm._v(_vm._s(_vm.diasHabilitacion - _vm.diasUltimaDonacion) + " días")])]) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -1541,7 +1568,11 @@ var render = function render() {
             block: "",
             color: "primary"
           }
-        }, "v-btn", attrs, false), on), [_vm._v("REGISTRAR VIAJE")])];
+        }, "v-btn", attrs, false), on), [_c("v-icon", {
+          attrs: {
+            left: ""
+          }
+        }, [_vm._v("mdi-train-car")]), _vm._v("REGISTRAR VIAJE")], 1)];
       }
     }]),
     model: {
@@ -1551,14 +1582,33 @@ var render = function render() {
       },
       expression: "dialog"
     }
-  }, [_vm._v(" "), _c("v-card", [_c("v-card-title", [_c("h6", [_vm._v("REGISTRO DE VIAJE")])]), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pb-0"
+  }, [_vm._v(" "), _c("v-card", [_c("v-card-title", [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-train-car")]), _vm._v("\n                REGISTRO DE VIAJE\n                "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      dark: "",
+      fab: "",
+      "x-small": "",
+      color: "error"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.close();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  }), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3"
   }, [_c("v-form", {
     ref: "form"
-  }, [_c("div", {
-    staticClass: "row"
-  }, [_c("div", {
-    staticClass: "col-sm-6"
+  }, [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
   }, [_c("v-text-field", {
     attrs: {
       max: _vm.dateMax,
@@ -1576,8 +1626,11 @@ var render = function render() {
       },
       expression: "form.FechaViaje"
     }
-  })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col-sm-6"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
   }, [_c("v-text-field", {
     attrs: {
       rules: [_vm.rules.required],
@@ -1593,8 +1646,11 @@ var render = function render() {
       },
       expression: "form.Lugar"
     }
-  })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col-sm-6"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
   }, [_c("v-select", {
     attrs: {
       items: _vm.meta.permanencias,
@@ -1611,8 +1667,11 @@ var render = function render() {
       },
       expression: "permanencia"
     }
-  })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col-sm-6"
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
   }, [_c("v-text-field", {
     attrs: {
       rules: [_vm.rules.required],
@@ -1628,27 +1687,17 @@ var render = function render() {
       },
       expression: "form.ValorPermanencia"
     }
-  })], 1)])])], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "danger",
-      text: ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.close();
-      }
-    }
-  }, [_vm._v(" Cerrar")]), _vm._v(" "), _c("v-btn", {
+  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       color: "primary",
-      text: ""
+      dark: ""
     },
     on: {
       click: function click($event) {
         return _vm.add();
       }
     }
-  }, [_vm._v(" Agregar")])], 1)], 1)], 1)], 1);
+  }, [_vm._v("Crear")])], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -1708,7 +1757,7 @@ var render = function render() {
             small: "",
             color: "error"
           }
-        }, [_vm._v("mdi-close")])], 1)];
+        }, [_vm._v("mdi-delete")])], 1)];
       }
     }, {
       key: "item.Permanencia",

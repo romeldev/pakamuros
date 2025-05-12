@@ -5,17 +5,19 @@
                 <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- FechaSolicitud -->
                     <v-col cols="12">
                         <v-text-field dense outlined type="datetime-local" label="Fecha Solicitud"
                             v-model="form.FechaSolicitud" hide-details="auto" :error="form.errors.has('FechaSolicitud')"
-                            :error-messages="form.errors.get('FechaSolicitud')"></v-text-field>
+                            :error-messages="form.errors.get('FechaSolicitud')"
+                            :readonly="readonly" :clearable="clearable"></v-text-field>
                     </v-col>
 
                     <!-- IdEspecialidadSolicitada -->
@@ -23,7 +25,8 @@
                         <v-autocomplete dense outlined :items="especialidades" label="Especialidad Solicitada"
                             v-model="form.IdEspecialidadSolicitada" hide-details="auto"
                             :error="form.errors.has('IdEspecialidadSolicitada')"
-                            :error-messages="form.errors.get('IdEspecialidadSolicitada')"></v-autocomplete>
+                            :error-messages="form.errors.get('IdEspecialidadSolicitada')"
+                            :readonly="readonly" :clearable="clearable"></v-autocomplete>
                     </v-col>
 
                     <!-- IdMotivoInterconsulta -->
@@ -31,19 +34,21 @@
                         <v-select dense outlined :items="meta.motivosInterconsulta" label="Motivo de Interconsulta"
                             v-model="form.IdMotivoInterconsulta" hide-details="auto"
                             :error="form.errors.has('IdMotivoInterconsulta')"
-                            :error-messages="form.errors.get('IdMotivoInterconsulta')"></v-select>
+                            :error-messages="form.errors.get('IdMotivoInterconsulta')"
+                            :readonly="readonly" :clearable="clearable"></v-select>
                     </v-col>
 
                     <!-- Resumen -->
                     <v-col cols="12">
-                        <v-textarea dense rows="3" outlined label="Resumen" v-model="form.Resumen" hide-details="auto"
+                        <v-textarea dense rows="3" auto-grow outlined label="Resumen" v-model="form.Resumen" hide-details="auto"
                             :error="form.errors.has('Resumen')"
-                            :error-messages="form.errors.get('Resumen')"></v-textarea>
+                            :error-messages="form.errors.get('Resumen')"
+                            :readonly="readonly" :clearable="clearable"></v-textarea>
                     </v-col>
 
                     <v-col cols="12">
                         <v-card outlined>
-                            <v-card-text>
+                            <v-card-text v-if="!readonly">
                                 <v-select dense outlined :items="diagnosticos" item-value="IdDiagnostico"
                                     :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" placeholder="Buscar"
                                     hide-details="auto" return-object ref="SelectDx"
@@ -53,8 +58,8 @@
                             <v-data-table dense :headers="dxHeaders" :items="form.Diagnosticos.filter(x => x.Tipo == 1)"
                                 disable-filtering disable-pagination disable-sort hide-default-footer>
                                 <template v-slot:[`item.actions`]="{ item, index }">
-                                    <v-btn @click="removeDx(item, index)" icon small>
-                                        <v-icon small>mdi-delete</v-icon>
+                                    <v-btn @click="removeDx(item, index)" icon small :disabled="readonly">
+                                        <v-icon color="error" small>mdi-delete</v-icon>
                                     </v-btn>
                                 </template>
                             </v-data-table>
@@ -67,14 +72,14 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
-                    Agregar
+                <v-btn color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
+                    Crear
                 </v-btn>
-                <v-btn text color="success" v-if="action == 'edit'" @click="onSubmit()" :loading="saving">
-                    Modificar
+                <v-btn color="success" v-if="action == 'edit'" @click="onSubmit()" :loading="saving">
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error" v-if="action == 'delete'" @click="onSubmit()" :loading="saving">
-                    Remover
+                <v-btn color="error" v-if="action == 'delete'" @click="onSubmit()" :loading="saving">
+                    Elininar
                 </v-btn>
             </v-card-actions>
         </v-card>
@@ -130,17 +135,20 @@ export default {
             loadingEspecialidadesProgramadas: false,
 
             dxHeaders: [
-                { value: 'CodigoDiagnostico', text: 'CODIGO' },
-                { value: 'Diagnostico', text: 'DIAGNOSTICO' },
+                { value: 'CodigoDiagnostico', text: 'CÓDIGO', align: 'center', },
+                { value: 'Diagnostico', text: 'DIAGNÓSTICO' },
                 { value: 'Tipo', text: 'TIPO', align: 'center', width: 120 },
-                { value: 'actions', text: '' },
+                { value: 'actions', text: 'ACCIONES', align: 'center', },
             ],
         }
     },
 
     computed: {
         readonly() {
-            return this.action == 'delete'
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
         },
 
         ...mapState({

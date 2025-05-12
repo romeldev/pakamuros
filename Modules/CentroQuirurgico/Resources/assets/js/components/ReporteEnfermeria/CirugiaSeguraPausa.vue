@@ -1,131 +1,174 @@
 <template>
     <v-row no-gutters>
-        <v-col cols="12">
-            <v-checkbox dense
-                label="Confirme que todos los miembros del equipo se han presentado por su nombre y función"
-                hide-details="auto"
-                class="custom-checkbox"
-                v-model="form.pausa_1"
-            ></v-checkbox>
+      <v-row v-for="(item, index) in pausaItems" :key="index">
+        <v-col cols="6" class="d-flex align-center">
+          <span class="custom-text">{{ item.Descripcion }}</span>
         </v-col>
-        <v-col cols="12">
-            <v-checkbox dense
-                label="Cirujano, anestesiólogo y enfermera confirman verbalmente: Nombre del paciente, Zona a ser operada y Procedimiento"
-                hide-details="auto"
-                class="custom-checkbox"
-                v-model="form.pausa_2"
-            ></v-checkbox>
+        <v-col cols="6">
+          <v-radio-group v-model="item.Respuesta" row class="custom-radio-group">
+            <v-radio label="Sí" value="SI" />
+            <v-radio label="No" value="NO" />
+            <v-radio label="No Aplica" value="NO_APLICA" />
+          </v-radio-group>
         </v-col>
-        <v-col cols="12">
-            <v-divider class="my-2"></v-divider>
-            <span class="custom-label">
-                Anticipación de eventos críticos
-            </span>
-            <v-checkbox dense
-                label="Cirujano revisa: Cuáles son las etapas críticas o inesperadas, duración de la cirugía, pérdida de sangre?"
-                hide-details="auto"
-                class="custom-checkbox"
-                v-model="form.pausa_3"
-            ></v-checkbox>
-        </v-col>
-        <v-col cols="12">
-            <v-checkbox dense
-                label="Equipo de enestesia revisa: Riesgos especificos del paciente?"
-                hide-details="auto"
-                class="custom-checkbox"
-                v-model="form.pausa_4"
-            ></v-checkbox>
-        </v-col>
-        <v-col cols="12">
-            <v-checkbox dense
-                label="Equipo de enfermeria revisa: Ha sido confirmada la esterilización? (Incluye los indicadores de resultado) Riesgo específicos relativos al equipo"
-                hide-details="auto"
-                class="custom-checkbox"
-                v-model="form.pausa_5"
-            ></v-checkbox>
-        </v-col>
-
-        <v-col cols="12">
-            <span class="custom-label">
-                Han sido dados antibióticos profilácticos en los últimos 60 minutos?
-            </span>
-            <v-radio-group row
-                v-model="form.entrada_6"
-                hide-details="auto"
-                style="margin-top: 0;"
-            >
-                <v-radio dense
-                    label="SI"
-                    value="SI"
-                    class="custom-radio"
-                ></v-radio>
-                <v-radio
-                    label="NO"
-                    value="NO"
-                    class="custom-radio"
-                ></v-radio>
-                <v-radio dense
-                    label="NO APLICA"
-                    value="NO APLICA"
-                    class="custom-radio"
-                ></v-radio>
-            </v-radio-group>
-        </v-col>
-
-        <v-col cols="12">
-            <span class="custom-label">
-                Están las imágenes radiográficas exhibidas?
-            </span>
-            <v-radio-group row
-                v-model="form.entrada_7"
-                hide-details="auto"
-                style="margin-top: 0;"
-            >
-                <v-radio dense
-                    label="SI"
-                    value="SI"
-                    class="custom-radio"
-                ></v-radio>
-                <v-radio
-                    label="NO"
-                    value="NO"
-                    class="custom-radio"
-                ></v-radio>
-                <v-radio dense
-                    label="NO APLICA"
-                    value="NO APLICA"
-                    class="custom-radio"
-                ></v-radio>
-            </v-radio-group>
-        </v-col>
+  
+        <!-- Observaciones -->
+        <template v-if="item.IdItem === 'pausa_2'">
+          <v-col cols="12">
+            <v-textarea dense outlined rows="1" v-model="observaciones.pausa_observaciones" hide-details="auto">
+              <template v-slot:label><span>Observaciones</span></template>
+            </v-textarea>
+          </v-col>
+          <v-col cols="12"><v-divider class="my-2 thick-divider" /></v-col>
+        </template>
+  
+        <template v-if="item.IdItem === 'pausa_5'">
+          <v-col cols="12">
+            <v-textarea dense outlined rows="1" v-model="observaciones.pausa_observaciones_1" hide-details="auto">
+              <template v-slot:label><span>Observaciones</span></template>
+            </v-textarea>
+          </v-col>
+          <v-col cols="12"><v-divider class="my-2 thick-divider" /></v-col>
+        </template>
+  
+        <template v-if="item.IdItem === 'pausa_7'">
+          <v-col cols="12">
+            <v-textarea dense outlined rows="1" v-model="observaciones.pausa_observaciones_2" hide-details="auto">
+              <template v-slot:label><span>Observaciones</span></template>
+            </v-textarea>
+          </v-col>
+        </template>
+      </v-row>
+  
+      <v-row justify="end" class="mt-4" v-if="action==='edit'">
+        <div class="d-flex justify-end">
+          <v-btn class="cqx" @click="onSave" :loading="saving">Guardar</v-btn>
+        </div>
+      </v-row>
     </v-row>
-</template>
-
-<script>
-
-export default {
+  </template>
+  
+  <script>
+  export default {
     props: {
-        form: {
-            type: Object,
-            required: true
+      item: {
+        type: Object,
+        required: true,
+      },
+      action: {
+        type: String,
+        required: true,
+      },
+    },
+    data() {
+      return {
+        saving: false,
+        apiResource: "/cqx/guardar-detalle",
+        pausaItems: [],
+        observaciones: {
+          pausa_observaciones: "",
+          pausa_observaciones_1: "",
+          pausa_observaciones_2: "",
+        },
+      };
+    },
+    created() {
+      const baseItems = [
+        { IdItem: "pausa_1", Descripcion: "Presentación de todo el equipo quirúrgico" },
+        { IdItem: "pausa_2", Descripcion: "Confirmación verbal: nombre, zona y procedimiento" },
+        { IdItem: "pausa_3", Descripcion: "Cirujano anticipa eventos críticos" },
+        { IdItem: "pausa_4", Descripcion: "Anestesiólogo revisa riesgos específicos" },
+        { IdItem: "pausa_5", Descripcion: "Enfermería confirma esterilización" },
+        { IdItem: "pausa_6", Descripcion: "Antibióticos administrados < 60 min" },
+        { IdItem: "pausa_7", Descripcion: "Imágenes radiográficas exhibidas" },
+      ];
+  
+      const detallePausa = this.item.DetallesLVCS?.find((d) => d.Tipo === "Pausa");
+      const existentes = detallePausa?.Items || [];
+  
+      this.pausaItems = baseItems.map((base) => {
+        const encontrado = existentes.find((i) => i.IdItem === base.IdItem);
+        return {
+          ...base,
+          Respuesta: encontrado?.Respuesta || "NO",
+        };
+      });
+  
+      Object.keys(this.observaciones).forEach((key) => {
+        const encontrado = existentes.find((i) => i.IdItem === key);
+        if (encontrado) {
+          this.observaciones[key] = encontrado.Respuesta;
         }
-    }
-}
-</script>
-
-<style scoped>
-    .custom-checkbox >>> label {
-        margin-bottom: 0 !important;
-    }
-
-    .custom-radio >>> label {
-        margin-bottom: 0 !important;
-    }
-
-    .custom-label {
-        margin-left: 30px;
-        margin-top: 8px;
-        font-size: 16px;
-        display: block;
-    }
-</style>
+      });
+    },
+    methods: {
+      async onSave() {
+        const payloadItems = this.pausaItems.map((item) => ({
+          IdItem: item.IdItem,
+          Descripcion: item.Descripcion,
+          Respuesta: item.Respuesta,
+          Original: 1,
+        }));
+  
+        Object.entries(this.observaciones).forEach(([id, valor]) => {
+          payloadItems.push({
+            IdItem: id,
+            Descripcion: `Observaciones (${id.replace("pausa_observaciones", "")})`,
+            Respuesta: valor?.trim() || "",
+            Original: 1,
+          });
+        });
+  
+        const form = new Form({
+          IdReporte: this.item.IdReporte,
+          IdProgramacion: this.item.IdProgramacion,
+          Tipo: this.item.Tipo,
+          FechaRegistro: this.item.FechaRegistro,
+          Paciente: this.item.Paciente,
+          DiagnosticosPreSop: this.item.DiagnosticosPreSop,
+          CirugiasPropuestas: this.item.CirugiasPropuestas,
+          TipoDetalle: "Pausa",
+          Items: payloadItems,
+        });
+  
+        try {
+          this.saving = true;
+          const { data } = await form.submit("POST", this.apiResource);
+          this.$store.commit("cqx/atencion/SET_REPORTE_ENFERMERIA", data.data);
+          this.$toast("success", "Pausa guardada correctamente");
+          this.$emit("submited", { action: this.action, item: data.data });
+          this.$emit("close");
+        } catch (error) {
+          console.error("❌ Error al guardar Pausa:", error);
+        } finally {
+          this.saving = false;
+        }
+      },
+    },
+  };
+  </script>
+  
+  <style scoped>
+  .custom-radio-group>>>label {
+    margin-bottom: 0 !important;
+    display: flex;
+    align-items: center;
+  }
+  .custom-radio-group>>>.v-label {
+    font-family: "Roboto", sans-serif !important;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .custom-text {
+    font-family: "Roboto", sans-serif !important;
+    font-size: 14px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+  }
+  .thick-divider {
+    border-width: 1px !important;
+    background-color: black !important;
+  }
+  </style>
+  

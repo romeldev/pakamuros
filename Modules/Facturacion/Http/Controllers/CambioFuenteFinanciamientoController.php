@@ -254,6 +254,13 @@ class CambioFuenteFinanciamientoController extends Controller
             if(optional($factOrdenBien)->idComprobantePago > 0){
                 $ordenPagoMov[] =  $factOrdenBien->MovNumero;
             }
+            else{
+                optional($factOrdenBien)->update([
+                    'MovNumero' => null,
+                    'idEstadoFacturacion' => 9 //anulado
+                ]);
+            }
+
             FacturacionBienFinanciamiento::where('MovNumero',$venta->movNumero)
                                             ->where('MovTipo',$venta->movTipo)
                                             ->delete();

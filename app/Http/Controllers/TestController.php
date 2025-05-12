@@ -1,20 +1,8 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Core\DBase;
-use App\Core\JPKTool;
-use App\Models\TipoServicio;
-use Illuminate\Http\Request;
-use Illuminate\Routing\Controller;
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\EstanciaActual;
-use App\SIGH\Models\Common\EstanciaActual2;
-use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Common\RecetaFarm;
-use App\SIGH\Models\Maestra\EstadoAtencion;
-use App\SIGH\Models\Maestra\OrigenAtencion;
-use App\SIGH\Models\Maestra\TipoServicio as MaestraTipoServicio;
 use Carbon\Carbon;
+<<<<<<< HEAD
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\AuditoriaReniec;
 use Modules\Emergencia\Models\EvolucionActual;
@@ -70,11 +58,16 @@ use Modules\SIS\Services\ProcedimientoFrameBuilder;
 use Modules\SIS\Services\ServicioAdicionalFrameBuilder;
 use Modules\SIS\Services\SetisisPackageService;
 use Modules\SIS\Services\SmiFrameBuilder;
+=======
+use Illuminate\Http\Request;
+use Modules\Log\Services\ServiceNotifier;
+>>>>>>> cb31b357c10f5697b778520b198f0ad9e15542f1
 
 class TestController extends Controller
 {
     public function index(Request $request, SetisisPackageService $setisisService)
     {
+<<<<<<< HEAD
 
 
         $job = CheckPackageStatusJob::dispatch(12075);
@@ -646,5 +639,10 @@ class TestController extends Controller
             DB::connection('sigh')->rollBack();
             dd('Exception: '.$e->getMessage());
         }
+=======
+        $notifier = new ServiceNotifier("DEVELOPER");
+        $notifier->sendTelegramMessage("Hello world at " . now(), "HTML");
+        dd("Notified!");
+>>>>>>> cb31b357c10f5697b778520b198f0ad9e15542f1
     }
 }

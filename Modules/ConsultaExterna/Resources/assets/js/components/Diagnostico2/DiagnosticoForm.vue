@@ -7,11 +7,12 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- IdDiagnostico  -->
                     <v-col cols="12">
@@ -19,7 +20,7 @@
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
                             ref="SelectDx"
-                            :disabled="action != 'create'"
+                            :readonly="readonly"
                             :IdFuenteFinanciamiento="IdFuenteFinanciamiento"
                             @change="changeDiagnostico"
                             return-object
@@ -38,50 +39,9 @@
                             :readonly="readonly"
                         ></v-select>
                     </v-col>
-
-                    <!-- campo lab -->
-                    <v-col cols="12" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
-                            :loading="loadingMeta"
-                            :items="meta.hisLab"
-                            label="Lab 1"
-                            v-model="form.IdHisLab"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab')"
-                            :error-messages="form.errors.get('IdHisLab')"
-                            :readonly="readonly"
-                        >
-                        </v-autocomplete>
-                    </v-col>
-
-                    <!-- campo lab2 -->
-                    <v-col cols="12" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
-                            :items="meta.hisLab"
-                            label="Lab 2"
-                            v-model="form.IdHisLab2"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab2')"
-                            :error-messages="form.errors.get('IdHisLab2')"
-                            :readonly="readonly"
-                        >
-                        </v-autocomplete>
-                    </v-col>
-
-                    <!-- campo lab3 -->
-                    <v-col cols="12" v-if="HisProgramas">
-                        <v-autocomplete dense outlined clearable
-                            :items="meta.hisLab"
-                            label="Lab 3"
-                            v-model="form.IdHisLab3"
-                            hide-details="auto"
-                            :error="form.errors.has('IdHisLab3')"
-                            :error-messages="form.errors.get('IdHisLab3')"
-                            :readonly="readonly"
-                        >
-                        </v-autocomplete>
-                    </v-col>
-
+                    <!-- LABS -->
+                    <LabForm :meta="meta" :form="form" v-if="HisProgramas"/>
+                    
                     <!-- Errores -->
                     <v-col cols="12" v-if="form.errors.any()">
                         <v-alert dense outlined color="error" class="mb-0">
@@ -116,7 +76,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                     v-if="action=='edit'"
-                >Modificar</v-btn>
+                >Actualizar</v-btn>
 
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -132,6 +92,7 @@
 
 <script>
 import SelectDx from '@moduleCommon/components/Select/SelectDx.vue'
+import LabForm from './LabForm.vue'
 
 export default {
     props: {
@@ -145,7 +106,7 @@ export default {
     },
 
     components: {
-        SelectDx,
+        SelectDx,LabForm
     },
 
     data() {
@@ -172,6 +133,9 @@ export default {
                 SubGrupoHis: 0,
                 IdOrdenDx: null, // siempre null
                 CodigoSis: null,
+                LabNumeric: null,
+                Lab2Numeric: null,
+                Lab3Numeric: null,
             }),
 
             CodigoSis: null,
@@ -182,13 +146,17 @@ export default {
 
             meta: {
                 hisLab: []
-            }
+            },
+            COD_LAB_NUMERICO: 999999
         }
     },
 
     computed: {
-        readonly(){
-            return this.action =='delete'
+        readonly() {
+            return ['delete', 'show'].includes(this.action);
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action);
         },
 
         formErrors() {
@@ -210,7 +178,7 @@ export default {
         _diagnosticosRelacionados() {
             const diagnosticos = this.items.filter(x => x.IdDiagnostico!=this.form.IdDiagnostico && x.CodigoSis && (x.CodigoSis == this.form.CodigoSis) )
             return diagnosticos;
-        }
+        },
     },
 
     mounted(){
@@ -306,6 +274,16 @@ export default {
                 this.loadingMeta = false;
             }
         },
+
+        isLabNumeric(IdHisLab){ 
+            return this.meta.hisLab.find(item => item.value == IdHisLab)?.data.Codigo == this.COD_LAB_NUMERICO
+        },
+
+        changeLab(){
+            if(!this.isLabNumeric(this.form.IdHisLab)) this.form.LabNumeric = null
+            if(!this.isLabNumeric(this.form.IdHisLab2)) this.form.Lab2Numeric = null
+            if(!this.isLabNumeric(this.form.IdHisLab3)) this.form.Lab3Numeric = null
+        }
     }
 }
 </script>

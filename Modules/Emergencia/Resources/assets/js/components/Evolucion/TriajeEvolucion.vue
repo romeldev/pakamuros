@@ -1,5 +1,5 @@
 <template>
-    <v-card tile>
+    <v-card flat tile>
         <v-tabs class="triaje-tabs" dense
             background-color="#faebd7"
             show-arrows

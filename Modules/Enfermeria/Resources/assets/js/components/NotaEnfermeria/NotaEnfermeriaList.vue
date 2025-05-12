@@ -1,7 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
+            <v-icon size="20" left>{{ icon }}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
             <template v-if="controlestadoabierto === 0">
@@ -15,7 +15,7 @@
 
         <v-card-text class="pa-0">
             <v-data-table :headers="headers" dense :items="items" density="compact" item-key="name"
-                disable-filtering disable-sort disable-pagination :loading="loading">
+                disable-filtering disable-sort :loading="loading">
                 <template v-slot:[`item.FechaApertura`]="{ item }">
 
                     {{ formatFecha(item.FechaApertura) }}
@@ -197,8 +197,8 @@ export default {
                     IdEmerHosp: this.Atencion.EmerHosp?.Atencion.IdAtencion
 
                 }
-                console.log('IdAtencion:', this.IdAtencion);
-                console.log('IdEmerHosp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
+                // console.log('IdAtencion:', this.IdAtencion);
+                // console.log('IdEmerHosp:', this.Atencion.EmerHosp?.Atencion.IdAtencion);
                 const { data } = await this.form.get(this.apiResource, { params })
                 this.items = data.data
                 this.itemsLoaded = true

@@ -19,6 +19,7 @@ class Empleado extends ModelSIGH implements JWTSubject
     protected $table = 'sigh.dbo.Empleados';
 
     protected $primaryKey = 'IdEmpleado';
+    const ESTADO_HABILITADO = 1;
 
     protected $fillable = [
         'ApellidoPaterno',
@@ -367,10 +368,10 @@ class Empleado extends ModelSIGH implements JWTSubject
         $values[] = " ";
 
         if($this->ApellidoPaterno) {
-            $values[] = substr($this->ApellidoPaterno, 0, 1);
+            $values[] = mb_substr($this->ApellidoPaterno, 0, 1, 'UTF-8');
         }
         if($this->ApellidoMaterno) {
-            $values[] = substr($this->ApellidoMaterno, 0, 1);
+            $values[] = mb_substr($this->ApellidoMaterno, 0, 1, 'UTF-8');
         }
 
         return implode('', $values);

@@ -601,6 +601,8 @@ export default {
             },
 
             showBtnFua: false,
+
+            TIPO_FINANCIAMIENTO_SIS: 2
         }
     },
 
@@ -621,7 +623,7 @@ export default {
         }),
 
         _tiposServicios() {
-            return this.tiposServicios.filter( x => [2, 3].includes(x.IdTipoServicio))
+            return this.tiposServicios.filter( x => [1, 2, 3].includes(x.IdTipoServicio))
         },
 
         _origenesAtencion() {
@@ -629,6 +631,8 @@ export default {
                 return this.origenesAtencion.filter( x => x.IdTipoServicio === 2)
             }else if(this.form.IdTipoServicio === 3) {
                 return this.origenesAtencion.filter( x => x.TipoServicioHosp == 1)
+            }else if(this.form.IdTipoServicio === 1) {
+                return this.origenesAtencion.filter( x => x.IdTipoServicio == 1)
             }else {
                 return []
             }
@@ -1110,7 +1114,9 @@ export default {
                 this.form.fill(admision)
 
                 // consultar filiacion por IdPaciente
-                this.consultaFiliacionSis(admision.IdPaciente)
+                if(admision.IdTipoFinanciamiento == this.TIPO_FINANCIAMIENTO_SIS){ // si la cuenta de origen es Sis
+                    this.consultaFiliacionSis(admision.IdPaciente)
+                }
                 this.cuentaOrigenEncontrada = true
                 
                 // if(!admision.IdPaciente) {

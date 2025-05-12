@@ -4,7 +4,13 @@
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
             <!-- <v-btn @click="onTest">test</v-btn> -->
+            <v-spacer></v-spacer>
+            <v-btn color="orange lighten-2" class="" small :href="urlPowerBi" target="_blank" style="text-decoration: none;">
+                            <img src="/img/powerbi_icon.svg" alt="Power BI" style="width: 24px; height: 24px;"/>
+                            Power BI
+                        </v-btn>
         </v-card-title>
+        <v-divider class="ma-0 mb-2"></v-divider>
         <v-card-text style="height: 400px;">
             <LineChart :chart-data="_chartData" :chart-options="chartOptions" />
         </v-card-text>
@@ -22,6 +28,7 @@ export default {
         return {
             icon: 'mdi-monitor',
             title: "MONITOR EXTERNAL API REQUESTS",
+            urlPowerBi: "https://app.powerbi.com/view?r=eyJrIjoiM2M4MmNjM2ItYTY5MC00NDQ1LTgwNTYtNDI1ZGM4Y2Y0NzA2IiwidCI6ImQ1NjU3MDA4LTBlYzItNDA3MS04YjZmLTNjYjg0MDUzYjAwMiJ9",
             chartData: {
                 labels: [],
                 datasets: [
@@ -74,7 +81,7 @@ export default {
 
     mounted() {
         this.getData();
-        this.startSocket();
+        // this.startSocket();
     },
 
     beforeDestroy() {

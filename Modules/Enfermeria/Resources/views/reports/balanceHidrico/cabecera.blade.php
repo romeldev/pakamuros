@@ -47,10 +47,10 @@
 </tr>
 
 <tr>
-    <td class="border-bottom" colspan="3">{{ $bHidrico->Estancia->Servicio->Especialidad->Ups->Denominacion }}</td>
-    <td class="border-bottom" colspan="1">{{ $bHidrico->Estancia->Servicio->Especialidad->Piso}}</td>
-    <td class="border-bottom">{{ $bHidrico->Estancia->Servicio->Nombre}}</td>
-    <td class="border-bottom" colspan="2">{{ $bHidrico->Estancia->Cama->Codigo}}</td>
+    <td class="border-bottom" colspan="3">{{ isset($bHidrico->Estancia->Servicio->Especialidad->Ups->Denominacion) ?  $bHidrico->Estancia->Servicio->Especialidad->Ups->Denominacion : '' }}</td>
+    <td class="border-bottom" colspan="1">{{ isset($bHidrico->Estancia->Servicio->Especialidad->Piso) ? $bHidrico->Estancia->Servicio->Especialidad->Piso : ''}}</td>
+    <td class="border-bottom">{{ isset($bHidrico->Estancia->Servicio->Nombre) ? $bHidrico->Estancia->Servicio->Nombre : ''}}</td>
+    <td class="border-bottom" colspan="2">{{ isset($bHidrico->Estancia->Cama->Codigo) ? $bHidrico->Estancia->Cama->Codigo : ''}}</td>
     <td class="border-bottom" colspan="4">{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
     <td class="border-bottom" >{{ $filiacion->CodigoAsegurado }}</td>
 </tr>

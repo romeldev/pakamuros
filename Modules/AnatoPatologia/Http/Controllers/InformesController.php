@@ -1,0 +1,265 @@
+<?php
+
+namespace Modules\AnatoPatologia\Http\Controllers;
+
+use App\SIGH\Models\Common\Atencion;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\AnatoPatologia\Http\Requests\InformesRequest;
+use Modules\AnatoPatologia\Http\Resources\AtencionHistorialResource;
+use Modules\AnatoPatologia\Http\Resources\InformesResource;
+use Modules\AnatoPatologia\Models\Informes;
+use Modules\AnatoPatologia\Models\InformesMacro;
+
+class InformesController extends Controller
+{
+    public function index(Request $request)
+    {
+        $data = Informes::with([
+                'solicitudes.solicitudAnato', // Cargar Solicitud y TipoSolicitud
+                'informeMacro', // Cargar informeMacro si existe
+            ])
+            ->where('EstadoPro', 1)
+            // ->whereHas('solicitudes.solicitudAnato', function ($query) {
+            //     $query->where('IdTipoSolicitud', '!=', 3); // Excluir IdTipoSolicitud = 3
+            // })
+            ->when($request->IdInforme, function ($query) use ($request) {
+                return $query->where('IdInforme', $request->IdInforme); // Corregido
+            })
+            // ->when(!$request->IdSolicitud && $request->IdAtencion, function ($query) use ($request) {
+            //     return $query->where('IdAtencion', $request->IdAtencion);
+            // })
+            ->when($request->IdAtencion, function ($query) use ($request) {
+                // Filtra los informes que pertenecen a las solicitudes de la atención especificada
+                return $query->whereHas('solicitudes', function ($subQuery) use ($request) {
+                    $subQuery->where('IdAtencion', $request->IdAtencion);
+                });
+            })
+
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return InformesResource::collection($data);
+    }
+
+    public function update(InformesRequest $request, Informes $informe)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            // Actualizar el estado del informe
+            $informe->EstadoPro = $request->EstadoPro;
+            $informe->save();
+            $informe->IdTipoSolicitud = $request->input('IdTipoSolicitud');
+            // Si la informe es de tipo 3, actualizar los detallesInf en DetalleCervical
+            
+            if (in_array($informe->IdTipoSolicitud, [1, 2, 4, 5, 6])) {
+                $detallesInf = $request->input('detallesInf', []); // Usar un array vacío como valor predeterminado
+                // dd('Datos de detallesInf recibidos:', $detallesInf); // Depuración con dd
+
+                $detallesMacro = InformesMacro::where('IdInforme', $informe->IdInforme)->first();
+
+                if ($detallesMacro) {
+                    // Actualizar detallesInf existentes
+                    $detallesMacro->update([
+                        'Descripcion' => $detallesInf['Descripcion'] ?? null,
+                    ]);
+                    // dd('DetallesInf actualizados correctamente.'); // Depuración con dd
+                } else {
+                    // Crear un nuevo registro si no existe
+                    $detallesMacro = InformesMacro::create([
+                        'IdInforme' => $informe->IdInforme,
+                        'Descripcion' => $detallesInf['Descripcion'] ?? null,
+                        'FechaRegistro' => now()->format('Y-m-d H:i'), // Fecha actual en formato 'YYYY-MM-DD HH:MM'
+                        'IdUsuario' => auth()->id(), // ID del usuario autenticado
+                    ]);
+                }
+            }
+
+            DB::connection('sigh')->commit();
+            $informe->load('informeMacro');
+            // Devolver la respuesta con el objeto actualizado
+            return response()->json([
+                'message' => 'Informe actualizada con éxito',
+                'data' => new InformesResource($informe),
+            ], 200);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            dd('Error al actualizar el informe:', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]); // Depuración con dd
+        }
+    }
+
+
+    public function show(Informes $informe)
+    {
+        return new InformesResource($informe);
+    }
+
+    public function destroy(Informes $informe)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            // Verificar si existe la solicitud asociada
+            if (!$informe->solicitudes) {
+                throw new \Exception('No se encontró la solicitud asociada al informe.');
+            }
+
+            // Obtener el IdTipoSolicitud desde la solicitud asociada
+            $tipoSoli = $informe->solicitudes->IdTipoSolicitud;
+            // logger('IdTipoSolicitud:', ['IdTipoSolicitud' => $tipoSoli]); // Depuración
+
+            // Eliminar detalles relacionados según el tipo de solicitud
+            if (in_array($tipoSoli, [1, 2, 4, 5, 6])) {
+                // Eliminar detalles
+                if ($informe->informeMacro) {
+                    // Eliminar el detalle de Cada informe en Macrocopia
+                    $informe->informeMacro->delete();
+                }
+            }
+
+            // $informe->update(['EstadoPro' => 0]);
+            // // Cambiar el estado de la solicitud asociada a 0 (pendiente)
+            // $informe->solicitudes->Estado = 0; // Cambiar el estado a 0 (pendiente)
+            // $informe->solicitudes->save();
+
+            DB::connection('sigh')->commit();
+
+            return response()->json([
+                'message' => 'Informe eliminado con éxito y solicitud marcada como pendiente',
+            ], 200);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json([
+                'message' => 'Error al eliminar el informe',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function revertirInforme($id)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            // Buscar el informe por su ID
+            $informe = Informes::on('sigh')->find($id);
+
+            if (!$informe) {
+                return response()->json(['message' => 'Informe no encontrado'], 404);
+            }
+
+            // Validar que el informe esté en estado "En proceso" (1)
+            if ($informe->EstadoPro != 1) {
+                return response()->json(['message' => 'El INFORME no está en estado "En Proceso"'], 400);
+            }
+
+            // Cambiar el estado del informe a "Pendiente" (1)
+            $informe->update(['EstadoPro' => 0]);
+
+            // Obtener la solicitud asociada al informe
+            $solicitud = $informe->solicitudes;
+
+            if ($solicitud) {
+                // Cambiar el estado de la solicitud a "Pendiente" (1)
+                $solicitud->update(['Estado' => 0]);
+            }
+
+            DB::connection('sigh')->commit();
+
+            // Devolver el informe actualizado
+            return response()->json([
+                'message' => 'Informe y solicitud revertidos correctamente a "PENDIENTE"',
+                'data' => $informe,
+            ], 200);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json([
+                'message' => 'Error al REVERTIR el Informe',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
+    public function revertirResultado($id)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            // Buscar el informe por su ID
+            $informe = Informes::on('sigh')->find($id);
+
+            if (!$informe) {
+                return response()->json(['message' => 'Informe no encontrado'], 404);
+            }
+
+            // Validar que el informe esté en estado "Finalizado" (2)
+            if ($informe->EstadoPro != 2) {
+                return response()->json(['message' => 'El INFORME no está en estado "Finalizado"'], 400);
+            }
+
+            // Cambiar el estado del informe a "En Proceso" (1)
+            $informe->update(['EstadoPro' => 1, 'UsuarioFinaliza' => null]);
+
+            // Obtener la solicitud asociada al informe
+            $solicitud = $informe->solicitudes;
+
+            if ($solicitud) {
+                // Cambiar el estado de la solicitud a "En Proceso" (1)
+                $solicitud->update(['Estado' => 1]);
+            }
+
+            DB::connection('sigh')->commit();
+
+            // Devolver el informe actualizado
+            return response()->json([
+                'message' => 'Informe y solicitud revertidos correctamente a "EN PROCESO"',
+                'data' => $informe,
+            ], 200);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json([
+                'message' => 'Error al procesar el Informe',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function historial($idAtencion)
+    {
+        // Obtener los informes relacionados a la atención
+        $informes = Informes::with([
+            'solicitudes.usuario',
+            'solicitudes.solicitudAnato',
+            'informeMacro',
+            'subprocesos.usuarioTejido',
+            'subprocesos.usuarioInclusion',
+            'subprocesos.usuarioCorte',
+            'subprocesos.usuarioColor',
+            'subprocesos.usuarioLamina',
+            'subprocesos.usuarioLectura',
+            'informeMicro',
+            'usuario',
+            'usuarioFin',
+        ])->whereHas('solicitudes', function ($query) use ($idAtencion) {
+            $query->where('IdAtencion', $idAtencion);
+        })->get();
+
+        // Devolver los datos en formato JSON
+        return InformesResource::collection($informes);
+    }
+    public function historialPorPaciente($idPaciente)
+    {
+        // Obtener todas las atenciones del paciente con sus solicitudes e informes
+        $atenciones = Atencion::whereHas('solicitudesAnato')->with([
+            'solicitudesAnato' => function($query) {
+                $query->with(['usuario', 'informe.usuario', 'informe.usuarioFin'])
+                      ->orderBy('FechaRegistro', 'desc');
+            }
+        ])
+        ->where('IdPaciente', $idPaciente)
+        ->orderBy('FechaIngreso', 'desc')
+        ->get();
+    
+        return AtencionHistorialResource::collection($atenciones);
+    }
+
+}

@@ -8,6 +8,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use Modules\Common\Models\Empleado;
 use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\His\Models\OtraActividad;
 
 class AtencionProcedimiento extends ModelBase {
 
@@ -32,7 +33,8 @@ class AtencionProcedimiento extends ModelBase {
         'IdSubclasificacionDx',
         'IdHisLab',
         'IdHisLab2',
-        'IdHisLab3'
+        'IdHisLab3',
+        'ValorNumericoLabs',
     ];
 
     protected $casts = [
@@ -93,6 +95,10 @@ class AtencionProcedimiento extends ModelBase {
         return $this->belongsTo(HisLab::class, 'IdHisLab3', 'Id')->withDefault();
     }
 
+    public function getLabsNumericosAttribute(){
+        return explode(';', $this->ValorNumericoLabs);
+    }
+
     public function saveData($request)
     {
         if($this->IdAtencionProcedimiento == null){
@@ -114,6 +120,8 @@ class AtencionProcedimiento extends ModelBase {
         $this->IdHisLab2  = $request->IdHisLab2;
         $this->IdHisLab3  = $request->IdHisLab3;
 
+        $this->ValorNumericoLabs = OtraActividad::getValorNumericoLabs($request);
+
         $this->save();
         // dd('atencionProcedimiento', $this->toArray());
         return $this;
@@ -123,4 +131,5 @@ class AtencionProcedimiento extends ModelBase {
     {
         return $this->delete();
     }
+
 }

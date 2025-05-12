@@ -24,12 +24,12 @@
 
             <v-card>
                 <v-card-title>
-                    <v-text-field dense solo
+                    <v-text-field dense outlined
                         class="select-prepend"
                         type="search"
                         autofocus
                         ref="search"
-                        placeholder="Buscar"
+                        label="Buscar (CIE10 - Nombre)"
                         v-model="form.search"
                         @keydown.stop="onKeyDown"
                         @keyup.enter="getData()"
@@ -39,8 +39,9 @@
                     ></v-text-field>
                 </v-card-title>
 
-                <v-card-text class="pa-0">
-                    <v-data-table dense
+                <v-card-text class="mt-n4 pa-0">
+                    <v-col cols="12">
+                        <v-data-table dense
                         :headers="headers"
                         :items="items"
                         :loading="loading"
@@ -51,10 +52,8 @@
                         disable-filter
                         disable-pagination
                         hide-default-footer
-                        mobile-breakpoint="0"
-
-                        fixed-header
                         height="300px"
+                        class="elevation-2 rounded"
                     >
                         <template v-slot:[`item.SaldoCantidad`]="{ item }" >
                             {{ item.SaldoCantidad | decimal(0) }}
@@ -69,15 +68,16 @@
                             {{ item.Precio | decimal(2) }}
                         </template>
                     </v-data-table>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-pagination class="mx-auto"
+                            v-model="page"
+                            :length="pageCount"
+                            total-visible="6"
+                            @input="getData(false)"
+                        ></v-pagination>
+                    </v-col>
                 </v-card-text>
-                <v-card-actions>
-                    <v-pagination class="mx-auto"
-                        v-model="page"
-                        :length="pageCount"
-                        total-visible="7"
-                        @input="getData(false)"
-                    ></v-pagination>
-                </v-card-actions>
             </v-card>
         </v-menu>
     </div>
@@ -113,8 +113,8 @@ export default {
             itemsPerPage: 10,
 
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
-                { text: 'Descripcion', value: 'Descripcion' },
+                { text: 'Código', value: 'Codigo' },
+                { text: 'Descripción', value: 'Descripcion' },
             ],
         }
     },

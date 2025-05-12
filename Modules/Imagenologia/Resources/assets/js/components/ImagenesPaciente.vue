@@ -1,9 +1,10 @@
 <template>
     <div>
-        <v-btn icon class="mr-2" title="Historial Imagenologia" @click="open()" small>
-            <v-avatar size="28">
+        <v-btn icon class="hover-underline" title="HISTORIAL DE IMAGENOLOGÍA" @click="open()">
+            <!-- <v-avatar size="28">
                 <img src="/img/icon/radiografia.svg">
-            </v-avatar>
+            </v-avatar> -->
+            <v-icon size="26" color="#f0f8ff">mdi-folder-multiple-image</v-icon>
         </v-btn>
 
         <!-- <v-btn icon small @click="open()" title="Imagenes">
@@ -15,24 +16,25 @@
                     <v-icon left v-if="icon">{{ icon }}</v-icon>
                     {{ title }}
                     <v-spacer></v-spacer>
-                    <v-btn icon @click="close()">
+                    <v-btn dark fab x-small absolute right color="error" style="right: 20px;top: 16px;" @click="close()">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </v-card-title>
-                <v-card-text class="pt-3">
-                    <v-skeleton-loader v-if="form.busy" type="list-item-three-line" :loading="form.busy" />
-                    <v-timeline v-else align-top dense>
+                <v-divider class="ma-0"></v-divider>
+                <v-card-text>
+                    <!-- <v-skeleton-loader v-if="form.busy" type="list-item-three-line" :loading="form.busy" /> -->
+                    <v-timeline v-if="items && items.length > 0" align-top dense class="ml-n10">
                         <v-timeline-item v-for="(patient, key) in items" :key="key" small color='teal lighten-3'>
                             <v-expansion-panels>
-                                <v-expansion-panel>
+                                <v-expansion-panel class="ml-n5">
                                     <v-expansion-panel-header>
-                                        <v-row class="pt-1">
+                                        <v-row>
                                             <v-col cols="12" sm="6">
                                                 <strong>{{ patient.name }}</strong>
                                                 ({{ patient.birth_date }})
                                             </v-col>
                                             <v-col cols="12" sm="6">
-                                                <strong>N°DOC: {{ patient.id }}</strong>
+                                                <strong>N° DOC: {{ patient.id }}</strong>
                                                 ({{ patient.sex == 'M' ? 'MASCULINO' : 'FEMENINO' }})
                                             </v-col>
                                         </v-row>
@@ -41,7 +43,7 @@
                                         <v-data-table :items="convert_into_array(patient.studies)" :headers="headers"
                                             dense show-select v-model="studies_select" :items-per-page="-1"
                                             item-key="hash" disable-sort disable-filtering disable-pagination
-                                            hide-default-footer>
+                                            hide-default-footer class="elevation-2 rounded">
                                             <template v-slot:item.datetime="{ item }">
                                                 {{ item.datetime | moment('DD/MM/YYYY HH:mm A') }}
                                             </template>
@@ -66,11 +68,14 @@
                             </v-expansion-panels>
                         </v-timeline-item>
                     </v-timeline>
+                    <v-alert v-else type="error" class="mt-6">
+                        No hay datos de historial disponibles.
+                    </v-alert>
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
                     <v-btn v-if="studies_select.length > 0" color="primary" @click="openImages()">
-                        Visualizar Imagenes</v-btn>
+                        <v-icon left>mdi-eye</v-icon>Visualizar Imagenes</v-btn>
                 </v-card-actions>
             </v-card>
         </v-dialog>
@@ -84,13 +89,13 @@ export default {
         DocPaciente: { type: String, required: true },
     },
     data: () => ({
-        icon: 'mdi-table',
-        title: 'ESTUDIOS REALIZADOS',
+        icon: 'mdi-folder-multiple-image',
+        title: 'HISTORIAL DE IMAGENOLOGÍA',
         dialog: false,
         items: new Array(),
         host: null,
         form: new Form({
-            IdPaciente: null,
+            patient_id: null,
             Nombre: null,
         }),
         studies_select: [],
@@ -115,7 +120,7 @@ export default {
         },
         async open(nombre = null) {
             this.dialog = true;
-            this.form.IdPaciente = this.DocPaciente;
+            this.form.patient_id = this.DocPaciente;
             this.form.Nombre = nombre;
             this.fetchMeta();
         },
@@ -128,13 +133,14 @@ export default {
                 this.form.busy = true;
                 let params = {};
                 params.service = "getEstudiosRealizados";
-                params.params = { IdPaciente: this.form.IdPaciente };
+                params.params = { patient_id: this.form.patient_id };
                 params.params.Nombre = this.form.Nombre;
                 let { data } = await this.$fetchCommon('/imagenologia/common', params);
                 this.items = data.data;
                 this.host = data.host;
             } catch (error) {
-                this.$toast2('error', error)
+                console.error(error);
+                // this.$toast2('error', error)
             } finally {
                 this.form.busy = false;
             }
@@ -187,5 +193,11 @@ export default {
 tr:hover#item {
     cursor: pointer;
     background-color: #fdf7ec;
+}
+.hover-underline:hover {
+    text-decoration: underline;
+    text-decoration-color: #f0f8ff;
+     text-decoration-thickness: 2px;
+     text-underline-offset: 4px;
 }
 </style>

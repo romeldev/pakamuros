@@ -176,7 +176,7 @@
                                     <v-card-text>
                                         <v-row>
                                             <!-- EsTriajeEmer -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" class="py-0">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="Es triaje de emergencia"
@@ -188,7 +188,7 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- Activo -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" class="py-0">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="Es tópico de emergencia"
@@ -200,7 +200,7 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- EsObservacionEmer -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" class="py-0">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="Es observación de emergencia"
@@ -208,6 +208,18 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('EsObservacionEmer')"
                                                     :error-messages="form.errors.get('EsObservacionEmer')"
+                                                    :readonly="readonly"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <!-- genera receta dosis unitaria -->
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Genera Receta Dosis Unitaria"
+                                                    v-model="form.GeneraRecetaDU"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('GeneraRecetaDU')"
+                                                    :error-messages="form.errors.get('GeneraRecetaDU')"
                                                     :readonly="readonly"
                                                 ></v-checkbox>
                                             </v-col>
@@ -419,6 +431,29 @@
                                                     :readonly="readonly"
                                                 ></v-checkbox>
                                             </v-col>
+                                            
+                                            
+
+
+
+
+
+
+
+
+
+
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Genera Orden Terapia"
+                                                    v-model="form.GeneraOrdenTerapia"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('GeneraOrdenTerapia')"
+                                                    :error-messages="form.errors.get('GeneraOrdenTerapia')"
+                                                    :readonly="readonly"
+                                                ></v-checkbox>
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -520,12 +555,13 @@ export default {
 
                 SincronizaLab:null,
 
-
+                GeneraOrdenTerapia: false,
                 ServiciosSis: [],
                 GeneraFuaEnBuzon: false,
                 GeneraOrden: false,
                 HisProgramas: false,
                 Farmacias: [],
+                GeneraRecetaDU: false,
             }),
 
             meta: {

@@ -30,7 +30,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- Username -->
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         label="Username"
                         v-model="form.Username"
@@ -41,13 +41,24 @@
                     ></v-text-field>
                 </v-col>
                 <!-- IpClient -->
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         label="IP Cliente"
                         v-model="form.IpClient"
                         hide-details="auto"
                         :error="form.errors.has('IpClient')"
                         :error-messages="form.errors.get('IpClient')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+                <!-- password -->
+                <v-col cols="12" sm="4">
+                    <v-text-field dense outlined
+                        label="Password"
+                        v-model="form.Password"
+                        hide-details="auto"
+                        :error="form.errors.has('Password')"
+                        :error-messages="form.errors.get('Password')"
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
@@ -82,6 +93,7 @@ export default {
                 Username: null,
                 UrlInterop: null,
                 UrlIntegra: null,
+                Password: null,
             })
         }
     },

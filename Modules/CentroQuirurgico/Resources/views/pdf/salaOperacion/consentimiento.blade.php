@@ -11,9 +11,6 @@
     @endphp
     <table width="100%">
         <tr>
-            <td></td>
-        </tr>
-        <tr>
             <td colspan="12" class="title text-center"> <strong> FORMATO DE CONSENTIMIENTO INFORMADO </strong></td>
         </tr>
     </table>

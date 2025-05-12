@@ -2,6 +2,8 @@
 
 namespace Modules\Common\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Receta;
 use Illuminate\Foundation\Http\FormRequest;
 
 class RecetaFarmRequest extends FormRequest
@@ -52,10 +54,13 @@ class RecetaFarmRequest extends FormRequest
 
             $rules['Detalles.'.$key.'.TipoProducto'] = 'required';
             $rules['Detalles.'.$key.'.IdItem'] = 'required';
-            $rules['Detalles.'.$key.'.Cantidad'] = 'required|integer|gt:0';
+            if($this->IdTipoRecetaAtencion != Receta::RECETA_DOSIS_UNITARIA){
+                $rules['Detalles.'.$key.'.Cantidad'] = 'required|integer|gt:0';
+            }
+            
             $rules['Detalles.'.$key.'.IdDiagnostico'] = 'required';
 
-            if(!$this->RecetaInterna){
+            if($this->IdTipoRecetaAtencion != Receta::RECETA_RAPIDA){
                 
                 $rules['Detalles.'.$key.'.IdFrecuencia'] = 'required|integer';
                 // $rules['Detalles.'.$key.'.IdDosis'] = 'required|integer';
@@ -74,5 +79,22 @@ class RecetaFarmRequest extends FormRequest
         }
 
         return $rules;
+    }
+
+    public function withValidator($validator)
+    {
+        if( !$validator->fails() ) {
+            $validator->after(function ($validator) {
+                $this->validarAlta($validator);
+            });
+        }
+    }
+
+    public function validarAlta($validator){
+        if($this->IdCuenta){
+            $atencion = Atencion::where('IdCuentaAtencion', $this->IdCuenta)->first();
+            if(optional($atencion)->FechaEgreso) $validator->errors()->add('message', 'El Paciente tiene alta');
+        }
+
     }
 }

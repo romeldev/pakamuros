@@ -13,6 +13,7 @@
         :readMode="!evoEmEditable"
         :IdFarmacia="_IdFarmacia"
         :evoluciones="evoluciones"
+        :byTypeReceta="true"
     />
 </template>
 

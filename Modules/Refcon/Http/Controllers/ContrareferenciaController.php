@@ -15,6 +15,7 @@ use Modules\Refcon\Http\Resources\ConsultaReferenciaResource;
 use Modules\Refcon\Http\Resources\ContrareferenciaResource;
 use Modules\Refcon\Http\Resources\ContrareferenciaShowResource;
 use Modules\Refcon\Models\Contrareferencia;
+use Modules\Refcon\Services\RefconServiceImpl;
 
 class ContrareferenciaController extends Controller
 {
@@ -109,6 +110,7 @@ class ContrareferenciaController extends Controller
         DB::beginTransaction();
         try {
             $send = $contrareferencia->enviar();
+            //dd($send);
             $data = [
                 'send' => $send,
                 'contrareferencia' => new AtencionContrareferenciaResource($contrareferencia),
@@ -139,7 +141,7 @@ class ContrareferenciaController extends Controller
         $NroDocumento = $atencion->Paciente->NroDocumento;
         $IdTipoDocumento = $atencion->Paciente->DocIdentidad->CodigoRefcon;
 
-        $consultaReferencias = (new ServicioRefcon())->consultaReferenciaPaciente($CodigoEstab, $IdTipoDocumento, $NroDocumento);
+        $consultaReferencias = (new RefconServiceImpl())->consultaReferencia($CodigoEstab, $IdTipoDocumento, $NroDocumento);
         $referenciasOrigen = collect($consultaReferencias['data']?? []);
 
         $referenciaOrigen = $referenciasOrigen->filter(function($item) use($atencion) {

@@ -48,7 +48,7 @@
                             :error="form.errors.has('Peso')"
                             :error-messages="form.errors.get('Peso')"
                         ></v-text-field>
-                        <error-message class="ml-2" :message="this.form.errors.get('message')"></error-message>
+                        <!--error-message class="ml-2" :message="this.form.errors.get('message')"></error-message-->
                     </v-col>
                     <v-col cols="4" v-if="paciente.EsPediatrico" sm="4">
                         <v-text-field dense outlined
@@ -108,6 +108,15 @@
                         <strong>Balance: </strong> <span v-if="totalBalance >= 0">+</span>{{ totalBalance }}
                     </v-col>
                 </template>
+
+                <v-alert dense outlined 
+                    type="error"
+                    class="m-0" 
+                    v-if="this.form.errors.has('message')" 
+                    icon="mdi-alert">
+                    {{ this.form.errors.get('message') }}
+                </v-alert>
+
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>

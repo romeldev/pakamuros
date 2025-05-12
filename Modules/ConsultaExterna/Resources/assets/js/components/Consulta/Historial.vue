@@ -1,7 +1,7 @@
 <template>
     <div>
-        <v-btn icon small @click="open()" title="Historial">
-            <v-icon color="#f0f8ff">mdi mdi-file-table</v-icon>
+        <v-btn icon class="hover-underline" @click="open()" title="HISTORIAL DE ATENCIONES">
+            <v-icon size="32" color="#f0f8ff">mdi-account-file-text</v-icon>
             <!--v-icon left>mdi-history</v-icon-->
         </v-btn>
         <v-dialog
@@ -10,39 +10,43 @@
             persistent
             :fullscreen="$vuetify.breakpoint.smAndDown"
         >
-            <v-card outlined>
+            <v-card outlined :loading="loading">
                 <v-card-title>
                     <v-icon left>{{icon}}</v-icon>
-                    <b class="mt-1">{{ title }}</b>
+                    <b>{{ title }}</b>
                     <v-spacer></v-spacer>
-                    <v-btn icon @click="close()">
+                    <v-btn dark fab x-small color="error" @click="close()">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </v-card-title>
-                <v-divider class="ma-0"></v-divider>
-                <v-card-text class="pa-0">
-                    <v-data-table class="data-table" dense
-                        :headers="headers"
-                        :items="items"
-                        disable-sort
-                        disable-filtering
-                        :loading="loading"
-                        :height="$vuetify.breakpoint.smAndDown? null: '500px'"
-                        :fixed-header="!$vuetify.breakpoint.smAndDown"
-                        mobile-breakpoint="0"
-                    >
-                        <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
-                            {{ item.FechaHoraIngreso | moment("DD/MM/YYYY HH:mm") }}
-                        </template>
-                        <template v-slot:[`item.actions`]="{ item }" >
-                            <v-btn icon v-if="item.IdTipoServicio == ce" small @click=" printHistoria(item.IdAtencion)" color="red lighten-1">
-                                <v-icon>mdi-file-pdf-box</v-icon>
-                            </v-btn>
-                            <v-btn icon v-if="emerHospi.includes(item.IdTipoServicio)" small @click="printEpicrisis(item.IdAtencion) " color="red lighten-1">
-                                <v-icon>mdi-file-pdf-box</v-icon>
-                            </v-btn>
-                        </template>
-                    </v-data-table>
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-3">
+                    <v-row v-if="items.length > 0">
+                        <v-col cols="12">
+                            <v-data-table class="data-table elevation-2 rounded" dense
+                                :headers="headers"
+                                :items="items"
+                                disable-sort
+                                disable-filtering
+                                :loading="loading"
+                            >
+                                <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
+                                    {{ item.FechaHoraIngreso | moment("DD/MM/YYYY HH:mm") }}
+                                </template>
+                                <template v-slot:[`item.actions`]="{ item }" >
+                                    <v-btn icon v-if="item.IdTipoServicio == ce" small @click=" printHistoria(item.IdAtencion)" color="red lighten-1">
+                                        <v-icon>mdi-file-pdf-box</v-icon>
+                                    </v-btn>
+                                    <v-btn icon v-if="emerHospi.includes(item.IdTipoServicio)" small @click="printEpicrisis(item.IdAtencion) " color="red lighten-1">
+                                        <v-icon>mdi-file-pdf-box</v-icon>
+                                    </v-btn>
+                                </template>
+                            </v-data-table>
+                        </v-col>
+                    </v-row>
+                    <v-alert v-else type="error" class="mt-2">
+                        No hay datos de historial disponibles.
+                    </v-alert>
                 </v-card-text>
             </v-card>
         </v-dialog>
@@ -64,11 +68,11 @@ export default {
             dialog: false,
 
             headers: [
-                { text: '', value: 'actions', width: 60, align: 'center' },
-                { text: 'CUENTA', value: 'IdCuenta' },
-                { text: 'FECHA', value: 'FechaHoraIngreso' },
-                { text: 'MÉDICO', value: 'MedicoIngreso' },
-                { text: 'SERVICIO', value: 'ServicioIngreso' },
+                { text: 'FORMATO', value: 'actions', width: 60, align: 'center' },
+                { text: 'N° CUENTA', value: 'IdCuenta', width: 100, align: 'center' },
+                { text: 'FECHA INGRESO', value: 'FechaHoraIngreso', align: 'center' },
+                { text: 'P. DE LA SALUD', value: 'MedicoIngreso' },
+                { text: 'CONSULTORIO', value: 'ServicioIngreso' },
                 /*{ text: 'EDAD', value: 'Edad' },
                 { text: 'PRESION', value: 'Triaje.Presion' },
                 { text: 'TALLA', value: 'Triaje.Talla' },
@@ -131,5 +135,11 @@ export default {
 <style scoped>
 .data-table >>> thead th {
     background: #124A71 !important;
+}
+.hover-underline:hover {
+    text-decoration: underline;
+    text-decoration-color: #f0f8ff;
+     text-decoration-thickness: 2px;
+     text-underline-offset: 2px;
 }
 </style>

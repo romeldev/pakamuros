@@ -1,6 +1,6 @@
 <template>
     <v-menu v-model="isOpen" :close-on-content-click="false" :close-on-press-espace="false" :close-on-click="false" :disabled="disabled"
-        :nudge-width="100" :max-width="400" offset-y>
+        :nudge-width="120" :max-width="400" offset-y>
         <template v-slot:activator="{ on, attrs }">
             <v-btn v-bind="attrs" v-on="on" icon small>
                 <v-icon color="primary" title="CALC FECHA PROBABLE PARTO">mdi-calculator</v-icon>
@@ -10,22 +10,27 @@
             <v-card-subtitle>
                 <v-icon>mdi-calculator</v-icon>
                 CALCULAR DATOS GESTACIONALES
+                <!-- <v-spacer></v-spacer> -->
+                <v-btn dark fab absolute right style="width: 25px; height: 25px; right: 20px; top: 14px;" color="error" @click="close()">
+                    <v-icon small>mdi-close</v-icon>
+                </v-btn>
             </v-card-subtitle>
-            <v-card-text>
+            <v-divider class="ma-0 mb-2 mt-n2"></v-divider>
+            <v-card-text class="pt-3">
                 <v-row dense>
                     <v-col cols="12" sm="12">
-                        <v-select :items="metodos" v-model="form.metodo" label="Metodo Cálculo" hide-details="auto"
+                        <v-select :items="metodos" v-model="form.metodo" label="Método Cálculo" hide-details="auto"
                             dense outlined @change="calcular()">
                         </v-select>
                     </v-col>
                     <v-col cols="12" sm="12">
-                        <v-text-field v-model="form.fum" label="F. Ultima Mestruación" type="date" hide-details="auto" dense
-                            :max="$moment().format('YYYY-MM-DD')" required outlined @change="calcular()">
+                        <v-text-field v-model="form.fum" label="F. Última Mestruación" type="date" hide-details="auto" dense
+                            :max="$moment().format('YYYY-MM-DD')" required clearable outlined @change="calcular()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" sm="12">
                         <v-text-field v-model="form.fechaProbableParto" background-color="grey lighten-3"
-                            label="F.Probable Parto" hide-details="auto" type="date" dense readonly outlined>
+                            label="F. Probable Parto" hide-details="auto" type="date" dense readonly outlined>
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="6">
@@ -35,15 +40,15 @@
                     </v-col>
                     <v-col cols="12" md="6">
                         <v-text-field v-model="form.edadGestacionalDias" background-color="grey lighten-3"
-                            label="Dias Gestación" hide-details="auto" dense readonly outlined>
+                            label="Días Gestación" hide-details="auto" dense readonly outlined>
                         </v-text-field>
                     </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-btn color="error" @click="close()" text>Cerrar</v-btn>
+                <!-- <v-btn color="error" @click="close()" text>Cerrar</v-btn> -->
                 <v-spacer></v-spacer>
-                <v-btn color="primary" @click="save()" text :disabled="!enableSave">
+                <v-btn color="success" @click="save()" dark :disabled="!enableSave">
                     <v-icon>mdi-content-save-outline</v-icon>
                     Guardar
                 </v-btn>

@@ -89,6 +89,7 @@ use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\FinanciamientoCatalogoServicio;
 use App\SIGH\Models\Common\Paciente as CommonPaciente;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\Servicio as CommonServicio;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Farmacia\Almacen;
@@ -112,6 +113,7 @@ use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
 use Modules\Almacen\Models\Producto;
 use Modules\Common\Models\CajaCaja;
+use Modules\Common\Models\Consultorio as VConsultorio;
 use Modules\Common\Models\TipoComprobante as ModelsTipoComprobante;
 
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
@@ -119,12 +121,14 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\FactCatalogoPaquete;
 use Modules\Common\Models\RegimenLaboral;
 use Modules\Common\Models\RptIndicador;
+use Modules\Common\Models\TipoRecetaAtencion;
 use Modules\Common\Models\TiposDocHIS;
 use Modules\Common\Models\TiposDocSIS;
+use Modules\Common\Models\UnidadMedidaDosis;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 use Modules\His\Models\HisDiagnostico;
 use Modules\Refcon\Models\CondicionPacienteCon;
-use Modules\Refcon\Models\Maestro\Profesion AS ProfesionRefcon;
+use Modules\Refcon\Models\Maestro\Profesion as ProfesionRefcon;
 use Modules\Refcon\Models\TipoDocumento as ModelsTipoDocumento;
 
 use Modules\Common\Models\UpsHis;
@@ -388,7 +392,7 @@ class CommonController extends Controller
     {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento',1)->displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento', 1)->displaySelect();
         $meta['financiadoresHis'] = HisFinanciador::displaySelect();
 
         return response()->json($meta);
@@ -434,7 +438,7 @@ class CommonController extends Controller
         $meta['tiposDestacados'] = TipoDestacado::displaySelect();
         $meta['tiposSexo'] = TipoSexoMaestro::displaySelect();
 
-        $meta['areas'] = EmpleadoLugarTrabajo::areas();
+        $meta['areas'] = EmpleadoLugarTrabajo::areas()->sortBy('Descripcion')->values();
         $meta['paises'] = Pais::orderBy('Nombre')->displaySelect();
         $meta['roles'] = Rol::where('Estado', true)->orderBy('Nombre')->displaySelect();
         $meta['cargos'] = TipoCargo::orderBy('Cargo')->displaySelect();
@@ -442,7 +446,7 @@ class CommonController extends Controller
             ->with(['Especialidades' => function ($query) {
                 $query->orderBy('Nombre');
             }])
-            ->orderBy('IdDepartamento')
+            ->orderBy('Nombre')
             ->get();
 
         $meta['catalogoEspecialidades'] = CatalogoEspecialidad::orderBy('Descripcion')->displaySelect();
@@ -877,6 +881,7 @@ class CommonController extends Controller
             ->where('idEstado', 1)
             ->where('descripcion', 'like', 'FARMACIA%')
             ->displaySelect();
+        $data['unidadMedidas'] = UnidadMedidaDosis::where('Activo', true)->displaySelect();
 
         return response()->json($data);
     }
@@ -936,6 +941,7 @@ class CommonController extends Controller
             'PuntoCarga',
             'Servicio',
             'Detalles.Item.SaldosFarm',
+            'Evolucion',
             'Atencion' => function ($query) {
                 $query->with([
                     'paciente',
@@ -1215,14 +1221,20 @@ class CommonController extends Controller
         );
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $records = FactCatalogoServicios::select("IdProducto", "Codigo", "NoCubreSIS")
+        $records = \App\SIGH\Models\Facturacion\CatalogoServicio::select("IdProducto", "Codigo", "NoCubreSIS")
             ->withoutAccentsColumn("Nombre")
-            ->whereHas('FactCatalogoServiciosHosp', function ($q) use ($request) {
+            ->whereHas('CatalogoServiciosHosp', function ($q) use ($request) {
                 $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
             })
+            ->whereHas('Precios', function ($q) use ($request) {
+                $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                    ->where('Activo', true);
+            })
             ->when($request->search, function ($q, $value) {
-                $q->whereWithoutAccents('Nombre', 'like', '%' . strtoupper($value) . '%')
-                    ->orWhere('Codigo', 'like', "%{$value}%");
+                $q->where(function ($query) use ($value) {
+                    $query->whereWithoutAccents('Nombre', 'like', '%' . strtoupper($value) . '%')
+                          ->orWhere('Codigo', 'like', "%{$value}%");
+                });
             })
             ->when($request->ptsCarga, function ($q, $value) {
                 $pto_carga = explode(',', $value);
@@ -1230,10 +1242,25 @@ class CommonController extends Controller
                     $q->whereIn('idPuntoCarga', $pto_carga);
                 });
             })
+            ->with(['Precios' => function ($q) use ($request) {
+                $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                    ->where('Activo', true);
+            }])
             ->where('idEstado', '<>', 0)
             ->orderBy('Nombre', 'ASC')
             ->paginate($request->itemsPerPage ?? 10);
 
         return \Modules\Common\Http\Resources\Search\VSelectDiagnosticoResource::collection($records);
+    }
+
+    public function getMetaTipoRecetaAtencion($request)
+    {
+        $generaRecetaDu = isset($request->IdServicio) ? VConsultorio::find($request->IdServicio)->GeneraRecetaDU : false;
+        $data = TipoRecetaAtencion::where('Activo', true)
+            ->when(!$generaRecetaDu, function ($query) {
+                $query->whereNotIn('Id', [Receta::RECETA_DOSIS_UNITARIA]);
+            })
+            ->DisplaySelect();
+        return response()->json($data);
     }
 }

@@ -26,6 +26,7 @@ class ItemResource extends JsonResource
             'Codigo' => $this->Codigo ?? '',
             'Nombre' => $this->Descripcion,
             'Tipo'   => $this->TipoActividad,
+            'TipoAct' => $this->Tabla == 'Diagnosticos' ? 'DX' : 'PRO',
         ];
     }
 }

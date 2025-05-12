@@ -10,7 +10,7 @@ use Modules\Log\Models\ExternalApiStat;
 use Modules\Refcon\Models\ConsultaRefcon;
 use Modules\Refcon\Models\EstadoSolicitud;
 
-class ServicioRefcon
+class ServicioRefcon //::::::DEPRECATED::::::::
 {
 	protected $ipClient;
 

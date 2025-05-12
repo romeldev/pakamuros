@@ -27,6 +27,7 @@ class AuditoriaController extends Controller
             ->when($request->IdEmpleado, function ($query, $value) {
                 $query->where('IdEmpleado', $value);
             })
+            ->orderBy('IdAuditoria', 'desc')
             ->paginate($request->itemsPerPage?? 10);
 
         return AuditoriaResource::collection($data);

@@ -7,6 +7,7 @@ use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\OrdenDx;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use Modules\ConsultaExterna\Models\HisLab;
+use Modules\His\Models\OtraActividad;
 
 class AtencionDiagnostico extends ModelSIGH {
 
@@ -27,7 +28,8 @@ class AtencionDiagnostico extends ModelSIGH {
         'idordenDx',
         'IdHisLab',
         'IdHisLab2',
-        'IdHisLab3'
+        'IdHisLab3',
+        'ValorNumericoLabs',
     ];
 
     protected $casts = [
@@ -45,7 +47,23 @@ class AtencionDiagnostico extends ModelSIGH {
         'GrupoHIS' => 0,
         'SubGrupoHIS' => 0,
     ];
+    // Método para obtener los diagnósticos en formato DisplaySelect
+    public function scopeDisplaySelect($builder, $idAtencion = null)
+    {
+        // Filtrar por IdAtencion si se proporciona
+        if ($idAtencion) {
+            $builder->where('IdAtencion', $idAtencion);
+        }
 
+        return $builder->get()->transform(function ($item) {
+            // Concatenar CodigoCIE10 y Descripcion
+            $text = $item->diagnostico->CodigoCIE10 . ' - ' . $item->diagnostico->Descripcion ?? 'Sin descripción';
+            return [
+                'value' => $item->IdDiagnostico,
+                'text'  => $text, // Usar la descripción del diagnóstico
+            ];
+        });
+    }
     public function getIdOrdenAttribute()
     {
         return $this->idordenDx;
@@ -176,6 +194,10 @@ class AtencionDiagnostico extends ModelSIGH {
         $this->attributes['GrupoHIS'] = $value;
     }
 
+    public function getLabsNumericosAttribute(){
+        return explode(';', $this->ValorNumericoLabs);
+    }
+
     public function saveData($request)
     {   
         $this->IdAtencion = $request->IdAtencion;
@@ -191,6 +213,7 @@ class AtencionDiagnostico extends ModelSIGH {
         // $this->GrupoHis = $request->GrupoHis;
         // $this->SubGrupoHis = $request->SubGrupoHis;
         $this->IdOrdenDx = $request->IdOrdenDx;
+        $this->ValorNumericoLabs = OtraActividad::getValorNumericoLabs($request);
         $this->save();
         // dd('atencionDiagnostico', $this->toArray());
         return $this;
@@ -201,4 +224,5 @@ class AtencionDiagnostico extends ModelSIGH {
         $this->delete();
         return true;
     }
+
 }

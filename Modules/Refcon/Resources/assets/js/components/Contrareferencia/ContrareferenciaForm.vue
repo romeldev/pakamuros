@@ -128,7 +128,7 @@
 
                 <v-btn class="orange" dark
                     v-if="this.form.IdSolicitud && !form.Enviado && action=='edit'"
-                    @click="enviar(form.IdSolicitud)"
+                    @click="onSend(form.IdSolicitud)"
                     :loading="sending"
                 >
                     <v-icon left>mdi-send</v-icon>
@@ -562,11 +562,13 @@ export default {
                 this.sending = true
                 this.form.clear()
                 const {data} = await axios.post(`${this.apiResource}/${id}/send`)
-
+                const envio = data.send
                 if(data.contrareferencia.IsSent) {
                     this.$toast('success', 'Contrareferencia enviada!')
                 }else {
-                    this.$toast('warning', 'Ocurrio en el envio de la contrareferencia!')
+                    const error = this.getErrors(envio.data ?? 'Ocurrio en el envio de la contrareferencia!')
+                    this.$toast('warning', envio.message+'<br>'+error)
+                    //this.$toast('warning', 'Ocurrio en el envio de la contrareferencia!')
                 }
 
                 this.$emit('submited', { action: 'send', item: data.contrareferencia })
@@ -575,6 +577,7 @@ export default {
                 this.$toast('error', error.message)
             } finally {
                 this.deleting = false
+                this.sending = false
             }
         },
 
@@ -603,6 +606,15 @@ export default {
 
             this.$refs.FirmaDigital.open(config)
         },
+
+        getErrors(data){
+            if(Array.isArray(data) &&
+                data.every(e => typeof e === 'object' && e !== null)){
+                    const items = data.map(e => `<li>${e.error}</li>`).join('')
+                    return `<ul>${items}</ul>`
+            }
+            return data
+        }
 
 
     },
