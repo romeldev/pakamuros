@@ -17,7 +17,7 @@ class AddValidateRegistroSanitarioNIF extends Migration
         Parametro::create([
             'IdParametro' => Parametro::orderBy('IdParametro', 'desc')->first()->IdParametro + 1,
             'Tipo' => 'FARMACIA',
-            'Codigo' => 'NIF_VALIDAR_REG_SANITARIO',
+            'Codigo' => 'NI_VALIDAR_REG_SANITARIO',
             'ValorTexto' => 1,
             'Descripcion' => 'Validar registro sanitario en NIF se encuentre en DIGEMID',
         ]);
@@ -32,7 +32,7 @@ class AddValidateRegistroSanitarioNIF extends Migration
     {
         Parametro::where([
             'Tipo' => 'FARMACIA',
-            'Codigo' => 'NIF_VALIDAR_REG_SANITARIO',
+            'Codigo' => 'NI_VALIDAR_REG_SANITARIO',
         ])->delete();
     }
 }

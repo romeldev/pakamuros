@@ -918,6 +918,7 @@ export default {
         },
         async searchRegistro(item) {
             try {
+                this.form.busy = true;
                 let params = {};
                 params.service = "findOrFetch";
                 params.params = { RegistroSanitario: item.RegistroSanitario };
@@ -957,6 +958,7 @@ export default {
                 || this.form.errors.get(`Detalles.${idx}.IdTipoSalidaBienInsumo`)
                 || this.form.errors.get(`Detalles.${idx}.Cantidad`)
                 || this.form.errors.get(`Detalles.${idx}.FechaVencimiento`)
+                || this.form.errors.get(`Detalles.${idx}.RegistroSanitario`)
                 || this.form.errors.get(`Detalles.${idx}.Precio`)
                 || this.form.errors.get(`Detalles.${idx}.Total`)
         },
