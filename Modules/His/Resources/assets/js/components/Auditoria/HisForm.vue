@@ -66,9 +66,6 @@
                                     :error-messages="form.errors.get('IdEstado')"
                                     :readonly="readonly"
                                 >
-                                    <template #prepend v-if="form.IdFua && form.IdEstado==5">
-                                        <!--v-icon @click="openFuaObservaciones()" :color="form.Observaciones.length? 'warning': null">mdi-alert</v-icon-->
-                                    </template>
 
                                     <template v-slot:selection="{ item  }">
                                         <v-chip :color="item.color" small dark>
@@ -87,25 +84,21 @@
                             dark
                         >
                             <v-tab>
-                                <v-icon left color="error" v-if="errorAtencion">mdi-file-document-remove</v-icon>
-                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                <v-icon left>mdi-file-outline</v-icon>
                                 CABECERA
                             </v-tab>
                             <v-tab>
-                                <v-icon left color="error" v-if="hasErrorDetalles('Diagnosticos')">mdi-alert-circle</v-icon>
-                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                <v-icon left>mdi-file-outline</v-icon>
                                 ACTIVIDADES
                             </v-tab>
                             <v-tab>
-                                <v-icon left color="error" v-if="hasErrorDetalles('ExamenFisico')">mdi-alert-circle</v-icon>
-                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                <v-icon left>mdi-file-outline</v-icon>
                                 EXÁMEN FÍSICO
                             </v-tab>
-                            <!--v-tab>
-                                <v-icon left color="error" v-if="errorObservacion">mdi-file-document-remove</v-icon>
-                                <v-icon left v-else>mdi-file-outline</v-icon>
+                            <v-tab>
+                                <v-icon left>mdi-file-outline</v-icon>
                                 OBSERVACIÓN
-                            </v-tab-->
+                            </v-tab>
                         </v-tabs>
 
                         <v-tabs-items v-model="tab">
@@ -135,12 +128,12 @@
                                 />
                             </v-tab-item>
 
-                            <!--v-tab-item>
+                            <v-tab-item>
                                 <HisObservacion
                                     :form="form"
                                     :readonly="readonly"
                                 />
-                            </v-tab-item-->
+                            </v-tab-item>
                         </v-tabs-items>
 
                     </v-col>
@@ -289,6 +282,7 @@ export default {
                     IdCondicion: null,
                     FechaNacimiento: null,
                 },
+                Observacion: null,
                 
                 Establecimiento: null,
                 ItemsDelete: [],
@@ -335,33 +329,9 @@ export default {
                 return ['show', 'delete','delete-actividad'].includes(this.action)
         },
 
-        allErrors() {
-            return this.form.errors.all()
-        },
-
-        errorAtencion() {
-            return false
-        },
-
-        errorPreventivos() {
-            return false
-        },
-
-        errorObservacion() {
-            return false
-        },
-
     },
 
     methods: {
-        hasErrorDetalles(key) {
-            const regex = new RegExp(`^${key}`);
-            return Object.keys(this.allErrors).some( error => regex.test(error));
-        },
-
-        openFuaObservaciones() {
-            this.$refs.FuaObservaciones.open()
-        },
 
         async open({action, item}){
 
@@ -376,8 +346,6 @@ export default {
             if (this.$refs.HisCabecera) {
                 this.$refs.HisCabecera.clearBuscadorMedico()
             } 
-            
-           
 
             if(action=='create' || action=='preview'){
                 await this.buildItem(item.IdAtencion) //801148
@@ -483,11 +451,11 @@ export default {
                     IdCitaMinsa: this.form.IdCitaMinsa,
                 }
                 const {data} = await axios.post(`/his/HISMINSA/delete`, params)
-                if(data.codigo == '0000' && data.mensaje==''){
-                    this.$toast("success", 'Envío eliminado exitosamente, cita generada:'+data.idCita);
+                if(data.success){
+                    this.$toast("success", data.message ? data.message : 'Envío eliminado exitosamente');
                     this.$emit('submited', {action: 'edit', item: data.His })
                     this.close()
-                }else this.$toast("info", data.mensaje);
+                }else this.$toast("info", data.message);
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos meta')

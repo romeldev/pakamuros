@@ -85,9 +85,11 @@ export default {
             try {
                 this.loading = true
                 const {data} = await axios.get(`${this.apiResource}`)
-                if (data.codigo == '0000') {
+                if (data.success) {
                     this.items = data.periodos
                     this.items.sort((a, b) => b.anio - a.anio || b.mes - a.mes) 
+                }else {
+                    this.$toast('info', data.message)
                 }
                 
             } catch (error) {
