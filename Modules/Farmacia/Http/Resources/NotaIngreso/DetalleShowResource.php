@@ -17,6 +17,7 @@ class DetalleShowResource extends JsonResource
         if (!isset($request->idAlmacen)) throw new \Exception('idAlmacen is required');
         $saldosLoteViewCant = $this->SaldosLoteView()->where('Cantidad', '>', 0)
             ->where('idAlmacen', $request->idAlmacen)->sum('Cantidad');
+        $regSanitario = $this->payloadRegistroSanitario;
         return [
             'Item'          => $this->Item,
             'IdProducto'    => $this->idProducto,
@@ -37,6 +38,8 @@ class DetalleShowResource extends JsonResource
             'BienesFinanciados' => $this->BienesFinanciados,
             'IdTipoSalidaBienInsumo'    => $this->IdTipoSalidaBienInsumo,
             'TipoSalidaBienInsumo'      => $this->tipoSalida->tipo,
+            'FindRegSanitario' => isset($regSanitario),
+            'Payload'    => $regSanitario
         ];
     }
 }
