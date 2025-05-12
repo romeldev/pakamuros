@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 use Illuminate\Support\Facades\Http;
+use Modules\Common\Models\Parametro;
 
 class RegistroSanitario extends ModelSIGH
 {
@@ -64,7 +65,8 @@ class RegistroSanitario extends ModelSIGH
 
         try {
             // Definir la URL de la API; se asume que la URL base está en la configuración
-            $urlBase = config('printserver.url', 'https://www.digemid.minsa.gob.pe');
+            $urlBase = Parametro::findKey('FARMACIA.ApiScrapingDigemid');
+            // $urlBase = config('printserver.url', 'https://www.digemid.minsa.gob.pe');
             $url = $urlBase . '/scraper/digemid/find/' . $registro;
 
             $res = Http::get($url);

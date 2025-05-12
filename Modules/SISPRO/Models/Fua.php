@@ -7,7 +7,10 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Maestra\Establecimiento;
+use App\Traits\HasCompositePrimaryKey;
+use Awobaz\Compoships\Compoships;
 use Carbon\Carbon;
+use Modules\SIS\Models\FuaError;
 use Modules\SISPRO\Models\Generador as FuaGenerator;
 use Modules\SISPRO\Models\Maestra\CategoriaEess;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
@@ -24,6 +27,9 @@ use Modules\SISPRO\Traits\FuaSync;
 class Fua extends ModelSISPRO {
 
     use FuaBuilder, FuaSync;
+
+    // use Compoships, HasCompositePrimaryKey;
+    use Compoships;
 
     protected $table = 'SIS_PRO.dbo.Fuas';
 
@@ -229,6 +235,14 @@ class Fua extends ModelSISPRO {
     public function getCodigoAttribute()
     {
         return $this->Anio . $this->Mes;
+    }
+
+    public function fuaError()
+    {
+        return $this->belongsTo(FuaError::class, ['IdFua', 'IdPaqueteActual'], ['IdFua', 'IdPackage'])->withDefault();
+
+        // return $this->hasOne(FuaError::class, 'IdFua', 'IdFua')
+        //     ->whereColumn('fua_errors.IdPackage', 'fuas.IdPaqueteActual');
     }
 
     public function responsableFinal()

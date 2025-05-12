@@ -3,8 +3,11 @@
 namespace Modules\SIS\Models;
 
 use App\Models\ModelSISPRO;
+use Awobaz\Compoships\Compoships;
 
 class FuaError extends ModelSISPRO {
+
+    use Compoships;
 
     protected $table = 'fua_errors';
 

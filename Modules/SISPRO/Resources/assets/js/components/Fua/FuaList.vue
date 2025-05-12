@@ -142,9 +142,7 @@
                         </template>
 
                         <template v-slot:[`item.EstadoEnvio`]="{ item }" >
-                            <v-chip x-small label
-                                v-if="item.EstadoEnvio"
-                            >{{item.EstadoEnvio}}</v-chip>
+                            <FuaSendStatus :status-value="item.EstadoEnvio" />
                         </template>
 
                         <template v-slot:[`item.actions`]="{ item, index }" >
@@ -245,10 +243,12 @@
 
 <script>
 import IframeVideo from './IframeVideo.vue'
+import FuaSendStatus from './FuaSendStatus.vue'
 
 export default {
     components: {
         IframeVideo,
+        FuaSendStatus,
     },
 
     data() {

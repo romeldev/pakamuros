@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\SIS\Models\FuaError;
 use Modules\SISPRO\Models\FuaObservacion;
 
 class FuaShowResource extends JsonResource
@@ -195,7 +196,21 @@ class FuaShowResource extends JsonResource
             'ServiciosAdicionales' => $this->FuaServiciosAdicionales->map(function($detalle) {
                 return $detalle->Codigo;
             }),
+
+
+            'Error' => $this->getFuaError(),
         ];
+    }
+
+
+    private function getFuaError()
+    {
+        $error = $this->FuaError;
+        if($error->IdFuaError) {
+            return $error->Observations;
+        }
+
+        return null;
     }
 
     public function buidlSmiVariables($items)
