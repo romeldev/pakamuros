@@ -543,7 +543,6 @@ export default {
     },
 
     methods: {
-
         changeTipoDoc() {
             if(this.form.IdTipoDocumento===2) {
                 this.form.NumeroDocumento = null

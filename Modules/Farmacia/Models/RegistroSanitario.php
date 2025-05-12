@@ -37,8 +37,13 @@ class RegistroSanitario extends ModelSIGH
 
     protected $casts = [
         // 'FechaAutorizacion' => 'date',
-        // 'FechaVencimiento' => 'date',
+        'FechaVencimiento' => 'date',
     ];
+
+    public function getVencidoAttribute(): bool
+    {
+        return $this->FechaVencimiento ? $this->FechaVencimiento->isPast() : false;
+    }
 
 
     /**
@@ -62,13 +67,17 @@ class RegistroSanitario extends ModelSIGH
             $urlBase = config('printserver.url', 'https://www.digemid.minsa.gob.pe');
             $url = $urlBase . '/scraper/digemid/find/' . $registro;
 
-            $response = Http::get($url);
-            $data = $response->json();
+            $res = Http::get($url);
+            $json = $res->json();
+
+            if ($res->status() !== 200) {
+                throw new \Exception($json['message'], 1);
+            };
 
             // Verificar que la respuesta sea un array con al menos un elemento
-            if (is_array($data) && count($data) > 0) {
+            if (is_array($json) && count($json) > 0) {
                 // Tomar el primer registro de la respuesta
-                $temp = $data[0];
+                $temp = $json[0];
                 $payload = $temp['payload'] ?? [];
 
                 // Mapear los campos del payload a los atributos de la tabla

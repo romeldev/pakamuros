@@ -57,7 +57,7 @@
 
                             <v-col cols="12" sm="4" md="3">
                                 <v-select dense outlined
-                                    :items="meta.estadosFua"
+                                    :items="_estadosFua"
                                     label="Estado"
                                     v-model="form.IdEstado"
                                     hide-details="auto"
@@ -362,14 +362,15 @@ export default {
                 FechaNacimiento: null,
                 FechaFallecimiento: null,
 
+                IdSiasis: null,
                 AfiliacionDisa: null,
                 AfiliacionTipoFormato: null,
                 AfiliacionNroFormato: null,
-                IdSiasis: null,
-
                 AfiliacionCodigo: null,
                 AfiliacionNroIntegrante: null,
                 AfiliacionIdPlan: null,
+                AfiliacionGrupoPob: null,
+
                 IdDistritoDomicilio: null,
 
                 // Datos de la atencion
@@ -450,7 +451,9 @@ export default {
 
             loadingCodigosPrestacionales: false,
             codigosPrestacionales: [],
-            codigosPrestacionalesPreventivos: []
+            codigosPrestacionalesPreventivos: [],
+
+            auditMode: false,
         }
     },
 
@@ -458,8 +461,13 @@ export default {
         readonly() {
             return ['show', 'delete'].includes(this.action)
         },
+
         clearable() {
             return ['create', 'edit'].includes(this.action)
+        },
+
+        _estadosFua() {
+            return this.meta.estadosFua.filter(x => x.Activo)
         },
 
         _nroFormatoDisa() {
@@ -533,28 +541,21 @@ export default {
             this.form.IE = `${data.Codigo} - ${data.Nombre}`
         },
 
-        async open({action, item, payload}){
+        async open({action, item, payload, auditMode = false }){
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action=action
             this.tab = 0
 
-            console.warn({
-                action,
-                item,
-                payload
-            })
-
             if(!this.loadedMeta) this.getMeta()
 
-            if(action=='create' || action=='preview'){
-                // console.error('manejar solo la primera atencion', item.IdAtenciones)
+            if(this.action=='create' || this.action=='preview'){
                 await this.buildItem(item.IdAtenciones, payload?.IdResponsableFinal)
             }else {
                 await this.getItem(item.IdFua)
             }
-            
+
             this.getCodigosPrestacionalesPorAtencion()
         },
 
@@ -669,10 +670,10 @@ export default {
                     service: 'getCodigosPrestacionalesPorAtencion',
                     IdAtenciones: this.form.IdAtenciones
                 }
-                const {data} = await axios.get(`/sis/common`, {params})                
+                const {data} = await axios.get(`/sis/common`, {params})
                 this.codigosPrestacionales = data.codigosPrestacionales
                 this.codigosPrestacionalesPreventivos = data.codigosPrestacionalesPreventivos
-                
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos meta')
