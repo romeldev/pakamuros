@@ -17,7 +17,7 @@ class PaqueteController extends Controller
 {
     public function index(Request $request)
     {
-        $data = Paquete::query()
+        $data = Paquete::where('Provider', '<>', 'SETISIS')
             ->with(['Resumen', 'EstadoEnvio'])
             ->when($request->FechaRegistro, function($query, $value) {
                 $query->whereDate('FechaRegistro', $value);
@@ -141,7 +141,7 @@ class PaqueteController extends Controller
 
         return response($archivo, 200)
             ->header('Content-Type', $contentType)
-            ->header('Content-Disposition', 'attachment; filename="'.$paquete->Nombre.'"');  
+            ->header('Content-Disposition', 'attachment; filename="'.$paquete->Nombre.'"');
     }
 
     public function consultarObservacionesOc(Paquete $paquete)
