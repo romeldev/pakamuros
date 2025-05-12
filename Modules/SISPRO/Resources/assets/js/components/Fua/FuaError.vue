@@ -4,7 +4,7 @@
         type="error"
         dense
         prominent border="left"
-        class="mb-0 text-caption"
+        class="mb-0 text-caption pa-0"
         v-if="errors.length > 0"
     >
         <ul v-for="(error, index) in errors" :key="index" class="custom-list">
