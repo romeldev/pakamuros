@@ -223,7 +223,7 @@ class Referencia extends Solicitud {
             'idsexorefiere' => (string) $this->ResponsableSolicitud->CodigoSexo,
             'idtipodocref' => (string) $this->ResponsableSolicitud->CodigoDocumento,
             'nombperrefiere' => (string) $this->ResponsableSolicitud->Nombres,
-            'numdocref' => '08771800', //(string) $this->ResponsableSolicitud->NroDocumento,
+            'numdocref' => (string) $this->ResponsableSolicitud->NroDocumento, //'08771800'
         ];
         
         $data['persona_establecimiento'] = [
@@ -235,7 +235,7 @@ class Referencia extends Solicitud {
             'idsexo' => (string) $this->ResponsableEstablecimiento->CodigoSexo,
             'idtipodoc' => (string) $this->ResponsableEstablecimiento->CodigoDocumento,
             'nombper' => (string) $this->ResponsableEstablecimiento->Nombres,
-            'numdoc' => '08771800',//(string) $this->ResponsableEstablecimiento->NroDocumento,
+            'numdoc' => (string) $this->ResponsableEstablecimiento->NroDocumento, //'08771800'
         ];
         
         $data['personal_registra'] = [
@@ -245,7 +245,7 @@ class Referencia extends Solicitud {
             'idcolegio' => (string) $this->ResponsableRegistro->CodigoColegio,
             'idprofesion' => (string) $this->ResponsableRegistro->CodigoProfesion,
             'nombres' => (string) $this->ResponsableRegistro->Nombres,
-            'nroDocumento' => '08771800', //(string) $this->ResponsableRegistro->NroDocumento,
+            'nroDocumento' => (string) $this->ResponsableRegistro->NroDocumento, //'08771800'
             'sexo' => (string) $this->ResponsableRegistro->CodigoSexo,
             'tipoDocumento' => (string) $this->ResponsableRegistro->CodigoDocumento,
         ];
@@ -259,7 +259,7 @@ class Referencia extends Solicitud {
             'idsexoacomp' => (string) $this->ResponsableAcompania->CodigoSexo,
             'idtipodocacmop' => (string) $this->ResponsableAcompania->CodigoDocumento,
             'nombperacomp' => (string) $this->ResponsableAcompania->Nombres,
-            'numdocacomp' => '08771800', //(string) $this->ResponsableAcompania->NroDocumento,
+            'numdocacomp' => (string) $this->ResponsableAcompania->NroDocumento, //'08771800'
         ];
 
         if(Carbon::parse($this->SolicitudPaciente->FechaNacimiento->format('Y-m-d'))->age < 18){
@@ -267,7 +267,7 @@ class Referencia extends Solicitud {
                 'apellido_materno' => (string) $this->ResponsableTutor->ApellidoMaterno,
                 'apellido_paterno' => (string) $this->ResponsableTutor->ApellidoPaterno,
                 'fecha_nacimiento' => "",//(string) ($this->ResponsableTutor->FechaNacimiento? $this->ResponsableTutor->FechaNacimiento->format('Ymd'): null),
-                'sexo' => "", //(string) $this->ResponsableTutor->CodigoSexo,
+                'sexo' => (string) $this->ResponsableTutor->CodigoSexo,
                 'tipo_documento' => (string) $this->ResponsableTutor->CodigoDocumento,
                 'nombres' => (string) $this->ResponsableTutor->Nombres,
                 'numero_documento' => (string) $this->ResponsableTutor->NroDocumento,
