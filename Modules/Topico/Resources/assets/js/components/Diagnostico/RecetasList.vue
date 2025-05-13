@@ -22,26 +22,57 @@
                 <!-- {{ this.IdAtencion }} -->
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
-            <v-card-text class="px-0 py-0" v-if="items.length > 0">
-                <v-data-table dense
-                    :headers="headers"
-                    :items="items"
-                    disable-sort
-                    disable-filtering
-                    disable-pagination
-                    hide-default-footer
-                    :loading="loading"
-                >   
-                    <template v-slot:[`item.Dx`]="{ item }" >
-                        <v-chip small outlined rounded>{{ item.Dx }}</v-chip> <br> <span>{{ item.NombreDx }}</span>
-                    </template>
-                    <template v-slot:[`item.actions`]="{ item }" >
-                        <v-btn icon small @click="onSubmit(item)" title="Seleccionar">
-                            <v-icon>mdi-hand-pointing-right</v-icon>
-                        </v-btn>
-                    </template>
-                </v-data-table> 
-            </v-card-text>
+<v-card-text class="px-0 py-0" v-if="items.length > 0">
+  <v-data-table
+    dense
+    :headers="headers"
+    :items="gruposDiagnosticos"
+    disable-sort
+    :items-per-page="5"
+    :loading="loading"
+    show-expand
+    item-key="IdDiagnostico"
+    :expanded.sync="expanded"
+    class="elevation-0"
+  >
+    <!-- Columna del diagnóstico (agrupador) -->
+    <template v-slot:[`item.Dx`]="{ item }">
+      <div class="d-flex align-center">
+        <v-chip small outlined rounded class="mr-2">{{ item.Dx }}</v-chip>
+        <span>{{ item.NombreDx }}</span>
+      </div>
+    </template>
+
+    <!-- Acciones solo para la fila principal -->
+    <template v-slot:[`item.actions`]="{ item }">
+      <v-btn 
+        :disabled="readonly" 
+        icon small 
+        @click="onSubmit(item)" 
+        title="Seleccionar diagnóstico"
+      >
+        <v-icon>mdi-hand-pointing-right</v-icon>
+      </v-btn>
+    </template>
+
+    <!-- Área expandida con los detalles -->
+    <template v-slot:expanded-item="{ headers, item }">
+      <td :colspan="headers.length" class="pa-2 grey lighten-4">
+        <div v-for="(detalle, index) in item.detalles" :key="index" class="mb-2">
+          <div class="d-flex justify-space-between align-center">
+            <div>
+              {{ detalle.Nombre }}
+              <!-- <div v-if="detalle.Indicacion" class="text-caption grey--text">
+                {{ detalle.Indicacion }}
+              </div> -->
+            </div>
+          </div>
+          <v-divider v-if="index < item.detalles.length - 1" class="my-1"></v-divider>
+        </div>
+      </td>
+    </template>
+  </v-data-table>
+</v-card-text>
         </v-card>
     </div>
 </template>
@@ -69,23 +100,35 @@ export default {
             }),
             items: [],
             recetaInfo: null,
+            expanded: []  // Para controlar qué filas están expandidas
         }
     },
 
     computed: {
 
-        headers() {
-            const headers = [
-                // { text: 'IdDiagnostico', value: 'IdDiagnostico', align: 'center', width: 120 },
-                { text: 'Nombre', value: 'Nombre' },
-                { text: 'Tipo Dx', value: 'Dx', width: 280, align: 'center' },
-            ];
-
-            headers.push(
-                { text: 'Acciones', value: 'actions', width: 95, align: 'center' }
-            );
-            return headers;
-        }
+headers() {
+    return [
+      { text: 'Diagnóstico', value: 'Dx', width: '70%' },
+      { text: 'Acciones', value: 'actions', width: '30%', align: 'center', sortable: false }
+    ];
+  },
+  
+  gruposDiagnosticos() {
+    const grupos = {};
+    
+    // Agrupar items por Dx
+    this.items.forEach(item => {
+      if (!grupos[item.Dx]) {
+        grupos[item.Dx] = {
+          ...item,          // Copia todas las propiedades del primer item
+          detalles: []      // Array para los items agrupados
+        };
+      }
+      grupos[item.Dx].detalles.push(item);
+    });
+    
+    return Object.values(grupos);
+  }
     },
 
     mounted() {

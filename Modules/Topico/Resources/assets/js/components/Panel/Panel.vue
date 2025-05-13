@@ -84,13 +84,7 @@ export default {
         ],
     }),
 
-    watch: {
-        group () {
-            this.drawer = false
-        },
-    },
-
-        computed: {
+    computed: {
         ...mapState({
             canNavCe: (state) => state.topico.atencion.canNavCe,
             atencion: (state) => state.topico.atencion.atencion,
@@ -126,9 +120,12 @@ export default {
         }
     },
     watch: {
-        group () {
-            this.drawer = false
-        },
+        '$route'(to) {
+            this.updateActiveTab();
+        }
+    },
+    created() {
+        this.updateActiveTab();
     },
 
     methods: {
@@ -142,7 +139,14 @@ export default {
             if (this.$route.name !== pathName) {
                 this.$router.push({ name: pathName });
             }
-        }
+        },
+        updateActiveTab() {
+            const currentRouteName = this.$route.name;
+            const activeMenu = this.menus.find(menu => menu.path === currentRouteName);
+            if (activeMenu) {
+                this.group = this.menus.indexOf(activeMenu);
+            }
+        },
 
         // goAtencionMed() {
         //     window.open(`/spa/emergencia/atencion/${this.atencion.IdAtencion}`, '_blank')

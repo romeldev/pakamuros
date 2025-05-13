@@ -53,7 +53,7 @@
                                 'input-invalid': form.errors.has(`Detalles.${index}.IdSubClasificacionDx`)
                             }"
                             :title="form.errors.get(`Detalles.${index}.IdSubClasificacionDx`) || '' "
-                            :disabled="readonly || updating.includes(item.IdTopicoDiagnostico)"
+                            :disabled="readonly || updating.includes(item.IdAtencionDiagnostico)"
                             @change="changeSubClasificacionDx(item)"
                         >
                             <option
@@ -67,7 +67,7 @@
                         <v-progress-linear
                             indeterminate
                             color="yellow darken-2"
-                            v-if="updating.includes(item.IdTopicoDiagnostico)"
+                            v-if="updating.includes(item.IdAtencionDiagnostico)"
                         ></v-progress-linear>
                     </template>
                     <template v-slot:[`item.actions`]="{ item, index }" >
@@ -231,11 +231,11 @@ export default {
             
             //console.log('action:'+action);
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdTopicoDiagnostico==item.IdTopicoDiagnostico)
+                const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
                 // this.items.splice(index, 1, item)
                 this.getData()
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdTopicoDiagnostico==item.IdTopicoDiagnostico)
+                const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
                 // this.items.splice(index, 1)
                 this.getData()
             }else{
@@ -246,10 +246,10 @@ export default {
 
         async changeSubClasificacionDx(item) {
             try {
-                this.updating.push(item.IdTopicoDiagnostico)
+                this.updating.push(item.IdAtencionDiagnostico)
                 this.form.clear()
                 const params = { IdSubClasificacionDx: item.IdSubClasificacionDx }
-                const {data} = await axios.put(`/topico/diagnostico-topico/${item.IdTopicoDiagnostico}/sub-clasificacion`, params)
+                const {data} = await axios.put(`/topico/diagnostico-topico/${item.IdAtencionDiagnostico}/sub-clasificacion`, params)
                 // this.updateItem({action: 'edit', item})
             } catch (error) {
                 if( error.response?.status!==422 ){
@@ -257,7 +257,7 @@ export default {
                     this.$toast('error', 'Ocurrio un error al editar el tipo de diganóstico')
                 }
             } finally {
-                this.updating.splice(this.updating.indexOf(item.IdTopicoDiagnostico), 1)
+                this.updating.splice(this.updating.indexOf(item.IdAtencionDiagnostico), 1)
             }
         }
     },

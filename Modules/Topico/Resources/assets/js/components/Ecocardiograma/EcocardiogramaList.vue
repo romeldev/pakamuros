@@ -18,6 +18,9 @@
         <v-card-text>
             <!-- v-if="items.length > 0" -->
             <v-row dense>
+                <v-col cols="2" sm="2" md="2">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
                 <v-col cols="12">
                     <v-data-table 
                         :headers="headers"
@@ -29,11 +32,11 @@
                         hide-default-footer
                         class="elevation-2 rounded mt-2 mb-2"
                     >
-                        <template v-slot:[`item.Estado`]="{ item }">
+                        <!-- <template v-slot:[`item.Estado`]="{ item }">
                             <v-chip x-small outlined :color="chipColor(item.Estado)">
                                 {{ chipLabel(item.Estado) }}
                             </v-chip>
-                        </template>
+                        </template> -->
                         <template v-slot:[`item.actions`]="{ item, index }" >
                             <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
@@ -56,7 +59,7 @@
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="generateSolicitud(item)">
+                                    <v-list-item @click="generateEco(item)">
                                         <v-list-item-title class="primary--text">
                                             <v-icon small class="primary--text" left>mdi-printer</v-icon>
                                             Imprimir
@@ -114,12 +117,12 @@ export default {
             loading: false,
 
             headers: [
-                // { text: 'ID', value: 'IdCardiograma', align: 'center' },
-                { text: 'Firma', value: 'Firma', align: 'center', width: '60px' },
-                // { text: 'N° Cuenta', value: 'IdAtencion', align: 'center' },
-                { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center', width: '110px' },
-                { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Usuario Solicitud', value: 'nombreUsuario', align: 'center' },
+                { text: 'ID', value: 'IdEcocardiograma', align: 'center', width: '60px' },
+                { text: 'N° Cuenta', value: 'IdAtencion', align: 'center' },
+                { text: 'Paciente', value: 'Paciente' },
+                { text: 'Fecha Registro', value: 'FechaRegistro', align: 'center', width: '150px' },
+                { text: 'Servicio', value: 'Servicio', align: 'center' },
+                { text: 'P. de la Salud', value: 'UsuarioRegistro', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],
 
@@ -137,31 +140,9 @@ export default {
         this.getData()
     },
     computed:{
-        paciente(){
-            return this.Atencion.Paciente
-        },
-        tieneAlta(){
-            return this.Atencion.TieneAlta
-        },
+
     },
     methods: {
-
-        chipColor(estado) {
-            const colores = {
-                0: "primary",  // Pendiente → Azul
-                1: "orange",   // En Proceso → Naranja
-                2: "green"     // Finalizado → Verde
-            };
-            return colores[estado] ?? "cyan"; // Si es null u otro valor, color warning
-        },
-        chipLabel(estado) {
-            const etiquetas = {
-                0: "Solicitado",
-                1: "En Proceso",
-                2: "Finalizado"
-            };
-            return etiquetas[estado] ?? "Sin estado"; // Si es null, mostrar "Sin estado"
-        },
         clickCrud(action='create', item=null){
             this.$emit('click:crud',{action, item})
         },
@@ -188,11 +169,11 @@ export default {
         },
         updateItem({action, item}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdCardiograma==item.IdCardiograma)
+                const index = this.items.findIndex(x => x.IdEcocardiograma==item.IdEcocardiograma)
                 // this.items.splice(index, 1, item)
                 this.getData()
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdCardiograma==item.IdCardiograma)
+                const index = this.items.findIndex(x => x.IdEcocardiograma==item.IdEcocardiograma)
                 // this.items.splice(index, 1)
                 this.getData()
             }else{
@@ -201,8 +182,8 @@ export default {
                 this.getData()
             }
         },
-        generateSolicitud(item) {
-            const url = `/topico/cardiologia/${item.IdCardiograma}/ecocardiograma`
+        generateEco(item) {
+            const url = `/topico/${item.IdEcocardiograma}/generarEcocardiograma`
             window.open(url, '_blank');
         },
 

@@ -228,9 +228,9 @@
                     HISTORIA
                 </v-btn>
 
-                <v-span title="Responsable final" v-if="form.IdResponsableFinal">
+                <span title="Responsable final" v-if="form.IdResponsableFinal">
                     &nbsp;RF: {{ form.IdResponsableFinal }}
-                </v-span>
+                </span>
 
                 <v-spacer></v-spacer>
                 <v-btn color="error"

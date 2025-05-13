@@ -34,7 +34,7 @@ class CommonController extends Controller
             }
 
             // Obtener diagnósticos usando el scope
-            $diagnosticos = DiagnosticoTopico::displaySelect($idAtencion);
+            $diagnosticos = AtencionDiagnostico::displaySelect($idAtencion);
 
             // Formatear respuesta
             return response()->json([

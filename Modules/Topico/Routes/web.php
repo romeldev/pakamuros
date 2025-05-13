@@ -20,18 +20,21 @@ Route::prefix('topico')->group(function() {
     Route::apiResource('ecocardiograma', 'EcocardiogramaController')->parameters([
         'ecocardiograma' => 'ecocardiograma'
     ]);
+    Route::get('/{ecocardiograma}/generarEcocardiograma', 'EcocardiogramaController@generarPdf');
+
+    Route::get('buscar-atencion/{atencion}', 'AtencionController@show');
 
     // Route::apiResource('atenciones', 'AtencionTopicoController')->only(['index', 'show'])->parameters(['atenciones' => 'atencionTopico']);
 
     Route::apiResource('procedimiento-topico', 'ProcedimientoTopicoController')->parameters([
-        'procedimiento-topico' => 'topicoprocedimiento'
+        'procedimiento-topico' => 'atencionProcedimiento'
     ]);
     Route::put('atenciones/{atencion}/sincronizaLab', 'AtencionTopicoController@updateSincronizaLab') ;
 
     Route::apiResource('diagnostico-topico', 'DiagnosticoTopicoController')->parameters([
-        'diagnostico-topico' => 'topicodiagnostico'
+        'diagnostico-topico' => 'atencionDiagnostico'
     ]);
-    Route::put('diagnostico-topico/{topicodiagnostico}/sub-clasificacion', 'DiagnosticoTopicoController@updateSubClasificacion');
+    Route::put('diagnostico-topico/{atencionDiagnostico}/sub-clasificacion', 'DiagnosticoTopicoController@updateSubClasificacion');
     Route::get('receta-topico', 'DiagnosticoTopicoController@buscarReceta');
     Route::post('diagnostico-guardar', 'DiagnosticoTopicoController@store');
 

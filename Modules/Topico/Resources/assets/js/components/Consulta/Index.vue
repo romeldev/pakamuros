@@ -58,35 +58,46 @@ export default {
             return JSON.stringify(this.form.data()) !== JSON.stringify(this.formData)
         }
     },
+    created() {
+        // Inicializa formData cuando se crea el componente
+        this.formData = JSON.stringify(this.form.data());
+    },
     watch: {
         // Carga los datos cuando cambia la atención
         atencion: {
-            immediate: true,
-            handler(newVal) {
-                if (newVal?.IdAtencion) {
-                    this.loadMotivo();
-                }
-            },
+        immediate: true,
+        deep: true,
+        handler(newVal) {
+            if (newVal?.IdAtencion) {
+                this.form.IdAtencion = newVal.IdAtencion;
+                this.loadMotivo();
+            }
         },
+    },
     },
     methods: {
         async loadMotivo() {
             try {
                 const response = await axios.get(`/topico/atenciones/${this.atencion.IdAtencion}/consulta`);
-                // console.log("Respuesta completa:", response);
-
-                const data = response.data.data; // <-- puede ser .data.data si usas Laravel Resource
-
-                // Verifica bien aquí
-                console.log("Data real:", data);
-
-                this.form.IdMotivo = data.IdMotivo;
-                this.form.IdAtencion = data.atencion.IdAtencion;
-                this.form.Motivo = data.Motivo;
-
-                console.log("Motivo cargado:", this.form.Motivo);
+                
+                // Asegúrate de acceder a la estructura correcta de la respuesta
+                const responseData = response.data.data || response.data;
+                
+                console.log("Datos recibidos:", responseData); // Para depuración
+                
+                // Asigna los valores al formulario
+                this.form.IdMotivo = responseData.IdMotivo;
+                this.form.IdAtencion = responseData.IdAtencion; // Usar directamente IdAtencion de la respuesta
+                this.form.Motivo = responseData.Motivo;
+                
+                // Guarda el estado inicial para comparar cambios
+                this.formData = JSON.stringify(this.form.data());
+                
             } catch (error) {
-                console.log("Error al cargar el motivo");
+                console.error("Error al cargar el motivo:", error);
+                // Inicializa con valores vacíos si hay error
+                this.form.reset();
+                this.formData = JSON.stringify(this.form.data());
             }
         },
 

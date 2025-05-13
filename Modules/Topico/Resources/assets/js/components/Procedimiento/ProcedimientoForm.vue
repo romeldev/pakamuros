@@ -135,7 +135,7 @@ export default {
             diagnosticosList: [],
 
             form: new Form({
-                IdTopicoProcedimiento: null,
+                IdAtencionProcedimiento: null,
                 IdAtencion: null,
                 IdProducto: null,
                 IdDiagnostico: null,
@@ -216,7 +216,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
-                const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdTopicoProcedimiento}`
+                const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdAtencionProcedimiento}`
                 const { data } = await this.form.submit(method, url)
                 // return
                 if (this.action == 'create') {

@@ -6,122 +6,143 @@ use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\AnatoPatologia\Http\Resources\SolicitudesResource;
-use Modules\Topico\Models\Ecocardiograma;
-use Modules\AnatoPatologia\Models\Solicitudes;
+use Modules\Topico\Http\Requests\EcocardiogramaTopicoRequest;
+use Modules\Topico\Http\Resources\EcocardiogramaTopicoResource;
+use Modules\Topico\Models\EcocardiogramaTopico;
 
 class EcocardiogramaController extends Controller
 {
     public function index(Request $request)
     {
-        $data = Solicitudes::query()
+        $data = EcocardiogramaTopico::with([
+         'atencionEco.recetas.detalles.producto'
             // ->where('Estado', 0)
-            // ->when($request->IdEcocardiograma, function ($query) use ($request) {
-            //     return $query->where('IdEcocardiograma', $request->IdEcocardiograma);
+            // ->when($request->IdEcocardiogramaTopico, function ($query) use ($request) {
+            //     return $query->where('IdEcocardiogramaTopico', $request->IdEcocardiogramaTopico);
             // })
-            // ->when(!$request->IdEcocardiograma && $request->IdAtencion, function ($query) use ($request) {
+            // ->when(!$request->IdEcocardiogramaTopico && $request->IdAtencion, function ($query) use ($request) {
             //     return $query->where('IdAtencion', $request->IdAtencion);
             // })
-            ->orderBy('Estado', 'asc')
-            ->paginate($request->itemsPerPage ?? 10);
+            // ->orderBy('Estado', 'asc')
+            ])->paginate($request->itemsPerPage ?? 10);
 
-        return SolicitudesResource::collection($data);
+        return EcocardiogramaTopicoResource::collection($data);
     }
 
 
-    public function store(SolicitudesRequest $request)
+    public function store(EcocardiogramaTopicoRequest $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            // Crear la solicitud
-            $solicitud = new Solicitudes();
-            $solicitud->IdAtencion = $request->IdAtencion;
-            
-            $solicitud->save();
+            // Crear el Ecocardiograma
+            $ecocardiograma = (new EcocardiogramaTopico())->saveData($request);
 
-            $a = Auditoria::Agregar(
-                auth()->id(),                   // ID usuario
-                Auditoria::AGREGAR,             // Acción (AGREGAR)
-                $solicitud->IdSolicitud,       // ID registro afectado
-                $solicitud->getTable(),        // Tabla (ej: "solicitudes")
-                deviceName(),                  // Dispositivo
-                $solicitud->toArray()          // Datos completos
-            );
+            // $a = Auditoria::Agregar(
+            //     auth()->id(),                   // ID usuario
+            //     Auditoria::AGREGAR,             // Acción (AGREGAR)
+            //     $ecocardiograma->IdEcocardiograma,       // ID registro afectado
+            //     $ecocardiograma->getTable(),        // Tabla (ej: "EcocardiogramaTopico")
+            //     deviceName(),                  // Dispositivo
+            //     $ecocardiograma->toArray()          // Datos completos
+            // );
 
             DB::connection('sigh')->commit();
-            return response()->json(['message' => 'Solicitud creada con éxito'], 201);
+            return new EcocardiogramaTopicoResource($ecocardiograma);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['error' => 'Error al crear la solicitud', 'message' => $e->getMessage()], 500);
+            return response()->json(['error' => 'Error al crear el Ecocardiograma', 'message' => $e->getMessage()], 500);
         }
     }
 
 
-    public function update(SolicitudesRequest $request, Solicitudes $solicitude)
+    public function update(EcocardiogramaTopicoRequest $request, EcocardiogramaTopico $ecocardiograma)
     {
         DB::connection('sigh')->beginTransaction();
         try {
             // Actualizar solo los campos permitidos
-            $solicitude->IdAtencion = $request->IdAtencion;
-            $solicitude->save();
+            $ecocardiograma->saveData($request);
 
-            $a = Auditoria::Agregar(
-                auth()->id(),                   // ID usuario
-                Auditoria::MODIFICAR,             // Acción (Modificar)
-                $solicitude->IdSolicitud,       // ID registro afectado
-                $solicitude->getTable(),        // Tabla (ej: "solicitudes")
-                deviceName(),                  // Dispositivo
-                $solicitude->toArray()          // Datos completos
-            );
-
+            // $a = Auditoria::Agregar(
+            //     auth()->id(),                   // ID usuario
+            //     Auditoria::MODIFICAR,             // Acción (Modificar)
+            //     $ecocardiograma->IdEcocardiograma,       // ID registro afectado
+            //     $ecocardiograma->getTable(),        // Tabla (ej: "EcocardiogramaTopico")
+            //     deviceName(),                  // Dispositivo
+            //     $ecocardiograma->toArray()          // Datos completos
+            // );
 
             DB::connection('sigh')->commit();
 
             // Devolver la respuesta con el objeto actualizado
             return response()->json([
-                'message' => 'Solicitud actualizada con éxito',
-                'data' => new SolicitudesResource($solicitude), // Usar el recurso para transformar el objeto
+                'message' => 'Ecocardiograma actualizada con éxito',
+                'data' => new EcocardiogramaTopicoResource($ecocardiograma), // Usar el recurso para transformar el objeto
             ], 200);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
-            return response()->json(['error' => 'Error al actualizar la solicitud', 'message' => $e->getMessage()], 500);
+            return response()->json(['error' => 'Error al actualizar el Ecocardiograma', 'message' => $e->getMessage()], 500);
         }
     }
 
-
-    public function show(Solicitudes $solicitude)
+    public function show(EcocardiogramaTopico $ecocardiograma)
     {
-        return new SolicitudesResource($solicitude);
+        return new EcocardiogramaTopicoResource($ecocardiograma);
     }
 
-    public function destroy(Solicitudes $solicitude)
+    public function destroy(EcocardiogramaTopico $ecocardiograma)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-
-            // Eliminar la solicitud
-            $solicitude->delete();
-            $a = Auditoria::Agregar(
-                auth()->id(),                   // ID usuario
-                Auditoria::ELIMINAR,             // Acción (Modificar)
-                $solicitude->IdSolicitud,       // ID registro afectado
-                $solicitude->getTable(),        // Tabla (ej: "solicitudes")
-                deviceName(),                  // Dispositivo
-                $solicitude->toArray()          // Datos completos
-            );
+            // Eliminar el Ecocardiograma
+            $deleted = $ecocardiograma->deleteData();
+            // $a = Auditoria::Agregar(
+            //     auth()->id(),                   // ID usuario
+            //     Auditoria::ELIMINAR,             // Acción (Modificar)
+            //     $ecocardiograma->IdEcocardiograma,       // ID registro afectado
+            //     $ecocardiograma->getTable(),        // Tabla (ej: "EcocardiogramaTopico")
+            //     deviceName(),                  // Dispositivo
+            //     $ecocardiograma->toArray()          // Datos completos
+            // );
             DB::connection('sigh')->commit();
 
             // Devolver una respuesta de éxito
             return response()->json([
-                'message' => 'Solicitud eliminada con éxito',
+                'message' => 'Ecocardiograma eliminada con éxito',
             ], 200);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json([
-                'error' => 'Error al eliminar la solicitud',
+                'error' => 'Error al eliminar el Ecocardiograma',
                 'message' => $e->getMessage(),
             ], 500);
         }
+    }
+        public function generarPdf(EcocardiogramaTopico $ecocardiograma, Request $request)
+    {
+        // Obtener los datos de la escala con sus relaciones
+        $ecocardiograma = $ecocardiograma->load([
+            // 'escalaDetalles.camposDetalle.valorCampo', 
+            // 'escalaDetalles.subescala',
+            // 'escalaDetalles.subescala.rangos' // Cargar los rangos asociados a la subescala
+        ]);
+    
+        // Renderizar la vista dinámica
+        $view = view('topico::reports.ecocardiograma', compact('ecocardiograma'))->render();
+    
+        // Si el formato es HTML, devolver la vista
+        if ($request->format == 'html') return $view;
+    
+        // Generar el PDF
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $ecocardiograma->atencionEco->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+    
+        return $pdf->inline();
     }
 
 }

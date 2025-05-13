@@ -2,7 +2,7 @@
     <div>
         <!-- Editable {{  ateCeEditable  }} -->
         <v-row>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="12" md="6">
                 <Recetas
                     :readonly="!ateTopicoEditable"
                     :IdAtencion="atencion.IdAtencion"
@@ -13,7 +13,7 @@
                     :HisProgramas="atencion.HisProgramas"
                 />
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="12" md="6">
                 <Diagnosticos
                     :readonly="!ateTopicoEditable"
                     :IdAtencion="atencion.IdAtencion"

@@ -179,11 +179,11 @@ export default {
 
         updateItem({action, item}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdTopicoProcedimiento==item.IdTopicoProcedimiento)
+                const index = this.items.findIndex(x => x.IdAtencionProcedimiento==item.IdAtencionProcedimiento)
                 // this.items.splice(index, 1, item)
                 this.getData()
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdTopicoProcedimiento==item.IdTopicoProcedimiento)
+                const index = this.items.findIndex(x => x.IdAtencionProcedimiento==item.IdAtencionProcedimiento)
                 // this.items.splice(index, 1)
                 this.getData()
             }else{

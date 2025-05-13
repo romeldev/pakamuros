@@ -59,8 +59,7 @@ const mixin = {
             // Validar que la atencion no tenga egreso
             const atencionSinEgreso = !atencion.Egreso?.FechaHoraEgreso
 
-            return esDiaAtencion 
-            // && esMedicoAtencion && fuaEditable && atencionSinEgreso
+            return esDiaAtencion && esMedicoAtencion && fuaEditable && atencionSinEgreso
         },
 
         pacienteEsGestante() {

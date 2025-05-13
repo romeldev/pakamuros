@@ -2,6 +2,7 @@
 
 namespace Modules\Topico\Http\Controllers;
 
+use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\RecetaServ;
@@ -10,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Common\Http\Resources\RecetaServResource;
+use Modules\ConsultaExterna\Http\Requests\AtencionDiagnosticoRequest;
+use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\RecetaResource;
 use Modules\Topico\Http\Requests\DiagnosticoTopicoRequest;
 use Modules\Topico\Http\Resources\DiagnosticoTopicoResource;
@@ -19,55 +22,68 @@ class DiagnosticoTopicoController extends Controller
 {   
     public function index(Request $request)
     {
-        $data = DiagnosticoTopico::query()
+        $data = AtencionDiagnostico::query()
             // ->where('Estado', 0)
-            ->when($request->IdTopicoDiagnostico, function ($query) use ($request) {
-                return $query->where('IdTopicoDiagnostico', $request->IdTopicoDiagnostico);
+            ->when($request->IdAtencionDiagnostico, function ($query) use ($request) {
+                return $query->where('IdAtencionDiagnostico', $request->IdAtencionDiagnostico);
             })
-            ->when(!$request->IdTopicoDiagnostico && $request->IdAtencion, function ($query) use ($request) {
+            ->when(!$request->IdAtencionDiagnostico && $request->IdAtencion, function ($query) use ($request) {
                 return $query->where('IdAtencion', $request->IdAtencion);
             })
             // ->orderBy('FechaRegistro', 'desc')
             ->paginate($request->itemsPerPage ?? 10);
 
-        return DiagnosticoTopicoResource::collection($data);
+        return AtencionDiagnosticoResource::collection($data);
     }
-    public function store(DiagnosticoTopicoRequest $request)
+    // public function store(DiagnosticoTopicoRequest $request)
+    // {   
+    //     DB::connection('sigh')->beginTransaction();
+    //     try {
+    //         $atencionDiagnostico = (new DiagnosticoTopico())->saveData($request);
+    //         // return new DiagnosticoTopicoResource($atencionDiagnostico);
+    //         DB::connection('sigh')->commit();
+    //         return new DiagnosticoTopicoResource($atencionDiagnostico);
+    //     } catch (\Exception $e) {
+    //         DB::connection('sigh')->rollBack();
+    //         return response()->json($e->getMessage(), 500);
+    //     }
+    // }
+    public function store(AtencionDiagnosticoRequest $request)
     {   
         DB::connection('sigh')->beginTransaction();
         try {
-            $topicodiagnostico = (new DiagnosticoTopico())->saveData($request);
-            // return new DiagnosticoTopicoResource($topicodiagnostico);
+            $atencionDiagnostico = (new AtencionDiagnostico())->saveData($request);
+            // return new AtencionDiagnosticoResource($atencionDiagnostico);
             DB::connection('sigh')->commit();
-            return new DiagnosticoTopicoResource($topicodiagnostico);
+            return new AtencionDiagnosticoResource($atencionDiagnostico);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function update(DiagnosticoTopicoRequest $request, DiagnosticoTopico $topicodiagnostico)
+    public function update(AtencionDiagnosticoRequest $request, AtencionDiagnostico $atencionDiagnostico)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $topicodiagnostico->saveData($request);
-            // return new DiagnosticoTopicoResource($topicodiagnostico);
+            $atencionDiagnostico->saveData($request);
+            // return new AtencionDiagnosticoResource($atencionDiagnostico);
             DB::connection('sigh')->commit();
-            return new DiagnosticoTopicoResource($topicodiagnostico);
+            return new AtencionDiagnosticoResource($atencionDiagnostico);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
-    public function show(DiagnosticoTopico $topicodiagnostico)
+    public function show(AtencionDiagnostico $atencionDiagnostico)
     {
-        return new DiagnosticoTopicoResource($topicodiagnostico);
+        return new AtencionDiagnosticoResource($atencionDiagnostico);
     }
-    public function destroy(DiagnosticoTopico $topicodiagnostico)
+    public function destroy(AtencionDiagnostico $atencionDiagnostico)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $deleted = $topicodiagnostico->deleteData();
+            $deleted = $atencionDiagnostico->deleteData();
             // return response()->json(['data' => $deleted]);
             DB::connection('sigh')->commit();
             return response()->json(['data' => $deleted]);
@@ -77,12 +93,12 @@ class DiagnosticoTopicoController extends Controller
         }
     }
 
-    public function updateSubClasificacion(Request $request, DiagnosticoTopico $topicodiagnostico)
+    public function updateSubClasificacion(Request $request, AtencionDiagnostico $atencionDiagnostico)
     {
-        $topicodiagnostico->update([
+        $atencionDiagnostico->update([
             'IdSubclasificacionDx' => $request->IdSubClasificacionDx
         ]);
-        return new DiagnosticoTopicoResource($topicodiagnostico);
+        return new AtencionDiagnosticoResource($atencionDiagnostico);
     }
 
     public function buscarReceta(Request $request){

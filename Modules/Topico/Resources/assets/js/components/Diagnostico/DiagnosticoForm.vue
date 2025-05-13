@@ -86,8 +86,6 @@
             </v-card-actions>
         </v-card>
     </v-dialog>
-
-
 </template>
 
 <script>
@@ -121,7 +119,7 @@ export default {
 
 
             form: new Form({
-                IdTopicoDiagnostico: null,
+                IdAtencionDiagnostico: null,
                 IdAtencion: null,
                 IdDiagnostico: null,
                 IdClasificacionDx: null,
@@ -246,7 +244,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdTopicoDiagnostico}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdAtencionDiagnostico}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
