@@ -251,8 +251,17 @@ export default {
                 this.getData()
             }
         },
+        
 
-    }
+    },
+    watch: {
+        IdAtencion(newVal) {
+            if (newVal) {
+                this.getData();
+                
+            }
+        },
+    },
 }
 </script>
 <style>

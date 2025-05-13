@@ -228885,6 +228885,13 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         this.getData();
       }
     }
+  },
+  watch: {
+    IdAtencion: function IdAtencion(newVal) {
+      if (newVal) {
+        this.getData();
+      }
+    }
   }
 });
 
