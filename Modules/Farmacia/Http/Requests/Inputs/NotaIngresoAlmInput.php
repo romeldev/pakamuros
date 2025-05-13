@@ -28,8 +28,8 @@ class NotaIngresoAlmInput
         if ($method === 'POST') {
             // $allSaldos = SaldoDetallado::WhereIsInput($inputs['IdAlmacenDestino'], $prodIds,  $idTipoSalida)->lockForUpdate()->get();
             foreach ($detalles as $key => &$detalle) {
-                if (!isset($detalle['Lote'])) throw ValidationException::withMessages(['Detalles.Lote' => "Lote es requerido"]);
-                if (!isset($detalle['FechaVencimiento'])) throw  ValidationException::withMessages(['Detalles.FechaVencimiento' => "FechaVencimiento es requerido"]);
+                if (!isset($detalle['Lote'])) throw ValidationException::withMessages(["Detalles.$key.Lote" => "Lote es requerido"]);
+                if (!isset($detalle['FechaVencimiento'])) throw  ValidationException::withMessages(["Detalles.$key.FechaVencimiento" => "FechaVencimiento es requerido"]);
                 //find saldos
                 $saldos = SaldoDetallado::WhereIsInputLote($inputs['IdAlmacenDestino'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $detalle['IdTipoSalidaBienInsumo'])->Ordered()->lockForUpdate()->get();
                 $detalle['DBSaldos'] = $saldos;
