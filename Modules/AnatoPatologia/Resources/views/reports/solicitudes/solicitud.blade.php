@@ -43,7 +43,7 @@
 
     {{-- TITULO --}}
     <div class="text-center">
-        <h1>SOLICITUD DE EXAMEN ANATOPATOLÓGICO</h1>
+        <h1>SOLICITUD DE EXAMEN ANATOPATOMOLÓGICO</h1>
     </div>
 
     {{-- <br> --}}
