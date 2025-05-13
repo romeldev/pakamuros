@@ -141,7 +141,7 @@
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- GeneraFuaEnBuzon -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" sm="6" md="6">
                                                 <v-checkbox dense outlined
                                                     class="custom-checkbox"
                                                     label="FUA se genera en el buzón"
@@ -152,7 +152,7 @@
                                                     :readonly="readonly"
                                                 ></v-checkbox>
                                             </v-col>
-                                            <v-col cols="12">
+                                            <v-col cols="12" sm="6" md="6">
                                                 <v-checkbox dense outlined
                                                     class="custom-checkbox"
                                                     label="Ruptura de adscripción"
@@ -161,6 +161,18 @@
                                                     :error="form.errors.has('RupturaAdscripcion')"
                                                     :error-messages="form.errors.get('RupturaAdscripcion')"
                                                 ></v-checkbox>
+                                            </v-col>
+                                            <!-- Tiempo toleancia viegncia receta -->
+                                            <v-col cols="12" sm="6" md="6">
+                                                <v-text-field dense outlined
+                                                    label="Tolerancia Vigencia Receta"
+                                                    v-model="form.ToleranciaVigenciaReceta"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('ToleranciaVigenciaReceta')"
+                                                    :error-messages="form.errors.get('ToleranciaVigenciaReceta')"
+                                                    :readonly="readonly"
+                                                    suffix="Días"
+                                                ></v-text-field>
                                             </v-col>
                                         </v-row>
                                     </v-card-text>
