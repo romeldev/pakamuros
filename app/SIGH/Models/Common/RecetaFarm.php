@@ -92,9 +92,8 @@ class RecetaFarm extends Receta
     public function saveData($request)
     { 
         if (!$this->idReceta) {
-            $diasVigencia = parametro(356) ?? 0;
+
             $this->FechaReceta = now();
-            $this->fechaVigencia = $this->FechaReceta->copy()->addDays($diasVigencia)->format('Y-m-d');
             $this->idEstado = Receta::ESTADO_REGISTRO; // Registrado
             $this->IdPuntoCarga = $request->IdPuntoCarga;
             $this->idCuentaAtencion = $request->IdCuenta;
@@ -105,10 +104,10 @@ class RecetaFarm extends Receta
             $this->SecuenciaEstancia = $request->SecuenciaEstancia;
             $this->IdEvolucion = $request->IdEvolucion;
             $this->IdUsuarioCrea = userId();
-            //$this->RecetaInterna = $request->RecetaInterna ?? false;
+            $diasVigencia = $this->Servicio->VigenciaReceta ?? 1;// parametro(356) ?? 0;
+            $this->fechaVigencia = $this->FechaReceta->copy()->addDays($diasVigencia)->format('Y-m-d');
             
         } else {
-            //$this->RecetaInterna = $request->RecetaInterna ?? false;   
             // $this->detalles()->delete();
         }
         $this->IdTipoRecetaAtencion = $request->IdTipoRecetaAtencion;

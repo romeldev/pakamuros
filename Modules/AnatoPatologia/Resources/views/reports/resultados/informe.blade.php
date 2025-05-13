@@ -106,13 +106,13 @@
         <tr>
             <td colspan="1" height="20px" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>EDAD:</b>&nbsp;{{ $edadTexto }}</td>
             <td colspan="1" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>SEXO:</b>&nbsp;{{ $paciente->sexo->Descripcion }}</td>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>N° HISTORIA CLÍNICA:</b>&nbsp;{{ $paciente->NumeroHistoria }}</td>
+            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>N° H. CLÍNICA:</b>&nbsp;{{ $paciente->NumeroHistoria }}</td>
             <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>{{ strtoupper($tipoSeguro) }}:</b>&nbsp;{{ $codSeguro ?: 'S/N' }}</td>
         </tr>
         @if ($consultorio != 324)
             <tr>
                 <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
-                    &nbsp;<b>MÉDICO SOLICITANTE:</b>&nbsp;{{ $usuarioSolicitante }}
+                    &nbsp;<b>P. DE LA SALUD SOLICITANTE:</b>&nbsp;{{ $usuarioSolicitante }}
                 </td>
                 <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
                     &nbsp;<b>FECHA DE RECEPCIÓN:</b>&nbsp;{{ $fechaFormateada }}
@@ -120,7 +120,7 @@
             </tr>
             <tr>
                 <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
-                    &nbsp;<b>MÉDICO EMITE INFORME:</b>&nbsp;{{ $usuarioInforme }}
+                    &nbsp;<b>P. DE LA SALUD EMITE INFORME:</b>&nbsp;{{ $usuarioInforme }}
                 </td>
                 <td colspan="2" style="vertical-align: middle; border: 1px solid black;">
                     &nbsp;<b>PROCEDENCIA:</b>&nbsp;{{ $servActual }}
@@ -276,7 +276,7 @@
                 </tr>
                 @if ($informe->informeCervico->Negativo == 1)
                 <tr>
-                    <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #f0f0f0" height="30px">
+                    <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; background-color: #ffffff" height="30px">
                         &nbsp;<b>NEGATIVO PARA LESIÓN INTRAEPITELEAL O MALIGNIDAD:
                             <span style="font-size: 16px;" class="{{ $informe->informeCervico->Negativo == 1 ? 'text-success' : 'text-danger' }}">
                                 {{ $informe->informeCervico->Negativo == 1 ? '[✔]' : '[✖]' }}
@@ -316,7 +316,7 @@
                                 @if ($informe->informeCervico->detalleOrganismos->count() > 0)
                                     ORGANISMOS
                                 @else
-                                    CAMBIOS CELULARES
+                                    CAMBIOS CELULARES REACTIVOS ASOCIADOS CON:
                                 @endif
                             </th>
                         @endif
@@ -334,15 +334,15 @@
                         <tr>
                             @if ($showBothColumns)
                                 {{-- Caso 1: Ambos tienen datos --}}
-                                <td height="20px" style="width: 50%; vertical-align: middle; text-align: center; border: 1px solid black;">
+                                <td height="20px" style="width: 50%; vertical-align: middle; text-align: left; border: 1px solid black;">
                                     {{ $informe->informeCervico->detalleOrganismos[$i]->organismos->Descripcion ?? '' }}
                                 </td>
-                                <td height="20px" style="width: 50%; vertical-align: middle; text-align: center; border: 1px solid black;">
+                                <td height="20px" style="width: 50%; vertical-align: middle; text-align: left; border: 1px solid black;">
                                     {{ $informe->informeCervico->detallesCambiosCel[$i]->cambiosCelulares->Descripcion ?? '' }}
                                 </td>
                             @else
                                 {{-- Caso 2 o 3: Solo una columna --}}
-                                <td height="20px" colspan="2" style="vertical-align: middle; width: 100%; text-align: center; border: 1px solid black;">
+                                <td height="20px" colspan="2" style="vertical-align: middle; width: 100%; text-align: left; border: 1px solid black;">
                                     @if ($informe->informeCervico->detalleOrganismos->count() > 0)
                                         {{ $informe->informeCervico->detalleOrganismos[$i]->organismos->Descripcion ?? '' }}
                                     @else

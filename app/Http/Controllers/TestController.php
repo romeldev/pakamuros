@@ -8,13 +8,26 @@ class TestController extends Controller
 {
     public function index()
     {
+        $fua = new Fua();
+
+        $fuaError = FuaError::where([
+            'IdFua' => $fua->IdFua,
+            'IdPackage' => $fua->IdPaqueteActual,
+        ])->first();
+
+        dd($fuaError);
+
+        $fua = new Fua();
+
+        dd($fua->fuaError);
+
         $fua = Fua::find('252743');
         // $fua = Fua::find('252649');
 
         $fuaError = FuaError::where([
             'IdFua' => $fua->IdFua,
             'IdPackage' => $fua->IdPaqueteActual,
-        ])->get();
+        ])->first();
 
 
         dd($fuaError->toArray(), $fua->fuaError->toArray());

@@ -205,10 +205,20 @@ class FuaShowResource extends JsonResource
 
     private function getFuaError()
     {
-        $error = $this->FuaError;
-        if($error->IdFuaError) {
+        $error = FuaError::where([
+            'IdFua' => $this->IdFua,
+            'IdPackage' => $this->IdPaqueteActual,
+        ])->first();
+
+
+        if($error) {
             return $error->Observations;
         }
+
+        // $error = $this->FuaError;
+        // if($error->IdFuaError) {
+        //     return $error->Observations;
+        // }
 
         return null;
     }

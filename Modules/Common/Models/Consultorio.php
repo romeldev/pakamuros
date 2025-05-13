@@ -55,6 +55,7 @@ class Consultorio  extends ModelSIGH
         'IdsFarmacia',
         'RupturaAdscripcion',
         'GeneraRecetaDU',
+        'TopicoAmbulatorio',
 
         'GeneraOrdenTerapia',
     ];
@@ -91,6 +92,7 @@ class Consultorio  extends ModelSIGH
         'HisProgramas' => 'boolean',
         'RupturaAdscripcion' => 'boolean',
         'GeneraRecetaDU' => 'boolean',
+        'TopicoAmbulatorio' => 'boolean',
 
         'GeneraOrdenTerapia' => 'boolean',
     ];
@@ -173,8 +175,10 @@ class Consultorio  extends ModelSIGH
         $this->IdsFarmacia = $this->getFarmacias($request->Farmacias);
         $this->RupturaAdscripcion = $request->RupturaAdscripcion;
         $this->GeneraRecetaDU = $request->GeneraRecetaDU;
+        $this->TopicoAmbulatorio = $request->TopicoAmbulatorio;
 
         $this->GeneraOrdenTerapia = $request->GeneraOrdenTerapia;
+        $this->VigenciaReceta = $request->VigenciaReceta ?? 1;
         $this->save();
 
         $this->saveServicios($request);
