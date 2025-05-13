@@ -355,7 +355,7 @@ class NotaIngresoStoreRequest extends FormRequest
             if (isset($detalle['RegistroSanitario']) && $detalle['RegistroSanitario'] != "SINREG") {
                 $regSan = RegistroSanitario::firstWhere('RegistroSanitario', $detalle['RegistroSanitario']);
                 if (empty($regSan)) {
-                    $validator->errors()->add("Detalles.$key.RegistroSanitario", 'R.S. no valido');
+                    $validator->errors()->add("Detalles.$key.RegistroSanitario", "R.S. no valido, pude usar 'SINREG'");
                 } else if ($regSan->Vencido) {
                     $validator->errors()->add("Detalles.$key.RegistroSanitario", "R.S. vencio {$regSan->FechaVencimiento->format('d-m-Y')}");
                 }
