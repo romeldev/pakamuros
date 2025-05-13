@@ -443,18 +443,17 @@
                                                     :readonly="readonly"
                                                 ></v-checkbox>
                                             </v-col>
-                                            
-                                            
-
-
-
-
-
-
-
-
-
-
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Tópico Ambulatorio"
+                                                    v-model="form.TopicoAmbulatorio"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('TopicoAmbulatorio')"
+                                                    :error-messages="form.errors.get('TopicoAmbulatorio')"
+                                                    :readonly="readonly"
+                                                ></v-checkbox>
+                                            </v-col>
                                             <v-col cols="12" class="py-0">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
@@ -572,6 +571,7 @@ export default {
                 GeneraFuaEnBuzon: false,
                 GeneraOrden: false,
                 HisProgramas: false,
+                TopicoAmbulatorio: false,
                 Farmacias: [],
                 GeneraRecetaDU: false,
             }),

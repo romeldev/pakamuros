@@ -129,6 +129,11 @@ class NotaIngreso extends ModelSIGH
         return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago', 'IdComprobantePago')->withDefault();
     }
 
+    public function proveedor()
+    {
+        return $this->belongsTo(Proveedor::class, 'idProveedor', 'idProveedor')->withDefault();
+    }
+
     public function getDocumentoOrigenIdAttribute()
     {
         return $this->OrigenIdTipo;
@@ -200,6 +205,7 @@ class NotaIngreso extends ModelSIGH
             $proveedor = Proveedor::where('Ruc', $request['RUC'])->first();
             $request['IdProveedor'] = $proveedor->IdProveedor;
         }
+        DD($request['IdProveedor']);
         $notaIngreso = new NotaIngreso();
         $notaIngreso = $notaIngreso->saveData($request);
 

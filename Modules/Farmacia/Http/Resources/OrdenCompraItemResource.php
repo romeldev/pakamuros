@@ -65,7 +65,8 @@ class OrdenCompraItemResource extends JsonResource
 
     private function extraerDatos($texto)
     {
-        $pattern = '/(?:L|LOTE)\s*:\s*([A-Z0-9]+)[\s\-]+(?:FV|FVC|F\/V)\s*:\s*((?:\d{2}\/\d{4})|(?:\d{2}\/\d{2}\/\d{4}))[\s\-]+(?:RS|R\.S|R\/S)\s*:\s*([A-Z0-9]+)/i';
+        // $pattern = '/(?:L|LOTE|L\.T|L\.T\.)\s*:\s*([A-Z0-9]+)[\s\-]+(?:FV|FVC|F\/V|F\.V|F\.V\.)\s*:\s*((?:\d{2}\/\d{4})|(?:\d{2}\/\d{2}\/\d{4}))[\s\-]+(?:RS|R\.S|R\.S\.|R\/S)\s*:\s*([A-Z0-9]+)/i';
+        $pattern = '/(?:LOTE|L\.T|L\.T\.|L)\.?\s*:?\s*([A-Z0-9\.]+)[\s\-]+(?:FV|FVC|F\/V|F\.V|F\.V\.)\.?\s*:?\s*((?:\d{2}[\/\.]\d{4})|(?:\d{2}[\/\.]\d{2}[\/\.]\d{4}))[\s\-]+(?:RS|R\.S|R\.S\.|R\/S)\.?\s*:?\s*([A-Z0-9\.]+)/i';
         preg_match_all($pattern, $texto, $matches, PREG_SET_ORDER);
 
         $resultados = [];
