@@ -56,6 +56,7 @@ class ConsultorioRequest extends FormRequest
             'TopicoAmbulatorio' => 'required|boolean',
             
             'GeneraOrdenTerapia' => 'nullable|boolean',
+            'VigenciaReceta' => 'nullable|integer'
         ];
 
         if($this->IdTipoEdad) {
