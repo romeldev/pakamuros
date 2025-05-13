@@ -202,7 +202,7 @@ class NotaIngreso extends ModelSIGH
         /************** Graba nuevo proveedor ***************/
         if (trim($request['RUC']) != "") {
             //register provider if not exists
-            $proveedor = Proveedor::where('Ruc', $request['RUC'])->first();
+            $proveedor = Proveedor::firstWhere('Ruc', $request['RUC']);
             $request['IdProveedor'] = $proveedor->idProveedor;
         }
         $notaIngreso = new NotaIngreso();
