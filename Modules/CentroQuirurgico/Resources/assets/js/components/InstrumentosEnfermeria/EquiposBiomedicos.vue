@@ -33,7 +33,7 @@ export default {
     props: {
         title: {
             type: String,
-            default: 'IIII. EQUIPOS BIOMEDICOS'
+            default: 'IV. EQUIPOS BIOMEDICOS'
         },
         atencion: { type: Object, default: () => { } },
         IdAtencion: { type: Number },

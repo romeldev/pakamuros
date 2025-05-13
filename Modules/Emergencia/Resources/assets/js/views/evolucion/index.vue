@@ -146,6 +146,8 @@ export default {
                 { title: 'Indicaciones', name: 'prescripcion', icon: 'mdi-prescription' },
                 { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },  
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
+                { title: 'Escalas', name: 'escalas', icon: 'mdi-ruler' },
+
             ],
             IdServicioHospi: 3,
             IdEvolucion: null,
