@@ -27,6 +27,10 @@
             </v-card-title>
             <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
+                <FuaError
+                    :errors="form.Error?.errores || []"
+                    class="mb-5"
+                />
                 <v-row>
                     <!-- <v-col cols="12" md="4"> -->
                     <v-col cols="12">
@@ -280,6 +284,7 @@ import FuaServiciosPreventivos from './FuaServiciosPreventivos.vue'
 import FuaSmis from './FuaSmis.vue'
 import FuaObservaciones from './FuaObservaciones.vue'
 import FuaObservacion from './FuaObservacion.vue'
+import FuaError from './FuaError.vue'
 
 export default {
     components: {
@@ -293,6 +298,7 @@ export default {
         FuaSmis,
         FuaObservaciones,
         FuaObservacion,
+        FuaError,
     },
 
     data() {
@@ -421,6 +427,8 @@ export default {
                 FuaVinculado: null,
                 IdResponsableFinal: null,
                 ServiciosAdicionales: [],
+
+                Error: null, // errores devueltos por el soasis
             }),
 
             meta: {
@@ -454,6 +462,7 @@ export default {
             codigosPrestacionalesPreventivos: [],
 
             auditMode: false,
+
         }
     },
 
