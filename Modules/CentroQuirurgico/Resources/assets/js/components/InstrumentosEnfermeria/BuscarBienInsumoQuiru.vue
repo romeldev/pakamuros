@@ -17,7 +17,7 @@
                 </v-card-title>
                 <v-col cols="12" class="mb-n4">
                     <v-data-table dense :headers="headers" :items="items" :loading="loading" @click:row="onSelect"
-                        disable-sort disable-filter disable-pagination hide-default-footer hide-default-header="false"
+                        disable-sort disable-filter disable-pagination hide-default-footer :hide-default-header="false"
                         fixed-header height="300px" show-expand single-expand class=" elevation-2 rounded"
                         :expanded.sync="expanded">
                         <template v-slot:[`item.SaldoCantidad`]="{ item }">
@@ -158,8 +158,9 @@ export default {
                     ...this.form.data(),
                     page: this.page,
                 };
-                //console.log(" Parámetros enviados:", params);
                 const { data } = await this.form.get(`${this.apiResource}`, { params });
+                console.log("📦 Respuesta de getData:", data); // <-- Aquí ves todo el resultado
+
                 this.items = data.data;
                 this.pageCount = data.meta.last_page;
             } catch (error) {

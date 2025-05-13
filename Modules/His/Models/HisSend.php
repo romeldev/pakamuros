@@ -166,75 +166,17 @@ class HisSend extends HisAtencion
 
         return $actividades->toArray();
     }
-    /*
-    public function itemCita2(){
-        $dx =  $this->Diagnosticos->map(function($dx){
-            $labs = [];
-            if($dx->IdHisLab){
-                array_push($labs, [
-                    "codigo" => (string) $dx->HisLab->Codigo,
-                    "valor"  => $dx->HisLab->Valor
-                ]) ;
-            }
-            if($dx->IdHisLab2){
-                array_push($labs, [
-                    "codigo" => (string) $dx->HisLab2->Codigo,
-                    "valor"  => $dx->HisLab2->Valor
-                ]) ;
-            }
-            if($dx->IdHisLab3){
-                array_push($labs, [
-                    "codigo" => (string) $dx->HisLab3->Codigo,
-                    "valor"  => $dx->HisLab3->Valor
-                ]) ;
-            }
-            return [
-                "tipoDiagnostico" => $dx->TipoDx,
-                "tipoItem" => $dx->TipoItem,
-                "codigoItem" => $dx->Codigo,
-                "labs" => $labs,  
-            ];
-        });
-
-        $cp =  $this->Procedimientos->map(function($cp){
-            $labs = [];
-            if($cp->IdHisLab){
-                array_push($labs, [
-                    "codigo" => (string) $cp->HisLab->Codigo,
-                    "valor"  => $cp->HisLab->Valor
-                ]) ;
-            }
-            if($cp->IdHisLab2){
-                array_push($labs, [
-                    "codigo" => (string) $cp->HisLab2->Codigo,
-                    "valor"  => $cp->HisLab2->Valor
-                ]) ;
-            }
-            if($cp->IdHisLab3){
-                array_push($labs, [
-                    "codigo" => (string)$cp->HisLab3->Codigo,
-                    "valor"  => $cp->HisLab3->Valor
-                ]) ;
-            }
-            return [
-                "tipoDiagnostico" => $cp->TipoDx,
-                "tipoItem" => $cp->TipoItem,
-                "codigoItem" => $cp->Codigo,
-                "labs" => $labs,
-            ];
-        });
-
-        return array_merge($dx->toArray(),$cp->toArray());
-    }*/
 
     public function saveResponse($response, $trama, $action){
 
-        if($response['codigo'] == '0000' && $response['estado']=='2' && $response['idCita'] /*&& $response['mensaje'] == ''*/ ){ // estado 2 => migrado
+        $data = $response['res']['data'][0] ?? null;
+        $citaMinsa = $data['idCita'] ?? null;
+        if($response['success'] /*&& $response['data']['estado']=='2'*/ && $citaMinsa ){ // estado 2 => migrado
 
             HisRespuesta::create([
                 'IdHis' => $this->Id,
                 'Trama' => json_encode($trama),
-                'Respuesta' => json_encode($response),
+                'Respuesta' => json_encode($response['res']),
                 'Accion' => $action,
                 'IdEmpleado' => userId(),
                 'Fecha' => now(),
@@ -244,7 +186,7 @@ class HisSend extends HisAtencion
                 $this->IdCitaMinsa = null;
                 $this->IdEstado = HisEstado::CERRADO;
             }else{
-                $this->IdCitaMinsa = $response['idCita'];
+                $this->IdCitaMinsa = $citaMinsa;
                 $this->IdEstado = HisEstado::ENVIADO;
             }
             $this->save();

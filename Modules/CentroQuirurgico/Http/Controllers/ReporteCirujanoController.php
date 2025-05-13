@@ -20,11 +20,11 @@ use Modules\CentroQuirurgico\Http\Resources\ProgramacionCirujanoResource;
 class ReporteCirujanoController extends Controller
 {
 
-  
+
     public function index(Request $request)
     {
-         $cirujanos  = ReporteCirujano::where('IdProgramacion',$request->IdProgramacion)->get();
-         return response()->json([
+        $cirujanos  = ReporteCirujano::where('IdProgramacion', $request->IdProgramacion)->get();
+        return response()->json([
             'data' => [
                 'Cirujano' => ReporteCirujanoResource::collection($cirujanos)
             ]
@@ -72,19 +72,28 @@ class ReporteCirujanoController extends Controller
         return new ReporteCirujanoResource($reporteCirujano);
     }
 
-    public function destroy(ReporteCirujano $ReporteCirujano)
+    public function destroy(ReporteCirujano $reporteCirujano)
     {
-        DB::beginTransaction();
+        DB::connection()->beginTransaction();
         try {
-            $deleted = $reporteCirujano->deleteData();
-            // return response()->json(['deleted' => $deleted]);
-            DB::commit();
+            // Eliminar relaciones hijas primero
+            $reporteCirujano->ReporteCirujanoDiagnosticos()->delete();
+            $reporteCirujano->ReporteCirujanoProcedimientos()->delete();
+            $reporteCirujano->ReporteCirujanoDrenajes()->delete();
+            $reporteCirujano->CirujanoProfesionales()->delete();
+
+            // Luego eliminar el reporte principal
+            $deleted = $reporteCirujano->delete();
+
+            DB::connection()->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
+
+
 
     // public function report(Request $request, ReporteCirujano $reporteCirujano)
     // {
@@ -100,8 +109,15 @@ class ReporteCirujanoController extends Controller
     // }
     public function report(Request $request, ReporteCirujano $reporteCirujano)
     {
-        $reporteCirujano->load('reporteCirujanoDrenajes','cirujanos', 'anestesiologos', 'enfermeras', 'tecnicos');
-       // dd($reporteCirujano->reporteCirujanoDrenajes);
+        $reporteCirujano->load(
+            'reporteCirujanoDrenajes',
+            'cirujanos',
+            'anestesiologos',
+            'enfermeras',
+            'tecnicos',
+            'programacion.reporteAnestesiologo.anestesiologos',
+        );
+        // dd($reporteCirujano->reporteCirujanoDrenajes);
         $view = view('centroquirurgico::reports.reporte-cirujano', compact('reporteCirujano'))->render();
         if ($request->format == 'html') return $view;
 
@@ -110,7 +126,7 @@ class ReporteCirujanoController extends Controller
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
         $pdf->setOption('margin-bottom', '30mm');
-        $pdf->setOption('footer-left', $reporteCirujano->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        // $pdf->setOption('footer-left', $reporteCirujano->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
 
         $pdf->loadHTML($view);
@@ -138,7 +154,7 @@ class ReporteCirujanoController extends Controller
     public function documento(ReporteCirujano $reporteCirujano)
     {
         $doc = $reporteCirujano->documento;
-        $contentB64 = $doc->Firmado?? $doc->Original;
+        $contentB64 = $doc->Firmado ?? $doc->Original;
         $contents = base64_decode($contentB64);
         return response($contents)
             ->header('Content-Type', 'application/pdf')
@@ -167,14 +183,14 @@ class ReporteCirujanoController extends Controller
             if (!$reporteCirujano) {
                 return response()->json(['error' => 'Reporte de cirujano no encontrado'], 404);
             }
-                if ($request->has('Cirujanos') && !empty($request->Cirujanos)) {
+            if ($request->has('Cirujanos') && !empty($request->Cirujanos)) {
                 $cirujanos = $request->Cirujanos; // Un array de cirujanos
                 $detallesCirujanos = collect($cirujanos)->mapWithKeys(function ($row) {
                     if (isset($row['IdEmpleado']) && isset($row['Rol'])) {
                         return [
                             $row['IdEmpleado'] => [
-                                'Tipo' => CirujanoProfesional::TIPO_CIRUJANO, 
-                                'Rol' => $row['Rol'], 
+                                'Tipo' => CirujanoProfesional::TIPO_CIRUJANO,
+                                'Rol' => $row['Rol'],
                             ]
                         ];
                     }
@@ -188,8 +204,8 @@ class ReporteCirujanoController extends Controller
                     if (isset($row['IdEmpleado']) && isset($row['Rol'])) {
                         return [
                             $row['IdEmpleado'] => [
-                                'Tipo' => EnfermeraProfesional::TIPO_ENFERMERA, 
-                                'Rol' => $row['Rol'], 
+                                'Tipo' => EnfermeraProfesional::TIPO_ENFERMERA,
+                                'Rol' => $row['Rol'],
                             ]
                         ];
                     }
@@ -204,8 +220,8 @@ class ReporteCirujanoController extends Controller
                     if (isset($row['IdEmpleado']) && isset($row['Rol'])) {
                         return [
                             $row['IdEmpleado'] => [
-                                'Tipo' => TecnicoProfesional::TIPO_TECNICO, 
-                                'Rol' => $row['Rol'], 
+                                'Tipo' => TecnicoProfesional::TIPO_TECNICO,
+                                'Rol' => $row['Rol'],
                             ]
                         ];
                     }
@@ -235,9 +251,9 @@ class ReporteCirujanoController extends Controller
             $reporteCirujano->IdTipoRecuentoGasa = $request->IdTipoRecuentoGasa;
             $reporteCirujano->RecuentoGasasObservacion = $request->RecuentoGasasObservacion;
             $reporteCirujano->Observaciones = $request->Observaciones;
-            $reporteCirujano->TieneMuestraQuirurgica = $request->TieneMuestraQuirurgica;    
+            $reporteCirujano->TieneMuestraQuirurgica = $request->TieneMuestraQuirurgica;
             $reporteCirujano->save();
-    
+
             DB::commit();
             return response()->json($reporteCirujano, 200);
         } catch (\Exception $e) {
@@ -247,5 +263,4 @@ class ReporteCirujanoController extends Controller
             ], 500);
         }
     }
-    
 }

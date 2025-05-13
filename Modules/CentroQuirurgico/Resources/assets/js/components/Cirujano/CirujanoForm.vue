@@ -31,7 +31,7 @@
                         </span>
                     </v-col>
                     <v-col cols="12">
-                        <strong>Anestesologo(a) de turno:</strong>
+                        <strong>Cirujano(a) de turno:</strong>
                         <span class="patient-text">
                             {{ empleado }}{{ idReporteAnestesiologo}}
 
@@ -52,7 +52,7 @@
                                     <span class="patient-text">{{ paciente }}</span>
                                 </v-col>
                                 <v-col cols="12" class="d-flex align-center">
-                                    <strong class="mr-2">Anestesiologo(a) de turno:</strong>
+                                    <strong class="mr-2">Cirujano(a) de turno:</strong>
                                     <span class="patient-text">{{ this.form.IdResponsablee }} </span>
                                 </v-col>
                                 <v-col cols="12">
@@ -317,9 +317,10 @@ export default {
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
             }
             else {
-              //  this.title = 'NOTA DE INGRESO - ' 
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
+                this.form.IdReporteCirujano = item.IdReporteCirujano;
+
                // console.log("fecha", this.convertirFecha(item.FechaApertura))
             }
         },
@@ -402,22 +403,18 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdNota}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReporteCirujano}`
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Signos Vitales Registrados!')
+                    this.$toast('success', 'Reporte Registrados!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Signos Vitales Actualizados!')
+                    this.$toast('success', 'Reporte Actualizados!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'delete'){
-                    await axios.get(`/cqx/eliminar-nota/${this.idnota}`)
-                            .then(response => {
-                                this.$toast('success', response.data.message)
-                                this.$emit('submited', { action: this.action, item: response.data, index: this.index })
-                            })
-                        this.close()
+                    this.$toast('info', 'Registro Eliminados!')
+                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
                 }
 
                 this.$emit('submited', { item: data.data })
@@ -493,7 +490,7 @@ export default {
                 this.saving = true
                 const { data } = await this.form.post(`${this.apiResource}`)
                 this.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data)
-                this.$toast('success', 'Reporte Cirujano guardado correctamente');
+                this.$toast('success', 'Reporte Cirujano registrado correctamente');
                 this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 this.close(); // Llama a la función close() para cerrar el formulario/modal
 

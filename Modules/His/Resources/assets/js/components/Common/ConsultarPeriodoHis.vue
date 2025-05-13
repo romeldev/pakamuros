@@ -39,13 +39,12 @@
                     </v-col>
                     <v-col>
                         <v-alert
-                        
-                        v-if="message.Descripcion"
-                        outlined
-                        :type="message.Tipo"
-                        text
+                            v-if="message.Descripcion"
+                            outlined
+                            :type="message.Tipo"
+                            text
                         >
-                       {{ message.Descripcion }}
+                            {{ message.Descripcion }}
                         </v-alert>
                     </v-col>
                 </v-row>
@@ -100,12 +99,12 @@ export default {
                 }
                 const {data} = await this.form.get(`${this.apiResource}`, {params})
                 
-                if (data.message == '1') {
-                    this.message.Descripcion = 'Peridodo Habilitado'
+                if (data.success) {
+                    this.message.Descripcion = data.message
                     this.message.Tipo = 'success'
                 }
-                else if(data.message == '0'){
-                    this.message.Descripcion = 'Periodo no se encuentra habilitado'
+                else{
+                    this.message.Descripcion = data.message
                     this.message.Tipo = 'warning'
                 }
                 

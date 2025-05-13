@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" max-width="50rem" persistent>
+    <v-dialog v-model="dialog" max-width="100rem" persistent>
         <v-card>
             <v-card-title class="justify-center warning-text">DETALLES DE ORDEN DE COMPRA</v-card-title>
             <v-card-title class="justify-center warning-text">
@@ -17,6 +17,8 @@
                             <th>Solicitado</th>
                             <th>Recibido</th>
                             <th>PrecioUnit</th>
+                            <th></th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -38,6 +40,18 @@
                             <td :class="color">
                                 {{ row.PrecUnitMoneda }}
                             </td>
+                            <td>
+                                <v-btn icon @click="$refs.json.open(row.MovAlmacenDetalle.Especificaciones)" color="primary">
+                                    <v-icon color="primary">mdi-information-variant-circle-outline</v-icon>
+                                </v-btn>
+                            </td>
+                            <td :class="color">
+                                <ul>
+                                    <li v-for="(part, idz) in row.MovAlmacenDetalle.Parts" :key="idz">
+                                        {{ part }}
+                                    </li>
+                                </ul>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -47,6 +61,7 @@
                 <v-spacer></v-spacer>
                 <v-btn elevation="0" label small color="primary" @click="close(true)">CARGAR</v-btn>
             </v-card-actions>
+            <JsonMsgDialog ref="json" title="DETALLE DE REGISTRO SANITARIO" />
         </v-card>
     </v-dialog>
 </template>

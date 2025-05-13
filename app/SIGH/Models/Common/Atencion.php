@@ -67,6 +67,8 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
+use Modules\Topico\Models\DiagnosticoTopico;
+use Modules\Topico\Models\MotivoTopico;
 
 class Atencion extends ModelSIGH
 {
@@ -279,27 +281,36 @@ class Atencion extends ModelSIGH
     }
 
 
+    // public static function obtenerAtencionPreviaConProgramacion($idAtencionActual)
+    // {
+    //     return self::from('SIGH.dbo.Atenciones as a1')
+    //         ->join('SIGH.dbo.Atenciones as a2', 'a1.IdPaciente', '=', 'a2.IdPaciente')
+    //         ->where('a2.IdAtencion', $idAtencionActual)
+    //         ->whereIn('a1.IdTipoServicio', [1, 2])
+    //         ->whereColumn('a1.FechaIngreso', '<=', 'a2.FechaIngreso')
+    //        // ->whereRaw('DATEDIFF(HOUR, a1.FechaIngreso, a2.FechaIngreso) <= 12')
+    //         // ->whereExists(function ($query) {
+    //         //     $query->selectRaw(1)
+    //         //         ->from('cqx_programaciones as p')
+    //         //         ->whereColumn('p.IdAtencion', 'a1.IdAtencion');
+    //         // })
+    //         ->orderByDesc('a1.FechaIngreso')
+    //         ->select('a1.*')
+    //         ->first();
+    // }
     public static function obtenerAtencionPreviaConProgramacion($idAtencionActual)
     {
         return self::from('SIGH.dbo.Atenciones as a1')
             ->join('SIGH.dbo.Atenciones as a2', 'a1.IdPaciente', '=', 'a2.IdPaciente')
+            ->leftJoin('SISJAEN.dbo.cqx_programaciones as p', 'a1.IdAtencion', '=', 'p.IdAtencion')
             ->where('a2.IdAtencion', $idAtencionActual)
             ->whereIn('a1.IdTipoServicio', [1, 2])
             ->whereColumn('a1.FechaIngreso', '<=', 'a2.FechaIngreso')
-           // ->whereRaw('DATEDIFF(HOUR, a1.FechaIngreso, a2.FechaIngreso) <= 12')
-            // ->whereExists(function ($query) {
-            //     $query->selectRaw(1)
-            //         ->from('cqx_programaciones as p')
-            //         ->whereColumn('p.IdAtencion', 'a1.IdAtencion');
-            // })
+            ->orderByRaw('CASE WHEN p.IdProgramacion IS NOT NULL THEN 1 ELSE 0 END DESC')
             ->orderByDesc('a1.FechaIngreso')
             ->select('a1.*')
             ->first();
     }
-    
-    
- 
-
 
     public function getIdEstadoAttribute()
     {
@@ -369,6 +380,11 @@ class Atencion extends ModelSIGH
     public function escalas()
     {
         return $this->hasMany(EscalaAtencion::class, 'IdAtencion');
+    }
+
+    public function topicoMotivo()
+    {
+        return $this->hasOne(MotivoTopico::class, 'IdAtencion');
     }
 
     public function getIdCuentaAttribute()
@@ -650,6 +666,10 @@ class Atencion extends ModelSIGH
     public function atencionDiagnosticos(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
+    }
+    public function atencionDiagnosticosTopico(): HasMany
+    {
+        return $this->hasMany(DiagnosticoTopico::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function admisionDiagnosticos(): HasMany

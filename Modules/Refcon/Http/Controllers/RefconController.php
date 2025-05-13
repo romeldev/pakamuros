@@ -18,6 +18,8 @@ use Illuminate\Support\Facades\Validator;
 use Modules\Common\Models\Empleado;
 use Modules\Refcon\Http\Resources\BuscarResponsableResource;
 use Modules\Refcon\Http\Resources\ConsultaReferenciaResource;
+use Modules\Refcon\Services\RefconService;
+use Modules\Refcon\Services\RefconServiceImpl;
 
 class RefconController extends Controller
 {
@@ -113,14 +115,16 @@ class RefconController extends Controller
 
     public function consultaReferencia(Request $request)
     {
-        $servicioRefcon = new ServicioRefcon();
+        //$servicioRefcon = new ServicioRefcon();
+        $serviceRefconImpl = new RefconServiceImpl();
         
         if($request->TipoConsulta==='consultaReferenciaPaciente') {
-
-            $res = $servicioRefcon->consultaReferenciaPaciente(
+            $res = $serviceRefconImpl->consultaReferencia(
                 $request->CodigoEstab,
                 $request->IdTipoDocumento,
                 $request->NumeroDocumento,
+                $request->pagina,
+                $request->limite
             );
 
             if($res['success']){
@@ -140,7 +144,7 @@ class RefconController extends Controller
             return response()->json($res);
         }
 
-        if($request->TipoConsulta==='consultaReferencia') {
+        /*if($request->TipoConsulta==='consultaReferencia') {
 
             dd('aki');
             
@@ -156,6 +160,6 @@ class RefconController extends Controller
                 $res['data'] = ConsultaReferenciaResource::collection($data);
             }
             return response()->json($res);
-        }
+        }*/
     }
 }

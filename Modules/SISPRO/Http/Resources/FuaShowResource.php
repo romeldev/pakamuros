@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\SIS\Models\FuaError;
 use Modules\SISPRO\Models\FuaObservacion;
 
 class FuaShowResource extends JsonResource
@@ -63,14 +64,17 @@ class FuaShowResource extends JsonResource
             'FechaParto' => $this->FechaParto,
             'FechaNacimiento' => $this->FechaNacimiento,
             'FechaFallecimiento' => $this->FechaFallecimiento,
+
+            // afiliacion
+            'IdSiasis' => $this->IdSiasis,
             'AfiliacionDisa' => $this->AfiliacionDisa,
             'AfiliacionTipoFormato' => $this->AfiliacionTipoFormato,
             'AfiliacionNroFormato' => $this->AfiliacionNroFormato,
-            'IdSiasis' => $this->IdSiasis,
-
             'AfiliacionCodigo' => $this->AfiliacionCodigo,
             'AfiliacionNroIntegrante' => $this->AfiliacionNroIntegrante,
             'AfiliacionIdPlan' => $this->AfiliacionIdPlan,
+            'AfiliacionGrupoPob' => $this->AfiliacionGrupoPob,
+
             'IdDistritoDomicilio' => $this->IdDistritoDomicilio,
 
             // Datos de la atencion
@@ -192,7 +196,31 @@ class FuaShowResource extends JsonResource
             'ServiciosAdicionales' => $this->FuaServiciosAdicionales->map(function($detalle) {
                 return $detalle->Codigo;
             }),
+
+
+            'Error' => $this->getFuaError(),
         ];
+    }
+
+
+    private function getFuaError()
+    {
+        $error = FuaError::where([
+            'IdFua' => $this->IdFua,
+            'IdPackage' => $this->IdPaqueteActual,
+        ])->first();
+
+
+        if($error) {
+            return $error->Observations;
+        }
+
+        // $error = $this->FuaError;
+        // if($error->IdFuaError) {
+        //     return $error->Observations;
+        // }
+
+        return null;
     }
 
     public function buidlSmiVariables($items)

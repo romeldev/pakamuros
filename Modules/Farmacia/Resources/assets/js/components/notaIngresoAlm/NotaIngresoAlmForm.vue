@@ -277,7 +277,7 @@
                                 <template #append v-if="item.FindRegSanitario">
                                     <v-btn icon @click="item.FindRegSanitario ? $refs.json.open(item.Payload) : null"
                                         color="primary">
-                                        <v-icon color="primary">mdi-magnify</v-icon>
+                                        <v-icon color="primary">mdi-information-variant-circle-outline</v-icon>
                                     </v-btn>
                                 </template>
                             </v-text-field>
@@ -701,7 +701,7 @@ export default {
                     let Cantidad = item.Cantidad - item.CantidadDevuelta;
                     if (Cantidad <= 0) continue;
                     let Total = Cantidad * item.Precio;
-                    Total = parseFloat(Total).toFixed(2);
+                    Total = parseFloat(Total).toFixed(4);
                     let CantidadMax = Cantidad;
                     let DocumentoNumero = venta.DocumentoNumero;
                     let FechaDocumento = venta.FechaDocumento;
@@ -828,7 +828,7 @@ export default {
                 item.Cantidad = item.CantidadMax;
             }
             let total = item.Cantidad * item.Precio;
-            item.Total = parseFloat(total).toFixed(2);
+            item.Total = parseFloat(total).toFixed(4);
             this.calcTotal();
         },
 
@@ -837,7 +837,7 @@ export default {
             this.form.Detalles.forEach(x => {
                 total += parseFloat(x.Total);
             });
-            this.form.Total = total.toFixed(2);
+            this.form.Total = total.toFixed(4);
         },
 
         removeDetail(index) {
@@ -866,12 +866,9 @@ export default {
             if (this.isNull(this.form.DocumentoOrigenNumero, true)) return;
             try {
                 this.form.busy = true;
-                let params = {
-                    service: 'findOrdenCompraItems',
-                    params: {
-                        NroOrden: this.form.DocumentoOrigenNumero,
-                    }
-                }
+                let params = {};
+                params.service = "findOrdenCompraItems";
+                params.params = { NroOrden: this.form.DocumentoOrigenNumero };
                 let { data } = await this.fetchCommon(params);
                 let res = await this.$refs.ordenCompraDetails.open(data);
                 this.form.Detalles = [];
@@ -881,7 +878,7 @@ export default {
                         const element = data[index];
                         let insumo = element.Bien.InsumoFarm;
                         let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(insumo.IdTipoSalidaBienInsumo, insumo.Nombre);
-                        this.form.Detalles.push({
+                        let temp = {
                             IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                             Nombre: insumo.Nombre,
                             Codigo: insumo.Codigo,
@@ -890,7 +887,27 @@ export default {
                             Cantidad: element.CantRecibida,
                             Total: element.PrecTotalMoneda,
                             FindRegSanitario: false,
-                        })
+                        };
+                        if (element.MovAlmacenDetalle.Parts.length == 1) {
+                            let reg = element.MovAlmacenDetalle.Parts[0];
+                            if (reg.FV){
+                                let date = reg.FV;
+                                let date_parts = reg.FV.split('/');
+                                console.log(date_parts);
+                                if (date_parts.length == 2){
+                                    date = Moment(`01/${date}`, 'DD/MM/YYYY').endOf('month').format('YYYY-MM-DD');
+                                }else{
+                                    date = Moment(date, 'DD/MM/YYYY').format('YYYY-MM-DD');
+                                }
+                                temp.FechaVencimiento = date;
+                            }
+                            temp.Lote = reg.Lote ?? null;
+                            temp.RegistroSanitario = reg.RS ?? null;
+                            if (temp.RegistroSanitario) {
+                                this.searchRegistro(temp);
+                            }
+                        }
+                        this.form.Detalles.push(temp)
                     }
                 }
             } catch (error) {
@@ -901,6 +918,7 @@ export default {
         },
         async searchRegistro(item) {
             try {
+                this.form.busy = true;
                 let params = {};
                 params.service = "findOrFetch";
                 params.params = { RegistroSanitario: item.RegistroSanitario };
@@ -940,7 +958,9 @@ export default {
                 || this.form.errors.get(`Detalles.${idx}.IdTipoSalidaBienInsumo`)
                 || this.form.errors.get(`Detalles.${idx}.Cantidad`)
                 || this.form.errors.get(`Detalles.${idx}.FechaVencimiento`)
+                || this.form.errors.get(`Detalles.${idx}.RegistroSanitario`)
                 || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Lote`)
                 || this.form.errors.get(`Detalles.${idx}.Total`)
         },
     },
