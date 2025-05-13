@@ -203,9 +203,8 @@ class NotaIngreso extends ModelSIGH
         if (trim($request['RUC']) != "") {
             //register provider if not exists
             $proveedor = Proveedor::where('Ruc', $request['RUC'])->first();
-            $request['IdProveedor'] = $proveedor->IdProveedor;
+            $request['IdProveedor'] = $proveedor->idProveedor;
         }
-        DD($request['IdProveedor']);
         $notaIngreso = new NotaIngreso();
         $notaIngreso = $notaIngreso->saveData($request);
 

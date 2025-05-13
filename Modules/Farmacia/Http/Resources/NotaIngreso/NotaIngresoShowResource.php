@@ -49,8 +49,8 @@ class NotaIngresoShowResource extends JsonResource
             'NroProceso'            => $notaIngreso->NumeroProceso,
             'NumeroProceso'         => $notaIngreso->NumeroProceso,
             //
-            'RUC'                   => $this->proveedor->Ruc ?? null,
-            'Proveedor'             => $this->proveedor->RazonSocial ?? null,
+            'RUC'                   => $this->notaIngreso->proveedor->Ruc ?? null,
+            'Proveedor'             => $this->notaIngreso->proveedor->RazonSocial ?? null,
             'IdComprobantePago'     => $comprobante->IdComprobantePago ?? null,
             'Foraneo'               => $comprobante->IdComprobantePago ? true : false,
             'Serie'                 => $comprobante->NroSerie ?? null,
