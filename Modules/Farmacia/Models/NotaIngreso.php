@@ -205,7 +205,6 @@ class NotaIngreso extends ModelSIGH
             $proveedor = Proveedor::where('Ruc', $request['RUC'])->first();
             $request['IdProveedor'] = $proveedor->IdProveedor;
         }
-        DD($request['IdProveedor']);
         $notaIngreso = new NotaIngreso();
         $notaIngreso = $notaIngreso->saveData($request);
 
