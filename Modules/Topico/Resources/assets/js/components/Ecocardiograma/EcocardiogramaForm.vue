@@ -44,22 +44,32 @@
                             </v-card-subtitle>
                             <v-divider class="ma-0"></v-divider>
                             <v-card-text v-if="action == 'create'">
-                                Nombre: {{ atencion.Paciente.ApellidosNombres }} <br>
-                                Edad: {{ atencion.Paciente.EdadText }} <br>
-                                Sexo: {{ atencion.Paciente.Sexo }} <br>
-                                <span v-if="atencion.Paciente.NroDocumento">
-                                    {{ atencion.Paciente.DocIdentidad }}: {{ atencion.Paciente.NroDocumento }} <br>
-                                </span>
-                                Servicio: {{ atencion.ServicioIngreso }} <br>
+                                <v-row>
+                                    <v-col cols="12" sm="7" md="6">
+                                        Nombre: {{ atencion.Paciente.ApellidosNombres }} ({{ atencion.Paciente.EdadText }}) <br>
+                                        Servicio: {{ atencion.ServicioIngreso }}
+                                    </v-col>
+                                    <v-col cols="12" sm="5" md="6">
+                                        Sexo: {{ atencion.Paciente.Sexo }}  <br>
+                                        <span v-if="atencion.Paciente.NroDocumento">
+                                            {{ atencion.Paciente.DocIdentidad }}: {{ atencion.Paciente.NroDocumento }} <br>
+                                        </span>
+                                    </v-col>
+                                </v-row>
                             </v-card-text>
                             <v-card-text v-if="action != 'create'">
-                                Nombre: {{ this.form.Paciente }} <br>
-                                Edad: {{ this.form.Edad  }} <br>
-                                Sexo: {{ this.form.Sexo  }} <br>
-                                <span v-if="this.form.NroDocumento ">
-                                    {{ this.form.DocIdentidad }}: {{ this.form.NroDocumento }} <br>
-                                </span>
-                                Servicio: {{ this.form.Servicio  }} <br>
+                                <v-row dense>
+                                    <v-col cols="12" sm="8" md="6">
+                                        Nombre: {{ this.form.Paciente }} ({{ this.form.Edad  }}) <br>
+                                        Servicio: {{ this.form.Servicio  }}
+                                    </v-col>
+                                    <v-col cols="12" sm="4" md="6">
+                                        Sexo: {{ this.form.Sexo  }} <br>
+                                        <span v-if="this.form.NroDocumento ">
+                                            {{ this.form.DocIdentidad }}: {{ this.form.NroDocumento }}
+                                        </span>
+                                    </v-col>
+                                </v-row>
                             </v-card-text>
                         </v-card>
                     </v-col>

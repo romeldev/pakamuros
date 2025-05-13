@@ -402,30 +402,203 @@
         </tr>
     </table>
     <br>
-    <br>
     <table style="width: 100%; border-collapse: collapse;">
         <tr>
             <!-- Celda para la Tabla 1 -->
             <td style="vertical-align: top; width: 50%; padding: 0px;">
                 <table style="width: 100%; border-collapse: collapse;">
                     <tr>
-                        <th height="20px" style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                            <strong>ANÁLISIS SEGMENTARIO</strong>
+                        <th height="20px" colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black;">
+                            <h4>ANÁLISIS SEGMENTARIO</h4>
                         </th>
                     </tr>
                     <tr>
-                        <td height="15px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>Situs:</strong> 
+                        <td height="25px" width="50%" style="text-align: center; vertical-align: middle; border: 1px solid black;">
+                            <strong>Sección</strong> 
+                        </td>
+                        <td height="25px" style="text-align: center; vertical-align: middle; border: 1px solid black;">
+                            <strong>Comentario</strong> 
                         </td>
                     </tr>
                     <tr>
-                        <td height="15px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>Concordancia A-V:</strong> 
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Situs</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
                         </td>
                     </tr>
                     <tr>
-                        <td height="15px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>Concordancia V-A:</strong> 
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Concordancia A-V</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Concordancia V-A</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Venas Pulmonares</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Venas Sistémicas</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Séptum Interarterial</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Séptum Interventricular</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Comunicación Ao-Pulmonar</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Válvula Tricúspide</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Válvula Pulmonar</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Válvula Mitral</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Válvula Aórtica</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Aurícula Derecha</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Ventrículo Derecho</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Aurícula Izquierda</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Ventrículo Izquierdo</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Arterias Coronarias</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <strong>&nbsp;Pericardio</strong> 
+                        </td>
+                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                            <div style="margin-left: 4px;">
+                                <strong></strong> 
+                            </div>
                         </td>
                     </tr>
                 </table>
@@ -435,7 +608,7 @@
                 <table style="width: 100%; border-collapse: collapse;">
                     <tr>
                         <th height="20px" colspan="2" style="text-align: center; vertical-align: middle; border: 1px solid black; border-left: 0px;">
-                            <strong>EVALUACIÓN DOPPLER</strong>
+                            <h4>EVALUACIÓN DOPPLER</h4>
                         </th>
                     </tr>
                 </table>
