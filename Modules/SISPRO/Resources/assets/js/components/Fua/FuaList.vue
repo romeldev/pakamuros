@@ -129,9 +129,20 @@
                         </template>
 
                         <template v-slot:[`item.Estado`]="{ item }" >
+
                             <v-chip x-small dark
                                 :color="item.Estado.Color"
                             >{{item.Estado.Descripcion}}</v-chip>
+
+                            <v-chip x-small dark label outlined
+                                color="yellow darken-4"
+                                v-if="item.IdPaqueteActual"
+                            >PAQ: {{item.IdPaqueteActual}}</v-chip>
+
+                        </template>
+
+                        <template v-slot:[`item.EstadoEnvio`]="{ item }" >
+                            <FuaSendStatus :status-value="item.EstadoEnvio" />
                         </template>
 
                         <template v-slot:[`item.actions`]="{ item, index }" >
@@ -232,10 +243,12 @@
 
 <script>
 import IframeVideo from './IframeVideo.vue'
+import FuaSendStatus from './FuaSendStatus.vue'
 
 export default {
     components: {
         IframeVideo,
+        FuaSendStatus,
     },
 
     data() {
@@ -272,6 +285,7 @@ export default {
                 { text: 'Fecha Creación', value: 'FechaRegistro', align: 'center' },
                 { text: 'Digitador', value: 'Digitador' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
+                { text: 'Envio', value: 'EstadoEnvio', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 

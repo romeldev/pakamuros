@@ -4,13 +4,7 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
-            <!--v-btn small color="primary" rounded class="ml-3"
-                @click="clickCrud()"
-                v-if="$canItem('Fuas', 'Agregar')"
-            >
-                <v-icon left>mdi-plus</v-icon>
-                Nuevo
-            </v-btn-->
+
             <v-btn small color="primary" rounded class="ml-3"
                 @click="$refs.ListarPeriodos.open()"
             >
@@ -132,7 +126,6 @@
                 </v-col>
 
                 <v-col cols="12" sm="12" md="4" class="pt-0 mb-1">
-                    <!--CBuscadorEmpleado @selected="selected" :label="'Digitador'" /-->
                     <CBuscadorMedico @selected="selected" />
 
                 </v-col>
@@ -162,8 +155,6 @@
                     <v-btn icon small @click="$refs.ViewTrama.open(item.Id)" v-if="item.Estado.Id == '2'">
                         <span class="mdi mdi-code-json"></span>
                     </v-btn>
-                    
-
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -325,15 +316,6 @@ export default {
             loadingMeta: false,
             meta: {
                 servicios: [],
-                //tiposDocumento: [],
-                //etnias: [],
-                //condiciones: [],
-                //tiposEdad: [],
-                //financiadores: [],
-                //tiposSexo: [],
-                //paises: [],
-                //condicionesEmpleado: [],
-                //profesiones: [],
                 hisEstados: [],
                 tiposServicio: [],
                 especialidades: [],
@@ -475,12 +457,11 @@ export default {
             try {
                 this.isSending = true
                 const { data } = await axios.post(`${this.apiResource}/${item.Id}/send`)
-                if(data.codigo == '0000' && data.estado == '2' && data.idCita /* && data.mensaje==''*/){
-                    this.$toast("success", 'Envío exitoso, cita generada:'+data.idCita);
+                if(data.success && data.His?.IdCitaMinsa){
+                    this.$toast("success", `${data.message} cita generada: ${data.His.IdCitaMinsa}`);
                     this.updateItem({action: 'edit', item: data.His})
                 }else{
-                    this.$toast("info", data.mensaje)
-                    //console.log(JSON.stringify(data))
+                    this.$toast("info", data.message)
                 } 
 
             } catch (error) {
@@ -492,10 +473,6 @@ export default {
                 this.isSending = false
             }
         },
-
-        handelSelected(){
-
-        }
 
     }
 }

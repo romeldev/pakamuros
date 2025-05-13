@@ -8,7 +8,7 @@ use Modules\Common\Models\Parametro;
 class ServicioHisMinsa
 {
 
-	public static function http($URL, $method, $trama)
+	private static function http($URL, $method, $trama)
 	{	
 		return Http::withHeaders([
 			'Content-Type' => 'application/json',
@@ -22,24 +22,26 @@ class ServicioHisMinsa
 		try {
 			$URL  = Parametro::findKey('HISMINSA.REGISTRARATENCION');
 			$res = self::http($URL, 'POST', $trama);
-			$data = $res->json();
+
 			if($res->status()==200){
+				$success = $res['codigo'] == '0000';
 				return [
-					'codigo' => $data['codigo'],
-					'estado' => $data['data'][0]['estado'],
-					'mensaje' => $data['data'][0]['mensaje'],
-					'idCita' => $data['data'][0]['idCita'],
+					'success' => $success,
+					'code' => $res['codigo'],
+					'message' => $res['data'][0]['mensaje'] ?? self::getMessageCode($res['codigo']),
+					'res' => $res->json(),
 				];
 			}else {
 				return [
-					'codigo' => $data['codigo'],
+					'success' => false,
 					'code' => $res->status(),
-					'mensaje' => $data['data'] ?? 'Error ['.$res->status().']: \n'.$res->body(),
+					'message' => 'Error ['.$res->status().']: \n'.$res->body(),
+					'res' => $res->json(),
 				];
 			}
 		} catch (\Exception $e) {
 			return [
-				'estado' => 'ERROR',
+				'success' => false,
 				'code' => $e->getCode(),
 				'message' => 'Exception '.$e->getMessage()
 			];
@@ -51,24 +53,25 @@ class ServicioHisMinsa
 		try {
 			$URL  = Parametro::findKey('HISMINSA.ELIMINARATENCION');
 			$res = self::http($URL, 'POST', $trama);
-			$data = $res->json();
 			if($res->status()==200){
+				$success = $res['codigo'] == '0000';
 				return [
-					'codigo' => $data['codigo'],
-					'estado' => $data['data'][0]['estado'],
-					'mensaje' => $data['data'][0]['mensaje'],
-					'idCita' => $data['data'][0]['idCita'],
+					'success' => $success,
+					'code' => $res['codigo'],
+					'message' => $res['data'][0]['mensaje'],
+					'res' => $res->json(),
 				];
 			}else {
 				return [
-					'codigo' => $data['codigo'],
+					'success' => false,
 					'code' => $res->status(),
-					'mensaje' => $data['data'] ?? 'Error ['.$res->status().']: \n'.$res->body(),
+					'message' => 'Error ['.$res->status().']: \n'.$res->body(),
+					'res' => $res->json(),
 				];
 			}
 		} catch (\Exception $e) {
 			return [
-				'estado' => 'ERROR',
+				'success' => true,
 				'code' => $e->getCode(),
 				'message' => 'Exception '.$e->getMessage()
 			];
@@ -83,19 +86,22 @@ class ServicioHisMinsa
 			$data = $res->json();
 
 			if($res->status()==200){
+				$success = $res['codigo'] == '0000';
 				return [
-					'codigo' => $data['codigo'],
+					'success' => $success,
+					'code' => $data['codigo'],
 					'periodos' => $data['periodos'],
 				];
 			}else {
 				return [
-					'codigo' => $data['codigo'],
+					'success' => false,
+					'code' => $res->status(),
 					'message' => 'Error ['.$res->status().']: \n'.$res->body(),
 				];
 			}
 		} catch (\Exception $e) {
 			return [
-				'estado' => 'ERROR',
+				'success' => false,
 				'code' => $e->getCode(),
 				'message' => 'Exception '.$e->getMessage()
 			];
@@ -108,23 +114,38 @@ class ServicioHisMinsa
 			$URL  = Parametro::findKey('HISMINSA.CONSULTARPERIODO');
 			$res = self::http($URL.$fecha, 'GET',null);
 			$data = $res->json();
-			//dd($data);
+
 			if($res->status()==200){
+				$success = $data['mensaje'] == '1';
 				return [
-					'message' => $data['mensaje'],
+					'success' => $success,
+					'message' => $success ? 'Periodo habilitado' : 'Periodo no se encuentra habilitado',
 				];
 			}else {
 				return [
-					//'message' => $data['mensaje'],
+					'success' => false,
+					'code' => $res->status(),
 					'message' => 'Error ['.$res->status().']: \n'.$res->body(),
 				];
 			}
 		} catch (\Exception $e) {
 			return [
+				'success' => false,
 				'code' => $e->getCode(),
 				'message' => 'Exception '.$e->getMessage()
 			];
 		}
+	}
+
+	private static function getMessageCode($code){
+
+		$message = [
+			'0000' => 'Procesado satisfactoriamente',
+			'6001' => 'Existen datos que no cumplen con las reglas de validación inmediatas',
+			'9000' => 'Error genérico',
+		];
+		return $message[$code];
+
 	}
 
 	

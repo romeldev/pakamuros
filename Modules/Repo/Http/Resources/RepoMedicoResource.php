@@ -24,6 +24,7 @@ class RepoMedicoResource extends JsonResource
             'Nombres' => $this->Empleado->Nombres,
             'Servicios' => $this->Servicios->pluck('IdServicio'),
             'Especialidades' => $this->Especialidades->pluck('IdEspecialidad'),
+            'esActivo' => $this->Empleado->esActivo ?? null, 
         ];
     }
 }

@@ -38,6 +38,8 @@ class FuaResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'Responsable' => $this->FuaResponsable->Empleado->ApellidosNombres,
             'NroFormato' => $this->NroFormato,
+            'EstadoEnvio' => $this->EstadoEnvio,
+            'IdPaqueteActual' => $this->IdPaqueteActual,
         ];
     }
 }

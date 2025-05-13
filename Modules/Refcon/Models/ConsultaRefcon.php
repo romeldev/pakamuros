@@ -67,7 +67,7 @@ class ConsultaRefcon extends ModelBase
         $model->FechaEnvio = Carbon::createFromFormat('d-m-Y', $data['fechaEnvio']);
         $model->CodigoUpssOrigen = $data['upsOrigen'];
         $model->CodigoUpssDestino = $data['upsDestino'];
-        $model->CodigoIpressOrigen = fill($data['codigoEstablecimientoOrigen'], '0', 8);
+        $model->CodigoIpressOrigen = fill($data['codigoestablecimientoOrigen'] ?? $data['codigoEstablecimientoOrigen'], '0', 8);
         $model->CodigoDocumento = $data['tipoDocumento'];
         $model->NumeroDocumento = $data['numeroDocumento'];
         $model->CodigoEspecialidad = $data['codigoEspecialidad'];

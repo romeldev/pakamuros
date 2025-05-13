@@ -56,6 +56,12 @@
                                     </v-list-item-icon>
                                     <v-list-item-title>Eliminar</v-list-item-title>
                                 </v-list-item>
+                                <v-list-item @click="goReport(item)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-printer</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Reporte</v-list-item-title>
+                            </v-list-item>
                             </template>
                         </v-list>
                     </v-menu>
@@ -127,6 +133,19 @@ export default {
         //     console.log("hola fecha");
         //     return moment(fecha).format('DD/MM/YYYY HH:mm');
         // },
+        goReport(item) {
+            console.log('Entrando a goReport:', item); // Línea de depuración
+
+            if (!item || !item.IdReporte) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+
+            const url = `${this.apiResource}/${item.IdReporte}/reporte`;
+            console.log('Abriendo URL:', url);
+
+            window.open(url, '_blank');
+        },
         clickCrud(action = 'create', item = null, index = null) {
 
 

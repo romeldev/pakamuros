@@ -7,6 +7,7 @@ use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\OrdenDx;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use Modules\ConsultaExterna\Models\HisLab;
+use Modules\His\Models\OtraActividad;
 
 class AtencionDiagnostico extends ModelSIGH {
 
@@ -212,7 +213,7 @@ class AtencionDiagnostico extends ModelSIGH {
         // $this->GrupoHis = $request->GrupoHis;
         // $this->SubGrupoHis = $request->SubGrupoHis;
         $this->IdOrdenDx = $request->IdOrdenDx;
-        $this->ValorNumericoLabs = $this->getValorNumericoLabs($request);
+        $this->ValorNumericoLabs = OtraActividad::getValorNumericoLabs($request);
         $this->save();
         // dd('atencionDiagnostico', $this->toArray());
         return $this;
@@ -224,11 +225,4 @@ class AtencionDiagnostico extends ModelSIGH {
         return true;
     }
 
-    public function getValorNumericoLabs($request){
-        if($request->LabNumeric || $request->Lab2Numeric || $request->Lab3Numeric){
-            return implode(';', [$request->LabNumeric, $request->Lab2Numeric, $request->Lab3Numeric]);
-        }
-        return null;
-
-    }
 }
