@@ -47,7 +47,8 @@ class AddColumToleranciaVigenciaRecetaInVConsultorio extends Migration
                 RupturaAdscripcion,
                 GeneraRecetaDU,
                 GeneraOrdenTerapia,
-                ToleranciaVigenciaReceta
+                TopicoAmbulatorio,
+                VigenciaReceta
                 
             FROM
                 dbo.Servicios'
@@ -95,7 +96,8 @@ class AddColumToleranciaVigenciaRecetaInVConsultorio extends Migration
                 IdsFarmacia,
                 RupturaAdscripcion,
                 GeneraRecetaDU,
-                GeneraOrdenTerapia
+                GeneraOrdenTerapia,
+                TopicoAmbulatorio
                 
             FROM
                 dbo.Servicios'

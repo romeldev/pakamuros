@@ -165,11 +165,12 @@
                                             <!-- Tiempo toleancia viegncia receta -->
                                             <v-col cols="12" sm="6" md="6">
                                                 <v-text-field dense outlined
-                                                    label="Tolerancia Vigencia Receta"
-                                                    v-model="form.ToleranciaVigenciaReceta"
+                                                    type="Number"
+                                                    label="Días Vigencia Receta"
+                                                    v-model="form.VigenciaReceta"
                                                     hide-details="auto"
-                                                    :error="form.errors.has('ToleranciaVigenciaReceta')"
-                                                    :error-messages="form.errors.get('ToleranciaVigenciaReceta')"
+                                                    :error="form.errors.has('VigenciaReceta')"
+                                                    :error-messages="form.errors.get('VigenciaReceta')"
                                                     :readonly="readonly"
                                                     suffix="Días"
                                                 ></v-text-field>
@@ -512,7 +513,6 @@
 </template>
 
 <script>
-import { stringify } from 'query-string';
 import CodigoPrestacional from './CodigoPrestacional.vue'
 import Farmacia from './Farmacias.vue'
 export default {
@@ -574,6 +574,7 @@ export default {
                 TopicoAmbulatorio: false,
                 Farmacias: [],
                 GeneraRecetaDU: false,
+                VigenciaReceta: 1,
             }),
 
             meta: {

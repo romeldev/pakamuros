@@ -10,7 +10,7 @@ class AddColumToleranciaVigenciaRecetaInServicios extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->integer('ToleranciaVigenciaReceta')->default(0);
+            $table->integer('VigenciaReceta')->default(1);
         });
     }
 
@@ -18,7 +18,7 @@ class AddColumToleranciaVigenciaRecetaInServicios extends Migration
     public function down()
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->dropColumn('ToleranciaVigenciaReceta');
+            $table->dropColumn('VigenciaReceta');
         });
     }
 }
