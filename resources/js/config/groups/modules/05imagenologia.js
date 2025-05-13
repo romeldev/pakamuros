@@ -9,5 +9,11 @@ export default {
             to: { name: "img.estudios" },
             clave: "ImagEstudios",
         },
+        {
+            icon: "mdi-clipboard-account-outline",
+            title: "Atenciones",
+            to: {name: "img.atenciones"},
+            clave: "AtencionesCE",
+        },
     ],
 };

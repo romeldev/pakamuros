@@ -9,4 +9,43 @@ export default [
         name: "img.test",
         component: require('@moduleImagenologia/views/Test.vue').default,
     },
+    {
+        path: "/spa/img/atenciones",
+        name: "img.atenciones",
+        component: require('@moduleImagenologia/components/Atencion/AtencionList').default,
+    },
+
+    // ANTENCION
+    {
+        path: "/spa/img/atencion/:id",
+        component: require('@moduleImagenologia/views/atencion/index').default,
+        children: [
+            {
+                path: "",
+                redirect: "filiacion",
+                name: "img.atencion.index",
+            },
+            {
+                path: "filiacion",
+                name: "img.atencion.filiacion",
+                component: require('@moduleImagenologia/views/atencion/filiacion').default,
+            },
+            {
+                path: "procedimientos",
+                name: "img.atencion.procedimientos",
+                component: require('@moduleImagenologia/views/atencion/procedimientos').default,
+            },
+            {
+                path: "diagnosticos",
+                name: "img.atencion.diagnosticos",
+                component: require('@moduleImagenologia/views/atencion/diagnosticos').default,
+            },
+            {
+                path: "egreso",
+                name: "img.atencion.egreso",
+                component: require('@moduleImagenologia/views/atencion/egreso').default,
+            },
+
+        ],
+    },
 ];
