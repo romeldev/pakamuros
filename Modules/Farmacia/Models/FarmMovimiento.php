@@ -39,7 +39,8 @@ class FarmMovimiento extends ModelSIGH
         "idUsuarioAnulacion",
         "fechaCreacion",
         "idUsuario",
-        "idEstadoMovimiento"
+        "idEstadoMovimiento",
+        "LockWeb",
     ];
 
     protected $casts = [
@@ -177,6 +178,7 @@ class FarmMovimiento extends ModelSIGH
         $this->DocumentoNumero = $request['DocumentoNumero'];
         $this->Observaciones = $request['Observaciones'];
         $this->Total = $request['Total'];
+        $this->LockWeb = 1;
         if (isset($this->MovNumero) && isset($this->MovTipo)) {
             //EDIT ACTIONS
             $action = 'M';
