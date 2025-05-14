@@ -23,6 +23,9 @@ class ComprobanteDetalle extends ModelSIGH
         'Total',
         'IdUsuarioCreacion',
         'IdTipoFinanciamiento',
+        'FechaVencimiento',
+        'Lote',
+        'RegistroSanitario',
     ];
 
     protected $casts = [
