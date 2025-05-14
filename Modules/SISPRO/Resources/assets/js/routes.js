@@ -44,4 +44,9 @@ export default [
         name: "sis.maestros",
         component: require('./views/maestros.vue').default,
     },
+    {
+        path: "/spa/sis/fua/packages",
+        name: "sis.fua.packages",
+        component: require('./views/packages').default,
+    },
 ];

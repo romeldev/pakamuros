@@ -236,6 +236,7 @@ export default {
             saving: false,
             loading: false,
             apiResource: '/sis/paquetes',
+
             loadingFuas: false,
 
             form: new Form({
@@ -406,7 +407,8 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdFuaAtencion}`
+                // const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdFuaAtencion}`
+                const url = method=='POST'? `${this.apiResourceV2}`: `${this.apiResourceV2}/${this.form.IdFuaAtencion}`
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

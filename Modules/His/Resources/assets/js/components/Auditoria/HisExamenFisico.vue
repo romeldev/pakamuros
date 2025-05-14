@@ -71,7 +71,7 @@ export default {
     
     data() {
         return {
-            icon: 'mdi-eye',
+            icon: 'mdi-stethoscope',
             title: 'EXÁMEN FÍSICO',
         }
     }

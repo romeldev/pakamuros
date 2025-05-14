@@ -1,0 +1,167 @@
+<template>
+    <v-row>
+        <!--v-card-subtitle style="width: 100%; margin-top: 26px; background-color: #cee8ff;" class="font-weight-bold mt-0 py-2">{{ title }}</v-card-subtitle-->
+        <!-- CodigoDocumento -->
+        <v-col cols="12" sm="12" md="6">
+            <v-select dense outlined
+                :items="meta.documentos"
+                label="Tipo Documento"
+                v-model="form[formKey].CodigoDocumento"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.CodigoDocumento`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoDocumento`)"
+            ></v-select>
+        </v-col>
+        <!-- NroDocumento -->
+        <v-col cols="12" sm="12" md="6">
+            <v-text-field dense outlined
+                label="N° Documento"
+                v-model="form[formKey].NroDocumento"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.NroDocumento`)"
+                :error-messages="form.errors.get(`${formKey}.NroDocumento`)"
+                append-icon="mdi-magnify"
+                @click:append="buscarResponsable()"
+                :loading="searching"
+            ></v-text-field>
+        </v-col>
+        <!-- _fullname -->
+        <v-col cols="12">
+            <v-text-field dense outlined
+                label="Personal"
+                :value="_fullname"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.ApellidoPaterno`) || form.errors.has(`${formKey}.ApellidoMaterno`) || form.errors.has(`${formKey}.Nombres`)"
+                :error-messages="form.errors.get(`${formKey}.ApellidoPaterno`) || form.errors.get(`${formKey}.ApellidoMaterno`) || form.errors.get(`${formKey}.Nombres`)"
+                disabled
+            ></v-text-field>
+        </v-col>
+        <!-- CodigoProfesion -->
+        <v-col cols="12">
+            <v-autocomplete dense outlined clearable
+                :items="meta.profesiones"
+                :label="`Profesión ${form[formKey].CodigoProfesion? '('+form[formKey].CodigoProfesion+')': '' }`"
+                v-model="form[formKey].CodigoProfesion"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.CodigoProfesion`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoProfesion`)"
+                @change="changeProfesion"
+            ></v-autocomplete>
+        </v-col>
+        <!-- CodigoColegio -->
+        <v-col cols="12">
+            <v-select dense outlined
+                :items="meta.colegios"
+                :label="`Colegio ${form[formKey].CodigoColegio? '('+form[formKey].CodigoColegio+')': '' }`"
+                v-model="form[formKey].CodigoColegio"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.CodigoColegio`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoColegio`)"
+
+            ></v-select>
+        </v-col>
+        <!-- CodigoSexo -->
+        <v-col cols="12" sm="12" md="6">
+            <v-select dense outlined
+                :items="meta.sexos"
+                label="Sexo"
+                v-model="form[formKey].CodigoSexo"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.CodigoSexo`)"
+                :error-messages="form.errors.get(`${formKey}.CodigoSexo`)"
+            ></v-select>
+        </v-col>
+        <!-- FechaNacimiento -->
+        <v-col cols="12" sm="12" md="6">
+            <v-text-field dense outlined
+                type="date"
+                label="F. Nacimiento"
+                v-model="form[formKey].FechaNacimiento"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.FechaNacimiento`)"
+                :error-messages="form.errors.get(`${formKey}.FechaNacimiento`)"
+            ></v-text-field>
+        </v-col>
+    </v-row>
+
+</template>
+
+<script>
+
+export default {
+    props: {
+        meta: { type: Object },
+        form: { type: Object },
+        formKey: { type: String },
+        title: { type: String },
+    },
+
+    data() {
+        return {
+            searching: false,
+        }
+    },
+
+    computed: {
+        _fullname() {
+            let value = ''
+            if(this.form[this.formKey].ApellidoPaterno) value += this.form[this.formKey].ApellidoPaterno
+            if(this.form[this.formKey].ApellidoMaterno) value += ` ${this.form[this.formKey].ApellidoMaterno}`
+            if(this.form[this.formKey].Nombres) value += ` ${this.form[this.formKey].Nombres}`
+            return value
+        }
+    },
+
+    methods: {
+        changeProfesion() {
+            if(this.form[this.formKey].CodigoProfesion) {
+                const profesion = this.meta.profesiones.find(x => x.value == this.form[this.formKey].CodigoProfesion)
+                this.form[this.formKey].CodigoColegio = profesion.CodigoColegio
+                this.form[this.formKey].DescColegio = profesion.DescColegio
+            }else {
+                this.form[this.formKey].CodigoColegio = null
+                this.form[this.formKey].DescColegio = null
+            }
+        },
+
+        async buscarResponsable(){
+            try {
+                this.searching = true
+                const params = {
+                    CodigoDocumento: this.form[this.formKey].CodigoDocumento,
+                    NroDocumento: this.form[this.formKey].NroDocumento,
+                }
+                const res = await axios.get('/refcon/buscar-responsable', {params})
+                const data  = res.data.data
+                if(res) {
+                    this.form[this.formKey].IdEmpleado = data.IdEmpleado
+                    this.form[this.formKey].CodigoDocumento = data.CodigoDocumento
+                    this.form[this.formKey].NroDocumento = data.NroDocumento
+                    this.form[this.formKey].ApellidoPaterno = data.ApellidoPaterno
+                    this.form[this.formKey].ApellidoMaterno = data.ApellidoMaterno
+                    this.form[this.formKey].Nombres = data.Nombres
+                    this.form[this.formKey].CodigoProfesion = data.CodigoProfesion
+                    this.form[this.formKey].CodigoColegio = data.CodigoColegio
+                    this.form[this.formKey].DescColegio = data.DescColegio
+                    this.form[this.formKey].CodigoSexo = data.CodigoSexo
+                    this.form[this.formKey].FechaNacimiento = data.FechaNacimiento
+                }else {
+                    this.$toast('warning', data.message)
+                }
+            } catch (error) {
+                if(error.response?.status === 404) {
+                    this.$toast('warning', 'No se encontraron resultados')
+                }else {
+                    this.$toast('error', 'Ocurrió un error al buscar el responsable.')
+                }
+            } finally {
+                this.searching = false
+            }
+        }
+    }
+}
+</script>
+
+<style>
+
+</style>

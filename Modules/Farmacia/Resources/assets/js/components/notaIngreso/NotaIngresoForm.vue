@@ -279,11 +279,29 @@
                         </template>
 
                         <template #RegistroSanitario="{ item }">
+                            <v-text-field dense hide-details="auto" :background-color="detailsColor"
+                                v-model="item.RegistroSanitario" @keyup.enter="searchRegistro(item)"
+                                :readonly="disableDetails || readonly">
+                                <template #append v-if="item.FindRegSanitario">
+                                    <v-btn icon @click="item.FindRegSanitario ? $refs.json.open(item.Payload) : null"
+                                        color="primary">
+                                        <v-icon color="primary">mdi-information-variant-circle-outline</v-icon>
+                                    </v-btn>
+                                </template>
+                                <template #append v-else>
+                                    <v-btn icon @click="searchRegistro(item)" color="primary" :loading="form.busy">
+                                        <v-icon color="primary">mdi-magnify</v-icon>
+                                    </v-btn>
+                                </template>
+                            </v-text-field>
+                        </template>
+                        <!--
+                        <template #RegistroSanitario="{ item }">
                             <v-text-field dense hide-details="auto" class="rm-inputline"
                                 :background-color="detailsColor" v-model="item.RegistroSanitario"
                                 :readonly="disableDetails || readonly">
                             </v-text-field>
-                        </template>
+                        </template> -->
 
                         <template #Cantidad="{ item }">
                             <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
@@ -308,6 +326,7 @@
                 <strong>TOTAL: {{ form.Total }}</strong>
             </v-card-actions>
             <VentaDetallesPorCuenta ref="VentaDetallesPorCuenta" @click:select="handleVentaDetail" />
+            <JsonMsgDialog ref="json" title="DETALLE DE REGISTRO SANITARIO" />
         </template>
     </CDataForm>
 </template>
@@ -529,8 +548,7 @@ export default {
         async handleBuscarMedicamento({ item }) {
             this.disable.DetallesHeaderAdd = true;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
-            // if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
-            this.form.Detalles.push({
+            let temp = {
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,
                 Codigo: item.Codigo,
@@ -538,7 +556,12 @@ export default {
                 Precio: item.Precio,
                 Cantidad: 0,
                 Total: 0,
-            });
+                FindRegSanitario: false,
+                RegistroSanitario: null,
+                Payload: null,
+            };
+            // if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
+            this.form.Detalles.push(temp);
         },
         closeForm() {
             this.clearForm();
@@ -709,6 +732,12 @@ export default {
                     let FechaDocumento = venta.FechaDocumento;
                     let AlmacenOrigen = venta.AlmacenOrigen;
                     let IdAlmacenOrigen = venta.IdAlmacenOrigen;
+                    item.FindRegSanitario = false;
+                    // item.RegistroSanitario = null;
+                    item.Payload = null;
+                    if (!this.isNull(item.RegistroSanitario, true) && item.RegistroSanitario != 'SINREG') {
+                        this.searchRegistro(item)
+                    }
                     this.form.Detalles.push({
                         ...item,
                         Cantidad,
@@ -875,8 +904,26 @@ export default {
                 || this.form.errors.get(`Detalles.${idx}.IdTipoSalidaBienInsumo`)
                 || this.form.errors.get(`Detalles.${idx}.Cantidad`)
                 || this.form.errors.get(`Detalles.${idx}.FechaVencimiento`)
+                || this.form.errors.get(`Detalles.${idx}.RegistroSanitario`)
                 || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Lote`)
                 || this.form.errors.get(`Detalles.${idx}.Total`)
+        },
+
+        async searchRegistro(item) {
+            try {
+                this.form.busy = true;
+                let params = {};
+                params.service = "findOrFetch";
+                params.params = { RegistroSanitario: item.RegistroSanitario };
+                let { data } = await this.$fetchCommon('/farmacia/common', params);
+                item.FindRegSanitario = true;
+                item.Payload = data;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
         },
     },
 }

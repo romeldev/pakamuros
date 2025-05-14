@@ -23,8 +23,8 @@ class RefconService implements RefconServiceInterface
         $this->real = $real;
         $this->ipcliente = param('REFCON.IP_CLIENT'); //*/'190.119.93.164';
         $this->username = param('REFCON.USERNAME'); //*/'USR_00004210';
-        $this->password = param('REFCON.PASSWORD'); //*/'H0sp$G3n3r4lJ43n';
-        $this->url = param('REFCON.URL_INTEGRA'); //*/'https://servicios.minsa.gob.pe/mcs-servicios-refcon';
+        $this->password = param('REFCON.PASSWORD'); //*/'demo@2025@';
+        $this->url = param('REFCON.URL_INTEGRA'); //*/'https://dservicios.minsa.gob.pe/mcs-servicios-refcon';
 
         if(!$this->real) $this->configFakeServices();
     }
@@ -33,6 +33,15 @@ class RefconService implements RefconServiceInterface
 	public function saveContrareferencia($data): array
 	{   
         $slug = 'servicio/v1.0.0/saveContrareferencia';
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, $data);
+      
+        return $res;
+	}
+
+    public function saveReferencia($data): array
+	{   
+        $slug = 'servicio/v1.0.0/saveReferencia';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
       
@@ -53,6 +62,22 @@ class RefconService implements RefconServiceInterface
         $slug = 'servicio/v1.0.0/listadoUps/'.$IdEstab;
         $url = $this->url.'/'.$slug;
         $res = $this->http('get', $url, null);
+      
+        return $res;
+    }
+
+    public function consultaBandejaReferidosEnviados($data){
+        $slug = 'servicio/v1.0.0/consultaBandejaReferidosEnviados';
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, $data);
+      
+        return $res;
+    }
+
+    public function recibirCita($data){
+        $slug = 'servicio/v1.0.0/recibirCita';
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, $data);
       
         return $res;
     }

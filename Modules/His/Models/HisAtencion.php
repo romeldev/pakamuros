@@ -85,6 +85,7 @@ class HisAtencion extends ModelBase
         //"FechaModifica",
         "IdEstado",
         "IdCitaMinsa",
+        "Observacion",
     ];
 
     public $casts = [
@@ -429,6 +430,7 @@ class HisAtencion extends ModelBase
         $this->IdEstablecimiento = $this->Establecimiento->IdEstablecimiento;
         $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
         $this->IdUps    = $this->Servicio->Especialidad->IdUpsHis ?? null;
+        $this->Observacion = $request->Observacion ?? null;
         $this->save();
 
         $this->saveActividades($request->Actividades);
