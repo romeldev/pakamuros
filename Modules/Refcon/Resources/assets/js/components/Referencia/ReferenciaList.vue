@@ -1,9 +1,9 @@
 <template>
-    <v-card outlined>
-        <v-card-title class="d-flex py-2">
+    <v-card class="elevation-0">
+        <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-3"
+            <b>{{ title }}</b>
+            <v-btn small icon color="primary" class="ml-1"
                 @click="clickCrud()"
                 v-if="$canItem('Referencias', 'Agregar')"
             >
@@ -13,13 +13,12 @@
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-
-            <v-row class="pa-3">
-                <v-col cols="12" sm="6" md="4">
+        <v-card-text>
+            <v-row dense>
+                <v-col cols="12" sm="6" md="5" lg="4">
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Buscar filtro"
+                        label="Buscar filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -31,7 +30,7 @@
                             <div style="width: 150px;">
                                 <v-select dense outlined
                                     :items="filtros"
-                                    placeholder="Filtro"
+                                    label="Filtro"
                                     v-model="form.BuscarPor"
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
@@ -42,12 +41,12 @@
                         </template>
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="10" sm="5" md="4" lg="3">
                     <v-select dense outlined clearable
                         :items="meta.estados"
                         item-value="IdEstado"
                         item-text="Descripcion"
-                        placeholder="Estado"
+                        label="Estado"
                         v-model="form.IdEstado"
                         hide-details="auto"
                         :error="form.errors.has('IdEstado')"
@@ -70,6 +69,9 @@
                             </v-list-item-content>
                         </template>
                     </v-select>
+                </v-col>
+                <v-col cols="2" sm="1" md="1">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
             </v-row>
             <v-data-table dense

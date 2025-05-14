@@ -1,76 +1,83 @@
 <template>
-    <v-card outlined elevation="0">
+    <v-card elevation="0">
         <v-card-title>
             <v-row dense>
-                <v-col cols="12" md="3">
+                <v-col cols="12" sm="6" md="3">
                     <v-text-field label="Doc Paciente" v-model="form.patient_id" hide-details="auto" dense outlined
                         clearable @keydown.enter="getData()" :loading="form.busy"
                         :error-messages="form.errors.get('patient_id')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" md="3">
+                <v-col cols="12" sm="6" md="3">
                     <v-text-field label="Nombre Paciente" v-model="form.patient_name" hide-details="auto" dense outlined
                         clearable @keydown.enter="getData()" :loading="form.busy"
                         :error-messages="form.errors.get('patient_name')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" md="3">
+                <v-col cols="12" sm="6" md="3">
                     <v-text-field label="ID Estudio" v-model="form.study_id" hide-details="auto" dense outlined
                         clearable @keydown.enter="getData()" :loading="form.busy"
                         :error-messages="form.errors.get('study_id')">
                         >
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" md="3">
+                <v-col cols="12" sm="6" md="3">
                     <v-text-field label="UId Estudio" v-model="form.study_uid" hide-details="auto" dense outlined
                         clearable @keydown.enter="getData()" :loading="form.busy"
                         :error-messages="form.errors.get('study_uid')">
                         >
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" md="3">
+                <v-col cols="12" sm="6" md="3">
                     <v-text-field label="Modalidad Estudio" v-model="form.study_modality" hide-details="auto" dense
                         outlined clearable @keydown.enter="getData()" :loading="form.busy"
                         :error-messages="form.errors.get('study_modality')"> >
                     </v-text-field>
                 </v-col>
-                <v-col cols="12" sm="3">
+                <v-col cols="12" sm="6" md="3">
                     <v-text-field outlined dense label="FECHA INICIAL ESTUDIO" hide-details="auto" :loading="form.busy"
                         v-model="form.date_init" type="date" @keyup.enter="getData()"></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="3">
+                <v-col :cols="!haveChecked ? 10 : 12" sm="6" md="3">
                     <v-text-field outlined dense label="FECHA FINAL ESTUDIO" hide-details="auto" :loading="form.busy"
                         v-model="form.date_end" type="date" @keyup.enter="getData()"></v-text-field>
                 </v-col>
-                <v-col v-if="haveChecked" cols="12" sm="3">
+                <v-col v-if="haveChecked" cols="auto">
                     <v-btn color="primary" @click="openImages()">
-                        <v-icon left>mdi-eye</v-icon>Visualizar Imagenes
+                        <v-icon left>mdi-eye</v-icon>Ver Imágenes
                     </v-btn>
+                </v-col>
+                <v-col cols="auto">
+                    <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
             </v-row>
         </v-card-title>
         <v-card-text>
-            <v-data-table :items="items" :headers="headers" dense show-select v-model="studies_select"
-                :items-per-page="-1" item-key="hash" disable-filtering disable-pagination hide-default-footer
-                class="elevation-2 rounded" sort-by="datetime" sort-desc>
-                <template v-slot:item.datetime="{ item }">
-                    {{ item.datetime | moment('DD/MM/YYYY HH:mm A') }}
-                </template>
-                <template v-slot:item.file_paths="{ item }">
-                    <template v-if="item.loaded">
-                        <template v-if="Array.isArray(item.file_paths)">
-                            <v-btn icon small v-for="(file, i) in item.file_paths" :key="i" @click="openReport(file)">
-                                <v-icon color="error">mdi-file-pdf-box</v-icon>
-                            </v-btn>
+            <v-row dense>
+                <v-col cols="12">
+                    <v-data-table :items="items" :headers="headers" show-select v-model="studies_select" disable-sort
+                        :items-per-page="10" item-key="hash" 
+                        class="elevation-2 rounded mt-2 mb-2" sort-by="datetime" sort-desc>
+                        <template v-slot:item.datetime="{ item }">
+                            {{ item.datetime | moment('DD/MM/YYYY HH:mm A') }}
                         </template>
-                    </template>
-                    <template v-else>
-                        <VueIcon icon="gif-servidor" left></VueIcon>
-                        <!-- <v-progress-circular indeterminate color="amber" /> -->
-                        <div v-show="false">{{ load_reports(item) }}</div>
-                    </template>
-                </template>
-            </v-data-table>
+                        <template v-slot:item.file_paths="{ item }">
+                            <template v-if="item.loaded">
+                                <template v-if="Array.isArray(item.file_paths)">
+                                    <v-btn icon small v-for="(file, i) in item.file_paths" :key="i" @click="openReport(file)">
+                                        <v-icon color="error">mdi-file-pdf-box</v-icon>
+                                    </v-btn>
+                                </template>
+                            </template>
+                            <template v-else>
+                                <VueIcon icon="gif-servidor" left></VueIcon>
+                                <!-- <v-progress-circular indeterminate color="amber" /> -->
+                                <div v-show="false">{{ load_reports(item) }}</div>
+                            </template>
+                        </template>
+                    </v-data-table>
+                </v-col>
+            </v-row>
         </v-card-text>
     </v-card>
 </template>
@@ -97,16 +104,22 @@ export default {
             date_end: moment().format("YYYY-MM-DD"),
         }),
         headers: [
-            { text: 'Doc Paciente', value: 'patient_id' },
+            { text: 'N° Documento', value: 'patient_id', align: 'center' },
             { text: 'Paciente', value: 'patient_name' },
-            { text: 'F.Nacimiento', value: 'patient_birth_date' },
-            { text: 'Modalidad', value: 'modality' },
-            { text: 'F.Estudio', value: 'datetime', sortable: true },
+            { text: 'Fecha Nacimiento', value: 'patient_birth_date', align: 'center' },
+            { text: 'Modalidad', value: 'modality', align: 'center' },
+            { text: 'Fecha Estudio', value: 'datetime', align: 'center' },
             { text: 'Descripción de Estudio', value: 'description' },
             { text: 'Descripción Series', value: 'series_description' },
-            { text: 'Acciones', value: 'file_paths', sortable: false }
-        ]
+            { text: 'Acciones', value: 'file_paths', align: 'center'}
+        ],
+        itemsPerPage: 10,
+        pageCount: 0,
+        page: 1,
     }),
+        mounted() {
+        this.getData()
+    },
     computed: {
         haveChecked() {
             return this.studies_select.length > 0;

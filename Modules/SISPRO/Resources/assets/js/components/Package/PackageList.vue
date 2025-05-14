@@ -46,6 +46,7 @@
                         disable-pagination
                         hide-default-footer
                         :loading="loading"
+                        class="elevation-2 rounded mt-2"
                     >
                         <template v-slot:[`item.CheckStatus`]="{ item }" >
                             <CheckStatus :value="item.CheckStatus" />
@@ -173,13 +174,13 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdPaquete', width: 60, align: 'center' },
-                { text: 'PERIODO', value: 'Periodo', width: 100, align: 'center' },
-                { text: 'PAQUETE', value: 'Nombre', align: 'center' },
-                { text: 'ATENCIONES', value: 'Atenciones', align: 'center'},
-                { text: 'ENVIO', value: 'SentStatus', align: 'center', width: 150 },
-                { text: 'CONSULTA', value: 'CheckStatus', align: 'center', width: 150 },
-                { text: 'PROCESO', value: 'Process', align: 'center', width: 150 },
-                { text: 'OPCIONES', value: 'opciones', align: 'right', width: 200 },
+                { text: 'Periodo', value: 'Periodo', width: 120, align: 'center' },
+                { text: 'Paquete', value: 'Nombre', align: 'center' },
+                { text: 'Atenciones', value: 'Atenciones', align: 'center'},
+                { text: 'Envío', value: 'SentStatus', align: 'center', width: 150 },
+                { text: 'Consulta', value: 'CheckStatus', align: 'center', width: 150 },
+                { text: 'Proceso', value: 'Process', align: 'center', width: 150 },
+                { text: 'Acciones', value: 'opciones', align: 'center', width: 200 },
             ],
 
 
