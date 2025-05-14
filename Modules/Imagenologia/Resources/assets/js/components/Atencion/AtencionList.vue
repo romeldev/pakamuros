@@ -260,7 +260,7 @@ export default {
             }
 
             // this.itemPlaying = item.IdAtencion
-            this.$store.commit('externa/atencion/SET_RIA', 1);
+            //this.$store.commit('externa/atencion/SET_RIA', 1);
             const x = await this.$router.push({name: 'img.atencion.index', params: {id: item.IdAtencion}})
         },
 

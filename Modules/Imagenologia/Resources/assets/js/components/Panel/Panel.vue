@@ -43,9 +43,7 @@
                         
                     </template>
                     <v-spacer></v-spacer>
-                    <HistorialAnato :IdAtencion="atencion.IdAtencion" :paciente="paciente" :Atencion="atencion" ref="HistorialAnato" />
                     <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
-                    <Laboratorio :IdAtencion="atencion.IdAtencion" ref="Laboratorio" />
                     <ImagenesPaciente :DocPaciente="paciente.NroDocumento" ref="imagenes" />
                 </v-col>
                 <template v-if="$vuetify.breakpoint.xsOnly">
@@ -101,20 +99,16 @@
 import { mapState } from 'vuex'
 import InfoLine from './InfoLine.vue'
 import TriajeCe from './TriajeCe.vue'
-import Historial from './../Consulta/Historial.vue'
+import Historial from '@moduleCE/components/Consulta/Historial.vue';
 import atencion from '../../../../../../Emergencia/Resources/assets/js/store/atencion';
-import Laboratorio from '../../../../../../Emergencia/Resources/assets/js/components/Panel/LaboratorioList.vue';
 import ImagenesPaciente from '@moduleImagenologia/components/ImagenesPaciente.vue'
-import HistorialAnato from '@moduleAnatoPato/components/Resultados/HistorialAnatomiaPatologica.vue'
 
 export default {
     components: {
         InfoLine,
         TriajeCe,
         Historial,
-        Laboratorio,
         ImagenesPaciente,
-        HistorialAnato
     },
     data() {
         return {
@@ -123,15 +117,10 @@ export default {
             group: null,
 
             menus: [
-                { text: 'Filiación', path: 'externa.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
-                { text: 'Consulta', path: 'externa.atencion.consulta', icon: 'mdi-clipboard-text-outline' },
-                { text: 'Diagnósticos', path: 'externa.atencion.diagnosticos', icon: 'mdi-loupe' },
-                { text: 'Procedimientos', path: 'externa.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
-                { text: 'Órdenes/Solicitudes', path: 'externa.atencion.ordenes', icon: 'mdi-file-sign' },
-                { text: 'Odonto', path: 'externa.atencion.odonto', icon: 'mdi-tooth-outline' },
-                { text: 'Egreso', path: 'externa.atencion.egreso', icon: 'mdi-door-open' },
-                // { text: 'Historial', path: 'externa.atencion.historial', icon: 'mdi-history' },
-                { text: 'Impresión', path: 'externa.atencion.printer', icon: 'mdi-printer' },
+                { text: 'Filiación', path: 'img.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
+                { text: 'Diagnósticos', path: 'img.atencion.diagnosticos', icon: 'mdi-loupe' },
+                { text: 'Procedimientos', path: 'img.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
+                { text: 'Egreso', path: 'img.atencion.egreso', icon: 'mdi-door-open' },
             ],
         }
     },

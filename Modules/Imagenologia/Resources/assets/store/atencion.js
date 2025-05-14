@@ -264,9 +264,11 @@ export default {
         },
 
         fetchAtencion({ dispatch, commit, state }, IdAtencion) {
+            console.log('xxxxxx')
+            
             commit('SET_ID_ATENCION', IdAtencion)
 
-            var url = `/externa/atenciones/${IdAtencion}`
+            var url = `/imagenologia/atenciones/${IdAtencion}`
             if(state.ria) url += '?ria=1'
 
             return dispatch('fetch', {

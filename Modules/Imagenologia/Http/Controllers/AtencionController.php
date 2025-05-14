@@ -123,34 +123,30 @@ class AtencionController extends Controller
             'AtencionDiagnosticos.SubClasificacionDx',
             'AtencionDiagnosticos.OrdenDx',
 
-            'RecetasFarm',
-            'RecetasFarm.Estado',
-            'RecetasFarm.PuntoCarga',
-            'RecetasFarm.Detalles.Item',
+            //'RecetasFarm',
+            //'RecetasFarm.Estado',
+            //'RecetasFarm.PuntoCarga',
+            //'RecetasFarm.Detalles.Item',
 
-            'RecetasServ',
-            'RecetasServ.Estado',
-            'RecetasServ.PuntoCarga',
-            'RecetasServ.Detalles.Item',
+            //'RecetasServ',
+            //'RecetasServ.Estado',
+            //'RecetasServ.PuntoCarga',
+            //'RecetasServ.Detalles.Item',
 
-            'SolicitudesProcedimientos.Producto',
-            'SolicitudesProcedimientos.Diagnostico',
+            //'SolicitudesProcedimientos.Producto',
+            //'SolicitudesProcedimientos.Diagnostico',
 
-            'AtencionInterconsultas.EspecialidadSolicitada',
-            'AtencionInterconsultas.MotivoInterconsulta',
-            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+            //'AtencionInterconsultas.EspecialidadSolicitada',
+            //'AtencionInterconsultas.MotivoInterconsulta',
+            //'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
 
-            'OrdenesTerapias.Terapia',
-            'OrdenesTerapias.Procedimientos',
+            //'OrdenesTerapias.Terapia',
+            //'OrdenesTerapias.Procedimientos',
 
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
             'odontoEvaluaciones',
         ]);
-
-        if(request()->ria) {
-            TiempoAtencion::registraInicio(TiempoAtencion::TIPO_RECURSO_ATENCION, $atencion->IdAtencion, auth()->id());
-        }
 
         return new AtencionShowResource($atencion);
     }
