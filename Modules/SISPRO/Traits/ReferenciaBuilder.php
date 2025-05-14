@@ -6,6 +6,7 @@ use App\Services\ReniecService;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Common\Models\Empleado;
 use Modules\Refcon\Models\Maestro\Financiador;
 use Modules\Refcon\Models\Maestro\TipoDx;
 use Modules\Refcon\Models\SolicitudCita;
@@ -40,7 +41,11 @@ trait ReferenciaBuilder
 
         $this->buildPaciente();
 
-        $this->buildResponsables();
+        $this->buildResponsable('ResponsableSolicitud', 
+                                SolicitudResponsable::TIPO_REFERENCIA);
+
+        $this->buildResponsable('ResponsableEstablecimiento', 
+                                SolicitudResponsable::TIPO_ESTABLECIMIENTO);
 
         $this->buildDiagnosticos();
 
@@ -140,10 +145,14 @@ trait ReferenciaBuilder
         $this->setRelation('SolicitudDiagnosticos', $data);
     }
 
-    public function buildResponsables()
-    {
-        $empleado = $this->Atencion->MedicoIngreso->Empleado;
+    public function buildResponsable($relation, $tipo)
+    {   
+        if($tipo == SolicitudResponsable::TIPO_ESTABLECIMIENTO){
+            $empleado = Empleado::where('NroDocumento', param('REFCON.RESPONSABLE_ESTAB_REF'))->first() 
+                                    ?? $this->Atencion->MedicoIngreso->Empleado;
 
+        }else $empleado = $this->Atencion->MedicoIngreso->Empleado;
+        
         $attrs = [
             'IdEmpleado' => $empleado->IdEmpleado,
             'CodigoDocumento' => $empleado->TipoDocumento->CodigoRefcon,
@@ -157,14 +166,9 @@ trait ReferenciaBuilder
             'FechaNacimiento' => $empleado->FechaNacimiento,    
         ];
 
-        //$responsableReferencia = new ReferenciaResponsable($attrs);SolicitudResponsable
         $responsableReferencia = new SolicitudResponsable($attrs);
-        $responsableReferencia->Tipo = SolicitudResponsable::TIPO_REFERENCIA;
-        $this->setRelation('ResponsableSolicitud', $responsableReferencia);
-
-        $responsableEstab = new SolicitudResponsable($attrs);
-        $responsableEstab->Tipo = SolicitudResponsable::TIPO_ESTABLECIMIENTO;
-        $this->setRelation('ResponsableEstablecimiento', $responsableEstab);
+        $responsableReferencia->Tipo = $tipo;
+        $this->setRelation($relation, $responsableReferencia);
     }
 
     public function buildPaciente()

@@ -81,6 +81,15 @@ class SolicitudResponsable extends ModelBase {
         ]));
     }
 
+    public function getNombresApellidosAttribute()
+    {
+        return trim(implode(" ", [
+            $this->Nombres,
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
+        ]));
+    }
+
     public function getEdadAttribute()
     {
         $fechaNacimiento = $this->FechaNacimiento;

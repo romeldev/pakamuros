@@ -61,6 +61,33 @@
                 @endforeach
             </td>
         </tr>
+
+        @foreach ($reporteCirujano->programacion->reporteAnestesiologo as $reporteAnestesiologo)
+            <tr>
+                <td colspan="4" class="bg-grey">ANESTESIA</td>
+                <td colspan="4" class="bg-grey">CIRUGÍA</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="bg-grey">INICIO</td>
+                <td colspan="2">
+                    {{ $reporteAnestesiologo->InicioAnestesia ? $reporteAnestesiologo->InicioAnestesia->format('d/m/Y H:i') : 'No disponible' }}
+                </td>
+                <td colspan="2" class="bg-grey">INICIO</td>
+                <td colspan="2">
+                    {{ $reporteAnestesiologo->InicioCirugia ? $reporteAnestesiologo->InicioCirugia->format('d/m/Y H:i') : 'No disponible' }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" class="bg-grey">FIN</td>
+                <td colspan="2">
+                    {{ $reporteAnestesiologo->FinAnestesia ? $reporteAnestesiologo->FinAnestesia->format('d/m/Y H:i') : 'No disponible' }}
+                </td>
+                <td colspan="2" class="bg-grey">FIN</td>
+                <td colspan="2">
+                    {{ $reporteAnestesiologo->FinCirugia ? $reporteAnestesiologo->FinCirugia->format('d/m/Y H:i') : 'No disponible' }}
+                </td>
+            </tr>
+        @endforeach
         <tr>
             <td colspan="8" class="bg-grey">PROFESIONALES DE LA SALUD</td>
         </tr>
