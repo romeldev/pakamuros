@@ -30,14 +30,19 @@
                 </v-btn>
             </td>
         </tr>
+        <RecibirCita ref="RecibirCita" />
     </table>
 </template>
 
 <script>
+import RecibirCita from '../../../../../../Refcon/Resources/assets/js/components/RecibirCita/RecibirCita.vue';
 export default {
     props: {
         citas: { type: Array, default: () => [] },
         Cuenta: { type: String/Number, default: null },
+    },
+    components:{
+        RecibirCita
     },
 
     methods: {

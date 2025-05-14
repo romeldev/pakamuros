@@ -74,6 +74,7 @@ class ConsultorioResource extends JsonResource
             'TopicoAmbulatorio' => $this->TopicoAmbulatorio,
 
             'GeneraOrdenTerapia' => $this->GeneraOrdenTerapia,
+            'VigenciaReceta' => $this->VigenciaReceta,
         ];
     }
 

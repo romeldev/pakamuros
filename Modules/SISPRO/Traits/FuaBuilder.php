@@ -114,8 +114,13 @@ trait FuaBuilder
         $this->FechaNacimiento = $this->Atencion->Paciente->FechaNacimiento->format('Y-m-d');
         $this->FechaFallecimiento = null;
 
+
         // afiliacion sis
         $sisFiliacion = $this->Atencion->DatosAdicionales->sisFiliacion;
+
+        $idGrupoPob = $sisFiliacion->Payload['IdGrupoPoblacional'] ?? null;
+        $idGrupoPob = is_array($idGrupoPob)? null: $idGrupoPob; // a veces biene un array vacio
+
         $this->IdSiasis = $sisFiliacion->idSiasis;
         $this->AfiliacionDisa = $sisFiliacion->AfiliacionDisa;
         $this->AfiliacionTipoFormato = $sisFiliacion->AfiliacionTipoFormato;
@@ -123,7 +128,7 @@ trait FuaBuilder
         $this->AfiliacionCodigo = $sisFiliacion->Codigo;
         $this->AfiliacionNroIntegrante = $sisFiliacion->AfiliacionNroIntegrante;
         $this->AfiliacionIdPlan = $sisFiliacion->IdPlan;
-        $this->AfiliacionGrupoPob = $sisFiliacion->Payload['IdGrupoPoblacional'] ?? null;
+        $this->AfiliacionGrupoPob = $idGrupoPob;
 
         $this->IdDistritoDomicilio = $this->Atencion->DatosAdicionales->sisFiliacion->IdDistritoDomicilio;
 

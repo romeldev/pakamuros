@@ -26,6 +26,7 @@ class ResponsableSolicitudResource extends JsonResource
             'CodigoColegio' => $this->CodigoColegio,
             'CodigoSexo' => $this->CodigoSexo,
             'FechaNacimiento' => $this->FechaNacimiento? $this->FechaNacimiento->format('Y-m-d'): null,
+            'Celular' => $this->Celular,
         ];
     }
 }
