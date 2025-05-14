@@ -10,6 +10,7 @@ class RegistroSanitario extends ModelSIGH
 {
     protected $table        = 'FarmRegistrosSanitarios';
     public $timestamps = true;
+    const SIN_REGISTRO = 'SINREG';
 
     protected $fillable = [
         'Producto',

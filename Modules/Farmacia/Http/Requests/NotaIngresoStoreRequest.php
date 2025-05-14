@@ -352,7 +352,7 @@ class NotaIngresoStoreRequest extends FormRequest
         $nifValidar = \Modules\Common\Models\Parametro::findKey('FARMACIA.NI_VALIDAR_REG_SANITARIO');
         if ($nifValidar == 0) return;
         foreach ($detalles as $key => $detalle) {
-            if (isset($detalle['RegistroSanitario']) && $detalle['RegistroSanitario'] != "SINREG") {
+            if (isset($detalle['RegistroSanitario']) && $detalle['RegistroSanitario'] != RegistroSanitario::SIN_REGISTRO) {
                 $regSan = RegistroSanitario::firstWhere('RegistroSanitario', $detalle['RegistroSanitario']);
                 if (empty($regSan)) {
                     $validator->errors()->add("Detalles.$key.RegistroSanitario", "R.S. no valido, pude usar 'SINREG'");

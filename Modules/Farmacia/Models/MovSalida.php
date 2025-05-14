@@ -46,7 +46,8 @@ class MovSalida extends FarmMovimiento
                     ->where("Cantidad", ">", 0);
             }
             $stockTotal = $saldos->sum('Cantidad');
-            if ($stockTotal < $detalle['Cantidad']) {
+            $CantPendiente = (int)$detalle['Cantidad'];
+            if ($stockTotal < $CantPendiente) {
                 $almacenDesc = $this->origen->descripcion;
                 throw ValidationException::withMessages([
                     "Detalles.$key.Cantidad" => "Stock insuficiente del Producto({$detalle['Codigo']}) en el Almacen: '{$almacenDesc}'"
@@ -58,7 +59,7 @@ class MovSalida extends FarmMovimiento
                 $farmMovDet->MovNumero      = $this->MovNumero;
                 $farmMovDet->MovTipo        = 'S';
                 $farmMovDet->idProducto     = $detalle['IdProducto'];
-                $farmMovDet->Precio           = $detalle['Precio'];
+                $farmMovDet->Precio           = $saldo->Precio;
                 $farmMovDet->Lote             = $saldo->Lote;
                 $farmMovDet->FechaVencimiento = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
@@ -66,17 +67,17 @@ class MovSalida extends FarmMovimiento
                 $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario;
                 $farmMovDet->Item            = $itemNumber;
                 $itemNumber++;
-                if ($saldo->Cantidad >= $detalle['Cantidad']) {
+                if ($saldo->Cantidad >= $CantPendiente) {
                     //FarmActualizaSaldosPorProducto
-                    $saldo->Cantidad -= $detalle['Cantidad'];
+                    $saldo->Cantidad -= $CantPendiente;
                     Saldo::actualizaSaldosPorProducto(
                         'S',
                         $saldo->idAlmacen,
                         $saldo->idProducto,
                         $saldo->Lote,
                         $fechaVenc,
-                        $detalle['Cantidad'],
-                        $detalle['Precio'],
+                        $CantPendiente,
+                        $saldo->Precio,
                         $saldo->IdTipoSalidaBienInsumo,
                         $saldo->RegistroSanitario
                     );
@@ -84,22 +85,22 @@ class MovSalida extends FarmMovimiento
                         'S',
                         $saldo->idAlmacen,
                         $saldo->idProducto,
-                        $detalle['Cantidad'],
+                        $CantPendiente,
                         $currentDate,
                         $saldo->Lote,
                         $fechaVenc,
-                        $detalle['Precio'],
+                        $saldo->Precio,
                         $saldo->IdTipoSalidaBienInsumo
                     );
 
-                    $farmMovDet->Cantidad         = (int)$detalle['Cantidad'];
-                    $farmMovDet->Total            = (int)$detalle['Cantidad'] * $detalle['Precio'];
+                    $farmMovDet->Cantidad         = $CantPendiente;
+                    $farmMovDet->Total            = $CantPendiente * $saldo->Precio;
                     $farmMovDet->save();
                     break;
                 } else {
                     //FarmActualizaSaldosPorProducto
                     $cantidadActual = $saldo->Cantidad;
-                    $detalle['Cantidad'] -= $cantidadActual;
+                    $CantPendiente -= $cantidadActual;
                     $saldo->Cantidad = 0;
 
                     Saldo::actualizaSaldosPorProducto(
@@ -109,7 +110,7 @@ class MovSalida extends FarmMovimiento
                         $saldo->Lote,
                         $fechaVenc,
                         $cantidadActual,
-                        $detalle['Precio'],
+                        $saldo->Precio,
                         $saldo->IdTipoSalidaBienInsumo,
                         $saldo->RegistroSanitario
                     );
@@ -121,14 +122,14 @@ class MovSalida extends FarmMovimiento
                         $currentDate,
                         $saldo->Lote,
                         $fechaVenc,
-                        $detalle['Precio'],
+                        $saldo->Precio,
                         $saldo->IdTipoSalidaBienInsumo
                     );
 
                     //$saldo->save();
 
-                    $farmMovDet->Cantidad         = (int)$cantidadActual;
-                    $farmMovDet->Total            = $cantidadActual * $detalle['Precio'];
+                    $farmMovDet->Cantidad         = $cantidadActual;
+                    $farmMovDet->Total            = $cantidadActual * $saldo->Precio;
                     $farmMovDet->save();
                 }
             }
