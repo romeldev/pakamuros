@@ -143,6 +143,7 @@ class DocumentController extends Controller
                 }
                 //update bill details
                 $billDetalles = $this->buildFarmBillDetails($detalles, $TipoDetalle);
+                // dd($billDetalles->toArray());
                 //farmPreVentaModificar
                 $farmPreventa = FarmPreVenta::lockForUpdate()->find($idPreventa);
                 $farmPreventa->idEstadoPreVenta = 2;
@@ -419,7 +420,7 @@ class DocumentController extends Controller
 
             if ($stock_total < $row['Cantidad']) throw new \Exception("No hay suficiente stock del producto {$row['Codigo']}, stock actual {$stock_total}");
 
-            $CantPendiente = $row['Cantidad'];
+            $CantPendiente = (int)$row['Cantidad'];
             $saldos = $saldos->where("Cantidad", ">", 0);
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
@@ -437,23 +438,24 @@ class DocumentController extends Controller
                 $new->RegistroSanitario = $saldo->RegistroSanitario ?? 'S/R';
 
                 if ($saldo->Cantidad >= $CantPendiente) {
-                    $Cantidad = (int)$row['Cantidad'];
-                    $SubTotal = $Cantidad * $PrecioUnit;
-
-                    $new->Cantidad = $Cantidad;
-                    $new->SubTotal = $SubTotal;
-                    $new->Total = $SubTotal;
-                } else {
-                    $CantPendiente -= $saldo->Cantidad;
                     $Cantidad = $CantPendiente;
                     $SubTotal = $Cantidad * $PrecioUnit;
-                    //
+
                     $new->Cantidad = $Cantidad;
                     $new->SubTotal = $SubTotal;
                     $new->Total = $SubTotal;
+                    $news->push($new);
+                    break;
+                } else {
+                    $CantPendiente -= $saldo->Cantidad;
+                    $SubTotal = $saldo->Cantidad * $PrecioUnit;
+                    //
+                    $new->Cantidad = $saldo->Cantidad;
+                    $new->SubTotal = $SubTotal;
+                    $new->Total = $SubTotal;
+                    $news->push($new);
                 }
 
-                $news->push($new);
             }
         }
         return $news;
