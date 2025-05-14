@@ -169593,11 +169593,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         title: 'Interconsultas',
         name: 'interconsultas',
         icon: 'mdi-handshake'
-      }, {
-        title: 'Escalas',
-        name: 'escalas',
-        icon: 'mdi-ruler'
-      }],
+      }
+      //  { title: 'Escalas', name: 'escalas', icon: 'mdi-ruler' },
+      ],
+
       IdServicioHospi: 3,
       IdEvolucion: null
     };
@@ -293637,20 +293636,6 @@ var render = function render() {
     staticClass: "red--text text-caption ml-3",
     domProps: {
       innerHTML: _vm._s(_vm.form.errors.get("Equipos"))
-    }
-  }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("EquiposBiomedicos", {
-    attrs: {
-      form: _vm.form,
-      formKey: "EquiposBiomedicos"
-    }
-  }), _vm._v(" "), _vm.form.errors.has("EquiposBiomedicos") ? _c("div", {
-    staticClass: "red--text text-caption ml-3",
-    domProps: {
-      innerHTML: _vm._s(_vm.form.errors.get("EquiposBiomedicos"))
     }
   }) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     staticClass: "cqx",
