@@ -85,11 +85,11 @@ export default {
         group: null,
 
         menus: [
-            { text: 'SIGNOS VITALES', path: 'enfermeria.atencion.signos', icon: 'mdi-heart-pulse' },
-            { text: 'NOTAS DE ENFERMERÍA', path: 'enfermeria.atencion.notas', icon: 'mdi-clipboard-edit-outline' },
-            { text: 'BALANCE HÍDRICO', path: 'enfermeria.atencion.balance-hidrico', icon: 'mdi-scale-balance' },
+            { text: 'SIGNOS VITALES', path: 'obtestricia.atencion.signos', icon: 'mdi-heart-pulse' },
+            { text: 'NOTAS DE ENFERMERÍA', path: 'obtestricia.atencion.notas', icon: 'mdi-clipboard-edit-outline' },
+            { text: 'BALANCE HÍDRICO', path: 'obtestricia.atencion.balance-hidrico', icon: 'mdi-scale-balance' },
 
-            { text: 'ESCALAS', path: 'enfermeria.atencion.escala-detalle', icon: 'mdi-ruler' },
+            { text: 'ESCALAS', path: 'obtestricia.atencion.escala-detalle', icon: 'mdi-ruler' },
             //{ text: 'DISP. MÉDICOS', path: 'enfermeria.atencion.dispositivos-medicos', icon: 'mdi-medical-bag' },
             // { text: 'GESTIÓN CAMAS', path: 'enfermeria.atencion.gestioncamas', icon: 'notranslate mdi mdi-bed theme--light' },
             // { text: 'KARDEX', path: 'externa.atencion.kardex', icon: 'mdi-table' },

@@ -1,5 +1,4 @@
 <template>
-
     <v-card flat>
         <div>
             <v-btn-toggle

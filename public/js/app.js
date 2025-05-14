@@ -229879,19 +229879,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       group: null,
       menus: [{
         text: 'SIGNOS VITALES',
-        path: 'enfermeria.atencion.signos',
+        path: 'obtestricia.atencion.signos',
         icon: 'mdi-heart-pulse'
       }, {
         text: 'NOTAS DE ENFERMERÍA',
-        path: 'enfermeria.atencion.notas',
+        path: 'obtestricia.atencion.notas',
         icon: 'mdi-clipboard-edit-outline'
       }, {
         text: 'BALANCE HÍDRICO',
-        path: 'enfermeria.atencion.balance-hidrico',
+        path: 'obtestricia.atencion.balance-hidrico',
         icon: 'mdi-scale-balance'
       }, {
         text: 'ESCALAS',
-        path: 'enfermeria.atencion.escala-detalle',
+        path: 'obtestricia.atencion.escala-detalle',
         icon: 'mdi-ruler'
       }
       //{ text: 'DISP. MÉDICOS', path: 'enfermeria.atencion.dispositivos-medicos', icon: 'mdi-medical-bag' },
@@ -443868,7 +443868,7 @@ var render = function render() {
           on: {
             click: function click($event) {
               return _vm.$router.push({
-                name: "enfermeria.atencion.index",
+                name: "obstetricia.atencion.index",
                 params: {
                   id: item.IdAtencion
                 }

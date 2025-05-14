@@ -94,7 +94,7 @@
                         </template>
                         <template v-slot:[`item.actions`]="{ item }">
                             <v-btn x-small rounded outlined color="info"
-                                @click="$router.push({ name: 'enfermeria.atencion.index', params: { id: item.IdAtencion } })">
+                                @click="$router.push({ name: 'obstetricia.atencion.index', params: { id: item.IdAtencion } })">
                                 Atención
                             </v-btn>
 
