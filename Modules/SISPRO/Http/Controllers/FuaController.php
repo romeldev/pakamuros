@@ -236,12 +236,15 @@ class FuaController extends Controller
 
     public function buildData(Request $request)
     {
+
         //dd($request->IdAtenciones[0]);
         $fua = new Fua([
             'IdAtencion' => $request->IdAtenciones[0],
             'IdResponsableFinal' => $request->IdResponsableFinal,
         ]);
         $fua->build();
+
+
 
         return new FuaShowResource($fua);
     }
