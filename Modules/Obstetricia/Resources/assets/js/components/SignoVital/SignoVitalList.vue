@@ -108,9 +108,8 @@ export default {
     },
 
     mounted() {
-        console.log("Atenciodn", this.Atencion)
-  
-         // this.$nextTick(() => {
+        this.getData()
+        // this.$nextTick(() => {
         //     this.$refs.SignosVitalesGrafica.open()
         // })
 

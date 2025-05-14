@@ -74472,16 +74472,18 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         console.log('👉 fetchAtencion resultado:', data);
         commit('SET_ATENCION', data);
         commit('SET_PACIENTE', data.Paciente);
+        commit('SET_ESTANCIAS', data.Estancias);
         commit('SET_DIAGNOSTICOS', data.Diagnosticos);
         commit('SET_EVOLUCIONES', data.Evoluciones);
+        commit('SET_EMER_HOSP', data.EmerHosp);
 
-        // primero los de emerg
-        if (data.EmerHosp) {
-          commit('SET_EMER_HOSP', data.EmerHosp);
-        }
+        // // primero los de emerg
+        // if (data.EmerHosp) {
+        //     commit('SET_EMER_HOSP', data.EmerHosp)
+        // }
 
-        // luego los principales
-        commit('SET_ESTANCIAS', data.Estancias);
+        // // luego los principales
+        // commit('SET_ESTANCIAS', data.Estancias)
       });
     },
     getAtencion: function getAtencion(_ref5, IdAtencion) {
@@ -228979,7 +228981,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         icon: 'mdi-heart-pulse'
       }
       // { text: 'VISITAS', path: 'enfermeria.atencion.visitas', icon: 'mdi-eye' },
-      // { text: 'EVOLUCIONES', path: 'enfermeria.atencion.evoluciones', icon: 'mdi-chart-line-variant' },
+      //  { text: 'EVOLUCIONES', path: 'enfermeria.atencion.evoluciones', icon: 'mdi-chart-line-variant' },
       ]
     };
   },
@@ -229419,8 +229421,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     };
   },
   mounted: function mounted() {
-    console.log("Atenciodn", this.Atencion);
-
+    this.getData();
     // this.$nextTick(() => {
     //     this.$refs.SignosVitalesGrafica.open()
     // })
@@ -229957,8 +229958,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _components_SignoVital_Index_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../components/SignoVital/Index.vue */ "./Modules/Obstetricia/Resources/assets/js/components/SignoVital/Index.vue");
-/* harmony import */ var _components_Egreso24_Index_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../components/Egreso24/Index.vue */ "./Modules/Obstetricia/Resources/assets/js/components/Egreso24/Index.vue");
+/* harmony import */ var _components_SignoVital_Index_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./../../components/SignoVital/Index.vue */ "./Modules/Obstetricia/Resources/assets/js/components/SignoVital/Index.vue");
+/* harmony import */ var _components_Egreso24_Index_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./../../components/Egreso24/Index.vue */ "./Modules/Obstetricia/Resources/assets/js/components/Egreso24/Index.vue");
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
@@ -229979,6 +229980,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       tab: 'sv',
       estanciasX: []
     };
+  },
+  mounted: function mounted() {
+    this.estanciasX = structuredClone(this.estancias);
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_2__["mapState"])({
     atencion: function atencion(state) {

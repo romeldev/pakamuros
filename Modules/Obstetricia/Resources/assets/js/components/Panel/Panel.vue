@@ -69,7 +69,7 @@ export default {
             menus: [
                  { text: 'SIGNOS', path: 'obstetricia.atencion.signos', icon: 'mdi-heart-pulse' },
                 // { text: 'VISITAS', path: 'enfermeria.atencion.visitas', icon: 'mdi-eye' },
-                // { text: 'EVOLUCIONES', path: 'enfermeria.atencion.evoluciones', icon: 'mdi-chart-line-variant' },
+               //  { text: 'EVOLUCIONES', path: 'enfermeria.atencion.evoluciones', icon: 'mdi-chart-line-variant' },
             ],
         }
     },

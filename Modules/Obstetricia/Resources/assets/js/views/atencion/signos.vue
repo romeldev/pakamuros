@@ -57,25 +57,25 @@
                 @submited="submited"
             />
 
-             <Egresos24 v-show="tab === 'egresos24'"
+            <Egresos24 v-show="tab === 'egresos24'"
                 :IdAtencion="atencion.IdAtencion"
                 :IdEstancia="estancia.IdEstancia"
                 :Atencion="atencion"
-            /> 
+            />
         </div>
     </v-card>
 </template>
 
 <script>
-import SingosVitales from '../../components/SignoVital/Index.vue'
-import Egresos24 from '../../components/Egreso24/Index.vue'
+import SingosVitales from './../../components/SignoVital/Index.vue'
+import Egresos24 from './../../components/Egreso24/Index.vue'
 
 import {mapState} from 'vuex'
 
 export default {
     components: {
         SingosVitales,
-       Egresos24,
+        Egresos24,
     },
 
     data() {
@@ -85,7 +85,9 @@ export default {
         }
     },
 
- 
+    mounted(){
+        this.estanciasX = structuredClone(this.estancias)
+    },
 
     computed: {
         ...mapState({

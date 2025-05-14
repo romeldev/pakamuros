@@ -170,16 +170,20 @@ export default {
         
                 commit('SET_ATENCION', data)
                 commit('SET_PACIENTE', data.Paciente)
+                commit('SET_ESTANCIAS', data.Estancias)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
                 commit('SET_EVOLUCIONES', data.Evoluciones)
+                commit('SET_EMER_HOSP', data.EmerHosp);
+
+                
         
-                // primero los de emerg
-                if (data.EmerHosp) {
-                    commit('SET_EMER_HOSP', data.EmerHosp)
-                }
+                // // primero los de emerg
+                // if (data.EmerHosp) {
+                //     commit('SET_EMER_HOSP', data.EmerHosp)
+                // }
         
-                // luego los principales
-                commit('SET_ESTANCIAS', data.Estancias)
+                // // luego los principales
+                // commit('SET_ESTANCIAS', data.Estancias)
             })
         },
         
