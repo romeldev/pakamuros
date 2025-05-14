@@ -9,10 +9,10 @@
                     <v-textarea dense outlined
                         rows="3"
                         label="Descripcion"
-                        v-model="form.Notas"
+                        v-model="form.NotasObs"
                         hide-details="auto"
-                        :error="form.errors.has('Notas')"
-                        :error-messages="form.errors.get('Notas')"
+                        :error="form.errors.has('NotasObs')"
+                        :error-messages="form.errors.get('NotasObs')"
                     ></v-textarea>
                 </v-col>
             </v-row>

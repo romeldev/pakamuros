@@ -13,4 +13,6 @@ Route::prefix('reporte')->group(function() {
     Route::get('/solicitud-sop/{solicitud}', 'ReporteController@solicitudSop');
     Route::get('/solicitud-hosp/{solicitud}', 'ReporteController@solicitudHosp');
 
+    Route::get('/hoja-referencia/{referencia}', 'ReporteController@hojaReferencia');
+
 });

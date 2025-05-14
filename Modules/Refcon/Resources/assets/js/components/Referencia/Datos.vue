@@ -14,114 +14,110 @@
                             <v-select dense outlined
                                 :items="meta.tiposRegistro"
                                 label="Registro"
-                                v-model="form.IdTipoRegistro"
+                                v-model="form.CodigoTipoRegistro"
                                 hide-details="auto"
                                 :error="form.errors.has('IdTipoRegistro')"
                                 :error-messages="form.errors.get('IdTipoRegistro')"
                                 disabled
                             ></v-select>
                         </v-col>
-                        <!-- FechaHora -->
+                        <!-- FechaRegistro -->
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 type="datetime-local"
                                 label="Fecha y hora"
-                                v-model="form.FechaHora"
+                                v-model="form.FechaRegistro"
                                 hide-details="auto"
-                                :error="form.errors.has('FechaHora')"
-                                :error-messages="form.errors.get('FechaHora')"
+                                :error="form.errors.has('FechaRegistro')"
+                                :error-messages="form.errors.get('FechaRegistro')"
                             ></v-text-field>
                         </v-col>
                         <!-- IdServicioOrigen -->
                         <v-col cols="12">
                             <v-text-field dense outlined
-                                label="Servicio de origen"
-                                v-model="form.DescServicioOrigen"
+                                :label="`Servicio de origen ${form.CodigoUpssOrigen? `(${form.CodigoUpssOrigen})`: ''}`"
+                                v-model="form.UpssOrigenDescripcion"
                                 hide-details="auto"
-                                :error="form.errors.has('IdServicioOrigen')"
-                                :error-messages="form.errors.get('IdServicioOrigen')"
-                                :append-icon="form.IdEstabOrigen? 'mdi-magnify': null"
+                                :error="form.errors.has('CodigoUpssOrigen')"
+                                :error-messages="form.errors.get('CodigoUpssOrigen')"
+                                :append-icon="!!form.CodigoIpressOrigen? 'mdi-magnify': null"
                                 @click:append="openBuscarServicios('Origen')"
-                                readonly
                             ></v-text-field>
                         </v-col>
 
                         <!-- IdEstabDestino -->
                         <v-col cols="12">
                             <v-text-field dense outlined
-                                label="Establecimiento destino"
-                                v-model="form.DescEstabDestino"
+                                :label="`Estab. destino ${form.CodigoIpressDestino? `(${form.CodigoIpressDestino})`: ''}`"
+                                v-model="form.IpressDestinoDescripcion"
                                 hide-details="auto"
-                                :error="form.errors.has('IdEstabDestino')"
-                                :error-messages="form.errors.get('IdEstabDestino')"
-                                readonly
+                                :error="form.errors.has('CodigoIpressDestino')"
+                                :error-messages="form.errors.get('CodigoIpressDestino')"
                                 append-icon="mdi-magnify"
                                 @click:append="openBuscarEstab('Destino')"
                             ></v-text-field>
                         </v-col>
 
-                        <!-- IdServicioDestino -->
+                        <!-- CodigoUpssDestino -->
                         <v-col cols="12">
                             <v-text-field dense outlined
-                                label="Servicio de destino"
-                                v-model="form.DescServicioDestino"
+                                :label="`Servicio de destino ${form.CodigoUpssDestino? `(${form.CodigoUpssDestino})`: ''}`"
+                                v-model="form.UpssDestinoDescripcion"
                                 hide-details="auto"
-                                :error="form.errors.has('IdServicioDestino')"
-                                :error-messages="form.errors.get('IdServicioDestino')"
-                                :append-icon="form.IdEstabDestino? 'mdi-magnify': null"
+                                :error="form.errors.has('CodigoUpssDestino')"
+                                :error-messages="form.errors.get('CodigoUpssDestino')"
+                                :append-icon="form.CodigoIpressDestino? 'mdi-magnify': null"
                                 @click:append="openBuscarServicios('Destino')"
-                                readonly
                             ></v-text-field>
                         </v-col>
                         <!-- IdEspecialidad -->
                         <v-col cols="12">
                             <v-autocomplete dense outlined
-                                :items="_especialidades"
+                                :items="meta.especialidades"
                                 label="Especialidad"
-                                v-model="form.IdEspecialidad"
+                                v-model="form.CodigoEspecialidad"
                                 hide-details="auto"
-                                :error="form.errors.has('IdEspecialidad')"
-                                :error-messages="form.errors.get('IdEspecialidad')"
+                                :error="form.errors.has('CodigoEspecialidad')"
+                                :error-messages="form.errors.get('CodigoEspecialidad')"
                             ></v-autocomplete>
                         </v-col>
                         <!-- IdMotivoReferencia -->
                         <v-col cols="12">
                             <v-autocomplete dense outlined
-                                :items="meta.motivosReferencia"
+                                :items="meta.motivos"
                                 label="Motivo de Referencia"
-                                v-model="form.IdMotivoReferencia"
+                                v-model="form.CodigoMotivo"
                                 hide-details="auto"
-                                :error="form.errors.has('IdMotivoReferencia')"
-                                :error-messages="form.errors.get('IdMotivoReferencia')"
-                                @change="changeMotivo"
+                                :error="form.errors.has('CodigoMotivo')"
+                                :error-messages="form.errors.get('CodigoMotivo')"
+
                             ></v-autocomplete>
                         </v-col>
                         <!-- DetalleMotivo -->
                         <v-col cols="12">
                             <v-textarea dense outlined rows="2"
-                                :items="meta.motivosReferencia"
                                 label="Detalle del motivo"
-                                v-model="form.DetalleMotivo"
+                                v-model="form.MotivoDescripcion"
                                 hide-details="auto"
-                                :error="form.errors.has('DetalleMotivo')"
-                                :error-messages="form.errors.get('DetalleMotivo')"
+                                :error="form.errors.has('MotivoDescripcion')"
+                                :error-messages="form.errors.get('MotivoDescripcion')"
                             ></v-textarea>
                         </v-col>
                         <!-- IdCondicionPaciente -->
                         <v-col cols="12">
                             <v-select dense outlined
-                                :items="meta.condicionesPaciente"
+                                :items="_condiciones"
                                 label="Condición del Paciente"
-                                v-model="form.IdCondicionPaciente"
+                                v-model="form.CodigoCondicion"
                                 hide-details="auto"
-                                :error="form.errors.has('IdCondicionPaciente')"
-                                :error-messages="form.errors.get('IdCondicionPaciente')"
+                                :error="form.errors.has('CodigoCondicion')"
+                                :error-messages="form.errors.get('CodigoCondicion')"
                             ></v-select>
                         </v-col>
                         <!-- Transportes -->
                         <v-col cols="12">
                             <v-select dense outlined multiple
-                                :items="meta.tiposTransporte"
+                                :items="meta.transportes"
                                 label="Tipo de Transporte"
                                 v-model="form.Transportes"
                                 hide-details="auto"
@@ -140,7 +136,7 @@
                             <Responsable
                                 :form="form"
                                 :meta="meta"
-                                formKey="ResponsableReferencia"
+                                formKey="ResponsableSolicitud"
                                 title="RESPONSABLE DE LA REFERENCIA"
                             />
                         </v-col>
@@ -149,8 +145,17 @@
                             <Responsable
                                 :form="form"
                                 :meta="meta"
-                                formKey="ResponsableEstab"
+                                formKey="ResponsableEstablecimiento"
                                 title="PERSONAL DEL ESTABLECIMIENTO"
+                            />
+                        </v-col>
+                        <!-- TUTOR -->
+                        <v-col cols="12" v-if="esMenorEdad">
+                            <Responsable
+                                :form="form"
+                                :meta="meta"
+                                formKey="ResponsableTutor"
+                                title="TUTOR"
                             />
                         </v-col>
                         <!-- ResponsableAcompania -->
@@ -195,6 +200,11 @@ export default {
     },
 
     computed: {
+
+        _condiciones() {
+            return this.meta.condiciones.filter(x => x.Tipo === 'R')
+        },
+
         _tiposDocumento() {
             return this.meta.tiposDocumento.map(x => {
                 return {
@@ -204,19 +214,30 @@ export default {
             })
         },
 
-        _especialidades() {
-            return this.meta.especialidades
-        },
+        esMenorEdad() {
+            const hoy = new Date();
+            const nacimiento = new Date(this.form.Paciente.FechaNacimiento);
+
+            const edad = hoy.getFullYear() - nacimiento.getFullYear();
+            const mes = hoy.getMonth() - nacimiento.getMonth();
+            const dia = hoy.getDate() - nacimiento.getDate();
+            if (mes < 0 || (mes === 0 && dia < 0)) {
+                return edad - 1 < 18;
+            }
+
+            return edad < 18;
+        }
+
     },
 
     methods: {
-        changeMotivo() {
-            const motivo = this.meta.motivosReferencia.find(x => x.value === this.form.IdMotivoReferencia)
+        /*changeMotivo() {
+            const motivo = this.meta.motivos.find(x => x.value === this.form.CodigoMotivo)
 
             if(motivo) {
-                this.form.DetalleMotivo = motivo.text
+                this.form.MotivoDescripcion = motivo.text
             }
-        },
+        },*/
 
         openBuscarEstab(context){
             this.contextBuscarEstab = context
@@ -224,20 +245,20 @@ export default {
         },
 
         handleBuscarEstab({item}) {
-            this.form[`IdEstab${this.contextBuscarEstab}`] = item.IdEstablecimiento
-            this.form[`DescEstab${this.contextBuscarEstab}`] = item.Nombre
-            this.form[`IdServicio${this.contextBuscarEstab}`] = null
-            this.form[`DescServicio${this.contextBuscarEstab}`] = null
+            this.form[`CodigoIpress${this.contextBuscarEstab}`] = item.CodigoSusalud
+            this.form[`Ipress${this.contextBuscarEstab}Descripcion`] = item.Nombre
+            this.form[`CodigoUpss${this.contextBuscarEstab}`] = null
+            this.form[`Upss${this.contextBuscarEstab}Descripcion`] = null
         },
 
         openBuscarServicios(context) {
             this.contextBuscarServicio = context
-            this.$refs.BuscarServicios.open(this.form[`IdEstab${context}`])
+            this.$refs.BuscarServicios.open(this.form[`CodigoIpress${context}`])
         },
 
         handleBuscarServicios(item) {
-            this.form[`IdServicio${this.contextBuscarServicio}`] = item.codUps
-            this.form[`DescServicio${this.contextBuscarServicio}`] = item.descripcion
+            this.form[`CodigoUpss${this.contextBuscarServicio}`] = item.codUps
+            this.form[`Upss${this.contextBuscarServicio}Descripcion`] = item.descripcion
         },
     }
 }

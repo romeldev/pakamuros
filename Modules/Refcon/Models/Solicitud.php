@@ -347,5 +347,17 @@ class Solicitud extends ModelBase {
         })->toArray();
         $this->Tratamientos()->sync($data);
     }
+
+    public function saveProcedimientos($data)
+    {
+        $data = collect($data)->mapWithKeys(function ($row, $key) {
+            return [
+                $row['Codigo'] => [
+                    'Grupo' => $row['Grupo'],
+                ]
+            ];
+        })->toArray();
+        $this->Procedimientos()->sync($data);
+    }
 }
 
