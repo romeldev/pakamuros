@@ -38,8 +38,8 @@
         $responsableEstablecimiento = $referencia->ResponsableEstablecimiento;
         $responsableAcompania = $referencia->ResponsableAcompania;
 
-        $diagnosticosOrigen = $referencia->SolicitudDiagnosticos->where('Tipo', 'O');
-        $diagnosticosIngreso = $referencia->SolicitudDiagnosticos->where('Tipo', 'I');
+        //$diagnosticosOrigen = $referencia->SolicitudDiagnosticos->where('Tipo', 'O');
+        //$diagnosticosIngreso = $referencia->SolicitudDiagnosticos->where('Tipo', 'I');
         $diagnosticosEgreso = $referencia->SolicitudDiagnosticos->where('Tipo', 'E');
 
         $procedimientos = $referencia->SolicitudProcedimientos->where('Grupo','P');
@@ -294,8 +294,8 @@
                         @foreach ($diagnosticosEgreso as $dx)
                             <tr>
                                 <td style="border: none;" width="40" class="text-bold">DX {{ $dx->NumeroDx }}</td>
-                                <td style="border: none;">{{ $dx->Diagnostico->Descripcion }}</td>
-                                <td style="border: none;" width="100" class="text-bold">TIPO: {{ $dx->TipoDx->Descripcion }}</td>
+                                <td style="border: none;">{{ $dx->Diagnostico->Codigo ?? ''}} {{ $dx->Diagnostico->Descripcion }}</td>
+                                <td style="border: none;" width="120" class="text-bold">TIPO: {{ $dx->TipoDx->Descripcion }}</td>
                             </tr>
                         @endforeach
                     </table>
@@ -411,10 +411,10 @@
             <td colspan="4">NOMBRE(S) Y APELLIDOS</td>
         </tr>
         <tr>
-            <td colspan="4">{{ $responsableSolicitud->Nombres }}</td>
-            <td colspan="4">{{ $responsableEstablecimiento->Nombres }}</td>
-            <td colspan="4">{{ $responsableAcompania->Nombres }}</td>
-            <td colspan="4">{{ $responsableRegistro->Nombres }}</td>
+            <td colspan="4">{{ $responsableSolicitud->NombresApellidos }}</td>
+            <td colspan="4">{{ $responsableEstablecimiento->NombresApellidos }}</td>
+            <td colspan="4">{{ $responsableAcompania->NombresApellidos }}</td>
+            <td colspan="4">{{ $responsableRegistro->NombresApellidos }}</td>
         </tr>
         <tr class="bg-yellow text-bold">
             <td colspan="4">PROFESIÓN</td>
