@@ -125,6 +125,7 @@ class DocumentController extends Controller
                 $farMov->idUsuario          = $ordenFarm->idUsuario;
                 $farMov->fechaCreacion      = $currentDateAlter;
                 $farMov->idEstadoMovimiento = 1;
+                $farMov->LockWeb            = 1;
                 $farMov->save();
                 /* DETALLES */
                 $prod_ids = array_column($detalles, 'IdProducto');
@@ -291,6 +292,7 @@ class DocumentController extends Controller
             $saldos = $saldos->where("Cantidad", ">", 0);
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
+                dd($saldo, $fechaVenc);
                 $farmMovDet = new FarmMovimientoDetalle();
                 $farmMovDet->MovNumero      = $movNumero;
                 $farmMovDet->MovTipo        = 'S';
