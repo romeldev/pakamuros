@@ -3,6 +3,7 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
+use Modules\Refcon\Models\Maestro\Profesion;
 
 class TipoEmpleado extends ModelSIGH {
 
@@ -16,7 +17,8 @@ class TipoEmpleado extends ModelSIGH {
         'TipoEmpleadoHIS',
         'EsProgramado',
         'EsColegiatura',
-        'Estado'
+        'Estado',
+        'CodigoProfesionRefcon'
     ];
 
     protected $casts = [
@@ -30,6 +32,11 @@ class TipoEmpleado extends ModelSIGH {
     public function profesionHis()
     {
         return $this->belongsTo(HisProfesion::class, 'TipoEmpleadoHIS', 'IdProfesion');
+    }
+
+    public function profesionRefcon()
+    {
+        return $this->belongsTo(Profesion::class, 'CodigoProfesionRefcon', 'Codigo')->withDefault();
     }
 
     public function scopeDisplaySelect($builder)
@@ -58,6 +65,7 @@ class TipoEmpleado extends ModelSIGH {
         $this->TipoEmpleadoHIS = $request->TipoEmpleadoHis;
         $this->EsProgramado = $request->EsProgramado?? false;
         $this->EsColegiatura = $request->EsColegiatura?? false;
+        $this->CodigoProfesionRefcon = $request->CodigoProfesionRefcon;
         $this->save();
         // dd('TipoEmpleado', $this->toArray());
         return $this;

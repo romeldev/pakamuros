@@ -57,6 +57,20 @@
                             :error-messages="form.errors.get('TipoEmpleadoHis')"
                         ></v-autocomplete>
                     </v-col>
+
+                    <!-- TipoEmpleadoRefcon -->
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined
+                            :items="meta.profesionesRefcon"
+                            label="Profesiones Refcon"
+                            v-model="form.CodigoProfesionRefcon"
+                            hide-details="auto"
+                            :clearable="clearable"
+                            :readonly="readonly"
+                            :error="form.errors.has('CodigoProfesionRefcon')"
+                            :error-messages="form.errors.get('CodigoProfesionRefcon')"
+                        ></v-autocomplete>
+                    </v-col>
                     <!-- EsColegiatura -->
                     <v-col cols="6" sm="6">
                         <v-checkbox outlined dense
@@ -131,6 +145,7 @@ export default {
                 TipoEmpleadoHis: null,
                 EsProgramado: null,
                 EsColegiatura: null,
+                CodigoProfesionRefcon: null,
             }),
 
             action: null,
@@ -138,6 +153,7 @@ export default {
             meta: {
                 tiposPersonalSis:  [],
                 profesionesHis: [],
+                profesionesRefcon: [],
             },
             loadingMeta: false,
             loadedMeta: false,

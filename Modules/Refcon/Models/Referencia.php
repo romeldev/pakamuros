@@ -132,8 +132,8 @@ class Referencia extends Solicitud {
         $modelo->ApellidoPaterno = $data['ApellidoPaterno'];
         $modelo->ApellidoMaterno = $data['ApellidoMaterno'];
         $modelo->Nombres = $data['Nombres'];
-        $modelo->CodigoProfesion = $data['CodigoProfesion'];
-        $modelo->CodigoColegio = $data['CodigoColegio'];
+        $modelo->CodigoProfesion = $data['CodigoProfesion'] ?? null;
+        $modelo->CodigoColegio = $data['CodigoColegio'] ?? null;
         $modelo->CodigoSexo = $data['CodigoSexo'];
         $modelo->FechaNacimiento = $data['FechaNacimiento'];
         $modelo->Celular = $data['Celular'] ?? null;

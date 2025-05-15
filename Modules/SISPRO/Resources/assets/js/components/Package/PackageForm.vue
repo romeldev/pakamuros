@@ -74,7 +74,7 @@
                     </v-col>
                 </v-row>
                 <v-row>
-                    <v-col cols="12" sm="12" md="6">
+                    <v-col cols="12" :sm="6" v-show="!readonly">
                         <SelectFuas
                             ref="SelectFuas"
                             :excludes="form.Fuas"
@@ -82,7 +82,7 @@
                             @onTransfer="onTransferFuas"
                         />
                     </v-col>
-                    <v-col cols="12" sm="12" md="6">
+                    <v-col cols="12" :sm="readonly? 12: 6">
                         <PackageFuas
                             ref="PackageFuas"
                             :items="form.Fuas"

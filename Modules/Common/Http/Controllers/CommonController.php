@@ -161,6 +161,7 @@ class CommonController extends Controller
     {
         $data['tiposPersonalSis'] = TipoPersonalSis::orderBy('Descripcion')->displaySelect();
         $data['profesionesHis'] = HisProfesion::displaySelect();
+        $data['profesionesRefcon'] = ProfesionRefcon::displaySelect();
         return response()->json(['data' => $data]);
     }
 
