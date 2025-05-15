@@ -167,7 +167,7 @@
                             <v-btn v-if="IdEvolucion" small @click="$refs.PrescripcionHistory.$refs.Floating.showFloating = true">Prescripción</v-btn>
                             <v-btn v-if="IdEvolucion" small @click="$refs.RecetaHistory.$refs.Floating.showFloating = true">Receta</v-btn>
                         </v-col>
-                        
+
                         <v-col cols="12" class="text-left">
                             <BuscadorServMed :TienePaquetes="true" :IdFarmacia="form.IdAlmacen" :IdPuntoCarga="5"
                                 :IdTipoFinanciamiento="form.IdTipoFinanciamiento" @click:row="handleBuscar"
@@ -283,7 +283,7 @@
             <RecetaHistoryFloating ref="RecetaHistory"  :IdEvolucion="IdEvolucion" :Cuenta="form.IdCuenta" />
         </template>
     </CDataForm>
-    
+
 </template>
 
 <script>
@@ -561,7 +561,7 @@ export default {
             let { data } = await this.form.get(`${this.apiUrl}/${movNumero}`);
             this.form.busy = false;
             this.form.fillMatch(data);
-            this.IdEvolucion = data.IdEvolucion         
+            this.IdEvolucion = data.IdEvolucion
         },
         async findPreventa(idPreventa) {
             this.form.busy = true;
