@@ -2,7 +2,7 @@
     <v-row>
         <!--v-card-subtitle style="width: 100%; margin-top: 26px; background-color: #cee8ff;" class="font-weight-bold mt-0 py-2">{{ title }}</v-card-subtitle-->
         <!-- CodigoDocumento -->
-        <v-col cols="12" sm="12" md="6">
+        <v-col cols="12" sm="6" md="6">
             <v-select dense outlined
                 :items="meta.documentos"
                 label="Tipo Documento"
@@ -13,7 +13,7 @@
             ></v-select>
         </v-col>
         <!-- NroDocumento -->
-        <v-col cols="12" sm="12" md="6">
+        <v-col cols="12" sm="6" md="6">
             <v-text-field dense outlined
                 label="N° Documento"
                 v-model="form[formKey].NroDocumento"
@@ -37,7 +37,7 @@
             ></v-text-field>
         </v-col>
         <!-- CodigoProfesion -->
-        <v-col cols="12">
+        <v-col cols="12" sm="6">
             <v-autocomplete dense outlined clearable
                 :items="meta.profesiones"
                 :label="`Profesión ${form[formKey].CodigoProfesion? '('+form[formKey].CodigoProfesion+')': '' }`"
@@ -49,7 +49,7 @@
             ></v-autocomplete>
         </v-col>
         <!-- CodigoColegio -->
-        <v-col cols="12">
+        <v-col cols="12" sm="6">
             <v-select dense outlined
                 :items="meta.colegios"
                 :label="`Colegio ${form[formKey].CodigoColegio? '('+form[formKey].CodigoColegio+')': '' }`"
@@ -61,7 +61,7 @@
             ></v-select>
         </v-col>
         <!-- CodigoSexo -->
-        <v-col cols="12" sm="12" md="6">
+        <v-col cols="6">
             <v-select dense outlined
                 :items="meta.sexos"
                 label="Sexo"
@@ -72,7 +72,7 @@
             ></v-select>
         </v-col>
         <!-- FechaNacimiento -->
-        <v-col cols="12" sm="12" md="6">
+        <v-col cols="6">
             <v-text-field dense outlined
                 type="date"
                 label="F. Nacimiento"
