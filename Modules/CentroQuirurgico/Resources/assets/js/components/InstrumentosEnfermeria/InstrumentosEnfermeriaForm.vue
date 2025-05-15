@@ -43,12 +43,12 @@
 
 
                     </v-col>
-                    <!-- <v-col cols="12">
-                        <EquiposBiomedicos :form="form" formKey="Equipos" />
+                     <!-- <v-col cols="12">
+                        <EquiposBiomedicos :form="form" formKey="EquiposBiomedicos" />
                         <div class="red--text text-caption ml-3" v-if="form.errors.has('EquiposBiomedicos')"
                             v-html="form.errors.get('EquiposBiomedicos')"></div>
 
-                    </v-col> -->
+                    </v-col>  -->
 <!-- 
                     <v-col cols="12">
                         <v-text-field v-model="form.ObservacionGeneral" label="Observación General" outlined dense />
