@@ -51,8 +51,12 @@
                             <CheckStatus :value="item.CheckStatus" />
                         </template>
 
-                        <template v-slot:[`item.Process`]="{ item }" >
-                            <PackageProcessStatus :code="item.StatusProcessCode" />
+                        <template v-slot:[`item.Proceso`]="{ item }" >
+                            <PackageProcessStatus :code="item.CheckResponse?.data?.proceso?.codigo || ''" />
+                        </template>
+
+                        <template v-slot:[`item.Observados`]="{ item }" >
+                            {{ item.CheckResponse?.data?.carga?.observada || ''}}
                         </template>
 
                         <template v-slot:[`item.opciones`]="{ item }" >
@@ -178,7 +182,9 @@ export default {
                 { text: 'ATENCIONES', value: 'Atenciones', align: 'center'},
                 { text: 'ENVIO', value: 'SentStatus', align: 'center', width: 150 },
                 { text: 'CONSULTA', value: 'CheckStatus', align: 'center', width: 150 },
-                { text: 'PROCESO', value: 'Process', align: 'center', width: 150 },
+                { text: 'PROCESO', value: 'Proceso', align: 'center', width: 150 },
+                { text: 'OBSERVADOS', value: 'Observados', align: 'center', width: 150 },
+                { text: 'DIGITADOR', value: 'Digitador' },
                 { text: 'OPCIONES', value: 'opciones', align: 'right', width: 200 },
             ],
 
@@ -290,10 +296,9 @@ export default {
                 this.checking.push(paquete.IdPaquete)
                 const {data} = await axios.post(`${this.apiResource}/${paquete.IdPaquete}/check`)
                 var item = this.items.find(x => x.IdPaquete == paquete.IdPaquete)
-                console.log(data.CheckResponse.data.proceso)
                 item.Finished = data.Finished
                 item.CheckStatus = data.CheckStatus
-                item.StatusProcessCode = data.CheckResponse?.data?.proceso?.codigo || null
+                item.CheckResponse = data.CheckResponse
             } catch (error) {
                 this.$toast('error', 'Error al consultar el paquete')
             } finally {

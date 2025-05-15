@@ -1,10 +1,10 @@
 <template>
-    <v-card class="mx-auto" max-width="400" outlined>
+    <v-card class="mx-auto" outlined>
         <v-card-title class="white--text orange">
             FUAS DEL PAQUETE
         </v-card-title>
 
-        <v-list class="py-0" dense>
+        <v-list class="py-0" dense v-if="!readonly">
             <v-card tile flat style="height: 50px;">
                 <v-list-item style="height: 100%;">
                     <v-list-item-action>
@@ -39,14 +39,14 @@
                 </v-list-item>
             </v-card>
         </v-list>
-        <v-divider class="my-0"></v-divider>
+        <v-divider class="my-0" v-if="!readonly"></v-divider>
 
 
         <v-virtual-scroll :items="items" :item-height="50" height="494">
             <template v-slot:default="{ item }">
                 <v-card tile flat style="height: 50px;">
                     <v-list-item style="height: 100%;">
-                        <v-list-item-action>
+                        <v-list-item-action v-if="!readonly">
                             <span>
                                 <v-btn icon color="info"
                                     v-if="selected.some(i => i.id === item.id)"
@@ -72,7 +72,7 @@
                             </v-list-item-subtitle>
                         </v-list-item-content>
 
-                        <v-list-item-action>
+                        <v-list-item-action v-if="!readonly">
                             <v-btn icon @click="onDelete(item)">
                                 <v-icon color="default">
                                     mdi-delete-outline
@@ -96,6 +96,11 @@ export default {
         items: {
             type: Array,
             default: () => []
+        },
+
+        readonly: {
+            type: Boolean,
+            default: false
         }
     },
 
