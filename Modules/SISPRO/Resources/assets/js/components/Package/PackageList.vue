@@ -47,6 +47,9 @@
                         hide-default-footer
                         :loading="loading"
                     >
+                        <template v-slot:[`item.FechaRegistro`]="{ item }" >
+                            {{ $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm') }}
+                        </template>
                         <template v-slot:[`item.CheckStatus`]="{ item }" >
                             <CheckStatus :value="item.CheckStatus" />
                         </template>
@@ -177,13 +180,14 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdPaquete', width: 60, align: 'center' },
+                { text: 'REGISTRO', value: 'FechaRegistro', align: 'center', width: 150  },
                 { text: 'PERIODO', value: 'Periodo', width: 100, align: 'center' },
                 { text: 'PAQUETE', value: 'Nombre', align: 'center' },
                 { text: 'ATENCIONES', value: 'Atenciones', align: 'center'},
                 { text: 'ENVIO', value: 'SentStatus', align: 'center', width: 150 },
                 { text: 'CONSULTA', value: 'CheckStatus', align: 'center', width: 150 },
                 { text: 'PROCESO', value: 'Proceso', align: 'center', width: 150 },
-                { text: 'OBSERVADOS', value: 'Observados', align: 'center', width: 150 },
+                { text: 'OBS', value: 'Observados', align: 'center' },
                 { text: 'DIGITADOR', value: 'Digitador' },
                 { text: 'OPCIONES', value: 'opciones', align: 'right', width: 200 },
             ],
