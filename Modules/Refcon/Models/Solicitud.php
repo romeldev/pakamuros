@@ -298,7 +298,7 @@ class Solicitud extends ModelBase {
     public function saveResponsableRegistro()
     {
         $empleado = Empleado::find(auth()->id());
-        $profesion = $empleado->Medico->Especialidad->ProfesionRefcon;
+        //$profesion = $empleado->Medico->Especialidad->ProfesionRefcon;
 
         $this->ResponsableRegistro->IdEmpleado = $empleado->IdEmpleado;
         $this->ResponsableRegistro->CodigoDocumento = $empleado->TipoDocumento->CodigoRefcon;
@@ -306,8 +306,8 @@ class Solicitud extends ModelBase {
         $this->ResponsableRegistro->ApellidoPaterno = $empleado->ApellidoPaterno;
         $this->ResponsableRegistro->ApellidoMaterno = $empleado->ApellidoMaterno;
         $this->ResponsableRegistro->Nombres = $empleado->Nombres;
-        $this->ResponsableRegistro->CodigoProfesion = $profesion->Codigo;
-        $this->ResponsableRegistro->CodigoColegio = $profesion->CodigoColegio;
+        $this->ResponsableRegistro->CodigoProfesion = $empleado->TipoEmpleado->ProfesionRefcon->Codigo;//$profesion->Codigo;
+        $this->ResponsableRegistro->CodigoColegio = $empleado->TipoEmpleado->ProfesionRefcon->CodigoColegio;//$profesion->CodigoColegio;
         $this->ResponsableRegistro->CodigoSexo = $empleado->IdTipoSexo==1? 'M': ($empleado->IdTipoSexo==2? 'F': null);
         $this->ResponsableRegistro->FechaNacimiento = $empleado->FechaNacimiento;
         $this->ResponsableRegistro->save();

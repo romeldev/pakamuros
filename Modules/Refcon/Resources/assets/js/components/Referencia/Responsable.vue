@@ -237,7 +237,8 @@ export default {
 
         clearForm(form) {
             Object.keys(form).forEach(key => {
-                this.$set(form, key, null)
+                if(!['Tipo','CodigoDocumento'].includes(key))
+                    this.$set(form, key, null)
             })
         },
     }
