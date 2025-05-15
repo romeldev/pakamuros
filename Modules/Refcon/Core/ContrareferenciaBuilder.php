@@ -142,8 +142,8 @@ class ContrareferenciaBuilder
         $model->ApellidoPaterno = $atencionResponsable->ApellidoPaterno;
         $model->ApellidoMaterno = $atencionResponsable->ApellidoMaterno;
         $model->Nombres = $atencionResponsable->Nombres;
-        $model->CodigoProfesion = $atencionResponsable->Medico->Especialidad->ProfesionRefcon->Codigo;
-        $model->CodigoColegio = $atencionResponsable->Medico->Especialidad->ProfesionRefcon->CodigoColegio;
+        $model->CodigoProfesion = $atencionResponsable->TipoEmpleado->ProfesionRefcon->Codigo; //$atencionResponsable->Medico->Especialidad->ProfesionRefcon->Codigo;
+        $model->CodigoColegio = $atencionResponsable->TipoEmpleado->ProfesionRefcon->Codigo; //$atencionResponsable->Medico->Especialidad->ProfesionRefcon->CodigoColegio;
         $model->CodigoSexo = $atencionResponsable->IdTipoSexo==1? 'M' : ($atencionResponsable->IdTipoSexo==2? 'F': null);
         $model->FechaNacimiento = $atencionResponsable->FechaNacimiento;
 
