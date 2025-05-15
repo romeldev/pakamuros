@@ -733,8 +733,11 @@ export default {
                     let AlmacenOrigen = venta.AlmacenOrigen;
                     let IdAlmacenOrigen = venta.IdAlmacenOrigen;
                     item.FindRegSanitario = false;
-                    item.RegistroSanitario = null;
+                    // item.RegistroSanitario = null;
                     item.Payload = null;
+                    if (!this.isNull(item.RegistroSanitario, true) && item.RegistroSanitario != 'SINREG') {
+                        this.searchRegistro(item)
+                    }
                     this.form.Detalles.push({
                         ...item,
                         Cantidad,

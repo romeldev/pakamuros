@@ -226,13 +226,18 @@
                         </v-col>
                     </v-row>
                 </v-col>
-                <v-col cols="2" class="text-left" v-if="showFarmBtn">
+                <!-- <v-col cols="2" class="text-left" v-if="showFarmBtn">
                     <v-btn color="info" dark rounded small @click="$refs.BuscarMedicamento.open()">
                         <v-icon left>mdi-magnify</v-icon>
                         FARMACIA
                     </v-btn>
                     <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
                         :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs" />
+                </v-col> -->
+                <v-col class="text-left" v-if="showFarmBtn">
+                    <VSelectMed v-model="searchMed.Search" ref="`VSelectMed" @click:item="handleMed($event)"
+                        @click:clear="clearMed()" title="Farmacia" :IdFarmacia="form.IdAlmacenDestino"
+                        :tipoPrecioNiNs="form.TipoPrecioNiNs" :search="isNull(searchMed.IdProducto)" />
                 </v-col>
                 <v-col cols="12">
                     <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
@@ -331,12 +336,13 @@
 </template>
 
 <script>
+import VSelectMed from "./VSelectMed.vue";
 import { mapActions, mapState } from "vuex";
 import BuscarMedicamento from './BuscarMedicamento.vue'
 import OrdenCompraDetails from './OrdenCompraDetails.vue'
 export default {
     components: {
-        BuscarMedicamento, OrdenCompraDetails
+        BuscarMedicamento, OrdenCompraDetails, VSelectMed
     },
     data: () => ({
         title: "FORMULARIO NOTA DE INGRESO ALMACEN",
@@ -346,6 +352,10 @@ export default {
         IdTipoDocumentoNINGUNO: 22,
         meta: [],
         metaLoaded: false,
+        searchMed: {
+            Search: null,
+            IdProducto: null,
+        },
         form: new Form({
             MovNumero: null,
             MovTipo: null,
@@ -890,13 +900,13 @@ export default {
                         };
                         if (element.MovAlmacenDetalle.Parts.length == 1) {
                             let reg = element.MovAlmacenDetalle.Parts[0];
-                            if (reg.FV){
+                            if (reg.FV) {
                                 let date = reg.FV;
                                 let date_parts = reg.FV.split('/');
                                 console.log(date_parts);
-                                if (date_parts.length == 2){
+                                if (date_parts.length == 2) {
                                     date = Moment(`01/${date}`, 'DD/MM/YYYY').endOf('month').format('YYYY-MM-DD');
-                                }else{
+                                } else {
                                     date = Moment(date, 'DD/MM/YYYY').format('YYYY-MM-DD');
                                 }
                                 temp.FechaVencimiento = date;
@@ -962,6 +972,16 @@ export default {
                 || this.form.errors.get(`Detalles.${idx}.Precio`)
                 || this.form.errors.get(`Detalles.${idx}.Lote`)
                 || this.form.errors.get(`Detalles.${idx}.Total`)
+        },
+        handleMed(item) {
+            // this.searchMed.Search = item.Descripcion;
+            // this.searchMed.IdProducto = item.IdProducto;
+            this.handleBuscarMedicamento({ item });
+            this.clearMed();
+        },
+        clearMed() {
+            this.searchMed.Search = null;
+            this.searchMed.IdProducto = null;
         },
     },
 }
