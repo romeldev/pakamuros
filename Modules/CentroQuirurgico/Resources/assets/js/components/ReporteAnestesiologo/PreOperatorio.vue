@@ -23,11 +23,11 @@
           </div>
           <div v-else>Sin Procedimientos</div>
         </template>
-        <template v-slot:[`item.Estancias`]="{ item }">
+        <!-- <template v-slot:[`item.Estancia`]="{ item }">
           <ul style="list-style-type: none; padding: 0;">
-            <li v-for="estancia in item.Estancias" :key="estancia">{{ estancia }}</li>
+            <li v-for="estancia in item.Estancia" :key="estancia">{{ estancia }}</li>
           </ul>
-        </template>
+        </template> -->
         <!-- Cirujanos -->
         <template v-slot:[`item.Cirujanos`]="{ item }">
           {{ item.Cirujanos }}
@@ -64,6 +64,10 @@ export default {
       type: [String, Number],
       required: true,
     },
+    programacionCqx: {
+      type: Object,
+      default: () => null
+    },
     // programacion: {
     //       type: Object,
     //       required: true,
@@ -83,7 +87,7 @@ export default {
         { text: 'Diagnósticos', value: 'Diagnosticos', width: '250px' },
         { text: 'Procedimientos', value: 'Procedimientos', width: '350px' },
         { text: 'Especialidad', value: 'Especialidad', width: '250px' },
-        { text: 'Estancia', value: 'Estancias', width: '250px' },
+        { text: 'Estancia', value: 'Estancia', width: '250px' },
         { text: 'Tratamiento para SOP', value: 'TratamientoSOP', width: '250px' },
         { text: 'Complicacion para SOP', value: 'ComplicacionesSOP', width: '250px' },
 
@@ -112,56 +116,20 @@ export default {
   },
 
   mounted() {
-    console.log("IdProgramacion actual:", this.IdProgramacion); // 👈 Verificar antes de llamar a getData()
-    this.getData();
+   // console.log('programacionCqxwwwwwwwwwwww', this.programacionCqx)
+    if (this.programacionCqx) {
+      this.items = [this.programacionCqx]  
+    }
+
   },
 
   methods: {
-    //     async getData() {
-    //   try {
-    //     this.loading = true;
-    //     const { data } = await axios.get(this.apiResource, {
-    //       params: {
-    //         BuscarTexto: this.IdCuenta, // Cambia a IdAtencion si es necesario
-    //         itemsPerPage: 100,
-    //         page: this.currentPage, // Usa la página actual si estás paginando
-    //       },
-    //     });
 
-    //     console.log('Datos recibidos:', data); // Verifica los datos
 
-    //     // Si los datos están dentro de 'data' en la respuesta, accede a ellos
-    //     this.items = data.data || [];  // Asegúrate de acceder a los datos correctamente
-    //     this.totalItems = data.total; // Si la respuesta tiene total de registros
-    //     this.currentPage = data.current_page; // Página actual
-    //     this.lastPage = data.last_page; // Última página
 
-    //   } catch (error) {
-    //     console.error('Error cargando datos:', error);
-    //     this.$toast('error', error.message);
-    //   } finally {
-    //     this.loading = false;
-    //   }
-    // },
-    async getData() {
-      try {
-        this.loading = true;
-        const { data } = await axios.get(this.apiResource, {
-          params: {
-            BuscarTexto: this.IdCuenta,
-          },
-        });
-        console.log('Datos recibidos:', data);
-        this.items = [data.data]; 
-      } catch (error) {
-        console.error('Error cargando datos:', error);
-        this.$toast('error', error.message);
-      } finally {
-        this.loading = false;
-      }
-    },
 
   },
+
 }
 </script>
 

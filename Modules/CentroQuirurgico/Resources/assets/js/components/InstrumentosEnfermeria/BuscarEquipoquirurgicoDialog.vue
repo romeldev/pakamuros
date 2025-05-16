@@ -44,7 +44,7 @@
                         :headers="headers"
                         :items="items"
                         :loading="loading"
-                        item-key="IdDiagnostico"
+                       
                         @click:row="onSelect"
 
                         disable-sort
@@ -100,6 +100,8 @@ export default {
 
             form: new Form({
                 search: null,
+                IdProcedencia: null,
+
             }),
 
             loading: false,

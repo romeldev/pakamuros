@@ -55,81 +55,144 @@ class HojaGrafica extends Atencion
 
 
     // calcular datos segun los datos de la toma de signos vitales y los registro de gresos en 24 horas
+    // public function calDatosPorHoja($IdEstancia = 0)
+    // {
+    //     if ($IdEstancia > 0) {
+    //         $signosVitales = $this->registrosSv->where('IdEstanciaHospitalaria', $IdEstancia);
+    //     } else $signosVitales = $this->RegistrosSv;
+
+    //     $this->setRelation('RegistrosSv', $signosVitales);
+    //     $this->load([/*'RegistrosSv',*/'RegistrosE24.Detalles']);
+    //     // ultima fecha de toma de signos vitales
+
+
+    //     $fechaInicio = $this->RegistrosSv->min('Fecha') ?? Carbon::now();
+    //     $fechaFin = $this->RegistrosSv->max('Fecha') ?? Carbon::now()->addDays(6);
+
+    //     //si el primer turno es turno noche del siguiente dia, restamos un dia a la fecha de inicio
+    //     if (self::getTurnoNocheSiguienteDia($this->RegistrosSv)) $fechaInicio = $fechaInicio->subDay();
+
+    //     $fecha = $fechaInicio->clone();
+
+    //     $hojas =  [];
+    //     $nroHoja = 0;
+    //     $indexHoja = 0;
+
+    //     // dd($fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i'));
+
+    //     $count = [];
+    //     $svCopy = $this->RegistrosSv->map(function ($item) { // replica de la relacion
+    //         return $item->replicate();
+    //     });
+    //     $signosVitalesOrdenados = $signosVitales->sortBy('Fecha');
+
+
+
+
+    //     // Ordenar los signos vitales por FechaCreacion
+    //     $signosVitalesOrdenados = $signosVitales->sortBy('Fecha');
+    //     // Si hay registros, inicializar la hoja
+    //     if ($signosVitalesOrdenados->isNotEmpty()) {
+    //         $hojas[$nroHoja] = [
+    //             'FechaInicio' => $signosVitalesOrdenados->first()->Fecha->format('Y-m-d H:i'),
+    //             'FechaFin' => $signosVitalesOrdenados->last()->Fecha->format('Y-m-d H:i'),
+    //             'Intervalos' => [],  // Se llenará con las horas de la FechaCreacion
+    //             'SignosVitales' => [],
+    //             'PesosTallas' => [],
+    //             'Egresos24' => [],
+    //         ];
+
+    //         // Iterar sobre cada registro de signos vitales
+    //         foreach ($signosVitalesOrdenados as $signoVital) {
+    //             // Guardar la hora de FechaCreacion en Intervalos
+    //             $fechaCreacion = $signoVital->Fecha->format('d/m');
+    //             $hojas[$nroHoja]['fecha'][] = $fechaCreacion;
+
+    //             $horaCreacion = $signoVital->Fecha->format('H:i');
+    //             $hojas[$nroHoja]['Intervalos'][] = $horaCreacion;
+
+
+
+    //             $hojas[$nroHoja]['SignosVitales'][$signoVital->Fecha->format('Y-m-d H:i')] =
+    //                 $this->callSignosVitales($signoVital->Fecha, $this->RegistrosSv);
+
+
+    //             $hojas[$nroHoja]['PesosTallas'][$signoVital->Fecha->format('Y-m-d H:i')] =
+    //                 $this->calPesosTallasPorDia($signoVital->Fecha, $this->RegistrosSv);
+
+    //             $hojas[$nroHoja]['Egresos24'][$signoVital->Fecha->format('Y-m-d H:i')] =
+    //                 $this->calEgresos24PorDia($signoVital->Fecha, $this->RegistrosE24);
+    //         }
+    //     }
+
+
+
+
+    //     return $hojas;
+    // }
     public function calDatosPorHoja($IdEstancia = 0)
     {
         if ($IdEstancia > 0) {
             $signosVitales = $this->registrosSv->where('IdEstanciaHospitalaria', $IdEstancia);
-        } else $signosVitales = $this->RegistrosSv;
+
+            // Si no hay signos en la estancia actual, buscamos otra estancia de la atención que sí tenga signos
+            if ($signosVitales->isEmpty()) {
+                $signosVitales = $this->registrosSv->sortByDesc('Fecha')->filter(function ($sv) {
+                    return $sv->IdEstanciaHospitalaria !== null;
+                });
+
+                if ($signosVitales->isNotEmpty()) {
+                    // Tomamos la última estancia con signos vitales registrados
+                    $IdEstancia = $signosVitales->first()->IdEstanciaHospitalaria;
+                    $signosVitales = $this->registrosSv->where('IdEstanciaHospitalaria', $IdEstancia);
+                }
+            }
+        } else {
+            $signosVitales = $this->RegistrosSv;
+        }
 
         $this->setRelation('RegistrosSv', $signosVitales);
-        $this->load([/*'RegistrosSv',*/'RegistrosE24.Detalles']);
-        // ultima fecha de toma de signos vitales
-
+        $this->load(['RegistrosE24.Detalles']);
 
         $fechaInicio = $this->RegistrosSv->min('Fecha') ?? Carbon::now();
         $fechaFin = $this->RegistrosSv->max('Fecha') ?? Carbon::now()->addDays(6);
 
-        //si el primer turno es turno noche del siguiente dia, restamos un dia a la fecha de inicio
-        if (self::getTurnoNocheSiguienteDia($this->RegistrosSv)) $fechaInicio = $fechaInicio->subDay();
+        if (self::getTurnoNocheSiguienteDia($this->RegistrosSv)) {
+            $fechaInicio = $fechaInicio->subDay();
+        }
 
-        $fecha = $fechaInicio->clone();
-
-        $hojas =  [];
+        $hojas = [];
         $nroHoja = 0;
-        $indexHoja = 0;
 
-        // dd($fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i'));
-
-        $count = [];
-        $svCopy = $this->RegistrosSv->map(function ($item) { // replica de la relacion
-            return $item->replicate();
-        });
         $signosVitalesOrdenados = $signosVitales->sortBy('Fecha');
 
-
-
-
-        // Ordenar los signos vitales por FechaCreacion
-        $signosVitalesOrdenados = $signosVitales->sortBy('Fecha');
-        // Si hay registros, inicializar la hoja
         if ($signosVitalesOrdenados->isNotEmpty()) {
             $hojas[$nroHoja] = [
                 'FechaInicio' => $signosVitalesOrdenados->first()->Fecha->format('Y-m-d H:i'),
                 'FechaFin' => $signosVitalesOrdenados->last()->Fecha->format('Y-m-d H:i'),
-                'Intervalos' => [],  // Se llenará con las horas de la FechaCreacion
+                'Intervalos' => [],
                 'SignosVitales' => [],
                 'PesosTallas' => [],
                 'Egresos24' => [],
             ];
 
-            // Iterar sobre cada registro de signos vitales
             foreach ($signosVitalesOrdenados as $signoVital) {
-                // Guardar la hora de FechaCreacion en Intervalos
                 $fechaCreacion = $signoVital->Fecha->format('d/m');
                 $hojas[$nroHoja]['fecha'][] = $fechaCreacion;
 
                 $horaCreacion = $signoVital->Fecha->format('H:i');
                 $hojas[$nroHoja]['Intervalos'][] = $horaCreacion;
 
-
-
-                $hojas[$nroHoja]['SignosVitales'][$signoVital->Fecha->format('Y-m-d H:i')] =
-                    $this->callSignosVitales($signoVital->Fecha, $this->RegistrosSv);
-
-
-                $hojas[$nroHoja]['PesosTallas'][$signoVital->Fecha->format('Y-m-d H:i')] =
-                    $this->calPesosTallasPorDia($signoVital->Fecha, $this->RegistrosSv);
-
-                $hojas[$nroHoja]['Egresos24'][$signoVital->Fecha->format('Y-m-d H:i')] =
-                    $this->calEgresos24PorDia($signoVital->Fecha, $this->RegistrosE24);
+                $key = $signoVital->Fecha->format('Y-m-d H:i');
+                $hojas[$nroHoja]['SignosVitales'][$key] = $this->callSignosVitales($signoVital->Fecha, $this->RegistrosSv);
+                $hojas[$nroHoja]['PesosTallas'][$key] = $this->calPesosTallasPorDia($signoVital->Fecha, $this->RegistrosSv);
+                $hojas[$nroHoja]['Egresos24'][$key] = $this->calEgresos24PorDia($signoVital->Fecha, $this->RegistrosE24);
             }
         }
 
-
-
-
         return $hojas;
     }
+
 
 
     public function callSignosVitales($Fecha, $RegistrosSv)

@@ -31,7 +31,7 @@
                         </span>
                     </v-col>
                     <v-col cols="12">
-                        <strong>Anestesologo(a) de turno:</strong>
+                        <strong>Cirujano(a) de turno:</strong>
                         <span class="patient-text">
                             {{ empleado }}{{ idReporteAnestesiologo}}
 
@@ -52,7 +52,7 @@
                                     <span class="patient-text">{{ paciente }}</span>
                                 </v-col>
                                 <v-col cols="12" class="d-flex align-center">
-                                    <strong class="mr-2">Anestesiologo(a) de turno:</strong>
+                                    <strong class="mr-2">Cirujano(a) de turno:</strong>
                                     <span class="patient-text">{{ this.form.IdResponsablee }} </span>
                                 </v-col>
                                 <v-col cols="12">
@@ -102,9 +102,9 @@ export default {
     props: {
         IdAtencion: { type: Number },
         readMode: { type: Boolean, default: false },
-        programacion: {
-            type: Object,
-            required: true,
+        IdProgramacion: {
+            type: Number,
+            required: true
         },
     },
 
@@ -117,7 +117,7 @@ export default {
             servicio: '',
             empleado: '',
             idReporteAnestesiologo: '',
-            title: 'REPORTE CIRUJÍA',
+            title: 'REPORTE CIRUGÍA',
             dialog: false,
             saving: false,
             loading: false,
@@ -164,7 +164,7 @@ export default {
             evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
 
             atencion: (state) => state.cqx.atencion.data,
-            paciente: (state) => state.cqx.atencion.data.Paciente || {},
+          //  paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             readonly() {
                 return ['delete', 'show'].includes(this.action)
@@ -286,7 +286,7 @@ export default {
                 this.form.IdResponsablee = item.IdResponsablee;
                 this.form.IdReporteAnestesiologo = item.IdReporteAnestesiologo;
 
-                console.log('item', item)
+               // console.log('item', item)
             }
             else if (action === 'cerrarnota') {
                 this.form.HoraApertura = horaActual;
@@ -303,7 +303,7 @@ export default {
                 this.FechaApertura = item.FechaApertura
                 this.form.IdServicio = item.IdServicio
                 this.form.IdReporteCirujano = item.IdReporteCirujano;
-                console.log('item', item)
+               // console.log('item', item)
             }
 
             else if (action === 'cerrarnota') {
@@ -311,15 +311,17 @@ export default {
                 this.FechaApertura = item.FechaCierre
                 this.form.IdReporteCirujano = item.IdReporteCirujano;
 
-                console.log('item---->', item)
+               // console.log('item---->', item)
+
                 // this.FechaApertura = item.FechaApertura;  // Fecha de apertura original
                 // this.FechaCierre = item.FechaCierre;  // Fecha de cierre se establece a la hora actual
             }
             else {
-              //  this.title = 'NOTA DE INGRESO - ' 
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
-                console.log("fecha", this.convertirFecha(item.FechaApertura))
+                this.form.IdReporteCirujano = item.IdReporteCirujano;
+
+               // console.log("fecha", this.convertirFecha(item.FechaApertura))
             }
         },
 
@@ -331,7 +333,7 @@ export default {
                 let apellidoMaterno = rpta.ApellidoMaterno || '';
 
                 let nombrepaciente = primerNombre + ' ' + apellidoMaterno;
-                console.log('nombrepaciente===>', nombrepaciente);
+               // console.log('nombrepaciente===>', nombrepaciente);
                 this.paciente = nombrepaciente;
             })
                 .catch(error => {
@@ -341,12 +343,10 @@ export default {
 
         async obtengoNombreServicio(id) {
             try {
-               // console.log('Solicitando nombre del servicio para ID:', id);
                 const response = await axios.get(`/enfermeria/get_nombre_servicio/${id}`);
-                console.log('Respuesta del servidor:', response.data);
-
+ 
                 if (response.data && response.data.Nombre) {
-                    console.log('Nombre del servicio obtenido:', response.data.Nombre);
+                   // console.log('Nombre del servicio obtenido:', response.data.Nombre);
                     this.servicio = response.data.Nombre;
                 } else {
                     console.warn('No se encontró el nombre del servicio.');
@@ -403,22 +403,18 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdNota}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReporteCirujano}`
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Signos Vitales Registrados!')
+                    this.$toast('success', 'Reporte Registrados!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Signos Vitales Actualizados!')
+                    this.$toast('success', 'Reporte Actualizados!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'delete'){
-                    await axios.get(`/cqx/eliminar-nota/${this.idnota}`)
-                            .then(response => {
-                                this.$toast('success', response.data.message)
-                                this.$emit('submited', { action: this.action, item: response.data, index: this.index })
-                            })
-                        this.close()
+                    this.$toast('info', 'Registro Eliminados!')
+                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
                 }
 
                 this.$emit('submited', { item: data.data })
@@ -489,12 +485,12 @@ export default {
         //     this.meta.enfermeros = data;
         // },
         async onSave() {
-            this.form.IdProgramacion = this.programacion.IdProgramacion
+            this.form.IdProgramacion = this.IdProgramacion
             try {
                 this.saving = true
                 const { data } = await this.form.post(`${this.apiResource}`)
                 this.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data)
-                this.$toast('success', 'Reporte Cirujano guardado correctamente');
+                this.$toast('success', 'Reporte Cirujano registrado correctamente');
                 this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 this.close(); // Llama a la función close() para cerrar el formulario/modal
 

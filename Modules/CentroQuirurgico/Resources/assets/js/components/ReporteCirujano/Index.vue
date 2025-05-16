@@ -26,9 +26,11 @@
                                 <v-divider class="mt-2"></v-divider>
                             </v-col>
                             <v-col cols="12 " class="pt-0">
-                                <PreOperatoerio :form="form" :IdCuenta="atencion.IdCuenta" formKey="Diagnosticos" />
-                                <div class="red--text text-caption ml-3" v-if="form.errors.has('Diagnosticos')"
-                                    v-html="form.errors.get('Diagnosticos')"></div>
+                                <PreOperatoerio v-if="programacionCqx" :form="form" :IdCuenta="atencion.IdCuenta"
+                                    :programacionCqx="programacionCqx" formKey="PreOperatoerio" />
+                                <div class="red--text text-caption ml-3" v-if="form.errors.has('PreOperatoerio')"
+                                    v-html="form.errors.get('PreOperatoerio')"></div>
+
                             </v-col>
                             <v-col cols="12" class="pt-0">
                                 <TriajeEvolucion :triaje="signosVitales" />
@@ -42,22 +44,28 @@
                         <v-row align="center">
                             <v-card-text class="pt-3 pa-0">
                                 <!-- Diagnóstico Pre SOP BFE3CE -->
-                                <v-col cols="12" sm="12">
+                                <!-- <v-col cols="12" sm="12">
                                     <v-sheet class="pa-2 rounded-md text-h6" elevation="2"
                                         style="background-color: #BFE3CE; font-family: Roboto, sans-serif;">
                                         POST OPERATORIO
                                     </v-sheet>
-                                </v-col>
+                                </v-col> -->
                                 <v-col cols="12" sm="12">
                                     <v-tabs v-model="tab" background-color="#BFE3CE" dark class="pa-0">
                                         <!-- Tab 1:  -->
-                                        <v-tab>
+                                        <!-- <v-tab>
                                             <div class="d-flex align-center">
                                                 <span class="grey--text">REPORTE CIRUJÍA</span>
                                             </div>
+                                        </v-tab> -->
+                                        <v-tab>
+                                            <div class="d-flex align-center">
+                                                <span class="text-h6 font-weight-bold" style="color: black;"> POST
+                                                    OPERATORIO</span>
+                                            </div>
                                         </v-tab>
-                                   
-                                      
+
+
                                     </v-tabs>
                                 </v-col>
                                 <!-- Contenido de las pestañas -->
@@ -68,17 +76,16 @@
                                             <v-row dense>
                                                 <v-row>
                                                     <v-col cols="12 " class="pt-0 mb-4">
-                                                        <Cirujano formKey="Cirujano" />
-                                                        <div class="red--text text-caption ml-3"
-                                                            v-if="form.errors.has('Cirujano')"
-                                                            v-html="form.errors.get('ReporteAnestesiologoList')"></div>
+                                                        <Cirujano v-if="programacionCqx"
+                                                            :programacionCqx="programacionCqx" formKey="Cirujano" />
+
                                                     </v-col>
                                                 </v-row>
                                             </v-row>
                                         </v-card-text>
                                     </v-tab-item>
-                               
-                           
+
+
                                 </v-tabs-items>
                             </v-card-text>
                         </v-row>
@@ -102,10 +109,13 @@
             <!-- <v-btn color="info" @click="showDoc()" v-if="form.IdDocumento" :loading="generating">
                     Documento
                 </v-btn> -->
-            <v-btn color="green" dark @click="goReport()" v-if="form.IdReporteCirujano">Documento</v-btn>
+
+
+
+            <!-- <v-btn color="green" dark @click="goReport()" v-if="form.IdReporteCirujano">Documento</v-btn>
             <v-btn color="success" @click="onUpdate()" :loading="saving"
                 v-if="form.IdReporteCirujano && !form.IdDocumento">Actualizar</v-btn>
-            <v-btn color="green" dark @click="onSave()" :loading="saving" v-if="!form.IdReporteCirujano">Guardar</v-btn>
+            <v-btn color="green" dark @click="onSave()" :loading="saving" v-if="!form.IdReporteCirujano">Guardar</v-btn> -->
         </v-card-actions>
     </v-card>
 </template>
@@ -123,6 +133,15 @@ import Cirujano from '../Cirujano/Index.vue'
 
 import { mapState, mapGetters } from 'vuex'
 export default {
+    props: {
+        atencion: {
+            type: Object,
+            required: true,
+        },
+
+
+
+    },
     components: {
         PreOperatoerio,
         TriajeEvolucion,
@@ -138,31 +157,60 @@ export default {
             tabdos: 0,
             tabtres: 0,
             tab: 0, // Inicia en la primera pestaña
+            programacionCqx: null,
+
 
             form: new Form({
 
                 IdReporteCirujano: null,
                 IdProgramacion: null,
                 IdAtencion: null,
-               
+
             }),
 
             generating: false,
         }
     },
+    // mounted() {
+    //     this.$nextTick(() => {
+    //       //  console.log('cirujanopadre', this.atencion);
+    //         if (this.atencion?.AtencionPrevia === null) {
+    //             this.programacionCqx = this.atencion.ProgramacionCqx;
+    //         } else if (this.atencion?.AtencionPrevia?.ProgramacionCqx) {
+    //             this.programacionCqx = this.atencion.AtencionPrevia.ProgramacionCqx;
+    //         }
+    //     });
+    // },
+    mounted() {
+        //   console.log("🆔 atencion:", this.atencion);
+        this.$nextTick(() => {
+            // console.log('anestesiologopadre', this.atencion);
+            if (this.atencion.AtencionPrevia === null) {
+                this.programacionCqx = this.atencion.ProgramacionCqx
+            }
+            this.programacionCqx = this.atencion.AtencionPrevia.ProgramacionCqx
+            //console.log(' Evaluando programacionCqx:', this.programacionCqx); // <--- esto lo fuerza
+        });
+    },
+
+
+
 
     computed: {
         ...mapState({
-            programacion: state => state.cqx.atencion.programacion,
+
             reporteCirujano: state => state.cqx.atencion.reporteCirujano,
 
             tiposRecuentoGasas: state => state.cqx.meta.tiposRecuentoGasas,
             tiposDrenaje: state => state.cqx.meta.tiposDrenaje,
 
-            atencion: (state) => state.cqx.atencion.data,
+            // atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
             evoluciones: (state) => state.emergencia.atencion.evoluciones || [], // <- Asegurar que existe
+            readonly() {
+                return ['delete', 'show'].includes(this.action)
+            }
 
         }),
         ...mapGetters({
@@ -170,7 +218,7 @@ export default {
         }),
 
         signosVitales() {
-            console.log("🔁 Usando evolución actual:", this.evolucionActual);
+            //  console.log("🔁 Usando evolución actual:", this.evolucionActual);
             return this.evolucionActual?.SignoVital || null;
         },
 
@@ -191,19 +239,20 @@ export default {
         }
     },
 
+
     methods: {
-        getdatafechas(){
+        getdatafechas() {
             const datosGuardados = localStorage.getItem('datosCirugia');
-            console.log('Datos recuperados:', datosGuardados);
+            //   console.log('Datos recuperados:', datosGuardados);
             if (datosGuardados) {
                 const datos = JSON.parse(datosGuardados);
                 this.form.InicioAnestesia = datos.InicioAnestesia;
                 this.form.FinAnestesia = datos.FinAnestesia;
                 this.form.InicioCirugia = datos.InicioCirugia;
                 this.form.FinCirugia = datos.FinCirugia;
-                console.log('Datos recuperados:', datos);
+                //  console.log('Datos recuperados:', datos);
             } else {
-                console.log('No hay datos guardados en localStorage.');
+                // console.log('No hay datos guardados en localStorage.');
             }
         },
         showFormulario() {
@@ -267,9 +316,7 @@ export default {
         }
     },
 
-    mounted() {
-        this.getdatafechas();
-    } 
+
 }
 </script>
 

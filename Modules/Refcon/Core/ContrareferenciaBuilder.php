@@ -18,6 +18,7 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Refcon\Models\Maestro\TipoAtencion;
 use Modules\Refcon\Models\Maestro\TipoEnvio;
 use Modules\Refcon\Models\Maestro\TipoRegistro;
+use Modules\Refcon\Services\RefconServiceImpl;
 
 class ContrareferenciaBuilder
 {
@@ -141,8 +142,8 @@ class ContrareferenciaBuilder
         $model->ApellidoPaterno = $atencionResponsable->ApellidoPaterno;
         $model->ApellidoMaterno = $atencionResponsable->ApellidoMaterno;
         $model->Nombres = $atencionResponsable->Nombres;
-        $model->CodigoProfesion = $atencionResponsable->Medico->Especialidad->ProfesionRefcon->Codigo;
-        $model->CodigoColegio = $atencionResponsable->Medico->Especialidad->ProfesionRefcon->CodigoColegio;
+        $model->CodigoProfesion = $atencionResponsable->TipoEmpleado->ProfesionRefcon->Codigo; //$atencionResponsable->Medico->Especialidad->ProfesionRefcon->Codigo;
+        $model->CodigoColegio = $atencionResponsable->TipoEmpleado->ProfesionRefcon->Codigo; //$atencionResponsable->Medico->Especialidad->ProfesionRefcon->CodigoColegio;
         $model->CodigoSexo = $atencionResponsable->IdTipoSexo==1? 'M' : ($atencionResponsable->IdTipoSexo==2? 'F': null);
         $model->FechaNacimiento = $atencionResponsable->FechaNacimiento;
 
@@ -210,7 +211,7 @@ class ContrareferenciaBuilder
         $NroDocumento = $this->atencion->Paciente->NroDocumento;
         $IdTipoDocumento = $this->atencion->Paciente->DocIdentidad->CodigoRefcon;
 
-        $consultaReferencias = (new ServicioRefcon())->consultaReferenciaPaciente($CodigoEstab, $IdTipoDocumento, $NroDocumento);
+        $consultaReferencias = (new RefconServiceImpl())->consultaReferencia($CodigoEstab, $IdTipoDocumento, $NroDocumento);
         $referenciasOrigen = collect($consultaReferencias['data']?? []);
 
 

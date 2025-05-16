@@ -3,9 +3,9 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Models\FarmMovimientoDetalle;
-use Modules\Farmacia\Models\Saldo;
+use Illuminate\Support\Facades\Http;
+use Modules\Farmacia\Models\RegistroSanitario;
 use Modules\Farmacia\Models\SaldoDetallado;
 
 class TestController extends Controller
@@ -22,7 +22,7 @@ class TestController extends Controller
                     ->whereNull('IdTipoSalidaBienInsumo');
             })
             ->get();
-            // dd($records->count());
+        // dd($records->count());
         foreach ($records as $key => $row) {
             $row->load(['devoluciones' => function ($q) use ($row) {
                 $q->where("CantidadAdevolver", $row->Cantidad)
@@ -40,5 +40,39 @@ class TestController extends Controller
             // DD($first->toArray(), $records->count());
         }
         dd($records);
+    }
+
+    public function test()
+    {
+        set_time_limit(0);
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
+        $registros = SaldoDetallado::select('RegistroSanitario')
+            ->whereNotNull('RegistroSanitario')
+            ->whereNotIn('RegistroSanitario', [
+                "SINREWG",
+                "SINREG",
+                "SIN REG",
+                "S/R",
+            ])
+            // ->where('RegistroSanitario', 'like', 'DM%')
+            ->groupBy('RegistroSanitario')
+            ->orderByDesc('RegistroSanitario')
+            ->pluck('RegistroSanitario');
+
+        // $body = array_values($registros->toArray());
+        foreach ($registros as $key => $row) {
+            try {
+                $reg = RegistroSanitario::findOrFetch($row);
+            } catch (\Throwable $th) {
+                //throw $th;
+            }
+        }
+
+
+        return response()->json([
+            'status' => 'ok',
+            'message' => 'Registros actualizados correctamente',
+        ]);
     }
 }

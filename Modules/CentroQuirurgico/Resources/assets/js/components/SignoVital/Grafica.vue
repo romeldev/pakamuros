@@ -144,7 +144,7 @@ export default {
             }
             
 
-            console.log('Datos filtrados:', this.filteredData);
+           // console.log('Datos filtrados:', this.filteredData);
         },
 
         dibujarGrafica1() {

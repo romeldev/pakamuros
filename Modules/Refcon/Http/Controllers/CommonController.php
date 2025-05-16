@@ -9,7 +9,6 @@ use Modules\Refcon\Models\Maestro\Motivo;
 use Modules\Refcon\Models\Maestro\Profesion;
 use Modules\Refcon\Models\Maestro\Documento;
 use Modules\Refcon\Models\Maestro\Transporte;
-use App\Services\ServicioRefcon;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\Refcon\Models\Maestro\Calificacion;
 use Modules\Refcon\Models\Maestro\Colegio;
@@ -23,6 +22,7 @@ use Modules\Refcon\Models\Maestro\TipoRegistro;
 use Modules\Refcon\Models\Maestro\Seguro;
 use Modules\Refcon\Models\Maestro\Sexo;
 use Modules\Refcon\Models\Maestro\Unidad;
+use Modules\Refcon\Services\RefconServiceImpl;
 
 class CommonController extends Controller
 {
@@ -42,7 +42,7 @@ class CommonController extends Controller
         $codigoEstab = $request->CodigoIpress;
         $data = [];
         if($codigoEstab){
-            $data = (new ServicioRefcon())->fetchUpsByEstab($codigoEstab);
+            $data = (new RefconServiceImpl())->listadoUpsByEstab($codigoEstab);
         }else {
             $data = [
                 'success' => false,
@@ -104,6 +104,20 @@ class CommonController extends Controller
             return [
                 'value' => (int) $item->Codigo,
                 'text' => $item->Descripcion,
+            ];
+        });
+        return response()->json(['data' => $data]);
+    }
+
+    public function getMetaRecibirCitaForm()
+    {
+        $data['documentos'] = Documento::displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        $data['colegios'] = Colegio::displaySelect();
+        $data['profesiones'] = Profesion::with('Colegio')->get()->map(function($item){
+            return [
+                'value'  => $item->Codigo,
+                'text'  => $item->Descripcion,
             ];
         });
         return response()->json(['data' => $data]);

@@ -7,7 +7,10 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Maestra\Establecimiento;
+use App\Traits\HasCompositePrimaryKey;
+use Awobaz\Compoships\Compoships;
 use Carbon\Carbon;
+use Modules\SIS\Models\FuaError;
 use Modules\SISPRO\Models\Generador as FuaGenerator;
 use Modules\SISPRO\Models\Maestra\CategoriaEess;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
@@ -25,11 +28,19 @@ class Fua extends ModelSISPRO {
 
     use FuaBuilder, FuaSync;
 
+    // use Compoships, HasCompositePrimaryKey;
+    use Compoships;
+
     protected $table = 'SIS_PRO.dbo.Fuas';
 
     protected $primaryKey =  'IdFua';
 
     public $timestamps = false;
+
+    const ESTADO_ENVIO_PENDIENTE = 'PENDIENTE';
+    const ESTADO_ENVIO_PROCESANDO = 'PROCESANDO';
+    const ESTADO_ENVIO_OBSERVADO = 'OBSERVADO';
+    const ESTADO_ENVIO_ACEPTADO = 'ACEPTADO';
 
     protected $fillable = [
         'IdAtencion',
@@ -85,6 +96,7 @@ class Fua extends ModelSISPRO {
         'AfiliacionCodigo', // (new)
         'AfiliacionNroIntegrante', // (new)
         'AfiliacionIdPlan', // (new)
+        'AfiliacionGrupoPob', // (new)
         'IdDistritoDomicilio', // (new)
 
         // Datos de la atencion
@@ -126,6 +138,9 @@ class Fua extends ModelSISPRO {
         'VincNroFua',
 
         'IdResponsableFinal',
+
+        'EstadoEnvio', // new
+        'IdPaqueteActual', // new
     ];
 
     protected $casts = [
@@ -174,6 +189,11 @@ class Fua extends ModelSISPRO {
         'IdDigitador' => 'integer',
         'Manual' => 'boolean',
         'IdResponsableFinal' => 'integer',
+
+        'AfiliacionGrupoPob' => 'string',
+
+        'EstadoEnvio' => 'string',
+        'IdPaqueteActual' => 'integer',
     ];
 
     public function getTituloAttribute()
@@ -215,6 +235,14 @@ class Fua extends ModelSISPRO {
     public function getCodigoAttribute()
     {
         return $this->Anio . $this->Mes;
+    }
+
+    public function fuaError()
+    {
+        return $this->belongsTo(FuaError::class, ['IdFua', 'IdPaqueteActual'], ['IdFua', 'IdPackage'])->withDefault();
+
+        // return $this->hasOne(FuaError::class, 'IdFua', 'IdFua')
+        //     ->whereColumn('fua_errors.IdPackage', 'fuas.IdPaqueteActual');
     }
 
     public function responsableFinal()
@@ -268,6 +296,15 @@ class Fua extends ModelSISPRO {
         return $this->hasOne(Paquete::class, 'IdPaquete', 'IdPaquete')->withDefault();
     }
 
+    public function paqueteActual()
+    {
+        return $this->belongsTo(Paquete::class, 'IdPaqueteActual', 'IdPaquete')->withDefault();
+    }
+
+    public function paquetes() {
+        return $this->hasManyThrough(Paquete::class, PaqueteFua::class, 'IdFua', 'IdPaquete', 'IdFua', 'IdPaquete');
+    }
+
     public function iiee()
     {
         return $this->belongsTo(Iiee::class, 'CodigoIE', 'Codigo')->withDefault();
@@ -294,6 +331,10 @@ class Fua extends ModelSISPRO {
     }
 
     public function adicional()
+    {
+        return $this->hasOne(FuaAdicional::class, 'IdFua', 'IdFua')->withDefault();
+    }
+    public function fuaAdicional()
     {
         return $this->hasOne(FuaAdicional::class, 'IdFua', 'IdFua')->withDefault();
     }
@@ -408,6 +449,16 @@ class Fua extends ModelSISPRO {
         }
         return null;
     }
+    public function getLoteCorrelativoAttribute()
+    {
+        if($this->Correlativo){
+            return implode('-', [
+                $this->Lote,
+                $this->Correlativo,
+            ]);
+        }
+        return null;
+    }
 
     public function getApellidosNombresAttribute()
     {
@@ -466,6 +517,19 @@ class Fua extends ModelSISPRO {
     {
         $value = trim($this->VincNroFua);
         return $value!==''? str_pad($value, 8, '0', STR_PAD_LEFT): null;
+    }
+
+    public function getNombresAttribute()
+    {
+        $value = $this->PrimerNombre;
+        if($this->OtrosNombres) $value .= ' ' . $this->OtrosNombres;
+        return $value;
+    }
+
+    public function getObservacionFormat()
+    {
+        $value = str_replace(["\r", "\n"], '', $this->Observacion);
+        $value = substr($value, 0, 250);
     }
 
     public function getFuaVinculadoFormatAttribute()
@@ -635,14 +699,16 @@ class Fua extends ModelSISPRO {
         $this->FechaNacimiento = $request->FechaNacimiento;
         $this->FechaFallecimiento = $request->FechaFallecimiento;
 
+        // Afiliacion
         $this->AfiliacionDisa = $request->AfiliacionDisa;
         $this->AfiliacionTipoFormato = $request->AfiliacionTipoFormato;
         $this->AfiliacionNroFormato = $request->AfiliacionNroFormato;
         $this->IdSiasis = $request->IdSiasis;
-
         $this->AfiliacionCodigo = $request->AfiliacionCodigo;
         $this->AfiliacionNroIntegrante = $request->AfiliacionNroIntegrante;
         $this->AfiliacionIdPlan = $request->AfiliacionIdPlan;
+        $this->AfiliacionGrupoPob = $request->AfiliacionGrupoPob;
+
         $this->IdDistritoDomicilio = $request->IdDistritoDomicilio;
 
         // Datos de la atencion

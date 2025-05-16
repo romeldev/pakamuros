@@ -6,13 +6,7 @@
                 @click:clean="clearForm()" filter clearable crud @click:crud="$emit('click:crud', $event)">
                 <template #body.append>
 
-                    <!--v-col cols="12" md="2">
-                        <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
-                            clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                            @click:append="$refs.mdlPacienteRef.openModal()" @click:clear="clearPaciente"
-                            v-on:keyup.enter="$refs.mdlPacienteRef.openModal()">
-                        </v-text-field>
-                    </v-col-->
+
                     <v-col cols="12" md="4">
                         <v-text-field dense outlined clearable type="search" placeholder="Buscar filtro"
                             v-model="filters.BuscarTexto" hide-details="auto" @keyup.enter="getData()">
@@ -31,10 +25,16 @@
                             v-model="filters.user_id" label="Especialista">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <!-- <v-col cols="12" md="2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
                             v-model="filters.srv_origen_id" label="Consultorio Origen">
                         </v-autocomplete>
+                    </v-col> -->
+
+                    <v-col cols="12" md="2">
+                        <v-autocomplete hide-details dense outlined v-model="filters.emergencia" :items="tipo"
+                            label="Tipo de Solicitud" item-text="tipoSolicitud" item-value="tipoSolicitud"
+                            clearable></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio Qx" type="date" v-model="filters.fechaInicio" hide-details
@@ -78,13 +78,19 @@
                     {{ item.especialista_text | capitalize }}
                 </template>
 
-                <template slot="tipoSolicitud" slot-scope="{ item }">
+                <!-- <template slot="tipoSolicitud" slot-scope="{ item }">
                     <v-chip
                         :color="item.es_emergencia === null ? 'warning' : (item.es_emergencia ? 'error' : 'success')"
                         text x-small>
                         {{ item.tipoSolicitud }}
                     </v-chip>
+                </template> -->
+                <template slot="tipoSolicitud" slot-scope="{ item }">
+                    <v-chip :color="getColor(item)" :text-color="getTextColor(item)" text x-small>
+                        {{ item.tipoSolicitud }}
+                    </v-chip>
                 </template>
+
                 <template slot="estado" slot-scope="{ item }">
                     <CStateV2 :values="item.estado" small></CStateV2>
                 </template>
@@ -96,17 +102,17 @@
                 </template>
                 <template slot="EstadoProgramacion" slot-scope="{ item }">
                     <!-- Si está programado (1) -->
-                    <v-chip color="green" text-color="white" v-if="item.EstadoProgramacion === 1" small>
+                    <v-chip color="#4CAF50" text-color="white" v-if="item.EstadoProgramacion === 1" text x-small>
                         Programado
                     </v-chip>
 
                     <!-- Si está sin programar (0) -->
-                    <v-chip color="error" text-color="white" v-else-if="item.EstadoProgramacion === 0" small>
+                    <v-chip color="#BDBDBD" text-color="white" v-else-if="item.EstadoProgramacion === 0" text x-small>
                         Sin Programar
                     </v-chip>
 
                     <!-- Si está denegado (null o -1) -->
-                    <v-chip color="warning" text-color="white" v-else small>
+                    <v-chip color="warning" text-color="white" v-else text x-small :title="item.MotivoDenegado">
                         Denegado
                     </v-chip>
                 </template>
@@ -119,11 +125,27 @@
                                 </v-icon></v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item v-if="barItem('SalaOp', 'Modificar') && !item.Firma?.IdDoc"
+                            <v-list-item
+                                v-if="barItem('SalaOp', 'Modificar') && !item.Firma?.IdDoc && item.EstadoProgramacion !== -1"
                                 @click="$emit('click:crud', { action: 'edit', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary"> mdi-pencil </v-icon>
                                     EDITAR
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item
+                                v-if="abrir(item) && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1 && !item.Firma?.IdDoc"
+                                @click="updateStatus(item, 1)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon left x-small color="primary">mdi-calendar-clock</v-icon>
+                                    PROGRAMAR SOP
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item v-if="abrir(item) && !item.Firma?.IdDoc"
+                                @click="$emit('click:crud', { action: 'check-form', item: item })">
+                                <v-list-item-title>
+                                    <v-icon left x-small color="primary">mdi-format-list-checks</v-icon>
+                                    CHECK LIST
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="print(item)">
@@ -138,31 +160,24 @@
                                     GENERAR CONSENTIMIENTO
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="barItem('SalaOp', 'Eliminar') && !item.Firma?.IdDoc"
+                            <!-- Condición para mostrar el ítem "Denegar SOP" -->
+                            <v-list-item
+                                v-if="abrir(item) && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1 && !item.Firma?.IdDoc"
+                                @click="updateStatus(item, -1)">
+                                <v-list-item-title class="error--text">
+                                    <v-icon left x-small color="error">mdi-block-helper</v-icon>
+                                    DENEGAR SOP
+                                </v-list-item-title>
+                            </v-list-item>
+                            <!-- <v-list-item v-if="barItem('SalaOp', 'Eliminar') && !item.Firma?.IdDoc" -->
+                            <v-list-item
+                                v-if="barItem('SalaOp', 'Eliminar') && !item.Firma?.IdDoc && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1"
                                 @click="$emit('click:crud', { action: 'delete', item: item })">
                                 <v-list-item-title class="error--text">
                                     <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>
                                     ELIMINAR
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item
-                                v-if="abrir(item) && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1"
-                                @click="updateStatus(item, 1)">
-                                <v-list-item-title class="primary--text">
-                                    <v-icon left x-small color="primary">mdi-calendar-clock</v-icon>
-                                    PROGRAMAR SOP
-                                </v-list-item-title>
-                            </v-list-item>
-
-                            <!-- Condición para mostrar el ítem "Denegar SOP" -->
-                            <v-list-item
-                                v-if="abrir(item) && item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1"
-                                @click="updateStatus(item, -1)">
-                                <v-list-item-title class="error--text">
-                                    <v-icon left x-small color="error">mdi-block-helper</v-icon>
-                                    DENEGAR SOP
-                                </v-list-item-title>
-                            </v-list-item> 
                         </v-list>
                     </v-menu>
                 </template>
@@ -194,12 +209,15 @@ export default {
         permissions: "CqxSalaOp",
         apiResource: "/cqx/sop/solicitud",
         headers: [],
-       // item: null, // guardar el item seleccionado, si es necesario
+        tipo: [],
+
+        // item: null, // guardar el item seleccionado, si es necesario
         filters: {
             fechaInicio: moment().format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
             user_id: null,
             srv_origen_id: null,
+            emergencia: null,
             paciente_id: null,
             OrderBy: 'FechaEstimadaQxAsc',
             SeeMore: true,
@@ -225,12 +243,14 @@ export default {
         ...mapState({
             medicos: (state) => state.repo.maestras.medicos,
             servicios: (state) => state.repo.maestras.servicios,
+            // tipo: (state) => state.repo.maestras.tipo,
         }),
         ...mapGetters({
             userId: "GET_USER_ID"
         }),
     },
     created() {
+        this.getTipos();
         if (this.inArray(this.medicos, this.userId, 'IdEmpleado')) {
             this.filters.user_id = this.userId;
         }
@@ -249,6 +269,35 @@ export default {
         ];
     },
     methods: {
+        getColor(item) {
+            if (item.es_emergencia === null) {
+                return '#FFEB3B'; // Color para el que sigue
+            } else if (item.es_emergencia) {
+                return '#FF7043'; // Emergencia
+            } else {
+                return '#66BB6A'; // Electiva
+            }
+        },
+        getTextColor(item) {
+            if (item.es_emergencia === null) {
+                return 'black'; // Texto negro para "el que sigue"
+            } else {
+                return 'white'; // Texto blanco para emergencia y electiva
+            }
+        },
+        async getTipos() {
+            try {
+                const params = {
+                    emergencia: this.filters.emergencia === 'EMERGENCIA' ? 1 :
+                        this.filters.emergencia === 'ELECTIVA' ? 0 : null
+                };
+                const response = await axios.get('/cqx/sop/solicitud/tiposolicitud', { params });
+                this.tipo = response.data.items;
+            } catch (error) {
+                console.error('Error al obtener los tipos de solicitud:', error);
+            }
+        },
+
         getData() {
             this.$refs.dataTable.getRecords();
         },
@@ -261,13 +310,14 @@ export default {
         },
         async updateStatus(item, newStatus) {
             this.$emit('click:crud', { action: newStatus === 1 ? 'programar' : 'denegar', item: item });
-           
+            this.getData()
+
         },
         abrir(item) {
             // Aquí decides si el ítem se puede programar o denegar
             return item.EstadoProgramacion !== 1 && item.EstadoProgramacion !== -1;
         },
-    
+
         goToRecibirPaciente(item) {
             this.$router.push({ name: 'cqx.programaciones', params: { itemId: item.IdSolicitudSop } })
         },
@@ -285,6 +335,8 @@ export default {
             if (index >= 0) {
                 let updatedItem = { ...item }
                 this.$refs.dataTable.records.splice(index, 1, updatedItem)
+                this.getData()
+
             }
             else this.$toast('error', 'No se encontró registro')
         }

@@ -5,12 +5,12 @@ namespace Modules\Refcon\Http\Controllers;
 use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Establecimiento;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Refcon\Http\Requests\BuscarCuentaRequest;
+use Modules\Refcon\Http\Requests\ReferenciaBuscarCuentaRequest;
 use Modules\Refcon\Http\Requests\ReferenciaRequest;
-use Modules\Refcon\Http\Resources\ConsultaReferenciaResource;
 use Modules\Refcon\Http\Resources\ReferenciaResource;
 use Modules\Refcon\Http\Resources\ReferenciaShowResource;
 use Modules\Refcon\Models\EstadoReferencia;
@@ -21,31 +21,33 @@ class ReferenciaController extends Controller
     public function index(Request $request)
     {   
         $data = Referencia::query()
-            ->with([
-                'Atencion.Cuenta',
-                'EstabOrigen',
-                'EstabDestino',
-                'Especialidad',
-                'Estado',
-            ])
-            ->when($request->BuscarPor=='Numero' && $request->BuscarTexto, function($query) use ($request){
-                $query->where('Numero', $request->BuscarTexto);
-            })
-            ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use ($request){
-                $query->whereHas('Atencion', function($query) use ($request){
-                    $query->where('IdCuentaAtencion', $request->BuscarTexto);
-                });
-            })
-            ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use ($request){
-                $query->whereHas('Paciente', function($query) use ($request){
-                    $query->where('NroHistoria', $request->BuscarTexto);
-                });
-            })
-            ->when(trim($request->IdEstado)!=='', function($query) use ($request){
-                $query->where('IdEstado', $request->IdEstado);
-            })
-            ->orderBy('IdReferencia', 'desc')
-            ->paginate($request->itemsPerPage?? 10);
+        ->with([
+            'Atencion.Cuenta',
+            'IpressDestino',
+            'SolicitudPaciente',
+            'ResponsableSolicitud',
+            'Condicion',
+            'Calificacion',
+            'Estado',
+        ])
+        ->when($request->BuscarPor=='Numero' && $request->BuscarTexto, function($query) use ($request){
+            $query->where('Numero', $request->BuscarTexto);
+        })
+        ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use ($request){
+            $query->whereHas('Atencion', function($query) use ($request){
+                $query->where('IdCuentaAtencion', $request->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use ($request){
+            $query->whereHas('Paciente', function($query) use ($request){
+                $query->where('NroHistoria', $request->BuscarTexto);
+            });
+        })
+        ->when(trim($request->IdEstado)!=='', function($query) use ($request){
+            $query->where('IdEstado', $request->IdEstado);
+        })
+        ->orderBy('FechaRegistro', 'desc')
+        ->paginate($request->itemsPerPage?? 10);
 
         return ReferenciaResource::collection($data);
     }
@@ -55,16 +57,6 @@ class ReferenciaController extends Controller
         DB::beginTransaction();
         try {
             $referencia = (new Referencia())->saveData($request);
-
-            if($request->Enviar) {
-                $res = $referencia->enviar();
-                if($res['success']==false) {
-                    DB::rollBack();
-                    return response()->json($res, 5001);
-                }
-            }
-
-            // return new ReferenciaResource($referencia);
             DB::commit();
             return new ReferenciaResource($referencia);
         } catch (\Exception $e) {
@@ -94,7 +86,7 @@ class ReferenciaController extends Controller
 
     public function trama(Referencia $referencia)
     {
-        return response()->json($referencia->trama);
+        return response()->json($referencia->buildTrama());
     }
 
     public function destroy(Request $request, Referencia $referencia)
@@ -162,17 +154,18 @@ class ReferenciaController extends Controller
         return $pdf->inline("REFERENCIA.pdf");
     }
 
-    public function enviar(Referencia $referencia)
+    public function send(Referencia $referencia)
     {
         DB::beginTransaction();
         try {
-            $data = $referencia->enviar();
-            if($data['success']) {
-                $data['solicitud'] = new ReferenciaResource($referencia);
-            }   
-            // return response()->json(['data' => $data]);
+            $send = $referencia->enviar();
+            $data = [
+                'send' => $send,
+                'referencia' => new ReferenciaResource($referencia),
+            ];
+
             DB::commit();
-            return response()->json(['data' => $data]);
+            return response()->json($data);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
@@ -203,15 +196,16 @@ class ReferenciaController extends Controller
         return response()->json($res);
     }
 
-    public function buscarCuenta(BuscarCuentaRequest $request)
+    public function buscarCuenta(ReferenciaBuscarCuentaRequest $request)
     {
-        $atencion = Atencion::where('IdCuentaAtencion', $request->NumeroCuenta)->first();
+        $atencion = Atencion::where('IdCuentaAtencion', $request->NroCuenta)->first();
         $referencia = new Referencia();
         $referencia->build($atencion->IdAtencion);
         return new ReferenciaShowResource($referencia);
     }
 
-    public function consultaReferencia(Request $request)
+
+    /*public function consultaReferencia(Request $request)
     {
         $servicioRefcon = new ServicioRefcon();
 
@@ -245,5 +239,5 @@ class ReferenciaController extends Controller
             }
             return response()->json($res);
         }
-    }
+    }*/
 }

@@ -63,9 +63,13 @@ class NotaQuirurgico extends ModelBase
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
     }
+    // public function reporteAnestesiologo()
+    // {
+    //     return $this->belongsTo(ReporteAnestesiologo::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
+    // }
     public function reporteAnestesiologo()
     {
-        return $this->belongsTo(ReporteAnestesiologo::class, 'IdReporteAnestesiologo', 'IdReporteAnestesiologo');
+        return $this->hasOne(ReporteAnestesiologo::class, 'IdReporteAnestesiologo');
     }
 
 

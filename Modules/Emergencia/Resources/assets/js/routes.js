@@ -106,6 +106,11 @@ export default [
                         name: "emer.atencion.evolucion.interconsultas",
                         component: require('@moduleEmer/views/evolucion/interconsultas').default,
                     },
+                    {
+                        path: "escalas",
+                        name: "emer.atencion.evolucion.escalas",
+                        component: require('@moduleEmer/views/evolucion/escalas').default,
+                    },
                 ]
             },
         ]

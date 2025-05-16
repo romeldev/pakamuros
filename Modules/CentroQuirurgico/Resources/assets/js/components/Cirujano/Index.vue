@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <!-- <div>
         <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
         :IdAtencion="IdAtencion"
         :programacion="programacion" 
@@ -10,6 +10,11 @@
        <ResourceList ref="ResourceList" @click:crud="handleCrud" :IdAtencion="IdAtencion"  :programacion="programacion" 
        :IdCuenta="atencion.IdCuenta"   @submited="submited"
        :readMode="readMode" />
+    </div> -->
+    <div>
+        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)" :IdAtencion="IdAtencion" :IdProgramacion="programacionCqx.IdProgramacion" />
+        <ResourceEdit ref="ResourceEdit" @click:crud="handleCrud" @submited="$refs.ResourceList.updateItem($event)" :IdProgramacion="programacionCqx.IdProgramacion" />
+        <ResourceList ref="ResourceList" @click:crud="handleCrud" :IdProgramacion="programacionCqx.IdProgramacion" @submited="submited" :readMode="readMode" />
     </div>
 </template>
 
@@ -27,10 +32,11 @@ export default {
         IdAtencion: { type: Number },
         Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
-        IdCuenta: {
-            type: [String, Number],
-            required: true,
+        programacionCqx: {
+            type: Object,
+            default: () => null
         },
+     
     },
 
     components: {
@@ -38,6 +44,14 @@ export default {
         ResourceList,
         ResourceEdit
     },
+    data() {
+    return {
+      submited: false // o el valor que desees por defecto
+    };
+  },
+    mounted(){
+   // console.log("hijo index cirujano",this.programacionCqx)
+  },
     computed: {
         ...mapState({
              atencion: state => state.cqx.atencion.data,

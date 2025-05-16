@@ -5,7 +5,7 @@
             <v-icon color="#000000" left>mdi-monitor-dashboard</v-icon>
             <!--v-icon left>mdi-history</v-icon-->
         </v-btn>
-        <v-dialog v-model="dialog" max-width="40vw" max-height="40vh" persistent>
+        <v-dialog v-model="dialog" max-width="70vw" max-height="70vh" persistent>
             <v-card>
                 <v-card-title>
                     <v-icon left v-if="icon">{{ icon }}</v-icon>
@@ -291,7 +291,7 @@ export default {
                 const { data } = await this.form.submit(method, url)
                 // return
                 if (this.action == 'create') {
-                    console.log("hola1")
+                 //   console.log("hola1")
                    // this.mostrarGraficaSV()
                     this.$toast('success', 'Signos Vitales Registrados!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
@@ -299,14 +299,14 @@ export default {
 
                     // this.close()
                 } else if (this.action == 'edit') {
-                    console.log("hola2")
+                  //  console.log("hola2")
                     this.$toast('success', 'Signos Vitales Actualizados!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                     this.$emit('submited', { item: data.data })
                     this.close()
                 } else if (this.action == 'delete') {
                     this.$toast('info', 'Signos Vitales Eliminados!')
-                    console.log("hola3")
+                  //  console.log("hola3")
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index })
                     this.$emit('submited', { item: data.data })
 

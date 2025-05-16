@@ -8,13 +8,24 @@
         <v-card-text>
             <v-row>
                 <!-- Codigo -->
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-text-field dense outlined
                         label="Código"
                         v-model="form.Codigo"
                         hide-details="auto"
                         :error="form.errors.has('Codigo')"
                         :error-messages="form.errors.get('Codigo')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+                <!-- Categoria -->
+                <v-col cols="12" sm="6">
+                    <v-text-field dense outlined
+                        label="Categoría"
+                        v-model="form.Categoria"
+                        hide-details="auto"
+                        :error="form.errors.has('Categoria')"
+                        :error-messages="form.errors.get('Categoria')"
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
@@ -106,6 +117,7 @@ export default {
                 Direccion: null,
                 Telefono: null,
                 Codigo: null,
+                Categoria: null,
                 Ruc: null,
                 NombreAnio: null,
             })

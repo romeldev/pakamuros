@@ -35,6 +35,7 @@ class SignoVital extends ModelBase {
         'Ekg', //se agrego
         'IdTipoRespiracion', //se agrego
         'Pam', //se agrego
+        'Sc',
         'Co2', //se agrego
         'Pvc', //se agrego
         'Biss', //se agrego
@@ -101,6 +102,10 @@ class SignoVital extends ModelBase {
         $parts = explode('/', $this->Presion);
         return $parts[1]?? null;
     }
+    protected function serializeDate(\DateTimeInterface $date)
+{
+    return $date->format('Y-m-d H:i:s');
+}
 
     public function saveData($request)
     {
@@ -127,6 +132,7 @@ class SignoVital extends ModelBase {
         $this->Ekg = $request->Ekg;
         $this->IdTipoRespiracion = $request->IdTipoRespiracion;
         $this->Pam = $request->Pam;
+        $this->Sc = $request->Sc;
         $this->Co2 = $request->Co2;
         $this->Pvc = $request->Pvc;
         $this->Biss = $request->Biss;
