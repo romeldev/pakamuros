@@ -46,13 +46,21 @@
                         disable-pagination
                         hide-default-footer
                         :loading="loading"
+                        class="elevation-2 rounded mt-2"
                     >
+                        <template v-slot:[`item.FechaRegistro`]="{ item }" >
+                            {{ $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm') }}
+                        </template>
                         <template v-slot:[`item.CheckStatus`]="{ item }" >
                             <CheckStatus :value="item.CheckStatus" />
                         </template>
 
-                        <template v-slot:[`item.Process`]="{ item }" >
-                            <PackageProcessStatus :code="item.StatusProcessCode" />
+                        <template v-slot:[`item.Proceso`]="{ item }" >
+                            <PackageProcessStatus :code="item.CheckResponse?.data?.proceso?.codigo || ''" />
+                        </template>
+
+                        <template v-slot:[`item.Observados`]="{ item }" >
+                            {{ item.CheckResponse?.data?.carga?.observada || ''}}
                         </template>
 
                         <template v-slot:[`item.opciones`]="{ item }" >
@@ -173,12 +181,15 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdPaquete', width: 60, align: 'center' },
+                { text: 'REGISTRO', value: 'FechaRegistro', align: 'center', width: 150  },
                 { text: 'PERIODO', value: 'Periodo', width: 100, align: 'center' },
                 { text: 'PAQUETE', value: 'Nombre', align: 'center' },
                 { text: 'ATENCIONES', value: 'Atenciones', align: 'center'},
                 { text: 'ENVIO', value: 'SentStatus', align: 'center', width: 150 },
                 { text: 'CONSULTA', value: 'CheckStatus', align: 'center', width: 150 },
-                { text: 'PROCESO', value: 'Process', align: 'center', width: 150 },
+                { text: 'PROCESO', value: 'Proceso', align: 'center', width: 150 },
+                { text: 'OBS', value: 'Observados', align: 'center' },
+                { text: 'DIGITADOR', value: 'Digitador' },
                 { text: 'OPCIONES', value: 'opciones', align: 'right', width: 200 },
             ],
 
@@ -290,10 +301,9 @@ export default {
                 this.checking.push(paquete.IdPaquete)
                 const {data} = await axios.post(`${this.apiResource}/${paquete.IdPaquete}/check`)
                 var item = this.items.find(x => x.IdPaquete == paquete.IdPaquete)
-                console.log(data.CheckResponse.data.proceso)
                 item.Finished = data.Finished
                 item.CheckStatus = data.CheckStatus
-                item.StatusProcessCode = data.CheckResponse?.data?.proceso?.codigo || null
+                item.CheckResponse = data.CheckResponse
             } catch (error) {
                 this.$toast('error', 'Error al consultar el paquete')
             } finally {

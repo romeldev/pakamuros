@@ -1,6 +1,6 @@
 <template>
     <div>
-        <RegistrosHis class="ma-3" />
+        <RegistrosHis />
     </div>
 </template>
 

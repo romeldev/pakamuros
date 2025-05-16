@@ -278,12 +278,25 @@ class CommonController extends Controller
                         ->where('idTipoFinanciamiento', 1);
                 }]);
             })
-            ->with(['TipoSalida'])
+            ->when($request->search, function ($query, $search) {
+                if (is_numeric($search)) {
+                    return $query->where('Codigo', $search);
+                } else {
+                    return $query->where('Nombre', 'like', "{$search}%");
+                }
+            })
+            ->with([
+                'TipoSalida',
+                'SaldosCalc' => function ($query) use ($request) {
+                    $query->where('Saldo', '>', 0);
+                },
+            ])
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 
         return \Modules\Farmacia\Http\Resources\MedicamentosNiFarmResource::collection($data);
     }
+
     public function medicamentos(Request $request)
     {
         $data = InventarioCabecera::query()

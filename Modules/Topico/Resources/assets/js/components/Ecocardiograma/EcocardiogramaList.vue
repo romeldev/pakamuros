@@ -18,7 +18,58 @@
         <v-card-text>
             <!-- v-if="items.length > 0" -->
             <v-row dense>
-                <v-col cols="2" sm="2" md="2">
+                <!-- BuscarTexto / BuscarPor -->
+                <v-col cols="12" sm="6" md="4" lg="4">
+                    <v-text-field dense outlined
+                        type="search" clearable
+                        label="Buscar Filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
+                        @keyup.enter="getData()"
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 150px;">
+                                <v-select dense outlined
+                                    :items="filtros"
+                                    label="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field>
+                </v-col>
+                <!-- IdServicio -->
+                <v-col cols="12" sm="6" md="4" lg="3">
+                    <v-autocomplete dense outlined clearable
+                        :items="serviciosCE"
+                        label="Consultorio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+                <!-- Fecha -->
+                <v-col cols="10" sm="4" md="3" lg="3" class="custom-fecha">
+                    <v-text-field dense clearable outlined
+                        type="date"
+                        label="Fecha"
+                        v-model="form.FechaRegistro"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaRegistro')"
+                        :error-messages="form.errors.get('FechaRegistro')"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="2" sm="1" md="1">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-col cols="12">
@@ -99,7 +150,7 @@
 </template>
 
 <script>
-
+import {mapState} from 'vuex'
 export default {
     components: {
     },
@@ -127,7 +178,20 @@ export default {
             ],
 
             form: new Form({
+                // Fecha: this.$moment().format('YYYY-MM-DD'),
+                FechaRegistro: null,
+                BuscarPor: 'NroCuenta',
+                BuscarTexto: null,
+                IdServicio: null,
             }),
+
+            filtros: [
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia Clínica', value: 'NroDocumento' },
+                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+                { text: 'Apellidos', value: 'ApellidosNombres' },
+            ],
+            meta: { servicios: [] },
 
             items: [],
             itemsLoaded: false,
@@ -139,7 +203,14 @@ export default {
     mounted() {
         this.getData()
     },
-    computed:{
+    computed: {
+        ...mapState({
+            servicios: state => state.repo.maestras.servicios.sort((a, b) => a.text.localeCompare(b.text)),
+        }),
+
+        serviciosCE() {
+            return this.servicios.filter(servicio => [1, 2, 3].includes(servicio.IdTipoServicio));
+        }
 
     },
     methods: {
@@ -192,5 +263,23 @@ export default {
 </script>
 
 <style scoped>
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 
+    /* work with scoped */
+    /* /deep/ .v-input__prepend-outer {
+        margin-top: 0px !important;
+    } */
+     @media (min-width: 1264px) {  /* breakpoint lg de Vuetify */
+        .custom-width {
+            flex: 0 0 12.5%;  /* 1.5/12 = 12.5% */
+            max-width: 12.5%;
+        }
+        .custom-fecha {
+            flex: 0 0 20.80% !important;  /* 2.5/12 = 20.8333% */
+            max-width: 20.80% !important;
+        }
+    }
 </style>
+

@@ -14,17 +14,43 @@ class EcocardiogramaController extends Controller
 {
     public function index(Request $request)
     {
-        $data = EcocardiogramaTopico::with([
-         'atencionEco.recetas.detalles.producto'
-            // ->where('Estado', 0)
-            // ->when($request->IdEcocardiogramaTopico, function ($query) use ($request) {
-            //     return $query->where('IdEcocardiogramaTopico', $request->IdEcocardiogramaTopico);
-            // })
-            // ->when(!$request->IdEcocardiogramaTopico && $request->IdAtencion, function ($query) use ($request) {
-            //     return $query->where('IdAtencion', $request->IdAtencion);
-            // })
-            // ->orderBy('Estado', 'asc')
-            ])->paginate($request->itemsPerPage ?? 10);
+        $query = EcocardiogramaTopico::with([
+         'atencionEco.recetas.detalles.producto']);
+        $query->when($request->FechaRegistro, function ($query) use ($request) {
+            return $query->whereDate('FechaRegistro', $request->FechaRegistro);
+        });
+
+        $query->when($request->IdServicio, function ($query) use ($request) {
+            return $query->whereHas('atencionEco', function($q) use ($request) {
+                $q->where('IdServicioIngreso', $request->IdServicio);
+            });
+        });
+
+        $query->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->where('IdAtencion', $request->BuscarTexto);
+        });
+
+        $query->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
+                return $query->where('NroDocumento', $request->BuscarTexto);
+            });
+        });
+
+        $query->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
+                return $query->where('NroHistoriaClinica', $request->BuscarTexto);
+            });
+        });
+
+        $query->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
+                $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
+                return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
+            });
+        });
+        $data = $query
+            // ->orderBy('FechaRegistro', 'desc')
+            ->paginate($request->itemsPerPage ?? 10);
 
         return EcocardiogramaTopicoResource::collection($data);
     }

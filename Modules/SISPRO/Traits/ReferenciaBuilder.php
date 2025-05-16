@@ -160,8 +160,8 @@ trait ReferenciaBuilder
             'ApellidoPaterno' => $empleado->ApellidoPaterno,
             'ApellidoMaterno' => $empleado->ApellidoMaterno,
             'Nombres' => $empleado->Nombres,
-            'CodigoProfesion' => $empleado->Medico->Especialidad->ProfesionRefcon->Codigo,
-            'CodigoColegio' => $empleado->Medico->Especialidad->ProfesionRefcon->CodigoColegio,
+            'CodigoProfesion' => $empleado->TipoEmpleado->ProfesionRefcon->Codigo, //$empleado->Medico->Especialidad->ProfesionRefcon->Codigo,
+            'CodigoColegio' => $empleado->TipoEmpleado->ProfesionRefcon->CodigoColegio, //$empleado->Medico->Especialidad->ProfesionRefcon->CodigoColegio,
             'CodigoSexo' => $empleado->IdTipoSexo==1? 'M' : ($empleado->IdTipoSexo==2? 'F': null),
             'FechaNacimiento' => $empleado->FechaNacimiento,    
         ];

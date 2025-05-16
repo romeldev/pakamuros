@@ -9,7 +9,7 @@
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
-                <div width="90px">
+                <div style="width: 200px">
                     <v-text-field dense rounded small
                         type="tel" outlined
                         label="N° Cuenta"
@@ -23,6 +23,8 @@
                         @keyup.enter="buscarAtencion()"
                         class="ml-2"
                         @keypress="onlyNumber($event)"
+                        @input="validarRangoCuenta"
+                        maxlength="8"
                         :disabled="action != 'create'"
                         :clearable="action == 'create'"
                     ></v-text-field>
@@ -35,75 +37,135 @@
             <v-divider class="ma-0"></v-divider>
             <v-card-text class="pt-3">
                 <!-- <v-row dense v-if="atencion.IdAtencion"> -->
-                <v-row dense>
-                    <v-col cols="12">
-                        <v-card outlined>
-                            <v-card-subtitle class="py-1">
-                                <v-icon left :size="20">{{ iconFM }}</v-icon>DATOS DEL PACIENTE 
-                                <!-- <span v-if="this.form.IdAtencion">{{ this.form.IdAtencion }}</span> -->
-                            </v-card-subtitle>
-                            <v-divider class="ma-0"></v-divider>
-                            <v-card-text v-if="action == 'create'">
-                                Nombre: {{ atencion.Paciente.ApellidosNombres }} <br>
-                                Edad: {{ atencion.Paciente.EdadText }} <br>
-                                Sexo: {{ atencion.Paciente.Sexo }} <br>
-                                <span v-if="atencion.Paciente.NroDocumento">
-                                    {{ atencion.Paciente.DocIdentidad }}: {{ atencion.Paciente.NroDocumento }} <br>
-                                </span>
-                                Servicio: {{ atencion.ServicioIngreso }} <br>
-                            </v-card-text>
-                            <v-card-text v-if="action != 'create'">
-                                Nombre: {{ this.form.Paciente }} <br>
-                                Edad: {{ this.form.Edad  }} <br>
-                                Sexo: {{ this.form.Sexo  }} <br>
-                                <span v-if="this.form.NroDocumento ">
-                                    {{ this.form.DocIdentidad }}: {{ this.form.NroDocumento }} <br>
-                                </span>
-                                Servicio: {{ this.form.Servicio  }} <br>
-                            </v-card-text>
-                        </v-card>
+                <v-row>
+                    <v-col cols="12" sm="7" md="7">
+                        <v-row dense>
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="py-1">
+                                        <v-icon left :size="20">{{ iconFM }}</v-icon>DATOS DEL PACIENTE 
+                                        <!-- <span v-if="this.form.IdAtencion">{{ this.form.IdAtencion }}</span> -->
+                                    </v-card-subtitle>
+                                    <v-divider class="ma-0"></v-divider>
+                                    <v-card-text v-if="action == 'create'">
+                                        <v-row>
+                                            <v-col cols="12">
+                                                Nombre: {{ atencion.Paciente.ApellidosNombres }} ({{ atencion.Paciente.EdadText }}) <br>
+                                                Servicio: {{ atencion.ServicioIngreso }} <br>
+                                                <span v-if="atencion.Paciente.NroDocumento">
+                                                    {{ atencion.Paciente.DocIdentidad }}: {{ atencion.Paciente.NroDocumento }} <br>
+                                                </span>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                    <v-card-text v-if="action != 'create'">
+                                        <v-row dense>
+                                            <v-col cols="12">
+                                                Nombre: {{ this.form.Paciente }} ({{ this.form.Edad  }}) <br>
+                                                Servicio: {{ this.form.Servicio  }} <br>
+                                                <span v-if="this.form.NroDocumento ">
+                                                    {{ this.form.DocIdentidad }}: {{ this.form.NroDocumento }}
+                                                </span>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col>
+                            <v-col cols="12" class="d-flex justify-start">
+                                <CorazonSvg 
+                                    @heart-part-click="addHeartPart"
+                                    :selectedParts="selectedParts"/>
+                            </v-col>
+                        </v-row>  
                     </v-col>
-                    <v-col cols="12" sm="7" md="7" class="d-flex justify-start">
-                        <CorazonSvg 
-                            @heart-part-click="addHeartPart"
-                            :selectedParts="selectedParts"/>
+                    <v-col cols="12" sm="5">
+                        <v-row dense>
+                            <v-col cols="12" sm="12">
+                                <v-textarea outlined dense label="Situs"
+                                    v-model="form.Situs" auto-grow rows="1"
+                                    :readonly="readonly" hide-details="auto"
+                                    :clearable="clearable"
+                                    :error="form.errors.has(`Situs`)"
+                                    :error-messages="form.errors.get(`Situs`)"
+                                ></v-textarea>
+                            </v-col>
+                            <v-col cols="6" sm="12">
+                                <v-textarea outlined dense label="Concordancia A-V"
+                                    v-model="form.ConcordanciaAV" auto-grow rows="1"
+                                    :readonly="readonly" hide-details="auto"
+                                    :clearable="clearable"
+                                    :error="form.errors.has(`ConcordanciaAV`)"
+                                    :error-messages="form.errors.get(`ConcordanciaAV`)"
+                                ></v-textarea>
+                            </v-col>
+                            <v-col cols="6" sm="12">
+                                <v-textarea outlined dense label="Concordancia V-A"
+                                    v-model="form.ConcordanciaVA" auto-grow rows="1"
+                                    :readonly="readonly" hide-details="auto"
+                                    :clearable="clearable"
+                                    :error="form.errors.has(`ConcordanciaVA`)"
+                                    :error-messages="form.errors.get(`ConcordanciaVA`)"
+                                ></v-textarea>
+                            </v-col>
+                            <v-col cols="6" sm="12">
+                                <v-textarea outlined dense label="Comunicación AO-Pulmonar"
+                                    v-model="form.ComunicacionAO" auto-grow rows="1"
+                                    :readonly="readonly" hide-details="auto"
+                                    :clearable="clearable"
+                                    :error="form.errors.has(`ComunicacionAO`)"
+                                    :error-messages="form.errors.get(`ComunicacionAO`)"
+                                ></v-textarea>
+                            </v-col>
+                            <v-col cols="6" sm="12">
+                                <v-textarea outlined dense label="Arterias Coronarias"
+                                    v-model="form.ArteriasCoronarias" auto-grow rows="1"
+                                    :readonly="readonly" hide-details="auto"
+                                    :clearable="clearable"
+                                    :error="form.errors.has(`ArteriasCoronarias`)"
+                                    :error-messages="form.errors.get(`ArteriasCoronarias`)"
+                                ></v-textarea>
+                            </v-col>
+                            <v-col cols="12" sm="12">
+                                <div style="max-height: 340px; overflow-y: auto;" class="pa-1" v-if="selectedParts.length > 0">
+                                    <v-data-table disable-sort
+                                        :headers="tableHeaders"
+                                        :items="selectedParts"
+                                        hide-default-footer
+                                        disable-filtering
+                                        disable-pagination
+                                        :mobile-breakpoint="960"
+                                        class="elevation-2 rounded"
+                                        hide-details="auto"
+                                    >
+                                        <template v-slot:[`item.estado`]="{ item }">
+                                                <template class="d-flex justify-center"> 
+                                                    <!-- class="mt-2 mb-n4" para textarea -->
+                                                    <v-textarea outlined dense
+                                                        v-model="item.estado" auto-grow rows="1"
+                                                        :readonly="readonly" hide-details="auto"
+                                                        :clearable="clearable"
+                                                        :error="form.errors.has(``)"
+                                                        :error-messages="form.errors.get(``)"
+                                                    ></v-textarea>
+                                                </template>
+                                        </template>
+                                    </v-data-table>
+                                </div>
+                                <v-textarea outlined dense label="Conclusiones" class="mt-1 pa-1"
+                                    v-model="form.Conclusiones" auto-grow rows="2"
+                                    :readonly="readonly" hide-details="auto"
+                                    :clearable="clearable"
+                                    :error="form.errors.has(`Conclusiones`)"
+                                    :error-messages="form.errors.get(`Conclusiones`)"
+                                ></v-textarea>
+                            </v-col>
+                        </v-row>
                     </v-col>
+
                 <!-- </v-row>
                 <v-row class="d-flex justify-center" v-if="selectedParts.length > 0"> -->
                     <!-- Tabla de partes seleccionadas -->
-                    <v-col cols="12" sm="5" md="5">
-                        <div style="max-height: 480px; overflow-y: auto;" class="pa-1" v-if="selectedParts.length > 0">
-                            <v-data-table disable-sort
-                                :headers="tableHeaders"
-                                :items="selectedParts"
-                                hide-default-footer
-                                disable-filtering
-                                disable-pagination
-                                class="elevation-2 rounded"
-                                hide-details="auto"
-                            >
-                                <template v-slot:[`item.estado`]="{ item }">
-                                        <template class="d-flex justify-center"> 
-                                            <!-- class="mt-2 mb-n4" para textarea -->
-                                            <v-textarea outlined dense
-                                                v-model="item.estado" auto-grow rows="1"
-                                                :readonly="readonly" hide-details="auto"
-                                                :clearable="clearable"
-                                                :error="form.errors.has(``)"
-                                                :error-messages="form.errors.get(``)"
-                                            ></v-textarea>
-                                        </template>
-                                </template>
-                            </v-data-table>
-                        </div>
-                        <v-textarea outlined dense label="Conclusiones" class="mt-1 pa-1"
-                            v-model="form.Conclusiones" auto-grow rows="2"
-                            :readonly="readonly" hide-details="auto"
-                            :clearable="clearable"
-                            :error="form.errors.has(`Conclusiones`)"
-                            :error-messages="form.errors.get(`Conclusiones`)"
-                        ></v-textarea>
-                    </v-col>
+
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -142,6 +204,13 @@ export default {
             form: new Form({
                 IdEcocardiograma: null,
                 IdAtencion: null,
+
+                Situs: null,
+                ConcordanciaAV: null,
+                ConcordanciaVA: null,
+                ComunicacionAO: null,
+                ArteriasCoronarias: null,
+
                 Conclusiones: null,
                 Paciente: null,
                 Edad: null,
@@ -177,9 +246,9 @@ export default {
         },
         iconFM() {
             if(this.atencion.Paciente.IdTipoSexo==1 || this.form.IdTipoSexo == 1){
-                return 'mdi-face-man'
+                return 'mdi-face-man blue--text'
             } else if(this.atencion.Paciente.IdTipoSexo==2 || this.form.IdTipoSexo == 2){
-                return 'mdi-face-woman'
+                return 'mdi-face-woman pink--text'
             }
             return 'mdi-gender-male-female'
         },
@@ -213,6 +282,25 @@ export default {
             const charCode = event.which ? event.which : event.keyCode;
             if (charCode < 48 || charCode > 57) {
             event.preventDefault(); // Evita la entrada si no es un número (0-9)
+            }
+        },
+        validarRangoCuenta() {
+            let accountNumber = this.form.IdAtencion;
+            
+            // Si es null/undefined, lo convierte a string vacío
+            accountNumber = accountNumber || '';
+            
+            // Si excede 8 dígitos, recorta el valor
+            if (accountNumber.length > 8) {
+                this.form.IdAtencion = accountNumber.slice(0, 8);
+                return;
+            }
+            
+            // Valida la longitud mínima (6) solo al buscar o perder foco
+            if (accountNumber.length > 0 && accountNumber.length < 6) {
+                this.form.errors.set('IdAtencion', 'Ingresa un N° de Cuenta válido');
+            } else {
+                this.form.errors.clear('IdAtencion');
             }
         },
         addHeartPart(part) {

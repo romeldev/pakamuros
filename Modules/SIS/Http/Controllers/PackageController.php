@@ -27,7 +27,8 @@ class PackageController extends Controller
         $data = Paquete::where('Provider', 'SETISIS')
             ->with([
                 'Resumen',
-                'PackageProcess'
+                'PackageProcess',
+                'Digitador',
             ])
             ->when($request->FechaRegistro, function($query, $value) {
                 $query->whereDate('FechaRegistro', $value);

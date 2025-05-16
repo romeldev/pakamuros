@@ -16,6 +16,8 @@ class MedicamentosNiFarmResource extends JsonResource
     public function toArray($request)
     {
         $TipoPrecioNiNs = $request->tipoPrecioNiNs;
+        $saldos = $this->SaldosCalc;
+        $saldosFarm = $saldos->where('IdAlmacen', $request->IdFarmacia);
         return [
             'IdProducto' => $this->IdProducto,
             'Codigo' => $this->Codigo,
@@ -30,6 +32,8 @@ class MedicamentosNiFarmResource extends JsonResource
             //'PrecioUnitario' => $this->PrecioUnitario,
             // 'Precio' => $this->PrecioUnitario,
             'PrecioDistribucion' => $this->PrecioDistribucion,
+            'SaldoFarm' => $saldosFarm->sum('Saldo'),
+            'StockGeneral' => $saldos->sum('Ingreso'),
         ];
     }
 
