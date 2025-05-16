@@ -1,57 +1,50 @@
 <template>
-    <div class="text-center">
-        <v-menu v-model="menu" offset-y top :close-on-content-click="false" :close-on-press-espace="true" ref="menu">
-            <template v-slot:activator="{ on, attrs }">
-                <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
-                    :background-color="true ? '' : 'error lighten-4'" :readonly="readonly" v-bind="attrs">
-                    <template #append>
-                        <v-btn icon dark color="error" @click="clickClear()" :disabled="readonly">
-                            <v-icon>mdi-close</v-icon>
-                        </v-btn>
-                    </template>
-                </v-text-field>
-            </template>
-            <v-list ref="scrollContainer" class="scrollable-list" dense>
-                <v-list-item disabled>
-                    <!-- <v-btn text block disabled> -->
-                    <v-row no-gutters align="center" dense>
-                        <v-col cols="1"><strong>CODIGO</strong></v-col>
-                        <v-col cols="8"><strong>PRODUCTO</strong></v-col>
-                        <v-spacer></v-spacer>
-                        <v-col cols="1"><strong>STOCK</strong><br><strong>FARM</strong></v-col>
-                        <v-col cols="1"><strong>STOCK</strong><br><strong>GEN.</strong></v-col>
-                        <v-col cols="1"><strong>PRECIO</strong></v-col>
-                    </v-row>
-                    <!-- </v-btn> -->
-                </v-list-item>
-                <v-list-item-group v-model="selectedItem" color="primary">
-                    <v-list-item v-for="(item, idx) in items" :key="idx" :ref="`item${idx}`" :id="`item${idx}`"
-                        :aria-selected="idx == selectedItem">
-                        <v-row no-gutters align="center" dense @click="clickItem(item, idx)">
-                            <v-col cols="1">{{ item.Codigo }}</v-col>
-                            <v-col cols="8">{{ item.Nombre }}</v-col>
-                            <v-spacer></v-spacer>
-                            <v-col cols="1">
-                                <v-chip label class="mr-1" :color="item.SaldoFarm > 0 ? 'success' : 'error'" small>
-                                    {{ item.SaldoFarm }}
-                                </v-chip>
-                            </v-col>
-                            <v-col cols="1">
-                                <v-chip label class="mr-1" :color="item.StockGeneral > 0 ? 'success' : 'error'" small>
-                                    {{ item.StockGeneral }}
-                                </v-chip>
-                            </v-col>
-                            <v-col cols="1"> S/.{{ item.Precio }}</v-col>
-                        </v-row>
-                    </v-list-item>
-                </v-list-item-group>
-                <v-list-item v-if="form.busy">
+    <my-autocomplete v-model="selectedItem" :loading="form.busy" :items="items" :search-input.sync="valueCmp" dense
+        ref="prodRef" class="mx-4" flat hide-no-data hide-details return-object item-value="Codigo" item-text="Nombre"
+        :readonly="readonly" :filter="customFilter" placeholder="CODIGO|MEDICAMENTO">
+        <template v-slot:selection>
+            <span v-text="selectedItem"></span>
+        </template>
+        <template #append>
+            <v-btn icon dark color="error" @click="clickClear()" :disabled="readonly" tabindex="-1">
+                <v-icon>mdi-close</v-icon>
+            </v-btn>
+        </template>
+        <template #append-outer>
+            <slot name="append-outer"></slot>
+        </template>
+        <template #item="{ item }">
+            <v-list-item class="row-hover" @mousedown.prevent @click="clickItem(item, null)">
+                <v-list-item-content>
+                    <div class="d-flex justify-space-between">
+                        <span>{{ `${item.Codigo} | ${item.Nombre}` }}</span>
+                        <div>
+                            <v-chip label :color="item.SaldoFarm > 0 ? 'success' : 'error'" small>
+                                STK.FARM: {{ item.SaldoFarm }}
+                            </v-chip>
+                            <v-chip label :color="item.StockGeneral > 0 ? 'success' : 'error'" small>
+                                STK.GEN: {{ item.StockGeneral }}
+                            </v-chip>
+                            <v-chip label small>
+                                S/.{{ item.Precio }}
+                            </v-chip>
+                        </div>
+                    </div>
+                </v-list-item-content>
+            </v-list-item>
+        </template>
+        <template #append-item v-if="form.page != form.last_page">
+            <v-divider class="mb-2"></v-divider>
+            <v-list-item v-if="form.busy" disabled>
+                <v-list-item-content>
                     <v-progress-linear indeterminate color="green"></v-progress-linear>
-                </v-list-item>
+                </v-list-item-content>
+            </v-list-item>
+            <v-list-item v-else disabled>
                 <div v-if="form.page != form.last_page" v-observe-visibility="visibilityChanged"></div>
-            </v-list>
-        </v-menu>
-    </div>
+            </v-list-item>
+        </template>
+    </my-autocomplete>
 </template>
 
 <script>
@@ -81,13 +74,6 @@ export default {
             last_page: 1,
         }),
         items: [],
-        productoHeaders: [
-            { value: 'Codigo', text: 'Codigo' },
-            { value: 'Nombre', text: 'Descripcion' },
-            { value: 'SaldoFarm', text: 'Stock Farm', align: 'right' },
-            { value: 'StockGeneral', text: 'Stock General', align: 'right' },
-            { value: 'Precio', text: 'Precio', align: 'right' },
-        ],
         searchTimeout: null,
     }),
 
@@ -97,6 +83,7 @@ export default {
                 return this.value;
             },
             set: function (newValue) {
+                if (this.isNull(newValue)) return;
                 this.$emit("input", newValue);
             },
         },
@@ -104,6 +91,7 @@ export default {
     watch: {
         value: {
             handler(value) {
+                console.log('value', value);
                 this.onSearch();
             }
         },
@@ -115,44 +103,14 @@ export default {
             }
         },
     },
-    created() {
-        window.addEventListener('keydown', this.handleKeyDown);
-    },
-    beforeDestroy() {
-        window.removeEventListener('keydown', this.handleKeyDown);
-    },
 
     methods: {
-        handleKeyDown(event) {
-            //press down arrow
-            if (event.keyCode === 40 && this.items.length > 0) {
-                if (this.selectedItem === null) {
-                    this.selectedItem = 0;
-                } else {
-                    this.selectedItem = Math.min(this.selectedItem + 1, this.items.length - 1);
-                }
-                if (this.selectedItem) {
-                    document.getElementById(`item${this.selectedItem}`).scrollIntoView();
-                }
-                event.preventDefault();
-            }
-            //press up arrow
-            if (event.keyCode === 38 && this.items.length > 0) {
-                if (this.selectedItem === null) {
-                    this.selectedItem = this.items.length - 1;
-                } else {
-                    this.selectedItem = Math.max(this.selectedItem - 1, 0);
-                }
-                if (this.selectedItem) {
-                    document.getElementById(`item${this.selectedItem}`).scrollIntoView();
-                }
-                event.preventDefault();
-            }
-            //enter event
-            if (event.keyCode === 13 && !this.isNull(this.selectedItem)) {
-                this.clickItem(this.items[this.selectedItem], this.selectedItem);
-                event.preventDefault();
-            }
+        customFilter(item, queryText, itemText) {
+            const text = queryText.toLowerCase();
+            return (
+                (item.Codigo && item.Codigo.toLowerCase().includes(text)) ||
+                (item.Nombre && item.Nombre.toLowerCase().includes(text))
+            );
         },
         visibilityChanged(isVisible, entry) {
             if (isVisible) {
@@ -163,7 +121,7 @@ export default {
         async onSearch() {
             if (!this.search) return;
             this.menu = true
-            this.selectedItem = null;
+            // this.selectedItem = null;
             this.form.page = 1;
             this.form.search = this.value;
             if (this.isNull(this.value)) {
@@ -205,7 +163,7 @@ export default {
             let params = this.getParameters();
             this.form.get('/farmacia/common', { params }).then(({ data }) => {
                 this.form.last_page = data.meta.last_page;
-                if (data.data.length) {
+                if (data.data.length > 0) {
                     this.items.push(...data.data);
                 }
             }).finally(() => {
@@ -214,14 +172,14 @@ export default {
         },
         clickItem(item, idx) {
             this.$emit('click:item', item);
-            this.selectedItem = null;
+            this.valueCmp = item.Nombre;
             this.menu = false;
         },
         clear() {
-            this.form.reset();
             this.items = [];
         },
         clickClear() {
+            console.log('clickClear');
             this.valueCmp = null;
             this.selectedItem = null;
             this.$emit('click:clear');
@@ -232,15 +190,6 @@ export default {
 </script>
 
 <style scoped>
-/* .rm-inputline>>> ::before,
-::after {
-    content: none !important;
-}
-
-.rm-inputline>>>.v-input__slot::after {
-    content: none !important;
-} */
-
 .scrollable-list {
     height: 300px;
     /* Ajusta esta altura según tus necesidades */
@@ -249,5 +198,9 @@ export default {
 
 .row-selected {
     background-color: #06bffd;
+}
+
+.row-hover:hover {
+    background-color: #E3F2FD;
 }
 </style>
