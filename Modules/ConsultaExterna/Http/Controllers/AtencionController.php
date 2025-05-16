@@ -203,8 +203,6 @@ class AtencionController extends Controller
         try {
             $atencion->saveEgreso($request);
 
-            dd($atencion);
-
             TiempoAtencion::registraFin(TiempoAtencion::TIPO_RECURSO_ATENCION, $atencion->IdAtencion, auth()->id());
 
             // return new EgresoResource($atencion);
