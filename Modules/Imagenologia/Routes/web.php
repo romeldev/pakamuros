@@ -17,4 +17,5 @@ Route::prefix('imagenologia')->group(function() {
     Route::get('/imagenes', 'ImagenesController@index');
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
+    Route::delete('atenciones/{atencion}/egreso', 'AtencionController@deleteEgreso');
 });

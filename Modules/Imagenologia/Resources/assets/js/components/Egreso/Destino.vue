@@ -257,7 +257,7 @@ export default {
             try {
                 this.saving = true
                 const { data } = await this.form.put(`/externa/atenciones/${this.Atencion.IdAtencion}/egreso`)
-                this.$store.commit('externa/atencion/SET_EGRESO', data.data)
+                this.$store.commit('imagenologia/atencion/SET_EGRESO', data.data)
                 this.$toast('success', 'Datos del egreso guardados!')
                 this.$emit('submited', {action: 'create' })
             } catch (error) {
@@ -273,12 +273,12 @@ export default {
         async onDelete() {
             try {
                 this.deleting = true
-                const { data } = await this.form.delete(`/externa/atenciones/${this.Atencion.IdAtencion}/egreso`)
+                const { data } = await this.form.delete(`/imagenologia/atenciones/${this.Atencion.IdAtencion}/egreso`)
                 // JSON.parse(JSON.stringify(this.form.originalData))
-                this.$store.commit('externa/atencion/SET_EGRESO', data.data)
+                this.$store.commit('imagenologia/atencion/SET_EGRESO', data.data)
                 this.$toast('info', 'Egreso Revertido!')
 
-                this.$store.commit('externa/atencion/SET_HISTORIA_CE', {})
+                this.$store.commit('imagenologia/atencion/SET_HISTORIA_CE', {})
 
                 this.$emit('submited', {action: 'delete' })
             } catch (error) {

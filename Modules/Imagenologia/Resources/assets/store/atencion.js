@@ -43,9 +43,6 @@ export default {
         historiaCeLoaded: false,
 
         ria: 0,
-
-        labs: {},
-        labsLoaded:false,
     },
 
     getters: {
@@ -134,11 +131,6 @@ export default {
             state.historiaCeLoaded = true
         },
 
-        SET_LABS:(state, value={}) =>{
-            state.labs = value
-            state.labsLoaded = true
-        },
-
         SET_RIA: (state, value) =>  state.ria = value,
 
         RESET_STATE: (state) => {
@@ -225,16 +217,6 @@ export default {
             })
         },
 
-        fetchLabs({ state, dispatch, commit }){
-            return dispatch('fetch', {
-                url: `/externa/common`,
-                method: 'GET',
-                params: {service: "getMetaLabList"}
-            }).then( data => {
-                commit('SET_LABS', data.hisLab)
-            })
-        },
-
         fetchConsulta({ state, dispatch, commit }) {
             return dispatch('fetch', {
                 url: `/externa/atenciones/${state.IdAtencion}/consulta`,
@@ -266,14 +248,6 @@ export default {
                 return state.atencion
             }else {
                 return dispatch('fetchAtencion', IdAtencion)
-            }
-        },
-
-        getLabs({dispatch, state}) {
-            if(state.labsLoaded) {
-                return state.labs
-            }else {
-                return dispatch('fetchLabs')
             }
         },
 

@@ -132,20 +132,6 @@ export default {
             form: new Form({
 
             }),
-
-            /*headers: [
-                { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
-                { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
-                { text: 'Descripcion', value: 'Diagnostico' },
-                { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
-                { text: 'Lab 1', value: 'HisLab.Valor', width: 80, align: 'center' },
-                { text: 'Lab 2', value: 'HisLab2.Valor', width: 80, align: 'center' },
-                { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' },
-                
-                { text: '', value: 'actions', width: 100, align: 'center' },
-            ],*/
-            
-
             deleting: -1,
 
             updating: [],

@@ -1,84 +1,34 @@
 <template>
     <v-card-text class="pt-0">
-        <v-row class="mt-1">
-            <!-- campo lab 1 -->
-            <v-col cols="12" v-if="!isLabNumeric(form.IdHisLab)">
+        <v-row v-if="loadingMeta" class="m-0 p-0">
+            <v-progress-linear indeterminate color="primary" />
+        </v-row>
+        <v-row class="mt-1" v-if="labs.length">
+            <v-col cols="12" v-for="(item, index) in formLabs" :key="index">
                 <v-autocomplete
+                    v-if="!isLabNumeric(form[item.form])"
                     dense
                     outlined
                     clearable
-                    :items="meta.hisLab"
-                    label="Lab 1"
-                    v-model="form.IdHisLab"
+                    :items="labs"
+                    :label="`Lab ${item.value}`"
+                    v-model="form[item.form]"
                     hide-details="auto"
-                    :error="form.errors.has('IdHisLab')"
-                    :error-messages="form.errors.get('IdHisLab')"
+                    :error="form.errors.has(item.form)"
+                    :error-messages="form.errors.get(item.form)"
                     
                 />
-            </v-col>
-            <v-col cols="12" v-if="isLabNumeric(form.IdHisLab)">
                 <v-text-field
-                    label="Número Lab 1"
+                    v-if="isLabNumeric(form[item.form])"
+                    :label="`Número Lab ${item.value}`"
                     type="Number"
-                    v-model="form.LabNumeric"
+                    v-model="form[item.formNumeric]"
                     hide-details="auto"
                     dense outlined
-                    :error="form.errors.has('LabNumeric')"
-                    :error-messages="form.errors.get('LabNumeric')" 
+                    :error="form.errors.has(item.formNumeric)"
+                    :error-messages="form.errors.get(item.formNumeric)" 
                     append-icon="mdi-close-circle-outline"
-                    @click:append="removeTypeNumeric(1)" 
-                />
-            </v-col>
-
-            <!-- campo lab 2 -->
-            <v-col cols="12" v-if="!isLabNumeric(form.IdHisLab2)">
-                <v-autocomplete dense outlined clearable
-                    :items="meta.hisLab"
-                    label="Lab 2"
-                    v-model="form.IdHisLab2"
-                    hide-details="auto"
-                    :error="form.errors.has('IdHisLab2')"
-                    :error-messages="form.errors.get('IdHisLab2')"
-                >
-                </v-autocomplete>
-            </v-col>
-            <v-col cols="12" v-if="isLabNumeric(form.IdHisLab2)">
-                <v-text-field
-                    label="Número Lab 2"
-                    type="number"
-                    v-model="form.Lab2Numeric"
-                    hide-details="auto"
-                    dense outlined
-                    :error="form.errors.has('Lab2Numeric')"
-                    :error-messages="form.errors.get('Lab2Numeric')" 
-                    append-icon="mdi-close-circle-outline"
-                    @click:append="removeTypeNumeric(2)" 
-                />
-            </v-col>
-
-            <!-- campo lab 3 -->
-            <v-col cols="12" v-if="!isLabNumeric(form.IdHisLab3)">
-                <v-autocomplete dense outlined clearable
-                    :items="meta.hisLab"
-                    label="Lab 3"
-                    v-model="form.IdHisLab3"
-                    hide-details="auto"
-                    :error="form.errors.has('IdHisLab3')"
-                    :error-messages="form.errors.get('IdHisLab3')"
-                >
-                </v-autocomplete>
-            </v-col>
-            <v-col cols="12" v-if="isLabNumeric(form.IdHisLab3)">
-                <v-text-field
-                    label="Número Lab 3"
-                    type="number"
-                    v-model="form.Lab3Numeric"
-                    hide-details="auto"
-                    dense outlined
-                    :error="form.errors.has('Lab3Numeric')"
-                    :error-messages="form.errors.get('Lab3Numeric')" 
-                    append-icon="mdi-close-circle-outline"
-                    @click:append="removeTypeNumeric(3)" 
+                    @click:append="removeTypeNumeric(item.value)" 
                 />
             </v-col>
         </v-row>
@@ -86,11 +36,11 @@
 </template>
 
 <script>
-
+import { mapState } from 'vuex'
 export default {
     props: {
         form: { type: Object },
-        meta: { type: Object}
+        //meta: { type: Object}
     },
 
     components: {
@@ -100,16 +50,32 @@ export default {
     data() {
         return {
 
-            COD_LAB_NUMERICO: 999999
+            COD_LAB_NUMERICO: 999999,
+
+            formLabs: [
+                { value : 1, form: 'IdHisLab', formNumeric: 'LabNumeric' },
+                { value : 2, form: 'IdHisLab2', formNumeric: 'Lab2Numeric' },
+                { value : 3, form: 'IdHisLab3', formNumeric: 'Lab3Numeric' }
+            ],
+            loadingMeta:false
         }
+
     },
 
-    created(){
+    async created(){
+        await this.getMeta();
+    },
+
+    computed:{
+        ...mapState({
+            labs: (state) => state.externa.atencion.labs,
+        }),
+
     },
 
     methods: {
         isLabNumeric(IdHisLab){ 
-            return this.meta.hisLab.find(item => item.value == IdHisLab)?.data.Codigo == this.COD_LAB_NUMERICO
+            return this.labs.find(item => item.value == IdHisLab)?.data.Codigo == this.COD_LAB_NUMERICO
         },
 
         removeTypeNumeric(lab){
@@ -130,7 +96,18 @@ export default {
                 default:
                     break;
             }
-        }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                await this.$store.dispatch('externa/atencion/getLabs')
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
     }
 }
 </script>

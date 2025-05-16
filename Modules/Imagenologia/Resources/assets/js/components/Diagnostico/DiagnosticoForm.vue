@@ -91,7 +91,6 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
 import SelectDx from '@moduleCommon/components/Select/SelectDx.vue'
 import LabForm from './LabForm.vue'
 
@@ -153,11 +152,6 @@ export default {
     },
 
     computed: {
-
-        ...mapState({
-            labs: (state) => state.imagenologia.atencion.labs,
-
-        }),
         readonly() {
             return ['delete', 'show'].includes(this.action);
         },
@@ -187,7 +181,8 @@ export default {
         },
     },
 
-    async mounted(){
+    mounted(){
+        //this.getMeta();
     },
 
     methods: {
@@ -267,20 +262,20 @@ export default {
             }
         },
 
-        async getMeta() {
+        /*async getMeta() {
             try {
                 this.loadingMeta = true;
-                const { data } = await this.$store.dispatch('imagenologia/atencion/getLabs')
-                console.log('data=>>>'+JSON.stringify(data))
-                //this.meta = data;
+                const params = {service: "getMetaLabList"};
+                const { data } = await this.form.get("/externa/common", { params });
+                this.meta = data;
             } catch (error) {
                 this.$toast("error", error.message);
             } finally {
                 this.loadingMeta = false;
             }
-        },
+        },*/
 
-        isLabNumeric(IdHisLab){ 
+        /*isLabNumeric(IdHisLab){ 
             return this.meta.hisLab.find(item => item.value == IdHisLab)?.data.Codigo == this.COD_LAB_NUMERICO
         },
 
@@ -288,7 +283,7 @@ export default {
             if(!this.isLabNumeric(this.form.IdHisLab)) this.form.LabNumeric = null
             if(!this.isLabNumeric(this.form.IdHisLab2)) this.form.Lab2Numeric = null
             if(!this.isLabNumeric(this.form.IdHisLab3)) this.form.Lab3Numeric = null
-        }
+        }*/
     }
 }
 </script>

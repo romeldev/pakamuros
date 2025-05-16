@@ -7,6 +7,7 @@
             :IdClasificacionDx="1"
             :items="diagnosticos"
             :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
+            :HisProgramas="atencion.HisProgramas"
         />
     </div>
 </template>
