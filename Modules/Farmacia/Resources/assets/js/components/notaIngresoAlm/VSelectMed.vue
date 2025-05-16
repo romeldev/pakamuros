@@ -93,7 +93,7 @@ export default {
 
   data: () => ({
     menu: false,
-    canClear: false,
+    canClear: true,
     index: null,
     selectedItem: null,
     form: new Form({
