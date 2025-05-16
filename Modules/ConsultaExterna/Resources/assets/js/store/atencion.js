@@ -63,7 +63,7 @@ export default {
         historiaCe: {},
         historiaCeLoaded: false,
 
-        labs: {},
+        labs: [],
         labsLoaded:false,
 
         ria: 0,
@@ -376,9 +376,9 @@ export default {
             return dispatch('fetch', {
                 url: `/externa/common`,
                 method: 'GET',
-                params: {service: "getMetaLabList"}
+                params: {service: "getLabs"}
             }).then( data => {
-                commit('SET_LABS', data.hisLab)
+                commit('SET_LABS', data)
             })
         },
 

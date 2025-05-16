@@ -66,9 +66,9 @@
 
             <error-message :message="form.errors.get('Diagnosticos')" class="ml-2" />
             <br>
-            <ActividadesEliminar ref="actividadEliminar" :meta="meta" :form="form"/>
+            <!--ActividadesEliminar ref="actividadEliminar" :meta="meta" :form="form"/-->
         </v-card-text>
-        <ActividadForm ref="ActividadForm" :IdHis="form.Id" @selected="selected" :meta="meta" :tiposDx="tiposDx" />
+        <ActividadForm ref="ActividadForm" :IdHis="form.Id" @selected="selected" :labs="labs" :tiposDx="tiposDx" />
 
     </v-card>
 </template>
@@ -76,12 +76,12 @@
 <script>
 import ActividadForm from '../Common/ActividadForm.vue';
 import { mapState } from 'vuex'
-import ActividadesEliminar from './ActividadesEliminar.vue';
+//import ActividadesEliminar from './ActividadesEliminar.vue';
 export default {
 
     components:{
         ActividadForm,
-        ActividadesEliminar
+        //ActividadesEliminar
     },
 
     props: {
@@ -118,13 +118,14 @@ export default {
         }
     },
 
-    mounted(){
-        this.getMeta()        
+    async mounted(){
+        await this.getLabs()                
     },
 
     computed:{
         ...mapState({
             SubClasificacionesDx: state => state.repo.maestras.subclasificacionesDx,
+            labs: (state) => state.externa.atencion.labs,
         }),
 
         tiposDx(){
@@ -190,23 +191,17 @@ export default {
 
         getLab(Id){
             if(!Id) return null
-            const lab =  this.meta.hisLab.find(lab => lab.value == Id)            
+            const lab =  this.labs.find(lab => lab.value == Id)            
             if(lab) return lab.data
             return null
         },
 
-        async getMeta() {
+        async getLabs() {
             try {
-                this.loadingMeta = true;
-                const params = {service: "getMetaLabList"};
-                const { data } = await this.form.get("/his/common", { params });
-                this.meta = data;
-                this.loadedMeta = true
+                await this.$store.dispatch('externa/atencion/getLabs')
             } catch (error) {
                 this.$toast("error", error.message);
             } finally {
-                this.loadingMeta = false
-                this.loadedMeta = false
             }
         },
     }

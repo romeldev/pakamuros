@@ -534,9 +534,8 @@ class CommonController extends Controller
         return $data;
     }
 
-    public function getMetaLabList(){
-        $meta['hisLab']       = HisLab::where('Estado','1')->displaySelect();
-        return response()->json($meta);
+    public function getLabs(){ // labs para el store vuex
+        return HisLab::where('Estado','1')->displaySelect();
     }
     public function getMetaReporteCitas($request){
         // $data['departamentos'] = DepartamentoHospital::displaySelect();

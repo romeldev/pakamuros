@@ -93,6 +93,7 @@
                         :error="form.errors.has('Estado')"
                         :error-messages="form.errors.get('Estado')"
                         @keyup.enter="getData()"
+                        :loading="loadingMeta"
                     ></v-select>
                 </v-col>
 
@@ -334,9 +335,10 @@ export default {
         }
     },
 
-    mounted() {
-        this.getData()
-        this.getMeta()
+    async mounted() {
+        await this.getMeta()
+        await this.getData()
+        
     },
 
     computed:{
@@ -431,6 +433,7 @@ export default {
                     service: 'getMetaHisList',
                 }
                 const {data} = await axios.get(`/his/common`, {params})
+                await this.$store.dispatch('externa/atencion/getLabs')
                 this.meta = data
                 this.meta.servicios = this.servicios
                 this.meta.especialidades = this.especialidades

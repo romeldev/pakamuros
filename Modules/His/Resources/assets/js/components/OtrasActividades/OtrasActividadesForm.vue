@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="500" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -15,7 +15,7 @@
                     <v-col cols="12">
                         <v-row>
                             <!-- Fecha -->
-                            <v-col cols="12" sm="9">
+                            <v-col cols="12">
                                 <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
                                     :error="form.errors.has('IdProducto')" 
                                     :error-messages="form.errors.get('IdProducto')"
@@ -23,7 +23,7 @@
                                 />
                             </v-col>
                             <!-- tipo diagnostico -->
-                            <v-col cols="12" sm="3">
+                            <v-col cols="12">
                                 <v-select dense outlined 
                                     :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
                                     label="Tipo Dx" :readonly="readonly"
@@ -35,7 +35,7 @@
                             </v-col>
 
                             <!-- LABS -->
-                            <LabForm :meta="meta" :form="form" />
+                            <LabForm :form="form" />
 
                         </v-row>
                     </v-col>
@@ -66,7 +66,6 @@
 
 <script>
 import SelectProcedimiento from './SelectProcedimiento.vue'
-//import LabForm from '../../../../../../ConsultaExterna/Resources/assets/js/components/Diagnostico2/LabForm.vue'
 import LabForm from '@moduleCE/components/Diagnostico2/LabForm.vue'
 
 export default {
@@ -107,9 +106,6 @@ export default {
             index: null,
             action: null,
 
-            meta: {
-                hisLab: [],
-            },
             loadingMeta: false,
             loadedMeda: false,
 
@@ -124,8 +120,6 @@ export default {
     },
 
     mounted() {
-        this.getMeta()
-        //console.log('diagnosticos::'+JSON.stringify(this.Diagnosticos));
     },
     computed: {
         readonly() {
@@ -155,9 +149,6 @@ export default {
                 this.form.fill(itemTmp)
             }
 
-            if(!this.loadedMeta){
-                await this.getMeta()
-            }
         },
 
         close(){
@@ -200,17 +191,6 @@ export default {
             }
         },
 
-        async getMeta() {
-            try {
-                const params = {service: "getMetaLabList"};
-                const { data } = await this.form.get("/externa/common", { params });
-                this.meta = data;
-            } catch (error) {
-                this.$toast("error", error.message);
-            } finally {
-                //this.loadingMeta = false;
-            }
-        },
     }
 }
 </script>
