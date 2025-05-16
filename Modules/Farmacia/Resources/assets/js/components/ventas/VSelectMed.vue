@@ -75,20 +75,6 @@
         </v-list-item-content>
       </v-list-item>
     </template>
-    <!-- <template #append-item v-if="form.page != form.last_page">
-      <v-divider class="mb-2"></v-divider>
-      <v-list-item v-if="form.busy" disabled>
-        <v-list-item-content>
-          <v-progress-linear indeterminate color="green"></v-progress-linear>
-        </v-list-item-content>
-      </v-list-item>
-      <v-list-item v-else disabled>
-        <div
-          v-if="form.page != form.last_page"
-          v-observe-visibility="visibilityChanged"
-        ></div>
-      </v-list-item>
-    </template> -->
   </my-autocomplete>
 </template>
 
@@ -169,7 +155,7 @@ export default {
     async onSearch() {
       if (!this.search) return;
       this.menu = true;
-      // this.selectedItem = null;
+      this.selectedItem = null;
       this.form.page = 1;
       this.form.search = this.value;
       if (this.isNull(this.value)) {
@@ -221,8 +207,10 @@ export default {
         this.searchTimeout = null;
       }
     },
-    clickItem(item, idx) {
+    async clickItem(item, idx) {
       this.$emit("click:item", item);
+      await this.$nextTick();
+      this.selectedItem = item;
       this.valueCmp = item.Nombre;
       this.canClear = false;
       this.menu = false;

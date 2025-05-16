@@ -12,26 +12,29 @@ const MyAutocomplete = VAutocomplete.extend({
     },
 
     watch: {
-        isMenuActive(val) {
-            this.lockValue = !val;
-            if (val || !this.hasSlot) return;
-            // this.lazySearch = null;
-        },
-        lazySearch(val, oldVal) {
-            if ((val == null && !this.canClear) && oldVal != null) {
-                this.$nextTick(() => {
-                    this.lazySearch = oldVal;
-                });
+        isMenuActive: {
+            immediate: true,
+            handler(val) {
+                this.lockValue = !val;
+                if (val || !this.hasSlot) return;
             }
-            // if (val == null && oldVal != null) {
-            //     this.$nextTick(() => {
-            //         this.lazySearch = !this.isMenuActive ? oldVal : val;
-            //     });
-            // }
+        },
+        lazySearch: {
+            inmediate: true,
+            handler(val, oldVal) {
+                if ((val == null && !this.canClear) && oldVal != null) {
+                    this.$nextTick(() => {
+                        this.lazySearch = oldVal;
+                    });
+                }
+            }
         },
     },
 
     methods: {
+        clearSearch() {
+            this.lazySearch = null;
+        }
         // setSearch() {
         //     this.$nextTick(() => {
         //         if (!this.multiple || !this.internalSearch || !this.isMenuActive) {
