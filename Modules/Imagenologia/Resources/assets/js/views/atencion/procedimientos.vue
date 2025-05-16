@@ -2,7 +2,7 @@
     <v-row>
         <v-col cols="12">
             <Procedimientos
-                :readonly="!ateCeEditable"
+                :readonly="!ateImgEditable"
                 :IdAtencion="atencion.IdAtencion"
                 :diagnosticos="diagnosticos"
                 :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
@@ -29,9 +29,9 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.externa.atencion.atencion,           
-            diagnosticos: (state) => state.externa.atencion.diagnosticos,
-            procedimientos: (state) => state.externa.atencion.procedimientos,
+            atencion: (state) => state.imagenologia.atencion.atencion,           
+            diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
+            procedimientos: (state) => state.imagenologia.atencion.procedimientos,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
             
         }),

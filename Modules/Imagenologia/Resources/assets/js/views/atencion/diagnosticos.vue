@@ -2,13 +2,11 @@
     <div>
         <!-- Editable {{  ateCeEditable  }} -->
         <Diagnosticos
-            :readonly="!ateCeEditable"
+            :readonly="!ateImgEditable"
             :IdAtencion="atencion.IdAtencion"
             :IdClasificacionDx="1"
             :items="diagnosticos"
             :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
-            :OtrasActividades="OtrasActividades"
-            :HisProgramas="atencion.HisProgramas"
         />
     </div>
 </template>
@@ -16,7 +14,7 @@
 <script>
 
 import { mapState } from 'vuex'
-import Diagnosticos from '../../components/Diagnostico2/Index.vue'
+import Diagnosticos from '../../components/Diagnostico/Index.vue'
 
 export default {
     components: {
@@ -25,9 +23,8 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.externa.atencion.atencion,
-            diagnosticos: (state) => state.externa.atencion.diagnosticos,
-            OtrasActividades: state => state.externa.atencion.otrasActividades, //agregado
+            atencion: (state) => state.imagenologia.atencion.atencion,
+            diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
         }),
     },
 }

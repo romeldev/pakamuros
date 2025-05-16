@@ -41,12 +41,12 @@ export default {
         FiliacionPaciente,
         BtnFormatoCe,
     },
-
+ 
     computed: {
         ...mapState({
-            atencion: (state) => state.externa.atencion.atencion,
-            paciente: (state) => state.externa.atencion.atencion.Paciente,
-            diagnosticos: (state) => state.externa.atencion.diagnosticos,
+            atencion: (state) => state.imagenologia.atencion.atencion,
+            paciente: (state) => state.imagenologia.atencion.atencion.Paciente,
+            diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
         }),
     },
 

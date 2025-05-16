@@ -91,6 +91,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import SelectDx from '@moduleCommon/components/Select/SelectDx.vue'
 import LabForm from './LabForm.vue'
 
@@ -152,6 +153,11 @@ export default {
     },
 
     computed: {
+
+        ...mapState({
+            labs: (state) => state.imagenologia.atencion.labs,
+
+        }),
         readonly() {
             return ['delete', 'show'].includes(this.action);
         },
@@ -181,8 +187,7 @@ export default {
         },
     },
 
-    mounted(){
-        this.getMeta();
+    async mounted(){
     },
 
     methods: {
@@ -265,9 +270,9 @@ export default {
         async getMeta() {
             try {
                 this.loadingMeta = true;
-                const params = {service: "getMetaLabList"};
-                const { data } = await this.form.get("/externa/common", { params });
-                this.meta = data;
+                const { data } = await this.$store.dispatch('imagenologia/atencion/getLabs')
+                console.log('data=>>>'+JSON.stringify(data))
+                //this.meta = data;
             } catch (error) {
                 this.$toast("error", error.message);
             } finally {

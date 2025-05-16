@@ -21,38 +21,17 @@ export default {
         diagnosticos: [],
         diagnosticosLoaded: false,
 
-        recetasFarm: [],
-        recetasFarmLoaded: false,
-
-        recetasServ: [],
-        recetasServLoaded: false,
-
-        interconsultas: [],
-        interconsultasLoaded: false,
-
-        solicitudesProcedimientos: [],
-        solicitudesProcedimientostasLoaded: false,
-
-        ordenesTerapias: [],
-        ordenesTerapiasLoaded: false,
-
         procedimientos: [],
         procedimientosLoaded: false,
 
         historial: [],
         historialLoaded: false,
 
-        odontoEvaluacion: {},
-        odontoEvaluacionLoaded: false,
-
         servicioIngreso:{},
         servicioIngresoLoaded:false,
 
 
         canNavCe: true,
-
-        otrasActividades: [],
-        otrasActividadesLoaded: false,
 
         contrareferencia: {},
         contrareferenciaLoaded: false,
@@ -64,6 +43,9 @@ export default {
         historiaCeLoaded: false,
 
         ria: 0,
+
+        labs: {},
+        labsLoaded:false,
     },
 
     getters: {
@@ -97,26 +79,6 @@ export default {
             state.diagnosticosLoaded = true
         },
 
-        SET_RECETAS_FARM: (state, value) => {
-            state.recetasFarm = value
-            state.recetasFarmLoaded = true
-        },
-
-        SET_RECETAS_SERV: (state, value) => {
-            state.recetasServ = value
-            state.recetasServLoaded = true
-        },
-
-        SET_INTERCONSULTAS: (state, value) => {
-            state.interconsultas = value
-            state.interconsultasLoaded = true
-        },
-
-        SET_SOLICITUDES_PROCEDIMIENTOS: (state, value) => {
-            state.solicitudesProcedimientos = value
-            state.solicitudesProcedimientosLoaded = true
-        },
-
         SET_PROCEDIMIENTOS: (state, value) => {
             state.procedimientos = value
             state.procedimientosLoaded = true
@@ -125,11 +87,6 @@ export default {
         SET_CONSULTA: (state, value) => {
             state.consulta = value
             state.consultaLoaded = true
-        },
-
-        SET_ORDENES_TERAPIAS: (state, value) => {
-            state.ordenesTerapias = value
-            state.ordenesTerapiasLoaded = true
         },
 
         SET_EGRESO: (state, value) => {
@@ -157,16 +114,6 @@ export default {
             state.historialLoaded = true
         },
 
-        SET_ODONTO_EVALUACION: (state, value) => {
-            state.odontoEvaluacion = value
-            state.odontoEvaluacionLoaded = true
-        },
-
-        SET_ACTIVIDADES: (state, value) => {
-            state.otrasActividades = value
-            state.otrasActividadesLoaded = true
-        },
-
         SET_ATENCION_PROP: (state, {prop, value}) => {
             // console.log('SET_ATENCION_PROP', prop, value)
             state.atencion[prop] = value
@@ -187,6 +134,11 @@ export default {
             state.historiaCeLoaded = true
         },
 
+        SET_LABS:(state, value={}) =>{
+            state.labs = value
+            state.labsLoaded = true
+        },
+
         SET_RIA: (state, value) =>  state.ria = value,
 
         RESET_STATE: (state) => {
@@ -200,23 +152,8 @@ export default {
             state.paciente = {}
             state.pacienteLoaded = false
 
-            state.recetasFarm = []
-            state.recetasFarmLoaded = false
-
-            state.recetasServ = []
-            state.recetasServLoaded = false
-
             state.consulta = {}
             state.consultaLoaded = false
-
-            state.ordenesTerapias = []
-            state.ordenesTerapiasLoaded = false
-
-            state.interconsultas = []
-            state.interconsultasLoaded = false
-
-            state.solicitudesProcedimientos = []
-            state.solicitudesProcedimientosLoaded = false
 
             state.procedimientos = []
             state.procedimientosLoaded = false
@@ -224,13 +161,7 @@ export default {
             state.historial = []
             state.historialLoaded = false
 
-            state.odontoEvaluacion = {}
-            state.odontoEvaluacionLoaded = false
-
             state.canNavCe = true
-
-            state.otrasActividades = [], //His
-            state.otrasActividadesLoaded = false //His
 
             state.contrareferencia = {}
             state.contrareferenciaLoaded = false
@@ -250,8 +181,8 @@ export default {
             return new Promise((resolve, reject) => {
                 axios({ method, url, data, params})
                 .then( ({data}) => {
-                    resolve(data.data)
-                    return data.data
+                    resolve(data.data ?? data)
+                    return data.data ?? data
                 }, err => {
                     reject(err)
                     return null
@@ -264,8 +195,7 @@ export default {
         },
 
         fetchAtencion({ dispatch, commit, state }, IdAtencion) {
-            console.log('xxxxxx')
-            
+
             commit('SET_ID_ATENCION', IdAtencion)
 
             var url = `/imagenologia/atenciones/${IdAtencion}`
@@ -279,16 +209,7 @@ export default {
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
 
-                commit('SET_RECETAS_FARM', data.RecetasFarm)
-                commit('SET_RECETAS_SERV', data.RecetasServ)
-
-                commit('SET_INTERCONSULTAS', data.Interconsultas)
-                commit('SET_SOLICITUDES_PROCEDIMIENTOS', data.SolicitudesProcedimientos)
-                commit('SET_ORDENES_TERAPIAS', data.OrdenesTerapias)
                 commit('SET_PROCEDIMIENTOS', data.Procedimientos)
-                commit('SET_ODONTO_EVALUACION', data.OdontoEvaluacion)
-
-                commit('SET_ACTIVIDADES', data.OtrasActividades) //His
 
                 commit('SET_CONTRAREFERENCIA', data.Contrareferencia)
                 delete data.Contrareferencia
@@ -303,31 +224,14 @@ export default {
 
             })
         },
-        //Para Farmacia e Insumos
-        fetchRecetasFarm({ dispatch, commit, state }) {
-            return dispatch('fetch', {
-                url: `/common/receta-farms?IdAtencion=${state.IdAtencion}`,
-                method: 'GET',
-            }).then( data => {
-                commit('SET_RECETAS_FARM', data)
-            })
-        },
 
-        fetchRecetasServ({ state, dispatch, commit }) {
+        fetchLabs({ state, dispatch, commit }){
             return dispatch('fetch', {
-                url: `/common/receta-servs?IdAtencion=${state.IdAtencion}`,
+                url: `/externa/common`,
                 method: 'GET',
+                params: {service: "getMetaLabList"}
             }).then( data => {
-                commit('SET_RECETAS_SERV', data)
-            })
-        },
-
-        fetchInterconsultas({ state, dispatch, commit }) {
-            return dispatch('fetch', {
-                url: `/common/interconsultas?IdAtencion=${state.IdAtencion}`,
-                method: 'GET',
-            }).then( data => {
-                commit('SET_INTERCONSULTAS', data)
+                commit('SET_LABS', data.hisLab)
             })
         },
 
@@ -340,18 +244,6 @@ export default {
             })
         },
 
-        fetchTerapias({ state, dispatch, commit }) {
-            return new Promise((resolve, reject) => {
-                axios.get(`/rehabilitacion/ordenes-ordenesTerapias?IdAtencion=${state.IdAtencion}`)
-                .then( ({data}) => {
-                    commit('SET_ORDENES_TERAPIAS', data.data)
-                    resolve(data.data)
-                }, error => {
-                    console.error('fetchTerapias', error.message)
-                    reject([])
-                })
-            })
-        },
 
         fetchHistorial({ state, commit }) {
             return new Promise((resolve, reject) => {
@@ -376,29 +268,12 @@ export default {
                 return dispatch('fetchAtencion', IdAtencion)
             }
         },
-        //Para Farmacia y Servicios
-        getRecetasFarm({dispatch, state}) {
-            if(state.recetasFarmLoaded) {
-                return state.recetasFarm
-            }else {
-                return dispatch('fetchRecetasFarm')
-            }
-        },
 
-        getRecetasServ({dispatch, state}) {
-            if(state.recetasServLoaded) {
-                return state.recetasServ
+        getLabs({dispatch, state}) {
+            if(state.labsLoaded) {
+                return state.labs
             }else {
-                return dispatch('fetchRecetasServ')
-            }
-        },
-
-
-        getInterconsultas({dispatch, state}) {
-            if(state.interconsultasLoaded) {
-                return state.interconsultas
-            }else {
-                return dispatch('fetchInterconsultas')
+                return dispatch('fetchLabs')
             }
         },
 
@@ -407,14 +282,6 @@ export default {
                 return state.consulta
             }else {
                 return dispatch('fetchConsulta')
-            }
-        },
-
-        getTerapias({dispatch, state}) {
-            if(state.ordenesTerapiasLoaded) {
-                return state.ordenesTerapias
-            }else {
-                return dispatch('fetchTerapias')
             }
         },
 

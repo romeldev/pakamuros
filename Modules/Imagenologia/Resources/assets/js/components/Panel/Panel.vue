@@ -151,9 +151,9 @@ export default {
 
     computed: {
         ...mapState({
-            canNavCe: (state) => state.externa.atencion.canNavCe,
-            atencion: (state) => state.externa.atencion.atencion,
-            paciente: (state) => state.externa.atencion.paciente,
+            canNavCe: (state) => state.imagenologia.atencion.canNavCe,
+            atencion: (state) => state.imagenologia.atencion.atencion,
+            paciente: (state) => state.imagenologia.atencion.paciente,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
         }),
 

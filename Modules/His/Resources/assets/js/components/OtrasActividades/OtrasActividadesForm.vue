@@ -66,7 +66,8 @@
 
 <script>
 import SelectProcedimiento from './SelectProcedimiento.vue'
-import LabForm from '../../../../../../ConsultaExterna/Resources/assets/js/components/Diagnostico2/LabForm.vue'
+//import LabForm from '../../../../../../ConsultaExterna/Resources/assets/js/components/Diagnostico2/LabForm.vue'
+import LabForm from '@moduleCE/components/Diagnostico2/LabForm.vue'
 
 export default {
     props: {

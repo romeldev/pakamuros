@@ -7,8 +7,6 @@
             :SubClasificacionesDx="SubClasificacionesDx"
             :IdFuenteFinanciamiento="IdFuenteFinanciamiento"
             :items="items"
-            :OtrasActividades="OtrasActividades"
-            :HisProgramas="HisProgramas"
         />
         <ResourceList ref="resourceList"
             :readonly="readonly"
@@ -17,7 +15,6 @@
             :SubClasificacionesDx="SubClasificacionesDx"
             :IdAtencion="IdAtencion"
             :items="items"
-            :HisProgramas="HisProgramas"
         />
     </div>
 </template>
@@ -35,8 +32,6 @@ export default {
         IdClasificacionDx: { type: Number },
         IdFuenteFinanciamiento: { type: Number },
         items: { type: Array, default: () => [] },
-        OtrasActividades: { type: Array, default: () => [] },
-        HisProgramas: { type: Boolean },
     },
 
     components: {

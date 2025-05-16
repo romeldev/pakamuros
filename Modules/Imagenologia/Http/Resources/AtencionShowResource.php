@@ -4,17 +4,7 @@ namespace Modules\ConsultaExterna\Http\Resources;
 
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Common\Http\Resources\AtencionFileResource;
-use Modules\Common\Http\Resources\InterconsultaOldShowResource;
-use Modules\Common\Http\Resources\InterconsultaShowResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
-
-use Modules\Common\Http\Resources\RecetaFarmResource;
-use Modules\Common\Http\Resources\RecetaServResource;
-use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
-use Modules\His\Http\Resources\OtraActividadResource;
-use Modules\Odonto\Http\Resources\EvaluacionShowResource;
-use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
 
 class AtencionShowResource extends JsonResource
 {
@@ -116,20 +106,9 @@ class AtencionShowResource extends JsonResource
 
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
 
-            //'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
-
-            //'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
-
-            //'Interconsultas' => InterconsultaShowResource::collection($this->AtencionInterconsultas),
-            //'InterconsultasOld' => InterconsultaOldShowResource::collection($this->solicitudesEspecialidades),
-            //'Files'             => AtencionFileResource::collection($this->files),
-
             'Egreso' => new EgresoResource($this),
-            //'SolicitudesProcedimientos' => SolicitudProcedimientoResource::collection($this->SolicitudesProcedimientos),
 
             'Triaje' => new TriajeCeResource($this->atencionCe),
-
-            //'OrdenesTerapias' => OrdenTerapiaResource::collection($this->OrdenesTerapias),
 
             'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
 
@@ -139,16 +118,10 @@ class AtencionShowResource extends JsonResource
             'IdEstadoFua' => $this->Fua->IdEstado?? null,
 
             //ESTANCIA ACTUAL
-            // 'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
             'EstanciaActual' => $this->EstanciaActual,
 
             'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
-            //'OdontoEvaluacion' => EvaluacionShowResource::make($this->ultimaOdontoEvaluacion),
-
-            //OTRAS ACTIVIDADES HIS
-            //'OtrasActividades' => OtraActividadResource::collection($this->OtrasActividades),
-            //'HisProgramas'=> $this->ServicioIngreso->HisProgramas,
 
             'IdReporteHistoriaCe' => $this->ReporteHistoriaCe->Firmado? $this->ReporteHistoriaCe->IdDoc: null,
 

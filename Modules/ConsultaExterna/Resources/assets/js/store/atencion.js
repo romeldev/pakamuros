@@ -63,6 +63,9 @@ export default {
         historiaCe: {},
         historiaCeLoaded: false,
 
+        labs: {},
+        labsLoaded:false,
+
         ria: 0,
     },
 
@@ -187,6 +190,11 @@ export default {
             state.historiaCeLoaded = true
         },
 
+        SET_LABS:(state, value={}) =>{
+            state.labs = value
+            state.labsLoaded = true
+        },
+
         SET_RIA: (state, value) =>  state.ria = value,
 
         RESET_STATE: (state) => {
@@ -250,8 +258,8 @@ export default {
             return new Promise((resolve, reject) => {
                 axios({ method, url, data, params})
                 .then( ({data}) => {
-                    resolve(data.data)
-                    return data.data
+                    resolve(data.data ?? data)
+                    return data.data ?? data
                 }, err => {
                     reject(err)
                     return null
@@ -364,6 +372,16 @@ export default {
             })
         },
 
+        fetchLabs({ state, dispatch, commit }){
+            return dispatch('fetch', {
+                url: `/externa/common`,
+                method: 'GET',
+                params: {service: "getMetaLabList"}
+            }).then( data => {
+                commit('SET_LABS', data.hisLab)
+            })
+        },
+
 
         // GET DE DATOS
 
@@ -422,6 +440,14 @@ export default {
                 return state.historial
             }else {
                 return dispatch('fetchHistorial')
+            }
+        },
+
+        getLabs({dispatch, state}) {
+            if(state.labsLoaded) {
+                return state.labs
+            }else {
+                return dispatch('fetchLabs')
             }
         },
 

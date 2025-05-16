@@ -2,7 +2,7 @@
     <v-row>
         <!-- Interconsultas -->
         <v-col cols="12" sm="12" md="6">
-            <Interconsultas
+            <!--Interconsultas
                 :readonly="!this.ateCeEditable"
                 :IdAtencion="atencion.IdAtencion"
                 :IdPaciente="atencion.IdPaciente"
@@ -13,12 +13,12 @@
                 :IdEvolucion="null"
                 :items="interconsultas"
                 :diagnosticos="diagnosticos"
-            />
+            /-->
         </v-col>
         <!-- DestinoAtencion -->
         <v-col cols="12" sm="12" md="6">
             <DestinoAtencion
-                :readonly="!this.ateCeEditable"
+                :readonly="!ateImgEditable"
                 :Atencion="atencion"
                 :Egreso="egreso"
                 @submited="handleDestinoAtencion"
@@ -64,7 +64,7 @@
 import { mapState } from 'vuex'
 
 import DestinoAtencion from '../../components/Egreso/Destino.vue'
-import Interconsultas from '@moduleCommon/components/Interconsulta2/Index.vue'
+//import Interconsultas from '@moduleCommon/components/Interconsulta2/Index.vue'
 import BtnContrareferencia from '../../components/Egreso/BtnContrareferencia.vue'
 import BtnFua from '../../components/Egreso/BtnFua.vue'
 import BtnHistoriaCe from '../../components/Egreso/BtnHistoriaCe.vue'
@@ -72,7 +72,7 @@ import BtnHistoriaCe from '../../components/Egreso/BtnHistoriaCe.vue'
 export default {
     components: {
         DestinoAtencion,
-        Interconsultas,
+        //Interconsultas,
         BtnContrareferencia,
         BtnFua,
         BtnHistoriaCe,
@@ -87,19 +87,14 @@ export default {
     computed: {
         ...mapState({
             servicios: (state) => state.repo.maestras.servicios,
-            atencion: (state) => state.externa.atencion.atencion,
-            diagnosticos: (state) => state.externa.atencion.diagnosticos,
-            interconsultas: (state) => state.externa.atencion.interconsultas,
-            contrareferencia: (state) => state.externa.atencion.contrareferencia,
-            referencia: (state) => state.externa.atencion.referencia || {},
-            fua: (state) => state.externa.atencion.fua,
-            egreso: (state) => state.externa.atencion.atencion.Egreso,
-            historiaCe: (state) => state.externa.atencion.historiaCe,
-
-            recetasFarm: (state) => state.externa.atencion.recetasFarm,
-            recetasServ: (state) => state.externa.atencion.recetasServ,
-            solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
-            ordenesTerapias: (state) => state.externa.atencion.ordenesTerapias,
+            atencion: (state) => state.imagenologia.atencion.atencion,
+            diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
+            //interconsultas: (state) => state.imagenologia.atencion.interconsultas,
+            contrareferencia: (state) => state.imagenologia.atencion.contrareferencia,
+            referencia: (state) => state.imagenologia.atencion.referencia || {},
+            fua: (state) => state.imagenologia.atencion.fua,
+            egreso: (state) => state.imagenologia.atencion.atencion.Egreso,
+            historiaCe: (state) => state.imagenologia.atencion.historiaCe,
         }),
 
         _esSis() {
@@ -176,20 +171,6 @@ export default {
             }
         }
 
-
-        // sugerirGenerarFua() {
-        //     const servicioActual = this.servicios.find(x => x.IdServicio == this.Atencion.IdServicioIngreso)
-        //     const esSis = this.Atencion.IdFuenteFinanciamiento == 3
-        //     const generaFuaEnBuzon = servicioActual?.GeneraFuaEnBuzon==true
-
-        //     if(esSis && !generaFuaEnBuzon) {
-        //         if(this.Atencion.IdFua==null) {
-        //             this.$refs.FuaForm.open({action: 'create', item: {IdAtenciones: [this.Atencion.IdAtencion]}})
-        //         }else {
-        //             this.$refs.FuaForm.open({action: 'edit', item: {IdFua: this.Atencion.IdFua}})
-        //         }
-        //     }
-        // },
     }
 }
 </script>
