@@ -3,13 +3,13 @@
         v-model="dialog"
         scrollable width="600"
         persistent
+        :fullscreen="$vuetify.breakpoint.smAndDown"
     >
         <v-card :loading="loadingMeta">
-            
             <v-card-title>
                 <v-icon left>{{ icon }}</v-icon>
                 <span>{{ title }}</span>
-                <div style="width: 180px" class="ml-3">
+                <div style="width: 180px" class="ml-2 mt-n1 mb-0">
                     <v-text-field outlined dense rounded
                         label="N° Cuenta"
                         v-model="form.IdCuenta"
@@ -22,16 +22,16 @@
                     >
                         <template #append>
                             <v-icon @click="buscarCuenta()" v-if="!form.IdReferenciaOrigen">mdi-magnify</v-icon>
-                            <v-icon @click="resetForm()" v-if="form.IdReferenciaOrigen">mdi-delete-empty-outline</v-icon>
+                            <v-icon @click="resetForm()" color="error" v-if="form.IdReferenciaOrigen">mdi-close</v-icon>
                         </template>
                     </v-text-field>
                 </div>
                 <v-spacer></v-spacer>
-                <v-btn icon @click="dialog=false">
+                <v-btn fab dark x-small color="error" @click="dialog=false">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
+            <v-card-text class="pa-0">
                 <v-tabs
                     background-color="blue lighten-5"
                     v-model="tab"
@@ -50,13 +50,15 @@
                 </v-tabs>
                 <v-tabs-items v-model="tab">
                     <v-tab-item value="cita">
-                        <Cita 
-                            :form="form"
-                            :meta="meta"
-                        />
+                        <v-col cols="12" class="pa-4">
+                            <Cita
+                                :form="form"
+                                :meta="meta"
+                            />
+                        </v-col>
                     </v-tab-item>
                     <v-tab-item value="medico">
-                        <v-col cols="12" class="mt-2">
+                        <v-col cols="12" class="pa-4">
                             <Responsable
                                 :form="form"
                                 :meta="meta"

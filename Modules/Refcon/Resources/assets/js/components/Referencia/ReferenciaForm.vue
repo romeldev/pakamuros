@@ -1,17 +1,17 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="900"
+        scrollable width="1100"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
         <v-card :loading="loading">
             <v-card-title class="d-flex pa-0">
-
                 <v-card flat width="100%">
-                    <v-card-title>
+                    <v-card-title class="pl-6 pr-6">
+                        <v-icon left v-if="icon">{{ icon }}</v-icon>
                         {{  title  }}
-                        <div style="width: 180px" class="ml-3">
+                        <div style="width: 200px" class="ml-2 mt-n1 mb-n1">
                             <v-text-field outlined dense rounded
                                 label="N° Cuenta"
                                 v-model="form.IdCuenta"
@@ -31,7 +31,7 @@
                         </div>
 
                         
-                        <v-btn small icon class="ml-3" v-if="form.IdReferencia" @click="goReport()">
+                        <v-btn small icon class="ml-2" v-if="form.IdReferencia" @click="goReport()">
                             <v-icon color="error">mdi-file-pdf-box</v-icon>
                         </v-btn>
 
@@ -40,7 +40,7 @@
                         </v-chip>
 
                         <v-spacer></v-spacer>
-                        <v-btn @click="close()" icon>
+                        <v-btn @click="close()" fab dark x-small color="error">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </v-card-title>
@@ -73,18 +73,18 @@
             <v-card-text class="pa-0">
                 <v-tabs-items v-model="tab">
                     <v-tab-item value="paciente">
-                        <Paciente :meta="meta" :form="form" class="ma-5"/>
+                        <Paciente :meta="meta" :form="form" class="ma-5" :readonly="readonly" :clearable="clearable"/>
                     </v-tab-item>
                     <v-tab-item value="datos">
-                        <Datos :meta="meta" :form="form" class="ma-5"/>
+                        <Datos :meta="meta" :form="form" class="ma-5" :readonly="readonly" :clearable="clearable"/>
                     </v-tab-item>
                     <v-tab-item value="anamnesis">
-                        <Anamnesis :form="form" class="ma-2"/>
+                        <Anamnesis :form="form" class="ma-2" :readonly="readonly" :clearable="clearable"/>
                     </v-tab-item>
                     <v-tab-item value="diagnostico-tratamiento">
                         <v-row class="ma-2">
                             <v-col cols="12">
-                                <Diagnosticos :form="form" :meta="meta" />
+                                <Diagnosticos :form="form" :meta="meta" :readonly="readonly" :clearable="clearable"/>
 
                                 <span class="text-caption ml-2 red--text"
                                     v-if="form.errors.has('Diagnosticos')"
@@ -92,14 +92,14 @@
                                 ></span>
                             </v-col>
                             <v-col cols="12">
-                                <Tratamientos :form="form" :unidadesTiempo="meta.unidadesTiempo" />
+                                <Tratamientos :form="form" :unidadesTiempo="meta.unidadesTiempo" :readonly="readonly" :clearable="clearable"/>
                             </v-col>
                         </v-row>
                     </v-tab-item>
                     <v-tab-item value="apoyo-dx">
                         <v-row class="ma-2">
                             <v-col cols="12">
-                                <Procedimientos :form="form" />
+                                <Procedimientos :form="form" :readonly="readonly" :clearable="clearable"/>
                             </v-col>
                         </v-row>
                     </v-tab-item>
@@ -109,7 +109,7 @@
                     <v-tab-item value="notas">
                         <v-row class="ma-2">
                             <v-col cols="12">
-                                <Notas :form="form" />
+                                <Notas :form="form" :readonly="readonly" :clearable="clearable"/>
                             </v-col>
                         </v-row>
                     </v-tab-item>
@@ -344,7 +344,7 @@ export default {
                 { text: 'Datos', value: 'datos' },
                 // { text: 'General', value: 'general' },
                 { text: 'Anamnesis', value: 'anamnesis' },
-                { text: 'Diagnostico/Tratamiento', value: 'diagnostico-tratamiento' },
+                { text: 'Diagnóstico/Tratamiento', value: 'diagnostico-tratamiento' },
                 { text: 'Apoyo Dx', value: 'apoyo-dx' },
                 // { text: 'Anexos', value: 'anexos' },
                 { text: 'Notas', value: 'notas' },
@@ -362,6 +362,13 @@ export default {
 
         _miCodigoIpresSusalud() {
             return this.CodigoEstablecimiento? this.CodigoEstablecimiento.padStart(8, '0'): null
+        },
+        readonly() {
+            return ['show', 'delete'].includes(this.action)
+        },
+
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
         },
     },
 

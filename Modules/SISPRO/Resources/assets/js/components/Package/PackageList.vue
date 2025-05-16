@@ -46,6 +46,7 @@
                         disable-pagination
                         hide-default-footer
                         :loading="loading"
+                        class="elevation-2 rounded mt-2"
                     >
                         <template v-slot:[`item.FechaRegistro`]="{ item }" >
                             {{ $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm') }}

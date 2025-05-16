@@ -62,7 +62,10 @@ class AtencionController extends Controller
             'Firma',
         ])
             ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
-            ->where('EsPacienteExterno', '<>', 1);
+            ->where('EsPacienteExterno', '<>', 1)
+            ->whereHas('ServicioIngreso', function ($q) {
+                $q->where('TopicoAmbulatorio', '<>', 1);
+            });
 
         $query->when($request->Fecha, function ($query) use ($request) {
             return $query->whereDate('FechaIngreso', $request->Fecha);

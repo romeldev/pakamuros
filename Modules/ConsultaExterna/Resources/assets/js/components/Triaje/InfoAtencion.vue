@@ -1,22 +1,23 @@
 <template>
-    <v-card outlined v-if="atencion.IdAtencion">
+    <v-card outlined>
         <v-card-subtitle class="py-2 d-flex">
-            <span class="info--text text-h5 font-weight-bold">{{ atencion.ServicioIngreso }}</span>
+            <span v-if="atencion.IdCuenta == null" class="info--text font-weight-bold" style="font-size: 18px;">SERVICIO DE INGRESO</span>
+            <span v-if="atencion.IdCuenta != null" class="info--text font-weight-bold" style="font-size: 18px;">{{ atencion.ServicioIngreso }}</span>
             <v-spacer></v-spacer>
 
-            <v-btn small rounded depressed class="mt-2 error"
+            <!-- <v-btn small rounded depressed class="mt-0 mb-0 error" 
                 @click="$emit('click:clear')"
-                v-if="action=='create'"
+                v-if="action=='create' && atencion.IdAtencion"
             >
-                <v-icon left>mdi-broom</v-icon>
-                Limpiar
-            </v-btn>
+                <v-icon small>mdi-broom</v-icon>&nbsp;Limpiar
+            </v-btn> -->
         </v-card-subtitle>
         <v-card-text>
             <v-row>
                 <v-col cols="12">
                     N° Cuenta: {{ atencion.IdCuenta }} <br>
-                    Fecha Ingreso: {{ $moment(atencion.FechaIngreso).format('DD/MM/YYYY') }} <br>
+                    N° Historia: {{ paciente.NroHistoria }} <br>
+                    Fecha Cita: {{ $moment(atencion.FechaIngreso).format('DD/MM/YYYY') }} <br>
                     Financiamiento: {{ atencion.FuenteFinanciamiento }} <br>
 
                     <span v-if="atencion.GeneraPago===true">
@@ -38,6 +39,7 @@
 export default {
     props: {
         atencion: { type: Object, default: () => {} },
+        paciente: { type: Object, default: () => {} },
         action: { type: String }
     },
 
