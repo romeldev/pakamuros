@@ -10,12 +10,12 @@ export default {
             to: { name: "topico.atenciones" },
             clave: "AtencionesCE",
         },
-        // {
-        //     // icon: "mdi-file-document-arrow-right",
-        //     icon: "mdi-heart-cog",
-        //     title: "Ecocardiograma",
-        //     to: { name: "topico.ecocardiograma" },
-        //     clave: "AtencionesCE",
-        // },
+        {
+            // icon: "mdi-file-document-arrow-right",
+            icon: "mdi-heart-cog",
+            title: "Ecocardiograma",
+            to: { name: "topico.ecocardiograma" },
+            clave: "AtencionesCE",
+        },
     ],
 };

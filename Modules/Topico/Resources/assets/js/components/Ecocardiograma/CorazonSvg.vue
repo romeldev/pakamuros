@@ -34,20 +34,35 @@
               @mousemove="moveTooltip"
             />
           </template>
-          
-          <!-- Zonas con polígonos -->
-          <polygon
-            v-for="(polygon, polyIndex) in zone.polygons"
-            v-else
-            :key="`${zone.id}-${polyIndex}`"
-            :points="polygon.coords"
-            class="zone"
-            :class="[`zone-${zone.id}`, { 'active': hoveredZone === zone.id }]"
-            @click="openModal(zone, $event)"
-            @mouseover="showTooltip(zone, $event)"
-            @mouseout="hideTooltip"
-            @mousemove="moveTooltip"
-          />
+          <template v-else>
+            <!-- Renderizar todos los polígonos -->
+            <polygon
+              v-for="(polygon, polyIndex) in zone.polygons"
+              :key="`${zone.id}-poly-${polyIndex}`"
+              :points="polygon.coords"
+              class="zone"
+              :class="[`zone-${zone.id}`, { 'active': hoveredZone === zone.id }]"
+              @click="openModal(zone, $event)"
+              @mouseover="showTooltip(zone, $event)"
+              @mouseout="hideTooltip"
+              @mousemove="moveTooltip"
+            />
+            
+            <!-- Renderizar todos los círculos -->
+            <circle
+              v-for="(circle, circleIndex) in zone.circles"
+              :key="`${zone.id}-circle-${circleIndex}`"
+              :cx="circle.cx"
+              :cy="circle.cy"
+              :r="circle.r"
+              class="zone"
+              :class="[`zone-${zone.id}`, { 'active': hoveredZone === zone.id }]"
+              @click="openModal(zone, $event)"
+              @mouseover="showTooltip(zone, $event)"
+              @mouseout="hideTooltip"
+              @mousemove="moveTooltip"
+            />
+          </template>
         </g>
       </svg>
 
@@ -96,6 +111,14 @@ export default {
             {
               coords: "146,133, 156,310, 160,393, 161,412, 160,480, 157,495, 160,503, 162,510, 164,525, 172,536, 180,540, 183,542, 186,545, 195,548, 205,549, 215,550, 225,550, 255,542, 275,530, 287,515, 293,500, 295,496, 291,472, 290,440, 287,410, 285,380, 265,139, 260,130, 250,120, 240,114, 230,111, 220,109, 205,108, 195,109, 185,111, 175,113, 160,120"
             },
+          ],
+          // O en su lugar podrías usar:
+          circles: [
+            {
+              cx: "195",
+              cy: "51",
+              r: "34"
+            }
           ]
         },
         {
@@ -184,6 +207,13 @@ export default {
             {
               coords: "457,308 445,315 435,325 426,340 415,365 412,380 410,400 410,415 410,430 409,445 407,460 402,480 391,550 382,620 379,665 376,700 375,738 379,745 388,750 396,749 403,742 407,732 406,720 403,705 412,717 419,732 422,750 423,767 420,780 417,786 410,793 396,796 390,793 400,801 415,807 434,809 436,876 446,876 444,810 465,808 483,804 490,799 492,796 480,800 469,796 463,790 457,780 455,763 457,745 460,733 466,720 477,707 472,725 475,745 483,760 490,764 502,763 501,745 494,715 493,700 491,670 490,640 492,610 497,570 502,540 510,510 515,492 530,450 546,422 558,406 580,389 620,372 650,365 680,360 710,358 730,356 760,356 780,358 813,361 822,357 829,350 833,342 835,332 835,320 834,310 827,295 816,286 795,285 760,284 730,284 700,285 670,286 645,289 630,290 605,295 580,301 560,305 535,308 515,308 490,307 470,307" 
             }
+          ],
+          circles: [
+            {
+              cx: "902",
+              cy: "278",
+              r: "34"
+            }
           ]
         },
         {
@@ -211,6 +241,13 @@ export default {
             },
             {
               coords: "620,481, 606,486, 599,495, 598,508, 600,512, 604,525, 612,538, 620,545, 636,560, 652,568, 651,550, 661,549, 664,574, 680,577, 690,577, 700,575, 706,569, 709,564, 710,550, 702,528, 695,519, 685,508, 675,500, 660,491, 645,485, 630,482, 625,481"
+            }
+          ],
+          circles: [
+            {
+              cx: "966",
+              cy: "418",
+              r: "34"
             }
           ]
         },
@@ -476,7 +513,7 @@ export default {
 .zone-vena-pulmonar-izquierda:hover,
 .zone-vena-pulmonar-izquierda.active {
   fill: rgba(140, 100, 20, 0.5);
-  stroke: #000000;
+  stroke: #ffffff;
 }
 .zone-vena-cava-superior:hover,
 .zone-vena-cava-superior.active {

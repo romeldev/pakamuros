@@ -19,8 +19,8 @@
                         :error="form.errors.has('IdAtencion')"
                         :error-messages="form.errors.get('IdAtencion')"
                         append-icon="mdi-magnify"
-                        @click:append="buscarAtencion()"
-                        @keyup.enter="buscarAtencion()"
+                        @click:append="validarYBuscar()"
+                        @keyup.enter="validarYBuscar()"
                         class="ml-2"
                         @keypress="onlyNumber($event)"
                         @input="validarRangoCuenta"
@@ -346,6 +346,15 @@ export default {
         onHeartClick(isActive) {
             console.log('Corazón clickeado:', isActive)
             // Tu lógica aquí
+        },
+        validarYBuscar() {
+            const cuenta = this.form.IdAtencion;
+            if (cuenta && cuenta.length >= 6) {
+                this.buscarAtencion();
+            } else {
+                // Opcional: muestra una alerta, un snackbar o simplemente no hace nada
+                this.$toast('warning','Ingrese N° Cuenta válido'); // si usas vue-toast
+            }
         },
         async buscarAtencion() {
             try {
