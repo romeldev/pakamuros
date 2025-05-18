@@ -1,11 +1,11 @@
 {
-    "name": "Enfermeria",
-    "alias": "enfermeria",
+    "name": "Obstetricia",
+    "alias": "Obstetricia",
     "description": "",
     "keywords": [],
     "priority": 0,
     "providers": [
-        "Modules\\Enfermeria\\Providers\\EnfermeriaServiceProvider"
+        "Modules\\Obstetricia\\Providers\\EnfermeriaServiceProvider"
     ],
     "aliases": {},
     "files": [],

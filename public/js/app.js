@@ -74370,6 +74370,162 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue":
+/*!****************************************************************************************!*\
+  !*** ./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue ***!
+  \****************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Consentimiento_vue_vue_type_template_id_136aa85c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Consentimiento.vue?vue&type=template&id=136aa85c&scoped=true& */ "./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=template&id=136aa85c&scoped=true&");
+/* harmony import */ var _Consentimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Consentimiento.vue?vue&type=script&lang=js& */ "./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Consentimiento_vue_vue_type_style_index_0_id_136aa85c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css& */ "./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Consentimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Consentimiento_vue_vue_type_template_id_136aa85c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Consentimiento_vue_vue_type_template_id_136aa85c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  "136aa85c",
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************!*\
+  !*** ./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Consentimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Consentimiento.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Consentimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css&":
+/*!*************************************************************************************************************************************************!*\
+  !*** ./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css& ***!
+  \*************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Consentimiento_vue_vue_type_style_index_0_id_136aa85c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Consentimiento_vue_vue_type_style_index_0_id_136aa85c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Consentimiento_vue_vue_type_style_index_0_id_136aa85c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Consentimiento_vue_vue_type_style_index_0_id_136aa85c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Consentimiento_vue_vue_type_style_index_0_id_136aa85c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=template&id=136aa85c&scoped=true&":
+/*!***********************************************************************************************************************************!*\
+  !*** ./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=template&id=136aa85c&scoped=true& ***!
+  \***********************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Consentimiento_vue_vue_type_template_id_136aa85c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Consentimiento.vue?vue&type=template&id=136aa85c&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=template&id=136aa85c&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Consentimiento_vue_vue_type_template_id_136aa85c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Consentimiento_vue_vue_type_template_id_136aa85c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue":
+/*!*****************************************************************************************!*\
+  !*** ./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue ***!
+  \*****************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Anamnesis_vue_vue_type_template_id_64fbac75___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Anamnesis.vue?vue&type=template&id=64fbac75& */ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=template&id=64fbac75&");
+/* harmony import */ var _Anamnesis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Anamnesis.vue?vue&type=script&lang=js& */ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Anamnesis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Anamnesis_vue_vue_type_template_id_64fbac75___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Anamnesis_vue_vue_type_template_id_64fbac75___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************!*\
+  !*** ./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Anamnesis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Anamnesis.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Anamnesis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=template&id=64fbac75&":
+/*!************************************************************************************************************************!*\
+  !*** ./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=template&id=64fbac75& ***!
+  \************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Anamnesis_vue_vue_type_template_id_64fbac75___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Anamnesis.vue?vue&type=template&id=64fbac75& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=template&id=64fbac75&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Anamnesis_vue_vue_type_template_id_64fbac75___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Anamnesis_vue_vue_type_template_id_64fbac75___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Detalle.vue":
 /*!***************************************************************************************!*\
   !*** ./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Detalle.vue ***!
@@ -74677,6 +74833,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaList_vue_vue_type_template_id_5bc26588___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaList_vue_vue_type_template_id_5bc26588___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue":
+/*!*****************************************************************************************!*\
+  !*** ./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue ***!
+  \*****************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Objetivos_vue_vue_type_template_id_6fa019df___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Objetivos.vue?vue&type=template&id=6fa019df& */ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=template&id=6fa019df&");
+/* harmony import */ var _Objetivos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Objetivos.vue?vue&type=script&lang=js& */ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Objetivos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Objetivos_vue_vue_type_template_id_6fa019df___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Objetivos_vue_vue_type_template_id_6fa019df___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************!*\
+  !*** ./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Objetivos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Objetivos.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Objetivos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=template&id=6fa019df&":
+/*!************************************************************************************************************************!*\
+  !*** ./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=template&id=6fa019df& ***!
+  \************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Objetivos_vue_vue_type_template_id_6fa019df___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Objetivos.vue?vue&type=template&id=6fa019df& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=template&id=6fa019df&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Objetivos_vue_vue_type_template_id_6fa019df___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Objetivos_vue_vue_type_template_id_6fa019df___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -75417,9 +75642,10 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         commit = _ref4.commit;
       commit('SET_ID_ATENCION', IdAtencion);
       return dispatch('fetch', {
-        url: "/enfermeria/atenciones/".concat(IdAtencion),
+        url: "/obstetricia/atenciones/".concat(IdAtencion),
         method: 'GET'
       }).then(function (data) {
+        console.log('Datos recibidos en fetchAtencion:', data); // Aquí el console.log
         commit('SET_ATENCION', data);
         commit('SET_PACIENTE', data.Paciente);
         commit('SET_ESTANCIAS', data.Estancias);
@@ -229865,6 +230091,7 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _js_components_Formatos_Consentimiento_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../js/components/Formatos/Consentimiento.vue */ "./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -229872,28 +230099,29 @@ function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key i
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 
+
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Historial: _js_components_Formatos_Consentimiento_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
   data: function data() {
     return {
       drawer: false,
       group: null,
       menus: [{
         text: 'SIGNOS VITALES',
-        path: 'obtestricia.atencion.signos',
+        path: 'obstetricia.atencion.signos',
         icon: 'mdi-heart-pulse'
       }, {
-        text: 'NOTAS DE ENFERMERÍA',
-        path: 'obtestricia.atencion.notas',
+        text: 'NOTAS DE OBSTETRICIA',
+        path: 'obstetricia.atencion.notas',
         icon: 'mdi-clipboard-edit-outline'
       }, {
         text: 'BALANCE HÍDRICO',
-        path: 'obtestricia.atencion.balance-hidrico',
+        path: 'obstetricia.atencion.balance-hidrico',
         icon: 'mdi-scale-balance'
-      }, {
-        text: 'ESCALAS',
-        path: 'obtestricia.atencion.escala-detalle',
-        icon: 'mdi-ruler'
       }
+      // { text: 'ESCALAS', path: 'obstetricia.atencion.escala-detalle', icon: 'mdi-ruler' },
       //{ text: 'DISP. MÉDICOS', path: 'enfermeria.atencion.dispositivos-medicos', icon: 'mdi-medical-bag' },
       // { text: 'GESTIÓN CAMAS', path: 'enfermeria.atencion.gestioncamas', icon: 'notranslate mdi mdi-bed theme--light' },
       // { text: 'KARDEX', path: 'externa.atencion.kardex', icon: 'mdi-table' },
@@ -229911,13 +230139,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     atencion: function atencion(state) {
-      return state.enfermeria.atencion.atencion;
+      return state.obstetricia.atencion.atencion;
     },
     paciente: function paciente(state) {
-      return state.enfermeria.atencion.paciente;
+      return state.obstetricia.atencion.paciente;
     }
   })), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
-    estancia: 'enfermeria/atencion/GET_ESTANCIA_ACTUAL'
+    estancia: 'obstetricia/atencion/GET_ESTANCIA_ACTUAL'
   })), {}, {
     descripcionPaciente: function descripcionPaciente() {
       var descripcion = '';
@@ -229989,7 +230217,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       loading: false,
       pageCount: 0,
       itemsPerPage: 10,
-      apiResource: '/enfermeria/atenciones',
+      apiResource: '/obstetricia/atenciones',
       form: new Form((_Form = {
         // Fecha: this.$moment().format('YYYY-MM-DD'),
         Fecha: null,
@@ -230713,7 +230941,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       dialog: false,
       saving: false,
       loading: false,
-      apiResource: '/enfermeria/signos-vitales',
+      apiResource: '/obstetricia/signos-vitales',
       items: [],
       balance: null,
       detalleIngreso: [],
@@ -230806,7 +231034,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 service: 'getMetaBalanceHidrico'
               };
               _context2.next = 5;
-              return _this2.form.get('/enfermeria/common', {
+              return _this2.form.get('/obstetricia/common', {
                 params: params
               });
             case 5:
@@ -230844,7 +231072,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 IdBalanceHidrico: _this3.balance.IdBalanceHidrico
               };
               _context3.next = 5;
-              return _this3.form.get('/enfermeria/bHDetalle', {
+              return _this3.form.get('/obstetricia/bHDetalle', {
                 params: params
               });
             case 5:
@@ -230889,7 +231117,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 break;
               }
               _context4.next = 6;
-              return _this4.form["delete"]("/enfermeria/bHidrico/".concat(_this4.balance.IdBalanceHidrico));
+              return _this4.form["delete"]("/obstetricia/bHidrico/".concat(_this4.balance.IdBalanceHidrico));
             case 6:
               _yield$_this4$form$de = _context4.sent;
               data = _yield$_this4$form$de.data;
@@ -230930,7 +231158,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this5.saving = true;
               _this5.form.IdAtencion = _this5.IdAtencion;
               _context5.next = 5;
-              return _this5.form.post("/enfermeria/bHidrico");
+              return _this5.form.post("/obstetricia/bHidrico");
             case 5:
               _yield$_this5$form$po = _context5.sent;
               data = _yield$_this5$form$po.data;
@@ -230984,7 +231212,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this7.saving = true;
               _this7.form.IdBalanceHidrico = _this7.balance.IdBalanceHidrico;
               _context6.next = 5;
-              return _this7.form.post("/enfermeria/bHidrico/".concat(_this7.balance.IdBalanceHidrico, "/cerrar"));
+              return _this7.form.post("/obstetricia/bHidrico/".concat(_this7.balance.IdBalanceHidrico, "/cerrar"));
             case 5:
               _yield$_this7$form$po = _context6.sent;
               data = _yield$_this7$form$po.data;
@@ -231049,7 +231277,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       icon: 'mdi-scale-balance',
       title: 'Balance Hídrico',
       loading: false,
-      apiResource: "/enfermeria/bHidrico",
+      apiResource: "/obstetricia/bHidrico",
       headers: [{
         text: 'ID',
         value: 'IdBalanceHidrico',
@@ -231190,7 +231418,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context2.prev = 0;
               _this4.saving = true;
               _context2.next = 4;
-              return axios.post("/enfermeria/bHidrico/".concat(item.IdBalanceHidrico, "/abrir"));
+              return axios.post("/obstetricia/bHidrico/".concat(item.IdBalanceHidrico, "/abrir"));
             case 4:
               _yield$axios$post = _context2.sent;
               data = _yield$axios$post.data;
@@ -231376,7 +231604,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context.prev = 0;
               _this4.saving = true;
               _context.next = 4;
-              return axios.post("/enfermeria/bHDetalle", _objectSpread({
+              return axios.post("/obstetricia/bHDetalle", _objectSpread({
                 IdAtencion: _this4.atencion.IdAtencion,
                 Valor: valor,
                 Turno: index,
@@ -231430,7 +231658,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 Turno: Turno
               };
               _context2.next = 4;
-              return axios.get("/enfermeria/parametroBh/historial-turno", {
+              return axios.get("/obstetricia/parametroBh/historial-turno", {
                 params: params
               });
             case 4:
@@ -231509,7 +231737,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               };
               ruta = action == 'create' ? 'save' : 'delete';
               _context4.next = 6;
-              return axios.get("/enfermeria/parametroBh/" + ruta, {
+              return axios.get("/obstetricia/parametroBh/" + ruta, {
                 params: params
               });
             case 6:
@@ -231611,7 +231839,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 0:
               _context2.prev = 0;
               _context2.next = 3;
-              return axios["delete"]("/enfermeria/bHDetalle/".concat(item.IdBhDetalle));
+              return axios["delete"]("/obstetricia/bHDetalle/".concat(item.IdBhDetalle));
             case 3:
               _yield$axios$delete = _context2.sent;
               data = _yield$axios$delete.data;
@@ -231821,7 +232049,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context.prev = 0;
               _this4.saving = true;
               _context.next = 4;
-              return axios.post("/enfermeria/bHDetalle", _objectSpread({
+              return axios.post("/obstetricia/bHDetalle", _objectSpread({
                 IdAtencion: _this4.atencion.IdAtencion,
                 Valor: valor,
                 Turno: index,
@@ -231876,7 +232104,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 Turno: Turno
               };
               _context2.next = 5;
-              return axios.get("/enfermeria/parametroBh/historial-turno", {
+              return axios.get("/obstetricia/parametroBh/historial-turno", {
                 params: params
               });
             case 5:
@@ -231953,7 +232181,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               };
               ruta = action == 'create' ? 'save' : 'delete';
               _context4.next = 6;
-              return axios.get("/enfermeria/parametroBh/" + ruta, {
+              return axios.get("/obstetricia/parametroBh/" + ruta, {
                 params: params
               });
             case 6:
@@ -232411,6 +232639,179 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    IdAtencion: {
+      type: Number
+    }
+  },
+  data: function data() {
+    var _Form;
+    return {
+      icon: 'mdi-history',
+      title: 'FORMATOS',
+      apiResource: '/obstetricia/atenciones',
+      loading: false,
+      dialog: false,
+      pageCount: 0,
+      form: new Form((_Form = {
+        // Fecha: this.$moment().format('YYYY-MM-DD'),
+        Fecha: null,
+        BuscarPor: 'NroCuenta',
+        SoloSinEgreso: '1',
+        BuscarTexto: null,
+        IdServicio: null
+      }, _defineProperty(_Form, "SoloSinEgreso", '1'), _defineProperty(_Form, "page", 1), _Form)),
+      headers: [{
+        text: 'Id Cuenta',
+        value: 'IdCuenta',
+        align: 'center'
+      }, {
+        text: 'Paciente',
+        value: 'Paciente',
+        align: 'center'
+      }, {
+        text: 'FORMATO',
+        value: 'actions',
+        width: 60,
+        align: 'center'
+      }],
+      emerHospi: [2, 3],
+      ce: 1,
+      items: [],
+      loadedData: false,
+      options: {
+        page: 1,
+        itemsPerPage: 10
+      }
+    };
+  },
+  methods: {
+    open: function open() {
+      this.dialog = true;
+      if (!this.loadedData) this.getData();
+    },
+    close: function close() {
+      this.dialog = false;
+    },
+    getData: function getData() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var _yield$axios$get, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this.loading = true;
+              _context.next = 4;
+              return axios.get("".concat(_this.apiResource, "/").concat(_this.IdAtencion, "/historial"));
+            case 4:
+              _yield$axios$get = _context.sent;
+              data = _yield$axios$get.data;
+              _this.items = [data.data]; // 👈 lo envolvemos en un array
+              _this.itemsLoaded = true;
+              _context.next = 14;
+              break;
+            case 10:
+              _context.prev = 10;
+              _context.t0 = _context["catch"](0);
+              console.error(_context.t0.message);
+              _this.$toast('error', _context.t0.message);
+            case 14:
+              _context.prev = 14;
+              _this.loading = false;
+              return _context.finish(14);
+            case 17:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 10, 14, 17]]);
+      }))();
+    },
+    goReport: function goReport(item) {
+      if (!item || !item.IdAtencion) {
+        alert('ID del reporte no disponible');
+        return;
+      }
+      var url = "".concat(this.apiResource, "/").concat(item.IdAtencion, "/report");
+      window.open(url, '_blank');
+    },
+    printHistoria: function printHistoria(IdAtencion) {
+      // window.open(`/externa/atenciones/${IdAtencion}/hoja-atencion`, '_blank')
+      window.open("/externa/reportes/".concat(IdAtencion, "/formato"), '_blank');
+    },
+    printEpicrisis: function printEpicrisis(IdAtencion) {
+      var url = "/emergencia/atenciones/".concat(IdAtencion, "/epicrisis");
+      window.open(url, '_blank');
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    form: {
+      type: Object
+    }
+  },
+  data: function data() {
+    return {
+      icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
+      //  title: 'APERTURA - NOTA DE OBSTETRICIA',
+      dialog: false,
+      saving: false,
+      loading: false,
+      loadingMeta: false,
+      //  tabdos: null,
+      // tabtres: null,
+      tab: null,
+      // Inicia en la primera pestaña
+      selectedTab: null,
+      apiResource: '/obstetricia/notas-obstetricia',
+      form: new Form({})
+    };
+  },
+  watch: {
+    selectedTab: function selectedTab(newVal) {
+      if (newVal === 'GESTANTE') {
+        this.tab = 0;
+      } else if (newVal === 'PACIENTE PUERPERA Y/O POST OPERADA') {
+        this.tab = 1;
+      } else if (newVal === 'PACIENTE NO GESTANTE') {
+        this.tab = 2;
+      }
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=script&lang=js&":
 /*!************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=script&lang=js& ***!
@@ -232423,6 +232824,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _Anamnesis_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Anamnesis.vue */ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue");
+/* harmony import */ var _Objetivos_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Objetivos.vue */ "./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -232440,16 +232843,22 @@ function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _ty
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 
 
+
+
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Anamnesis: _Anamnesis_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    Objetivos: _Objetivos_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+  },
   data: function data() {
     return {
       icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
-      title: 'APERTURA - NOTA DE ENFERMERIA',
+      title: 'APERTURA - NOTA DE OBSTETRICIA',
       dialog: false,
       saving: false,
       loading: false,
       loadingMeta: false,
-      apiResource: '/enfermeria/notas-enfermeria',
+      apiResource: '/obstetricia/notas-obstetricia',
       currentAction: '',
       currentItem: null,
       currentIndex: null,
@@ -232544,7 +232953,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 0:
               _context.prev = 0;
               _context.next = 3;
-              return axios.get("/enfermeria/fechaapertura/".concat(idAtencion));
+              return axios.get("/obstetricia/fechaapertura/".concat(idAtencion));
             case 3:
               response = _context.sent;
               console.log("Respuesta completa:", response);
@@ -232556,7 +232965,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 10:
               _context.prev = 10;
               _context.t0 = _context["catch"](0);
-              console.error("Hubo un error al obtener la nota de enfermería:", _context.t0);
+              console.error("Hubo un error al obtener la nota de obstetricia:", _context.t0);
             case 13:
             case "end":
               return _context.stop();
@@ -232683,7 +233092,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context2.prev = 0;
               idNota = _this2.form.IdNota; // ID necesario para la solicitud
               _context2.next = 4;
-              return axios.get("/enfermeria/fechaapertura/".concat(idNota));
+              return axios.get("/obstetricia/fechaapertura/".concat(idNota));
             case 4:
               fechaAperturaResponse = _context2.sent;
               fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment__WEBPACK_IMPORTED_MODULE_1___default()(fechaAperturaResponse.data.FechaApertura) : null;
@@ -232725,7 +233134,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context3.prev = 0;
               idNota = _this3.form.IdNota; // ID necesario para la solicitud
               _context3.next = 4;
-              return axios.get("/enfermeria/fechaapertura/".concat(idNota));
+              return axios.get("/obstetricia/fechaapertura/".concat(idNota));
             case 4:
               fechaAperturaResponse = _context3.sent;
               fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment__WEBPACK_IMPORTED_MODULE_1___default()(fechaAperturaResponse.data.FechaApertura) : null;
@@ -232768,7 +233177,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context4.prev = 0;
               idAtencion = _this4.form.IdNota;
               _context4.next = 4;
-              return axios.get("/enfermeria/fechaapertura/".concat(idAtencion));
+              return axios.get("/obstetricia/fechaapertura/".concat(idAtencion));
             case 4:
               response = _context4.sent;
               fechaApertura = response.data.FechaApertura ? moment__WEBPACK_IMPORTED_MODULE_1___default()(response.data.FechaApertura) : null;
@@ -232823,7 +233232,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context5.prev = 0;
               idAtencion = _this5.form.IdNota;
               _context5.next = 4;
-              return axios.get("/enfermeria/fechaapertura/".concat(idAtencion));
+              return axios.get("/obstetricia/fechaapertura/".concat(idAtencion));
             case 4:
               response = _context5.sent;
               fechaApertura = response.data.FechaApertura ? moment__WEBPACK_IMPORTED_MODULE_1___default()(response.data.FechaApertura) : null;
@@ -232909,7 +233318,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.reset();
       this.getData();
     },
-    cerrarnotaenfermeria: function cerrarnotaenfermeria() {
+    cerrarnotaobstetricia: function cerrarnotaobstetricia() {
       var _this6 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
         return _regeneratorRuntime().wrap(function _callee6$(_context6) {
@@ -232917,13 +233326,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 0:
               console.log('Holacerrar');
               console.log('DescripcionEvol:', _this6.form);
-              if (_this6.form.DatosSubjetivos) {
-                _context6.next = 5;
-                break;
-              }
-              _this6.$toast('error', 'Registrar Datos Subjetivos');
-              return _context6.abrupt("return");
-            case 5:
+              // if (!this.form.DatosSubjetivos) {
+              //     this.$toast('error', 'Registrar Datos Subjetivos');
+              //     return;
+              // }
               _this6.$emit('click:crud', {
                 action: 'cerrarnota',
                 item: _this6.currentItem,
@@ -232931,7 +233337,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 mensaje: 'Desea cerrar una nota de enfermería del paciente'
               });
               _this6.close();
-            case 7:
+            case 4:
             case "end":
               return _context6.stop();
           }
@@ -233061,7 +233467,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 idnotaintervencion: item.idnotaintervencion
               };
               _context8.next = 4;
-              return axios.post("/enfermeria/saveupdateEnfNotasIntervenciones", data).then(function (response) {
+              return axios.post("/obstetricia/saveupdateEnfNotasIntervenciones", data).then(function (response) {
                 console.log('responseresponseresponseeditar===>', response);
                 if (response.data.msms == 'success') {
                   _this8.$toast('success', 'Nota del paciente editado!');
@@ -233112,7 +233518,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 idnotaplan: item.idnotaplan
               };
               _context9.next = 4;
-              return axios.post("/enfermeria/saveupdateEnfNotasPlanes", data).then(function (response) {
+              return axios.post("/obstetricia/saveupdateEnfNotasPlanes", data).then(function (response) {
                 console.log('responseresponseresponse===>', response);
                 if (response.data.msms == 'success') {
                   _this9.$toast('success', 'Nota del paciente editado!');
@@ -233160,7 +233566,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 idnotadiagnostico: item.idnotadiagnostico
               };
               _context10.next = 4;
-              return axios.post("/enfermeria/saveupdateEnfNotasDiagnosti", data).then(function (response) {
+              return axios.post("/obstetricia/saveupdateEnfNotasDiagnosti", data).then(function (response) {
                 console.log('responseresponseresponse===>', response);
                 if (response.data.msms === 'success') {
                   _this10.$toast('success', 'Nota del paciente editado!');
@@ -233212,7 +233618,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               console.log('Data to be sent:', data);
               _context11.prev = 5;
               _context11.next = 8;
-              return axios.post("/enfermeria/destroyAnalisis", data);
+              return axios.post("/obstetricia/destroyAnalisis", data);
             case 8:
               response = _context11.sent;
               console.log('Response from server:', response);
@@ -233259,7 +233665,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               console.log('Data to be sent:', data);
               _context12.prev = 2;
               _context12.next = 5;
-              return axios.post("/enfermeria/destroyPlan", data);
+              return axios.post("/obstetricia/destroyPlan", data);
             case 5:
               response = _context12.sent;
               console.log('Response from server:', response);
@@ -233306,7 +233712,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               console.log('Data to be sent:', data);
               _context13.prev = 2;
               _context13.next = 5;
-              return axios.post("/enfermeria/destroyIntervencion", data);
+              return axios.post("/obstetricia/destroyIntervencion", data);
             case 5:
               response = _context13.sent;
               console.log('Response from server:', response);
@@ -233360,7 +233766,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               console.log('Data to be sent:', data);
               _context14.prev = 2;
               _context14.next = 5;
-              return axios.post("/enfermeria/destroyEvalucion", data);
+              return axios.post("/obstetricia/destroyEvalucion", data);
             case 5:
               response = _context14.sent;
               console.log('Response from server:', response);
@@ -233413,7 +233819,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 idnotaevalucion: item.idnotaevalucion
               };
               _context15.next = 4;
-              return axios.post("/enfermeria/saveupdateEnfNotasEvaluaciones", data).then(function (response) {
+              return axios.post("/obstetricia/saveupdateEnfNotasEvaluaciones", data).then(function (response) {
                 console.log('responseresponseresponse===>', response);
                 if (response.data.msms == 'success') {
                   _this15.$toast('success', 'Nota del paciente editado!');
@@ -233473,7 +233879,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   'hora': hora,
                   'idnotaevaluacionn': ''
                 };
-                axios.post("/enfermeria/saveupdateEnfNotasEvaluacion", data).then(function (response) {
+                axios.post("/obstetricia/saveupdateEnfNotasEvaluacion", data).then(function (response) {
                   console.log('responseresponseresponse===>', response);
                   if (response.data.msms == 'success') {
                     _this16.DescripcionEvolList.push({
@@ -233525,7 +233931,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   'hora': hora,
                   'idnotaintervencionn': ''
                 };
-                axios.post("/enfermeria/saveupdateEnfNotasIntervencion", data).then(function (response) {
+                axios.post("/obstetricia/saveupdateEnfNotasIntervencion", data).then(function (response) {
                   console.log('responseresponseresponse===>', response);
                   if (response.data.msms == 'success') {
                     _this17.DescripcionIntervList.push({
@@ -233573,7 +233979,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   'detalle': detalle,
                   'idnotaplann': ''
                 };
-                axios.post("/enfermeria/saveupdateEnfNotasPlan", data).then(function (response) {
+                axios.post("/obstetricia/saveupdateEnfNotasPlan", data).then(function (response) {
                   console.log('responseresponseresponse===>', response);
                   if (response.data.msms == 'success') {
                     _this18.DescripcionPlanList.push({
@@ -233623,7 +234029,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               };
               _context19.prev = 5;
               _context19.next = 8;
-              return axios.post("/enfermeria/saveupdateEnfNotasDiagnosticos", data);
+              return axios.post("/obstetricia/saveupdateEnfNotasDiagnosticos", data);
             case 8:
               response = _context19.sent;
               console.log('Respuesta del servidor:', response);
@@ -233669,7 +234075,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               console.log('datossubjetivos', txtDatosSubjetivos);
               _context20.prev = 4;
               _context20.next = 7;
-              return axios.post("/enfermeria/actualizar_notas_null/".concat(idnota), {
+              return axios.post("/obstetricia/actualizar_notas_null/".concat(idnota), {
                 DatosSubjetivos: txtDatosSubjetivos,
                 campo: campo
               });
@@ -233711,7 +234117,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               campo = 'DatosObjetivos';
               _context21.prev = 3;
               _context21.next = 6;
-              return axios.post("/enfermeria/actualizar_notasdatossubjetivos_null/".concat(idnota), {
+              return axios.post("/obstetricia/actualizar_notasdatossubjetivos_null/".concat(idnota), {
                 DatosObjetivos: txtDatosObjetivos,
                 campo: campo
               });
@@ -234059,7 +234465,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       saving: false,
       loading: false,
       loadingMeta: false,
-      apiResource: '/enfermeria/notas-enfermeria',
+      apiResource: '/obstetricia/notas-enfermeria',
       contenido: '',
       today: this.getTodayDate(),
       // current: this.getCurrentTime(), // Variable para almacenar la hora actual
@@ -234293,10 +234699,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this3.FechaApertura = item.FechaApertura;
                 _this3.form.IdServicio = item.IdServicio;
                 _this3.form.IdResponsablee = item.IdResponsablee;
-                _this3.title = 'NOTA DE ENFERMERIA - ' + _this3.paciente;
+                _this3.title = 'NOTA DE OBSTETRICIA - ' + _this3.paciente;
                 console.log('item', item);
               } else if (action === 'cerrarnota') {
-                _this3.title = 'NOTA DE ENFERMERIA - ' + _this3.paciente;
+                _this3.title = 'NOTA DE OBSTETRICIA - ' + _this3.paciente;
                 _this3.idnota = item.IdNota;
                 _this3.FechaApertura = item.FechaCierre;
                 _this3.IdResponsablee = item.IdResponsablee;
@@ -234306,7 +234712,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               } else {
                 //action eliminar
                 _this3.idnota = item.IdNota;
-                _this3.title = 'NOTA DE ENFERMERIA - ' + _this3.paciente;
+                _this3.title = 'NOTA DE OBSTETRICIA - ' + _this3.paciente;
                 _this3.form.HoraApertura = horaActual;
                 _this3.form.HoraCierre = horaActual;
                 console.log("fecha", _this3.convertirFecha(item.FechaApertura));
@@ -234342,7 +234748,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              axios.get("/enfermeria/get_nombre_paciente/".concat(id)).then(function (response) {
+              axios.get("/obstetricia/get_nombre_paciente/".concat(id)).then(function (response) {
                 var rpta = response.data[0].paciente;
                 var primerNombre = rpta.PrimerNombre || '';
                 var apellidoMaterno = rpta.ApellidoMaterno || '';
@@ -234369,7 +234775,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context4.prev = 0;
               console.log('Solicitando nombre del servicio para ID:', id);
               _context4.next = 4;
-              return axios.get("/enfermeria/get_nombre_servicio/".concat(id));
+              return axios.get("/obstetricia/get_nombre_servicio/".concat(id));
             case 4:
               response = _context4.sent;
               console.log('Respuesta del servidor:', response.data);
@@ -234403,7 +234809,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 0:
               _context5.prev = 0;
               _context5.next = 3;
-              return axios.get('/enfermeria/get_nombre_usuario');
+              return axios.get('/obstetricia/get_nombre_usuario');
             case 3:
               response = _context5.sent;
               if (response.data && response.data.nombreCompleto) {
@@ -234454,7 +234860,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               idAtencion = _this7.form.IdAtencion; //console.log('idAtencion', idAtencion)
               //return
               _context6.next = 9;
-              return axios.get("/enfermeria/obtenerultimafecha_apertura/".concat(idAtencion));
+              return axios.get("/obstetricia/obtenerultimafecha_apertura/".concat(idAtencion));
             case 9:
               response = _context6.sent;
               fechaFormulario = moment__WEBPACK_IMPORTED_MODULE_1___default()(_this7.form.FechaApertura + ' ' + _this7.form.HoraApertura);
@@ -234498,14 +234904,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _context6.next = 36;
                 break;
               }
-              _this7.$toast('error', 'Seleccione al enfermero(a) que continuará la atención');
+              _this7.$toast('error', 'Seleccione al obstetra que continuará la atención');
               return _context6.abrupt("return");
             case 36:
               _this7.saving = true;
               _context6.prev = 37;
               _idAtencion = _this7.form.IdNota; // Obtener la fecha de apertura
               _context6.next = 41;
-              return axios.get("/enfermeria/fechaapertura/".concat(_this7.idnota));
+              return axios.get("/obstetricia/fechaapertura/".concat(_this7.idnota));
             case 41:
               fechaAperturaResponse = _context6.sent;
               fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment__WEBPACK_IMPORTED_MODULE_1___default()(fechaAperturaResponse.data.FechaApertura) : null;
@@ -234534,7 +234940,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _context6.abrupt("return");
             case 55:
               _context6.next = 57;
-              return axios.get("/enfermeria/obtenerfechaintervencion/".concat(_this7.idnota));
+              return axios.get("/obstetricia/obtenerfechaintervencion/".concat(_this7.idnota));
             case 57:
               fechaIntervencionResponse = _context6.sent;
               if (!(fechaIntervencionResponse.data.FechaRegistro !== "")) {
@@ -234552,7 +234958,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _context6.abrupt("return");
             case 65:
               _context6.next = 67;
-              return axios.get("/enfermeria/obtenerfechaevaluacion/".concat(_this7.idnota));
+              return axios.get("/obstetricia/obtenerfechaevaluacion/".concat(_this7.idnota));
             case 67:
               fechaEvaluacionResponse = _context6.sent;
               if (!(fechaEvaluacionResponse.data.FechaRegistro !== "")) {
@@ -234570,7 +234976,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _context6.abrupt("return");
             case 75:
               _context6.next = 77;
-              return axios.post('/enfermeria/notas-enfermeria/cerrar-nota', {
+              return axios.post('/obstetricia/notas-enfermeria/cerrar-nota', {
                 idnota: _this7.idnota,
                 FechaApertura: _this7.form.FechaApertura,
                 HoraApertura: _this7.form.HoraApertura,
@@ -234605,7 +235011,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               }
               _context6.prev = 92;
               _context6.next = 95;
-              return axios.get("/enfermeria/notas-enfermeria/eliminar-nota/".concat(_this7.idnota)).then(function (response) {
+              return axios.get("/obstetricia/notas-enfermeria/eliminar-nota/".concat(_this7.idnota)).then(function (response) {
                 _this7.$toast('success', response.data.message);
                 _this7.$emit('submited', {
                   action: _this7.action,
@@ -234720,7 +235126,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this8.meta.enfermeros = data.enfermeros;
                 // this.loadedMeta = true;
               } else {
-                console.error('Error fetching enfermeros:', data);
+                console.error('Error fetching obstetras:', data);
                 _this8.$toast('error', 'Error al obtener los meta datos');
               }
               // this.loadedMeta = true;
@@ -234755,7 +235161,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 medicoId: medicoId
               };
               _context8.next = 4;
-              return _this9.form.get("/enfermeria/getMetaEnfermeroForm", {
+              return _this9.form.get("/obstetricia/getMetaEnfermeroForm", {
                 params: params
               });
             case 4:
@@ -234813,9 +235219,9 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   data: function data() {
     return {
       icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
-      title: 'NOTAS DE ENFERMERIA',
+      title: 'NOTAS DE OBSTETRICIA',
       loading: false,
-      apiResource: "/enfermeria/notas-enfermeria",
+      apiResource: "/obstetricia/notas-enfermeria",
       controlestadoabierto: null,
       controlestadocerrado: null,
       headers: [{
@@ -234907,7 +235313,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.next = 2;
-              return axios.post('/enfermeria/actualizar_notasdatossubjetivos_null/' + item.IdNota, {
+              return axios.post('/obstetricia/actualizar_notasdatossubjetivos_null/' + item.IdNota, {
                 campo: 'Estado',
                 DatosObjetivos: '0'
               });
@@ -235008,11 +235414,11 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     },
     generaReporte: function generaReporte(item) {
       console.log('pdf-->', item);
-      window.open("/enfermeria/nota/pdf/".concat(item.IdNota));
+      window.open("/obstetricia/nota/pdf/".concat(item.IdNota));
     },
     generaVistaPrevia: function generaVistaPrevia(item) {
       console.log('pdf-->', item);
-      window.open("/enfermeria/notaVista/pdfVistaPrevia/".concat(item.IdNota));
+      window.open("/obstetricia/notaVista/pdfVistaPrevia/".concat(item.IdNota));
     },
     updateItem: function updateItem(_ref) {
       var action = _ref.action,
@@ -235031,6 +235437,65 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         // const foundIndex = this.items.findIndex(x => x.IdNota == item.IdNota)
         // this.items.splice(foundIndex, 1, item)
         this.getData();
+      }
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    form: {
+      type: Object
+    }
+  },
+  data: function data() {
+    return {
+      icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
+      title: 'APERTURA - NOTA DE OBSTETRICIA',
+      dialog: false,
+      saving: false,
+      loading: false,
+      loadingMeta: false,
+      tab: null,
+      // Inicia en la primera pestaña
+      selectedTab: null,
+      extremidades: null,
+      descripcionEdema: '',
+      apiResource: '/obstetricia/notas-obstetricia',
+      f1: {
+        spp: '',
+        fcf: ''
+      },
+      f2: {
+        spp: '',
+        fcf: ''
+      },
+      f3: {
+        spp: '',
+        fcf: ''
+      },
+      form: new Form({})
+    };
+  },
+  watch: {
+    selectedTab: function selectedTab(newVal) {
+      if (newVal === 'GESTANTE') {
+        this.tab = 0;
+      } else if (newVal === 'PACIENTE PUERPERA Y/O POST OPERADA') {
+        this.tab = 1;
+      } else if (newVal === 'PACIENTE NO GESTANTE') {
+        this.tab = 2;
       }
     }
   }
@@ -235101,15 +235566,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       group: null,
       menus: [{
         text: 'SIGNOS',
-        path: 'enfermeria.atencion.signos',
+        path: 'obstetricia.atencion.signos',
         icon: 'mdi-heart-pulse'
       }, {
         text: 'VISITAS',
-        path: 'enfermeria.atencion.visitas',
+        path: 'obstetricia.atencion.visitas',
         icon: 'mdi-eye'
       }, {
         text: 'EVOLUCIONES',
-        path: 'enfermeria.atencion.evoluciones',
+        path: 'obstetricia.atencion.evoluciones',
         icon: 'mdi-chart-line-variant'
       }]
     };
@@ -235125,13 +235590,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     atencion: function atencion(state) {
-      return state.enfermeria.atencion.atencion;
+      return state.obstetricia.atencion.atencion;
     },
     paciente: function paciente(state) {
-      return state.enfermeria.atencion.paciente;
+      return state.obstetricia.atencion.paciente;
     }
   })), Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
-    estanciaActual: 'enfermeria/atencion/GET_ESTANCIA_ACTUAL'
+    estanciaActual: 'obstetricia/atencion/GET_ESTANCIA_ACTUAL'
   })),
   watch: {
     group: function group() {
@@ -235321,7 +235786,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       dialog: false,
       saving: false,
       loading: false,
-      apiResource: '/enfermeria/signos-vitales',
+      apiResource: '/obstetricia/signos-vitales',
       form: new Form({
         IdSignoVital: null,
         IdAtencion: null,
@@ -235593,7 +236058,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       icon: 'mdi-heart-pulse',
       title: 'SIGNOS VITALES',
       loading: false,
-      apiResource: "/enfermeria/signos-vitales",
+      apiResource: "/obstetricia/signos-vitales",
       headers: [{
         text: 'ID',
         value: 'IdSignoVital',
@@ -235820,7 +236285,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       dialog: false,
       saving: false,
       loading: false,
-      apiResource: '/enfermeria/signos-vitales',
+      apiResource: '/obstetricia/signos-vitales',
       items: [],
       config: new Form({
         data: {
@@ -236119,7 +236584,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
     atencion: function atencion(state) {
-      return state.enfermeria.atencion.atencion;
+      return state.obstetricia.atencion.atencion;
     }
   }))
 });
@@ -236173,7 +236638,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
     atencion: function atencion(state) {
-      return state.enfermeria.atencion.atencion;
+      return state.obstetricia.atencion.atencion;
     }
   }))
 });
@@ -236217,17 +236682,17 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_2__["mapState"])({
     atencion: function atencion(state) {
-      return state.enfermeria.atencion.atencion;
+      return state.obstetricia.atencion.atencion;
     },
     estancia: function estancia(state) {
-      var _state$enfermeria$ate;
-      return ((_state$enfermeria$ate = state.enfermeria.atencion.atencion) === null || _state$enfermeria$ate === void 0 ? void 0 : _state$enfermeria$ate.EstanciaActual) || {};
+      var _state$obstetricia$at;
+      return ((_state$obstetricia$at = state.obstetricia.atencion.atencion) === null || _state$obstetricia$at === void 0 ? void 0 : _state$obstetricia$at.EstanciaActual) || {};
     },
     estancias: function estancias(state) {
-      return state.enfermeria.atencion.atencion.Estancias;
+      return state.obstetricia.atencion.atencion.Estancias;
     },
     emerHosp: function emerHosp(state) {
-      return state.enfermeria.atencion.atencion.EmerHosp;
+      return state.obstetricia.atencion.atencion.EmerHosp;
     }
   })), {}, {
     _estancias: function _estancias() {
@@ -236246,7 +236711,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     goGraficaSV: function goGraficaSV(estancia) {
       var _estancia$IdEstancia;
       var IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion;
-      var path = "/enfermeria/grafica-sv?IdAtencion=".concat(IdAtencion, "&IdEstancia=").concat((_estancia$IdEstancia = estancia === null || estancia === void 0 ? void 0 : estancia.IdEstancia) !== null && _estancia$IdEstancia !== void 0 ? _estancia$IdEstancia : 0);
+      var path = "/obstetricia/grafica-sv?IdAtencion=".concat(IdAtencion, "&IdEstancia=").concat((_estancia$IdEstancia = estancia === null || estancia === void 0 ? void 0 : estancia.IdEstancia) !== null && _estancia$IdEstancia !== void 0 ? _estancia$IdEstancia : 0);
       window.open(path, '_blank');
     },
     submited: function submited(event) {
@@ -443485,11 +443950,16 @@ var render = function render() {
     attrs: {
       small: "",
       label: "",
-      color: "#b3eaf0"
+      color: "#FAF0E6"
     }
   }, [_vm._v(_vm._s(_vm.atencion.IdCuenta))]), _vm._v(" "), _c("span", {
     staticClass: "ml-2 font-weight-bold"
-  }, [_vm._v(_vm._s(_vm.descripcionPaciente))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.descripcionPaciente))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("Historial", {
+    ref: "Historial",
+    attrs: {
+      IdAtencion: _vm.atencion.IdAtencion
+    }
+  }), _vm._v(" "), _c("v-btn", {
     attrs: {
       icon: "",
       title: "Ir a la atención médica"
@@ -448371,6 +448841,886 @@ render._withStripped = true;
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=template&id=136aa85c&scoped=true&":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=template&id=136aa85c&scoped=true& ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", [_c("v-btn", {
+    staticClass: "hover-underline",
+    attrs: {
+      icon: "",
+      title: "HISTORIAL DE ATENCIONES"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.open();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      size: "32",
+      color: "#f0f8ff"
+    }
+  }, [_vm._v("mdi-account-file-text")])], 1), _vm._v(" "), _c("v-dialog", {
+    attrs: {
+      scrollable: "",
+      width: "900",
+      persistent: "",
+      fullscreen: _vm.$vuetify.breakpoint.smAndDown
+    },
+    model: {
+      value: _vm.dialog,
+      callback: function callback($$v) {
+        _vm.dialog = $$v;
+      },
+      expression: "dialog"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      outlined: "",
+      loading: _vm.loading
+    }
+  }, [_c("v-card-title", [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      dark: "",
+      fab: "",
+      "x-small": "",
+      color: "error"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.close();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "ma-0 mb-2"
+  }), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3"
+  }, [_c("v-data-table", {
+    staticClass: "elevation-2 rounded",
+    attrs: {
+      headers: _vm.headers,
+      items: _vm.items,
+      loading: _vm.loading,
+      "disable-sort": "",
+      "disable-filtering": "",
+      "disable-pagination": "",
+      "hide-default-footer": ""
+    },
+    scopedSlots: _vm._u([{
+      key: "item.FechaHoraIngreso",
+      fn: function fn(_ref) {
+        var item = _ref.item;
+        return [_vm._v("\n                        " + _vm._s(_vm._f("moment")(item.FechaHoraIngreso, "DD/MM/YYYY HH:mm")) + "\n                    ")];
+      }
+    }, {
+      key: "item.EstadoCuenta",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_c("v-chip", {
+          attrs: {
+            "x-small": "",
+            dark: "",
+            color: item.EstadoCuentaColor
+          }
+        }, [_vm._v(_vm._s(item.EstadoCuenta))])];
+      }
+    }, {
+      key: "item.LlegoAlServicio",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [item.LlegoAlServicio ? _c("v-icon", {
+          attrs: {
+            color: "green",
+            small: "",
+            title: "Confirmado"
+          }
+        }, [_vm._v("mdi-check")]) : _c("v-icon", {
+          attrs: {
+            color: "error",
+            small: "",
+            title: "Pendiente"
+          }
+        }, [_vm._v("mdi-clock-outline")])];
+      }
+    }, {
+      key: "item.TipoPaciente",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
+        return [item.TipoPaciente === "Adulto" ? _c("v-chip", {
+          attrs: {
+            "x-small": "",
+            dark: "",
+            color: "primary"
+          }
+        }, [_vm._v("Adulto")]) : _c("v-chip", {
+          attrs: {
+            "x-small": "",
+            dark: "",
+            color: "warning"
+          }
+        }, [_vm._v("Pediátrico")])];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
+        return [_c("v-menu", {
+          attrs: {
+            "offset-y": ""
+          },
+          scopedSlots: _vm._u([{
+            key: "activator",
+            fn: function fn(_ref6) {
+              var on = _ref6.on,
+                attrs = _ref6.attrs;
+              return [_c("v-btn", _vm._g(_vm._b({
+                attrs: {
+                  icon: "",
+                  small: ""
+                }
+              }, "v-btn", attrs, false), on), [_c("v-icon", {
+                attrs: {
+                  small: ""
+                }
+              }, [_vm._v("mdi-cog")])], 1)];
+            }
+          }], null, true)
+        }, [_vm._v(" "), _c("v-list", {
+          attrs: {
+            dense: ""
+          }
+        }, [_c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.goReport(item);
+            }
+          }
+        }, [_c("v-list-item-title", {
+          staticClass: "success--text"
+        }, [_c("v-icon", {
+          attrs: {
+            left: "",
+            "x-small": "",
+            color: "success"
+          }
+        }, [_vm._v(" mdi-printer ")]), _vm._v("\n                                        GENERAR CONSENTIMIENTO GENEREAL\n                                    ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.goReport(item);
+            }
+          }
+        }, [_c("v-list-item-title", {
+          staticClass: "success--text"
+        }, [_c("v-icon", {
+          attrs: {
+            left: "",
+            "x-small": "",
+            color: "success"
+          }
+        }, [_vm._v(" mdi-printer ")]), _vm._v("\n                                        GENERAR CONSENTIMIENTO PARTO\n                                    ")], 1)], 1)], 1)], 1)];
+      }
+    }], null, true)
+  }), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "10",
+      md: "10"
+    }
+  }, [_c("v-pagination", {
+    attrs: {
+      length: _vm.pageCount,
+      "total-visible": "7"
+    },
+    on: {
+      input: function input($event) {
+        return _vm.getData(false);
+      }
+    },
+    model: {
+      value: _vm.form.page,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "page", $$v);
+      },
+      expression: "form.page"
+    }
+  })], 1)], 1)], 1)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=template&id=64fbac75&":
+/*!************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Anamnesis.vue?vue&type=template&id=64fbac75& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-text", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      items: ["GESTANTE", "PACIENTE PUERPERA Y/O POST OPERADA", "PACIENTE NO GESTANTE"],
+      label: "Condición",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.selectedTab,
+      callback: function callback($$v) {
+        _vm.selectedTab = $$v;
+      },
+      expression: "selectedTab"
+    }
+  })], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      align: "center"
+    }
+  }, [_c("v-card-text", {
+    staticClass: "pt-3 pa-0"
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-tabs", {
+    staticClass: "pa-0",
+    attrs: {
+      "background-color": "#E0E0E0",
+      dark: ""
+    },
+    model: {
+      value: _vm.tab,
+      callback: function callback($$v) {
+        _vm.tab = $$v;
+      },
+      expression: "tab"
+    }
+  }, [_c("v-tab", {
+    attrs: {
+      disabled: _vm.selectedTab !== "GESTANTE"
+    }
+  }, [_c("div", {
+    staticClass: "d-flex align-center"
+  }, [_c("span", {
+    staticStyle: {
+      color: "#B34358"
+    }
+  }, [_vm._v("GESTANTE")])])]), _vm._v(" "), _c("v-tab", {
+    attrs: {
+      disabled: _vm.selectedTab !== "PACIENTE PUERPERA Y/O POST OPERADA"
+    }
+  }, [_c("div", {
+    staticClass: "d-flex align-center"
+  }, [_c("span", {
+    staticStyle: {
+      color: "#B34358"
+    }
+  }, [_vm._v("PACIENTE PUERPERA Y/O POST\n                                                    OPERADA")])])]), _vm._v(" "), _c("v-tab", {
+    attrs: {
+      disabled: _vm.selectedTab !== "PACIENTE NO GESTANTE"
+    }
+  }, [_c("div", {
+    staticClass: "d-flex align-center"
+  }, [_c("span", {
+    staticStyle: {
+      color: "#B34358"
+    }
+  }, [_vm._v("PACIENTE NO GESTANTE ")])])])], 1)], 1), _vm._v(" "), _c("v-tabs-items", {
+    model: {
+      value: _vm.tab,
+      callback: function callback($$v) {
+        _vm.tab = $$v;
+      },
+      expression: "tab"
+    }
+  }, [_c("v-tab-item", [_vm.selectedTab === "GESTANTE" ? _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "FUR:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "datetime-local",
+      label: "FPP:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "G:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "PARIDAD:",
+      placeholder: "000/000",
+      "hide-details": "auto"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "EG:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "N° PARTOS:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "N° CESAREAS:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "N° APN:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "Establecimiento de salud:",
+      "hide-details": "auto"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "3",
+      label: "MOTIVO DE INGRESO:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "3",
+      label: "ANTECEDENTES OBSTETRICOS IMPORTANTES:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "3",
+      label: "ALERGIA A MEDICAMENTOS:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "3",
+      label: "ANTECEDENTES PATOLOGICOS:",
+      "hide-details": "auto"
+    }
+  })], 1)], 1)], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", [_vm.selectedTab === "PACIENTE PUERPERA Y/O POST OPERADA" ? _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "F.U.P:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "G:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "PARIDAD:",
+      placeholder: "000/000",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "CESAREA:",
+      placeholder: "000/000",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "MENARQUIA:",
+      placeholder: "000/000",
+      "hide-details": "auto"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "RC:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "DISPAREUNIA:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "DISMENORREA:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "ALERGICA A MEDICAMENTOS:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "datetime-local",
+      label: "PAP:",
+      "hide-details": "auto"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "3",
+      label: "EVOLUCION OBSTETRICA:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "3",
+      label: "ANTECEDENTES OBSTETRICOS IMPORTANTES:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "3",
+      label: "ANTECEDENTES PATOLOGICOS:",
+      "hide-details": "auto"
+    }
+  })], 1)], 1)], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", [_vm.selectedTab === "PACIENTE NO GESTANTE" ? _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "FUR:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "G:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "PARIDAD:",
+      placeholder: "000/000",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "CESAREA:",
+      placeholder: "000/000",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "MENARQUIA:",
+      placeholder: "000/000",
+      "hide-details": "auto"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "RC:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "DISPAREUNIA:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "DISMENORREA:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "ALERGICA A MEDICAMENTOS:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "datetime-local",
+      label: "PAP:",
+      "hide-details": "auto"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "3",
+      label: "EVOLUCION OBSTETRICA:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "6"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "3",
+      label: "ANTECEDENTES OBSTETRICOS IMPORTANTES:",
+      "hide-details": "auto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12",
+      md: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "3",
+      label: "ANTECEDENTES PATOLOGICOS:",
+      "hide-details": "auto"
+    }
+  })], 1)], 1)], 1)], 1) : _vm._e()], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row")], 1)], 1)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=template&id=6a88829f&scoped=true&":
 /*!**********************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=template&id=6a88829f&scoped=true& ***!
@@ -448387,7 +449737,7 @@ var render = function render() {
     _c = _vm._self._c;
   return _c("v-dialog", {
     attrs: {
-      width: "950",
+      width: "1000",
       scrollable: "",
       persistent: "",
       fullscreen: _vm.$vuetify.breakpoint.xsOnly
@@ -448433,7 +449783,7 @@ var render = function render() {
       "data-toggle": "tab",
       href: "#tab1"
     }
-  }, [_vm._v("S (Subjetivo)")])]), _vm._v(" "), _c("li", {
+  }, [_vm._v("A (Anamnesis)")])]), _vm._v(" "), _c("li", {
     staticClass: "nav-item"
   }, [_c("a", {
     staticClass: "nav-link",
@@ -448449,7 +449799,7 @@ var render = function render() {
       "data-toggle": "tab",
       href: "#tab3"
     }
-  }, [_vm._v("A (Análisis)")])]), _vm._v(" "), _c("li", {
+  }, [_vm._v("I.D (Impresión Diagnóstica)")])]), _vm._v(" "), _c("li", {
     staticClass: "nav-item"
   }, [_c("a", {
     staticClass: "nav-link",
@@ -448480,112 +449830,22 @@ var render = function render() {
     attrs: {
       id: "tab1"
     }
-  }, [_c("v-card", {
-    staticClass: "pa-3"
-  }, [_c("v-icon", {
-    staticClass: "mr-2 font-weight-bold"
-  }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
-    staticClass: "font-weight-bold"
-  }, [_vm._v("S (Datos Subjetivos)")]), _vm._v(" "), _c("v-card-text", [_c("textarea", {
-    directives: [{
-      name: "model",
-      rawName: "v-model",
-      value: _vm.form.DatosSubjetivos,
-      expression: "form.DatosSubjetivos"
-    }],
-    staticStyle: {
-      width: "100%",
-      resize: "vertical",
-      "background-color": "white",
-      border: "2px solid black",
-      "overflow-y": "scroll"
-    },
+  }, [_c("Anamnesis", {
+    staticClass: "ma-2",
     attrs: {
-      rows: "10",
-      label: "Ingresar",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("DatosSubjetivos"),
-      "error-messages": _vm.form.errors.get("DatosSubjetivos"),
-      clearable: _vm.clearable,
-      readonly: _vm.readonly
-    },
-    domProps: {
-      value: _vm.form.DatosSubjetivos
-    },
-    on: {
-      input: function input($event) {
-        if ($event.target.composing) return;
-        _vm.$set(_vm.form, "DatosSubjetivos", $event.target.value);
-      }
+      form: _vm.form
     }
-  })]), _vm._v(" "), [_vm.validarbtnvereditar ? _c("div", [_c("div", {
-    staticClass: "d-flex justify-end"
-  }, [_c("v-btn", {
-    staticClass: "flash",
-    attrs: {
-      color: "primary"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.addRegSanitario("subjetivos");
-      }
-    }
-  }, [_vm._v("Guardar")])], 1)]) : _vm._e()]], 2)], 1), _vm._v(" "), _c("div", {
+  })], 1), _vm._v(" "), _c("div", {
     staticClass: "tab-pane fade",
     attrs: {
       id: "tab2"
     }
-  }, [_c("v-card", {
-    staticClass: "pa-3"
-  }, [_c("v-icon", {
-    staticClass: "mr-2 font-weight-bold"
-  }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
-    staticClass: "font-weight-bold"
-  }, [_vm._v("O (Datos Objetivos)")]), _vm._v(" "), _c("v-card-text", [_c("textarea", {
-    directives: [{
-      name: "model",
-      rawName: "v-model",
-      value: _vm.form.DatosObjetivos,
-      expression: "form.DatosObjetivos"
-    }],
-    staticStyle: {
-      width: "100%",
-      resize: "vertical",
-      "background-color": "white",
-      border: "2px solid black",
-      "overflow-y": "scroll"
-    },
+  }, [_c("Objetivos", {
+    staticClass: "ma-2",
     attrs: {
-      rows: "10",
-      label: "Ingresar",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("DatosObjetivos"),
-      "error-messages": _vm.form.errors.get("DatosObjetivos"),
-      clearable: _vm.clearable,
-      readonly: _vm.readonly
-    },
-    domProps: {
-      value: _vm.form.DatosObjetivos
-    },
-    on: {
-      input: function input($event) {
-        if ($event.target.composing) return;
-        _vm.$set(_vm.form, "DatosObjetivos", $event.target.value);
-      }
+      form: _vm.form
     }
-  })]), _vm._v(" "), _vm.validarbtnvereditar ? _c("div", {
-    staticClass: "d-flex justify-end"
-  }, [_c("v-btn", {
-    staticClass: "flash",
-    attrs: {
-      color: "primary"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.addRegSanitario("objetivos");
-      }
-    }
-  }, [_vm._v("Guardar")])], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("div", {
+  })], 1), _vm._v(" "), _c("div", {
     staticClass: "tab-pane fade",
     attrs: {
       id: "tab3"
@@ -448596,7 +449856,7 @@ var render = function render() {
     staticClass: "mr-2 font-weight-bold"
   }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
     staticClass: "font-weight-bold"
-  }, [_vm._v("A (ANÁLISIS - DIAGNOSTICOS DE ENFERMERIA)")]), _vm._v(" "), _c("v-card-text", [_c("div", [_c("v-row", {
+  }, [_vm._v("A (ANÁLISIS - DIAGNOSTICOS DE OBSTETRICIA)")]), _vm._v(" "), _c("v-card-text", [_c("div", [_c("v-row", {
     staticClass: "mb-2",
     attrs: {
       align: "center"
@@ -449388,7 +450648,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("fa-lock")]), _vm._v("\n                                CERRAR NOTA DE ENFERMERIA")], 1) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
+  }, [_vm._v("fa-lock")]), _vm._v("\n                                CERRAR NOTA DE OBSTETRICIA")], 1) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
     attrs: {
       color: "orange lighten-1",
       loading: _vm.saving,
@@ -449396,14 +450656,14 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.cerrarnotaenfermeria();
+        return _vm.cerrarnotaobstetricia();
       }
     }
   }, [_c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v("fa-lock")]), _vm._v("\n                                CERRAR NOTA DE ENFERMERIA")], 1) : _vm._e(), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
+  }, [_vm._v("fa-lock")]), _vm._v("\n                                CERRAR NOTA DE OBSTETRICIA")], 1) : _vm._e(), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
     attrs: {
       color: "error",
       loading: _vm.saving,
@@ -449582,7 +450842,7 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("strong", [_vm._v("Enfermero(a) de turno:")]), _vm._v(" "), _c("span", {
+  }, [_c("strong", [_vm._v("Obstetra de turno:")]), _vm._v(" "), _c("span", {
     staticClass: "patient-text"
   }, [_vm._v("\n                        " + _vm._s(_vm.empleado) + "\n\n                    ")])])], 1) : _vm._e(), _vm._v(" "), _vm.action == "cerrarnota" ? _c("v-card", {
     staticClass: "my-custom-card",
@@ -449592,11 +450852,11 @@ var render = function render() {
   }, [_c("v-card-title", {
     staticClass: "text-h6",
     staticStyle: {
-      "background-color": "#19c3d5",
+      "background-color": "#9e1b32",
       color: "#ffffff",
       padding: "10px"
     }
-  }, [_vm._v("\n                    ¿Confirma el cierre de esta nota de enfermería?\n                ")]), _vm._v(" "), _c("v-card-text", [_c("v-container", [_c("v-row", {
+  }, [_vm._v("\n                    ¿Confirma el cierre de esta nota de obstetricia?\n                ")]), _vm._v(" "), _c("v-card-text", [_c("v-container", [_c("v-row", {
     attrs: {
       dense: ""
     }
@@ -449616,7 +450876,7 @@ var render = function render() {
     }
   }, [_c("strong", {
     staticClass: "mr-2"
-  }, [_vm._v("Enfermero(a) de turno:")]), _vm._v(" "), _c("span", {
+  }, [_vm._v("Obstetra de turno:")]), _vm._v(" "), _c("span", {
     staticClass: "patient-text"
   }, [_vm._v(_vm._s(this.form.IdResponsablee))])]), _vm._v(" "), _c("v-col", {
     staticClass: "mt-n4 mb-2",
@@ -449626,7 +450886,7 @@ var render = function render() {
   }, [_c("v-checkbox", {
     staticClass: "custom-checkbox",
     attrs: {
-      label: "Es nota de enfermería final",
+      label: "Es nota de obstetricia final",
       "hide-details": "",
       "true-value": true,
       "false-value": false
@@ -449916,6 +451176,834 @@ var render = function render() {
       }
     }], null, true)
   })], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=template&id=6fa019df&":
+/*!************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Objetivos.vue?vue&type=template&id=6fa019df& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-text", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      items: ["GESTANTE", "PACIENTE PUERPERA Y/O POST OPERADA", "PACIENTE NO GESTANTE"],
+      label: "Condición",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.selectedTab,
+      callback: function callback($$v) {
+        _vm.selectedTab = $$v;
+      },
+      expression: "selectedTab"
+    }
+  })], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      align: "center"
+    }
+  }, [_c("v-card-text", {
+    staticClass: "pt-3 pa-0"
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-tabs", {
+    staticClass: "pa-0",
+    attrs: {
+      "background-color": "#E0E0E0",
+      dark: ""
+    },
+    model: {
+      value: _vm.tab,
+      callback: function callback($$v) {
+        _vm.tab = $$v;
+      },
+      expression: "tab"
+    }
+  }, [_c("v-tab", {
+    attrs: {
+      disabled: _vm.selectedTab !== "GESTANTE"
+    }
+  }, [_c("div", {
+    staticClass: "d-flex align-center"
+  }, [_c("span", {
+    staticStyle: {
+      color: "#B34358"
+    }
+  }, [_vm._v("GESTANTE")])])]), _vm._v(" "), _c("v-tab", {
+    attrs: {
+      disabled: _vm.selectedTab !== "PACIENTE PUERPERA Y/O POST OPERADA"
+    }
+  }, [_c("div", {
+    staticClass: "d-flex align-center"
+  }, [_c("span", {
+    staticStyle: {
+      color: "#B34358"
+    }
+  }, [_vm._v("PACIENTE PUERPERA Y/O POST\n                                                    OPERADA")])])]), _vm._v(" "), _c("v-tab", {
+    attrs: {
+      disabled: _vm.selectedTab !== "PACIENTE NO GESTANTE"
+    }
+  }, [_c("div", {
+    staticClass: "d-flex align-center"
+  }, [_c("span", {
+    staticStyle: {
+      color: "#B34358"
+    }
+  }, [_vm._v("PACIENTE NO GESTANTE ")])])])], 1)], 1), _vm._v(" "), _c("v-tabs-items", {
+    model: {
+      value: _vm.tab,
+      callback: function callback($$v) {
+        _vm.tab = $$v;
+      },
+      expression: "tab"
+    }
+  }, [_c("v-tab-item", [_vm.selectedTab === "GESTANTE" ? _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Estado General y Sensorio:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Piel y Mucosas:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Mamas:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-alert", {
+    staticClass: "mt-2",
+    attrs: {
+      color: "#b3cde0",
+      variant: "tonal",
+      icon: "mdi-stomach"
+    }
+  }, [_vm._v("\n                                                        ABDOMEN\n                                                    ")])], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "A.U:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      items: ["Encajado", "No encajado"],
+      label: "Grado de encajamiento",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.extremidades,
+      callback: function callback($$v) {
+        _vm.extremidades = $$v;
+      },
+      expression: "extremidades"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "P.F:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "S.P.P:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "F.C.F:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "4"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "M.F:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Tono Uterino:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "D.U:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-divider", {
+    staticClass: "mb-4"
+  }), _vm._v(" "), _c("v-text-field", {
+    attrs: {
+      label: "Genitales Externos:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Vagina:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-alert", {
+    staticClass: "mt-2",
+    attrs: {
+      color: "#b3cde0",
+      variant: "tonal",
+      icon: "mdi-gender-female"
+    }
+  }, [_vm._v("\n                                                        CERVIX\n                                                    ")])], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Cervix: ",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Tamaño:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Posición:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Orificios:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Consistencia:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Dilatación:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Borramiento:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "2"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Altura de P.",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Menbranas O.",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Variedad P.",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Pérdida de T. M.",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Pérdidad de S. V.",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Prolapso C. U.",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-alert", {
+    staticClass: "mt-2",
+    attrs: {
+      color: "#b3cde0",
+      variant: "tonal",
+      icon: "mdi-water"
+    }
+  }, [_vm._v("\n                                                        LIQUIDO AMNIOTICO\n                                                    ")])], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      items: ["Sin Pérdida", "Con Pérdida", "Abundante", "Regular"],
+      label: "Sin Pérdida",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.selectedTab,
+      callback: function callback($$v) {
+        _vm.selectedTab = $$v;
+      },
+      expression: "selectedTab"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      items: ["Claro", "Fluido", "Espeso", "Sanguinolento"],
+      label: "Claro",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.selectedTab,
+      callback: function callback($$v) {
+        _vm.selectedTab = $$v;
+      },
+      expression: "selectedTab"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "4"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      items: ["Con mal olor", "Sin mal olor"],
+      label: "Olor",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.selectedTab,
+      callback: function callback($$v) {
+        _vm.selectedTab = $$v;
+      },
+      expression: "selectedTab"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-alert", {
+    staticClass: "mt-2",
+    attrs: {
+      color: "#b3cde0",
+      variant: "tonal",
+      icon: "mdi-arm-flex"
+    }
+  }, [_vm._v("\n                                                        EXTREMIDADES\n                                                    ")])], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      items: ["Sin Edema", "Con Edema"],
+      label: "Extremidades",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.extremidades,
+      callback: function callback($$v) {
+        _vm.extremidades = $$v;
+      },
+      expression: "extremidades"
+    }
+  })], 1), _vm._v(" "), _vm.extremidades === "Con Edema" ? _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Describir Edema",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.descripcionEdema,
+      callback: function callback($$v) {
+        _vm.descripcionEdema = $$v;
+      },
+      expression: "descripcionEdema"
+    }
+  })], 1) : _vm._e()], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", [_vm.selectedTab === "PACIENTE PUERPERA Y/O POST OPERADA" ? _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Estado General y Sensorio:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Piel y Mucosas:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Mamas:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Abdomen:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Útero:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Herida Operatoria:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Genitales Externos:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      items: ["Sin Edema", "Con Edema"],
+      label: "Extremidades",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.extremidades,
+      callback: function callback($$v) {
+        _vm.extremidades = $$v;
+      },
+      expression: "extremidades"
+    }
+  })], 1), _vm._v(" "), _vm.extremidades === "Con Edema" ? _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Describir Edema",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.descripcionEdema,
+      callback: function callback($$v) {
+        _vm.descripcionEdema = $$v;
+      },
+      expression: "descripcionEdema"
+    }
+  })], 1) : _vm._e()], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", [_vm.selectedTab === "PACIENTE NO GESTANTE" ? _c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Estado General y Sensorio:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Piel y Mucosas:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Mamas:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Genitales Externos:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Vagina:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Cervix:",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      items: ["Sin Edema", "Con Edema"],
+      label: "Extremidades",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.extremidades,
+      callback: function callback($$v) {
+        _vm.extremidades = $$v;
+      },
+      expression: "extremidades"
+    }
+  })], 1), _vm._v(" "), _vm.extremidades === "Con Edema" ? _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      label: "Describir Edema",
+      outlined: "",
+      dense: "",
+      "hide-details": ""
+    },
+    model: {
+      value: _vm.descripcionEdema,
+      callback: function callback($$v) {
+        _vm.descripcionEdema = $$v;
+      },
+      expression: "descripcionEdema"
+    }
+  })], 1) : _vm._e()], 1)], 1) : _vm._e()], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row")], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -535637,6 +537725,25 @@ exports.push([module.i, "\n.custom-table[data-v-b35bb77c] td {\n    padding: 0 !
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.data-table[data-v-136aa85c] thead th {\r\n    background: #124A71 !important;\n}\n.hover-underline[data-v-136aa85c]:hover {\r\n    text-decoration: underline;\r\n    -webkit-text-decoration-color: #f0f8ff;\r\n            text-decoration-color: #f0f8ff;\r\n    text-decoration-thickness: 2px;\r\n    text-underline-offset: 2px;\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=style&index=0&id=6a88829f&scoped=true&lang=css&":
 /*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Obstetricia/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=style&index=0&id=6a88829f&scoped=true&lang=css& ***!
@@ -535649,7 +537756,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.reg-sanitario-item[data-v-6a88829f] {\r\n    display: flex;\r\n    align-items: center;\r\n    /* Vertically align content */\r\n    grid-template-columns: 1fr auto auto;\r\n    /* Define column widths */\n}\n.reg-sanitario-item v-label[data-v-6a88829f] {\r\n    font-family: monospace;\r\n    /* Fixed-width font for consistent spacing */\r\n    display: inline-block;\n&[data-v-6a88829f]::after {\r\n        content: \"-\";\r\n        margin-left: 0.3em;\r\n        /* Adjust spacing as needed */\r\n        display: none;\r\n        /* Initially hidden */\n}\n&[data-v-6a88829f]::after {\r\n        display: inline-block;\n}\n&[data-v-6a88829f]:nth-child(3n)::after {\r\n        display: none;\n}\n}\n.contenedor-flex[data-v-6a88829f] {\r\n    display: flex;\r\n    /* Opcional: agrega espacio entre elementos */\r\n    justify-content: space-around;\r\n    /* Distribuye con espacio alrededor */\r\n    align-items: center;\r\n    /* Alinea verticalmente al centro */\n}\n.fecha[data-v-6a88829f] {\r\n    margin-right: 83px;\r\n    /* Ajusta el valor según necesites */\n}\n.descripcion[data-v-6a88829f] {\r\n    margin-left: 83px;\r\n    /* Ajusta el valor según necesites */\n}\n.fechaEva[data-v-6a88829f] {\r\n    margin-right: 83px;\r\n    /* Ajusta el valor según necesites */\n}\n.descripcionEva[data-v-6a88829f] {\r\n    margin-left: 83px;\r\n    /* Ajusta el valor según necesites */\n}\n.descripcionAnalisis[data-v-6a88829f] {\r\n    margin-left: 8px;\r\n    /* Ajusta el valor según necesites */\n}\n.fecha-field[data-v-6a88829f] {\r\n    width: 150px;\r\n    /* Ajusta este valor según sea necesario */\r\n    flex-shrink: 0;\n}\n.descripcion-field[data-v-6a88829f] {\r\n    flex-grow: 1;\r\n    margin-left: 0;\n}\n.v-input__control[data-v-6a88829f] {\r\n    margin: 0 !important;\r\n    /* Asegura que no haya márgenes adicionales */\n}\n.v-input__slot[data-v-6a88829f] {\r\n    margin: 0 !important;\r\n    /* Asegura que no haya márgenes adicionales */\r\n    padding: 0 !important;\r\n    /* Asegura que no haya padding adicional */\r\n    align-items: center;\r\n    /* Centra verticalmente el contenido del input */\n}\n.v-text-field__details[data-v-6a88829f] {\r\n    display: none;\r\n    /* Oculta los detalles para evitar desalineaciones */\n}\n.flash[data-v-6a88829f] {\r\n    animation: flash-animation-6a88829f 1s infinite;\n}\r\n\r\n/* Estilo base para todas las pestañas */\n.nav-tabs .nav-item .nav-link[data-v-6a88829f] {\r\n    background-color: #19c3d5;\r\n    /* Color rosa bebé */\r\n    color: #ffffff;\r\n    /* Color blanco para el texto */\r\n    border: 1px solid #ffffff;\r\n    /* Borde blanco */\r\n    border-bottom-color: transparent;\r\n    /* Para evitar doble línea inferior */\r\n    border-radius: 0;\r\n    /* Opcional: quita bordes redondeados */\r\n    padding: 10px 20px;\r\n    /* Espaciado interno */\r\n    box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.1);\r\n    /* Sombra suave */\n}\r\n\r\n/* Estilo para pestaña activa */\n.nav-tabs .nav-item .nav-link.active[data-v-6a88829f] {\r\n    background-color: #ffffff;\r\n    /* Color de fondo blanco */\r\n    color: #6E7B8B;\r\n    /* Color rosa bebé para el texto */\r\n    border: 1px solid #ffffff;\r\n    /* Borde blanco */\r\n    border-bottom-color: transparent;\r\n    /* Para evitar doble línea inferior */\r\n    box-shadow: 0px 6px 6px rgba(0, 0, 0, 0.1);\r\n    /* Sombra más pronunciada */\n}\n@keyframes flash-animation-6a88829f {\n0%,\r\n    100% {\r\n        opacity: 1;\n}\n50% {\r\n        opacity: 0;\n}\n}\r\n", ""]);
+exports.push([module.i, "\n.reg-sanitario-item[data-v-6a88829f] {\r\n    display: flex;\r\n    align-items: center;\r\n    /* Vertically align content */\r\n    grid-template-columns: 1fr auto auto;\r\n    /* Define column widths */\n}\n.reg-sanitario-item v-label[data-v-6a88829f] {\r\n    font-family: monospace;\r\n    /* Fixed-width font for consistent spacing */\r\n    display: inline-block;\n&[data-v-6a88829f]::after {\r\n        content: \"-\";\r\n        margin-left: 0.3em;\r\n        /* Adjust spacing as needed */\r\n        display: none;\r\n        /* Initially hidden */\n}\n&[data-v-6a88829f]::after {\r\n        display: inline-block;\n}\n&[data-v-6a88829f]:nth-child(3n)::after {\r\n        display: none;\n}\n}\n.contenedor-flex[data-v-6a88829f] {\r\n    display: flex;\r\n    /* Opcional: agrega espacio entre elementos */\r\n    justify-content: space-around;\r\n    /* Distribuye con espacio alrededor */\r\n    align-items: center;\r\n    /* Alinea verticalmente al centro */\n}\n.fecha[data-v-6a88829f] {\r\n    margin-right: 83px;\r\n    /* Ajusta el valor según necesites */\n}\n.descripcion[data-v-6a88829f] {\r\n    margin-left: 83px;\r\n    /* Ajusta el valor según necesites */\n}\n.fechaEva[data-v-6a88829f] {\r\n    margin-right: 83px;\r\n    /* Ajusta el valor según necesites */\n}\n.descripcionEva[data-v-6a88829f] {\r\n    margin-left: 83px;\r\n    /* Ajusta el valor según necesites */\n}\n.descripcionAnalisis[data-v-6a88829f] {\r\n    margin-left: 8px;\r\n    /* Ajusta el valor según necesites */\n}\n.fecha-field[data-v-6a88829f] {\r\n    width: 150px;\r\n    /* Ajusta este valor según sea necesario */\r\n    flex-shrink: 0;\n}\n.descripcion-field[data-v-6a88829f] {\r\n    flex-grow: 1;\r\n    margin-left: 0;\n}\n.v-input__control[data-v-6a88829f] {\r\n    margin: 0 !important;\r\n    /* Asegura que no haya márgenes adicionales */\n}\n.v-input__slot[data-v-6a88829f] {\r\n    margin: 0 !important;\r\n    /* Asegura que no haya márgenes adicionales */\r\n    padding: 0 !important;\r\n    /* Asegura que no haya padding adicional */\r\n    align-items: center;\r\n    /* Centra verticalmente el contenido del input */\n}\n.v-text-field__details[data-v-6a88829f] {\r\n    display: none;\r\n    /* Oculta los detalles para evitar desalineaciones */\n}\n.flash[data-v-6a88829f] {\r\n    animation: flash-animation-6a88829f 1s infinite;\n}\r\n\r\n/* Estilo base para todas las pestañas */\n.nav-tabs .nav-item .nav-link[data-v-6a88829f] {\r\n    background-color: #9E1B32;\r\n    /* Color rosa bebé */\r\n    color: #ffffff;\r\n    /* Color blanco para el texto */\r\n    border: 1px solid #ffffff;\r\n    /* Borde blanco */\r\n    border-bottom-color: transparent;\r\n    /* Para evitar doble línea inferior */\r\n    border-radius: 0;\r\n    /* Opcional: quita bordes redondeados */\r\n    padding: 10px 20px;\r\n    /* Espaciado interno */\r\n    box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.1);\r\n    /* Sombra suave */\n}\r\n\r\n/* Estilo para pestaña activa */\n.nav-tabs .nav-item .nav-link.active[data-v-6a88829f] {\r\n    background-color: #ffffff;\r\n    /* Color de fondo blanco */\r\n    color: #6E7B8B;\r\n    /* Color rosa bebé para el texto */\r\n    border: 1px solid #ffffff;\r\n    /* Borde blanco */\r\n    border-bottom-color: transparent;\r\n    /* Para evitar doble línea inferior */\r\n    box-shadow: 0px 6px 6px rgba(0, 0, 0, 0.1);\r\n    /* Sombra más pronunciada */\n}\n@keyframes flash-animation-6a88829f {\n0%,\r\n    100% {\r\n        opacity: 1;\n}\n50% {\r\n        opacity: 0;\n}\n}\r\n", ""]);
 
 // exports
 
@@ -623584,6 +625691,36 @@ if(false) {}
 
 
 var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Egreso24Form.vue?vue&type=style&index=0&id=b35bb77c&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/Egreso24/Egreso24Form.vue?vue&type=style&index=0&id=b35bb77c&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css&":
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css& ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Obstetricia/Resources/assets/js/components/Formatos/Consentimiento.vue?vue&type=style&index=0&id=136aa85c&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -767901,7 +770038,7 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
-  icon: "img-nurse",
+  icon: "mdi-human-pregnant",
   clave: "EN",
   title: "Obstetricia",
   items: [{
@@ -773002,6 +775139,7 @@ var map = {
 	"./enfermeria.js": "./resources/js/routes/events/enfermeria.js",
 	"./epidemio.js": "./resources/js/routes/events/epidemio.js",
 	"./index.js": "./resources/js/routes/events/index.js",
+	"./obstetricia.js": "./resources/js/routes/events/obstetricia.js",
 	"./topico.js": "./resources/js/routes/events/topico.js"
 };
 
@@ -773462,6 +775600,66 @@ events_files.keys().forEach(function (e) {
   }
 });
 /* harmony default export */ __webpack_exports__["default"] = (events);
+
+/***/ }),
+
+/***/ "./resources/js/routes/events/obstetricia.js":
+/*!***************************************************!*\
+  !*** ./resources/js/routes/events/obstetricia.js ***!
+  \***************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _config_store_index__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/config/store/index */ "./resources/js/config/store/index.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+/* harmony default export */ __webpack_exports__["default"] = ([{
+  condition: 'obstetricia.atencion.%',
+  callback: function () {
+    var _callback = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee(to, from, next) {
+      var IdAtencion;
+      return _regeneratorRuntime().wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            IdAtencion = parseInt(to.params.id);
+            _context.next = 3;
+            return _config_store_index__WEBPACK_IMPORTED_MODULE_0__["default"].dispatch('obstetricia/atencion/getAtencion', IdAtencion);
+          case 3:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee);
+    }));
+    function callback(_x, _x2, _x3) {
+      return _callback.apply(this, arguments);
+    }
+    return callback;
+  }(),
+  fallback: function () {
+    var _fallback = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2(to, from, next) {
+      return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+        while (1) switch (_context2.prev = _context2.next) {
+          case 0:
+            _config_store_index__WEBPACK_IMPORTED_MODULE_0__["default"].dispatch('obstetricia/atencion/resetState');
+            localStorage.removeItem('IdIterconsultaResponder');
+            // next();
+          case 2:
+          case "end":
+            return _context2.stop();
+        }
+      }, _callee2);
+    }));
+    function fallback(_x4, _x5, _x6) {
+      return _fallback.apply(this, arguments);
+    }
+    return fallback;
+  }()
+}]);
 
 /***/ }),
 

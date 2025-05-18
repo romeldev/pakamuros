@@ -19,7 +19,7 @@
 
 <table width="100%" border="0">
     <tr>
-        <th colspan="2">SOLICITUD INSUMOS DE ENFERMERIA</th>
+        <th colspan="2">SOLICITUD INSUMOS DE OBSTETRICIA</th>
     </tr>
     <tr>
         <td width="110px">Servicio:</td>

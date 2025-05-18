@@ -13,6 +13,6 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::middleware('auth:api')->get('/enfermeria', function (Request $request) {
+Route::middleware('auth:api')->get('/obstetricia', function (Request $request) {
     return $request->user();
 });

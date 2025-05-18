@@ -1,9 +1,9 @@
-@extends('enfermeria::layouts.master')
+@extends('obstetricia::layouts.master')
 
 @section('content')
     <h1>Hello World</h1>
 
     <p>
-        This view is loaded from module: {!! config('enfermeria.name') !!}
+        This view is loaded from module: {!! config('obstetricia.name') !!}
     </p>
 @endsection

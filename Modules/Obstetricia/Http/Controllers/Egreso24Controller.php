@@ -1,14 +1,14 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Controllers;
+namespace Modules\Obstetricia\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Modules\Enfermeria\Http\Resources\Egreso24Resource;
-use Modules\Enfermeria\Http\Requests\Egreso24Request;
-use Modules\Enfermeria\Models\Egreso24;
+use Modules\Obstetricia\Http\Resources\Egreso24Resource;
+use Modules\Obstetricia\Http\Requests\Egreso24Request;
+use Modules\Obstetricia\Models\Egreso24;
 
 class Egreso24Controller extends Controller
 {

@@ -1,12 +1,19 @@
 <?php
 
-Route::prefix('enfermeria')->group(function() {
+use Modules\Obstetricia\Http\Controllers\AtencionController;
+
+Route::prefix('obstetricia')->group(function() {
 
     Route::get('common', 'CommonController@index');
 
     Route::get('camas', 'GestionCamaController@index');
     Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
     Route::post('camas/recibir-transferencia', 'GestionCamaController@recibirTransferencia');
+    Route::get('atenciones/{atencion}/historial', 'AtencionController@historial');
+   // Route::get('print/{solicitud}', 'AtencionController@print');
+  //  Route::get('reportes-anestesiologicos/{reporteAnestesiologo}/reporte', [AtencionController::class, 'report']);
+    Route::get('atenciones/{reporteAnestesiologo}/report', 'AtencionController@report');
+
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
 

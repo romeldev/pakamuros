@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Enfermeria\Models;
+namespace Modules\Obstetricia\Models;
 
 use App\SIGH\Models\Common\Atencion;
 use Carbon\Carbon;

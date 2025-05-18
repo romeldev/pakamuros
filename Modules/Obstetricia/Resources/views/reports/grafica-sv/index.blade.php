@@ -169,7 +169,7 @@
                 <td class="cell nb" colspan="3">
                     <img src="{{ $logoHospital }}" alt="hospital" width="100%">
                 </td>
-                <td class="cell nb title" colspan="15">HOJA GRÁFICA DE SIGNOS VITALES <br>DE ENFERMERIA</td>
+                <td class="cell nb title" colspan="15">HOJA GRÁFICA DE SIGNOS VITALES <br>DE OBSTETRICIA</td>
                 <td class="cell nb br" colspan="3" style="padding:1px">
                     <img src="{{ $logoRegion }}" alt="region" width="100%">
                 </td>

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Enfermeria\Models;
+namespace Modules\Obstetricia\Models;
 
 use Carbon\Carbon;
 use App\Models\ModelBase;
@@ -11,7 +11,7 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Evolucion;
 use Illuminate\Support\Facades\Validator;
-use Modules\Enfermeria\Models\SignoVital;
+use Modules\Obstetricia\Models\SignoVital;
 use App\SIGH\Models\Common\AtencionEmerHosp;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\Common\Models\Empleado;

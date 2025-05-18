@@ -1,15 +1,15 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Controllers;
+namespace Modules\Obstetricia\Http\Controllers;
 
 use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Enfermeria\Http\Resources\BhDetalleParametroResource;
-use Modules\Enfermeria\Http\Resources\BhDetalleResource;
-use Modules\Enfermeria\Models\BalanceHidricoParametro;
-use Modules\Enfermeria\Models\BhDetalle;
+use Modules\Obstetricia\Http\Resources\BhDetalleParametroResource;
+use Modules\Obstetricia\Http\Resources\BhDetalleResource;
+use Modules\Obstetricia\Models\BalanceHidricoParametro;
+use Modules\Obstetricia\Models\BhDetalle;
 
 class BalanceHidricoDetalleController extends Controller
 {

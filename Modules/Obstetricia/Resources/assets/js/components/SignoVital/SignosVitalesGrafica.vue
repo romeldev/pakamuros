@@ -41,7 +41,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            apiResource: '/enfermeria/signos-vitales',
+            apiResource: '/obstetricia/signos-vitales',
             items: [],
 
             config:  new Form({

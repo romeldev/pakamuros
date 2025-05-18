@@ -32,7 +32,7 @@
                         </span>
                     </v-col>
                     <v-col cols="12">
-                        <strong>Enfermero(a) de turno:</strong>
+                        <strong>Obstetra de turno:</strong>
                         <span class="patient-text">
                             {{ empleado }}
 
@@ -41,8 +41,8 @@
                 </v-row>
 
                 <v-card outlined class="my-custom-card" v-if="action == 'cerrarnota'">
-                    <v-card-title class="text-h6" style="background-color: #19c3d5; color: #ffffff; padding: 10px;">
-                        ¿Confirma el cierre de esta nota de enfermería?
+                    <v-card-title class="text-h6" style="background-color: #9e1b32; color: #ffffff; padding: 10px;">
+                        ¿Confirma el cierre de esta nota de obstetricia?
                     </v-card-title>
                     <v-card-text>
                         <v-container>
@@ -52,11 +52,11 @@
                                     <span class="patient-text">{{ paciente }}</span>
                                 </v-col>
                                 <v-col cols="12" class="d-flex align-center">
-                                    <strong class="mr-2">Enfermero(a) de turno:</strong>
+                                    <strong class="mr-2">Obstetra de turno:</strong>
                                     <span class="patient-text">{{ this.form.IdResponsablee }}</span>
                                 </v-col>
                                 <v-col cols="12" class="mt-n4 mb-2">
-                                    <v-checkbox v-model="form.CierreFinal" label="Es nota de enfermería final" class="custom-checkbox" hide-details
+                                    <v-checkbox v-model="form.CierreFinal" label="Es nota de obstetricia final" class="custom-checkbox" hide-details
                                         :true-value="true" :false-value="false" @change="onCierreFinalChange" />
                                 </v-col>
                                 <v-col cols="12">
@@ -125,7 +125,7 @@ export default {
             saving: false,
             loading: false,
             loadingMeta: false,
-            apiResource: '/enfermeria/notas-enfermeria',
+            apiResource: '/obstetricia/notas-enfermeria',
             contenido: '',
             today: this.getTodayDate(),
 
@@ -335,12 +335,12 @@ export default {
                 this.FechaApertura = item.FechaApertura
                 this.form.IdServicio = item.IdServicio
                 this.form.IdResponsablee = item.IdResponsablee;
-                this.title = 'NOTA DE ENFERMERIA - ' + this.paciente
+                this.title = 'NOTA DE OBSTETRICIA - ' + this.paciente
                 console.log('item', item)
             }
 
             else if (action === 'cerrarnota') {
-                this.title = 'NOTA DE ENFERMERIA - ' + this.paciente
+                this.title = 'NOTA DE OBSTETRICIA - ' + this.paciente
                 this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
                 this.IdResponsablee = item.IdResponsablee
@@ -351,7 +351,7 @@ export default {
             else {
                 //action eliminar
                 this.idnota = item.IdNota
-                this.title = 'NOTA DE ENFERMERIA - ' + this.paciente
+                this.title = 'NOTA DE OBSTETRICIA - ' + this.paciente
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
                 console.log("fecha", this.convertirFecha(item.FechaApertura))
@@ -377,7 +377,7 @@ export default {
         //         });
         // },
         async obtengonombrepaciente(id) {
-            axios.get(`/enfermeria/get_nombre_paciente/${id}`).then(response => {
+            axios.get(`/obstetricia/get_nombre_paciente/${id}`).then(response => {
                 let rpta = response.data[0].paciente;
                 let primerNombre = rpta.PrimerNombre || '';
                 let apellidoMaterno = rpta.ApellidoMaterno || '';
@@ -394,7 +394,7 @@ export default {
         async obtengoNombreServicio(id) {
             try {
                 console.log('Solicitando nombre del servicio para ID:', id);
-                const response = await axios.get(`/enfermeria/get_nombre_servicio/${id}`);
+                const response = await axios.get(`/obstetricia/get_nombre_servicio/${id}`);
                 console.log('Respuesta del servidor:', response.data);
 
                 if (response.data && response.data.Nombre) {
@@ -412,7 +412,7 @@ export default {
 
         async obtenerNombreUsuario() {
             try {
-                const response = await axios.get('/enfermeria/get_nombre_usuario');
+                const response = await axios.get('/obstetricia/get_nombre_usuario');
                 if (response.data && response.data.nombreCompleto) {
                     this.empleado = response.data.nombreCompleto;
                 } else {
@@ -445,7 +445,7 @@ export default {
                     const idAtencion = this.form.IdAtencion;
                     //console.log('idAtencion', idAtencion)
                     //return
-                    const response = await axios.get(`/enfermeria/obtenerultimafecha_apertura/${idAtencion}`);
+                    const response = await axios.get(`/obstetricia/obtenerultimafecha_apertura/${idAtencion}`);
                     const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
                     const fechaUltima = response.data.FechaCierre ? moment(response.data.FechaCierre) : null;
                     const fechaActual = moment();
@@ -467,14 +467,14 @@ export default {
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
                     if (!this.form.CierreFinal && !this.form.IdMedico) {
-                        this.$toast('error', 'Seleccione al enfermero(a) que continuará la atención');
+                        this.$toast('error', 'Seleccione al obstetra que continuará la atención');
                         return;
                     }
                     this.saving = true;
                     try {
                         const idAtencion = this.form.IdNota;
                         // Obtener la fecha de apertura
-                        const fechaAperturaResponse = await axios.get(`/enfermeria/fechaapertura/${this.idnota}`);
+                        const fechaAperturaResponse = await axios.get(`/obstetricia/fechaapertura/${this.idnota}`);
                         const fechaApertura = fechaAperturaResponse.data.FechaApertura
                             ? moment(fechaAperturaResponse.data.FechaApertura)
                             : null;
@@ -494,7 +494,7 @@ export default {
                             return;
                         }
                         // Obtener la fecha de intervención
-                        const fechaIntervencionResponse = await axios.get(`/enfermeria/obtenerfechaintervencion/${this.idnota}`);
+                        const fechaIntervencionResponse = await axios.get(`/obstetricia/obtenerfechaintervencion/${this.idnota}`);
                         if (fechaIntervencionResponse.data.FechaRegistro !== "") {
                             console.log("fehca inter", fechaIntervencionResponse)
                             const fechaIntervencion = fechaIntervencionResponse.data.FechaRegistro
@@ -508,7 +508,7 @@ export default {
                         }
 
                         // Obtener la fecha de evaluacion
-                        const fechaEvaluacionResponse = await axios.get(`/enfermeria/obtenerfechaevaluacion/${this.idnota}`);
+                        const fechaEvaluacionResponse = await axios.get(`/obstetricia/obtenerfechaevaluacion/${this.idnota}`);
                         if (fechaEvaluacionResponse.data.FechaRegistro !== "") {
                             console.log("fehca inter", fechaEvaluacionResponse)
                             const fechaEvaluacion = fechaEvaluacionResponse.data.FechaRegistro
@@ -521,7 +521,7 @@ export default {
                             }
                         }
 
-                        const response = await axios.post('/enfermeria/notas-enfermeria/cerrar-nota', {
+                        const response = await axios.post('/obstetricia/notas-enfermeria/cerrar-nota', {
                             idnota: this.idnota,
                             FechaApertura: this.form.FechaApertura,
                             HoraApertura: this.form.HoraApertura,
@@ -537,7 +537,7 @@ export default {
                     }
                 } else if (this.action == 'delete') {
                     try {
-                        await axios.get(`/enfermeria/notas-enfermeria/eliminar-nota/${this.idnota}`)
+                        await axios.get(`/obstetricia/notas-enfermeria/eliminar-nota/${this.idnota}`)
                             .then(response => {
                                 this.$toast('success', response.data.message)
                                 this.$emit('submited', { action: this.action, item: response.data, index: this.index })
@@ -621,7 +621,7 @@ export default {
                     this.meta.enfermeros = data.enfermeros;
                     // this.loadedMeta = true;
                 } else {
-                    console.error('Error fetching enfermeros:', data);
+                    console.error('Error fetching obstetras:', data);
                     this.$toast('error', 'Error al obtener los meta datos');
                 }
                 // this.loadedMeta = true;
@@ -636,7 +636,7 @@ export default {
         async fnenegermeros() {
             let medicoId = this.form.IdMedico
             const params = { service: "getMetaEnfermeroForm", medicoId };
-            const { data } = await this.form.get("/enfermeria/getMetaEnfermeroForm", { params });
+            const { data } = await this.form.get("/obstetricia/getMetaEnfermeroForm", { params });
             this.meta.enfermeros = data;
         },
     }

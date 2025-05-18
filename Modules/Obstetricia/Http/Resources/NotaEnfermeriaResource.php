@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Resources;
+namespace Modules\Obstetricia\Http\Resources;
 
 use App\SIGH\Models\Common\Atencion;
-use Modules\Enfermeria\Models\NotaPlan;
-use Modules\Enfermeria\Models\NotaEvaluacion;
-use Modules\Enfermeria\Models\NotaDiagnostico;
-use Modules\Enfermeria\Models\NotaIntervencion;
+use Modules\Obstetricia\Models\NotaPlan;
+use Modules\Obstetricia\Models\NotaEvaluacion;
+use Modules\Obstetricia\Models\NotaDiagnostico;
+use Modules\Obstetricia\Models\NotaIntervencion;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 use App\SIGH\Models\Maestra\TipoServicio;

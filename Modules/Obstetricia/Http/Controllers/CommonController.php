@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Controllers;
+namespace Modules\Obstetricia\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;

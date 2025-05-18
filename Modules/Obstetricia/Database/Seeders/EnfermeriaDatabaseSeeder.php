@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Enfermeria\Database\Seeders;
+namespace Modules\Obstetricia\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;

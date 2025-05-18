@@ -67,9 +67,9 @@ export default {
             group: null,
 
             menus: [
-                { text: 'SIGNOS', path: 'enfermeria.atencion.signos', icon: 'mdi-heart-pulse' },
-                { text: 'VISITAS', path: 'enfermeria.atencion.visitas', icon: 'mdi-eye' },
-                { text: 'EVOLUCIONES', path: 'enfermeria.atencion.evoluciones', icon: 'mdi-chart-line-variant' },
+                { text: 'SIGNOS', path: 'obstetricia.atencion.signos', icon: 'mdi-heart-pulse' },
+                { text: 'VISITAS', path: 'obstetricia.atencion.visitas', icon: 'mdi-eye' },
+                { text: 'EVOLUCIONES', path: 'obstetricia.atencion.evoluciones', icon: 'mdi-chart-line-variant' },
             ],
         }
     },
@@ -88,12 +88,12 @@ export default {
         },
 
         ...mapState({
-            atencion: (state) => state.enfermeria.atencion.atencion,
-            paciente: (state) => state.enfermeria.atencion.paciente,
+            atencion: (state) => state.obstetricia.atencion.atencion,
+            paciente: (state) => state.obstetricia.atencion.paciente,
         }),
 
         ...mapGetters({
-            estanciaActual: 'enfermeria/atencion/GET_ESTANCIA_ACTUAL',
+            estanciaActual: 'obstetricia/atencion/GET_ESTANCIA_ACTUAL',
         }),
     },
     watch: {

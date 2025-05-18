@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Resources;
+namespace Modules\Obstetricia\Http\Resources;
 
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;

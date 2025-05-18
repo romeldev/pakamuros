@@ -1,16 +1,16 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Controllers;
+namespace Modules\Obstetricia\Http\Controllers;
 
 use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Enfermeria\Http\Requests\BalanceHidricoDestroyRequest;
-use Modules\Enfermeria\Http\Requests\BalanceHidricoRequest;
-use Modules\Enfermeria\Http\Resources\BalanceHidricoResource;
-use Modules\Enfermeria\Models\BalanceHidrico;
-use Modules\Enfermeria\Models\Turno;
+use Modules\Obstetricia\Http\Requests\BalanceHidricoDestroyRequest;
+use Modules\Obstetricia\Http\Requests\BalanceHidricoRequest;
+use Modules\Obstetricia\Http\Resources\BalanceHidricoResource;
+use Modules\Obstetricia\Models\BalanceHidrico;
+use Modules\Obstetricia\Models\Turno;
 
 class BalanceHidricoController extends Controller
 {
@@ -86,7 +86,7 @@ class BalanceHidricoController extends Controller
         $turnos = Turno::data();
         $mpdf = mpdfclass(["margin_top" => 28], false);
         $mpdf->loadHeaderView('pdf.common.header_landscape_v2');
-        $mpdf->loadView('enfermeria::reports.balanceHidrico.hoja-balance', compact('bHidrico','turnos'));
+        $mpdf->loadView('obstetricia::reports.balanceHidrico.hoja-balance', compact('bHidrico','turnos'));
         return $mpdf->stream("Balance.pdf");
     }
 

@@ -16,10 +16,10 @@
         <thead>
             <tr>
                 <td style="height: 10px; font-size: 1.6rem; padding-bottom: 10px;" class="bn" colspan="12">
-                    <strong> HOJA DE BALANCE HÍDRICO DE ENFERMERÍA</strong>
+                    <strong> HOJA DE BALANCE HÍDRICO DE OBSTETRICIA</strong>
                 </td>
             </tr>
-            @include('enfermeria::reports.balanceHidrico.cabecera')
+            @include('obstetricia::reports.balanceHidrico.cabecera')
         </thead>
     </table>
 
@@ -41,7 +41,7 @@
                 <td class="bn"></td>
             </tr>
         </thead>
-        @include('enfermeria::reports.balanceHidrico.ingresosEgresos')
+        @include('obstetricia::reports.balanceHidrico.ingresosEgresos')
         
         <tr>
             <td style="height: 50px" colspan="5">{{ $bHidrico->UsuarioCierre->ApellidosNombres ?? ''}}</td>

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Enfermeria\Providers;
+namespace Modules\Obstetricia\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
@@ -10,12 +10,12 @@ class EnfermeriaServiceProvider extends ServiceProvider
     /**
      * @var string $moduleName
      */
-    protected $moduleName = 'Enfermeria';
+    protected $moduleName = 'Obstetricia';
 
     /**
      * @var string $moduleNameLower
      */
-    protected $moduleNameLower = 'enfermeria';
+    protected $moduleNameLower = 'obstetricia';
 
     /**
      * Boot the application events.

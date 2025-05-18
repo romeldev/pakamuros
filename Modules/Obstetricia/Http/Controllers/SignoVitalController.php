@@ -1,15 +1,15 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Controllers;
+namespace Modules\Obstetricia\Http\Controllers;
 
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Modules\Enfermeria\Http\Resources\SignoVitalResource;
-use Modules\Enfermeria\Http\Requests\SignoVitalRequest;
-use Modules\Enfermeria\Models\SignoVital;
+use Modules\Obstetricia\Http\Resources\SignoVitalResource;
+use Modules\Obstetricia\Http\Requests\SignoVitalRequest;
+use Modules\Obstetricia\Models\SignoVital;
 
 class SignoVitalController extends Controller
 {

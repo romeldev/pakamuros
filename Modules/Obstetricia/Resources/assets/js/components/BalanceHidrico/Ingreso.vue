@@ -649,7 +649,7 @@ export default {
 
             try {
                 this.saving = true
-                const { data } = await axios.post("/enfermeria/bHDetalle", {
+                const { data } = await axios.post("/obstetricia/bHDetalle", {
                     IdAtencion: this.atencion.IdAtencion,
                     Valor : valor,
                     Turno: index,
@@ -688,7 +688,7 @@ export default {
                     IdBalanceHidrico: this.balance.IdBalanceHidrico,
                     Turno: Turno
                 }
-                const {data} = await axios.get("/enfermeria/parametroBh/historial-turno",{params})
+                const {data} = await axios.get("/obstetricia/parametroBh/historial-turno",{params})
                 this.$emit('historial', data.data)
 
             } catch (error) {
@@ -724,7 +724,7 @@ export default {
                     Turno: turno
                 }
                 let ruta = action == 'create' ? 'save' : 'delete';
-                const {data} = await axios.get("/enfermeria/parametroBh/"+ruta,{params})
+                const {data} = await axios.get("/obstetricia/parametroBh/"+ruta,{params})
                 this.$emit('update:detalle', data.data, tipo)
                 this.dialog = false
                 this.$toast('success', action == 'create' ? 'Valor registrado' : 'Registro eliminado')

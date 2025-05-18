@@ -15,7 +15,7 @@
             </v-btn> DESCOMENTAR ESTO Y COMENTAR MDI-APPS -->
             <!-- <v-toolbar-title>ENFERMERIA</v-toolbar-title> -->
 
-            <v-chip small label color="#b3eaf0" class="font-weight-bold;" style="color: #6E7B8B; font-weight: bold;">{{ atencion.IdCuenta }}</v-chip>
+            <v-chip small label color="#FAF0E6" class="font-weight-bold;" style="color: #6E7B8B; font-weight: bold;">{{ atencion.IdCuenta }}</v-chip>
 
             <span class="ml-2 font-weight-bold">{{ descripcionPaciente }}</span>
 
@@ -34,11 +34,14 @@
             </template> DESCOMENTAR ESTO -->
             <!-- size tab app: {{  _heightCard  }} -->
 
+              <Historial :IdAtencion="atencion.IdAtencion" ref="Historial" />
+
             <v-btn icon title="Ir a la atención médica"  @click="goAtencionMed()">
                 <v-avatar size="32">
                     <img src="/img/icon/doctor.png">
                 </v-avatar>
             </v-btn>
+           
 
         </v-app-bar>
 
@@ -79,17 +82,21 @@
 
 <script>
 import { mapState, mapGetters } from 'vuex'
+import Historial from '../../js/components/Formatos/Consentimiento.vue'
+
 export default {
+    components: {
+        Historial,
+    },
     data: () => ({
         drawer: false,
         group: null,
 
         menus: [
-            { text: 'SIGNOS VITALES', path: 'obtestricia.atencion.signos', icon: 'mdi-heart-pulse' },
-            { text: 'NOTAS DE ENFERMERÍA', path: 'obtestricia.atencion.notas', icon: 'mdi-clipboard-edit-outline' },
-            { text: 'BALANCE HÍDRICO', path: 'obtestricia.atencion.balance-hidrico', icon: 'mdi-scale-balance' },
-
-            { text: 'ESCALAS', path: 'obtestricia.atencion.escala-detalle', icon: 'mdi-ruler' },
+            { text: 'SIGNOS VITALES', path: 'obstetricia.atencion.signos', icon: 'mdi-heart-pulse' },
+            { text: 'NOTAS DE OBSTETRICIA', path: 'obstetricia.atencion.notas', icon: 'mdi-clipboard-edit-outline' },
+            { text: 'BALANCE HÍDRICO', path: 'obstetricia.atencion.balance-hidrico', icon: 'mdi-scale-balance' },
+           // { text: 'ESCALAS', path: 'obstetricia.atencion.escala-detalle', icon: 'mdi-ruler' },
             //{ text: 'DISP. MÉDICOS', path: 'enfermeria.atencion.dispositivos-medicos', icon: 'mdi-medical-bag' },
             // { text: 'GESTIÓN CAMAS', path: 'enfermeria.atencion.gestioncamas', icon: 'notranslate mdi mdi-bed theme--light' },
             // { text: 'KARDEX', path: 'externa.atencion.kardex', icon: 'mdi-table' },
@@ -107,12 +114,12 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.enfermeria.atencion.atencion,
-            paciente: (state) => state.enfermeria.atencion.paciente,
+            atencion: (state) => state.obstetricia.atencion.atencion,
+            paciente: (state) => state.obstetricia.atencion.paciente,
         }),
 
         ...mapGetters({
-            estancia: 'enfermeria/atencion/GET_ESTANCIA_ACTUAL',
+            estancia: 'obstetricia/atencion/GET_ESTANCIA_ACTUAL',
         }),
 
         descripcionPaciente() {

@@ -90,10 +90,10 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.enfermeria.atencion.atencion,
-            estancia: (state) => state.enfermeria.atencion.atencion?.EstanciaActual || {},
-            estancias: (state) => state.enfermeria.atencion.atencion.Estancias,
-            emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
+            atencion: (state) => state.obstetricia.atencion.atencion,
+            estancia: (state) => state.obstetricia.atencion.atencion?.EstanciaActual || {},
+            estancias: (state) => state.obstetricia.atencion.atencion.Estancias,
+            emerHosp: (state) => state.obstetricia.atencion.atencion.EmerHosp,
         }),
 
         _estancias(){
@@ -108,7 +108,7 @@ export default {
     methods: {
         goGraficaSV(estancia) {
             let IdAtencion = estancia ? estancia.IdAtencion : this.atencion.IdAtencion
-            const path = `/enfermeria/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}`
+            const path = `/obstetricia/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${estancia?.IdEstancia ?? 0}`
             window.open(path, '_blank')
         },
 

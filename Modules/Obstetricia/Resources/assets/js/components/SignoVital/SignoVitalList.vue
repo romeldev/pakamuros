@@ -87,7 +87,7 @@ export default {
             icon: 'mdi-heart-pulse',
             title: 'SIGNOS VITALES',
             loading: false,
-            apiResource: `/enfermeria/signos-vitales`,
+            apiResource: `/obstetricia/signos-vitales`,
 
             headers: [
                 { text: 'ID', value: 'IdSignoVital', align: 'center' },

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Controllers;
+namespace Modules\Obstetricia\Http\Controllers;
 
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -10,15 +10,15 @@ use Illuminate\Support\Facades\Log;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use Illuminate\Support\Facades\Auth;
-use Modules\Enfermeria\Models\NotaPlan;
+use Modules\Obstetricia\Models\NotaPlan;
 use Illuminate\Support\Facades\Validator;
-use Modules\Enfermeria\Models\NotaEnfermeria;
-use Modules\Enfermeria\Models\NotaEvaluacion;
-use Modules\Enfermeria\Models\NotaDiagnostico;
-use Modules\Enfermeria\Models\NotaIntervencion;
-use Modules\Enfermeria\Http\Requests\NotaEnfermeria2Request;
-use Modules\Enfermeria\Http\Requests\NotaEnfermeriaRequest;
-use Modules\Enfermeria\Http\Resources\NotaEnfermeriaResource;
+use Modules\Obstetricia\Models\NotaEnfermeria;
+use Modules\Obstetricia\Models\NotaEvaluacion;
+use Modules\Obstetricia\Models\NotaDiagnostico;
+use Modules\Obstetricia\Models\NotaIntervencion;
+use Modules\Obstetricia\Http\Requests\NotaEnfermeria2Request;
+use Modules\Obstetricia\Http\Requests\NotaEnfermeriaRequest;
+use Modules\Obstetricia\Http\Resources\NotaEnfermeriaResource;
 
 class NotaEnfermeriaController extends Controller
 {
@@ -72,7 +72,7 @@ class NotaEnfermeriaController extends Controller
             ->orderBy('FechaCierre', 'desc')
             ->first();
         if (!$notaDiag) {
-            return response()->json(['message' => 'No hay notas de enfermería previas. Puede crear una nueva nota.'], 200);
+            return response()->json(['message' => 'No hay notas de obstetricia previas. Puede crear una nueva nota.'], 200);
         }
         return response()->json($notaDiag);
     }

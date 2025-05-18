@@ -164,7 +164,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            apiResource: '/enfermeria/signos-vitales',
+            apiResource: '/obstetricia/signos-vitales',
             items: [],
             balance : null,
             detalleIngreso: [],
@@ -250,7 +250,7 @@ export default {
                 const params = {
                     service: 'getMetaBalanceHidrico',
                 }
-                const {data} = await this.form.get('/enfermeria/common', {params})
+                const {data} = await this.form.get('/obstetricia/common', {params})
                 this.meta = data
             } catch (error) {
                 console.error(error.message)
@@ -267,7 +267,7 @@ export default {
                 const params = {
                     IdBalanceHidrico: this.balance.IdBalanceHidrico,
                 }
-                const {data} = await this.form.get('/enfermeria/bHDetalle', {params})
+                const {data} = await this.form.get('/obstetricia/bHDetalle', {params})
                 this.detalleIngreso = data.Ingreso
                 this.detalleEgreso  = data.Egreso
 
@@ -294,7 +294,7 @@ export default {
                 this.form.clear()
 
                 if (this.action == 'delete') {
-                    const {data} = await this.form.delete(`/enfermeria/bHidrico/${this.balance.IdBalanceHidrico}`)
+                    const {data} = await this.form.delete(`/obstetricia/bHidrico/${this.balance.IdBalanceHidrico}`)
                     this.$toast("info", "Balance eliminado");
                     this.$emit("submited", {
                         action: this.action,
@@ -317,7 +317,7 @@ export default {
             try {
                 this.saving = true
                 this.form.IdAtencion = this.IdAtencion
-                const { data } = await this.form.post("/enfermeria/bHidrico")
+                const { data } = await this.form.post("/obstetricia/bHidrico")
                 this.balance = data.data
                 this.form.Sc = data.data.Sc//?.toFixed(2)
 
@@ -354,7 +354,7 @@ export default {
             try {
                 this.saving = true
                 this.form.IdBalanceHidrico = this.balance.IdBalanceHidrico
-                const { data } = await this.form.post(`/enfermeria/bHidrico/${this.balance.IdBalanceHidrico}/cerrar`,)
+                const { data } = await this.form.post(`/obstetricia/bHidrico/${this.balance.IdBalanceHidrico}/cerrar`,)
                 this.balance = data.data
                 this.$emit("submited", {
                     action: 'edit',

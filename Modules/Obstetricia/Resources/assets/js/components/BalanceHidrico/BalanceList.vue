@@ -103,7 +103,7 @@ export default {
             icon: 'mdi-scale-balance',
             title: 'Balance Hídrico',
             loading: false,
-            apiResource: `/enfermeria/bHidrico`,
+            apiResource: `/obstetricia/bHidrico`,
 
             headers: [
                 { text: 'ID', value: 'IdBalanceHidrico', align: 'center' },
@@ -194,7 +194,7 @@ export default {
         async abrirBalance(item){
             try {
                 this.saving = true
-                const { data } = await axios.post(`/enfermeria/bHidrico/${item.IdBalanceHidrico}/abrir`,)
+                const { data } = await axios.post(`/obstetricia/bHidrico/${item.IdBalanceHidrico}/abrir`,)
                 this.updateItem({
                     action: 'edit',
                     item: data.data,

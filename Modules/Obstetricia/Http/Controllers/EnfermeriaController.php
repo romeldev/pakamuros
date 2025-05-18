@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Controllers;
+namespace Modules\Obstetricia\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Estancia;
@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 
 
 use Barryvdh\Snappy\Facades\SnappyPdf;
-use Modules\Enfermeria\Models\HojaGrafica;
+use Modules\Obstetricia\Models\HojaGrafica;
 
 class EnfermeriaController extends Controller
 {
@@ -34,7 +34,7 @@ class EnfermeriaController extends Controller
         {
             $datasets = HojaGrafica::buildDatasets($datosPorHoja['SignosVitales'], $nroHoja, $datosPorHoja['FechaInicio']);
 
-            $views[] = view('enfermeria::reports.grafica-sv.index', [
+            $views[] = view('obstetricia::reports.grafica-sv.index', [
                 'datos' => $datosPorHoja,
                 'datasets' => $datasets,
                 'atencion' => $atencion,

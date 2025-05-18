@@ -104,9 +104,9 @@ export default {
     data() {
         return {
             icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
-            title: 'NOTAS DE ENFERMERIA',
+            title: 'NOTAS DE OBSTETRICIA',
             loading: false,
-            apiResource: `/enfermeria/notas-enfermeria`,
+            apiResource: `/obstetricia/notas-enfermeria`,
             controlestadoabierto: null,
             controlestadocerrado: null,
             headers: [
@@ -164,7 +164,7 @@ export default {
             this.$emit('click:crud', {action, item, index, ingreso})
         },
         async reabrirItem(item) {
-            const response = await axios.post('/enfermeria/actualizar_notasdatossubjetivos_null/' + item.IdNota, {
+            const response = await axios.post('/obstetricia/actualizar_notasdatossubjetivos_null/' + item.IdNota, {
                 campo: 'Estado',
                 DatosObjetivos: '0',
             });
@@ -231,11 +231,11 @@ export default {
         },
         generaReporte(item) {
             console.log('pdf-->', item)
-            window.open(`/enfermeria/nota/pdf/${item.IdNota}`);
+            window.open(`/obstetricia/nota/pdf/${item.IdNota}`);
         },
         generaVistaPrevia(item) {
             console.log('pdf-->', item)
-            window.open(`/enfermeria/notaVista/pdfVistaPrevia/${item.IdNota}`);
+            window.open(`/obstetricia/notaVista/pdfVistaPrevia/${item.IdNota}`);
         },
         updateItem({ action, item, index }) {
             if (action == 'create') {

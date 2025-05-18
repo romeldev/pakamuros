@@ -208,7 +208,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            apiResource: '/enfermeria/signos-vitales',
+            apiResource: '/obstetricia/signos-vitales',
 
             form: new Form({
                 IdSignoVital: null,

@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Requests;
+namespace Modules\Obstetricia\Http\Requests;
 
 use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
-use Modules\Enfermeria\Models\BalanceHidrico;
+use Modules\Obstetricia\Models\BalanceHidrico;
 
 class BalanceHidricoRequest extends FormRequest
 {

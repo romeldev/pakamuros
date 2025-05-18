@@ -128,9 +128,10 @@ export default {
         fetchAtencion({ dispatch, commit }, IdAtencion) {
             commit('SET_ID_ATENCION', IdAtencion)
             return dispatch('fetch', {
-                url: `/enfermeria/atenciones/${IdAtencion}`,
+                url: `/obstetricia/atenciones/${IdAtencion}`,
                 method: 'GET',
             }).then( data => {
+               console.log('Datos recibidos en fetchAtencion:', data); // Aquí el console.log
                 commit('SET_ATENCION', data)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_ESTANCIAS', data.Estancias)

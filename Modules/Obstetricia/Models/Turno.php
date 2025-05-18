@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Enfermeria\Models;
+namespace Modules\Obstetricia\Models;
 
 use App\Models\ModelBase;
 use Carbon\Carbon;

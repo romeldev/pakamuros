@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Requests;
+namespace Modules\Obstetricia\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 

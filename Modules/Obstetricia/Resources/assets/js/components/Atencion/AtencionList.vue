@@ -190,7 +190,7 @@ export default {
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
-            apiResource: '/enfermeria/atenciones',
+            apiResource: '/obstetricia/atenciones',
 
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),

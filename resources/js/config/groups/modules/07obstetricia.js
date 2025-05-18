@@ -1,5 +1,5 @@
 export default {
-    icon: "img-nurse",
+    icon: "mdi-human-pregnant",
     clave: "EN",
     title: "Obstetricia",
     items: [

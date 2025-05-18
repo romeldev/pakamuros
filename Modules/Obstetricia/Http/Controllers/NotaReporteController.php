@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Controllers;
+namespace Modules\Obstetricia\Http\Controllers;
 
 use App;
 use App\User;
@@ -16,7 +16,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Estancia;
 
 use App\SIGH\Models\Common\Paciente;
-use Modules\Enfermeria\Models\NotaEnfermeria;
+use Modules\Obstetricia\Models\NotaEnfermeria;
 
 
 class NotaReporteController extends Controller
@@ -71,12 +71,12 @@ class NotaReporteController extends Controller
             ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
             ->first();
 
-        $view = view('enfermeria::reports.solicitudInsumo.nota', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'));
+        $view = view('obstetricia::reports.solicitudInsumo.nota', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'));
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
         $pdf->setOption('margin-bottom', '50mm');
-        $pdf->setOption('footer-html', view('enfermeria::reports.solicitudInsumo.notaEnfermeria', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'))->render());
+        $pdf->setOption('footer-html', view('obstetricia::reports.solicitudInsumo.notaEnfermeria', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'))->render());
         // $pdf->setOption('header-html', view('reports.common.header')->render());
         //$pdf->setOption('header-html', view('enfermeria::reports.solicitudInsumo.headerViP')->render());
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
@@ -140,7 +140,7 @@ class NotaReporteController extends Controller
             ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
             ->first();
 
-        $view = view('enfermeria::reports.solicitudInsumo.vistaPrevia', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'));
+        $view = view('obstetricia::reports.solicitudInsumo.vistaPrevia', compact('notaenfermeria', 'atencion', 'sexopaciente', 'atencionEstancia', 'ups', 'servicios', 'tiposeguro', 'numeroseguro'));
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '10mm');

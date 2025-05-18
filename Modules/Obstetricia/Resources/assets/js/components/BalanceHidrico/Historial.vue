@@ -74,7 +74,7 @@ export default {
 
         async deleteRegistro(item){
             try {
-                const {data} = await axios.delete(`/enfermeria/bHDetalle/${item.IdBhDetalle}`)
+                const {data} = await axios.delete(`/obstetricia/bHDetalle/${item.IdBhDetalle}`)
                 this.$emit('update:detalle', data.data, item.Tipo)
                 this.dialog = false
                 this.$toast('success', 'Registro eliminado')

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <h1 class="header">NOTAS DE ENFERMERÍA</h1>
+    <h1 class="header">NOTAS DE OBSTETRICIA</h1>
     <style scoped>
         table {
             width: 100%;
@@ -294,7 +294,7 @@
         <th class="items-desc" ></th>
         <th class="items-desc" ></th>
         <th class="items-desc" colspan="4" >A (ANÁLISIS - DIAGNÓSTICOS DE
-            ENFERMERÍA)</th>
+            OBSTETRICIA)</th>
     </tr>
 
     @foreach ($notaenfermeria->notasDiagnosticos as $item)

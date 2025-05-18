@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\Enfermeria\Http\Requests;
+namespace Modules\Obstetricia\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Modules\Enfermeria\Models\BalanceHidricoParametro;
+use Modules\Obstetricia\Models\BalanceHidricoParametro;
 
 class Egreso24Request extends FormRequest
 {

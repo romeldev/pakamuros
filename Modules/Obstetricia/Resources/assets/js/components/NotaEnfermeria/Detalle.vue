@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="950" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="1000" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
@@ -14,13 +14,13 @@
 
                 <ul class="nav nav-tabs">
                     <li class="nav-item">
-                        <a class="nav-link active" data-toggle="tab" href="#tab1">S (Subjetivo)</a>
+                        <a class="nav-link active" data-toggle="tab" href="#tab1">A (Anamnesis)</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#tab2">O (Objetivo)</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" data-toggle="tab" href="#tab3">A (Análisis)</a>
+                        <a class="nav-link" data-toggle="tab" href="#tab3">I.D (Impresión Diagnóstica)</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#tab4">P (Plan)</a>
@@ -34,7 +34,8 @@
                 </ul>
                 <div class="tab-content">
                     <div id="tab1" class="tab-pane fade show active">
-                        <v-card class="pa-3">
+                        <Anamnesis :form="form" class="ma-2"/>
+                        <!-- <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
                             <span class="font-weight-bold">S (Datos Subjetivos)</span>
                             <v-card-text>
@@ -55,11 +56,12 @@
                                     </div>
                                 </div>
                             </template>
-                        </v-card>
+                        </v-card> -->
                     </div>
 
                     <div id="tab2" class="tab-pane fade">
-                        <v-card class="pa-3">
+                        <Objetivos :form="form" class="ma-2"/>
+                        <!-- <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
                             <span class="font-weight-bold">O (Datos Objetivos)</span>
                             <v-card-text>
@@ -76,13 +78,13 @@
                                 <v-btn class="flash" color="primary"
                                     @click="addRegSanitario('objetivos')">Guardar</v-btn>
                             </div>
-                        </v-card>
+                        </v-card> -->
                     </div>
 
                     <div id="tab3" class="tab-pane fade">
                         <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
-                            <span class="font-weight-bold">A (ANÁLISIS - DIAGNOSTICOS DE ENFERMERIA)</span>
+                            <span class="font-weight-bold">A (ANÁLISIS - DIAGNOSTICOS DE OBSTETRICIA)</span>
                             <v-card-text>
                                 <div>
                                     <v-row class="mb-2 " align="center">
@@ -296,11 +298,11 @@
                                 <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
                                     :disabled="loadingForm">
                                     <v-icon left>fa-lock</v-icon>
-                                    CERRAR NOTA DE ENFERMERIA</v-btn>
-                                <v-btn color="orange lighten-1" @click="cerrarnotaenfermeria()" v-if="action == 'edit'"
+                                    CERRAR NOTA DE OBSTETRICIA</v-btn>
+                                <v-btn color="orange lighten-1" @click="cerrarnotaobstetricia()" v-if="action == 'edit'"
                                     :loading="saving" :disabled="loadingForm">
                                     <v-icon left>fa-lock</v-icon>
-                                    CERRAR NOTA DE ENFERMERIA</v-btn>
+                                    CERRAR NOTA DE OBSTETRICIA</v-btn>
                                 <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
                                     :disabled="loadingForm">Eliminar</v-btn>
                             </v-card-actions>
@@ -315,17 +317,26 @@
 
 import { mapState } from 'vuex'
 import moment from "moment";
+import Anamnesis from './Anamnesis.vue'
+import Objetivos from './Objetivos.vue'
+
 
 export default {
+    components: {
+
+        Anamnesis,
+        Objetivos
+ 
+    },
     data() {
         return {
             icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
-            title: 'APERTURA - NOTA DE ENFERMERIA',
+            title: 'APERTURA - NOTA DE OBSTETRICIA',
             dialog: false,
             saving: false,
             loading: false,
             loadingMeta: false,
-            apiResource: '/enfermeria/notas-enfermeria',
+            apiResource: '/obstetricia/notas-obstetricia',
             currentAction: '',
             currentItem: null,
             currentIndex: null,
@@ -419,13 +430,13 @@ export default {
 
         async obtenerNotaEnfermeria(idAtencion) {
             try {
-                const response = await axios.get(`/enfermeria/fechaapertura/${idAtencion}`);
+                const response = await axios.get(`/obstetricia/fechaapertura/${idAtencion}`);
                 console.log("Respuesta completa:", response);
                 console.log("Datos:", response.data);
                 this.form.FechaApertura = response.data.FechaApertura;
                 this.form.HoraApertura = response.data.HoraApertura;
             } catch (error) {
-                console.error("Hubo un error al obtener la nota de enfermería:", error);
+                console.error("Hubo un error al obtener la nota de obstetricia:", error);
             }
         },
         getTodayDate() {
@@ -545,7 +556,7 @@ export default {
         async validofechaInter() {
             try {
                 const idNota = this.form.IdNota; // ID necesario para la solicitud
-                const fechaAperturaResponse = await axios.get(`/enfermeria/fechaapertura/${idNota}`);
+                const fechaAperturaResponse = await axios.get(`/obstetricia/fechaapertura/${idNota}`);
                 const fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment(fechaAperturaResponse.data.FechaApertura): null;
                 console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
                 console.log("Fecha de ingreso:", fechaIngreso.format("YYYY-MM-DD"));
@@ -571,7 +582,7 @@ export default {
         async validofechaEvolu() {
             try {
                 const idNota = this.form.IdNota; // ID necesario para la solicitud
-                const fechaAperturaResponse = await axios.get(`/enfermeria/fechaapertura/${idNota}`);
+                const fechaAperturaResponse = await axios.get(`/obstetricia/fechaapertura/${idNota}`);
                 const fechaApertura = fechaAperturaResponse.data.FechaApertura ? moment(fechaAperturaResponse.data.FechaApertura): null;
                 console.log("Fecha de apertura obtenida:", fechaApertura ? fechaApertura.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
                 console.log("Fecha de ingreso:", fechaIngreso.format("YYYY-MM-DD"));
@@ -598,7 +609,7 @@ export default {
         async validarhora() {
             try {
                 const idAtencion = this.form.IdNota;
-                const response = await axios.get(`/enfermeria/fechaapertura/${idAtencion}`);
+                const response = await axios.get(`/obstetricia/fechaapertura/${idAtencion}`);
                 let fechaApertura = response.data.FechaApertura ? moment(response.data.FechaApertura) : null;
                 let fechaIngreso = moment(`${this.form.FechaRegistroInter} ${this.form.horaintervencion}`, "YYYY-MM-DD HH:mm");
                 let fechaActual = moment();
@@ -629,7 +640,7 @@ export default {
         async validarhoraEvolucion() {
             try {
                 const idAtencion = this.form.IdNota;
-                const response = await axios.get(`/enfermeria/fechaapertura/${idAtencion}`);
+                const response = await axios.get(`/obstetricia/fechaapertura/${idAtencion}`);
                 let fechaApertura = response.data.FechaApertura ? moment(response.data.FechaApertura) : null;
                 let fechaIngreso = moment(`${this.form.FechaRegistroEvol} ${this.form.horaevaluacion}`, "YYYY-MM-DD HH:mm");
                 let fechaActual = moment();
@@ -696,13 +707,13 @@ export default {
             this.form.reset();
             this.getData();
         },
-        async cerrarnotaenfermeria() {
+        async cerrarnotaobstetricia() {
             console.log('Holacerrar')
             console.log('DescripcionEvol:', this.form);
-            if (!this.form.DatosSubjetivos) {
-                this.$toast('error', 'Registrar Datos Subjetivos');
-                return;
-            }
+            // if (!this.form.DatosSubjetivos) {
+            //     this.$toast('error', 'Registrar Datos Subjetivos');
+            //     return;
+            // }
             this.$emit('click:crud', {
                 action: 'cerrarnota',
                 item: this.currentItem,
@@ -802,7 +813,7 @@ export default {
                     idnotaintervencion: item.idnotaintervencion
 
                 };
-                await axios.post(`/enfermeria/saveupdateEnfNotasIntervenciones`, data)
+                await axios.post(`/obstetricia/saveupdateEnfNotasIntervenciones`, data)
                     .then(response => {
                         console.log('responseresponseresponseeditar===>', response);
                         if (response.data.msms == 'success') {
@@ -829,7 +840,7 @@ export default {
                     descripcion: item.descripcion,
                     idnotaplan: item.idnotaplan
                 };
-                await axios.post(`/enfermeria/saveupdateEnfNotasPlanes`, data)
+                await axios.post(`/obstetricia/saveupdateEnfNotasPlanes`, data)
                     .then(response => {
                         console.log('responseresponseresponse===>', response);
                         if (response.data.msms == 'success') {
@@ -854,7 +865,7 @@ export default {
                     descripcion: item.descripcion,
                     idnotadiagnostico: item.idnotadiagnostico
                 };
-                await axios.post(`/enfermeria/saveupdateEnfNotasDiagnosti`, data)
+                await axios.post(`/obstetricia/saveupdateEnfNotasDiagnosti`, data)
                     .then(response => {
                         console.log('responseresponseresponse===>', response);
                         if (response.data.msms === 'success') {
@@ -888,7 +899,7 @@ export default {
             };
             console.log('Data to be sent:', data);
             try {
-                let response = await axios.post(`/enfermeria/destroyAnalisis`, data);
+                let response = await axios.post(`/obstetricia/destroyAnalisis`, data);
                 console.log('Response from server:', response);
                 let rpta = response.data;
                 this.$toast('success', 'Datos Eliminados Correctamente!')
@@ -912,7 +923,7 @@ export default {
             };
             console.log('Data to be sent:', data);
             try {
-                let response = await axios.post(`/enfermeria/destroyPlan`, data);
+                let response = await axios.post(`/obstetricia/destroyPlan`, data);
                 console.log('Response from server:', response);
                 let rpta = response.data;
                 this.$toast('success', 'Datos Eliminados Correctamente!')
@@ -935,7 +946,7 @@ export default {
             };
             console.log('Data to be sent:', data);
             try {
-                let response = await axios.post(`/enfermeria/destroyIntervencion`, data);
+                let response = await axios.post(`/obstetricia/destroyIntervencion`, data);
                 console.log('Response from server:', response);
                 let rpta = response.data;
                 this.$toast('success', 'Datos Eliminados Correctamente!')
@@ -967,7 +978,7 @@ export default {
             };
             console.log('Data to be sent:', data);
             try {
-                let response = await axios.post(`/enfermeria/destroyEvalucion`, data);
+                let response = await axios.post(`/obstetricia/destroyEvalucion`, data);
                 console.log('Response from server:', response);
                 let rpta = response.data;
                 this.$toast('success', 'Datos Eliminados Correctamente!')
@@ -993,7 +1004,7 @@ export default {
                     hora: item.hora,
                     idnotaevalucion: item.idnotaevalucion
                 };
-                await axios.post(`/enfermeria/saveupdateEnfNotasEvaluaciones`, data)
+                await axios.post(`/obstetricia/saveupdateEnfNotasEvaluaciones`, data)
                     .then(response => {
                         console.log('responseresponseresponse===>', response);
                         if (response.data.msms == 'success') {
@@ -1031,7 +1042,7 @@ export default {
                     'hora': hora,
                     'idnotaevaluacionn': ''
                 };
-                axios.post(`/enfermeria/saveupdateEnfNotasEvaluacion`, data)
+                axios.post(`/obstetricia/saveupdateEnfNotasEvaluacion`, data)
                     .then(response => {
                         console.log('responseresponseresponse===>', response);
                         if (response.data.msms == 'success') {
@@ -1064,7 +1075,7 @@ export default {
                     'hora': hora,
                     'idnotaintervencionn': ''
                 };
-                axios.post(`/enfermeria/saveupdateEnfNotasIntervencion`, data)
+                axios.post(`/obstetricia/saveupdateEnfNotasIntervencion`, data)
                     .then(response => {
                         console.log('responseresponseresponse===>', response);
                         if (response.data.msms == 'success') {
@@ -1093,7 +1104,7 @@ export default {
                     'detalle': detalle,
                     'idnotaplann': ''
                 };
-                axios.post(`/enfermeria/saveupdateEnfNotasPlan`, data)
+                axios.post(`/obstetricia/saveupdateEnfNotasPlan`, data)
                     .then(response => {
                         console.log('responseresponseresponse===>', response);
                         if (response.data.msms == 'success') {
@@ -1122,7 +1133,7 @@ export default {
                     ididnotadiagnostico: ididnotadiagnostico
                 };
                 try {
-                    let response = await axios.post(`/enfermeria/saveupdateEnfNotasDiagnosticos`, data);
+                    let response = await axios.post(`/obstetricia/saveupdateEnfNotasDiagnosticos`, data);
                     console.log('Respuesta del servidor:', response);
                     if (response.data.msms === 'success') {
                         this.DescricionDiagList.push({
@@ -1148,7 +1159,7 @@ export default {
             let campo = 'DatosSubjetivos';
             console.log('datossubjetivos', txtDatosSubjetivos)
             try {
-                let response = await axios.post(`/enfermeria/actualizar_notas_null/${idnota}`,
+                let response = await axios.post(`/obstetricia/actualizar_notas_null/${idnota}`,
                     {
                         DatosSubjetivos: txtDatosSubjetivos,
                         campo: campo
@@ -1167,7 +1178,7 @@ export default {
             let idnota = this.form.IdNota;
             let campo = 'DatosObjetivos';
             try {
-                let response = await axios.post(`/enfermeria/actualizar_notasdatossubjetivos_null/${idnota}`,
+                let response = await axios.post(`/obstetricia/actualizar_notasdatossubjetivos_null/${idnota}`,
                     {
                         DatosObjetivos: txtDatosObjetivos,
                         campo: campo
@@ -1436,7 +1447,7 @@ export default {
 
 /* Estilo base para todas las pestañas */
 .nav-tabs .nav-item .nav-link {
-    background-color: #19c3d5;
+    background-color: #9E1B32;
     /* Color rosa bebé */
     color: #ffffff;
     /* Color blanco para el texto */
