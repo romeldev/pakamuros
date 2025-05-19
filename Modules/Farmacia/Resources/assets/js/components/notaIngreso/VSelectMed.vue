@@ -20,6 +20,17 @@
   >
     <template #append>
       <v-btn
+        v-if="isNull(value)"
+        icon
+        dark
+        color="primary"
+        :disabled="readonly"
+        tabindex="-1"
+      >
+        <v-icon>mdi-cloud-search-outline</v-icon>
+      </v-btn>
+      <v-btn
+        v-else
         icon
         dark
         color="error"
