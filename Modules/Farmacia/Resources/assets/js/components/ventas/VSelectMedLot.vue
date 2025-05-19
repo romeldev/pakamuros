@@ -55,38 +55,27 @@
           <template>
             <v-list-item-title>
               <span>{{ `${item.Codigo} | ${item.Nombre}` }}</span>
-              <v-chip
-                label
-                outlined
-                :color="item.StockGeneral > 0 ? 'success' : 'error'"
-                small
-              >
-                STK.GEN: {{ item.StockGeneral }}
-              </v-chip>
-              <v-chip
-                label
-                outlined
-                :color="item.SaldoFarm > 0 ? 'success' : 'error'"
-                small
-              >
-                STK.FARM: {{ item.SaldoFarm }}
-              </v-chip>
+              <span
+                :class="item.StockGeneral > 0 ? 'text-success' : 'text-error'"
+                ><b>STK.GEN: </b>{{ item.StockGeneral }}
+              </span>
+              |
+              <span :class="item.SaldoFarm > 0 ? 'text-success' : 'text-error'"
+                ><b>STK.FARM: </b>{{ item.SaldoFarm }}
+              </span>
             </v-list-item-title>
             <v-list-item-subtitle
               v-for="(row, idx) in item._SaldosFarm"
               :key="idx"
             >
-              <span><b>Lote: </b>{{ row.Lote }}</span>
-              <span><b>R.S: </b>{{ row.RegistroSanitario }}</span>
+              <span :class="row.Cantidad > 0 ? 'text-success' : 'text-error'"
+                ><b>STK.FARM: </b>{{ row.Cantidad }}
+              </span>
+              |
+              <span>S/.{{ row.Precio }}</span> |
+              <span><b>Lote: </b>{{ row.Lote }}</span> |
+              <span><b>R.S: </b>{{ row.RegistroSanitario }}</span> |
               <span><b>F.V: </b>{{ row.FechaVencimiento }}</span>
-              <v-chip
-                label
-                :color="row.Cantidad > 0 ? 'success' : 'error'"
-                small
-              >
-                STK.FARM: {{ row.Cantidad }}
-              </v-chip>
-              <v-chip label small> S/.{{ row.Precio }} </v-chip>
             </v-list-item-subtitle>
           </template>
           <div v-if="item == lastItem">

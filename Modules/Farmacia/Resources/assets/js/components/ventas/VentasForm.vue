@@ -462,7 +462,7 @@
             </v-card-text>
           </v-card>
         </v-col>
-        <v-col cols="12">
+        <v-col cols="12" v-if="showFarmBtn">
           <v-row dense>
             <v-col cols="12" md="2">
               <v-text-field
@@ -488,7 +488,7 @@
                 :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                 :cantidad="form.CantRequerida"
                 :readonly="readonly || !showFarmBtn"
-                @click:item="handleDetail($event)"
+                @click:item="handleDetailLote($event)"
                 @click:clear="clearDetail()"
                 title="Farmacia"
               />
@@ -845,9 +845,7 @@ export default {
         { text: "", value: "actions", sortable: false, width: "3rem" },
       ];
       if (this.isCreate || !this.form.Despachado) {
-        return items.filter(
-          (x) => !["Lote", "FechaVencimiento", "TipoSalida"].includes(x.value)
-        );
+        return items.filter((x) => !["TipoSalida"].includes(x.value));
       }
       return items;
     },
@@ -1026,6 +1024,16 @@ export default {
       item.SaldoGen = item.StockGeneral;
       Object.assign(this.form.Detalles[idx], item);
       this.$refs[`cantRef${idx}`].focus();
+    },
+    handleDetailLote(item, idx) {
+      let cantReq = this.form.CantRequerida;
+      item.SaldoGen = item.StockGeneral;
+      console.log(item._SaldosFarm);
+      for (const idx in item._SaldosFarm) {
+        let row = item._SaldosFarm[idx];
+      }
+      //   Object.assign(this.form.Detalles[idx], item);
+      //   this.$refs[`cantRef${idx}`].focus();
     },
     clearDetail(idx) {
       let temp = {
