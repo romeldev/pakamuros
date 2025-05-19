@@ -4,36 +4,54 @@ import { VAutocomplete } from 'vuetify/lib';
 const MyAutocomplete = VAutocomplete.extend({
     name: 'MyAutocomplete',
 
-    watch: {
-        isMenuActive(val) {
-            if (val || !this.hasSlot) return;
-            // this.lazySearch = null;
+    props: {
+        canClear: {
+            type: Boolean,
+            default: false
         },
-        lazySearch(val, oldVal) {
-            if (val == null && oldVal != null) {
-                this.$nextTick(() => {
-                    this.lazySearch = oldVal;
-                });
+    },
+
+    watch: {
+        isMenuActive: {
+            immediate: true,
+            handler(val) {
+                this.lockValue = !val;
+                if (val || !this.hasSlot) return;
+            }
+        },
+        lazySearch: {
+            inmediate: true,
+            handler(val, oldVal) {
+                if ((val == null && !this.canClear) && oldVal != null) {
+                    this.$nextTick(() => {
+                        this.lazySearch = oldVal;
+                    });
+                }
             }
         },
     },
 
     methods: {
-        setSearch() {
-            this.$nextTick(() => {
-                if (!this.multiple || !this.internalSearch || !this.isMenuActive) {
-                    // this.internalSearch = !this.selectedItems.length || this.multiple || this.hasSlot ? null : this.getText(this.selectedItem);
-                }
-            });
-        },
+        clearSearch() {
+            this.lazySearch = null;
+        }
+        // setSearch() {
+        //     this.$nextTick(() => {
+        //         if (!this.multiple || !this.internalSearch || !this.isMenuActive) {
+        //             console.log('setSearch', this.internalSearch);
+        //             // this.internalSearch = !this.selectedItems.length || this.multiple || this.hasSlot ? null : this.getText(this.selectedItem);
+        //         }
+        //     });
+        // },
 
-        updateSelf() {
-            if (!this.searchIsDirty && !this.internalValue) return;
+        // updateSelf() {
+        //     if (!this.searchIsDirty && !this.internalValue) return;
 
-            if (!this.multiple && !this.valueComparator(this.internalSearch, this.getValue(this.internalValue))) {
-                // this.setSearch();
-            }
-        },
+        //     if (!this.multiple && !this.valueComparator(this.internalSearch, this.getValue(this.internalValue))) {
+        //         console.log('updateSelf', this.internalSearch);
+        //         // this.setSearch();
+        //     }
+        // },
     }
 });
 

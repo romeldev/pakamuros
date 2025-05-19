@@ -1,11 +1,9 @@
 <template>
     <div class="text-center">
-        <v-menu v-model="menu" offset-y :top="top" :close-on-content-click="false" :close-on-press-espace="true"
-            ref="menu">
+        <v-menu v-model="menu" offset-y top :close-on-content-click="false" :close-on-press-espace="true" ref="menu">
             <template v-slot:activator="{ on, attrs }">
-                <v-text-field v-model="valueCmp" hide-details="auto" dense focused ref="prodRef"
-                    placeholder="CODIGO|MEDICAMENTO" outlined :background-color="true ? '' : 'error lighten-4'"
-                    :readonly="readonly" v-bind="attrs">
+                <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
+                    :background-color="true ? '' : 'error lighten-4'" :readonly="readonly" v-bind="attrs">
                     <template #append>
                         <v-btn icon dark color="error" @click="clickClear()" :disabled="readonly">
                             <v-icon>mdi-close</v-icon>
@@ -22,7 +20,7 @@
                         <v-spacer></v-spacer>
                         <v-col cols="1"><strong>STOCK</strong><br><strong>FARM</strong></v-col>
                         <v-col cols="1"><strong>STOCK</strong><br><strong>GEN.</strong></v-col>
-                        <v-col cols="1"><strong>PRECIO</strong><br><strong>DISTRI.</strong></v-col>
+                        <v-col cols="1"><strong>PRECIO</strong></v-col>
                     </v-row>
                     <!-- </v-btn> -->
                 </v-list-item>
@@ -31,7 +29,7 @@
                         :aria-selected="idx == selectedItem">
                         <v-row no-gutters align="center" dense @click="clickItem(item, idx)">
                             <v-col cols="1">{{ item.Codigo }}</v-col>
-                            <v-col cols="8">{{ item.Descripcion }}</v-col>
+                            <v-col cols="8">{{ item.Nombre }}</v-col>
                             <v-spacer></v-spacer>
                             <v-col cols="1">
                                 <v-chip label class="mr-1" :color="item.SaldoFarm > 0 ? 'success' : 'error'" small>
@@ -43,7 +41,7 @@
                                     {{ item.StockGeneral }}
                                 </v-chip>
                             </v-col>
-                            <v-col cols="1"> S/.{{ item.PrecioDistribucion }}</v-col>
+                            <v-col cols="1"> S/.{{ item.Precio }}</v-col>
                         </v-row>
                     </v-list-item>
                 </v-list-item-group>
@@ -60,13 +58,16 @@
 export default {
     model: { prop: "value", event: "input" },
     props: {
-        tipoPrecioNiNs: { default: null },
+        TienePaquetes: { type: Boolean },
+        IdPuntoCarga: { type: Number, default: null },
+        IdTipoFinanciamiento: { type: Number },
+        IdFarmacia: { type: Number },
         title: { type: String, default: 'Producto' },
+        hideStockZero: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
         value: { type: String, default: null },
         search: { type: Boolean, default: false },
         top: { type: Boolean, default: false },
-        IdFarmacia: { type: Number },
     },
 
     data: () => ({
@@ -80,6 +81,13 @@ export default {
             last_page: 1,
         }),
         items: [],
+        productoHeaders: [
+            { value: 'Codigo', text: 'Codigo' },
+            { value: 'Nombre', text: 'Descripcion' },
+            { value: 'SaldoFarm', text: 'Stock Farm', align: 'right' },
+            { value: 'StockGeneral', text: 'Stock General', align: 'right' },
+            { value: 'Precio', text: 'Precio', align: 'right' },
+        ],
         searchTimeout: null,
     }),
 
@@ -178,8 +186,10 @@ export default {
         getParameters() {
             return {
                 ...this.form.data(),
-                service: "medicamentosNiFarm",
-                tipoPrecioNiNs: this.hideStockZero,
+                service: "catalogoMedicamentos",
+                IdPuntoCarga: this.IdPuntoCarga,
+                IdTipoFinanciamiento: this.IdTipoFinanciamiento,
+                hideStockZero: this.hideStockZero,
                 IdFarmacia: this.IdFarmacia,
             };
         },
