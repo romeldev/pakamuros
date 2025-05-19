@@ -463,6 +463,39 @@
           </v-card>
         </v-col>
         <v-col cols="12">
+          <v-row dense>
+            <v-col cols="12" md="2">
+              <v-text-field
+                dense
+                ref="cantRef"
+                v-mask="'############'"
+                hide-details="auto"
+                class="rm-inputline"
+                append-icon=""
+                :background-color="detailsCantColor"
+                v-model="form.CantRequerida"
+                :readonly="readonly"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="12" md="10">
+              <VSelectMedLot
+                v-model="item.Nombre"
+                ref="prodRef"
+                :IdFarmacia="form.IdAlmacen"
+                :IdPuntoCarga="5"
+                :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                :cantidad="form.CantRequerida"
+                :readonly="readonly || !showFarmBtn"
+                @click:item="handleDetail($event, index)"
+                @click:clear="clearDetail(index)"
+                title="Farmacia"
+                :search="isNull(item.IdProducto)"
+              />
+            </v-col>
+          </v-row>
+        </v-col>
+        <v-col cols="12">
           <CSlimDataTable
             :items="form.Detalles"
             :respHeaders="respHeaders"
@@ -473,14 +506,15 @@
               {{ index + 1 }}
             </template>
             <template #Nombre="{ item, index }">
-              <template v-if="isNull(form.MovNumero)">
-                <VSelectMed
+              <!-- <template v-if="isNull(form.MovNumero)">
+                <VSelectMedLot
                   v-model="item.Nombre"
                   :ref="`prodRef${index}`"
                   :IdFarmacia="form.IdAlmacen"
                   top
                   :IdPuntoCarga="5"
                   :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                  :cantidad="item.Cantidad"
                   :readonly="readonly || !showFarmBtn"
                   @click:item="handleDetail($event, index)"
                   @click:clear="clearDetail(index)"
@@ -489,7 +523,8 @@
                   :search="isNull(item.IdProducto)"
                 />
               </template>
-              <span v-else>{{ item.Nombre }}</span>
+              <span v-else>{{ item.Nombre }}</span> -->
+              <span>{{ item.Nombre }}</span>
               <ErrorsMsg :errors="detailError(item.idx_xyz)" />
             </template>
             <template #FechaVencimiento="{ item }">
@@ -608,18 +643,16 @@ import BuscadorServMed from "./BuscadorMed.vue";
 import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
-import VSelectMed from "./VSelectMed.vue";
+import VSelectMedLot from "./VSelectMedLot.vue";
 import StockWarning from "./StockWarning.vue";
 import PrescripcionHistoryFloating from "../../../../../../Emergencia/Resources/assets/js/components/Prescripcion/PrescripcionHistoryFloating.vue";
 import RecetaHistoryFloating from "../../../../../../Common/Resources/assets/js/components/RecetaFarm/RecetaHistoryFloating.vue";
-import { isNull } from "lodash";
-
 export default {
   components: {
     BuscadorServMed,
     BuscarDiagnostico,
     ModalPreventaInfo,
-    VSelectMed,
+    VSelectMedLot,
     StockWarning,
     PrescripcionHistoryFloating,
     RecetaHistoryFloating,
@@ -669,6 +702,7 @@ export default {
       IdMotivoAnulacion: null,
       Observaciones: null,
       /*DETALLES*/
+      CantRequerida: 0,
       Detalles: [],
       Total: 0,
 
@@ -792,6 +826,7 @@ export default {
           sortable: false,
           width: "5rem",
         },
+        { text: "Cant.", value: "Cantidad", sortable: false, width: "5rem" },
         {
           text: "SaldoFarm",
           value: "SaldoFarm",
@@ -799,7 +834,6 @@ export default {
           width: "5rem",
         },
         { text: "SaldoGen", value: "SaldoGen", sortable: false, width: "5rem" },
-        { text: "Cant.", value: "Cantidad", sortable: false, width: "5rem" },
         {
           text: "PrecioVenta",
           value: "Precio",
