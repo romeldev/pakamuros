@@ -523,7 +523,7 @@ export default {
 .zone-vena-pulmonar-izquierda:hover,
 .zone-vena-pulmonar-izquierda.active {
   fill: rgba(140, 100, 20, 0.5);
-  stroke: #ffffff;
+  stroke: #000000;
 }
 .zone-vena-cava-superior:hover,
 .zone-vena-cava-superior.active {

@@ -195,7 +195,7 @@ class EcocardiogramaController extends Controller
         $pdf->setOption('margin-top', '30mm');
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
-        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('margin-bottom', '20mm');
         $pdf->setOption('footer-left', $ecocardiograma->atencionEco->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);

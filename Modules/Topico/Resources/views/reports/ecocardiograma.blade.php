@@ -12,6 +12,22 @@
     {{-- {{ !! cssInLine('css/oficio.css') !! }} --}}
     <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
     {{-- {!! cssInLine('css/oficio.css') !!} --}}
+    <style>
+        .celda-diagonal {
+            position: relative;
+            border: 1px solid black;
+        }
+        .celda-diagonal::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom left, transparent 49.5%, black 49.5%, black 50.5%, transparent 50.5%);
+            pointer-events: none;
+        }
+    </style>
 </head>
 <body>
     @php
@@ -72,18 +88,18 @@
     <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
         <!-- Cabecera -->
         <tr>
-            <td colspan="2" height="20px" style="text-align: center; vertical-align: middle; border: 1px solid black;">
-                <h4>MEDICIONES</h4>
+            <td colspan="2" height="20px" style="font-size: 16px; text-align: center; vertical-align: middle; border: 1px solid black;">
+                <strong>MEDICIONES</strong>
             </td>
-            <td colspan="1" width="16%" style="position: relative; height: 60px; border: 1px solid black;">
+            <td colspan="1" width="16%" style="position: relative; height: 40px; border: 1px solid black;">
                 <!-- Línea diagonal: de superior derecha a inferior izquierda -->
-                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
-                    <svg width="100%" height="102%">
-                        <!-- x1="100%" y1="0" => arriba a la derecha -->
-                        <!-- x2="0" y2="100%" => abajo a la izquierda -->
-                        <line x1="0" y1="0" x2="100%" y2="100%" stroke="black" stroke-width="1" />
-                    </svg>
-                </div>
+                <svg 
+                    width="100%" 
+                    height="100%" 
+                    style="position: absolute; top: 0; left: 0; pointer-events: none;"
+                >
+                    <line x1="0" y1="0" x2="100%" y2="100%" stroke="black" stroke-width="1"/>
+                </svg>
 
                 <!-- Texto superior derecho -->
                 <div style="position: absolute; top: 2px; right: 4px; font-size: 12px;">
@@ -450,47 +466,6 @@
                             </div>
                         </td>
                     </tr>
-
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Venas Pulmonares</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Venas Sistémicas</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Séptum Interarterial</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Séptum Interventricular</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
-                            </div>
-                        </td>
-                    </tr>
                     <tr>
                         <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
                             <strong>&nbsp;Comunicación Ao-Pulmonar</strong> 
@@ -498,86 +473,6 @@
                         <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
                             <div style="margin-left: 4px;">
                                 {{ $ecocardiograma->ComunicacionAO }}
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Válvula Tricúspide</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Válvula Pulmonar</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Válvula Mitral</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Válvula Aórtica</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Aurícula Derecha</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Ventrículo Derecho</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Aurícula Izquierda</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Ventrículo Izquierdo</strong> 
-                        </td>
-                        <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <div style="margin-left: 4px;">
-                                <strong></strong> 
                             </div>
                         </td>
                     </tr>
@@ -591,16 +486,19 @@
                             </div>
                         </td>
                     </tr>
+
+                    @foreach($ecocardiograma->partesCorazon as $parte)
                     <tr>
                         <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
-                            <strong>&nbsp;Pericardio</strong> 
+                            <strong>&nbsp;{{ $parte->Nombre }}</strong>
                         </td>
                         <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
                             <div style="margin-left: 4px;">
-                                <strong></strong> 
+                                {{ $parte->Comentario ?? 'N/A' }}
                             </div>
                         </td>
                     </tr>
+                    @endforeach
                 </table>
             </td>
             <!-- Celda para la Tabla 2 -->
@@ -616,5 +514,19 @@
         </tr>
     </table>
     <br>
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <td colspan="2" height="25px" style="text-align: center; vertical-align: middle; border: 1px solid black;">
+                <strong>CONCLUSIONES</strong> 
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
+                <div style="margin-left: 4px;">
+                    {{ $ecocardiograma->Conclusiones ?? 'N/A' }}
+                </div>
+            </td>
+        </tr>
+    </table>
 </body>
 </html>
