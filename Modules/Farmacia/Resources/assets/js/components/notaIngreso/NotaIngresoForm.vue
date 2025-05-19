@@ -462,7 +462,7 @@
             :tipoPrecioNiNs="form.TipoPrecioNiNs"
           />
         </v-col> -->
-        <v-col class="text-left" v-if="showFarmBtn">
+        <v-col cols="12" class="text-left" v-if="showFarmBtn">
           <VSelectMed
             v-model="searchMed.Search"
             ref="`VSelectMed"
@@ -657,6 +657,7 @@ import VentaDetallesPorCuenta from "./VentaDetallesPorCuenta.vue";
 export default {
   components: {
     // BuscarMedicamento,
+    VSelectMed,
     VentaDetallesPorCuenta,
   },
   data: () => ({
