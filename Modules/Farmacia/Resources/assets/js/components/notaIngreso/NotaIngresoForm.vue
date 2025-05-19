@@ -667,6 +667,10 @@ export default {
     IdTipoDocumentoNINGUNO: 22,
     meta: [],
     metaLoaded: false,
+    searchMed: {
+      Search: null,
+      IdProducto: null,
+    },
     form: new Form({
       MovNumero: null,
       MovTipo: null,
@@ -1337,6 +1341,14 @@ export default {
       } finally {
         this.form.busy = false;
       }
+    },
+    handleMed(item) {
+      this.handleBuscarMedicamento({ item });
+      this.clearMed();
+    },
+    clearMed() {
+      this.searchMed.Search = null;
+      this.searchMed.IdProducto = null;
     },
   },
 };
