@@ -1084,7 +1084,7 @@ class Atencion extends ModelSIGH
     }
     public function getFechaHoraIngreso2Attribute()
     {
-        $fechaHora = $this->FechaIngreso->format('Y/m/d') . ' ' . $this->HoraIngreso;
+        $fechaHora = $this->FechaIngreso->format('d/m/Y') . ' ' . $this->HoraIngreso;
         return $fechaHora;
     }
 
