@@ -31,8 +31,8 @@
 
                     <v-list-item-action>
                         <v-btn icon @click="onDelete(selected)" v-if="selected.length > 0">
-                            <v-icon color="error">
-                                mdi-delete-outline
+                            <v-icon small color="error">
+                                mdi-delete
                             </v-icon>
                         </v-btn>
                     </v-list-item-action>
@@ -74,8 +74,8 @@
 
                         <v-list-item-action v-if="!readonly">
                             <v-btn icon @click="onDelete(item)">
-                                <v-icon color="default">
-                                    mdi-delete-outline
+                                <v-icon small color="error">
+                                    mdi-delete
                                 </v-icon>
                             </v-btn>
                         </v-list-item-action>

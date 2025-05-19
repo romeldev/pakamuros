@@ -24,6 +24,7 @@ class PackageResource extends JsonResource
             'Finished' => $this->PackageProcess->Finished,
             'CheckResponse' => $this->PackageProcess->CheckResponse,
             'Digitador' => $this->Digitador->UserAbrev,
+            'FechaRegistro' => $this->FechaRegistro,
         ];
     }
 }

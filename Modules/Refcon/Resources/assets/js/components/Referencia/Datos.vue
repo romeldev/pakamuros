@@ -7,10 +7,10 @@
         <v-card-text>
             <v-row>
                 <!-- Datos -->
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="12">
                     <v-row>
                         <!-- IdTipoRegistro -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="6">
                             <v-select dense outlined
                                 :items="meta.tiposRegistro"
                                 label="Registro"
@@ -22,7 +22,7 @@
                             ></v-select>
                         </v-col>
                         <!-- FechaRegistro -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 type="datetime-local"
                                 label="Fecha y hora"
@@ -30,10 +30,12 @@
                                 hide-details="auto"
                                 :error="form.errors.has('FechaRegistro')"
                                 :error-messages="form.errors.get('FechaRegistro')"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             ></v-text-field>
                         </v-col>
                         <!-- IdServicioOrigen -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 :label="`Servicio de origen ${form.CodigoUpssOrigen? `(${form.CodigoUpssOrigen})`: ''}`"
                                 v-model="form.UpssOrigenDescripcion"
@@ -42,11 +44,13 @@
                                 :error-messages="form.errors.get('CodigoUpssOrigen')"
                                 :append-icon="!!form.CodigoIpressOrigen? 'mdi-magnify': null"
                                 @click:append="openBuscarServicios('Origen')"
+                                :disabled="readonly"
+                                :clearable="clearable"
                             ></v-text-field>
                         </v-col>
 
                         <!-- IdEstabDestino -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 :label="`Estab. destino ${form.CodigoIpressDestino? `(${form.CodigoIpressDestino})`: ''}`"
                                 v-model="form.IpressDestinoDescripcion"
@@ -55,11 +59,13 @@
                                 :error-messages="form.errors.get('CodigoIpressDestino')"
                                 append-icon="mdi-magnify"
                                 @click:append="openBuscarEstab('Destino')"
+                                :disabled="readonly"
+                                :clearable="clearable"
                             ></v-text-field>
                         </v-col>
 
                         <!-- CodigoUpssDestino -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 :label="`Servicio de destino ${form.CodigoUpssDestino? `(${form.CodigoUpssDestino})`: ''}`"
                                 v-model="form.UpssDestinoDescripcion"
@@ -68,10 +74,12 @@
                                 :error-messages="form.errors.get('CodigoUpssDestino')"
                                 :append-icon="form.CodigoIpressDestino? 'mdi-magnify': null"
                                 @click:append="openBuscarServicios('Destino')"
+                                :disabled="readonly"
+                                :clearable="clearable"
                             ></v-text-field>
                         </v-col>
                         <!-- IdEspecialidad -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="6">
                             <v-autocomplete dense outlined
                                 :items="meta.especialidades"
                                 label="Especialidad"
@@ -79,10 +87,12 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoEspecialidad')"
                                 :error-messages="form.errors.get('CodigoEspecialidad')"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             ></v-autocomplete>
                         </v-col>
                         <!-- IdMotivoReferencia -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="6">
                             <v-autocomplete dense outlined
                                 :items="meta.motivos"
                                 label="Motivo de Referencia"
@@ -90,21 +100,24 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoMotivo')"
                                 :error-messages="form.errors.get('CodigoMotivo')"
-
+                                :readonly="readonly"
+                                :clearable="clearable"
                             ></v-autocomplete>
                         </v-col>
                         <!-- DetalleMotivo -->
-                        <v-col cols="12">
-                            <v-textarea dense outlined rows="2"
+                        <v-col cols="12" sm="6">
+                            <v-textarea dense outlined rows="1"
                                 label="Detalle del motivo"
                                 v-model="form.MotivoDescripcion"
                                 hide-details="auto"
                                 :error="form.errors.has('MotivoDescripcion')"
                                 :error-messages="form.errors.get('MotivoDescripcion')"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             ></v-textarea>
                         </v-col>
                         <!-- IdCondicionPaciente -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="6">
                             <v-select dense outlined
                                 :items="_condiciones"
                                 label="Condición del Paciente"
@@ -112,10 +125,11 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoCondicion')"
                                 :error-messages="form.errors.get('CodigoCondicion')"
+                                :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <!-- Transportes -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="6">
                             <v-select dense outlined multiple
                                 :items="meta.transportes"
                                 label="Tipo de Transporte"
@@ -123,48 +137,58 @@
                                 hide-details="auto"
                                 :error="form.errors.has('Transportes')"
                                 :error-messages="form.errors.get('Transportes')"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             ></v-select>
                         </v-col>
                     </v-row>
                 </v-col>
 
                 <!-- Responsables -->
-                <v-col cols="12" sm="6">
+                <v-col cols="12" sm="12">
                     <v-row>
                         <!-- ResponsableReferencia -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="12" md="6">
                             <Responsable
                                 :form="form"
                                 :meta="meta"
                                 formKey="ResponsableSolicitud"
                                 title="RESPONSABLE DE LA REFERENCIA"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             />
                         </v-col>
                         <!-- ResponsableEstab -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="12" md="6">
                             <Responsable
                                 :form="form"
                                 :meta="meta"
                                 formKey="ResponsableEstablecimiento"
                                 title="PERSONAL DEL ESTABLECIMIENTO"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             />
                         </v-col>
                         <!-- TUTOR -->
-                        <v-col cols="12" v-if="esMenorEdad">
+                        <v-col cols="12" sm="12" md="6" v-if="esMenorEdad">
                             <Responsable
                                 :form="form"
                                 :meta="meta"
                                 formKey="ResponsableTutor"
                                 title="TUTOR"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             />
                         </v-col>
                         <!-- ResponsableAcompania -->
-                        <v-col cols="12">
+                        <v-col cols="12" sm="12" md="6">
                             <Responsable
                                 :form="form"
                                 :meta="meta"
                                 formKey="ResponsableAcompania"
                                 title="PERSONAL QUE ACOMPAÑA"
+                                :readonly="readonly"
+                                :clearable="clearable"
                             />
                         </v-col>
                     </v-row>
@@ -188,6 +212,8 @@ export default {
     props: {
         meta: { type: Object },
         form: { type: Object },
+        readonly: { type: Boolean, default: false },
+        clearable: { type: Boolean, default: false },
     },
 
     data() {

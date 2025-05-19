@@ -191,7 +191,9 @@ export default {
             return subescalas;
         },
         paciente() {
-            return this.Atencion.Paciente;
+            console.log("Atencionform--->",this.Atencion)
+             return this.Atencion.paciente || this.Atencion.Paciente ;
+            //return this.Atencion.Paciente;
         },
         readonly() {
             return ['delete', 'show'].includes(this.action);

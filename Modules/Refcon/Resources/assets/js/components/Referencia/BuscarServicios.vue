@@ -4,6 +4,7 @@
         persistent
         scrollable
         width="700"
+        :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card>
             <v-card-title>

@@ -14,17 +14,43 @@ class EcocardiogramaController extends Controller
 {
     public function index(Request $request)
     {
-        $data = EcocardiogramaTopico::with([
-         'atencionEco.recetas.detalles.producto'
-            // ->where('Estado', 0)
-            // ->when($request->IdEcocardiogramaTopico, function ($query) use ($request) {
-            //     return $query->where('IdEcocardiogramaTopico', $request->IdEcocardiogramaTopico);
-            // })
-            // ->when(!$request->IdEcocardiogramaTopico && $request->IdAtencion, function ($query) use ($request) {
-            //     return $query->where('IdAtencion', $request->IdAtencion);
-            // })
-            // ->orderBy('Estado', 'asc')
-            ])->paginate($request->itemsPerPage ?? 10);
+        $query = EcocardiogramaTopico::with([
+         'atencionEco.recetas.detalles.producto']);
+        $query->when($request->FechaRegistro, function ($query) use ($request) {
+            return $query->whereDate('FechaRegistro', $request->FechaRegistro);
+        });
+
+        $query->when($request->IdServicio, function ($query) use ($request) {
+            return $query->whereHas('atencionEco', function($q) use ($request) {
+                $q->where('IdServicioIngreso', $request->IdServicio);
+            });
+        });
+
+        $query->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->where('IdAtencion', $request->BuscarTexto);
+        });
+
+        $query->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
+                return $query->where('NroDocumento', $request->BuscarTexto);
+            });
+        });
+
+        $query->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
+                return $query->where('NroHistoriaClinica', $request->BuscarTexto);
+            });
+        });
+
+        $query->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
+                $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
+                return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
+            });
+        });
+        $data = $query
+            // ->orderBy('FechaRegistro', 'desc')
+            ->paginate($request->itemsPerPage ?? 10);
 
         return EcocardiogramaTopicoResource::collection($data);
     }
@@ -36,7 +62,19 @@ class EcocardiogramaController extends Controller
         try {
             // Crear el Ecocardiograma
             $ecocardiograma = (new EcocardiogramaTopico())->saveData($request);
-
+            
+            // Guardar las partes relacionadas
+            if ($request->has('PartesCorazon')) {
+                foreach ($request->PartesCorazon as $parte) {
+                    $ecocardiograma->partesCorazon()->create([
+                        'IdEcocardiograma' => $ecocardiograma->IdEcocardiograma, // FK automática
+                        'Zona' => $parte['Zona'],              // ej: "ventriculo-izquierdo"
+                        'Nombre' => $parte['Nombre'],        // ej: "Ventrículo Izquierdo"
+                        'Comentario' => $parte['Comentario'],    // ej: "Normal"
+                        'Numero' => $parte['Numero'],        // ej: "6"
+                    ]);
+                }
+            }
             // $a = Auditoria::Agregar(
             //     auth()->id(),                   // ID usuario
             //     Auditoria::AGREGAR,             // Acción (AGREGAR)
@@ -62,6 +100,24 @@ class EcocardiogramaController extends Controller
             // Actualizar solo los campos permitidos
             $ecocardiograma->saveData($request);
 
+            if ($request->has('PartesCorazon')) {
+                // Eliminar todas las partes existentes
+                $ecocardiograma->partesCorazon()->delete();
+                
+                // Crear las nuevas partes
+                foreach ($request->PartesCorazon as $parte) {
+                    $ecocardiograma->partesCorazon()->create([
+                        'Zona' => $parte['Zona'],
+                        'Nombre' => $parte['Nombre'],
+                        'Comentario' => $parte['Comentario'],
+                        'Numero' => $parte['Numero']
+                    ]);
+                }
+            } else {
+                // Si no vienen partes, eliminar todas las existentes
+                $ecocardiograma->partesCorazon()->delete();
+            }
+            $ecocardiograma->load('partesCorazon');
             // $a = Auditoria::Agregar(
             //     auth()->id(),                   // ID usuario
             //     Auditoria::MODIFICAR,             // Acción (Modificar)
@@ -93,8 +149,9 @@ class EcocardiogramaController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            $ecocardiograma->partesCorazon()->delete();
             // Eliminar el Ecocardiograma
-            $deleted = $ecocardiograma->deleteData();
+             $ecocardiograma->delete();
             // $a = Auditoria::Agregar(
             //     auth()->id(),                   // ID usuario
             //     Auditoria::ELIMINAR,             // Acción (Modificar)
@@ -108,6 +165,7 @@ class EcocardiogramaController extends Controller
             // Devolver una respuesta de éxito
             return response()->json([
                 'message' => 'Ecocardiograma eliminada con éxito',
+                'deleted_id' => $ecocardiograma->IdEcocardiograma
             ], 200);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
@@ -137,7 +195,7 @@ class EcocardiogramaController extends Controller
         $pdf->setOption('margin-top', '30mm');
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
-        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('margin-bottom', '20mm');
         $pdf->setOption('footer-left', $ecocardiograma->atencionEco->MedicoEgreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);

@@ -1,12 +1,12 @@
 <template>
     <div>
         <v-card  :color="form.IdSiaSis? (esDeNuestroEstab? 'blue lighten-5': 'red lighten-5'): null" outlined :loading="loading">
-            <v-card-subtitle class="py-2 font-weight-bold">FILIACION - SIS</v-card-subtitle>
+            <v-card-subtitle class="py-2 font-weight-bold"><v-icon size="20" left>mdi-alpha-s-box-outline</v-icon>FILIACIÓN</v-card-subtitle>
             <v-card-text v-if="form.IdSiaSis">
-                ID: {{ form.IdSiaSis }}<br>
-                Codigo: {{ form.CodigoAsegurado }}<br>
+                <!-- ID: {{ form.IdSiaSis }}<br> -->
+                Código: {{ form.CodigoAsegurado }}<br>
                 Estab: {{ `${form.CodigoEstab} - ${form.DescripcionEstab}` }}<br>
-                Ubicacion: {{ form.UbicacionEstab }}<br>
+                Ubicación: {{ form.UbicacionEstab }}<br>
 
                 <span>
                     Estado:
@@ -15,7 +15,7 @@
                 </span> <br>
 
                 <span v-if="form.FechaCaducidad">
-                    F.Caducidad: {{ $moment(form.FechaCaducidad).format('DD/MM/YYYY') }}<br>
+                    F. Caducidad: {{ $moment(form.FechaCaducidad).format('DD/MM/YYYY') }}<br>
                 </span>
             </v-card-text>
         </v-card>

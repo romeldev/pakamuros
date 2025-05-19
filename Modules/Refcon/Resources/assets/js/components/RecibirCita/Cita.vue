@@ -1,6 +1,6 @@
 <template>
-    <v-row class="mt-2">
-        <v-col cols="12">
+    <v-row>
+        <v-col cols="12" sm="12">
                 <v-text-field dense outlined
                     :label="`N° de referencia  ${form.NroReferenciaOrigen? '(ID: '+form.IdReferenciaOrigen+')': ''}`"
                     v-model="form.NroReferenciaOrigen"
@@ -15,7 +15,7 @@
                 </v-text-field>
         </v-col>
         <!-- PACIENTE -->
-        <v-col cols="12">
+        <v-col cols="12" sm="12">
             <v-text-field dense outlined
                 label="Paciente"
                 v-model="form.Paciente.Nombre"
@@ -26,9 +26,9 @@
             ></v-text-field>
         </v-col>
         <!-- IdServicioIngreso -->
-        <v-col cols="6">
+        <v-col cols="12" sm="6">
             <v-autocomplete dense outlined
-                :items="servicios"
+                :items="servicios" clearable
                 label="Consultorio"
                 v-model="form.IdServicio"
                 hide-details="auto"
@@ -37,9 +37,9 @@
             ></v-autocomplete>
         </v-col>
 
-        <v-col cols="6">
+        <v-col cols="12" sm="6">
             <v-text-field dense outlined
-                type="date"
+                type="date" clearable
                 label="Fecha"
                 v-model="form.Fecha"
                 hide-details="auto"
@@ -48,9 +48,9 @@
             ></v-text-field>
         </v-col>
         <!-- HoraInicio -->
-        <v-col cols="6">
+        <v-col cols="6" sm="6">
             <v-text-field dense outlined
-                type="time"
+                type="time" clearable
                 label="Hora Inicio"
                 v-model="form.Hora"
                 hide-details="auto"
@@ -58,7 +58,7 @@
                 :error-messages="form.errors.get('Hora')"
             ></v-text-field>
         </v-col>
-        <v-col cols="6">
+        <v-col cols="6" sm="6">
             <v-select dense outlined
                 :items="turnos"
                 label="Turno"

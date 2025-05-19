@@ -340,7 +340,7 @@
         {{-- ESPECIALIDA DESTINO... --}}
         <tr>
             <td colspan="4" class="bg-gray text-bold">ESPECIALIDAD DEL DESTINO</td>
-            <td colspan="12">{{ $referencia->upssDestino->Descripcion }}</td>
+            <td colspan="12">{{ $referencia->Especialidad->Descripcion }}</td>
         </tr>
         {{-- CONDICION PACIENTE --}}
         <tr>

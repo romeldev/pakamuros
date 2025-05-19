@@ -3,10 +3,10 @@
         <v-card-title class="white--text info">
             BUSCAR FUAS
             <v-spacer></v-spacer>
-            <v-btn
+            <v-btn fab
                 icon
                 @click="getData"
-                class="white"
+                class="white mb-n1 mt-n1"
                 :loading="loading"
                 small
             >

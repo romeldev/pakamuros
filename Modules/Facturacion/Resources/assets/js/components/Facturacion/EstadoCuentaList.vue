@@ -125,7 +125,7 @@ export default {
     data() {
         return {
             icon: "mdi-clipboard-account",
-            title: "Estado de Cuenta",
+            title: "ESTADO DE CUENTA",
             loading: false,
             form: new Form({
                 IdTipoServicio: null,
@@ -160,7 +160,7 @@ export default {
                 { text: "Consultorio Ingreso", value: "ServicioIngreso" },
                 
                 { text: "Fecha Egreso", value: "FechaEgreso", align: "center" },
-                { text: "Fecha Nac", value: "FechaNacimiento", align: "center" },
+                { text: "Fecha Nacimiento", value: "FechaNacimiento", align: "center" },
                 { text: "Edad", value: "Edad", align: "center" },
                 { text: "Acciones", value: "actions", width: 100, align: "center" },
             ],

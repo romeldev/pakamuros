@@ -17,6 +17,15 @@ class EcocardiogramaTopicoRequest extends FormRequest
 
         $rules = [
             'IdAtencion' => 'required|integer',
+
+            'Situs' => 'required|string',
+            'ConcordanciaAV' => 'required|string',
+            'ConcordanciaVA' => 'required|string',
+            'ComunicacionAO' => 'required|string',
+            'ArteriasCoronarias' => 'required|string',
+            
+            'PartesCorazon' => 'required|array',
+            'PartesCorazon.*.Comentario' => 'required|string',
             'Conclusiones' => 'required|string',
         ];
 
