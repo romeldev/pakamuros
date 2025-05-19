@@ -1046,6 +1046,7 @@ export default {
         clean.Total = parseFloat(cantReq * item.Precio).toFixed(3);
         clean.FechaVencimiento = row.FechaVencimiento;
         clean.Lote = row.Lote;
+        console.log(row);
         if (row.Cantidad >= cantReq) {
           clean.Cantidad = cantReq;
           break;
