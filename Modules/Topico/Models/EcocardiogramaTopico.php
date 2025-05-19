@@ -21,6 +21,13 @@ class EcocardiogramaTopico extends ModelSIGH
     protected $fillable = [
         'IdAtencion',
         'Conclusiones',
+        'Situs',
+        'ConcordanciaAV',
+        'ConcordanciaVA',
+        'ComunicacionAO',
+        'ArteriasCoronarias',
+        'FechaRegistro',
+        'IdUsuarioCrea',
     ];
 
     protected $casts = [
@@ -49,9 +56,14 @@ class EcocardiogramaTopico extends ModelSIGH
             $this->FechaRegistro = now();
             $this->IdUsuarioCrea = auth()->id();
         }
+        $this->Situs = $request->Situs;
+        $this->ConcordanciaAV = $request->ConcordanciaAV;
+        $this->ConcordanciaVA = $request->ConcordanciaVA;
+        $this->ComunicacionAO = $request->ComunicacionAO;
+        $this->ArteriasCoronarias = $request->ArteriasCoronarias;
 
         $this->save();
-        return $this;
+        return $this; 
     }
 
     public function deleteData()
@@ -68,5 +80,9 @@ class EcocardiogramaTopico extends ModelSIGH
     public function usuario()
     {                                                   //actual            pk de la otra tabla
         return $this->belongsTo(Empleado::class, 'IdUsuarioCrea', 'IdEmpleado');
+    }
+    public function partesCorazon() 
+    {
+        return $this->hasMany(EcocardiogramaPartes::class, 'IdEcocardiograma', 'IdEcocardiograma');
     }
 }

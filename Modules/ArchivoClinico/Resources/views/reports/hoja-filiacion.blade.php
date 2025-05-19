@@ -292,13 +292,13 @@
         <tr>
             <td colspan="1">Nombre del Padre:</td>
             <td colspan="2">{{ $paciente->padreApellidoPaterno.' '.$paciente->padreApellidoMaterno }}</td>
-            <td colspan="2">{{ $paciente->padrePrimerNombre.' '.$paciente->padrePrimerNombre }}</td>
+            <td colspan="2">{{ $paciente->padrePrimerNombre.' '.$paciente->padreSegundoNombre }}</td>
             <td colspan="2">{{ $paciente->padreDocumento }}</td>
         </tr>
         <tr>
             <td colspan="1">Nombre de la Madre:</td>
             <td colspan="2">{{ $paciente->madreApellidoPaterno.' '.$paciente->madreApellidoMaterno }}</td>
-            <td colspan="2">{{ $paciente->madrePrimerNombre.' '.$paciente->madrePrimerNombre }}</td>
+            <td colspan="2">{{ $paciente->madrePrimerNombre.' '.$paciente->madreSegundoNombre }}</td>
             <td colspan="2">{{ $paciente->madreDocumento }}</td>
         </tr>
 
