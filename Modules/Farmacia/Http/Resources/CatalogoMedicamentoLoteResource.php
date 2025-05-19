@@ -15,24 +15,23 @@ class CatalogoMedicamentoLoteResource extends JsonResource
     public function toArray($request)
     {
         $precio = $this->Precios->first();
-
-        $SaldosFarm = $this->SaldosDetallados->where('idAlmacen', $request->IdFarmacia);
-        // dd($this->SaldosDetallados->toArray());
+        $saldos = $this->SaldosDetallados->sortBy('FechaVencimiento');
+        $SaldosFarm = $saldos->where('idAlmacen', $request->IdFarmacia);
 
         return [
             'IdProducto' => $this->IdProducto,
             'Codigo' => $this->Codigo,
             'Nombre' => $this->Nombre,
             'SaldoFarm' => $SaldosFarm->sum('Cantidad'),
-            'StockGeneral' => $this->SaldosDetallados->sum('Cantidad'),
+            'StockGeneral' => $saldos->sum('Cantidad'),
             'Precio' => $precio ? $precio->PrecioUnitario : 0,
 
-            '_Saldos' => $this->SaldosDetallados->map(function ($saldo) {
+            '_Saldos' => $saldos->map(function ($saldo) {
                 return  $this->processSaldo($saldo);
-            }),
+            })->values(),
             '_SaldosFarm' => $SaldosFarm->map(function ($saldo) {
                 return  $this->processSaldo($saldo);
-            }),
+            })->values(),
             'TipoProducto' => $this->TipoProducto,
             'TipoProductoSismed' => $this->TipoProductoSismed,
         ];

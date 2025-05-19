@@ -887,10 +887,9 @@ export default {
         // event.stopPropagation()
       }
     },
-    async addCleanDetail() {
-      if (!this.showFarmBtn) return;
+    buildCleanDetail() {
       let total = this.form.Detalles.length;
-      this.form.Detalles.push({
+      return {
         nro: total + 1,
         IdProducto: null,
         Codigo: null,
@@ -900,7 +899,12 @@ export default {
         StockGeneral: 0,
         Cantidad: null,
         Total: 0,
-      });
+      };
+    },
+    async addCleanDetail() {
+      if (!this.showFarmBtn) return;
+      let item = this.buildCleanDetail();
+      this.form.Detalles.push(item);
       this.focusDetail(total);
     },
     async focusDetail(index) {
@@ -1031,6 +1035,25 @@ export default {
       console.log(item._SaldosFarm);
       for (const idx in item._SaldosFarm) {
         let row = item._SaldosFarm[idx];
+        let clean = this.buildCleanDetail();
+        clean.IdProducto = item.IdProducto;
+        clean.Codigo = item.Codigo;
+        clean.Nombre = item.Nombre;
+        clean.Precio = item.Precio;
+        clean.SaldoFarm = row.Cantidad;
+        clean.StockGeneral = item.StockGeneral;
+        clean.Cantidad = cantReq;
+        clean.Total = parseFloat(cantReq * item.Precio).toFixed(3);
+        clean.FechaVencimiento = row.FechaVencimiento;
+        clean.Lote = row.Lote;
+        if (row.Cantidad >= cantReq) {
+          clean.Cantidad = cantReq;
+          break;
+        } else {
+          cantReq = cantReq - row.Cantidad;
+          clean.Cantidad = row.Cantidad;
+        }
+        this.form.Detalles.push(clean);
       }
       //   Object.assign(this.form.Detalles[idx], item);
       //   this.$refs[`cantRef${idx}`].focus();
