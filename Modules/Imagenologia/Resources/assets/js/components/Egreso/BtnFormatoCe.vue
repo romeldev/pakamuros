@@ -22,8 +22,8 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.externa.atencion.atencion,
-            historiaCe: (state) => state.externa.atencion.historiaCe,
+            atencion: (state) => state.imagenologia.atencion.atencion,
+            historiaCe: (state) => state.imagenologia.atencion.historiaCe,
         }),
 
         _isSigned() {

@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Empleado;
-use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
@@ -19,7 +18,7 @@ use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 
 use Modules\ConsultaExterna\Models\TiempoAtencion;
-
+use Modules\Imagenologia\Models\AtencionImagenologia;
 
 class AtencionController extends Controller
 {
@@ -28,7 +27,7 @@ class AtencionController extends Controller
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
 
-        $query = Atencion::with([
+        $query = AtencionImagenologia::with([
             'FuenteFinanciamiento',
             'ServicioIngreso',
             'Paciente.TipoNumeracion',
@@ -104,7 +103,7 @@ class AtencionController extends Controller
         return $ce ? true : false;
     }
 
-    public function show(Atencion $atencion)
+    public function show(AtencionImagenologia $atencion)
     {
         $atencion->load([
             'Estancias',
@@ -123,41 +122,21 @@ class AtencionController extends Controller
             'AtencionDiagnosticos.SubClasificacionDx',
             'AtencionDiagnosticos.OrdenDx',
 
-            //'RecetasFarm',
-            //'RecetasFarm.Estado',
-            //'RecetasFarm.PuntoCarga',
-            //'RecetasFarm.Detalles.Item',
-
-            //'RecetasServ',
-            //'RecetasServ.Estado',
-            //'RecetasServ.PuntoCarga',
-            //'RecetasServ.Detalles.Item',
-
-            //'SolicitudesProcedimientos.Producto',
-            //'SolicitudesProcedimientos.Diagnostico',
-
-            //'AtencionInterconsultas.EspecialidadSolicitada',
-            //'AtencionInterconsultas.MotivoInterconsulta',
-            //'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
-
-            //'OrdenesTerapias.Terapia',
-            //'OrdenesTerapias.Procedimientos',
-
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
-            'odontoEvaluaciones',
+
         ]);
 
         return new AtencionShowResource($atencion);
     }
 
-    public function getConsulta(Atencion $atencion)
+    public function getConsulta(AtencionImagenologia $atencion)
     {
         return new AtencionConsultaResource($atencion);
     }
 
 
-    public function saveEgreso(EgresoRequest $request, Atencion $atencion)
+    public function saveEgreso(EgresoRequest $request, AtencionImagenologia $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
@@ -174,7 +153,7 @@ class AtencionController extends Controller
         }
     }
 
-    public function deleteEgreso(AnularEgresoRequest $request, Atencion $atencion)
+    public function deleteEgreso(AnularEgresoRequest $request, AtencionImagenologia $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
@@ -187,7 +166,7 @@ class AtencionController extends Controller
         }
     }
 
-    public function saveConsulta(ConsultaSaveRequest $request, Atencion $atencion)
+    public function saveConsulta(ConsultaSaveRequest $request, AtencionImagenologia $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {

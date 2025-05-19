@@ -11,7 +11,9 @@ class AtencionImagenologia extends Atencion {
     protected static function booted()
     {
         static::addGlobalScope('Imagenologia', function ($query) {
-            $query->where('IdServicioIngreso',);
+            $query->whereHas('ServicioIngreso', function($q){
+                $q->where('EsImagenologia', true);
+            });
         });
     }
 

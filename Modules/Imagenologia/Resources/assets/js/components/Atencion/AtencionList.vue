@@ -180,10 +180,10 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ATENCIONES - CE',
+            title: 'ATENCIONES - IMAGENOLOGÍA',
             loading: false,
 
-            apiResource: '/externa/atenciones',
+            apiResource: '/imagenologia/atenciones',
 
             form: new Form({
                 Fecha: null,
@@ -241,7 +241,7 @@ export default {
 
     mounted() {
         this.loadFiltro()
-        // this.getData()
+        
     },
 
 

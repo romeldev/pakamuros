@@ -24,7 +24,6 @@ class AtencionShowResource extends JsonResource
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,
-            'GeneraOrdenTerapia' => $this->ServicioIngreso->GeneraOrdenTerapia ?? null,
             'IdEstado' => $this->idEstadoAtencion,
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
             'IdPuntoCargaSI' => $this->ServicioIngreso->PuntoCarga->IdPuntoCarga,
@@ -35,11 +34,9 @@ class AtencionShowResource extends JsonResource
             'IdTipoEdad' => $this->IdTipoEdad,
             'IdCamaIngreso' => $this->IdCamaIngreso,
             'IdTipoGravedad' => $this->IdTipoGravedad,
-            'RecienNacido' => $this->DatosAdicionales->RecienNacido,
-            'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
+            //'RecienNacido' => $this->DatosAdicionales->RecienNacido,
+            //'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
             'EdadText' => $this->EdadText,
-            'IdRecetaV'=> $this->IdRecetaV,
-            'IdAtencionV'=>$this->IdAtencionV,
 
             // FINANCIAMIENTO
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
@@ -59,15 +56,14 @@ class AtencionShowResource extends JsonResource
             'EsObservacionEmergencia' => $this->ServicioIngreso->EsObservacionEmergencia,
             'UsaFUA' => $this->ServicioIngreso->UsaFUA,
             'UsaGalenHos' => $this->ServicioIngreso->UsaGalenHos,
-            'UsaModuloMaterno' => $this->ServicioIngreso->UsaModuloMaterno,
-            'UsaModuloOdontologico' => $this->ServicioIngreso->UsaModuloOdontologico,
+            'UsaModuloMaterno' => $this->ServicioIngreso->UsaModuloMaterno,//
             'RegistraCondicionMaterna' => $this->ServicioIngreso->RegistraCondicionMaterna,
             'TieneDatosAdicionales' => $this->DatosAdicionales->idAtencion != null,
             'CodigoPrestacionSISFUA' => $this->SisFua->FuaCodigoPrestacion ?? null,
             'CodigoPrestacionServicio' => $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion ?? null,
 
             // Causas externas de morvilidad
-            'IdCausaExternaMorbilidad' => $this->AtencionEmergencia->IdCausaExternaMorbilidad,
+            /*'IdCausaExternaMorbilidad' => $this->AtencionEmergencia->IdCausaExternaMorbilidad,
             'IdLugarEvento' => $this->AtencionEmergencia->IdLugarEvento,
             'IdTipoEvento' => $this->AtencionEmergencia->IdTipoEvento,
             'IdSeguridad' => $this->AtencionEmergencia->IdSeguridad,
@@ -80,7 +76,7 @@ class AtencionShowResource extends JsonResource
             'IdGrupoOcupacionalALAB' => $this->AtencionEmergencia->IdGrupoOcupacionalALAB,
             'IdTipoAgenteAGAN' => $this->AtencionEmergencia->IdTipoAgenteAGAN,
 
-            'CausaExternaMorbilidad' => $this->AtencionEmergencia->CausaExternaMorbilidad->Descripcion,
+            'CausaExternaMorbilidad' => $this->AtencionEmergencia->CausaExternaMorbilidad->Descripcion,*/
 
             // RELACIONES
             'TipoServicio' => $this->TipoServicio->Descripcion,
@@ -112,7 +108,7 @@ class AtencionShowResource extends JsonResource
 
             'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
 
-            'Consulta' => new ConsultaResource($this),
+            //'Consulta' => new ConsultaResource($this),
 
             'IdFua' => $this->Fua->IdFua?? null,
             'IdEstadoFua' => $this->Fua->IdEstado?? null,
@@ -125,7 +121,7 @@ class AtencionShowResource extends JsonResource
 
             'IdReporteHistoriaCe' => $this->ReporteHistoriaCe->Firmado? $this->ReporteHistoriaCe->IdDoc: null,
 
-            //'Contrareferencia' => new AtencionContrareferenciaResource($this->Contrareferencia),
+            'Contrareferencia' => new AtencionContrareferenciaResource($this->Contrareferencia),
             'Fua' => new AtencionFuaResource($this->Fua),
             'HistoriaCe' => new AtencionHistoriaCeResource($this),
 

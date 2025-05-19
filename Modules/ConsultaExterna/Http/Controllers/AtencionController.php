@@ -65,6 +65,7 @@ class AtencionController extends Controller
             ->where('EsPacienteExterno', '<>', 1)
             ->whereHas('ServicioIngreso', function ($q) {
                 $q->where('TopicoAmbulatorio', '<>', 1);
+                $q->where('EsImagenologia', false);
             });
 
         $query->when($request->Fecha, function ($query) use ($request) {

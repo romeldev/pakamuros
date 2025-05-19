@@ -1,11 +1,7 @@
 <template>
     <v-card tile>
-        <!-- Atencion: {{ atencion.IdAtencion }} <br>
-        IdFua: {{ atencion.IdFua }} <br>
-        IdEstadoFua: {{ atencion.IdEstadoFua }} <br>
-        FechaIngreso: {{ atencion.FechaHoraIngreso }} <br>
-        AteEditable: {{ ateCeEditable }} <br> -->
-        <v-card-subtitle class="externa white--text" dark>
+
+        <v-card-subtitle class="imagenologia white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12" class="d-flex">
                     <v-btn icon small class="mr-2" dark title="Volver" @click="$router.go(-1)">
@@ -23,16 +19,13 @@
                         <b>{{atencion.IdCuenta}}</b>
                     </v-chip>
 
-                    <!-- <v-icon dark color="white">{{ paciente.IdTipoSexo==1? 'mdi-face-man': 'mdi-face-woman' }}</v-icon> -->
                     <v-avatar color="white" size="28" title="Masculino" v-if="paciente.IdTipoSexo==1">
                         <v-icon dark color="blue">
-                            <!-- mdi-gender-male -->
                             mdi-face-man
                         </v-icon>
                     </v-avatar>
                     <v-avatar color="white" size="28" title="Femenino" v-else>
                         <v-icon dark color="pink">
-                            <!-- mdi-gender-female -->
                             mdi-face-woman
                         </v-icon>
                     </v-avatar>
@@ -56,7 +49,7 @@
             </v-row>
         </v-card-subtitle>
 
-        <TriajeCe :triaje="atencion.Triaje" />
+        <!--TriajeCe :triaje="atencion.Triaje" /-->
         <v-bottom-navigation dense
             v-model="btnNav"
             color="primary"
@@ -97,15 +90,12 @@
 
 <script>
 import { mapState } from 'vuex'
-import InfoLine from './InfoLine.vue'
 import TriajeCe from './TriajeCe.vue'
 import Historial from '@moduleCE/components/Consulta/Historial.vue';
-import atencion from '../../../../../../Emergencia/Resources/assets/js/store/atencion';
 import ImagenesPaciente from '@moduleImagenologia/components/ImagenesPaciente.vue'
 
 export default {
     components: {
-        InfoLine,
         TriajeCe,
         Historial,
         ImagenesPaciente,
@@ -127,15 +117,7 @@ export default {
 
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
-        if (!this.atencion.UsaModuloOdontologico) {
-            this.menus = this.menus.filter((menu) => menu.path !== 'externa.atencion.odonto')
-        }
         this.btnNav = menuIndex || 0
-        // console.log({
-        //     'tieneAlta': this.tieneAlta,
-        //     'fechaActualIgualFechaIngreso': this.fechaActualIgualFechaIngreso,
-        //     'atencionFechaExacta': this.atencionFechaExacta,
-        // })
     },
     methods: {
         navigateTo(path) {
@@ -200,5 +182,9 @@ export default {
     .max-heigth-scroll {
         height: calc(100vh - 80px - 64px - 50px);
         overflow-y: scroll;
+    }
+
+    .imagenologia{
+        background-color: #4b6584;
     }
 </style>
