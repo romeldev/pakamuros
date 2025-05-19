@@ -373,6 +373,7 @@ export default {
                 // { text: "Especialidad", value: "Especialidad" },
                 { text: "Consultorio Ingreso", value: "ServicioIngreso" },
                 { text: "Dx Ingreso | Egreso", value: "DiagnosticoIngreso" },
+                { text: "Fecha Egreso", value: "FechaEgreso", align: 'center' },
                 { text: "Médico", value: "MedicoIngreso" },
                 { text: "Motivo/Reporte", value: "actions", width: 100, align: "center" },
             ],

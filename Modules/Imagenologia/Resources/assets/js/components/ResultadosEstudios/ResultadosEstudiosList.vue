@@ -1,8 +1,8 @@
 <template>
-    <v-card outlined>
-        <v-card-title class="d-flex py-2">
+    <v-card elevation="0">
+        <v-card-title>
             <v-icon left>{{ icon }}</v-icon>
-            <b class="mt-1">{{ title }}</b>
+            <b>{{ title }}</b>
             <v-spacer></v-spacer>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>

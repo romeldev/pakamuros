@@ -1,12 +1,12 @@
 <template>
-    <v-card class="mx-auto" max-width="400" outlined>
+    <v-card class="mx-auto" outlined>
         <v-card-title class="white--text info">
             BUSCAR FUAS
             <v-spacer></v-spacer>
-            <v-btn
+            <v-btn fab
                 icon
                 @click="getData"
-                class="white"
+                class="white mb-n1 mt-n1"
                 :loading="loading"
                 small
             >
@@ -61,7 +61,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- IdDigitador -->
-                <v-col cols="12" sm="6">
+                <!-- <v-col cols="12" sm="6">
                     <v-checkbox
                         dense
                         outlined
@@ -70,7 +70,7 @@
                         :value="$user().IdEmpleado"
                         hide-details="auto"
                     ></v-checkbox>
-                </v-col>
+                </v-col> -->
             </v-row>
         </v-card-text>
         <v-divider class="my-0"></v-divider>
@@ -112,7 +112,7 @@
         </v-list>
         <v-divider class="my-0"></v-divider>
 
-        <v-virtual-scroll :items="orderedItems" :item-height="50" height="300">
+        <v-virtual-scroll :items="orderedItems" :item-height="50" height="364">
             <template v-slot:default="{ item }">
                 <v-card tile flat style="height: 50px;">
                     <v-list-item dense style="height: 100%;">

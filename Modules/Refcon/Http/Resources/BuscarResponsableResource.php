@@ -14,7 +14,7 @@ class BuscarResponsableResource extends JsonResource
      */
     public function toArray($request)
     {
-        $profesion = $this->Medico->Especialidad->ProfesionRefcon;
+        //$profesion = $this->Medico->Especialidad->ProfesionRefcon;
 
         return [
             'IdEmpleado' => $this->IdEmpleado,
@@ -25,8 +25,8 @@ class BuscarResponsableResource extends JsonResource
             'Nombres' => $this->Nombres,
             'CodigoSexo' => $this->IdTipoSexo==1? 'M': ($this->IdTipoSexo==2? 'F': null),
             'FechaNacimiento' => $this->FechaNacimiento? $this->FechaNacimiento->format('Y-m-d') : null,
-            'CodigoProfesion' => $profesion->Codigo,
-            'CodigoColegio' => $profesion->CodigoColegio,
+            'CodigoProfesion' => $this->Medico->Empleado->TipoEmpleado->ProfesionRefcon->Codigo, //$profesion->Codigo,
+            'CodigoColegio' => $this->Medico->Empleado->TipoEmpleado->ProfesionRefcon->CodigoColegio, //$profesion->CodigoColegio,
         ];
     }
 }

@@ -44,6 +44,9 @@ class FuaController extends Controller
         ->when($request->Estado, function($query, $value){
             $query->whereIn('IdEstado', $value);
         })
+        ->when($request->EstadoEnvio, function($query, $value){
+            $query->where('EstadoEnvio', $value);
+        })
         ->whereIn('IdTipoAtencion', [TipoAtencion::AMBULATORIA, TipoAtencion::REFERENCIA, TipoAtencion::EMERGENCIA,TipoAtencion::SIN_TIPO]) // TODO: solo consulta externa de momento
 
         ->where('Manual', $manual)
@@ -87,7 +90,6 @@ class FuaController extends Controller
         })
         ->when($request->IdDigitador, function($query){
                 $query->where('IdDigitador', request()->IdDigitador);
-
         })
         ->orderBy('FechaAtencion', 'desc')
         ->paginate($request->itemsPerPage?? 10)

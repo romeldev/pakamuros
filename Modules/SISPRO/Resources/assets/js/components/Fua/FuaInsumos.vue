@@ -2,7 +2,7 @@
     <div>
         <v-card outlined>
             <v-card-subtitle class="d-flex py-2">
-                <v-icon left>{{icon}}</v-icon>
+                <v-icon size="20" left>{{icon}}</v-icon>
                 {{ title }}
             </v-card-subtitle>
 

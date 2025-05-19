@@ -1,8 +1,9 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
+            <v-icon size="20" left>mdi-loupe</v-icon>
             <b>DIAGNÓSTICOS</b>
-            <v-btn x-small rounded class="primary ml-3" v-if="!readonly" @click="openBuscarDiagnostico()">
+            <v-btn x-small rounded class="primary ml-2" v-if="!readonly" @click="openBuscarDiagnostico()">
                 <v-icon left x-small>mdi-magnify</v-icon><span class="ml-n2">Buscar</span>
             </v-btn>
         </v-card-subtitle>
