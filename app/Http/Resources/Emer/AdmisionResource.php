@@ -31,9 +31,9 @@ class AdmisionResource extends JsonResource
         return [
             "IdAtencion" => $this->IdAtencion,
             "IdCuentaAtencion" => $this->IdCuentaAtencion,
-            "FechaIngreso" =>  Carbon::parse($this->FechaIngreso)->format('Y-m-d') . ' ' . $this->HoraIngreso,
+            "FechaIngreso" =>  Carbon::parse($this->FechaIngreso)->format('d/m/Y') . ' ' . $this->HoraIngreso,
             "HoraIngreso" => $this->HoraIngreso,
-            "FechaEgreso" => $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('Y-m-d') : NULL,
+            "FechaEgreso" => $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('d/m/Y') : NULL,
             "HoraEgreso" => $this->HoraEgreso,
             "IdCamaEgreso" => $this->IdCamaEgreso,
             "IdCondicionAlta" => $this->IdCondicionAlta,
@@ -55,7 +55,7 @@ class AdmisionResource extends JsonResource
             "tipoAlta" => needle($tipoAlta)->Descripcion,
             "estancias" => $estancias,
             "empleado_text" => $this->empleado_text,
-            "FechaCreacion" => dateFormat($this->fecha_reg, 'Y-m-d H:i'),
+            "FechaCreacion" => dateFormat($this->fecha_reg, 'd/m/Y H:i'),
         ];
         return parent::toArray($request);
     }

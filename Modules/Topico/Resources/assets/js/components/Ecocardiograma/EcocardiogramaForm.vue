@@ -19,8 +19,8 @@
                         :error="form.errors.has('IdAtencion')"
                         :error-messages="form.errors.get('IdAtencion')"
                         append-icon="mdi-magnify"
-                        @click:append="buscarAtencion()"
-                        @keyup.enter="buscarAtencion()"
+                        @click:append="validarYBuscar()"
+                        @keyup.enter="validarYBuscar()"
                         class="ml-2"
                         @keypress="onlyNumber($event)"
                         @input="validarRangoCuenta"
@@ -72,9 +72,8 @@
                                 </v-card>
                             </v-col>
                             <v-col cols="12" class="d-flex justify-start">
-                                <CorazonSvg 
-                                    @heart-part-click="addHeartPart"
-                                    :selectedParts="selectedParts"/>
+                                <!-- <span>{{this.action}}</span> -->
+                                <CorazonSvg :action="action" @heart-part-click="addHeartPart" @all-heart-parts="setAllHeartParts"/>
                             </v-col>
                         </v-row>  
                     </v-col>
@@ -126,7 +125,7 @@
                                 ></v-textarea>
                             </v-col>
                             <v-col cols="12" sm="12">
-                                <div style="max-height: 340px; overflow-y: auto;" class="pa-1" v-if="selectedParts.length > 0">
+                                <div style="max-height: 340px; overflow-y: auto;" class="pa-1">
                                     <v-data-table disable-sort
                                         :headers="tableHeaders"
                                         :items="selectedParts"
@@ -137,19 +136,25 @@
                                         class="elevation-2 rounded"
                                         hide-details="auto"
                                     >
-                                        <template v-slot:[`item.estado`]="{ item }">
+                                        <template v-slot:[`item.Comentario`]="{ item, index }">
                                                 <template class="d-flex justify-center"> 
                                                     <!-- class="mt-2 mb-n4" para textarea -->
                                                     <v-textarea outlined dense
-                                                        v-model="item.estado" auto-grow rows="1"
+                                                        v-model="item.Comentario" auto-grow rows="1"
                                                         :readonly="readonly" hide-details="auto"
                                                         :clearable="clearable"
-                                                        :error="form.errors.has(``)"
-                                                        :error-messages="form.errors.get(``)"
+                                                        :error="form.errors.has(`PartesCorazon.${index}.Comentario`)"
+                                                        :error-messages="form.errors.get(`PartesCorazon.${index}.Comentario`)"
                                                     ></v-textarea>
                                                 </template>
                                         </template>
                                     </v-data-table>
+                                    <v-alert
+                                        v-if="showPartsError" dense outlined
+                                        type="error" class="mt-2"
+                                    >
+                                        Debes seleccionar al menos una parte del corazón.
+                                    </v-alert>
                                 </div>
                                 <v-textarea outlined dense label="Conclusiones" class="mt-1 pa-1"
                                     v-model="form.Conclusiones" auto-grow rows="2"
@@ -218,13 +223,20 @@ export default {
                 IdTipoSexo: null,
                 NroDocumento: null,
                 DocIdentidad: null,
-                Servicio: null
+                Servicio: null,
+                FechaRegistro: null,
+                IdUsuarioCrea: null,
+
+                PartesCorazon: [] // Añade este campo
             }),
             // form.IdAtencion: null,
+            allHeartParts: [],
             selectedParts: [],
+            showPartsError: false,
             tableHeaders: [
-                { text: 'Parte del Corazón', value: 'nombre' },
-                { text: 'Estado', value: 'estado', align: 'center', width: '250px' }
+                { text: 'N°', value: 'Numero', align: 'center' },
+                { text: 'Parte del Corazón', value: 'Nombre' },
+                { text: 'Comentario', value: 'Comentario', align: 'center', width: '250px' }
             ],
 
             atencion: {
@@ -265,7 +277,15 @@ export default {
 
             if (action !== 'create') {
                 const itemTemp = JSON.parse(JSON.stringify(item))
+                
+                // Asignar los datos principales al formulario
                 this.form.fill(itemTemp)
+                
+                // Asignar las partes del corazón a selectedParts
+                this.selectedParts = itemTemp.PartesCorazon || []
+            } else {
+                // Resetear selectedParts para creación
+                this.selectedParts = []
             }
         },
 
@@ -277,6 +297,7 @@ export default {
                 Paciente: {}
             }
             this.selectedParts = []
+            this.showPartsError = null
         },
         onlyNumber(event) {
             const charCode = event.which ? event.which : event.keyCode;
@@ -303,14 +324,23 @@ export default {
                 this.form.errors.clear('IdAtencion');
             }
         },
+        // Método para recibir las zonas del hijo
+        setAllHeartParts(zones) {
+            this.allHeartParts = zones;
+        },
         addHeartPart(part) {
             // Evita duplicados
-            if (!this.selectedParts.some(p => p.id === part.id)) {
+            if (!this.selectedParts.some(p => p.Zona === part.Zona)) {
+                // Agrega el nuevo elemento
                 this.selectedParts.push({
-                    id: part.id,
-                    nombre: part.title,
-                    estado: 'No evaluado'
+                    Zona: part.Zona,
+                    Nombre: part.Nombre,
+                    Comentario: null,
+                    Numero: part.Numero
                 });
+                
+                // Ordena el array después de agregar
+                this.selectedParts.sort((a, b) => a.Numero - b.Numero);
             }
         },
         updatePart(updatedPart) {
@@ -319,8 +349,28 @@ export default {
         },
         async onSubmit() {
             try {
+                if (this.selectedParts.length === 0) {
+                    this.showPartsError = true; // Mostrar mensaje
+                    // this.$toast('error', 'Debes seleccionar al menos una parte del corazón.'); // Opcional: toast adicional
+                    return;
+                }
+                this.showPartsError = false;
+
                 this.saving = true
                 this.form.clear()
+
+                // 🔽 Combinar todas las partes con Comentarios por defecto 🔽
+                const allPartsWithStatus = this.allHeartParts.map(part => {
+                    const selectedPart = this.selectedParts.find(p => p.Zona === part.Zona);
+                    return {
+                        Zona: part.Zona,
+                        Nombre: part.Nombre,
+                        Comentario: selectedPart ? selectedPart.Comentario : "Normal", // "Normal" por defecto
+                        Numero: part.Numero,
+                    };
+                });
+
+                this.form.PartesCorazon = allPartsWithStatus; // Asignar al formulario
 
                 const method = this.action == 'edit' ? 'PUT' : this.action == 'delete' ? 'DELETE' : 'POST'; 
                 const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdEcocardiograma}`
@@ -346,6 +396,15 @@ export default {
         onHeartClick(isActive) {
             console.log('Corazón clickeado:', isActive)
             // Tu lógica aquí
+        },
+        validarYBuscar() {
+            const cuenta = this.form.IdAtencion;
+            if (cuenta && cuenta.length >= 6) {
+                this.buscarAtencion();
+            } else {
+                // Opcional: muestra una alerta, un snackbar o simplemente no hace nada
+                this.$toast('warning','Ingrese N° Cuenta válido'); // si usas vue-toast
+            }
         },
         async buscarAtencion() {
             try {
