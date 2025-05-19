@@ -62,7 +62,19 @@ class EcocardiogramaController extends Controller
         try {
             // Crear el Ecocardiograma
             $ecocardiograma = (new EcocardiogramaTopico())->saveData($request);
-
+            
+            // Guardar las partes relacionadas
+            if ($request->has('PartesCorazon')) {
+                foreach ($request->PartesCorazon as $parte) {
+                    $ecocardiograma->partesCorazon()->create([
+                        'IdEcocardiograma' => $ecocardiograma->IdEcocardiograma, // FK automática
+                        'Zona' => $parte['Zona'],              // ej: "ventriculo-izquierdo"
+                        'Nombre' => $parte['Nombre'],        // ej: "Ventrículo Izquierdo"
+                        'Comentario' => $parte['Comentario'],    // ej: "Normal"
+                        'Numero' => $parte['Numero'],        // ej: "6"
+                    ]);
+                }
+            }
             // $a = Auditoria::Agregar(
             //     auth()->id(),                   // ID usuario
             //     Auditoria::AGREGAR,             // Acción (AGREGAR)
@@ -88,6 +100,24 @@ class EcocardiogramaController extends Controller
             // Actualizar solo los campos permitidos
             $ecocardiograma->saveData($request);
 
+            if ($request->has('PartesCorazon')) {
+                // Eliminar todas las partes existentes
+                $ecocardiograma->partesCorazon()->delete();
+                
+                // Crear las nuevas partes
+                foreach ($request->PartesCorazon as $parte) {
+                    $ecocardiograma->partesCorazon()->create([
+                        'Zona' => $parte['Zona'],
+                        'Nombre' => $parte['Nombre'],
+                        'Comentario' => $parte['Comentario'],
+                        'Numero' => $parte['Numero']
+                    ]);
+                }
+            } else {
+                // Si no vienen partes, eliminar todas las existentes
+                $ecocardiograma->partesCorazon()->delete();
+            }
+            $ecocardiograma->load('partesCorazon');
             // $a = Auditoria::Agregar(
             //     auth()->id(),                   // ID usuario
             //     Auditoria::MODIFICAR,             // Acción (Modificar)
@@ -119,8 +149,9 @@ class EcocardiogramaController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            $ecocardiograma->partesCorazon()->delete();
             // Eliminar el Ecocardiograma
-            $deleted = $ecocardiograma->deleteData();
+             $ecocardiograma->delete();
             // $a = Auditoria::Agregar(
             //     auth()->id(),                   // ID usuario
             //     Auditoria::ELIMINAR,             // Acción (Modificar)
@@ -134,6 +165,7 @@ class EcocardiogramaController extends Controller
             // Devolver una respuesta de éxito
             return response()->json([
                 'message' => 'Ecocardiograma eliminada con éxito',
+                'deleted_id' => $ecocardiograma->IdEcocardiograma
             ], 200);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();

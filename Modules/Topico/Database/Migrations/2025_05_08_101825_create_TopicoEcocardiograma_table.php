@@ -19,6 +19,12 @@ class CreateTopicoEcocardiogramaTable extends Migration
             $table->unsignedBigInteger('IdAtencion');
             $table->unsignedBigInteger('IdUsuarioCrea');
             $table->dateTime('FechaRegistro');
+
+            $table->string('Situs')->nullable();
+            $table->string('ConcordanciaAV')->nullable();
+            $table->string('ConcordanciaVA')->nullable();
+            $table->string('ComunicacionAO')->nullable();
+            $table->string('ArteriasCoronarias')->nullable();
             $table->string('Conclusiones')->nullable();
         });
     }

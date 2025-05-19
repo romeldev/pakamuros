@@ -426,7 +426,7 @@
                         </td>
                         <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
                             <div style="margin-left: 4px;">
-                                <strong></strong> 
+                                {{ $ecocardiograma->Situs }}
                             </div>
                         </td>
                     </tr>
@@ -436,7 +436,7 @@
                         </td>
                         <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
                             <div style="margin-left: 4px;">
-                                <strong></strong> 
+                                {{ $ecocardiograma->ConcordanciaAV }}
                             </div>
                         </td>
                     </tr>
@@ -446,7 +446,7 @@
                         </td>
                         <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
                             <div style="margin-left: 4px;">
-                                <strong></strong> 
+                                {{ $ecocardiograma->ConcordanciaVA }}
                             </div>
                         </td>
                     </tr>
@@ -497,7 +497,7 @@
                         </td>
                         <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
                             <div style="margin-left: 4px;">
-                                <strong></strong> 
+                                {{ $ecocardiograma->ComunicacionAO }}
                             </div>
                         </td>
                     </tr>
@@ -587,7 +587,7 @@
                         </td>
                         <td height="20px" style="text-align: left; vertical-align: middle; border: 1px solid black;">
                             <div style="margin-left: 4px;">
-                                <strong></strong> 
+                                {{ $ecocardiograma->ArteriasCoronarias }}
                             </div>
                         </td>
                     </tr>
