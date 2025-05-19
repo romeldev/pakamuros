@@ -308,6 +308,7 @@ export default {
                 { text: 'Digitador', value: 'Digitador' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Envio', value: 'EstadoEnvio', align: 'center' },
+                { text: 'Auditor', value: 'Auditor', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
