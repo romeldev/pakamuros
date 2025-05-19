@@ -24,26 +24,33 @@ class CatalogoMedicamentoLoteResource extends JsonResource
             'Codigo' => $this->Codigo,
             'Nombre' => $this->Nombre,
             'SaldoFarm' => $SaldosFarm->sum('Cantidad'),
-            'StockGeneral' => $this->Saldos->sum('Cantidad'),
-            'Precio' => $precio? $precio->PrecioUnitario : 0,
+            'StockGeneral' => $this->SaldosDetallados->sum('Cantidad'),
+            'Precio' => $precio ? $precio->PrecioUnitario : 0,
 
             '_Saldos' => $this->SaldosDetallados->map(function ($saldo) {
-                return  [
-                    'IdTipoSalidaBienInsumo' => $saldo->IdTipoSalidaBienInsumo,
-                    'Precio' => $saldo->Precio,
-                    'idAlmacen' => $saldo->idAlmacen,
-                    'Almacen' => $saldo->Almacen->descripcion,
-                    'cantidad' => $saldo->Cantidad,
-                    'idProducto' => $saldo->idProducto,
-                    'Lote' => $saldo->Lote,
-                    'FechaVencimiento' => $saldo->FechaVencimiento,
-                    'RegistroSanitario' => $saldo->RegistroSanitario,
-                    'Text' => "($saldo->Cantidad) - {$saldo->Almacen->descripcion}"
-                ];
+                return  $this->processSaldo($saldo);
             }),
-            '_SaldosFarm' => $this->Saldos,
+            '_SaldosFarm' => $SaldosFarm->map(function ($saldo) {
+                return  $this->processSaldo($saldo);
+            }),
             'TipoProducto' => $this->TipoProducto,
             'TipoProductoSismed' => $this->TipoProductoSismed,
+        ];
+    }
+
+    private function processSaldo($saldo)
+    {
+        return [
+            'IdTipoSalidaBienInsumo' => $saldo->IdTipoSalidaBienInsumo,
+            'Precio' => $saldo->Precio,
+            'IdAlmacen' => $saldo->idAlmacen,
+            'Almacen' => $saldo->Almacen->descripcion,
+            'Cantidad' => $saldo->Cantidad,
+            'IdProducto' => $saldo->idProducto,
+            'Lote' => $saldo->Lote,
+            'FechaVencimiento' => optional($saldo->FechaVencimiento)->format('Y-m-d'),
+            'RegistroSanitario' => $saldo->RegistroSanitario,
+            'Text' => "($saldo->Cantidad) - {$saldo->Almacen->descripcion}"
         ];
     }
 }

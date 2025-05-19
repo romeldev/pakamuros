@@ -470,7 +470,7 @@
                 ref="cantRef"
                 v-mask="'############'"
                 hide-details="auto"
-                class="rm-inputline"
+                outlined
                 append-icon=""
                 :background-color="detailsCantColor"
                 v-model="form.CantRequerida"
@@ -480,17 +480,17 @@
             </v-col>
             <v-col cols="12" md="10">
               <VSelectMedLot
-                v-model="item.Nombre"
                 ref="prodRef"
-                :IdFarmacia="form.IdAlmacen"
+                v-model="form.Producto"
                 :IdPuntoCarga="5"
+                :IdFarmacia="form.IdAlmacen"
+                :search="isNull(form.IdProducto)"
                 :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                 :cantidad="form.CantRequerida"
                 :readonly="readonly || !showFarmBtn"
-                @click:item="handleDetail($event, index)"
-                @click:clear="clearDetail(index)"
+                @click:item="handleDetail($event)"
+                @click:clear="clearDetail()"
                 title="Farmacia"
-                :search="isNull(item.IdProducto)"
               />
             </v-col>
           </v-row>
@@ -703,6 +703,7 @@ export default {
       Observaciones: null,
       /*DETALLES*/
       CantRequerida: 0,
+      Producto: null,
       Detalles: [],
       Total: 0,
 

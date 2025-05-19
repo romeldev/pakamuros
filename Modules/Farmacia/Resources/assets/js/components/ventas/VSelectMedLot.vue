@@ -1,21 +1,21 @@
 <template>
   <my-autocomplete
     v-model="selectedItem"
-    :loading="form.busy"
-    :items="items"
-    :search-input.sync="valueCmp"
-    dense
     ref="prodRef"
     class="mx-4"
     flat
+    dense
+    outlined
     hide-no-data
     hide-details
     return-object
     item-value="Codigo"
     item-text="Nombre"
+    :loading="form.busy"
+    :items="items"
+    :search-input.sync="valueCmp"
     :readonly="readonly"
     :filter="customFilter"
-    :canClear="canClear"
     placeholder="CODIGO|MEDICAMENTO"
     :error-messages="errors()"
   >
@@ -52,6 +52,43 @@
         @click="clickItem(item, null)"
       >
         <v-list-item-content>
+          <template>
+            <v-list-item-title>
+              <span>{{ `${item.Codigo} | ${item.Nombre}` }}</span>
+              <v-chip
+                label
+                outlined
+                :color="item.StockGeneral > 0 ? 'success' : 'error'"
+                small
+              >
+                STK.GEN: {{ item.StockGeneral }}
+              </v-chip>
+              <v-chip
+                label
+                outlined
+                :color="item.SaldoFarm > 0 ? 'success' : 'error'"
+                small
+              >
+                STK.FARM: {{ item.SaldoFarm }}
+              </v-chip>
+            </v-list-item-title>
+            <v-list-item-subtitle
+              v-for="(row, idx) in item._SaldosFarm"
+              :key="idx"
+            >
+              <span><b>Lote: </b>{{ row.Lote }}</span>
+              <span><b>R.S: </b>{{ row.RegistroSanitario }}</span>
+              <span><b>F.V: </b>{{ row.FechaVencimiento }}</span>
+              <v-chip
+                label
+                :color="row.Cantidad > 0 ? 'success' : 'error'"
+                small
+              >
+                STK.FARM: {{ row.Cantidad }}
+              </v-chip>
+              <v-chip label small> S/.{{ row.Precio }} </v-chip>
+            </v-list-item-subtitle>
+          </template>
           <div v-if="item == lastItem">
             <div v-if="form.busy">
               <v-progress-linear
@@ -64,48 +101,6 @@
               v-observe-visibility="visibilityChanged"
             ></div>
           </div>
-          <template v-else>
-            <v-list-item-title>
-              <span>{{ `${item.Codigo} | ${item.Nombre}` }}</span>
-            </v-list-item-title>
-            <v-list-item-subtitle>
-              <v-chip
-                label
-                :color="item.SaldoFarm > 0 ? 'success' : 'error'"
-                small
-              >
-                STK.FARM: {{ item.SaldoFarm }}
-              </v-chip>
-              <v-chip
-                label
-                :color="item.StockGeneral > 0 ? 'success' : 'error'"
-                small
-              >
-                STK.GEN: {{ item.StockGeneral }}
-              </v-chip>
-              <v-chip label small> S/.{{ item.Precio }} </v-chip>
-            </v-list-item-subtitle>
-          </template>
-          <div class="d-flex justify-space-between">
-            <span>{{ `${item.Codigo} | ${item.Nombre}` }}</span>
-            <div>
-              <v-chip
-                label
-                :color="item.SaldoFarm > 0 ? 'success' : 'error'"
-                small
-              >
-                STK.FARM: {{ item.SaldoFarm }}
-              </v-chip>
-              <v-chip
-                label
-                :color="item.StockGeneral > 0 ? 'success' : 'error'"
-                small
-              >
-                STK.GEN: {{ item.StockGeneral }}
-              </v-chip>
-              <v-chip label small> S/.{{ item.Precio }} </v-chip>
-            </div>
-          </div>
         </v-list-item-content>
       </v-list-item>
     </template>
@@ -113,8 +108,6 @@
 </template>
 
 <script>
-import { error } from "jquery";
-
 export default {
   model: { prop: "value", event: "input" },
   props: {
@@ -252,7 +245,6 @@ export default {
       this.$emit("click:item", item);
       await this.$nextTick();
       this.selectedItem = item;
-      this.valueCmp = item.Nombre;
       this.canClear = false;
       this.menu = false;
     },
