@@ -13,7 +13,10 @@ class CreateTopicoEcocardiogramaTable extends Migration
      * @return void
      */
     public function up()
-    {
+    {   
+        // Elimina la tabla si existe (sin perder datos si no existen)
+        Schema::connection('sigh')->dropIfExists('TopicoEcocardiograma');
+        
         Schema::connection('sigh')->create('TopicoEcocardiograma', function (Blueprint $table) {
             $table->id('IdEcocardiograma');
             $table->unsignedBigInteger('IdAtencion');

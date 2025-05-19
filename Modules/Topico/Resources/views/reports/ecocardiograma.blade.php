@@ -75,12 +75,11 @@
         <tr>
             <td colspan="2" height="20px" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>EDAD:</b>&nbsp;{{ $paciente->EdadText }}</td>
             <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>PESO:</b>&nbsp;{{ $peso }} Kg.</td>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>N° H. CLÍNICA:</b>&nbsp;{{ $paciente->NumeroHistoria }}</td>
             <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>{{ strtoupper($tipoSeguro) }}:</b>&nbsp;{{ $codSeguro ?: 'S/N' }}</td>
+            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>TELÉFONO:</b>&nbsp;{{ $paciente->Telefono }}</td>
         </tr>
         <tr>
-            <td colspan="6" height="20px" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>DOMICILIO:</b>&nbsp;{{ $paciente->DireccionDomicilio }}</td>
-            <td colspan="2" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>TELÉFONO:</b>&nbsp;{{ $paciente->Telefono }}</td>
+            <td colspan="8" height="20px" style="vertical-align: middle; border: 1px solid black;">&nbsp;<b>MOTIVO DE EXAMEN:</b>&nbsp;{{ $paciente->DireccionDomicilio }}</td>
         </tr>
     </table>
     <!-- Añade esta sección -->
