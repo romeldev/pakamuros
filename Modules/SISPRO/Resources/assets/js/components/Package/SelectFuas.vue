@@ -61,16 +61,15 @@
                     ></v-text-field>
                 </v-col>
                 <!-- IdDigitador -->
-                <!-- <v-col cols="12" sm="6">
+                <v-col cols="12" sm="6">
                     <v-checkbox
                         dense
                         outlined
-                        label="Yo digitador"
-                        v-model="filtro.IdDigitador"
-                        :value="$user().IdEmpleado"
+                        label="Del auditor"
+                        v-model="filtro.SoloAuditor"
                         hide-details="auto"
                     ></v-checkbox>
-                </v-col> -->
+                </v-col>
             </v-row>
         </v-card-text>
         <v-divider class="my-0"></v-divider>
@@ -112,7 +111,7 @@
         </v-list>
         <v-divider class="my-0"></v-divider>
 
-        <v-virtual-scroll :items="orderedItems" :item-height="50" height="364">
+        <v-virtual-scroll :items="orderedItems" :item-height="50" height="304">
             <template v-slot:default="{ item }">
                 <v-card tile flat style="height: 50px;">
                     <v-list-item dense style="height: 100%;">
@@ -185,7 +184,7 @@ export default {
                 FechaDesde: this.$moment().format("YYYY-MM-DD"),
                 FechaHasta: this.$moment().format("YYYY-MM-DD"),
                 Prestacion: null,
-                IdDigitador: null,
+                SoloAuditor: false,
                 Correlativo: null,
             }),
 
