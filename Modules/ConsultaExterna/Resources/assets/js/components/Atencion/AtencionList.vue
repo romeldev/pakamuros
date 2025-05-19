@@ -234,7 +234,7 @@ export default {
         }),
 
         serviciosCE() {
-            return this.servicios.filter(servicio => servicio.IdTipoServicio == 1)
+            return this.servicios.filter(servicio => servicio.IdTipoServicio == 1 && !servicio.EsImagenologia)
         },
 
     },

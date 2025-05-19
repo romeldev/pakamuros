@@ -42,7 +42,7 @@
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4" lg="3">
                     <v-autocomplete dense outlined clearable
-                        :items="serviciosCE"
+                        :items="serviciosImg"
                         label="Consultorio"
                         v-model="form.IdServicio"
                         hide-details="auto"
@@ -233,22 +233,21 @@ export default {
             servicios: state => state.repo.maestras.servicios.sort((a, b) => a.text.localeCompare(b.text)),
         }),
 
-        serviciosCE() {
-            return this.servicios.filter(servicio => servicio.IdTipoServicio == 1)
+        serviciosImg() {
+            return this.servicios.filter(servicio => servicio.EsImagenologia)
         },
 
     },
 
     mounted() {
         this.loadFiltro()
-        
     },
 
 
     methods: {
 
         servicioRequiereTriaje(IdServicio) {
-            return this.serviciosCE.find(x => x.IdServicio == IdServicio)?.Triaje || false
+            return this.serviciosImg.find(x => x.IdServicio == IdServicio)?.Triaje || false
         },
 
         async goToConsulta(item) {
