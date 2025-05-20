@@ -462,7 +462,7 @@
             :tipoPrecioNiNs="form.TipoPrecioNiNs"
           />
         </v-col> -->
-        <v-col class="text-left" v-if="showFarmBtn">
+        <v-col cols="12" class="text-left" v-if="showFarmBtn">
           <VSelectMed
             v-model="searchMed.Search"
             ref="`VSelectMed"
@@ -657,6 +657,7 @@ import VentaDetallesPorCuenta from "./VentaDetallesPorCuenta.vue";
 export default {
   components: {
     // BuscarMedicamento,
+    VSelectMed,
     VentaDetallesPorCuenta,
   },
   data: () => ({
@@ -667,6 +668,10 @@ export default {
     IdTipoDocumentoNINGUNO: 22,
     meta: [],
     metaLoaded: false,
+    searchMed: {
+      Search: null,
+      IdProducto: null,
+    },
     form: new Form({
       MovNumero: null,
       MovTipo: null,
@@ -1337,6 +1342,14 @@ export default {
       } finally {
         this.form.busy = false;
       }
+    },
+    handleMed(item) {
+      this.handleBuscarMedicamento({ item });
+      this.clearMed();
+    },
+    clearMed() {
+      this.searchMed.Search = null;
+      this.searchMed.IdProducto = null;
     },
   },
 };

@@ -5,7 +5,6 @@
 </template>
 
 <script>
-import { sortedUniq } from 'lodash';
 
 export default {
     props: {
