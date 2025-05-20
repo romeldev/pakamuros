@@ -6,9 +6,12 @@ use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\ConsultaExterna\Turno;
 use Modules\Common\Models\Servicio;
 use Modules\Common\Models\Ups;
+use Modules\Firma\Models\Doc;
+use Modules\Reporte\Traits\ReporteHojaHis;
 
 class ProgramacionMedica extends ModelSIGH
-{
+{   
+    use ReporteHojaHis;
     protected $table = 'ProgramacionMedica'; 
     protected $primaryKey = 'IdProgramacion';
     protected $fillable = [
@@ -67,6 +70,13 @@ class ProgramacionMedica extends ModelSIGH
 
     public function Citas(){
         return $this->hasMany(Cita::class,'IdProgramacion');
+    }
+
+    public function firmaHojaHis()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdProgramacion')
+            ->where('TipoReporte', Doc::HOJA_HIS)
+            ->withDefault(['TipoReporte' => Doc::HOJA_HIS]);
     }
     
     public function saveData($request, $fecha){  

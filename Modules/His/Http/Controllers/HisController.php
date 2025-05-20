@@ -24,6 +24,7 @@ use Modules\His\Http\Resources\ActividadResource;
 use Modules\His\Http\Resources\BuscarAtencionResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
+use Modules\His\Http\Resources\ProgramacionMedicaResource;
 use Modules\His\Models\AtencionHis;
 use Modules\Programacion\Models\ProgramacionMedica;
 
@@ -363,17 +364,18 @@ class HisController extends Controller
 
     public function getProgramacionMedico(ProgramacionMedicaRequest $request){
        
-        $data = ProgramacionMedica::with('Servicios')
+        $data = ProgramacionMedica::with('Servicios','FirmaHojaHis')
                                     ->where('IdMedico', $request->IdMedico)
                                     ->whereDate('Fecha', $request->Fecha)
-                                    ->get()
-                                    ->map(function($item){
+                                    ->get();
+                                    /*->map(function($item){
                                         return [
                                             'value' => $item->IdProgramacion,
                                             'text' => $item->Servicios->Nombre.' ['.$item->HoraInicio.' - '.$item->HoraFinProgramacion.' ]'
                                         ];
-                                    });
+                                    });*/
         
+        return ProgramacionMedicaResource::collection($data);
         return response()->json($data);
     }
 

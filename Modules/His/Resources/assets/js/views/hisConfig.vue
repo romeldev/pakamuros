@@ -340,28 +340,7 @@ export default {
       if(IdMedico) this.form.IdMedico = IdMedico
 
     },
-
-    /*autoSelectTurno() {
-      // establecer el turno en mañana o tarde dependiendo de la hora actual
-      const hora = this.$moment().format("HH:mm");
-      if (hora >= "07:30" && hora <= "13:59") {
-        this.form.Turno = "M";
-      } else {
-        this.form.Turno = "T";
-        this.changeTurno();
-      }
-    },
-
-    changeTurno() {
-      if (this.form.Turno == "M") {
-        this.form.FechaInicio = this.$moment().format("YYYY-MM-DD 07:30");
-        this.form.FechaFin = this.$moment().format("YYYY-MM-DD 13:59");
-      } else {
-        this.form.FechaInicio = this.$moment().format("YYYY-MM-DD 14:00");
-        this.form.FechaFin = this.$moment().format("YYYY-MM-DD 23:59");
-      }
-    },*/
-
+  
     generaReporte(){
       const params = [
         `IdMedico=${this.form.IdMedico}`,

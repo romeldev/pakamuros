@@ -24,6 +24,8 @@ class Doc extends BaseModel
     const SOLICITUD_ANATO      = 'SOLICITUD_ANATO';
     const INFORME_ANATO      = 'INFORME_ANATO';
 
+    const HOJA_HIS      = 'HOJA_HIS';
+
     protected $fillable = [
         'TipoReporte',
         'IdReporte',
