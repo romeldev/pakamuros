@@ -14,38 +14,7 @@ class AtencionDiagnosticoReportResource extends JsonResource
         $HoraIngreso           = Carbon::parse($this->HoraIngreso)->format('H:i:s');
         $FechaEgreso           = $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('d-m-Y') : null;
         $HoraEgreso            = $this->FechaEgreso ? Carbon::parse($this->HoraEgreso)->format('H:i:s'): null;
-/*
-        return [
-            'IdAtencion'            => $this->IdAtencion,
-            'IdCuentaAtencion'      => $this->IdCuentaAtencion,
-            'NroHistoriaClinica'    => $this->NroHistoriaClinica,
-            'NroDocumento'          => $this->NroDocumento,
-            //'paciente'              => $this->paciente,
-            'ApellidosNombre'       => $this->ApellidoPaterno .' '.$this->ApellidoMaterno.' '.$this->PrimerNombre,
-            'Sexo'                  => $this->Sexo,
-            'TipoEdad'              => $this->EdadCodigo,
-            'Edad'                  => $this->Edad,
-            'DistritoDomicilio'     => $this->Distrito,
-            'centroPobladoProcedencia' => $this->CentroPoblado,
-            'FuenteFinanciamiento'  => $this->FuenteFinanciamiento,
-            'FechaIngreso'          => $FechaIngreso.' '.$HoraIngreso,
-            'HoraIngreso'           => $HoraIngreso,
-            'FechaEgreso'           => $FechaEgreso.' '.$HoraEgreso,
-            'HoraEgreso'            => $HoraEgreso,
-            'CondicionAlta'         => $this->CondicionAlta,
-            'ServicioIngreso'       => $this->ServicioIngreso,
-            'ServicioEgreso'        => $FechaEgreso ? $this->ServicioEgreso : null,
-            'TipoAlta'              => $this->TipoAlta, /////
-            'CuentaDescripcion'     => $this->Estado,
-            'CuentaColor'           => $this->EstadoColor,
-            'Gravedad'              => $this->Gavedad,
-            //'DiagnosticosIngreso'   => $this->atencionDiagnosticosIngreso,
-            'DXIngreso'             => $this->DX_INGRESO_1,
-            'DXEgreso'              => $this->DX_EGRESO_1,
-            //'DiagnosticosEgreso'    => $this->atencionDiagnosticosEgreso,
-            //'Estancias'             => $this->estancias
 
-        ];*/
         return [
             'IdAtencion'            => $this->IdAtencion,
             'IdCuentaAtencion'      => $this->IdCuentaAtencion,
@@ -72,7 +41,10 @@ class AtencionDiagnosticoReportResource extends JsonResource
             'DXIngreso'             => isset($this->atencionDiagnosticosIngreso[0]) ?  $this->atencionDiagnosticosIngreso[0]->diagnostico->Descripcion : '',
             'DXEgreso'              => isset($this->atencionDiagnosticosEgreso[0]) ?  $this->atencionDiagnosticosEgreso[0]->diagnostico->Descripcion : '',
             'DiagnosticosEgreso'    => $this->atencionDiagnosticosEgreso,
-            'Estancias'             => $this->estancias
+            'Estancias'             => $this->estancias,
+            'CorrelativoFua'        => $this->fua ? ($this->fua->Lote .'-'.$this->fua->Correlativo) : null,
+            'DestinoHistoria'       => $this->paciente->ultimoMovimiento->Destino->Nombre ?? null,
+            'EmpleadoMovimiento'    => $this->paciente->ultimoMovimiento->empleadoArchivo->ApellidosNombres ?? null,
 
         ];
     }
