@@ -14,7 +14,7 @@
             </legend>
             <v-row dense>
                 <!-- IdMedico -->
-                <v-col cols="12" sm="5" md="4">
+                <v-col cols="12" sm="12" md="4">
                     <v-autocomplete
                     outlined
                     dense clearable
@@ -22,62 +22,46 @@
                     v-model="form.IdMedico"
                     label="Profesional de la Salud"
                     hide-details="auto"
+                    @change="getProgramacion"
+                    @keyup.enter="getProgramacion"
                     :error="form.errors.has('IdMedico')"
                     :error-messages="form.errors.get('IdMedico')"
                     ></v-autocomplete>
                 </v-col>
-                <!-- IdServicio -->
-                <v-col cols="12" sm="4" md="4">
+                <!-- Fecha -->
+                <v-col cols="12" sm="12" md="2">
+                    <v-text-field
+                    outlined
+                    dense clearable
+                    type="date"
+                    v-model="form.Fecha"
+                    label="Fecha"
+                    hide-details="auto"
+                    @change="getProgramacion"
+                    @keyup.enter="getProgramacion"
+                    :error="form.errors.has('Fecha')"
+                    :error-messages="form.errors.get('Fecha')"
+                    >
+                    <!--template v-slot:append-outer>
+                      <v-btn icon @click="getProgramacion">
+                        <v-icon>mdi-magnify</v-icon>
+                      </v-btn>
+                    </template-->
+                  </v-text-field>
+                </v-col>
+                <!-- Programaciones -->
+                <v-col cols="12" sm="12" md="4">
                     <v-autocomplete
                     outlined
                     dense clearable
-                    :items="_servicios"
-                    v-model="form.IdServicio"
-                    label="Consultorio CE"
+                    :items="programaciones"
+                    v-model="form.IdProgramacion"
+                    label="Programación"
                     hide-details="auto"
-                    :error="form.errors.has('IdServicio')"
-                    :error-messages="form.errors.get('IdServicio')"
+                    :error="form.errors.has('IdProgramacion')"
+                    :error-messages="form.errors.get('IdProgramacion')"
                     :loading="loadingMeta"
                     ></v-autocomplete>
-                </v-col>
-                <!-- Turno -->
-                <v-col cols="12" sm="3" md="4">
-                    <v-select
-                    outlined
-                    dense
-                    :items="turnos"
-                    v-model="form.Turno"
-                    label="Turno"
-                    hide-details="auto"
-                    :error="form.errors.has('Turno')"
-                    :error-messages="form.errors.get('Turno')"
-                    @change="changeTurno()"
-                    ></v-select>
-                </v-col>
-                <!-- Fecha -->
-                <v-col cols="12" sm="5" md="4">
-                    <v-text-field
-                    outlined
-                    dense clearable
-                    type="datetime-local"
-                    v-model="form.FechaInicio"
-                    label="Fecha Inicio"
-                    hide-details="auto"
-                    :error="form.errors.has('FechaInicio')"
-                    :error-messages="form.errors.get('FechaInicio')"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="10" sm="5" md="4">
-                    <v-text-field
-                    outlined
-                    dense clearable
-                    type="datetime-local"
-                    v-model="form.FechaFin"
-                    label="Fecha Fin"
-                    hide-details="auto"
-                    :error="form.errors.has('FechaFin')"
-                    :error-messages="form.errors.get('FechaFin')"
-                    ></v-text-field>
                 </v-col>
                 <v-col cols="2" sm="2" md="2">
                   <v-btn color="primary" small fab
@@ -215,12 +199,12 @@ export default {
 
       form: new Form({
         IdMedico: null,
-        IdServicio: null,
-        Turno: null,
-        FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
-        FechaFin: this.$moment().format("YYYY-MM-DD 13:59"),
+        Fecha: this.$moment().format("YYYY-MM-DD"),
+        IdProgramacion: null,
       }),
       sinActividad: [],
+
+      programaciones: [],
 
       meta: {
         servicios: [],
@@ -240,18 +224,17 @@ export default {
   },
 
   watch:{
-    'form.IdMedico': {
-      handler: 'getConsultoriosMedico',
+    /*'form.IdMedico': {
+      handler: 'getProgramacion',
       immediate: true
     },
-    'form.FechaInicio': 'getConsultoriosMedico',
-    'form.FechaFin': 'getConsultoriosMedico'
+    'form.Fecha': 'getProgramacion',*/
   },
 
 
   created() {
     this.autoSelectMedico()
-    this.autoSelectTurno()
+    //this.autoSelectTurno()
   },
 
   computed:{
@@ -358,7 +341,7 @@ export default {
 
     },
 
-    autoSelectTurno() {
+    /*autoSelectTurno() {
       // establecer el turno en mañana o tarde dependiendo de la hora actual
       const hora = this.$moment().format("HH:mm");
       if (hora >= "07:30" && hora <= "13:59") {
@@ -377,15 +360,12 @@ export default {
         this.form.FechaInicio = this.$moment().format("YYYY-MM-DD 14:00");
         this.form.FechaFin = this.$moment().format("YYYY-MM-DD 23:59");
       }
-    },
+    },*/
 
     generaReporte(){
       const params = [
         `IdMedico=${this.form.IdMedico}`,
-        `IdServicio=${this.form.IdServicio}`,
-        `Turno=${this.form.Turno}`,
-        `FechaFin=${this.form.FechaFin}`,
-        `FechaInicio=${this.form.FechaInicio}`,
+        `IdProgramacion=${this.form.IdProgramacion}`,
         `Triaje=true`,
       ].join("&");
       window.open(`/his/reporte/pdf?${params}`, "_blank");
@@ -428,28 +408,22 @@ export default {
       }
     },
 
-    async getConsultoriosMedico(){
+    async getProgramacion(){
       try {
-
-        this.form.IdServicio = null
-        this.consultoriosProgramacion = []
         this.loadingMeta = true
+        this.programaciones = []
         const params = {
-          'service' : "getConsultoriosMedico",
-          'IdMedico' : this.form.IdMedico,
-          'FechaInicio' : this.form.FechaInicio,
-          'FechaFin' : this.form.FechaFin
+          ...this.form.data()
         }
-
-        const { data } = await axios.get("/his/common", { params })
-        this.consultoriosProgramacion = data
+        const {data} = await this.form.get("/his/medico/programacion",{ params })
+        this.programaciones = data
+        if(data.length == 1)this.form.IdProgramacion = data[0].value       
         
       } catch (error) {
         this.$toast("error", error.message);
       } finally{
         this.loadingMeta = false
       }
-      
     }
   },
 };

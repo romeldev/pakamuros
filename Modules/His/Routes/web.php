@@ -43,6 +43,9 @@ Route::prefix('his')->group(function() {
     Route::get('actividad', 'BuscarController@buscarActividad');
     Route::get('build/data', 'HisController@buildData');
 
+    Route::get('medico/programacion', 'HisController@getProgramacionMedico');
+
+
     //Integracion minsa
     Route::prefix('HISMINSA')->group(function(){
         Route::get('listar-periodos', 'HisMinsaController@listarPeriodos');
