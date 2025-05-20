@@ -16,6 +16,7 @@ class SubEscalaController extends Controller
         $data = SubEscala::when($request->Descripcion, function($q, $value){
                             $q->where("Descripcion", "like", "%{$value}%");
                         })
+                        ->orderby('IdSubescala', 'desc')
                         ->paginate($request->itemsPerPage);
 
         return SubEscalaResource::collection($data);

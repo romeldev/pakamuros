@@ -15,7 +15,8 @@
                         :error="form.errors.has('Motivo')"
                         :error-messages="form.errors.get('Motivo')"
                         :readonly="readonly"
-                    ></v-textarea>
+                    ></v-textarea> 
+                    <!-- {{ this.atencion.IdAtencion }} -->
                 </v-col>
             </v-row>
         </v-card-text>
@@ -35,7 +36,7 @@ export default {
     props: {
         readonly: { type: Boolean },
         atencion: { type: Object },
-        IdAtencion: {type: Number}
+        // IdAtencion: {type: Number}
     },
 
     data() {
@@ -46,7 +47,7 @@ export default {
             form: new Form({
                 IdMotivo: null,
                 Motivo: null,
-                IdAtencion: this.atencion.IdAtencion,
+                IdAtencion: null,
             }),
 
             formData: null,
@@ -106,6 +107,8 @@ export default {
         async onSave() {
             try {
                 this.saving = true;
+                this.form.IdAtencion = this.atencion.IdAtencion;
+                console.log("Enviando:", this.form.data());
                 const { data } = await this.form.submit(
                     "patch",
                     `/topico/atenciones/${this.atencion.IdAtencion}/consulta`

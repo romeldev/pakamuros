@@ -4,7 +4,7 @@ namespace Modules\Refcon\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class BuscarCuentaRequest extends FormRequest
+class BandejaReferidoEnviadoRequest extends FormRequest
 {
     /**
      * Determina si el usuario tiene autorización
@@ -22,7 +22,12 @@ class BuscarCuentaRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'NumeroCuenta' => 'required|integer|exists:sigh.Atenciones,IdCuentaAtencion',
+            'CodigoIpressOrigen' => 'required',
+            'CodigoUpsOrigen' => 'required',
+            'FechaInicio' => 'required',
+            'FechaFin' => 'required',
+            'Limite' => 'required',
+            'Pagina' => 'required',
         ];
 
         return $rules;

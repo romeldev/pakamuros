@@ -280,7 +280,7 @@ export default {
     return {
       apiResource: '/common/fuente-financiamiento',
       icon: "mdi-clipboard-check",
-      title: "Estado de Cuenta - Paciente",
+      title: "ESTADO DE CUENTA - PACIENTE",
       tab: null,
       dialog: false,
       saving: false,

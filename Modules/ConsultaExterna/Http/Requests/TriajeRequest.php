@@ -41,13 +41,13 @@ class TriajeRequest extends FormRequest
                 'exists:sigh.Atenciones,IdAtencion,IdTipoServicio,'.TipoServicio::CONSULTORIOS_EXTERNA
             ],
             'NroHistoria' => ['required'],
-            'Temperatura' => ['required', 'numeric' ],
-            'Peso' => ['required', 'numeric' ],
-            'Talla' => ['required', 'numeric','gt:3'],
-            'Pulso' => ['required', 'numeric' ],
-            'SatO2' => ['required', 'numeric' ],
-            'FrecCardiaca' => [ 'nullable', 'numeric' ],
-            'FrecRespiratoria' => ['required', 'numeric' ],
+            'Temperatura' => ['required', 'numeric', 'between:0,45', 'regex:/^[0-9]{1,2}(\.[0-9]{1,2})?$/'],
+            'Peso' => ['required', 'numeric','between:0,250', 'regex:/^[0-9]{1,3}(\.[0-9]{1,3})?$/' ],
+            'Talla' => ['required', 'numeric','between:0,250', 'regex:/^[0-9]{1,3}(\.[0-9]{1,3})?$/'],
+            'Pulso' => ['required', 'integer','between:0,220' ],
+            'SatO2' => ['required', 'integer', 'between:0,100' ],
+            'FrecCardiaca' => [ 'nullable', 'integer','between:0,220' ],
+            'FrecRespiratoria' => ['required', 'integer','between:0,100' ],
             
             // 'CondicionMaterna' => 'integer',
 

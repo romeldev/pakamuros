@@ -178,6 +178,7 @@ class Consultorio  extends ModelSIGH
         $this->TopicoAmbulatorio = $request->TopicoAmbulatorio;
 
         $this->GeneraOrdenTerapia = $request->GeneraOrdenTerapia;
+        $this->VigenciaReceta = $request->VigenciaReceta ?? 1;
         $this->save();
 
         $this->saveServicios($request);

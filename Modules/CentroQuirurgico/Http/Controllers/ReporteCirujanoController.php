@@ -116,6 +116,7 @@ class ReporteCirujanoController extends Controller
             'enfermeras',
             'tecnicos',
             'programacion.reporteAnestesiologo.anestesiologos',
+            'programacion.reporteAnestesiologo',
         );
         // dd($reporteCirujano->reporteCirujanoDrenajes);
         $view = view('centroquirurgico::reports.reporte-cirujano', compact('reporteCirujano'))->render();

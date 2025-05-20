@@ -176,20 +176,31 @@ headers() {
                 this.loading = true;
                 
                 const saveDiagnostico = {
-                    IdAtencion: this.IdAtencion, // Del prop
-                    IdDiagnostico: item.IdDiagnostico, // Del item seleccionado
-                    IdSubClasificacionDx: 103, // Valor por defecto
+                    IdAtencion: this.IdAtencion,
+                    IdDiagnostico: item.IdDiagnostico,
+                    IdSubClasificacionDx: 103,
                     IdClasificacionDx: this.IdClasificacionDx,
                 };
 
                 const response = await axios.post('/topico/diagnostico-guardar', saveDiagnostico);
                 
                 this.$toast('success', 'Diagnóstico guardado correctamente');
-                EventBus.$emit('diagnostico-guardado'); // Emitir el evento
-                this.$emit('diagnostico-guardado', response.data); // Emitir evento si necesitas notificar al padre
+                EventBus.$emit('diagnostico-guardado');
+                this.$emit('diagnostico-guardado', response.data);
                 
             } catch (error) {
-                this.$toast('error', error.message || 'Error al guardar el diagnóstico');
+                if (error.response && error.response.status === 422) {
+                    // Mostrar errores de validación
+                    const errors = error.response.data.errors;
+                    for (const field in errors) {
+                        errors[field].forEach(message => {
+                            this.$toast('error', message);
+                        });
+                    }
+                } else {
+                    this.$toast('error', 'Error al guardar el diagnóstico: ' + 
+                        (error.response?.data?.message || error.message));
+                }
             } finally {
                 this.loading = false;
             }

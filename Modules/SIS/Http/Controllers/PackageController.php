@@ -27,7 +27,8 @@ class PackageController extends Controller
         $data = Paquete::where('Provider', 'SETISIS')
             ->with([
                 'Resumen',
-                'PackageProcess'
+                'PackageProcess',
+                'Digitador',
             ])
             ->when($request->FechaRegistro, function($query, $value) {
                 $query->whereDate('FechaRegistro', $value);
@@ -35,6 +36,7 @@ class PackageController extends Controller
             ->when($request->NombrePaquete, function($query, $value) {
                 $query->where('Nombre', 'like', "%$value%");
             })
+
             ->orderBy('Nombre', 'desc')
             ->paginate($request->itemsPerPage?? 10)
             ;
@@ -122,8 +124,10 @@ class PackageController extends Controller
             ->when($hasExceptions, function($query) use($exceptionIds) {
                 $query->whereNotIn('IdFua', $exceptionIds);
             })
+            ->when($request->SoloAuditor, function($query) {
+                $query->where('IdAuditor', auth()->id());
+            })
             ->where('IdEstado', EstadoFua::CERRADO)
-            // ->whereIn('IdEstado', [EstadoFua::CERRADO, EstadoFua::ENVIADO, EstadoFua::EMPAQUETADO])
             ->get()
             ;
         return PackageRecordResource::collection($data);

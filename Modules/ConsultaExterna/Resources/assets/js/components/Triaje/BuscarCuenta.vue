@@ -1,9 +1,8 @@
 <template>
     <v-card flat tile>
         <v-card-text>
-            <v-row dense>
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense
+            <div style="width: 200px" class="mb-n4 mt-n4">
+                    <v-text-field dense rounded small
                         type="tel" outlined clearable
                         label="N° Cuenta"
                         v-model="form.IdCuenta"
@@ -15,16 +14,18 @@
                         @keyup.enter="buscarAtencion()"
                         :loading="loadingAtencion"
                         :disabled="loadingAtencion"
-                        autofocus class="elevation-2"
+                        @keypress="onlyNumber($event)"
+                        @input="validarRangoCuenta"
+                        maxlength="8"
                     ></v-text-field>
-                </v-col>
+            </div>
                 <!-- <v-col cols="6" md="4">
                     <v-btn color="info" outlined rounded class="ml-2" @click="openBuscarPaciente()">
                         Paciente
                         <v-icon class="ml-2">mdi-magnify</v-icon>
                     </v-btn>
                 </v-col> -->
-            </v-row>
+            <!-- </v-row> -->
         </v-card-text>
 
         <BuscarPaciente ref="BuscarPaciente" @click:select="handleBuscarPaciente"/>
@@ -56,7 +57,31 @@ export default {
             this.form.clear()
             this.form.reset()
         },
-
+        onlyNumber(event) {
+            const charCode = event.which ? event.which : event.keyCode;
+            if (charCode < 48 || charCode > 57) {
+            event.preventDefault(); // Evita la entrada si no es un número (0-9)
+            }
+        },
+        validarRangoCuenta() {
+            let accountNumber = this.form.IdCuenta;
+            
+            // Si es null/undefined, lo convierte a string vacío
+            accountNumber = accountNumber || '';
+            
+            // Si excede 8 dígitos, recorta el valor
+            if (accountNumber.length > 8) {
+                this.form.IdCuenta = accountNumber.slice(0, 8);
+                return;
+            }
+            
+            // Valida la longitud mínima (6) solo al buscar o perder foco
+            if (accountNumber.length > 0 && accountNumber.length < 6) {
+                this.form.errors.set('IdCuenta', 'Ingresa un N° de Cuenta válido');
+            } else {
+                this.form.errors.clear('IdCuenta');
+            }
+        },
         async buscarAtencion() {
 
             this.$emit('onClear')

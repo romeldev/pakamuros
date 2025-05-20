@@ -41,7 +41,7 @@ class SeguimientoAtencionResource extends JsonResource
             'PacienteFallec'    => $this->IdCondicionAlta,
             'EstadoPaciente'    => $this->CondicionAlta->Descripcion,
             'FechaHoraIngreso'  => $this->FechaHoraIngreso2,
-            'FechaEgreso'       => $this->FechaEgreso,
+            'FechaEgreso'   => $this->FechaHoraEgreso ? $this->FechaHoraEgreso->format('d/m/Y H:i') : null,
             'Especialidad'      => $this->ServicioIngreso->Especialidad->Nombre,
             'ServicioIngreso'   => $this->ServicioIngreso->Nombre,
             'MedicoIngreso'     => $this->MedicoIngreso->Empleado->ApellidosNombres,

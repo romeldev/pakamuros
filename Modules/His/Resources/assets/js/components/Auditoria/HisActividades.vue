@@ -1,14 +1,14 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon left :size="20">{{icon}}</v-icon>
             {{ title }}
-            <v-btn class="ml-3" color="info" dark rounded x-small 
+            <v-btn class="ml-2" color="info" dark rounded x-small 
                 @click="$refs.ActividadForm.open({})"
                 :disabled="readonly"
                 >
-                <v-icon left>mdi-plus</v-icon>
-                Nueva
+                <v-icon small>mdi-plus</v-icon>
+                &nbsp;Nueva
             </v-btn>
         </v-card-subtitle>
 
@@ -55,8 +55,8 @@
                 </template>
 
                 <template v-slot:[`item.Actions`]="{ item, index }">
-                    <v-btn small icon v-if="!readonly">
-                        <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
+                    <v-btn small icon :disabled="readonly">
+                        <v-icon @click="removeItem(item, index)" color="error" small>mdi-delete</v-icon>
                     </v-btn>
                     <v-btn small icon v-if="action=='delete-actividad'">
                         <v-icon @click="$refs.actividadEliminar.addItem(item, index)" small>mdi-delete-outline</v-icon>
@@ -101,13 +101,13 @@ export default {
                 { text: 'Ordenar', value: 'Sort', width: 100, align: 'center' },
                 { text: 'Orden', value: 'Orden', width: 100, align: 'center' },
                 { text: 'Tipo', value: 'TipoItem', width: 100, align: 'center' },
-                { text: 'Codigo', value: 'Codigo', width: 100, align: 'center' },
+                { text: 'Código', value: 'Codigo', width: 100, align: 'center' },
                 { text: 'Actividad', value: 'Descripcion' },
                 { text: 'Tipo Dx', value: 'TipoDx', width: 100, align: 'center' },
                 { text: 'Lab 01', value: 'Lab1', width: 100, align: 'center' },
                 { text: 'Lab 02', value: 'Lab2', width: 100, align: 'center' },
                 { text: 'Lab 03', value: 'Lab3', width: 100, align: 'center' },
-                { text: '', value: 'Actions', width: 60, align: 'center' },
+                { text: 'Acciones', value: 'Actions', width: 60, align: 'center' },
             ],
 
             meta: {

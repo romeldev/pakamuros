@@ -347,7 +347,6 @@
 <script>
 import { mapState } from 'vuex'
 import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
-import { event } from 'jquery';
 
 export default {
     components: {

@@ -3,7 +3,9 @@
 namespace Modules\Refcon\Services;
 
 use Illuminate\Database\Eloquent\Collection;
+use Modules\Refcon\Http\Resources\BandejaReferidoEnviadoResource;
 use Modules\Refcon\Models\ConsultaRefcon;
+use Modules\Refcon\Models\Referencia;
 
 class RefconServiceImpl
 {   
@@ -33,6 +35,69 @@ class RefconServiceImpl
 			];
         } 
         
+    }
+    public function saveReferencia($data)
+    {  
+        try {
+            $res = $this->refconService->saveReferencia($data);
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'],
+                'data' => $res['datos'],
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        } 
+        
+    }
+
+    public function consultaBandejaReferidosEnviados($data)
+    {  
+        try {
+            $res = $this->refconService->consultaBandejaReferidosEnviados($data);
+            $res = (new BandejaReferidoEnviadoResource($res))->resolve();
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'],
+                'data' => $res['datos'],
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        } 
+        
+    }
+
+    public function recibirCita($data){
+
+        try {
+            $res = $this->refconService->recibirCita($data);
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'],
+                'data' => $res['datos'],
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        }
+
     }
 
 	public function consultaReferencia($codEstab, $tipoDocumento, $nroDocumento, $pagina=1, $limite=10)
@@ -100,6 +165,16 @@ class RefconServiceImpl
 		$consultas = new Collection();
 		foreach ($data as $item) {
             $consulta = ConsultaRefcon::fillFromApi($item['data'] ?? $item);
+			$consultas->push($consulta);
+		}
+		return $consultas;
+	}
+
+    public function collectionReferencias($data)
+	{
+		$consultas = new Collection();
+		foreach ($data as $item) {
+            $consulta = Referencia::fillFromBandeja($data);
 			$consultas->push($consulta);
 		}
 		return $consultas;

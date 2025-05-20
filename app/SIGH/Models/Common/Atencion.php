@@ -67,7 +67,8 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
-use Modules\Topico\Models\DiagnosticoTopico;
+use Modules\Refcon\Models\Referencia;
+// use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
 
 class Atencion extends ModelSIGH
@@ -263,6 +264,11 @@ class Atencion extends ModelSIGH
     public function contrareferencia()
     {
         return $this->hasOne(Contrareferencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function referencia()
+    {
+        return $this->hasOne(Referencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function programacionCqx()
@@ -667,10 +673,10 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
     }
-    public function atencionDiagnosticosTopico(): HasMany
-    {
-        return $this->hasMany(DiagnosticoTopico::class, 'IdAtencion', 'IdAtencion');
-    }
+    // public function atencionDiagnosticosTopico(): HasMany
+    // {
+    //     return $this->hasMany(DiagnosticoTopico::class, 'IdAtencion', 'IdAtencion');
+    // }
 
     public function admisionDiagnosticos(): HasMany
     {

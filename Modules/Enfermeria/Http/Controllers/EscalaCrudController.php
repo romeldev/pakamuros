@@ -19,6 +19,7 @@ class EscalaCrudController extends Controller
                         ->when($request->Descripcion, function($q, $value){
                             $q->where("Descripcion", "like", "%{$value}%");
                         })
+                        ->orderby('Id', 'desc')
                         ->paginate($request->itemsPerPage);
 
         return EscalaCrudResource::collection($data);

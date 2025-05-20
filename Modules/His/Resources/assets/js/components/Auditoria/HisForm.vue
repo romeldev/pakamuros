@@ -1,15 +1,11 @@
 <template>
-    <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" width="1260" scrollable persistent :fullscreen="$vuetify.breakpoint.mdAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }}
+                {{ title }} - CUENTA: {{ form.Cuenta }}
 
-                <span class="ml-3">
-                    CUENTA: {{ form.Cuenta }}
-                </span>
-
-                <span class="error--text text-caption ml-3 font-weight-bold"
+                <span class="error--text text-caption ml-2 font-weight-bold"
                     v-if="form.errors.has('IdAtencion')"
                 >
                     {{ form.errors.get('IdAtencion') }}
@@ -26,16 +22,17 @@
                 
                    
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- <v-col cols="12" md="4"> -->
                     <v-col cols="12">
-                        <v-row>
-                            <v-col cols="12" sm="3" md="2">
+                        <v-row dense>
+                            <v-col cols="12" sm="3" md="3">
                                 <v-text-field dense outlined
                                     label="Cita Minsa"
                                     hide-details="auto"
@@ -43,7 +40,7 @@
                                     readonly
                                 ></v-text-field>
                             </v-col>
-                            <v-col cols="12" sm="6" md="7">
+                            <v-col cols="12" sm="5" md="6">
                                 <v-select dense outlined
                                     :items="meta.servicios"
                                     label="Servicio"
@@ -56,7 +53,7 @@
                                 ></v-select>
                             </v-col>
 
-                            <v-col cols="12" sm="3" md="3">
+                            <v-col cols="12" sm="4" md="3">
                                 <v-select dense outlined
                                     :items="meta.hisEstados"
                                     label="ESTADO"
@@ -80,7 +77,7 @@
                     <v-col cols="12">
                         <v-tabs
                             v-model="tab"
-                            background-color="blue-grey"
+                            background-color="#4dadc6"
                             dark
                         >
                             <v-tab>

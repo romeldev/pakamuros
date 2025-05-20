@@ -25,6 +25,7 @@ class TriajePacienteResource extends JsonResource
             'IdTipoSexo' => $this->IdTipoSexo,
             'EsGestante'=> $this->EsGestante,
             'IdCondicionMaterna'=> $this->IdCondicionMaterna,
+            'Foto' => $this->Imagen,
         ];
     }
 }

@@ -61,7 +61,8 @@
                 <v-col cols="12" sm="6" md="3">
                     <v-select dense outlined multiple
                         :items="meta.fuaEstados"
-                        label="Estado" clearable
+                        label="Estado"
+                        clearable
                         v-model="form.Estado"
                         hide-details="auto"
                         :error="form.errors.has('Estado')"
@@ -69,6 +70,7 @@
                         @keyup.enter="getData()"
                     ></v-select>
                 </v-col>
+
                 <!-- Desde -->
                 <v-col cols="6" sm="6" md="3">
                     <v-text-field dense outlined clearable
@@ -95,7 +97,7 @@
                 </v-col>
 
                 <!-- FormatoManual -->
-                <v-col cols="6" sm="4" md="2">
+                <v-col cols="6" sm="4" md="3">
                     <v-checkbox dense outlined
                         true-value="1"
                         false-value="0"
@@ -107,9 +109,28 @@
                     ></v-checkbox>
                 </v-col>
 
+                <!-- Envio (estado) -->
+                <v-col cols="12" sm="6" md="3">
+                    <v-select dense outlined clearable
+                        :items="estadosEnvio"
+                        label="Envio"
+                        v-model="form.EstadoEnvio"
+                        hide-details="auto"
+                        :error="form.errors.has('EstadoEnvio')"
+                        :error-messages="form.errors.get('EstadoEnvio')"
+                        @keyup.enter="getData()"
+                    ></v-select>
+                </v-col>
+
                 <v-col cols="2" md="1" sm="2" class="text-left">
                     <v-btn fab small class="primary" @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
+                <!-- <v-col cols="2" sm="6" md="3">
+                    <v-btn class="primary" @click="getData()">
+                        <v-icon left>mdi-magnify</v-icon>
+                        BUSCAR
+                    </v-btn>
+                </v-col> -->
                 <v-col cols="12" class="mb-2 mt-2">
                     <v-data-table
                         :headers="headers"
@@ -137,7 +158,7 @@
                             <v-chip x-small dark label outlined
                                 color="yellow darken-4"
                                 v-if="item.IdPaqueteActual"
-                            >PAQ: {{item.IdPaqueteActual}}</v-chip>
+                            >PAQ.ID: {{item.IdPaqueteActual}}</v-chip>
 
                         </template>
 
@@ -269,7 +290,8 @@ export default {
                 Estado: null,
                 FormatoManual: 0,
                 IdServicio: null,
-                IdDigitador: null
+                IdDigitador: null,
+                EstadoEnvio: null,
             }),
 
             headers: [
@@ -286,6 +308,7 @@ export default {
                 { text: 'Digitador', value: 'Digitador' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Envio', value: 'EstadoEnvio', align: 'center' },
+                { text: 'Auditor', value: 'Auditor', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -304,6 +327,13 @@ export default {
                 { text: 'Asegurado', value: 'Asegurado' },
                 { text: 'Correlativo', value: 'Correlativo' },
                 { text: 'ID FUA', value: 'IdFua' },
+            ],
+
+            estadosEnvio: [
+                'PENDIENTE',
+                'PROCESANDO',
+                'OBSERVADO',
+                'ACEPTADO',
             ],
 
             /*fuaEstados: [
