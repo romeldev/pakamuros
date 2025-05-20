@@ -3,15 +3,12 @@
 namespace Modules\Caja\Models;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
-use App\Traits\HasCompositePrimaryKey;
+use Modules\Farmacia\Models\SaldoDetallado;
 
 class FactBienPago extends ModelSIGH {
 
-    use HasCompositePrimaryKey;
     protected $table = 'FacturacionBienesPagos';
-    protected $primaryKey = ['IdOrden', 'IdProducto'];
-    public $incrementing = false;
+    protected $primaryKey = 'IdFacturacionBienPago';
 
     protected $fillable = [
         'IdOrden',  //PK
@@ -19,6 +16,10 @@ class FactBienPago extends ModelSIGH {
         'CantidadPagar',
         'PrecioVenta',
         'TotalPagar',
+        //add
+        'Lote',
+        'FechaVencimiento',
+        'RegistroSanitario',
     ];
 
     protected $casts = [
@@ -27,6 +28,7 @@ class FactBienPago extends ModelSIGH {
         'CantidadPagar' => 'integer',
         'PrecioVenta' => 'float',
         'TotalPagar' => 'float',
+        'FechaVencimiento' => 'date',
     ];
 
     // public function servicio(){
@@ -35,6 +37,11 @@ class FactBienPago extends ModelSIGH {
 
     public function orden(){
         return $this->belongsTo(FactOrdenBien::class, 'IdOrden', 'idOrden');
+    }
+
+    public function saldoDetallado()
+    {
+        return $this->hasMany(SaldoDetallado::class, 'idProducto', 'IdProducto');
     }
 
 }

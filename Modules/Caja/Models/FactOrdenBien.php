@@ -103,6 +103,10 @@ class FactOrdenBien extends ModelSIGH
                 'CantidadPagar' => $detalle['Cantidad'],
                 'PrecioVenta' => $detalle['Precio'],
                 'TotalPagar' => $detalle['Total'],
+                //ADD
+                'Lote' => $detalle['Lote'],
+                'FechaVencimiento' => $detalle['FechaVencimiento'],
+                'RegistroSanitario' => $detalle['RegistroSanitario'],
             ]);
         }
         $this->detalles()->delete();

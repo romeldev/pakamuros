@@ -16,6 +16,7 @@
     :search-input.sync="valueCmp"
     :readonly="readonly"
     :filter="customFilter"
+    :canClear="canClear"
     placeholder="CODIGO|MEDICAMENTO"
     :error-messages="errors()"
   >
@@ -49,7 +50,7 @@
       <v-list-item
         class="row-hover"
         @mousedown.prevent
-        @click="clickItem(item, null)"
+        @click="clickItem(item)"
       >
         <v-list-item-content>
           <template>
@@ -134,7 +135,6 @@ export default {
         return this.value;
       },
       set: function (newValue) {
-        if (this.isNull(newValue)) return;
         this.$emit("input", newValue);
       },
     },
@@ -230,11 +230,11 @@ export default {
         this.searchTimeout = null;
       }
     },
-    async clickItem(item, idx) {
+    async clickItem(item) {
       this.$emit("click:item", item);
       await this.$nextTick();
       this.selectedItem = item;
-      this.canClear = false;
+      this.canClear = true;
       this.menu = false;
     },
     clear() {

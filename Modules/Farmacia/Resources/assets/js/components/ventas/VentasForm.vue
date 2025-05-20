@@ -474,6 +474,7 @@
                 append-icon=""
                 :background-color="detailsCantColor"
                 v-model="form.CantRequerida"
+                @keydown.enter="$refs.prodRef.focus()"
                 :readonly="readonly"
               >
               </v-text-field>
@@ -489,7 +490,7 @@
                 :cantidad="form.CantRequerida"
                 :readonly="readonly || !showFarmBtn"
                 @click:item="handleDetailLote($event)"
-                @click:clear="clearDetail()"
+                @click:clear="clearSelectMedLot()"
                 title="Farmacia"
               />
             </v-col>
@@ -527,7 +528,7 @@
               <span>{{ item.Nombre }}</span>
               <ErrorsMsg :errors="detailError(item.idx_xyz)" />
             </template>
-            <template #FechaVencimiento="{ item }">
+            <!-- <template #FechaVencimiento="{ item }">
               <v-text-field
                 dense
                 hide-details="auto"
@@ -539,7 +540,7 @@
                 type="date"
               >
               </v-text-field>
-            </template>
+            </template> -->
             <template #Cantidad="{ item, index }">
               <v-text-field
                 dense
@@ -702,7 +703,7 @@ export default {
       IdMotivoAnulacion: null,
       Observaciones: null,
       /*DETALLES*/
-      CantRequerida: 0,
+      CantRequerida: null,
       Producto: null,
       Detalles: [],
       Total: 0,
@@ -804,16 +805,24 @@ export default {
       return err1 || err2 || null;
     },
     detailsColor() {
-      return this.action === "create" ? "#5DA4D6 " : "grey ";
+      return this.action === "create" ? "blue lighten-5" : "grey";
     },
     detailsCantColor() {
-      return this.readonly || this.disabled.Detalles ? "grey " : "#5DA4D6";
+      return this.readonly || this.disabled.Detalles
+        ? "grey"
+        : "blue lighten-5";
     },
     respHeaders() {
       let items = [
         { text: "Nro", value: "nro", sortable: false, width: "3rem" },
         { text: "Codigo", value: "Codigo", sortable: false, width: "5rem" },
         { text: "NombreProducto", value: "Nombre", sortable: true },
+        {
+          text: "R.S",
+          value: "RegistroSanitario",
+          sortable: false,
+          width: "5rem",
+        },
         { text: "Lote", value: "Lote", sortable: false, width: "5rem" },
         {
           text: "F.Venc",
@@ -1031,31 +1040,37 @@ export default {
     },
     handleDetailLote(item, idx) {
       let cantReq = this.form.CantRequerida;
-      item.SaldoGen = item.StockGeneral;
-      console.log(item._SaldosFarm);
       for (const idx in item._SaldosFarm) {
         let row = item._SaldosFarm[idx];
         let clean = this.buildCleanDetail();
         clean.IdProducto = item.IdProducto;
         clean.Codigo = item.Codigo;
         clean.Nombre = item.Nombre;
-        clean.Precio = item.Precio;
+        clean.Precio = row.Precio;
         clean.SaldoFarm = row.Cantidad;
         clean.StockGeneral = item.StockGeneral;
-        clean.Cantidad = cantReq;
-        clean.Total = parseFloat(cantReq * item.Precio).toFixed(3);
+        clean.SaldoGen = item.StockGeneral;
+        clean._Saldos = item._Saldos;
         clean.FechaVencimiento = row.FechaVencimiento;
         clean.Lote = row.Lote;
-        console.log(row);
+        clean.RegistroSanitario = row.RegistroSanitario;
         if (row.Cantidad >= cantReq) {
           clean.Cantidad = cantReq;
+          clean.Total = parseFloat(clean.Cantidad * row.Precio).toFixed(2);
+          this.form.Detalles.push(clean);
           break;
         } else {
           cantReq = cantReq - row.Cantidad;
           clean.Cantidad = row.Cantidad;
+          clean.Total = parseFloat(clean.Cantidad * row.Precio).toFixed(2);
+          this.form.Detalles.push(clean);
         }
-        this.form.Detalles.push(clean);
       }
+      this.form.CantRequerida = null;
+      this.form.Producto = null;
+      this.form.IdProducto = null;
+      this.calcTotal();
+      this.$refs.cantRef.focus();
       //   Object.assign(this.form.Detalles[idx], item);
       //   this.$refs[`cantRef${idx}`].focus();
     },
@@ -1487,6 +1502,10 @@ export default {
         this.$refs.RecetaHistory.getData();
         this.$refs.PrescripcionHistory.getData();
       }
+    },
+
+    clearSelectMedLot() {
+      this.form.Producto = null;
     },
   },
 };

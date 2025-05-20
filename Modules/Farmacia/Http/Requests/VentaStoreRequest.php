@@ -83,7 +83,7 @@ class VentaStoreRequest extends FormRequest
                     $validator->errors()->add('FechaHoraPrescribe', 'No puede ser menor a la fecha de ingreso de la cuenta');
                 }
             }
-            $this->validateDetallesUnique($validator);
+            // $this->validateDetallesUnique($validator);
             $this->validateDetallesCantidad($validator);
             $this->validateFinanciamientoPermitido($validator);
         });

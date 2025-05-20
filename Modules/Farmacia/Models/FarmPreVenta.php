@@ -267,6 +267,10 @@ class FarmPreVenta extends ModelSIGH
                 'item' => $key + 1,
                 'Precio' => $detalle['Precio'],
                 'Importe' => $detalle['Total'],
+                //ADD
+                'Lote' => $detalle['Lote'],
+                'FechaVencimiento' => $detalle['FechaVencimiento'],
+                'RegistroSanitario' => $detalle['RegistroSanitario'],
             ]);
         }
         $this->detalles()->delete();
