@@ -140,7 +140,7 @@
 
                         <template v-slot:[`item.Filiacion`]="{ item }" >
                             <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Hoja de Filiación">
-                                <v-icon small>mdi-file-pdf-box</v-icon>
+                                <v-icon color="error">mdi-file-pdf-box</v-icon>
                             </v-btn>
                         </template>
 
@@ -171,8 +171,8 @@
                         </template>
 
                         <template v-slot:[`item.actions`]="{ item, index }" >
-                            <v-btn @click="clickCrud('edit', item, index )" icon small title="Ver Admision">
-                                <v-icon small>mdi-eye</v-icon>
+                            <v-btn @click="clickCrud('edit', item, index )" icon small title="Editar Admisión">
+                                <v-icon color="success" small>mdi-pencil</v-icon>
                             </v-btn>
                             <!--v-btn @click="printInvoice(item)" icon small title="Ticket Admision">
                                 <v-icon small>mdi-receipt</v-icon>
@@ -208,8 +208,8 @@
                                     :key="index"
                                     @click="printPulsera(item.IdAtencion, estancia.IdEstancia)"
                                 >
-                                    <v-list-item-title class="success--text">
-                                    <v-icon left x-small color="success"> mdi-printer </v-icon>
+                                    <v-list-item-title class="primary--text">
+                                    <v-icon left small color="primary"> mdi-printer </v-icon>
                                     {{ estancia.Servicio }}
                                     </v-list-item-title>
                                 </v-list-item>
@@ -224,9 +224,6 @@
                             >
                                 <v-icon small>mdi-table</v-icon>
                             </v-btn>
-
-                            
-
                         </template>
                     </v-data-table>
                 </v-col>
@@ -235,7 +232,7 @@
                         hide-details="auto" @change="getData()"></v-select>
                 </v-col>
                 <v-col cols="12" sm="10" md="10">
-                    <v-pagination v-model="form.page" :length="pageCount" total-visible="7"
+                    <v-pagination v-model="form.page" :length="pageCount" total-visible="6"
                         @input="getData(false)"></v-pagination>
                 </v-col>
             </v-row>    

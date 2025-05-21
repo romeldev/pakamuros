@@ -2,23 +2,23 @@
     <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
-
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn fab dark x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
-                <v-row class="mt-1">
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
                     <!-- IdProducto -->
                     <v-col cols="12" sm="12">
                         <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
                             :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
                             ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
                             :IdPuntoCarga="IdPuntoCarga"
-                            :IdServicio="IdServicio"
+                            :IdServicio="IdServicio" :readonly="readonly" :clearable="clearable"
                             />
                     </v-col>
 
@@ -27,31 +27,32 @@
                         <v-select dense outlined item-value="IdDiagnostico"
                             :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" :items="diagnosticos" label="Diagnóstico"
                             v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
-                            :error-messages="form.errors.get('IdDiagnostico')"></v-select>
+                            :error-messages="form.errors.get('IdDiagnostico')" :readonly="readonly" :clearable="clearable">
+                        </v-select>
                     </v-col>
 
                     <!-- CantidadSolicitada -->
                     <v-col cols="12" sm="3">
-                        <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
+                        <v-text-field dense outlined type="number" min="1" label="Cant. Solicitada"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
                             :error-messages="form.errors.get('CantidadSolicitada')"
-                            disabled
+                            readonly
                             ></v-text-field>
                     </v-col>
 
                     <!-- CantidadEjecutada -->
                     <v-col cols="12" sm="3">
-                        <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
+                        <v-text-field dense outlined type="number" min="1" label="Cant. Ejecutada"
                             v-model="form.CantidadEjecutada" hide-details="auto"
-                            :error="form.errors.has('CantidadEjecutada')"
+                            :error="form.errors.has('CantidadEjecutada')" :readonly="readonly" :clearable="clearable"
                             :error-messages="form.errors.get('CantidadEjecutada')"></v-text-field>
                     </v-col>
 
                     <!-- Observacion -->
                     <v-col cols="12">
-                        <v-textarea dense outlined rows="2" :items="diagnosticos" label="Observación"
-                            v-model="form.Observacion" hide-details="auto" :error="form.errors.has('Observacion')"
+                        <v-textarea dense outlined rows="3" auto-grow :items="diagnosticos" label="Observación" :readonly="readonly" 
+                            v-model="form.Observacion" hide-details="auto" :error="form.errors.has('Observacion')" :clearable="clearable"
                             :error-messages="form.errors.get('Observacion')"></v-textarea>
                     </v-col>
                 </v-row>
@@ -60,9 +61,9 @@
             <v-card-actions>
                 <span><sup>*PUNTO CARGA: {{ IdPuntoCarga }}</sup></span>
                 <v-spacer></v-spacer>
-                <v-btn color="primary" @click="onSubmit()" :loading="saving" v-if="action == 'create'">Agregar</v-btn>
+                <v-btn color="primary" @click="onSubmit()" :loading="saving" v-if="action == 'create'">Crear</v-btn>
 
-                <v-btn color="success" @click="onSubmit()" :loading="saving" v-if="action == 'edit'">Modificar</v-btn>
+                <v-btn color="success" @click="onSubmit()" :loading="saving" v-if="action == 'edit'">Actualizar</v-btn>
 
                 <v-btn color="error" @click="onSubmit()" :loading="saving" v-if="action == 'delete'">Eliminar</v-btn>
             </v-card-actions>
@@ -107,6 +108,14 @@ export default {
 
             action: null,
         }
+    },
+    computed: {
+        readonly() {
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
     },
 
     watch: {

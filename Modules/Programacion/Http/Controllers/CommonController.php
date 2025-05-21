@@ -47,9 +47,9 @@ class CommonController extends Controller
     
     public function getMetaSelectVisorForm($request)
     {
-        $data['servicioOptions'] = Servicio::displaySelect();
+        $data['servicioOptions'] = Servicio::orderBy('Nombre')->displaySelect();
         $data['upsDepartamentoHospitalOptions'] = UpsDepartamentoHospital::displaySelect();
-        $data['departamentoOptions'] = DepartamentoHospital::displaySelect();
+        $data['departamentoOptions'] = DepartamentoHospital::orderBy('Nombre')->displaySelect();
         $data['periodoOptions'] = PeriodoProgramacion::displaySelect();     
         $data['medicoOptions'] = Medico::activosDisplaySelect();     
 

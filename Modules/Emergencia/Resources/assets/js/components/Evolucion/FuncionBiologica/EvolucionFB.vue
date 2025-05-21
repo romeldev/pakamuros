@@ -1,26 +1,28 @@
 <template>
     <div>
         <v-card-subtitle class="py-2">
-            <v-icon left>mdi-recycle</v-icon>
+            <v-icon size="20" left>mdi-recycle</v-icon>
             <span>FUNCIONES BIOLÓGICAS</span>
             <v-btn icon small @click="openFuncionBiologicaForm()"  v-if="!readMode">
-                <v-icon small>mdi-plus-thick</v-icon>
+                <v-icon size="20" color="primary">mdi-plus</v-icon>
             </v-btn>
 
         </v-card-subtitle>
-        <v-row class="m-2">
-            <table width="100%" class="table-grey">
-                <tr class="text-center">
-                    <th width="80px" v-for="(item, index) in funcionesBiologicas" :key="index">{{ item.Descripcion }}</th>
-                </tr>
-                <tr class="text-center"  style="height: 30px;">
-                    <td v-for="(item, index) in funcionesBiologicas" :key="index">
-                        <span v-html="getByFuncion(item.Value)"></span>
-                        <ErrorMessage style="margin: 5px;" :message="form.errors.get('FuncionesBiologicas.'+item.Value)" />
-                    </td>
-                </tr>
-            </table>
-        </v-row>
+        <v-card-text class="pt-0">
+            <v-row class="ma-n1">
+                <table width="100%" class="table-grey">
+                    <tr class="text-center">
+                        <th width="80px" v-for="(item, index) in funcionesBiologicas" :key="index">{{ item.Descripcion }}</th>
+                    </tr>
+                    <tr class="text-center"  style="height: 30px;">
+                        <td v-for="(item, index) in funcionesBiologicas" :key="index">
+                            <span v-html="getByFuncion(item.Value)"></span>
+                            <ErrorMessage style="margin: 5px;" :message="form.errors.get('FuncionesBiologicas.'+item.Value)" />
+                        </td>
+                    </tr>
+                </table>
+            </v-row>
+        </v-card-text>
         <FuncionBiologicaForm ref="FuncionBiologicaForm" @submited="handleFuncionBiologicaForm" />
     </div>
 </template>

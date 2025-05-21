@@ -35,7 +35,7 @@
                         <v-select dense outlined :items="diagnosticosList" label="Diagnóstico" item-text="text"
                             item-value="value"
                             v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
-                            :error-messages="form.errors.get('IdDiagnostico')"
+                            :error-messages="form.errors.get('IdDiagnostico')" @change="onDiagnosticoChange"
                             :readonly="readonly" :clearable="clearable">
                         </v-select>
                     </v-col>
@@ -55,20 +55,28 @@
 
                     <!-- CantidadSolicitada -->
                     <v-col cols="12" :sm="HisProgramas ? 4 : 4">
-                        <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
+                        <v-text-field dense outlined type="number" min="1" :label="`Cant. Solicitada ${this.form.NuevaCantidadSoli}`"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
                             :error-messages="form.errors.get('CantidadSolicitada')"
-                            :readonly="readonly" :clearable="clearable"></v-text-field>
+                            :readonly="readonly" :clearable="clearable">
+                                <template v-slot:append v-if="form.NuevaCantidadSoli">
+                                    <span style="color: red">[{{ form.NuevaCantidadSoli }}]</span>
+                                </template>
+                        </v-text-field>
                     </v-col>
 
                     <!-- CantidadEjecutada -->
                     <v-col cols="12" :sm="HisProgramas ? 4 : 4">
-                        <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
+                        <v-text-field dense outlined type="number" min="1" :label="`Cant. Ejecutada ${this.form.NuevaCantidadEje}`"
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"
                             :error-messages="form.errors.get('CantidadEjecutada')"
-                            :readonly="readonly" :clearable="clearable"></v-text-field>
+                            :readonly="readonly" :clearable="clearable">
+                                <template v-slot:append v-if="form.NuevaCantidadEje">
+                                    <span style="color: red">[{{ form.NuevaCantidadEje }}]</span>
+                                </template>
+                        </v-text-field>
                     </v-col>
                     <!-- LABS -->
                     <LabForm :meta="meta" :form="form" v-if="HisProgramas"/>
@@ -89,11 +97,30 @@
                             :error-messages="form.errors.get('Observacion')"
                             :readonly="readonly" :clearable="clearable"></v-textarea>
                     </v-col>
+                    <!-- <v-col cols="12" sm="6">
+                        <v-text-field
+                            v-model="form.NuevaCantidadSoli"
+                            label="Cantidad sugerida"
+                            outlined
+                            dense
+                            readonly
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field
+                            v-model="form.NuevaCantidadEje"
+                            label="Cantidad ejecutada (histórico)"
+                            outlined
+                            dense
+                            readonly
+                        ></v-text-field>
+                    </v-col> -->
                 </v-row>
             </v-card-text>
 
             <v-card-actions>
                 <span><sup>*PUNTO CARGA: {{ IdPuntoCarga }}</sup></span>
+                <!-- &nbsp;&nbsp;{{ this.form.NuevaCantidadSoli }}&nbsp;&nbsp;{{ this.form.NuevaCantidadEje }} -->
                 <v-spacer></v-spacer>
                 <v-btn color="primary" @click="onSubmit()" :loading="saving" v-if="action == 'create'">Agregar</v-btn>
 
@@ -153,12 +180,17 @@ export default {
                 LabNumeric: null,
                 Lab2Numeric: null,
                 Lab3Numeric: null,
+
+                NuevaCantidadSoli: null,
+                NuevaCantidadEje: null,
             }),
 
             action: null,
             meta: {
                 hisLab: [],
-            }
+            },
+            loadingDiagnostico: false,
+        procedimientosAnteriores: [],
         }
     },
 
@@ -212,6 +244,18 @@ export default {
 
         async onSubmit() {
             try {
+                if (
+                    this.form.NuevaCantidadSoli != this.form.CantidadSolicitada
+                ) {
+                    this.$toast('warning','Las cantidades solicitadas deben coincidir')
+                    return
+                }
+                if (
+                    this.form.NuevaCantidadEje != this.form.CantidadEjecutada
+                ) {
+                    this.$toast('warning','Las cantidades ejecutadas deben coincidir')
+                    return
+                }
                 this.saving = true
                 this.form.clear()
 
@@ -263,6 +307,44 @@ export default {
                 this.$toast("error", error.message);
             } finally {
                 //this.loadingMeta = false;
+            }
+        },
+        async onDiagnosticoChange(selectedDiagnosticoId) {
+            try {
+                this.loadingDiagnostico = true;
+                
+                if (!selectedDiagnosticoId || !this.IdAtencion) return;
+                
+                const params = {
+                    service: 'getProcedimientosPorDiagnostico',
+                    IdDiagnostico: selectedDiagnosticoId,
+                    IdAtencion: this.IdAtencion
+                };
+                
+                const { data } = await this.form.get("/topico/common", { params });
+                
+                if (data.success) {
+                    // Filtrar solo procedimientos incompletos en el frontend
+                    const procedimientosIncompletos = data.data.filter(p => p.CantidadSolicitada > p.CantidadEjecutada);
+                    this.procedimientosAnteriores = procedimientosIncompletos;
+                    
+                    if (procedimientosIncompletos.length > 0) {
+                        // Tomar el más reciente incompleto
+                        const masReciente = procedimientosIncompletos[0];
+                        this.form.NuevaCantidadSoli = masReciente.CantidadSolicitada;
+                        // Sugerir completar la diferencia
+                        this.form.NuevaCantidadEje = masReciente.CantidadEjecutada + 1;
+                    } else {
+                        this.form.NuevaCantidadSoli = '';
+                        this.form.NuevaCantidadEje = '';
+                        this.$toast('info', 'No hay procedimientos pendientes para este diagnóstico');
+                    }
+                }
+            } catch (error) {
+                console.error('Error al obtener procedimientos:', error);
+                this.$toast('error', 'Error al cargar historial de procedimientos');
+            } finally {
+                this.loadingDiagnostico = false;
             }
         },
     }

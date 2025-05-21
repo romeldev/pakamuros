@@ -7,7 +7,7 @@
                 <div width="120">
                     <v-text-field dense rounded small
                         type="tel" outlined clearable
-                        label="N° Receta"
+                        label="DNI | N° Receta"
                         v-model="form.IdReceta"
                         hide-details="auto"
                         :loading="loading"
@@ -19,60 +19,86 @@
                         autofocus class="elevation-2 ml-1"
                     ></v-text-field>
                 </div>
-                <!-- {{ this.IdAtencion }} -->
+                <!-- {{ this.IdAtencion }}  {{ paciente.NumeroHistoria }}-->
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
-<v-card-text class="px-0 py-0" v-if="items.length > 0">
-  <v-data-table
-    dense
-    :headers="headers"
-    :items="gruposDiagnosticos"
-    disable-sort
-    :items-per-page="5"
-    :loading="loading"
-    show-expand
-    item-key="IdDiagnostico"
-    :expanded.sync="expanded"
-    class="elevation-0"
-  >
-    <!-- Columna del diagnóstico (agrupador) -->
-    <template v-slot:[`item.Dx`]="{ item }">
-      <div class="d-flex align-center">
-        <v-chip small outlined rounded class="mr-2">{{ item.Dx }}</v-chip>
-        <span>{{ item.NombreDx }}</span>
-      </div>
-    </template>
+            <v-card-text class="px-0 py-0" v-if="items.length > 0">
+              <v-data-table
+                dense
+                :headers="headers"
+                :items="gruposRecetas"
+                disable-sort
+                :items-per-page="5"
+                :loading="loading"
+                show-expand
+                item-key="uniqueKey"
+                :expanded.sync="expanded"
+                class="elevation-0"
+              >
+                <!-- Columna del diagnóstico (agrupador) -->
+                <template v-slot:[`item.Dx`]="{ item }">
+                  <div class="d-flex align-center">
+                    <v-chip small outlined rounded class="mr-2">{{ item.IdReceta }}</v-chip>
+                    <span>{{ item.Fecha }} - {{ item.PuntoCarga }}</span>
+                  </div>
+                </template>
 
-    <!-- Acciones solo para la fila principal -->
-    <template v-slot:[`item.actions`]="{ item }">
-      <v-btn 
-        :disabled="readonly" 
-        icon small 
-        @click="onSubmit(item)" 
-        title="Seleccionar diagnóstico"
-      >
-        <v-icon>mdi-hand-pointing-right</v-icon>
-      </v-btn>
-    </template>
+                <!-- Acciones solo para la fila principal -->
+                <!-- <template v-slot:[`item.actions`]="{ item }">
+                  <v-btn 
+                    :disabled="readonly" 
+                    icon small 
+                    @click="onSubmit(item)" 
+                    title="Seleccionar diagnóstico"
+                  >
+                    <v-icon>mdi-hand-pointing-right</v-icon>
+                  </v-btn>
+                </template> -->
 
-    <!-- Área expandida con los detalles -->
-    <template v-slot:expanded-item="{ headers, item }">
-      <td :colspan="headers.length" class="pa-2 grey lighten-4">
-        <div v-for="(detalle, index) in item.detalles" :key="index" class="mb-2">
-          <div class="d-flex justify-space-between align-center">
-            <div>
-              {{ detalle.Nombre }}
-              <!-- <div v-if="detalle.Indicacion" class="text-caption grey--text">
-                {{ detalle.Indicacion }}
-              </div> -->
-            </div>
-          </div>
-          <v-divider v-if="index < item.detalles.length - 1" class="my-1"></v-divider>
-        </div>
-      </td>
-    </template>
-  </v-data-table>
-</v-card-text>
+                <!-- Área expandida con los detalles -->
+                <template v-slot:expanded-item="{ headers, item }">
+                  <td :colspan="headers.length" class="pa-2 grey lighten-4">
+                    <div v-for="(detalle, idx) in item.detalles" :key="`detail-${idx}`">
+                      <div class="d-flex justify-space-between">
+                        <div class="flex-grow-1">
+                          <div class="d-flex align-center">
+                            <span>{{ detalle.Nombre }}</span>
+                          </div>
+                          <div class="d-flex align-center mt-1">
+                            <v-chip outlined dense x-small color="primary" class="mr-1">
+                              {{ detalle.Dx }}
+                            </v-chip>
+                            <span class="text-caption grey--text text--darken-1">
+                              {{ detalle.NombreDx }}
+                            </span>
+                          </div>
+                          <!-- Opcional: Descomenta si necesitas mostrar precio/cantidad -->
+                          <!-- <div class="text-caption mt-1">
+                            <span class="mr-2">Cantidad: {{ detalle.Cantidad }}</span>
+                            <span>Precio: S/ {{ detalle.Precio?.toFixed(2) }}</span>
+                          </div> -->
+                        </div>
+                        
+                        <!-- Botón de acción (derecha) -->
+                        <div>
+                          <v-btn 
+                            :disabled="readonly" 
+                            icon small 
+                            color="primary"
+                            @click.stop="onSubmit(detalle)" 
+                            title="Seleccionar diagnóstico"
+                            class="elevation-0"
+                          >
+                            <v-icon>mdi-hand-pointing-right</v-icon>
+                          </v-btn>
+                        </div>
+                      </div>
+                      <v-divider v-if="idx < item.detalles.length - 1" class="my-1"></v-divider>
+                    </div>
+                  </td>
+                </template>
+              </v-data-table>
+            </v-card-text>
         </v-card>
     </div>
 </template>
@@ -84,6 +110,9 @@ export default {
         readonly: { type: Boolean },
         IdAtencion: { type: Number },
         IdClasificacionDx: { type: Number },
+        paciente: {
+            type: Object,
+        },
     },
 
     data() {
@@ -93,42 +122,46 @@ export default {
             loading: false,
 
             form: new Form({
-                IdReceta: null,
+                IdReceta: this.paciente.NumeroHistoria,
                 IdAtencion: this.IdAtencion,
                 IdDiagnostico: null,
                 IdSubclasificacionDx: 103,
             }),
             items: [],
             recetaInfo: null,
-            expanded: []  // Para controlar qué filas están expandidas
+            expanded: [],  // Para controlar qué filas están expandidas
+
+            headers: [
+                  { text: 'N° Receta', value: 'IdReceta', width: '30%', align: 'center'  },
+                  { text: 'Fecha Receta', value: 'Fecha', width: '55%', align: 'center'  },
+                  { text: '', value: 'actions', width: '15%', align: 'center' }
+                ]
         }
     },
 
     computed: {
+      gruposRecetas() {
+        const grupos = {};
+        
+        // Ordenar las recetas por IdReceta descendente
+        const recetasOrdenadas = [...this.items]
+          .sort((a, b) => b.IdReceta - a.IdReceta);
 
-headers() {
-    return [
-      { text: 'Diagnóstico', value: 'Dx', width: '70%' },
-      { text: 'Acciones', value: 'actions', width: '30%', align: 'center', sortable: false }
-    ];
-  },
-  
-  gruposDiagnosticos() {
-    const grupos = {};
-    
-    // Agrupar items por Dx
-    this.items.forEach(item => {
-      if (!grupos[item.Dx]) {
-        grupos[item.Dx] = {
-          ...item,          // Copia todas las propiedades del primer item
-          detalles: []      // Array para los items agrupados
-        };
+        // Agrupar manteniendo la estructura receta -> detalles
+        recetasOrdenadas.forEach((receta, idx) => {
+          const key = receta.IdReceta || 'sin-receta';
+          
+          if (!grupos[key]) {
+            grupos[key] = {
+              ...receta,
+              detalles: receta.Detalles || [], // Mantener los detalles originales
+              uniqueKey: `receta-${key}-${idx}`,
+            };
+          }
+        });
+        
+        return Object.values(grupos);
       }
-      grupos[item.Dx].detalles.push(item);
-    });
-    
-    return Object.values(grupos);
-  }
     },
 
     mounted() {
@@ -146,38 +179,38 @@ headers() {
         },
 
         async buscarReceta() {
-            try {
-                this.loading = true
-                const params = {
-                    IdReceta: this.form.IdReceta,
-                }
-                const {data} = await this.form.get('/topico/receta-topico', {params})
-                if (data.data && data.data.length > 0) {
-                    this.recetaInfo = data.data[0];  // Info principal
-                    this.items = data.data[0].Detalles.map(item => ({
-                        ...item,
-                        // Formatear el nombre si es necesario
-                        // Nombre: `${item.IdItem.toString().padStart(5, '0')} - ${item.Nombre.trim()}`
-                    }));
-                    } else {
-                    this.recetaInfo = null;
-                    this.items = [];
-                    }
-                // this.$emit('update:diagnosticos', this.items)
-            } catch (error) {
-                this.$toast('error', 'No se encontró la Receta')
-            } finally {
-                this.loading = false
+          try {
+            this.loading = true;
+            this.expanded = [];
+            const params = { IdReceta: this.form.IdReceta };
+            const { data } = await this.form.get('/topico/receta-topico', { params });
+            
+            if (data.data && data.data.length > 0) {
+              // Mantener la estructura original de recetas con sus detalles
+              this.items = data.data.map(receta => ({
+                ...receta,
+                Detalles: receta.Detalles || [] // Asegurar array de detalles
+              }));
+              
+              this.recetaInfo = data.data[0];
+            } else {
+              this.items = [];
+              this.recetaInfo = null;
             }
+          } catch (error) {
+            this.$toast('error', 'No se encontró la Receta');
+          } finally {
+            this.loading = false;
+          }
         },
 
-        async onSubmit(item) {
+        async onSubmit(detalle) {
             try {
                 this.loading = true;
                 
                 const saveDiagnostico = {
                     IdAtencion: this.IdAtencion,
-                    IdDiagnostico: item.IdDiagnostico,
+                    IdDiagnostico: detalle.IdDiagnostico,
                     IdSubClasificacionDx: 103,
                     IdClasificacionDx: this.IdClasificacionDx,
                 };

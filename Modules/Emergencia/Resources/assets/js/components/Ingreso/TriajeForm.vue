@@ -5,10 +5,11 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }} {{ form.IdTriaje? 'N°'+form.IdTriaje: '' }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="4">
@@ -41,18 +42,21 @@
                                                     :error="form.errors.has('IdEmpleado')"
                                                     :error-messages="form.errors.get('IdEmpleado')"
                                                     :loading="loadingMedicos"
+                                                    :readonly="readonly"
+                                                    :clearable="clearable"
                                                 ></v-autocomplete>
                                             </v-col>
                                             <!-- TipoAtencion -->
                                             <v-col cols="12" sm="6">
                                                 <v-select dense outlined
                                                     :items="meta.tiposAtencion"
-                                                    label="Atencion"
+                                                    label="Atención"
                                                     v-model="form.TipoAtencion"
                                                     hide-details="auto"
                                                     :error="form.errors.has('TipoAtencion')"
                                                     :error-messages="form.errors.get('TipoAtencion')"
                                                     @change="changeTipoAtencion"
+                                                    :readonly="readonly"
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdServicio -->
@@ -64,29 +68,35 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdServicio')"
                                                     :error-messages="form.errors.get('IdServicio')"
+                                                    :readonly="readonly"
+                                                    :clearable="clearable"
                                                 ></v-autocomplete>
                                             </v-col>
                                             <!-- IdTipoGravedad -->
                                             <v-col cols="12" sm="6">
-                                                <v-select dense outlined
+                                                <v-autocomplete dense outlined
                                                     :items="meta.gravedades"
                                                     label="Gravedad"
                                                     v-model="form.IdTipoGravedad"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdTipoGravedad')"
                                                     :error-messages="form.errors.get('IdTipoGravedad')"
-                                                ></v-select>
+                                                    :readonly="readonly"
+                                                    :clearable="clearable"
+                                                ></v-autocomplete>
                                             </v-col>
                                             <!-- IdCausaExternaMorbilidad -->
                                             <v-col cols="12" sm="6">
-                                                <v-select dense outlined
+                                                <v-autocomplete dense outlined
                                                     :items="meta.causasEM"
                                                     label="Causa de Morbilidad"
                                                     v-model="form.IdCausaExternaMorbilidad"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdCausaExternaMorbilidad')"
                                                     :error-messages="form.errors.get('IdCausaExternaMorbilidad')"
-                                                ></v-select>
+                                                    :readonly="readonly"
+                                                    :clearable="clearable"
+                                                ></v-autocomplete>
                                             </v-col>
                                             <!-- MotivoConsulta -->
                                             <v-col cols="12">
@@ -96,7 +106,9 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('MotivoConsulta')"
                                                     :error-messages="form.errors.get('MotivoConsulta')"
-                                                    background-color="amber lighten-4"
+                                                    background-color="amber lighten-5"
+                                                    :readonly="readonly"
+                                                    :clearable="clearable"
                                                 ></v-textarea>
                                             </v-col>
                                         </v-row>
@@ -105,7 +117,7 @@
                             </v-col>
                             <!-- TRIAJE y ANAMNESIS -->
                             <v-col cols="12">
-                                <Diagnosticos :form="form"
+                                <Diagnosticos :form="form" :readonly="readonly" :clearable="clearable"
                                     :subclasificacionesDx="meta.subclasificacionesDx"
                                     :ordenesDx="meta.ordenesDx"
                                 />
@@ -116,7 +128,7 @@
 
             </v-card-text>
             <v-card-actions>
-                <v-btn color="info" text
+                <v-btn color="info"
                     v-if="tieneTriaje"
                     @click="generateFicha(ingreso.IdTriaje, 'pdf')"
                     :loading="printing"
@@ -137,7 +149,7 @@
                     v-if="action=='edit'"
                     :loading="saving"
                     :disabled="loadingForm"
-                >Guardar</v-btn>
+                >Actualizar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
                     v-if="action=='delete'"
@@ -221,8 +233,12 @@ export default {
     },
 
     computed: {
-
-
+        readonly() {
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        },
         loadingForm() {
             return ( this.loadingMeta || this.loading);
         },

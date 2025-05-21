@@ -26,10 +26,10 @@
             </v-autocomplete>
           </v-col>
           <v-col class="d-flex" cols="6" md="6">
-            <v-select :loading="loadingMeta" :items="_consultorioOptions" label="Consultorio" hide-details="auto"
+            <v-autocomplete :loading="loadingMeta" :items="_consultorioOptions" label="Consultorio" hide-details="auto"
               v-model="form.IdServicio" dense outlined :clearable="clearable" :readonly="readonly" :error="form.errors.has('IdServicio')"
               :error-messages="form.errors.get('IdServicio')" @change="AsignaTiempoPromedio">
-            </v-select>
+            </v-autocomplete>
           </v-col>
           <!-- <v-col cols="12" sm="6" md="6">
             <v-row class="mx-auto"> -->

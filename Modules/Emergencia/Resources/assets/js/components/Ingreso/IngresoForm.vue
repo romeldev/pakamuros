@@ -1,17 +1,17 @@
 <template>
     <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
-        <v-card :loading="loading">
+        <v-card :loading="loadingForm">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }}
+                {{ title }} &nbsp;
+
+                <template v-if="!readonly"><ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" show-open-btn /></template>
                 <v-spacer></v-spacer>
-
-                <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" show-open-btn />
-
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <!-- <v-row>
                     <v-col cols="12">
@@ -30,6 +30,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdServicioTriaje')"
                                             :error-messages="form.errors.get('IdServicioTriaje')"
+                                            :readonly="readonly"
                                         ></v-select>
                                     </v-col>
 
@@ -42,6 +43,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdOrigenAtencion')"
                                             :error-messages="form.errors.get('IdOrigenAtencion')"
+                                            :readonly="readonly"
                                         ></v-select>
                                     </v-col>
 
@@ -56,6 +58,7 @@
                                             :error="form.errors.has('IdDocIdentidad')"
                                             :error-messages="form.errors.get('IdDocIdentidad')"
                                             @change="changeDocIdentidad"
+                                            :readonly="readonly"
                                         ></v-select>
                                     </v-col>
 
@@ -71,30 +74,35 @@
                                             append-icon="mdi-magnify"
                                             @click:append="buscarPersonaReniec()"
                                             @search="buscarPersonaReniec()"
-                                            :readonly="loadingBuscarPaciente"
+                                            :readonly="loadingBuscarPaciente || readonly"
                                             :loading="loadingBuscarPaciente"
+                                            :disabled="readonly"
                                         ></v-text-field>
                                     </v-col>
 
                                     <!-- ApellidoPaterno -->
-                                    <v-col cols="12" sm="6">
+                                    <v-col cols="6" sm="6">
                                         <v-text-field dense outlined
-                                            label="A.Paterno"
+                                            label="A. Paterno"
                                             v-model="form.ApellidoPaterno"
                                             hide-details="auto"
                                             :error="form.errors.has('ApellidoPaterno')"
                                             :error-messages="form.errors.get('ApellidoPaterno')"
+                                            :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
 
                                     <!-- ApellidoMaterno -->
-                                    <v-col cols="12" sm="6">
+                                    <v-col cols="6" sm="6">
                                         <v-text-field dense outlined
-                                            label="A.Materno"
+                                            label="A. Materno"
                                             v-model="form.ApellidoMaterno"
                                             hide-details="auto"
                                             :error="form.errors.has('ApellidoMaterno')"
                                             :error-messages="form.errors.get('ApellidoMaterno')"
+                                            :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
 
@@ -106,20 +114,24 @@
                                             hide-details="auto"
                                             :error="form.errors.has('Nombres')"
                                             :error-messages="form.errors.get('Nombres')"
+                                            :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
 
                                     <!-- Edad -->
-                                    <v-col cols="12" sm="6">
+                                    <v-col cols="6" sm="6">
                                         <v-text-field dense outlined
                                             label="Edad"
                                             v-model="form.Edad"
                                             hide-details="auto"
                                             :error="form.errors.has('Edad')"
                                             :error-messages="form.errors.get('Edad')"
+                                            :readonly="readonly"
+                                            :clearable="clearable"
                                         >
                                             <template slot="append-outer">
-                                                <select v-model="form.IdTipoEdad">
+                                                <select v-model="form.IdTipoEdad" :disabled="readonly">
                                                     <option
                                                         v-for="(item, key) in meta.edades"
                                                         :key="key"
@@ -132,7 +144,7 @@
                                     </v-col>
 
                                     <!-- IdTipoSexo -->
-                                    <v-col cols="12" sm="6">
+                                    <v-col cols="6" sm="6">
                                         <v-select dense outlined
                                             :items="meta.sexos"
                                             label="Sexo"
@@ -140,6 +152,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdTipoSexo')"
                                             :error-messages="form.errors.get('IdTipoSexo')"
+                                            :readonly="readonly"
                                         ></v-select>
                                     </v-col>
 
@@ -147,11 +160,13 @@
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
                                             type="date"
-                                            label="F.Nacimiento"
+                                            label="F. Nacimiento"
                                             v-model="form.FechaNacimiento"
                                             hide-details="auto"
                                             :error="form.errors.has('FechaNacimiento')"
                                             :error-messages="form.errors.get('FechaNacimiento')"
+                                            :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
 
@@ -159,11 +174,13 @@
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
                                             type="tel"
-                                            label="Telefono"
+                                            label="Teléfono"
                                             v-model="form.Telefono"
                                             hide-details="auto"
                                             :error="form.errors.has('Telefono')"
                                             :error-messages="form.errors.get('Telefono')"
+                                            :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
 
@@ -175,6 +192,8 @@
                                             hide-details="auto"
                                             :error="form.errors.has('AcompanianteNombre')"
                                             :error-messages="form.errors.get('AcompanianteNombre')"
+                                            :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
 
@@ -186,13 +205,15 @@
                                             hide-details="auto"
                                             :error="form.errors.has('AcompanianteParentesco')"
                                             :error-messages="form.errors.get('AcompanianteParentesco')"
+                                            :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
 
                                     <!-- CodigoAsegurado -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
-                                            label="Codigo del Asegurado"
+                                            label="Código del Asegurado"
                                             v-model="form.Filiacion.CodigoAsegurado"
                                             hide-details="auto"
                                             :error="form.errors.has('CodigoAsegurado')"
@@ -205,11 +226,13 @@
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
                                             type="datetime-local"
-                                            label="Fecha ingreso"
+                                            label="Fecha Ingreso"
                                             v-model="form.FechaRegistro"
                                             hide-details="auto"
                                             :error="form.errors.has('FechaRegistro')"
                                             :error-messages="form.errors.get('FechaRegistro')"
+                                            :readonly="readonly"
+                                            :clearable="clearable"
                                         ></v-text-field>
                                     </v-col>
 
@@ -241,11 +264,11 @@
                                                 </v-col>
 
                                                 <v-col cols="12" sm="6" md="4">
-                                                    IDSIASIS: {{ form.Filiacion.idSiasis }}
+                                                    ID SIASIS: {{ form.Filiacion.idSiasis }}
                                                 </v-col>
 
                                                 <v-col cols="12" sm="6" md="4">
-                                                    F.Baja: {{ form.Filiacion.Fbaja }}
+                                                    F. Baja: {{ form.Filiacion.Fbaja }}
                                                 </v-col>
                                             </v-row>
                                         </v-alert>
@@ -257,7 +280,7 @@
                 </v-row> -->
             </v-card-text>
             <v-card-actions>
-                <v-btn color="info" text
+                <v-btn color="primary"
                     v-if="form.IdIngreso"
                     @click="generateTicket(form.IdIngreso, '76mm')"
                 >
@@ -266,7 +289,7 @@
                 </v-btn>
                 <v-spacer></v-spacer>
 
-                <span class="red--text mr-3" v-if="loadingFiliacion">
+                <span class="red--text mr-2" v-if="loadingFiliacion">
                     <b>Buscar filiacion...</b>
                 </span>
 
@@ -376,6 +399,12 @@ export default {
         loadingForm() {
             return ( this.loadingMeta || this.loading);
         },
+        readonly() {
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
+        }
     },
 
     methods: {

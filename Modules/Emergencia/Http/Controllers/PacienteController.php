@@ -173,4 +173,26 @@ class PacienteController extends Controller
             ->get();
         return EpisodioClinicoResource::collection($data);
     }
+
+    public function updateMaterna(Request $request, $idPaciente)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {            
+            $paciente = Paciente::findOrFail($idPaciente);
+            
+            // Actualizar solo la condición materna
+            $paciente->IdCondicionMaterna = $request->IdCondicionMaterna;
+            $paciente->save();
+            
+            DB::connection('sigh')->commit();
+            return new PacienteResource($paciente);
+            
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json([
+                'error' => $e->getMessage(),
+                'message' => 'Error al actualizar la condición materna'
+            ], 500);
+        }
+    }
 }

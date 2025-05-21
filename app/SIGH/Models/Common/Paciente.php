@@ -22,6 +22,7 @@ use Carbon\Carbon;
 use Modules\Laboratorio\Models\v1\Examen;
 use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Log\Models\AffiliationReniec;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class Paciente extends ModelSIGH
 {
@@ -641,6 +642,10 @@ class Paciente extends ModelSIGH
     public function estadoCivil()
     {
         return $this->belongsTo(EstadoCivil::class, 'IdEstadoCivil', 'IdEstadoCivil')->withDefault();
+    }
+    public function condicionMaterna()
+    {
+        return $this->belongsTo(CondicionMaterna::class, 'IdCondicionMaterna', 'IdCondicionMaterna')->withDefault();
     }
 
     public function ocupacion()

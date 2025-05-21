@@ -98,6 +98,7 @@ Route::prefix('emergencia')->middleware('auth')->group(function() {
 
     Route::get('/pacientes/{paciente}/antecedentes', 'PacienteController@getAntecedentes');
     Route::post('/pacientes/{paciente}/antecedentes', 'PacienteController@updateAntecedentes');
+    Route::put('/pacientes/{paciente}/updateMaterna', 'PacienteController@updateMaterna');
     Route::get('/pacientes/{paciente}/episodios-clinicos', 'PacienteController@getEpisodiosClinicos');
 
 
