@@ -331,6 +331,7 @@
                   :disabled="disables.items"
                   v-model="cantidadDefault"
                   hide-details="auto"
+                  outlined
                   type="number"
                   dense
                   label="Cant."
