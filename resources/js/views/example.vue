@@ -1,72 +1,93 @@
 <template>
+    <div class="ma-5">
 
-    <div class="ma-3">
-        <v-btn @click="openFirmaDigital">Open</v-btn>
-        <firma-digital ref="FirmaDigital" @signature:ok="handleSignatureOk" />
+        <Concentimiento />
 
-        <AdmisionForm ref="AdmisionForm" />
+
+        <v-btn @click="onCapture" :loading="loading">capture</v-btn>
+
+
+            <canvas
+                ref="canvas"
+                width="500"
+                height="500"
+                style="border:1px solid #ccc; margin-top: 20px; display: none;"
+            ></canvas>
+
+
+            hola
+            <v-img :src="imageSrc" width="500"></v-img>
+
     </div>
 </template>
 
 <script>
-import AdmisionForm from '../../../Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue';
+import Concentimiento from '@moduleFhir/components/Renhice/Consentimiento.vue';
 export default {
     components: {
-        AdmisionForm,
+        Concentimiento
     },
-
     data() {
         return {
-
+            loading: false,
+            imageSrc: null,
         }
     },
-
-    mounted() {
-        this.openAdmisionCe()
-    },
-
     methods: {
-
-        openAdmisionCe() {
-            this.$refs.AdmisionForm.open({
-                action: 'create',
-                items: {
-                    "IdCita": null,
-                    "IdProgramacion": 66630,
-                    "Fecha": "2025-01-28",
-                    "HoraInicio": "08:00",
-                    "HoraFin": "08:15",
-                    "IdMedico": 2604,
-                    "IdServicio": 289,
-                    "IdEspecialidad": 1
+        async onCapture() {
+            try {
+                this.loading = true;
+                const { data } = await axios.get('http://localhost:8080/api/capture');
+                if(data.success) {
+                    this.processImage(data.data);
+                }else {
+                    this.$toast('error', data.message);
                 }
-            })
-        },
-
-        handleSignatureOk({docs}) {
-            console.log('Signature OK', docs)
-        },
-
-        openFirmaDigital() {
-            const config = {
-                onSignature: false, // Abre el formulario y se ejecuta la firma directamente
-                token: {
-                    meta: {
-                        docs: [
-                            { TipoReporte: 'FORMATO_CE', IdReporte: 780077, Source: 'http://pakamuros.test/externa/reportes/780077/formato' },
-                        ]
-                    },
-                    param: {
-                        oneByOne: true, // true: Firmar un documento a la vez (cuando hay varios documentos)
-                    }
-                }
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            } finally {
+                this.loading = false;
             }
-            this.$refs.FirmaDigital.open(config)
+        },
+
+
+        processImage(imageB64) {
+            const width = 500;
+            const height = 500;
+            const raw = atob(imageB64); // decode base64 a binary string
+
+            const buffer = new Uint8Array(raw.length);
+            for (let i = 0; i < raw.length; i++) {
+                buffer[i] = raw.charCodeAt(i);
+            }
+
+             // Construye el ImageData para canvas
+            const ctx = this.$refs.canvas.getContext("2d");
+            const imageData = ctx.createImageData(width, height);
+
+            for (let i = 0; i < buffer.length; i++) {
+                // const val = buffer[i]; // no invertir
+                const val = 255 - buffer[i]; // invertir si es necesario
+                imageData.data[i * 4 + 0] = val; // R
+                imageData.data[i * 4 + 1] = val; // G
+                imageData.data[i * 4 + 2] = val; // B
+                imageData.data[i * 4 + 3] = 255; // A
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+
+
+            // Convertir el canvas a base64
+            const image = this.canvasToImage(this.$refs.canvas);
+
+            this.imageSrc = image;
+            
+
+        },
+
+        canvasToImage(canvas) {
+            return canvas.toDataURL('image/png');
         }
     }
 }
 </script>
-
-<style>
-
-</style>

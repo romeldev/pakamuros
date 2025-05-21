@@ -1,3 +1,5 @@
+import { sortedUniq } from "lodash"
+
 export default {
     namespaced: true,
 
@@ -19,6 +21,7 @@ export default {
         tiposCondicionPaciente: [],
         condicionesAlta: [],
         funcionesBiologicas: [],
+        tiposDocumentos: [],
         loadedData: false
     },
 
@@ -143,6 +146,14 @@ export default {
             state.funcionesBiologicas = data.funcionesBiologicas
 
             state.tiposEdad = data.tiposEdad
+
+            state.tiposDocumentos = data.tiposDocumentos.map(item => {
+                return {
+                    ...item,
+                    value: item.IdDocIdentidad,
+                    text: item.Descripcion,
+                }
+            })
 
             state.loadedData = true
         },

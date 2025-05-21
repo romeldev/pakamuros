@@ -6,8 +6,8 @@
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
         <template v-slot:activator="{ on, attrs }">
-            <v-btn v-bind="attrs" v-on="on" icon x-large>
-                <v-avatar tile>
+            <v-btn v-bind="attrs" v-on="on" icon :x-large="btnSize == 'x-large'" :small="btnSize == 'small'">
+                <v-avatar tile :size="32">
                     <img src="/build/img/sihce.png" alt="SIHCE" />
                 </v-avatar>
             </v-btn>
@@ -31,9 +31,13 @@
                         hide-details="auto"
                         v-model="form.nroDocumento"
                         @search="onSearch(true)"
-                        :disabled="loading"
+                        :disabled="loading || disableInputSearch"
                     ></v-text-field>
                 </div>
+                <v-btn icon color="renhice" @click="onSearch" :loading="loading">
+                    <v-icon>mdi-magnify</v-icon>
+                </v-btn>
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close">
                     <v-icon>mdi-close</v-icon>
@@ -70,6 +74,17 @@
 import Documentos from "./Documentos.vue";
 import Reporte from "./Reporte.vue";
 export default {
+    props: {
+        btnSize: {
+            type: String,
+            // default: 'x-large',
+        },
+
+        nroDocumento: {
+            type: String,
+            default: "",
+        },
+    },
     components: {
         Documentos,
         Reporte,
@@ -83,7 +98,8 @@ export default {
             loading: false,
 
             form: new Form({
-                nroDocumento: "27678661",
+                // nroDocumento: "27678661",
+                nroDocumento: "",
                 page: 1,
                 size: 3,
             }),
@@ -96,6 +112,7 @@ export default {
 
             ips: null,
             loadingIps: null,
+            disableInputSearch: false,
         };
     },
 
@@ -105,6 +122,18 @@ export default {
                 this.getIps(idBundle);
             } else {
                 this.atencion = null;
+            }
+        },
+        dialog(isOpen) {
+            if(isOpen) {
+                if(this.nroDocumento) {
+                    this.disableInputSearch = true;
+                    this.form.nroDocumento = this.nroDocumento;
+                    this.onSearch();
+                }else {
+                    this.disableInputSearch = false;
+                    this.form.nroDocumento = "";
+                }
             }
         }
     },
@@ -120,6 +149,9 @@ export default {
     methods: {
         async open(data) {
             this.dialog = true;
+
+
+            console.log('hay numero', this.nroDocumento)
         },
 
         close() {

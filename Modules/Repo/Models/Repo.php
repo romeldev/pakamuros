@@ -12,6 +12,7 @@ use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\CondicionAlta;
 use App\SIGH\Models\Maestra\DestinoAtencion;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\Impresora;
@@ -105,6 +106,9 @@ class Repo extends ModelBase {
         $data['funcionesBiologicas'] = RepoFuncionesBiologicasResource::collection(FuncionBiologica::with(['Valores','Valores.Categoria'])->where('Activo',true)
                                                         ->get());
                                                         
+
+
+        $data['tiposDocumentos'] = DocIdentidad::all();
 
         return $data;
     }

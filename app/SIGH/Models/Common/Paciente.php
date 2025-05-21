@@ -408,6 +408,13 @@ class Paciente extends ModelSIGH
         ]));
     }
 
+    public function getApellidosAttribute()
+    {
+        return trim(implode(" ", [
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno
+        ]));
+    }
 
     public function getOtrosNombresAttribute()
     {

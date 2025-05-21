@@ -80940,12 +80940,15 @@ var repo = {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash */ "./node_modules/lodash/lodash.js");
+/* harmony import */ var lodash__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash__WEBPACK_IMPORTED_MODULE_0__);
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   namespaced: true,
   state: {
@@ -80966,6 +80969,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     tiposCondicionPaciente: [],
     condicionesAlta: [],
     funcionesBiologicas: [],
+    tiposDocumentos: [],
     loadedData: false
   },
   getters: {},
@@ -81061,6 +81065,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       state.triajeValoresNormales = data.triajeValoresNormales;
       state.funcionesBiologicas = data.funcionesBiologicas;
       state.tiposEdad = data.tiposEdad;
+      state.tiposDocumentos = data.tiposDocumentos.map(function (item) {
+        return _objectSpread(_objectSpread({}, item), {}, {
+          value: item.IdDocIdentidad,
+          text: item.Descripcion
+        });
+      });
       state.loadedData = true;
     }
   },
@@ -89052,7 +89062,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   components: {
     FormAlmacen: function FormAlmacen() {
-      return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./FormAlmacen.vue */ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue"));
+      return __webpack_require__.e(/*! import() */ 3).then(__webpack_require__.bind(null, /*! ./FormAlmacen.vue */ "./Modules/Almacen/Resources/assets/js/views/almacen/FormAlmacen.vue"));
     }
   },
   data: function data() {
@@ -102944,16 +102954,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return __webpack_require__.e(/*! import() */ 1).then(__webpack_require__.bind(null, /*! ./form/PostulanteForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PostulanteForm.vue"));
     },
     ExamenPreDonacion: function ExamenPreDonacion() {
-      return __webpack_require__.e(/*! import() */ 5).then(__webpack_require__.bind(null, /*! ./form/ExamenPreDonacion.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue"));
+      return __webpack_require__.e(/*! import() */ 6).then(__webpack_require__.bind(null, /*! ./form/ExamenPreDonacion.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue"));
     },
     ExamenFisicoForm: function ExamenFisicoForm() {
-      return __webpack_require__.e(/*! import() */ 9).then(__webpack_require__.bind(null, /*! ./form/ExamenFisicoForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenFisicoForm.vue"));
+      return __webpack_require__.e(/*! import() */ 10).then(__webpack_require__.bind(null, /*! ./form/ExamenFisicoForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenFisicoForm.vue"));
     },
     CuestionarioExaminadorForm: function CuestionarioExaminadorForm() {
-      return __webpack_require__.e(/*! import() */ 4).then(__webpack_require__.bind(null, /*! ./form/CuestionarioExaminadorForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/CuestionarioExaminadorForm.vue"));
+      return __webpack_require__.e(/*! import() */ 5).then(__webpack_require__.bind(null, /*! ./form/CuestionarioExaminadorForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/CuestionarioExaminadorForm.vue"));
     },
     PrecalificacionForm: function PrecalificacionForm() {
-      return __webpack_require__.e(/*! import() */ 10).then(__webpack_require__.bind(null, /*! ./form/PrecalificacionForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue"));
+      return __webpack_require__.e(/*! import() */ 11).then(__webpack_require__.bind(null, /*! ./form/PrecalificacionForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PrecalificacionForm.vue"));
     }
   },
   data: function data() {
@@ -153184,12 +153194,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Emergencia_Resources_assets_js_components_Panel_LaboratorioList_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../Emergencia/Resources/assets/js/components/Panel/LaboratorioList.vue */ "./Modules/Emergencia/Resources/assets/js/components/Panel/LaboratorioList.vue");
 /* harmony import */ var _moduleImagenologia_components_ImagenesPaciente_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @moduleImagenologia/components/ImagenesPaciente.vue */ "./Modules/Imagenologia/Resources/assets/js/components/ImagenesPaciente.vue");
 /* harmony import */ var _moduleAnatoPato_components_Resultados_HistorialAnatomiaPatologica_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @moduleAnatoPato/components/Resultados/HistorialAnatomiaPatologica.vue */ "./Modules/AnatoPatologia/Resources/assets/js/components/Resultados/HistorialAnatomiaPatologica.vue");
+/* harmony import */ var _moduleFhir_components_ConsultaHistoria_Index_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @moduleFhir/components/ConsultaHistoria/Index.vue */ "./Modules/Fhir/Resources/assets/js/components/ConsultaHistoria/Index.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
 
 
 
@@ -153205,7 +153217,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     Historial: _Consulta_Historial_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
     Laboratorio: _Emergencia_Resources_assets_js_components_Panel_LaboratorioList_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
     ImagenesPaciente: _moduleImagenologia_components_ImagenesPaciente_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
-    HistorialAnato: _moduleAnatoPato_components_Resultados_HistorialAnatomiaPatologica_vue__WEBPACK_IMPORTED_MODULE_7__["default"]
+    HistorialAnato: _moduleAnatoPato_components_Resultados_HistorialAnatomiaPatologica_vue__WEBPACK_IMPORTED_MODULE_7__["default"],
+    ConsultaHistoriaRenhice: _moduleFhir_components_ConsultaHistoria_Index_vue__WEBPACK_IMPORTED_MODULE_8__["default"]
   },
   data: function data() {
     return {
@@ -200607,7 +200620,7 @@ __webpack_require__.r(__webpack_exports__);
       return Promise.resolve(/*! import() */).then(__webpack_require__.bind(null, /*! @common/CSimpleDataTable.vue */ "./resources/js/components/common/CSimpleDataTable.vue"));
     },
     notasalidafilters: function notasalidafilters() {
-      return __webpack_require__.e(/*! import() */ 12).then(__webpack_require__.bind(null, /*! ./components/NotaSalidaFilters.vue */ "./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue"));
+      return __webpack_require__.e(/*! import() */ 13).then(__webpack_require__.bind(null, /*! ./components/NotaSalidaFilters.vue */ "./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue"));
     }
   },
   data: function data() {
@@ -204479,6 +204492,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    btnSize: {
+      type: String
+      // default: 'x-large',
+    },
+
+    nroDocumento: {
+      type: String,
+      "default": ""
+    }
+  },
   components: {
     Documentos: _Documentos_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
     Reporte: _Reporte_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
@@ -204491,7 +204515,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       dialog: false,
       loading: false,
       form: new Form({
-        nroDocumento: "27678661",
+        // nroDocumento: "27678661",
+        nroDocumento: "",
         page: 1,
         size: 3
       }),
@@ -204500,7 +204525,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       hasMore: false,
       group: null,
       ips: null,
-      loadingIps: null
+      loadingIps: null,
+      disableInputSearch: false
     };
   },
   watch: {
@@ -204509,6 +204535,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.getIps(idBundle);
       } else {
         this.atencion = null;
+      }
+    },
+    dialog: function dialog(isOpen) {
+      if (isOpen) {
+        if (this.nroDocumento) {
+          this.disableInputSearch = true;
+          this.form.nroDocumento = this.nroDocumento;
+          this.onSearch();
+        } else {
+          this.disableInputSearch = false;
+          this.form.nroDocumento = "";
+        }
       }
     }
   },
@@ -204527,7 +204565,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _this.dialog = true;
-            case 1:
+              console.log('hay numero', _this.nroDocumento);
+            case 2:
             case "end":
               return _context.stop();
           }
@@ -264396,19 +264435,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   components: {
     PrescripcionForm: function PrescripcionForm() {
-      return __webpack_require__.e(/*! import() */ 7).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
+      return __webpack_require__.e(/*! import() */ 8).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
     },
     PrescripcionDetalles: function PrescripcionDetalles() {
       return __webpack_require__.e(/*! import() */ 15).then(__webpack_require__.bind(null, /*! ./PrescripcionDetalles.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue"));
     },
     ContabilizarProdForm: function ContabilizarProdForm() {
-      return __webpack_require__.e(/*! import() */ 6).then(__webpack_require__.bind(null, /*! ./ContabilizarProdForm.vue */ "./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue"));
+      return __webpack_require__.e(/*! import() */ 7).then(__webpack_require__.bind(null, /*! ./ContabilizarProdForm.vue */ "./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue"));
     },
     FinalizarForm: function FinalizarForm() {
       return Promise.resolve(/*! import() */).then(__webpack_require__.bind(null, /*! ./FinalizarForm.vue */ "./resources/js/views/oxigeno/produccion/FinalizarForm.vue"));
     },
     PrescripcionProductionReport: function PrescripcionProductionReport() {
-      return __webpack_require__.e(/*! import() */ 8).then(__webpack_require__.bind(null, /*! ./PrescripcionProductionReport.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue"));
+      return __webpack_require__.e(/*! import() */ 9).then(__webpack_require__.bind(null, /*! ./PrescripcionProductionReport.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue"));
     }
   },
   data: function data() {
@@ -339670,7 +339709,11 @@ var render = function render() {
     }
   }, [_vm._v("\n                        mdi-face-woman\n                    ")])], 1), _vm._v(" "), _vm.$vuetify.breakpoint.smAndUp ? [_c("span", {
     staticClass: "ml-1 mr-1 mt-1"
-  }, [_vm._v(_vm._s("".concat(_vm.apellidosNombres, " - ").concat(_vm.atencion.EdadText)) + " \n                        (" + _vm._s(_vm.atencion.TipoFinanciamiento) + ")\n                    (" + _vm._s(_vm.atencion.ServicioIngreso) + ")")])] : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("HistorialAnato", {
+  }, [_vm._v(_vm._s("".concat(_vm.apellidosNombres, " - ").concat(_vm.atencion.EdadText)) + " \n                        (" + _vm._s(_vm.atencion.TipoFinanciamiento) + ")\n                    (" + _vm._s(_vm.atencion.ServicioIngreso) + ")")])] : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("ConsultaHistoriaRenhice", {
+    attrs: {
+      nroDocumento: _vm.paciente.NroDocumento
+    }
+  }), _vm._v(" "), _c("HistorialAnato", {
     ref: "HistorialAnato",
     attrs: {
       IdAtencion: _vm.atencion.IdAtencion,
@@ -398607,11 +398650,13 @@ var render = function render() {
         return [_c("v-btn", _vm._g(_vm._b({
           attrs: {
             icon: "",
-            "x-large": ""
+            "x-large": _vm.btnSize == "x-large",
+            small: _vm.btnSize == "small"
           }
         }, "v-btn", attrs, false), on), [_c("v-avatar", {
           attrs: {
-            tile: ""
+            tile: "",
+            size: 32
           }
         }, [_c("img", {
           attrs: {
@@ -398658,7 +398703,7 @@ var render = function render() {
       rounded: "",
       dense: "",
       "hide-details": "auto",
-      disabled: _vm.loading
+      disabled: _vm.loading || _vm.disableInputSearch
     },
     on: {
       search: function search($event) {
@@ -398672,7 +398717,16 @@ var render = function render() {
       },
       expression: "form.nroDocumento"
     }
-  })], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  })], 1), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      icon: "",
+      color: "renhice",
+      loading: _vm.loading
+    },
+    on: {
+      click: _vm.onSearch
+    }
+  }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       icon: ""
     },
@@ -739934,7 +739988,7 @@ __webpack_require__.r(__webpack_exports__);
   path: "/spa/example",
   name: "example",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 13).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
+    return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
   }
 }]);
 
@@ -744119,8 +744173,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! D:\developer\laravel\pakamuros\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! D:\developer\laravel\pakamuros\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! C:\laragon\www\pakamuros\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\pakamuros\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })
