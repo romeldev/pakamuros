@@ -4,7 +4,6 @@
     :top="top"
     :add-params="addParams"
     item-value="product_view"
-    :disabled="disabled"
     :itemTextFn="itemTextFn"
     :readonly="readonly"
     :outlined="outlined"
@@ -13,6 +12,7 @@
     @click:clear="$emit('click:clear')"
     api="/common"
     :search="search"
+    :disabled="disabled"
     service="vSelectServicios"
     :error-messages="errorMessages"
     :background-color="backgroundColor"
@@ -52,7 +52,7 @@ export default {
     readonly: { type: Boolean, default: false },
     search: { type: Boolean, required: true },
     create: { type: Boolean, default: false },
-    backgroundColor: { type: String, default: "blue lighten-4" },
+    backgroundColor: { type: String },
     addParams: { type: Object },
     errorMessages: { type: String / Array },
   },
