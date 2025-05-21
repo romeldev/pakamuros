@@ -185,7 +185,7 @@ export default {
     getParameters() {
       return {
         ...this.form.data(),
-        service: "medicamentosNiFarm",
+        service: "medicamentosNiAlm",
         tipoPrecioNiNs: this.hideStockZero,
         IdFarmacia: this.IdFarmacia,
       };
