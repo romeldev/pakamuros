@@ -141,6 +141,8 @@ class Fua extends ModelSISPRO {
 
         'EstadoEnvio', // new
         'IdPaqueteActual', // new
+
+        'IdAuditor',
     ];
 
     protected $casts = [
@@ -194,6 +196,8 @@ class Fua extends ModelSISPRO {
 
         'EstadoEnvio' => 'string',
         'IdPaqueteActual' => 'integer',
+
+        'IdAuditor' => 'integer',
     ];
 
     public function getTituloAttribute()
@@ -243,6 +247,11 @@ class Fua extends ModelSISPRO {
 
         // return $this->hasOne(FuaError::class, 'IdFua', 'IdFua')
         //     ->whereColumn('fua_errors.IdPackage', 'fuas.IdPaqueteActual');
+    }
+
+    public function auditor()
+    {
+        return $this->belongsTo(Empleado::class, 'IdAuditor', 'IdEmpleado')->withDefault();
     }
 
     public function responsableFinal()
@@ -625,6 +634,8 @@ class Fua extends ModelSISPRO {
 
     public function saveData($request)
     {
+        $isNew = $this->IdFua==null;
+
         if($this->IdFua==null) {
             //verificar si hay un correlativo temporar para reusar
             $fuaGenerator = FuaTmp::next();
@@ -801,6 +812,12 @@ class Fua extends ModelSISPRO {
         ]);
 
         // dd('fua', $this->toArray());
+
+        if($isNew == false && $request->IdEstado == EstadoFua::CERRADO && $this->IdAuditor==null) {
+            $this->IdAuditor = auth()->id();
+            $this->save();
+        }
+
         return $this;
     }
 
