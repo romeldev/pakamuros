@@ -4,40 +4,17 @@
             <v-icon left>mdi-file-document-outline</v-icon>
             {{ title }}
         </v-btn>
-        <v-btn :color="isSigned ? 'red' : 'firma'">
+        <v-btn 
+            :color="isSigned ? 'red' : 'firma'"
+            @click="isSigned ? anularFirma() : firmar()"
+            >
             <v-icon color="white"> {{ isSigned ? 'mdi-pencil-remove' : 'mdi-draw' }}</v-icon>
         </v-btn>
-    </v-btn-toggle>
-    <!--div class="ml-1">
-        <v-btn-toggle>
-            <v-btn
-                v-if="!estaFirmado && item.IdUsuario == $user().IdEmpleado"
-                x-small
-                @click.stop="firmar"
-                :title="title"
-                color="firma"
-                style="min-width: 23px; padding: 0 1px;"
-            >
-                <v-icon small color="white">mdi-draw</v-icon>
-            </v-btn>
-            <v-btn
-                v-if="estaFirmado && item.IdUsuario == $user().IdEmpleado"
-                x-small
-                @click.stop="anularFirma"
-                title="Anular Firma"
-                color="red"
-                style="min-width: 23px; padding: 0 1px;"
-            >
-                <v-icon small color="white">mdi-pencil-remove</v-icon>
-            </v-btn>
-
-            
-        </v-btn-toggle>
         <firma-digital
             ref="FirmaDigital"
             @signature:ok="handleSignatureOk"
         />
-    </div-->
+    </v-btn-toggle>
 </template>
 
 <script>
@@ -45,18 +22,18 @@
 export default {
 
     props: {
-        id: { type: Number},
         item: { type: Object},
         title: { type: String},
         tipoReporte: { type: String },
         url: { type: String },
         pageSize: { type: String, default : 'A4'},
+        px: { type : Number, default : 20},
+        py: { type : Number }
     },
 
     data() {
         return {
             deleting: false,
-            isSigned: true
         }
     },
 
@@ -73,8 +50,8 @@ export default {
             }
         },
 
-        estaFirmado(){
-            return this.item.Firma.EstaFirmado
+        isSigned(){
+            return this.item?.Firma.EstaFirmado || false
         }
 
         
@@ -105,8 +82,8 @@ export default {
 
                         // para especificar la posicion de la firma visiblePosition debe ser false
                         visiblePosition : false,
-                        positionx: 20,
-                        positiony: this._pageSize, //370,//800,
+                        positionx: this.px,
+                        positiony: this.py ?? this._pageSize,
                         // positiony: 780,
                         stampWordWrap: 60,
                     }
@@ -142,7 +119,7 @@ export default {
         },
 
         generateReporte() {
-            window.open(`/reporte/${this.url}/${this.id}`, '_blank')
+            window.open(`/reporte/${this.url}/${this.item.Firma.IdReporte}`, '_blank')
         },
     }
 }

@@ -368,15 +368,8 @@ class HisController extends Controller
                                     ->where('IdMedico', $request->IdMedico)
                                     ->whereDate('Fecha', $request->Fecha)
                                     ->get();
-                                    /*->map(function($item){
-                                        return [
-                                            'value' => $item->IdProgramacion,
-                                            'text' => $item->Servicios->Nombre.' ['.$item->HoraInicio.' - '.$item->HoraFinProgramacion.' ]'
-                                        ];
-                                    });*/
         
         return ProgramacionMedicaResource::collection($data);
-        return response()->json($data);
     }
 
 }

@@ -91,15 +91,15 @@
                       <v-list dense>
                           <v-list-item @click="clickCrud('show', item)">
                               <v-list-item-title>
-                                                  <v-icon small left>mdi-eye</v-icon>
-                                                  Ver
-                                              </v-list-item-title>
+                                  <v-icon small left>mdi-eye</v-icon>
+                                  Ver
+                              </v-list-item-title>
                           </v-list-item>
-                          <v-list-item @click="clickCrud('delete', item)">
+                          <v-list-item v-if="!isSigned" @click="clickCrud('delete', item)">
                               <v-list-item-title class="error--text">
-                                                  <v-icon small class="error--text" left>mdi-delete</v-icon>
-                                                  Eliminar
-                                              </v-list-item-title>
+                                  <v-icon small class="error--text" left>mdi-delete</v-icon>
+                                  Eliminar
+                              </v-list-item-title>
                           </v-list-item>
                       </v-list>
                   </v-menu>
@@ -121,9 +121,11 @@
       </v-col>
       <v-col v-if="items.length > 0" cols="12" sm="12" md="2" class="text-right">
         <BtnFormatoFirmar title="Hoja His"
-                          :id="form.IdProgramacion"
+                          :item="programacion"
                           tipoReporte="HOJA_HIS"
                           url="hoja-his"
+                          :px=445
+                          :py=52
                           @submited="submited"/>
       </v-col>
       </v-row>
@@ -180,7 +182,6 @@ export default {
 
       consultoriosProgramacion: [],
 
-      isSigned: false,
     };
   },
 
@@ -213,6 +214,14 @@ export default {
       const IdMedico = this.$user().medico?.IdMedico
       if(IdMedico)return this.medicos.filter(medico => medico.value == IdMedico)
       return this.medicos
+    },
+
+    programacion(){
+      return this.programaciones.find(item => item.IdProgramacion == this.form.IdProgramacion)
+    },
+
+    isSigned(){
+      return this.programacion?.Firma.EstaFirmado || false
     }
 
   },
@@ -273,8 +282,9 @@ export default {
           ...this.form.data()
         }
         const {data} = await this.form.get("/his/medico/programacion",{ params })
-        this.programaciones = data
-        if(data.length == 1)this.form.IdProgramacion = data[0].value       
+        
+        this.programaciones = data.data
+        if(data?.data.length == 1)this.form.IdProgramacion = data.data[0].value       
         
       } catch (error) {
         this.$toast("error", error.message);
@@ -284,8 +294,7 @@ export default {
     },
 
     submited(item){
-      console.log('firma::::'+item);
-      
+      //console.log('firma::::'+JSON.stringify(item));
       /*const data = this.$refs.dataTable.records
       const index = data.findIndex(x => x.id==item.id)
       if(index >=0 ){

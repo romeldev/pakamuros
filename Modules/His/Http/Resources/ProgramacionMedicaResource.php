@@ -2,8 +2,8 @@
 
 namespace Modules\His\Http\Resources;
 
-use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\CentroQuirurgico\Http\Resources\FirmaResource;
 
 class ProgramacionMedicaResource extends JsonResource
 {
@@ -12,19 +12,16 @@ class ProgramacionMedicaResource extends JsonResource
     {   
        
         return [
-            'Id'                => $this->Id,
-            'IdAtencion'        => $this->IdAtencion,
-            'Paciente'          => $this->ApellidosNombres,
-            'NroDocumento'      => $this->NroDocumento,
-            'Edad'              => $this->Edad,
-            'FechaIngreso'      => Carbon::parse($this->FechaIngreso->format('Y-m-d') . ' ' . $this->HoraIngreso),
-            'FechaCrea'         => $this->FechaCrea,
-            'UsuarioCrea'       => $this->UsuarioCrea->ApellidosNombres,
-            'Atiende'           => $this->Medico->Empleado->ApellidosNombres,
-            'Cuenta'            => $this->Atencion->Cuenta->IdCuentaAtencion,
-            'Servicio'          => $this->Servicio->Nombre,
-            'Estado'            => $this->Estado,
-            'IdCitaMinsa'       => $this->IdCitaMinsa,
+            'value'             => $this->IdProgramacion,
+            'text'              => $this->Servicios->Nombre.' ['.$this->HoraInicio.' - '.$this->HoraFinProgramacion.' ]',
+            'IdProgramacion'    => $this->IdProgramacion,
+            'IdMedico'          => $this->IdMedico,
+            'HoraInicio'        => $this->HoraInicio,
+            'HoraFin'           => $this->HoraFin,
+            'HoraFinProgramacion' => $this->HoraFinProgramacion,
+            'Servicio'          => $this->Servicios->Nombre,
+            'Firma'             => FirmaResource::make($this->FirmaHojaHis),
+
         ];
     }
 }
