@@ -36,10 +36,10 @@ class RefconServiceImpl
         } 
         
     }
-    public function saveReferencia($data)
+    public function saveReferencia($data, $emergencia = false)
     {  
         try {
-            $res = $this->refconService->saveReferencia($data);
+            $res = $this->refconService->saveReferencia($data, $emergencia);
             $success = $res['codigo'] == '0000';
             return [
                 'success' => $success,
@@ -138,10 +138,10 @@ class RefconServiceImpl
         
 	}
 
-    public function listadoUpsByEstab($IdEstab)
+    public function listadoUpsByEstab($IdEstab, $emergencia = false)
     {  
         try {
-            $res = $this->refconService->listadoUpsByEstab($IdEstab);
+            $res = $this->refconService->listadoUpsByEstab($IdEstab, $emergencia);
             $success = $res['codigo'] == '0000';
             return [
                 'success' => $success,

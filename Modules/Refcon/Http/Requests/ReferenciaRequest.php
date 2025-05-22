@@ -4,9 +4,11 @@ namespace Modules\Refcon\Http\Requests;
 
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Refcon\Models\Maestro\Estado;
 
 class ReferenciaRequest extends FormRequest
-{
+{   
+    public $referencia;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -21,7 +23,8 @@ class ReferenciaRequest extends FormRequest
      * @return array
      */
     public function rules()
-    {
+    {   
+        $this->referencia = $this->route('referencia');
         $rules = [
             // 'autor' => 'required',
             // Paciente
@@ -152,7 +155,9 @@ class ReferenciaRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-
+                if(optional($this->referencia)->IsSent ) {
+                    $validator->errors()->add('IdCuenta', 'El registro ya no es editable');
+                }
             });
         }
     }

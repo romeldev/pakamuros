@@ -5,7 +5,8 @@ namespace Modules\Refcon\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ContrareferenciaRequest extends FormRequest
-{
+{   
+    public $contrareferencia;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -20,7 +21,8 @@ class ContrareferenciaRequest extends FormRequest
      * @return array
      */
     public function rules()
-    {
+    {   
+        $this->contrareferencia = $this->route('contrareferencia');
         $rules = [
             // Atencion
             // 'IdAtencion' => 'required|integer',
@@ -103,7 +105,9 @@ class ContrareferenciaRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-
+                if(optional($this->contrareferencia)->IsSent ) {
+                    $validator->errors()->add('IdCuenta', 'El registro ya no es editable');
+                }
             });
         }
     }

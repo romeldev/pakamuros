@@ -9,6 +9,7 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Common\Models\Empleado;
 use Modules\Refcon\Models\Maestro\Financiador;
 use Modules\Refcon\Models\Maestro\TipoDx;
+use Modules\Refcon\Models\Solicitud;
 use Modules\Refcon\Models\SolicitudCita;
 use Modules\Refcon\Models\SolicitudDiagnostico;
 use Modules\Refcon\Models\SolicitudPaciente;
@@ -23,13 +24,34 @@ trait ReferenciaBuilder
         $this->IdAtencion = $IdAtencion;
 
         $ipressOrigen = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
-        $CodigoUpssOrigen = $this->atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? '220000'
-            : ($this->atencion->IdTipoServicio==TipoServicio::EMERGENCIA? '230000'
-            : ($this->atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION? '240000': null));
+        /*$CodigoUpssOrigen = $this->atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? '220000'
+            : ($this->atencion->IdTipoServicio==TipoServicio::EMERGENCIA? '230100'
+            : ($this->atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION? '240000': null));*/
+        
+        $IdTipoServicio =  $this->atencion->IdTipoServicio;
+        $CodigoUpssOrigen = null;
+        $TipoServicio = null;
+
+        if($IdTipoServicio == TipoServicio::CONSULTA_EXTERNA){
+            $CodigoUpssOrigen = '220000';
+            $TipoServicio = Solicitud::CONSULTA_EXTERNA;
+        }
+
+        if($IdTipoServicio == TipoServicio::EMERGENCIA){
+            $CodigoUpssOrigen = '230100';
+            $TipoServicio = Solicitud::EMERGENCIA_HOSPI;
+        }
+
+         if($IdTipoServicio == TipoServicio::HOSPITALIZACION){
+            $CodigoUpssOrigen = '240000';
+            $TipoServicio = Solicitud::EMERGENCIA_HOSPI;
+        }
+
+        $this->TipoServicio = $TipoServicio;
+        $this->CodigoUpssOrigen = $CodigoUpssOrigen;
 
 
         $this->CodigoIpressOrigen = $ipressOrigen? $ipressOrigen->CodigoSusalud : null;
-        $this->CodigoUpssOrigen = $CodigoUpssOrigen;
 
         $this->FechaRegistro = now();
         $this->CodigoTipoRegistro = "4"; // 4 = SIHCE  Externos

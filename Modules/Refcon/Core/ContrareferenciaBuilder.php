@@ -78,7 +78,7 @@ class ContrareferenciaBuilder
         // $CodigoUpssOrigen = $this->atencion->ServicioEgreso->Especialidad->ServicioCatalogo->CodigoSuSalud;
 
         $CodigoUpssOrigen = $this->atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? '220000'
-            : ($this->atencion->IdTipoServicio==TipoServicio::EMERGENCIA? '230000'
+            : ($this->atencion->IdTipoServicio==TipoServicio::EMERGENCIA? '230100'
             : ($this->atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION? '240000': null));
 
         // dd($CodigoUpssOrigen);

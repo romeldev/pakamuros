@@ -22,6 +22,7 @@ use Modules\Refcon\Models\Maestro\TipoRegistro;
 use Modules\Refcon\Models\Maestro\Seguro;
 use Modules\Refcon\Models\Maestro\Sexo;
 use Modules\Refcon\Models\Maestro\Unidad;
+use Modules\Refcon\Models\Solicitud;
 use Modules\Refcon\Services\RefconServiceImpl;
 
 class CommonController extends Controller
@@ -40,9 +41,10 @@ class CommonController extends Controller
     {
         // $estab = Establecimiento::find($request->IdEstab);
         $codigoEstab = $request->CodigoIpress;
+        $emergencia = ($request->TipoServicio == 2) ? true : false;
         $data = [];
         if($codigoEstab){
-            $data = (new RefconServiceImpl())->listadoUpsByEstab($codigoEstab);
+            $data = (new RefconServiceImpl())->listadoUpsByEstab($codigoEstab, $emergencia);
         }else {
             $data = [
                 'success' => false,
@@ -87,6 +89,7 @@ class CommonController extends Controller
                 'text'  => $item->Descripcion,
             ];
         });
+        $data['tiposServicio'] = Solicitud::tiposServicio();
 
         
 

@@ -102,6 +102,7 @@ class Referencia extends Solicitud {
         $this->CodigoIpressDestino = $request->CodigoIpressDestino;
         $this->CodigoUpssDestino = $request->CodigoUpssDestino;
         $this->CodigoEspecialidad = $request->CodigoEspecialidad;
+        $this->TipoServicio = $request->TipoServicio ?? 1;
 
         $this->save();
         $this->saveTransportes($request->Transportes);
@@ -301,7 +302,7 @@ class Referencia extends Solicitud {
     {
         $trama = $this->buildTrama();
         $servicio = new RefconServiceImpl();
-        $data = $servicio->saveReferencia($trama);
+        $data = $servicio->saveReferencia($trama, $this->EsEmergencia);
 
         $numero =  $data['data']['nro_referencia'] ?? $data['data']['nroReferencia'] ?? null;
 

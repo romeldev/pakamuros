@@ -100,6 +100,10 @@
                             <v-chip x-small :color="item.Estado.Color" dark>{{ item.Estado.Descripcion }}</v-chip>
                         </template>
 
+                        <template v-slot:[`item.EsEmergencia`]="{ item }" >
+                            <v-icon small v-if="item.EsEmergencia" color="success">mdi-check</v-icon>
+                        </template>
+
                         <template v-slot:[`item.actions`]="{ item, index }" >
 
                             <v-btn @click="enviar(item.IdSolicitud)" color="orange" dark icon small
@@ -146,7 +150,7 @@
                                                     Editar
                                                 </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar') && item.Estado.IdEstado==1">
+                                    <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar') && !item.IsSent">
                                         <v-list-item-title class="error--text">
                                                     <v-icon small class="error--text" left>mdi-delete</v-icon>
                                                     Eliminar
@@ -210,6 +214,7 @@ export default {
                 { text: 'Edad', value: 'Edad', width: 100, align: 'center' },
                 { text: 'Responsable', value: 'Responsable' },
                 { text: 'Condición', value: 'Condicion' },
+                { text: 'Tipo Servicio', value: 'TipoServicio.text', align: 'center' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 80, align: 'center' },
             ],

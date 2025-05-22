@@ -35,6 +35,9 @@ class Solicitud extends ModelBase {
 
     const TIPO_CONTRAREFERENCIA = 'C';
 
+    const CONSULTA_EXTERNA = 1;
+    const EMERGENCIA_HOSPI = 2;
+
     protected $fillable = [
         'Tipo',
         'IdAtencion',
@@ -72,6 +75,8 @@ class Solicitud extends ModelBase {
         'FechaAceptacion',
         'FechaConsulta',
         'FechaRegistro',
+
+        'TipoServicio',
     ];
 
     protected $casts = [
@@ -88,11 +93,26 @@ class Solicitud extends ModelBase {
         'FechaAceptacion' => 'datetime',
         'FechaConsulta' => 'datetime',
         'FechaRegistro' => 'datetime',
+
+        'TipoServicio' => 'integer',
     ];
+
+    public static function tiposServicio()
+    {
+        return collect([
+            (object)['value' => self::CONSULTA_EXTERNA, 'text' => 'CONSULTA EXTERNA'],
+            (object)['value' => self::EMERGENCIA_HOSPI, 'text' => 'EMERGENCIA / HOSPITALIZACIÓN'],
+        ]);
+    }
 
     public function getIsSentAttribute()
     {
         return $this->FechaEnvio !== null;
+    }
+
+    public function getTipoServicioInfoAttribute()
+    {
+        return self::tiposServicio()->firstWhere('value', $this->TipoServicio);
     }
 
     public function estado()

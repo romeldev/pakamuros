@@ -39,9 +39,10 @@ class RefconService implements RefconServiceInterface
         return $res;
 	}
 
-    public function saveReferencia($data): array
+    public function saveReferencia($data, $emergencia=false): array
 	{   
-        $slug = 'servicio/v1.0.0/saveReferencia';
+        if($emergencia) $slug = 'servicio/v1.0.0/saveReferenciaEmergencia';
+        else $slug = 'servicio/v1.0.0/saveReferencia';
         $url = $this->url.'/'.$slug;
         $res = $this->http('post', $url, $data);
       
@@ -58,8 +59,9 @@ class RefconService implements RefconServiceInterface
         return $res;
     }
 
-    public function listadoUpsByEstab($IdEstab){
-        $slug = 'servicio/v1.0.0/listadoUps/'.$IdEstab;
+    public function listadoUpsByEstab($IdEstab, $emergencia = false){
+        if($emergencia) $slug = 'servicio/v1.0.0/listadoUpsEmergencia/'.$IdEstab;
+        else $slug = 'servicio/v1.0.0/listadoUps/'.$IdEstab;
         $url = $this->url.'/'.$slug;
         $res = $this->http('get', $url, null);
       

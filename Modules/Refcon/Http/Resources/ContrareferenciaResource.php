@@ -30,6 +30,7 @@ class ContrareferenciaResource extends JsonResource
             'Estado' => $this->Estado,
             'IdAtencion' => $this->Atencion->IdAtencion,
             'IdCuenta' => $this->Atencion->IdCuenta,
+            'IsSent' => $this->IsSent,
         ];
     }
 }

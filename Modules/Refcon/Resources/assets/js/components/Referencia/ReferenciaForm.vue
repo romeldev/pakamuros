@@ -316,6 +316,7 @@ export default {
                 },
             
                 Estado: null,
+                TipoServicio: 1,
             }),
 
             action: null,
@@ -335,6 +336,7 @@ export default {
                 tiposDx: [],
                 colegios: [],
                 profesiones: [],
+                tiposServicio: [],
             },
             loadingMeta: false,
             loadedMeta: false,

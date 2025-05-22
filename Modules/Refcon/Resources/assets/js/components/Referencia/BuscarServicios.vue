@@ -54,10 +54,8 @@
 export default {
 
     props: {
-        closeAfterSelect: {
-            type: Boolean,
-            default: true,
-        },
+        closeAfterSelect: { type: Boolean, default: true},
+        TipoServicio: { type: Number, default: 1 },
     },
 
     data() {
@@ -106,7 +104,8 @@ export default {
                 this.items = []
                 const params = {
                     service: 'getServiciosPorEstab',
-                    CodigoIpress: this.CodigoIpress
+                    CodigoIpress: this.CodigoIpress,
+                    TipoServicio: this.TipoServicio
                 }
                 const { data } = await axios.get(`/refcon/common`, { params })
 

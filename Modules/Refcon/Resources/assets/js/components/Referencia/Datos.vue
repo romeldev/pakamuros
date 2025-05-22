@@ -9,6 +9,18 @@
                 <!-- Datos -->
                 <v-col cols="12" sm="12">
                     <v-row>
+                        <v-col cols="12" sm="6">
+                            <v-select dense outlined
+                                :items="meta.tiposServicio"
+                                label="Tipo Servicio"
+                                v-model="form.TipoServicio"
+                                hide-details="auto"
+                                :error="form.errors.has('TipoServicio')"
+                                :error-messages="form.errors.get('TipoServicio')"
+                                :readonly="readonly"
+                                @change="changeTipoServicio"
+                            ></v-select>
+                        </v-col>
                         <!-- IdTipoRegistro -->
                         <v-col cols="12" sm="6">
                             <v-select dense outlined
@@ -195,7 +207,7 @@
                 </v-col>
             </v-row>
         </v-card-text>
-        <BuscarServicios ref="BuscarServicios" @click:select="handleBuscarServicios" />
+        <BuscarServicios ref="BuscarServicios" :TipoServicio="form.TipoServicio" @click:select="handleBuscarServicios" />
         <BuscarEstablecimiento ref="BuscarEstablecimiento" @click:select="handleBuscarEstab" />
     </v-card>
 </template>
@@ -222,6 +234,8 @@ export default {
             contextBuscarEstab: null,
             contextBuscarServicio: null,
             contextBuscarDistrito: null,
+
+
         }
     },
 
@@ -257,13 +271,6 @@ export default {
     },
 
     methods: {
-        /*changeMotivo() {
-            const motivo = this.meta.motivos.find(x => x.value === this.form.CodigoMotivo)
-
-            if(motivo) {
-                this.form.MotivoDescripcion = motivo.text
-            }
-        },*/
 
         openBuscarEstab(context){
             this.contextBuscarEstab = context
@@ -286,10 +293,22 @@ export default {
             this.form[`CodigoUpss${this.contextBuscarServicio}`] = item.codUps
             this.form[`Upss${this.contextBuscarServicio}Descripcion`] = item.descripcion
         },
+
+        changeTipoServicio(){
+            this.form.CodigoUpssOrigen = null
+            this.form.UpssOrigenDescripcion = null
+
+            this.form.CodigoUpssDestino = null
+            this.form.UpssDestinoDescripcion = null
+
+            this.form.CodigoEspecialidad = null
+        }
     }
 }
 </script>
 
-<style>
-
+<style scoped>
+    .custom-label >>> .v-label {
+        margin-bottom: 0 !important;
+    }
 </style>
