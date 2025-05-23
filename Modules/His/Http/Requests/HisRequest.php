@@ -3,6 +3,7 @@
 namespace Modules\His\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\His\Models\HisAtencion;
 use Modules\His\Models\HisEstado;
 
 class HisRequest extends FormRequest
@@ -13,6 +14,9 @@ class HisRequest extends FormRequest
     {   
         $this->His = $this->route('his');
         $id = $this->His->Id ?? 'NULL';
+        //dd($this);
+        //dd($this->IdCondicionGestante);
+        //$this->IdCondicionGestante = $this['Paciente']['IdCondicionGestante'] ?? $this->IdCondicionGestante ;
         $rules = [
             'IdAtencion'   => 'required|numeric|unique:HisAtenciones,IdAtencion,'.$id.',Id',
             'IdServicio'   => 'required|numeric',
@@ -37,8 +41,8 @@ class HisRequest extends FormRequest
             'IdTipoCondicionALEstab' => 'required',
             //'NumeroAfiliacion' => 'required', // opcional
             //'IdUps' => 'required'
-            //'FechaUltimaRegla' => 'required', no obligatorio
-            //'IdCondicionGestante' => 'required|integer'
+            'IdCondicionGestante' => 'nullable|integer',
+            'FechaUltimaRegla' => 'required_if:IdCondicionGestante,'.HisAtencion::GESTANTE.'|date',
             'IdPais' => 'required',// opcional
             //'IdEstablecimiento' => 'required', ----
             //'IdEstablecimientoPaciente' => 'required', ----

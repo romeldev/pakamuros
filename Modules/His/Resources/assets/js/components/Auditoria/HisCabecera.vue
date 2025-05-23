@@ -97,28 +97,30 @@
                             ></v-select>
                         </v-col>
 
-                        <!--v-col cols="12" md="2"--><!-- no obligatorio-->
-                            <!--v-text-field dense outlined
-                                type="date"
-                                label="Fecha última regla"
-                                v-model="form.FechaAtencion"
-                                hide-details="auto"
-                                :error="form.errors.has('FechaAtencion')"
-                                :error-messages="form.errors.get('FechaAtencion')"
-                                :readonly="readonly"
-                            ></v-text-field>
-                        </v-col-->
-
-                        <!--v-col cols="12" md="3">< no obligatorio>
-                            <v-select dense outlined
+                        <v-col cols="12" md="3">
+                            <v-select dense outlined clearable
                                 label="Condición Gestante"
-                                v-model="form.FechaAtencion"
+                                :items="meta.condicionesGestante"
+                                v-model="form.IdCondicionGestante"
                                 hide-details="auto"
-                                :error="form.errors.has('FechaAtencion')"
-                                :error-messages="form.errors.get('FechaAtencion')"
+                                :error="form.errors.has('IdCondicionGestante')"
+                                :error-messages="form.errors.get('IdCondicionGestante')"
                                 :readonly="readonly"
                             ></v-select>
-                        </v-col-->
+                        </v-col>
+
+                        <v-col cols="12" md="2">
+                            <v-text-field dense outlined clearable
+                                type="date"
+                                label="Fecha última regla"
+                                v-model="form.FechaUltimaRegla"
+                                hide-details="auto"
+                                :error="form.errors.has('FechaUltimaRegla')"
+                                :error-messages="form.errors.get('FechaUltimaRegla')"
+                                :readonly="readonly"
+                            ></v-text-field>
+                        </v-col>
+
                     </v-row>
                 </v-card-text>
             </v-card>

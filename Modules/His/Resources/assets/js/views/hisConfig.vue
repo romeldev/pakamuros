@@ -94,85 +94,93 @@
           <!--  -->
           <v-col cols="12">
             <div style="overflow-x: auto;">
-            <table style="width: 100%;margin-bottom: 10px; min-width: 1000px;" border="1" v-for="(item, index) in items" :key="index">
-              <thead v-if="index == 0">
-                <tr class="head">
-                    <td rowspan="2" class="text-center" style="width: 1000px;">
-                      DIAGNÓSTICO MOTIVO DE CONSULTA Y/O ACTIVIDAD DE SALUD
-                    </td>
-                    <td colspan="3" class="text-center" style="width: 68px;"> TIPO DE DX </td>
-                    <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
-                    <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
-                    <td rowspan="2" class="text-center" style="width: 60px;">TIPO</td>
-                    <td colspan="2" rowspan="2" class="text-center" style="width: 60px;"></td>
-                </tr>
-                <tr class="head">
-                  <td class="text-center" style="width: 20px;">P</td>
-                  <td class="text-center" style="width: 20px;">D</td>
-                  <td class="text-center" style="width: 20px;">R</td>
-                  <td class="text-center" style="width: 30px;">1°</td>
-                  <td class="text-center" style="width: 30px;">2°</td>
-                  <td class="text-center" style="width: 30px;">3°</td>
-                </tr>
+              <table style="width: 100%;margin-bottom: 10px; min-width: 1000px;" border="1" v-for="(item, index) in items" :key="index">
+                <thead v-if="index == 0">
+                  <tr class="head">
+                      <td rowspan="2" class="text-center" style="width: 1000px;">
+                        DIAGNÓSTICO MOTIVO DE CONSULTA Y/O ACTIVIDAD DE SALUD
+                      </td>
+                      <td colspan="3" class="text-center" style="width: 68px;"> TIPO DE DX </td>
+                      <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
+                      <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
+                      <td rowspan="2" class="text-center" style="width: 60px;">TIPO</td>
+                      <td colspan="2" rowspan="2" class="text-center" style="width: 60px;"></td>
+                  </tr>
+                  <tr class="head">
+                    <td class="text-center" style="width: 20px;">P</td>
+                    <td class="text-center" style="width: 20px;">D</td>
+                    <td class="text-center" style="width: 20px;">R</td>
+                    <td class="text-center" style="width: 30px;">1°</td>
+                    <td class="text-center" style="width: 30px;">2°</td>
+                    <td class="text-center" style="width: 30px;">3°</td>
+                  </tr>
 
-              </thead>
-              <tbody>
-                <tr :class="sinActividad.includes(item.IdAtencion) ? 'custom-row' : ''">
-                    <td class="text-left pl-1 p-color">APELLIDOS Y NOMBRE : 
-                      <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong> | 
-                      <v-chip x-small color="teal" text-color="white">
-                        {{ item.IdAtencion }}
-                      </v-chip>  
-                      {{ $moment(item.FechaIngreso).format('DD/MM/YYYY') }} {{ item.HoraIngreso }}
-                      <span v-if="sinActividad.includes(item.IdAtencion)" class="red--text">Atención sin actividades</span>
+                </thead>
+                <tbody>
+                  <tr :class="sinActividad.includes(item.IdAtencion) ? 'custom-row' : ''">
+                      <td class="text-left pl-1 p-color">APELLIDOS Y NOMBRE : 
+                        <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong> | 
+                        <v-chip x-small color="teal" text-color="white">
+                          {{ item.IdAtencion }}
+                        </v-chip>  
+                        {{ $moment(item.FechaIngreso).format('DD/MM/YYYY') }} {{ item.HoraIngreso }}
+                        <span v-if="sinActividad.includes(item.IdAtencion)" class="red--text">Atención sin actividades</span>
+                      </td>
+                      <td colspan="9" class="text-left">
+                        <strong>Fecha Nacimiento:</strong> {{ $moment(item.Paciente.FechaNacimiento/*, "YYYY-MM-DD"*/).format('DD/MM/YYYY') }}
+                        <span class="ml-2" v-if="item.Paciente.IdCondicionGestante == 1">
+                          <strong>Fecha última Regla:</strong> {{ item.Paciente.FechaUltimaRegla ? $moment(item.Paciente.FechaUltimaRegla).format('DD/MM/YYYY') : '' }}
+                        </span>
+                        
+                        
+                      </td>
+                      <td>
+                        <v-btn small icon @click="updateAtencion(item.IdAtencion)">
+                          <v-icon color="primary" small>
+                            mdi-sync
+                          </v-icon>
+                        </v-btn>
+                      </td>
+                  </tr>
+                  <tr v-for="(det, indexDet) in item.Actividades" :key="indexDet" class="hover-row">
+                    <td class="text-left pl-1" style="width: 1000px;">
+                      <!--input
+                          :class="{
+                              'input-cell': true,
+                          }"
+                          :value="det.Descripcion"
+                          @input="onFieldChange($event,item.IdAtencion, det)"
+                        -->
+                        {{ det.Descripcion }}
                     </td>
-                    <td colspan="9" class="text-left"> (*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento/*, "YYYY-MM-DD"*/).format('DD/MM/YYYY') }} 
-                      <v-btn small icon @click="updateAtencion(item.IdAtencion)">
-                        <v-icon color="primary" small>
-                          mdi-sync
-                        </v-icon>
-                      </v-btn>
+                    <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'P' ? 'X' : '' }}</td>
+                    <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'D' ? 'X' : '' }}</td>
+                    <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'R' ? 'X' : ''}}</td>
+                    <td class="text-center" style="width: 30px;">{{ det.Lab1?.Valor }}</td>
+                    <td class="text-center" style="width: 30px;">{{ det.Lab2?.Valor }}</td>
+                    <td class="text-center" style="width: 30px;">{{ det.Lab3?.Valor }}</td>
+                    <td :class="[!det.Codigo ? 'custom-row': '' , 'text-center']" style="width: 60px;">{{ det.Codigo }}</td>
+                    <td :class="[!det.TipoItem ? 'custom-row': '' , 'text-center']" style="width: 60px;">
+                      <v-chip v-if="det.TipoItem" class="ma-2" x-small>{{ det.TipoItem }}</v-chip>
+                      <v-chip v-else class="ma-2" color="red" text-color="white" x-small></v-chip>
                     </td>
-                </tr>
-                <tr v-for="(det, indexDet) in item.Actividades" :key="indexDet" class="hover-row">
-                  <td class="text-left pl-1" style="width: 1000px;">
-                    <!--input
-                        :class="{
-                            'input-cell': true,
-                        }"
-                        :value="det.Descripcion"
-                        @input="onFieldChange($event,item.IdAtencion, det)"
-                      -->
-                      {{ det.Descripcion }}
-                  </td>
-                  <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'P' ? 'X' : '' }}</td>
-                  <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'D' ? 'X' : '' }}</td>
-                  <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'R' ? 'X' : ''}}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab1?.Valor }}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab2?.Valor }}</td>
-                  <td class="text-center" style="width: 30px;">{{ det.Lab3?.Valor }}</td>
-                  <td :class="[!det.Codigo ? 'custom-row': '' , 'text-center']" style="width: 60px;">{{ det.Codigo }}</td>
-                  <td :class="[!det.TipoItem ? 'custom-row': '' , 'text-center']" style="width: 60px;">
-                    <v-chip v-if="det.TipoItem" class="ma-2" x-small>{{ det.TipoItem }}</v-chip>
-                    <v-chip v-else class="ma-2" color="red" text-color="white" x-small></v-chip>
-                  </td>
-                  <td class="text-center" style="width: 30px;">
-                      <v-btn v-if="indexDet != 0" small icon @click="handleAccion('SUBIR', item.IdAtencion, det)">
-                        <v-icon small>
-                          mdi mdi-chevron-up-circle
-                        </v-icon>
-                      </v-btn>
-                  </td>
-                  <td class="text-center" style="width: 30px;">
-                    <v-btn small icon @click="handleAccion('ELIMINAR', item.IdAtencion, det)">
-                        <v-icon color="error" small>
-                          mdi mdi-delete
-                        </v-icon>
-                      </v-btn>
-                  </td>
-                </tr>
-              </tbody> 
-            </table>
+                    <td class="text-center" style="width: 30px;">
+                        <v-btn v-if="indexDet != 0" small icon @click="handleAccion('SUBIR', item.IdAtencion, det)">
+                          <v-icon small>
+                            mdi mdi-chevron-up-circle
+                          </v-icon>
+                        </v-btn>
+                    </td>
+                    <td class="text-center" style="width: 30px;">
+                      <v-btn small icon @click="handleAccion('ELIMINAR', item.IdAtencion, det)">
+                          <v-icon color="error" small>
+                            mdi mdi-delete
+                          </v-icon>
+                        </v-btn>
+                    </td>
+                  </tr>
+                </tbody> 
+              </table>
             </div>
           </v-col>
           <v-col class="text-right">

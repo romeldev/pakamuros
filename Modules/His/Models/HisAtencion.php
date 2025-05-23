@@ -16,6 +16,7 @@ use App\SIGH\Models\Maestra\Sexo;
 use Carbon\Carbon;
 use Modules\Common\Models\Empleado;
 use Modules\His\Traits\HisBuilder;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class HisAtencion extends ModelBase
 {
@@ -35,6 +36,9 @@ class HisAtencion extends ModelBase
     const TC_REINGRESANTE = 2;
 
     const TC_CONTINUADOR = 3;
+
+    const GESTANTE = 1;
+    const PUERPERA = 2;
 
     protected $fillable = [
         "IdAtencion",
@@ -112,6 +116,7 @@ class HisAtencion extends ModelBase
         'IdEstado' => 'integer',
         'IdCondicionGestante' => 'integer',
         'IdPais' => 'integer',
+        'FechaUltimaRegla' => 'date',
     ];
 
     public static function tiposCondicion()
@@ -120,6 +125,13 @@ class HisAtencion extends ModelBase
             (object)['value' => self::TC_NUEVO, 'text' => 'Nuevo', 'abrev' => 'N'],
             (object)['value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R'],
             (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
+        ]);
+    }
+
+    public static function CondicionesGestante(){
+        return collect([
+            (object)['value' => self::GESTANTE, 'text' => 'Gestante' ],
+            (object)['value' => self::PUERPERA, 'text' => 'Puérpera' ],
         ]);
     }
 
@@ -431,6 +443,9 @@ class HisAtencion extends ModelBase
         $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
         $this->IdUps    = $this->Servicio->Especialidad->IdUpsHis ?? null;
         $this->Observacion = $request->Observacion ?? null;
+
+        $this->IdCondicionGestante = $this->IdSexo == Sexo::FEMENINO ? $request->IdCondicionGestante : null;
+        $this->FechaUltimaRegla = $this->IdCondicionGestante == self::GESTANTE ? $request->FechaUltimaRegla : null;
         $this->save();
 
         $this->saveActividades($request->Actividades);
@@ -528,6 +543,8 @@ class HisAtencion extends ModelBase
             'NroArchivo'       => $request['Paciente']['NroHistoriaClinica'],
             'IdDistritoProcedencia' => $request['Paciente']['IdDistritoProcedencia'],
             'IdCentroPobladoProcedencia' => $request['Paciente']['IdCentroPobladoProcedencia'],
+            'FechaUltimaRegla' => $request['Paciente']['FechaUltimaRegla'],
+            'IdCondicionGestante' => $request['Paciente']['IdCondicionGestante'],
             'IdFinanciamiento' => $request['IdFinanciamiento'],
             'IdEtnia'         => $request['Paciente']['IdEtnia'],
             'Edad'             => $request['Edad'],
@@ -547,7 +564,7 @@ class HisAtencion extends ModelBase
             'IdFlag'           => $request['Paciente']['IdPaciente'],
             'Actividades'      => $request['Actividades'],
             'PersonalAtiende'  => $request['PersonalAtiende'] ?? $this->getPersonalAtiende($request['IdMedicoIngreso']),
-            'PersonalRegistra' => $request['PersonalRegistra'] ?? $this->getPersonalAtiende($request['IdMedicoIngreso']), 
+            'PersonalRegistra' => $request['PersonalRegistra'] ?? $this->getPersonalAtiende($request['IdMedicoIngreso']),
         ];
 
     }
