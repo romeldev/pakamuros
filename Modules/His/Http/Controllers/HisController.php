@@ -32,13 +32,30 @@ class HisController extends Controller
 {
     public function index(Request $request)
     {   
-        $fechaInicio = $request->FechaInicio ? Carbon::create($request->FechaInicio) : null;
+        dd($request->all());
+
+        if($request->IdProgramacion){
+
+            $programacion = ProgramacionMedica::find($request->IdProgramacion);
+            $fecha = $programacion->Fecha->format('Y-m-d');
+            $fechaInicio = Carbon::parse($fecha.' '.$programacion->HoraInicio);
+            $fechaFin = Carbon::parse($fecha.' '.$programacion->HoraFinProgramacion);
+
+        }else{
+
+            $fechaInicio = $request->FechaInicio ? Carbon::parse($request->FechaInicio)->setTime(00, 01) : null;
+            $fechaFin = $request->FechaFin ? Carbon::parse($request->FechaFin)->setTime(23, 59) : null;
+
+        }
+        
+
+        /*$fechaInicio = $request->FechaInicio ? Carbon::create($request->FechaInicio) : null;
         $fechaFin = $request->FechaFin ? Carbon::create($request->FechaFin) : null;
 
         if($fechaInicio && $fechaInicio->format('H:i') === '00:00') $fechaInicio->setTime(00, 01);
         if($fechaFin && $fechaFin->format('H:i') === '00:00') $fechaFin->setTime(23, 59);
-        
-        $his = HisAtencion::with(['usuarioCrea'])
+        dd($request->all());*/
+        $his = HisAtencion::with(['UsuarioCrea','Atencion.Cita.Programacion.DocHojaHis'])
                                 ->when($request->IdTipoServicio, function($q, $value){
                                     $q->whereHas('Servicio', function($query) use($value){
                                         $query->where('IdTipoServicio', $value);
@@ -81,7 +98,6 @@ class HisController extends Controller
                                     $query->whereDate('FechaIngreso','<=', $fechaFin)
                                     ->whereTime('HoraIngreso','<=', $fechaFin->format('H:i'));
                                 })
-                                //->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
                                 ->orderBy('FechaIngreso','desc')
                                 ->orderBy('HoraIngreso','desc')
                                 ->paginate($request->itemsPerPage);
@@ -233,6 +249,7 @@ class HisController extends Controller
     public function show(HisAtencion $his){
 
             $his->load([
+                'Atencion.Cita.Programacion.DocHojaHis',
                 'DistritoProcedencia.Provincia.Departamento',
                 'Etnia',
                 'Diagnosticos',

@@ -72,7 +72,7 @@ class ProgramacionMedica extends ModelSIGH
         return $this->hasMany(Cita::class,'IdProgramacion');
     }
 
-    public function firmaHojaHis()
+    public function docHojaHis()
     {
         return $this->hasOne(Doc::class, 'IdReporte', 'IdProgramacion')
             ->where('TipoReporte', Doc::HOJA_HIS)

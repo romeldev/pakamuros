@@ -146,10 +146,16 @@
                         hide-default-footer
                         :loading="loading"
                         class="elevation-2 rounded mb-2 mt-2"
-                    >
+                    >   
+                        <template v-slot:[`item.Cuenta`]="{ item }" >
+                            {{ item.Cuenta }}
+                            <v-icon color="firma" v-if="item.HojaHis.IsSigned">mdi-seal-variant</v-icon>
+                        </template>
+
                         <template v-slot:[`item.FechaIngreso`]="{ item }" >
                             {{ item.FechaIngreso | moment('DD/MM/YYYY HH:mm') }}
                         </template>
+
                         <template v-slot:[`item.FechaCrea`]="{ item }" >
                             {{ item.FechaCrea | moment('DD/MM/YYYY HH:mm') }}
                         </template>
@@ -293,14 +299,15 @@ export default {
             }),
 
             headers: [
-                { text: 'ID', value: 'Id', align: 'center' },
+                //{ text: 'ID', value: 'Id', align: 'center' },
+                { text: 'N° Cuenta', value: 'Cuenta', align: 'center' },
                 { text: 'Fecha Atención', value: 'FechaIngreso', align: 'center' },
                 { text: 'Consultorio', value: 'Servicio' },
                 { text: 'Asegurado', value: 'Paciente' },
                 { text: 'F. Creación', value: 'FechaCrea', align: 'center' },
                 //{ text: 'Digitador', value: 'UsuarioCrea' },
                 { text: 'Usuario Atiende', value: 'Atiende' },
-                { text: 'N° Cuenta', value: 'Cuenta', align: 'center' },
+                
                 { text: 'ID Cita Minsa', value: 'IdCitaMinsa', align: 'center'},
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
