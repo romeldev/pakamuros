@@ -14,9 +14,6 @@ class HisRequest extends FormRequest
     {   
         $this->His = $this->route('his');
         $id = $this->His->Id ?? 'NULL';
-        //dd($this);
-        //dd($this->IdCondicionGestante);
-        //$this->IdCondicionGestante = $this['Paciente']['IdCondicionGestante'] ?? $this->IdCondicionGestante ;
         $rules = [
             'IdAtencion'   => 'required|numeric|unique:HisAtenciones,IdAtencion,'.$id.',Id',
             'IdServicio'   => 'required|numeric',
@@ -42,7 +39,7 @@ class HisRequest extends FormRequest
             //'NumeroAfiliacion' => 'required', // opcional
             //'IdUps' => 'required'
             'IdCondicionGestante' => 'nullable|integer',
-            'FechaUltimaRegla' => 'required_if:IdCondicionGestante,'.HisAtencion::GESTANTE.'|date',
+            'FechaUltimaRegla' => 'required_if:IdCondicionGestante,'.HisAtencion::GESTANTE,
             'IdPais' => 'required',// opcional
             //'IdEstablecimiento' => 'required', ----
             //'IdEstablecimientoPaciente' => 'required', ----

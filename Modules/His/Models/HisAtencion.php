@@ -393,9 +393,10 @@ class HisAtencion extends ModelBase
     }
 
 
-    public function saveHis($request, $fill=false){
+    public function saveHis($request/*, $fill=false*/){
+        //dd($request);
 
-        if($fill) $request = $this->fillRequest($request);
+        //if($fill) $request = $this->fillRequest($request);
 
         $this->IdAtencion       = $request->IdAtencion;
         $this->IdPaciente       = $request->IdPaciente;

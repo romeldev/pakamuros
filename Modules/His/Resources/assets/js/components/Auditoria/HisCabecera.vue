@@ -97,7 +97,7 @@
                             ></v-select>
                         </v-col>
 
-                        <v-col cols="12" md="3">
+                        <v-col cols="12" md="3" v-if="form.IdSexo == 2">
                             <v-select dense outlined clearable
                                 label="Condición Gestante"
                                 :items="meta.condicionesGestante"
@@ -109,7 +109,7 @@
                             ></v-select>
                         </v-col>
 
-                        <v-col cols="12" md="2">
+                        <v-col cols="12" md="2" v-if="form.IdSexo == 2">
                             <v-text-field dense outlined clearable
                                 type="date"
                                 label="Fecha última regla"

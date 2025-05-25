@@ -130,6 +130,7 @@
                         <strong>Fecha Nacimiento:</strong> {{ $moment(item.Paciente.FechaNacimiento/*, "YYYY-MM-DD"*/).format('DD/MM/YYYY') }}
                         <span class="ml-2" v-if="item.Paciente.IdCondicionGestante == 1">
                           <strong>Fecha última Regla:</strong> {{ item.Paciente.FechaUltimaRegla ? $moment(item.Paciente.FechaUltimaRegla).format('DD/MM/YYYY') : '' }}
+                          <error-message class="ml-2" :message="errors[`registros.${index}.FechaUltimaRegla`]?.[0]"></error-message>
                         </span>
                         
                         
@@ -242,7 +243,9 @@ export default {
       isSending: false,
       LAB_NUMERIC: 999999,
 
-      consultoriosProgramacion: []
+      consultoriosProgramacion: [],
+
+      errors: {},
 
     };
   },
@@ -332,7 +335,7 @@ export default {
 
     async registrar(){
       try{
-
+        this.errors = {};
         this.isSending = true
         const payload  = {
          'data': this.items
@@ -346,6 +349,7 @@ export default {
         
       }catch (error) {
         this.$toast("error", error.message)
+        this.errors = error.response.data.errors;
       } finally {
         this.isSending = false
       }
@@ -401,6 +405,7 @@ export default {
 
     async getData(){
       try{
+        this.errors = {};
         this.loading = true;
         const params = {
           ...this.form.data()
