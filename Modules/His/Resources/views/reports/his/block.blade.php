@@ -8,6 +8,7 @@
     $_NroDocumento = $_NroDocumento?? '';
     $_NroHistoria = $_NroHistoria?? '';
     $_Gestante = $_Gestante?? '';
+    $_IdCondicionGestante = $_IdCondicionGestante ?? '';
     $_Financiamiento = $_Financiamiento?? '';
     $_Etnia = $_Etnia?? '';
 
