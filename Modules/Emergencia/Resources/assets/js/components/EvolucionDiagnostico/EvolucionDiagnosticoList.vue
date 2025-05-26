@@ -1,11 +1,10 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon size="20" left>{{ icon }}</v-icon>
-            {{ title }}
+            <v-icon left size="20">{{ icon }}</v-icon>&nbsp;<b class="mt-1">{{ title }}</b>
             <!-- <v-spacer></v-spacer> -->
-            <v-btn class="ml-1" icon x-small @click="openForm('create', null)" v-if="!readMode">
-                <v-icon color="primary" size="20">mdi-plus</v-icon>
+            <v-btn class="ml-1" icon small @click="openForm('create', null)" v-if="!readMode">
+                <v-icon color="primary">mdi-plus</v-icon>
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">

@@ -45,9 +45,8 @@
                     </v-col>
                     <v-col cols="12" sm="6">
                         <v-autocomplete
-                            dense
-                            outlined
-                            clearable
+                            label="Consultorio"
+                            dense outlined clearable
                             :items="_servicios"
                             item-value="IdServicio"
                             item-text="Nombre"
@@ -79,7 +78,7 @@
 
                 </v-row>
                 <v-row>
-                    <v-col cols="12" v-for="(servicio, i) in _serviciosYCamas" :key="i">
+                    <!-- <v-col cols="12" v-for="(servicio, i) in _serviciosYCamas" :key="i">
                         <v-row>
                             <v-col cols="12" class="py-1">
                                 <span class="font-weight-bold text-uppercase text-h6">{{ servicio.Nombre }}</span>
@@ -91,6 +90,28 @@
                                 />
                             </v-col>
                         </v-row>
+                    </v-col> -->
+                    <v-col cols="12">
+                            <v-expansion-panels multiple v-model="panelesAbiertos">
+                                <v-expansion-panel v-for="(servicio, i) in _serviciosYCamas" :key="i">
+                                    <v-expansion-panel-header class="font-weight-bold text-uppercase">
+                                    {{ servicio.Nombre }} ({{ servicio.Camas.length }} camas)
+                                    </v-expansion-panel-header>
+                                    <v-expansion-panel-content>
+                                        <div class="pr-4" style="max-height: 500px; overflow-y: auto;">
+                                        <v-row>
+                                            <v-col cols="12" sm="6" md="4" v-for="(cama, j) in servicio.Camas" :key="j">
+                                            <Cama 
+                                                :cama="cama"
+                                                @click:liberar="openDesocuparCama"
+                                                @click:recibir="openSeleccionarPaciente"
+                                            />
+                                            </v-col>
+                                        </v-row>
+                                        </div>
+                                    </v-expansion-panel-content>
+                                </v-expansion-panel>
+                            </v-expansion-panels>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -125,6 +146,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            panelesAbiertos: [0], // Índices de los primeros dos paneles
             form: new Form({
                 IdTipoServicio: 2,
                 IdServicio: null,

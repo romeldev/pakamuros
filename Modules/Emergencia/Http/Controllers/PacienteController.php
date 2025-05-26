@@ -45,7 +45,7 @@ class PacienteController extends Controller
         $data = $query->orderBy('ApellidoPaterno')
             ->orderBy('ApellidoMaterno')
             ->orderBy('PrimerNombre')
-            ->paginate($itemsPerPage?? 10);
+            ->paginate($request->itemsPerPage?? 10);            
 
         return PacienteResource::collection($data);
     }
@@ -177,7 +177,17 @@ class PacienteController extends Controller
     public function updateMaterna(Request $request, $idPaciente)
     {
         DB::connection('sigh')->beginTransaction();
-        try {            
+        try {       
+            $validator = Validator::make($request->all(), [
+                'IdCondicionMaterna' => 'required|integer|in:0,1,2'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'errors' => $validator->errors()
+                ], 422);
+            } 
             $paciente = Paciente::findOrFail($idPaciente);
             
             // Actualizar solo la condición materna

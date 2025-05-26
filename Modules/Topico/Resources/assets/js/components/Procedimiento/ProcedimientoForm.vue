@@ -55,12 +55,12 @@
 
                     <!-- CantidadSolicitada -->
                     <v-col cols="12" :sm="HisProgramas ? 4 : 4">
-                        <v-text-field dense outlined type="number" min="1" :label="`Cant. Solicitada ${this.form.NuevaCantidadSoli}`"
+                        <v-text-field dense outlined type="number" min="1" :label="`Cant. Solicitada ${!loadingDiagnostico && form.NuevaCantidadSoli ? form.NuevaCantidadSoli : ''}`"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
                             :error-messages="form.errors.get('CantidadSolicitada')"
                             :readonly="readonly" :clearable="clearable">
-                                <template v-slot:append v-if="form.NuevaCantidadSoli">
+                                <template v-slot:append v-if="form.NuevaCantidadSoli && !loadingDiagnostico">
                                     <span style="color: red">[{{ form.NuevaCantidadSoli }}]</span>
                                 </template>
                         </v-text-field>
@@ -68,12 +68,12 @@
 
                     <!-- CantidadEjecutada -->
                     <v-col cols="12" :sm="HisProgramas ? 4 : 4">
-                        <v-text-field dense outlined type="number" min="1" :label="`Cant. Ejecutada ${this.form.NuevaCantidadEje}`"
+                        <v-text-field dense outlined type="number" min="1" :label="`Cant. Ejecutada ${!loadingDiagnostico && form.NuevaCantidadEje ? form.NuevaCantidadEje : ''}`"
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"
                             :error-messages="form.errors.get('CantidadEjecutada')"
                             :readonly="readonly" :clearable="clearable">
-                                <template v-slot:append v-if="form.NuevaCantidadEje">
+                                <template v-slot:append v-if="form.NuevaCantidadEje && !loadingDiagnostico">
                                     <span style="color: red">[{{ form.NuevaCantidadEje }}]</span>
                                 </template>
                         </v-text-field>
@@ -221,6 +221,7 @@ export default {
 
                 this.$nextTick(() => {
                     this.$refs.SelectProcedimiento.findAndSelect(item.IdProducto)
+                    setTimeout(() => this.cargarProcedimientosHistoricos(), 100);
                 })
             } else {
                 this.form.IdAtencion = item.IdAtencion
@@ -244,15 +245,11 @@ export default {
 
         async onSubmit() {
             try {
-                if (
-                    this.form.NuevaCantidadSoli != this.form.CantidadSolicitada
-                ) {
+                if (this.form.NuevaCantidadSoli != this.form.CantidadSolicitada && this.form.NuevaCantidadSoli != '') {
                     this.$toast('warning','Las cantidades solicitadas deben coincidir')
                     return
                 }
-                if (
-                    this.form.NuevaCantidadEje != this.form.CantidadEjecutada
-                ) {
+                if (this.form.NuevaCantidadEje != this.form.CantidadEjecutada && this.form.NuevaCantidadEje != '') {
                     this.$toast('warning','Las cantidades ejecutadas deben coincidir')
                     return
                 }
@@ -309,44 +306,48 @@ export default {
                 //this.loadingMeta = false;
             }
         },
-        async onDiagnosticoChange(selectedDiagnosticoId) {
+        onDiagnosticoChange(selectedDiagnosticoId) {
+            this.form.IdDiagnostico = selectedDiagnosticoId;
+            this.cargarProcedimientosHistoricos();
+        },
+        async cargarProcedimientosHistoricos() {
+            if (!this.form.IdDiagnostico || !this.IdAtencion) return;
+            
             try {
                 this.loadingDiagnostico = true;
-                
-                if (!selectedDiagnosticoId || !this.IdAtencion) return;
-                
                 const params = {
                     service: 'getProcedimientosPorDiagnostico',
-                    IdDiagnostico: selectedDiagnosticoId,
-                    IdAtencion: this.IdAtencion
+                    IdDiagnostico: this.form.IdDiagnostico,
+                    IdAtencion: this.IdAtencion // Usamos IdAtencion como referencia temporal
                 };
                 
                 const { data } = await this.form.get("/topico/common", { params });
                 
                 if (data.success) {
-                    // Filtrar solo procedimientos incompletos en el frontend
-                    const procedimientosIncompletos = data.data.filter(p => p.CantidadSolicitada > p.CantidadEjecutada);
-                    this.procedimientosAnteriores = procedimientosIncompletos;
+                    this.procedimientosAnteriores = data.data;
                     
-                    if (procedimientosIncompletos.length > 0) {
-                        // Tomar el más reciente incompleto
-                        const masReciente = procedimientosIncompletos[0];
+                    if (data.data.length > 0) {
+                        const masReciente = data.data[0];
                         this.form.NuevaCantidadSoli = masReciente.CantidadSolicitada;
-                        // Sugerir completar la diferencia
                         this.form.NuevaCantidadEje = masReciente.CantidadEjecutada + 1;
+                        
+                        console.log('Referencia:', {
+                            atencionId: data.meta.id_atencion_referencia,
+                            fecha: data.meta.fecha_referencia
+                        });
                     } else {
                         this.form.NuevaCantidadSoli = '';
-                        this.form.NuevaCantidadEje = '';
-                        this.$toast('info', 'No hay procedimientos pendientes para este diagnóstico');
+                                this.form.NuevaCantidadEje = '';
+                        this.$toast('info', 'No existen procedimientos anteriores pendientes');
                     }
                 }
             } catch (error) {
-                console.error('Error al obtener procedimientos:', error);
-                this.$toast('error', 'Error al cargar historial de procedimientos');
+                console.error('Error:', error.response?.data || error);
+                this.$toast('error', 'Error al cargar historial');
             } finally {
                 this.loadingDiagnostico = false;
             }
-        },
+        }
     }
 }
 </script>

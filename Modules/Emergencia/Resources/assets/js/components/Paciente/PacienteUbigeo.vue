@@ -8,7 +8,7 @@
     <v-tabs-items v-model="tab" class="p-3">
         <!-- domicilio -->
         <v-tab-item value="tab-domicilio">
-            <v-row>
+            <v-row dense>
                 <!-- IdDistritoDomicilio -->
                 <v-col cols="12" sm="6">
 
@@ -22,7 +22,7 @@
                         v-show="!showBuscadorDistritoDomicilio"
                         :label="`Distrito ${form.IdDistritoDomicilio||''}`"
                         v-model="form.DistritoDomicilio"
-                        hide-details="auto"
+                        hide-details="auto" outlined
                         :error="form.errors.has('IdDistritoDomicilio')"
                         :error-messages="form.errors.get('IdDistritoDomicilio')"
                         append-icon="mdi-magnify"
@@ -39,7 +39,7 @@
                     <v-autocomplete dense
                         :items="centrosPobladosDomicilio"
                         item-value="IdCentroPoblado"
-                        item-text="Nombre"
+                        item-text="Nombre" outlined
                         :label="`Centro Poblado ${form.IdCentroPobladoDomicilio||''}`"
                         v-model="form.IdCentroPobladoDomicilio"
                         hide-details="auto"
@@ -54,7 +54,7 @@
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="País"
+                        label="País" outlined
                         v-model="form.IdPaisDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisDomicilio')"
@@ -66,7 +66,7 @@
                 <!-- DireccionDomicilio -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense
-                        label="Dirección"
+                        label="Dirección" outlined
                         v-model="form.DireccionDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('DireccionDomicilio')"
@@ -78,7 +78,7 @@
         </v-tab-item>
         <!-- procedencia -->
         <v-tab-item value="tab-procedencia">
-            <v-row>
+            <v-row dense>
                 <!-- IdDistritoProcedencia -->
                 <v-col cols="12" sm="6">
                     <buscardor-distrito
@@ -88,7 +88,7 @@
                     />
 
                     <v-text-field dense
-                        v-else
+                        v-else outlined
                         :label="`Distritos ${form.IdDistritoProcedencia||''}`"
                         v-model="form.DistritoProcedencia"
                         hide-details="auto"
@@ -107,7 +107,7 @@
                     <v-autocomplete dense
                         :items="centrosPobladosProcedencia"
                         item-value="IdCentroPoblado"
-                        item-text="Nombre"
+                        item-text="Nombre" outlined
                         :label="`Centro Poblado ${form.IdCentroPobladoProcedencia||''}`"
                         v-model="form.IdCentroPobladoProcedencia"
                         hide-details="auto"
@@ -122,7 +122,7 @@
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="País"
+                        label="País" outlined
                         v-model="form.IdPaisProcedencia"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisProcedencia')"
@@ -145,7 +145,7 @@
         </v-tab-item>
         <!-- nacimiento -->
         <v-tab-item value="tab-nacimiento">
-            <v-row>
+            <v-row dense>
                 <!-- IdDistritoNacimiento -->
                 <v-col cols="12" sm="6">
                     <buscardor-distrito
@@ -155,7 +155,7 @@
                     />
 
                     <v-text-field dense
-                        v-else
+                        v-else outlined
                         :label="`Distritos ${form.IdDistritoNacimiento||''}`"
                         v-model="form.DistritoNacimiento"
                         hide-details="auto"
@@ -171,7 +171,7 @@
                 </v-col>
                 <!-- IdCentroPobladoNacimiento -->
                 <v-col cols="12" sm="6">
-                    <v-autocomplete dense
+                    <v-autocomplete dense outlined
                         item-value="IdCentroPoblado"
                         item-text="Nombre"
                         :items="centrosPobladosNacimiento"
@@ -189,7 +189,7 @@
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="País"
+                        label="País" outlined
                         v-model="form.IdPaisProcedencia"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisProcedencia')"

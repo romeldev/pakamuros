@@ -3,7 +3,7 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }} {{ form.IdTriaje? 'N°'+form.IdTriaje: '' }}
+                {{ title }} {{ form.IdTriaje? 'N° '+form.IdTriaje: '' }}
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>

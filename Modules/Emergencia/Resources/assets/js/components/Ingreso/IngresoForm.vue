@@ -74,9 +74,11 @@
                                             append-icon="mdi-magnify"
                                             @click:append="buscarPersonaReniec()"
                                             @search="buscarPersonaReniec()"
+                                            @keyup.enter="buscarPersonaReniec()"
                                             :readonly="loadingBuscarPaciente || readonly"
                                             :loading="loadingBuscarPaciente"
                                             :disabled="readonly"
+                                            @keypress="onlyNumber($event)"
                                         ></v-text-field>
                                     </v-col>
 
@@ -411,6 +413,16 @@ export default {
         handleAlert({payload}) {
             // console.log('handleAlert', payload)
             this.generateTicket(payload.IdIngreso)
+        },
+        onlyNumber(event) {
+            const charCode = event.which ? event.which : event.keyCode;
+
+            // Permitir números (0-9) y guion (-)
+            if (
+                (charCode < 48 || charCode > 57)// no es número
+            ) {
+                event.preventDefault();
+            }
         },
 
         generateTicket(IdIngreso) {

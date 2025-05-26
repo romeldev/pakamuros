@@ -5,29 +5,31 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- FechaRegistro -->
                     <v-col cols="12">
                         <v-text-field dense outlined
                             type="datetime-local"
-                            label="Fecha de registro"
+                            label="Fecha de Registro"
                             v-model="form.FechaRegistro"
                             hide-details="auto"
                             :error="form.errors.has('FechaRegistro')"
                             :error-messages="form.errors.get('FechaRegistro')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
 
                     <!-- IdMedicoEnvia -->
                     <v-col cols="12">
                         <v-text-field dense outlined
-                            :label="`Medico Ordena ${form.IdMedicoEnvia||''}`"
+                            :label="`Médico Ordena ${form.IdMedicoEnvia||''}`"
                             v-model="form.MedicoEnvia"
                             hide-details="auto"
                             :error="form.errors.has('IdMedicoEnvia')"
@@ -50,20 +52,22 @@
                             :error="form.errors.has('IdServicio')"
                             :error-messages="form.errors.get('IdServicio')"
                             :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
 
                     <!-- IdDiagnostico -->
                     <v-col cols="12">
-                        <v-select dense outlined
+                        <v-autocomplete dense outlined
                             :items="evolucionDiagnosticos"
-                            label="Diagnostico"
+                            label="Diagnóstico"
                             v-model="form.IdDiagnostico"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
                             :readonly="readonly"
-                        ></v-select>
+                            :clearable="clearable"
+                        ></v-autocomplete>
                     </v-col>
 
                     <v-col class="12 pb-0" v-if="form.errors.has('evoluciones')">
@@ -78,7 +82,7 @@
                     @click="onSubmit()"
                     v-if="action=='create'"
                     :loading="saving"
-                >Aceptar</v-btn>
+                >Crear</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
@@ -102,7 +106,7 @@ export default {
     data() {
         return {
             icon: 'mdi-swap-horizontal',
-            title: 'DERIVACION DE SERVICIO',
+            title: 'DERIVACIÓN DE SERVICIO',
             dialog: false,
             saving: false,
             loading: false,
@@ -127,7 +131,10 @@ export default {
 
     computed: {
         readonly() {
-            return this.action != 'create'
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
         },
 
         ...mapState({

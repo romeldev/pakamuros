@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Evolucion;
+use Illuminate\Support\Facades\DB;
 use Modules\AnatoPatologia\Models\TipoSolicitud;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Topico\Models\DiagnosticoTopico;
@@ -53,44 +54,54 @@ class CommonController extends Controller
             ], 500);
         }
     }
-    public function getProcedimientosPorDiagnostico(Request $request)
-    {
-        try {
-            $request->validate([
-                'IdDiagnostico' => 'required|integer',
-                'IdAtencion' => 'required|integer'
-            ]);
+public function getProcedimientosPorDiagnostico(Request $request)
+{
+    try {
+        $request->validate([
+            'IdDiagnostico' => 'required|integer',
+            'IdAtencion' => 'required|integer'
+        ]);
 
-            $atencionActual = Atencion::findOrFail($request->IdAtencion);
-            
-            $procedimientos = AtencionProcedimiento::with(['atencion' => function($query) {
-                    $query->select('IdAtencion', 'IdPaciente', 'FechaIngreso')
-                        ->orderByDesc('FechaIngreso');
-                }])
-                ->whereHas('atencion', function($query) use ($atencionActual) {
-                    $query->where('IdPaciente', $atencionActual->IdPaciente)
-                        ->where('IdAtencion', '!=', $atencionActual->IdAtencion);
-                })
-                ->where('IdDiagnostico', $request->IdDiagnostico)
-                // Filtro para procedimientos incompletos:
-                ->whereColumn('CantidadSolicitada', '>', 'CantidadEjecutada')
-                ->get(['IdAtencionProcedimiento', 'CantidadSolicitada', 'CantidadEjecutada', 'IdAtencion'])
-                ->sortByDesc(function($procedimiento) {
-                    return $procedimiento->atencion->FechaIngreso;
-                })
-                ->values();
+        // 1. Obtener la atención ACTUAL
+        $atencionActual = Atencion::select('IdPaciente', 'FechaIngreso', 'IdAtencion')
+                                ->findOrFail($request->IdAtencion);
+        
+        // 2. Formatear fecha para SQL Server
+        $fechaFormateada = now()->parse($atencionActual->FechaIngreso)->format('Y-m-d H:i:s.v');
+        
+        // 3. Consulta segura para SQL Server
+        $procedimientos = AtencionProcedimiento::with(['atencion' => function($query) {
+                $query->select('IdAtencion', 'IdPaciente', 'FechaIngreso');
+            }])
+            ->whereHas('atencion', function($query) use ($fechaFormateada, $atencionActual) {
+                $query->where('IdPaciente', $atencionActual->IdPaciente)
+                      ->where('FechaIngreso', '<', DB::raw("CONVERT(datetime, '{$fechaFormateada}', 121)"))
+                      ->where('IdAtencion', '!=', $atencionActual->IdAtencion);
+            })
+            ->where('IdDiagnostico', $request->IdDiagnostico)
+            ->whereColumn('CantidadSolicitada', '>', 'CantidadEjecutada')
+            ->get(['IdAtencionProcedimiento', 'CantidadSolicitada', 'CantidadEjecutada', 'IdAtencion'])
+            ->sortByDesc(function($procedimiento) {
+                return $procedimiento->atencion->FechaIngreso;
+            })
+            ->values();
 
-            return response()->json([
-                'success' => true,
-                'data' => $procedimientos
-            ]);
+        return response()->json([
+            'success' => true,
+            'data' => $procedimientos,
+            'meta' => [
+                'id_atencion_referencia' => $atencionActual->IdAtencion,
+                'fecha_referencia' => $fechaFormateada
+            ]
+        ]);
 
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'error' => $e->getMessage()
-            ], 500);
-        }
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'error' => $e->getMessage(),
+            'trace' => env('APP_DEBUG') ? $e->getTrace() : null
+        ], 500);
     }
+}
 
 }

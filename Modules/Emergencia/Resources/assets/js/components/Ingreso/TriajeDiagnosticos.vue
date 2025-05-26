@@ -88,7 +88,7 @@ export default {
         form: { type: Object },
         ordenesDx: { type: Array, default: () => [] },
         subclasificacionesDx: { type: Array, default: () => [] },
-        title: { type: String, default: 'DIAGNOSTICOS' },
+        title: { type: String, default: 'DIAGNÓSTICOS' },
         readonly: { type: Boolean },
         clearable: { type: Boolean },
     },

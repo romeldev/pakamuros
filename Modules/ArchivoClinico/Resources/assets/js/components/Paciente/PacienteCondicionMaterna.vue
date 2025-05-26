@@ -23,6 +23,9 @@
                 <v-divider class="ma-0 mb-2"></v-divider>
                 <v-card-text class="pt-3">
                     <v-row>
+                        <v-col cols="12" sm="12" md="12" class="d-flex align-center justify-center">
+                            <v-chip rounded color="cyan" dense small class="">{{ Name }}</v-chip>
+                        </v-col>
                         <v-col cols="12" sm="12" md="12" class="mt-0 d-flex align-center justify-center">
                             <v-radio-group dense hide-details class="mt-0"
                                 v-model="condicionMaternaModel" row :readonly="readonly"
@@ -56,6 +59,7 @@ export default {
         readonly: { type: Boolean },
         IdCondicionMaterna: { type: Number },
         IdPaciente: { type: Number },
+        Name: { type: String },
     },
     
     data() {
@@ -103,6 +107,7 @@ export default {
                 this.saving = true;
                 this.form.IdPaciente = this.IdPaciente;
                 this.form.IdCondicionMaterna = this.condicionMaternaModel;
+                this.form.errors.clear();
                 // Validar que tenemos un paciente
                 if (!this.form.IdPaciente) {
                     throw new Error("No se ha especificado un paciente");
@@ -122,7 +127,7 @@ export default {
                 this.close();
                 this.form.reset();
             } catch (error) {
-                this.$toast('error', "Error al guardar la condición materna" );
+                this.$toast('error', "Debes seleccionar una Condición materna" );
             } finally {
                 this.saving = false;
             }

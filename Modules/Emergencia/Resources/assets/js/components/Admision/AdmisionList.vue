@@ -158,13 +158,16 @@
                                 </template>
                                 <v-list dense class="py-0">
                                     <v-list-item @click="openEgresoForm('create', item)" v-if="!item.TieneEgreso">
-                                        <v-list-item-title>Generar</v-list-item-title>
+                                        <v-icon class="primary--text" small left>mdi-arrow-right-top-bold</v-icon>
+                                        <v-list-item-title class="primary--text">Generar</v-list-item-title>
                                     </v-list-item>
                                     <v-list-item @click="openEgresoForm('show', item)" v-if="item.TieneEgreso">
+                                        <v-icon small left>mdi-eye</v-icon>
                                         <v-list-item-title>Ver</v-list-item-title>
                                     </v-list-item>
                                     <v-list-item @click="openEgresoForm('delete', item)" v-if="item.TieneEgreso">
-                                        <v-list-item-title>Eliminar</v-list-item-title>
+                                        <v-icon class="error--text" small left>mdi-delete</v-icon>
+                                        <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                                     </v-list-item>
                                 </v-list>
                             </v-menu>
@@ -297,7 +300,7 @@ export default {
                 { text: 'Usuario', value: 'UsuarioCrea' },
                 { text: 'Filiación', value: 'Filiacion', align: 'center' },
                 { text: 'Egreso', value: 'Egreso', align: 'center' },
-                { text: 'Acciones', value: 'actions', width: 140, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],

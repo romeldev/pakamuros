@@ -413,7 +413,7 @@
                                                     :error-messages="form.errors.get('CondicionMaterna')"
                                                 >
                                                     <template v-slot:append>
-                                                        <PacienteCondicionMaterna :IdPaciente="form.IdPaciente" 
+                                                        <PacienteCondicionMaterna :IdPaciente="form.IdPaciente" :Name="form.ApellidosNombres"
                                                             :IdCondicionMaterna.sync="form.IdCondicionMaterna" v-if="action == 'edit'"
                                                             ref="PacienteCondicionMaterna" :readonly="readonly"
                                                             @updated="handleCondicionMaternaUpdated"
@@ -599,6 +599,7 @@ export default {
                 Religion: null,
                 IdCondicionMaterna: null,
                 CondicionMaterna: null,
+                ApellidosNombres: null,
                 // UsoWebReniec: null,
                 // Autogenerado: null,
                 // Sector: null,

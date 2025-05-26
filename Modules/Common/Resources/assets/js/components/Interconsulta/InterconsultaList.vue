@@ -2,18 +2,19 @@
     <v-card outlined>
         <!-- <pre>{{_props }}</pre> -->
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3" x-small color="primary"
+            <v-icon left :size="20">{{icon}}</v-icon>
+            <b class="mt-1">{{ title }}</b>
+            <!-- <v-spacer></v-spacer> -->
+            <v-btn rounded class="ml-1" small icon color="primary"
                 @click="openForm('create', null)"
                 v-if="!readMode"
             >
-                <v-icon small left>mdi-plus</v-icon> Nueva
+                <v-icon>mdi-plus</v-icon>
             </v-btn>
         </v-card-subtitle>
+        <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
-            <v-data-table dense
+            <v-data-table dense v-if="items.length > 0"
                 :headers="headers"
                 :items="items"
                 disable-filtering
@@ -50,24 +51,30 @@
                                     <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list dense>
                             <v-list-item @click="clickCrud('show', item, index )">
+                                <v-icon small left>mdi-eye</v-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="item.Estado==1 && !readMode">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                                <v-list-item-title class="success--text">Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="item.Estado==1 && !readMode">
+                                <v-icon class="error--text" small left>mdi-delete</v-icon>
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generaTicket(item)">
-                                <v-list-item-title>Ticket</v-list-item-title>
+                                <v-icon class="primary--text" small left>mdi-printer</v-icon>
+                                <v-list-item-title class="primary--text">Ticket</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generaFormato(item)">
-                                <v-list-item-title>Formato</v-list-item-title>
+                                <v-icon class="error--text" small left>mdi-file-pdf-box</v-icon>
+                                <v-list-item-title class="error--text">Formato</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generateReport(item)" v-if="item.Estado==2">
-                                <v-list-item-title>Reporte</v-list-item-title>
+                                <v-icon class="warning--text" small left>mdi-file</v-icon>
+                                <v-list-item-title class="warning--text">Reporte</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -104,14 +111,14 @@ export default {
             // items: [],
 
             headers: [
-                { text: 'ID', value: 'IdInterconsulta' },
-                { text: 'Fecha', value: 'FechaSolicitud' },
+                { text: 'ID', value: 'IdInterconsulta', align: 'center' },
+                { text: 'Fecha Solicitud', value: 'FechaSolicitud', align: 'center' },
                 // { text: 'Especialidad Solicitante', value: 'EspecialidadSolicitante' },
                 // { text: 'Medico Solicitante', value: 'MedicoSolicitante' },
                 { text: 'Especialidad', value: 'EspecialidadSolicitada' },
                 { text: 'Motivo', value: 'MotivoInterconsulta' },
-                { text: 'Estado', value: 'EstadoItem' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Estado', value: 'EstadoItem', align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             IdIterconsultaResponder: null,
