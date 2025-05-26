@@ -125,7 +125,7 @@ export default {
                 { text: 'F.Registro', value: 'Fecha' },
                 //{ text: 'F.Registro', value: 'FechaCreacion' },
                 { text: 'Temp', value: 'Temp' },
-                { text: 'Presion', value: 'Presion' },
+                { text: 'Presión', value: 'Presion' },
                 { text: 'Pulso', value: 'Pulso' },
                 { text: 'Fc', value: 'Fc' },
                 { text: 'Fr', value: 'Fr' },
@@ -136,7 +136,7 @@ export default {
                 { text: 'Servicio', value: 'Servicio' },
                 { text: 'Usuario', value: 'Usuario' },
                 { text: 'EKG', value: 'Ekg' },
-                { text: 'T. Respiración', value: 'IdTipoRespiracion' }, //ESPONT, ASIST, CONTR
+                { text: 'T. Respiración', value: 'tiporespiracion' }, //ESPONT, ASIST, CONTR
                 // { text: 'PAM', value: 'Pam' },//(PRESIOON SISTOLICA + 2(P.D)/3)
                 // { text: 'CO2', value: 'Co2' },
                 // { text: 'PVC', value: 'Pvc' },
@@ -241,7 +241,7 @@ export default {
                 } catch (error) {
                     this.$toast('error', error.message);
                 }
-          //  }, 60000); //
+         // }, 60000); //
         }, 900000); //
         },
         iniciarCronometro() {

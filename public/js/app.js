@@ -10311,75 +10311,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue":
-/*!************************************************************************************************!*\
-  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue ***!
-  \************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _EstanciaForm_vue_vue_type_template_id_f07383c8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EstanciaForm.vue?vue&type=template&id=f07383c8& */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=template&id=f07383c8&");
-/* harmony import */ var _EstanciaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EstanciaForm.vue?vue&type=script&lang=js& */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _EstanciaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _EstanciaForm_vue_vue_type_template_id_f07383c8___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _EstanciaForm_vue_vue_type_template_id_f07383c8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=script&lang=js&":
-/*!*************************************************************************************************************************!*\
-  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=script&lang=js& ***!
-  \*************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./EstanciaForm.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=template&id=f07383c8&":
-/*!*******************************************************************************************************************************!*\
-  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=template&id=f07383c8& ***!
-  \*******************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaForm_vue_vue_type_template_id_f07383c8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./EstanciaForm.vue?vue&type=template&id=f07383c8& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=template&id=f07383c8&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaForm_vue_vue_type_template_id_f07383c8___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaForm_vue_vue_type_template_id_f07383c8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
 /***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/Index.vue":
 /*!*****************************************************************************************!*\
   !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/Index.vue ***!
@@ -11380,6 +11311,213 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteCirujanoList_vue_vue_type_template_id_161b5d4a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteCirujanoList_vue_vue_type_template_id_161b5d4a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue":
+/*!*******************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue ***!
+  \*******************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _EstanciaForm_vue_vue_type_template_id_566b6d4a___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EstanciaForm.vue?vue&type=template&id=566b6d4a& */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=template&id=566b6d4a&");
+/* harmony import */ var _EstanciaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EstanciaForm.vue?vue&type=script&lang=js& */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _EstanciaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _EstanciaForm_vue_vue_type_template_id_566b6d4a___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _EstanciaForm_vue_vue_type_template_id_566b6d4a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./EstanciaForm.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=template&id=566b6d4a&":
+/*!**************************************************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=template&id=566b6d4a& ***!
+  \**************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaForm_vue_vue_type_template_id_566b6d4a___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./EstanciaForm.vue?vue&type=template&id=566b6d4a& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=template&id=566b6d4a&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaForm_vue_vue_type_template_id_566b6d4a___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaForm_vue_vue_type_template_id_566b6d4a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue":
+/*!*******************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue ***!
+  \*******************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _EstanciaList_vue_vue_type_template_id_eb36d7b8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EstanciaList.vue?vue&type=template&id=eb36d7b8& */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=template&id=eb36d7b8&");
+/* harmony import */ var _EstanciaList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EstanciaList.vue?vue&type=script&lang=js& */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _EstanciaList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _EstanciaList_vue_vue_type_template_id_eb36d7b8___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _EstanciaList_vue_vue_type_template_id_eb36d7b8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./EstanciaList.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=template&id=eb36d7b8&":
+/*!**************************************************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=template&id=eb36d7b8& ***!
+  \**************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaList_vue_vue_type_template_id_eb36d7b8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./EstanciaList.vue?vue&type=template&id=eb36d7b8& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=template&id=eb36d7b8&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaList_vue_vue_type_template_id_eb36d7b8___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EstanciaList_vue_vue_type_template_id_eb36d7b8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue":
+/*!************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue ***!
+  \************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Index_vue_vue_type_template_id_ec1c5df8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=ec1c5df8& */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=template&id=ec1c5df8&");
+/* harmony import */ var _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Index.vue?vue&type=script&lang=js& */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Index_vue_vue_type_template_id_ec1c5df8___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Index_vue_vue_type_template_id_ec1c5df8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=template&id=ec1c5df8&":
+/*!*******************************************************************************************************************!*\
+  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=template&id=ec1c5df8& ***!
+  \*******************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_ec1c5df8___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=template&id=ec1c5df8& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=template&id=ec1c5df8&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_ec1c5df8___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_ec1c5df8___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -111340,7 +111478,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ReporteAnestesiologo_Diagnosticos_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../ReporteAnestesiologo/Diagnosticos.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/ReporteAnestesiologo/Diagnosticos.vue");
 /* harmony import */ var _ReporteAnestesiologo_Procedimientos_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../ReporteAnestesiologo/Procedimientos.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/ReporteAnestesiologo/Procedimientos.vue");
 /* harmony import */ var _moduleEmer_components_Estancia_Index_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @moduleEmer/components/Estancia/Index.vue */ "./Modules/Emergencia/Resources/assets/js/components/Estancia/Index.vue");
-/* harmony import */ var _EstanciaForm_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./EstanciaForm.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue");
+/* harmony import */ var _Estancia_Index_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../Estancia/Index.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
@@ -111358,6 +111496,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 
 
+//import Estancia from './EstanciaForm.vue'
 
 
 //import NotaIngreso from '../../views/atencion/notas.vue'
@@ -111392,7 +111531,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     Tecnicos: _ReporteAnestesiologo_TecEnfermeros_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
     Diagnosticos: _ReporteAnestesiologo_Diagnosticos_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
     Procedimientos: _ReporteAnestesiologo_Procedimientos_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
-    Estancia: _EstanciaForm_vue__WEBPACK_IMPORTED_MODULE_8__["default"],
+    Estancia: _Estancia_Index_vue__WEBPACK_IMPORTED_MODULE_8__["default"],
     Derivacion: _moduleEmer_components_Estancia_Index_vue__WEBPACK_IMPORTED_MODULE_7__["default"]
     //  NotaIngreso,
   },
@@ -111492,6 +111631,44 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   })),
   methods: {
+    obtenerUltimaFecha: function obtenerUltimaFecha() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var response, registro, itemTmp;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _context.next = 3;
+              return axios.get('/cqx/ultima-fecha-anestesiologo');
+            case 3:
+              response = _context.sent;
+              registro = response.data.data;
+              if (registro) {
+                itemTmp = {
+                  InicioCirugia: _this.$moment(registro.InicioCirugia).isValid() ? _this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm') : null,
+                  FinCirugia: _this.$moment(registro.FinCirugia).isValid() ? _this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm') : null
+                };
+                _this.form.InicioCirugia = itemTmp.InicioCirugia;
+                _this.form.FinCirugia = itemTmp.FinCirugia;
+                //  console.log('Fechas asignadas:', itemTmp);
+              } else {
+                _this.$toast.error('No se encontró registro válido');
+              }
+              _context.next = 12;
+              break;
+            case 8:
+              _context.prev = 8;
+              _context.t0 = _context["catch"](0);
+              _this.$toast.error('Hubo un error al obtener la última fecha');
+              console.error(_context.t0);
+            case 12:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 8]]);
+      }))();
+    },
     goReport: function goReport(item) {
       console.log('Item recibido en goReport:', item); // Aquí inspeccionas el objeto completo
 
@@ -111506,7 +111683,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var programacion = this.formProgramacion;
 
       // Lista de campos obligatorios
-      var camposObligatorios = ['Induccion', 'Mantenimiento', 'Indicaciones', 'RecuperacionPostAnestesica', 'CondicionAbandonarSop', 'IdDestinoPaciente', 'DiagnosticosCirujanos', 'ProcedimientosCirujanos', 'Cirujanos', 'Enfermeras', 'Tecnicos', 'InicioAnestesia', 'FinAnestesia', 'InicioCirugia', 'FinCirugia'];
+      var camposObligatorios = ['Induccion', 'Mantenimiento', 'Indicaciones', 'RecuperacionPostAnestesica', 'CondicionAbandonarSop',
+      // 'IdDestinoPaciente',
+      'DiagnosticosCirujanos', 'ProcedimientosCirujanos', 'Cirujanos', 'Enfermeras', 'Tecnicos', 'InicioAnestesia', 'FinAnestesia', 'InicioCirugia', 'FinCirugia'];
       var todosCompletos = camposObligatorios.every(function (campo) {
         var valor = programacion[campo];
         if (Array.isArray(valor)) {
@@ -111526,170 +111705,170 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     addRegSanitario: function addRegSanitario(tipo) {
-      var _this = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              if (tipo == 'fechas') {
-                _this.saveFechas();
-              }
-              if (tipo == 'profesionales') {
-                _this.saveProfesionales();
-              }
-              if (tipo == 'datos') {
-                _this.saveDatos();
-              }
-            case 3:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee);
-      }))();
-    },
-    saveFechas: function saveFechas() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var data, response;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              data = {
-                InicioAnestesia: _this2.form.InicioAnestesia,
-                InicioCirugia: _this2.form.InicioCirugia,
-                FinCirugia: _this2.form.FinCirugia,
-                FinAnestesia: _this2.form.FinAnestesia,
-                IdReporteAnestesiologo: _this2.form.IdReporteAnestesiologo
-              };
-              _context2.prev = 1;
-              _context2.next = 4;
-              return axios.post('/cqx/guardar-fechas', data);
-            case 4:
-              response = _context2.sent;
-              _this2.$emit('submited', {
-                action: 'edit',
-                item: _objectSpread({}, _this2.form)
-              });
-              _this2.$toast('success', 'Fechas Registradas!');
-              _this2.$emit('submited', {
-                action: _this2.action,
-                item: data.data,
-                index: _this2.index
-              });
-
-              // console.log('response', response);
-              _context2.next = 14;
-              break;
-            case 10:
-              _context2.prev = 10;
-              _context2.t0 = _context2["catch"](1);
-              _this2.$toast.error('Hubo un error al guardar las fechas');
-              console.error(_context2.t0);
-            case 14:
+              if (tipo == 'fechas') {
+                _this2.saveFechas();
+              }
+              if (tipo == 'profesionales') {
+                _this2.saveProfesionales();
+              }
+              if (tipo == 'datos') {
+                _this2.saveDatos();
+              }
+            case 3:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[1, 10]]);
+        }, _callee2);
       }))();
     },
-    saveProfesionales: function saveProfesionales() {
+    saveFechas: function saveFechas() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var validAnestesiologos, data, response;
+        var data, response;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              validAnestesiologos = _this3.form.Anestesiologos.filter(function (anestesiologo) {
-                return anestesiologo.IdEmpleado && anestesiologo.Rol;
-              });
-              if (!(validAnestesiologos.length === 0)) {
-                _context3.next = 4;
-                break;
-              }
-              _this3.$toast.error('Debe agregar al menos un anestesiologo con IdEmpleado y Rol válidos.');
-              return _context3.abrupt("return");
-            case 4:
               data = {
-                Anestesiologos: validAnestesiologos,
-                // Solo los anestesiologos válidos
+                InicioAnestesia: _this3.form.InicioAnestesia,
+                // InicioCirugia: this.form.InicioCirugia,
+                // FinCirugia: this.form.FinCirugia,
+                FinAnestesia: _this3.form.FinAnestesia,
                 IdReporteAnestesiologo: _this3.form.IdReporteAnestesiologo
               };
-              _context3.prev = 5;
-              _context3.next = 8;
-              return axios.post('/cqx/guardar-profesionales', data);
-            case 8:
+              _context3.prev = 1;
+              _context3.next = 4;
+              return axios.post('/cqx/guardar-fechas', data);
+            case 4:
               response = _context3.sent;
               _this3.$emit('submited', {
                 action: 'edit',
                 item: _objectSpread({}, _this3.form)
               });
-              _this3.$toast('success', 'Anestesiologo guardado correctamente.!');
+              _this3.$toast('success', 'Fechas Registradas!');
               _this3.$emit('submited', {
                 action: _this3.action,
                 item: data.data,
                 index: _this3.index
               });
-              // console.log('response', response); // Ver la respuesta del servidor
-              _context3.next = 18;
+
+              // console.log('response', response);
+              _context3.next = 14;
               break;
-            case 14:
-              _context3.prev = 14;
-              _context3.t0 = _context3["catch"](5);
-              _this3.$toast.error('Hubo un error al guardar los anestesiologos.');
+            case 10:
+              _context3.prev = 10;
+              _context3.t0 = _context3["catch"](1);
+              _this3.$toast.error('Hubo un error al guardar las fechas');
               console.error(_context3.t0);
-            case 18:
+            case 14:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[5, 14]]);
+        }, _callee3, null, [[1, 10]]);
       }))();
     },
-    saveDatos: function saveDatos() {
+    saveProfesionales: function saveProfesionales() {
       var _this4 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var data, response;
+        var validAnestesiologos, data, response;
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
+              validAnestesiologos = _this4.form.Anestesiologos.filter(function (anestesiologo) {
+                return anestesiologo.IdEmpleado && anestesiologo.Rol;
+              });
+              if (!(validAnestesiologos.length === 0)) {
+                _context4.next = 4;
+                break;
+              }
+              _this4.$toast.error('Debe agregar al menos un anestesiologo con IdEmpleado y Rol válidos.');
+              return _context4.abrupt("return");
+            case 4:
               data = {
-                IdTipoAnestesiaAplicada: _this4.form.IdTipoAnestesiaAplicada,
-                Induccion: _this4.form.Induccion,
-                Mantenimiento: _this4.form.Mantenimiento,
-                Indicaciones: _this4.form.Indicaciones,
-                RecuperacionPostAnestesica: _this4.form.RecuperacionPostAnestesica,
-                CondicionAbandonarSop: _this4.form.CondicionAbandonarSop,
-                IdDestinoPaciente: _this4.form.IdDestinoPaciente,
+                Anestesiologos: validAnestesiologos,
+                // Solo los anestesiologos válidos
                 IdReporteAnestesiologo: _this4.form.IdReporteAnestesiologo
               };
-              _context4.prev = 1;
-              _context4.next = 4;
-              return axios.post('/cqx/guardar-datos', data);
-            case 4:
+              _context4.prev = 5;
+              _context4.next = 8;
+              return axios.post('/cqx/guardar-profesionales', data);
+            case 8:
               response = _context4.sent;
               _this4.$emit('submited', {
                 action: 'edit',
                 item: _objectSpread({}, _this4.form)
               });
-              _this4.$toast('success', 'Datos guardado correctamente.!');
+              _this4.$toast('success', 'Anestesiologo guardado correctamente.!');
               _this4.$emit('submited', {
                 action: _this4.action,
                 item: data.data,
                 index: _this4.index
               });
-              _this4.close();
-              //  console.log('response', response);
-              _context4.next = 15;
+              // console.log('response', response); // Ver la respuesta del servidor
+              _context4.next = 18;
               break;
-            case 11:
-              _context4.prev = 11;
-              _context4.t0 = _context4["catch"](1);
-              _this4.$toast.error('Hubo un error al guardar las fechas');
+            case 14:
+              _context4.prev = 14;
+              _context4.t0 = _context4["catch"](5);
+              _this4.$toast.error('Hubo un error al guardar los anestesiologos.');
               console.error(_context4.t0);
-            case 15:
+            case 18:
             case "end":
               return _context4.stop();
           }
-        }, _callee4, null, [[1, 11]]);
+        }, _callee4, null, [[5, 14]]);
+      }))();
+    },
+    saveDatos: function saveDatos() {
+      var _this5 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+        var data, response;
+        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+          while (1) switch (_context5.prev = _context5.next) {
+            case 0:
+              data = {
+                IdTipoAnestesiaAplicada: _this5.form.IdTipoAnestesiaAplicada,
+                Induccion: _this5.form.Induccion,
+                Mantenimiento: _this5.form.Mantenimiento,
+                Indicaciones: _this5.form.Indicaciones,
+                RecuperacionPostAnestesica: _this5.form.RecuperacionPostAnestesica,
+                CondicionAbandonarSop: _this5.form.CondicionAbandonarSop,
+                //   IdDestinoPaciente: this.form.IdDestinoPaciente,
+                IdReporteAnestesiologo: _this5.form.IdReporteAnestesiologo
+              };
+              _context5.prev = 1;
+              _context5.next = 4;
+              return axios.post('/cqx/guardar-datos', data);
+            case 4:
+              response = _context5.sent;
+              _this5.$emit('submited', {
+                action: 'edit',
+                item: _objectSpread({}, _this5.form)
+              });
+              _this5.$toast('success', 'Datos guardado correctamente.!');
+              _this5.$emit('submited', {
+                action: _this5.action,
+                item: data.data,
+                index: _this5.index
+              });
+              _this5.close();
+              //  console.log('response', response);
+              _context5.next = 15;
+              break;
+            case 11:
+              _context5.prev = 11;
+              _context5.t0 = _context5["catch"](1);
+              _this5.$toast.error('Hubo un error al guardar las fechas');
+              console.error(_context5.t0);
+            case 15:
+            case "end":
+              return _context5.stop();
+          }
+        }, _callee5, null, [[1, 11]]);
       }))();
     },
     enableInicioCirugia: function enableInicioCirugia() {
@@ -111710,118 +111889,120 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       // }
     },
     open2: function open2(_ref) {
-      var _this5 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+      var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
         var _ref$action, action, _ref$item, item, _ref$index, index, mensaje, itemTmp;
-        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
-          while (1) switch (_context5.prev = _context5.next) {
+        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+          while (1) switch (_context6.prev = _context6.next) {
             case 0:
               _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index, mensaje = _ref.mensaje;
               // this.currentAction = action;
               // this.currentItem = item;
               // this.currentIndex = index;
               // this.currentMessage = mensaje;
-              _this5.form.clear();
-              _this5.form.reset();
-              _this5.dialog = true;
-              _this5.action = action;
-              if (action === 'edit') {}
+              _this6.form.clear();
+              _this6.form.reset();
+              _this6.dialog = true;
+              _this6.action = action;
+              if (action === 'edit') {
+                _this6.obtenerUltimaFecha();
+              }
               itemTmp = _objectSpread({}, item);
-              itemTmp.InicioAnestesia = _this5.$moment(itemTmp.InicioAnestesia).isValid() ? _this5.$moment(itemTmp.InicioAnestesia).format('YYYY-MM-DDTHH:mm') : null;
-              itemTmp.FinAnestesia = _this5.$moment(itemTmp.FinAnestesia).isValid() ? _this5.$moment(itemTmp.FinAnestesia).format('YYYY-MM-DDTHH:mm') : null;
-              itemTmp.InicioCirugia = _this5.$moment(itemTmp.InicioCirugia).isValid() ? _this5.$moment(itemTmp.InicioCirugia).format('YYYY-MM-DDTHH:mm') : null;
-              itemTmp.FinCirugia = _this5.$moment(itemTmp.FinCirugia).isValid() ? _this5.$moment(itemTmp.FinCirugia).format('YYYY-MM-DDTHH:mm') : null;
-              Object.assign(_this5.form, itemTmp);
-              _this5.formProgramacion = JSON.parse(JSON.stringify(_this5.form));
-            case 13:
-            case "end":
-              return _context5.stop();
-          }
-        }, _callee5);
-      }))();
-    },
-    onSave: function onSave() {
-      var _this6 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
-        var _yield$_this6$form$po, data, datos;
-        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
-          while (1) switch (_context6.prev = _context6.next) {
-            case 0:
-              _this6.form.IdProgramacion = _this6.programacion.IdProgramacion;
-              _context6.prev = 1;
-              _this6.saving = true;
-              _context6.next = 5;
-              return _this6.form.post("".concat(_this6.apiResource));
-            case 5:
-              _yield$_this6$form$po = _context6.sent;
-              data = _yield$_this6$form$po.data;
-              _this6.$store.commit('cqx/atencion/SET_REPORTE_ANESTESIOLOGO', data.data);
-              _this6.$toast('success', 'Reporte anestesiólogo guardado correctamente');
-
-              //guardo en ls
-              datos = {
-                InicioAnestesia: _this6.form.InicioAnestesia,
-                FinAnestesia: _this6.form.FinAnestesia,
-                InicioCirugia: _this6.form.InicioCirugia,
-                FinCirugia: _this6.form.FinCirugia
-              };
-              localStorage.setItem('datosCirugia', JSON.stringify(datos));
-              _this6.$toast('success', 'Reporte anestesiólogo Registrados!');
-              _context6.next = 17;
-              break;
-            case 14:
-              _context6.prev = 14;
-              _context6.t0 = _context6["catch"](1);
-              console.error(_context6.t0);
-            case 17:
-              _context6.prev = 17;
-              _this6.saving = false;
-              return _context6.finish(17);
-            case 20:
+              itemTmp.InicioAnestesia = _this6.$moment(itemTmp.InicioAnestesia).isValid() ? _this6.$moment(itemTmp.InicioAnestesia).format('YYYY-MM-DDTHH:mm') : null;
+              itemTmp.FinAnestesia = _this6.$moment(itemTmp.FinAnestesia).isValid() ? _this6.$moment(itemTmp.FinAnestesia).format('YYYY-MM-DDTHH:mm') : null;
+              Object.assign(_this6.form, itemTmp);
+              _this6.formProgramacion = JSON.parse(JSON.stringify(_this6.form));
+            case 11:
             case "end":
               return _context6.stop();
           }
-        }, _callee6, null, [[1, 14, 17, 20]]);
+        }, _callee6);
       }))();
     },
-    onUpdate: function onUpdate() {
+    onSave: function onSave() {
       var _this7 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
-        var _yield$_this7$form$pu, data, datos;
+        var _yield$_this7$form$po, data, datos;
         return _regeneratorRuntime().wrap(function _callee7$(_context7) {
           while (1) switch (_context7.prev = _context7.next) {
             case 0:
-              _context7.prev = 0;
+              _this7.form.IdProgramacion = _this7.programacion.IdProgramacion;
+              _context7.prev = 1;
               _this7.saving = true;
-              _context7.next = 4;
-              return _this7.form.put("".concat(_this7.apiResource, "/").concat(_this7.form.IdReporteAnestesiologo));
-            case 4:
-              _yield$_this7$form$pu = _context7.sent;
-              data = _yield$_this7$form$pu.data;
+              _context7.next = 5;
+              return _this7.form.post("".concat(_this7.apiResource));
+            case 5:
+              _yield$_this7$form$po = _context7.sent;
+              data = _yield$_this7$form$po.data;
               _this7.$store.commit('cqx/atencion/SET_REPORTE_ANESTESIOLOGO', data.data);
-              _this7.$toast('success', 'Reporte anestesiólogo actualizado correctamente');
+              _this7.$toast('success', 'Reporte anestesiólogo guardado correctamente');
+
+              //guardo en ls
               datos = {
                 InicioAnestesia: _this7.form.InicioAnestesia,
-                FinAnestesia: _this7.form.FinAnestesia,
-                InicioCirugia: _this7.form.InicioCirugia,
-                FinCirugia: _this7.form.FinCirugia
+                FinAnestesia: _this7.form.FinAnestesia
+                // InicioCirugia: this.form.InicioCirugia,
+                // FinCirugia: this.form.FinCirugia
               };
+
               localStorage.setItem('datosCirugia', JSON.stringify(datos));
-              _context7.next = 15;
+              _this7.$toast('success', 'Reporte anestesiólogo Registrados!');
+              _context7.next = 17;
               break;
-            case 12:
-              _context7.prev = 12;
-              _context7.t0 = _context7["catch"](0);
+            case 14:
+              _context7.prev = 14;
+              _context7.t0 = _context7["catch"](1);
               console.error(_context7.t0);
-            case 15:
-              _context7.prev = 15;
+            case 17:
+              _context7.prev = 17;
               _this7.saving = false;
-              return _context7.finish(15);
-            case 18:
+              return _context7.finish(17);
+            case 20:
             case "end":
               return _context7.stop();
           }
-        }, _callee7, null, [[0, 12, 15, 18]]);
+        }, _callee7, null, [[1, 14, 17, 20]]);
+      }))();
+    },
+    onUpdate: function onUpdate() {
+      var _this8 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee8() {
+        var _yield$_this8$form$pu, data, datos;
+        return _regeneratorRuntime().wrap(function _callee8$(_context8) {
+          while (1) switch (_context8.prev = _context8.next) {
+            case 0:
+              _context8.prev = 0;
+              _this8.saving = true;
+              _context8.next = 4;
+              return _this8.form.put("".concat(_this8.apiResource, "/").concat(_this8.form.IdReporteAnestesiologo));
+            case 4:
+              _yield$_this8$form$pu = _context8.sent;
+              data = _yield$_this8$form$pu.data;
+              _this8.$store.commit('cqx/atencion/SET_REPORTE_ANESTESIOLOGO', data.data);
+              _this8.$toast('success', 'Reporte anestesiólogo actualizado correctamente');
+              datos = {
+                InicioAnestesia: _this8.form.InicioAnestesia,
+                FinAnestesia: _this8.form.FinAnestesia
+                // InicioCirugia: this.form.InicioCirugia,
+                // FinCirugia: this.form.FinCirugia
+              };
+
+              localStorage.setItem('datosCirugia', JSON.stringify(datos));
+              _context8.next = 15;
+              break;
+            case 12:
+              _context8.prev = 12;
+              _context8.t0 = _context8["catch"](0);
+              console.error(_context8.t0);
+            case 15:
+              _context8.prev = 15;
+              _this8.saving = false;
+              return _context8.finish(15);
+            case 18:
+            case "end":
+              return _context8.stop();
+          }
+        }, _callee8, null, [[0, 12, 15, 18]]);
       }))();
     },
     close: function close() {
@@ -111834,283 +112015,107 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.ingreso = {};
     },
     onSubmit: function onSubmit() {
-      var _this8 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee8() {
-        var method, url, _yield$_this8$form$su, data;
-        return _regeneratorRuntime().wrap(function _callee8$(_context8) {
-          while (1) switch (_context8.prev = _context8.next) {
-            case 0:
-              _context8.prev = 0;
-              _this8.saving = true;
-              _this8.form.clear();
-              method = _this8.action == 'edit' ? 'PUT' : _this8.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this8.apiResource) : "".concat(_this8.apiResource, "/").concat(_this8.form.IdReporteAnestesiologo);
-              _context8.next = 7;
-              return _this8.form.submit(method, url);
-            case 7:
-              _yield$_this8$form$su = _context8.sent;
-              data = _yield$_this8$form$su.data;
-              // return
-              if (_this8.action == 'create') {
-                //  console.log("1")
-                _this8.$toast('success', 'Signos Vitales Registrados!');
-                _this8.$emit('submited', {
-                  action: _this8.action,
-                  item: data.data,
-                  index: _this8.index
-                });
-              } else if (_this8.action == 'edit') {
-                //   console.log("2")
-
-                _this8.$toast('success', 'Signos Vitales Actualizados!');
-                _this8.$emit('submited', {
-                  action: _this8.action,
-                  item: data.data,
-                  index: _this8.index
-                });
-              } else if (_this8.action == 'delete') {
-                //  console.log("3")
-                _this8.$toast('info', 'Signos Vitales Eliminados!');
-                _this8.$emit('submited', {
-                  action: _this8.action,
-                  item: _this8.form.data(),
-                  index: _this8.index
-                });
-              }
-              _this8.$emit('submited', {
-                item: data.data
-              });
-              _this8.close();
-              _context8.next = 17;
-              break;
-            case 14:
-              _context8.prev = 14;
-              _context8.t0 = _context8["catch"](0);
-              _this8.$toast('error', _context8.t0.message);
-            case 17:
-              _context8.prev = 17;
-              _this8.saving = false;
-              return _context8.finish(17);
-            case 20:
-            case "end":
-              return _context8.stop();
-          }
-        }, _callee8, null, [[0, 14, 17, 20]]);
-      }))();
-    },
-    getMeta: function getMeta() {
       var _this9 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee9() {
-        var params, _yield$_this9$form$ge, data;
+        var method, url, _yield$_this9$form$su, data;
         return _regeneratorRuntime().wrap(function _callee9$(_context9) {
           while (1) switch (_context9.prev = _context9.next) {
             case 0:
               _context9.prev = 0;
-              _this9.loadingMeta = true;
-              params = {
-                service: 'getMetaTiposRespiracionForm'
-              };
-              _context9.next = 5;
-              return _this9.form.get('/cqx/common', {
-                params: params
+              _this9.saving = true;
+              _this9.form.clear();
+              method = _this9.action == 'edit' ? 'PUT' : _this9.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this9.apiResource) : "".concat(_this9.apiResource, "/").concat(_this9.form.IdReporteAnestesiologo);
+              _context9.next = 7;
+              return _this9.form.submit(method, url);
+            case 7:
+              _yield$_this9$form$su = _context9.sent;
+              data = _yield$_this9$form$su.data;
+              // return
+              if (_this9.action == 'create') {
+                //  console.log("1")
+                _this9.$toast('success', 'Signos Vitales Registrados!');
+                _this9.$emit('submited', {
+                  action: _this9.action,
+                  item: data.data,
+                  index: _this9.index
+                });
+              } else if (_this9.action == 'edit') {
+                //   console.log("2")
+
+                _this9.$toast('success', 'Signos Vitales Actualizados!');
+                _this9.$emit('submited', {
+                  action: _this9.action,
+                  item: data.data,
+                  index: _this9.index
+                });
+              } else if (_this9.action == 'delete') {
+                //  console.log("3")
+                _this9.$toast('info', 'Signos Vitales Eliminados!');
+                _this9.$emit('submited', {
+                  action: _this9.action,
+                  item: _this9.form.data(),
+                  index: _this9.index
+                });
+              }
+              _this9.$emit('submited', {
+                item: data.data
               });
-            case 5:
-              _yield$_this9$form$ge = _context9.sent;
-              data = _yield$_this9$form$ge.data;
-              _this9.meta = data;
-              //  this.filteredCondiciones = this.meta.CondicionLaboral
-              _this9.loadedMeta = true;
-              _context9.next = 14;
+              _this9.close();
+              _context9.next = 17;
               break;
-            case 11:
-              _context9.prev = 11;
-              _context9.t0 = _context9["catch"](0);
-              _this9.$toast('error', _context9.t0.message);
             case 14:
               _context9.prev = 14;
-              _this9.loadingMeta = false;
-              return _context9.finish(14);
+              _context9.t0 = _context9["catch"](0);
+              _this9.$toast('error', _context9.t0.message);
             case 17:
+              _context9.prev = 17;
+              _this9.saving = false;
+              return _context9.finish(17);
+            case 20:
             case "end":
               return _context9.stop();
           }
-        }, _callee9, null, [[0, 11, 14, 17]]);
-      }))();
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=script&lang=js&":
-/*!*********************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=script&lang=js& ***!
-  \*********************************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-
-/* harmony default export */ __webpack_exports__["default"] = ({
-  data: function data() {
-    return {
-      icon: 'mdi-swap-horizontal',
-      title: 'DERIVACION DE SERVICIO',
-      dialog: false,
-      saving: false,
-      loading: false,
-      form: new Form({
-        IdEstancia: null,
-        IdAtencion: null,
-        IdServicio: null,
-        IdMedicoEnvia: null,
-        IdDiagnostico: null,
-        FechaRegistro: null,
-        MedicoEnvia: null
-      }),
-      action: null
-    };
-  },
-  mounted: function mounted() {},
-  computed: _objectSpread(_objectSpread(_objectSpread({
-    readonly: function readonly() {
-      return this.action != 'create';
-    }
-  }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
-    medicos: function medicos(state) {
-      return state.repo.maestras.medicos;
-    },
-    servicios: function servicios(state) {
-      return state.repo.maestras.servicios;
-    },
-    estanciaActual: function estanciaActual(state) {
-      return state.cqx.atencion.estanciaActual;
-    }
-
-    //       estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
-  })), {}, {
-    serviciosEmergencia: function serviciosEmergencia() {
-      var _this = this;
-      //return this.servicios.filter(servicio => servicio.IdTipoServicio==2)
-      return this.servicios.filter(function (servicio) {
-        return servicio.IdTipoServicio == _this.estanciaActual.IdTipoServicio;
-      });
-    }
-  }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
-    evolucionActual: 'cqx/atencion/GET_EVOLUCION_ACTUAL'
-  })), {}, {
-    evolucionDiagnosticos: function evolucionDiagnosticos() {
-      var _this$evolucionActual;
-      var diagnosticos = ((_this$evolucionActual = this.evolucionActual) === null || _this$evolucionActual === void 0 ? void 0 : _this$evolucionActual.Diagnosticos) || [];
-      return diagnosticos.map(function (dx) {
-        return {
-          value: dx.IdDiagnostico,
-          text: "".concat(dx.Codigo, " - ").concat(dx.Diagnostico)
-        };
-      });
-    }
-  }),
-  methods: {
-    handleBuscadorMedico: function handleBuscadorMedico(medico) {
-      this.form.IdMedicoEnvia = medico.IdMedico;
-      this.form.MedicoEnvia = medico.ApellidosNombres;
-    },
-    openForm: function openForm(_ref) {
-      var _this2 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var action, item;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              action = _ref.action, item = _ref.item;
-              _this2.form.clear();
-              _this2.form.reset();
-              _this2.dialog = true;
-              _this2.action = action;
-              if (action != 'create') {
-                _this2.form.fill(item);
-                _this2.form.FechaRegistro = _this2.$moment(item.FechaRegistro).format('YYYY-MM-DDTHH:mm');
-              } else {
-                _this2.form.IdAtencion = item.IdAtencion;
-                _this2.form.IdMedicoEnvia = item.IdMedicoEnvia;
-                _this2.form.MedicoEnvia = item.MedicoEnvia;
-                _this2.form.FechaRegistro = _this2.$moment().format('YYYY-MM-DDTHH:mm');
-              }
-            case 6:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee);
+        }, _callee9, null, [[0, 14, 17, 20]]);
       }))();
     },
-    closeForm: function closeForm() {
-      this.form.clear();
-      this.form.reset();
-      this.action = null, this.dialog = false;
-    },
-    onSubmit: function onSubmit() {
-      var _this3 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var method, url, _yield$_this3$form$su, data;
-        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
+    getMeta: function getMeta() {
+      var _this10 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee10() {
+        var params, _yield$_this10$form$g, data;
+        return _regeneratorRuntime().wrap(function _callee10$(_context10) {
+          while (1) switch (_context10.prev = _context10.next) {
             case 0:
-              _context2.prev = 0;
-              _this3.saving = true;
-              _this3.form.clear();
-              method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "/emergencia/estancias" : "/emergencia/estancias/".concat(_this3.form.IdEstancia);
-              _context2.next = 7;
-              return _this3.form.submit(method, url);
-            case 7:
-              _yield$_this3$form$su = _context2.sent;
-              data = _yield$_this3$form$su.data;
-              if (_this3.action == 'create') {
-                _this3.$toast('success', 'Derivación registrada!');
-                _this3.$emit('submited', {
-                  action: _this3.action,
-                  item: data.data
-                });
-              } else if (_this3.action == 'edit') {
-                _this3.$toast('success', 'Derivación actualizada!');
-                _this3.$emit('submited', {
-                  action: _this3.action,
-                  item: data.data
-                });
-              } else if (_this3.action == 'delete') {
-                _this3.$toast('info', 'Derivación eliminada!');
-                _this3.$emit('submited', {
-                  action: _this3.action,
-                  item: _this3.form.data()
-                });
-              }
-              _this3.closeForm();
-              _context2.next = 16;
+              _context10.prev = 0;
+              _this10.loadingMeta = true;
+              params = {
+                service: 'getMetaTiposRespiracionForm'
+              };
+              _context10.next = 5;
+              return _this10.form.get('/cqx/common', {
+                params: params
+              });
+            case 5:
+              _yield$_this10$form$g = _context10.sent;
+              data = _yield$_this10$form$g.data;
+              _this10.meta = data;
+              //  this.filteredCondiciones = this.meta.CondicionLaboral
+              _this10.loadedMeta = true;
+              _context10.next = 14;
               break;
-            case 13:
-              _context2.prev = 13;
-              _context2.t0 = _context2["catch"](0);
-              _this3.$toast('error', _context2.t0.message);
-            case 16:
-              _context2.prev = 16;
-              _this3.saving = false;
-              return _context2.finish(16);
-            case 19:
+            case 11:
+              _context10.prev = 11;
+              _context10.t0 = _context10["catch"](0);
+              _this10.$toast('error', _context10.t0.message);
+            case 14:
+              _context10.prev = 14;
+              _this10.loadingMeta = false;
+              return _context10.finish(14);
+            case 17:
             case "end":
-              return _context2.stop();
+              return _context10.stop();
           }
-        }, _callee2, null, [[0, 13, 16, 19]]);
+        }, _callee10, null, [[0, 11, 14, 17]]);
       }))();
     }
   }
@@ -114624,14 +114629,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               if (registro) {
                 itemTmp = {
                   InicioAnestesia: _this.$moment(registro.InicioAnestesia).isValid() ? _this.$moment(registro.InicioAnestesia).format('YYYY-MM-DDTHH:mm') : null,
-                  FinAnestesia: _this.$moment(registro.FinAnestesia).isValid() ? _this.$moment(registro.FinAnestesia).format('YYYY-MM-DDTHH:mm') : null,
-                  InicioCirugia: _this.$moment(registro.InicioCirugia).isValid() ? _this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm') : null,
-                  FinCirugia: _this.$moment(registro.FinCirugia).isValid() ? _this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm') : null
+                  FinAnestesia: _this.$moment(registro.FinAnestesia).isValid() ? _this.$moment(registro.FinAnestesia).format('YYYY-MM-DDTHH:mm') : null
+                  // InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
+                  //     ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+                  //     : null,
+                  // FinCirugia: this.$moment(registro.FinCirugia).isValid()
+                  //     ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
+                  //     : null,
                 };
+
                 _this.form.InicioAnestesia = itemTmp.InicioAnestesia;
                 _this.form.FinAnestesia = itemTmp.FinAnestesia;
-                _this.form.InicioCirugia = itemTmp.InicioCirugia;
-                _this.form.FinCirugia = itemTmp.FinCirugia;
+                // this.form.InicioCirugia = itemTmp.InicioCirugia;
+                // this.form.FinCirugia = itemTmp.FinCirugia;
                 //  console.log('Fechas asignadas:', itemTmp);
               } else {
                 _this.$toast.error('No se encontró registro válido');
@@ -114704,114 +114714,160 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               if (tipo == 'datos') {
                 _this2.saveDatos();
               }
-            case 2:
+              if (tipo == 'fechas') {
+                _this2.saveFechas();
+              }
+            case 3:
             case "end":
               return _context2.stop();
           }
         }, _callee2);
       }))();
     },
-    saveProfesionales: function saveProfesionales() {
+    saveFechas: function saveFechas() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var validCirujanos, validEnfermeras, validTecnicos, data, response;
+        var data, response;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
+              data = {
+                InicioCirugia: _this3.form.InicioCirugia,
+                FinCirugia: _this3.form.FinCirugia,
+                IdReporteCirujano: _this3.form.IdReporteCirujano
+              };
+              _context3.prev = 1;
+              _context3.next = 4;
+              return axios.post('/cqx/guardar-fechas-cirujano', data);
+            case 4:
+              response = _context3.sent;
+              _this3.$emit('submited', {
+                action: 'edit',
+                item: _objectSpread({}, _this3.form)
+              });
+              _this3.$toast('success', 'Fechas Registradas!');
+              _this3.$emit('submited', {
+                action: _this3.action,
+                item: data.data,
+                index: _this3.index
+              });
+
+              // console.log('response', response);
+              _context3.next = 14;
+              break;
+            case 10:
+              _context3.prev = 10;
+              _context3.t0 = _context3["catch"](1);
+              _this3.$toast.error('Hubo un error al guardar las fechas');
+              console.error(_context3.t0);
+            case 14:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3, null, [[1, 10]]);
+      }))();
+    },
+    saveProfesionales: function saveProfesionales() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        var validCirujanos, validEnfermeras, validTecnicos, data, response;
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
               //  console.log("IdReporteCirujano antes de enviar:", this.form.IdReporteCirujano);
-              validCirujanos = _this3.form.Cirujanos.filter(function (cirujano) {
+              validCirujanos = _this4.form.Cirujanos.filter(function (cirujano) {
                 return cirujano.IdEmpleado && cirujano.Rol;
               });
-              validEnfermeras = _this3.form.Enfermeras.filter(function (enfermera) {
+              validEnfermeras = _this4.form.Enfermeras.filter(function (enfermera) {
                 return enfermera.IdEmpleado && enfermera.Rol;
               });
-              validTecnicos = _this3.form.Tecnicos.filter(function (tecnico) {
+              validTecnicos = _this4.form.Tecnicos.filter(function (tecnico) {
                 return tecnico.IdEmpleado && tecnico.Rol;
               });
               data = {
                 Cirujanos: validCirujanos,
                 Enfermeras: validEnfermeras,
                 Tecnicos: validTecnicos,
-                IdReporteCirujano: _this3.form.IdReporteCirujano
+                IdReporteCirujano: _this4.form.IdReporteCirujano
               }; // console.log("Datos a enviar cirujano:", data);
-              _context3.prev = 4;
-              _context3.next = 7;
+              _context4.prev = 4;
+              _context4.next = 7;
               return axios.post('/cqx/guardar-profesionalescirujanos', data);
             case 7:
-              response = _context3.sent;
-              _this3.$emit('submited', {
-                action: 'edit',
-                item: _objectSpread({}, _this3.form)
-              });
-              _this3.$toast('success', 'Profesionales guardados correctamente.!');
-              _this3.$emit('submited', {
-                action: _this3.action,
-                item: data.data,
-                index: _this3.index
-              });
-              console.log('response', response); // Ver la respuesta del servidor
-              _context3.next = 18;
-              break;
-            case 14:
-              _context3.prev = 14;
-              _context3.t0 = _context3["catch"](4);
-              _this3.$toast.error('Hubo un error al guardar los profesionales.');
-              console.error(_context3.t0);
-            case 18:
-            case "end":
-              return _context3.stop();
-          }
-        }, _callee3, null, [[4, 14]]);
-      }))();
-    },
-    saveDatos: function saveDatos() {
-      var _this4 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var data, response;
-        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
-          while (1) switch (_context4.prev = _context4.next) {
-            case 0:
-              data = {
-                Diagnosticos: _this4.form.Diagnosticos,
-                Procedimientos: _this4.form.Procedimientos,
-                Drenajes: _this4.form.Drenajes,
-                HallazgosQuirurgicos: _this4.form.HallazgosQuirurgicos,
-                ProcedimientoQuirurgico: _this4.form.ProcedimientoQuirurgico,
-                IdTipoRecuentoGasa: _this4.form.IdTipoRecuentoGasa,
-                RecuentoGasasObservacion: _this4.form.RecuentoGasasObservacion,
-                Observaciones: _this4.form.Observaciones,
-                TieneMuestraQuirurgica: _this4.form.TieneMuestraQuirurgica,
-                // AnatomiaPatologica: this.form.AnatomiaPatologica,
-                IdReporteCirujano: _this4.form.IdReporteCirujano
-              };
-              _context4.prev = 1;
-              _context4.next = 4;
-              return axios.post('/cqx/guardar-datoscirujano', data);
-            case 4:
               response = _context4.sent;
               _this4.$emit('submited', {
                 action: 'edit',
                 item: _objectSpread({}, _this4.form)
               });
-              _this4.$toast('success', 'Datos guardado correctamente.!');
+              _this4.$toast('success', 'Profesionales guardados correctamente.!');
               _this4.$emit('submited', {
                 action: _this4.action,
                 item: data.data,
                 index: _this4.index
               });
-              console.log('response', response);
-              _context4.next = 15;
+              console.log('response', response); // Ver la respuesta del servidor
+              _context4.next = 18;
               break;
-            case 11:
-              _context4.prev = 11;
-              _context4.t0 = _context4["catch"](1);
-              _this4.$toast.error('Hubo un error al guardar las fechas');
+            case 14:
+              _context4.prev = 14;
+              _context4.t0 = _context4["catch"](4);
+              _this4.$toast.error('Hubo un error al guardar los profesionales.');
               console.error(_context4.t0);
-            case 15:
+            case 18:
             case "end":
               return _context4.stop();
           }
-        }, _callee4, null, [[1, 11]]);
+        }, _callee4, null, [[4, 14]]);
+      }))();
+    },
+    saveDatos: function saveDatos() {
+      var _this5 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+        var data, response;
+        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+          while (1) switch (_context5.prev = _context5.next) {
+            case 0:
+              data = {
+                Diagnosticos: _this5.form.Diagnosticos,
+                Procedimientos: _this5.form.Procedimientos,
+                Drenajes: _this5.form.Drenajes,
+                HallazgosQuirurgicos: _this5.form.HallazgosQuirurgicos,
+                ProcedimientoQuirurgico: _this5.form.ProcedimientoQuirurgico,
+                IdTipoRecuentoGasa: _this5.form.IdTipoRecuentoGasa,
+                RecuentoGasasObservacion: _this5.form.RecuentoGasasObservacion,
+                Observaciones: _this5.form.Observaciones,
+                TieneMuestraQuirurgica: _this5.form.TieneMuestraQuirurgica,
+                // AnatomiaPatologica: this.form.AnatomiaPatologica,
+                IdReporteCirujano: _this5.form.IdReporteCirujano
+              };
+              _context5.prev = 1;
+              _context5.next = 4;
+              return axios.post('/cqx/guardar-datoscirujano', data);
+            case 4:
+              response = _context5.sent;
+              _this5.$emit('submited', {
+                action: 'edit',
+                item: _objectSpread({}, _this5.form)
+              });
+              _this5.$toast('success', 'Datos guardado correctamente.!');
+              _this5.$emit('submited', {
+                action: _this5.action,
+                item: data.data,
+                index: _this5.index
+              });
+              console.log('response', response);
+              _context5.next = 15;
+              break;
+            case 11:
+              _context5.prev = 11;
+              _context5.t0 = _context5["catch"](1);
+              _this5.$toast.error('Hubo un error al guardar las fechas');
+              console.error(_context5.t0);
+            case 15:
+            case "end":
+              return _context5.stop();
+          }
+        }, _callee5, null, [[1, 11]]);
       }))();
     },
     showFormulario: function showFormulario() {
@@ -114823,37 +114879,37 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.$refs.Firma.open(this.form.IdDocumento);
     },
     generateDoc: function generateDoc() {
-      var _this5 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
-        var _yield$_this5$form$ge, data;
-        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
-          while (1) switch (_context5.prev = _context5.next) {
+      var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
+        var _yield$_this6$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+          while (1) switch (_context6.prev = _context6.next) {
             case 0:
-              _context5.prev = 0;
-              _this5.generating = true;
-              _context5.next = 4;
-              return _this5.form.get("".concat(_this5.apiResource, "/").concat(_this5.form.IdReporteCirujano, "/generate"));
+              _context6.prev = 0;
+              _this6.generating = true;
+              _context6.next = 4;
+              return _this6.form.get("".concat(_this6.apiResource, "/").concat(_this6.form.IdReporteCirujano, "/generate"));
             case 4:
-              _yield$_this5$form$ge = _context5.sent;
-              data = _yield$_this5$form$ge.data;
-              _this5.$toast('success', 'Documento generado correctamente');
-              _this5.$store.commit('cqx/atencion/SET_DOC_REPORTE_CIRUJANO', data.data);
-              _context5.next = 14;
+              _yield$_this6$form$ge = _context6.sent;
+              data = _yield$_this6$form$ge.data;
+              _this6.$toast('success', 'Documento generado correctamente');
+              _this6.$store.commit('cqx/atencion/SET_DOC_REPORTE_CIRUJANO', data.data);
+              _context6.next = 14;
               break;
             case 10:
-              _context5.prev = 10;
-              _context5.t0 = _context5["catch"](0);
-              console.error(_context5.t0.message);
-              _this5.$toast('error', 'Error al generar documento');
+              _context6.prev = 10;
+              _context6.t0 = _context6["catch"](0);
+              console.error(_context6.t0.message);
+              _this6.$toast('error', 'Error al generar documento');
             case 14:
-              _context5.prev = 14;
-              _this5.generating = false;
-              return _context5.finish(14);
+              _context6.prev = 14;
+              _this6.generating = false;
+              return _context6.finish(14);
             case 17:
             case "end":
-              return _context5.stop();
+              return _context6.stop();
           }
-        }, _callee5, null, [[0, 10, 14, 17]]);
+        }, _callee6, null, [[0, 10, 14, 17]]);
       }))();
     },
     showDoc: function showDoc() {
@@ -114865,97 +114921,99 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       window.open(url, '_blank');
     },
     open2: function open2(_ref) {
-      var _this6 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
-        var _ref$action, action, _ref$item, item, _ref$index, index, mensaje, itemTmp;
-        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
-          while (1) switch (_context6.prev = _context6.next) {
-            case 0:
-              _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index, mensaje = _ref.mensaje;
-              _this6.form.clear();
-              _this6.form.reset();
-              _this6.dialog = true;
-              _this6.action = action;
-              if (action === 'edit') {
-                _this6.obtenerUltimaFecha();
-              }
-              _this6.form.IdReporteCirujano = item.IdReporteCirujano;
-              itemTmp = _objectSpread({}, item);
-              Object.assign(_this6.form, itemTmp);
-              // console.log('Anestesiologos recibidos:', item.Anestesiologos)
-              //  this.form.Anestesiologos = item.Anestesiologos || []
-            case 9:
-            case "end":
-              return _context6.stop();
-          }
-        }, _callee6);
-      }))();
-    },
-    onSave: function onSave() {
       var _this7 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
-        var _yield$_this7$form$po, data;
+        var _ref$action, action, _ref$item, item, _ref$index, index, mensaje, itemTmp;
         return _regeneratorRuntime().wrap(function _callee7$(_context7) {
           while (1) switch (_context7.prev = _context7.next) {
             case 0:
-              _this7.form.IdProgramacion = _this7.programacion.IdProgramacion;
-              _context7.prev = 1;
-              _this7.saving = true;
-              _context7.next = 5;
-              return _this7.form.post("".concat(_this7.apiResource));
-            case 5:
-              _yield$_this7$form$po = _context7.sent;
-              data = _yield$_this7$form$po.data;
-              _this7.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data);
-              _this7.$toast('success', 'Reporte Cirujano guardado correctamente');
-              _context7.next = 14;
-              break;
+              _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index, mensaje = _ref.mensaje;
+              _this7.form.clear();
+              _this7.form.reset();
+              _this7.dialog = true;
+              _this7.action = action;
+              if (action === 'edit') {
+                _this7.obtenerUltimaFecha();
+              }
+              _this7.form.IdReporteCirujano = item.IdReporteCirujano;
+              itemTmp = _objectSpread({}, item);
+              itemTmp.InicioCirugia = _this7.$moment(itemTmp.InicioCirugia).isValid() ? _this7.$moment(itemTmp.InicioCirugia).format('YYYY-MM-DDTHH:mm') : null;
+              itemTmp.FinCirugia = _this7.$moment(itemTmp.FinCirugia).isValid() ? _this7.$moment(itemTmp.FinCirugia).format('YYYY-MM-DDTHH:mm') : null;
+              Object.assign(_this7.form, itemTmp);
+              // console.log('Anestesiologos recibidos:', item.Anestesiologos)
+              //  this.form.Anestesiologos = item.Anestesiologos || []
             case 11:
-              _context7.prev = 11;
-              _context7.t0 = _context7["catch"](1);
-              console.error(_context7.t0);
-            case 14:
-              _context7.prev = 14;
-              _this7.saving = false;
-              return _context7.finish(14);
-            case 17:
             case "end":
               return _context7.stop();
           }
-        }, _callee7, null, [[1, 11, 14, 17]]);
+        }, _callee7);
       }))();
     },
-    onUpdate: function onUpdate() {
+    onSave: function onSave() {
       var _this8 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee8() {
-        var _yield$_this8$form$pu, data;
+        var _yield$_this8$form$po, data;
         return _regeneratorRuntime().wrap(function _callee8$(_context8) {
           while (1) switch (_context8.prev = _context8.next) {
             case 0:
-              _context8.prev = 0;
+              _this8.form.IdProgramacion = _this8.programacion.IdProgramacion;
+              _context8.prev = 1;
               _this8.saving = true;
-              _context8.next = 4;
-              return _this8.form.put("".concat(_this8.apiResource, "/").concat(_this8.form.IdReporteCirujano));
-            case 4:
-              _yield$_this8$form$pu = _context8.sent;
-              data = _yield$_this8$form$pu.data;
+              _context8.next = 5;
+              return _this8.form.post("".concat(_this8.apiResource));
+            case 5:
+              _yield$_this8$form$po = _context8.sent;
+              data = _yield$_this8$form$po.data;
               _this8.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data);
-              _this8.$toast('success', 'Reporte Cirujano actualizado correctamente');
-              _context8.next = 13;
+              _this8.$toast('success', 'Reporte Cirujano guardado correctamente');
+              _context8.next = 14;
               break;
-            case 10:
-              _context8.prev = 10;
-              _context8.t0 = _context8["catch"](0);
+            case 11:
+              _context8.prev = 11;
+              _context8.t0 = _context8["catch"](1);
               console.error(_context8.t0);
-            case 13:
-              _context8.prev = 13;
+            case 14:
+              _context8.prev = 14;
               _this8.saving = false;
-              return _context8.finish(13);
-            case 16:
+              return _context8.finish(14);
+            case 17:
             case "end":
               return _context8.stop();
           }
-        }, _callee8, null, [[0, 10, 13, 16]]);
+        }, _callee8, null, [[1, 11, 14, 17]]);
+      }))();
+    },
+    onUpdate: function onUpdate() {
+      var _this9 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee9() {
+        var _yield$_this9$form$pu, data;
+        return _regeneratorRuntime().wrap(function _callee9$(_context9) {
+          while (1) switch (_context9.prev = _context9.next) {
+            case 0:
+              _context9.prev = 0;
+              _this9.saving = true;
+              _context9.next = 4;
+              return _this9.form.put("".concat(_this9.apiResource, "/").concat(_this9.form.IdReporteCirujano));
+            case 4:
+              _yield$_this9$form$pu = _context9.sent;
+              data = _yield$_this9$form$pu.data;
+              _this9.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data);
+              _this9.$toast('success', 'Reporte Cirujano actualizado correctamente');
+              _context9.next = 13;
+              break;
+            case 10:
+              _context9.prev = 10;
+              _context9.t0 = _context9["catch"](0);
+              console.error(_context9.t0);
+            case 13:
+              _context9.prev = 13;
+              _this9.saving = false;
+              return _context9.finish(13);
+            case 16:
+            case "end":
+              return _context9.stop();
+          }
+        }, _callee9, null, [[0, 10, 13, 16]]);
       }))();
     },
     close: function close() {
@@ -114968,103 +115026,103 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.ingreso = {};
     },
     onSubmit: function onSubmit() {
-      var _this9 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee9() {
-        var method, url, _yield$_this9$form$su, data;
-        return _regeneratorRuntime().wrap(function _callee9$(_context9) {
-          while (1) switch (_context9.prev = _context9.next) {
-            case 0:
-              _context9.prev = 0;
-              _this9.saving = true;
-              _this9.form.clear();
-              method = _this9.action == 'edit' ? 'PUT' : _this9.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this9.apiResource) : "".concat(_this9.apiResource, "/").concat(_this9.form.IdReporteCirujano);
-              _context9.next = 7;
-              return _this9.form.submit(method, url);
-            case 7:
-              _yield$_this9$form$su = _context9.sent;
-              data = _yield$_this9$form$su.data;
-              // return
-              if (_this9.action == 'create') {
-                _this9.$toast('success', 'Signos Vitales Registrados!');
-                _this9.$emit('submited', {
-                  action: _this9.action,
-                  item: data.data,
-                  index: _this9.index
-                });
-              } else if (_this9.action == 'edit') {
-                _this9.$toast('success', 'Signos Vitales Actualizados!');
-                _this9.$emit('submited', {
-                  action: _this9.action,
-                  item: data.data,
-                  index: _this9.index
-                });
-              } else if (_this9.action == 'delete') {
-                _this9.$toast('info', 'Signos Vitales Eliminados!');
-                _this9.$emit('submited', {
-                  action: _this9.action,
-                  item: _this9.form.data(),
-                  index: _this9.index
-                });
-              }
-              _this9.$emit('submited', {
-                item: data.data
-              });
-              _this9.close();
-              _context9.next = 17;
-              break;
-            case 14:
-              _context9.prev = 14;
-              _context9.t0 = _context9["catch"](0);
-              _this9.$toast('error', _context9.t0.message);
-            case 17:
-              _context9.prev = 17;
-              _this9.saving = false;
-              return _context9.finish(17);
-            case 20:
-            case "end":
-              return _context9.stop();
-          }
-        }, _callee9, null, [[0, 14, 17, 20]]);
-      }))();
-    },
-    getMeta: function getMeta() {
       var _this10 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee10() {
-        var params, _yield$_this10$form$g, data;
+        var method, url, _yield$_this10$form$s, data;
         return _regeneratorRuntime().wrap(function _callee10$(_context10) {
           while (1) switch (_context10.prev = _context10.next) {
             case 0:
               _context10.prev = 0;
-              _this10.loadingMeta = true;
-              params = {
-                service: 'getMetaTiposRespiracionForm'
-              };
-              _context10.next = 5;
-              return _this10.form.get('/cqx/common', {
-                params: params
+              _this10.saving = true;
+              _this10.form.clear();
+              method = _this10.action == 'edit' ? 'PUT' : _this10.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this10.apiResource) : "".concat(_this10.apiResource, "/").concat(_this10.form.IdReporteCirujano);
+              _context10.next = 7;
+              return _this10.form.submit(method, url);
+            case 7:
+              _yield$_this10$form$s = _context10.sent;
+              data = _yield$_this10$form$s.data;
+              // return
+              if (_this10.action == 'create') {
+                _this10.$toast('success', 'Signos Vitales Registrados!');
+                _this10.$emit('submited', {
+                  action: _this10.action,
+                  item: data.data,
+                  index: _this10.index
+                });
+              } else if (_this10.action == 'edit') {
+                _this10.$toast('success', 'Signos Vitales Actualizados!');
+                _this10.$emit('submited', {
+                  action: _this10.action,
+                  item: data.data,
+                  index: _this10.index
+                });
+              } else if (_this10.action == 'delete') {
+                _this10.$toast('info', 'Signos Vitales Eliminados!');
+                _this10.$emit('submited', {
+                  action: _this10.action,
+                  item: _this10.form.data(),
+                  index: _this10.index
+                });
+              }
+              _this10.$emit('submited', {
+                item: data.data
               });
-            case 5:
-              _yield$_this10$form$g = _context10.sent;
-              data = _yield$_this10$form$g.data;
-              _this10.meta = data;
-              //  this.filteredCondiciones = this.meta.CondicionLaboral
-              _this10.loadedMeta = true;
-              _context10.next = 14;
+              _this10.close();
+              _context10.next = 17;
               break;
-            case 11:
-              _context10.prev = 11;
-              _context10.t0 = _context10["catch"](0);
-              _this10.$toast('error', _context10.t0.message);
             case 14:
               _context10.prev = 14;
-              _this10.loadingMeta = false;
-              return _context10.finish(14);
+              _context10.t0 = _context10["catch"](0);
+              _this10.$toast('error', _context10.t0.message);
             case 17:
+              _context10.prev = 17;
+              _this10.saving = false;
+              return _context10.finish(17);
+            case 20:
             case "end":
               return _context10.stop();
           }
-        }, _callee10, null, [[0, 11, 14, 17]]);
+        }, _callee10, null, [[0, 14, 17, 20]]);
+      }))();
+    },
+    getMeta: function getMeta() {
+      var _this11 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee11() {
+        var params, _yield$_this11$form$g, data;
+        return _regeneratorRuntime().wrap(function _callee11$(_context11) {
+          while (1) switch (_context11.prev = _context11.next) {
+            case 0:
+              _context11.prev = 0;
+              _this11.loadingMeta = true;
+              params = {
+                service: 'getMetaTiposRespiracionForm'
+              };
+              _context11.next = 5;
+              return _this11.form.get('/cqx/common', {
+                params: params
+              });
+            case 5:
+              _yield$_this11$form$g = _context11.sent;
+              data = _yield$_this11$form$g.data;
+              _this11.meta = data;
+              //  this.filteredCondiciones = this.meta.CondicionLaboral
+              _this11.loadedMeta = true;
+              _context11.next = 14;
+              break;
+            case 11:
+              _context11.prev = 11;
+              _context11.t0 = _context11["catch"](0);
+              _this11.$toast('error', _context11.t0.message);
+            case 14:
+              _context11.prev = 14;
+              _this11.loadingMeta = false;
+              return _context11.finish(14);
+            case 17:
+            case "end":
+              return _context11.stop();
+          }
+        }, _callee11, null, [[0, 11, 14, 17]]);
       }))();
     }
   }
@@ -115387,6 +115445,322 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         index: index
       });
     }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      icon: 'mdi-swap-horizontal',
+      title: 'DERIVACION DE SERVICIO',
+      dialog: false,
+      saving: false,
+      loading: false,
+      form: new Form({
+        IdEstancia: null,
+        IdAtencion: null,
+        IdServicio: null,
+        IdMedicoEnvia: null,
+        IdDiagnostico: null,
+        FechaRegistro: null,
+        MedicoEnvia: null
+      }),
+      action: null
+    };
+  },
+  mounted: function mounted() {},
+  computed: _objectSpread(_objectSpread(_objectSpread({
+    readonly: function readonly() {
+      return this.action != 'create';
+    }
+  }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    medicos: function medicos(state) {
+      return state.repo.maestras.medicos;
+    },
+    servicios: function servicios(state) {
+      return state.repo.maestras.servicios;
+    },
+    estanciaActual: function estanciaActual(state) {
+      return state.cqx.atencion.estanciaActual;
+    }
+  })), {}, {
+    serviciosEmergencia: function serviciosEmergencia() {
+      var _this = this;
+      //return this.servicios.filter(servicio => servicio.IdTipoServicio==2)
+      return this.servicios.filter(function (servicio) {
+        return servicio.IdTipoServicio == _this.estanciaActual.IdTipoServicio;
+      });
+    }
+  }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
+    evolucionActual: 'cqx/atencion/GET_EVOLUCION_ACTUAL'
+  })), {}, {
+    evolucionDiagnosticos: function evolucionDiagnosticos() {
+      var _this$evolucionActual;
+      var diagnosticos = ((_this$evolucionActual = this.evolucionActual) === null || _this$evolucionActual === void 0 ? void 0 : _this$evolucionActual.Diagnosticos) || [];
+      return diagnosticos.map(function (dx) {
+        return {
+          value: dx.IdDiagnostico,
+          text: "".concat(dx.Codigo, " - ").concat(dx.Diagnostico)
+        };
+      });
+    }
+  }),
+  methods: {
+    handleBuscadorMedico: function handleBuscadorMedico(medico) {
+      this.form.IdMedicoEnvia = medico.IdMedico;
+      this.form.MedicoEnvia = medico.ApellidosNombres;
+    },
+    openForm: function openForm(_ref) {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var action, item;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              action = _ref.action, item = _ref.item;
+              _this2.form.clear();
+              _this2.form.reset();
+              _this2.dialog = true;
+              _this2.action = action;
+              if (action != 'create') {
+                _this2.form.fill(item);
+                _this2.form.FechaRegistro = _this2.$moment(item.FechaRegistro).format('YYYY-MM-DDTHH:mm');
+              } else {
+                _this2.form.IdAtencion = item.IdAtencion;
+                _this2.form.IdMedicoEnvia = item.IdMedicoEnvia;
+                _this2.form.MedicoEnvia = item.MedicoEnvia;
+                _this2.form.FechaRegistro = _this2.$moment().format('YYYY-MM-DDTHH:mm');
+              }
+            case 6:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
+    },
+    closeForm: function closeForm() {
+      this.form.clear();
+      this.form.reset();
+      this.action = null, this.dialog = false;
+    },
+    onSubmit: function onSubmit() {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var method, url, _yield$_this3$form$su, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this3.saving = true;
+              _this3.form.clear();
+              method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "/emergencia/estancias" : "/emergencia/estancias/".concat(_this3.form.IdEstancia);
+              _context2.next = 7;
+              return _this3.form.submit(method, url);
+            case 7:
+              _yield$_this3$form$su = _context2.sent;
+              data = _yield$_this3$form$su.data;
+              if (_this3.action == 'create') {
+                _this3.$toast('success', 'Derivación registrada!');
+                _this3.$emit('submited', {
+                  action: _this3.action,
+                  item: data.data
+                });
+              } else if (_this3.action == 'edit') {
+                _this3.$toast('success', 'Derivación actualizada!');
+                _this3.$emit('submited', {
+                  action: _this3.action,
+                  item: data.data
+                });
+              } else if (_this3.action == 'delete') {
+                _this3.$toast('info', 'Derivación eliminada!');
+                _this3.$emit('submited', {
+                  action: _this3.action,
+                  item: _this3.form.data()
+                });
+              }
+              _this3.closeForm();
+              _context2.next = 16;
+              break;
+            case 13:
+              _context2.prev = 13;
+              _context2.t0 = _context2["catch"](0);
+              _this3.$toast('error', _context2.t0.message);
+            case 16:
+              _context2.prev = 16;
+              _this3.saving = false;
+              return _context2.finish(16);
+            case 19:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 13, 16, 19]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      icon: 'mdi-swap-horizontal',
+      title: 'DERIVACIONES DE SERVICIO',
+      loading: false,
+      form: new Form({}),
+      headers: [{
+        text: 'N°',
+        value: 'Secuencia',
+        align: 'center'
+      }, {
+        text: 'Fecha',
+        value: 'FechaRegistro'
+      }, {
+        text: 'Médico Envía',
+        value: 'MedicoEnvia'
+      }, {
+        text: 'Servicio',
+        value: 'Servicio'
+      }, {
+        text: 'Cama',
+        value: 'Cama'
+      }, {
+        text: 'Médico Recibe',
+        value: 'MedicoRecibe'
+      }, {
+        text: 'Recibido',
+        value: 'Recibido',
+        align: 'center'
+      }, {
+        text: '',
+        value: 'actions',
+        width: 100,
+        align: 'right'
+      }],
+      meta: {}
+    };
+  },
+  mounted: function mounted() {},
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    items: function items(state) {
+      return state.emergencia.atencion.estancias;
+    },
+    alta: function alta(state) {
+      return state.emergencia.atencion.alta;
+    },
+    estanciaActual: function estanciaActual(state) {
+      return state.cqx.atencion.estanciaActual;
+    }
+  })), {}, {
+    estanciaAnterior: function estanciaAnterior() {
+      return this.items[1] || {};
+    },
+    _showBtnCreate: function _showBtnCreate() {
+      return this.items.filter(function (x) {
+        return x.Recibido === false;
+      }).length == 0 && this.alta === null;
+    }
+  }),
+  methods: {
+    clickCrud: function clickCrud() {
+      var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
+      var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      if (action == 'create') {
+        item = {
+          IdAtencion: this.estanciaActual.IdAtencion,
+          IdMedicoEnvia: this.$user().IdMedico ? this.$user().IdMedico : null,
+          MedicoEnvia: this.$user().IdMedico ? this.$user().ApellidosNombres : null
+        };
+      }
+      this.$emit('click:crud', {
+        action: action,
+        item: item
+      });
+    },
+    updateItem: function updateItem(_ref) {
+      var action = _ref.action,
+        item = _ref.item;
+      if (action == 'create') {
+        this.items.unshift(item);
+        this.$store.commit('emergencia/atencion/SET_ESTANCIA_ACTUAL', item);
+      } else if (action == 'delete') {
+        var index = this.items.findIndex(function (x) {
+          return x.IdAtencionDiagnostico == item.IdAtencionDiagnostico;
+        });
+        this.items.splice(index, 1);
+        var ultimaEstancia = this.items.slice().sort(function (a, b) {
+          return b.Secuencia - a.Secuencia;
+        })[0];
+        this.$store.commit('emergencia/atencion/SET_ESTANCIA_ACTUAL', ultimaEstancia);
+      }
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _EstanciaForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EstanciaForm.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue");
+/* harmony import */ var _EstanciaList_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EstanciaList.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue");
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    ResourceForm: _EstanciaForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
+    ResourceList: _EstanciaList_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  methods: {
+    // getData() {
+    //     this.$refs.resourceList.getData()
+    // }
   }
 });
 
@@ -117081,7 +117455,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         width: 50
       }, {
         text: 'OBSERVACIONES',
-        value: 'Observaciones',
+        value: 'ObservacionesMedicamentos',
         width: 150
       }, {
         text: '',
@@ -117120,7 +117494,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             Nombre: item.Nombre,
             Contenido: detalle.Nombre,
             CantidadUsada: detalle.Cantidad,
-            Observaciones: ''
+            ObservacionesMedicamentos: ''
           });
         });
       } else {
@@ -117147,6 +117521,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
@@ -117156,8 +117531,15 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
 /* harmony default export */ __webpack_exports__["default"] = ({
+  // props: {
+  //     width: { type: Number, default: 500 },
+  //     closeAfterSelect: { type: Boolean, default: false },
+  //     recetas: Array,
+  // },
   props: {
+    // atencion: { type: Object, default: () => { } },
     width: {
       type: Number,
       "default": 500
@@ -117166,7 +117548,17 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       type: Boolean,
       "default": false
     },
-    recetas: Array
+    recetas: Array,
+    IdAtencion: {
+      type: Number
+    },
+    Atencion: {
+      type: Object
+    },
+    readMode: {
+      type: Boolean,
+      "default": false
+    }
   },
   data: function data() {
     return {
@@ -117194,6 +117586,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, {
         text: 'Nombre',
         value: 'Nombre'
+      }, {
+        text: 'IdVia',
+        value: 'IdVia'
+      }, {
+        text: 'Via',
+        value: 'Via'
+      }, {
+        text: 'DosisUnitaria',
+        value: 'DosisUnitaria'
       }],
       colorMap: {} // Aquí guardaremos los colores asignados
     };
@@ -117210,22 +117611,32 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   },
 
-  computed: {
-    recetaColors: function recetaColors() {
-      var _this = this;
-      var colors = ["#E57373", "#64B5F6", "#81C784", "#FFD54F", "#BA68C8"];
-      var colorIndex = 0;
-      this.colorMap = {}; // Reiniciar el mapa de colores
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    //  atencion: (state) => state.cqx.atencion.data,
 
-      this.items.forEach(function (item) {
-        if (!_this.colorMap[item.idReceta]) {
-          _this.colorMap[item.idReceta] = colors[colorIndex % colors.length];
-          colorIndex++;
-        }
-      });
-      return this.colorMap;
+    atencion: function atencion(state) {
+      return state.cqx.atencion.data;
+    },
+    programacion: function programacion(state) {
+      return state.cqx.atencion.programacion;
+    },
+    estancia: function estancia(state) {
+      var _state$cqx$atencion$a;
+      return ((_state$cqx$atencion$a = state.cqx.atencion.atencion) === null || _state$cqx$atencion$a === void 0 ? void 0 : _state$cqx$atencion$a.EstanciaActual) || {};
+    },
+    estancias: function estancias(state) {
+      return state.cqx.atencion.atencion.Estancias;
+    },
+    emerHosp: function emerHosp(state) {
+      return state.cqx.atencion.atencion.EmerHosp;
     }
-  },
+  })), {}, {
+    _sortedItems: function _sortedItems() {
+      return this.items.slice().sort(function (a, b) {
+        return new Date(b.FechaRegistro) - new Date(a.FechaRegistro);
+      });
+    }
+  }),
   methods: {
     onSelect: function onSelect(item) {
       this.$emit('select', item);
@@ -117266,65 +117677,72 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     getData: function getData() {
       var _arguments = arguments,
-        _this2 = this;
+        _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var resetPage, params, _yield$_this2$form$ge, data;
+        var resetPage, _this$atencion, params, _yield$_this$form$get, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               resetPage = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : true;
-              if (!(_this2.canFetch == false)) {
+              if (!(_this.canFetch == false)) {
                 _context.next = 3;
                 break;
               }
-              return _context.abrupt("return", _this2.canFetch = true);
+              return _context.abrupt("return", _this.canFetch = true);
             case 3:
-              if (resetPage) _this2.page = 1;
+              if (resetPage) _this.page = 1;
               _context.prev = 4;
-              _this2.loading = true;
-              _this2.form.clear();
-              params = _objectSpread(_objectSpread({}, _this2.form.data()), {}, {
-                page: _this2.page
+              _this.loading = true;
+              _this.form.IdAtencion = ((_this$atencion = _this.atencion) === null || _this$atencion === void 0 ? void 0 : _this$atencion.IdAtencion) || null;
+              _this.form.clear();
+              params = _objectSpread(_objectSpread({}, _this.form.data()), {}, {
+                page: _this.page
               });
-              _context.next = 10;
-              return _this2.form.get("".concat(_this2.apiResource), {
+              _context.next = 11;
+              return _this.form.get("".concat(_this.apiResource), {
                 params: params
               });
-            case 10:
-              _yield$_this2$form$ge = _context.sent;
-              data = _yield$_this2$form$ge.data;
-              // console.log("Datos recibidos:", data);
+            case 11:
+              _yield$_this$form$get = _context.sent;
+              data = _yield$_this$form$get.data;
+              console.log("Datos recibidos:", data);
 
               // Transformar los datos correctamente
-              _this2.items = data.data.flatMap(function (item) {
+              //  this.items = data.data;
+              // this.pageCount = data.meta.last_page;
+              _this.items = data.data.flatMap(function (item) {
                 return item.Detalles.map(function (detalle) {
                   return {
                     idReceta: item.IdReceta,
                     // Ahora accede correctamente a la receta
                     idCuentaAtencion: item.IdCuenta,
                     Nombre: detalle.Nombre,
+                    DosisUnitaria: detalle.DosisUnitaria,
+                    IdVia: detalle.IdVia,
+                    Via: detalle.Via,
                     Cantidad: detalle.Cantidad,
                     Observaciones: detalle.Observaciones,
-                    Precio: detalle.Precio
+                    Precio: detalle.Precio,
+                    IdItem: detalle.IdItem
                   };
                 });
               });
-              _this2.pageCount = data.meta.last_page;
-              _context.next = 19;
+              _this.pageCount = data.meta.last_page;
+              _context.next = 21;
               break;
-            case 16:
-              _context.prev = 16;
+            case 18:
+              _context.prev = 18;
               _context.t0 = _context["catch"](4);
-              _this2.$toast("error", _context.t0.message);
-            case 19:
-              _context.prev = 19;
-              _this2.loading = false;
-              return _context.finish(19);
-            case 22:
+              _this.$toast("error", _context.t0.message);
+            case 21:
+              _context.prev = 21;
+              _this.loading = false;
+              return _context.finish(21);
+            case 24:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[4, 16, 19, 22]]);
+        }, _callee, null, [[4, 18, 21, 24]]);
       }))();
     }
   }
@@ -117346,6 +117764,10 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    ResourceForm: _RecetaForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
+    ResourceList: _RecetaList_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
   props: {
     readonly: {
       type: Boolean,
@@ -117392,9 +117814,15 @@ __webpack_require__.r(__webpack_exports__);
       "default": false
     }
   },
-  components: {
-    ResourceForm: _RecetaForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
-    ResourceList: _RecetaList_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  data: function data() {
+    return {
+      isMinimizado: false,
+      // mostrarFormulario: false,
+      recetaActual: null,
+      action: 'create',
+      index: 0,
+      apiResource: 'recetas'
+    };
   },
   methods: {
     getData: function getData() {
@@ -117457,7 +117885,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     enablePrescriptor: {
       type: Boolean,
       "default": false
-    }
+    },
+    isMinimizado: Boolean
   },
   components: {
     // SelectorPaqueteFarmacia,
@@ -117491,6 +117920,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       recetaData: null,
       // <---- AGREGAR ESTO
       horacero: '',
+      formMinimizado: false,
+      alertaActiva: false,
+      mensajeAlerta: '',
       form: new Form({
         IdReceta: null,
         idRecetaGeneral: null,
@@ -117565,9 +117997,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return ['delete', 'show'].includes(this.action);
     }
   }),
-  mounted: function mounted() {
-    // Llamada a la API, pasando un objeto `item` con `IdRecetaGeneral`
-  },
   methods: {
     fetchRecetaData: function fetchRecetaData(item) {
       var _this2 = this;
@@ -117590,7 +118019,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _context.abrupt("return");
             case 8:
               _this2.recetaData = response.data.data;
-              //  console.log("Datos a asignar:", this.recetaData);
               _context.next = 14;
               break;
             case 11:
@@ -117609,10 +118037,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     inicializar: function inicializar() {
       var _this3 = this;
+      // if (!this.horasDosis[0]) {
+      //     this.mensajeAlerta = 'Debe seleccionar la hora de la primera dosis antes de inicializar.';
+      //     this.alertaActiva = true;
+      //     return;
+      // }
       this.modoEdicion = true; // Desactiva la edición
-
       this.mostrarBandera = true; // Muestra las banderas
-      var horaActual = new Date().toLocaleTimeString(); // Obtener la hora actual
+      // const horaActual = new Date().toLocaleTimeString(); // Obtener la hora actual
+      var now = new Date();
+      var horaActual = now.toTimeString().slice(0, 5); // 'HH:mm'
       this.horasDosis[0] = horaActual; // Guardar la hora en la estructura visual
       this.form.Detalles.forEach(function (item) {
         if (!item.HorasDosis) {
@@ -117622,12 +118056,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         _this3.horacero = item.HorasDosis[0];
         item.finalizado = false; // Se asegura de que la bandera esté visible al iniciar
       });
-      //  console.log("horacero:", this.horacero);
 
-      // Iniciar el cronómetro
       this.iniciarCronometro();
-      // console.log("Horas después de inicializar:", this.horasDosis);
-      // console.log("Horas en Detalles después de inicializar:", this.form.Detalles);
     },
     iniciarCronometro: function iniciarCronometro() {
       var _this4 = this;
@@ -117637,19 +118067,33 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, 900000); //  15 minuto
     },
     finalizar: function finalizar() {
-      this.modoEdicion = false; // Desactiva la edición
-      clearInterval(this.timer); // Detiene el cronómetro
-      this.timer = null; // Limpia la variable del temporizador
-      this.mostrarBandera = false; // Oculta todas las banderas
-      var horaFin = new Date().toLocaleTimeString();
-      this.horaFin = new Date().toLocaleTimeString(); // Guarda la hora de finalización
-      this.form.Detalles.forEach(function (item) {
-        item.finalizado = true; // Oculta todas las banderas
+      var _this5 = this;
+      Swal.fire({
+        icon: 'warning',
+        title: '¿Está seguro?',
+        text: '¿Desea finalizar el monitoreo?',
+        showCancelButton: true,
+        confirmButtonText: 'Sí, finalizar',
+        cancelButtonText: 'Cancelar'
+      }).then(function (result) {
+        if (result.isConfirmed) {
+          _this5.modoEdicion = false; // Desactiva la edición
+          clearInterval(_this5.timer); // Detiene el cronómetro
+          _this5.timer = null; // Limpia la variable del temporizador
+          _this5.mostrarBandera = false; // Oculta todas las banderas
+          var horaFin = new Date().toLocaleTimeString();
+          _this5.horaFin = horaFin; // Guarda la hora de finalización
+          _this5.form.Detalles.forEach(function (item) {
+            item.finalizado = true;
+          });
+          // Opcional: mostrar un mensaje de éxito
+          _this5.mensajeAlerta = 'El monitoreo se ha finalizado correctamente.';
+          _this5.alertaActiva = true;
+        }
       });
     },
     toggleBandera: function toggleBandera(item) {
       item.finalizado = !item.finalizado; // Alternar el estado
-      // console.log("Estado de la bandera:", item.finalizado ? "Apagado" : "Encendido");
       // Forzar actualización si es necesario
       this.form.Detalles = _toConsumableArray(this.form.Detalles);
     },
@@ -117667,56 +118111,42 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             delete item.HorasDosis[ultimaColumna];
           }
         });
-        //  console.log("Última columna eliminada:", this.form.Detalles);
       }
     },
     agregarColumnaDosis: function agregarColumnaDosis() {
-      var _this5 = this;
+      var _this6 = this;
       var nuevaColumna = this.dosisColumns.length; // Índice de la nueva columna
       this.dosisColumns.push(nuevaColumna);
       this.ultimaColumnaActiva = nuevaColumna;
-      var horaActual = new Date().toLocaleTimeString();
+      // const horaActual = new Date().toLocaleTimeString();
+      var now = new Date();
+      var horaActual = now.toTimeString().slice(0, 5); // 'HH:mm'
       this.$set(this.horasDosis, nuevaColumna, horaActual);
-
-      // console.log("Detalles antes de modificar:", JSON.stringify(this.form.Detalles, null, 2));
-
       this.form.Detalles.forEach(function (receta, recetaIndex) {
         receta.Detalles.forEach(function (item, itemIndex) {
           if (!item.finalizado) {
             // Asegurar que `DosisUnitariaAnestesiologo` es un array y que tenga espacio suficiente
             if (!Array.isArray(item.DosisUnitariaAnestesiologo)) {
-              _this5.$set(item, "DosisUnitariaAnestesiologo", []);
+              _this6.$set(item, "DosisUnitariaAnestesiologo", []);
             }
-
-            // Expandir `DosisUnitariaAnestesiologo` para que tenga la misma longitud que `dosisColumns`
-            while (item.DosisUnitariaAnestesiologo.length < _this5.dosisColumns.length) {
+            //Expandir `DosisUnitariaAnestesiologo` para que tenga la misma longitud que `dosisColumns`
+            while (item.DosisUnitariaAnestesiologo.length < _this6.dosisColumns.length) {
               item.DosisUnitariaAnestesiologo.push(""); // Rellenar con valores vacíos si es necesario
             }
-
             // Asegurar que `HorasDosis` es un objeto
             if (!item.HorasDosis || _typeof(item.HorasDosis) !== "object") {
-              _this5.$set(item, "HorasDosis", {});
+              _this6.$set(item, "HorasDosis", {});
             }
-            item.HorasDosis[0] = _this5.horacero;
-
-            //  console.log("horacero:", item.HorasDosis);
-
+            item.HorasDosis[0] = _this6.horacero;
             // Obtener la última columna existente
-            var ultimaColumna = _this5.dosisColumns.length - 2;
+            var ultimaColumna = _this6.dosisColumns.length - 2;
             var ultimaDosis = item.DosisUnitariaAnestesiologo[ultimaColumna] !== undefined ? item.DosisUnitariaAnestesiologo[ultimaColumna] : "";
-
             // Asignar el nuevo valor
-            _this5.$set(item.DosisUnitariaAnestesiologo, nuevaColumna, ultimaDosis);
-            _this5.$set(item.HorasDosis, nuevaColumna, horaActual);
-
-            // console.log(`Receta ${recetaIndex} - Medicamento ${itemIndex}`);
-            // console.log("DosisUnitariaAnestesiologo después de modificar:", JSON.stringify(item.DosisUnitariaAnestesiologo, null, 2));
-            // console.log("HorasDosis después de modificar:", JSON.stringify(item.HorasDosis, null, 2));
+            _this6.$set(item.DosisUnitariaAnestesiologo, nuevaColumna, ultimaDosis);
+            _this6.$set(item.HorasDosis, nuevaColumna, horaActual);
           }
         });
       });
-
-      // console.log("Dosis y horas después de agregar:", JSON.stringify(this.form.Detalles, null, 2));
     },
     realIndex: function realIndex(IdItem) {
       return this.form.Detalles.findIndex(function (x) {
@@ -117732,30 +118162,62 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     calcularCantidad: function calcularCantidad(item) {},
     // handleBuscar(item) {
-    //     if (!this.form.Detalles) {
-    //         this.form.Detalles = [];
+    //     //   console.log("📥 Medicamento seleccionado:", item);
+    //     if (!item || !item.idReceta || !item.Nombre) {
+    //         console.warn(" Medicamento inválido:", item);
+    //         return;
     //     }
-    //     this.form.Detalles.push(item); // Agregar receta seleccionada
+    //     // Verificar que IdVia realmente tiene un valor antes de asignarlo
+    //     const idViaAsignado = item.IdVia ?? null;
+    //     //  console.log(" ID VIA ASIGNADO:", idViaAsignado);
+    //     // Buscar si ya existe la receta en form.Detalles
+    //     let receta = this.form.Detalles.find(r => r.IdReceta === item.idReceta);
+    //     if (!receta) {
+    //         // Si la receta no existe, la creamos
+    //         receta = {
+    //             IdReceta: item.idReceta,
+    //             IdAtencion: item.idCuentaAtencion,
+    //             Detalles: []
+    //         };
+    //         this.form.Detalles.push(receta);
+    //     }
+    //     // Verificar si el medicamento ya está en la receta
+    //     let existeMedicamento = receta.Detalles.some(detalle => detalle.Nombre === item.Nombre);
+    //     if (existeMedicamento) {
+    //         console.warn(" Este medicamento ya está en la receta y no se agregará.");
+    //         return;  // Evita agregar el duplicado
+    //     }
+    //     console.log('itemmmmmmm',item)
+    //     // Agregar el medicamento con su IDVia correcto
+    //     receta.Detalles.push({
+    //         // IdItem: item.IdItem || null,
+    //         IdItem: item.IdItem,
+    //         IdAtencion: item.idCuentaAtencion,
+    //         IdReceta: item.idReceta,
+    //         Nombre: item.Nombre,
+    //         Via: item.Via,
+    //         DosisUnitaria: item.DosisUnitaria,
+    //         IdVia: idViaAsignado,  // Se asigna correctamente
+    //         DosisUnitariaAnestesiologo: [item.DosisUnitaria || ''],
+    //         Cantidad: 1,
+    //         finalizado: false
+    //     });
+    //     // Forzar reactividad en Vue
+    //     this.$set(this.form, "Detalles", [...this.form.Detalles]);
     // },
     handleBuscar: function handleBuscar(item) {
       var _item$IdVia;
-      //   console.log("📥 Medicamento seleccionado:", item);
-
       if (!item || !item.idReceta || !item.Nombre) {
-        console.warn(" Medicamento inválido:", item);
+        console.warn("Medicamento inválido:", item);
         return;
       }
-
-      // Verificar que IdVia realmente tiene un valor antes de asignarlo
       var idViaAsignado = (_item$IdVia = item.IdVia) !== null && _item$IdVia !== void 0 ? _item$IdVia : null;
-      //  console.log(" ID VIA ASIGNADO:", idViaAsignado);
 
       // Buscar si ya existe la receta en form.Detalles
       var receta = this.form.Detalles.find(function (r) {
         return r.IdReceta === item.idReceta;
       });
       if (!receta) {
-        // Si la receta no existe, la creamos
         receta = {
           IdReceta: item.idReceta,
           IdAtencion: item.idCuentaAtencion,
@@ -117764,35 +118226,44 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         this.form.Detalles.push(receta);
       }
 
-      // Verificar si el medicamento ya está en la receta
+      // Evitar duplicados
       var existeMedicamento = receta.Detalles.some(function (detalle) {
         return detalle.Nombre === item.Nombre;
       });
       if (existeMedicamento) {
-        console.warn(" Este medicamento ya está en la receta y no se agregará.");
-        return; // Evita agregar el duplicado
+        console.warn("Este medicamento ya está en la receta.");
+        return;
       }
 
-      // Agregar el medicamento con su IDVia correcto
-      receta.Detalles.push({
+      // Crear arrays de dosis y horas vacías, según la cantidad de columnas - 1
+      var columnas = this.dosisColumns.length;
+      var dosis = Array(columnas - 1).fill('');
+      var horas = Array(columnas - 1).fill('');
+
+      // Agrega la dosis y hora solo en la última columna
+      dosis.push(item.DosisUnitaria || '');
+      horas.push(new Date().toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit'
+      }));
+
+      // Crear la nueva entrada de medicamento
+      var nuevaEntrada = {
+        IdItem: item.IdItem,
         IdAtencion: item.idCuentaAtencion,
         IdReceta: item.idReceta,
         Nombre: item.Nombre,
+        Via: item.Via,
+        DosisUnitaria: item.DosisUnitaria,
         IdVia: idViaAsignado,
-        // Se asigna correctamente
-        DosisUnitariaAnestesiologo: {},
+        DosisUnitariaAnestesiologo: dosis,
+        HorasDosis: horas,
+        // horas solo en la última posición
         Cantidad: 1,
         finalizado: false
-      });
-
-      // Forzar reactividad en Vue
+      };
+      receta.Detalles.push(nuevaEntrada);
       this.$set(this.form, "Detalles", _toConsumableArray(this.form.Detalles));
-
-      //  console.log(" Receta después de agregar:", JSON.stringify(this.form.Detalles, null, 2));
-    },
-    generateTicket: function generateTicket(item) {
-      var url = "/emergencia/solicitud-procedimientos/ticket?IdCuenta=".concat(this.IdCuenta);
-      window.open(url, '_blank');
     },
     addItem: function addItem(idReceta, Nombre) {
       var dosisUnitaria = {};
@@ -117816,92 +118287,87 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.Detalles.push(med);
     },
     removeReceta: function removeReceta(idReceta) {
-      //  console.log("Intentando eliminar receta con ID:", idReceta);
-
       // Filtra las recetas para eliminar solo la seleccionada
       this.form.Detalles = this.form.Detalles.filter(function (receta) {
         return receta.IdReceta !== idReceta;
       });
-
-      //  console.log("Receta eliminada correctamente. Nueva lista de recetas:", this.form.Detalles);
     },
     openForm: function openForm(_ref) {
-      var _this6 = this;
+      var _this7 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var action, item, index, recetas;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               action = _ref.action, item = _ref.item, index = _ref.index;
-              //    console.log(" Datos recibidos en openForm:", item);
-
-              _this6.form.clear();
-              _this6.form.reset();
-              _this6.dialog = true;
-              _this6.action = action;
-              _this6.index = index;
-
-              //Restablecer valores iniciale
-              _this6.modoEdicion = false;
-              _this6.mostrarBandera = false;
-              _this6.horasDosis = {};
-              _this6.horaFin = null;
-              _this6.dosisColumns = [0];
-              _this6.recetasSeleccionadas = [];
-              _this6.form = new Form({
-                IdReceta: null,
-                idRecetaGeneral: null,
-                Fecha: null,
-                IdEstado: 1,
-                IdCuenta: null,
-                IdAtencion: null,
-                IdEstancia: null,
-                nombre: null,
-                IdVia: null,
-                Detalles: {
-                  DosisUnitariaAnestesiologo: [] // Asegurar que sea un array
-                }
-              }), console.log("Formulario reiniciado:", _this6.form);
-              if (action == "create") {
-                // console.log("Prueba crear==>", item.data);
-                // this.form.fill({
-                //     ...item,
-                //     Detalles: Array.isArray(item.data) ? item.data : [],  
-                // });
-                recetas = Array.isArray(item.data) ? item.data : [];
-                recetas.forEach(function (receta) {
-                  receta.Detalles.forEach(function (detalle) {
-                    if (!Array.isArray(detalle.DosisUnitariaAnestesiologo)) {
-                      _this6.$set(detalle, "DosisUnitariaAnestesiologo", []);
-                    }
-                    // Si no hay nada en la posición 0, usa el valor DosisUnitaria
-                    if (!detalle.DosisUnitariaAnestesiologo[0]) {
-                      detalle.DosisUnitariaAnestesiologo[0] = detalle.DosisUnitaria || "";
-                    }
-                  });
-                });
-                _this6.form.fill(_objectSpread(_objectSpread({}, item), {}, {
-                  Detalles: recetas
-                }));
-              } else {
-                // console.log("SHOWVER")
-                // console.log('item', item.IdRecetaGeneral)
-                _this6.form.fill(_objectSpread(_objectSpread({}, item), {}, {
-                  Detalles: Array.isArray(item.Detalles) ? item : [] // Asignamos todas las recetas
-                }));
-
-                _this6.fetchRecetaData({
-                  IdRecetaGeneral: item.IdRecetaGeneral
-                });
+              console.log("validador", _this7.formMinimizado);
+              _this7.dialog = true;
+              _this7.action = action;
+              _this7.index = index;
+              if (_this7.action == "show") {
+                _this7.formMinimizado = false;
               }
+              if (!_this7.formMinimizado) {
+                _this7.form.clear();
+                _this7.form.reset();
+                //Restablecer valores iniciale
+                _this7.modoEdicion = false;
+                _this7.mostrarBandera = false;
+                _this7.horasDosis = {};
+                _this7.horaFin = null;
+                _this7.dosisColumns = [0];
+                _this7.recetasSeleccionadas = [];
+                _this7.form = new Form({
+                  IdReceta: null,
+                  idRecetaGeneral: null,
+                  Fecha: null,
+                  IdEstado: 1,
+                  IdCuenta: null,
+                  IdAtencion: null,
+                  IdEstancia: null,
+                  nombre: null,
+                  IdVia: null,
+                  Detalles: {
+                    DosisUnitariaAnestesiologo: [] // Asegurar que sea un array
+                  }
+                }), console.log("Formulario reiniciado:", _this7.form);
+                if (action == "create") {
+                  recetas = Array.isArray(item.data) ? item.data : [];
+                  recetas.forEach(function (receta) {
+                    receta.Detalles.forEach(function (detalle) {
+                      if (!Array.isArray(detalle.DosisUnitariaAnestesiologo)) {
+                        _this7.$set(detalle, "DosisUnitariaAnestesiologo", []);
+                      }
+                      // Si no hay nada en la posición 0, usa el valor DosisUnitaria
+                      if (!detalle.DosisUnitariaAnestesiologo[0]) {
+                        detalle.DosisUnitariaAnestesiologo[0] = detalle.DosisUnitaria || "";
+                      }
+                    });
+                  });
+                  _this7.form.fill(_objectSpread(_objectSpread({}, item), {}, {
+                    Detalles: recetas
+                  }));
+                } else {
+                  _this7.form.fill(_objectSpread(_objectSpread({}, item), {}, {
+                    Detalles: Array.isArray(item.Detalles) ? item : [] // Asignamos todas las recetas
+                  }));
 
-              // console.log(" Datos después de asignar a this.form:", this.form);
-            case 14:
+                  _this7.fetchRecetaData({
+                    IdRecetaGeneral: item.IdRecetaGeneral
+                  });
+                }
+              }
+            case 7:
             case "end":
               return _context2.stop();
           }
         }, _callee2);
       }))();
+    },
+    minimizarModal: function minimizarModal() {
+      this.dialog = false;
+      this.formMinimizado = true;
+      this.$emit('update:isMinimizado', true); // ← aquí se actualiza en el padre
     },
     closeForm: function closeForm() {
       this.form.clear();
@@ -117909,120 +118375,115 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.dialog = false;
       this.action = null;
       this.index = null;
+      this.formMinimizado = false; // <- se cierra definitivamente
     },
     onSubmit: function onSubmit() {
-      var _this7 = this;
+      var _this8 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var method, url, _yield$_this7$form$su, data;
+        var method, url, _yield$_this8$form$su, data;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              if (!_this7.form.RecetaInterna) {
-                _this7.form.RecetaInterna = null;
+              if (!_this8.form.RecetaInterna) {
+                _this8.form.RecetaInterna = null;
               }
-              if (!(_this7.action == 'delete' && !confirm("¿Desea eliminar el registro?"))) {
+              if (!(_this8.action == 'delete' && !confirm("¿Desea eliminar el registro?"))) {
                 _context3.next = 3;
                 break;
               }
               return _context3.abrupt("return");
             case 3:
               _context3.prev = 3;
-              _this7.saving = true;
-              _this7.form.clear();
-              method = _this7.action == 'edit' ? 'PUT' : _this7.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this7.apiResource) : "".concat(_this7.apiResource, "/").concat(_this7.form.idRecetaGeneral);
+              _this8.saving = true;
+              _this8.form.clear();
+              method = _this8.action == 'edit' ? 'PUT' : _this8.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this8.apiResource) : "".concat(_this8.apiResource, "/").concat(_this8.form.idRecetaGeneral);
               _context3.next = 10;
-              return _this7.form.submit(method, url);
+              return _this8.form.submit(method, url);
             case 10:
-              _yield$_this7$form$su = _context3.sent;
-              data = _yield$_this7$form$su.data;
+              _yield$_this8$form$su = _context3.sent;
+              data = _yield$_this8$form$su.data;
               // return
-              if (_this7.action == 'create') {
-                _this7.$toast('success', 'Solicitud Registrada!');
-                _this7.mostrarGraficaSV();
-                _this7.$emit('submited', {
-                  action: _this7.action,
+              if (_this8.action == 'create') {
+                _this8.$toast('success', 'Solicitud Registrada!');
+                _this8.mostrarGraficaSV();
+                _this8.$emit('submited', {
+                  action: _this8.action,
                   item: data.data,
-                  index: _this7.index
+                  index: _this8.index
                 });
-              } else if (_this7.action == 'edit') {
-                _this7.$toast('success', 'Solicitud Actualizada!');
-                _this7.$emit('submited', {
-                  action: _this7.action,
+                _this8.$emit('update:isMinimizado', false);
+              } else if (_this8.action == 'edit') {
+                _this8.$toast('success', 'Solicitud Actualizada!');
+                _this8.$emit('submited', {
+                  action: _this8.action,
                   item: data.data,
-                  index: _this7.index
+                  index: _this8.index
                 });
-              } else if (_this7.action == 'delete') {
-                _this7.$toast('info', 'Solicitud Eliminada!');
-                _this7.$emit('submited', {
-                  action: _this7.action,
-                  item: _this7.form.data(),
-                  index: _this7.index
+              } else if (_this8.action == 'delete') {
+                _this8.$toast('info', 'Solicitud Eliminada!');
+                _this8.$emit('submited', {
+                  action: _this8.action,
+                  item: _this8.form.data(),
+                  index: _this8.index
                 });
               }
-              _this7.closeForm();
-              _context3.next = 19;
+              _this8.formMinimizado = 0;
+              _this8.closeForm();
+              _context3.next = 20;
               break;
-            case 16:
-              _context3.prev = 16;
+            case 17:
+              _context3.prev = 17;
               _context3.t0 = _context3["catch"](3);
-              _this7.$toast('error', _context3.t0.message);
-            case 19:
-              _context3.prev = 19;
-              _this7.saving = false;
-              return _context3.finish(19);
-            case 22:
+              _this8.$toast('error', _context3.t0.message);
+            case 20:
+              _context3.prev = 20;
+              _this8.saving = false;
+              return _context3.finish(20);
+            case 23:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[3, 16, 19, 22]]);
+        }, _callee3, null, [[3, 17, 20, 23]]);
       }))();
     },
     mostrarGraficaSV: function mostrarGraficaSV() {
       var IdAtencion = this.form.IdAtencion;
       var IdEstancia = this.form.IdEstancia;
-      //989357 268872
-      // let IdAtencion = this.atencion.IdAtencion
-      // let IdEstancia = this.atencion.IdEstancia
-
-      // console.log('IdAtencion', IdAtencion)
-      // console.log('estanciaaa', this.atencion);
-
       var timestamp = new Date().getTime(); // Genera un valor único
-
       var url = "/cqx/grafica-sv?IdAtencion=".concat(IdAtencion, "&IdEstancia=").concat(IdEstancia, "&_=").concat(timestamp);
       window.open(url, '_blank');
     },
     getMeta: function getMeta() {
-      var _this8 = this;
+      var _this9 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var params, _yield$_this8$form$ge, data;
+        var params, _yield$_this9$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
               _context4.prev = 0;
-              _this8.loadingMeta = true;
+              _this9.loadingMeta = true;
               params = {
                 service: 'getMetaFormRecetas'
               };
               _context4.next = 5;
-              return _this8.form.get('/common', {
+              return _this9.form.get('/common', {
                 params: params
               });
             case 5:
-              _yield$_this8$form$ge = _context4.sent;
-              data = _yield$_this8$form$ge.data;
-              _this8.meta = data;
-              _this8.loadedMeta = true;
+              _yield$_this9$form$ge = _context4.sent;
+              data = _yield$_this9$form$ge.data;
+              _this9.meta = data;
+              _this9.loadedMeta = true;
               _context4.next = 14;
               break;
             case 11:
               _context4.prev = 11;
               _context4.t0 = _context4["catch"](0);
-              _this8.$toast('error', _context4.t0.message);
+              _this9.$toast('error', _context4.t0.message);
             case 14:
               _context4.prev = 14;
-              _this8.loadingMeta = false;
+              _this9.loadingMeta = false;
               return _context4.finish(14);
             case 17:
             case "end":
@@ -118081,10 +118542,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     IdEvolucion: {
       type: Number
+    },
+    isMinimizado: {
+      type: Boolean,
+      "default": false
     }
-
-    // items: { type: Array, default: () => [] },
-    //loading: { type: Boolean, default: false },
   },
   data: function data() {
     var _ref;
@@ -118106,9 +118568,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }, {
       text: 'Atencion',
       value: 'IdAtencion'
-    },
-    //   { text: 'IdReceta', value: 'IdReceta' },
-    {
+    }, {
       text: '',
       value: 'actions',
       width: 100,
@@ -118119,45 +118579,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     this.getData();
   },
   methods: {
-    // diagnostico(id) {
-    //     return this.diagnosticos.find(x => x.IdDiagnostico == id) || {}
-    // },
-    // async clickCrud(action = 'create', item = null, index = null) {
-    //     if (action === 'create') {
-    //         try {
-    //             // Asegúrate de que this.atencion.IdAtencion tenga un valor válido
-    //             if (!this.atencion || !this.atencion.IdAtencion) {
-    //                 console.error("Error: IdAtencion no está definido.");
-    //                 return;
-    //             }
-    //             // Obtener todas las recetas de la API enviando IdAtencion como parámetro
-    //             const response = await axios.get('/common/receta-farms', {
-    //                 params: { IdAtencion: this.atencion.IdAtencion }
-    //             });
-    //             item = {
-    //                 ...response.data, // Mantiene los datos de la API
-    //                 IdReceta: null,
-    //                 Fecha: null,
-    //                 IdPuntoCarga: 5,
-    //                 PuntoCarga: 'Farmacia',
-    //                 IdServicio: this.IdServicio,
-    //                 IdMedico: this.IdMedico,
-    //                 IdEstado: 1,
-    //                 IdCuenta: this.atencion.IdCuenta,
-    //                 IdAtencion: this.atencion.IdAtencion,
-    //                 SecuenciaEstancia: this.SecuenciaEstancia,
-    //                 IdEvolucion: this.IdEvolucion,
-    //                 Detalles: [],
-    //             };
-    //         } catch (error) {
-    //             console.error("Error obteniendo las recetas:", error.response?.data || error);
-    //             return; // Detener la ejecución si hay error
-    //         }
-    //     } else {
-    //         item = JSON.parse(JSON.stringify(item));
-    //     }
-    //     this.$emit('click:crud', { action, item, index });
-    // },
     clickCrud: function clickCrud() {
       var _arguments = arguments,
         _this = this;
@@ -118169,27 +118590,27 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               action = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : 'create';
               item = _arguments.length > 1 && _arguments[1] !== undefined ? _arguments[1] : null;
               index = _arguments.length > 2 && _arguments[2] !== undefined ? _arguments[2] : null;
+              console.log("hola");
               if (!(action === 'create')) {
-                _context.next = 19;
+                _context.next = 20;
                 break;
               }
-              _context.prev = 4;
-              _context.next = 7;
+              _context.prev = 5;
+              _context.next = 8;
               return axios.get('/common/receta-farms', {
                 params: {
                   IdAtencion: _this.atencion.IdAtencion
                 }
               });
-            case 7:
+            case 8:
               response = _context.sent;
-              // 🔵 Filtramos solo los Detalles que tengan TipoProducto == "0"
               dataFiltrada = response.data.data.map(function (receta) {
                 return _objectSpread(_objectSpread({}, receta), {}, {
                   Detalles: receta.Detalles.filter(function (detalle) {
                     return detalle.TipoProducto === "0";
                   })
                 });
-              }); // 🔵 Segundo: eliminar las recetas que quedaron con Detalles vacíos
+              });
               dataConDetalles = dataFiltrada.filter(function (receta) {
                 return receta.Detalles.length > 0;
               });
@@ -118202,69 +118623,65 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 IdEstancia: _this.atencion.IdEstancia,
                 Detalles: []
               };
-
-              // console.log('itemreceta', item)
-              _context.next = 17;
+              _context.next = 18;
               break;
-            case 13:
-              _context.prev = 13;
-              _context.t0 = _context["catch"](4);
+            case 14:
+              _context.prev = 14;
+              _context.t0 = _context["catch"](5);
               console.error("Error obteniendo las recetas:", ((_error$response = _context.t0.response) === null || _error$response === void 0 ? void 0 : _error$response.data) || _context.t0);
               return _context.abrupt("return");
-            case 17:
-              _context.next = 41;
+            case 18:
+              _context.next = 42;
               break;
-            case 19:
+            case 20:
               if (!(action === 'show')) {
-                _context.next = 40;
+                _context.next = 41;
                 break;
               }
               if (!(!item || !item.IdRecetaGeneral)) {
-                _context.next = 23;
+                _context.next = 24;
                 break;
               }
               console.error("Error: item o IdRecetaGeneral es undefined");
               return _context.abrupt("return");
-            case 23:
-              _context.prev = 23;
-              _context.next = 26;
+            case 24:
+              _context.prev = 24;
+              _context.next = 27;
               return axios.get("/cqx/receta-quirurgico/".concat(item.IdRecetaGeneral));
-            case 26:
+            case 27:
               _response = _context.sent;
               if (!(!_response.data || !_response.data.data)) {
-                _context.next = 30;
+                _context.next = 31;
                 break;
               }
               console.error("Error: La API no devolvió datos válidos.");
               return _context.abrupt("return");
-            case 30:
-              recetaData = _response.data.data; //  console.log("Datos a asignar:", recetaData);
+            case 31:
+              recetaData = _response.data.data;
               _this.form = recetaData;
-
-              // console.log("Form después de la asignación:", this.form);
-              _context.next = 38;
+              _context.next = 39;
               break;
-            case 34:
-              _context.prev = 34;
-              _context.t1 = _context["catch"](23);
+            case 35:
+              _context.prev = 35;
+              _context.t1 = _context["catch"](24);
               console.error("Error obteniendo la receta:", ((_error$response2 = _context.t1.response) === null || _error$response2 === void 0 ? void 0 : _error$response2.data) || _context.t1);
               return _context.abrupt("return");
-            case 38:
-              _context.next = 41;
+            case 39:
+              _context.next = 42;
               break;
-            case 40:
-              item = JSON.parse(JSON.stringify(item));
             case 41:
+              item = JSON.parse(JSON.stringify(item));
+            case 42:
               _this.$emit('click:crud', {
                 action: action,
                 item: item,
                 index: index
               });
-            case 42:
+            case 43:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[4, 13], [23, 34]]);
+        }, _callee, null, [[5, 14], [24, 35]]);
       }))();
     },
     openForm: function openForm() {
@@ -119287,6 +119704,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _context7.next = 14;
                 break;
               }
+              //   const idAtencion = this.form.IdAtencion;
+              // const response = await axios.get(`/cqx/obtenerultimafecha_apertura/${idAtencion}`);
+              // const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
+              // const fechaUltima = response.data.FechaCierre ? moment(response.data.FechaCierre) : null;
+              // const fechaActual = moment();
+              // console.log("response:", response.data);
+              // console.log("Fecha ultima:", fechaUltima ? fechaUltima.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+              // console.log("Fecha actual:", fechaActual ? fechaActual.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+              // console.log("Fecha formulario:", fechaFormulario ? fechaFormulario.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+              // if ((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual)) {
+              //     const { data } = await this.form.submit(method, url);
+              //     this.$toast('success', 'Nota del paciente registrada!');
+              //     this.$emit('submited', { action: this.action, item: data.data, index: this.index });
+              //     this.close();
+              // } else {
+              //     this.$toast('error', 'La fecha y hora apertura debe ser mayor o posterior a la última fecha de cierre registrada y no mayor a la fecha actual.');
+              //     return;
+              // }
+
               _this8.$toast('success', 'Nota de Ingreso Registrada!');
               _this8.$emit('submited', {
                 action: _this8.action,
@@ -132085,7 +132521,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Temp',
         value: 'Temp'
       }, {
-        text: 'Presion',
+        text: 'Presión',
         value: 'Presion'
       }, {
         text: 'Pulso',
@@ -132118,7 +132554,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: 'Ekg'
       }, {
         text: 'T. Respiración',
-        value: 'IdTipoRespiracion'
+        value: 'tiporespiracion'
       },
       //ESPONT, ASIST, CONTR
       // { text: 'PAM', value: 'Pam' },//(PRESIOON SISTOLICA + 2(P.D)/3)
@@ -298684,7 +299120,6 @@ var render = function render() {
       outlined: "",
       type: "datetime-local",
       label: "Anestesia - Inicio",
-      "hide-details": "auto",
       error: _vm.form.errors.has("InicioAnestesia"),
       "error-messages": _vm.form.errors.get("InicioAnestesia")
     },
@@ -298709,11 +299144,10 @@ var render = function render() {
       outlined: "",
       type: "datetime-local",
       label: "Cirugía - Inicio",
+      "hide-details": "auto",
       error: _vm.form.errors.has("InicioCirugia"),
-      "error-messages": _vm.form.errors.get("InicioCirugia")
-    },
-    on: {
-      change: _vm.enableFinCirugia
+      "error-messages": _vm.form.errors.get("InicioCirugia"),
+      disabled: true
     },
     model: {
       value: _vm.form.InicioCirugia,
@@ -298733,11 +299167,10 @@ var render = function render() {
       outlined: "",
       type: "datetime-local",
       label: "Cirugía - Fin",
+      "hide-details": "auto",
       error: _vm.form.errors.has("FinCirugia"),
-      "error-messages": _vm.form.errors.get("FinCirugia")
-    },
-    on: {
-      change: _vm.enableFinAnestesia
+      "error-messages": _vm.form.errors.get("FinCirugia"),
+      disabled: true
     },
     model: {
       value: _vm.form.FinCirugia,
@@ -299060,39 +299493,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "3"
-    }
-  }, [_c("v-select", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      items: _vm.destinosPaciente,
-      label: "Destino del paciente",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdDestinoPaciente"),
-      "error-messages": _vm.form.errors.get("IdDestinoPaciente")
-    },
-    on: {
-      change: function change() {
-        _vm.form.IdServicioDestino = null;
-        _vm.form.OtroDestinoPaciente = null;
-      }
-    },
-    model: {
-      value: _vm.form.IdDestinoPaciente,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdDestinoPaciente", $$v);
-      },
-      expression: "form.IdDestinoPaciente"
-    }
-  }), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "3"
+      sm: "6"
     }
   }, [_c("Estancia", {
     ref: "Estancia",
@@ -299128,215 +299529,6 @@ var render = function render() {
       }
     }
   }, [_vm._v("Eliminar")]) : _vm._e()], 1)], 1)], 1);
-};
-var staticRenderFns = [];
-render._withStripped = true;
-
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=template&id=f07383c8&":
-/*!*******************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/CentroQuirurgico/Resources/assets/js/components/Anestesiologo/EstanciaForm.vue?vue&type=template&id=f07383c8& ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function render() {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("div", [_c("v-btn", {
-    staticClass: "hover-underline",
-    attrs: {
-      icon: "",
-      title: "DERIVACIÓN"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.openForm({
-          action: "create",
-          item: _vm.estanciaActual
-        });
-      }
-    }
-  }, [_c("v-icon", {
-    staticStyle: {
-      color: "blue"
-    },
-    attrs: {
-      size: "40"
-    }
-  }, [_vm._v("mdi-swap-horizontal")])], 1), _vm._v(" "), _c("v-dialog", {
-    attrs: {
-      width: "500",
-      scrollable: "",
-      persistent: "",
-      fullscreen: _vm.$vuetify.breakpoint.xsOnly
-    },
-    model: {
-      value: _vm.dialog,
-      callback: function callback($$v) {
-        _vm.dialog = $$v;
-      },
-      expression: "dialog"
-    }
-  }, [_c("v-card", {
-    attrs: {
-      loading: _vm.loading
-    }
-  }, [_c("v-card-title", [_vm.icon ? _c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n                " + _vm._s(_vm.title) + "\n                "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      icon: ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.closeForm();
-      }
-    }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pt-3"
-  }, [_c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "datetime-local",
-      label: "Fecha de registro",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("FechaRegistro"),
-      "error-messages": _vm.form.errors.get("FechaRegistro"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.FechaRegistro,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "FechaRegistro", $$v);
-      },
-      expression: "form.FechaRegistro"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      label: "Medico Ordena ".concat(_vm.form.IdMedicoEnvia || ""),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdMedicoEnvia"),
-      "error-messages": _vm.form.errors.get("IdMedicoEnvia"),
-      readonly: ""
-    },
-    model: {
-      value: _vm.form.MedicoEnvia,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "MedicoEnvia", $$v);
-      },
-      expression: "form.MedicoEnvia"
-    }
-  }, [!_vm.readonly ? _c("template", {
-    slot: "append"
-  }, [_c("BuscadorMedico", {
-    attrs: {
-      btnText: "",
-      btnIcon: ""
-    },
-    on: {
-      "click:row": _vm.handleBuscadorMedico
-    }
-  })], 1) : _vm._e()], 2)], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-autocomplete", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      items: _vm.serviciosEmergencia,
-      label: "Servicio Recibe ".concat(_vm.form.IdServicio || ""),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdServicio"),
-      "error-messages": _vm.form.errors.get("IdServicio"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.IdServicio,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdServicio", $$v);
-      },
-      expression: "form.IdServicio"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-select", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      items: _vm.evolucionDiagnosticos,
-      label: "Diagnostico",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdDiagnostico"),
-      "error-messages": _vm.form.errors.get("IdDiagnostico"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.IdDiagnostico,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdDiagnostico", $$v);
-      },
-      expression: "form.IdDiagnostico"
-    }
-  })], 1), _vm._v(" "), _vm.form.errors.has("evoluciones") ? _c("v-col", {
-    staticClass: "12 pb-0"
-  }, [_c("ErrorMessage", {
-    attrs: {
-      message: _vm.form.errors.get("evoluciones")
-    }
-  })], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
-    attrs: {
-      color: "primary",
-      loading: _vm.saving
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onSubmit();
-      }
-    }
-  }, [_vm._v("Aceptar")]) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
-    attrs: {
-      color: "success",
-      loading: _vm.saving
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onSubmit();
-      }
-    }
-  }, [_vm._v("Actualizar")]) : _vm._e(), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
-    attrs: {
-      color: "error",
-      loading: _vm.saving
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onSubmit();
-      }
-    }
-  }, [_vm._v("Eliminar")]) : _vm._e()], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -302737,7 +302929,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n                " + _vm._s(_vm.title) + "\n                "), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       dark: "",
       fab: "",
@@ -302875,8 +303067,7 @@ var render = function render() {
       label: "Cirugía - Inicio",
       "hide-details": "auto",
       error: _vm.form.errors.has("InicioCirugia"),
-      "error-messages": _vm.form.errors.get("InicioCirugia"),
-      disabled: true
+      "error-messages": _vm.form.errors.get("InicioCirugia")
     },
     model: {
       value: _vm.form.InicioCirugia,
@@ -302898,8 +303089,7 @@ var render = function render() {
       label: "Cirugía - Fin",
       "hide-details": "auto",
       error: _vm.form.errors.has("FinCirugia"),
-      "error-messages": _vm.form.errors.get("FinCirugia"),
-      disabled: true
+      "error-messages": _vm.form.errors.get("FinCirugia")
     },
     model: {
       value: _vm.form.FinCirugia,
@@ -302908,7 +303098,24 @@ var render = function render() {
       },
       expression: "form.FinCirugia"
     }
-  })], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
+  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row", {
+    staticClass: "mt-4",
+    attrs: {
+      justify: "end"
+    }
+  }, [_c("div", {
+    staticClass: "d-flex justify-end"
+  }, [_c("v-btn", {
+    staticClass: "flash",
+    attrs: {
+      color: "primary"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.addRegSanitario("fechas");
+      }
+    }
+  }, [_vm._v("Guardar")])], 1)])], 1)], 1), _vm._v(" "), _c("v-tab-item", [_c("v-card-text", [_c("v-row", {
     attrs: {
       dense: ""
     }
@@ -303062,7 +303269,7 @@ var render = function render() {
     staticClass: "header-box header-azul d-flex py-2"
   }, [_c("span", {
     staticClass: "font-weight-bold mr-3"
-  }, [_vm._v("HALLAZGOS\n                                                                QUIRÚRGICOS")])]), _vm._v(" "), _c("v-sheet", {
+  }, [_vm._v("HALLAZGOS\n                                                                    QUIRÚRGICOS")])]), _vm._v(" "), _c("v-sheet", {
     staticClass: "header-box"
   }, [_c("span", {
     staticClass: "header-text"
@@ -303093,7 +303300,7 @@ var render = function render() {
     staticClass: "header-box header-azul d-flex py-2"
   }, [_c("span", {
     staticClass: "font-weight-bold mr-3"
-  }, [_vm._v("TÉCNICA\n                                                                QUIRÚRGICA")])]), _vm._v(" "), _c("v-sheet", {
+  }, [_vm._v("TÉCNICA\n                                                                    QUIRÚRGICA")])]), _vm._v(" "), _c("v-sheet", {
     staticClass: "header-box"
   }, [_c("span", {
     staticClass: "header-text"
@@ -303121,7 +303328,7 @@ var render = function render() {
     }
   }, [_c("span", {
     staticClass: "header-box header-azul d-flex py-2"
-  }, [_vm._v("RECUENTO\n                                                            DE\n                                                            GASAS")]), _vm._v(" "), _c("thead", [_c("tr", {
+  }, [_vm._v("RECUENTO\n                                                                DE\n                                                                GASAS")]), _vm._v(" "), _c("thead", [_c("tr", {
     staticStyle: {
       "background-color": "#124a71",
       color: "white"
@@ -303130,7 +303337,7 @@ var render = function render() {
     staticClass: "header-box pa-2"
   }, [_vm._v("Estado")]), _vm._v(" "), _c("th", {
     staticClass: "header-box pa-2"
-  }, [_vm._v("Observaciones\n                                                                ")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("td", {
+  }, [_vm._v("Observaciones\n                                                                    ")])])]), _vm._v(" "), _c("tbody", [_c("tr", [_c("td", {
     staticStyle: {
       width: "30%"
     }
@@ -303438,6 +303645,343 @@ var render = function render() {
       }
     }], null, true)
   })], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=template&id=566b6d4a&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaForm.vue?vue&type=template&id=566b6d4a& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-dialog", {
+    attrs: {
+      width: "500",
+      scrollable: "",
+      persistent: "",
+      fullscreen: _vm.$vuetify.breakpoint.xsOnly
+    },
+    model: {
+      value: _vm.dialog,
+      callback: function callback($$v) {
+        _vm.dialog = $$v;
+      },
+      expression: "dialog"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      loading: _vm.loading
+    }
+  }, [_c("v-card-title", [_vm.icon ? _c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      icon: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.closeForm();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3"
+  }, [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "datetime-local",
+      label: "Fecha de registro",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("FechaRegistro"),
+      "error-messages": _vm.form.errors.get("FechaRegistro"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.FechaRegistro,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "FechaRegistro", $$v);
+      },
+      expression: "form.FechaRegistro"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "Medico Ordena ".concat(_vm.form.IdMedicoEnvia || ""),
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdMedicoEnvia"),
+      "error-messages": _vm.form.errors.get("IdMedicoEnvia"),
+      readonly: ""
+    },
+    model: {
+      value: _vm.form.MedicoEnvia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "MedicoEnvia", $$v);
+      },
+      expression: "form.MedicoEnvia"
+    }
+  }, [!_vm.readonly ? _c("template", {
+    slot: "append"
+  }, [_c("BuscadorMedico", {
+    attrs: {
+      btnText: "",
+      btnIcon: ""
+    },
+    on: {
+      "click:row": _vm.handleBuscadorMedico
+    }
+  })], 1) : _vm._e()], 2)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      items: _vm.serviciosEmergencia,
+      label: "Servicio Recibe ".concat(_vm.form.IdServicio || ""),
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdServicio"),
+      "error-messages": _vm.form.errors.get("IdServicio"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.IdServicio,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdServicio", $$v);
+      },
+      expression: "form.IdServicio"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      items: _vm.evolucionDiagnosticos,
+      label: "Diagnostico",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdDiagnostico"),
+      "error-messages": _vm.form.errors.get("IdDiagnostico"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.IdDiagnostico,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdDiagnostico", $$v);
+      },
+      expression: "form.IdDiagnostico"
+    }
+  })], 1), _vm._v(" "), _vm.form.errors.has("evoluciones") ? _c("v-col", {
+    staticClass: "12 pb-0"
+  }, [_c("ErrorMessage", {
+    attrs: {
+      message: _vm.form.errors.get("evoluciones")
+    }
+  })], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+    attrs: {
+      color: "primary",
+      loading: _vm.saving
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_vm._v("Aceptar")]) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
+    attrs: {
+      color: "success",
+      loading: _vm.saving
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_vm._v("Actualizar")]) : _vm._e(), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
+    attrs: {
+      color: "error",
+      loading: _vm.saving
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_vm._v("Eliminar")]) : _vm._e()], 1)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=template&id=eb36d7b8&":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/EstanciaList.vue?vue&type=template&id=eb36d7b8& ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2"
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm._showBtnCreate ? _c("v-btn", {
+    attrs: {
+      color: "primary",
+      small: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.clickCrud();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-plus")]), _vm._v("\n            Nuevo\n        ")], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pa-0"
+  }, [_c("v-data-table", {
+    attrs: {
+      dense: "",
+      headers: _vm.headers,
+      items: _vm.items,
+      "disable-sort": "",
+      "disable-filtering": "",
+      "disable-pagination": "",
+      "hide-default-footer": "",
+      loading: _vm.loading
+    },
+    scopedSlots: _vm._u([{
+      key: "item.FechaRegistro",
+      fn: function fn(_ref) {
+        var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(item.FechaRegistro ? _vm.$moment(item.FechaRegistro).format("DD/MM/YYYY HH:mm") : "") + "\n            ")];
+      }
+    }, {
+      key: "item.Cama",
+      fn: function fn(_ref2) {
+        var _item$Cama;
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s((_item$Cama = item.Cama) === null || _item$Cama === void 0 ? void 0 : _item$Cama.Codigo) + "\n            ")];
+      }
+    }, {
+      key: "item.Recibido",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [item.Recibido ? _c("v-icon", {
+          attrs: {
+            small: "",
+            color: "green",
+            title: item.FechaHoraOcupacion ? _vm.$moment(item.FechaHoraOcupacion).format("DD/MM/YYYY HH:mm") : null
+          }
+        }, [_vm._v("mdi-check-bold")]) : _c("v-icon", {
+          attrs: {
+            small: "",
+            color: "red"
+          }
+        }, [_vm._v("mdi-close")])];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref4) {
+        var item = _ref4.item,
+          index = _ref4.index;
+        return [item.Secuencia != 1 && index == 0 && item.Recibido == false ? _c("v-btn", {
+          attrs: {
+            icon: "",
+            small: "",
+            title: "Eliminar | Cancelar",
+            color: "error"
+          },
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("delete", item);
+            }
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            small: ""
+          }
+        }, [_vm._v("mdi-delete")])], 1) : _vm._e()];
+      }
+    }], null, true)
+  })], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=template&id=ec1c5df8&":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/CentroQuirurgico/Resources/assets/js/components/Estancia/Index.vue?vue&type=template&id=ec1c5df8& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", [_c("ResourceList", {
+    ref: "resourceList",
+    on: {
+      "click:crud": function clickCrud($event) {
+        return _vm.$refs.resourceForm.openForm($event);
+      }
+    }
+  }), _vm._v(" "), _c("ResourceForm", {
+    ref: "resourceForm",
+    on: {
+      submited: function submited($event) {
+        return _vm.$refs.resourceList.updateItem($event);
+      }
+    }
+  })], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -304780,7 +305324,7 @@ var render = function render() {
       "hide-default-footer": ""
     },
     scopedSlots: _vm._u([{
-      key: "item.Observaciones",
+      key: "item.ObservacionesMedicamentos",
       fn: function fn(_ref) {
         var item = _ref.item,
           index = _ref.index;
@@ -304788,24 +305332,24 @@ var render = function render() {
           directives: [{
             name: "model",
             rawName: "v-model",
-            value: item.Observaciones,
-            expression: "item.Observaciones"
+            value: item.ObservacionesMedicamentos,
+            expression: "item.ObservacionesMedicamentos"
           }],
           "class": {
             "input-cell": true,
-            "input-invalid": _vm.form.errors.has("".concat(_vm.formKey, ".").concat(index, ".Observaciones"))
+            "input-invalid": _vm.form.errors.has("".concat(_vm.formKey, ".").concat(index, ".ObservacionesMedicamentos"))
           },
           attrs: {
             type: "text",
             readonly: _vm.readonly
           },
           domProps: {
-            value: item.Observaciones
+            value: item.ObservacionesMedicamentos
           },
           on: {
             input: function input($event) {
               if ($event.target.composing) return;
-              _vm.$set(item, "Observaciones", $event.target.value);
+              _vm.$set(item, "ObservacionesMedicamentos", $event.target.value);
             }
           }
         })];
@@ -304984,6 +305528,8 @@ var render = function render() {
   return _c("div", [_c("ResourceList", {
     ref: "ResourceList",
     attrs: {
+      items: _vm.items,
+      loading: _vm.loading,
       readonly: _vm.readonly,
       atencion: _vm.atencion,
       diagnosticos: _vm.diagnosticos,
@@ -304991,8 +305537,7 @@ var render = function render() {
       IdMedico: _vm.IdMedico,
       SecuenciaEstancia: _vm.SecuenciaEstancia,
       IdEvolucion: _vm.IdEvolucion,
-      items: _vm.items,
-      loading: _vm.loading
+      isMinimizado: _vm.isMinimizado
     },
     on: {
       "click:crud": function clickCrud($event) {
@@ -305002,6 +305547,7 @@ var render = function render() {
   }), _vm._v(" "), _c("ResourceForm", {
     ref: "ResourceForm",
     attrs: {
+      isMinimizado: _vm.isMinimizado,
       atencion: _vm.atencion,
       diagnosticos: _vm.diagnosticos,
       IdFarmacia: _vm.IdFarmacia,
@@ -305009,6 +305555,9 @@ var render = function render() {
       IdServicio: _vm.IdServicio
     },
     on: {
+      "update:isMinimizado": function updateIsMinimizado(val) {
+        return _vm.isMinimizado = val;
+      },
       submited: function submited($event) {
         return _vm.$refs.ResourceList.updateItem($event);
       },
@@ -305060,11 +305609,35 @@ var render = function render() {
     attrs: {
       loading: _vm.loading
     }
-  }, [_c("v-card-title", [_vm.icon ? _c("v-icon", {
+  }, [_c("v-card-title", [_c("div", {
+    staticClass: "d-flex align-center"
+  }, [_vm.icon ? _c("v-icon", {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v(" "), _c("span", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("div", {
+    staticClass: "ml-4"
+  }, [_c("BuscadorRecetaFarm", {
+    on: {
+      "receta-seleccionada": _vm.handleBuscar
+    }
+  })], 1), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+    staticClass: "elevation-2",
+    staticStyle: {
+      "border-radius": "50%",
+      border: "2px solid #1976D2",
+      "background-color": "white",
+      color: "black"
+    },
+    attrs: {
+      icon: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.minimizarModal();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-minus")])], 1) : _vm._e(), _vm._v(" "), _vm.action == "show" ? _c("v-btn", {
     attrs: {
       icon: ""
     },
@@ -305073,29 +305646,37 @@ var render = function render() {
         return _vm.closeForm();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
-  }, [_vm.action == "create" ? _c("v-template", [_c("v-row", {
+  }, [_vm.action == "create" ? [_c("v-row", {
     staticClass: "ma-0"
   }, [_c("v-col", {
     attrs: {
       cols: "12"
     }
-  }, [_c("div", {
-    staticClass: "d-flex justify-end"
+  }, [_c("table", {
+    staticClass: "table table-bordered table-sm",
+    staticStyle: {
+      "margin-bottom": "0px"
+    }
+  }, [_c("thead", [_c("tr", [_c("td", {
+    staticClass: "text-right pr-4",
+    attrs: {
+      colspan: 2 + _vm.dosisColumns.length + 1
+    }
   }, [_vm.horasDosis[0] ? _c("v-chip", {
     staticClass: "ml-3",
     attrs: {
       color: "orange",
       "text-color": "white"
     }
-  }, [_vm._v("\n                                Hora Inicio: " + _vm._s(_vm.horasDosis[0]) + "\n                            ")]) : _vm._e(), _vm._v(" "), _vm.horaFin ? _c("v-chip", {
+  }, [_vm._v("\n                                            Hora Inicio: " + _vm._s(_vm.horasDosis[0]) + "\n                                        ")]) : _vm._e(), _vm._v(" "), _vm.horaFin ? _c("v-chip", {
     staticClass: "ml-3",
     attrs: {
       color: "red",
       "text-color": "white"
     }
-  }, [_vm._v("\n                                Hora Fin: " + _vm._s(_vm.horaFin) + "\n                            ")]) : _vm._e(), _vm._v(" "), !_vm.modoEdicion ? _c("v-btn", {
+  }, [_vm._v("\n                                            Hora Fin: " + _vm._s(_vm.horaFin) + "\n                                        ")]) : _vm._e(), _vm._v(" "), !_vm.modoEdicion ? _c("v-btn", {
     staticClass: "ml-3",
     attrs: {
       small: "",
@@ -305105,7 +305686,7 @@ var render = function render() {
     on: {
       click: _vm.inicializar
     }
-  }, [_c("v-icon", [_vm._v("mdi-play")]), _vm._v("Inicializar\n                            ")], 1) : _vm._e(), _vm._v(" "), _vm.modoEdicion ? _c("v-btn", {
+  }, [_c("v-icon", [_vm._v("mdi-play")]), _vm._v("Inicializar\n                                        ")], 1) : _vm._e(), _vm._v(" "), _vm.modoEdicion ? _c("v-btn", {
     staticClass: "ml-3",
     attrs: {
       small: "",
@@ -305115,25 +305696,7 @@ var render = function render() {
     on: {
       click: _vm.finalizar
     }
-  }, [_c("v-icon", [_vm._v("mdi-stop")]), _vm._v("Finalizar\n                            ")], 1) : _vm._e()], 1), _vm._v(" "), _c("div", {
-    staticClass: "d-flex justify-end"
-  }, [_vm.modoEdicion ? _c("v-btn", {
-    staticClass: "ml-3",
-    attrs: {
-      small: "",
-      color: "success",
-      icon: "",
-      title: "Agregar columna de Dosis"
-    },
-    on: {
-      click: _vm.agregarColumnaDosis
-    }
-  }, [_c("v-icon", [_vm._v("mdi-plus")])], 1) : _vm._e()], 1), _vm._v(" "), _c("table", {
-    staticClass: "table table-bordered table-sm",
-    staticStyle: {
-      "margin-bottom": "0px"
-    }
-  }, [_c("thead", [_c("tr", {
+  }, [_c("v-icon", [_vm._v("mdi-stop")]), _vm._v("Finalizar\n                                        ")], 1) : _vm._e()], 1)]), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("th", [_vm._v("MEDICAMENTOS")]), _vm._v(" "), _c("th", {
     attrs: {
@@ -305142,7 +305705,7 @@ var render = function render() {
   }, [_vm._v("VIA")]), _vm._v(" "), _vm._l(_vm.dosisColumns, function (col, index) {
     return _c("th", {
       key: "dosis-header-" + index
-    }, [_vm._v("\n                                        DOSIS " + _vm._s(index + 1) + "\n                                        "), index === _vm.dosisColumns.length - 1 && _vm.dosisColumns.length > 1 ? _c("button", {
+    }, [_vm._v("\n                                        DOSIS " + _vm._s(index + 1) + "\n\n                                        "), _vm._v(" "), index === _vm.dosisColumns.length - 1 && _vm.dosisColumns.length > 1 ? _c("button", {
       staticStyle: {
         "margin-left": "5px",
         cursor: "pointer",
@@ -305153,7 +305716,18 @@ var render = function render() {
       on: {
         click: _vm.eliminarUltimaColumnaDosis
       }
-    }, [_vm._v("\n                                            🗑️\n                                        ")]) : _vm._e()]);
+    }, [_vm._v("\n                                            🗑️\n                                        ")]) : _vm._e(), _vm._v(" "), index === _vm.dosisColumns.length - 1 && _vm.modoEdicion ? _c("v-btn", {
+      staticClass: "ml-1",
+      attrs: {
+        small: "",
+        icon: "",
+        color: "success",
+        title: "Agregar columna de Dosis"
+      },
+      on: {
+        click: _vm.agregarColumnaDosis
+      }
+    }, [_c("v-icon", [_vm._v("mdi-plus")])], 1) : _vm._e()], 1);
   }), _vm._v(" "), _c("th")], 2)]), _vm._v(" "), _vm._l(_vm.form.Detalles, function (receta, recetaIndex) {
     return _c("tbody", {
       key: "receta-" + recetaIndex
@@ -305162,9 +305736,10 @@ var render = function render() {
     }, [_c("td", {
       staticClass: "text-center",
       attrs: {
-        colspan: "7"
+        colspan: 2 + _vm.dosisColumns.length + 1
       }
-    }, [_c("strong", [_vm._v("Receta ID: " + _vm._s(receta.IdReceta))]), _vm._v(" - Atención: " + _vm._s(receta.IdAtencion) + "\n\n                                    ")]), _vm._v(" "), !_vm.readonly ? _c("v-btn", {
+    }, [_c("strong", [_vm._v("Receta ID: " + _vm._s(receta.IdReceta))]), _vm._v(" - Atención: " + _vm._s(receta.IdAtencion) + "\n\n                                        "), !_vm.readonly ? _c("v-btn", {
+      staticClass: "ml-2",
       attrs: {
         icon: "",
         small: ""
@@ -305178,7 +305753,7 @@ var render = function render() {
       attrs: {
         small: ""
       }
-    }, [_vm._v("mdi-delete")])], 1) : _vm._e()], 1), _vm._v(" "), _vm._l(receta.Detalles, function (item, index) {
+    }, [_vm._v("mdi-delete")])], 1) : _vm._e()], 1)]), _vm._v(" "), _vm._l(receta.Detalles, function (item, index) {
       return _c("tr", {
         key: "med-".concat(recetaIndex, "-").concat(index)
       }, [_c("td", [_vm._v(_vm._s(item.Nombre))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(item.Via))]), _vm._v(" "), _vm._l(_vm.dosisColumns, function (col, i) {
@@ -305211,7 +305786,7 @@ var render = function render() {
           cursor: "pointer"
         },
         attrs: {
-          color: item.finalizado ? "grey" : "red"
+          color: item.finalizado ? "grey" : "green"
         },
         on: {
           click: function click($event) {
@@ -305228,14 +305803,37 @@ var render = function render() {
     }, [_c("strong", [_vm._v("Horas")])]), _vm._v(" "), _vm._l(_vm.dosisColumns, function (col, index) {
       return _c("td", {
         key: "hora-" + recetaIndex + "-" + index
-      }, [_vm._v("\n                                        " + _vm._s(_vm.horasDosis[col] || "--:--") + "\n                                    ")]);
+      }, [_c("input", {
+        directives: [{
+          name: "model",
+          rawName: "v-model",
+          value: _vm.horasDosis[col],
+          expression: "horasDosis[col]"
+        }],
+        staticClass: "form-control",
+        staticStyle: {
+          width: "100px"
+        },
+        attrs: {
+          type: "time"
+        },
+        domProps: {
+          value: _vm.horasDosis[col]
+        },
+        on: {
+          input: function input($event) {
+            if ($event.target.composing) return;
+            _vm.$set(_vm.horasDosis, col, $event.target.value);
+          }
+        }
+      })]);
     }), _vm._v(" "), _c("td")], 2)], 2);
   })], 2), _vm._v(" "), _c("error-message", {
     staticClass: "ml-3",
     attrs: {
       message: _vm.form.errors.get("Detalles")
     }
-  })], 1)], 1)], 1) : _c("v-template", [_c("v-row", {
+  })], 1)], 1)] : [_c("v-row", {
     staticClass: "ma-0"
   }, [_vm.recetaData ? _c("v-col", {
     attrs: {
@@ -305264,9 +305862,9 @@ var render = function render() {
     }, [_c("td", {
       staticClass: "text-center",
       attrs: {
-        colspan: "7"
+        colspan: 2 + (detalle.DetalleCabMed.length && detalle.DetalleCabMed[0].DetalleDosis ? detalle.DetalleCabMed[0].DetalleDosis.length : 0)
       }
-    }, [_c("strong", [_vm._v("Receta ID:" + _vm._s(detalle.IdReceta))]), _vm._v(" - Atención: " + _vm._s(detalle.IdReceta) + " - ID" + _vm._s(detalle.IdRecetaGeneral) + "\n                                    ")])]), _vm._v(" "), _vm._l(detalle.DetalleCabMed, function (cabMed) {
+    }, [_c("strong", [_vm._v("Receta ID: " + _vm._s(detalle.IdReceta))]), _vm._v(" - Atención: " + _vm._s(detalle.IdReceta) + "\n                                    ")])]), _vm._v(" "), _vm._l(detalle.DetalleCabMed, function (cabMed) {
       return _c("tr", {
         key: cabMed.id
       }, [_c("td", [_vm._v(_vm._s(cabMed.NombreMed))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(cabMed.Via))]), _vm._v(" "), _vm._l(cabMed.DetalleDosis, function (dosis, index) {
@@ -305283,9 +305881,9 @@ var render = function render() {
     }, [_c("strong", [_vm._v("Horas")])]), _vm._v(" "), _vm._l(detalle.DetalleCabMed[0].DetalleDosis, function (dosis, index) {
       return _c("td", {
         key: "hora-" + index
-      }, [_vm._v("\n                                        " + _vm._s(dosis.HoraRegistro.slice(0, 8)) + "\n                                    ")]);
+      }, [_vm._v("\n                                        " + _vm._s(dosis.HoraRegistro ? dosis.HoraRegistro.slice(0, 8) : "") + "\n                                    ")]);
     })], 2) : _vm._e()], 2);
-  })], 2)]) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+  })], 2)]) : _vm._e()], 1)]], 2), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     attrs: {
       color: "primary",
       loading: _vm.saving,
@@ -305365,7 +305963,7 @@ var render = function render() {
       small: "",
       left: ""
     }
-  }, [_vm._v("mdi-plus")]), _vm._v(" Nuevo\n        ")], 1)], 1), _vm._v(" "), _c("v-card-text", {
+  }, [_vm._v("mdi-plus")]), _vm._v("\n            " + _vm._s(_vm.isMinimizado ? "Monitoreo en proceso" : "Nuevo") + "\n        ")], 1)], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
   }, [_c("v-data-table", {
     staticClass: "custom-table",

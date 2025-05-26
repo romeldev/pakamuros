@@ -27,7 +27,9 @@ class ReporteCirujano extends ModelBase
         'TieneMuestraQuirurgica',
         'Observaciones',
         'FechaApertura',
-        'Estado'
+        'Estado',
+        'InicioCirugia',
+        'FinCirugia',
     ];
 
     protected $casts = [
@@ -36,6 +38,8 @@ class ReporteCirujano extends ModelBase
         'TieneMuestraQuirurgica' => 'integer',
         'Estado' => 'integer',
         'FechaApertura' => 'datetime',
+         'InicioCirugia' => 'datetime',
+        'FinCirugia' => 'datetime',
 
     ];
 
@@ -172,6 +176,8 @@ class ReporteCirujano extends ModelBase
         $this->RecuentoGasasObservacion = $request->RecuentoGasasObservacion;
         $this->TieneMuestraQuirurgica = $request->TieneMuestraQuirurgica;
         $this->Observaciones = $request->Observaciones;
+        $this->InicioCirugia = $request->InicioCirugia;
+        $this->FinCirugia = $request->FinCirugia;
         $this->FechaApertura= now();
         $this->Estado = 0;
         $this->save();
