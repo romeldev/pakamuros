@@ -232,6 +232,8 @@ class AdmisionRequest extends FormRequest
                 // validar que la hora de inicio y fin no se crucen
                 if( !$this->validarHoraInicioFin($validator) ) return;
 
+                if( !$this->validaCruceProgramacionMedico($validator)) return; 
+
                 // Validar precio para el producto de admision
                 $producto = CatalogoServicio::find($this->IdProductoCita);
                 $tipoFinanciamiento = ModelsTipoFinanciamiento::find($this->IdTipoFinanciamiento);
@@ -375,6 +377,30 @@ class AdmisionRequest extends FormRequest
             return false;
         }
         return true;
+    }
+
+    public function validaCruceProgramacionMedico($validator){
+        $fechaFormateada = date('Y-m-d', strtotime($this->FechaIngreso)); 
+        $horaInicio= Carbon::parse($this->HoraInicio);
+        $horaFin= Carbon::parse($this->HoraFin);
+        
+        $programacionMedico = ProgramacionMedica::whereDate("Fecha", $fechaFormateada)
+              ->where('IdMedico', $this->IdMedicoIngreso)
+              ->get();
+
+        $programacion = $programacionMedico->first(function($prog) use($horaInicio,$horaFin){
+            $progInicio    = Carbon::parse($prog->HoraInicio);
+            $progFin       = Carbon::parse($prog->HoraFin);
+            return $horaInicio->between($progInicio, $progFin->addMinutes(-1)) || $horaFin->between($progInicio->addMinutes(1), $progFin)
+                    || $progInicio->between($horaInicio, $horaFin->addMinutes(-1)) || $progFin->between($horaInicio->addMinutes(1), $horaFin);
+        });
+        
+        if($programacion){
+            $message = "El Profesional tiene programación con ({$programacion->Servicio->Nombre}) en este horario";
+            $validator->errors()->add('FechaIngreso', $message);
+            return false;
+        }
+        return true;    
     }
 
     public function validarCuentaVinculadaYOrden($validator)
