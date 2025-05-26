@@ -46,8 +46,8 @@ trait HisBuilder
         $this->IdEstablecimiento = $this->Establecimiento->IdEstablecimiento;
         $this->Fgdiag = null;
         $this->Componente = null;
-        $this->FechaUltimaRegla = null;
-        $this->IdCondicionGestante = null;
+        $this->FechaUltimaRegla = $this->Atencion->FechaUltimaMenstruacion;
+        $this->IdCondicionGestante = $this->Atencion->idCondicionMaterna == 0 ? null : $this->Atencion->idCondicionMaterna;
         $this->IdPais = $this->Atencion->Paciente->IdPaisDomicilio;
         $this->IdEstablecimientoPaciente = $this->Establecimiento->IdEstablecimiento;
         $this->IdFlag = null;

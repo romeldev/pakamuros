@@ -17,6 +17,9 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Illuminate\Support\Facades\Validator;
+use Modules\His\Http\Requests\HisAllRequest;
+use Modules\His\Http\Requests\HisArrayRequest;
 use Modules\His\Http\Requests\HisDestroyRequest;
 use Modules\His\Http\Requests\HisRequest;
 use Modules\His\Http\Resources\ActividadResource;
@@ -115,16 +118,16 @@ class HisController extends Controller
     }
 
 
-    public function registrar(Request $request){
+    public function registrar(HisAllRequest $request){
 
         $data = $request->all();
         DB::beginTransaction();
         try{
-            if (!$this->validaAcceso($request[0]['IdMedicoIngreso'])) {
+            if (!$this->validaAcceso($data['registros'][0]['IdMedico'])) {
                 return ['message' => false];
             }
-            foreach ($data as $data) {
-                (new HisAtencion())->saveHis($data, true);
+            foreach ($data['registros'] as $data) {
+                (new HisAtencion())->saveHis((object)$data);
             }
             DB::commit();
             return ['message' => True];
