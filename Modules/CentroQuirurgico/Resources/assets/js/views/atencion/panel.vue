@@ -79,6 +79,7 @@
 </template>
 
 <script>
+
 import { mapState } from 'vuex'
 //import Historial from '../../../../../../ConsultaExterna/Resources/assets/js/components/Consulta/Historial.vue';
 //import SignoVital from '../../components/ReporteAnestesiologo/SignoVitalForm.vue'
