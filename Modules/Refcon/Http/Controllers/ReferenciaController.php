@@ -39,8 +39,8 @@ class ReferenciaController extends Controller
             });
         })
         ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use ($request){
-            $query->whereHas('Paciente', function($query) use ($request){
-                $query->where('NroHistoria', $request->BuscarTexto);
+            $query->whereHas('SolicitudPaciente', function($query) use ($request){
+                $query->where('NroDocumento', $request->BuscarTexto);
             });
         })
         ->when(trim($request->IdEstado)!=='', function($query) use ($request){
