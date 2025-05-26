@@ -1,14 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Grafica SV</title>
-
-    {{-- importar grafica-sv.css --}}
-    {{-- <link rel="stylesheet" href="{{ asset('build/css/grafica-sv.css') }}"> --}}
     {!! cssInline('build/css/grafica-cq.css') !!}
 </head>
 
@@ -17,7 +13,6 @@
     @php
         $logoHospital = logoHospital('base64');
         $logoRegion = logoRegion('base64');
-
         $wCell = 30;
         $hCell = 20;
         $hCell2 = 28;
@@ -31,27 +26,7 @@
 
         $pesosTallas = array_values($datos['PesosTallas']);
         $egresos24 = array_values($datos['Egresos24']);
-
-        // $data = collect($datos['SignosVitales']);
-        // $fechaInicio = $datos['FechaInicio'];
-        // foreach (range(0,6) as $value) { // para los 7 dias por hoja
-        //     $fechaActual = $fechaInicio->copy()->addDays($value)->format('Y-m-d');
-        //     $dataByFecha = $data[$fechaActual] ?? [];
-        //     foreach (range(0,2) as $turno) {
-        //         $registro = collect($dataByFecha)->filter(function ($item) use ( $turno) { // mostrar la primera toma por turno
-        //                     return  $item["NumeroTurno"] == $turno;
-        //                 })->sortBy("NumeroTurno")->first();
-        //         if($registro)
-        //             $sato[]= ['Sato2' => $registro['Sato2']];
-        //         else $sato[] = ['Sato2' => ''];
-        //     }
-        // }
-
-        //dd($datasets);
-
     @endphp
-
-
     @php
         echo "
             <style>
@@ -114,7 +89,6 @@
     @endphp
 
     <div class="container">
-
         {{-- <svg class="svg-sv"> --}}
         <svg class="svg-sv" style="width: 100%">
             @foreach ($datasets as $dataset)
@@ -125,8 +99,6 @@
                         'y' => $dataset['center'][1],
                     ])
                 @endif
-
-
                 @if (count($dataset['data']))
                     @if ($dataset['type'] == 'lineas')
                         @include('centroquirurgico::reports.grafica-sv.polyline', [
@@ -145,7 +117,6 @@
                     @endif
                 @endif
             @endforeach
-
             {{-- @include('enfermeria::reports.grafica-sv.linea-control') --}}
             <line x1="255" y1="485" x2="905" y2="485"
                 style="stroke:rgb(187, 0, 0);stroke-width:3"></line>
@@ -187,7 +158,6 @@
                     <td class="td-cell td-size"></td>
                     <td class="td-cell td-size"></td>
                 </tr>
-
                 <!-- CABECERA -->
                 <tr>
                     <td class="cell nb" colspan="3">
@@ -206,7 +176,6 @@
                                     <span>SI</span>
                                     <div class="cuadrado"></div>
                                 </label>
-
                                 <label>
                                     <span>NO</span>
                                     <div class="cuadrado"></div>
@@ -220,9 +189,6 @@
                         </div>
                     </td>
                 </tr>
-
-
-
                 @php
                     $fechaInicio = $datos['FechaInicio'];
                     // $edad = $fechaInicio->diffInYears($atencion->Paciente->FechaNacimiento);
@@ -246,7 +212,6 @@
                     <td class="cell" colspan="3">{{ $atencion->Paciente->Sexo->Descripcion }}</td>
                     <td class="cell" colspan="6">{{ $atencion->Paciente->NumeroHistoria }}</td>
                 </tr>
-
                 <!-- break -->
                 <tr>
                     <td colspan="30" class="cell-break"></td>
@@ -269,19 +234,11 @@
                     <td class="cell" colspan="6">{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
                     <td class="cell" colspan="6">{{ $filiacion->CodigoAsegurado }}</td>
                 </tr>
-
-
-
                 <tr>
                     <td colspan="30" class="cell-break"></td>
                 </tr>
-
-
                 <tr>
                     <td class="cell" colspan="9">FECHA</td>
-                    {{-- @foreach ($datos['fecha'] as $fecha)
-                        <td class="cell text-center" style="font-size: 8px" colspan="1">{{ $fecha }}</td>
-                    @endforeach --}}
                     @php
                         $totalCeldas = 21;
                         $fechas = $datos['fecha'] ?? [];
@@ -294,14 +251,6 @@
                         </td>
                     @endfor
                 </tr>
-                {{-- <tr>
-                    <td class="cell" colspan="3">PA</td>
-                    <td class="cell" colspan="3">TEMP</td>
-                    <td class="cell" colspan="3">FC</td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class="cell text-center" style="font-size: 8px" colspan="1">{{ $hora }}</td>
-                    @endforeach
-                </tr> --}}
                 <tr>
                     <td class="cell" colspan="3">PA</td>
                     <td class="cell" colspan="3">TEMP</td>
@@ -311,15 +260,12 @@
                         $totalCeldas = 21; // Nuevo tope de celdas
                         $horas = $datos['Intervalos'] ?? [];
                     @endphp
-
                     @for ($i = 0; $i < $totalCeldas; $i++)
                         <td class="cell text-center" style="font-size: 8px" colspan="1">
                             {{ $horas[$i] ?? '' }}
                         </td>
                     @endfor
                 </tr>
-
-
                 <tr class="nb bl">
                     <td class="nb" rowspan="2">300</td>
                     <td class="nb"></td>
@@ -330,22 +276,15 @@
                     <td class="nb"></td>
                     <td class="nb"></td>
                     <td class="nb"></td>
-                    {{-- @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach --}}
                     @php
                         $totalCeldas = 21;
                         $intervalos = $datos['Intervalos'] ?? [];
                     @endphp
-
                     @for ($i = 0; $i < $totalCeldas; $i++)
                         <td class=" "></td>
                     @endfor
                 </tr>
-                <!-- 2 -->
                 <tr class="nb bl">
-                    {{-- <td></td> --}}
-                    {{-- <td></td> --}}
                     <td class="nb bt br"></td>
                     <td class="nb"></td>
                     <td class="nb bt br"></td>
