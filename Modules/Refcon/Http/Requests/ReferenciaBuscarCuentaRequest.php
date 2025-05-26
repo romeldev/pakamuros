@@ -43,9 +43,9 @@ class ReferenciaBuscarCuentaRequest extends FormRequest
                 }*/
 
                 // Validar que la cuenta no tenga una referencia
-                /*if($this->atencion->Referencia->IdSolicitud) {
+                if($this->atencion->Referencia->IdSolicitud) {
                     $validator->errors()->add('NroCuenta', 'La atención ya fue registrada.');
-                }*/
+                }
             });
         }
     }
