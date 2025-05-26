@@ -152,7 +152,7 @@
         </svg>
 
         {{-- <div class="" style="overflow-x: auto"> --}}
-            <div class="" >
+        <div class="">
             <table class="table ">
                 <!-- size -->
                 <tr class="tr-cell">
@@ -193,7 +193,7 @@
                     <td class="cell nb" colspan="3">
                         <img src="{{ $logoHospital }}" alt="hospital" width="100%">
                     </td>
-                    <td class="cell nb title" colspan="15">HOJA GRÁFICA DE ANESTESIA   <br>DE ENFERMERIA</td>
+                    <td class="cell nb title" colspan="15">HOJA GRÁFICA DE ANESTESIOLOGÍA
                     <td class="cell nb br" colspan="3" style="padding:1px">
                         <img src="{{ $logoRegion }}" alt="region" width="100%">
                     </td>
@@ -279,20 +279,47 @@
 
                 <tr>
                     <td class="cell" colspan="9">FECHA</td>
-                    @foreach ($datos['fecha'] as $fecha)
+                    {{-- @foreach ($datos['fecha'] as $fecha)
                         <td class="cell text-center" style="font-size: 8px" colspan="1">{{ $fecha }}</td>
-                    @endforeach
+                    @endforeach --}}
+                    @php
+                        $totalCeldas = 21;
+                        $fechas = $datos['fecha'] ?? [];
+                        $cantidadFechas = count($fechas);
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class="cell text-center" style="font-size: 8px" colspan="1">
+                            {{ $fechas[$i] ?? '' }}
+                        </td>
+                    @endfor
                 </tr>
-                <!-- SIGNOS -->
-                <tr>
+                {{-- <tr>
                     <td class="cell" colspan="3">PA</td>
                     <td class="cell" colspan="3">TEMP</td>
                     <td class="cell" colspan="3">FC</td>
                     @foreach ($datos['Intervalos'] as $hora)
                         <td class="cell text-center" style="font-size: 8px" colspan="1">{{ $hora }}</td>
                     @endforeach
+                </tr> --}}
+                <tr>
+                    <td class="cell" colspan="3">PA</td>
+                    <td class="cell" colspan="3">TEMP</td>
+                    <td class="cell" colspan="3">FC</td>
+
+                    @php
+                        $totalCeldas = 21; // Nuevo tope de celdas
+                        $horas = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class="cell text-center" style="font-size: 8px" colspan="1">
+                            {{ $horas[$i] ?? '' }}
+                        </td>
+                    @endfor
                 </tr>
-                <!-- 1 (200, 41) -->
+
+
                 <tr class="nb bl">
                     <td class="nb" rowspan="2">300</td>
                     <td class="nb"></td>
@@ -303,9 +330,17 @@
                     <td class="nb"></td>
                     <td class="nb"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
+                    {{-- @foreach ($datos['Intervalos'] as $hora)
                         <td class=" "> </td>
-                    @endforeach
+                    @endforeach --}}
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 2 -->
                 <tr class="nb bl">
@@ -318,9 +353,14 @@
                     <td class="nb"></td>
                     <td class="nb"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 3 -->
                 <tr class="nb bl">
@@ -333,9 +373,14 @@
                     <td class="nb"></td>
                     <td class="nb"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 4 -->
                 <tr class="nb bl">
@@ -348,9 +393,14 @@
                     <td class="nb"></td>
                     <td class="nb"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 5 -->
                 <tr class="nb bl">
@@ -363,9 +413,14 @@
                     <td class="nb"></td>
                     <td class="nb"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 6 (250, 40, 160) -->
                 <tr class="nb bl">
@@ -378,9 +433,14 @@
                     <td class="nb" rowspan="2">160</td>
                     <td class="nb"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 7 -->
                 <tr class="nb bl">
@@ -393,9 +453,14 @@
                     {{-- <td></td> --}}
                     <td class="nb br bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 8 -->
                 <tr class="nb bl">
@@ -408,9 +473,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 9 -->
                 <tr class="nb bl">
@@ -423,9 +493,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 10 -->
                 <tr class="nb bl">
@@ -438,9 +513,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 11 (200, 39, 150) -->
                 <tr class="nb bl">
@@ -453,9 +533,14 @@
                     <td class="nb" rowspan="2">150</td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 12 -->
                 <tr class="nb bl">
@@ -468,9 +553,14 @@
                     {{-- <td></td> --}}
                     <td class="nb br bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 13 -->
                 <tr class="nb bl">
@@ -483,9 +573,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 14 -->
                 <tr class="nb bl">
@@ -498,9 +593,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 15 -->
                 <tr class="nb bl">
@@ -513,9 +613,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 16 (150, 38, 140) -->
                 <tr class="nb bl">
@@ -528,9 +633,14 @@
                     <td class="nb" rowspan="2">140</td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 17 -->
                 <tr class="nb bl">
@@ -543,9 +653,14 @@
                     {{-- <td></td> --}}
                     <td class="nb br bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 18 -->
                 <tr class="nb bl">
@@ -558,9 +673,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 19 -->
                 <tr class="nb bl">
@@ -573,9 +693,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 20 -->
                 <tr class="nb bl">
@@ -588,9 +713,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 21 (100, 37, 130) -->
                 <tr class="nb bl">
@@ -603,9 +733,14 @@
                     <td class="nb" rowspan="2">130</td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 22 -->
                 <tr class="nb bl">
@@ -618,9 +753,14 @@
                     {{-- <td></td> --}}
                     <td class="nb br bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 23 -->
                 <tr class="nb bl">
@@ -633,9 +773,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 24 -->
                 <tr class="nb bl">
@@ -648,9 +793,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 25 -->
                 <tr class="nb bl">
@@ -663,9 +813,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 26 (50, 36, 120) -->
                 <tr class="nb bl">
@@ -679,9 +834,14 @@
                     <td class="nb" rowspan="2">120</td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 27 -->
                 <tr class="nb bl">
@@ -694,9 +854,14 @@
                     {{-- <td></td> --}}
                     <td class="nb br bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 28 -->
                 <tr class="nb bl">
@@ -709,9 +874,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 29 -->
                 <tr class="nb bl">
@@ -724,9 +894,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 30 -->
                 <tr class="nb bl">
@@ -739,9 +914,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 31 (0, 35, 110) -->
                 <tr class="nb bl">
@@ -754,9 +934,14 @@
                     <td class="nb" rowspan="2">110</td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 32 -->
                 <tr class="nb bl">
@@ -769,9 +954,14 @@
                     {{-- <td></td> --}}
                     <td class="nb bt br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 33 -->
                 <tr class="nb bl">
@@ -784,9 +974,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 34 (FR) -->
                 <tr class="nb bl">
@@ -797,9 +992,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 35 -->
                 <tr class="nb bl">
@@ -812,9 +1012,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 36 (X, 70, 100) -->
                 <tr class="nb bl">
@@ -827,9 +1032,14 @@
                     <td class="nb" rowspan="2">100</td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 37 -->
                 <tr class="nb bl">
@@ -842,9 +1052,14 @@
                     {{-- <td></td> --}}
                     <td class="nb br bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 38 -->
                 <tr class="nb bl">
@@ -857,9 +1072,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 39 -->
                 <tr class="nb bl">
@@ -872,9 +1092,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 40 -->
                 <tr class="nb bl">
@@ -887,9 +1112,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 41 (X, 60, 90) -->
                 <tr class="nb bl">
@@ -902,9 +1132,14 @@
                     <td class="nb" rowspan="2">90</td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 42 -->
                 <tr class="nb bl">
@@ -917,9 +1152,14 @@
                     {{-- <td></td> --}}
                     <td class="nb br bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 43 -->
                 <tr class="nb bl">
@@ -932,9 +1172,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 44 -->
                 <tr class="nb bl">
@@ -947,9 +1192,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 45 -->
                 <tr class="nb bl">
@@ -962,9 +1212,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 46 (X, 50, 80) -->
                 <tr class="nb bl">
@@ -977,9 +1232,14 @@
                     <td class="nb" rowspan="2">80</td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 47 -->
                 <tr class="nb bl">
@@ -992,9 +1252,14 @@
                     {{-- <td></td> --}}
                     <td class="nb br bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 48 -->
                 <tr class="nb bl">
@@ -1007,9 +1272,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 49 -->
                 <tr class="nb bl">
@@ -1022,9 +1292,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 50 -->
                 <tr class="nb bl">
@@ -1037,9 +1312,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 51 (X, 40, 70) -->
                 <tr class="nb bl">
@@ -1052,9 +1332,14 @@
                     <td class="nb" rowspan="2">70</td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 52 -->
                 <tr class="nb bl">
@@ -1067,9 +1352,14 @@
                     {{-- <td></td> --}}
                     <td class="nb br bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 53 -->
                 <tr class="nb bl">
@@ -1082,9 +1372,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 54 -->
                 <tr class="nb bl">
@@ -1097,9 +1392,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 55 -->
                 <tr class="nb bl">
@@ -1112,9 +1412,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 56 (X, 30, 60) -->
                 <tr class="nb bl">
@@ -1128,9 +1433,14 @@
                             class="circulo rojo"></span></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 57 -->
                 <tr class="nb bl">
@@ -1143,9 +1453,14 @@
                     {{-- <td></td> --}}
                     <td class="nb br bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 58 -->
                 <tr class="nb bl">
@@ -1158,9 +1473,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 59 -->
                 <tr class="nb bl">
@@ -1173,9 +1493,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 60 -->
                 <tr class="nb bl">
@@ -1188,9 +1513,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 61 (X, 20, 50) -->
                 <tr class="nb bl">
@@ -1204,9 +1534,14 @@
                     <td class="nb" rowspan="2">50</td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 62 -->
                 <tr class="nb bl">
@@ -1219,9 +1554,14 @@
                     {{-- <td></td> --}}
                     <td class="nb br bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 63 -->
                 <tr class="nb bl">
@@ -1234,9 +1574,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 64 -->
                 <tr class="nb bl">
@@ -1249,9 +1594,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 65 -->
                 <tr class="nb bl">
@@ -1264,9 +1614,14 @@
                     <td class="nb"></td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 66 (X, 10, 40) -->
                 <tr class="nb bl">
@@ -1279,9 +1634,14 @@
                     <td class="nb" rowspan="2">40</td>
                     <td class="nb br"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
                 <!-- 67 -->
                 <tr class="nb bl">
@@ -1294,210 +1654,57 @@
                     {{-- <td></td> --}}
                     <td class="nb bt"></td>
                     <td class="nb"></td>
-                    @foreach ($datos['Intervalos'] as $hora)
-                        <td class=" "> </td>
-                    @endforeach
+                    @php
+                        $totalCeldas = 21;
+                        $intervalos = $datos['Intervalos'] ?? [];
+                    @endphp
+
+                    @for ($i = 0; $i < $totalCeldas; $i++)
+                        <td class=" "></td>
+                    @endfor
                 </tr>
 
 
-                <tr>
+                {{-- <tr>
                     <td colspan="30" class="cell-break bg-grey"></td>
-                </tr>
+                </tr> --}}
 
                 <!-- SATURACION -->
-                <tr>
+                {{-- <tr>
                     <td class="cell" colspan="9">Sat O2 (%)</td>
-
-                  
-
                     @foreach ($datos['PesosTallas'] as $fecha => $datos)
                         <td class="cell">{{ $datos['Sato2'] ?? 'N/A' }}</td>
                     @endforeach
+                </tr> --}}
+                <tr>
+                    <td class="cell" colspan="9">Sat O2 (%)</td>
 
+                    @php
+                        $totalCeldas = 21;
+                        $pesosTallas = $datos['PesosTallas'] ?? [];
+                        $valoresMostrados = 0;
+                    @endphp
 
+                    @foreach ($pesosTallas as $fecha => $registro)
+                        <td class="cell">{{ $registro['Sato2'] ?? 'N/A' }}</td>
+                        @php $valoresMostrados++; @endphp
+                    @endforeach
+
+                    @for ($i = $valoresMostrados; $i < $totalCeldas; $i++)
+                        <td class="cell"></td>
+                    @endfor
                 </tr>
+
                 <!-- break -->
                 <tr>
                     <td colspan="30" class="cell-break bg-grey"></td>
                 </tr>
-
-
-                {{-- <tr>
-                    <td class="cell" colspan="14">Medicamentos</td>
-                    <td class="cell" colspan="3">Vía</td>
-                    <td class="cell" colspan="13">Dosis</td>
-                </tr>
-                
-                @foreach ($recetaData as $receta)  <!-- Cambiado para recorrer la colección -->
-                    @foreach ($receta->cabecerasReceta as $cabecera)
-                        <tr style="background-color:#007bff;color:white;">
-                            <td class="cell" colspan="30">
-                                Receta ID: {{ $cabecera->IdReceta }}
-                            </td>
-                        </tr>
-                        
-                        @php
-                            $medicamentos = [];
-                        @endphp
-                
-                        @foreach ($cabecera->detalles as $detalle)
-                            @foreach ($detalle->detallesDosis as $dosis)
-                                @php
-                                    $nombreMedicamento = $dosis->item->Nombre ?? 'No especificado';
-                                    $via = $dosis->IdVia == 1 ? 'Oral' : 'Otro';
-                                    
-                                    if (isset($medicamentos[$nombreMedicamento])) {
-                                        $medicamentos[$nombreMedicamento]['dosis'][] = $dosis->Dosis;
-                                    } else {
-                                        $medicamentos[$nombreMedicamento] = [
-                                            'nombre' => $nombreMedicamento,
-                                            'via' => $via,
-                                            'dosis' => [$dosis->Dosis],
-                                        ];
-                                    }
-                                @endphp
-                            @endforeach
-                        @endforeach
-                
-                        @foreach ($medicamentos as $medicamento)
-                            <tr>
-                                <td class="cell" colspan="14">{{ $medicamento['nombre'] }}</td>
-                                <td class="cell" colspan="3">{{ $medicamento['via'] }}</td>
-                                <td class="cell" colspan="13">{{ implode(', ', $medicamento['dosis']) }}</td>
-                            </tr>
-                        @endforeach
-                    @endforeach
-                @endforeach
-                 
-
-
-
-
-
-
-                <!-- Hemoderivados -->
-                {{-- <tr>
-                <td class="cell" colspan="9">Hemoderivados</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-            </tr> --}}
-                <!-- break -->
-                {{-- <tr><td colspan="30" class="cell-break bg-grey"></td></tr> --}}
-
-                {{-- EGRESOS EN 24 HORAS --}}
-                <!-- Diuresis -->
-                {{-- <tr>
-                <td class="cell" colspan="3" rowspan="7">
-                     <img src="{{ imgInline('build/img/egresos_24h.png') }}" alt="" width="28px">
-                </td>
-                <td class="cell" colspan="6">Diuresis</td>
-                <td class="cell" colspan="3">{{ $egresos24[0]['DIUR']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[1]['DIUR']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[2]['DIUR']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[3]['DIUR']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[4]['DIUR']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[5]['DIUR']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[6]['DIUR']?? null }}</td>
-            </tr> --}}
-                <!-- Deposición -->
-                {{-- <tr>
-                <td class="cell" colspan="6">Deposición</td>
-                <td class="cell" colspan="3">{{ $egresos24[0]['DEP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[1]['DEP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[2]['DEP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[3]['DEP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[4]['DEP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[5]['DEP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[6]['DEP']?? null }}</td>
-            </tr> --}}
-                <!-- Vómito -->
-                {{-- <tr>
-                <td class="cell" colspan="6">Vómito</td>
-                <td class="cell" colspan="3">{{ $egresos24[0]['VOM']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[1]['VOM']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[2]['VOM']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[3]['VOM']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[4]['VOM']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[5]['VOM']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[6]['VOM']?? null }}</td>
-            </tr> --}}
-                <!-- Aspiración -->
-                {{-- <tr>
-                <td class="cell" colspan="6">Aspiración</td>
-                <td class="cell" colspan="3">{{ $egresos24[0]['ASP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[1]['ASP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[2]['ASP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[3]['ASP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[4]['ASP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[5]['ASP']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[6]['ASP']?? null }}</td>
-            </tr> --}}
-                <!-- Drenaje -->
-                {{-- <tr>
-                <td class="cell" colspan="6">Drenaje</td>
-                <td class="cell" colspan="3">{{ $egresos24[0]['DRE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[1]['DRE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[2]['DRE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[3]['DRE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[4]['DRE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[5]['DRE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[6]['DRE01']?? null }}</td>
-            </tr> --}}
-                <!-- Otros #1 -->
-                {{-- <tr>
-                <td class="cell" colspan="6">Otros #1</td>
-                <td class="cell" colspan="3">{{ $egresos24[0]['OE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[1]['OE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[2]['OE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[3]['OE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[4]['OE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[5]['OE01']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[6]['OE01']?? null }}</td>
-            </tr> --}}
-                <!-- Otros #2 -->
-                {{-- <tr>
-                <td class="cell" colspan="6">Otros #2</td>
-                <td class="cell" colspan="3">{{ $egresos24[0]['OE02']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[1]['OE02']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[2]['OE02']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[3]['OE02']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[4]['OE02']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[5]['OE02']?? null }}</td>
-                <td class="cell" colspan="3">{{ $egresos24[6]['OE02']?? null }}</td>
-            </tr> --}}
-
-                {{-- PESO Y TALLA --}}
-                {{-- <tr>
-                <td class="cell" colspan="9">PESO</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[0]['Peso']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[1]['Peso']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[2]['Peso']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[3]['Peso']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[4]['Peso']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[5]['Peso']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[6]['Peso']?? null }}</td>
-            </tr>
-            <tr>
-                <td class="cell" colspan="9">TALLA</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[0]['Talla']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[1]['Talla']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[2]['Talla']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[3]['Talla']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[4]['Talla']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[5]['Talla']?? null }}</td>
-                <td class="cell" colspan="3">{{ $pesosTallas[6]['Talla']?? null }}</td>
-            </tr> --}}
             </table>
-            
+
             <hr>
             <div style="margin-top: 350px;"></div>
             @include('centroquirurgico::reports.medicamentos', [
-                'datos' => $recetaData
+                'datos' => $recetaData,
             ])
 
         </div>
