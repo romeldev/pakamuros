@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Modules\Common\Models\HisProfesion;
 use Modules\ConsultaExterna\Models\HisLab;
+use Modules\His\Models\HisAtencion;
 use Modules\His\Models\HisCondicion;
 use Modules\His\Models\HisEstado;
 use Modules\His\Models\HisFinanciador;
@@ -49,6 +50,7 @@ class CommonController extends Controller
         $data['profesiones'] = HisProfesion::DisplaySelect();
         $data['condicionesEmpleado'] = HisCondicion::where('Estado','1')->DisplaySelect();
         $data['hisEstados'] = HisEstado::DisplaySelect();
+        $data['condicionesGestante'] = HisAtencion::CondicionesGestante();
         return response()->json($data);
     }
 

@@ -185,12 +185,12 @@ export default {
                 { text: 'PERIODO', value: 'Periodo', width: 100, align: 'center' },
                 { text: 'PAQUETE', value: 'Nombre', align: 'center' },
                 { text: 'ATENCIONES', value: 'Atenciones', align: 'center'},
-                { text: 'ENVIO', value: 'SentStatus', align: 'center', width: 150 },
+                { text: 'ENVÍO', value: 'SentStatus', align: 'center', width: 150 },
                 { text: 'CONSULTA', value: 'CheckStatus', align: 'center', width: 150 },
                 { text: 'PROCESO', value: 'Proceso', align: 'center', width: 150 },
                 { text: 'OBS', value: 'Observados', align: 'center' },
                 { text: 'DIGITADOR', value: 'Digitador' },
-                { text: 'OPCIONES', value: 'opciones', align: 'right', width: 200 },
+                { text: 'Acciones', value: 'opciones', align: 'center', width: 200 },
             ],
 
 

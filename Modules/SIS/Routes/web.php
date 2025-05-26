@@ -11,4 +11,6 @@ Route::prefix('sis/v2')->group(function() {
     Route::post('packages/{id}/send', 'PackageController@send');
     Route::get('packages/{id}/info', 'PackageController@info');
     Route::post('packages/{id}/check', 'PackageController@check');
+
+    Route::get('monitor/fuas-enviados', 'MonitorController@index');
 });

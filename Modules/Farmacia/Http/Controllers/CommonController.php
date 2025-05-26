@@ -297,6 +297,37 @@ class CommonController extends Controller
         return \Modules\Farmacia\Http\Resources\MedicamentosNiFarmResource::collection($data);
     }
 
+    public function medicamentosNiAlm(Request $request)
+    {
+        $data = CatalogoBienInsumo::query()
+            ->whereHas('puntoCargaBienInsumo', function ($q) {
+                $q->where('IdPuntoCarga', 5);
+            })
+            ->when($request->Codigo, function ($q, $value) {
+                $q->where('Codigo', 'like', "%$value%");
+            })
+            ->when($request->Descripcion, function ($q, $value) {
+                $q->where('Nombre', 'like', "%$value%");
+            })
+            ->when($request->search, function ($query, $search) {
+                if (is_numeric($search)) {
+                    return $query->where('Codigo', $search);
+                } else {
+                    return $query->where('Nombre', 'like', "{$search}%");
+                }
+            })
+            ->with([
+                'TipoSalida',
+                'SaldosCalc' => function ($query) use ($request) {
+                    $query->where('Saldo', '>', 0);
+                },
+            ])
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return \Modules\Farmacia\Http\Resources\MedicamentosNiFarmResource::collection($data);
+    }
+
     public function medicamentos(Request $request)
     {
         $data = InventarioCabecera::query()

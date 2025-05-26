@@ -22,7 +22,16 @@ class EcocardiogramaTopicoResource extends JsonResource
             'FechaRegistro' => $this->FechaRegistro ? $this->FechaRegistro->format('Y-m-d H:i') : null,
             'IdUsuarioCrea' => $this->IdUsuarioCrea ?? null,
             'UsuarioRegistro' => $this->usuario->ApellidosNombres ?? null,
+            
+            'Situs' => $this->Situs ?? null,
+            'ConcordanciaAV' => $this->ConcordanciaAV ?? null,
+            'ConcordanciaVA' => $this->ConcordanciaVA ?? null,
+            'ComunicacionAO' => $this->ComunicacionAO ?? null,
+            'ArteriasCoronarias' => $this->ArteriasCoronarias ?? null,
             'Conclusiones' => $this->Conclusiones ?? null,
+            'PartesCorazon' => EcocardiogramaTopicoPartesResource::collection(
+                $this->partesCorazon ? $this->partesCorazon->sortBy('Numero') : []
+            ),
             'Paciente' => $paciente->ApellidosNombres ?? null,
             'Edad' => $paciente->EdadText ?? null,
             'Servicio' => $this->atencionEco->servicioIngreso->Nombre ?? null,

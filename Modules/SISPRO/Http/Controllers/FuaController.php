@@ -40,6 +40,7 @@ class FuaController extends Controller
             'Estado',
             'Atenciones',
             'FuaResponsable.Empleado',
+            'Auditor',
         ])
         ->when($request->Estado, function($query, $value){
             $query->whereIn('IdEstado', $value);

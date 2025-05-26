@@ -68,7 +68,8 @@ class HisSend extends HisAtencion
             'idTipCondEstab' => (string) $this->TipoCondicionALEstab->abrev, // NO OBLIGATORIO
             'idTipCondServ' => (string) $this->TipoCondicionAlServicio->abrev, // NO OBLIGATORIO
             'numeroAfiliacion' => (string) $this->NumeroAfiliacion,
-            'fechaUltimaRegla' => (string) optional($this->FechaUltimaRegla)->format('Ymd'), // NO OBLIGATORIO
+            'idCondicionGestante' => (string) $this->IdCondicionGestante,
+            'fechaUltimaRegla' => (string) ($this->IdCondicionGestante == self::GESTANTE ? optional($this->FechaUltimaRegla)->format('Ymd') : null ), // NO OBLIGATORIO
             'examenFisico' => [
                 "peso" => (string) $this->Peso,
                 "talla" => (string) $this->Talla,

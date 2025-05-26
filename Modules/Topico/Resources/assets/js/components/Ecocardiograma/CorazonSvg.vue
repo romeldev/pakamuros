@@ -18,36 +18,51 @@
           fill="#878787"   
         />
         <!-- Grupos de zonas interactivas -->
-        <g v-for="(zone, index) in zones" :key="zone.id">
+        <g v-for="(zone, index) in zones" :key="zone.Zona">
           <!-- Zonas con paths -->
           <template v-if="zone.usePath">
             <path
               v-for="(path, pathIndex) in zone.paths"
-              :key="`${zone.id}-path-${pathIndex}`"
+              :key="`${zone.Zona}-path-${pathIndex}`"
               :d="path.d"
               :fill-rule="path.fillRule || 'nonzero'"
               class="zone"
-              :class="[`zone-${zone.id}`, { 'active': hoveredZone === zone.id }]"
+              :class="[`zone-${zone.Zona}`, { 'active': hoveredZone === zone.Zona }]"
               @click="openModal(zone, $event)"
               @mouseover="showTooltip(zone, $event)"
               @mouseout="hideTooltip"
               @mousemove="moveTooltip"
             />
           </template>
-          
-          <!-- Zonas con polígonos -->
-          <polygon
-            v-for="(polygon, polyIndex) in zone.polygons"
-            v-else
-            :key="`${zone.id}-${polyIndex}`"
-            :points="polygon.coords"
-            class="zone"
-            :class="[`zone-${zone.id}`, { 'active': hoveredZone === zone.id }]"
-            @click="openModal(zone, $event)"
-            @mouseover="showTooltip(zone, $event)"
-            @mouseout="hideTooltip"
-            @mousemove="moveTooltip"
-          />
+          <template v-else>
+            <!-- Renderizar todos los polígonos -->
+            <polygon
+              v-for="(polygon, polyIndex) in zone.polygons"
+              :key="`${zone.Zona}-poly-${polyIndex}`"
+              :points="polygon.coords"
+              class="zone"
+              :class="[`zone-${zone.Zona}`, { 'active': hoveredZone === zone.Zona }]"
+              @click="openModal(zone, $event)"
+              @mouseover="showTooltip(zone, $event)"
+              @mouseout="hideTooltip"
+              @mousemove="moveTooltip"
+            />
+            
+            <!-- Renderizar todos los círculos -->
+            <circle
+              v-for="(circle, circleIndex) in zone.circles"
+              :key="`${zone.Zona}-circle-${circleIndex}`"
+              :cx="circle.cx"
+              :cy="circle.cy"
+              :r="circle.r"
+              class="zone"
+              :class="[`zone-${zone.Zona}`, { 'active': hoveredZone === zone.Zona }]"
+              @click="openModal(zone, $event)"
+              @mouseover="showTooltip(zone, $event)"
+              @mouseout="hideTooltip"
+              @mousemove="moveTooltip"
+            />
+          </template>
         </g>
       </svg>
 
@@ -57,13 +72,13 @@
         class="custom-tooltip" 
         :style="tooltipStyle"
       >
-        {{ currentTooltip.title }}
+        {{ currentTooltip.Nombre }}
       </div>
     </div>
 
     <v-dialog v-model="modal.show" max-width="500">
       <v-card v-if="modal.content">
-        <v-card-title>{{ modal.content.title }}</v-card-title>
+        <v-card-title>{{ modal.content.Nombre }}</v-card-title>
         <v-card-text>
           {{ modal.content.description }}
         </v-card-text>
@@ -74,6 +89,12 @@
 
 <script>
 export default {
+  props: {  // ✅ Correcto: declaración directa de props
+    action: {
+      type: String,
+      default: ''
+    }
+  },
   data() {
     return {
       hoveredZone: null,
@@ -88,19 +109,29 @@ export default {
       },
       zones: [
         {
-          id: "vena-cava-superior",
-          title: "Vena Cava Superior",
+          Zona: "vena-cava-superior",
+          Numero: "1",
+          Nombre: "Vena Cava Superior",
           description: "Información sobre la Vena Cava Superior...",
           borderColor: "#4c1fca",
           polygons: [
             {
               coords: "146,133, 156,310, 160,393, 161,412, 160,480, 157,495, 160,503, 162,510, 164,525, 172,536, 180,540, 183,542, 186,545, 195,548, 205,549, 215,550, 225,550, 255,542, 275,530, 287,515, 293,500, 295,496, 291,472, 290,440, 287,410, 285,380, 265,139, 260,130, 250,120, 240,114, 230,111, 220,109, 205,108, 195,109, 185,111, 175,113, 160,120"
             },
+          ],
+          // O en su lugar podrías usar:
+          circles: [
+            {
+              cx: "195",
+              cy: "51",
+              r: "34"
+            }
           ]
         },
         {
-          id: "vena-cava-inferior",
-          title: "Vena Cava Inferior",
+          Zona: "vena-cava-inferior",
+          Numero: "13",
+          Nombre: "Vena Cava Inferior",
           description: "Información sobre la Vena Cava Inferior...",
           borderColor: "#4c1fca",
           polygons: [
@@ -110,31 +141,35 @@ export default {
             {
               coords: "250,686, 220,697, 205,709, 192,725, 188,737, 185,743, 184,750, 184,760, 190,775, 200,786, 212,792, 225,794, 238,792, 250,790, 270,780, 286,766, 297,745, 299,742, 300,734, 301,720, 299,712, 295,700, 288,693, 270,685"
             },
+          ],
+          circles: [
+            {
+              cx: "265",
+              cy: "1236",
+              r: "34"
+            }
           ]
         },
 
         {
-          id: "auricula-derecha",
-          title: "Aurícula Derecha",
+          Zona: "auricula-derecha",
+          Numero: "9",
+          Nombre: "Aurícula Derecha",
           description: "Información sobre la aurícula derecha...",
           borderColor: "#02c5b2",
           usePath: true,
           paths: [
             {
               // Path combinado que excluye realmente el área interior
-              d: "M168,533 L168,555 L166,590 L163,625 L158,650 L151,680 L145,710 L144,716 L144,734 L144,752 L146,780 L151,810 L160,840 L178,880 L201,915 L214,932 L230,949 L243,961 L245,964 L243,950 L245,940 L252,925 L260,915 L275,904 L295,895 L315,891 L335,893 L354,898 L337,872 L333,860 L332,842 L333,825 L341,801 L350,789 L360,783 L370,780 L377,780 L373,764 L374,745 L375,705 L380,630 L348,590 L321,550 L311,530 L298,496 L292,510 L281,525 L265,537 L245,547 L230,550 L225,551 L205,551 L195,549 L178,541 Z M250,686 L220,697 L205,709 L192,725 L188,737 L185,743 L184,750 L184,760 L190,775 L200,786 L212,792 L225,794 L238,792 L250,790 L270,780 L286,766 L297,745 L299,742 L300,734 L301,720 L299,712 L295,700 L288,693 L270,685 Z",
-              fillRule: "nonzero",
-              // Añade esta propiedad para la interactividad
-              style: "pointer-events: none"
+              d: `M168,533 L168,555 L166,590 L163,625 L158,650 L151,680 L145,710 L144,716 L144,734 L144,752 L146,780 L151,810 L160,840 L178,880 L201,915 L214,932 L230,949 L243,961 L245,964 L243,950 L245,940 L252,925 L260,915 L275,904 L295,895 L315,891 L335,893 L354,898 L337,872 L333,860 L332,842 L333,825 L341,801 L350,789 L360,783 L370,780 L377,780 L373,764 L374,745 L375,705 L380,630 L348,590 L321,550 L311,530 L298,496 L292,510 L281,525 L265,537 L245,547 L230,550 L225,551 L205,551 L195,549 L178,541 Z M250,686 L220,697 L205,709 L192,725 L188,737 L185,743 L184,750 L184,760 L190,775 L200,786 L212,792 L225,794 L238,792 L250,790 L270,780 L286,766 L297,745 L299,742 L300,734 L301,720 L299,712 L295,700 L288,693 L270,685 Z`,
+              fillRule: "evenodd",
             },
           ],
-          // Path adicional solo para la parte interactiva
-          excludeFromInteraction: "M168,533 L168,555 L166,590 L163,625 L158,650 L151,680 L145,710 L144,716 L144,734 L144,752 L146,780 L151,810 L160,840 L178,880 L201,915 L214,932 L230,949 L243,961 L245,964 L243,950 L245,940 L252,925 L260,915 L275,904 L295,895 L315,891 L335,893 L354,898 L337,872 L333,860 L332,842 L333,825 L341,801 L350,789 L360,783 L370,780 L377,780 L373,764 L374,745 L375,705 L380,630 L348,590 L321,550 L311,530 L298,496 L292,510 L281,525 L265,537 L245,547 L230,550 L225,551 L205,551 L195,549 L178,541 Z",
-          
         },
         {
-          id: "ventriculo-derecho",
-          title: "Ventrículo Derecho",
+          Zona: "ventriculo-derecho",
+          Numero: "7",
+          Nombre: "Ventrículo Derecho",
           description: "Información sobre la Ventrículo Derecho...",
           borderColor: "#3ede4a",
           polygons: [
@@ -145,8 +180,9 @@ export default {
         },
 
         {
-          id: "septum-interarterial",
-          title: "Séptum Interarterial",
+          Zona: "septum-interarterial",
+          Numero: "15",
+          Nombre: "Séptum Interarterial",
           description: "Información sobre la Séptum Interarterial...",
           borderColor: "#3ede4a",
           polygons: [
@@ -157,8 +193,9 @@ export default {
         },
 
         {
-          id: "septum-interventricular",
-          title: "Séptum Interventricular",
+          Zona: "septum-interventricular",
+          Numero: "14",
+          Nombre: "Séptum Interventricular",
           description: "Información sobre la Séptum Interventricular...",
           borderColor: "#3ede4a",
           polygons: [
@@ -169,8 +206,9 @@ export default {
         },
 
         {
-          id: "arteria-pulmonar-derecha",
-          title: "Arteria Pulmonar Derecha",
+          Zona: "arteria-pulmonar-derecha",
+          Numero: "2",
+          Nombre: "Arteria Pulmonar Derecha",
           description: "Información sobre la Arteria Pulmonar Derecha...",
           borderColor: "#811fa7",
           polygons: [
@@ -184,11 +222,19 @@ export default {
             {
               coords: "457,308 445,315 435,325 426,340 415,365 412,380 410,400 410,415 410,430 409,445 407,460 402,480 391,550 382,620 379,665 376,700 375,738 379,745 388,750 396,749 403,742 407,732 406,720 403,705 412,717 419,732 422,750 423,767 420,780 417,786 410,793 396,796 390,793 400,801 415,807 434,809 436,876 446,876 444,810 465,808 483,804 490,799 492,796 480,800 469,796 463,790 457,780 455,763 457,745 460,733 466,720 477,707 472,725 475,745 483,760 490,764 502,763 501,745 494,715 493,700 491,670 490,640 492,610 497,570 502,540 510,510 515,492 530,450 546,422 558,406 580,389 620,372 650,365 680,360 710,358 730,356 760,356 780,358 813,361 822,357 829,350 833,342 835,332 835,320 834,310 827,295 816,286 795,285 760,284 730,284 700,285 670,286 645,289 630,290 605,295 580,301 560,305 535,308 515,308 490,307 470,307" 
             }
+          ],
+          circles: [
+            {
+              cx: "902",
+              cy: "278",
+              r: "34"
+            }
           ]
         },
         {
-          id: "vena-pulmonar-derecha",
-          title: "Vena Pulmonar Derecha",
+          Zona: "vena-pulmonar-derecha",
+          Numero: "16",
+          Nombre: "Vena Pulmonar Derecha",
           description: "Estado de la Vena Pulmonar Derecha...",
           borderColor: "#8b661a",
           polygons: [
@@ -201,8 +247,9 @@ export default {
           ]
         },
         {
-          id: "vena-pulmonar-izquierda",
-          title: "Vena Pulmonar Izquierda",
+          Zona: "vena-pulmonar-izquierda",
+          Numero: "3",
+          Nombre: "Vena Pulmonar Izquierda",
           description: "Estado de la Vena Pulmonar Izquierda...",
           borderColor: "#8b661a",
           polygons: [
@@ -212,25 +259,41 @@ export default {
             {
               coords: "620,481, 606,486, 599,495, 598,508, 600,512, 604,525, 612,538, 620,545, 636,560, 652,568, 651,550, 661,549, 664,574, 680,577, 690,577, 700,575, 706,569, 709,564, 710,550, 702,528, 695,519, 685,508, 675,500, 660,491, 645,485, 630,482, 625,481"
             }
+          ],
+          circles: [
+            {
+              cx: "966",
+              cy: "418",
+              r: "34"
+            }
           ]
         },
 
         // para valvulas -------------------------------------------------------------------  390,794 200,300
         {
-          id: "valvula-tricuspide",
-          title: "Válvula Tricúspide",
+          Zona: "valvula-tricuspide",
+          Numero: "12",
+          Nombre: "Válvula Tricúspide",
           description: "Estado de la Válvula Tricúspide...",
           borderColor: "#8b661a",
           polygons: [
             {
               coords: "250,967 261,971 268,964 274,950 292,927 315,915 335,911 355,912 386,918 375,900 366,885 361,872 358,860 357,844 361,825 368,810 380,801 386,798 389,795 387,790 379,779 368,780 355,785 342,800 334,820 332,835 333,850 337,866 347,885 357,899 340,893 320,889 300,892 280,900 262,912 251,927 244,945 244,958"
             }
+          ],
+          circles: [
+            {
+              cx: "53",
+              cy: "970",
+              r: "34"
+            }
           ]
         },
 
         {
-          id: "valvula-pulmonar",
-          title: "Válvula Pulmonar",
+          Zona: "valvula-pulmonar",
+          Numero: "11",
+          Nombre: "Válvula Pulmonar",
           description: "Estado de la Válvula Pulmonar...",
           borderColor: "#8b661a",
           polygons: [
@@ -240,12 +303,20 @@ export default {
             {
               coords: "458,780 463,790 469,796 480,800 492,796 497,790 502,780 502,763 490,764 485,760 477,745 474,725 477,707 466,720 460,733 457,745 455,763"
             }
+          ],
+          circles: [
+            {
+              cx: "24",
+              cy: "873",
+              r: "34"
+            }
           ]
         },
 
         {
-          id: "valvula-aortica",
-          title: "Válvula Aórtica",
+          Zona: "valvula-aortica",
+          Numero: "5",
+          Nombre: "Válvula Aórtica",
           description: "Estado de la Válvula Aórtica...",
           borderColor: "#8b661a",
           polygons: [
@@ -255,24 +326,40 @@ export default {
             {
               coords: "550,662 554,678 562,695 572,709 585,719 592,722 600,723 614,718 619,712 622,705 620,692 614,685 600,679 598,686 593,689 585,690 570,684 556,672"
             }
+          ],
+          circles: [
+            {
+              cx: "1012",
+              cy: "821",
+              r: "34"
+            }
           ]
         },
 
         {
-          id: "valvula-mitral",
-          title: "Válvula Mitral",
+          Zona: "valvula-mitral",
+          Numero: 4,
+          Nombre: "Válvula Mitral",
           description: "Estado de la Válvula Mitral...",
           borderColor: "#8b661a",
           polygons: [
             {
               coords: "579,656 592,674 595,675 604,670 615,669 632,673 650,683 666,698 675,710 692,732 696,710 700,682 707,664 720,649 732,639 750,636 755,624 755,616 748,608 735,609 719,618 700,637 690,652 685,668 683,700 674,684 660,666 646,655 630,648 615,645 595,645 585,648"
             }
+          ],
+          circles: [
+            {
+              cx: "1000",
+              cy: "645",
+              r: "34"
+            }
           ]
         },
         //------------------------------------------- fin valvulas----------------------------------------------
         {
-          id: "ventriculo-izquierdo",
-          title: "Ventrículo Izquierdo",
+          Zona: "ventriculo-izquierdo",
+          Numero: "6",
+          Nombre: "Ventrículo Izquierdo",
           description: "Información sobre la Ventrículo Izquierdo...",
           borderColor: "#3ede4a",
           polygons: [
@@ -282,8 +369,9 @@ export default {
           ]
         },
         {
-          id: "aorta",
-          title: "Aorta",
+          Zona: "aorta",
+          Numero: "10",
+          Nombre: "Aorta",
           description: "Información sobre la Aorta...",
           borderColor: "#3ede4a",
           polygons: [
@@ -299,8 +387,9 @@ export default {
           ]
         },
         {
-          id: "pericardio",
-          title: "Pericardio",
+          Zona: "pericardio",
+          Numero: "17",
+          Nombre: "Pericardio",
           description: "Información sobre el Pericardio...",
           borderColor: "#3ede4a",
           polygons: [
@@ -310,8 +399,9 @@ export default {
           ]
         },
         {
-          id: "auricula-izquierda",
-          title: "Aurícula Izquierda",
+          Zona: "auricula-izquierda",
+          Numero: "8",
+          Nombre: "Aurícula Izquierda",
           description: "Información sobre la Aurícula Izquierda...",
           borderColor: "#3ede4a",
           usePath: true,
@@ -336,9 +426,14 @@ export default {
       ]
     }
   },
+  mounted() {
+    console.log('Valor de action recibido:', this.action);
+    // O para ver todas las props recibidas: console.log('Todas las props:', this.$props);
+    this.$emit('all-heart-parts', this.zones);
+  },
   methods: {
     showTooltip(zone, event) {
-      this.hoveredZone = zone.id;
+      this.hoveredZone = zone.Zona;
       this.currentTooltip = zone;
       this.moveTooltip(event);
     },
@@ -353,75 +448,27 @@ export default {
         top: `${event.clientY + 15}px`
       };
     },
-    openModal(zone, event) {
-      // Verificar si el evento existe
-      if (!event) {
-        this.$emit('heart-part-click', {
-          id: zone.id,
-          title: zone.title
-        });
+    openModal(zone) {
+      // Emitir el evento en cualquier caso
+      this.$emit('heart-part-click', {
+        Zona: zone.Zona,
+        Nombre: zone.Nombre,
+        Numero: zone.Numero,
+        action: this.action
+      });
+      
+      // Abrir el modal
+      if (this.action === 'show') {
+        // Comportamiento para edición
         this.modal = {
           show: true,
           content: zone
         };
-        return;
+      } else {
+        // Comportamiento para creación
+        console.log('Parte seleccionada:', zone.Nombre,);
       }
-
-      // Solo para la aurícula derecha verificamos la posición del click
-      if (zone.id === "auricula-derecha") {
-        try {
-          // Obtener las coordenadas del click relativo al SVG
-          const svg = event.currentTarget.closest('svg');
-          const point = svg.createSVGPoint();
-          point.x = event.clientX;
-          point.y = event.clientY;
-          const svgPoint = point.matrixTransform(svg.getScreenCTM().inverse());
-          
-          // Coordenadas aproximadas del área a excluir (vena cava inferior)
-          const excludedArea = [
-            [250, 686], [220, 697], [205, 709], [192, 725], [188, 737],
-            [185, 743], [184, 750], [184, 760], [190, 775], [200, 786],
-            [212, 792], [225, 794], [238, 792], [250, 790], [270, 780],
-            [286, 766], [297, 745], [299, 742], [300, 734], [301, 720],
-            [299, 712], [295, 700], [288, 693], [270, 685]
-          ];
-          
-          // Verificar si el punto está dentro del área excluida
-          if (this.isPointInPolygon(svgPoint.x, svgPoint.y, excludedArea)) {
-            return; // No hacer nada si el click fue en la vena cava
-          }
-        } catch (error) {
-          console.error("Error procesando coordenadas:", error);
-          // Continuar con el modal si hay error en el cálculo
-        }
-      }
-      
-      // Emitir el evento si no está en área excluida
-      this.$emit('heart-part-click', {
-        id: zone.id,
-        title: zone.title
-      });
-      
-      // Abrir el modal
-      this.modal = {
-        show: true,
-        content: zone
-      };
     },
-
-    // Función auxiliar para detectar si un punto está dentro de un polígono
-    isPointInPolygon(x, y, polygon) {
-      let inside = false;
-      for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-        const xi = polygon[i][0], yi = polygon[i][1];
-        const xj = polygon[j][0], yj = polygon[j][1];
-        
-        const intersect = ((yi > y) !== (yj > y))
-          && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
-        if (intersect) inside = !inside;
-      }
-      return inside;
-    }
   }
 }
 </script>

@@ -68,7 +68,7 @@ use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
 use Modules\Refcon\Models\Referencia;
-use Modules\Topico\Models\DiagnosticoTopico;
+// use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
 
 class Atencion extends ModelSIGH
@@ -673,10 +673,10 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
     }
-    public function atencionDiagnosticosTopico(): HasMany
-    {
-        return $this->hasMany(DiagnosticoTopico::class, 'IdAtencion', 'IdAtencion');
-    }
+    // public function atencionDiagnosticosTopico(): HasMany
+    // {
+    //     return $this->hasMany(DiagnosticoTopico::class, 'IdAtencion', 'IdAtencion');
+    // }
 
     public function admisionDiagnosticos(): HasMany
     {
@@ -1084,7 +1084,7 @@ class Atencion extends ModelSIGH
     }
     public function getFechaHoraIngreso2Attribute()
     {
-        $fechaHora = $this->FechaIngreso->format('Y/m/d') . ' ' . $this->HoraIngreso;
+        $fechaHora = $this->FechaIngreso->format('d/m/Y') . ' ' . $this->HoraIngreso;
         return $fechaHora;
     }
 

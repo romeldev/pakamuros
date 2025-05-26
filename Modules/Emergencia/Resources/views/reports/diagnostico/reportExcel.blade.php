@@ -53,6 +53,9 @@
                 <th><strong>Servicio Ingreso</strong></th>
                 <th><strong>Servicio Egreso</strong></th>
                 <th><strong>Tipo Alta</strong></th>
+                <th><strong>Correlativo Fua</strong></th>
+                <th><strong>Ubicación Historia</strong></th>
+                <th><strong>Empleado Movimiento Historia</strong></th>
                 <th><strong>Usuario Digitación</strong></th>
                 <th><strong>Fecha Digitación</strong></th>
                 <th><strong>Gravedad</strong></th>
@@ -111,6 +114,9 @@
                     <td>{{ $atencion->servicioIngreso->Nombre }}</td>
                     <td>{{ $atencion->FechaEgreso ? $atencion->servicioEgreso->Nombre : '' }}</td>
                     <td>{{ $atencion->tipoAlta->Descripcion }}</td>
+                    <td>{{ $atencion->fua ? $atencion->fua->Lote.'-'.$atencion->fua->Correlativo : '' }}</td>
+                    <td>{{ $atencion->paciente->ultimoMovimiento->Destino->Nombre ?? '' }}</td>
+                    <td>{{ $atencion->paciente->ultimoMovimiento->empleadoArchivo->ApellidosNombres ?? '' }}</td>
                     <td>{{ $atencion->cuenta->usuarioCrea->ApellidoPaterno }} {{ $atencion->cuenta->usuarioCrea->ApellidoMaterno }} {{ $atencion->cuenta->usuarioCrea->Nombres }}</td>
                     <td>{{ Carbon::parse($atencion->cuenta->FechaCreacion)->format('d-m-Y H:i:s') }}</td>
                     <td>{{ $atencion->gravedad->Descripcion }}</td>
