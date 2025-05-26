@@ -18,7 +18,7 @@ DB::listen(function($e){
 });*/
 
 
-Route::get('/consulta-reniec', 'CommonController@consultaReniecApiExt');
+Route::post('/consulta-reniec', 'CommonController@consultaReniecApiExt');
 
 Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/printserver/print','PrintServerController@print');
