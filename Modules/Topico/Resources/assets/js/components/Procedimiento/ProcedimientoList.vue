@@ -73,7 +73,7 @@
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)" v-if="!readonly">
+                                    <v-list-item @click="clickCrud('edit', item)">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" left>mdi-pencil</v-icon>
                                             Editar

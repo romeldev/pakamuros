@@ -67,7 +67,7 @@
                 <slot name="body.append">
                 </slot>
                 <template>
-                    <v-col cols="2" sm="2" md="1">
+                    <v-col cols="2" sm="1" md="1">
 
                         <v-btn color="primary" @click="$emit('click:search')" fab small title="BUSCAR"
                             :loading="loading" >

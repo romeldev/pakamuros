@@ -30,20 +30,17 @@
                         </v-btn>
                     </template>
                     <v-list dense class="py-0">
-                        <v-list-item @click="onSyncFua(atencion.IdFua, 'diagnosticos')">
-                            <v-list-item-title>
-                                Diágnosticos
-                            </v-list-item-title>
-                        </v-list-item>
                         <v-list-item @click="onSyncFua(atencion.IdFua, 'farmacia')">
-                            <v-list-item-title>
-                                Farmacia
-                            </v-list-item-title>
+                            <v-icon small left class="pink--text">mdi-hospital-building</v-icon>
+                            <v-list-item-title class="pink--text">Farmacia</v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="onSyncFua(atencion.IdFua, 'diagnosticos')">
+                            <v-icon small left class="primary--text">mdi-loupe</v-icon>
+                            <v-list-item-title class="primary--text">Diagnósticos</v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="onSyncFua(atencion.IdFua, 'procedimientos')">
-                            <v-list-item-title>
-                                Procedimientos
-                            </v-list-item-title>
+                            <v-icon small left class="warning--text">mdi-tools</v-icon>
+                            <v-list-item-title class="warning--text">Procedimientos</v-list-item-title>
                         </v-list-item>
                     </v-list>
                 </v-menu>

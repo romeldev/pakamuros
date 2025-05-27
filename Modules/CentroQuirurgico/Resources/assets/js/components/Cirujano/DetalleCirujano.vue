@@ -23,17 +23,20 @@
                                         <!-- Tab 1:  -->
                                         <v-tab>
                                             <div class="d-flex align-center">
-                                                <span class="text-body-2 font-weight-bold" style="color: black;">Fechas</span>
+                                                <span class="text-body-2 font-weight-bold"
+                                                    style="color: black;">Fechas</span>
                                             </div>
                                         </v-tab>
                                         <v-tab>
                                             <div class="d-flex align-center">
-                                                <span class="text-body-2 font-weight-bold" style="color: black;">Profesionales de la Salud</span>
+                                                <span class="text-body-2 font-weight-bold"
+                                                    style="color: black;">Profesionales de la Salud</span>
                                             </div>
                                         </v-tab>
                                         <v-tab>
                                             <div class="d-flex align-center">
-                                                <span class="text-body-2 font-weight-bold" style="color: black;">Diagnósticos/Cirugías </span>
+                                                <span class="text-body-2 font-weight-bold"
+                                                    style="color: black;">Diagnósticos/Cirugías </span>
                                             </div>
                                         </v-tab>
                                         <!-- <v-tab>
@@ -75,8 +78,7 @@
                                                                 label="Cirugía - Inicio" v-model="form.InicioCirugia"
                                                                 hide-details="auto"
                                                                 :error="form.errors.has('InicioCirugia')"
-                                                                :error-messages="form.errors.get('InicioCirugia')"
-                                                                :disabled="true"></v-text-field>
+                                                                :error-messages="form.errors.get('InicioCirugia')"></v-text-field>
                                                         </v-col>
                                                         <!-- FinCirugia -->
                                                         <v-col cols="12" sm="6">
@@ -84,11 +86,18 @@
                                                                 label="Cirugía - Fin" v-model="form.FinCirugia"
                                                                 hide-details="auto"
                                                                 :error="form.errors.has('FinCirugia')"
-                                                                :error-messages="form.errors.get('FinCirugia')"
-                                                                :disabled="true"></v-text-field>
+                                                                :error-messages="form.errors.get('FinCirugia')"></v-text-field>
                                                         </v-col>
                                                     </v-row>
+
                                                 </v-row>
+
+                                            </v-row>
+                                            <v-row justify="end" class="mt-4">
+                                                <div class="d-flex justify-end">
+                                                    <v-btn class="flash" color="primary"
+                                                        @click="addRegSanitario('fechas')">Guardar</v-btn>
+                                                </div>
                                             </v-row>
                                         </v-card-text>
                                     </v-tab-item>
@@ -138,13 +147,13 @@
                                                                             v-slot:item.ApellidosNombres="{ item }">
                                                                             {{ item.ApellidosNombres }}
                                                                         </template>
-                                                                        <template v-slot:item.Rol="{ item }">
+<template v-slot:item.Rol="{ item }">
                                                                             {{ item.Rol }}
                                                                         </template>
-                                                                    </v-data-table>
-                                                                </v-card-text>
-                                                            </v-card>
-                                                        </v-col> -->
+</v-data-table>
+</v-card-text>
+</v-card>
+</v-col> -->
                                                         <v-col cols="12 " sm="6">
                                                             <Enfermeras :form="form" formKey="Enfermeras" />
                                                             <div class="red--text text-caption ml-3"
@@ -155,7 +164,8 @@
                                                             <Tecnicos :form="form" formKey="Tecnicos" />
                                                             <div class="red--text text-caption ml-3"
                                                                 v-if="form.errors.has('Tecnicos')"
-                                                                v-html="form.errors.get('Tecnicos')"></div>
+                                                                v-html="form.errors.get('Tecnicos')">
+                                                            </div>
                                                         </v-col>
                                                     </v-row>
                                                     <v-row justify="end" class="mt-4">
@@ -395,7 +405,7 @@ export default {
                 { text: 'Nombre', value: 'ApellidosNombres' },
                 { text: 'Rol', value: 'Rol' },
             ],
-            
+
 
 
 
@@ -491,8 +501,8 @@ export default {
 
     methods: {
         async obtenerUltimaFecha() {
-           // console.log('Obteniendo última fecha...');
-     
+            // console.log('Obteniendo última fecha...');
+
 
             try {
                 const response = await axios.get('/cqx/ultima-fecha');
@@ -505,18 +515,18 @@ export default {
                         FinAnestesia: this.$moment(registro.FinAnestesia).isValid()
                             ? this.$moment(registro.FinAnestesia).format('YYYY-MM-DDTHH:mm')
                             : null,
-                        InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
-                            ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
-                            : null,
-                        FinCirugia: this.$moment(registro.FinCirugia).isValid()
-                            ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
-                            : null,
+                        // InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
+                        //     ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+                        //     : null,
+                        // FinCirugia: this.$moment(registro.FinCirugia).isValid()
+                        //     ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
+                        //     : null,
                     };
                     this.form.InicioAnestesia = itemTmp.InicioAnestesia;
                     this.form.FinAnestesia = itemTmp.FinAnestesia;
-                    this.form.InicioCirugia = itemTmp.InicioCirugia;
-                    this.form.FinCirugia = itemTmp.FinCirugia;
-                  //  console.log('Fechas asignadas:', itemTmp);
+                    // this.form.InicioCirugia = itemTmp.InicioCirugia;
+                    // this.form.FinCirugia = itemTmp.FinCirugia;
+                    //  console.log('Fechas asignadas:', itemTmp);
                 } else {
                     this.$toast.error('No se encontró registro válido');
                 }
@@ -526,65 +536,91 @@ export default {
             }
         },
 
-//         async obtenerUltimaFechaa() {
-//     console.log('Obteniendo última fecha...');
-    
-//     // Asumiendo que tienes el IdProgramacion en alguna variable como `this.form.IdProgramacion`
-//     const idProgramacion = this.form.IdProgramacion;
+        //         async obtenerUltimaFechaa() {
+        //     console.log('Obteniendo última fecha...');
 
-//     if (!idProgramacion) {
-//         this.$toast.error('IdProgramacion es necesario');
-//         return;
-//     }
+        //     // Asumiendo que tienes el IdProgramacion en alguna variable como `this.form.IdProgramacion`
+        //     const idProgramacion = this.form.IdProgramacion;
 
-//     try {
-//         // Enviar IdProgramacion como parámetro en la solicitud GET
-//         const response = await axios.get('/cqx/ultima-fecha', {
-//             params: { IdProgramacion: idProgramacion }  // Pasar IdProgramacion aquí
-//         });
+        //     if (!idProgramacion) {
+        //         this.$toast.error('IdProgramacion es necesario');
+        //         return;
+        //     }
 
-//         let registro = response.data.data;
-//         if (registro) {
-//             const itemTmp = {
-//                 InicioAnestesia: this.$moment(registro.InicioAnestesia).isValid()
-//                     ? this.$moment(registro.InicioAnestesia).format('YYYY-MM-DDTHH:mm')
-//                     : null,
-//                 FinAnestesia: this.$moment(registro.FinAnestesia).isValid()
-//                     ? this.$moment(registro.FinAnestesia).format('YYYY-MM-DDTHH:mm')
-//                     : null,
-//                 InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
-//                     ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
-//                     : null,
-//                 FinCirugia: this.$moment(registro.FinCirugia).isValid()
-//                     ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
-//                     : null,
-//             };
-//             this.form.InicioAnestesia = itemTmp.InicioAnestesia;
-//             this.form.FinAnestesia = itemTmp.FinAnestesia;
-//             this.form.InicioCirugia = itemTmp.InicioCirugia;
-//             this.form.FinCirugia = itemTmp.FinCirugia;
+        //     try {
+        //         // Enviar IdProgramacion como parámetro en la solicitud GET
+        //         const response = await axios.get('/cqx/ultima-fecha', {
+        //             params: { IdProgramacion: idProgramacion }  // Pasar IdProgramacion aquí
+        //         });
 
-//             console.log('Fechas asignadas:', itemTmp);
-//         } else {
-//             this.$toast.error('No se encontró registro válido');
-//         }
-//     } catch (error) {
-//         this.$toast.error('Hubo un error al obtener la última fecha');
-//         console.error(error);
-//     }
-// },
+        //         let registro = response.data.data;
+        //         if (registro) {
+        //             const itemTmp = {
+        //                 InicioAnestesia: this.$moment(registro.InicioAnestesia).isValid()
+        //                     ? this.$moment(registro.InicioAnestesia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //                 FinAnestesia: this.$moment(registro.FinAnestesia).isValid()
+        //                     ? this.$moment(registro.FinAnestesia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //                 InicioCirugia: this.$moment(registro.InicioCirugia).isValid()
+        //                     ? this.$moment(registro.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //                 FinCirugia: this.$moment(registro.FinCirugia).isValid()
+        //                     ? this.$moment(registro.FinCirugia).format('YYYY-MM-DDTHH:mm')
+        //                     : null,
+        //             };
+        //             this.form.InicioAnestesia = itemTmp.InicioAnestesia;
+        //             this.form.FinAnestesia = itemTmp.FinAnestesia;
+        //             this.form.InicioCirugia = itemTmp.InicioCirugia;
+        //             this.form.FinCirugia = itemTmp.FinCirugia;
+
+        //             console.log('Fechas asignadas:', itemTmp);
+        //         } else {
+        //             this.$toast.error('No se encontró registro válido');
+        //         }
+        //     } catch (error) {
+        //         this.$toast.error('Hubo un error al obtener la última fecha');
+        //         console.error(error);
+        //     }
+        // },
 
         async addRegSanitario(tipo) {
-          
+
             if (tipo == 'profesionales') {
                 this.saveProfesionales();
             }
             if (tipo == 'datos') {
                 this.saveDatos();
             }
+            if (tipo == 'fechas') {
+                this.saveFechas();
+            }
+        },
+        async saveFechas() {
+            const data = {
+                InicioCirugia: this.form.InicioCirugia,
+                FinCirugia: this.form.FinCirugia,
+                IdReporteCirujano: this.form.IdReporteCirujano
+            };
+            try {
+                const response = await axios.post('/cqx/guardar-fechas-cirujano', data);
+                this.$emit('submited', {
+                    action: 'edit',
+                    item: {
+                        ...this.form,
+                    }
+                });
+                this.$toast('success', 'Fechas Registradas!')
+                this.$emit('submited', { action: this.action, item: data.data, index: this.index })
+
+                // console.log('response', response);
+            } catch (error) {
+                this.$toast.error('Hubo un error al guardar las fechas');
+                console.error(error);
+            }
         },
         async saveProfesionales() {
-          //  console.log("IdReporteCirujano antes de enviar:", this.form.IdReporteCirujano);
+            //  console.log("IdReporteCirujano antes de enviar:", this.form.IdReporteCirujano);
 
             const validCirujanos = this.form.Cirujanos.filter(cirujano =>
                 cirujano.IdEmpleado && cirujano.Rol
@@ -596,19 +632,19 @@ export default {
                 tecnico.IdEmpleado && tecnico.Rol
             );
             const data = {
-                Cirujanos: validCirujanos,  
-                Enfermeras: validEnfermeras, 
-                Tecnicos: validTecnicos,  
+                Cirujanos: validCirujanos,
+                Enfermeras: validEnfermeras,
+                Tecnicos: validTecnicos,
                 IdReporteCirujano: this.form.IdReporteCirujano
             };
-           // console.log("Datos a enviar cirujano:", data);
+            // console.log("Datos a enviar cirujano:", data);
 
             try {
                 const response = await axios.post('/cqx/guardar-profesionalescirujanos', data);
                 this.$emit('submited', {
                     action: 'edit',
                     item: {
-                        ...this.form, 
+                        ...this.form,
                     }
                 });
                 this.$toast('success', 'Profesionales guardados correctamente.!')
@@ -621,16 +657,16 @@ export default {
         },
         async saveDatos() {
             const data = {
-                 Diagnosticos: this.form.Diagnosticos,
-                 Procedimientos: this.form.Procedimientos,
-                 Drenajes: this.form.Drenajes,
+                Diagnosticos: this.form.Diagnosticos,
+                Procedimientos: this.form.Procedimientos,
+                Drenajes: this.form.Drenajes,
                 HallazgosQuirurgicos: this.form.HallazgosQuirurgicos,
                 ProcedimientoQuirurgico: this.form.ProcedimientoQuirurgico,
                 IdTipoRecuentoGasa: this.form.IdTipoRecuentoGasa,
                 RecuentoGasasObservacion: this.form.RecuentoGasasObservacion,
                 Observaciones: this.form.Observaciones,
                 TieneMuestraQuirurgica: this.form.TieneMuestraQuirurgica,
-               // AnatomiaPatologica: this.form.AnatomiaPatologica,
+                // AnatomiaPatologica: this.form.AnatomiaPatologica,
                 IdReporteCirujano: this.form.IdReporteCirujano
 
             };
@@ -639,11 +675,11 @@ export default {
                 this.$emit('submited', {
                     action: 'edit',
                     item: {
-                        ...this.form, 
+                        ...this.form,
                     }
                 });
                 this.$toast('success', 'Datos guardado correctamente.!')
-                this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                 console.log('response', response);
             } catch (error) {
                 this.$toast.error('Hubo un error al guardar las fechas');
@@ -692,12 +728,19 @@ export default {
             this.action = action
             if (action === 'edit') {
                 this.obtenerUltimaFecha()
-            } 
+            }
             this.form.IdReporteCirujano = item.IdReporteCirujano
             const itemTmp = { ...item };
+             itemTmp.InicioCirugia = this.$moment(itemTmp.InicioCirugia).isValid()
+                ? this.$moment(itemTmp.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+                : null;
+
+            itemTmp.FinCirugia = this.$moment(itemTmp.FinCirugia).isValid()
+                ? this.$moment(itemTmp.FinCirugia).format('YYYY-MM-DDTHH:mm')
+                : null;
             Object.assign(this.form, itemTmp);
-           // console.log('Anestesiologos recibidos:', item.Anestesiologos)
-          //  this.form.Anestesiologos = item.Anestesiologos || []
+            // console.log('Anestesiologos recibidos:', item.Anestesiologos)
+            //  this.form.Anestesiologos = item.Anestesiologos || []
         },
 
         async onSave() {

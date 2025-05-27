@@ -5,8 +5,7 @@
         :color="status?.color"
         v-if="status"
     >
-        <v-icon left small v-if="status.icon">{{ status.icon }}</v-icon>
-        {{ status.label }}
+        <v-icon small v-if="status.icon">{{ status.icon }}</v-icon>&nbsp;{{ status.label }}
     </v-chip>
 </template>
 

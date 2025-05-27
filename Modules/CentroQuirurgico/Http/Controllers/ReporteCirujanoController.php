@@ -264,4 +264,17 @@ class ReporteCirujanoController extends Controller
             ], 500);
         }
     }
+    public function guardarfechas(Request $request)
+    {
+
+        $ReporteCirujano = ReporteCirujano::where('IdReporteCirujano', $request->IdReporteCirujano)
+            ->first();
+        $ReporteCirujano->InicioCirugia = $request->InicioCirugia;
+        $ReporteCirujano->FinCirugia = $request->FinCirugia;
+        $ReporteCirujano->save();
+
+        return response()->json([
+            'msje' => "registro actualizado",
+        ]);
+    }
 }

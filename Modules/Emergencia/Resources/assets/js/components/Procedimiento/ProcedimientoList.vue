@@ -1,9 +1,9 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon size="20" left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small color="primary" class="ml-3"
+            <v-btn small color="primary" class="ml-1"
                 icon
                 @click="clickCrud()"
                 v-if="!readonly"
@@ -40,24 +40,18 @@
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list dense>
                             <v-list-item @click="clickCrud('show', item, index )">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-eye</v-icon>
-                                    Ver
-                                </v-list-item-title>
+                                <v-icon small left>mdi-eye</v-icon>
+                                <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="!readonly">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-pencil</v-icon>
-                                    Editar
-                                </v-list-item-title>
+                                <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                                <v-list-item-title class="success--text">Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readonly">
-                                <v-list-item-title class="error--text">
-                                    <v-icon left color="error">mdi-delete</v-icon>
-                                    Eliminar
-                                </v-list-item-title>
+                                <v-icon class="error--text" small left>mdi-delete</v-icon>
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -88,11 +82,11 @@ export default {
             }),
 
             headers: [
-                { text: 'Codigo', value: 'CodigoProducto', width: 80 },
-                { text: 'Descripcion', value: 'NombreProducto' },
-                { text: 'DX', value: 'CodigoDx', width: 80, align: 'center' },
+                { text: 'Código', value: 'CodigoProducto', width: 80 },
+                { text: 'CIE 10', value: 'CodigoDx', width: 80, align: 'center' },
+                { text: 'Descripción', value: 'NombreProducto' },
                 { text: 'Ejecutado', value: 'CantidadEjecutada', width: 80, align: 'center' },
-                { text: '', value: 'actions', width: 60, align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 60, align: 'center' },
             ],
         }
     },

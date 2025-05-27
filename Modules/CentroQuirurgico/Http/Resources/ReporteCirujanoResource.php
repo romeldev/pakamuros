@@ -25,6 +25,8 @@ class ReporteCirujanoResource extends JsonResource
             'SolicitudPatologica' => $this->SolicitudPatologica,
             'Observaciones' => $this->Observaciones,
             'FechaApertura'=> $this->FechaApertura,
+              'InicioCirugia' => $this->InicioCirugia,
+            'FinCirugia' => $this->FinCirugia,
             'Estado' => $this->Estado == 0 ? 'Abierto' : 'Cerrado' ,
             
             // 'InicioAnestesia' => $this->Programacion->ReporteAnestesiologo->InicioAnestesia,

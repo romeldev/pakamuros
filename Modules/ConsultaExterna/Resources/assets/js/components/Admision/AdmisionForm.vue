@@ -10,7 +10,7 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()" tabindex="-1">
+                <v-btn dark fab x-small color="error" @click="close()" tabindex="-1">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>

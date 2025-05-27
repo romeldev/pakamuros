@@ -298,6 +298,7 @@ export default {
                 condicionesEmpleado: [],
                 profesiones: [],
                 hisEstados: [],
+                condicionesGestante: [],
             },
             loadingMeta: false,
             loadedMeda: false,
@@ -398,6 +399,7 @@ export default {
             //data.FechaIngreso = this.$moment(data.FechaIngreso).format('YYYY-MM-DDTHH:mm')
             data.PersonalAtiende.FechaNacimiento = this.$moment(data.PersonalAtiende.FechaNacimiento).format('YYYY-MM-DD')
             data.PersonalRegistra.FechaNacimiento = this.$moment(data.PersonalRegistra.FechaNacimiento).format('YYYY-MM-DD')
+            data.FechaUltimaRegla = this.$moment(data.FechaUltimaRegla).format('YYYY-MM-DD')
             this.form.fill(data)
         },
 

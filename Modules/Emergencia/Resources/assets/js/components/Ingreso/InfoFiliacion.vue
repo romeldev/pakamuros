@@ -1,13 +1,12 @@
 <template>
     <v-card outlined :loading="loading" color="blue lighten-4">
         <v-card-subtitle class="py-2">
-            <v-icon left>{{ icon }}</v-icon>
-            {{ title }}
+            <v-icon size="20">{{ icon }}</v-icon>&nbsp;{{ title }}
         </v-card-subtitle>
         <v-card-text v-if="filiacion.idSiasis">
-            <span>Codigo: {{ codigoFiliacion }}</span> <br>
+            <span>Código: {{ codigoFiliacion }}</span> <br>
 
-            <span>F.Afiliado: {{ filiacion.AfiliacionFecha | moment('DD/MM/YYYY') }}</span> <br>
+            <span>F. Afiliado: {{ filiacion.AfiliacionFecha | moment('DD/MM/YYYY') }}</span> <br>
 
             <span>Establecimiento: </span> <br>
             <span>{{ filiacion.Establecimiento }} - {{ filiacion.DescEESSUbigeo }}</span> <br>
@@ -26,7 +25,7 @@ export default {
     data() {
         return {
             icon: 'mdi-alpha-s-box-outline',
-            title: 'FILIACION',
+            title: 'FILIACIÓN',
         }
     },
 
