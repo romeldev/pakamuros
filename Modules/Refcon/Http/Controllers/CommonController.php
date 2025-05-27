@@ -22,6 +22,7 @@ use Modules\Refcon\Models\Maestro\TipoRegistro;
 use Modules\Refcon\Models\Maestro\Seguro;
 use Modules\Refcon\Models\Maestro\Sexo;
 use Modules\Refcon\Models\Maestro\Unidad;
+use Modules\Refcon\Models\RecibirReferenciaPaciente;
 use Modules\Refcon\Services\RefconServiceImpl;
 
 class CommonController extends Controller
@@ -121,5 +122,13 @@ class CommonController extends Controller
             ];
         });
         return response()->json(['data' => $data]);
+    }
+
+    public function getMetaRecibirReferenciaPacienteForm()
+    {
+        $data['Condiciones'] = Condicion::where('Tipo','R')
+                                            ->displaySelect();
+        $data['OpcionesLlegoPaciente'] = RecibirReferenciaPaciente::opcionesLlegoPaciente();
+        return response()->json($data);
     }
 }

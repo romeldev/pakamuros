@@ -210,7 +210,7 @@ export default {
         async buscarCuenta() {
             try {
                 this.searching = true
-                const {data} = await axios.get(`${this.apiResource}/buscar/cuenta?NroCuenta=${this.form.IdCuenta}`)            
+                const {data} = await axios.get(`/refcon/integracion/buscar/cuenta?NroCuenta=${this.form.IdCuenta}`)            
                 this.form.fill(data)
             } catch (error) {
                 if(error.response?.status === 422) {
