@@ -19,7 +19,7 @@
             <canvas ref="canvas" width="500" height="500" style="display: none;"></canvas>
             <v-card-text class="text-center" v-show="_hasFingerprint">
                 <!-- <v-img :src="imageSrc" width="100" class="mx-auto"></v-img> -->
-                <img v-if="_hasFingerprint" :src="imageSrc" width="100" class="mx-auto" />
+                <img v-if="_hasFingerprint" :src="imageSrc" :width="imageWidth" class="mx-auto" />
             </v-card-text>
         </v-card>
         <div class="v-text-field__details px-3 mt-1" v-if="!!errorMessages">
@@ -46,6 +46,16 @@ export default {
         },
 
         errorMessages: {
+            type: String,
+            default: null
+        },
+
+        imageWidth: {
+            type: undefined,
+            default: 100
+        },
+
+        value: {
             type: String,
             default: null
         }
@@ -76,9 +86,7 @@ export default {
                     // this.renderCanvas(imageRaw);
                     // const imagePng = this.canvasToImage(this.$refs.canvas);
 
-                    console.log(data.png)
-
-                    // this.imageSrc = imagePng;
+                    this.imageSrc = data.png;
 
                     // console.log({
                     //     'raw': imageRaw,

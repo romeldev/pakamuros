@@ -1,130 +1,173 @@
 <template>
-    <v-card :loading="loadingPaciente">
-        <v-card-title>
-            <v-icon left>{{ icon }}</v-icon>
-            {{ title }}
-        </v-card-title>
-        <v-card-text>
-            <!-- <v-alert
-                outlined
-                type="warning"
-                text
-                append-icom="mdi-magnify"
-                class="font-weight-bold"
-            >
-                ¿Permite registrar esta atención en su historia clínica nacional para facilitar futuras atenciones médicas?
-            </v-alert> -->
-
-            <v-row>
-                <v-col cols="12" sm="6">
-                    <v-text-field
-                        outlined
-                        dense
-                        type="datetime-local"
-                        v-model="form.Fecha"
-                        label="Fecha"
-                        hide-details
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-select
-                        outlined
-                        dense
-                        v-model="form.TipoAutorizante"
-                        label="Autorizado por"
-                        :items="tiposAutorizantes"
-                        hide-details
-                        @change="changeTipoAutorizante"
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-select
-                        outlined
-                        dense
-                        v-model="form.IdTipoDocumento"
-                        label="Tipo de documento"
-                        :items="_tiposDocumentos"
-                        hide-details
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-text-field
-                        outlined
-                        dense
-                        v-model="form.NroDocumento"
-                        label="N° documento"
-                        hide-details
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-text-field
-                        outlined
-                        dense
-                        v-model="form.Apellidos"
-                        label="Apellidos"
-                        hide-details
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-text-field
-                        outlined
-                        dense
-                        v-model="form.Nombres"
-                        label="Nombres"
-                        hide-details
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12">
-                    <v-textarea
-                        outlined
-                        dense
-                        rows="1"
-                        v-model="form.Observaciones"
-                        label="Observaciones"
-                        hide-details
-                    ></v-textarea>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-select
-                        outlined
-                        dense
-                        v-model="form.IdMetodoValidacion"
-                        label="Medodo de validacion"
-                        :items="metodosValidacion"
-                        hide-details
-                        @change="changeMetodoValidacion"
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-select
-                        v-if="form.IdMetodoValidacion === 'VERBAL'"
-                        outlined
-                        dense
-                        v-model="form.IdRespuestaVerbal"
-                        label="Respuesta"
-                        :items="['SI', 'NO']"
-                        hide-details
-                        @change="changeMetodoValidacion"
-                    ></v-select>
-                    <v-card v-if="form.IdMetodoValidacion === 'HUELLA'">
-                        <v-card-text>
-                            huella...
-                             
-                        </v-card-text>
-                    </v-card>
-                </v-col>
-            </v-row>
-        </v-card-text>
-    </v-card>
+    <v-dialog v-model="dialog" scrollable width="500" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-card :loading="loadingPaciente">
+            <v-card-title>
+                <v-icon left>{{ icon }}</v-icon>
+                {{ title }}
+            </v-card-title>
+            <v-card-text class="pt-1">
+                <v-row>
+                    <!-- Paciente -->
+                    <v-col cols="12">
+                        <ConcentimientoPaciente :paciente="form.Paciente" />
+                    </v-col>
+                    <!-- Fecha -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field
+                            outlined
+                            dense
+                            type="datetime-local"
+                            v-model="form.Fecha"
+                            label="Fecha"
+                            hide-details="auto"
+                            :error="form.errors.has('Fecha')"
+                            :error-messages="form.errors.get('Fecha')"
+                        ></v-text-field>
+                    </v-col>
+                    <!-- TipoAutorizante -->
+                    <v-col cols="12" sm="6">
+                        <v-select
+                            outlined
+                            dense
+                            v-model="form.TipoAutorizante"
+                            label="Autorizado por"
+                            :items="tiposAutorizantes"
+                            hide-details="auto"
+                            @change="changeTipoAutorizante"
+                            :error="form.errors.has('TipoAutorizante')"
+                            :error-messages="form.errors.get('TipoAutorizante')"
+                        ></v-select>
+                    </v-col>
+                    <!-- IdTipoDocumento -->
+                    <v-col cols="12" sm="6">
+                        <v-select
+                            outlined
+                            dense
+                            v-model="form.IdTipoDocumento"
+                            label="Tipo de documento"
+                            :items="_tiposDocumentos"
+                            hide-details="auto"
+                            :error="form.errors.has('IdTipoDocumento')"
+                            :error-messages="form.errors.get('IdTipoDocumento')"
+                        ></v-select>
+                    </v-col>
+                    <!-- NroDocumento -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field
+                            outlined
+                            dense
+                            v-model="form.NroDocumento"
+                            label="N° documento"
+                            hide-details="auto"
+                            :error="form.errors.has('NroDocumento')"
+                            :error-messages="form.errors.get('NroDocumento')"
+                        ></v-text-field>
+                    </v-col>
+                    <!-- Apellidos -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field
+                            outlined
+                            dense
+                            v-model="form.Apellidos"
+                            label="Apellidos"
+                            hide-details="auto"
+                            :error="form.errors.has('Apellidos')"
+                            :error-messages="form.errors.get('Apellidos')"
+                        ></v-text-field>
+                    </v-col>
+                    <!-- Nombres -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field
+                            outlined
+                            dense
+                            v-model="form.Nombres"
+                            label="Nombres"
+                            hide-details="auto"
+                            :error="form.errors.has('Nombres')"
+                            :error-messages="form.errors.get('Nombres')"
+                        ></v-text-field>
+                    </v-col>
+                    <!-- Pregunta -->
+                    <v-col cols="12">
+                        <v-alert
+                            dense
+                            outlined
+                            color="warning"
+                            text
+                            class="font-weight-bold mb-0"
+                        >
+                            ¿Permite registrar esta atención en su historia clínica nacional para facilitar futuras atenciones médicas?
+                        </v-alert>
+                    </v-col>
+                    <!-- Respuesta -->
+                    <v-col cols="12">
+                        <v-spacer></v-spacer>
+                        <v-radio-group
+                            v-model="form.Respuesta"
+                            row
+                            class="mt-0"
+                            hide-details="auto"
+                        >
+                            <v-spacer></v-spacer>
+                            <v-radio
+                                label="SI"
+                                value="SI"
+                            ></v-radio>
+                            <v-radio
+                                label="NO"
+                                value="NO"
+                            ></v-radio>
+                        </v-radio-group>
+                    </v-col>
+                    <!-- Huella -->
+                    <v-col cols="12" v-if="form.Respuesta === 'SI'">
+                        <input-fingerprint
+                            outlined
+                            dense
+                            v-model="form.Huella"
+                            label="Huella digital"
+                            hide-details="auto"
+                            :error="form.errors.has('Huella')"
+                            :error-messages="form.errors.get('Huella')"
+                        ></input-fingerprint>
+                    </v-col>
+                    <!-- Observaciones -->
+                    <v-col cols="12">
+                        <v-textarea
+                            outlined
+                            dense
+                            rows="1"
+                            v-model="form.Observaciones"
+                            label="Observaciones"
+                            hide-details="auto"
+                            :error="form.errors.has('Observaciones')"
+                            :error-messages="form.errors.get('Observaciones')"
+                        ></v-textarea>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn class="primary">
+                    <v-icon left>mdi-content-save</v-icon>
+                    Guardar
+                </v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
 </template>
 <script>
 import { mapState } from 'vuex';
+import ConcentimientoPaciente from './ConcentimientoPaciente.vue';
 export default {
-    
+    components: {
+        ConcentimientoPaciente,
+    },
     data() {
         return {
             icon: 'mdi-file-document-arrow-right-outline',
             title: 'CONSENTIMIENTO',
+            dialog: false,
 
             form: new Form({
                 TipoAutorizante: null, // paciente, apoderado
@@ -136,9 +179,8 @@ export default {
                 Observaciones: null,
                 Huella: null,
                 IdAtencion: null,
-                IdMetodoValidacion: null,
-                RespuestaVerbal: null,
-                RespuestaHuella: null,
+                Respuesta: null,
+                Huella: null,
                 Paciente: {},
             }),
 
@@ -207,7 +249,7 @@ export default {
 
             // por defecto es el paciente
             this.form.Fecha = this.$moment().format('YYYY-MM-DD\THH:mm');
-            this.form.IdMetodoValidacion = 'VERBAL';
+            this.form.Respuesta = 'NO';
             this.form.TipoAutorizante = 'PACIENTE';
             this.changeTipoAutorizante();
         },
