@@ -14,6 +14,12 @@
             <v-btn small color="primary"
                 @click="$refs.RecibirCita.open()"
             >
+                <v-icon left>mdi-hand-extended</v-icon>
+                Recibir Referencia Paciente
+            </v-btn>
+            <v-btn small color="primary" class="ml-2"
+                @click="$refs.RecibirCita.open()"
+            >
                 <v-icon left>mdi-calendar-clock-outline</v-icon>
                 Registra Cita
             </v-btn>
