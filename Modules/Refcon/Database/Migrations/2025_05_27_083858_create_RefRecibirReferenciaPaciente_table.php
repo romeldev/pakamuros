@@ -20,8 +20,7 @@ class CreateRefRecibirReferenciaPacienteTable extends Migration
             $table->date('FechaCita');
             $table->string('Hora',5);
             $table->string('LlegoPaciente',1);
-            $table->string('IdReferencia');
-            $table->timestamps();
+            $table->foreignId('IdReferencia');
         });
     }
 
