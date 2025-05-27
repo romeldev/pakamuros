@@ -38,6 +38,7 @@ class RecibirCita extends ModelBase {
         'IdServicio' => 'integer',
         'IdMedico' => 'integer',
         'IdEmpleado' => 'integer',
+        'FechaRegistro' => 'datetime'
     ];
 
     public function medico()
@@ -45,8 +46,22 @@ class RecibirCita extends ModelBase {
         return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico')->withDefault();
     }
 
-    Public function saveData($request){
+    public function responsableMedico(){
+        return $this->hasOne(ServicioResponsable::class, 'IdServicio', 'IdRecibirCita')
+                    ->where('Servicio', ServicioResponsable::SERVICIO_RECIBIR_CITA)
+                    ->where('Tipo', ServicioResponsable::TIPO_MEDICO)
+                    ->withDefault(['Servicio' => ServicioResponsable::SERVICIO_RECIBIR_CITA, 'Tipo' =>ServicioResponsable::TIPO_MEDICO ]);
+    }
 
+    public function responsableRegistro(){
+        return $this->hasOne(ServicioResponsable::class, 'IdServicio', 'IdRecibirCita')
+                    ->where('Servicio', ServicioResponsable::SERVICIO_RECIBIR_CITA)
+                    ->where('Tipo', ServicioResponsable::TIPO_REGISTRO)
+                    ->withDefault(['Servicio' => ServicioResponsable::SERVICIO_RECIBIR_CITA, 'Tipo' =>ServicioResponsable::TIPO_REGISTRO ]);
+    }
+
+    public function saveData($request){
+        //dd($request->all());
         $this->IdCuenta = $request->IdCuenta;
         $this->CodigoIpress = $request->CodigoIpressOrigen;
         $this->IdReferencia = $request->IdReferenciaOrigen;
@@ -59,9 +74,47 @@ class RecibirCita extends ModelBase {
         $this->IdEmpleadoRegistra = userId();
         $this->Trama = json_encode($request->Trama);
         $this->FechaRegistro = now();
+        
         $this->save();
 
+        $this->saveMedico($request);
+        $this->saveResponsableRegistro();
+
     }
+
+    public function saveMedico($request){
+
+        $this->ResponsableMedico->IdEmpleado = $request->Medico['IdEmpleado'];
+        $this->ResponsableMedico->CodigoDocumento = $request->Medico['CodigoDocumento'];
+        $this->ResponsableMedico->NroDocumento = $request->Medico['NroDocumento'];
+        $this->ResponsableMedico->ApellidoPaterno = $request->Medico['ApellidoPaterno'];
+        $this->ResponsableMedico->ApellidoMaterno = $request->Medico['ApellidoMaterno'];
+        $this->ResponsableMedico->Nombres = $request->Medico['Nombres'];
+        $this->ResponsableMedico->CodigoProfesion = $request->Medico['CodigoProfesion'];
+        $this->ResponsableMedico->CodigoColegio = $request->Medico['CodigoColegio'];
+        $this->ResponsableMedico->CodigoSexo = $request->Medico['CodigoSexo'];
+        $this->ResponsableMedico->FechaNacimiento = $request->Medico['FechaNacimiento'];
+        $this->ResponsableMedico->save();
+
+    }
+
+    public function saveResponsableRegistro(){
+
+        $empleado = Empleado::find(userId());
+        $this->ResponsableRegistro->IdEmpleado = $empleado->IdEmpleado;
+        $this->ResponsableRegistro->CodigoDocumento = $empleado->TipoDocumento->CodigoRefcon;
+        $this->ResponsableRegistro->NroDocumento = $empleado->NroDocumento;
+        $this->ResponsableRegistro->ApellidoPaterno = $empleado->ApellidoPaterno;
+        $this->ResponsableRegistro->ApellidoMaterno = $empleado->ApellidoMaterno;
+        $this->ResponsableRegistro->Nombres = $empleado->Nombres;
+        $this->ResponsableRegistro->CodigoProfesion = $empleado->TipoEmpleado->ProfesionRefcon->Codigo;
+        $this->ResponsableRegistro->CodigoColegio = $empleado->TipoEmpleado->ProfesionRefcon->CodigoColegio;
+        $this->ResponsableRegistro->CodigoSexo = $empleado->IdTipoSexo==1? 'M': ($empleado->IdTipoSexo==2? 'F': null);
+        $this->ResponsableRegistro->FechaNacimiento = $empleado->FechaNacimiento;
+        $this->ResponsableRegistro->save();
+
+    }
+
 
     public function enviar($request){
 
@@ -81,8 +134,6 @@ class RecibirCita extends ModelBase {
         $empleado = Empleado::find(userId());
 
         $servicio = Servicio::find($data->IdServicio);
-
-        $profesion = $empleado->Medico->Especialidad->ProfesionRefcon;
 
         $trama = [
             'codUnicoDestino' => ltrim($data->CodigoIpressOrigen,'0'),
@@ -112,8 +163,8 @@ class RecibirCita extends ModelBase {
                 'nroDocumento' => $empleado->NroDocumento,
                 'sexo' => $empleado->IdTipoSexo==1? 'M': ($empleado->IdTipoSexo==2? 'F': null),
                 'tipoDocumento' => $empleado->TipoDocumento->CodigoRefcon,
-                'idcolegio' => $profesion->Codigo,
-                'idprofesion' => $profesion->CodigoColegio,
+                'idcolegio' => $empleado->TipoEmpleado->ProfesionRefcon->CodigoColegio,
+                'idprofesion' => $empleado->TipoEmpleado->ProfesionRefcon->Codigo,
             ],
         ];
 

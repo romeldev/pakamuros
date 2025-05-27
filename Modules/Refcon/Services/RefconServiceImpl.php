@@ -26,6 +26,7 @@ class RefconServiceImpl
                 'code' => $res['codigo'],
                 'message' => $res['mensaje'],
                 'data' => $res['datos'],
+                'res' => $res,
             ];
         } catch (\Exception $e) {
             return [
@@ -46,6 +47,7 @@ class RefconServiceImpl
                 'code' => $res['codigo'],
                 'message' => $res['mensaje'],
                 'data' => $res['datos'],
+                'res' => $res,
             ];
         } catch (\Exception $e) {
             return [
@@ -68,6 +70,7 @@ class RefconServiceImpl
                 'code' => $res['codigo'],
                 'message' => $res['mensaje'],
                 'data' => $res['datos'],
+                'res' => $res,
             ];
         } catch (\Exception $e) {
             return [
@@ -89,6 +92,29 @@ class RefconServiceImpl
                 'code' => $res['codigo'],
                 'message' => $res['mensaje'],
                 'data' => $res['datos'],
+                'res' => $res,
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        }
+
+    }
+
+    public function recibirReferenciaPaciente($data){
+
+        try {
+            $res = $this->refconService->recibirReferenciaPaciente($data);
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'],
+                'data' => $res['datos'],
+                'res' => $res,
             ];
         } catch (\Exception $e) {
             return [
