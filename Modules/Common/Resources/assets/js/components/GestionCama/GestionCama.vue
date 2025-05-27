@@ -23,10 +23,10 @@
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-divider class="ma-0"></v-divider>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
-                <v-row>
-                    <v-col cols="12" sm="6">
+                <v-row dense>
+                    <v-col cols="12" sm="5">
                         <v-select
                             dense clearable
                             outlined
@@ -43,7 +43,7 @@
                             :loading="loadingMeta"
                         ></v-select>
                     </v-col>
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="7">
                         <v-autocomplete
                             label="Consultorio"
                             dense outlined clearable
@@ -57,7 +57,7 @@
                     </v-col>
 
                     <!-- BuscarPor -->
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12" sm="5">
                         <v-select dense outlined clearable
                             :items="opcionesBuscar"
                             label="Buscar por"
@@ -66,7 +66,7 @@
                         ></v-select>
                     </v-col>
                     <!-- BuscarTexto -->
-                    <v-col cols="12" sm="6" md="6">
+                    <v-col cols="12" sm="6">
                         <v-text-field clearable dense outlined
                             type="search"
                             label="Buscar texto"
@@ -75,7 +75,9 @@
                             @search="getData()"
                         ></v-text-field>
                     </v-col>
-
+                    <v-col cols="auto">
+                        <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                    </v-col>
                 </v-row>
                 <v-row>
                     <!-- <v-col cols="12" v-for="(servicio, i) in _serviciosYCamas" :key="i">
@@ -95,10 +97,10 @@
                             <v-expansion-panels multiple v-model="panelesAbiertos">
                                 <v-expansion-panel v-for="(servicio, i) in _serviciosYCamas" :key="i">
                                     <v-expansion-panel-header class="font-weight-bold text-uppercase">
-                                    {{ servicio.Nombre }} ({{ servicio.Camas.length }} camas)
+                                    <h5><b>{{ servicio.Nombre }} ({{ servicio.Camas.length }} camas)</b></h5>
                                     </v-expansion-panel-header>
                                     <v-expansion-panel-content>
-                                        <div class="pr-4" style="max-height: 500px; overflow-y: auto;">
+                                        <div class="pr-3 pb-3" style="max-height: 470px; overflow-y: auto;">
                                         <v-row>
                                             <v-col cols="12" sm="6" md="4" v-for="(cama, j) in servicio.Camas" :key="j">
                                             <Cama 
@@ -161,9 +163,9 @@ export default {
             }),
 
             opcionesBuscar: [
-                { value: 'Cama', text: 'Cama' },
-                { value: 'Cuenta', text: 'Cuenta' },
-                { value: 'Historia', text: 'Historia' },
+                { value: 'Cama', text: 'N° Cama' },
+                { value: 'Cuenta', text: 'N° Cuenta' },
+                { value: 'Historia', text: 'N° Historia' },
                 { value: 'Apellidos', text: 'Apellidos' },
             ],
 
