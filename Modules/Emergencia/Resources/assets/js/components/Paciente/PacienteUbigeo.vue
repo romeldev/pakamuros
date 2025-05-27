@@ -8,7 +8,7 @@
     <v-tabs-items v-model="tab" class="p-3">
         <!-- domicilio -->
         <v-tab-item value="tab-domicilio">
-            <v-row>
+            <v-row dense>
                 <!-- IdDistritoDomicilio -->
                 <v-col cols="12" sm="6">
 
@@ -22,7 +22,7 @@
                         v-show="!showBuscadorDistritoDomicilio"
                         :label="`Distrito ${form.IdDistritoDomicilio||''}`"
                         v-model="form.DistritoDomicilio"
-                        hide-details="auto"
+                        hide-details="auto" outlined
                         :error="form.errors.has('IdDistritoDomicilio')"
                         :error-messages="form.errors.get('IdDistritoDomicilio')"
                         append-icon="mdi-magnify"
@@ -30,50 +30,55 @@
                         @keyup.enter="openBuscarDistrito('Domicilio')"
                         @click:append="openBuscarDistrito('Domicilio')"
                         @click:prepend-inner="clearDistrito('Domicilio')"
-                        readonly
+                        :disabled="readonly"
                     ></v-text-field>
 
                 </v-col>
                 <!-- IdCentroPobladoDomicilio -->
                 <v-col cols="12" sm="6">
-                    <v-select dense
+                    <v-autocomplete dense
                         :items="centrosPobladosDomicilio"
                         item-value="IdCentroPoblado"
-                        item-text="Nombre"
+                        item-text="Nombre" outlined
                         :label="`Centro Poblado ${form.IdCentroPobladoDomicilio||''}`"
                         v-model="form.IdCentroPobladoDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('IdCentroPobladoDomicilio')"
                         :error-messages="form.errors.get('IdCentroPobladoDomicilio')"
                         :loading="loadingCP.Domicilio"
-                    ></v-select>
+                        :clearable="clearable"
+                        :readonly="readonly"
+                    ></v-autocomplete>
                 </v-col>
                 <!-- IdPaisDomicilio -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="Pais"
+                        label="País" outlined
                         v-model="form.IdPaisDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisDomicilio')"
                         :error-messages="form.errors.get('IdPaisDomicilio')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-autocomplete>
                 </v-col>
                 <!-- DireccionDomicilio -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense
-                        label="Direccion"
+                        label="Dirección" outlined
                         v-model="form.DireccionDomicilio"
                         hide-details="auto"
                         :error="form.errors.has('DireccionDomicilio')"
                         :error-messages="form.errors.get('DireccionDomicilio')"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
             </v-row>
         </v-tab-item>
         <!-- procedencia -->
         <v-tab-item value="tab-procedencia">
-            <v-row>
+            <v-row dense>
                 <!-- IdDistritoProcedencia -->
                 <v-col cols="12" sm="6">
                     <buscardor-distrito
@@ -83,7 +88,7 @@
                     />
 
                     <v-text-field dense
-                        v-else
+                        v-else outlined
                         :label="`Distritos ${form.IdDistritoProcedencia||''}`"
                         v-model="form.DistritoProcedencia"
                         hide-details="auto"
@@ -94,49 +99,53 @@
                         @keyup.enter="openBuscarDistrito('Procedencia')"
                         @click:append="openBuscarDistrito('Procedencia')"
                         @click:prepend-inner="clearDistrito('Procedencia')"
-                        readonly
+                        :disabled="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- IdCentroPobladoProcedencia -->
                 <v-col cols="12" sm="6">
-                    <v-select dense
+                    <v-autocomplete dense
                         :items="centrosPobladosProcedencia"
                         item-value="IdCentroPoblado"
-                        item-text="Nombre"
+                        item-text="Nombre" outlined
                         :label="`Centro Poblado ${form.IdCentroPobladoProcedencia||''}`"
                         v-model="form.IdCentroPobladoProcedencia"
                         hide-details="auto"
                         :error="form.errors.has('IdCentroPobladoProcedencia')"
                         :error-messages="form.errors.get('IdCentroPobladoProcedencia')"
                         :loading="loadingCP.Procedencia"
-
-                    ></v-select>
+                        :clearable="clearable"
+                        :readonly="readonly"
+                    ></v-autocomplete>
                 </v-col>
                 <!-- IdPaisProcedencia -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="Pais"
+                        label="País" outlined
                         v-model="form.IdPaisProcedencia"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisProcedencia')"
                         :error-messages="form.errors.get('IdPaisProcedencia')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-autocomplete>
                 </v-col>
                 <!-- procedenciaIgualQueDomicilio -->
                 <v-col cols="12" sm="6">
                     <v-checkbox dense
-                        label="Ingual que el domicilio"
+                        label="Igual que el domicilio"
                         v-model="procedenciaIgualQueDomicilio"
                         hide-details="auto"
                         @change="handleIgualDomicilio($event, 'Procedencia')"
+                        :readonly="readonly"
                     ></v-checkbox>
                 </v-col>
             </v-row>
         </v-tab-item>
         <!-- nacimiento -->
         <v-tab-item value="tab-nacimiento">
-            <v-row>
+            <v-row dense>
                 <!-- IdDistritoNacimiento -->
                 <v-col cols="12" sm="6">
                     <buscardor-distrito
@@ -146,7 +155,7 @@
                     />
 
                     <v-text-field dense
-                        v-else
+                        v-else outlined
                         :label="`Distritos ${form.IdDistritoNacimiento||''}`"
                         v-model="form.DistritoNacimiento"
                         hide-details="auto"
@@ -157,12 +166,12 @@
                         @keyup.enter="openBuscarDistrito('Nacimiento')"
                         @click:append="openBuscarDistrito('Nacimiento')"
                         @click:prepend-inner="clearDistrito('Nacimiento')"
-                        readonly
+                        :disabled="readonly"
                     ></v-text-field>
                 </v-col>
                 <!-- IdCentroPobladoNacimiento -->
                 <v-col cols="12" sm="6">
-                    <v-select dense
+                    <v-autocomplete dense outlined
                         item-value="IdCentroPoblado"
                         item-text="Nombre"
                         :items="centrosPobladosNacimiento"
@@ -172,17 +181,21 @@
                         :error="form.errors.has('IdCentroPobladoNacimiento')"
                         :error-messages="form.errors.get('IdCentroPobladoNacimiento')"
                         :loading="loadingCP.Nacimiento"
-                    ></v-select>
+                        :clearable="clearable"
+                        :readonly="readonly"
+                    ></v-autocomplete>
                 </v-col>
                 <!-- IdPaisNacimiento -->
                 <v-col cols="12" sm="6">
                     <v-autocomplete dense
                         :items="paises"
-                        label="Pais"
+                        label="País" outlined
                         v-model="form.IdPaisProcedencia"
                         hide-details="auto"
                         :error="form.errors.has('IdPaisProcedencia')"
                         :error-messages="form.errors.get('IdPaisProcedencia')"
+                        :clearable="clearable"
+                        :readonly="readonly"
                     ></v-autocomplete>
                 </v-col>
                 <!-- nacimientoIgualQueDomicilio -->
@@ -192,6 +205,7 @@
                         v-model="nacimientoIgualQueDomicilio"
                         hide-details="auto"
                         @change="handleIgualDomicilio($event, 'Nacimiento')"
+                        :readonly="readonly"
                     ></v-checkbox>
                 </v-col>
             </v-row>
@@ -211,6 +225,8 @@ export default {
     props: {
         form: { type: Object },
         paises: { type: Array, default: () => [] },
+        readonly: { type: Boolean },
+        clearable: { type: Boolean },
     },
 
     data() {

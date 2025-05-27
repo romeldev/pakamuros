@@ -45,7 +45,7 @@
         <v-card-text>
             <v-row dense>
                         <!-- NroDocumento -->
-                        <v-col cols="12" sm="6" md="4">
+                        <v-col cols="12" sm="6" md="3">
                             <v-text-field dense outlined
                                 type="search" clearable
                                 label="N° Historia Clínica"
@@ -73,7 +73,7 @@
                         </v-col>
 
                         <!-- AppelidosNombres -->
-                        <v-col cols="12" sm="6" md="4">
+                        <v-col cols="10" sm="5" md="4">
                             <v-text-field dense outlined
                                 type="search" clearable
                                 label="Apellidos"
@@ -83,6 +83,9 @@
                                 :error-messages="form.errors.get('AppelidosNombres')"
                                 @search="getData()"
                             ></v-text-field>
+                        </v-col>
+                        <v-col cols="2" sm="1" md="1">
+                            <v-btn class="primary right" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                         </v-col>
                         <v-col cols="12" class="mb-2 mt-2">
                             <v-data-table

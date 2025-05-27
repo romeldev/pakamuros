@@ -37,7 +37,7 @@
                             @click:append="buscarPersona('madre')"
                             @keyup.enter="buscarPersona('madre')"
                             :clearable="clearable"
-                            :readonly="readonly"
+                            :disabled="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- madreApellidoPaterno -->
@@ -118,7 +118,7 @@
                             @click:append="buscarPersona('padre')"
                             @keyup.enter="buscarPersona('padre')"
                             :clearable="clearable"
-                            :readonly="readonly"
+                            :disabled="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- padreApellidoPaterno -->

@@ -13,7 +13,7 @@
             v-model="dialog"
             persistent
             scrollable
-            width="500"
+            width="550"
             :fullscreen="$vuetify.breakpoint.xsOnly"
         >
             <v-card class="overflow-hidden">
@@ -181,35 +181,34 @@
                                             <th colspan="2">DATOS PERSONALES</th>
                                         </tr>
                                         <tr>
-                                            <td>Apellidos y Nombres</td>
-                                            <td>{{ seguro.ApellidosNombres }}</td>
+                                            <td>Apellidos y Nombres:</td>
+                                            <td>&nbsp;{{ seguro.ApellidosNombres }}</td>
                                         </tr>
                                         <tr>
                                             <td>Documento</td>
-                                            <td>{{ `${seguro.DocumentoTipoText||''} ${seguro.DocumentoNumero||''}` }}</td>
-                                        </tr>
-
+                                            <td>&nbsp;{{ `${seguro.DocumentoTipoText||''} ${seguro.DocumentoNumero||''}` }}</td>
+                                        </tr><br>
                                         <tr>
                                             <th colspan="2">DATOS DEL SEGURO</th>
                                         </tr>
                                         <tr>
-                                            <td>N° de afiliacion</td>
-                                            <td>{{ seguro.NroAfiliacion }}</td>
+                                            <td>N° de afiliación</td>
+                                            <td>&nbsp;{{ seguro.NroAfiliacion }}</td>
                                         </tr>
                                         <tr>
                                             <td>Fecha de afiliación</td>
-                                            <td>{{ seguro.AfiliacionFecha? this.$moment(seguro.AfiliacionFecha).format('DD/MM/YYYY'): '' }}</td>
+                                            <td>&nbsp;{{ seguro.AfiliacionFecha? this.$moment(seguro.AfiliacionFecha).format('DD/MM/YYYY'): '' }}</td>
                                         </tr>
                                         <tr>
                                             <td>EESS</td>
                                             <td>
-                                                {{ seguro.CodigoEstablAdscripcion? `(RENAES: ${seguro.CodigoEstablAdscripcion})`: '' }}
+                                                &nbsp;{{ seguro.CodigoEstablAdscripcion? `(RENAES: ${seguro.CodigoEstablAdscripcion})`: '' }}
                                                 {{ seguro.Establecimiento }}
                                             </td>
                                         </tr>
                                         <tr>
                                             <td>Ubicacion del EESS</td>
-                                            <td>{{ seguro.DescEESSUbigeo }}</td>
+                                            <td>&nbsp;{{ seguro.DescEESSUbigeo }}</td>
                                         </tr>
 
                                         <tr>
@@ -221,7 +220,7 @@
                                                 </span>
                                             </td>
                                             <td>
-                                                F.Caducidad: {{ seguro.FechaCaducidad? this.$moment(seguro.FechaCaducidad).format('DD/MM/YYYY'): '' }}
+                                                &nbsp;F. Caducidad: {{ seguro.FechaCaducidad? this.$moment(seguro.FechaCaducidad).format('DD/MM/YYYY'): '' }}
                                             </td>
                                         </tr>
                                     </table>
@@ -243,7 +242,6 @@
                 <v-card-actions v-if="hasFiliacion">
                     <v-spacer></v-spacer>
                     <v-btn color="success" @click="clickAccept()" v-if="HideButtonAccept==false">
-                        <v-icon left color="success">mdi-check</v-icon>
                         Aceptar
                     </v-btn>
                 </v-card-actions>

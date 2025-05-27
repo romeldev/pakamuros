@@ -1,9 +1,20 @@
 <template>
-    <v-dialog v-model="showModal" max-width="100rem">
-        <v-card elevation="0" height="20rem">
+    <v-dialog v-model="showModal" max-width="70rem" scrollable 
+        persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-card elevation="0">
             <v-card-title>
-                <div class="row">
-                    <div class="col-md-10">
+                <v-icon left>mdi-watch-import</v-icon>
+                <b>IMPRIMIR BRAZALETE</b>
+                <v-spacer></v-spacer>
+                <v-btn elevation="0" x-small @click="showModal = !showModal" color="error" title="Cerrar" fab
+                            absolute right>
+                            <v-icon color="white">mdi-close</v-icon>
+                        </v-btn>
+            </v-card-title>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="12">
                         <v-btn-toggle v-model="fmtSelected" mandatory borderless active-class="primary--text text--accent-4"
                             style="width: 100%">
                             <v-btn v-for="(item, i) in fmtOptions" :key="i" label outlined :value="item.value"
@@ -11,25 +22,22 @@
                                 {{ item.text }}
                             </v-btn>
                         </v-btn-toggle>
-                    </div>
-                    <div class="col-md-2">
-                        <v-btn outlined color="primary" @click="print()">
+                    </v-col>
+                    <v-col cols="12">
+                        <iframe type="application/pdf" id="printf" name="printf" frameborder="0"
+                            :style="`overflow: hidden; height: 100%; width: 100%`" height="100%" width="100%" :src="url_formatted">
+                        </iframe>
+                        <!-- <PDFViewer :url="url_formatted" @click:close="closeForm()" id="printf" height="20rem" secondaryToolbar>
+                        </PDFViewer> -->
+                    </v-col>
+                </v-row>
+            </v-card-text>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="primary" @click="print()" dark>
                             <v-icon>mdi-printer</v-icon>IMPRIMIR
                         </v-btn>
-                        <v-btn elevation="0" x-small @click="showModal = !showModal" color="error" title="Cerrar" fab
-                            absolute right>
-                            <v-icon color="white">mdi-close</v-icon>
-                        </v-btn>
-                    </div>
-                </div>
-            </v-card-title>
-            <v-card-text>
-                <iframe type="application/pdf" id="printf" name="printf" frameborder="0"
-                    :style="`overflow: hidden; height: 100%; width: 100%`" height="100%" width="100%" :src="url_formatted">
-                </iframe>
-                <!-- <PDFViewer :url="url_formatted" @click:close="closeForm()" id="printf" height="20rem" secondaryToolbar>
-                </PDFViewer> -->
-            </v-card-text>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>

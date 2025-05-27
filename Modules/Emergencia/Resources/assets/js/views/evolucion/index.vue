@@ -130,7 +130,7 @@ export default {
 
             menus: [
                 { title: 'Atención', name: 'consulta', icon: 'mdi-clipboard-text-outline' },
-                { title: 'Diagnósticoss', name: 'diagnosticos', icon: 'mdi-loupe' },
+                { title: 'Diagnósticos', name: 'diagnosticos', icon: 'mdi-loupe' },
                 { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
                 { title: 'Indicaciones', name: 'prescripcion', icon: 'mdi-prescription' },

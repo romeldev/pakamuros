@@ -6,27 +6,23 @@ use Illuminate\Database\Migrations\Migration;
 
 class AddGeneraOrdenTerapiaToServiciosTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->boolean('GeneraOrdenTerapia')->nullable();
+            // Verifica si la columna NO existe antes de crearla
+            if (!Schema::connection('sigh')->hasColumn('Servicios', 'GeneraOrdenTerapia')) {
+                $table->boolean('GeneraOrdenTerapia')->nullable();
+            }
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->dropColumn('GeneraOrdenTerapia');
+            // Verifica si la columna existe antes de eliminarla
+            if (Schema::connection('sigh')->hasColumn('Servicios', 'GeneraOrdenTerapia')) {
+                $table->dropColumn('GeneraOrdenTerapia');
+            }
         });
     }
 }

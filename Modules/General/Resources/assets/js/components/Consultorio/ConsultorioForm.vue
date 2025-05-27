@@ -163,7 +163,7 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- Tiempo toleancia viegncia receta -->
-                                            <v-col cols="12" sm="6" md="6">
+                                            <v-col cols="12" sm="12" md="12">
                                                 <v-text-field dense outlined
                                                     type="Number"
                                                     label="Días Vigencia Receta"

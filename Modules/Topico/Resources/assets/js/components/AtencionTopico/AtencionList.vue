@@ -187,7 +187,7 @@ export default {
 
             form: new Form({
                 // Fecha: this.$moment().format('YYYY-MM-DD'),
-                Fecha: null,
+                Fecha: this.$moment().format('YYYY-MM-DD'),
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 IdServicio: null,
