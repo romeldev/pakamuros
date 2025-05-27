@@ -97,7 +97,7 @@
                                     hide-default-footer
                                 >   
                                     <template v-slot:[`item.ConOxigeno`]="{ item }">
-                                        <div class="d-flex justify-center">
+                                        <div class="d-flex align-center justify-center">
                                             <v-radio-group row dense
                                                 v-model="item.ConOxigeno" 
                                                 hide-details 
@@ -106,22 +106,18 @@
                                                 :error-messages="form.errors.get('ConOxigeno')"
                                                 @change="updateOxigeno(item)"
                                             >
-                                                <v-radio
-                                                    :value="true"
-                                                    label="Sí"
-                                                    color="primary"
+                                                <v-radio class="custom-checkbox"
+                                                    :value="true" label="Sí" color="primary"
                                                 ></v-radio>
-                                                <v-radio
-                                                    :value="false"
-                                                    label="No"
-                                                    color="primary"
+                                                <v-radio class="custom-checkbox"
+                                                    :value="false" label="No" color="primary"
                                                 ></v-radio>
                                             </v-radio-group>
                                         </div>
                                     </template>
 
                                     <template v-slot:[`item.ConVentilador`]="{ item }">
-                                        <div class="d-flex justify-center">
+                                        <div class="d-flex align-center justify-center">
                                             <v-radio-group 
                                                 v-model="item.ConVentilador" 
                                                 hide-details row dense
@@ -130,15 +126,12 @@
                                                 :error-messages="form.errors.get('ConVentilador')"
                                                 @change="updateVentilador(item)"
                                             >
-                                                <v-radio
-                                                    :value="true"
-                                                    label="Sí"
-                                                    color="primary"
+                                                <v-radio :value="true" color="primary"
+                                                    label="Sí" class="custom-checkbox"
+                                                    
                                                 ></v-radio>
-                                                <v-radio
-                                                    :value="false"
-                                                    label="No"
-                                                    color="primary"
+                                                <v-radio :value="false" color="primary"
+                                                    label="No" class="custom-checkbox"
                                                 ></v-radio>
                                             </v-radio-group>
                                         </div>
@@ -310,6 +303,7 @@ export default {
                 this.$emit('submited', data.data)
                 this.close()
             } catch (error) {
+                this.form.errors.set(error.response.data.errors);
                 this.$toast('error', 'Error al recepcionar el paciente en la cama')
             } finally {
                 this.saving = this.saving.filter(x => x !== estancia.IdEstancia)
@@ -319,6 +313,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+  .custom-checkbox >>> .v-label {
+      margin-bottom: 0 !important;
+  }
 </style>

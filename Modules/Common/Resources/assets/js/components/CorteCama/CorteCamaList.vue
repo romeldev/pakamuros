@@ -73,12 +73,12 @@
                                 </template>
 
                                 <v-list dense>
-                                    <v-list-item @click="clickCrud('show', item, index)">
+                                    <!-- <v-list-item @click="clickCrud('show', item, index)">
                                         <v-list-item-title>
                                             <v-icon small left>mdi-eye</v-icon>
                                             Ver
                                         </v-list-item-title>
-                                    </v-list-item>
+                                    </v-list-item> -->
                                     <v-list-item @click="exportExcel(item)">
                                         <v-list-item-title class="success--text">
                                             <v-icon small class="success--text" dark left>mdi-microsoft-excel</v-icon>
