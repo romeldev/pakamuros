@@ -25,6 +25,7 @@
                                 @keyup.enter="form.IdSolicitud? null: buscarCuenta()"
                                 :clearable="clearable"
                                 :readonly="readonly"
+                                maxlength="8"
                             >
                                 <template #append>
                                     <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
