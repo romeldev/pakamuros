@@ -340,7 +340,7 @@
         {{-- ESPECIALIDA DESTINO... --}}
         <tr>
             <td colspan="4" class="bg-gray text-bold">ESPECIALIDAD DEL DESTINO</td>
-            <td colspan="12">{{ $referencia->upssDestino->Descripcion }}</td>
+            <td colspan="12">{{ $referencia->Especialidad->Descripcion }}</td>
         </tr>
         {{-- CONDICION PACIENTE --}}
         <tr>
@@ -414,7 +414,7 @@
             <td colspan="4">{{ $responsableSolicitud->NombresApellidos }}</td>
             <td colspan="4">{{ $responsableEstablecimiento->NombresApellidos }}</td>
             <td colspan="4">{{ $responsableAcompania->NombresApellidos }}</td>
-            <td colspan="4">{{ $responsableRegistro->NombresApellidos }}</td>
+            <td colspan="4"></td>
         </tr>
         <tr class="bg-yellow text-bold">
             <td colspan="4">PROFESIÓN</td>
@@ -426,7 +426,7 @@
             <td colspan="4">{{ $responsableSolicitud->Profesion->Descripcion }}</td>
             <td colspan="4">{{ $responsableEstablecimiento->Profesion->Descripcion }}</td>
             <td colspan="4">{{ $responsableAcompania->Profesion->Descripcion }}</td>
-            <td colspan="4">{{ $responsableRegistro->Profesion->Descripcion }}</td>
+            <td colspan="4"></td>
         </tr>
         <tr class="bg-yellow text-bold">
             <td colspan="4">COLEGIO PROF.</td>
@@ -438,7 +438,7 @@
             <td colspan="4">{{ $responsableSolicitud->Colegio->Descripcion }}</td>
             <td colspan="4">{{ $responsableEstablecimiento->Colegio->Descripcion }}</td>
             <td colspan="4">{{ $responsableAcompania->Colegio->Descripcion }}</td>
-            <td colspan="4">{{ $responsableRegistro->Colegio->Descripcion }}</td>
+            <td colspan="4"></td>
         </tr>
         <tr class="text-bold">
             <td style="height: 30px" colspan="4">FIRMA Y SELLO</td>

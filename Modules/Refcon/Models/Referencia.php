@@ -70,6 +70,7 @@ class Referencia extends Solicitud {
     public function deleteData()
     {
         $this->delete();
+        $this->deleteReporteHojaReferencia();
         return true;
     }
 
@@ -121,6 +122,7 @@ class Referencia extends Solicitud {
         //     'SolicitudTratamientos',
         // ]);
         // dd('contrareferencia', $this->toArray());
+        $this->saveReporteHojaReferencia();
         return $this;
     }
 
@@ -307,7 +309,7 @@ class Referencia extends Solicitud {
             $idRefcon = $data['data']['idReferencia'] ?? $data['data']['idreferencia'] ?? null;
             $this->IdRefcon = $idRefcon;
             $this->Numero = $numero;
-            $this->ResEnvio = $data;
+            $this->ResEnvio = $data['res'];
             $this->FechaEnvio = now();
             $this->IdEstado = Estado::PENDIENTE;
             $this->save();

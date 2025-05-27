@@ -231,6 +231,9 @@ export default {
             { text: "DX Egreso", value: "DXEgreso", align: 'center' },
             { text: "Tipo Alta", value: "TipoAlta.Descripcion", align: 'center' },
             { text: "Condición Alta", value: "CondicionAlta.Descripcion", align: 'center' },
+            { text: "Corr. Fua", value: "CorrelativoFua", align: 'center' },
+            { text: "Ub. Historia", value: "DestinoHistoria", align: 'center' },
+            { text: "Empleado Movimiento", value: "EmpleadoMovimiento", align: 'center' },
         ],
 
         filtros: [

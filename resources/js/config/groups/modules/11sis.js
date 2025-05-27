@@ -4,6 +4,12 @@ export default {
     title: "SIS",
     items: [
         {
+            icon: "mdi-monitor",
+            title: "Monitor",
+            to: { name: "sis.fua.monitor" },
+            clave: "SisPaquetes",
+        },
+        {
             icon: "mdi-file-document-edit-outline",
             title: "Registro",
             to: { name: "sis.fua.registros" },
@@ -63,5 +69,7 @@ export default {
             to: { name: "sis.maestros" },
             clave: "SisConfigFua",
         },
+
+
     ],
 };

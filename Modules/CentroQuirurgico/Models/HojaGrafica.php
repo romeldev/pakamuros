@@ -164,7 +164,12 @@ class HojaGrafica extends Atencion
         $hojas = [];
         $nroHoja = 0;
 
-        $signosVitalesOrdenados = $signosVitales->sortBy('Fecha');
+       //  $signosVitalesOrdenados = $signosVitales->sortBy('Fecha');
+       // $signosVitalesOrdenados = $signosVitales->sortBy('Fecha')->take(21);
+        $signosVitalesOrdenados = $signosVitales->sortBy('Fecha')->values()->filter(function ($item, $key) {
+            return $key % 2 === 0;
+        })->take(21);
+
 
         if ($signosVitalesOrdenados->isNotEmpty()) {
             $hojas[$nroHoja] = [
@@ -188,6 +193,31 @@ class HojaGrafica extends Atencion
                 $hojas[$nroHoja]['PesosTallas'][$key] = $this->calPesosTallasPorDia($signoVital->Fecha, $this->RegistrosSv);
                 $hojas[$nroHoja]['Egresos24'][$key] = $this->calEgresos24PorDia($signoVital->Fecha, $this->RegistrosE24);
             }
+            // $signosVitalesOrdenados = $signosVitales->sortBy('Fecha');
+            // $chunks = $signosVitalesOrdenados->chunk(21); // Divide en bloques de 21 registros
+
+            // foreach ($chunks as $nroHoja => $grupo) {
+            //     $hojas[$nroHoja] = [
+            //         'FechaInicio' => $grupo->first()->Fecha->format('Y-m-d H:i'),
+            //         'FechaFin' => $grupo->last()->Fecha->format('Y-m-d H:i'),
+            //         'Intervalos' => [],
+            //         'SignosVitales' => [],
+            //         'PesosTallas' => [],
+            //         'Egresos24' => [],
+            //     ];
+
+            //     foreach ($grupo as $signoVital) {
+            //         $fechaCreacion = $signoVital->Fecha->format('d/m');
+            //         $hojas[$nroHoja]['fecha'][] = $fechaCreacion;
+
+            //         $horaCreacion = $signoVital->Fecha->format('H:i');
+            //         $hojas[$nroHoja]['Intervalos'][] = $horaCreacion;
+
+            //         $key = $signoVital->Fecha->format('Y-m-d H:i');
+            //         $hojas[$nroHoja]['SignosVitales'][$key] = $this->callSignosVitales($signoVital->Fecha, $this->RegistrosSv);
+            //         $hojas[$nroHoja]['PesosTallas'][$key] = $this->calPesosTallasPorDia($signoVital->Fecha, $this->RegistrosSv);
+            //         $hojas[$nroHoja]['Egresos24'][$key] = $this->calEgresos24PorDia($signoVital->Fecha, $this->RegistrosE24);
+            //     }
         }
 
         return $hojas;

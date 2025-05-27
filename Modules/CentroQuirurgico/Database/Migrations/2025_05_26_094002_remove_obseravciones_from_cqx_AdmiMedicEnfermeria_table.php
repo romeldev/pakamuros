@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class AddGeneraOrdenTerapiaToServiciosTable extends Migration
+class RemoveObseravcionesFromCqxAdmiMedicEnfermeriaTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,9 @@ class AddGeneraOrdenTerapiaToServiciosTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->boolean('GeneraOrdenTerapia')->nullable();
+        Schema::table('cqx_AdmiMedicEnfermeria', function (Blueprint $table) {
+              $table->dropColumn('Observaciones');
+
         });
     }
 
@@ -25,8 +26,9 @@ class AddGeneraOrdenTerapiaToServiciosTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->dropColumn('GeneraOrdenTerapia');
+        Schema::table('cqx_AdmiMedicEnfermeria', function (Blueprint $table) {
+            
+
         });
     }
 }

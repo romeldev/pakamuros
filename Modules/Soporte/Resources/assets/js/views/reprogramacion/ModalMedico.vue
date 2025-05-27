@@ -2,7 +2,7 @@
     <v-dialog v-model="showModal" width="60rem" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
             <v-card>
                 <v-card-title>
-                   <v-icon>mdi mdi-doctor</v-icon> Buscar Profesional de la Salud
+                   <v-icon>mdi mdi-doctor</v-icon>BUSCAR PROFESIONAL DE LA SALUD
 
                     <v-spacer></v-spacer>
                     <v-btn dark fab x-small color="error" @click="close()">

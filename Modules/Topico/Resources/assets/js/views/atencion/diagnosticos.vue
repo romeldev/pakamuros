@@ -4,6 +4,7 @@
         <v-row>
             <v-col cols="12" sm="12" md="6">
                 <Recetas
+                    :paciente="paciente || {}"
                     :readonly="!ateTopicoEditable"
                     :IdAtencion="atencion.IdAtencion"
                     :IdClasificacionDx="1"
@@ -43,6 +44,7 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.topico.atencion.atencion,
+            paciente: (state) => state.topico.atencion.atencion.Paciente,
             diagnosticos: (state) => state.topico.atencion.diagnosticos,
             OtrasActividades: state => state.topico.atencion.otrasActividades, //agregado
         }),

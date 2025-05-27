@@ -228,8 +228,8 @@ export default {
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
                 // { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Egreso', value: 'TieneEgreso', align: 'center' },
-                { text: 'Financiamiento', value: 'Plan' },
-                { text: '', value: 'actions', align: 'center' },
+                { text: 'Financiamiento', value: 'Plan', align: 'center' },
+                { text: 'Acciones', value: 'actions', align: 'center' },
             ],
 
             items: [],

@@ -5,6 +5,9 @@
                 <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
+                <v-btn icon @click="minimizarModal()">
+                    <v-icon>mdi-minus</v-icon>
+                </v-btn>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
@@ -20,7 +23,7 @@
                                 <v-chip class="ml-3" color="red" text-color="white" v-if="horaFin">
                                     Hora Fin: {{ horaFin }}
                                 </v-chip>
-                                <!-- <BuscadorRecetaFarm @receta-seleccionada="handleBuscar" /> -->
+                                 <BuscadorRecetaFarm @receta-seleccionada="handleBuscar" /> 
 
                                 <v-btn small color="success" class="ml-3" v-if="!modoEdicion" title="Inicializar"
                                     @click="inicializar">
@@ -72,7 +75,7 @@
 
                                         <td v-for="(col, i) in dosisColumns"
                                             :key="'dosis-' + recetaIndex + '-' + index + '-' + i">
-                                            <input v-model="item.DosisUnitaria[i]"
+                                            <input v-model="item.DosisUnitariaAnestesiologo[i]"
                                                 :disabled="item.finalizado || i < dosisColumns.length - 1">
                                         </td>
                                         <td class="text-center">
@@ -197,7 +200,7 @@ export default {
             modoEdicion: false, // Controla el estado de los botones
             mostrarBandera: false, // Controla si las banderas deben aparecer o no
             horasDosis: {}, // Almacena las horas por cada columna de dosis
-            DosisUnitaria: [],
+            DosisUnitariaAnestesiologo: [],
             Dosis: false,
             mostrarBanderas: {},
             ultimaColumnaActiva: 0, // 🔹 Almacena la última columna agregada
@@ -217,7 +220,7 @@ export default {
                 nombre: null,
                 IdVia: null,
                 Detalles: {
-                    DosisUnitaria: [], // Asegurar que sea un array
+                    DosisUnitariaAnestesiologo: [], // Asegurar que sea un array
                 },
             }),
 
@@ -230,7 +233,7 @@ export default {
                 { text: 'DX', value: 'IdDiagnostico', width: '100', align: 'center' },
                 { text: 'HAY', value: 'Hay', width: '30', align: 'center' }, //Hay haySaldo
                 { text: 'VIA', value: 'IdVia', width: '130', align: 'center' },
-                { text: 'DOSIS(U)', value: 'DosisUnitaria', width: '80', align: 'center' },
+                { text: 'DOSIS(U)', value: 'DosisUnitariaAnestesiologo', width: '80', align: 'center' },
                 { text: '', value: 'actions', width: '50', align: 'center' }
             ],
 
@@ -269,12 +272,12 @@ export default {
     methods: {
 
         async fetchRecetaData(item) {
-            console.log('hola fetchRecetaData')
+          //  console.log('hola fetchRecetaData')
             try {
                 this.recetaData = null;
                 const response = await axios.get(`/cqx/receta-quirurgico/${item.IdRecetaGeneral}`);
-                console.log("Respuesta completa de la API:", response);
-                console.log("response.data.data:", response.data.data);
+                // console.log("Respuesta completa de la API:", response);
+                // console.log("response.data.data:", response.data.data);
 
                 if (!response.data || !response.data.data) {
                     console.error("Error: La API no devolvió datos válidos.");
@@ -282,7 +285,7 @@ export default {
                 }
 
                 this.recetaData = response.data.data;
-                console.log("Datos a asignar:", this.recetaData);
+              //  console.log("Datos a asignar:", this.recetaData);
             } catch (error) {
                 console.error("Error obteniendo la receta:", error.response?.data || error);
             }
@@ -309,18 +312,18 @@ export default {
                 this.horacero = item.HorasDosis[0];
                 item.finalizado = false; // Se asegura de que la bandera esté visible al iniciar
             });
-            console.log("horacero:", this.horacero);
+          //  console.log("horacero:", this.horacero);
 
             // Iniciar el cronómetro
             this.iniciarCronometro();
-            console.log("Horas después de inicializar:", this.horasDosis);
-            console.log("Horas en Detalles después de inicializar:", this.form.Detalles);
+            // console.log("Horas después de inicializar:", this.horasDosis);
+            // console.log("Horas en Detalles después de inicializar:", this.form.Detalles);
         },
         iniciarCronometro() {
             this.timer = setInterval(() => {
                 this.agregarColumnaDosis();
-            }, 60000); //  15 minuto
-            // }, 900000); //  15 minuto
+           // }, 60000); //  15 minuto
+             }, 900000); //  15 minuto
         },
         finalizar() {
             this.modoEdicion = false; // Desactiva la edición
@@ -335,7 +338,7 @@ export default {
         },
         toggleBandera(item) {
             item.finalizado = !item.finalizado; // Alternar el estado
-            console.log("Estado de la bandera:", item.finalizado ? "Apagado" : "Encendido");
+           // console.log("Estado de la bandera:", item.finalizado ? "Apagado" : "Encendido");
             // Forzar actualización si es necesario
             this.form.Detalles = [...this.form.Detalles];
         },
@@ -346,14 +349,14 @@ export default {
                 this.dosisColumns.pop();
                 // Limpiar la última columna en cada fila
                 this.form.Detalles.forEach(item => {
-                    if (item.DosisUnitaria) {
-                        delete item.DosisUnitaria[ultimaColumna];
+                    if (item.DosisUnitariaAnestesiologo) {
+                        delete item.DosisUnitariaAnestesiologo[ultimaColumna];
                     }
                     if (item.HorasDosis) {
                         delete item.HorasDosis[ultimaColumna];
                     }
                 });
-                console.log("Última columna eliminada:", this.form.Detalles);
+              //  console.log("Última columna eliminada:", this.form.Detalles);
             }
         },
         agregarColumnaDosis() {
@@ -370,14 +373,14 @@ export default {
 
 
                     if (!item.finalizado) {
-                        // Asegurar que `DosisUnitaria` es un array y que tenga espacio suficiente
-                        if (!Array.isArray(item.DosisUnitaria)) {
-                            this.$set(item, "DosisUnitaria", []);
+                        // Asegurar que `DosisUnitariaAnestesiologo` es un array y que tenga espacio suficiente
+                        if (!Array.isArray(item.DosisUnitariaAnestesiologo)) {
+                            this.$set(item, "DosisUnitariaAnestesiologo", []);
                         }
 
-                        // Expandir `DosisUnitaria` para que tenga la misma longitud que `dosisColumns`
-                        while (item.DosisUnitaria.length < this.dosisColumns.length) {
-                            item.DosisUnitaria.push(""); // Rellenar con valores vacíos si es necesario
+                        // Expandir `DosisUnitariaAnestesiologo` para que tenga la misma longitud que `dosisColumns`
+                        while (item.DosisUnitariaAnestesiologo.length < this.dosisColumns.length) {
+                            item.DosisUnitariaAnestesiologo.push(""); // Rellenar con valores vacíos si es necesario
                         }
 
                         // Asegurar que `HorasDosis` es un objeto
@@ -386,20 +389,20 @@ export default {
                         }
                         item.HorasDosis[0] = this.horacero;
 
-                        console.log("horacero:", item.HorasDosis);
+                      //  console.log("horacero:", item.HorasDosis);
 
                         // Obtener la última columna existente
                         const ultimaColumna = this.dosisColumns.length - 2;
-                        let ultimaDosis = item.DosisUnitaria[ultimaColumna] !== undefined
-                            ? item.DosisUnitaria[ultimaColumna]
+                        let ultimaDosis = item.DosisUnitariaAnestesiologo[ultimaColumna] !== undefined
+                            ? item.DosisUnitariaAnestesiologo[ultimaColumna]
                             : "";
 
                         // Asignar el nuevo valor
-                        this.$set(item.DosisUnitaria, nuevaColumna, ultimaDosis);
+                        this.$set(item.DosisUnitariaAnestesiologo, nuevaColumna, ultimaDosis);
                         this.$set(item.HorasDosis, nuevaColumna, horaActual);
 
                         // console.log(`Receta ${recetaIndex} - Medicamento ${itemIndex}`);
-                        // console.log("DosisUnitaria después de modificar:", JSON.stringify(item.DosisUnitaria, null, 2));
+                        // console.log("DosisUnitariaAnestesiologo después de modificar:", JSON.stringify(item.DosisUnitariaAnestesiologo, null, 2));
                         // console.log("HorasDosis después de modificar:", JSON.stringify(item.HorasDosis, null, 2));
                     }
                 });
@@ -428,7 +431,7 @@ export default {
         //     this.form.Detalles.push(item); // Agregar receta seleccionada
         // },
         handleBuscar(item) {
-            console.log("📥 Medicamento seleccionado:", item);
+         //   console.log("📥 Medicamento seleccionado:", item);
 
             if (!item || !item.idReceta || !item.Nombre) {
                 console.warn(" Medicamento inválido:", item);
@@ -437,7 +440,7 @@ export default {
 
             // Verificar que IdVia realmente tiene un valor antes de asignarlo
             const idViaAsignado = item.IdVia ?? null;
-            console.log(" ID VIA ASIGNADO:", idViaAsignado);
+          //  console.log(" ID VIA ASIGNADO:", idViaAsignado);
 
             // Buscar si ya existe la receta en form.Detalles
             let receta = this.form.Detalles.find(r => r.IdReceta === item.idReceta);
@@ -466,8 +469,10 @@ export default {
                 IdAtencion: item.idCuentaAtencion,
                 IdReceta: item.idReceta,
                 Nombre: item.Nombre,
+                Via: item.Via,
+                DosisUnitaria: item.DosisUnitaria,
                 IdVia: idViaAsignado,  // Se asigna correctamente
-                DosisUnitaria: {},
+                DosisUnitariaAnestesiologo: {},
                 Cantidad: 1,
                 finalizado: false
             });
@@ -475,7 +480,7 @@ export default {
             // Forzar reactividad en Vue
             this.$set(this.form, "Detalles", [...this.form.Detalles]);
 
-            console.log(" Receta después de agregar:", JSON.stringify(this.form.Detalles, null, 2));
+          //  console.log(" Receta después de agregar:", JSON.stringify(this.form.Detalles, null, 2));
         },
 
         generateTicket(item) {
@@ -499,22 +504,22 @@ export default {
                 Nombre: Nombre,
                 IdDosis: 0, // deprecated
                 IdVia: 0,
-                DosisUnitaria: dosisUnitaria,
+                DosisUnitariaAnestesiologo: dosisUnitaria,
                 HorasDosis: horasDosis,
 
             };
             this.form.Detalles.push(med);
         },
         removeReceta(idReceta) {
-            console.log("Intentando eliminar receta con ID:", idReceta);
+          //  console.log("Intentando eliminar receta con ID:", idReceta);
 
             // Filtra las recetas para eliminar solo la seleccionada
             this.form.Detalles = this.form.Detalles.filter(receta => receta.IdReceta !== idReceta);
 
-            console.log("Receta eliminada correctamente. Nueva lista de recetas:", this.form.Detalles);
+          //  console.log("Receta eliminada correctamente. Nueva lista de recetas:", this.form.Detalles);
         },
         async openForm({ action, item, index }) {
-            console.log(" Datos recibidos en openForm:", item);
+        //    console.log(" Datos recibidos en openForm:", item);
 
             this.form.clear();
             this.form.reset();
@@ -543,23 +548,43 @@ export default {
                 nombre: null,
                 IdVia: null,
                 Detalles: {
-                    DosisUnitaria: [], // Asegurar que sea un array
+                    DosisUnitariaAnestesiologo: [], // Asegurar que sea un array
                 },
             }),
                 console.log("Formulario reiniciado:", this.form);
 
 
             if (action == "create") {
-                // Si item tiene un array `data`, asignamos todas las recetas a Detalles
-                console.log("Prueba crear==>", item.data);
+
+                // console.log("Prueba crear==>", item.data);
+                // this.form.fill({
+                //     ...item,
+                //     Detalles: Array.isArray(item.data) ? item.data : [],  
+                // });
+
+                const recetas = Array.isArray(item.data) ? item.data : [];
+
+                recetas.forEach(receta => {
+                    receta.Detalles.forEach(detalle => {
+                        if (!Array.isArray(detalle.DosisUnitariaAnestesiologo)) {
+                            this.$set(detalle, "DosisUnitariaAnestesiologo", []);
+                        }
+                        // Si no hay nada en la posición 0, usa el valor DosisUnitaria
+                        if (!detalle.DosisUnitariaAnestesiologo[0]) {
+                            detalle.DosisUnitariaAnestesiologo[0] = detalle.DosisUnitaria || "";
+                        }
+                    });
+                });
+
                 this.form.fill({
                     ...item,
-                    Detalles: Array.isArray(item.data) ? item.data : [], // Asignamos todas las recetas
+                    Detalles: recetas,
                 });
+
             }
             else {
-                console.log("SHOWVER")
-                console.log('item', item.IdRecetaGeneral)
+                // console.log("SHOWVER")
+                // console.log('item', item.IdRecetaGeneral)
                 this.form.fill({
                     ...item,
                     Detalles: Array.isArray(item.Detalles) ? item : [], // Asignamos todas las recetas
@@ -570,10 +595,14 @@ export default {
             }
 
 
-            console.log(" Datos después de asignar a this.form:", this.form);
+          // console.log(" Datos después de asignar a this.form:", this.form);
 
         },
 
+        minimizarModal() {
+         
+            this.dialog = false 
+        },
 
         closeForm() {
             this.form.clear()
@@ -616,10 +645,10 @@ export default {
             }
         },
         mostrarGraficaSV() {
- 
+
             let IdAtencion = this.form.IdAtencion
             let IdEstancia = this.form.IdEstancia
-//989357 268872
+            //989357 268872
             // let IdAtencion = this.atencion.IdAtencion
             // let IdEstancia = this.atencion.IdEstancia
 
@@ -629,8 +658,8 @@ export default {
             const timestamp = new Date().getTime(); // Genera un valor único
 
             const url = `/cqx/grafica-sv?IdAtencion=${IdAtencion}&IdEstancia=${IdEstancia}&_=${timestamp}`
-            window.open(url,'_blank')
-            
+            window.open(url, '_blank')
+
         },
 
         async getMeta() {

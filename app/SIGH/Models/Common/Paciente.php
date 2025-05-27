@@ -19,9 +19,11 @@ use App\SIGH\Models\Maestra\Procedencia;
 use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Carbon\Carbon;
+use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use Modules\Laboratorio\Models\v1\Examen;
 use Modules\Laboratorio\Models\v1\Orden;
 use Modules\Log\Models\AffiliationReniec;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class Paciente extends ModelSIGH
 {
@@ -642,6 +644,10 @@ class Paciente extends ModelSIGH
     {
         return $this->belongsTo(EstadoCivil::class, 'IdEstadoCivil', 'IdEstadoCivil')->withDefault();
     }
+    public function condicionMaterna()
+    {
+        return $this->belongsTo(CondicionMaterna::class, 'IdCondicionMaterna', 'IdCondicionMaterna')->withDefault();
+    }
 
     public function ocupacion()
     {
@@ -661,6 +667,11 @@ class Paciente extends ModelSIGH
     public function examenesLab()
     {
         return $this->hasManyThrough(Examen::class, Orden::class, 'IdPaciente', 'IdOrdenLaboratorio', 'IdPaciente', 'IdOrdenLaboratorio');
+    }
+
+    public function ultimoMovimiento()
+    {
+        return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'IdPaciente')->latest('IdMovimiento');
     }
 
     public function lastAtencionGestante()

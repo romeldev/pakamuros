@@ -1,47 +1,49 @@
 <template>
-    <v-dialog v-model="dialog" width="700" scrollable persistent>
+    <v-dialog v-model="dialog" width="960" scrollable persistent>
         <v-card outlined>
-            <v-card-subtitle class="d-flex py-2">
+            <v-card-title>
                 <v-icon left>mdi-timeline</v-icon>
                 HISTORIAL SOLICITUDES
                 <v-spacer></v-spacer>
-                <v-btn icon x-small @click="dialog = false">
+                <v-btn dark fab x-small color="error" @click="dialog = false">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
-            </v-card-subtitle>
+            </v-card-title>
             <v-divider class="ma-0"></v-divider>
-            <v-card-text class="pl-0">
+            <v-card-text class="pt-0 ml-n8">
                 <v-timeline align-top dense>
                     <v-timeline-item v-if="evolucion.RecetasServ.length > 0" v-for="(evolucion, key) in evoluciones"
                         :key="key"
                         :color="evolucion.IdEvolucion === IdEvolucion ? 'purple lighten-3' : 'teal lighten-3'" small>
                         <v-expansion-panels>
-                            <v-expansion-panel>
+                            <v-expansion-panel class="ml-n4">
                                 <v-expansion-panel-header>
                                     <v-row class="pt-1">
                                         <v-col cols="12" sm="3">
                                             <strong>{{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm A') }}</strong>
                                         </v-col>
-                                        <v-col cols="12" sm="9">
-                                            {{ evolucion.Medico }}
-                                            <v-chip small dark color="purple lighten-3"
+                                        <v-col cols="12" sm="9" class="d-flex justify-end">
+                                            {{ evolucion.Medico }}&nbsp;
+                                            <v-chip small dark color="purple lighten-3" class="mt-n1"
                                                 v-if="evolucion.IdEvolucion === IdEvolucion">
-                                                actual
+                                                Actual
                                             </v-chip>
                                         </v-col>
                                     </v-row>
                                 </v-expansion-panel-header>
                                 <v-expansion-panel-content>
                                     <v-expansion-panels multiple>
-                                        <v-expansion-panel v-for="(receta, index) in evolucion.RecetasServ"
+                                        <v-expansion-panel class="mb-2" v-for="(receta, index) in evolucion.RecetasServ"
                                             :key="index">
                                             <v-expansion-panel-header>
                                                 <strong>{{ receta.PuntoCarga }}</strong>
                                             </v-expansion-panel-header>
                                             <v-expansion-panel-content>
+                                                <v-card class="elevation-2 rounded">
+                                                <div style="max-height: 400px; overflow-y: auto;">
                                                 <table class="table table-sm" style="font-size: .78rem">
                                                     <thead>
-                                                        <tr class="text-center" style="background-color: #f1f1f1">
+                                                        <tr class="text-center" style="background-color: #115884; color: white !important;">
                                                             <th>NOMBRE</th>
                                                             <th>DX</th>
                                                             <th>CANT</th>
@@ -57,6 +59,8 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
+                                                </div>
+                                                </v-card>
                                             </v-expansion-panel-content>
                                         </v-expansion-panel>
                                     </v-expansion-panels>

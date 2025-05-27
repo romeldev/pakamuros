@@ -4,9 +4,11 @@
 //dd($_detalles);
     $_ApellidosNombres = $_ApellidosNombres?? '';
     $_FechaNacimiento = $_FechaNacimiento?? '';
+    $_FechaUltimaRegla = $_FechaUltimaRegla?? '';
     $_NroDocumento = $_NroDocumento?? '';
     $_NroHistoria = $_NroHistoria?? '';
     $_Gestante = $_Gestante?? '';
+    $_IdCondicionGestante = $_IdCondicionGestante ?? '';
     $_Financiamiento = $_Financiamiento?? '';
     $_Etnia = $_Etnia?? '';
 
@@ -57,7 +59,13 @@
     {{-- <td>19</td> --}}
     {{-- <td>20</td> --}}
     {{-- <td>21</td> --}}
-    <td colspan="7" class="text-left">FECHA ÚLTIMA REGLA: {{$breakPage? '*': ''}}</td>
+    <td colspan="7" class="text-left">
+        @if ($_IdCondicionGestante == 1)
+            FECHA ÚLTIMA REGLA:</span>{{ $_FechaUltimaRegla}} 
+        @endif
+       
+       {{$breakPage? '*': ''}}
+    </td>
     {{-- <td>23</td> --}}
     {{-- <td>24</td> --}}
     {{-- <td>25</td> --}}

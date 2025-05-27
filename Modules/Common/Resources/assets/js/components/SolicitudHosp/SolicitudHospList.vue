@@ -6,14 +6,14 @@
                 @click:create="$refs.frmRef.openForm({})">
                 <template #body.append>
                     <!-- BuscarTexto / BuscarPor -->
-                    <v-col cols="12" sm="6" md="4">
-                        <v-text-field dense outlined type="search" placeholder="Buscar Filtro"
+                    <v-col cols="12" sm="6" md="4" lg="3">
+                        <v-text-field dense outlined type="search" label="Buscar Filtro"
                             v-model="filters.BuscarTexto" hide-details="auto" :error="filters.errors.has('BuscarTexto')"
                             :error-messages="filters.errors.get('BuscarTexto')" @keyup.enter="getData()"
                             class="input-prepend">
                             <template #prepend>
-                                <div style="width: 150px;">
-                                    <v-select dense outlined :items="filtros" placeholder="Filtro"
+                                <div style="width: 135px;">
+                                    <v-select dense outlined :items="filtros" label="Filtro"
                                         v-model="filters.BuscarPor" hide-details="auto"
                                         :error="filters.errors.has('BuscarPor')"
                                         :error-messages="filters.errors.get('BuscarPor')"
@@ -22,30 +22,30 @@
                             </template>
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="4" lg="3">
                         <v-autocomplete hide-details dense outlined clearable :items="medicos" item-value="IdEmpleado"
                             v-model="filters.user_id" label="Especialista">
                         </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="4" lg="3">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
                             v-model="filters.srv_origen_id" label="Servicio Origen"></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="4" lg="3">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
                             v-model="filters.srv_destino_id" label="Servicio Destino"></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" sm="6" md="3" lg="3">
                         <v-text-field label="Fecha Inicio" type="date" v-model="filters.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="10" sm="5" md="3" lg="3">
                         <v-text-field label="Fecha Fin" type="date" v-model="filters.fechaFin" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-spacer></v-spacer>
+                    <!-- <v-spacer></v-spacer> -->
                 </template>
             </CDataFilter>
         </v-card-title>
@@ -102,43 +102,28 @@
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" small icon>
-                                
-                                <v-icon right>
-                                    mdi-arrow-down-drop-circle-outline
-                                </v-icon></v-btn>
+                            <v-btn v-bind="attrs" v-on="on" small icon>
+                               <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
                         </template>
                         <v-list dense>
                             <v-list-item v-if="barItem('KH.OH', 'Modificar') && !item.Firma?.IdDoc"
                                 @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
-                                <v-list-item-title class="primary--text">
-                                    <v-icon left x-small color="primary"> mdi-pencil </v-icon>
-                                    EDITAR
-                                </v-list-item-title>
+                                <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                                <v-list-item-title class="success--text">Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="barItem('SalaOp', 'Agregar')" @click="openSalaOpeForm(item)">
-                                <v-list-item-action style="margin-right:1px!important;">
-                                    <img :src="$imgIcon('img-sala-de-operaciones')" width="16" height="16" />
-                                </v-list-item-action>
-                                <v-list-item-title class="error--text">
-                                    SOLICITAR SALA OPERACION
-                                </v-list-item-title>
+                                <v-icon class="warning--text" small left>mdi-account-injury</v-icon>
+                                <v-list-item-title class="warning--text">Solicitar Sala Operación</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="print(item)">
-                                <v-list-item-title class="success--text">
-                                    <v-icon left x-small color="success"> mdi-printer </v-icon>
-                                    IMPRIMIR SOLICITUD
-                                </v-list-item-title>
-                                <v-list-item-action>
-                                    
-                                </v-list-item-action>
+                                <v-icon class="primary--text" small left>mdi-printer</v-icon>
+                                <v-list-item-title class="primary--text">Imprimir</v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="barItem('KH.OH', 'Eliminar') && !item.Firma?.IdDoc"
                                 @click="$refs.frmRef.openForm({ action: 'delete', item: item })">
-                                <v-list-item-title class="error--text">
-                                    <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>
-                                    ELIMINAR
-                                </v-list-item-title>
+                                <v-icon class="error--text" small left>mdi-delete</v-icon>
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -188,18 +173,18 @@ export default {
             { text: 'Apellidos', value: 'ApellidosNombres' },
         ],
         headers: [
-            { text: "N° Cuenta", value: "AtencionId", },
+            { text: "N° Cuenta", value: "AtencionId", align: 'center'},
             { text: "Paciente", value: "Paciente", },
             { text: "Servicio Origen", value: "Servicio", },
             { text: "Servicio Destino", value: "ServDest", },
             { text: "Especialista", value: "Especialista", },
-            { text: "Fecha Hospitalización", value: "HospDate", },
-            { text: "Fecha Cirugía", value: "FechaEstimadaQx", },
+            { text: "Fecha Hospitalización", value: "HospDate", align: 'center'},
+            { text: "Fecha Cirugía", value: "FechaEstimadaQx", align: 'center'},
             //{ text: "N° Solicitud Sala Operación", value: "SolSalaOpeCount", },
             //{ text: "Apoderado", value: "Apoderado", },
             //{ text: "Teléfono Apoderado", value: "TelefonoApoderado", },
-            { text: "Fecha Registro", value: "CreatedAt", },
-            { text: "", value: "actions", width: "5", },
+            { text: "Fecha Registro", value: "CreatedAt", align: 'center'},
+            { text: "Acciones", value: "actions", width: "5", align: 'center'},
         ],
     }),
     computed: {

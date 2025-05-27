@@ -419,8 +419,27 @@ export default {
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Nota de Ingreso Registrada!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    //   const idAtencion = this.form.IdAtencion;
+                    // const response = await axios.get(`/cqx/obtenerultimafecha_apertura/${idAtencion}`);
+                    // const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
+                    // const fechaUltima = response.data.FechaCierre ? moment(response.data.FechaCierre) : null;
+                    // const fechaActual = moment();
+                    // console.log("response:", response.data);
+                    // console.log("Fecha ultima:", fechaUltima ? fechaUltima.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                    // console.log("Fecha actual:", fechaActual ? fechaActual.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                    // console.log("Fecha formulario:", fechaFormulario ? fechaFormulario.format('YYYY-MM-DD HH:mm:ss') : "No disponible");
+                    // if ((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual)) {
+                    //     const { data } = await this.form.submit(method, url);
+                    //     this.$toast('success', 'Nota del paciente registrada!');
+                    //     this.$emit('submited', { action: this.action, item: data.data, index: this.index });
+                    //     this.close();
+                    // } else {
+                    //     this.$toast('error', 'La fecha y hora apertura debe ser mayor o posterior a la última fecha de cierre registrada y no mayor a la fecha actual.');
+                    //     return;
+                    // }
+
+                     this.$toast('success', 'Nota de Ingreso Registrada!')
+                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Nota de Ingreso  Actualizada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })

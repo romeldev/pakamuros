@@ -54,9 +54,9 @@
                             <v-text-field dense outlined
                                 class="select-prepend"
                                 type="search"
-                                autofocus
+                                autofocus clearable
                                 ref="search"
-                                placeholder="Buscar"
+                                label="Buscar"
                                 v-model="form.SearchText"
                                 @keydown.stop="onKeyDown"
                                 @keyup.enter="getData()"
@@ -80,9 +80,6 @@
                         disable-filter
                         disable-pagination
                         hide-default-footer
-                        mobile-breakpoint="0"
-
-                        fixed-header
                         height="300px"
 
                         class="custom-table"
@@ -105,7 +102,7 @@
                     <v-pagination class="mx-auto"
                         v-model="page"
                         :length="pageCount"
-                        total-visible="7"
+                        total-visible="5"
                         @input="getData(false)"
                     ></v-pagination>
                 </v-card-actions>
