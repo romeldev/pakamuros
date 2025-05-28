@@ -26,8 +26,6 @@ class RecibirCita extends ModelBase {
         'Fecha',
         'Hora',
         'Turno',
-        'IdMedico',
-        'IdEmpleado',
         'Trama',
         'FechaRegistro',
     ];
@@ -36,15 +34,9 @@ class RecibirCita extends ModelBase {
         'IdCuenta' => 'integer',
         'Fecha' => 'date',
         'IdServicio' => 'integer',
-        'IdMedico' => 'integer',
-        'IdEmpleado' => 'integer',
         'FechaRegistro' => 'datetime'
     ];
 
-    public function medico()
-    {
-        return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico')->withDefault();
-    }
 
     public function responsableMedico(){
         return $this->hasOne(ServicioResponsable::class, 'IdServicio', 'IdRecibirCita')
@@ -70,8 +62,6 @@ class RecibirCita extends ModelBase {
         $this->Fecha = $request->Fecha;
         $this->Hora = Carbon::create($request->Hora)->format('H:m');
         $this->Turno = $request->Turno;
-        $this->IdEmpleadoMedico = $request->Medico['IdEmpleado'];
-        $this->IdEmpleadoRegistra = userId();
         $this->Trama = json_encode($request->Trama);
         $this->FechaRegistro = now();
         
