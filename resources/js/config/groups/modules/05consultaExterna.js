@@ -4,14 +4,14 @@ export default {
     clave: "KX",
     title: "Consulta Externa",
     items: [
-        {
-            icon: "mdi-calendar",
-            // icon: "mdi-checkbox-blank-circle-outline",
-            // icon: "mdi-check-bold",
-            title: "Citas",
-            to: {name: "externa.citas"},
-            clave: "AdmisionCE",
-        },
+        // {
+        //     icon: "mdi-calendar",
+        //     // icon: "mdi-checkbox-blank-circle-outline",
+        //     // icon: "mdi-check-bold",
+        //     title: "Citas",
+        //     to: {name: "externa.citas"},
+        //     clave: "AdmisionCE",
+        // },
         {
             icon: "mdi-heart-pulse",
             // icon: "mdi-checkbox-blank-circle-outline",

@@ -147,8 +147,9 @@
         <li style="margin-top: 12px;">
             <div class="text-bold">ENFERMEDAD ACTUAL</div>
             <div>
-                <div>
-                    <b>Motivo de consulta:</b> {{ $consulta->CitaMotivoJson->MotivoConsulta?? '' }}
+                <div> 
+                    {{-- consicion para evaluar el tipo de consultorio --}}
+                    <b>Motivo de consulta:</b> {{ $consulta->CitaMotivoJson->MotivoConsulta?? $atencion->topicoMotivo->Motivo }}
                 </div>
                 <div>
                     <b>Tiempo de efermedad:</b> {{ $consulta->CitaMotivoJson->TiempoEnfermedad?? '' }}
