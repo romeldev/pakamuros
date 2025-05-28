@@ -65,9 +65,9 @@
                         <!-- <br> -->
                         <div v-if="paciente.Sexo !== 'Masculino' " class="mt-n3">
 
-                            <div v-if="paciente.IdCondicionMaterna !== 2">
-                                <label class="grey--text">¿Es gestante?</label>
-                                <div class="d-flex align-center">
+                            <div v-if="atencion.IdAtencion != null && atencion.IdCondicionAlta == null">
+                                <label class="black--text">Condición Materna</label> <br>
+                                <!-- <div class="d-flex align-center">
                                     <div class="form-check mr-4">
                                     <input
                                         class="form-check-input"
@@ -95,11 +95,14 @@
                                         No
                                     </label>
                                     </div>
-                                </div>
-                                </div>
-
+                                </div> -->
+                                <PacienteCondicionMaterna 
+                                    :IdPaciente="paciente.IdPaciente" :Name="paciente.ApellidosNombres" 
+                                    :IdCondicionMaterna.sync="paciente.IdCondicionMaterna" ref="PacienteCondicionMaterna" 
+                                    @updated="handleCondicionMaternaUpdated"
+                                />
+                            </div>
                         </div>
-
                     </v-col>
 
                     <v-col cols="12" sm="7" class="mt-2">
@@ -306,7 +309,7 @@
 import BuscarCuenta from './BuscarCuenta.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoAtencion from './InfoAtencion.vue'
-
+import PacienteCondicionMaterna from '@moduleArchivo/components/Paciente/PacienteCondicionMaterna.vue'
 
 
 
@@ -317,6 +320,7 @@ export default {
         InfoPaciente,
         BuscarCuenta,
         InfoAtencion,
+        PacienteCondicionMaterna
     },
 
     data() {
@@ -551,7 +555,15 @@ export default {
             this.atencion = {}
             this.paciente = {}
         },
-
+        handleCondicionMaternaUpdated(data) {
+            // Actualizar el formulario padre
+            // this.cargarRegistro();
+            
+            // Si necesitas resetear algo específico en el hijo:
+            if (this.$refs.PacienteCondicionMaterna) {
+                this.$refs.PacienteCondicionMaterna.form.reset();
+            }
+        },
         async openForm({action='create', item=null, index=null}){
             this.form.clear()
             this.form.reset()

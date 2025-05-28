@@ -10,13 +10,11 @@
         </v-btn>
         <v-menu offset-y v-if="!readMode && byTypeReceta">
             <template v-slot:activator="{ attrs, on }">
-                <v-btn x-small color="primary"
+                <v-btn x-small icon class="ml-1"
                     v-bind="attrs"
                     v-on="on"
-                    rounded
                 >
-                    <v-icon left>mdi-plus</v-icon>
-                    Nuevo
+                    <v-icon size="20" color="primary">mdi-plus</v-icon>
                 </v-btn>
             </template>
 

@@ -37,12 +37,22 @@
 
 
 <script>
+import { mapState, mapGetters } from 'vuex'
 export default {
 
-    props: {
+    // props: {
+    //     width: { type: Number, default: 500 },
+    //     closeAfterSelect: { type: Boolean, default: false },
+    //     recetas: Array,
+    // },
+     props: {
+       // atencion: { type: Object, default: () => { } },
         width: { type: Number, default: 500 },
         closeAfterSelect: { type: Boolean, default: false },
         recetas: Array,
+        IdAtencion: { type: Number },
+        Atencion: { type: Object },
+        readMode: { type: Boolean, default: false },
     },
 
     data() {
@@ -77,6 +87,9 @@ export default {
                 { text: 'idCuentaAtencion', value: 'idCuentaAtencion' },
                 { text: 'IdReceta', value: 'idReceta' },
                 { text: 'Nombre', value: 'Nombre' },
+                { text: 'IdVia', value: 'IdVia' },
+                { text: 'Via', value: 'Via' },
+                { text: 'DosisUnitaria', value: 'DosisUnitaria' },
             ],
             colorMap: {} // Aquí guardaremos los colores asignados
         }
@@ -94,22 +107,20 @@ export default {
             this.allowEscKey = true; // establece la variable de estado en true cuando se escribe texto
         }
     },
-    computed: {
-        recetaColors() {
-            let colors = ["#E57373", "#64B5F6", "#81C784", "#FFD54F", "#BA68C8"];
-            let colorIndex = 0;
+   computed: {
+        ...mapState({
+            //  atencion: (state) => state.cqx.atencion.data,
 
-            this.colorMap = {}; // Reiniciar el mapa de colores
+            atencion: (state) => state.cqx.atencion.data,
+            programacion: state => state.cqx.atencion.programacion,
+            estancia: (state) => state.cqx.atencion.atencion?.EstanciaActual || {},
+            estancias: (state) => state.cqx.atencion.atencion.Estancias,
+            emerHosp: (state) => state.cqx.atencion.atencion.EmerHosp,
+        }),
+        _sortedItems() {
+            return this.items.slice().sort((a, b) => new Date(b.FechaRegistro) - new Date(a.FechaRegistro));
+        },
 
-            this.items.forEach(item => {
-                if (!this.colorMap[item.idReceta]) {
-                    this.colorMap[item.idReceta] = colors[colorIndex % colors.length];
-                    colorIndex++;
-                }
-            });
-
-            return this.colorMap;
-        }
     },
 
 
@@ -164,6 +175,7 @@ export default {
 
             try {
                 this.loading = true;
+                this.form.IdAtencion = this.atencion?.IdAtencion || null;
                 this.form.clear();
                 const params = {
                     ...this.form.data(),
@@ -172,17 +184,23 @@ export default {
 
                 const { data } = await this.form.get(`${this.apiResource}`, { params });
 
-               // console.log("Datos recibidos:", data);
+                console.log("Datos recibidos:", data);
 
                 // Transformar los datos correctamente
+                //  this.items = data.data;
+                // this.pageCount = data.meta.last_page;
                 this.items = data.data.flatMap(item =>
                     item.Detalles.map(detalle => ({
                         idReceta: item.IdReceta,  // Ahora accede correctamente a la receta
                         idCuentaAtencion: item.IdCuenta,
                         Nombre: detalle.Nombre,
+                        DosisUnitaria: detalle.DosisUnitaria,
+                        IdVia: detalle.IdVia,
+                        Via: detalle.Via,
                         Cantidad: detalle.Cantidad,
                         Observaciones: detalle.Observaciones,
-                        Precio: detalle.Precio
+                        Precio: detalle.Precio,
+                        IdItem: detalle.IdItem
                     }))
                 );
 
@@ -192,8 +210,7 @@ export default {
             } finally {
                 this.loading = false;
             }
-        }
-
+        },
     }
 }
 </script>

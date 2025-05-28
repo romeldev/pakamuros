@@ -404,8 +404,24 @@
                                                     :readonly="readonly"
                                                 ></v-text-field>
                                             </v-col>
-                                            <!-- Observacion -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" v-if="this.form.IdTipoSexo == 2">
+                                                <v-text-field dense readonly
+                                                    label="¿Es Gestante?"
+                                                    v-model="form.CondicionMaterna"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('CondicionMaterna')"
+                                                    :error-messages="form.errors.get('CondicionMaterna')"
+                                                >
+                                                    <template v-slot:append>
+                                                        <PacienteCondicionMaterna :IdPaciente="form.IdPaciente" :Name="form.ApellidosNombres"
+                                                            :IdCondicionMaterna.sync="form.IdCondicionMaterna" v-if="action == 'edit'"
+                                                            ref="PacienteCondicionMaterna" :readonly="readonly"
+                                                            @updated="handleCondicionMaternaUpdated"
+                                                        />
+                                                    </template>
+                                                </v-text-field>
+                                            </v-col>
+                                            <v-col cols="12" v-if="this.form.IdTipoSexo != 2">
                                                 <v-textarea dense rows="1"
                                                     label="Observación"
                                                     v-model="form.Observacion"
@@ -416,8 +432,24 @@
                                                     :readonly="readonly"
                                                 ></v-textarea>
                                             </v-col>
+                                            <!-- <v-col cols="auto">
+                                                <PacienteCondicionMaterna :action="action" ref="PacienteCondicionMaterna" 
+                                                :clearable="clearable" :readonly="readonly"/>
+                                            </v-col> -->
                                         </v-row>
                                     </v-col>
+                                            <!-- Observacion -->
+                                            <v-col cols="12" v-if="this.form.IdTipoSexo == 2">
+                                                <v-textarea dense rows="1"
+                                                    label="Observación"
+                                                    v-model="form.Observacion"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Observacion')"
+                                                    :error-messages="form.errors.get('Observacion')"
+                                                    :clearable="clearable"
+                                                    :readonly="readonly"
+                                                ></v-textarea>
+                                            </v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
@@ -473,11 +505,13 @@
 <script>
 import PacienteUbigeo from './PacienteUbigeo.vue'
 import PacienteTutor from './PacienteTutor.vue'
+import PacienteCondicionMaterna from './PacienteCondicionMaterna.vue'
 
 export default {
     components: {
         PacienteUbigeo,
         PacienteTutor,
+        PacienteCondicionMaterna
     },
 
     data() {
@@ -563,6 +597,9 @@ export default {
                 GrupoSanguineo: null,
                 FactorRh: null,
                 Religion: null,
+                IdCondicionMaterna: null,
+                CondicionMaterna: null,
+                ApellidosNombres: null,
                 // UsoWebReniec: null,
                 // Autogenerado: null,
                 // Sector: null,
@@ -870,6 +907,15 @@ export default {
                 }
             } finally {
                 this.saving = false
+            }
+        },
+        handleCondicionMaternaUpdated(data) {
+            // Actualizar el formulario padre
+            this.getItem();
+            
+            // Si necesitas resetear algo específico en el hijo:
+            if (this.$refs.PacienteCondicionMaterna) {
+                this.$refs.PacienteCondicionMaterna.form.reset();
             }
         }
     }

@@ -82,6 +82,61 @@ class RecetaQuirurgicoController extends Controller
 
         return response()->json(['message' => 'Receta guardada con éxito'], 201);
     }
+//     public function store(Request $request)
+// {
+//     // Puedes usar esto para ver toda la estructura si lo deseas
+//     // dd($request->all());
+
+//     $receta = RecetaGeneral::create([
+//         'IdAtencion' => $request->IdAtencion,
+//         'FechaRegistro' => $request->Fecha
+//     ]);
+
+//     foreach ($request->Detalles as $detalle) {
+//         $recetaDetalle = RecetaCabeceraUltima::create([
+//             'IdRecetaGeneral' => $receta->IdRecetaGeneral,
+//             'IdReceta' => $detalle['IdReceta'],
+//             // 'DosisUnitaria' => $detalle['DosisUnitaria']
+//         ]);
+
+//         // Guardar los detalles de la dosis
+//         if (isset($detalle['Detalles'])) {
+//             foreach ($detalle['Detalles'] as $dosis) {
+
+//                 // Agrega esta línea para depurar y ver qué datos estás recibiendo
+//                // dd($dosis);
+
+//                 // Valida que exista IdItem antes de acceder
+//                 if (!isset($dosis['IdItem'])) {
+//                     return response()->json(['message' => 'Falta el campo IdItem en uno de los detalles.'], 422);
+//                 }
+
+//                 $recetaDetalleUltima = RecetaDetalleUltima::create([
+//                     'idRecetaDetalleUlima' => $recetaDetalle->id,
+//                     'DosisUnitaria' => array_sum($dosis['DosisUnitariaAnestesiologo']),
+//                     'IdReceta' => $detalle['IdReceta'],
+//                     'IdItem' => $dosis['IdItem'],
+//                     'FechaRegistro' => $request->Fecha,
+//                     'IdRecetaCabeceraUltima' => $recetaDetalle->id
+//                 ]);
+
+//                 foreach ($dosis['DosisUnitariaAnestesiologo'] as $key => $value) {
+//                     DetalleDosis::create([
+//                         'Dosis' => $value,
+//                         'IdItem' => $dosis['IdItem'],
+//                         'idRecetaDetalleUlima' => $recetaDetalleUltima->id, 
+//                         'HoraRegistro' => $dosis['HorasDosis'][$key] ?? null,
+//                         'Estado' => 1, 
+//                         'IdVia' => $dosis['IdVia'] ?? null,
+//                     ]);
+//                 }
+//             }
+//         }
+//     }
+
+//     return response()->json(['message' => 'Receta guardada con éxito'], 201);
+// }
+
 
 
     // public function update(RecetaFarmRequest $request, RecetaFarm $recetaFarm)

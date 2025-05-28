@@ -5,10 +5,11 @@
                 <v-icon v-if="icon" left>{{ config.icon }}</v-icon>
                 {{ config.title }}
                 <v-spacer></v-spacer>
-                <v-btn @click="close()" icon>
+                <v-btn @click="close()" dark fab x-small color="error">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- PrintName -->
@@ -70,7 +71,7 @@ export default {
     data() {
         return {
             icon: 'mdi-printer',
-            title: 'Impresión',
+            title: 'IMPRESIÓN',
             loading: false,
             dialog: true,
             form: new Form({

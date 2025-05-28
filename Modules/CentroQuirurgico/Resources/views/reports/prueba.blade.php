@@ -66,6 +66,7 @@
                 @endforeach
             </td>
         </tr>
+         @foreach ($reporteAnestesiologo->programacion->reporteCirujano as $reporteCirujano)
         <tr>
             <td colspan="2" class="bg-grey">CIRUGÍA PROPUESTA:</td>
             <td colspan="6">
@@ -90,11 +91,8 @@
             </td>
             <td colspan="2" class="bg-grey">INICIO</td>
             <td colspan="2">
-                @if ($reporteAnestesiologo->InicioCirugia)
-                    {{ $reporteAnestesiologo->InicioCirugia->format('d/m/Y H:i ') }}
-                @else
-                    No disponible
-                @endif
+            {{ $reporteCirujano->InicioCirugia ? $reporteCirujano->InicioCirugia->format('d/m/Y H:i') : 'No disponible' }}
+
             </td>
         </tr>
         <tr>
@@ -108,13 +106,11 @@
             </td>
             <td colspan="2" class="bg-grey">FIN</td>
             <td colspan="2">
-                @if ($reporteAnestesiologo->FinCirugia)
-                    {{ $reporteAnestesiologo->FinCirugia->format('d/m/Y H:i ') }}
-                @else
-                    No disponible
-                @endif
+                   {{ $reporteCirujano->FinCirugia ? $reporteCirujano->FinCirugia->format('d/m/Y H:i') : 'No disponible' }}
+               
             </td>
         </tr>
+           @endforeach
         @php
             $diagnosticos = collect();
 
