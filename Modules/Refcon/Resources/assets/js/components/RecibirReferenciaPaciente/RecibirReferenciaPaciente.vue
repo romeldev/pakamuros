@@ -143,7 +143,7 @@ export default {
     data() {
         return {
             title: 'RECIBIR REFERENCIA PACIENTE',
-            icon: 'mdi-calendar-clock-outline',
+            icon: 'mdi-hand-extended',
             apiResource: '/refcon/integracion/recibir/referencia/paciente',
             form : new Form({
                 IdCuenta: null,
