@@ -12,7 +12,7 @@
 
             <v-spacer></v-spacer>
             <v-btn small color="primary"
-                @click="$refs.RecibirCita.open()"
+                @click="$refs.RecibirReferenciaPaciente.open()"
             >
                 <v-icon left>mdi-hand-extended</v-icon>
                 Recibir Referencia Paciente
@@ -184,17 +184,20 @@
         </v-card-text>
         <ReferidosEnviados ref="ReferidosEnviados" />
         <RecibirCita ref="RecibirCita" />
+        <RecibirReferenciaPaciente ref="RecibirReferenciaPaciente" />
     </v-card>
 </template>
 
 <script>
 import ReferidosEnviados from '../Bandeja/ReferidosEnviados.vue'
 import RecibirCita from '../RecibirCita/RecibirCita.vue'
+import RecibirReferenciaPaciente from '../RecibirReferenciaPaciente/RecibirReferenciaPaciente.vue'
 
 export default {
     components:{
         ReferidosEnviados,
-        RecibirCita
+        RecibirCita,
+        RecibirReferenciaPaciente
     },
 
     data() {
