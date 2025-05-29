@@ -2,6 +2,7 @@
 
 namespace Modules\AnatoPatologia\Http\Controllers;
 
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -120,6 +121,10 @@ class SolicitudesController extends Controller
                 $detallesBiospia->DatosMuestra = $detalles['DatosMuestra'] ?? null;
                 $detallesBiospia->save();
             }
+            //actualizar a esa atencion el campo GeneraSolicitudAP }
+            // evaluar si es servicio diferente a EsAnatomiaPatologica
+            Atencion::where('IdAtencion', $request->IdAtencion)
+                ->update(['GeneraSolicitudAP' => 1]); // Asumo que 1 significa "Sí" o "Generado"
 
             DB::connection('sigh')->commit();
             return response()->json(['message' => 'Solicitud creada con éxito'], 201);
@@ -258,6 +263,8 @@ class SolicitudesController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            // Guardamos el IdAtencion antes de eliminar
+            $idAtencion = $solicitude->IdAtencion;
             // Eliminar detalles relacionados según el tipo de solicitud
             if ($solicitude->IdTipoSolicitud == 3) {
                 // Eliminar detalles de DetalleCervical
@@ -288,6 +295,14 @@ class SolicitudesController extends Controller
                 deviceName(),                  // Dispositivo
                 $solicitude->toArray()          // Datos completos
             );
+            //si esa atencion tiene 0 solicitudes, GeneraSolicitudAP cambiar a false
+            $solicitudesRestantes = Solicitudes::where('IdAtencion', $idAtencion)->count();
+        
+            // Si no hay más solicitudes, actualizar GeneraSolicitudAP a 0
+            if ($solicitudesRestantes == 0) {
+                Atencion::where('IdAtencion', $idAtencion)
+                    ->update(['GeneraSolicitudAP' => 0]);
+            }
             DB::connection('sigh')->commit();
 
             // Devolver una respuesta de éxito

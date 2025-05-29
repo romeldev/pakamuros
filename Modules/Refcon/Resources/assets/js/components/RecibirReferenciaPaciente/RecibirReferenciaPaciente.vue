@@ -219,11 +219,11 @@ export default {
         async buscarCuenta() {
             try {
                 this.searching = true
-                const {data} = await axios.get(`/refcon/integracion/buscar/cuenta/recibir/referencia?NroCuenta=${this.form.IdCuenta}`)            
+                const {data} = await axios.get(`/refcon/integracion/buscar/cuenta/recibir/referencia?IdCuenta=${this.form.IdCuenta}`)            
                 this.form.fill(data)
             } catch (error) {
                 if(error.response?.status === 422) {
-                    const errors = error.response.data.errors.NroCuenta
+                    const errors = error.response.data.errors.IdCuenta
                     const lis = errors.reduce((acc, item) => acc + `<li>${item}</li>`, '')
                     this.$toast('error', `<ul>${lis}</ul>`)
                 }else {
