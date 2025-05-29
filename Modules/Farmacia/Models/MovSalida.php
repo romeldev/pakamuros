@@ -32,6 +32,7 @@ class MovSalida extends FarmMovimiento
 
         $currentDate = Carbon::now()->format('d-m-Y H:i:s');
         $itemNumber = 1;
+        $msDetalles = collect([]);
         foreach ($detalles as $key => $detalle) {
             //farmMovimientoDetalleAgregar
             $saldos = $detalle['DBSaldos'];
@@ -96,6 +97,7 @@ class MovSalida extends FarmMovimiento
                     $farmMovDet->Cantidad         = $CantPendiente;
                     $farmMovDet->Total            = $CantPendiente * $saldo->Precio;
                     $farmMovDet->save();
+                    $msDetalles->push($farmMovDet);
                     break;
                 } else {
                     //FarmActualizaSaldosPorProducto
@@ -131,9 +133,12 @@ class MovSalida extends FarmMovimiento
                     $farmMovDet->Cantidad         = $cantidadActual;
                     $farmMovDet->Total            = $cantidadActual * $saldo->Precio;
                     $farmMovDet->save();
+                    $msDetalles->push($farmMovDet);
                 }
             }
         }
+
+        return $msDetalles;
     }
 
     public function anularMSDetalles($detalles)

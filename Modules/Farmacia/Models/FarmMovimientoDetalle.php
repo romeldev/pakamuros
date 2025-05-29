@@ -118,6 +118,10 @@ class FarmMovimientoDetalle extends ModelSIGH
         $movVtaDet->cantidad = $this->Cantidad;
         $movVtaDet->precio = $this->Precio;
         $movVtaDet->total = $this->Total;
+        //
+        $movVtaDet->RegistroSanitario = $this->RegistroSanitario;
+        $movVtaDet->FechaVencimiento = $this->FechaVencimiento;
+        $movVtaDet->Lote = $this->Lote;
         $movVtaDet->save();
         return $movVtaDet;
     }

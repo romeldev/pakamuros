@@ -242,7 +242,7 @@ class Venta extends ModelSIGH
         $farmMovVta->saveData($request);
 
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
-        $farmMov->storeMSDetalles($detalles, $param220);
+        $msDetalles = $farmMov->storeMSDetalles($detalles, $param220);
 
         $request['GeneraPago'] = $tipoFinanciamiento->GeneraReciboPago;
         $request['EsPlanAtencion'] = false;
