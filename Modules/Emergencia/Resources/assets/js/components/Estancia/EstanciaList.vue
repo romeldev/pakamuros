@@ -1,17 +1,14 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            <b>{{ title }}</b>
-            <v-spacer></v-spacer>
+            <v-icon left size="20">{{icon}}</v-icon><b class="mt-1">&nbsp;{{ title }}</b>
+            <!-- <v-spacer></v-spacer> -->
 
-            <v-btn color="primary"
-                small
+            <v-btn icon small class="ml-1"
                 @click="clickCrud()"
                 v-if="_showBtnCreate"
             >
-                <v-icon left>mdi-plus</v-icon>
-                Nuevo
+                <v-icon color="primary">mdi-plus</v-icon>
             </v-btn>
         </v-card-subtitle>
 
@@ -35,16 +32,31 @@
                     <v-icon small color="green" v-if="item.Recibido" :title="item.FechaHoraOcupacion? $moment(item.FechaHoraOcupacion).format('DD/MM/YYYY HH:mm'): null">mdi-check-bold</v-icon>
                     <v-icon small color="red" v-else>mdi-close</v-icon>
                 </template>
+                <template v-slot:[`item.actions`]="{ item, index }" >
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small v-bind="attrs" v-on="on"
+                            >
+                                <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }">
-                    <v-btn icon small
-                        @click="clickCrud('delete', item)"
-                        v-if="item.Secuencia!=1 && index==0 && item.Recibido==false"
-                        title="Eliminar | Cancelar"
-                        color="error"
-                    >
-                        <v-icon small>mdi-delete</v-icon>
-                    </v-btn>
+                        <v-list dense>
+                            <v-list-item @click="clickCrud('show', item, index)">
+                                <v-icon small left>mdi-eye</v-icon>
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <!-- <v-list-item @click="clickCrud('edit', item, index)">
+                                <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                                <v-list-item-title class="success--text">Editar</v-list-item-title>
+                            </v-list-item> -->
+                            <v-list-item @click="clickCrud('delete', item, index)" title="Eliminar | Cancelar"
+                                    v-if="item.Secuencia!=1 && index==0 && item.Recibido==false">
+                                <v-icon class="error--text" small left>mdi-delete</v-icon>
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
                 </template>
             </v-data-table>
         </v-card-text>
@@ -68,13 +80,13 @@ export default {
 
             headers: [
                 { text: 'N°', value: 'Secuencia', align: 'center' },
-                { text: 'Fecha', value: 'FechaRegistro' },
+                { text: 'Fecha', value: 'FechaRegistro', align: 'center' },
                 { text: 'Médico Envía', value: 'MedicoEnvia' },
                 { text: 'Servicio', value: 'Servicio' },
-                { text: 'Cama', value: 'Cama' },
+                { text: 'Cama', value: 'Cama', align: 'center' },
                 { text: 'Médico Recibe', value: 'MedicoRecibe' },
                 { text: 'Recibido', value: 'Recibido', align: 'center' },
-                { text: '', value: 'actions', width: 100, align: 'right' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
 
             meta: {},

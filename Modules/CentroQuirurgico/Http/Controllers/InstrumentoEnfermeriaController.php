@@ -77,7 +77,8 @@ class InstrumentoEnfermeriaController extends Controller
                 'IdProgramacion' => $request->IdProgramacion,
                 'CantidadUsada' => $insumoData['CantidadUsada'] ?? 0,
                 'Contenido' => $insumoData['Contenido'] ?? '',
-                'Observaciones' => $insumoData['Observaciones'] ?? null,
+               // 'Observaciones' => $insumoData['Observaciones'] ?? null,
+                'ObservacionesMedicamentos' => $insumoData['ObservacionesMedicamentos'] ?? null,
                 'FechaCreacion' => now(),
             ]);
         }
@@ -140,7 +141,8 @@ class InstrumentoEnfermeriaController extends Controller
                         'IdProgramacion' => $request->IdProgramacion,
                         'CantidadUsada' => $insumoData['CantidadUsada'] ?? 0,
                         'Contenido' => $insumoData['Contenido'] ?? '',
-                        'Observaciones' => $insumoData['Observaciones'] ?? null,
+                     //   'Observaciones' => $insumoData['Observaciones'] ?? null,
+                        'ObservacionesMedicamentos' => $insumoData['ObservacionesMedicamentos'] ?? null,
                         'FechaCreacion' => now(),
                     ]);
                 }

@@ -163,7 +163,7 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- Tiempo toleancia viegncia receta -->
-                                            <v-col cols="12" sm="6" md="6">
+                                            <v-col cols="12" sm="12" md="12">
                                                 <v-text-field dense outlined
                                                     type="Number"
                                                     label="Días Vigencia Receta"
@@ -466,6 +466,17 @@
                                                     :readonly="readonly"
                                                 ></v-checkbox>
                                             </v-col>
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="¿Es Anatomía Patológica?"
+                                                    v-model="form.EsAnatomiaPatologica"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('EsAnatomiaPatologica')"
+                                                    :error-messages="form.errors.get('EsAnatomiaPatologica')"
+                                                    :readonly="readonly"
+                                                ></v-checkbox>
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -575,6 +586,7 @@ export default {
                 Farmacias: [],
                 GeneraRecetaDU: false,
                 VigenciaReceta: 1,
+                EsAnatomiaPatologica: null,
             }),
 
             meta: {

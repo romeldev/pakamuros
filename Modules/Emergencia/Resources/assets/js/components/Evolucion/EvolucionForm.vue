@@ -1,12 +1,14 @@
 <template>
     <v-card outlined>
         <EvolucionSV :form="form" :readMode="readMode" />
+        <v-divider class="ma-0"></v-divider>
         <EvolucionFB :form="form" :readMode="readMode" />
+        <v-divider class="ma-0"></v-divider>
         <v-card-subtitle class="py-2">
-            <v-icon left>mdi-information</v-icon>
-            <span>ATENCION</span>
+            <v-icon size="20" left>mdi-information</v-icon>
+            <span>ATENCIÓN</span>
         </v-card-subtitle>
-        <v-row class="m-2">
+        <v-row class="ma-0 pt-0">
             <!-- Fecha -->
             <v-col cols="12" sm="6">
                 <v-text-field dense outlined
@@ -53,7 +55,7 @@
         <div v-if="esEvolucionCero && evolucion.IdTipoServicio != IdServicioHospi">
             <v-divider class="my-0"></v-divider>
             <v-card-subtitle>
-                <v-icon left>mdi-clipboard-edit-outline</v-icon>
+                <v-icon size="20" left>mdi-clipboard-edit-outline</v-icon>
                 <span>ANAMNESIS</span>
             </v-card-subtitle>
             <v-row class="mx-2 pb-5">
@@ -127,7 +129,7 @@
         <!-- EXAMEN FISICO -->
         <v-divider class="my-0"></v-divider>
         <v-card-subtitle>
-            <v-icon left>mdi-human</v-icon>
+            <v-icon size="20" left>mdi-human</v-icon>
             <span>EXAMEN FISICO</span>
         </v-card-subtitle>
         <v-row class="mx-2">

@@ -1,8 +1,7 @@
 <template>
     <v-card outlined :loading="loading">
         <v-card-subtitle class="py-2">
-            <v-icon left>{{ icon }}</v-icon>
-            {{ title }}
+            <v-icon size="20">{{ icon }}</v-icon>&nbsp;{{ title }}
         </v-card-subtitle>
         <v-card-text>
             {{ preAdmision.ApellidosNombres }} <br>

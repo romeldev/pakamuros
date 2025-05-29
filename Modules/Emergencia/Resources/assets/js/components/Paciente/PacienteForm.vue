@@ -18,7 +18,7 @@
                             <v-card-subtitle class="d-flex py-2">DATOS HISTORIA</v-card-subtitle>
                             <v-divider class="ma-0"></v-divider>
                             <v-card-text>
-                                <v-row>
+                                <v-row dense>
                                     <!-- IdDocIdentidad -->
                                     <v-col cols="12" sm="6" md="4">
                                         <v-select dense outlined

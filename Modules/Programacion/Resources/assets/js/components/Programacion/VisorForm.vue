@@ -15,36 +15,36 @@
                 <v-col cols="12" sm="12" md="4">
                     <v-row>
                         <v-col cols="12" sm="6" md="12">
-                            <v-select :loading="loadingMeta" :items="meta.periodoOptions" label="Periodo Programación" clearable
+                            <v-autocomplete :loading="loadingMeta" :items="meta.periodoOptions" label="Periodo Programación" clearable
                             hide-details="auto" v-model="form.IdPeriodoProgramacion" :disabled="habilitaSelectores" dense
                             outlined @change="cambiaPeriodo()">
-                            </v-select>
+                            </v-autocomplete>
                         </v-col>
                         <v-col cols="12" sm="6" md="12">
-                            <v-select :loading="loadingMeta" :items="meta.departamentoOptions" label="Departamento" clearable
+                            <v-autocomplete :loading="loadingMeta" :items="meta.departamentoOptions" label="Departamento" clearable
                             hide-details="auto" v-model="form.IdDepartamento" :disabled="habilitaSelectores" dense outlined
                             @change="() => {
                                     form.IdUps = null;
                                     form.IdEspecialidad = null;
                                 }">
-                            </v-select>
+                            </v-autocomplete>
                         </v-col>
                         <v-col cols="12" sm="6" md="12">
-                            <v-select :loading="loadingMeta" :items="_upsDepartamentoHospitalOptions" label="UPS" clearable
+                            <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoHospitalOptions" label="UPS" clearable
                             hide-details="auto" v-model="form.IdUps" :disabled="habilitaSelectores" dense outlined @change="() => {
                                     form.IdEspecialidad = null;
                                 }">
-                            </v-select>
+                            </v-autocomplete>
                         </v-col>
                         <v-col cols="12" sm="6" md="12">
-                            <v-select :loading="loadingMeta" :items="_servicioOptions" label="Consultorio" hide-details="auto" clearable
+                            <v-autocomplete :loading="loadingMeta" :items="_servicioOptions" label="Servicio" hide-details="auto" clearable
                             v-model="form.IdEspecialidad" :disabled="habilitaSelectores" dense outlined @change="getData()">
-                            </v-select>
+                            </v-autocomplete>
                         </v-col>
                         <v-col cols="12" sm="12" md="12">
-                            <v-select :loading="loadingMeta" :items="_medicoOptions" label="Profesional de la Salud" hide-details="auto"
+                            <v-autocomplete :loading="loadingMeta" :items="_medicoOptions" label="Profesional de la Salud" hide-details="auto"
                             v-model="form.IdMedico" dense outlined :clearable="clearable" :disabled="!habilitaSelectores" @change="getData()">
-                            </v-select>
+                            </v-autocomplete>
                         </v-col>
                     </v-row>
                 </v-col>

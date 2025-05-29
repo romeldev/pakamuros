@@ -59,7 +59,7 @@ class HisSend extends HisAtencion
 
     public function cita(){
         
-        return[
+        $data = [
             'fecAtencion' => (string) $this->FechaIngreso->format('Ymd'),
             'idUPS' => (string) optional($this->Servicio->Especialidad->UpsHis)->Codigo,
             "codRenipress" => param('DATOS_GENERALES.COD_RENIPRESS'),
@@ -68,7 +68,8 @@ class HisSend extends HisAtencion
             'idTipCondEstab' => (string) $this->TipoCondicionALEstab->abrev, // NO OBLIGATORIO
             'idTipCondServ' => (string) $this->TipoCondicionAlServicio->abrev, // NO OBLIGATORIO
             'numeroAfiliacion' => (string) $this->NumeroAfiliacion,
-            'fechaUltimaRegla' => (string) optional($this->FechaUltimaRegla)->format('Ymd'), // NO OBLIGATORIO
+            'idCondicionGestante' => (string) $this->IdCondicionGestante,
+            //'fechaUltimaRegla' => (string) ($this->IdCondicionGestante == self::GESTANTE ? optional($this->FechaUltimaRegla)->format('Ymd') : null ), // NO OBLIGATORIO
             'examenFisico' => [
                 "peso" => (string) $this->Peso,
                 "talla" => (string) $this->Talla,
@@ -80,6 +81,12 @@ class HisSend extends HisAtencion
             'items' => $this->itemCita(),
 
         ];
+
+        if ($this->IdCondicionGestante == self::GESTANTE) {
+            $data['fechaUltimaRegla'] = (string) optional($this->FechaUltimaRegla)->format('Ymd');
+        }
+
+        return $data;
     }
 
     public function paciente(){

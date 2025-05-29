@@ -1,23 +1,24 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="600"
+        scrollable width="700"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
         <v-card outlined>
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
-                {{ title }} ....
+                {{ title }} ...
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn dark fab x-small color="error" @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <v-divider class="ma-0 mb-2"></v-divider>
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- FechaSolicitud -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             type="datetime-local"
                             label="Fecha Solicitud"
@@ -25,6 +26,8 @@
                             hide-details="auto"
                             :error="form.errors.has('FechaSolicitud')"
                             :error-messages="form.errors.get('FechaSolicitud')"
+                            :readonly="readonly"
+                            :clearable="clearable"
                         ></v-text-field>
                     </v-col>
 
@@ -56,7 +59,7 @@
                     </v-col> -->
 
                     <!-- IdEspecialidadSolicitada -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="6">
                         <v-autocomplete dense outlined
                             :items="especialidades"
                             label="Especialidad Solicitada"
@@ -64,19 +67,23 @@
                             hide-details="auto"
                             :error="form.errors.has('IdEspecialidadSolicitada')"
                             :error-messages="form.errors.get('IdEspecialidadSolicitada')"
+                            :readonly="readonly"
+                            :clearable="clearable"
                         ></v-autocomplete>
                     </v-col>
 
                     <!-- IdMotivoInterconsulta -->
                     <v-col cols="12">
-                        <v-select dense outlined
+                        <v-autocomplete dense outlined
                             :items="meta.motivosInterconsulta"
                             label="Motivo de Interconsulta"
                             v-model="form.IdMotivoInterconsulta"
                             hide-details="auto"
                             :error="form.errors.has('IdMotivoInterconsulta')"
                             :error-messages="form.errors.get('IdMotivoInterconsulta')"
-                        ></v-select>
+                            :readonly="readonly"
+                            :clearable="clearable"
+                        ></v-autocomplete>
                     </v-col>
 
                     <!-- Resumen -->
@@ -87,33 +94,36 @@
                             hide-details="auto"
                             :error="form.errors.has('Resumen')"
                             :error-messages="form.errors.get('Resumen')"
+                            :readonly="readonly"
+                            :clearable="clearable"
                         ></v-textarea>
                     </v-col>
 
                     <!-- Diagnosticos -->
                     <v-col cols="12">
-                        <InterconsultaDiagnosticos :form="form" :subclasificacionesDx="subClasificacionesDx" :Tipo="1" />
+                        <InterconsultaDiagnosticos :form="form" :subclasificacionesDx="subClasificacionesDx" 
+                                :Tipo="1" :readonly="readonly" :clearable="clearable" />
                     </v-col>
                 </v-row>
             </v-card-text>
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Crear
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
+                    Actualizar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -178,8 +188,12 @@ export default {
     },
 
     computed: {
+
         readonly() {
-            return this.action == 'delete'
+            return ['delete', 'show'].includes(this.action)
+        },
+        clearable() {
+            return ['create', 'edit'].includes(this.action)
         },
 
         ...mapState({
