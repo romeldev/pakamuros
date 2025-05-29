@@ -128,7 +128,11 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <BtnFormatoCe />
+                <!-- <BtnFormatoCe /> -->
+                <v-btn color="topico" v-if="form.TieneEgreso" @click="generateHojaAtencion()">
+                    <v-icon left>mdi-printer</v-icon>
+                    REPORTE
+                </v-btn>
                 <v-spacer></v-spacer>
                 <v-btn
                     @click="onDelete()"
@@ -279,6 +283,10 @@ export default {
     methods: {
         changeDestino() {
             this.form.IdCondicionAlta = null
+        },
+        generateHojaAtencion() {
+            // window.open(`/topico/atenciones/${this.atencion.IdAtencion}/hoja-atencion`, '_blank')
+            window.open(`/topico/reportes/${this.atencion.IdAtencion}/formato`, '_blank')
         },
 
         async onSave() {

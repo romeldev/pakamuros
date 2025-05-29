@@ -456,4 +456,29 @@ class AtencionTopicoController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+    public function informe(Atencion $atencion, Request $request)
+    {
+        // Obtener los datos con sus relaciones
+        $atencion = $atencion->load([
+            'topicoMotivo' // Cargar
+        ]);
+    
+        // Renderizar la vista dinámica
+        $view = view('topico::reports.topico', compact('atencion'))->render();
+    
+        // Si el formato es HTML, devolver la vista
+        if ($request->format == 'html') return $view;
+    
+        // Generar el PDF
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+    
+        return $pdf->inline();
+    }
 }

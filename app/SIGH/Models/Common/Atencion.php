@@ -1060,6 +1060,13 @@ class Atencion extends ModelSIGH
             ->where('TipoReporte', Doc::HISTORIA_CE)
             ->withDefault(['TipoReporte' => Doc::HISTORIA_CE]);
     }
+    // Para ifnorme de topico
+    public function firmaTopico()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')
+            ->where('TipoReporte', Doc::REPORTE_TOPICO)
+            ->withDefault(['TipoReporte' => Doc::REPORTE_TOPICO]);
+    }
 
     public function getTieneAltaAttribute()
     {
@@ -1258,8 +1265,15 @@ class Atencion extends ModelSIGH
         // Guardar condicion el paciente
         $this->saveCondicionPaciente();
 
-        // Generar reporte de historia clinica de consulta externa
-        $this->saveReporteHistoriaCe();
+        // Verificar si el servicio de egreso es "TopicoAmbulatorio"
+        //  sino, sería consulta externa y guarda "$this->saveReporteHistoriaCe();"
+        if ($this->servicioEgreso->TopicoAmbulatorio === true) {
+            $this->saveReporteTopico();
+        } else {
+            // Generar reporte de historia clinica de consulta externa
+            $this->saveReporteHistoriaCe();
+        }
+
     }
 
     public function saveCondicionPaciente()

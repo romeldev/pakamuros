@@ -14,7 +14,7 @@
 
             <v-btn x-small fab
                 elevation="0"
-                title="Firmar historia"
+                title="Firmar Reporte"
                 @click="onSign"
                 v-if="!_isSigned && EsAutor"
                 color="firma"
@@ -24,7 +24,7 @@
 
             <v-icon color="firma"
                 v-if="_isSigned"
-                title="Historia firmada"
+                title="Reporte firmado"
             >mdi-seal-variant</v-icon>
 
             <v-menu offset-y>
@@ -78,7 +78,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-document-outline',
-            title: 'HISTORIA',
+            title: 'REPORTE TÓPICO',
             signing: false,
         }
     },
@@ -102,7 +102,7 @@ export default {
                 token: {
                     meta: {
                         docs: [
-                            { TipoReporte: 'HISTORIA_CE', IdReporte: this.IdAtencion, Source: `${originUrl}/reporte/formato-ce/${this.IdAtencion}` },
+                            { TipoReporte: 'REPORTE_TOPICO', IdReporte: this.IdAtencion, Source: `${originUrl}/topico/reportes/${this.IdAtencion}/formato` },
                         ]
                     },
                     param: {
@@ -123,7 +123,8 @@ export default {
         },
 
         onReport() {
-            window.open(`/reporte/formato-ce/${this.IdAtencion}`, '_blank')
+            // window.open(`/reporte/formato-ce/${this.IdAtencion}`, '_blank')
+            window.open(`/topico/reportes/${this.IdAtencion}/formato`, '_blank')
         },
 
         handleSignatureOk({docs}) {

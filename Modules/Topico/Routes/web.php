@@ -43,4 +43,6 @@ Route::prefix('topico')->group(function() {
     Route::put('atenciones/{atencion}/egreso', 'AtencionTopicoController@saveEgreso');
     Route::delete('atenciones/{atencion}/egreso', 'AtencionTopicoController@deleteEgreso');
 
+    Route::get('reportes/{atencion}/formato', 'AtencionTopicoController@informe');
+
 });
