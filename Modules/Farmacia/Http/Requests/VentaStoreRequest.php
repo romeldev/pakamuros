@@ -84,9 +84,24 @@ class VentaStoreRequest extends FormRequest
                 }
             }
             // $this->validateDetallesUnique($validator);
+            $this->validateDetallesUniqueLote($validator);
             $this->validateDetallesCantidad($validator);
             $this->validateFinanciamientoPermitido($validator);
         });
+    }
+
+    public function validateDetallesUniqueLote($validator)
+    {
+        $detalles = collect($this->Detalles);
+        foreach ($detalles as $key => $detalle) {
+            $items = $detalles->where('IdProducto', $detalle['IdProducto'])
+                ->where('Lote', $detalle['Lote'])
+                ->where('FechaVencimiento', $detalle['FechaVencimiento'])
+                ->where('RegistroSanitario', $detalle['RegistroSanitario']);
+            if ($items->count() > 1) {
+                $validator->errors()->add("Detalles.{$key}.IdProducto", 'El producto lote solo se puede registrar una vez');
+            }
+        }
     }
 
     public function validateDetallesUnique($validator)

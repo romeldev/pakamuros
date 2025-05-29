@@ -14,18 +14,21 @@ use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 
 class FarmMovimientoVentaDetalle extends ModelSIGH
 {
-    use Compoships, HasCompositePrimaryKey;
+    use Compoships;
     protected $table        = "farmMovimientoVentasDetalle";
-    protected $primaryKey   = ['MovNumero', 'MovTipo', 'idProducto'];
-    public $incrementing    = false;
+    protected $primaryKey   = "IdMovVentaDetalle";
 
     protected $fillable = [
-        'MovNumero',
-        'MovTipo',
-        'idProducto',
+        'MovNumero', //pk
+        'MovTipo', //pk
+        'idProducto', //pk
         'cantidad',
         'precio',
-        'total'
+        'total',
+        //
+        'RegistroSanitario',
+        'Lote',
+        'FechaVencimiento',
     ];
 
     protected $casts = [
@@ -35,6 +38,7 @@ class FarmMovimientoVentaDetalle extends ModelSIGH
         'cantidad' => 'integer',
         'precio' => 'float',
         'total' => 'float',
+        'FechaVencimiento' => 'date',
     ];
 
     public function bien()
