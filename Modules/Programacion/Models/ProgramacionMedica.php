@@ -7,6 +7,7 @@ use App\SIGH\Models\ConsultaExterna\Turno;
 use Modules\Common\Models\Servicio;
 use Modules\Common\Models\Ups;
 use Modules\Firma\Models\Doc;
+use Modules\His\Models\HisAtencion;
 use Modules\Reporte\Traits\ReporteHojaHis;
 
 class ProgramacionMedica extends ModelSIGH
@@ -77,6 +78,17 @@ class ProgramacionMedica extends ModelSIGH
         return $this->hasOne(Doc::class, 'IdReporte', 'IdProgramacion')
             ->where('TipoReporte', Doc::HOJA_HIS)
             ->withDefault(['TipoReporte' => Doc::HOJA_HIS]);
+    }
+
+    public function hisAtenciones(){
+        return $this->hasManyThrough(
+                HisAtencion::class,
+                Cita::class,
+                'IdProgramacion',
+                'IdAtencion',
+                'IdProgramacion',
+                'IdAtencion'
+        );
     }
     
     public function saveData($request, $fecha){  

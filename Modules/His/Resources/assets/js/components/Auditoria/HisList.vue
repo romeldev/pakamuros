@@ -149,7 +149,7 @@
                     >   
                         <template v-slot:[`item.Cuenta`]="{ item }" >
                             {{ item.Cuenta }}
-                            <v-icon color="firma" v-if="item.HojaHis.IsSigned">mdi-seal-variant</v-icon>
+                            <v-icon color="firma" v-if="item.Doc.IsSigned">mdi-seal-variant</v-icon>
                         </template>
 
                         <template v-slot:[`item.FechaIngreso`]="{ item }" >
@@ -290,7 +290,6 @@ export default {
                 FechaInicio: null,
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
                 IdEstado: null,
-                FormatoManual: 0,
                 IdServicio: null,
                 IdMedico: null,
                 IdTipoServicio: null,

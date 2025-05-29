@@ -4,7 +4,7 @@
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }} - CUENTA: {{ form.Cuenta }}
-                 <v-icon color="firma" v-if="form.HojaHis?.IsSigned">mdi-seal-variant</v-icon>
+                 <v-icon color="firma" v-if="form.Doc?.IsSigned">mdi-seal-variant</v-icon>
                 <span class="error--text text-caption ml-2 font-weight-bold"
                     v-if="form.errors.has('IdAtencion')"
                 >
@@ -283,7 +283,7 @@ export default {
                 
                 Establecimiento: null,
                 ItemsDelete: [],
-                HojaHis: null,
+                Doc: null,
 
             }),
 

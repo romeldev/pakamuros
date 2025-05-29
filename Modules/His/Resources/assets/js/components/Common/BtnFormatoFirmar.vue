@@ -4,7 +4,10 @@
             <v-icon left>mdi-file-document-outline</v-icon>
             {{ title }}
         </v-btn>
-        <v-btn 
+        <v-btn
+            :disabled="disabled"
+            :loading="loading"
+            loader-color="white" 
             :color="isSigned ? 'red' : 'firma'"
             @click="isSigned ? anularFirma() : firmar()"
             >
@@ -24,7 +27,7 @@ export default {
     props: {
         item: { type: Object},
         title: { type: String},
-        tipoReporte: { type: String },
+        disabled: { type: Boolean, default: false},
         url: { type: String },
         pageSize: { type: String, default : 'A4'},
         px: { type : Number, default : 20},
@@ -33,7 +36,7 @@ export default {
 
     data() {
         return {
-            deleting: false,
+            loading: false
         }
     },
 
@@ -50,8 +53,12 @@ export default {
             }
         },
 
+        doc(){
+            return this.item.Doc
+        },
+
         isSigned(){
-            return this.item?.Firma.EstaFirmado || false
+            return this.doc.IsSigned || false
         }
 
         
@@ -61,8 +68,8 @@ export default {
 
         handleSignatureOk({docs}) {
             const IdDoc = docs[0].IdDoc
-            this.item.Firma.IdDoc = IdDoc
-            this.item.Firma.EstaFirmado = true            
+            this.doc.IdDoc = IdDoc
+            this.doc.IsSigned = true            
             this.$emit("submited", this.item)
         },
 
@@ -73,7 +80,7 @@ export default {
                 token: {
                     meta: {
                         docs: [
-                            { TipoReporte: this.tipoReporte, IdReporte: this.item.Firma.IdReporte, Source: `${originUrl}/reporte/${this.url}/${this.item.Firma.IdReporte}` },
+                            { TipoReporte: this.doc.TipoReporte, IdReporte: this.doc.IdReporte, Source: `${originUrl}/reporte/${this.url}/${this.doc.IdReporte}` },
                         ]
                     },
                     param: {
@@ -105,21 +112,21 @@ export default {
 
         async anular() {
             try {
-                this.deleting = true
-                const {data} = await axios.delete(`/firma/docs/${this.item.Firma.IdDoc}`)
-                this.item.Firma.IdDoc = null
-                this.item.Firma.EstaFirmado = false
+                this.loading = true
+                const {data} = await axios.delete(`/firma/docs/${this.doc.IdDoc}`)
+                this.doc.IdDoc = null
+                this.doc.IsSigned = false
                 this.$emit("submited", this.item)
                 this.$toast('success', "Firma anulada")
             } catch (error) {
                 this.$toast('error', 'Error al anular firma')
             } finally {
-                this.deleting = false
+                this.loading = false
             }
         },
 
         generateReporte() {
-            window.open(`/reporte/${this.url}/${this.item.Firma.IdReporte}`, '_blank')
+            window.open(`/reporte/${this.url}/${this.doc.IdReporte}`, '_blank')
         },
     }
 }

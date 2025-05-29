@@ -30,7 +30,7 @@ class HisResource extends JsonResource
             'Servicio'          => $this->Servicio->Nombre,
             'Estado'            => $this->Estado,
             'IdCitaMinsa'       => $this->IdCitaMinsa,
-            'HojaHis'           => DocResource::make($this->Atencion->Cita->Programacion->DocHojaHis),
+            'Doc'               => DocResource::make($this->Atencion->Cita->Programacion->DocHojaHis),
         ];
     }
 }

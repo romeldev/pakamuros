@@ -18,6 +18,8 @@
         $NroHistoria = $his->NroDocumento; //$paciente->NroHistoria;
         //dd($his->FechaNacimiento->format('d/m/Y'));
         $FechaNacimiento = $his->FechaNacimiento->format('d/m/Y');
+        $IdCondicionGestante = $his->IdCondicionGestante;
+        $FechaUltimaRegla = $his->FechaUltimaRegla ? $his->FechaUltimaRegla->format('d/m/Y') : '';
 
         $DistritoProcedencia = $his->DistritoProcedencia->Nombre
             .' ('.$his->DistritoProcedencia->Provincia->Nombre.')'
@@ -64,6 +66,8 @@
             @include('his::reports.his.block', [
                 '_ApellidosNombres' => $ApellidosNombres,
                 '_FechaNacimiento' => $FechaNacimiento,
+                '_IdCondicionGestante' => $IdCondicionGestante,
+                '_FechaUltimaRegla' => $FechaUltimaRegla,
         
                 '_NroDocumento' => $NroDocumento,
                 '_NroHistoria' => $NroHistoria,

@@ -86,7 +86,7 @@ class DetalleHisResource extends JsonResource
             'IdCitaMinsa' => $this->IdCitaMinsa,
             'Observacion' => $this->Observacion,
             'ItemsDelete' => [],
-            'HojaHis'     => DocResource::make($this->Atencion->Cita->Programacion->DocHojaHis),
+            'Doc'     => DocResource::make($this->Atencion->Cita->Programacion->DocHojaHis),
  
         ];
     }

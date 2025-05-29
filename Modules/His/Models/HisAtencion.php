@@ -16,7 +16,6 @@ use App\SIGH\Models\Maestra\Sexo;
 use Carbon\Carbon;
 use Modules\Common\Models\Empleado;
 use Modules\His\Traits\HisBuilder;
-use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class HisAtencion extends ModelBase
 {

@@ -19,12 +19,13 @@ Route::prefix('his')->group(function() {
         'atenciones-his' => 'his'
     ]);
 
+    Route::delete('delete/{programacion}', 'HisController@destroyProgramacion');
+
     Route::post('atenciones-his/{his}/send', 'HisMinsaController@send');
     
     Route::post('registrar', 'HisController@registrar');
     Route::get('config', 'HisController@hisearAtencion');
     Route::get('atencion', 'HisController@atencion');
-    Route::get('reporte/pdf', 'HisController@reporteHis');
     Route::get('select-actividad', 'HisController@actividades');
 
     Route::get('buscar/atenciones', 'HisController@buscarAtenciones');

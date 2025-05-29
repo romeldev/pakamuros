@@ -12,15 +12,11 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\His\Http\Resources\AtencionHisResource;
 use Modules\His\Models\HisAtencion;
-use App\SIGH\Models\Common\Parametro;
-use App\SIGH\Models\Common\Servicio;
-use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoServicio;
-use Illuminate\Support\Facades\Validator;
 use Modules\His\Http\Requests\HisAllRequest;
-use Modules\His\Http\Requests\HisArrayRequest;
 use Modules\His\Http\Requests\HisDestroyRequest;
+use Modules\His\Http\Requests\HisProgramacionDestroyRequest;
 use Modules\His\Http\Requests\HisRequest;
 use Modules\His\Http\Requests\ProgramacionMedicaRequest;
 use Modules\His\Http\Resources\ActividadResource;
@@ -35,14 +31,12 @@ class HisController extends Controller
 {
     public function index(Request $request)
     {   
-        dd($request->all());
-
         if($request->IdProgramacion){
 
             $programacion = ProgramacionMedica::find($request->IdProgramacion);
             $fecha = $programacion->Fecha->format('Y-m-d');
             $fechaInicio = Carbon::parse($fecha.' '.$programacion->HoraInicio);
-            $fechaFin = Carbon::parse($fecha.' '.$programacion->HoraFinProgramacion);
+            $fechaFin = Carbon::parse($fecha.' '.$programacion->HoraFin);
 
         }else{
 
@@ -51,13 +45,6 @@ class HisController extends Controller
 
         }
         
-
-        /*$fechaInicio = $request->FechaInicio ? Carbon::create($request->FechaInicio) : null;
-        $fechaFin = $request->FechaFin ? Carbon::create($request->FechaFin) : null;
-
-        if($fechaInicio && $fechaInicio->format('H:i') === '00:00') $fechaInicio->setTime(00, 01);
-        if($fechaFin && $fechaFin->format('H:i') === '00:00') $fechaFin->setTime(23, 59);
-        dd($request->all());*/
         $his = HisAtencion::with(['UsuarioCrea','Atencion.Cita.Programacion.DocHojaHis'])
                                 ->when($request->IdTipoServicio, function($q, $value){
                                     $q->whereHas('Servicio', function($query) use($value){
@@ -272,10 +259,6 @@ class HisController extends Controller
 
         DB::beginTransaction();
         try{
-            /*if (!$this->validaAcceso($his->IdMedico)) {
-                return ['message' => false];
-            }*/
-
             Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $his->IdAtencion, $his->getTable(), deviceName(), new DetalleHisResource($his));
             $his->delete();
             DB::commit();
@@ -287,49 +270,19 @@ class HisController extends Controller
         }
     }
 
-    public function reporteHis(Request $request)
-    {   
+    public function destroyProgramacion(HisProgramacionDestroyRequest $request,  ProgramacionMedica $programacion){
 
-        $incuyeTriaje   = $request->Triaje == 'true' ? true : false;
-
-        $programacion = ProgramacionMedica::find($request->IdProgramacion);
-
-        $fecha = $programacion->Fecha->format('Y-m-d');
-        $fechaInicio = Carbon::parse($fecha.' '.$programacion->HoraInicio);
-        $fechaFin = Carbon::parse($fecha.' '.$programacion->HoraFinProgramacion);
-
-        $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
-
-        $servicio = Servicio::find($programacion->IdServicio);
-
-        $medico = Medico::find($programacion->IdMedico);
-
-        $query = HisAtencion::where('IdServicio', $programacion->IdServicio)
-            ->where('IdMedico', $programacion->IdMedico)
-            ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
-            ->with([
-                'DistritoProcedencia.Provincia.Departamento',
-                'Etnia',
-                //'Fiananciador',
-                'Diagnosticos',
-                'Procedimientos',
-                'Diagnosticos.HisLab',
-                'Diagnosticos.HisLab2',
-                'Diagnosticos.HisLab3',
-                'Procedimientos.HisLab',
-                'Procedimientos.HisLab2',
-                'Procedimientos.HisLab3'
-            ])
-            ->orderBy('FechaIngreso');
-
-        $hisAtenciones = $query->get();
-        $view = view('his::reports.his.index', compact('hisAtenciones', 'params', 'servicio', 'medico', 'fechaInicio', 'fechaFin','incuyeTriaje'));
-         
-
-        $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
-        $pdf->loadHTML($view);
-        return $pdf->stream("HIS.pdf");
-
+        DB::beginTransaction();
+        try{
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $programacion->IdProgramacion, 'HisAtenciones', deviceName(), DetalleHisResource::collection($programacion->HisAtenciones));
+            $programacion->HisAtenciones()->delete();
+            DB::commit();
+            return ['success' => True, 'message' => 'Programacion His eliminada'];
+            
+        }catch(\Exception $e){
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 
     public function actividades(Request $request){
@@ -384,7 +337,7 @@ class HisController extends Controller
 
     public function getProgramacionMedico(ProgramacionMedicaRequest $request){
        
-        $data = ProgramacionMedica::with('Servicios','FirmaHojaHis')
+        $data = ProgramacionMedica::with('Servicios','DocHojaHis')
                                     ->where('IdMedico', $request->IdMedico)
                                     ->whereDate('Fecha', $request->Fecha)
                                     ->get();

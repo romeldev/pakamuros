@@ -3,7 +3,6 @@
 namespace Modules\His\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\CentroQuirurgico\Http\Resources\FirmaResource;
 
 class ProgramacionMedicaResource extends JsonResource
 {
@@ -14,14 +13,12 @@ class ProgramacionMedicaResource extends JsonResource
         return [
             'value'             => $this->IdProgramacion,
             'text'              => $this->Servicios->Nombre.' ['.$this->HoraInicio.' - '.$this->HoraFinProgramacion.' ]',
-            'IdProgramacion'    => $this->IdProgramacion,
+            /*'IdProgramacion'    => $this->IdProgramacion,
             'IdMedico'          => $this->IdMedico,
             'HoraInicio'        => $this->HoraInicio,
             'HoraFin'           => $this->HoraFin,
             'HoraFinProgramacion' => $this->HoraFinProgramacion,
-            'Servicio'          => $this->Servicios->Nombre,
-            'Firma'             => FirmaResource::make($this->FirmaHojaHis),
-
+            'Servicio'          => $this->Servicios->Nombre,*/
         ];
     }
 }

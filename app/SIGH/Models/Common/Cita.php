@@ -11,7 +11,7 @@ use App\SIGH\Models\ConsultaExterna\AtencionCe;
 
 class Cita extends ModelSIGH {
 
-    protected $table = 'Citas';
+    protected $table = 'SIGH.dbo.Citas';
 
     protected $primaryKey = 'IdCita';
 

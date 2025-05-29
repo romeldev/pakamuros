@@ -15,22 +15,20 @@
             <v-row dense>
                 <!-- IdMedico -->
                 <v-col cols="12" sm="12" md="4">
-                    <v-autocomplete
+                  <v-autocomplete
                     outlined
                     dense clearable
                     :items="_medicos"
                     v-model="form.IdMedico"
                     label="Profesional de la Salud"
                     hide-details="auto"
-                    @change="getProgramacion"
-                    @keyup.enter="getProgramacion"
                     :error="form.errors.has('IdMedico')"
                     :error-messages="form.errors.get('IdMedico')"
-                    ></v-autocomplete>
+                  ></v-autocomplete>
                 </v-col>
                 <!-- Fecha -->
                 <v-col cols="12" sm="12" md="2">
-                    <v-text-field
+                  <v-text-field
                     outlined
                     dense clearable
                     type="date"
@@ -42,11 +40,6 @@
                     :error="form.errors.has('Fecha')"
                     :error-messages="form.errors.get('Fecha')"
                     >
-                    <!--template v-slot:append-outer>
-                      <v-btn icon @click="getProgramacion">
-                        <v-icon>mdi-magnify</v-icon>
-                      </v-btn>
-                    </template-->
                   </v-text-field>
                 </v-col>
                 <!-- Programaciones -->
@@ -129,13 +122,6 @@
                   </tr>
                   <tr v-for="(det, indexDet) in item.Actividades" :key="indexDet" class="hover-row">
                     <td class="text-left pl-1" style="width: 1000px;">
-                      <!--input
-                          :class="{
-                              'input-cell': true,
-                          }"
-                          :value="det.Descripcion"
-                          @input="onFieldChange($event,item.IdAtencion, det)"
-                        -->
                         {{ det.Descripcion }}
                     </td>
                     <td :class="[!det.TipoDx ? 'custom-row': '' , 'text-center']" style="width: 20px;">{{ det.TipoDx == 'P' ? 'X' : '' }}</td>
@@ -169,6 +155,10 @@
             </div>
           </v-col>
           <v-col class="text-right">
+            <v-btn v-if="items.length>0" color="primary" @click="confirmar(true)">
+              <v-icon color="white">mdi-draw</v-icon>
+                Registrar y Firmar
+            </v-btn>
             <v-btn v-if="items.length>0" color="primary" @click="confirmar()">
                 Registrar
             </v-btn>
@@ -176,12 +166,19 @@
         </v-row>
         
       </v-card-text>
+
       <v-overlay :value="isSending" relative>
         <div>
             <v-progress-circular indeterminate size="40" color="primary"></v-progress-circular>
             <p>Registrando datos...</p>
         </div>
       </v-overlay>
+
+      <firma-digital
+            ref="FirmaDigital"
+            @signature:ok="handleSignatureOk"
+        />
+
     </v-card>
     
 </template>
@@ -234,18 +231,8 @@ export default {
     };
   },
 
-  watch:{
-    /*'form.IdMedico': {
-      handler: 'getProgramacion',
-      immediate: true
-    },
-    'form.Fecha': 'getProgramacion',*/
-  },
-
-
   created() {
     this.autoSelectMedico()
-    //this.autoSelectTurno()
   },
 
   computed:{
@@ -297,7 +284,7 @@ export default {
 
     },
 
-    confirmar(){
+    confirmar(firmar = false){
       const actividades = this.validarData()
       this.sinActividad = actividades.filter(actividad => !actividad.Actividades || actividad.Actividades.length === 0 )
                                       .map(item => item.IdAtencion)      
@@ -310,13 +297,13 @@ export default {
           title: "",
           message: message,
           callback: async () => {
-              await this.registrar();
+              await this.registrar(firmar);
           },
       });
 
     },
 
-    async registrar(){
+    async registrar(firmar = false){
       try{
         this.errors = {};
         this.isSending = true
@@ -327,7 +314,8 @@ export default {
         if (data.message) {
           this.items = []
           this.isSending = false
-          this.generaReporte();
+          if(firmar) this.firmar()
+          else this.generaReporte();
         } else this.$toast("info", 'Las atenciones no le pertenecen')
         
       }catch (error) {
@@ -353,13 +341,8 @@ export default {
 
     },
   
-    generaReporte(){
-      const params = [
-        `IdMedico=${this.form.IdMedico}`,
-        `IdProgramacion=${this.form.IdProgramacion}`,
-        `Triaje=true`,
-      ].join("&");
-      window.open(`/his/reporte/pdf?${params}`, "_blank");
+    generaReporte() {
+      window.open(`/reporte/hoja-his/${this.form.IdProgramacion}`, '_blank')
     },
 
     async getData(){
@@ -408,39 +391,74 @@ export default {
           ...this.form.data()
         }
         const {data} = await this.form.get("/his/medico/programacion",{ params })
-        this.programaciones = data
-        if(data.length == 1)this.form.IdProgramacion = data[0].value       
+
+        this.programaciones = data.data
+        if(data.data.length == 1)this.form.IdProgramacion = data.data[0].value       
         
       } catch (error) {
         this.$toast("error", error.message);
       } finally{
         this.loadingMeta = false
       }
-    }
+    },
+
+    firmar() {
+      const originUrl = window.location.origin
+      const config = {
+          onSignature: true,
+          token: {
+              meta: {
+                  docs: [
+                      { TipoReporte: 'HOJA_HIS', IdReporte: this.form.IdProgramacion, Source: `${originUrl}/reporte/hoja-his/${this.form.IdProgramacion}` },
+                  ]
+              },
+              param: {
+                  certificationSignature: true, // Unico firmante
+
+                  visiblePosition : false,
+                  positionx: 445,
+                  positiony: 52,
+
+                  stampWordWrap: 60,
+              }
+          }
+      }
+
+      this.$refs.FirmaDigital.open(config)
+    },
+    
+    handleSignatureOk({docs}) {
+      const IdDoc = docs[0].IdDoc
+      if(IdDoc){
+        this.$refs.FirmaDigital.close()
+        this.generaReporte()
+      }
+    },
+
   },
 };
 </script>
 
 <style scoped>
-table, td.nb {
-  border-color: #c5c5c3;
-}
-.hover-row:hover {
-  background-color: #f1f1f1;
-}
-.input-cell {
-  width: 100% !important;
-  outline: 0 !important;
-}
+  table, td.nb {
+    border-color: #c5c5c3;
+  }
+  .hover-row:hover {
+    background-color: #f1f1f1;
+  }
+  .input-cell {
+    width: 100% !important;
+    outline: 0 !important;
+  }
 
-.head{
-  background-color: #124a71;
-  color: white;
-}
-.p-color{
-  background-color: #e5e5e5;
-}
-.custom-row {
-  border: 1px solid red;
-}
+  .head{
+    background-color: #124a71;
+    color: white;
+  }
+  .p-color{
+    background-color: #e5e5e5;
+  }
+  .custom-row {
+    border: 1px solid red;
+  }
 </style>
