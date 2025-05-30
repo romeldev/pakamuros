@@ -5,6 +5,7 @@ namespace Modules\His\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\His\Models\HisAtencion;
 use Modules\His\Models\HisEstado;
+use App\Models\Atencion;
 
 class HisRequest extends FormRequest
 {   
@@ -80,12 +81,26 @@ class HisRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-
+                if( !$this->validarFirmaDigital($validator)) return;
                 if( !$this->validarUpdateRegistro($validator)) return;
                 if( $this->validarLabsNumericos($validator));
 
             });
         }
+    }
+
+    public function validarFirmaDigital($validator){
+
+        if(!isset($this->His->Id)){
+            $atencion = Atencion::with(['Cita.Programacion.DocHojaHis'])->find($this->IdAtencion);
+            if(isset($atencion->Cita->Programacion->DocHojaHis->Firmado)){
+                $validator->errors()->add('message', 'La Hoja his de esta atención ya fue firmada');
+                return false;
+            }
+        }
+
+        return true;
+        
     }
 
     public function validarUpdateRegistro($validator)

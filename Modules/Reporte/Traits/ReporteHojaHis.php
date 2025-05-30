@@ -6,7 +6,6 @@ use App\SIGH\Models\Common\Parametro;
 use Carbon\Carbon;
 use Modules\Common\Models\Medico;
 use Modules\Firma\Models\Doc;
-use Modules\His\Models\HisAtencion;
 
 trait ReporteHojaHis
 {
@@ -38,40 +37,40 @@ trait ReporteHojaHis
             return $this->reporteHojaHis->inline();
         }
 
-        $programacion = $this;
+        $this->with([
+                'HisAtenciones' => function($query){
+                    $query->with([
+                        'DistritoProcedencia.Provincia.Departamento',
+                        'Etnia',
+                        //'Fiananciador',
+                        'Diagnosticos',
+                        'Procedimientos',
+                        'Diagnosticos.HisLab',
+                        'Diagnosticos.HisLab2',
+                        'Diagnosticos.HisLab3',
+                        'Procedimientos.HisLab',
+                        'Procedimientos.HisLab2',
+                        'Procedimientos.HisLab3'
+                    ])
+                    ->orderBy('FechaIngreso');
+                }
+        ]);
 
         
-        $incuyeTriaje   = true; //$request->Triaje == 'true' ? true : false;
-
-        $fecha = $programacion->Fecha->format('Y-m-d');
-        $fechaInicio = Carbon::parse($fecha.' '.$programacion->HoraInicio);
-        $fechaFin = Carbon::parse($fecha.' '.$programacion->HoraFinProgramacion);
+        $incuyeTriaje   = true;
 
         $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
 
-        $servicio = Servicio::find($programacion->IdServicio);
+        $servicio = Servicio::find($this->IdServicio);
 
-        $medico = Medico::find($programacion->IdMedico);
+        $medico = Medico::find($this->IdMedico);
 
-        $query = HisAtencion::where('IdServicio', $programacion->IdServicio)
-            ->where('IdMedico', $programacion->IdMedico)
-            ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
-            ->with([
-                'DistritoProcedencia.Provincia.Departamento',
-                'Etnia',
-                //'Fiananciador',
-                'Diagnosticos',
-                'Procedimientos',
-                'Diagnosticos.HisLab',
-                'Diagnosticos.HisLab2',
-                'Diagnosticos.HisLab3',
-                'Procedimientos.HisLab',
-                'Procedimientos.HisLab2',
-                'Procedimientos.HisLab3'
-            ])
-            ->orderBy('FechaIngreso');
+        $fecha = $this->Fecha->format('Y-m-d');
+        
+        $fechaInicio = Carbon::parse($fecha.' '.$this->HoraInicio);
+        $fechaFin = Carbon::parse($fecha.' '.$this->HoraFin);
 
-        $hisAtenciones = $query->get();
+        $hisAtenciones = $this->HisAtenciones;
         $view = view('his::reports.his.index', compact('hisAtenciones', 'params', 'servicio', 'medico', 'fechaInicio', 'fechaFin','incuyeTriaje'));
          
 

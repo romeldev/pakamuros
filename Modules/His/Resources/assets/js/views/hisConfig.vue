@@ -35,7 +35,6 @@
                     v-model="form.Fecha"
                     label="Fecha"
                     hide-details="auto"
-                    @change="getProgramacion"
                     @keyup.enter="getProgramacion"
                     :error="form.errors.has('Fecha')"
                     :error-messages="form.errors.get('Fecha')"
@@ -319,8 +318,14 @@ export default {
         } else this.$toast("info", 'Las atenciones no le pertenecen')
         
       }catch (error) {
-        this.$toast("error", error.message)
         this.errors = error.response.data.errors;
+        if(error.response?.status === 422) {
+            const message = error.response.data.errors.message
+            this.$toast('error', message ?? error.message)
+        }else {
+            console.error(error.message)
+            this.$toast("error", error.message)
+        }
       } finally {
         this.isSending = false
       }

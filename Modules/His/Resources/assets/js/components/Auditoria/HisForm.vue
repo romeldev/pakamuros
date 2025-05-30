@@ -432,7 +432,7 @@ export default {
                 if(this.form.errors.has('Actividades'))  this.$toast('error', 'No tiene actividades registradas');
 
                 if(error.response && error.response.status == 422){
-                    this.$toast('error', 'Existen campos obligatorios')
+                    this.$toast('error', error.message)
                     this.errorTab(error.response.data.errors)
                 }else {
                     this.$toast('error', error.message)

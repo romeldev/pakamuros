@@ -160,52 +160,47 @@ class HisController extends Controller
     {  
        
         $request->validate([
-            'IdMedico' => 'required',
             'IdProgramacion' => 'required'
         ]); 
         
-        $programacion = ProgramacionMedica::find($request->IdProgramacion);
+        $programacion = ProgramacionMedica::with([
+            'AtencionesHis' => function($query){
+                $query->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+                    ->whereNotNull('FechaEgreso')
+                    ->with([
+                        'HisAtencion',
+                        'DatosAdicionales.SisFiliacion',
+                        'Paciente.DistritoProcedencia.Provincia.Departamento',
+                        'Paciente.Etnia',
+                        'AtencionDiagnosticos.Diagnostico',
+                        'AtencionDiagnosticos.Diagnostico.TipoActividad',
+                        'AtencionDiagnosticos.HisLab',
+                        'AtencionDiagnosticos.HisLab2',
+                        'AtencionDiagnosticos.HisLab3',
+                        'AtencionDiagnosticos.SubClasificacionDx',
 
-        $fecha = $programacion->Fecha->format('Y-m-d');
-        $fechaInicio = Carbon::parse($fecha.' '.$programacion->HoraInicio);
-        $fechaFin = Carbon::parse($fecha.' '.$programacion->HoraFinProgramacion);
+                        'Procedimientos.Producto',
+                        'Procedimientos.Producto.TipoActividad',
+                        'Procedimientos.HisLab',
+                        'Procedimientos.HisLab2',
+                        'Procedimientos.HisLab3',
 
-        $atenciones = AtencionHis::with(['HisAtencion'])->where('Atenciones.IdServicioIngreso', $programacion->IdServicio)
-            ->where('Atenciones.idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
-            ->whereNotNull('Atenciones.FechaEgreso')
-            ->where('Atenciones.IdMedicoIngreso', $programacion->IdMedico)
-            ->whereRaw("CONCAT(CONVERT(VARCHAR, Atenciones.FechaIngreso, 23), ' ', Atenciones.HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
-            ->with([
-                //'FuenteFinanciamiento',
-                'DatosAdicionales.SisFiliacion',
-                'Paciente.DistritoProcedencia.Provincia.Departamento',
-                'Paciente.Etnia',
-                'AtencionDiagnosticos.Diagnostico',
-                'AtencionDiagnosticos.Diagnostico.TipoActividad',
-                'AtencionDiagnosticos.HisLab',
-                'AtencionDiagnosticos.HisLab2',
-                'AtencionDiagnosticos.HisLab3',
-                'AtencionDiagnosticos.SubClasificacionDx',
+                        'OtrasActividades.Producto',
+                        'OtrasActividades.Producto.TipoActividad',
+                        'OtrasActividades.HisLab',
+                        'OtrasActividades.HisLab2',
+                        'OtrasActividades.HisLab3',
+                    ])
+                    ->orderBy('FechaIngreso')
+                    ->orderBy('HoraIngreso');
+                }
+            ])->find($request->IdProgramacion);
+        
+        $atenciones = $programacion->AtencionesHis;
 
-                'Procedimientos.Producto',
-                'Procedimientos.Producto.TipoActividad',
-                'Procedimientos.HisLab',
-                'Procedimientos.HisLab2',
-                'Procedimientos.HisLab3',
-
-                'OtrasActividades.Producto',
-                'OtrasActividades.Producto.TipoActividad',
-                'OtrasActividades.HisLab',
-                'OtrasActividades.HisLab2',
-                'OtrasActividades.HisLab3',
-            ])
-            ->orderBy('Atenciones.FechaIngreso')
-            ->orderBy('Atenciones.HoraIngreso')
-            ->get();
-
-            $atenciones = $atenciones->filter(function ($atencion) {
-                return $atencion->HisAtencion->Id === null;
-            });
+        $atenciones = $atenciones->filter(function ($atencion) {
+            return $atencion->HisAtencion->Id === null;
+        });
 
         return AtencionHisResource::collection($atenciones);
     }

@@ -3,6 +3,7 @@
 namespace Modules\His\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -243,6 +244,11 @@ class HisAtencion extends ModelBase
     public function tipoDocumento()
     {
         return $this->belongsTo(HisTipoDocumento::class,'IdTipoDoc','IdDocHis');
+    }
+
+    public function cita()
+    {
+        return $this->belongsTo(Cita::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function getActividadesAttribute()
