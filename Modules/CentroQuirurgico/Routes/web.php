@@ -80,6 +80,8 @@ Route::prefix('cqx')->group(function () {
     Route::post('actualizar_apreciacion_null/{id}', 'NotaQuirurgicoController@updateapreciacionnull');
     Route::post('actualizar_plan_null/{id}', 'NotaQuirurgicoController@updateplannnull');
     Route::get('eliminar-nota/{id}', 'NotaQuirurgicoController@eliminarnota');
+    Route::get('obtenerultimafecha_apertura/{idAtencion}', 'NotaQuirurgicoController@obtenerultimafecha_apertura');
+
 
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
@@ -131,6 +133,8 @@ Route::prefix('cqx')->group(function () {
     Route::get('ultima-fecha', 'ReporteCirujanoController@ultimafecha');
     Route::post('guardar-profesionalescirujanos', 'ReporteCirujanoController@profesionales');
     Route::post('guardar-datoscirujano', 'ReporteCirujanoController@datosCirujano');
+    Route::post('guardar-fechas-cirujano', 'ReporteCirujanoController@guardarfechas');
+
 
     
 
@@ -145,6 +149,7 @@ Route::prefix('cqx')->group(function () {
     Route::post('guardar-profesionales', 'ReporteAnestesiologoController@profesionales');
     Route::post('guardar-datos', 'ReporteAnestesiologoController@datos');
     Route::post('eliminar-profesional', 'ReporteAnestesiologoController@eliminarProfesional');
+    Route::get('ultima-fecha-anestesiologo', 'ReporteAnestesiologoController@ultimafecha');
 
 
     Route::put('reporte-anestesiologo/{reporteAnestesiologo}', 'ReporteAnestesiologoController@update');

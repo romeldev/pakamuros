@@ -10,6 +10,8 @@
         hide-details="auto"
         :error="error"
         :error-messages="errorMessages"
+        :readonly="readonly" 
+        :clearable="clearable"
     >
         <template #append>
             <v-icon>mdi-magnify</v-icon>
@@ -47,6 +49,8 @@ export default {
         IdPuntoCarga: { type: Number },
         IdTipoFinanciamiento: { type: Number },
         IdServicio: { type: Number },
+        readonly: { type: Boolean },
+        clearable: { type: Boolean },
     },
 
     data() {

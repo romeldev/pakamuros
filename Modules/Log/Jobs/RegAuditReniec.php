@@ -18,10 +18,12 @@ class RegAuditReniec implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
+    public $appId;
     public $number;
     public $url;
     public $module;
-    public $user;
+    public $userId;
+    public $userDoc;
     public $device;
     public $response;
     public $observation;
@@ -33,14 +35,16 @@ class RegAuditReniec implements ShouldQueue
      *
      * @return void
      */
-    public function __construct($number, $url, $module, $user, $device, $response, $observation, $payload)
+    public function __construct($appId, $number, $url, $module, $userId, $userDoc, $device, $response, $observation, $payload)
     {
         $this->onQueue('audit');
 
+        $this->appId = $appId;
         $this->number = $number;
         $this->url = $url;
         $this->module = $module;
-        $this->user = $user;
+        $this->userId = $userId;
+        $this->userDoc = $userDoc;
         $this->device = $device;
         $this->response = $response;
         $this->observation = $observation;
@@ -67,19 +71,21 @@ class RegAuditReniec implements ShouldQueue
                 'requested_at' => Carbon::parse($this->requested_at),
             ]);
 
-            Auditoria::create([
-                'Accion' => Auditoria::CONSULTAR,
-                'Tabla' => 'CONSULTA RENIEC',
-                'IdRegistro' => $this->number,
-                'IdEmpleado' => $this->user,
-                'Payload' => $this->payload,
-                'nombrePc' => $this->device,
-                'FechaHora' => Carbon::parse($this->requested_at),
-            ]);
+            if($this->appId === 'PAKAMUROS SOFT') {
+                Auditoria::create([
+                    'Accion' => Auditoria::CONSULTAR,
+                    'Tabla' => 'CONSULTA RENIEC',
+                    'IdRegistro' => $this->number,
+                    'IdEmpleado' => $this->userId,
+                    'Payload' => $this->payload,
+                    'nombrePc' => $this->device,
+                    'FechaHora' => Carbon::parse($this->requested_at),
+                ]);
+            }
 
             AuditoriaReniec::create([
-                'IdApp' => 'PAKAMUROS SOFT',
-                'Usuario' => $this->user,
+                'IdApp' => $this->appId,
+                'Usuario' => $this->userDoc,
                 'IpUsuario' => $this->device,
                 'UrlAplicativo' => $this->url,
                 'ModuloAplicativo' => $this->module,

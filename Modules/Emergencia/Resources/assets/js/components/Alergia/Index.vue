@@ -14,15 +14,16 @@
                     <v-icon left v-if="icon">{{icon}}</v-icon>
                     {{ title }}
                     <v-spacer></v-spacer>
-                    <v-btn icon @click="close()">
+                    <v-btn dark fab x-small color="error" @click="close()">
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
                 </v-card-title>
-                <v-card-text class="pt-3">
+            <v-divider class="ma-0 mb-2"></v-divider>
+            <v-card-text class="pt-3">
                     <v-row>
                         <!-- Respuesta -->
                         <v-col cols="12">
-                            <v-select dense
+                            <v-select dense outlined
                                 :items="tipoRespuestas"
                                 label="Respuesta"
                                 v-model="form.TieneAlergias"
@@ -35,8 +36,8 @@
 
                         <!-- Alergias -->
                         <v-col cols="12" v-if="form.TieneAlergias=='SI'">
-                            <v-textarea dense rows="2"
-                                label="Alergias"
+                            <v-textarea dense rows="2" auto-grow
+                                label="Alergias" outlined
                                 placeholder="Medicamentos o alimentos"
                                 v-model="form.Alergias"
                                 hide-details="auto"

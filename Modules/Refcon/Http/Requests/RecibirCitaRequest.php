@@ -3,9 +3,11 @@
 namespace Modules\Refcon\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Refcon\Models\RecibirCita;
 
 class RecibirCitaRequest extends FormRequest
-{
+{   
+    public $cita;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -20,7 +22,8 @@ class RecibirCitaRequest extends FormRequest
      * @return array
      */
     public function rules()
-    {
+    {   
+        $this->cita = RecibirCita::where('IdCuenta',$this->IdCuenta)->first();
         $rules = [
             'IdReferenciaOrigen' => 'required',
             'CodigoIpressOrigen' => 'required',
@@ -48,6 +51,9 @@ class RecibirCitaRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
 
+                if($this->cita) {
+                    $validator->errors()->add('IdCuenta', 'La cuenta ya fue registrada');
+                }
             });
         }
     }

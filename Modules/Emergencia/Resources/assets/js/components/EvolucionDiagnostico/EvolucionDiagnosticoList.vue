@@ -1,11 +1,10 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
-            {{ title }}
-            <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3" x-small color="primary" @click="openForm('create', null)" v-if="!readMode">
-                <v-icon small left>mdi-plus</v-icon> Nuevo
+            <v-icon left size="20">{{ icon }}</v-icon>&nbsp;<b class="mt-1">{{ title }}</b>
+            <!-- <v-spacer></v-spacer> -->
+            <v-btn class="ml-1" icon small @click="openForm('create', null)" v-if="!readMode">
+                <v-icon color="primary">mdi-plus</v-icon>
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -16,16 +15,34 @@
                 disable-pagination
                 disable-sort
                 hide-default-footer
-                mobile-breakpoint="0"
             >
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn @click="openForm('edit', item, index )" icon small v-if="!readMode">
-                        <v-icon small>mdi-pencil</v-icon>
-                    </v-btn>
-                    <v-btn @click="openForm('delete', item, index )" icon small v-if="!readMode">
-                        <v-icon small>mdi-delete</v-icon>
-                    </v-btn>
-                </template>
+                                <v-menu offset-y>
+                                    <template v-slot:activator="{ on, attrs }">
+                                        <v-btn icon small
+                                            v-bind="attrs"
+                                            v-on="on"
+                                        >
+                                            <v-icon small>mdi-cog</v-icon>
+                                        </v-btn>
+                                    </template>
+
+                                    <v-list dense>
+                                        <v-list-item @click="openForm('show', item, index )" icon small>
+                                            <v-icon small left>mdi-eye</v-icon>
+                                            <v-list-item-title>Ver</v-list-item-title>
+                                        </v-list-item>
+                                        <v-list-item @click="openForm('edit', item, index )" icon small v-if="!readMode">
+                                            <v-icon class="success--text" small left>mdi-pencil</v-icon>
+                                            <v-list-item-title class="success--text">Editar</v-list-item-title>
+                                        </v-list-item>
+                                        <v-list-item @click="openForm('delete', item, index )" icon small v-if="!readMode">
+                                            <v-icon class="error--text" small left>mdi-delete</v-icon>
+                                            <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                                        </v-list-item>
+                                    </v-list>
+                                </v-menu>
+                            </template>
             </v-data-table>
         </v-card-text>
     </v-card>
@@ -44,15 +61,15 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-emoticon-sick-outline',
-            title: 'DIAGNOSTICOS',
+            icon: 'mdi-loupe',
+            title: 'DIAGNÓSTICOS',
 
             headers: [
-                { text: 'Orden', value: 'OrdenDx' },
-                { text: 'CIE', value: 'Codigo' },
-                { text: 'Descripcion', value: 'Diagnostico' },
-                { text: 'Tipo', value: 'SubClasificacionDx' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'Orden', value: 'OrdenDx', align: 'center' },
+                { text: 'CIE 10', value: 'Codigo', align: 'center' },
+                { text: 'Descripción', value: 'Diagnostico' },
+                { text: 'Tipo', value: 'SubClasificacionDx', align: 'center' },
+                { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
         }
     },
