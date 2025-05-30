@@ -21,12 +21,6 @@
                 <v-icon left>mdi-calendar-outline</v-icon>
                 Consultar Periodo
             </v-btn>
-            <!-- <v-btn small color="primary" rounded class="ml-3"
-                @click="$refs.SeleccionarAtencion.open()"
-            >
-                <v-icon left>mdi-plus</v-icon>
-                Nuevo
-            </v-btn> -->
 
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
@@ -201,7 +195,7 @@
                                         </v-list-item-title>
                                     </v-list-item>
 
-                                    <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa)">
+                                    <v-list-item @click="clickCrud('delete', item, index)" v-if="auditorEliminar && !(item.Estado.Id == estadoEnviado || item.IdCitaMinsa) && !item.Doc.IsSigned">
                                         <v-list-item-title class="error--text">
                                             <v-icon small class="error--text" left>mdi-delete</v-icon>
                                             Eliminar

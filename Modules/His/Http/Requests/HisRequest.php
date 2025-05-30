@@ -37,11 +37,11 @@ class HisRequest extends FormRequest
             //'Hb' => 'required',
             'IdTipoCondicionAlServicio' => 'required',
             'IdTipoCondicionALEstab' => 'required',
-            //'NumeroAfiliacion' => 'required', // opcional
-            //'IdUps' => 'required'
+            //'NumeroAfiliacion' => 'required',
+            'IdUps' => 'required',
             'IdCondicionGestante' => 'nullable|integer',
             'FechaUltimaRegla' => 'required_if:IdCondicionGestante,'.HisAtencion::GESTANTE,
-            'IdPais' => 'required',// opcional
+            'IdPais' => 'required',
             //'IdEstablecimiento' => 'required', ----
             //'IdEstablecimientoPaciente' => 'required', ----
 
@@ -51,14 +51,14 @@ class HisRequest extends FormRequest
             'PersonalAtiende.IdEmpleado' => 'required',
             'PersonalAtiende.IdTipoDocumento' => 'required',
             'PersonalAtiende.NumeroDocumento' => 'required',
-            'PersonalAtiende.IdPais' => 'required', // opcional
+            'PersonalAtiende.IdPais' => 'required',
             'PersonalAtiende.IdProfesion' => 'required',
             'PersonalAtiende.IdCondicion' => 'required',
 
             'PersonalRegistra.IdEmpleado' => 'required',
             'PersonalRegistra.IdTipoDocumento' => 'required',
             'PersonalRegistra.NumeroDocumento' => 'required',
-            'PersonalRegistra.IdPais' => 'required', // opcional
+            'PersonalRegistra.IdPais' => 'required',
             'PersonalRegistra.IdProfesion' => 'required',
             'PersonalRegistra.IdCondicion' => 'required',
 

@@ -5,7 +5,7 @@
             {{ title }}
             <v-btn class="ml-2" color="info" dark rounded x-small 
                 @click="$refs.ActividadForm.open({})"
-                :disabled="readonly"
+                :disabled="readMode"
                 >
                 <v-icon small>mdi-plus</v-icon>
                 &nbsp;Nueva
@@ -30,7 +30,7 @@
                 <template v-slot:[`item.TipoItem`]="{ item, index }" >
                     <input
                         v-model="item.TipoItem"
-                        :readonly="true"
+                        :readMode="true"
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`Actividades.${index}.TipoItem`)
@@ -55,7 +55,7 @@
                 </template>
 
                 <template v-slot:[`item.Actions`]="{ item, index }">
-                    <v-btn small icon :disabled="readonly">
+                    <v-btn small icon :disabled="readMode">
                         <v-icon @click="removeItem(item, index)" color="error" small>mdi-delete</v-icon>
                     </v-btn>
                     <v-btn small icon v-if="action=='delete-actividad'">
@@ -126,6 +126,10 @@ export default {
         ...mapState({
             SubClasificacionesDx: state => state.repo.maestras.subclasificacionesDx,
         }),
+
+        readMode(){
+            return this.readonly || this.form.Doc?.IsSigned
+        },
 
         tiposDx(){
             return this.SubClasificacionesDx.filter( sub => sub.IdClasificacionDx == 1 ).map(sub =>{

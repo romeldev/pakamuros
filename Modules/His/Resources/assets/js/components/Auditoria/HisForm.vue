@@ -300,6 +300,7 @@ export default {
                 profesiones: [],
                 hisEstados: [],
                 condicionesGestante: [],
+                ups: [],
             },
             loadingMeta: false,
             loadedMeda: false,

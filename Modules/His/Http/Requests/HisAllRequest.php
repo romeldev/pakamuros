@@ -3,6 +3,7 @@
 namespace Modules\His\Http\Requests;
 
 use App\Models\Atencion;
+use App\SIGH\Models\Common\Servicio;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\His\Models\HisAtencion;
 
@@ -12,10 +13,12 @@ class HisAllRequest extends FormRequest
     public $Atencion;
 
     public function prepareForValidation()
-    {
+    {   
+        $servicio = Servicio::with(['Especialidad'])->find($this[0]['IdServicioIngreso']);
+        $IdUps = $servicio->Especialidad->IdUpsHis;
         $formatted = [];
         foreach ($this->all() as $item) {
-            $registro= (new HisAtencion())->fillRequest($item);
+            $registro= (new HisAtencion())->fillRequest($item, $IdUps);
             $formatted[] = json_decode(json_encode($registro), true);
         }
         $this->replace([
