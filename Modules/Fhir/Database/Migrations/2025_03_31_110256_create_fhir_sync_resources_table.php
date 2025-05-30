@@ -13,7 +13,7 @@ class CreateFhirSyncResourcesTable extends Migration
      */
     public function up()
     {
-        Schema::create('fhir_sync_resources', function (Blueprint $table) {
+        Schema::create('Consentimientos', function (Blueprint $table) {
             $table->id();
             $table->string('model_type')->nullable();
             $table->string('model_id')->nullable();

@@ -15,13 +15,20 @@ class ConsentimientoResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'IdConsentimiento' => $this->IdConsentimiento,
+            'Tipo' => $this->Tipo,
+            'Fecha' => $this->Fecha,
             'IdPaciente' => $this->IdPaciente,
-            'Apellidos' => $this->Apellidos,
-            'Nombres' => $this->Nombres,
-            'FechaNacimiento' => $this->FechaNacimiento,
-            'IdTipoDocumento' => $this->IdDocIdentidad,
+            'IdAtencion' => $this->IdAtencion,
+            'IdEmpleado' => $this->IdEmpleado,
+            'TipoAutorizante' => $this->TipoAutorizante,
+            'IdTipoDocumento' => $this->IdTipoDocumento,
             'NroDocumento' => $this->NroDocumento,
-            'IdTipoSexo' => $this->IdTipoSexo,
+            'Nombres' => $this->Nombres,
+            'Apellidos' => $this->Apellidos,
+            'Respuesta' => $this->Respuesta,
+            'Extra' => $this->Extra,
+            'Huella' => $this->Huella,
         ];
     }
 }

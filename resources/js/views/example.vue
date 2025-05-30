@@ -1,15 +1,12 @@
 <template>
     <div class="ma-5">
-        <Concentimiento />
+        <FingerCapture :qualityThreshold="50" />
     </div>
 </template>
 
 <script>
-import Concentimiento from '@moduleFhir/components/Renhice/Consentimiento.vue';
+// import ConsentimientoForm from '@moduleFhir/components/Consentimiento/ConsentimientoForm.vue';
 export default {
-    components: {
-        Concentimiento,
-    },
     data() {
         return {
         }

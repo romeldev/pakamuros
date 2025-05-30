@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 Route::prefix('fhir')->group(function() {
     Route::get('/', 'FhirController@index');
 
@@ -10,10 +12,8 @@ Route::prefix('fhir')->group(function() {
     Route::get('/renhice/documents', 'RenhiceAtencionController@documents');
     Route::get('/renhice/ips/{idBundle}', 'RenhiceAtencionController@ips');
 
-
-
-
-
-    Route::get('/consentimiento/paciente/{paciente}', 'ConcentimientoController@getPaciente');
+    Route::get('/consentimientos/paciente/{paciente}', 'ConsentimientoController@getPaciente');
+    Route::post('/consentimientos', 'ConsentimientoController@store');
+    Route::get('/consentimientos/{consentimiento}', 'ConsentimientoController@show');
 
 });

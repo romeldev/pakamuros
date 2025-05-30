@@ -1,15 +1,23 @@
 <template>
     <v-dialog v-model="dialog" scrollable width="500" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
-        <v-card :loading="loadingPaciente">
+        <v-card :loading="loading">
             <v-card-title>
                 <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
+
+                <v-spacer></v-spacer>
+                <v-btn icon @click="close" tabindex="-1">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
             </v-card-title>
             <v-card-text class="pt-1">
                 <v-row>
                     <!-- Paciente -->
                     <v-col cols="12">
-                        <ConcentimientoPaciente :paciente="form.Paciente" />
+                        <ConsentimientoPaciente
+                            :paciente="paciente"
+                            :loading="loadingPaciente"
+                        />
                     </v-col>
                     <!-- Fecha -->
                     <v-col cols="12" sm="6">
@@ -96,7 +104,7 @@
                             text
                             class="font-weight-bold mb-0"
                         >
-                            ¿Permite registrar esta atención en su historia clínica nacional para facilitar futuras atenciones médicas?
+                            {{ message }}
                         </v-alert>
                     </v-col>
                     <!-- Respuesta -->
@@ -107,6 +115,8 @@
                             row
                             class="mt-0"
                             hide-details="auto"
+                            :error="form.errors.has('Respuesta')"
+                            :error-messages="form.errors.get('Respuesta')"
                         >
                             <v-spacer></v-spacer>
                             <v-radio
@@ -125,7 +135,7 @@
                             outlined
                             dense
                             v-model="form.Huella"
-                            label="Huella digital"
+                            placeholder="Huella digital"
                             hide-details="auto"
                             :error="form.errors.has('Huella')"
                             :error-messages="form.errors.get('Huella')"
@@ -148,7 +158,7 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn class="primary">
+                <v-btn class="renhice" dark @click="onSave" :loading="saving">
                     <v-icon left>mdi-content-save</v-icon>
                     Guardar
                 </v-btn>
@@ -158,18 +168,37 @@
 </template>
 <script>
 import { mapState } from 'vuex';
-import ConcentimientoPaciente from './ConcentimientoPaciente.vue';
+import ConsentimientoPaciente from './ConsentimientoPaciente.vue';
 export default {
     components: {
-        ConcentimientoPaciente,
+        ConsentimientoPaciente,
+    },
+    props: {
+        title: {
+            type: String,
+            default: 'CONSENTIMIENTO INFORMADO',
+        },
+
+        message: {
+            type: String,
+            default: '¿Permite registrar esta atención en su historia clínica nacional para facilitar futuras atenciones médicas?',
+        },
+
+        mandatory: {
+            type: Boolean,
+            default: true,
+        },
     },
     data() {
         return {
             icon: 'mdi-file-document-arrow-right-outline',
-            title: 'CONSENTIMIENTO',
             dialog: false,
+            loading: false,
+            saving: false,
+            action: '',
 
             form: new Form({
+                IdConsentimiento: null,
                 TipoAutorizante: null, // paciente, apoderado
                 IdTipoDocumento: null,
                 NroDocumento: null,
@@ -178,10 +207,10 @@ export default {
                 Fecha: null,
                 Observaciones: null,
                 Huella: null,
+                IdPaciente: null,
                 IdAtencion: null,
                 Respuesta: null,
                 Huella: null,
-                Paciente: {},
             }),
 
             tiposAutorizantes: [
@@ -189,11 +218,7 @@ export default {
                 { text: 'Apoderado', value: 'APODERADO' }
             ],
 
-            metodosValidacion: [
-                { text: 'Respuesta verbal', value: 'VERBAL' },
-                { text: 'Huella digital', value: 'HUELLA' },
-            ],
-
+            paciente: {},
             loadingPaciente: false,
         }
     },
@@ -209,9 +234,20 @@ export default {
     },
 
     mounted() {
-        this.open(79155, 961588);
+        this.open({
+            action: 'edit',
+            item: {
+                IdConsentimiento: 2,
+            }
+        });
+        // this.open({
+        //     action: 'create',
+        //     item: {
+        //         IdPaciente: 79155,
+        //         IdAtencion: 961588
+        //     }
+        // });
     },
-
 
     methods: {
 
@@ -222,10 +258,10 @@ export default {
 
         changeTipoAutorizante() {
             if(this.form.TipoAutorizante === 'PACIENTE') {
-                this.form.IdTipoDocumento = this.form.Paciente.IdTipoDocumento;
-                this.form.NroDocumento = this.form.Paciente.NroDocumento;
-                this.form.Apellidos = this.form.Paciente.Apellidos;
-                this.form.Nombres = this.form.Paciente.Nombres;
+                this.form.IdTipoDocumento = this.paciente.IdTipoDocumento;
+                this.form.NroDocumento = this.paciente.NroDocumento;
+                this.form.Apellidos = this.paciente.Apellidos;
+                this.form.Nombres = this.paciente.Nombres;
             } else {
                 this.form.IdTipoDocumento = null;
                 this.form.NroDocumento = null;
@@ -234,38 +270,89 @@ export default {
             }
         },
 
-        async open(IdPaciente, IdAtencion = null) {
-            this.dialog = true;
-
-            const paciente = await this.getPaciente(IdPaciente);
-
-            if(!paciente) {
-                this.$toast('error', 'No se pudo obtener el paciente');
-            }
-
-            this.form.Paciente = paciente;
-            this.form.IdAtencion = IdAtencion;
-            this.form.IdPaciente = IdPaciente;
-
-            // por defecto es el paciente
-            this.form.Fecha = this.$moment().format('YYYY-MM-DD\THH:mm');
-            this.form.Respuesta = 'NO';
-            this.form.TipoAutorizante = 'PACIENTE';
-            this.changeTipoAutorizante();
+        close() {
+            this.dialog = false;
+            this.form.clear();
+            this.form.reset();
+            this.paciente = {};
         },
 
-        async getPaciente(id) {
+        async open({action, item}) {
+            this.dialog = true;
+            this.action = action;
+
+            if(this.action !== 'create') {
+                const consentimiento = await this.fetchConsentimiento(item.IdConsentimiento);
+                if(!consentimiento) return;
+
+
+                this.form.IdConsentimiento = consentimiento.IdConsentimiento;
+                this.form.TipoAutorizante = consentimiento.TipoAutorizante;
+                this.form.IdTipoDocumento = consentimiento.IdTipoDocumento;
+                this.form.NroDocumento = consentimiento.NroDocumento;
+                this.form.Apellidos = consentimiento.Apellidos;
+                this.form.Nombres = consentimiento.Nombres;
+                this.form.Fecha = this.$moment(consentimiento.Fecha).format('YYYY-MM-DD\THH:mm');
+                this.form.Huella = consentimiento.Huella;
+                this.form.IdPaciente = consentimiento.IdPaciente;
+                this.form.IdAtencion = consentimiento.IdAtencion;
+                this.form.Respuesta = consentimiento.Respuesta;
+                this.form.Huella = consentimiento.Huella;
+                this.form.Observaciones = consentimiento.Extra['Observaciones'] || null;
+            }else {
+                this.form.IdAtencion = item.IdAtencion;
+                this.form.IdPaciente = item.IdPaciente;
+    
+                this.form.Fecha = this.$moment().format('YYYY-MM-DD\THH:mm');
+                this.form.Respuesta = 'SI';
+                this.form.TipoAutorizante = 'PACIENTE';
+            }
+
+            const paciente = await this.fetchPaciente(this.form.IdPaciente);
+            if(!paciente) return;
+            this.paciente = paciente;
+            this.changeTipoAutorizante();
+
+        },
+
+        async fetchConsentimiento(id) {
             let data = null;
             try {
-                this.loadingPaciente = true;
-                const res = await axios.get(`/fhir/consentimiento/paciente/${id}`);
+                this.loading = true;
+                const res = await axios.get(`/fhir/consentimientos/${id}`);
                 data = res.data.data
             } catch (error) {
-                console.error(error.message)
+                this.$toast('error', 'No se pudo recuperar la información del consentimiento');
+            } finally {
+                this.loading = false;
+            }
+            return data;
+        },
+
+        async fetchPaciente(id) {
+            let data = null;
+            this.loadingPaciente = true;
+            try {
+                const res = await axios.get(`/fhir/consentimientos/paciente/${id}`);
+                data = res.data.data
+            } catch (error) {
+                this.$toast('error', 'No se pudo obtener la informacion del paciente');
             } finally {
                 this.loadingPaciente = false;
             }
             return data;
+        },
+
+        async onSave(id) {
+            try {
+                this.saving = true;
+                const res = await this.form.post('/fhir/consentimientos');
+                data = res.data.data
+            } catch (error) {
+                this.$toast('error', error.message);
+            } finally {
+                this.saving = false;
+            }
         }
     }
 }

@@ -6,6 +6,7 @@
             @click:append="onCapture"
             :readonly="true"
             class="input-fingerprint"
+            sigle-line
         >
             <template #append>
                 <v-btn icon @click="onCapture" :loading="loading" v-if="!_hasValue">
