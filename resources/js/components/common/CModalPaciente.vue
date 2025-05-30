@@ -3,7 +3,7 @@
       <v-card>
         <v-card-title>
           <v-icon left>mdi-account-search</v-icon>
-                Buscar paciente
+                BUSCAR PACIENTE
                 <v-spacer></v-spacer>
                 <v-btn dark fab x-small color="error" @click="close()">
                     <v-icon>mdi-close</v-icon>

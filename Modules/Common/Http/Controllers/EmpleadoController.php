@@ -36,7 +36,7 @@ class EmpleadoController extends Controller
                 $q->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno) like '%$search%'");
             })
             ->when($request->BuscarPor=='Nombres' && $request->BuscarTexto, function($q) use($request){
-                $search = str_replace(' ', '', $request->BuscarTexto);
+                $search = ($request->BuscarTexto);
                 $q->where("Nombres", "like", "%$search%");
             })
             ->when($request->esActivo === '1', function ($q) {

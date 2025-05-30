@@ -94,7 +94,7 @@
                             </template>
                         </slot>
                     </template>
-                    <div class="col-md-2 col-2 col-lg-2">
+                    <div class="col-md-1 col-2 col-sm-1 col-lg-1 text-left">
                         <v-btn color="primary" fab small @click.prevent="$emit('clicked')" :loading="loading_submit">
                             <v-icon> mdi-magnify </v-icon>
                         </v-btn>

@@ -4,9 +4,8 @@
             <b>{{ title }}</b>
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
-        <v-card-text class="pa-0">
-
-            <v-row class="ma-0" v-show="!readonly">
+        <v-card-text class="pa-2">
+            <v-row dense v-show="!readonly">
                 <v-col cols="12" md="3">
                     <v-select dense outlined
                         :items="ordenesDx"
@@ -41,27 +40,30 @@
                         return-object
                     >
                         <template #append-outer>
-                            <v-btn icon color="primary" @click="addItem()">
+                            <v-btn small style="width: 28px; height: 28px; margin-top: 6px;" fab color="primary" dark @click="addItem()">
                                 <v-icon>mdi-plus</v-icon>
                             </v-btn>
                         </template>
                     </v-select>
                 </v-col>
+                <v-col cols="12">
+                    <v-data-table dense
+                        :headers="headers"
+                        :items="items"
+                        hide-default-footer
+                        disable-pagination
+                        disable-filtering
+                        disable-sort
+                        class="elevation-2 rounded"
+                    >
+                        <template v-slot:[`item.actions`]="{ item }" >
+                            <v-btn icon small @click="removeItem(item)" v-if="!readonly">
+                                <v-icon color="error" small>mdi-delete</v-icon>
+                            </v-btn>
+                        </template>
+                    </v-data-table>
+                </v-col>
             </v-row>
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                hide-default-footer
-                disable-pagination
-                disable-filtering
-                disable-sort
-            >
-                <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn icon small @click="removeItem(item)" v-if="!readonly">
-                        <v-icon>mdi-delete-outline</v-icon>
-                    </v-btn>
-                </template>
-            </v-data-table>
         </v-card-text>
     </v-card>
 </template>
@@ -85,11 +87,11 @@ export default {
             title: 'DIAGNÓSTICOS DE INGRESO',
 
             headers: [
-                { text: 'ORDEN', value: 'Orden', width: '100' },
-                { text: 'CIE', value: 'Codigo', align: 'center', width: '100' },
-                { text: 'DESCRIPCIÓN', value: 'Descripcion' },
-                { text: 'TIPO', value: 'Tipo', align: 'center', width: '100' },
-                { text: '', value: 'actions', align: 'center', width: '60' },
+                { text: 'Orden', value: 'Orden', width: '100' },
+                { text: 'CIE 10', value: 'Codigo', align: 'center', width: '100' },
+                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Tipo', value: 'Tipo', align: 'center', width: '100' },
+                { text: 'Acciones', value: 'actions', align: 'center', width: '60' },
             ],
 
             // items: [],

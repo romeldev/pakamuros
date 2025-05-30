@@ -309,7 +309,7 @@ class Referencia extends Solicitud {
             $idRefcon = $data['data']['idReferencia'] ?? $data['data']['idreferencia'] ?? null;
             $this->IdRefcon = $idRefcon;
             $this->Numero = $numero;
-            $this->ResEnvio = $data;
+            $this->ResEnvio = $data['res'];
             $this->FechaEnvio = now();
             $this->IdEstado = Estado::PENDIENTE;
             $this->save();

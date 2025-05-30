@@ -40,7 +40,7 @@
                         class="my-custom-select"
                     >
                         <template #append-outer>
-                            <v-btn icon color="primary" @click="addItem()">
+                            <v-btn small style="width: 28px; height: 28px; margin-top: 6px;" fab color="primary" dark @click="addItem()">
                                 <v-icon>mdi-plus</v-icon>
                             </v-btn>
                         </template>
@@ -57,8 +57,8 @@
                 disable-sort
             >
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn icon small @click="removeItem(item)" v-if="!readonly">
-                        <v-icon>mdi-delete-outline</v-icon>
+                    <v-btn icon small @click="removeItem(item)" :disabled="readonly">
+                        <v-icon color="error" small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -85,11 +85,11 @@ export default {
             title: 'DIAGNÓSTICOS DE EGRESO',
 
             headers: [
-                { text: 'ORDEN', value: 'Orden', width: '100' },
-                { text: 'CIE', value: 'Codigo', align: 'center', width: '100' },
-                { text: 'DESCRIPCIÓN', value: 'Descripcion' },
-                { text: 'TIPO', value: 'Tipo', align: 'center', width: '100' },
-                { text: '', value: 'actions', align: 'center', width: '60' },
+                { text: 'Orden', value: 'Orden', width: '100', align: 'center', },
+                { text: 'CIE 10', value: 'Codigo', align: 'center', width: '100' },
+                { text: 'Descripción', value: 'Descripcion' },
+                { text: 'Tipo', value: 'Tipo', align: 'center', width: '100' },
+                { text: 'Acciones', value: 'actions', align: 'center', width: '60' },
             ],
 
             // items: [],

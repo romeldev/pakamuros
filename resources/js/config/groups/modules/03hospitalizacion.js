@@ -8,7 +8,7 @@ export default {
             // icon: "mdi-checkbox-blank-circle-outline",
             // icon: "mdi-check-bold",
             icon: "mdi-file-plus",
-            title: "Solicitudes Hosp.",
+            title: "Solicitudes de Hospitalización",
             to: { name: "hospitalizacion.orden" },
             clave: "KH.OH",
         },

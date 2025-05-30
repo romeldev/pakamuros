@@ -4,7 +4,7 @@
             <v-row>
                 <!-- Causas.IdCausaExternaMorbilidad -->
                 <v-col cols="12" sm="6">
-                    <v-select dense outlined clearable
+                    <v-autocomplete dense outlined clearable
                         :items="causasEm"
                         label="Causa externa de morbilidad"
                         v-model="form.Causas.IdCausaExternaMorbilidad"
@@ -12,128 +12,128 @@
                         :error="form.errors.has('Causas.IdCausaExternaMorbilidad')"
                         :error-messages="form.errors.get('Causas.IdCausaExternaMorbilidad')"
                         @change="handleCausasEM()"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Causas.IdLugarEvento -->
                 <v-col cols="12" sm="6" v-if="lugar_evento_show">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         label="Lugar del evento"
                         :items="meta.lugar_evento_list"
                         v-model="form.Causas.IdLugarEvento"
                         hide-details="auto"
                         :error="form.errors.has('Causas.IdLugarEvento')"
                         :error-messages="form.errors.get('Causas.IdLugarEvento')"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Causas.IdTipoEvento -->
                 <v-col cols="12" sm="6" v-if="tipo_evento_show">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="meta.tipo_evento_list"
                         label="Tipo de evento"
                         v-model="form.Causas.IdTipoEvento"
                         hide-details="auto"
                         :error="form.errors.has('Causas.IdTipoEvento')"
                         :error-messages="form.errors.get('Causas.IdTipoEvento')"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Causas.IdSeguridad -->
                 <v-col cols="12" sm="6" v-if="seguridad_show">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="meta.seguridad_list"
                         label="Seguridad"
                         v-model="form.Causas.IdSeguridad"
                         hide-details="auto"
                         :error="form.errors.has('Causas.IdSeguridad')"
                         :error-messages="form.errors.get('Causas.IdSeguridad')"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Causas.IdRelacionAgresorVictima -->
                 <v-col cols="12" sm="6" v-if="relacion_agresor_victima_show">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="meta.relacion_agresor_victima_list"
-                        label="Relacion agresor victima"
+                        label="Relación agresor víctima"
                         v-model="form.Causas.IdRelacionAgresorVictima"
                         hide-details="auto"
                         :error="form.errors.has('Causas.IdRelacionAgresorVictima')"
                         :error-messages="form.errors.get('Causas.IdRelacionAgresorVictima')"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Causas.IdClaseAccidente -->
                 <v-col cols="12" sm="6" v-if="clase_accidente_show">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="meta.clase_accidente_list"
                         label="Clase de accidente"
                         v-model="form.Causas.IdClaseAccidente"
                         hide-details="auto"
                         :error="form.errors.has('Causas.IdClaseAccidente')"
                         :error-messages="form.errors.get('Causas.IdClaseAccidente')"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Causas.IdTipoVehiculo -->
                 <v-col cols="12" sm="6" v-if="clase_accidente_show">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="meta.tipo_vehiculo_list"
-                        label="Tipo de vehiculo"
+                        label="Tipo de vehículo"
                         v-model="form.Causas.IdTipoVehiculo"
                         hide-details="auto"
                         :error="form.errors.has('Causas.IdTipoVehiculo')"
                         :error-messages="form.errors.get('Causas.IdTipoVehiculo')"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Causas.IdTipoTransporte -->
                 <v-col cols="12" sm="6" v-if="tipo_transporte_show">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="meta.tipo_transporte_list"
                         label="Tipo de transporte"
                         v-model="form.Causas.IdTipoTransporte"
                         hide-details="auto"
                         :error="form.errors.has('Causas.IdTipoTransporte')"
                         :error-messages="form.errors.get('Causas.IdTipoTransporte')"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Causas.IdUbicacionLesionado -->
                 <v-col cols="12" sm="6" v-if="ubicacion_lesionado_show">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="meta.ubicacion_lesionado_list"
                         label="Ubicación del lesionado"
                         v-model="form.Causas.IdUbicacionLesionado"
                         hide-details="auto"
                         :error="form.errors.has('Causas.IdUbicacionLesionado')"
                         :error-messages="form.errors.get('Causas.IdUbicacionLesionado')"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Causas.IdPosicionLesionadoALAB -->
                 <v-col cols="12" sm="6" v-if="posicion_lesionado_alab_show">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="meta.posicion_lesionado_alab_list"
                         label="Posición del lesionado ALAB"
                         v-model="form.Causas.IdPosicionLesionadoALAB"
                         hide-details="auto"
                         :error="form.errors.has('Causas.IdPosicionLesionadoALAB')"
                         :error-messages="form.errors.get('Causas.IdPosicionLesionadoALAB')"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Causas.IdGrupoOcupacionalALAB -->
                 <v-col cols="12" sm="6" v-if="grupo_ocupacional_alab_show">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="meta.grupo_ocupacional_alab_list"
                         label="Grupo ocupacional ALAB"
                         v-model="form.Causas.IdGrupoOcupacionalALAB"
                         hide-details="auto"
                         :error="form.errors.has('Causas.IdGrupoOcupacionalALAB')"
                         :error-messages="form.errors.get('Causas.IdGrupoOcupacionalALAB')"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
                 <!-- Causas.IdTipoAgenteAGAN -->
                 <v-col cols="12" sm="6" v-if="tipo_agente_agan_show">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="meta.tipo_agente_agan_list"
                         label="Tipo de agente ALAB"
                         v-model="form.Causas.IdTipoAgenteAGAN"
                         hide-details="auto"
                         :error="form.errors.has('Causas.IdTipoAgenteAGAN')"
                         :error-messages="form.errors.get('Causas.IdTipoAgenteAGAN')"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
             </v-row>
         </v-card-text>

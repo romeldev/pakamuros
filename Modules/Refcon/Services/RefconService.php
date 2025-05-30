@@ -82,6 +82,14 @@ class RefconService implements RefconServiceInterface
         return $res;
     }
 
+    public function recibirReferenciaPaciente($data){
+        $slug = 'servicio/v1.0.0/recibirReferenciaPaciente';
+        $url = $this->url.'/'.$slug;
+        $res = $this->http('post', $url, $data);
+      
+        return $res;
+    }
+
     public function http($method, $url, $payload)
     {     
         $response =  Http::withHeaders([

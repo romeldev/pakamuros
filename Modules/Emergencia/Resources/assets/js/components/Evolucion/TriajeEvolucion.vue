@@ -23,7 +23,7 @@
                 Pulso: {{ triaje?.Pulso }}
             </v-tab>
             <v-tab>
-                SatO2: {{ triaje?.Sato2 }}%
+                Sat O2: {{ triaje?.Sato2 }}%
             </v-tab>
             <v-tab>
                 FR: {{ triaje?.Fr }}
