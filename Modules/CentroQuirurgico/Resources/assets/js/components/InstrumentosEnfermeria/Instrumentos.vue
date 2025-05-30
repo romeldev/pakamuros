@@ -76,7 +76,7 @@ export default {
     props: {
         title: {
             type: String,
-            default: 'I. INSTRUMENTAL QUIRURGICO'
+            default: 'I. INSTRUMENTAL QUIRÚRGICO'
         },
 
         form: {

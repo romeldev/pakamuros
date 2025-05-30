@@ -8,12 +8,12 @@
                     REGISTRO DE MATERIAL QUIRÚRGICO
                 </v-btn>
             </v-card-title>  -->
-             <v-icon left>{{ icon }}</v-icon> 
+            <v-icon left>{{ icon }}</v-icon>
             {{ title }}
-                <v-btn small icon color="primary" class="ml-1"  @click="clickCrud('create', null, null)" v-if="true">
-                    <v-icon>mdi-plus</v-icon>
-                </v-btn>
-                <v-spacer></v-spacer>
+            <v-btn small icon color="primary" class="ml-1" @click="clickCrud('create', null, null)" v-if="true">
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
+            <v-spacer></v-spacer>
             <v-spacer></v-spacer>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -47,6 +47,12 @@
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Eliminar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="goReport(item)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-printer</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Reporte</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -118,7 +124,21 @@ export default {
         },
 
     },
+
     methods: {
+        goReport(item) {
+            console.log('Entrando a goReport:', item); // Línea de depuración
+
+            if (!item || !item.IdInstrumentoEnfermeria) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+
+            const url = `${this.apiResource}/${item.IdInstrumentoEnfermeria}/reporte`;
+            console.log('Abriendo URL:', url);
+
+            window.open(url, '_blank');
+        },
 
         clickCrud(action = 'create', item = null, index = null) {
             //   console.log(" clickCrud ejecutado. Datos enviados:", { action, item, index });

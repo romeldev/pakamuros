@@ -74,12 +74,14 @@ class NotaQuirurgico extends ModelBase
 
     public function saveData($request)
     {
+      //  dd($request->all());
+        $fechaApertura = $request->FechaApertura ." " .$request->HoraApertura;
         if (!$this->IdNota) {
             $this->IdAtencion = $request->IdAtencion;
             $this->IdReporteAnestesiologo = isset($request->IdReporteAnestesiologo) ?  $request->IdReporteAnestesiologo : null;
             // Asignamos otros campos
             $this->IdResponsable = auth()->id();
-            $this->FechaApertura = now();
+            $this->FechaApertura = $fechaApertura;
             $this->FechaCierre = now();
         }
         // Asignamos los otros valores de la nota quirúrgica

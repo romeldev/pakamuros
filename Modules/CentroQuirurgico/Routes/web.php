@@ -14,8 +14,10 @@
 use Illuminate\Support\Facades\Route;
 use Modules\CentroQuirurgico\Http\Controllers\AtencionController;
 use Modules\CentroQuirurgico\Http\Controllers\ProgramacionController;
+use Modules\CentroQuirurgico\Http\Controllers\RespuestaChecklistController;
 use Modules\CentroQuirurgico\Http\Controllers\ReporteAnestesiologoController;
 use Modules\CentroQuirurgico\Http\Controllers\ReporteChequeoPreSopController;
+use Modules\CentroQuirurgico\Http\Controllers\InstrumentoEnfermeriaController;
 
 Route::prefix('cqx')->group(function () {
     Route::get('common', 'CommonController@index');
@@ -119,6 +121,7 @@ Route::prefix('cqx')->group(function () {
     Route::apiResource('respuesta', 'RespuestaChecklistController')->parameters([
         'respuesta' => 'respuesta'
     ]);
+     Route::get('/respuesta/{reporteRespuesta}/reporte', [RespuestaChecklistController::class, 'reporte']);
 
 
     Route::apiResource('reporte-cirujano', 'ReporteCirujanoController')->parameters([
@@ -171,6 +174,7 @@ Route::prefix('cqx')->group(function () {
 
 
     Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ReporteChequeoPreSopController::class, 'reporte']);
+   // Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/{Tipo}/reporte', [ReporteChequeoPreSopController::class, 'reporte']);
     Route::get('/search/insumos', 'ReporteChequeoPreSopController@insumos');
     Route::get('/search/equipos', 'ReporteChequeoPreSopController@equipos');//se agrego
     Route::get('/search/instrumentos', 'ReporteChequeoPreSopController@instrumentos');//se agrego
@@ -186,6 +190,7 @@ Route::prefix('cqx')->group(function () {
     Route::apiResource('instrumento-enfermeria', 'InstrumentoEnfermeriaController')->parameters([
         'instrumento-enfermeria' => 'instrumentoEnfermeria'
     ]);
+    Route::get('/instrumento-enfermeria/{reporteInstrumentoEnfermeria}/reporte', [InstrumentoEnfermeriaController::class, 'reporte']);
 
     Route::prefix('rq')->group(function () {
         Route::apiResource('cardiologico', 'RQCardioController')->only(['index', 'show', 'store', 'update', 'destroy'])->parameters(['cardiologico' => 'seguimiento']);

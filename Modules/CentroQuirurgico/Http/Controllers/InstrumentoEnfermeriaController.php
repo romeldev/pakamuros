@@ -14,6 +14,7 @@ use Modules\CentroQuirurgico\Models\InstrumentoDetalle;
 use Modules\CentroQuirurgico\Models\InstrumentoEnfermeria;
 use Modules\CentroQuirurgico\Models\SetEquipoRopaDetalles;
 use Modules\CentroQuirurgico\Models\SetMaterialesDetalles;
+use Modules\CentroQuirurgico\Models\EquipoBiomedicosDetalles;
 use Modules\CentroQuirurgico\Http\Requests\InstrumentoEnfermeriaRequest;
 use Modules\CentroQuirurgico\Http\Resources\InstrumentoEnfermeriaResource;
 
@@ -22,13 +23,13 @@ class InstrumentoEnfermeriaController extends Controller
     // public function index(Request $request)
     // {
     //     $data = InstrumentoEnfermeria::paginate($request->itemsPerPage ?? 5);
-    
+
     //     return InstrumentoEnfermeriaResource::collection($data);
     // }
     public function index(Request $request)
     {
-         $instrumento  = InstrumentoEnfermeria::where('IdProgramacion',$request->IdProgramacion)->get();
-         return response()->json([
+        $instrumento  = InstrumentoEnfermeria::where('IdProgramacion', $request->IdProgramacion)->get();
+        return response()->json([
             'data' => [
                 'InstrumentoEnfermeria' => InstrumentoEnfermeriaResource::collection($instrumento)
             ]
@@ -42,7 +43,7 @@ class InstrumentoEnfermeriaController extends Controller
             'IdProgramacion' => $request->IdProgramacion,
             'FechaRegistro' => $request->FechaCreacion ?? now(),
         ]);
-   
+
         foreach ($request->Equipos as $equipo) {
             SetEquipoRopaDetalles::create([
                 'IdInstrumentoEnfermeria' => $instrumento->IdInstrumentoEnfermeria,
@@ -77,8 +78,18 @@ class InstrumentoEnfermeriaController extends Controller
                 'IdProgramacion' => $request->IdProgramacion,
                 'CantidadUsada' => $insumoData['CantidadUsada'] ?? 0,
                 'Contenido' => $insumoData['Contenido'] ?? '',
-               // 'Observaciones' => $insumoData['Observaciones'] ?? null,
+                // 'Observaciones' => $insumoData['Observaciones'] ?? null,
                 'ObservacionesMedicamentos' => $insumoData['ObservacionesMedicamentos'] ?? null,
+                'FechaCreacion' => now(),
+            ]);
+        }
+        foreach ($request->EquiposBiomedicos as $biomedicos) {
+            EquipoBiomedicosDetalles::create([
+                'IdInstrumentoEnfermeria' => $instrumento->IdInstrumentoEnfermeria,
+                'Cantidad' => $biomedicos['Cantidad'] ?? 0,
+                'Nombre' => $biomedicos['Nombre'] ?? null,
+                'TotalPiezas' => $biomedicos['TotalPiezas'] ?? null,
+                'Observaciones' => $biomedicos['Observaciones'] ?? null,
                 'FechaCreacion' => now(),
             ]);
         }
@@ -86,6 +97,7 @@ class InstrumentoEnfermeriaController extends Controller
     }
     public function update(Request $request, InstrumentoEnfermeria $instrumentoEnfermeria)
     {
+       
         DB::connection()->beginTransaction();
         try {
             // Actualizar los datos principales del InstrumentoEnfermeria
@@ -93,12 +105,13 @@ class InstrumentoEnfermeriaController extends Controller
                 'IdProgramacion' => $request->IdProgramacion,
                 'FechaRegistro' => $request->FechaCreacion ?? now(),
             ]);
-    
+
             // Eliminar los detalles previos
             $instrumentoEnfermeria->detalle()->delete();          // Materiales
             $instrumentoEnfermeria->detalleSetRopa()->delete();   // Equipos
             $instrumentoEnfermeria->detalleMedic()->delete();     // Insumos
-    
+            $instrumentoEnfermeria->detalleBiomedico()->delete();     // Insumos
+
             // === Insertar nuevos detalles: EQUIPOS (ropa) ===
             if (is_array($request->Equipos)) {
                 foreach ($request->Equipos as $equipo) {
@@ -115,7 +128,7 @@ class InstrumentoEnfermeriaController extends Controller
                     ]);
                 }
             }
-    
+
             // === Insertar nuevos detalles: INSTRUMENTOS (materiales) ===
             if (is_array($request->Instrumentos)) {
                 foreach ($request->Instrumentos as $instrumentoData) {
@@ -131,7 +144,7 @@ class InstrumentoEnfermeriaController extends Controller
                     ]);
                 }
             }
-    
+
             // === Insertar nuevos detalles: INSUMOS ===
             if (is_array($request->Insumos)) {
                 foreach ($request->Insumos as $insumoData) {
@@ -141,13 +154,27 @@ class InstrumentoEnfermeriaController extends Controller
                         'IdProgramacion' => $request->IdProgramacion,
                         'CantidadUsada' => $insumoData['CantidadUsada'] ?? 0,
                         'Contenido' => $insumoData['Contenido'] ?? '',
-                     //   'Observaciones' => $insumoData['Observaciones'] ?? null,
+                        //   'Observaciones' => $insumoData['Observaciones'] ?? null,
                         'ObservacionesMedicamentos' => $insumoData['ObservacionesMedicamentos'] ?? null,
                         'FechaCreacion' => now(),
                     ]);
                 }
             }
-    
+
+
+            if (is_array($request->EquiposBiomedicos)) {
+                foreach ($request->EquiposBiomedicos as $biomedico) {
+                    EquipoBiomedicosDetalles::create([
+                        'IdInstrumentoEnfermeria' => $instrumentoEnfermeria->IdInstrumentoEnfermeria,
+                        'Cantidad' => $biomedico['Cantidad'] ?? 0,
+                        'Nombre' => $biomedico['Nombre'] ?? null,
+                        'TotalPiezas' => $biomedico['TotalPiezas'] ?? null,
+                        'Observaciones' => $biomedico['Observaciones'] ?? null,
+                        'FechaCreacion' => now(),
+                    ]);
+                }
+            }
+
             // Confirmar la transacción
             DB::connection()->commit();
             return response()->json(['message' => 'Registro actualizado con éxito'], 200);
@@ -157,7 +184,7 @@ class InstrumentoEnfermeriaController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
-    
+
 
     public function show(InstrumentoEnfermeria $instrumentoEnfermeria)
     {
@@ -182,5 +209,23 @@ class InstrumentoEnfermeriaController extends Controller
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+    public function reporte(Request $request, InstrumentoEnfermeria $reporteInstrumentoEnfermeria)
+    {
+        $reporteInstrumentoEnfermeria->load(
+            'detalle'
+        );
+        $view = view('centroquirurgico::reports.instrumento-enfermeria', compact('reporteInstrumentoEnfermeria'))->render();
+        if ($request->format == 'html') return $view;
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '50mm');
+        $pdf->setOption('footer-html', view('centroquirurgico::reports.footer-firmas')->render());
+        // $pdf->setOption('footer-left', $reporteChequeoPreSop->programacion->atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
     }
 }

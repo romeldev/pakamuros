@@ -43,12 +43,11 @@
 
 
                     </v-col>
-                     <!-- <v-col cols="12">
+                      <v-col cols="12">
                         <EquiposBiomedicos :form="form" formKey="EquiposBiomedicos" />
                         <div class="red--text text-caption ml-3" v-if="form.errors.has('EquiposBiomedicos')"
                             v-html="form.errors.get('EquiposBiomedicos')"></div>
-
-                    </v-col>  -->
+                    </v-col>  
 <!-- 
                     <v-col cols="12">
                         <v-text-field v-model="form.ObservacionGeneral" label="Observación General" outlined dense />
@@ -97,7 +96,7 @@ export default {
     },
     data() {
         return {
-            title: 'REGISTRO DE MATERIAL QUIRURGICO',
+            title: 'REGISTRO DE MATERIAL QUIRÚRGICO',
             dialog: false,
             saving: false,
             action: null,
@@ -113,9 +112,11 @@ export default {
                 Equipos: [],
                 Instrumentos: [],
                 Insumos: [],
+                EquiposBiomedicos: [],
                 DetalleInstrumentos: [],
                 DetalleEquipoRopa: [],
                 DetalleMedic: [],
+                DetalleBiomedico: [],
                 ObservacionInstrumentalQuirurgico: '',
                 ObservacionInsumos: '',
                 ObservacionRopa: '',
@@ -136,10 +137,8 @@ export default {
         ...mapState({
             programacion: state => state.cqx.atencion.programacion,
             reporteCirujano: state => state.cqx.atencion.reporteCirujano,
-
             tiposRecuentoGasas: state => state.cqx.meta.tiposRecuentoGasas,
             tiposDrenaje: state => state.cqx.meta.tiposDrenaje,
-
           //  atencion: (state) => state.cqx.atencion.data,
             paciente: (state) => state.cqx.atencion.data.Paciente || {},
             emerHosp: (state) => state.enfermeria.atencion.atencion.EmerHosp,
@@ -178,6 +177,7 @@ export default {
                 this.form.Instrumentos = []
                 this.form.Equipos = []
                 this.form.Insumos = []
+                this.form.EquiposBiomedicos = []
 
                 // 🔥 Notificar a los hijos si fuera necesario
          
@@ -189,6 +189,7 @@ export default {
                     Instrumentos: item.DetalleInstrumentos || [],
                     Equipos: item.DetalleEquipoRopa || [],
                     Insumos: item.DetalleMedic || [],
+                    EquiposBiomedicos: item.DetalleBiomedico || [],
                 });
 
                 this.form.IdProgramacion = item?.IdProgramacion || null; 
