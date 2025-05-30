@@ -95,9 +95,15 @@ class VentaStoreRequest extends FormRequest
         $detalles = collect($this->Detalles);
         foreach ($detalles as $key => $detalle) {
             $items = $detalles->where('IdProducto', $detalle['IdProducto'])
-                ->where('Lote', $detalle['Lote'])
-                ->where('FechaVencimiento', $detalle['FechaVencimiento'])
-                ->where('RegistroSanitario', $detalle['RegistroSanitario']);
+                ->when(isset($detalle['Lote']), function ($query) use ($detalle) {
+                    return $query->where('Lote', $detalle['Lote']);
+                })
+                ->when(isset($detalle['FechaVencimiento']), function ($query) use ($detalle) {
+                    return $query->where('FechaVencimiento', $detalle['FechaVencimiento']);
+                })
+                ->when(isset($detalle['RegistroSanitario']), function ($query) use ($detalle) {
+                    return $query->where('RegistroSanitario', $detalle['RegistroSanitario']);
+                });
             if ($items->count() > 1) {
                 $validator->errors()->add("Detalles.{$key}.IdProducto", 'El producto lote solo se puede registrar una vez');
             }

@@ -16,6 +16,7 @@ class SaldoDetallado extends ModelSIGH
     use Compoships, HasCompositePrimaryKey;
     protected $table        = "farmSaldoDetallado";
     protected $primaryKey   = ['idAlmacen', 'idProducto', 'Lote', 'FechaVencimiento', 'IdTipoSalidaBienInsumo'];
+    protected $appends        = ['IdProducto'];
     public    $incrementing = false;
 
     protected $fillable     = [
@@ -37,6 +38,11 @@ class SaldoDetallado extends ModelSIGH
         "Precio" => "float",
         "FechaVencimiento" => "date:Y-m-d",
     ];
+
+    public function getIdProductoAttribute()
+    {
+        return $this->attributes['idProducto'];
+    }
 
     public function scopeWhereLote($query, $lote)
     {

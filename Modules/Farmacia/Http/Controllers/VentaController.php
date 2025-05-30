@@ -125,8 +125,6 @@ class VentaController extends Controller
         $venta->detalles = $venta->detalles->sortBy('bien.Nombre');
         $html = view('farmacia::reports.venta.ticket', compact('venta', 'tipoComprobante'))->render();
         return MPDFClass::makeTicket($html,  $formato);
-        // return TicketGenerator::make($html, 80, 90);
-
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder

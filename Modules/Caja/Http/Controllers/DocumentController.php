@@ -292,13 +292,13 @@ class DocumentController extends Controller
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
                 //farmMovimientoVentasDetalleAgregar
                 $farmMovVtaDet = new FarmMovimientoVentaDetalle();
-                $farmMovVtaDet->MovNumero = $movNumero;
-                $farmMovVtaDet->MovTipo = 'S';
-                $farmMovVtaDet->idProducto = $detalle['IdProducto'];
-                $farmMovVtaDet->Lote             = $saldo->Lote;
-                $farmMovVtaDet->FechaVencimiento = $fechaVenc;
-                $farmMovVtaDet->RegistroSanitario = $saldo->RegistroSanitario ?? RegistroSanitario::SIN_REGISTRO;
-                $farmMovVtaDet->Precio           = $saldo->Precio;
+                $farmMovVtaDet->MovNumero           = $movNumero;
+                $farmMovVtaDet->MovTipo             = 'S';
+                $farmMovVtaDet->idProducto          = $detalle['IdProducto'];
+                $farmMovVtaDet->Lote                = $saldo->Lote;
+                $farmMovVtaDet->FechaVencimiento    = $fechaVenc;
+                $farmMovVtaDet->RegistroSanitario   = $saldo->RegistroSanitario ?? RegistroSanitario::SIN_REGISTRO;
+                $farmMovVtaDet->Precio              = $saldo->Precio;
                 // $farmMovVtaDet->precio = $detalle['Precio'];
                 // $farmMovVtaDet->cantidad = $cantOriginal;
                 // $farmMovVtaDet->total = $detalle['Total'];
@@ -306,16 +306,17 @@ class DocumentController extends Controller
 
                 // dd($saldo, $fechaVenc);
                 $farmMovDet = new FarmMovimientoDetalle();
-                $farmMovDet->MovNumero      = $movNumero;
-                $farmMovDet->MovTipo        = 'S';
-                $farmMovDet->idProducto     = $detalle['IdProducto'];
-                $farmMovDet->Precio           = $saldo->Precio;
-                $farmMovDet->Lote             = $saldo->Lote;
-                $farmMovDet->FechaVencimiento = $fechaVenc;
+                $farmMovDet->MovNumero              = $movNumero;
+                $farmMovDet->MovTipo                = 'S';
+                $farmMovDet->idProducto             = $detalle['IdProducto'];
+                $farmMovDet->Precio                 = $saldo->Precio;
+                $farmMovDet->PrecioSaldo            = $saldo->Precio;
+                $farmMovDet->Lote                   = $saldo->Lote;
+                $farmMovDet->FechaVencimiento       = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
-                $farmMovDet->Item            = $itemNumber;
-                $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario ?? RegistroSanitario::SIN_REGISTRO;
-                $farmMovDet->DocumentoNumero = $documentoNumero;
+                $farmMovDet->Item                   = $itemNumber;
+                $farmMovDet->RegistroSanitario      = $saldo->RegistroSanitario ?? RegistroSanitario::SIN_REGISTRO;
+                $farmMovDet->DocumentoNumero        = $documentoNumero;
                 $itemNumber++;
                 if ($saldo->Cantidad >= $CantPendiente) {
                     //FarmActualizaSaldosPorProducto

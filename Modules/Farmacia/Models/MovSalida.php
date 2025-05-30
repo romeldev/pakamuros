@@ -57,16 +57,16 @@ class MovSalida extends FarmMovimiento
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
                 $farmMovDet = new FarmMovimientoDetalle();
-                $farmMovDet->MovNumero      = $this->MovNumero;
-                $farmMovDet->MovTipo        = 'S';
-                $farmMovDet->idProducto     = $detalle['IdProducto'];
-                $farmMovDet->Precio           = $saldo->Precio;
-                $farmMovDet->Lote             = $saldo->Lote;
-                $farmMovDet->FechaVencimiento = $fechaVenc;
+                $farmMovDet->MovNumero              = $this->MovNumero;
+                $farmMovDet->MovTipo                = 'S';
+                $farmMovDet->idProducto             = $detalle['IdProducto'];
+                $farmMovDet->Precio                 = $detalle['Precio'];
+                $farmMovDet->PrecioSaldo            = $saldo->Precio;
+                $farmMovDet->Lote                   = $saldo->Lote;
+                $farmMovDet->FechaVencimiento       = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
-                // $farmMovDet->RegistroSanitario = $detalle['RegistroSanitario'];
-                $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario;
-                $farmMovDet->Item            = $itemNumber;
+                $farmMovDet->RegistroSanitario      = $saldo->RegistroSanitario;
+                $farmMovDet->Item                   = $itemNumber;
                 $itemNumber++;
                 if ($saldo->Cantidad >= $CantPendiente) {
                     //FarmActualizaSaldosPorProducto
