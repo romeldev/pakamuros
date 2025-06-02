@@ -55,13 +55,13 @@ class RecetaFarm extends Receta
         ;
     }
 
-    public function generarPdf($output='inline', $format='pdf')
+    public function generarPdf($output = 'inline', $format = 'pdf')
     {
         $receta = $this;
 
         $view = view('common::reports.receta.medicamentos', compact('receta'))->render();
 
-        if($format=='html') return $view;
+        if ($format == 'html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '5mm');
@@ -70,11 +70,11 @@ class RecetaFarm extends Receta
         $pdf->setOption('margin-bottom', '0');
         $pdf->loadHTML($view);
 
-        if($output=='inline'){
+        if ($output == 'inline') {
             return $pdf->inline("RECETA-{$this->idReceta}.pdf");
         }
 
-        if($output=='output') {
+        if ($output == 'output') {
             return $pdf->output();
         }
 
@@ -90,7 +90,7 @@ class RecetaFarm extends Receta
     }
 
     public function saveData($request)
-    { 
+    {
         if (!$this->idReceta) {
 
             $this->FechaReceta = now();
@@ -104,9 +104,8 @@ class RecetaFarm extends Receta
             $this->SecuenciaEstancia = $request->SecuenciaEstancia;
             $this->IdEvolucion = $request->IdEvolucion;
             $this->IdUsuarioCrea = userId();
-            $diasVigencia = $this->Servicio->VigenciaReceta ?? 1;// parametro(356) ?? 0;
+            $diasVigencia = $this->Servicio->VigenciaReceta ?? 1; // parametro(356) ?? 0;
             $this->fechaVigencia = $this->FechaReceta->copy()->addDays($diasVigencia)->format('Y-m-d');
-            
         } else {
             // $this->detalles()->delete();
         }
@@ -114,10 +113,10 @@ class RecetaFarm extends Receta
         $this->save();
         // $this->saveDetalles($request->Detalles);
 
-        
+
         $data = collect($request->Detalles);
 
-        $data = $data->mapWithKeys(function ($row) use($request) {
+        $data = $data->mapWithKeys(function ($row) use ($request) {
             $tipoProducto = $row['TipoProducto'];
 
             return [
@@ -191,29 +190,25 @@ class RecetaFarm extends Receta
     {
         $farmDetalles = $this->detalles;
         $many = [];
-        foreach ($detalles as $detalle) {
-            $farmDetalle = $farmDetalles->where('idItem', $detalle['IdProducto'])->first();
-            if ($farmDetalle) {
-                $data = [
-                    'idEstadoDetalle' => 1,
-                    'CantidadDespachada' => $detalle['Cantidad']
-                ];
-                if ($this->IdTipoRecetaAtencion == Receta::RECETA_DOSIS_UNITARIA) {
-                    $data['CantidadPedida'] = $detalle['Cantidad'];
-                }
-                RecetaDetalle::where('idReceta', $farmDetalle->idReceta)
-                    ->where('idItem', $farmDetalle->idItem)
-                    ->update($data);
-                    /*->update([
-                        'idEstadoDetalle' => 1,
-                        'CantidadDespachada' => $detalle['Cantidad'],
-                    ]);*/
-                $many[] = new RecetaDetalleItem([
-                    'idItem' => $detalle['IdProducto'],
-                    'CantidadDespachada' => $detalle['Cantidad'],
-                    'DocumentoDespacho' => $docDespacho,
-                ]);
+        foreach ($farmDetalles as $row) {
+            $IdProducto = $row->idItem;
+            $Cantidad = collect($detalles)->where('IdProducto', $IdProducto)->sum('Cantidad');
+            $data = [
+                'idEstadoDetalle' => 1,
+                'CantidadDespachada' => $Cantidad
+            ];
+            if ($this->IdTipoRecetaAtencion == Receta::RECETA_DOSIS_UNITARIA) {
+                $data['CantidadPedida'] = $Cantidad;
             }
+            RecetaDetalle::where('idReceta', $row->idReceta)
+                ->where('idItem', $row->idItem)
+                ->update($data);
+
+            $many[] = new RecetaDetalleItem([
+                'idItem' => $IdProducto,
+                'CantidadDespachada' => $Cantidad,
+                'DocumentoDespacho' => $docDespacho,
+            ]);
         }
         $this->detallesItem()->delete();
         $this->detallesItem()->saveMany($many);
