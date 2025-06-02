@@ -8,12 +8,13 @@ use Awobaz\Compoships\Compoships;
 use Modules\Farmacia\Models\Venta;
 
 class FacturacionBienFinanciamiento extends ModelSIGH {
-    use Compoships, HasCompositePrimaryKey;
+    use Compoships;
 
 
     protected $table = 'FacturacionBienesFinanciamientos';
 
-    protected $primaryKey = ['MovNumero', 'MovTipo', 'IdProducto', 'IdTipoFinanciamiento'];
+    // protected $primaryKey = ['MovNumero', 'MovTipo', 'IdProducto', 'IdTipoFinanciamiento'];
+    protected $primaryKey = 'IdFacturacionBienFinanciamiento';
 
     protected $fillable = [
         'MovNumero',
@@ -26,7 +27,11 @@ class FacturacionBienFinanciamiento extends ModelSIGH {
         'TotalFinanciado',
         'FechaAutoriza',
         'IdUsuarioAutoriza',
-        'idEstadoFacturacion'
+        'idEstadoFacturacion',
+        //
+        'RegistroSanitario',
+        'FechaVencimiento',
+        'Lote',
     ];
 
     protected $casts = [

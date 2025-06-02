@@ -301,8 +301,13 @@ class NotaIngreso extends ModelSIGH
             $temp->save();
 
             if ($tipoFinanciamiento->GeneraReciboPago) {
-                $bienPago = FactBienPago::where('IdOrden', $item['IdOrden'])
-                    ->where('IdProducto', $item['IdProducto'])->first();
+                $bienPago = FactBienPago::query()
+                    ->where('IdOrden', $item['IdOrden'])
+                    ->where('IdProducto', $item['IdProducto'])
+                    ->where('Lote', $item['Lote'])
+                    ->where('FechaVencimiento', $item['FechaVencimiento'])
+                    ->where('RegistroSanitario', $item['RegistroSanitario'])
+                    ->first();
                 $bienPago->CantidadPagar = $bienPago->CantidadPagar - $item['Cantidad'];
                 $bienPago->PrecioVenta = $item['Precio'];
                 $bienPago->TotalPagar = $bienPago->CantidadPagar * $item['Precio'];
@@ -313,6 +318,9 @@ class NotaIngreso extends ModelSIGH
                     ->where('MovTipo', $item['MovTipo'])
                     ->where('IdProducto', $item['IdProducto'])
                     ->where('IdTipoFinanciamiento', $item['IdTipoFinanciamiento'])
+                    ->where('Lote', $item['Lote'])
+                    ->where('FechaVencimiento', $item['FechaVencimiento'])
+                    ->where('RegistroSanitario', $item['RegistroSanitario'])
                     ->first();
                 if (empty($bienFinan)) {
                     throw new \Exception("HGJ NO SE ENCONTRO EL BIEN FINANCIADO EN LA TABLA 'FacturacionBienesFinanciamientos'", 1);
@@ -339,8 +347,13 @@ class NotaIngreso extends ModelSIGH
             $item = $items->first();
             if ($tipoFinanciamiento->GeneraReciboPago) {
                 throw new \Exception("HGJ ANULAR ORDEN QUE GENERA RECIBO PENDIENTE DE IMPLEMENTAR", 1);
-                $bienPago = FactBienPago::where('IdOrden', $item['IdOrden'])
-                    ->where('IdProducto', $item['IdProducto'])->first();
+                $bienPago = FactBienPago::query()
+                    ->where('IdOrden', $item['IdOrden'])
+                    ->where('IdProducto', $item['IdProducto'])
+                    ->where('Lote', $item['Lote'])
+                    ->where('FechaVencimiento', $item['FechaVencimiento'])
+                    ->where('RegistroSanitario', $item['RegistroSanitario'])
+                    ->first();
                 $bienPago->CantidadPagar = $bienPago->CantidadPagar + $cantidad;
                 $bienPago->TotalPagar = $bienPago->CantidadPagar * $bienPago->PrecioVenta;
                 $bienPago->save();
@@ -350,6 +363,9 @@ class NotaIngreso extends ModelSIGH
                     ->where('MovTipo', $row->MovTipo)
                     ->where('IdProducto', $row->idProducto)
                     ->where('IdTipoFinanciamiento', $tipoFinanciamiento->IdTipoFinanciamiento)
+                    ->where('Lote', $row->Lote)
+                    ->where('FechaVencimiento', $row->FechaVencimiento)
+                    ->where('RegistroSanitario', $row->RegistroSanitario)
                     ->first();
                 if (empty($bienFinan)) {
                     throw new \Exception("HGJ NO SE ENCONTRO EL BIEN FINANCIADO EN LA TABLA 'FacturacionBienesFinanciamientos'", 1);

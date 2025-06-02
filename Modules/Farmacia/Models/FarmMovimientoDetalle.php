@@ -17,7 +17,7 @@ class FarmMovimientoDetalle extends ModelSIGH
     public $incrementing    = false;
     public $timestamps      = false;
     protected $primaryKey   = ['MovNumero', 'MovTipo', 'idProducto', 'Lote', 'FechaVencimiento', 'IdTipoSalidaBienInsumo'];
-    protected $appends        = ['IdProducto'];
+    protected $appends        = ['IdProducto', "Codigo"];
     protected $dates        = ["FechaVencimiento"];
 
     protected $fillable = [
@@ -52,6 +52,11 @@ class FarmMovimientoDetalle extends ModelSIGH
     public function getIdProductoAttribute()
     {
         return $this->attributes['idProducto'];
+    }
+
+    public function getCodigoAttribute()
+    {
+        return $this->insumo ? $this->insumo->Codigo : null;
     }
 
     public function movimiento()
