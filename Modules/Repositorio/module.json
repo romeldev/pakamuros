@@ -1,0 +1,13 @@
+{
+    "name": "Repositorio",
+    "alias": "repositorio",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Repositorio\\Providers\\RepositorioServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
