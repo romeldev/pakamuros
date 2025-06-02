@@ -2,12 +2,14 @@
   <v-dialog v-model="dialog" scrollable width="900" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
     <v-card outlined :loading="loading">
       <v-card-title>
+        <v-icon left v-if="icon">{{ icon }}</v-icon>
         {{ title }}
         <v-spacer></v-spacer>
-        <v-btn icon @click="close()">
+        <v-btn dark fab x-small absolute right color="error" @click="close()">
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
+      <v-divider class="ma-0 mb-2"></v-divider>
 
       <v-card-text>
         <!-- Items sin sección -->
@@ -68,7 +70,12 @@
 
         <!-- Items agrupados por sección -->
         <div v-for="(items, idSeccion) in itemsConSeccion" :key="idSeccion" class="mb-6">
-          <v-subheader class="font-weight-bold">{{ items[0]?.NombreSeccion || ('Sección ' + idSeccion) }}</v-subheader>
+          <!-- <v-subheader class="font-weight-bold">{{ items[0]?.NombreSeccion || ('Sección ' + idSeccion) }}</v-subheader> -->
+          <div class="d-flex justify-end mb-2">
+            <v-chip class="ma-2" small color="cyan" text-color="white">
+              {{ items[0]?.NombreSeccion || ('Sección ' + idSeccion) }}
+            </v-chip>
+          </div>
           <v-simple-table dense>
             <thead>
               <tr>
@@ -82,7 +89,7 @@
               <template v-for="(item, index) in items">
                 <tr v-if="item" :key="'item-' + item.IdItem">
                   <td>{{ index + 1 }}</td>
-                  <td class="nombre-item" >{{ item.Nombre }}</td>
+                  <td class="nombre-item">{{ item.Nombre }}</td>
                   <td class="text-center">
                     <template v-if="!item.Subitems.length">
                       <v-radio-group v-model="item.Respuesta" row mandatory>
@@ -116,8 +123,17 @@
           </v-simple-table>
         </div>
 
-        <v-row justify="end" class="mt-4">
+        <!-- <v-row justify="end" class="mt-4">
           <v-btn color="primary" @click="onSave()" :loading="saving">{{ isUpdate ? 'Actualizar' : 'Guardar' }}</v-btn>
+          <v-btn color="green" v-if="isUpdate" dark @click="goReport(item)">Documento</v-btn>
+        </v-row> -->
+        <v-row justify="end" class="mt-4">
+          <v-btn color="primary" @click="onSave()" :loading="saving">
+            {{ isUpdate ? 'Actualizar' : 'Guardar' }}
+          </v-btn>
+          <v-btn color="green" v-if="isUpdate" class="ml-3" dark @click="goReport(item)">
+            Documento
+          </v-btn>
         </v-row>
       </v-card-text>
 
@@ -135,6 +151,7 @@ export default {
 
   data() {
     return {
+      icon: 'mdi-format-list-checks',
       title: 'HOJA DE CHECKLIST DE HISTORIA CLÍNICA',
       dialog: false,
       loading: false,
@@ -142,97 +159,39 @@ export default {
       action: null,
       apiResource: '/cqx/respuesta',
       IdSolicitudSop: null,
+      IdChecklist: null,
       isUpdate: false,
+      IdRespuesta: null,
+      item: null
     }
   },
 
   methods: {
+    goReport(item) {
+      console.log('Entrando a goReport:', item.RespuestaCheckList.IdRespuesta); // Línea de depuración
+
+      if (!item || !item.RespuestaCheckList.IdRespuesta) {
+        alert('Checklist no disponible');
+        return;
+      }
+
+      const url = `${this.apiResource}/${item.RespuestaCheckList.IdRespuesta}/reporte`;
+      console.log('Abriendo URL:', url);
+
+      window.open(url, '_blank');
+    },
 
 
 
-    // async open({ action, item }) {
-    //   this.dialog = true;
-    //   this.action = action;
-    //   this.IdSolicitudSop = item.SolicitudSop.IdSolicitudSop;
-    //   console.log('RespuestaCheckList', item.RespuestaCheckList);
-    //   this.isUpdate = false
-    //   this.RespuestaCheckList = item.RespuestaCheckList
-
-    //   if (this.RespuestaCheckList.Respuesta) {
-    //     this.isUpdate = true
-
-    //     try {
-    //       let parsedRespuesta =this.RespuestaCheckList.Respuesta;
-
-    //       // Limpiar valores actuales antes de cargar
-    //       this.itemsSinSeccion.forEach(item => {
-    //         item.Respuesta = '';
-    //         item.Observacion = '';
-    //         item.Subitems.forEach(sub => {
-    //           sub.Respuesta = '';
-    //           sub.Observacion = '';
-    //         });
-    //       });
-    //       Object.values(this.itemsConSeccion).forEach(seccion => {
-    //         seccion.forEach(item => {
-    //           item.Respuesta = '';
-    //           item.Observacion = '';
-    //           item.Subitems.forEach(sub => {
-    //             sub.Respuesta = '';
-    //             sub.Observacion = '';
-    //           });
-    //         });
-    //       });
-
-    //       // Cargar respuestas
-    //       parsedRespuesta.forEach(res => {
-    //         if (res.IdItem) {
-    //           let foundItem = this.itemsSinSeccion.find(i => i.IdItem === res.IdItem);
-    //           if (!foundItem) {
-    //             Object.values(this.itemsConSeccion).forEach(seccion => {
-    //               const itemInSeccion = seccion.find(i => i.IdItem === res.IdItem);
-    //               if (itemInSeccion) foundItem = itemInSeccion;
-    //             });
-    //           }
-    //           if (foundItem) {
-    //             foundItem.Respuesta = res.Respuesta ?? '';
-    //             foundItem.Observacion = res.Observacion ?? '';
-    //           }
-    //         } else if (res.IdSubitem) {
-    //           this.itemsSinSeccion.forEach(i => {
-    //             const foundSubitem = i.Subitems.find(sub => sub.IdSubitems === res.IdSubitem);
-    //             if (foundSubitem) {
-    //               foundSubitem.Respuesta = res.Respuesta ?? '';
-    //               foundSubitem.Observacion = res.Observacion ?? '';
-    //             }
-    //           });
-    //           Object.values(this.itemsConSeccion).forEach(seccion => {
-    //             seccion.forEach(i => {
-    //               const foundSubitem = i.Subitems.find(sub => sub.IdSubitems === res.IdSubitem);
-    //               if (foundSubitem) {
-    //                 foundSubitem.Respuesta = res.Respuesta ?? '';
-    //                 foundSubitem.Observacion = res.Observacion ?? '';
-    //               }
-    //             });
-    //           });
-    //         }
-    //       });
-
-    //       console.log('✅ Datos cargados en el formulario', parsedRespuesta);
-
-    //     } catch (error) {
-    //       console.error('❌ Error parseando Respuesta:', error);
-    //     }
-    //   }
-    // },
 
     async open({ action, item }) {
       this.dialog = false;
-      await this.$nextTick(); 
+      this.item = item
+      await this.$nextTick();
       this.action = action;
       this.IdSolicitudSop = item.SolicitudSop.IdSolicitudSop;
 
-      //console.log('RespuestaCheckList', item.RespuestaCheckList);
+      console.log('item--->><', item);
 
       this.isUpdate = false;
       let RespuestaCheckList = item.RespuestaCheckList || null;
@@ -297,7 +256,7 @@ export default {
             }
           });
 
-         // console.log('✅ Datos cargados en el formulario', parsedRespuesta);
+          // console.log('✅ Datos cargados en el formulario', parsedRespuesta);
 
         } catch (error) {
           console.error('❌ Error cargando datos del checklist:', error);
@@ -372,21 +331,18 @@ export default {
           data: payload,
         });
 
-      //  console.log('respuesta del servidor', data)
+        //  console.log('respuesta del servidor', data)
         this.$toast('success', this.isUpdate ? 'Formulario actualizado exitosamente' : 'Formulario registrado exitosamente');
         this.$emit('submited');  // Emitir el evento de que el formulario fue enviado
 
         this.close();
       } catch (error) {
-       // console.log('error del servidor', error)
+        // console.log('error del servidor', error)
         this.$toast('error', 'Ocurrió un error al guardar');
 
       } finally {
         this.loading = false
       }
-
-
-
 
     },
     async onSubmit() {
@@ -445,11 +401,11 @@ export default {
   border-width: 1px !important;
   border-color: red !important;
 }
+
 .nombre-item {
   white-space: normal !important;
   word-wrap: break-word;
-  max-width: 250px; /* Ajusta según tu diseño */
+  max-width: 250px;
+  /* Ajusta según tu diseño */
 }
-
-
 </style>

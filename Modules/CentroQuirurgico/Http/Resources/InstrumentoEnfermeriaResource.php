@@ -16,6 +16,7 @@ class InstrumentoEnfermeriaResource extends JsonResource
              'DetalleInstrumentos' =>SetMaterialesDetallesResource::collection($this->detalle),
              'DetalleEquipoRopa' =>SetEquipoRopaDetallesResource::collection($this->detalleSetRopa),
              'DetalleMedic' =>AdmiMecEnfermeriaResource::collection($this->detalleMedic),
+             'DetalleBiomedico' =>EquipoBiomedicoDetalleResource::collection($this->detalleBiomedico),
              'Programacion' => new ProgramacionShowResource($this->Programacion),
 
            

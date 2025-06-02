@@ -15,6 +15,8 @@ use Modules\Hospitalizacion\Entities\AtencionEstanciaHospitalaria;
 use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Facturacion\OrdenServicio;
+use App\SIGH\Models\Common\Paciente as PacienteCompleto;
+
 
 class Atencion extends Model
 {
@@ -88,6 +90,10 @@ class Atencion extends Model
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+    }
+     public function pacienteCompleto()
+    {
+        return $this->belongsTo(PacienteCompleto::class, 'IdPaciente', 'IdPaciente');
     }
 
     public function tipoAlta()
