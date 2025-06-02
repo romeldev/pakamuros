@@ -1,0 +1,13 @@
+{
+    "name": "Renhice",
+    "alias": "renhice",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Renhice\\Providers\\RenhiceServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
