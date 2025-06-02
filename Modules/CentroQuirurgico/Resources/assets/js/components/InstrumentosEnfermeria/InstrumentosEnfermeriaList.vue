@@ -8,12 +8,12 @@
                     REGISTRO DE MATERIAL QUIRÚRGICO
                 </v-btn>
             </v-card-title>  -->
-             <v-icon left>{{ icon }}</v-icon> 
+            <v-icon left>{{ icon }}</v-icon>
             {{ title }}
-                <v-btn small icon color="primary" class="ml-1"  @click="clickCrud('create', null, null)" v-if="true">
-                    <v-icon>mdi-plus</v-icon>
-                </v-btn>
-                <v-spacer></v-spacer>
+            <v-btn small icon color="primary" class="ml-1" @click="clickCrud('create', null, null)" v-if="true">
+                <v-icon>mdi-plus</v-icon>
+            </v-btn>
+            <v-spacer></v-spacer>
             <v-spacer></v-spacer>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -48,6 +48,12 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="goReport(item)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-printer</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Reporte</v-list-item-title>
+                            </v-list-item>
                         </v-list>
                     </v-menu>
                 </template>
@@ -60,18 +66,13 @@
 import { mapState } from 'vuex'
 export default {
     props: {
-
         IdProgramacion: {
             type: Number,
             required: true
         }
-
-
     },
-
     components: {
     },
-
     data() {
         return {
             icon: '',
@@ -80,8 +81,6 @@ export default {
             item: null,
             apiResource: '/cqx/instrumento-enfermeria',
             items: [],
-
-
             headers: [
                 { text: 'Id', value: 'IdInstrumentoEnfermeria' },
                 { text: 'Id Programación', value: 'IdProgramacion' },
@@ -91,11 +90,9 @@ export default {
             items: [],
             itemsLoaded: false,
             form: new Form({
-
             })
         }
     },
-
     mounted() {
         // this.getMeta()
         // console.log(" Mounted hijo ReporteAnestesiologoList");
@@ -106,7 +103,6 @@ export default {
     computed: {
         ...mapState({
             //  atencion: (state) => state.cqx.atencion.data,
-
             //  atencion: (state) => state.cqx.atencion.atencion,
             programacion: state => state.cqx.atencion.programacion,
             estancia: (state) => state.cqx.atencion.atencion?.EstanciaActual || {},
@@ -116,9 +112,18 @@ export default {
         _sortedItems() {
             return this.items.slice().sort((a, b) => new Date(b.FechaRegistro) - new Date(a.FechaRegistro));
         },
-
     },
     methods: {
+        goReport(item) {
+            console.log('Entrando a goReport:', item); // Línea de depuración
+            if (!item || !item.IdInstrumentoEnfermeria) {
+                alert('ID del reporte no disponible');
+                return;
+            }
+            const url = `${this.apiResource}/${item.IdInstrumentoEnfermeria}/reporte`;
+            console.log('Abriendo URL:', url);
+            window.open(url, '_blank');
+        },
 
         clickCrud(action = 'create', item = null, index = null) {
             //   console.log(" clickCrud ejecutado. Datos enviados:", { action, item, index });
@@ -132,9 +137,7 @@ export default {
                 const { data } = await axios.get(this.apiResource, {
                     params: { IdProgramacion: this.IdProgramacion },
                 });
-
                 //  console.log('Datos de InstrumentoEnfermeria:', data.data.InstrumentoEnfermeria); // Verifica los datos
-
                 // Asigna directamente el array Anestesiologo
                 this.items = data.data.InstrumentoEnfermeria || []; // 👈 Usa el array existente o uno vacío
             } catch (error) {
@@ -144,15 +147,11 @@ export default {
                 this.loading = false;
             }
         },
-
         openForm(action = 'create', item = null, index = null) {
             if (action == 'create') {
-
             }
             this.$emit('click:crud', { action, item, index })
         },
-
-
         updateItem({ action }) {
             console.log("actionlist", action)
             if (action == 'create') {
@@ -166,7 +165,6 @@ export default {
                 this.getData()
             }
         },
-
     }
 }
 </script>
