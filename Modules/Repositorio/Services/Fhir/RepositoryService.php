@@ -5,7 +5,7 @@ namespace Modules\Repositorio\Services\Fhir;
 use Illuminate\Support\Facades\Http;
 use Modules\Repositorio\Models\FhirServer;
 
-class FhirRepositoryService
+class RepositoryService
 {
     protected FhirServer $fhirServer;
 
@@ -22,15 +22,50 @@ class FhirRepositoryService
         ])->baseUrl($this->fhirServer->base_url);
     }
 
-    public function getITI68(string $value ) : array
+    public function getDocsCount(string $nroDocument): array
     {
-        $res = $this->client()->get("/DocumentReference?patient.identifier={$value}");
+        $res = $this->client()->get("/DocumentReference", [
+            'patient.identifier' => $nroDocument,
+            '_summary' => 'count',
+        ]);
+
+        if (!$res->ok()) {
+            throw new \Exception("Error fetching document count: " . $res->body());
+        }
+
+        $resData = $res->json();
+        $total = $resData['total'] ?? 0;
+
+        return [
+            'total' => $total
+        ];
+    }
+
+    public function getITI67(string $nroDocument, int $page = 1, int $size=3 ) : array
+    {
+        $offset = ($page - 1) * $size;
+
+        // $res = $this->client()->get("/DocumentReference?patient.identifier={$nroDocument}&_count={$size}&_getpagesoffset={$offset}");
+
+        $res = $this->client()->get("/DocumentReference", [
+            'patient.identifier' => $nroDocument,
+            '_count' => $size,
+            '_getpagesoffset' => $offset,
+        ]);
 
         if (!$res->ok()) {
             throw new \Exception("Error fetching documents: " . $res->body());
         }
 
-        $entries = $res->json()['entry'] ?? [];
+        $resData = $res->json(); 
+
+        $entries = $resData['entry'] ?? [];
+
+
+        $nextLink = collect($resData['link'] ?? [])
+            ->where('relation', 'next')
+            ->first();
+        $hasMore = !empty($nextLink);
 
         $docs = [];
 
@@ -87,10 +122,13 @@ class FhirRepositoryService
             $docs[] = $doc;
         }
 
-        return $docs;
+        return [
+            'has_more' => $hasMore,
+            'items' => $docs,
+        ];
     }
 
-    public function getITI67(string $bundleId) : array
+    public function getITI68(string $bundleId) : array
     {
         $res = $this->client()->get("/Bundle/{$bundleId}");
 

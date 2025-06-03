@@ -1,10 +1,11 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Support\Facades\Http;
 use Modules\Repositorio\Models\FhirServer;
 use Modules\Repositorio\Services\Fhir\FhirInterfaceService;
-use Modules\Repositorio\Services\Fhir\FhirRepositoryService;
+use Modules\Repositorio\Services\Fhir\RepositoryService;
 use Modules\Repositorio\Services\Fhir\FhirSyncHandlerFactory;
 use Modules\Repositorio\Services\Fhir\FhirSyncService;
 
@@ -13,23 +14,31 @@ class TestController extends Controller
     protected FhirInterfaceService $fhirInterfaceService;
     protected FhirSyncService $fhirSyncService;
     protected FhirSyncHandlerFactory $fhirSyncHandlerFactory;
-    protected FhirRepositoryService $fhirRepositoryService;
+    protected RepositoryService $repositoryService;
 
     public function __construct(
         FhirSyncService $fhirSyncService,
         FhirInterfaceService $fhirInterfaceService,
         FhirSyncHandlerFactory $fhirSyncHandlerFactory,
-        FhirRepositoryService $fhirRepositoryService
+        RepositoryService $repositoryService
     )
     {
         $this->fhirSyncService = $fhirSyncService;
         $this->fhirInterfaceService = $fhirInterfaceService;
         $this->fhirSyncHandlerFactory = $fhirSyncHandlerFactory;
-        $this->fhirRepositoryService = $fhirRepositoryService;
+        $this->repositoryService = $repositoryService;
     }
 
     public function index()
     {
+        $atenciones = $this->atencionesCeFinalizadas('27663381');
+        foreach($atenciones as $atencion)
+        {
+            $this->fhirSyncService->register('Bundle:IPS','Atencion', $atencion->IdAtencion, 2);
+        }
+        dd('Sync registered successfully');
+
+
         // $idEntity = 718610;
         // $atencion = Atencion::find($idEntity);
         // $res = $this->fhirInterfaceService->client()->get('/Ips/718610');
@@ -57,13 +66,26 @@ class TestController extends Controller
         // $this->deletePatientFormFhirServer();
         // dd('delete all documents, bundles and patients');
 
-        $this->fhirRepositoryService->setFhirServer(FhirServer::find(2));
+        // $this->repositoryService->setFhirServer(FhirServer::find(2));
 
-        $docs = $this->fhirRepositoryService->getITI68('72918104');
-        dd($docs);
+        // $docs = $this->repositoryService->getITI68('72918104');
+        // dd($docs);
 
-        // $doc = $this->fhirRepositoryService->getITI67('37');
+        // $doc = $this->repositoryService->getITI67('37');
         // dd($doc);
+    }
+
+    public function atencionesCeFinalizadas($nroDocumento)
+    {
+        $atenciones = Atencion::whereHas('Paciente', function($query) use ($nroDocumento) {
+            $query->where('NroDocumento', $nroDocumento);
+        })
+        ->where('IdTipoServicio', 1) // 1 = Consulta Externa
+        ->has('AtencionDiagnosticos')
+        ->whereNotNull('FechaEgreso')
+        ->get();
+
+        return $atenciones;
     }
 
     public function deleteAllDocumentReference()
