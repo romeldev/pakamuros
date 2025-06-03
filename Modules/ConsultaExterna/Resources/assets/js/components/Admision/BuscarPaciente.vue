@@ -82,10 +82,14 @@
                 </v-row>
             </v-card-text>
         </v-card>
+        <PacienteForm ref="PacienteForm"
+            @submited="handlePacienteForm"
+        />
     </v-dialog>
 </template>
 
 <script>
+import PacienteForm from '@moduleArchivo/components/Paciente/PacienteForm.vue'
 export default {
 
     props: {
@@ -93,6 +97,10 @@ export default {
             type: Boolean,
             default: true,
         },
+    },
+
+    components: {
+        PacienteForm
     },
 
     data() {
@@ -127,7 +135,9 @@ export default {
             this.close()
         },
 
-        onSelect(data) {
+        async onSelect(data) {
+            await this.validaNuevosCamposRequeridos(data);
+            return
             this.$emit('click:select', data)
             if(this.closeAfterSelect) this.close()
         },
@@ -170,6 +180,19 @@ export default {
                 this.loading = false
             }
         },
+
+        async validaNuevosCamposRequeridos(item){
+            if(!item.Religion || !item.IdEstadoCivil || !item.IdGradoInstruccion || !item.IdTipoOcupacion){
+                const action = 'edit'
+                await this.$refs.PacienteForm.open({action, item})
+                this.$refs.PacienteForm.addMessageRequired()
+            }
+            return;
+        },
+
+        handlePacienteForm(data){
+
+        }
     }
 }
 </script>

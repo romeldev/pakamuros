@@ -45,7 +45,10 @@ class PacienteRequest extends FormRequest
 
             'FactorRh' => 'nullable|in:-,+',
             'GrupoSanguineo' => 'nullable|in:A,B,AB,O',
-            'Religion' => 'nullable',
+            'Religion' => 'required',
+            'IdEstadoCivil' => 'required',
+            'IdGradoInstruccion' => 'required',
+            'IdTipoOcupacion' => 'required',
         ];
 
         if($this->IdTipoNumeracion==sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual){

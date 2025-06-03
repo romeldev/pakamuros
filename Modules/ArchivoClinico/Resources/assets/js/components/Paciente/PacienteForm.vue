@@ -917,6 +917,14 @@ export default {
             if (this.$refs.PacienteCondicionMaterna) {
                 this.$refs.PacienteCondicionMaterna.form.reset();
             }
+        },
+
+        addMessageRequired(){
+            this.form.errors.set('Religion', 'El campo Religion es obligatorio');
+            this.form.errors.set('IdEstadoCivil', 'El campo Estado civil es obligatorio');
+            this.form.errors.set('IdGradoInstruccion', 'El campo Grado instruccion es obligatorio');
+            this.form.errors.set('IdTipoOcupacion', 'El campo Ocupación es obligatorio');
+            
         }
     }
 }
