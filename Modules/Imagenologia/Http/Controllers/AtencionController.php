@@ -17,6 +17,7 @@ use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 
 use Modules\ConsultaExterna\Models\TiempoAtencion;
+use Modules\Imagenologia\Http\Resources\AtencionProcedimientoDatosAdicionalesResource;
 use Modules\Imagenologia\Http\Resources\AtencionShowResource;
 use Modules\Imagenologia\Models\AtencionImagenologia;
 
@@ -106,24 +107,25 @@ class AtencionController extends Controller
     public function show(AtencionImagenologia $atencion)
     {
         $atencion->load([
-            'Estancias',
-            'Estancias.Servicio',
-            'Estancias.Diagnostico',
-            'Estancias.MedicoRecibe.Empleado',
-            'Estancias.MedicoEnvia.Empleado',
-            'Estancias.Cama',
-            'Estancias.Cama.ServicioPropietario',
-            'Estancias.Cama.ServicioUbicacionActual',
-            'Estancias.Cama.TipoCama',
-            'Estancias.Cama.EstadoCama',
+            
+            'DiagnosticosIngresoImg',
+            'DiagnosticosIngresoImg.Diagnostico',
+            'DiagnosticosIngresoImg.SubClasificacionDx',
+            'DiagnosticosIngresoImg.OrdenDx',
 
-            'AtencionDiagnosticos',
-            'AtencionDiagnosticos.Diagnostico',
-            'AtencionDiagnosticos.SubClasificacionDx',
-            'AtencionDiagnosticos.OrdenDx',
+            'DiagnosticosEgresoImg',
+            'DiagnosticosEgresoImg.Diagnostico',
+            'DiagnosticosEgresoImg.SubClasificacionDx',
+            'DiagnosticosEgresoImg.OrdenDx',
 
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
+            'AtencionProcedimientoDatosAdicionales',
+
+            'RecetasFarm',
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
 
         ]);
 
@@ -166,16 +168,15 @@ class AtencionController extends Controller
         }
     }
 
-    public function saveConsulta(ConsultaSaveRequest $request, AtencionImagenologia $atencion)
+    public function saveDatosAdicionales(Request $request, AtencionImagenologia $atencion)
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::beginTransaction();
         try {
-            $atencion->saveConsulta($request);
-            // return new ConsultaResource($atencion);
-            DB::connection('sigh')->commit();
-            return new ConsultaResource($atencion);
+            $atencion->saveProcedimientosDatosAdicionales($request);
+            DB::commit();
+            return new AtencionProcedimientoDatosAdicionalesResource($atencion->AtencionProcedimientoDatosAdicionales);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }

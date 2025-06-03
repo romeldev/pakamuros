@@ -25,6 +25,28 @@
                 :enablePrescriptor="enablePrescriptor"
             />
         </v-col>
+        <v-col cols="12" sm="12" md="7">
+            <v-textarea clearable
+                v-model="form.DescripcionProcedimiento"
+                filled
+                auto-grow
+                class="mx-2"
+                background-color="grey lighten-5"
+                label="Descripción"
+                rows="3"
+                append-icon="mdi-comment"
+                shaped
+                hide-details="auto"
+                ></v-textarea>
+            <div class="text-right mt-2">
+                <v-btn color="primary" dark small
+                    :loading="saving"
+                    @click="saveDatos()"
+                    >
+                    Guardar
+                </v-btn>
+            </div>
+        </v-col>
 
     </v-row>
 </template>
@@ -42,6 +64,22 @@ export default {
         Recetas
     },
 
+    data(){
+        return {
+            apiUrl: '/imagenologia/atenciones',
+            form: new Form({
+                DescripcionProcedimiento: null
+            }),
+            saving: false,
+            
+        }
+
+    },
+
+    mounted(){
+        this.form.fill(this.datosAdicionales)
+    },
+
     computed: {
         ...mapState({
             atencion: (state) => state.imagenologia.atencion.atencion,           
@@ -50,6 +88,7 @@ export default {
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
             servicios: (state) => state.repo.maestras.servicios,
             recetasFarm: (state) => state.imagenologia.atencion.recetasFarm,
+            datosAdicionales: (state) => state.imagenologia.atencion.datosAdicionales,
             
         }),
 
@@ -58,6 +97,23 @@ export default {
             return servicio?.GeneraFuaEnBuzon===true
         },
     },
+
+    methods: {
+        
+        async saveDatos(){
+            try {
+                this.saving = true
+                const {data} = await this.form.post(`${this.apiUrl}/${this.atencion.IdAtencion}/datos-adicionales`)           
+                this.$store.commit('imagenologia/atencion/SET_DATOS_ADICIONALES', data.data)
+                this.$toast('success', 'Datos registrados!')    
+            } catch (error) {
+                this.$toast('error', error.message)
+            }
+            finally{
+                this.saving = false
+            }
+        }
+    }
 }
 </script>
 

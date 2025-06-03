@@ -68,12 +68,13 @@ use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
 use Modules\Refcon\Models\Referencia;
+use Modules\Reporte\Traits\ReporteInformeProcedimiento;
 // use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
 
 class Atencion extends ModelSIGH
 {
-    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe;
+    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe ,ReporteInformeProcedimiento;
 
     protected $table = 'SIGH.dbo.Atenciones';
 

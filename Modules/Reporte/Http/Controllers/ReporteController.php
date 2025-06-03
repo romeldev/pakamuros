@@ -68,4 +68,9 @@ class ReporteController extends Controller
     {
         return $referencia->reporteHojaReferenciaPdf();
     }
+
+    public function informeProcedimiento(Atencion $atencion)
+    {
+        return $atencion->reporteInformeProcedimientoPdf();
+    }
 }

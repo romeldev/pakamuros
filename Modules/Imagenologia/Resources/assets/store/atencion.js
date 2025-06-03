@@ -24,6 +24,9 @@ export default {
         diagnosticosEgreso: [],
         diagnosticosEgresoLoaded: false,
 
+        datosAdicionales: [],
+        datosAdicionalesLoaded: false,
+
         recetasFarm: [],
         recetasFarmLoaded: false,
 
@@ -106,6 +109,10 @@ export default {
             state.atencion.Egreso = value
         },
 
+        SET_DATOS_ADICIONALES: (state, value) => {
+            state.datosAdicionales = value
+        },
+
         SET_ANTECEDENTES: (state, value) => {
             state.atencion.Antecedentes = value
         },
@@ -166,6 +173,9 @@ export default {
             state.recetasFarm = []
             state.recetasFarmLoaded = false
 
+            state.datosAdicionales =  {},
+            state.datosAdicionalesLoaded = false,
+
             state.consulta = {}
             state.consultaLoaded = false
 
@@ -222,7 +232,9 @@ export default {
                 commit('SET_CONSULTA', data.Consulta)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
-                commit('SET_DIAGNOSTICOSEGRESO', data.diagnosticosEgreso)
+                commit('SET_DIAGNOSTICOSEGRESO', data.DiagnosticosEgreso)
+
+                commit('SET_DATOS_ADICIONALES', data.DatosAdicionales)
 
                 commit('SET_PROCEDIMIENTOS', data.Procedimientos)
                 commit('SET_RECETAS_FARM', data.RecetasFarm)

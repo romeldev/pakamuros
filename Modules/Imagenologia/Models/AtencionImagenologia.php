@@ -23,9 +23,28 @@ class AtencionImagenologia extends Atencion {
         return $this->belongsTo(Atencion::class, 'IdAtencionV', 'IdAtencion');
     }
 
-    public function DiagnosticosEgreso2()
+    public function DiagnosticosIngresoImg()
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::ATENCION_CONSULTA_EXTERNA);
+    }
+
+    public function DiagnosticosEgresoImg()
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::EGRESO);
+    }
+
+    public function AtencionProcedimientoDatosAdicionales()
+    {
+        return $this->hasOne(AtencionProcedimientosDatosAdicionales::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function saveProcedimientosDatosAdicionales($request){
+        $this->AtencionProcedimientoDatosAdicionales->fill($request->only([
+            'DescripcionMotivo',
+            'DescripcionProcedimiento',
+            'DescripcionResultado',
+            'Recomendaciones'
+        ]))->save();
     }
 
 }

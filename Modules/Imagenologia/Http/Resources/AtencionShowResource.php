@@ -70,22 +70,6 @@ class AtencionShowResource extends JsonResource
             'CodigoPrestacionSISFUA' => $this->SisFua->FuaCodigoPrestacion ?? null,
             'CodigoPrestacionServicio' => $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion ?? null,
 
-            // Causas externas de morvilidad
-            /*'IdCausaExternaMorbilidad' => $this->AtencionEmergencia->IdCausaExternaMorbilidad,
-            'IdLugarEvento' => $this->AtencionEmergencia->IdLugarEvento,
-            'IdTipoEvento' => $this->AtencionEmergencia->IdTipoEvento,
-            'IdSeguridad' => $this->AtencionEmergencia->IdSeguridad,
-            'IdRelacionAgresorVictima' => $this->AtencionEmergencia->IdRelacionAgresorVictima,
-            'IdClaseAccidente' => $this->AtencionEmergencia->IdClaseAccidente,
-            'IdTipoVehiculo' => $this->AtencionEmergencia->IdTipoVehiculo,
-            'IdTipoTransporte' => $this->AtencionEmergencia->IdTipoTransporte,
-            'IdUbicacionLesionado' => $this->AtencionEmergencia->IdUbicacionLesionado,
-            'IdPosicionLesionadoALAB' => $this->AtencionEmergencia->IdPosicionLesionadoALAB,
-            'IdGrupoOcupacionalALAB' => $this->AtencionEmergencia->IdGrupoOcupacionalALAB,
-            'IdTipoAgenteAGAN' => $this->AtencionEmergencia->IdTipoAgenteAGAN,
-
-            'CausaExternaMorbilidad' => $this->AtencionEmergencia->CausaExternaMorbilidad->Descripcion,*/
-
             // RELACIONES
             'TipoServicio' => $this->TipoServicio->Descripcion,
             'TipoServicioAbreviatura' => $this->TipoServicio->Abreviatura,
@@ -108,8 +92,8 @@ class AtencionShowResource extends JsonResource
 
             'Paciente' => new PacienteShowResource($this->Paciente),
 
-            'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
-            'DiagnosticosEgreso' => AtencionDiagnosticoResource::collection($this->DiagnosticosEgreso2),
+            'Diagnosticos' => AtencionDiagnosticoResource::collection($this->DiagnosticosIngresoImg),
+            'DiagnosticosEgreso' => AtencionDiagnosticoResource::collection($this->DiagnosticosEgresoImg),
             'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
 
             'Egreso' => new EgresoResource($this),
@@ -124,7 +108,7 @@ class AtencionShowResource extends JsonResource
             'IdEstadoFua' => $this->Fua->IdEstado?? null,
 
             //ESTANCIA ACTUAL
-            'EstanciaActual' => $this->EstanciaActual,
+            //'EstanciaActual' => $this->EstanciaActual,
 
             'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
@@ -138,6 +122,7 @@ class AtencionShowResource extends JsonResource
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
 
             'AtencionSolicitud' => new AtencionSolicitudResource($this->AtencionSolicitud),
+            'DatosAdicionales' => new AtencionProcedimientoDatosAdicionalesResource($this->AtencionProcedimientoDatosAdicionales),
         ];
     }
 

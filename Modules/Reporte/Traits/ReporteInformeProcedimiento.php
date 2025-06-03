@@ -1,0 +1,87 @@
+<?php
+namespace Modules\Reporte\Traits;
+
+use Modules\Firma\Models\Doc;
+
+trait ReporteInformeProcedimiento
+{
+    public function reporteInformeProcedimiento()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')
+            ->where('TipoReporte', Doc::INFORME_PROCEDIMIENTO)
+            ->withDefault(['TipoReporte' => Doc::INFORME_PROCEDIMIENTO]);
+    }
+
+    public function saveReporteHistoriaCe()
+    {
+        $this->deleteInformeProcedimiento();
+        $this->reporteInformeProcedimiento->Original = base64_encode($this->reporteInformeProcedimientoPdf(true));
+        $this->reporteInformeProcedimiento->save();
+    }
+
+    public function deleteInformeProcedimiento()
+    {
+        if($this->reporteInformeProcedimiento->IdDoc) {
+            $this->reporteInformeProcedimiento->delete();
+            $this->load('reporteInformeProcedimiento');
+        }
+    }
+
+    public function reporteInformeProcedimientoPdf($output = false)
+    {
+        if($this->reporteInformeProcedimiento->IdDoc) {
+            return $this->reporteInformeProcedimiento->inline();
+        }
+
+        $atencion = $this;
+        $atencion->load([
+            
+            'DiagnosticosIngresoImg',
+            'DiagnosticosIngresoImg.Diagnostico',
+            'DiagnosticosIngresoImg.SubClasificacionDx',
+            'DiagnosticosIngresoImg.OrdenDx',
+
+            'DiagnosticosEgresoImg',
+            'DiagnosticosEgresoImg.Diagnostico',
+            'DiagnosticosEgresoImg.SubClasificacionDx',
+            'DiagnosticosEgresoImg.OrdenDx',
+
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+            'AtencionProcedimientoDatosAdicionales',
+
+            'RecetasFarm',
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
+        ]);
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+
+        $html = view('reporte::historia-ce.index', compact('atencion'))->render();
+        $htmlHeader = view('reporte::historia-ce.header', compact('atencion'))->render();
+        // $htmlFooter = view('reporte::historia-ce.footer', compact('atencion'))->render();
+
+        if(request()->format=='html') return $html;
+        if(request()->format=='html-header') return $htmlHeader;
+        // if(request()->format=='html-footer') return $htmlFooter;
+
+        $htmlHeader && $pdf->setOption('header-html', $htmlHeader);
+        // $htmlFooter && $pdf->setOption('footer-html', $htmlFooter);
+
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '10mm');
+        $pdf->setOption('margin-right', '10mm');
+        $pdf->setOption('header-line', true);
+        $pdf->setOption('footer-line', true);
+        $pdf->setOption('margin-bottom', '20mm');
+        $pdf->setOption('footer-left', '');
+        $pdf->loadHTML($html);
+
+        if(!$output) {
+            return $pdf->inline("HISTORIA - CE.pdf");
+        }else {
+            return $pdf->output();
+        }
+    }
+}
