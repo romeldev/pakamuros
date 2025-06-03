@@ -136,10 +136,13 @@ export default {
         },
 
         async onSelect(data) {
-            await this.validaNuevosCamposRequeridos(data);
-            return
-            this.$emit('click:select', data)
-            if(this.closeAfterSelect) this.close()
+            if(this.validaNuevosCamposRequeridos(data)){
+                await this.actualiarDatosPaciente(data)
+            }else {
+                this.$emit('click:select', data)
+                if(this.closeAfterSelect) this.close()
+            }
+            
         },
 
         async open() {
@@ -181,17 +184,22 @@ export default {
             }
         },
 
-        async validaNuevosCamposRequeridos(item){
+        validaNuevosCamposRequeridos(item){
             if(!item.Religion || !item.IdEstadoCivil || !item.IdGradoInstruccion || !item.IdTipoOcupacion){
-                const action = 'edit'
-                await this.$refs.PacienteForm.open({action, item})
-                this.$refs.PacienteForm.addMessageRequired()
+                return true
             }
-            return;
+            return false;
+        },
+
+        async actualiarDatosPaciente(item){
+            const action = 'edit'
+            await this.$refs.PacienteForm.open({action, item})
+            this.$refs.PacienteForm.addMessageRequired()
         },
 
         handlePacienteForm(data){
-
+            this.$emit('click:select', data.item)
+            this.close()
         }
     }
 }

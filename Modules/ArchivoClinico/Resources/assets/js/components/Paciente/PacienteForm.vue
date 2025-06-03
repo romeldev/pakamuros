@@ -806,7 +806,7 @@ export default {
             }
         },
 
-        open({action='create', item=null, payload=null}){
+        async open({action='create', item=null, payload=null}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -816,7 +816,7 @@ export default {
 
             if(action!='create'){
                 this.IdPaciente = item.IdPaciente
-                this.getItem()
+                await this.getItem()
             }else{
                 this.form.FechaCreacion = this.$moment().format('YYYY-MM-DD')
 
@@ -920,10 +920,10 @@ export default {
         },
 
         addMessageRequired(){
-            this.form.errors.set('Religion', 'El campo Religion es obligatorio');
-            this.form.errors.set('IdEstadoCivil', 'El campo Estado civil es obligatorio');
-            this.form.errors.set('IdGradoInstruccion', 'El campo Grado instruccion es obligatorio');
-            this.form.errors.set('IdTipoOcupacion', 'El campo Ocupación es obligatorio');
+            if(!this.form.Religion) this.form.errors.set('Religion', 'El campo Religion es obligatorio');
+            if(!this.form.IdEstadoCivil) this.form.errors.set('IdEstadoCivil', 'El campo Estado civil es obligatorio');
+            if(!this.form.IdGradoInstruccion) this.form.errors.set('IdGradoInstruccion', 'El campo Grado instruccion es obligatorio');
+            if(!this.form.IdTipoOcupacion) this.form.errors.set('IdTipoOcupacion', 'El campo Ocupación es obligatorio');
             
         }
     }
