@@ -3,7 +3,8 @@
 namespace Modules\Imagenologia\Models;
 
 use App\SIGH\Models\Common\Atencion;
-
+use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Maestra\ClasificacionDx;
 
 class AtencionImagenologia extends Atencion {
 
@@ -15,6 +16,16 @@ class AtencionImagenologia extends Atencion {
                 $q->where('EsImagenologia', true);
             });
         });
+    }
+
+    public function AtencionSolicitud()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencionV', 'IdAtencion');
+    }
+
+    public function DiagnosticosEgreso2()
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::EGRESO);
     }
 
 }

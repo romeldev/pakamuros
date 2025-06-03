@@ -126,7 +126,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-eye-outline',
-            title: 'DIAGNÓSTICOS',
+            title: 'DIAGNÓSTICOS DE EGRESO',
             loading: false,
 
             form: new Form({

@@ -13,11 +13,11 @@ use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 
 use Modules\ConsultaExterna\Models\TiempoAtencion;
+use Modules\Imagenologia\Http\Resources\AtencionShowResource;
 use Modules\Imagenologia\Models\AtencionImagenologia;
 
 class AtencionController extends Controller

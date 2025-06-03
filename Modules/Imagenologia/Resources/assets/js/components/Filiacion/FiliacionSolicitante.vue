@@ -11,32 +11,27 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <th width="100">Nombres</th>
-                        <td>{{ paciente.ApellidosNombres }}</td>
+                        <th width="130">N° Cuenta</th>
+                        <td>
+                            {{ atencion.IdCuenta }}
+                            <v-chip class="ml-2" x-small dark
+                                :color="atencion.EstadoCuentaColor"
+                            >{{atencion.EstadoCuenta}}</v-chip>
+                        </td>
                     </tr>
                     <tr>
-                        <th>N° Historia</th>
-                        <td>{{ paciente.NumeroHistoria }}</td>
+                        <th>Consultorio</th>
+                        <td>{{ atencion.ServicioIngreso }}</td>
                     </tr>
+
                     <tr>
-                        <th>N° Archivo</th>
-                        <td>{{ paciente.NumeroArchivo }}</td>
+                        <th>Fecha Ingreso</th>
+                        <td>{{ atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm a') }}</td>
                     </tr>
+
                     <tr>
-                        <th>Fecha Nacimiento</th>
-                        <td>{{ paciente.FechaNacimiento |moment('DD/MM/YYYY') }}</td>
-                    </tr>
-                    <tr>
-                        <th>Edad</th>
-                        <td>{{ paciente.EdadText }}</td>
-                    </tr>
-                    <tr>
-                        <th>Sexo</th>
-                        <td>{{ paciente.Sexo }}</td>
-                    </tr>
-                    <tr>
-                        <th>Teléfono</th>
-                        <td>{{ paciente.Telefono }}</td>
+                        <th>P. de la Salud</th>
+                        <td>{{ atencion.MedicoIngreso }}</td>
                     </tr>
                 </tbody>
             </template>
@@ -50,6 +45,7 @@ export default {
         paciente: {
             type: Object,
         },
+        atencion: { type: Object },
     },
 
     data() {

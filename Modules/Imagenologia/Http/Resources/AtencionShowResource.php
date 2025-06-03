@@ -1,9 +1,17 @@
 <?php
 
-namespace Modules\ConsultaExterna\Http\Resources;
+namespace Modules\Imagenologia\Http\Resources;
 
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Common\Http\Resources\RecetaFarmResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionContrareferenciaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionFuaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionHistoriaCeResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
+use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\ConsultaExterna\Http\Resources\TriajeCeResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 
 class AtencionShowResource extends JsonResource
@@ -101,6 +109,8 @@ class AtencionShowResource extends JsonResource
             'Paciente' => new PacienteShowResource($this->Paciente),
 
             'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
+            'DiagnosticosEgreso' => AtencionDiagnosticoResource::collection($this->DiagnosticosEgreso2),
+            'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
 
             'Egreso' => new EgresoResource($this),
 
@@ -126,6 +136,8 @@ class AtencionShowResource extends JsonResource
             'HistoriaCe' => new AtencionHistoriaCeResource($this),
 
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
+
+            'AtencionSolicitud' => new AtencionSolicitudResource($this->AtencionSolicitud),
         ];
     }
 

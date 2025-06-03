@@ -24,8 +24,8 @@
 
 <script>
 import { mapState } from 'vuex'
-import ResourceForm from './DiagnosticoForm.vue'
-import ResourceList from './DiagnosticoList.vue'
+import ResourceForm from './DiagnosticoEgresoForm.vue'
+import ResourceList from './DiagnosticoEgresoList.vue'
 
 
 export default {

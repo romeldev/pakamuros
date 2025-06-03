@@ -10,6 +10,13 @@
                 <FiliacionPaciente :paciente="paciente || {}" />
             </v-col>
 
+            <v-col cols="12" sm="6" md="5">
+                <FiliacionSolicitante :atencion="atencion.AtencionSolicitud || {}" />
+            </v-col>
+             <v-col cols="12" sm="6" md="5">
+
+             </v-col>
+
             <v-col cols="12" sm="12" md="10">
 
                 <BtnFormatoCe />
@@ -34,12 +41,14 @@ import { mapState } from 'vuex'
 import FiliacionIngreso from './../../components/Filiacion/FiliacionIngreso.vue'
 import FiliacionPaciente from './../../components/Filiacion/FiliacionPaciente.vue'
 import BtnFormatoCe from '../../components/Egreso/BtnFormatoCe.vue'
+import FiliacionSolicitante from '../../components/Filiacion/FiliacionSolicitante.vue'
 
 export default {
     components: {
         FiliacionIngreso,
         FiliacionPaciente,
         BtnFormatoCe,
+        FiliacionSolicitante,
     },
  
     computed: {

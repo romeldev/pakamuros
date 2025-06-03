@@ -5,14 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>REPORTE CIRUJANO</title>
-
     {{-- @php cssInline('balanceH/style.css'); @endphp --}}
     {!! cssInline('/css/anestesiologo.css') !!}
     {{-- <link rel="stylesheet" href="{{ asset('balanceH/style.css') }}"> --}}
 </head>
 <body>
-    
-  
     <table style="font-size: .9rem">
         <thead>
             <tr>
@@ -23,7 +20,6 @@
             @include('centroquirurgico::reports.cabeceraCirujano')
         </thead>
     </table>
-
     <table style="font-size: .7rem">
         <thead>
             <tr>
@@ -43,7 +39,6 @@
             </tr>
         </thead>
         @include('centroquirurgico::reports.cirujano-contenido')
-
         {{-- @include('enfermeria::reports.balanceHidrico.ingresosEgresos') --}}
         
         {{-- <tr>
@@ -51,7 +46,5 @@
             <td colspan="8"></td>
         </tr> --}}
     </table>
-    
-
 </body>
 </html>

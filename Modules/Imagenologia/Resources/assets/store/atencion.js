@@ -21,6 +21,12 @@ export default {
         diagnosticos: [],
         diagnosticosLoaded: false,
 
+        diagnosticosEgreso: [],
+        diagnosticosEgresoLoaded: false,
+
+        recetasFarm: [],
+        recetasFarmLoaded: false,
+
         procedimientos: [],
         procedimientosLoaded: false,
 
@@ -74,6 +80,16 @@ export default {
         SET_DIAGNOSTICOS: (state, value) => {
             state.diagnosticos = value
             state.diagnosticosLoaded = true
+        },
+
+        SET_DIAGNOSTICOSEGRESO: (state, value) => {
+            state.diagnosticosEgreso = value
+            state.diagnosticosEgresoLoaded = true
+        },
+
+        SET_RECETAS_FARM: (state, value) => {
+            state.recetasFarm = value
+            state.recetasFarmLoaded = true
         },
 
         SET_PROCEDIMIENTOS: (state, value) => {
@@ -141,8 +157,14 @@ export default {
             state.diagnosticos = [],
             state.diagnosticosLoaded = false
 
+            state.diagnosticosEgreso = [],
+            state.diagnosticosEgresoLoaded = false
+
             state.paciente = {}
             state.pacienteLoaded = false
+
+            state.recetasFarm = []
+            state.recetasFarmLoaded = false
 
             state.consulta = {}
             state.consultaLoaded = false
@@ -200,8 +222,10 @@ export default {
                 commit('SET_CONSULTA', data.Consulta)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
+                commit('SET_DIAGNOSTICOSEGRESO', data.diagnosticosEgreso)
 
                 commit('SET_PROCEDIMIENTOS', data.Procedimientos)
+                commit('SET_RECETAS_FARM', data.RecetasFarm)
 
                 commit('SET_CONTRAREFERENCIA', data.Contrareferencia)
                 delete data.Contrareferencia
@@ -214,6 +238,15 @@ export default {
 
                 commit('SET_ATENCION', data)
 
+            })
+        },
+
+        fetchRecetasFarm({ dispatch, commit, state }) {
+            return dispatch('fetch', {
+                url: `/common/receta-farms?IdAtencion=${state.IdAtencion}`,
+                method: 'GET',
+            }).then( data => {
+                commit('SET_RECETAS_FARM', data)
             })
         },
 
@@ -248,6 +281,14 @@ export default {
                 return state.atencion
             }else {
                 return dispatch('fetchAtencion', IdAtencion)
+            }
+        },
+
+        getRecetasFarm({dispatch, state}) {
+            if(state.recetasFarmLoaded) {
+                return state.recetasFarm
+            }else {
+                return dispatch('fetchRecetasFarm')
             }
         },
 

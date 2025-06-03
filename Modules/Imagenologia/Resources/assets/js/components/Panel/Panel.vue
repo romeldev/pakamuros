@@ -108,8 +108,9 @@ export default {
 
             menus: [
                 { text: 'Filiación', path: 'img.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
-                { text: 'Diagnósticos', path: 'img.atencion.diagnosticos', icon: 'mdi-loupe' },
+                { text: 'Motivo', path: 'img.atencion.motivo', icon: 'mdi-loupe' },
                 { text: 'Procedimientos', path: 'img.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
+                { text: 'Resultado', path: 'img.atencion.resultado', icon: 'mdi-loupe' },
                 { text: 'Egreso', path: 'img.atencion.egreso', icon: 'mdi-door-open' },
             ],
         }

@@ -36,9 +36,14 @@ export default [
                 component: require('@moduleImagenologia/views/atencion/procedimientos').default,
             },
             {
-                path: "diagnosticos",
-                name: "img.atencion.diagnosticos",
-                component: require('@moduleImagenologia/views/atencion/diagnosticos').default,
+                path: "motivo",
+                name: "img.atencion.motivo",
+                component: require('@moduleImagenologia/views/atencion/motivo').default,
+            },
+            {
+                path: "resultado",
+                name: "img.atencion.resultado",
+                component: require('@moduleImagenologia/views/atencion/resultado').default,
             },
             {
                 path: "egreso",
