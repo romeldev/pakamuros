@@ -232,7 +232,7 @@ class AdmisionRequest extends FormRequest
                 // validar que la hora de inicio y fin no se crucen
                 if( !$this->validarHoraInicioFin($validator) ) return;
 
-                if( !$this->validaCruceProgramacionMedico($validator)) return; 
+                //if( !$this->validaCruceProgramacionMedico($validator)) return; 
 
                 // Validar precio para el producto de admision
                 $producto = CatalogoServicio::find($this->IdProductoCita);

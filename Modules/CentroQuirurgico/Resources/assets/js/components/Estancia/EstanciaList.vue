@@ -89,7 +89,7 @@ export default {
         ...mapState({
             items: (state) => state.emergencia.atencion.estancias,
             alta: (state) => state.emergencia.atencion.alta,
-            estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
+           estanciaActual: state => state.cqx.atencion.estanciaActual,
         }),
 
         estanciaAnterior() {

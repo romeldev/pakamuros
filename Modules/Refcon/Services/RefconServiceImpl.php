@@ -24,8 +24,9 @@ class RefconServiceImpl
             return [
                 'success' => $success,
                 'code' => $res['codigo'],
-                'message' => $res['mensaje'],
+                'message' => $res['mensaje'] ?? self::getMessageCode($res['codigo']),
                 'data' => $res['datos'],
+                'res' => $res,
             ];
         } catch (\Exception $e) {
             return [
@@ -44,8 +45,9 @@ class RefconServiceImpl
             return [
                 'success' => $success,
                 'code' => $res['codigo'],
-                'message' => $res['mensaje'],
+                'message' => $res['mensaje'] ?? self::getMessageCode($res['codigo']),
                 'data' => $res['datos'],
+                'res' => $res,
             ];
         } catch (\Exception $e) {
             return [
@@ -66,8 +68,9 @@ class RefconServiceImpl
             return [
                 'success' => $success,
                 'code' => $res['codigo'],
-                'message' => $res['mensaje'],
+                'message' => $res['mensaje'] ?? self::getMessageCode($res['codigo']),
                 'data' => $res['datos'],
+                'res' => $res,
             ];
         } catch (\Exception $e) {
             return [
@@ -87,8 +90,31 @@ class RefconServiceImpl
             return [
                 'success' => $success,
                 'code' => $res['codigo'],
-                'message' => $res['mensaje'],
+                'message' => $res['mensaje'] ?? self::getMessageCode($res['codigo']),
                 'data' => $res['datos'],
+                'res' => $res,
+            ];
+        } catch (\Exception $e) {
+            return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+        }
+
+    }
+
+    public function recibirReferenciaPaciente($data){
+
+        try {
+            $res = $this->refconService->recibirReferenciaPaciente($data);
+            $success = $res['codigo'] == '0000';
+            return [
+                'success' => $success,
+                'code' => $res['codigo'],
+                'message' => $res['mensaje'] ?? self::getMessageCode($res['codigo']),
+                'data' => $res['datos'],
+                'res' => $res,
             ];
         } catch (\Exception $e) {
             return [
@@ -178,6 +204,19 @@ class RefconServiceImpl
 			$consultas->push($consulta);
 		}
 		return $consultas;
+	}
+
+    private static function getMessageCode($code){
+
+		$message = [
+			'0000' => 'Operación correcta',
+            '0001' => 'No se encontró registro de la referencia',
+			'0002' => 'Verificar la fecha de fechaCita y horaCita ya que no coincide en el registro',
+			'6000' => 'Mensaje de error de registro, validación de los campos requeridos, formatos y valores',
+            '9000' => 'Error del servicio',
+		];
+		return $message[$code] ?? '['.$code.'] Código de error no especificado';
+
 	}
 
 }

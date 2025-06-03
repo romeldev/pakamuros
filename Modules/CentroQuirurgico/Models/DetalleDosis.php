@@ -4,6 +4,7 @@ namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
 use Awobaz\Compoships\Compoships;
+use App\SIGH\Models\Maestra\RecetaVia;
 use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
@@ -43,6 +44,10 @@ class DetalleDosis extends ModelBase {
     public function item()
     {
         return $this->belongsTo(CatalogoBienInsumo::class, 'IdItem', 'IdProducto');
+    }
+      public function via()
+    {
+        return $this->belongsTo(RecetaVia::class, 'IdVia', 'IdViaAdministracion')->withDefault();
     }
    
 }

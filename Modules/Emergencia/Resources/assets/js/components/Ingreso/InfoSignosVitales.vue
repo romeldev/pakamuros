@@ -1,8 +1,7 @@
 <template>
     <v-card outlined :loading="loading">
         <v-card-subtitle class="py-2">
-            <v-icon left>{{ icon }}</v-icon>
-            {{ title }}
+            <v-icon size="20">{{ icon }}</v-icon>&nbsp;{{ title }}
         </v-card-subtitle>
         <v-card-text>
             <v-row>
@@ -11,11 +10,11 @@
                     Peso: {{ form.Peso }} kg.<br>
                     Talla: {{ form.Talla }} cm.<br>
                     Pulso: {{ form.Pulso }} <br>
-                    PAB: {{ form.Pab }} cm<br>
+                    PAB: {{ form.Pab }} cm.<br>
                 </v-col>
                 <v-col cols="6">
                     PA: {{ form.Presion }}<br>
-                    SatO2: {{ form.Sato2 }} %<br>
+                    Sat O2: {{ form.Sato2 }} %<br>
                     FC: {{ form.Fc }} l.p.m<br>
                     FR: {{ form.Fr }} r.p.m<br>
                 </v-col>
