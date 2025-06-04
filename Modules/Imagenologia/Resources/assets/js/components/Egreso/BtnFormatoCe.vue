@@ -15,7 +15,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-document-outline',
-            title: 'HISTORIA',
+            title: 'Informe',
             signing: false,
         }
     },
@@ -33,7 +33,7 @@ export default {
 
     methods: {
         goReport() {
-            window.open(`/reporte/formato-ce/${this.atencion.IdAtencion}`, '_blank')
+            window.open(`/reporte/informe-procedimiento/${this.atencion.IdAtencion}`, '_blank')
         },
     }
 }

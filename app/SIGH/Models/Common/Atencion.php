@@ -74,7 +74,7 @@ use Modules\Topico\Models\MotivoTopico;
 
 class Atencion extends ModelSIGH
 {
-    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe ,ReporteInformeProcedimiento;
+    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe;
 
     protected $table = 'SIGH.dbo.Atenciones';
 

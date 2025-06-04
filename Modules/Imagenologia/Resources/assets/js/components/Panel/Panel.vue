@@ -111,6 +111,7 @@ export default {
                 { text: 'Motivo', path: 'img.atencion.motivo', icon: 'mdi-loupe' },
                 { text: 'Procedimientos', path: 'img.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { text: 'Resultado', path: 'img.atencion.resultado', icon: 'mdi-loupe' },
+                { text: 'Anatomía Patológica', path: 'img.atencion.anatomiaPatologica', icon: 'mdi-loupe' },
                 { text: 'Egreso', path: 'img.atencion.egreso', icon: 'mdi-door-open' },
             ],
         }

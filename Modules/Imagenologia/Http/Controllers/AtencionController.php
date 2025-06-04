@@ -10,12 +10,8 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
-use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
-use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
-
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
-
 use Modules\ConsultaExterna\Models\TiempoAtencion;
 use Modules\Imagenologia\Http\Resources\AtencionProcedimientoDatosAdicionalesResource;
 use Modules\Imagenologia\Http\Resources\AtencionShowResource;
@@ -107,7 +103,7 @@ class AtencionController extends Controller
     public function show(AtencionImagenologia $atencion)
     {
         $atencion->load([
-            
+
             'DiagnosticosIngresoImg',
             'DiagnosticosIngresoImg.Diagnostico',
             'DiagnosticosIngresoImg.SubClasificacionDx',

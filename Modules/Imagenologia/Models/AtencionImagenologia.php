@@ -5,10 +5,11 @@ namespace Modules\Imagenologia\Models;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Maestra\ClasificacionDx;
+use Modules\Reporte\Traits\ReporteInformeProcedimiento;
 
 class AtencionImagenologia extends Atencion {
 
-
+    use ReporteInformeProcedimiento;
     protected static function booted()
     {
         static::addGlobalScope('Imagenologia', function ($query) {

@@ -12,7 +12,7 @@ trait ReporteInformeProcedimiento
             ->withDefault(['TipoReporte' => Doc::INFORME_PROCEDIMIENTO]);
     }
 
-    public function saveReporteHistoriaCe()
+    public function saveInformeProcedimiento()
     {
         $this->deleteInformeProcedimiento();
         $this->reporteInformeProcedimiento->Original = base64_encode($this->reporteInformeProcedimientoPdf(true));
@@ -35,7 +35,7 @@ trait ReporteInformeProcedimiento
 
         $atencion = $this;
         $atencion->load([
-            
+
             'DiagnosticosIngresoImg',
             'DiagnosticosIngresoImg.Diagnostico',
             'DiagnosticosIngresoImg.SubClasificacionDx',
@@ -48,18 +48,19 @@ trait ReporteInformeProcedimiento
 
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
-            'AtencionProcedimientoDatosAdicionales',
 
             'RecetasFarm',
             'RecetasFarm.Estado',
             'RecetasFarm.PuntoCarga',
             'RecetasFarm.Detalles.Item',
+            'AtencionSolicitud',
+            'AtencionProcedimientoDatosAdicionales',
         ]);
 
         $pdf = \App::make('snappy.pdf.wrapper');
 
-        $html = view('reporte::historia-ce.index', compact('atencion'))->render();
-        $htmlHeader = view('reporte::historia-ce.header', compact('atencion'))->render();
+        $html = view('reporte::informe-procedimiento.index', compact('atencion'))->render();
+        $htmlHeader = view('reporte::informe-procedimiento.header')->render();
         // $htmlFooter = view('reporte::historia-ce.footer', compact('atencion'))->render();
 
         if(request()->format=='html') return $html;
@@ -79,7 +80,7 @@ trait ReporteInformeProcedimiento
         $pdf->loadHTML($html);
 
         if(!$output) {
-            return $pdf->inline("HISTORIA - CE.pdf");
+            return $pdf->inline("INFORME - PROCEDIMIENTO.pdf");
         }else {
             return $pdf->output();
         }

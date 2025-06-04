@@ -46,6 +46,11 @@ export default [
                 component: require('@moduleImagenologia/views/atencion/resultado').default,
             },
             {
+                path: "anatomia-patologica",
+                name: "img.atencion.anatomiaPatologica",
+                component: require('@moduleImagenologia/views/atencion/anatomiaPatologica').default,
+            },
+            {
                 path: "egreso",
                 name: "img.atencion.egreso",
                 component: require('@moduleImagenologia/views/atencion/egreso').default,

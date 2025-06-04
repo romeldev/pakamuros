@@ -13,6 +13,7 @@ use Modules\Reporte\Models\CatpreGenerator;
 
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
 use Modules\Hospitalizacion\Entities\HospSolicitud;
+use Modules\Imagenologia\Models\AtencionImagenologia;
 use Modules\Refcon\Models\Referencia;
 
 class ReporteController extends Controller
@@ -69,7 +70,7 @@ class ReporteController extends Controller
         return $referencia->reporteHojaReferenciaPdf();
     }
 
-    public function informeProcedimiento(Atencion $atencion)
+    public function informeProcedimiento(AtencionImagenologia $atencion)
     {
         return $atencion->reporteInformeProcedimientoPdf();
     }
