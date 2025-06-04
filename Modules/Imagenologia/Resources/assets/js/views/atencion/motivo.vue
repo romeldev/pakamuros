@@ -12,7 +12,8 @@
         </v-col>
 
         <v-col cols="12" sm="4">
-            <v-textarea clearable
+            <v-textarea 
+                :clearable="ateImgEditable"
                 v-model="form.DescripcionMotivo"
                 filled
                 auto-grow
@@ -23,10 +24,12 @@
                 append-icon="mdi-comment"
                 shaped
                 hide-details="auto"
+                :readonly="!ateImgEditable"
                 ></v-textarea>
             <div class="text-right mt-2">
                 <v-btn color="primary" dark small
                     :loading="saving"
+                    :disabled="!ateImgEditable"
                     @click="saveDatos()"
                     >
                     Guardar

@@ -3,10 +3,6 @@
         <v-col cols="12" sm="12">
             <Solicitudes ref="Solicitudes"
                 :IdAtencion="atencion.IdAtencion"
-                :IdPaciente="atencion.IdPaciente"
-                :IdServicio="atencion.IdServicioIngreso"
-                :IdMedico="atencion.IdMedicoIngreso"
-                :diagnosticos="diagnosticos"
                 :Atencion="atencion"
                 :Paciente="paciente"
                 :readMode="!ateImgEditable"
@@ -38,14 +34,10 @@ export default {
 
     },
 
-    mounted(){
-        //this.form.fill(this.datosAdicionales)        
-    },
-
     computed: {
         ...mapState({
             atencion: (state) => state.imagenologia.atencion.atencion,
-            diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
+            //diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
             paciente: (state) => state.imagenologia.atencion.paciente,
         }),
     },

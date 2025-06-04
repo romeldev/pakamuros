@@ -55,6 +55,9 @@ trait ReporteInformeProcedimiento
             'RecetasFarm.Detalles.Item',
             'AtencionSolicitud',
             'AtencionProcedimientoDatosAdicionales',
+
+            'SolicitudesAnato',
+            'SolicitudesAnato.DetallesBiospia'
         ]);
 
         $pdf = \App::make('snappy.pdf.wrapper');

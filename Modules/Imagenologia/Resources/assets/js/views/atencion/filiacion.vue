@@ -19,13 +19,13 @@
 
             <v-col cols="12" sm="12" md="10">
 
-                <BtnFormatoCe />
+                <!--BtnFormatoCe /-->
+                <BtnFormatoFirmar title="Informe"
+                    :item="atencion"
+                    url="informe-procedimiento"
+                    :disabled="false"
+                    @submited="submited"/>
 
-
-                <!-- <v-btn color="externa" @click="generateHojaAtencion()">
-                    <v-icon left>mdi-printer</v-icon>
-                    ATENCION
-                </v-btn> -->
 
                 <v-btn color="info" class="ml-2" @click="openFua()" v-if="atencion.IdFua">
                     <v-icon left>mdi-format-line-style</v-icon>
@@ -42,6 +42,7 @@ import FiliacionIngreso from './../../components/Filiacion/FiliacionIngreso.vue'
 import FiliacionPaciente from './../../components/Filiacion/FiliacionPaciente.vue'
 import BtnFormatoCe from '../../components/Egreso/BtnFormatoCe.vue'
 import FiliacionSolicitante from '../../components/Filiacion/FiliacionSolicitante.vue'
+import BtnFormatoFirmar from '@moduleHis/components/Common/BtnFormatoFirmar'
 
 export default {
     components: {
@@ -49,6 +50,7 @@ export default {
         FiliacionPaciente,
         BtnFormatoCe,
         FiliacionSolicitante,
+        BtnFormatoFirmar
     },
  
     computed: {
@@ -67,6 +69,10 @@ export default {
 
         openFua() {
             window.open(`/sis/fuas/${this.atencion.IdFua}/pdf`, '_blank')
+        },
+
+        submited(){
+
         }
     },
 }

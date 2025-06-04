@@ -108,10 +108,10 @@ export default {
 
             menus: [
                 { text: 'Filiación', path: 'img.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
-                { text: 'Motivo', path: 'img.atencion.motivo', icon: 'mdi-loupe' },
+                { text: 'Motivo', path: 'img.atencion.motivo', icon: 'mdi-account-file-text-outline' },
                 { text: 'Procedimientos', path: 'img.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
-                { text: 'Resultado', path: 'img.atencion.resultado', icon: 'mdi-loupe' },
-                { text: 'Anatomía Patológica', path: 'img.atencion.anatomiaPatologica', icon: 'mdi-loupe' },
+                { text: 'Resultado', path: 'img.atencion.resultado', icon: 'mdi-file-document-outline' },
+                { text: 'Anatomía Patológica', path: 'img.atencion.anatomiaPatologica', icon: 'mdi-microscope' },
                 { text: 'Egreso', path: 'img.atencion.egreso', icon: 'mdi-door-open' },
             ],
         }

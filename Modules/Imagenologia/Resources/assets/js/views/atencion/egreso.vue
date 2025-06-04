@@ -47,15 +47,6 @@
                 :EsAutor="_esAutor"
             />
 
-            <BtnHistoriaCe
-                class="mt-3"
-                v-show="_tieneEgreso"
-                :IdCuenta="atencion.IdCuenta"
-                :IdAtencion="atencion.IdAtencion"
-                :HistoriaCe="historiaCe"
-                ref="BtnHistoriaCe"
-                :EsAutor="_esAutor"
-            />
         </v-col>
     </v-row>
 </template>
@@ -64,18 +55,14 @@
 import { mapState } from 'vuex'
 
 import DestinoAtencion from '../../components/Egreso/Destino.vue'
-//import Interconsultas from '@moduleCommon/components/Interconsulta2/Index.vue'
 import BtnContrareferencia from '../../components/Egreso/BtnContrareferencia.vue'
 import BtnFua from '../../components/Egreso/BtnFua.vue'
-import BtnHistoriaCe from '../../components/Egreso/BtnHistoriaCe.vue'
 
 export default {
     components: {
         DestinoAtencion,
-        //Interconsultas,
         BtnContrareferencia,
         BtnFua,
-        BtnHistoriaCe,
     },
 
     data() {
@@ -89,12 +76,10 @@ export default {
             servicios: (state) => state.repo.maestras.servicios,
             atencion: (state) => state.imagenologia.atencion.atencion,
             diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
-            //interconsultas: (state) => state.imagenologia.atencion.interconsultas,
             contrareferencia: (state) => state.imagenologia.atencion.contrareferencia,
             referencia: (state) => state.imagenologia.atencion.referencia || {},
             fua: (state) => state.imagenologia.atencion.fua,
             egreso: (state) => state.imagenologia.atencion.atencion.Egreso,
-            historiaCe: (state) => state.imagenologia.atencion.historiaCe,
         }),
 
         _esSis() {

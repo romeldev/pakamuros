@@ -5,6 +5,7 @@ namespace Modules\Imagenologia\Models;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Maestra\ClasificacionDx;
+use Modules\Firma\Models\Doc;
 use Modules\Reporte\Traits\ReporteInformeProcedimiento;
 
 class AtencionImagenologia extends Atencion {
@@ -38,6 +39,14 @@ class AtencionImagenologia extends Atencion {
     {
         return $this->hasOne(AtencionProcedimientosDatosAdicionales::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
+
+    public function docInformeProcedimiento()
+    {
+        return $this->hasOne(Doc::class, 'IdReporte', 'IdAtencion')
+            ->where('TipoReporte', Doc::INFORME_PROCEDIMIENTO)
+            ->withDefault(['TipoReporte' => Doc::INFORME_PROCEDIMIENTO]);
+    }
+
 
     public function saveProcedimientosDatosAdicionales($request){
         $this->AtencionProcedimientoDatosAdicionales->fill($request->only([

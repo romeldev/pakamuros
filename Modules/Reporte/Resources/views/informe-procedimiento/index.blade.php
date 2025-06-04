@@ -49,7 +49,7 @@
 
     {{-- TITULO --}}
     <div class="text-center">
-        <div style="font-size: 22px;" class="text-bold">INFROME DE PROCEDIMIENTO DE XXXXXXXXXXX</div>
+        <div style="font-size: 22px; padding-bottom: 5px" class="text-bold">INFROME DE PROCEDIMIENTO DE XXXXXXXXXXX</div>
     </div>
 
     <ol class="list list-bold-marker">
@@ -70,8 +70,16 @@
                                     <td>{{ $paciente->FechaNacimiento->format('d/m/Y') }}</td>
                                 </tr>
                                 <tr>
-                                    <td class="text-bold">Financ:</td>
-                                    <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
+                                    <td class="text-bold">Ubigeo:</td>
+                                    <td>{{ $paciente->UbigeoDomicilio }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">Domicilio:</td>
+                                    <td>{{ $paciente->DireccionDomicilio }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold">C.Poblado</td>
+                                    <td>{{ $paciente->CentroPobladoDomicilio->Nombre }}</td>
                                 </tr>
                                 
                             </table>
@@ -99,9 +107,20 @@
                                     </td>
                                 </tr>
                                 <tr>
+                                    <td class="text-bold">Financ:</td>
+                                    <td>
+                                        {{ $atencion->FuenteFinanciamiento->Descripcion }}
+                                        <span style="padding-left: 60px">
+                                            <b>Celular:</b>
+                                            {{ $paciente->Telefono }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
                                     <td class="text-bold">Afiliación:</td>
                                     <td>{{ $filiacion->CodigoAsegurado }}</td>
                                 </tr>
+                                
 
                             </table>
                         </td>
@@ -152,8 +171,8 @@
                                 <td>{{ $atencionSolicitante->ServicioIngreso->Nombre }}</td>
                             </tr>
                             <tr>
-                                <td class="text-bold">Colegiatura: {{ $atencionSolicitante->MedicoIngreso->Colegiatura }}</td>
-                                <td>RNE: {{ $atencionSolicitante->MedicoIngreso->rne }}</td>
+                                <td><strong>Colegiatura:</strong> {{ $atencionSolicitante->MedicoIngreso->Colegiatura }}</td>
+                                <td><strong>RNE:</strong> {{ $atencionSolicitante->MedicoIngreso->rne }}</td>
                                 
                             </tr>
                         </table>
@@ -181,9 +200,8 @@
                                 <td>{{ $atencion->ServicioIngreso->Nombre }}</td>
                             </tr>
                             <tr>
-                                <td class="text-bold">Colegiatura: {{ $atencion->MedicoIngreso->Colegiatura }}</td>
-                                <td>RNE: {{ $atencion->MedicoIngreso->rne }}</td>
-                                
+                                <td><strong>Colegiatura:</strong> {{ $atencion->MedicoIngreso->Colegiatura }}</td>
+                                <td><strong>RNE:</strong> {{ $atencion->MedicoIngreso->rne }}</td>  
                             </tr>
                         </table>
                     </td>
@@ -207,7 +225,7 @@
                 </li>
                 <li>
                     <div class="text-bold">Descripción</div>
-                    <div>{{ $datosAdicionales->DescripcionMotivo }}</div>
+                    <div>{!! nl2br(e( $datosAdicionales->DescripcionMotivo)) !!}</div>
                 </li>
             </ol>
         </li>
@@ -236,7 +254,7 @@
 
                 <li>
                     <div class="text-bold">Descripción del procedimiento</div>
-                    <div>{{ $datosAdicionales->DescripcionProcedimiento }}</div>
+                    <div>{!! nl2br(e( $datosAdicionales->DescripcionProcedimiento)) !!}</div>
                 </li>
             </ol>
         </li>
@@ -257,17 +275,36 @@
                 </li>
                 <li>
                     <div class="text-bold">Descripción</div>
-                    <div>{{ $datosAdicionales->DescripcionResultado }}</div>
+                    <div>{!! nl2br(e( $datosAdicionales->DescripcionResultado)) !!}</div>
                 </li>
             </ol>
         </li>
 
+        {{-- ANATOMIA PATOLOGICA --}}
+        <li style="margin-top: 12px;">
+            <div class="text-bold">ANATOMÍA PATOLÓGICA</div>
+            @foreach ($atencion->SolicitudesAnato as $item)
+                <ol class="list list-bold-marker">
+                    <li>
+                        <div class="text-bold">{{ $item->SolicitudAnato->Descripcion }}</div>
+                        <div class="text-bold">Datos de muestra</div>
+                        <div>
+                            {!! nl2br(e($item->DetallesBiospia->DatosMuestra)) !!}
+                        </div>
+                    </li>
+                </ol>
+
+            @endforeach
+        </li>
+
 
     {{-- RECOMENDACIONES --}}
-    <div style="margin-top: 12px;">
-        <strong>RECOMENDACIONES: </strong>
-        <span></span>
-    </div>
+    <li style="margin-top: 12px;">
+        <div style="margin-top: 12px;">
+            <strong>RECOMENDACIONES: </strong>
+            <div>{!! nl2br(e( $datosAdicionales->Recomendaciones)) !!}</div>
+        </div>
+    </li>
 
 </body>
 

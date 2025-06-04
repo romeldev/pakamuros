@@ -13,6 +13,7 @@ use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\TriajeCeResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
+use Modules\His\Http\Resources\DocResource;
 
 class AtencionShowResource extends JsonResource
 {
@@ -123,6 +124,7 @@ class AtencionShowResource extends JsonResource
 
             'AtencionSolicitud' => new AtencionSolicitudResource($this->AtencionSolicitud),
             'DatosAdicionales' => new AtencionProcedimientoDatosAdicionalesResource($this->AtencionProcedimientoDatosAdicionales),
+            'Doc' => new DocResource($this->docInformeProcedimiento)
         ];
     }
 
