@@ -134,7 +134,7 @@ class ReporteController extends Controller
             $view = view('emergencia::reports.ingresos', ['triajes' => $triajes]);
             // return $view;
 
-            return Excel::download(new TriajeExport($view), 'triajes.xlsx');
+            return Excel::download(new TriajeExport($view), 'Triajes_Emergencia.xlsx');
 
         }else {
             return ReporteTriajeResource::collection($triajes);

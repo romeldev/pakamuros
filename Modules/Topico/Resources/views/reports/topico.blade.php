@@ -212,7 +212,7 @@
             </td>
         </tr>
         <tr>
-            <td colspan="4" style="vertical-align: middle; border: 1px solid black;">
+            <td colspan="4" height="20px" style="vertical-align: middle; border: 1px solid black;">
                 @if ($atencion->MedicoEgreso->Empleado && $atencion->MedicoEgreso->Empleado->tipoEmpleado)
                     &nbsp;<b>ESPECIALIDAD:</b>
                     &nbsp;{{  strtoupper($atencion->MedicoEgreso->Empleado->tipoEmpleado->Descripcion ?? null)}}

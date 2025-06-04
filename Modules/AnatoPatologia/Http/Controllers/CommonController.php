@@ -83,23 +83,6 @@ class CommonController extends Controller
         if (!$idAtencion) {
             return response()->json(['error' => 'IdAtencion es requerido'], 400);
         }
-        // // Obtener las recetas de la atención específica con IdPuntoCarga = 3
-        // $recetas = RecetaServ::where('IdAtencion', $idAtencion)
-        //     ->where('IdPuntoCarga', 3)
-        //     ->with(['detalles.item']) // Cargar detalles y productos asociados
-        //     ->get();
-
-        // // Formatear los detalles de las recetas para obtener los productos
-        // $data['solicitudCE'] = $recetas->flatMap(function ($receta) {
-        //     return $receta->detalles->map(function ($detalle) {
-        //         return [
-        //             'IdProducto' => $detalle->item->IdProducto, // Id del producto
-        //             'Nombre' => $detalle->item->Nombre, // Nombre del producto
-        //         ];
-        //     });
-        // });
-        // Obtener los diagnósticos de la atención usando el scope DisplaySelect
-        // $data['diagnosticosList'] = AtencionDiagnostico::DisplaySelect($idAtencion);
         $data['diagnosticosList'] = $this->getDiagnosticosList($idAtencion);
         $data['solicitudCE'] = FactCatalogoServiciosPtos::DisplaySelect();
 

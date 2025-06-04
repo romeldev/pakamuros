@@ -71,7 +71,7 @@ export default {
     props: {
         IdAtencion: { type: Number },
         IdCuenta: { type: Number },
-        HistoriaCe: { type: Object, default: {} },
+        ReporteTopico: { type: Object, default: {} },
         EsAutor: { type: Boolean, default: false },
     },
 
@@ -85,11 +85,11 @@ export default {
 
     computed: {
         _hasIdDoc() {
-            return !!this.HistoriaCe.IdDoc
+            return !!this.ReporteTopico.IdDoc
         },
 
         _isSigned() {
-            return this.HistoriaCe.IsSigned===true
+            return this.ReporteTopico.IsSigned===true
         }
     },
     
@@ -129,9 +129,9 @@ export default {
 
         handleSignatureOk({docs}) {
             this.signing = false
-            const data = JSON.parse(JSON.stringify(this.HistoriaCe))
+            const data = JSON.parse(JSON.stringify(this.ReporteTopico))
             data.IsSigned = true
-            this.$store.commit('topico/atencion/SET_HISTORIA_CE', data)
+            this.$store.commit('topico/atencion/SET_INFORME_TOPICO', data)
             this.$refs.FirmaDigital.close()
         },
     }

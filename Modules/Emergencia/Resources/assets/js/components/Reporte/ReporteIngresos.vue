@@ -1,100 +1,108 @@
 <template>
-    <v-card>
-        <v-card-title>
-            {{ title }}
-
-            <v-btn icon color="primary" @click="getData()" :loading="loading" class="ml-3">
-                <v-icon>mdi-magnify</v-icon>
-            </v-btn>
-
-            <v-spacer></v-spacer>
-
-            <v-btn
-                small text
-                @click="$router.go(-1)"
-            >
-                Volver
-            </v-btn>
-
-            <v-btn color="green"
-                small text
-                @click="onGenerate()"
-            >
-                <v-icon left>mdi-file-excel</v-icon>
-                Generar
-            </v-btn>
-        </v-card-title>
+    <v-card class="elevation-0">
+        <v-card-subtitle>
+            <fieldset>
+                <legend>
+                    <v-row dense>
+                        <v-col cols="auto">
+                            <v-chip small label outlined>
+                                <v-icon left small>{{ icon }}</v-icon>
+                                    {{ title }}
+                            </v-chip>
+                        </v-col>
+                        <v-spacer></v-spacer>
+                            <v-col cols="auto" class="d-flex flex-column flex-sm-row">
+                                <v-spacer></v-spacer>
+                                <v-btn :block="$vuetify.breakpoint.smAndDown" dark color="#107D42" small @click="onGenerate()">
+                                    <v-icon left> mdi-microsoft-excel </v-icon>Exportar
+                                </v-btn>
+                            </v-col>
+                    </v-row>
+                </legend>
+                <v-row dense>
+                    <v-col cols="12" sm="5" md="4" lg="3">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Buscar"
+                            hide-details clearable
+                            v-model="form.desdeFecha"
+                            @keyup.enter="getData()"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="5" md="4" lg="3">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Buscar"
+                            hide-details clearable
+                            v-model="form.hastaFecha"
+                            @keyup.enter="getData()"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="2" sm="2" md="2">
+                        <v-btn fab small color="primary" @click="getData()" :loading="loading">
+                            <v-icon>mdi-magnify</v-icon>
+                        </v-btn>
+                    </v-col>
+                </v-row>
+            </fieldset>
+        </v-card-subtitle>
         <v-card-text>
-
             <v-row>
-                <v-col cols="12" sm="6">
-                    <v-text-field dense outlined
-                        type="datetime-local"
-                        label="Buscar"
-                        single-line
-                        hide-details
-                        v-model="form.desdeFecha"
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-text-field dense outlined
-                        type="datetime-local"
-                        label="Buscar"
-                        single-line
-                        hide-details
-                        v-model="form.hastaFecha"
-                         @keyup.enter="getData()"
-                    ></v-text-field>
+                <v-col cols="12">
+                    <v-data-table
+                        :headers="headers"
+                        :items="items"
+                        pagination.sync="pagination"
+                        :loading="loading"
+                        disable-sort
+                        class="elevation-2 rounded"
+                    >
+
+                        <template v-slot:[`item.index`]="{ index }" >
+                            {{ index + 1 }}
+                        </template>
+
+                        <template v-slot:[`item.FechaCreacion`]="{ item }" >
+                            {{ item.FechaCreacion | moment('YYYY/MM/DD HH:mm') }}
+                        </template>
+
+                        <template v-slot:[`item.TipoAtencion`]="{ item }" >
+                            {{ item.TipoAtencion | capitalize }}
+                        </template>
+
+                        <template v-slot:[`item.Servicio`]="{ item }" >
+                            {{ item.Servicio | capitalize }}
+                        </template>
+
+                        <template v-slot:[`item.Paciente`]="{ item }" >
+                            {{ item.Paciente | capitalize }}
+                        </template>
+
+                        <template v-slot:[`item.Medico`]="{ item }" >
+                            {{ item.Medico | capitalize }}
+                        </template>
+
+                        <template v-slot:[`item.Tecnico`]="{ item }" >
+                            {{ item.Tecnico | capitalize }}
+                        </template>
+                    
+                        <template v-slot:[`item.Diagnosticos`]="{ item }">
+                            <!-- <div style="display: flex; flex-wrap: wrap; gap: 4px;"> -->
+                                <div v-for="(diagnostico, key) in item.Diagnosticos" 
+                                :key="key" style="display: flex; align-items: center; margin-bottom: 4px;">
+                                    <v-chip x-small dark color="success" class="mr-1">
+                                        {{ diagnostico.CodigoDiagnostico }}
+                                    </v-chip>
+                                    <span>{{ diagnostico.Diagnostico }}</span>
+                                </div>
+                            <!-- </div> -->
+                        </template>
+
+                    </v-data-table>
                 </v-col>
             </v-row>
 
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                pagination.sync="pagination"
-                :loading="loading"
-            >
-
-                <template v-slot:[`item.index`]="{ index }" >
-                    {{ index + 1 }}
-                </template>
-
-                <template v-slot:[`item.FechaCreacion`]="{ item }" >
-                    {{ item.FechaCreacion | moment('YYYY/MM/DD HH:mm') }}
-                </template>
-
-                <template v-slot:[`item.TipoAtencion`]="{ item }" >
-                    {{ item.TipoAtencion | capitalize }}
-                </template>
-
-                <template v-slot:[`item.Servicio`]="{ item }" >
-                    {{ item.Servicio | capitalize }}
-                </template>
-
-                <template v-slot:[`item.Paciente`]="{ item }" >
-                    {{ item.Paciente | capitalize }}
-                </template>
-
-                <template v-slot:[`item.Medico`]="{ item }" >
-                    {{ item.Medico | capitalize }}
-                </template>
-
-                <template v-slot:[`item.Tecnico`]="{ item }" >
-                    {{ item.Tecnico | capitalize }}
-                </template>
-             
-                <template v-slot:[`item.Diagnosticos`]="{ item }" >
-                    <ul style="margin-bottom: 0px;">
-                        <li
-                            v-for="(diagnostico, key) in item.Diagnosticos"
-                            :key="key"
-                            v-html="`${diagnostico.CodigoDiagnostico} - ${diagnostico.Diagnostico}`"
-                        ></li>
-                    </ul>
-                </template>
-
-            </v-data-table>
+            
         </v-card-text>
     </v-card>
 </template>
@@ -103,24 +111,25 @@
 export default {
     data() {
         return {
-            title: 'INGRESOS DE EMERGENCIA',
+            icon: 'mdi-stethoscope',
+            title: 'INGRESOS DE TRIAJES EMERGENCIA',
             loading: false,
 
             headers: [
-                { value: 'index', text: 'N°' },
-                { value: 'FechaCreacion', text: 'Fecha' },
-                { value: 'TipoAtencion', text: 'Tipo Atención' },
-                { value: 'Servicio', text: 'Servicio' },
-                { value: 'Historia', text: 'N° Historia Clínica' },
+                // { value: 'index', text: 'N°' },
+                { value: 'Historia', text: 'N° Historia Clínica', align: 'center' },
                 { value: 'Paciente', text: 'Paciente' },
+                { value: 'FechaCreacion', text: 'Fecha Ingreso', align: 'center' },
+                { value: 'TipoAtencion', text: 'Tipo Atención', align: 'center' },
+                { value: 'Servicio', text: 'Consultorio' },
                 { value: 'Diagnosticos', text: 'Diagnósticos' },
-                { value: 'Medico', text: 'Médico' },
-                { value: 'Tecnico', text: 'Técnico' },
-                { value: 'Filiacion', text: 'SIS' },
+                { value: 'Medico', text: 'Médico Ingreso' },
+                // { value: 'Tecnico', text: 'Técnico' },
+                // { value: 'Filiacion', text: 'SIS' },
             ],
 
             form: new Form({
-                desdeFecha: this.$moment().startOf('day').add(8, 'hours').format('YYYY-MM-DDTHH:mm'),
+                desdeFecha: this.$moment().startOf('month').add(8, 'hours').format('YYYY-MM-DDTHH:mm'),
                 hastaFecha: this.$moment().startOf('day').add(20, 'hours').format('YYYY-MM-DDTHH:mm'),
                 // hastaFecha: this.$moment('05-12-2022 1:29 PM', 'DD-MM-YYYY hh:mm A').format('YYYY-MM-DDTHH:mm'),
             }),

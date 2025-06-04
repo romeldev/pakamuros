@@ -360,18 +360,27 @@ class SolicitudesController extends Controller
     }
     public function buscarPorCodigo(Request $request)
     {
-        // Obtén el código de barras desde la solicitud
         $codigo = $request->query('codigo');
+        $correlativo = $request->query('correlativo');
 
-        \Log::info('Código recibido:', ['codigo' => $codigo]); // Para depuración
+        \Log::info('Parámetros recibidos:', [
+            'codigo' => $codigo,
+            'correlativo' => $correlativo
+        ]);
 
-        if (empty($codigo)) {
-            return response()->json(['error' => 'El código no puede estar vacío'], 400);
+        if (empty($codigo) && empty($correlativo)) {
+            return response()->json(['error' => 'Debe proporcionar un código o correlativo'], 400);
         }
 
-        $solicitud = DB::table('sigh.dbo.AnatoSolicitudes')
-            ->where('CodigoMuestra', $codigo)
-            ->first();
+        $query = DB::table('sigh.dbo.AnatoSolicitudes');
+
+        if ($codigo) {
+            $query->where('CodigoMuestra', $codigo);
+        } elseif ($correlativo) {
+            $query->where('Correlativo', $correlativo);
+        }
+
+        $solicitud = $query->first();
 
         if ($solicitud) {
             return response()->json($solicitud);

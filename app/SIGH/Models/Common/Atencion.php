@@ -68,12 +68,13 @@ use Modules\AnatoPatologia\Models\Solicitudes;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\EscalaAtencion;
 use Modules\Refcon\Models\Referencia;
+use Modules\Reporte\Traits\ReporteTopico;
 // use Modules\Topico\Models\DiagnosticoTopico;
 use Modules\Topico\Models\MotivoTopico;
 
 class Atencion extends ModelSIGH
 {
-    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe;
+    use \Awobaz\Compoships\Compoships, ReporteHistoriaCe, ReporteTopico;
 
     protected $table = 'SIGH.dbo.Atenciones';
 
@@ -1267,12 +1268,13 @@ class Atencion extends ModelSIGH
 
         // Verificar si el servicio de egreso es "TopicoAmbulatorio"
         //  sino, sería consulta externa y guarda "$this->saveReporteHistoriaCe();"
-        if ($this->servicioEgreso->TopicoAmbulatorio === true) {
+        if ($this->servicioEgreso->TopicoAmbulatorio == true) {
             $this->saveReporteTopico();
         } else {
             // Generar reporte de historia clinica de consulta externa
             $this->saveReporteHistoriaCe();
         }
+        // $this->saveReporteHistoriaCe();
 
     }
 

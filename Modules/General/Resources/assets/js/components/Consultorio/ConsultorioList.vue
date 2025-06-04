@@ -38,7 +38,7 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="10" sm="4" md="4">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
                         type="search" clearable
                         label="Código"
@@ -47,9 +47,9 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="10" sm="4" md="4">
+                <v-col cols="auto">
                     <v-switch dense inset
-                        class="mt-1"
+                        class="mt-1 ml-1 mr-5"
                         true-value="1"
                         false-value="0"
                         label="ACTIVO"

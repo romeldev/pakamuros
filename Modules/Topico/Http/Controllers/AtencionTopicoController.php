@@ -25,24 +25,14 @@ use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
-use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
-use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
 use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
-use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionHisResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
-
+use Modules\Topico\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionesLabResource;
-use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
-use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
-
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Models\TiempoAtencion;
-use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
 use Modules\Topico\Http\Requests\MotivoTopicoRequest;
 use Modules\Topico\Http\Resources\MotivoTopicoResource;
-use Modules\Topico\Models\MotivoTopico;
 
 class AtencionTopicoController extends Controller
 {
@@ -130,17 +120,6 @@ class AtencionTopicoController extends Controller
     public function show(Atencion $atencion)
     {
         $atencion->load([
-            'Estancias',
-            'Estancias.Servicio',
-            'Estancias.Diagnostico',
-            'Estancias.MedicoRecibe.Empleado',
-            'Estancias.MedicoEnvia.Empleado',
-            'Estancias.Cama',
-            'Estancias.Cama.ServicioPropietario',
-            'Estancias.Cama.ServicioUbicacionActual',
-            'Estancias.Cama.TipoCama',
-            'Estancias.Cama.EstadoCama',
-
             'AtencionDiagnosticos',
             'AtencionDiagnosticos.Diagnostico',
             'AtencionDiagnosticos.SubClasificacionDx',
@@ -156,24 +135,9 @@ class AtencionTopicoController extends Controller
             'RecetasServ.PuntoCarga',
             'RecetasServ.Detalles.Item',
 
-            'SolicitudesProcedimientos.Producto',
-            'SolicitudesProcedimientos.Diagnostico',
-
-            'AtencionInterconsultas.EspecialidadSolicitada',
-            'AtencionInterconsultas.MotivoInterconsulta',
-            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
-
-            'OrdenesTerapias.Terapia',
-            'OrdenesTerapias.Procedimientos',
-
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
-            'odontoEvaluaciones',
         ]);
-
-        // if(request()->ria) {
-        //     TiempoAtencion::registraInicio(TiempoAtencion::TIPO_RECURSO_ATENCION, $atencion->IdAtencion, auth()->id());
-        // }
 
         return new AtencionShowResource($atencion);
     }
@@ -195,8 +159,7 @@ class AtencionTopicoController extends Controller
 
     public function getConsulta(Atencion $atencion)
     {
-        $motivo = $atencion->topicoMotivo; // Asume que tienes esta relación definida
-        return new MotivoTopicoResource($motivo);
+        return new MotivoTopicoResource($atencion);
     }
 
     public function hojaAtencion(Atencion $atencion)

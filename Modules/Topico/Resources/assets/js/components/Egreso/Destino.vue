@@ -63,7 +63,7 @@
                             type="date" :clearable="!readonly"
                             label="Próxima Cita"
                             v-model="form.ProximaCita"
-                            hide-details="auto"
+                            hide-details="auto" :min="minDate"
                             :error="form.errors.has('ProximaCita')"
                             :error-messages="form.errors.get('ProximaCita')"
                             :readonly="readonly"
@@ -218,6 +218,7 @@ export default {
 
             autoloadEstabOnlyOnce: true,
             synchronizingFua: false,
+            minDate: new Date().toISOString().substr(0, 10),
         }
     },
 
@@ -286,7 +287,7 @@ export default {
         },
         generateHojaAtencion() {
             // window.open(`/topico/atenciones/${this.atencion.IdAtencion}/hoja-atencion`, '_blank')
-            window.open(`/topico/reportes/${this.atencion.IdAtencion}/formato`, '_blank')
+            window.open(`/topico/reportes/${this.Atencion.IdAtencion}/formato`, '_blank')
         },
 
         async onSave() {
@@ -314,7 +315,7 @@ export default {
                 this.$store.commit('topico/atencion/SET_EGRESO', data.data)
                 this.$toast('info', 'Egreso Revertido!')
 
-                this.$store.commit('topico/atencion/SET_HISTORIA_CE', {})
+                this.$store.commit('topico/atencion/SET_INFORME_TOPICO', {})
 
                 this.$emit('submited', {action: 'delete' })
             } catch (error) {

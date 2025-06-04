@@ -57,10 +57,23 @@
                         @change="getData()"></v-text-field>
                 </v-col>
 
-
-                <v-col cols="6" sm="6" md="2">
+                <v-col cols="4" sm="3" md="3" lg="2">
+                    <v-text-field dense outlined hide-details clearable
+                        v-model="correlativo"
+                        label="Correlativo"
+                        @keyup.enter="buscarSolicitud"
+                    ></v-text-field><!-- style="display: none;" -->
+                </v-col>
+                <v-col cols="8" sm="5" md="3">
+                    <v-text-field dense outlined hide-details clearable
+                        ref="barcodeInput" v-model="codigoBarras"
+                        label="Código de barras"
+                        @keyup.enter="buscarSolicitud"
+                    ></v-text-field><!-- style="display: none;" -->
+                </v-col>
+                <v-col cols="auto">
                     <v-checkbox dense
-                        class="custom-checkbox"
+                        class="custom-checkbox mr-1"
                         true-value="1"
                         false-value="0"
                         label="Solo SIN ALTA"
@@ -71,18 +84,11 @@
                         @change="getData()"
                     ></v-checkbox>
                 </v-col>
-                <v-col cols="2" sm="1" md="1">
+                <v-col cols="auto">
                     <v-btn class="primary right" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
                 </v-col>
                 <v-spacer></v-spacer>
-                <v-col cols="4" sm="5" md="3">
-                    <v-text-field dense outlined hide-details
-                        ref="barcodeInput" clearable
-                        v-model="codigoBarras"
-                        label="Código de barras"
-                        @keyup.enter="buscarSolicitud"
-                    ></v-text-field><!-- style="display: none;" -->
-                </v-col>
+                
                 <!-- <v-col>
                 <v-img
                     src="/img/BARRAS.png"
@@ -156,6 +162,7 @@ export default {
             pageCount: 0,
             itemsPerPage: 10,
             codigoBarras: null,
+            correlativo: null,
             apiResource: '/anatopatologia/atenciones',
 
             form: new Form({
@@ -278,39 +285,46 @@ export default {
         },
 
         async buscarSolicitud() {
-            if (this.codigoBarras) {
-                try {
-                    // Realiza una solicitud al backend para buscar la solicitud por CodigoMuestra
-                    const response = await axios.get(`/anatopatologia/solicitudes/buscar`, {
-                        params: {
-                            codigo: this.codigoBarras, // Envía el código escaneado como parámetro
-                        },
-                    });
-
-                    const solicitud = response.data;
-
-                    if (solicitud) {
-                        // Redirige a la vista de detalle de la solicitud
-                        this.$router.push({
-                            name: 'anatopatologia.atencion.solicitudes',
-                            params: {
-                                id: solicitud.IdAtencion, // IdAtencion relacionado
-                                solicitude: solicitud.IdSolicitud, // IdSolicitud
-                            },
-                            query: {
-                                IdSolicitud: solicitud.IdSolicitud // Agregar ID de solicitud en query param
-                            }
-                        });
-                    } else {
-                        this.$toast('error', 'No se encontró la solicitud');
-                    }
-                } catch (error) {
-                    console.error('Error al buscar la solicitud:', error);
-                    this.$toast('error', 'Error al buscar la solicitud');
-                } finally {
-                    // Limpia el campo para la próxima lectura
-                    this.codigoBarras = '';
+            try {
+                let params = {};
+                
+                // Verifica qué campo tiene valor (prioriza código de barras si ambos están llenos)
+                if (this.codigoBarras) {
+                    params.codigo = this.codigoBarras;
+                } else if (this.correlativo) {
+                    params.correlativo = this.correlativo;
+                } else {
+                    this.$toast('error', 'Ingrese un código de barras o correlativo');
+                    return;
                 }
+
+                // Realiza la solicitud al backend
+                const response = await axios.get(`/anatopatologia/solicitudes/buscar`, { params });
+
+                const solicitud = response.data;
+
+                if (solicitud) {
+                    // Redirige a la vista de detalle
+                    this.$router.push({
+                        name: 'anatopatologia.atencion.solicitudes',
+                        params: {
+                            id: solicitud.IdAtencion,
+                            solicitude: solicitud.IdSolicitud,
+                        },
+                        query: {
+                            IdSolicitud: solicitud.IdSolicitud
+                        }
+                    });
+                } else {
+                    this.$toast('error', 'No se encontró la solicitud');
+                }
+            } catch (error) {
+                console.error('Error al buscar la solicitud:', error);
+                this.$toast('error', 'Error al buscar la solicitud');
+            } finally {
+                // Limpia los campos después de la búsqueda
+                this.codigoBarras = '';
+                this.correlativo = '';
             }
         },
     }

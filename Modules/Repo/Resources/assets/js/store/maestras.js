@@ -143,6 +143,7 @@ export default {
             state.funcionesBiologicas = data.funcionesBiologicas
 
             state.tiposEdad = data.tiposEdad
+            state.labList = data.labList
 
             state.loadedData = true
         },

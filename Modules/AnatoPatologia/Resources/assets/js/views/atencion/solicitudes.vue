@@ -2,25 +2,94 @@
 
     <v-card flat>
         <div class="text-center">
-            <v-btn-toggle
-                borderless
-                v-model="tab"
-            >
-                <v-btn value="solicitudes" :color="tab === 'solicitudes' ? 'primary' : ''" :style="{ color: tab === 'solicitudes' ? 'white' : 'black' }">
-                    <v-icon :style="{ color: tab === 'solicitudes' ? 'white' : 'black' }">mdi-file-document-arrow-right</v-icon>
-                    <span class="hidden-xs-only">SOLICITUDES</span>
-                </v-btn>
-                <v-btn value="procesamientos" :color="tab === 'procesamientos' ? 'warning' : ''" :style="{ color: tab === 'procesamientos' ? 'white' : 'black' }">
-                    <v-icon :style="{ color: tab === 'procesamientos' ? 'white' : 'black' }">mdi-tools</v-icon>
-                    <span class="hidden-xs-only">PROCESAMIENTOS</span>
-                </v-btn>
-                <v-btn value="resultados" :color="tab === 'resultados' ? 'success' : ''" :style="{ color: tab === 'resultados' ? 'white' : 'black' }">
-                    <v-icon :style="{ color: tab === 'resultados' ? 'white' : 'black' }">mdi-file-sign</v-icon>
-                    <span class="hidden-xs-only">RESULTADOS</span>
-                </v-btn>
+            <v-btn-toggle borderless v-model="tab">
+                <!-- Botón Solicitudes -->
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn value="solicitudes" v-bind="attrs" v-on="on" :color="tab === 'solicitudes' ? 'primary' : ''">
+                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'solicitudes'" :color="tab === 'solicitudes' ? 'white' : 'black'">
+                                mdi-file-document-arrow-right
+                            </v-icon>
+                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'solicitudes'">
+                                SOLICITUDES
+                            </span>
+                        </v-btn>
+                    </template>
+                    <span v-if="tab !== 'solicitudes' || $vuetify.breakpoint.xsOnly">
+                        SOLICITUDES
+                    </span>
+                </v-tooltip>
 
+                <!-- Botón Procesamientos -->
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn value="procesamientos" v-bind="attrs" v-on="on" :color="tab === 'procesamientos' ? 'warning' : ''">
+                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'procesamientos'" :color="tab === 'procesamientos' ? 'white' : 'black'">
+                                mdi-content-cut
+                            </v-icon>
+                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'procesamientos'">
+                                PROCESAMIENTOS
+                            </span>
+                        </v-btn>
+                    </template>
+                    <span v-if="tab !== 'procesamientos' || $vuetify.breakpoint.xsOnly">
+                        PROCESAMIENTOS
+                    </span>
+                </v-tooltip>
+
+                <!-- Botón Resultados -->
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn value="resultados" v-bind="attrs" v-on="on" :color="tab === 'resultados' ? 'success' : ''">
+                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'resultados'" :color="tab === 'resultados' ? 'white' : 'black'">
+                                mdi-file-sign
+                            </v-icon>
+                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'resultados'">
+                                RESULTADOS
+                            </span>
+                        </v-btn>
+                    </template>
+                    <span v-if="tab !== 'resultados' || $vuetify.breakpoint.xsOnly">
+                        RESULTADOS
+                    </span>
+                </v-tooltip>
+
+                <template v-if="atencion.ServicioEsAP == 1">
+                <!-- Botón Procedimientos -->
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn value="procedimientos" v-bind="attrs" v-on="on" :color="tab === 'procedimientos' ? 'indigo' : ''">
+                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'procedimientos'" :color="tab === 'procedimientos' ? 'white' : 'black'">
+                                mdi-tools
+                            </v-icon>
+                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'procedimientos'">
+                                PROCEDIMIENTOS
+                            </span>
+                        </v-btn>
+                    </template>
+                    <span v-if="tab !== 'procedimientos' || $vuetify.breakpoint.xsOnly">
+                        PROCEDIMIENTOS
+                    </span>
+                </v-tooltip>
+
+                <!-- Botón Egreso -->
+                <v-tooltip bottom>
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-btn value="egreso" v-bind="attrs" v-on="on" :color="tab === 'egreso' ? 'red' : ''">
+                            <v-icon :left="!$vuetify.breakpoint.xsOnly && tab === 'egreso'" :color="tab === 'egreso' ? 'white' : 'black'">
+                                mdi-door-open
+                            </v-icon>
+                            <span class="white--text" v-if="!$vuetify.breakpoint.xsOnly && tab === 'egreso'">
+                                EGRESO
+                            </span>
+                        </v-btn>
+                    </template>
+                    <span v-if="tab !== 'egreso' || $vuetify.breakpoint.xsOnly">
+                        EGRESO
+                    </span>
+                </v-tooltip>
+                </template>
             </v-btn-toggle>
-
         </div>
         <div class="mt-3">
             <Solicitudes v-show="tab === 'solicitudes'"
@@ -36,6 +105,16 @@
                 :IdAtencion="atencion.IdAtencion"
                 :Atencion="atencion"
             />
+            <template v-if="atencion.ServicioEsAP == 1">
+                <Procedimientos v-show="tab === 'procedimientos'"
+                    :IdAtencion="atencion.IdAtencion"
+                    :Atencion="atencion"
+                />
+                <Egreso v-show="tab === 'egreso'"
+                    :IdAtencion="atencion.IdAtencion"
+                    :Atencion="atencion"
+                />
+            </template>
         </div>
     </v-card>
 </template>
@@ -44,6 +123,8 @@
 import Solicitudes from '../../components/Solicitudes/Index.vue'
 import Procesamientos from './procesamientos.vue'
 import Resultados from '../../components/Resultados/Index.vue'
+import Procedimientos from './procedimientos.vue'
+import Egreso from './egreso.vue'
 
 import {mapState} from 'vuex'
 
@@ -52,6 +133,8 @@ export default {
         Solicitudes,
         Procesamientos,
         Resultados,
+        Procedimientos,
+        Egreso
     },
 
     data() {
@@ -81,6 +164,15 @@ export default {
             return this.estanciasX.filter(estancia => estancia.TieneSignos > 0)
         }
     },
+    methods: {
+        // irAEgreso() {
+        //     // Navegar a la ruta de egreso con el ID de atención
+        //     this.$router.push(`/spa/externa/atencion/${this.atencion.IdAtencion}/procedimientos`);
+            
+        //     // Opcional: Cambiar la pestaña activa
+        //     this.tab = 'egreso';
+        // }
+    }
 
 }
 </script>

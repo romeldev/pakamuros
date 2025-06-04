@@ -15,7 +15,6 @@ class ReporteTriajeResource extends JsonResource
     public function toArray($request)
     {
         $atencion = $this->Atencion;
-        $historia = $atencion->IdPaciente? $atencion->Paciente->NroHistoriaClinica: '';
         return [
             'IdTriaje' => $this->IdTriaje,
             'TipoAtencion' => $this->TipoAtencionText,
@@ -38,7 +37,7 @@ class ReporteTriajeResource extends JsonResource
                 ];
             }),
 
-            'Historia' => $historia,
+            'Historia' => $this->ingreso->NroDocumento,
         ];
     }
 }

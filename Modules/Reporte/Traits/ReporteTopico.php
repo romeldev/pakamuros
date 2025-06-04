@@ -39,20 +39,13 @@ trait ReporteTopico
             'AtencionDiagnosticos.SubClasificacionDx',
             'Procedimientos',
             'topicoMotivo',
-            'RecetasFarm.Detalles.Item',
-            'RecetasServ.Detalles.Item',
-            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
-            'AtencionInterconsultas.EspecialidadSolicitada',
-            'AtencionInterconsultas.MotivoInterconsulta',
-            'SolicitudesEspecialidades.Especialidad', // interconsultas (old)
-            'SolicitudesEspecialidades.Diagnostico', // interconsultas (old)
             'SolicitudesProcedimientos.Producto', // sisgalen (old)
         ]);
 
         $pdf = \App::make('snappy.pdf.wrapper');
 
-        $html = view('topico::reports.topico', compact('atencion'))->render();
-        $htmlHeader = view('emergencia::reports.common.header', compact('atencion'))->render();
+        $html = view('reporte::topico.index', compact('atencion'))->render();
+        $htmlHeader = view('reporte::historia-ce.header', compact('atencion'))->render();
         // $htmlFooter = view('reporte::historia-ce.footer', compact('atencion'))->render();
 
         if(request()->format=='html') return $html;
