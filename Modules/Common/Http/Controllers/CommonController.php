@@ -134,6 +134,7 @@ use Modules\Refcon\Models\TipoDocumento as ModelsTipoDocumento;
 use Modules\Common\Models\UpsHis;
 use Modules\His\Models\HisFinanciador;
 use Modules\His\Models\HisTipoActividad;
+use Modules\Refcon\Models\Maestro\Documento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -171,7 +172,7 @@ class CommonController extends Controller
         // Obtener y formatear los tipos de comprobante, ordenados por descripción            Falta tabla
         $data['CodHIS'] = TiposDocHIS::displaySelect();
         $data['CodSIS'] = TiposDocSIS::displaySelect();
-        $data['CodRef'] = ModelsTipoDocumento::displaySelect();
+        $data['CodRef'] = Documento::displaySelect();
 
         // Devolver los datos en formato JSON
         return response()->json(['data' => $data]);
