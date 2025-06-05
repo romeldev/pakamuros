@@ -149,7 +149,7 @@
             <div>
                 <div> 
                     {{-- consicion para evaluar el tipo de consultorio --}}
-                    <b>Motivo de consulta:</b> {{ $consulta->CitaMotivoJson->MotivoConsulta?? $atencion->topicoMotivo->Motivo }}
+                    <b>Motivo de consulta:</b> {{ $consulta->CitaMotivoJson->MotivoConsulta?? '' }}
                 </div>
                 <div>
                     <b>Tiempo de efermedad:</b> {{ $consulta->CitaMotivoJson->TiempoEnfermedad?? '' }}
