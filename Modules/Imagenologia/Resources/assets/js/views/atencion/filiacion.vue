@@ -19,13 +19,7 @@
 
             <v-col cols="12" sm="12" md="10">
 
-                <!--BtnFormatoCe /-->
-                <BtnFormatoFirmar title="Informe"
-                    :item="atencion"
-                    url="informe-procedimiento"
-                    :disabled="false"
-                    @submited="submited"/>
-
+                <BtnFormato />
 
                 <v-btn color="info" class="ml-2" @click="openFua()" v-if="atencion.IdFua">
                     <v-icon left>mdi-format-line-style</v-icon>
@@ -40,17 +34,15 @@ import { mapState } from 'vuex'
 
 import FiliacionIngreso from './../../components/Filiacion/FiliacionIngreso.vue'
 import FiliacionPaciente from './../../components/Filiacion/FiliacionPaciente.vue'
-import BtnFormatoCe from '../../components/Egreso/BtnFormatoCe.vue'
 import FiliacionSolicitante from '../../components/Filiacion/FiliacionSolicitante.vue'
-import BtnFormatoFirmar from '@moduleHis/components/Common/BtnFormatoFirmar'
+import BtnFormato from '../../components/Egreso/BtnFormato.vue'
 
 export default {
     components: {
         FiliacionIngreso,
         FiliacionPaciente,
-        BtnFormatoCe,
         FiliacionSolicitante,
-        BtnFormatoFirmar
+        BtnFormato
     },
  
     computed: {
@@ -58,6 +50,7 @@ export default {
             atencion: (state) => state.imagenologia.atencion.atencion,
             paciente: (state) => state.imagenologia.atencion.atencion.Paciente,
             diagnosticos: (state) => state.imagenologia.atencion.diagnosticos,
+            docInformeProcedimiento: (state) => state.imagenologia.atencion.docInformeProcedimiento,
         }),
     },
 

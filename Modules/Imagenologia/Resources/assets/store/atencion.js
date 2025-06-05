@@ -48,8 +48,8 @@ export default {
         fua: {},
         fuaLoaded: false,
 
-        historiaCe: {},
-        historiaCeLoaded: false,
+        docInformeProcedimiento: {},
+        docInformeProcedimientoLoaded: false,
 
         ria: 0,
     },
@@ -149,9 +149,9 @@ export default {
             state.fuaLoaded = true
         },
 
-        SET_HISTORIA_CE: (state, value={}) => {
-            state.historiaCe = value
-            state.historiaCeLoaded = true
+        SET_DOC_INFORME_PROCEDIMIENTO: (state, value={}) => {
+            state.docInformeProcedimiento = value
+            state.docInformeProcedimientoLoaded = true
         },
 
         SET_RIA: (state, value) =>  state.ria = value,
@@ -193,8 +193,8 @@ export default {
             state.fua = {}
             state.fuaLoaded = false
 
-            state.historiaCe = {}
-            state.historiaCeLoaded = false
+            state.docInformeProcedimiento = {}
+            state.docInformeProcedimientoLoaded = false
 
             state.ria = 0
         },
@@ -245,8 +245,8 @@ export default {
                 commit('SET_FUA', data.Fua)
                 delete data.Fua
 
-                commit('SET_HISTORIA_CE', data.HistoriaCe)
-                delete data.HistoriaCe
+                commit('SET_DOC_INFORME_PROCEDIMIENTO', data.DocInformeProcedimiento)
+                delete data.DocInformeProcedimiento
 
                 commit('SET_ATENCION', data)
 

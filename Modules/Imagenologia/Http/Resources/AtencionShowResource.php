@@ -118,13 +118,13 @@ class AtencionShowResource extends JsonResource
 
             'Contrareferencia' => new AtencionContrareferenciaResource($this->Contrareferencia),
             'Fua' => new AtencionFuaResource($this->Fua),
-            'HistoriaCe' => new AtencionHistoriaCeResource($this),
+            //'HistoriaCe' => new AtencionHistoriaCeResource($this),
 
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
 
             'AtencionSolicitud' => new AtencionSolicitudResource($this->AtencionSolicitud),
             'DatosAdicionales' => new AtencionProcedimientoDatosAdicionalesResource($this->AtencionProcedimientoDatosAdicionales),
-            'Doc' => new DocResource($this->docInformeProcedimiento)
+            'DocInformeProcedimiento' => new DocResource($this->DocInformeProcedimiento)
         ];
     }
 

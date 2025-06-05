@@ -8,13 +8,13 @@ use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Empleado;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
-use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Requests\AnularEgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Models\TiempoAtencion;
 use Modules\Imagenologia\Http\Resources\AtencionProcedimientoDatosAdicionalesResource;
 use Modules\Imagenologia\Http\Resources\AtencionShowResource;
+use Modules\Imagenologia\Http\Resources\EgresoResource;
 use Modules\Imagenologia\Models\AtencionImagenologia;
 
 class AtencionController extends Controller
@@ -123,7 +123,13 @@ class AtencionController extends Controller
             'RecetasFarm.PuntoCarga',
             'RecetasFarm.Detalles.Item',
 
+            'DocInformeProcedimiento',
+
         ]);
+
+        if(request()->ria) {
+            TiempoAtencion::registraInicio(TiempoAtencion::TIPO_RECURSO_ATENCION, $atencion->IdAtencion, auth()->id());
+        }
 
         return new AtencionShowResource($atencion);
     }
@@ -138,7 +144,7 @@ class AtencionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $atencion->saveEgreso($request);
+            $atencion->saveEgresoImagenologia($request);
 
             TiempoAtencion::registraFin(TiempoAtencion::TIPO_RECURSO_ATENCION, $atencion->IdAtencion, auth()->id());
 
@@ -155,7 +161,7 @@ class AtencionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $atencion->deleteEgreso();
+            $atencion->deleteEgresoImagenologia();
             DB::connection('sigh')->commit();
             return new EgresoResource($atencion);
         } catch (\Exception $e) {

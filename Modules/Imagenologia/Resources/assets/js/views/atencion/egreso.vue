@@ -47,6 +47,15 @@
                 :EsAutor="_esAutor"
             />
 
+            <BtnInformeProcedimiento
+                class="mt-3"
+                v-show="_tieneEgreso"
+                :IdCuenta="atencion.IdCuenta"
+                :IdAtencion="atencion.IdAtencion"
+                :InformeProcedimiento="docInformeProcedimiento"
+                :EsAutor="_esAutor"
+            />
+
         </v-col>
     </v-row>
 </template>
@@ -55,6 +64,7 @@
 import { mapState } from 'vuex'
 
 import DestinoAtencion from '../../components/Egreso/Destino.vue'
+import BtnInformeProcedimiento from '../../components/Egreso/BtnInformeProcedimiento.vue'
 import BtnContrareferencia from '../../components/Egreso/BtnContrareferencia.vue'
 import BtnFua from '../../components/Egreso/BtnFua.vue'
 
@@ -63,6 +73,7 @@ export default {
         DestinoAtencion,
         BtnContrareferencia,
         BtnFua,
+        BtnInformeProcedimiento
     },
 
     data() {
@@ -80,6 +91,7 @@ export default {
             referencia: (state) => state.imagenologia.atencion.referencia || {},
             fua: (state) => state.imagenologia.atencion.fua,
             egreso: (state) => state.imagenologia.atencion.atencion.Egreso,
+            docInformeProcedimiento: (state) => state.imagenologia.atencion.docInformeProcedimiento,
         }),
 
         _esSis() {

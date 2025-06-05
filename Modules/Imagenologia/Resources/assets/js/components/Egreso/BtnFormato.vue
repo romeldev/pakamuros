@@ -23,11 +23,11 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.imagenologia.atencion.atencion,
-            historiaCe: (state) => state.imagenologia.atencion.historiaCe,
+            docInformeProcedimiento: (state) => state.imagenologia.atencion.docInformeProcedimiento,
         }),
 
         _isSigned() {
-            return this.historiaCe.IsSigned === true
+            return this.docInformeProcedimiento.IsSigned === true
         }
     },
 
