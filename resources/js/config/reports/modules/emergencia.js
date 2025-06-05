@@ -44,11 +44,11 @@ export default {
         
         {
             icon: "mdi-file-document-multiple",
-            title: "Ingresos de Triaje",
+            title: "Ingresos Triaje",
             to: {
                 name: "emer.reportes.ingresos",
             },
-            clave: "ID_Emergencia",
+            clave: "ID_EmergenciaTriaje",
             color: "",
         },
     ],

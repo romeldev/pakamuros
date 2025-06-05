@@ -111,25 +111,54 @@
                         <template v-slot:[`item.Tecnico`]="{ item }" >
                             {{ item.Tecnico | capitalize }}
                         </template>
-                    
-                        <template v-slot:[`item.Diagnosticos`]="{ item }">
-                            <!-- <div style="display: flex; flex-wrap: wrap; gap: 4px;"> -->
-                                <div v-for="(diagnostico, key) in item.Diagnosticos" 
-                                :key="key" style="display: flex; align-items: center; margin-bottom: 4px;">
-                                    <v-chip x-small dark color="success" class="mr-1">
+
+                            <!-- Tu tabla/slot actual -->
+                            <template v-slot:[`item.Diagnosticos`]="{ item }">
+                                <div v-for="(diagnostico, key) in item.Diagnosticos" :key="key">
+                                    <v-chip x-small dark color="success"
+                                        @click="openDialog(diagnostico)" style="cursor: pointer;"     
+                                    >
                                         {{ diagnostico.CodigoDiagnostico }}
                                     </v-chip>
-                                    <span>{{ diagnostico.Diagnostico }}</span>
                                 </div>
-                            <!-- </div> -->
-                        </template>
-
+                            </template>
                     </v-data-table>
                 </v-col>
-            </v-row>
-
-            
+            </v-row>            
         </v-card-text>
+        <v-dialog v-model="dialog" max-width="550">
+            <v-card>
+                <v-card-title>
+                    <v-icon left>mdi-loupe</v-icon>
+                    <b>DIAGNÓSTICO&nbsp;&nbsp;</b>
+                    <v-chip x-small outlined dark color="success">{{ selectedDiagnostico.CodigoDiagnostico }}</v-chip> 
+                    <v-spacer></v-spacer>
+                    <v-btn dark fab x-small color="error" @click="dialog = false">
+                        <v-icon>mdi-close</v-icon>
+                    </v-btn> 
+                </v-card-title>
+                <v-divider class="ma-0 mb-2"></v-divider>
+                <v-card-text class="pt-3">
+                    <v-row>
+                        <v-col cols="12" sm="6">
+                            <v-text-field outlined readonly dense hide-details="auto" label="Tipo Dx"
+                                v-model="selectedDiagnostico.SubclasificacionDx">
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="12" sm="6">
+                            <v-text-field outlined readonly dense hide-details="auto" label="Orden Dx"
+                                v-model="selectedDiagnostico.OrdenDx">
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="12">
+                            <v-textarea outlined readonly auto-grow rows="2" dense hide-details="auto" label="Diagnótico"
+                                v-model="selectedDiagnostico.Diagnostico">
+                            </v-textarea>
+                        </v-col>
+                    </v-row>
+                </v-card-text>
+            </v-card>
+       </v-dialog>
     </v-card>
 </template>
 
@@ -140,6 +169,8 @@ export default {
             icon: 'mdi-stethoscope',
             title: 'INGRESOS DE TRIAJES EMERGENCIA',
             loading: false,
+            dialog: false,                     // Controla si el modal está abierto
+            selectedDiagnostico: {},           // Almacena el diagnóstico seleccionado
 
             headers: [
                 { value: 'IdCuenta', text: 'N° Cuenta', align: 'center'  },
@@ -149,7 +180,7 @@ export default {
                 { value: 'TriajeIngreso', text: 'Triaje Ingreso', align: 'center' },
                 { value: 'TipoAtencion', text: 'Tipo Atención', align: 'center' },
                 { value: 'Servicio', text: 'Servicio Ingreso', align: 'center'  },
-                { value: 'Diagnosticos', text: 'Diagnósticos' },
+                { value: 'Diagnosticos', text: 'Diagnósticos', align: 'center' },
                 { value: 'Medico', text: 'Médico Ingreso' },
                 // { value: 'Tecnico', text: 'Técnico' },
                 // { value: 'Filiacion', text: 'SIS' },
@@ -165,7 +196,6 @@ export default {
             filtros: [
                 { text: 'N° Cuenta', value: 'NroCuenta' },
                 { text: 'N° Historia Clínica', value: 'NroDocumento' },
-                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
                 { text: 'Apellidos', value: 'ApellidosNombres' },
             ],
 
@@ -176,7 +206,10 @@ export default {
         this.getData()
     },
     methods: {
-
+        openDialog(diagnostico) {
+            this.selectedDiagnostico = diagnostico;  // Asigna el diagnóstico al modal
+            this.dialog = true;                      // Abre el modal
+        },
         onGenerate() {
             let url = '/emergencia/reporte/ingresos?format=pdf'
             url += `&desdeFecha=${this.form.desdeFecha}`
