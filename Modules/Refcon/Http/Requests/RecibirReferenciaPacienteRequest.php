@@ -3,9 +3,11 @@
 namespace Modules\Refcon\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Refcon\Models\RecibirReferenciaPaciente;
 
 class RecibirReferenciaPacienteRequest extends FormRequest
-{
+{   
+    public $recibirReferencia = null;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -20,7 +22,8 @@ class RecibirReferenciaPacienteRequest extends FormRequest
      * @return array
      */
     public function rules()
-    {
+    {   
+        $this->recibirReferencia = RecibirReferenciaPaciente::where('IdCuenta',$this->IdCuenta)->first();
         $rules = [
             'IdReferencia' => 'required',
             'CodigoRenipressDestino' => 'required',
@@ -37,7 +40,9 @@ class RecibirReferenciaPacienteRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-
+                if($this->recibirReferencia) {
+                    $validator->errors()->add('IdCuenta', 'La cuenta ya fue registrada');
+                }
             });
         }
     }
