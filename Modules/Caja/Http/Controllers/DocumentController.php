@@ -303,7 +303,7 @@ class DocumentController extends Controller
                 $farmMovDet->FechaVencimiento = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
                 $farmMovDet->Item            = $itemNumber;
-                $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario ?? 'S/R';
+                $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario;
                 $farmMovDet->DocumentoNumero = $documentoNumero;
                 $itemNumber++;
                 if ($saldo->Cantidad >= $detalle['Cantidad']) {
