@@ -99,6 +99,18 @@
                             :readonly="readonly"
                         ></v-textarea>
                     </v-col>
+                    <v-col cols="12">
+                        <v-textarea
+                            dense outlined :clearable="!readonly"
+                            rows="2" auto-grow
+                            label="Recomendaciones"
+                            v-model="form.Recomendaciones"
+                            hide-details="auto"
+                            :error="form.errors.has('Recomendaciones')"
+                            :error-messages="form.errors.get('Recomendaciones')"
+                            :readonly="readonly"
+                        ></v-textarea>
+                    </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -179,7 +191,8 @@ export default {
                 Observaciones: null,
                 ProximaCita: null,
                 IdReferencia: null,
-                IdCondicionAlta: null,               
+                IdCondicionAlta: null,
+                Recomendaciones: null,               
             }),
 
             tiposReferencia: [

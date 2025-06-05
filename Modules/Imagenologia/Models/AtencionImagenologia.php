@@ -95,6 +95,8 @@ class AtencionImagenologia extends Atencion {
         // Guardar condicion el paciente
         $this->saveCondicionPaciente();
 
+        $this->saveProcedimientosDatosAdicionales($request);
+
         $this->saveInformeProcedimiento();
     }
 
