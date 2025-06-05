@@ -230,12 +230,24 @@ class GestionCamasController extends Controller
             'pacienteCamas',
             'cama_movimientos' => function($query) {
                 $query->with(['servicio'])
-                     ->orderBy('FechaIngreso', 'desc');
+                    ->orderBy('FechaIngreso', 'desc');
             }
         ])->findOrFail($idCama);
     
         // Transformación para el frontend
-        $movimientosFormateados = $cama->cama_movimientos->map(function($mov) {
+        $movimientosFormateados = $cama->cama_movimientos->map(function($mov, $index) use ($cama) {
+            // Obtener el movimiento anterior (si existe)
+            $movimientoAnterior = $cama->cama_movimientos->get($index + 1); // +1 porque están ordenados DESC
+            
+            // Determinar el servicio anterior
+            $servicioAnterior = null;
+            if ($movimientoAnterior && $movimientoAnterior->servicio) {
+                $servicioAnterior = [
+                    'IdServicio' => $movimientoAnterior->servicio->IdServicio,
+                    'Nombre' => $movimientoAnterior->servicio->Nombre
+                ];
+            }
+
             return [
                 'idMovimiento' => $mov->idMovimiento,
                 'idServicio' => $mov->idServicio,
@@ -243,14 +255,15 @@ class GestionCamasController extends Controller
                     'IdServicio' => $mov->servicio->IdServicio,
                     'Nombre' => $mov->servicio->Nombre
                 ] : null,
+                'servicioAnterior' => $servicioAnterior, // Nuevo campo: servicio de donde vino
                 'FechaIngreso' => $mov->FechaIngreso,
                 'FechaSalida' => $mov->FechaSalida,
             ];
-        });
-    
+        }); 
+
         return response()->json([
             'cama' => new GestionCamaResource($cama),
-            'movimientos' => $movimientosFormateados, // Enviar array plano
+            'movimientos' => $movimientosFormateados,
             'success' => true
         ]);
     }

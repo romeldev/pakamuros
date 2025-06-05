@@ -10,47 +10,23 @@ use Modules\Common\Http\Requests\CorteCamaRequest;
 use Modules\Common\Http\Resources\CorteCamaExcelExport;
 use Modules\Common\Http\Resources\CorteCamaResource;
 use Modules\Common\Models\CorteCama;
-
+ 
 class CorteCamaController extends Controller
 {
     public function index(Request $request)
     {
         $data = CorteCama::query()
-            // ->when($request->Codigo, function ($query, $value) {
-            //     return $query->where('Codigo', 'like', "%$value%");
-            // })
+            ->when($request->DesdeFecha, function ($q, $value) {
+                $q->whereDate('FechaCorte', '>=', $value);
+            })
+            ->when($request->HastaFecha, function ($q, $value) {
+                $q->whereDate('FechaCorte', '<=', $value);
+            })
             ->paginate($request->itemsPerPage?? 10);
 
         return CorteCamaResource::collection($data);
     }
-
-    // public function store(CorteCamaRequest $request)
-    // {
-    //     DB::beginTransaction();
-    //     try {
-    //         $cortecama = (new CorteCama())->saveData($request);
-    //         // return new CondicionTrabajoResource($cortecama);
-    //         DB::commit();
-    //         return new CorteCamaResource($cortecama);
-    //     } catch (\Exception $e) {
-    //         DB::rollBack();
-    //         return response()->json($e->getMessage(), 500);
-    //     }
-    // }
-
-    // public function update(CorteCamaRequest $request, CorteCama $cortecama)
-    // {
-    //     DB::beginTransaction();
-    //     try{
-    //         $cortecama->saveData($request);
-    //         DB::commit();
-    //         return new CorteCamaResource($cortecama);
-    //     }catch(\Exception $e){
-    //         DB::rollBack();
-    //         return response()->json($e->getMessage(),500);
-    //     }
-    // }
-
+    
     public function show(CorteCama $cortecama)
     {
         return new CorteCamaResource($cortecama);

@@ -11,11 +11,40 @@
                         </v-chip>
                     </v-col>
                     <v-spacer></v-spacer>
-                    <v-col cols="auto">
-                        <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
-                    </v-col>
                 </v-row>
             </legend>
+            <v-row>
+                <!-- DesdeFecha -->
+                <v-col cols="12" sm="5" md="3">
+                    <v-text-field dense clearable outlined
+                        type="date"
+                        label="Desde"
+                        v-model="form.DesdeFecha"
+                        hide-details="auto"
+                        :error="form.errors.has('DesdeFecha')"
+                        :error-messages="form.errors.get('DesdeFecha')"
+                        @keyup.enter="getData()"
+                        :max="form.HastaFecha"
+                    ></v-text-field>
+                </v-col>
+                <!-- HastaFecha-->
+                <v-col cols="10" sm="5" md="3">
+                    <v-text-field dense clearable outlined
+                        type="date"
+                        label="Hasta"
+                        v-model="form.HastaFecha"
+                        hide-details="auto"
+                        :error="form.errors.has('HastaFecha')"
+                        :error-messages="form.errors.get('HastaFecha')"
+                        @keyup.enter="getData()"
+                        :min="form.DesdeFecha"
+                        :max="getCurrentDate()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="auto">
+                    <v-btn class="primary" fab small @click="getData()"><v-icon>mdi-magnify</v-icon></v-btn>
+                </v-col>
+            </v-row>
             </fieldset>
         </v-card-subtitle>
         <v-card-text>
@@ -140,6 +169,8 @@ export default {
                 { text: 'Acciones', value: 'actions', width: 100, align: 'center' },
             ],
             form: new Form({
+                DesdeFecha: this.getFirstDayOfMonth(),
+                HastaFecha: this.getCurrentDate()
             }),
             items: [],
                 itemsPerPage: 10,
@@ -154,6 +185,14 @@ export default {
     methods: {
         clickCrud(action = 'create', item = null) {
             this.$emit('click:crud', { action, item })
+        },
+        getFirstDayOfMonth() {
+            const date = new Date();
+            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-01`;
+        },
+        getCurrentDate() {
+            const date = new Date();
+            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
         },
         async getData(resetPage = true) {
             if (resetPage) this.page = 1

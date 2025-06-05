@@ -15,14 +15,11 @@
             <v-card outlined class="mb-4">
             <v-card-text>
                 <v-row>
-                <v-col cols="12" sm="8">
+                <v-col cols="12">
                     <div class="d-flex align-center">
                     <strong class="mr-2">Servicio Origen:</strong>
                     <v-chip small color="info">{{ camaData.ServProp }}</v-chip>
-                    </div>
-                </v-col>
-                <v-col cols="12" sm="4">
-                    <div class="d-flex align-center">
+                    <v-spacer></v-spacer>
                     <strong class="mr-2">Estado Actual:</strong>
                     <v-chip small dark :color="getEstadoColor(camaData.IdEstadoCama)">
                         {{ camaData.EstadoCama }}
@@ -109,7 +106,11 @@
                             </v-card-title>
                             <v-card-text class="py-1">
                                 <v-row dense>
-                                <v-col cols="12" sm="4">
+                                    <v-col cols="12">
+                                        <span v-if="movimiento.servicioAnterior != null">&nbsp;desde&nbsp;</span> 
+                                        <b>{{ movimiento.servicioAnterior ? movimiento.servicioAnterior.Nombre : '' }}</b>
+                                    </v-col>
+                                <v-col cols="12" sm="12">
                                     <v-icon small>mdi-calendar</v-icon>
                                     {{ formatFecha(movimiento.FechaIngreso) }}
                                 </v-col>
