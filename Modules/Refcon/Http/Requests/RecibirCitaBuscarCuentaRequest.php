@@ -9,7 +9,6 @@ use Modules\Refcon\Models\RecibirCita;
 class RecibirCitaBuscarCuentaRequest extends FormRequest
 {   
     
-    public $cita;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -27,7 +26,7 @@ class RecibirCitaBuscarCuentaRequest extends FormRequest
     {   
         
         $rules = [
-            'IdCuenta' => 'required|integer|exists:sigh.Atenciones,IdCuentaAtencion',
+            'IdCuenta' => 'required|integer',
         ];
 
         return $rules;
@@ -37,10 +36,16 @@ class RecibirCitaBuscarCuentaRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+
                 $atencion = Atencion::where('IdCuentaAtencion',$this->IdCuenta)->first();
-                //dd($at)
-                $this->cita = RecibirCita::where('IdAtencion',$atencion->IdAtencion)->first();
-                if($this->cita) {
+
+                if(!$atencion){
+                    $validator->errors()->add('IdCuenta', 'La cuenta no existe');
+                    return;
+                } 
+
+                $cita = RecibirCita::where('IdAtencion',$atencion->IdAtencion)->first();
+                if($cita) {
                     $validator->errors()->add('IdCuenta', 'La cuenta ya fue registrada');
                 }
 
