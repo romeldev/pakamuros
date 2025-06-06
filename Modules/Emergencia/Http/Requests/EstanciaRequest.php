@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
+use App\Rules\CamasDisponibles;
 use App\Rules\DiagnosticoSexoEdad;
 use App\Rules\ServicioSexoEdad;
 use App\SIGH\Models\Common\Atencion;
@@ -31,7 +32,7 @@ class EstanciaRequest extends FormRequest
 
         $rules = [
             'IdAtencion' => 'required',
-            'IdServicio' => ['required', new ServicioSexoEdad($atencion->Paciente->IdTipoSexo, $atencion->IdTipoEdad, $atencion->Edad)],
+            'IdServicio' => ['required', new CamasDisponibles(), new ServicioSexoEdad($atencion->Paciente->IdTipoSexo, $atencion->IdTipoEdad, $atencion->Edad)],
             'IdMedicoEnvia' => 'required',
             'IdDiagnostico' => ['required', new DiagnosticoSexoEdad($atencion->Paciente->IdTipoSexo, $atencion->IdTipoEdad, $atencion->Edad)],
             'FechaRegistro' => ['required', 'date' ],

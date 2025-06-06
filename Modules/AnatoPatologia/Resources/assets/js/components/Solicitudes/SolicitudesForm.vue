@@ -111,7 +111,7 @@
                             LOS CAMPOS SUPERIORES SON REQUERIDOS PARA ANATOMÍA PATOLÓGICA
                         </v-alert>
                     </v-col>
-                    <template v-if="[1, 2, 3, 4, 5, 6].includes(this.form.IdTipoSolicitud)">
+                    <!-- <template v-if="[1, 2, 3, 4, 5, 6].includes(this.form.IdTipoSolicitud)"> -->
                         <v-col cols="12" sm="8">
                             <v-select dense outlined
                                 :items="meta.diagnosticosList"
@@ -132,12 +132,11 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Cantidad')"
                                     :error-messages="form.errors.get('Cantidad')"
-                                    :loading="loadingMeta"
                                     :readonly="readonly"
                                     :clearable="clearable"
                                 ></v-text-field>
                         </v-col>
-                    </template>
+                    <!-- </template> -->
 <!-- ----------------------------------------------------------------------------- -->
                     <template v-if="[1, 2, 6].includes(this.form.IdTipoSolicitud)">
                         <!-- <v-col cols="12">
